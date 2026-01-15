@@ -171,3 +171,45 @@ def test_compile_pipeline_order():
     assert "food_type(F, chalav)" in asp
     # Original shortcuts should not appear in output
     assert "basar(F)" not in asp or "food_type(F, basar)" in asp
+
+
+def test_compile_rejects_invalid_issur_arity():
+    """Test that issur() with wrong arity raises CompileError (not NormalizationError)."""
+    source = '''
+    @world(base)
+    @rule(r_test)
+    @makor([sa("yd:87:1")])
+    issur(x).
+    '''
+    with pytest.raises(CompileError) as exc:
+        compile_hll(source)
+    # Should be wrapped in CompileError, not raw NormalizationError
+    assert "normalization" in str(exc.value).lower() or "expects exactly 2 arguments" in str(exc.value).lower()
+
+
+def test_compile_rejects_invalid_basar_arity():
+    """Test that basar() with wrong arity raises CompileError (not NormalizationError)."""
+    source = '''
+    @world(base)
+    @rule(r_test)
+    @makor([sa("yd:87:1")])
+    basar(x, y).
+    '''
+    with pytest.raises(CompileError) as exc:
+        compile_hll(source)
+    # Should be wrapped in CompileError, not raw NormalizationError
+    assert "normalization" in str(exc.value).lower() or "expects exactly 1 argument" in str(exc.value).lower()
+
+
+def test_compile_rejects_invalid_mutar_arity():
+    """Test that mutar() with wrong arity raises CompileError (not NormalizationError)."""
+    source = '''
+    @world(base)
+    @rule(r_test)
+    @makor([sa("yd:87:1")])
+    mutar(x, y, z).
+    '''
+    with pytest.raises(CompileError) as exc:
+        compile_hll(source)
+    # Should be wrapped in CompileError, not raw NormalizationError
+    assert "normalization" in str(exc.value).lower() or "expects exactly 2 arguments" in str(exc.value).lower()

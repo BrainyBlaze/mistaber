@@ -6,8 +6,8 @@ from pathlib import Path
 from typing import Union, List
 from core.dsl.compiler.parser import HLLParser, ParseError
 from core.dsl.compiler.type_checker import TypeChecker, TypeCheckError
-from core.dsl.compiler.normalizer import Normalizer
-from core.dsl.compiler.emitter import ASPEmitter
+from core.dsl.compiler.normalizer import Normalizer, NormalizationError
+from core.dsl.compiler.emitter import ASPEmitter, EmitterError
 
 
 class CompileError(Exception):
@@ -47,7 +47,10 @@ def compile_hll(
 
     # Normalize (must happen before type checking to expand surface syntax)
     normalizer = Normalizer()
-    normalized_ast = normalizer.normalize(ast)
+    try:
+        normalized_ast = normalizer.normalize(ast)
+    except NormalizationError as e:
+        raise CompileError(f"Normalization error: {e}")
 
     # Type check (after normalization, on canonical predicates)
     checker = TypeChecker()
@@ -63,7 +66,10 @@ def compile_hll(
 
     # Emit ASP
     emitter = ASPEmitter()
-    asp = emitter.emit(normalized_ast)
+    try:
+        asp = emitter.emit(normalized_ast)
+    except EmitterError as e:
+        raise CompileError(f"Emission error: {e}")
 
     if return_warnings:
         return asp, warnings
@@ -85,9 +91,12 @@ def compile_hll_file(
         ASP source code, or (asp, warnings) if return_warnings=True
 
     Raises:
-        CompileError: If parsing or type checking fails
+        CompileError: If parsing, normalization, type checking, or emission fails
         FileNotFoundError: If the file does not exist
+        PermissionError: If the file cannot be read due to permissions
+        IsADirectoryError: If the path is a directory instead of a file
+        OSError: If other I/O errors occur
     """
-    with open(path) as f:
+    with open(path, encoding='utf-8') as f:
         source = f.read()
     return compile_hll(source, return_warnings=return_warnings)
