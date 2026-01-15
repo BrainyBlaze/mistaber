@@ -18,7 +18,9 @@ rule: head ":-" body "."
 fact: head "."
 head: atom
 body: literal ("," literal)*
-literal: atom | "not" atom
+literal: pos_literal | neg_literal
+pos_literal: atom
+neg_literal: "not" atom
 
 atom: IDENTIFIER ("(" term_list? ")")?
 term_list: term ("," term)*
