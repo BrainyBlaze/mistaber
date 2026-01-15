@@ -287,3 +287,59 @@ class PredicateRegistry:
             List of valid enumeration values, or None if not found
         """
         return self._enumerations.get(enum_name)
+
+    # Convenience properties for accessing specific enumerations
+    @property
+    def action_types(self) -> List[str]:
+        """Get list of valid action_type values."""
+        return self._enumerations.get("action_type", [])
+
+    @property
+    def issur_types(self) -> List[str]:
+        """Get list of valid issur_type values."""
+        return self._enumerations.get("issur_type", [])
+
+    @property
+    def food_categories(self) -> List[str]:
+        """Get list of valid food_category values."""
+        return self._enumerations.get("food_category", [])
+
+    @property
+    def temp_statuses(self) -> List[str]:
+        """Get list of valid temp_status values."""
+        return self._enumerations.get("temp_status", [])
+
+    @property
+    def kli_statuses(self) -> List[str]:
+        """Get list of valid kli_status values."""
+        return self._enumerations.get("kli_status", [])
+
+    @property
+    def madrega_types(self) -> List[str]:
+        """Get list of valid madrega_type values."""
+        return self._enumerations.get("madrega_type", [])
+
+    @property
+    def status_types(self) -> List[str]:
+        """Get list of valid status_type values."""
+        return self._enumerations.get("status_type", [])
+
+    @property
+    def stringency_levels(self) -> List[str]:
+        """Get list of valid stringency_level values."""
+        return self._enumerations.get("stringency_level", [])
+
+    @property
+    def shiur_types(self) -> List[str]:
+        """Get list of valid shiur_type values."""
+        return self._enumerations.get("shiur_type", [])
+
+    @property
+    def context_types(self) -> List[str]:
+        """Get list of valid context values."""
+        return self._enumerations.get("context", [])
+
+    @property
+    def policy_types(self) -> List[str]:
+        """Get list of valid policy_type values."""
+        return self._enumerations.get("policy_type", [])
