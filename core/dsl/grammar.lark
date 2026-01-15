@@ -1,0 +1,39 @@
+// HLL (Halachic Logic Language) Grammar
+// Lark parser specification for HSRS DSL
+
+start: (directive | rule | fact | comment)*
+
+// Directives
+directive: world_directive | rule_directive | makor_directive | madrega_directive
+world_directive: "@world" "(" IDENTIFIER ")"
+rule_directive: "@rule" "(" IDENTIFIER ")"
+makor_directive: "@makor" "(" source_list ")"
+madrega_directive: "@madrega" "(" IDENTIFIER ")"
+
+source_list: "[" source ("," source)* "]"
+source: IDENTIFIER "(" STRING ")"
+
+// Rules and facts
+rule: head ":-" body "."
+fact: head "."
+head: atom
+body: literal ("," literal)*
+literal: atom | "not" atom
+
+atom: IDENTIFIER "(" term_list ")" | IDENTIFIER "(" ")" | IDENTIFIER
+term_list: term ("," term)*
+term: IDENTIFIER | STRING | NUMBER | variable
+variable: UPPER_IDENTIFIER
+
+// Comments
+comment: "%" /[^\n]*/
+
+// Terminals
+IDENTIFIER: /[a-z_][a-zA-Z0-9_]*/
+UPPER_IDENTIFIER: /[A-Z][a-zA-Z0-9_]*/
+STRING: "\"" /[^"]*/ "\""
+NUMBER: /[0-9]+/
+
+%import common.WS
+%ignore WS
+%ignore comment
