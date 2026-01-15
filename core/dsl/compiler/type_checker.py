@@ -14,7 +14,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Literal, Optional
 from core.dsl.vocabulary import PredicateRegistry
-from core.dsl.compiler.parser import ParseResult, Atom
+from core.dsl.vocabulary.registry import Predicate
+from core.dsl.compiler.parser import ParseResult, Atom, Fact
 
 
 @dataclass
@@ -92,10 +93,7 @@ class TypeChecker:
 
         # Check all facts
         for fact in ast.facts:
-            errors.extend(self._check_atom(Atom(
-                predicate=fact.predicate,
-                args=fact.args
-            )))
+            errors.extend(self._check_fact(fact))
 
         # Check all rules
         has_normative_rule = False
@@ -121,6 +119,20 @@ class TypeChecker:
             ))
 
         return errors
+
+    def _check_fact(self, fact: Fact) -> List[TypeCheckError]:
+        """Check a single fact for type errors.
+
+        Args:
+            fact: Fact to check
+
+        Returns:
+            List of TypeCheckError objects
+        """
+        return self._check_atom(Atom(
+            predicate=fact.predicate,
+            args=fact.args
+        ))
 
     def _check_atom(self, atom: Atom) -> List[TypeCheckError]:
         """Check a single atom for type errors.
@@ -157,7 +169,7 @@ class TypeChecker:
 
         return errors
 
-    def _check_enum_args(self, atom: Atom, pred) -> List[TypeCheckError]:
+    def _check_enum_args(self, atom: Atom, pred: Predicate) -> List[TypeCheckError]:
         """Check that arguments at enum positions have valid values.
 
         Args:
@@ -169,20 +181,8 @@ class TypeChecker:
         """
         errors = []
 
-        # Map sort names to their enum lists
-        enum_sorts = {
-            "action_type": self.registry.action_types,
-            "issur_type": self.registry.issur_types,
-            "food_category": self.registry.food_categories,
-            "temp_status": self.registry.temp_statuses,
-            "kli_status": self.registry.kli_statuses,
-            "madrega_type": self.registry.madrega_types,
-            "status_type": self.registry.status_types,
-            "stringency_level": self.registry.stringency_levels,
-            "shiur_type": self.registry.shiur_types,
-            "context": self.registry.context_types,
-            "policy_type": self.registry.policy_types,
-        }
+        # Get all enum sorts dynamically from registry
+        enum_sorts = self.registry.get_all_enum_sorts()
 
         for i, (arg, sort) in enumerate(zip(atom.args, pred.signature)):
             # Skip variables (uppercase)

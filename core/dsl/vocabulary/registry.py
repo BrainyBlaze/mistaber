@@ -288,6 +288,14 @@ class PredicateRegistry:
         """
         return self._enumerations.get(enum_name)
 
+    def get_all_enum_sorts(self) -> Dict[str, List[str]]:
+        """Get all enumeration sorts and their valid values.
+
+        Returns:
+            Dictionary mapping sort names to their valid enumeration values
+        """
+        return self._enumerations
+
     # Convenience properties for accessing specific enumerations
     @property
     def action_types(self) -> List[str]:
