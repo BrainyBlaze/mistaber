@@ -2,7 +2,7 @@
 
 import pytest
 from core.dsl.compiler.parser import HLLParser, Atom, Fact, Rule
-from core.dsl.compiler.normalizer import Normalizer
+from core.dsl.compiler.normalizer import Normalizer, NormalizationError
 
 
 @pytest.fixture
@@ -223,3 +223,47 @@ def test_normalize_preserves_madrega(normalizer, parser):
     result = parser.parse(source)
     normalized = normalizer.normalize(result)
     assert normalized.madrega == "d_oraita"
+
+
+def test_normalize_issur_wrong_arity_fact(normalizer, parser):
+    """issur() with wrong number of arguments should raise NormalizationError"""
+    result = parser.parse("issur(achiila).")
+    with pytest.raises(NormalizationError, match="issur\\(\\) expects exactly 2 arguments, got 1"):
+        normalizer.normalize(result)
+
+
+def test_normalize_mutar_wrong_arity_fact(normalizer, parser):
+    """mutar() with wrong number of arguments should raise NormalizationError"""
+    result = parser.parse("mutar(achiila, chicken, extra).")
+    with pytest.raises(NormalizationError, match="mutar\\(\\) expects exactly 2 arguments, got 3"):
+        normalizer.normalize(result)
+
+
+def test_normalize_basar_wrong_arity_fact(normalizer, parser):
+    """basar() with wrong number of arguments should raise NormalizationError"""
+    result = parser.parse("basar(chicken, extra).")
+    with pytest.raises(NormalizationError, match="basar\\(\\) expects exactly 1 argument, got 2"):
+        normalizer.normalize(result)
+
+
+def test_normalize_chalav_wrong_arity_fact(normalizer, parser):
+    """chalav() with wrong number of arguments should raise NormalizationError"""
+    result = parser.parse("chalav().")
+    with pytest.raises(NormalizationError, match="chalav\\(\\) expects exactly 1 argument, got 0"):
+        normalizer.normalize(result)
+
+
+def test_normalize_issur_wrong_arity_in_rule(normalizer, parser):
+    """issur() in rule with wrong arity should raise NormalizationError"""
+    source = "issur(achiila) :- basar(X)."
+    result = parser.parse(source)
+    with pytest.raises(NormalizationError, match="issur\\(\\) expects exactly 2 arguments, got 1"):
+        normalizer.normalize(result)
+
+
+def test_normalize_food_type_wrong_arity_in_rule_body(normalizer, parser):
+    """Food type shortcuts in rule body with wrong arity should raise NormalizationError"""
+    source = "forbidden(W, A, F, C) :- basar(X, Y)."
+    result = parser.parse(source)
+    with pytest.raises(NormalizationError, match="basar\\(\\) expects exactly 1 argument, got 2"):
+        normalizer.normalize(result)

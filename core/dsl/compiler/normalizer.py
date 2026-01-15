@@ -8,11 +8,15 @@ Surface forms (Hebrew-friendly):
   - basar(X) -> food_type(X, basar)
   - chalav(X) -> food_type(X, chalav)
   - parve(X) -> food_type(X, parve)
-  - ta'arovet(X, Y) -> mixture(M), contains(M, X), contains(M, Y)
 """
+from typing import Optional
 from dataclasses import dataclass, field
-from copy import deepcopy
 from core.dsl.compiler.parser import ParseResult, Fact, Rule, Atom
+
+
+class NormalizationError(Exception):
+    """Raised when normalization fails."""
+    pass
 
 
 class Normalizer:
@@ -57,19 +61,26 @@ class Normalizer:
 
         return result
 
-    def _normalize_fact(self, fact: Fact, world: str = None) -> list[Fact]:
+    def _normalize_fact(self, fact: Fact, world: Optional[str] = None) -> list[Fact]:
         """Normalize a single fact, potentially expanding to multiple facts."""
         # Check for food type shortcuts
         if fact.predicate in self.FOOD_TYPE_SHORTCUTS:
+            if len(fact.args) != 1:
+                raise NormalizationError(
+                    f"{fact.predicate}() expects exactly 1 argument, got {len(fact.args)}"
+                )
             category = self.FOOD_TYPE_SHORTCUTS[fact.predicate]
-            if len(fact.args) == 1:
-                return [Fact(
-                    predicate="food_type",
-                    args=[fact.args[0], category]
-                )]
+            return [Fact(
+                predicate="food_type",
+                args=[fact.args[0], category]
+            )]
 
         # Check for issur/mutar shortcuts
-        if fact.predicate == "issur" and len(fact.args) == 2:
+        if fact.predicate == "issur":
+            if len(fact.args) != 2:
+                raise NormalizationError(
+                    f"issur() expects exactly 2 arguments, got {len(fact.args)}"
+                )
             # issur(action, food) -> forbidden(W, action, food, ctx_normal)
             w = world if world else "W"
             return [Fact(
@@ -77,7 +88,11 @@ class Normalizer:
                 args=[w, fact.args[0], fact.args[1], "ctx_normal"]
             )]
 
-        if fact.predicate == "mutar" and len(fact.args) == 2:
+        if fact.predicate == "mutar":
+            if len(fact.args) != 2:
+                raise NormalizationError(
+                    f"mutar() expects exactly 2 arguments, got {len(fact.args)}"
+                )
             # mutar(action, food) -> permitted(W, action, food, ctx_normal)
             w = world if world else "W"
             return [Fact(
@@ -88,7 +103,7 @@ class Normalizer:
         # No normalization needed
         return [fact]
 
-    def _normalize_rule(self, rule: Rule, world: str = None) -> Rule:
+    def _normalize_rule(self, rule: Rule, world: Optional[str] = None) -> Rule:
         """Normalize a rule's head and body."""
         # Normalize head
         normalized_head = self._normalize_atom(rule.head, world)
@@ -100,20 +115,27 @@ class Normalizer:
 
         return Rule(head=normalized_head, body=normalized_body)
 
-    def _normalize_atom(self, atom: Atom, world: str = None) -> Atom:
+    def _normalize_atom(self, atom: Atom, world: Optional[str] = None) -> Atom:
         """Normalize a single atom."""
         # Check for food type shortcuts
         if atom.predicate in self.FOOD_TYPE_SHORTCUTS:
-            category = self.FOOD_TYPE_SHORTCUTS[atom.predicate]
-            if len(atom.args) == 1:
-                return Atom(
-                    predicate="food_type",
-                    args=[atom.args[0], category],
-                    negated=atom.negated
+            if len(atom.args) != 1:
+                raise NormalizationError(
+                    f"{atom.predicate}() expects exactly 1 argument, got {len(atom.args)}"
                 )
+            category = self.FOOD_TYPE_SHORTCUTS[atom.predicate]
+            return Atom(
+                predicate="food_type",
+                args=[atom.args[0], category],
+                negated=atom.negated
+            )
 
         # Check for issur/mutar shortcuts
-        if atom.predicate == "issur" and len(atom.args) == 2:
+        if atom.predicate == "issur":
+            if len(atom.args) != 2:
+                raise NormalizationError(
+                    f"issur() expects exactly 2 arguments, got {len(atom.args)}"
+                )
             w = world if world else "W"
             return Atom(
                 predicate="forbidden",
@@ -121,7 +143,11 @@ class Normalizer:
                 negated=atom.negated
             )
 
-        if atom.predicate == "mutar" and len(atom.args) == 2:
+        if atom.predicate == "mutar":
+            if len(atom.args) != 2:
+                raise NormalizationError(
+                    f"mutar() expects exactly 2 arguments, got {len(atom.args)}"
+                )
             w = world if world else "W"
             return Atom(
                 predicate="permitted",
