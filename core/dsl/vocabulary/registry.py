@@ -76,6 +76,7 @@ class PredicateRegistry:
             FileNotFoundError: If the YAML file doesn't exist
             yaml.YAMLError: If the YAML is malformed
             KeyError: If required keys are missing from YAML
+            ValueError: If predicate validation fails (arity/signature mismatch or undefined sorts)
         """
         registry = cls()
 
@@ -107,7 +108,38 @@ class PredicateRegistry:
         if 'enumerations' in data:
             registry._enumerations = data['enumerations']
 
+        # Validate predicates after loading
+        registry._validate_predicates()
+
         return registry
+
+    def _validate_predicates(self):
+        """Validate predicate integrity after loading.
+
+        Checks:
+        1. Arity matches signature length
+        2. All sorts in signatures are defined
+
+        Raises:
+            ValueError: If validation fails
+        """
+        for pred_name, predicate in self._predicates.items():
+            # Validate arity matches signature length
+            if predicate.arity != len(predicate.signature):
+                raise ValueError(
+                    f"Predicate '{pred_name}' has arity {predicate.arity} "
+                    f"but signature length {len(predicate.signature)}. "
+                    f"Signature: {predicate.signature}"
+                )
+
+            # Validate all sorts in signature are defined
+            for sort_name in predicate.signature:
+                if not self.is_valid_sort(sort_name):
+                    raise ValueError(
+                        f"Predicate '{pred_name}' references undefined sort '{sort_name}' "
+                        f"in signature {predicate.signature}. "
+                        f"Valid sorts: {sorted(self._sorts.keys())}"
+                    )
 
     def get_predicate(self, name: str) -> Optional[Predicate]:
         """Retrieve a predicate by name.
