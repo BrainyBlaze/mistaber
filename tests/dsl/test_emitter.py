@@ -1,9 +1,9 @@
 """Tests for ASP Emitter."""
 
 import pytest
-from core.dsl.compiler.parser import HLLParser
+from core.dsl.compiler.parser import HLLParser, ParseResult, Fact, Atom
 from core.dsl.compiler.normalizer import Normalizer
-from core.dsl.compiler.emitter import ASPEmitter
+from core.dsl.compiler.emitter import ASPEmitter, EmitterError
 
 
 @pytest.fixture
@@ -257,3 +257,94 @@ def test_emit_rule_with_mixed_negation(parser, normalizer, emitter):
     assert "not forbidden(W, A, F, C)" in asp
     assert "mixture(M)" in asp
     assert "not pure(F)" in asp
+
+
+# Validation Error Tests
+
+def test_emit_with_none_ast_raises_error(emitter):
+    """Test that passing None as AST raises EmitterError."""
+    with pytest.raises(EmitterError, match="ParseResult cannot be None"):
+        emitter.emit(None)
+
+
+def test_emit_fact_with_semicolon_injection(emitter):
+    """Test that semicolon in argument is rejected to prevent code injection."""
+    malicious_fact = Fact(predicate="food", args=["chicken; malicious_code()"])
+    ast = ParseResult(facts=[malicious_fact])
+    with pytest.raises(EmitterError, match="Invalid character ';'"):
+        emitter.emit(ast)
+
+
+def test_emit_fact_with_newline_injection(emitter):
+    """Test that newline in argument is rejected to prevent code injection."""
+    malicious_fact = Fact(predicate="food", args=["chicken\nmalicious_rule."])
+    ast = ParseResult(facts=[malicious_fact])
+    with pytest.raises(EmitterError, match="Invalid character"):
+        emitter.emit(ast)
+
+
+def test_emit_fact_with_percent_injection(emitter):
+    """Test that percent sign in argument is rejected to prevent comment injection."""
+    malicious_fact = Fact(predicate="food", args=["chicken%comment"])
+    ast = ParseResult(facts=[malicious_fact])
+    with pytest.raises(EmitterError, match="Invalid character '%'"):
+        emitter.emit(ast)
+
+
+def test_emit_fact_with_hash_injection(emitter):
+    """Test that hash sign in argument is rejected to prevent comment injection."""
+    malicious_fact = Fact(predicate="food", args=["chicken#comment"])
+    ast = ParseResult(facts=[malicious_fact])
+    with pytest.raises(EmitterError, match="Invalid character '#'"):
+        emitter.emit(ast)
+
+
+def test_emit_fact_with_asp_operator_injection(emitter):
+    """Test that ASP operator :- in argument is rejected."""
+    malicious_fact = Fact(predicate="food", args=["chicken :- malicious."])
+    ast = ParseResult(facts=[malicious_fact])
+    with pytest.raises(EmitterError, match="Invalid sequence"):
+        emitter.emit(ast)
+
+
+def test_emit_with_invalid_predicate_name(emitter):
+    """Test that predicate starting with uppercase is rejected."""
+    invalid_fact = Fact(predicate="InvalidPredicate", args=["arg"])
+    ast = ParseResult(facts=[invalid_fact])
+    with pytest.raises(EmitterError, match="must start with lowercase letter or underscore"):
+        emitter.emit(ast)
+
+
+def test_emit_with_invalid_world_identifier(emitter):
+    """Test that world identifier with special characters is rejected."""
+    ast = ParseResult(facts=[Fact(predicate="food", args=["chicken"])], world="world;malicious")
+    with pytest.raises(EmitterError, match="Invalid character"):
+        emitter.emit(ast)
+
+
+def test_emit_allows_valid_numbers_with_dots(emitter):
+    """Test that valid decimal numbers are allowed in arguments."""
+    fact = Fact(predicate="weight", args=["3.14"])
+    ast = ParseResult(facts=[fact])
+    asp = emitter.emit(ast)
+    assert "weight(3.14)." in asp
+
+
+def test_emit_allows_compound_terms_with_dots(emitter):
+    """Test that compound terms with dots are allowed."""
+    fact = Fact(predicate="ref", args=["yd.87.1"])
+    ast = ParseResult(facts=[fact])
+    # This should be allowed since it contains parentheses or looks like a number
+    # Let's test with actual compound term
+    fact2 = Fact(predicate="term", args=["f(x.y)"])
+    ast2 = ParseResult(facts=[fact2])
+    asp2 = emitter.emit(ast2)
+    assert "term(f(x.y))." in asp2
+
+
+def test_sanitize_argument_with_carriage_return(emitter):
+    """Test that carriage return is rejected in arguments."""
+    malicious_fact = Fact(predicate="food", args=["chicken\rmalicious"])
+    ast = ParseResult(facts=[malicious_fact])
+    with pytest.raises(EmitterError, match="Invalid character"):
+        emitter.emit(ast)
