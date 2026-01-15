@@ -1,7 +1,7 @@
 // HLL (Halachic Logic Language) Grammar
 // Lark parser specification for HSRS DSL
 
-start: (directive | rule | fact | comment)*
+start: (directive | rule | fact)*
 
 // Directives
 directive: world_directive | rule_directive | makor_directive | madrega_directive
@@ -26,7 +26,7 @@ term: IDENTIFIER | STRING | NUMBER | variable
 variable: UPPER_IDENTIFIER
 
 // Comments
-comment: "%" /[^\n]*/
+COMMENT: "%" /[^\n]*/
 
 // Terminals
 IDENTIFIER: /[a-z_][a-zA-Z0-9_]*/
@@ -36,4 +36,4 @@ NUMBER: /[0-9]+/
 
 %import common.WS
 %ignore WS
-%ignore comment
+%ignore COMMENT
