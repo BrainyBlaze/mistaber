@@ -25,12 +25,12 @@ sorts:
 
   # Normative Domain Sorts
   - issue             # Halachic questions/scenarios
-  - ruling            # Halachic determinations
+  - ruling            # Halachic determinations (Reserved for Phase 2)
   - rule_id           # Formal rule identifiers
   - source_ref        # Citations to sources
   - posek             # Halachic authorities
   - world             # Possible worlds in modal logic
-  - policy            # Policy configurations
+  - policy            # Policy configurations (Reserved for Phase 2)
 
   # Classification Domain Sorts (Enumerated)
   - food_category     # Types of food (basar, chalav, etc.)
@@ -43,7 +43,7 @@ sorts:
   - status_type       # Normative statuses (assur, mutar, etc.)
   - stringency_level  # Application levels (lechatchila, etc.)
   - shiur_type        # Measurement types
-  - condition         # Boolean conditions
+  - condition         # Boolean conditions (Reserved for Phase 2)
   - integer           # Numeric values
   - policy_type       # Policy setting categories
   - policy_value      # Policy setting values
@@ -187,13 +187,6 @@ predicates:
     english: "Food has benefit prohibition"
     cwa: false
 
-  - name: issur_bishul
-    arity: 2
-    signature: [food, food]
-    hebrew: "איסור_בישול"
-    english: "Cooking combination is prohibited"
-    cwa: false
-
   # ---------------------------------------------------------------------------
   # Madrega (Level of Obligation)
   # ---------------------------------------------------------------------------
@@ -324,27 +317,7 @@ predicates:
     hebrew: "סוג_הקשר"
     english: "Situational context classification"
     cwa: true
-
-  - name: ctx_normal
-    arity: 1
-    signature: [issue]
-    hebrew: "הקשר_רגיל"
-    english: "Normal circumstances"
-    cwa: false
-
-  - name: ctx_hefsed
-    arity: 1
-    signature: [issue]
-    hebrew: "הפסד_מרובה"
-    english: "Significant financial loss context"
-    cwa: false
-
-  - name: ctx_shaat_hadchak
-    arity: 1
-    signature: [issue]
-    hebrew: "שעת_הדחק"
-    english: "Emergency/pressing circumstances"
-    cwa: false
+    note: "Use context_type(I, ctx_normal), context_type(I, ctx_hefsed), etc."
 
   # ---------------------------------------------------------------------------
   # Temporal Predicates
@@ -459,6 +432,7 @@ predicates:
     hebrew: "סוג_שיעור"
     english: "Measurement type classification"
     cwa: true
+    note: "Use shiur_type(F, k_zayit), shiur_type(F, k_beitza), etc."
 
   - name: has_shiur
     arity: 3
@@ -466,27 +440,6 @@ predicates:
     hebrew: "יש_שיעור"
     english: "Food has specific measurement amount"
     cwa: true
-
-  - name: shiur_k_zayit
-    arity: 1
-    signature: [food]
-    hebrew: "כזית"
-    english: "Olive-volume measure"
-    cwa: false
-
-  - name: shiur_k_beitza
-    arity: 1
-    signature: [food]
-    hebrew: "כביצה"
-    english: "Egg-volume measure"
-    cwa: false
-
-  - name: shiur_shishim
-    arity: 1
-    signature: [mixture]
-    hebrew: "שישים"
-    english: "Sixty-to-one ratio nullification"
-    cwa: false
 
   - name: ratio
     arity: 3
@@ -774,6 +727,10 @@ enumerations:
     - bitul_threshold    # Nullification ratio requirement
 
   policy_value:
+    # NOTE: This is a simplified structure that contains all possible policy values.
+    # Validation of which policy_value is valid for which policy_type happens at
+    # the Python layer, not in the YAML schema.
+
     # For minhag_region
     - ashkenaz
     - sefard
