@@ -35,3 +35,10 @@ not_pagum(V) :-
 % Yad soledet bo threshold (temperature that causes cooking)
 % Default threshold (can be overridden by world/policy)
 yad_soledet_threshold(45).  % Celsius, approximately
+
+% Check if food is at yad soledet temperature
+is_yad_soledet(F) :-
+    food(F),
+    temperature_celsius(F, T),
+    yad_soledet_threshold(Threshold),
+    T >= Threshold.
