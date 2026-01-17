@@ -109,3 +109,99 @@ class HsrsEngine:
                 break  # Only need one model for basic queries
 
         return results
+
+    def compare(
+        self,
+        pattern: str,
+        worlds: Optional[List[str]] = None
+    ) -> Dict[str, List[Dict[str, Any]]]:
+        """
+        Compare query results across multiple worlds.
+
+        Args:
+            pattern: ASP atom pattern
+            worlds: List of worlds to compare (default: all worlds)
+
+        Returns:
+            Dict mapping world name to list of results
+        """
+        if not self._is_loaded:
+            raise RuntimeError("Ontology not loaded")
+
+        # Get all worlds if not specified
+        if worlds is None:
+            world_results = self.query("world(W)")
+            worlds = [r["W"] for r in world_results]
+
+        comparison = {}
+        for world in worlds:
+            # Query holds/2 for this world
+            world_results = []
+            pred_name = pattern.split("(")[0]
+
+            # Check if pattern is holds(inner_pattern, W)
+            is_holds_pattern = pred_name == "holds"
+            if is_holds_pattern:
+                # Extract inner pattern from holds(inner_pattern, W)
+                inner_start = pattern.index("(") + 1
+                # Find matching close paren for inner pattern
+                paren_depth = 0
+                inner_end = inner_start
+                for i, c in enumerate(pattern[inner_start:], inner_start):
+                    if c == "(":
+                        paren_depth += 1
+                    elif c == ")":
+                        if paren_depth == 0:
+                            inner_end = i
+                            break
+                        paren_depth -= 1
+                    elif c == "," and paren_depth == 0:
+                        inner_end = i
+                        break
+                inner_pattern = pattern[inner_start:inner_end]
+                inner_pred_name = inner_pattern.split("(")[0]
+
+            with self._ctl.solve(yield_=True) as handle:
+                for model in handle:
+                    for atom in model.symbols(shown=True):
+                        if atom.name == "holds" and len(atom.arguments) == 2:
+                            prop = atom.arguments[0]
+                            w = str(atom.arguments[1])
+
+                            # For holds patterns, match inner predicate
+                            # For non-holds patterns, this branch won't match pred_name
+                            target_pred = inner_pred_name if is_holds_pattern else pred_name
+                            if w == world and prop.name == target_pred:
+                                # Extract bindings from inner pattern
+                                binding = {"_world": world}
+                                if is_holds_pattern:
+                                    # Parse args from inner pattern
+                                    args_str = inner_pattern.split("(")[1].rstrip(")")
+                                    args = [a.strip() for a in args_str.split(",")]
+                                else:
+                                    args = pattern.split("(")[1].rstrip(")").split(",")
+                                    args = [a.strip() for a in args]
+
+                                for i, arg in enumerate(args):
+                                    if arg and arg[0].isupper():
+                                        if i < len(prop.arguments):
+                                            binding[arg] = str(prop.arguments[i])
+
+                                world_results.append(binding)
+                        elif atom.name == pred_name and not is_holds_pattern:
+                            # Direct query (not via holds)
+                            binding = {"_world": world}
+                            args = pattern.split("(")[1].rstrip(")").split(",")
+                            args = [a.strip() for a in args]
+
+                            for i, arg in enumerate(args):
+                                if arg and arg[0].isupper():
+                                    if i < len(atom.arguments):
+                                        binding[arg] = str(atom.arguments[i])
+
+                            world_results.append(binding)
+                    break
+
+            comparison[world] = world_results
+
+        return comparison
