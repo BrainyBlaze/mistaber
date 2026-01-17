@@ -205,3 +205,61 @@ class HsrsEngine:
             comparison[world] = world_results
 
         return comparison
+
+    def analyze(
+        self,
+        scenario: str,
+        world: Optional[str] = None
+    ) -> Dict[str, Any]:
+        """
+        Analyze a scenario (push mode).
+
+        Args:
+            scenario: ASP code describing the scenario
+            world: World context for analysis (default: default_world)
+
+        Returns:
+            Dict with 'world', 'atoms', and analysis results
+        """
+        if not self._is_loaded:
+            raise RuntimeError("Ontology not loaded")
+
+        world = world or self.default_world
+
+        # Create a fresh control for scenario analysis
+        scenario_ctl = clingo.Control(["--warn=none"])
+
+        # Load all ontology files
+        schema_dir = self.ontology_path / "schema"
+        if schema_dir.exists():
+            for lp_file in schema_dir.glob("*.lp"):
+                scenario_ctl.load(str(lp_file))
+
+        base_dir = self.ontology_path / "base"
+        if base_dir.exists():
+            for lp_file in base_dir.glob("*.lp"):
+                scenario_ctl.load(str(lp_file))
+
+        worlds_dir = self.ontology_path / "worlds"
+        if worlds_dir.exists():
+            for lp_file in worlds_dir.glob("*.lp"):
+                scenario_ctl.load(str(lp_file))
+
+        # Add the scenario
+        scenario_ctl.add("scenario", [], scenario)
+
+        # Ground everything
+        scenario_ctl.ground([("base", []), ("scenario", [])])
+
+        # Solve and collect results
+        atoms = []
+        with scenario_ctl.solve(yield_=True) as handle:
+            for model in handle:
+                atoms = [str(a) for a in model.symbols(shown=True)]
+                break
+
+        return {
+            "world": world,
+            "atoms": atoms,
+            "scenario": scenario.strip()
+        }
