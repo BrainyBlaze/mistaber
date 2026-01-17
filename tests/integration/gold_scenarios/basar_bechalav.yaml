@@ -1,0 +1,23 @@
+# tests/integration/gold_scenarios/basar_bechalav.yaml
+# Gold scenario for basar b'chalav (meat and milk) prohibition
+scenario: basic_basar_bechalav
+description: "Meat and milk cooked together - basic case demonstrating the three-category prohibition"
+
+# Input facts for the scenario
+facts:
+  - "food(beef_1)."
+  - "food(milk_1)."
+  - "food_type(beef_1, beheima)."
+  - "food_type(milk_1, chalav)."
+  - "mixture(m1)."
+  - "contains(m1, beef_1)."
+  - "contains(m1, milk_1)."
+
+# Expected derivations per world
+expected:
+  base:
+    must_derive:
+      - "mixture_contains_basar(m1)"
+      - "mixture_contains_chalav(m1)"
+      - "mixture_is_basar_bechalav(m1)"
+    must_not_derive: []
