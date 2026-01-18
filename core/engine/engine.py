@@ -72,6 +72,11 @@ class HsrsEngine:
         if safek_path.exists():
             self._ctl.load(str(safek_path))
 
+        # Load priority/override rules
+        priorities_path = self.ontology_path.parent / "engine" / "priorities.lp"
+        if priorities_path.exists():
+            self._ctl.load(str(priorities_path))
+
         # Ground the program
         self._ctl.ground([("base", [])])
         self._is_loaded = True
@@ -254,6 +259,11 @@ class HsrsEngine:
         safek_path = self.ontology_path.parent / "engine" / "safek.lp"
         if safek_path.exists():
             scenario_ctl.load(str(safek_path))
+
+        # Load priority/override rules
+        priorities_path = self.ontology_path.parent / "engine" / "priorities.lp"
+        if priorities_path.exists():
+            scenario_ctl.load(str(priorities_path))
 
         # Add the scenario
         scenario_ctl.add("scenario", [], scenario)
