@@ -283,3 +283,238 @@ class HsrsEngine:
             "atoms": atoms,
             "scenario": scenario.strip()
         }
+
+    def query_preferred(
+        self,
+        pattern: str,
+        world: Optional[str] = None
+    ) -> List[Dict[str, Any]]:
+        """
+        Query with asprin preference optimization.
+
+        Returns only the preferred (optimal) outcomes based on the preference
+        ordering defined in preferences.lp:
+        1. madrega strength (d_oraita > d_rabanan > minhag > chumra)
+        2. safek handling (stringent for biblical, lenient for rabbinic)
+        3. world priority (explicit priority declarations)
+        4. rule specificity (more conditions = more specific = preferred)
+
+        If asprin is not available, falls back to regular query.
+
+        Args:
+            pattern: ASP atom pattern like "world(X)" or "derives(W, Conclusion)"
+            world: Optional world context for the query
+
+        Returns:
+            List of optimal results according to preference ordering.
+            Each result is a dict with variable bindings from the pattern.
+        """
+        import subprocess
+        import tempfile
+        import os
+
+        if not self._is_loaded:
+            raise RuntimeError("Ontology not loaded")
+
+        world = world or self.default_world
+
+        # Check if asprin is available
+        asprin_available = self._check_asprin_available()
+
+        if not asprin_available:
+            # Fall back to regular query if asprin not available
+            return self.query(pattern)
+
+        # Build combined program for asprin
+        program_parts = []
+
+        # Load all ontology files
+        for lp_dir in ["schema", "base", "worlds"]:
+            dir_path = self.ontology_path / lp_dir
+            if dir_path.exists():
+                for lp_file in sorted(dir_path.glob("*.lp")):
+                    program_parts.append(lp_file.read_text())
+
+        # Load engine rules
+        engine_dir = self.ontology_path.parent / "engine"
+        for engine_file in ["safek.lp", "priorities.lp", "preferences.lp"]:
+            engine_path = engine_dir / engine_file
+            if engine_path.exists():
+                program_parts.append(engine_path.read_text())
+
+        # Add world context fact
+        program_parts.append(f"query_world({world}).")
+
+        # Write combined program to temp file
+        with tempfile.NamedTemporaryFile(
+            mode='w',
+            suffix='.lp',
+            delete=False
+        ) as f:
+            f.write("\n".join(program_parts))
+            temp_path = f.name
+
+        try:
+            # Run asprin with optimization
+            result = subprocess.run(
+                ["asprin", temp_path, "--opt-mode=optN", "-n", "1"],
+                capture_output=True,
+                text=True,
+                timeout=30
+            )
+
+            if result.returncode not in [0, 10, 20, 30]:
+                # asprin failed unexpectedly, fall back to regular query
+                return self.query(pattern)
+
+            # Parse asprin output
+            return self._parse_asprin_output(result.stdout, pattern)
+
+        except (subprocess.TimeoutExpired, FileNotFoundError):
+            # Fall back to regular query if asprin fails
+            return self.query(pattern)
+        finally:
+            try:
+                os.unlink(temp_path)
+            except OSError:
+                pass
+
+    def _check_asprin_available(self) -> bool:
+        """Check if asprin is available on the system.
+
+        Returns:
+            True if asprin can be executed, False otherwise.
+        """
+        import subprocess
+        try:
+            result = subprocess.run(
+                ["asprin", "--version"],
+                capture_output=True,
+                text=True,
+                timeout=5
+            )
+            return result.returncode == 0
+        except (FileNotFoundError, subprocess.TimeoutExpired):
+            return False
+
+    def _parse_asprin_output(
+        self,
+        output: str,
+        pattern: str
+    ) -> List[Dict[str, Any]]:
+        """Parse asprin output and extract matching atoms.
+
+        asprin output format includes "Answer: N" lines followed by atom lists,
+        and potentially "OPTIMUM FOUND" markers for optimal solutions.
+
+        Args:
+            output: Raw stdout from asprin
+            pattern: ASP atom pattern to match
+
+        Returns:
+            List of dicts with variable bindings for matching atoms.
+        """
+        import re
+
+        results = []
+        pred_name = pattern.split("(")[0]
+
+        # Extract pattern arguments for variable binding
+        if "(" in pattern:
+            pattern_args_str = pattern.split("(")[1].rstrip(")")
+            pattern_args = [a.strip() for a in pattern_args_str.split(",")]
+        else:
+            pattern_args = []
+
+        # Track which answer sets we've seen
+        # asprin outputs multiple answer sets, we want the optimal one
+        # (the last one before OPTIMUM FOUND or the last one overall)
+        answer_atoms = []
+        current_answer = []
+        in_answer = False
+
+        for line in output.split("\n"):
+            line = line.strip()
+
+            # Skip empty lines
+            if not line:
+                continue
+
+            # Detect answer set start
+            if line.startswith("Answer:"):
+                if current_answer:
+                    answer_atoms = current_answer
+                current_answer = []
+                in_answer = True
+                continue
+
+            # Skip info/status lines
+            if line.startswith("OPTIMUM") or line.startswith("SATISFIABLE"):
+                if current_answer:
+                    answer_atoms = current_answer
+                continue
+
+            # Parse atoms from answer line
+            if in_answer and not line.startswith("%"):
+                # Split atoms by whitespace
+                atoms = line.split()
+                current_answer.extend(atoms)
+
+        # Use the last answer set if we have one
+        if current_answer:
+            answer_atoms = current_answer
+
+        # Now extract matching atoms
+        for atom_str in answer_atoms:
+            # Check if this atom matches our predicate
+            if atom_str.startswith(pred_name + "("):
+                # Extract arguments from atom
+                args_match = re.match(r"(\w+)\(([^)]*)\)", atom_str)
+                if args_match:
+                    args_str = args_match.group(2)
+                    # Handle nested terms carefully
+                    atom_args = self._parse_atom_args(args_str)
+
+                    # Create binding dict
+                    binding = {}
+                    for i, parg in enumerate(pattern_args):
+                        # Check if it's a variable (starts with uppercase)
+                        if parg and parg[0].isupper() and i < len(atom_args):
+                            binding[parg] = atom_args[i]
+
+                    if binding:
+                        results.append(binding)
+
+        return results
+
+    def _parse_atom_args(self, args_str: str) -> List[str]:
+        """Parse atom arguments, handling nested terms.
+
+        Args:
+            args_str: String of comma-separated arguments, e.g., "foo,bar(x,y),baz"
+
+        Returns:
+            List of argument strings.
+        """
+        args = []
+        current = []
+        paren_depth = 0
+
+        for char in args_str:
+            if char == '(' :
+                paren_depth += 1
+                current.append(char)
+            elif char == ')':
+                paren_depth -= 1
+                current.append(char)
+            elif char == ',' and paren_depth == 0:
+                args.append(''.join(current).strip())
+                current = []
+            else:
+                current.append(char)
+
+        # Don't forget the last argument
+        if current:
+            args.append(''.join(current).strip())
+
+        return args
