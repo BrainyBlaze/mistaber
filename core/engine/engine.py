@@ -2,7 +2,7 @@
 """HsrsEngine - Main interface for halachic reasoning."""
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set, Tuple, Union
 
 try:
     import clingo
@@ -10,6 +10,7 @@ except ImportError:
     raise ImportError("clingo is required. Install with: pip install clingo")
 
 from core.engine.kripke import WorldManager
+from core.engine.completeness import CompletenessChecker, MissingFact
 
 
 class HsrsEngine:
@@ -37,6 +38,7 @@ class HsrsEngine:
         self._world_manager = WorldManager()
         self._ctl: Optional[clingo.Control] = None
         self._is_loaded = False
+        self._completeness_checker: Optional[CompletenessChecker] = None
 
         self._load_ontology()
 
@@ -566,3 +568,191 @@ class HsrsEngine:
         world = world or self.default_world
         explainer = XclingoExplainer(self.ontology_path)
         return explainer.explain(atom, world, additional_facts)
+
+    def _get_completeness_checker(self) -> CompletenessChecker:
+        """Get or create the completeness checker instance.
+
+        Lazily initializes the CompletenessChecker on first use to avoid
+        circular import issues during engine initialization.
+
+        Returns:
+            CompletenessChecker instance
+        """
+        if self._completeness_checker is None:
+            self._completeness_checker = CompletenessChecker(self)
+        return self._completeness_checker
+
+    def check_completeness(
+        self,
+        query: str,
+        facts: Union[Set[str], List[str]]
+    ) -> Tuple[bool, List[MissingFact]]:
+        """Check if all required OWA predicates have known values for the query.
+
+        In Open World Assumption (OWA), missing facts are unknown (not false).
+        Before querying, this method verifies that all required OWA predicates
+        have values for the relevant entities. If not, the query result would
+        be uncertain (safek).
+
+        This is essential for halachic reasoning where absence of information
+        should lead to questions rather than assumptions.
+
+        Args:
+            query: ASP atom pattern (e.g., "is_kosher(chicken)")
+            facts: Set or list of fact strings representing known facts
+                (e.g., {"is_food(chicken).", "is_kosher(chicken)."})
+
+        Returns:
+            Tuple of (is_complete, missing_facts):
+            - is_complete: True if all required OWA predicates have known values
+            - missing_facts: List of MissingFact objects for unknown predicates
+
+        Example:
+            >>> engine = HsrsEngine(ontology_path)
+            >>> facts = {"is_food(chicken).", "food_cat(chicken, basar)."}
+            >>> is_complete, missing = engine.check_completeness(
+            ...     "is_kosher(chicken)", facts
+            ... )
+            >>> if not is_complete:
+            ...     for mf in missing:
+            ...         print(f"Need to know: {mf.question}")
+        """
+        checker = self._get_completeness_checker()
+        return checker.check_completeness(query, facts)
+
+    def query_with_completeness(
+        self,
+        pattern: str,
+        world: Optional[str] = None,
+        require_complete: bool = False,
+        additional_facts: Optional[Union[Set[str], List[str]]] = None
+    ) -> Dict[str, Any]:
+        """Query with completeness checking for OWA predicates.
+
+        Combines completeness checking with query execution. Before running
+        the query, checks if all required OWA predicates have known values.
+        Depending on require_complete, either proceeds with uncertain results
+        or returns empty results with missing fact information.
+
+        This method is the recommended way to query when dealing with OWA
+        predicates, as it makes uncertainty explicit rather than hidden.
+
+        Args:
+            pattern: ASP atom pattern like "is_kosher(X)" or "forbidden(food)"
+            world: World context for the query (default: default_world)
+            require_complete: If True, return empty results when incomplete.
+                If False, run query anyway but mark as incomplete.
+            additional_facts: Optional set/list of additional facts to include
+                in both completeness checking and the query itself.
+
+        Returns:
+            Dict containing:
+            - complete: bool indicating if all OWA predicates have values
+            - results: List of query results (empty if require_complete=True
+                and incomplete)
+            - missing: List of MissingFact objects for unknown predicates
+
+        Example:
+            >>> engine = HsrsEngine(ontology_path)
+            >>> result = engine.query_with_completeness(
+            ...     pattern="is_kosher(X)",
+            ...     world="base",
+            ...     require_complete=True,
+            ...     additional_facts={"is_food(chicken).", "is_kosher(chicken)."}
+            ... )
+            >>> if result["complete"]:
+            ...     print("Results:", result["results"])
+            ... else:
+            ...     print("Missing facts:")
+            ...     for mf in result["missing"]:
+            ...         print(f"  - {mf.question}")
+        """
+        if not self._is_loaded:
+            raise RuntimeError("Ontology not loaded")
+
+        world = world or self.default_world
+        checker = self._get_completeness_checker()
+
+        # Prepare facts for completeness check
+        facts: Set[str] = set()
+        if additional_facts:
+            facts = set(additional_facts) if not isinstance(additional_facts, set) else additional_facts
+
+        # Also extract known facts from the engine's current state
+        engine_facts = checker._extract_known_facts()
+        facts = facts.union(engine_facts)
+
+        # Check completeness
+        is_complete, missing = checker.check_completeness(pattern, facts)
+
+        # If require_complete and not complete, return early without querying
+        if require_complete and not is_complete:
+            return {
+                "complete": False,
+                "results": [],
+                "missing": missing,
+                "world": world,
+                "query": pattern
+            }
+
+        # Run the query
+        if additional_facts:
+            # Create a scenario with the additional facts
+            scenario = "\n".join(additional_facts)
+            analysis = self.analyze(scenario, world)
+            # Filter results from atoms to match pattern
+            results = self._extract_pattern_matches(pattern, analysis["atoms"])
+        else:
+            # Use regular query
+            results = self.query(pattern)
+
+        return {
+            "complete": is_complete,
+            "results": results,
+            "missing": missing,
+            "world": world,
+            "query": pattern
+        }
+
+    def _extract_pattern_matches(
+        self,
+        pattern: str,
+        atoms: List[str]
+    ) -> List[Dict[str, Any]]:
+        """Extract variable bindings from atoms matching a pattern.
+
+        Helper method for query_with_completeness when analyzing scenarios.
+
+        Args:
+            pattern: ASP atom pattern with variables (e.g., "is_kosher(X)")
+            atoms: List of atom strings from solver
+
+        Returns:
+            List of dicts with variable bindings
+        """
+        if "(" not in pattern:
+            return []
+
+        pred_name = pattern.split("(")[0]
+        args_str = pattern.split("(")[1].rstrip(")")
+        pattern_args = [a.strip() for a in args_str.split(",")]
+
+        results = []
+        for atom_str in atoms:
+            if atom_str.startswith(pred_name + "("):
+                # Extract arguments from atom
+                try:
+                    atom_args_str = atom_str.split("(")[1].rstrip(")")
+                    atom_args = self._parse_atom_args(atom_args_str)
+
+                    binding = {}
+                    for i, parg in enumerate(pattern_args):
+                        if parg and parg[0].isupper() and i < len(atom_args):
+                            binding[parg] = atom_args[i]
+
+                    if binding:
+                        results.append(binding)
+                except (IndexError, ValueError):
+                    continue
+
+        return results
