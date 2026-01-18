@@ -11,6 +11,7 @@ except ImportError:
 
 from core.engine.kripke import WorldManager
 from core.engine.completeness import CompletenessChecker, MissingFact
+from core.engine.config import EngineConfig
 
 
 class HsrsEngine:
@@ -39,6 +40,7 @@ class HsrsEngine:
         self._ctl: Optional[clingo.Control] = None
         self._is_loaded = False
         self._completeness_checker: Optional[CompletenessChecker] = None
+        self._config = EngineConfig(world=default_world)
 
         self._load_ontology()
 
@@ -82,6 +84,39 @@ class HsrsEngine:
         # Ground the program
         self._ctl.ground([("base", [])])
         self._is_loaded = True
+
+    def configure(
+        self,
+        world: Optional[str] = None,
+        interpretation_precedence: Optional[List[str]] = None,
+        safek_resolution: Optional[str] = None,
+        context: Optional[str] = None,
+        policy: Optional[Dict[str, str]] = None
+    ) -> "HsrsEngine":
+        """
+        Configure engine runtime settings.
+
+        Args:
+            world: Default world for queries
+            interpretation_precedence: Ordered list of commentators
+            safek_resolution: How to resolve doubt ("chumra", "kula", "madrega")
+            context: Normative context ("lechatchila", "bediavad")
+            policy: Policy overrides dict
+
+        Returns:
+            self (for method chaining)
+        """
+        if world is not None:
+            self._config.world = world
+        if interpretation_precedence is not None:
+            self._config.interpretation_precedence = interpretation_precedence
+        if safek_resolution is not None:
+            self._config.safek_resolution = safek_resolution
+        if context is not None:
+            self._config.context = context
+        if policy is not None:
+            self._config.policy.update(policy)
+        return self
 
     def query(self, pattern: str) -> List[Dict[str, Any]]:
         """
