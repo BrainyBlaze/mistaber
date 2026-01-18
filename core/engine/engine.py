@@ -118,6 +118,47 @@ class HsrsEngine:
             self._config.policy.update(policy)
         return self
 
+    def ask(self, atom: str, world: Optional[str] = None) -> bool:
+        """
+        Boolean query - does this atom hold?
+
+        Args:
+            atom: Ground atom like "world(base)" or "forbidden(W, achiila, m1, ctx)"
+            world: Optional world context (for future use with world-scoped queries)
+
+        Returns:
+            True if atom holds in any model, False otherwise
+        """
+        if not self._is_loaded:
+            raise RuntimeError("Ontology not loaded")
+
+        # Extract predicate name for query
+        pred_name = atom.split("(")[0]
+
+        # Parse expected arguments from the atom pattern
+        if "(" in atom:
+            args_str = atom.split("(")[1].rstrip(")")
+            expected_args = [a.strip() for a in args_str.split(",")]
+        else:
+            expected_args = []
+
+        # For ground atoms (no variables), check if ANY result was found
+        has_variables = any(arg and arg[0].isupper() for arg in expected_args)
+
+        if not has_variables:
+            # Ground atom - need to check exact match in model
+            with self._ctl.solve(yield_=True) as handle:
+                for model in handle:
+                    for model_atom in model.symbols(shown=True):
+                        if str(model_atom) == atom:
+                            return True
+                    break
+            return False
+
+        # For patterns with variables, check if we got any results
+        results = self.query(atom)
+        return len(results) > 0
+
     def query(self, pattern: str) -> List[Dict[str, Any]]:
         """
         Query for atoms matching a pattern.
