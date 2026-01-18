@@ -177,17 +177,6 @@ asserts(mechaber, issur(achiila, M, sakana)) :-
 requires_shishim_bitul(M) :-
     is_beheima_chalav_mixture(M).
 
-% ----------------------------------------------------------------------------
-% Lechatchila vs Bediavad Distinctions
-% ----------------------------------------------------------------------------
-% Some leniencies apply bediavad (post facto) that don't apply lechatchila
-
-% For cold mixing (not derech bishul), the d'oraita doesn't apply
-% but there's still a d'rabanan prohibition
-asserts(mechaber, issur(achiila, M, d_rabanan)) :-
-    is_beheima_chalav_mixture(M),
-    mixture_prepared_cold(M).
-
 % ============================================================================
 % SHOW DIRECTIVES
 % ============================================================================

@@ -77,13 +77,6 @@ scope(r_rema_bb_of_achiila, rema).
 asserts(rema, issur(achiila, M, d_rabanan)) :-
     is_of_chalav_mixture(M).
 
-% Rema's gloss: Almond milk with poultry is permitted
-% "Nahagu la'asot chalav mishkedim u'maniachim bah basar of"
-% This shows the d'rabanan nature allows certain leniencies
-rule(r_rema_bb_of_almond_milk).
-makor(r_rema_bb_of_almond_milk, rema("yd:87:3")).
-scope(r_rema_bb_of_almond_milk, rema).
-
 % Of + chalav: cooking and benefit permitted (agrees with Mechaber)
 asserts(rema, heter(bishul, M)) :-
     is_of_chalav_mixture(M).
