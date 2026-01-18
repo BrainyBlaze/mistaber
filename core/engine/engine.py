@@ -159,18 +159,26 @@ class HsrsEngine:
         results = self.query(atom)
         return len(results) > 0
 
-    def query(self, pattern: str) -> List[Dict[str, Any]]:
+    def query(
+        self,
+        pattern: str,
+        policy: Optional[Dict[str, str]] = None
+    ) -> List[Dict[str, Any]]:
         """
         Query for atoms matching a pattern.
 
         Args:
             pattern: ASP atom pattern like "world(X)" or "forbidden(W, A, F, C)"
+            policy: Optional policy overrides dict (merges with config policy)
 
         Returns:
             List of dicts with variable bindings
         """
         if not self._is_loaded:
             raise RuntimeError("Ontology not loaded")
+
+        # Merge policy with config (query policy overrides config policy)
+        effective_policy = {**self._config.policy, **(policy or {})}
 
         # Parse pattern to extract predicate and variables
         # Simple parsing for now - assumes pattern like "pred(X, Y, ...)"
@@ -201,7 +209,8 @@ class HsrsEngine:
     def compare(
         self,
         pattern: str,
-        worlds: Optional[List[str]] = None
+        worlds: Optional[List[str]] = None,
+        policy: Optional[Dict[str, str]] = None
     ) -> Dict[str, List[Dict[str, Any]]]:
         """
         Compare query results across multiple worlds.
@@ -209,12 +218,16 @@ class HsrsEngine:
         Args:
             pattern: ASP atom pattern
             worlds: List of worlds to compare (default: all worlds)
+            policy: Optional policy overrides dict (merges with config policy)
 
         Returns:
             Dict mapping world name to list of results
         """
         if not self._is_loaded:
             raise RuntimeError("Ontology not loaded")
+
+        # Merge policy with config (query policy overrides config policy)
+        effective_policy = {**self._config.policy, **(policy or {})}
 
         # Get all worlds if not specified
         if worlds is None:
@@ -297,7 +310,8 @@ class HsrsEngine:
     def analyze(
         self,
         scenario: str,
-        world: Optional[str] = None
+        world: Optional[str] = None,
+        policy: Optional[Dict[str, str]] = None
     ) -> Dict[str, Any]:
         """
         Analyze a scenario (push mode).
@@ -305,12 +319,16 @@ class HsrsEngine:
         Args:
             scenario: ASP code describing the scenario
             world: World context for analysis (default: default_world)
+            policy: Optional policy overrides dict (merges with config policy)
 
         Returns:
             Dict with 'world', 'atoms', and analysis results
         """
         if not self._is_loaded:
             raise RuntimeError("Ontology not loaded")
+
+        # Merge policy with config (query policy overrides config policy)
+        effective_policy = {**self._config.policy, **(policy or {})}
 
         world = world or self.default_world
 

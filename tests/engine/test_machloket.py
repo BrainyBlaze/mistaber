@@ -24,10 +24,13 @@ def create_engine_with_facts(ontology_path: Path, extra_facts: str) -> HsrsEngin
     This helper ensures facts are available when kripke rules are grounded,
     which is required for holds/2 derivation to work correctly.
     """
+    from core.engine.config import EngineConfig
+
     engine = HsrsEngine.__new__(HsrsEngine)
     engine.ontology_path = Path(ontology_path)
     engine.default_world = "base"
     engine._is_loaded = False
+    engine._config = EngineConfig(world="base")
 
     # Create fresh control
     engine._ctl = clingo.Control(["--warn=none"])
