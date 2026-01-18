@@ -192,7 +192,7 @@ class EngineConfig:
 
     world: str = "base"
     interpretation_precedence: List[str] = field(
-        default_factory=lambda: ["shach", "taz"]
+        default_factory=lambda: ["taz", "shach"]  # Higher index = wins; Shach wins by default
     )
     safek_resolution: str = "madrega"
     context: str = "lechatchila"

@@ -870,11 +870,12 @@ class TestAshkMbWorld:
         assert result is True
 
     def test_ashk_mb_ancestor_includes_base(self):
-        """ashk_mb should have base as ancestor."""
+        """ashk_mb should have base as ancestor (via transitive closure)."""
         from core.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
-        result = engine.ask("ancestor(ashk_mb, base)")
+        # Use accessible_transitive/2 which is defined in kripke_rules.lp
+        result = engine.ask("accessible_transitive(ashk_mb, base)")
         assert result is True
 
     def test_ashk_mb_has_stricter_safek_policy(self):
@@ -1437,7 +1438,7 @@ mkdir -p core/ontology/interpretations
 
 **Step 3c: Update _load_ontology() method**
 
-Add the following to `core/engine/engine.py` in `_load_ontology()` method, after loading priority/override rules (after line 80):
+Add the following to `core/engine/engine.py` in `_load_ontology()` method, after loading priority/override rules (after line 81, inside the `if priorities_path.exists():` block or after it):
 
 ```python
         # Load interpretation layer rules
