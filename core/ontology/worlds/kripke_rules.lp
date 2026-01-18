@@ -28,3 +28,4 @@ accessible_transitive(W1, W3) :-
 % === Show Directives ===
 #show holds/2.
 #show overridden/2.
+#show accessible_transitive/2.
