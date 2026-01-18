@@ -376,7 +376,7 @@ class HsrsEngine:
         finally:
             try:
                 os.unlink(temp_path)
-            except OSError:
+            except (OSError, NameError):
                 pass
 
     def _check_asprin_available(self) -> bool:
