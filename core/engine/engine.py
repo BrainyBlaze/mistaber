@@ -522,3 +522,47 @@ class HsrsEngine:
             args.append(''.join(current).strip())
 
         return args
+
+    def explain(
+        self,
+        atom: str,
+        world: Optional[str] = None,
+        additional_facts: str = ""
+    ) -> Dict[str, Any]:
+        """
+        Generate an explanation for why an atom holds using xclingo2.
+
+        This method provides derivation tree explanations showing the reasoning
+        chain that led to a conclusion. It uses xclingo2 when available, falling
+        back to basic verification when xclingo is not installed.
+
+        The explanation includes:
+        - The derivation tree structure
+        - Rule IDs that fired
+        - Supporting facts and intermediate conclusions
+        - Source citations (makor) when present in trace annotations
+
+        Args:
+            atom: The atom to explain (e.g., "world(base)", "forbidden(W,A,S,C)")
+            world: World context for the explanation (default: default_world)
+            additional_facts: Additional ASP facts to include in the program
+
+        Returns:
+            Dictionary containing:
+            - atom: The queried atom
+            - world: The world context
+            - using_xclingo: Whether xclingo was used for the explanation
+            - derivation: Dictionary representation of the derivation tree
+            - tree: Human-readable text representation
+            - raw_output: Raw xclingo output (if xclingo was used)
+
+        Example:
+            >>> engine = HsrsEngine(ontology_path)
+            >>> result = engine.explain("world(base)", world="base")
+            >>> print(result["tree"])
+        """
+        from core.engine.xclingo_explain import XclingoExplainer
+
+        world = world or self.default_world
+        explainer = XclingoExplainer(self.ontology_path)
+        return explainer.explain(atom, world, additional_facts)
