@@ -67,6 +67,11 @@ class HsrsEngine:
             for lp_file in worlds_dir.glob("*.lp"):
                 self._ctl.load(str(lp_file))
 
+        # Load safek rules
+        safek_path = self.ontology_path.parent / "engine" / "safek.lp"
+        if safek_path.exists():
+            self._ctl.load(str(safek_path))
+
         # Ground the program
         self._ctl.ground([("base", [])])
         self._is_loaded = True
@@ -244,6 +249,11 @@ class HsrsEngine:
         if worlds_dir.exists():
             for lp_file in worlds_dir.glob("*.lp"):
                 scenario_ctl.load(str(lp_file))
+
+        # Load safek rules
+        safek_path = self.ontology_path.parent / "engine" / "safek.lp"
+        if safek_path.exists():
+            scenario_ctl.load(str(safek_path))
 
         # Add the scenario
         scenario_ctl.add("scenario", [], scenario)
