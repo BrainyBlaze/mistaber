@@ -1,0 +1,657 @@
+# core/cli/main.py
+"""HSRS Command Line Interface.
+
+Provides a Click-based CLI for querying the Halachic Symbolic Reasoning System.
+
+Commands:
+    query     - Query for atoms matching a pattern
+    compare   - Compare query results across multiple worlds
+    analyze   - Analyze a scenario (push mode)
+    explain   - Generate an explanation for why an atom holds
+    machloket - Find disputes between halachic authorities
+
+Global Options:
+    --ontology  Path to ontology directory
+    --format    Output format (text or json)
+
+Example Usage:
+    hsrs --ontology ./core/ontology query "world(X)"
+    hsrs --ontology ./core/ontology compare "status(X, Y)" --worlds "mechaber,rema"
+    hsrs --ontology ./core/ontology analyze scenario.lp --world base
+    hsrs --ontology ./core/ontology explain "forbidden(item)" --world mechaber
+    hsrs --ontology ./core/ontology machloket "status(fish_dairy, X)"
+"""
+
+import json
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Union
+
+import click
+
+# Type aliases for clarity
+JsonSerializable = Union[Dict[str, Any], List[Any], str, int, float, bool, None]
+OutputFormat = str  # "text" or "json"
+
+
+class CLIContext:
+    """Holds shared context for CLI commands.
+
+    This context object is passed through Click's context mechanism to all
+    subcommands, providing access to the engine instance and output format.
+
+    Attributes:
+        ontology_path: Path to the ontology directory
+        format: Output format ("text" or "json")
+        engine: Lazily initialized HsrsEngine instance
+    """
+
+    def __init__(self, ontology_path: Path, output_format: OutputFormat):
+        self.ontology_path = ontology_path
+        self.format = output_format
+        self._engine: Optional[Any] = None
+
+    @property
+    def engine(self) -> Any:
+        """Lazily initialize and return the HsrsEngine.
+
+        Returns:
+            HsrsEngine instance
+
+        Raises:
+            click.ClickException: If engine cannot be initialized
+        """
+        if self._engine is None:
+            self._engine = self._create_engine()
+        return self._engine
+
+    def _create_engine(self) -> Any:
+        """Create and return an HsrsEngine instance.
+
+        Returns:
+            Initialized HsrsEngine
+
+        Raises:
+            click.ClickException: If ontology path doesn't exist or engine fails
+        """
+        if not self.ontology_path.exists():
+            raise click.ClickException(
+                f"Ontology path does not exist: {self.ontology_path}"
+            )
+
+        try:
+            from core.engine import HsrsEngine
+            return HsrsEngine(self.ontology_path)
+        except ImportError as e:
+            raise click.ClickException(
+                f"Failed to import HsrsEngine: {e}. "
+                "Ensure clingo is installed: pip install clingo"
+            )
+        except Exception as e:
+            raise click.ClickException(f"Failed to initialize engine: {e}")
+
+
+def _output_results(
+    ctx: click.Context,
+    results: JsonSerializable,
+    title: Optional[str] = None
+) -> None:
+    """Format and output results based on context format setting.
+
+    Handles both JSON and human-readable text output formats. For JSON format,
+    outputs valid JSON that can be piped to other tools. For text format,
+    outputs nicely formatted human-readable text.
+
+    Args:
+        ctx: Click context containing CLIContext in obj
+        results: Data to output (must be JSON-serializable for json format)
+        title: Optional title for text format output
+    """
+    cli_ctx: CLIContext = ctx.obj
+
+    if cli_ctx.format == "json":
+        _output_json(results)
+    else:
+        _output_text(results, title)
+
+
+def _output_json(results: JsonSerializable) -> None:
+    """Output results as formatted JSON.
+
+    Args:
+        results: JSON-serializable data
+    """
+    click.echo(json.dumps(results, indent=2, ensure_ascii=False, default=str))
+
+
+def _output_text(results: JsonSerializable, title: Optional[str] = None) -> None:
+    """Output results as human-readable text.
+
+    Handles different result types:
+    - List of dicts: Table-like output
+    - Dict: Key-value pairs
+    - String: Direct output
+    - Other: String representation
+
+    Args:
+        results: Data to format
+        title: Optional section title
+    """
+    if title:
+        click.echo(f"\n{title}")
+        click.echo("=" * len(title))
+
+    if isinstance(results, list):
+        if not results:
+            click.echo("No results found.")
+            return
+
+        for i, item in enumerate(results, 1):
+            if isinstance(item, dict):
+                click.echo(f"\n[{i}]")
+                for key, value in item.items():
+                    # Skip internal keys starting with underscore in text mode
+                    if not key.startswith("_"):
+                        click.echo(f"  {key}: {value}")
+            else:
+                click.echo(f"  {item}")
+
+    elif isinstance(results, dict):
+        if not results:
+            click.echo("No results found.")
+            return
+
+        for key, value in results.items():
+            if isinstance(value, list):
+                click.echo(f"\n{key}:")
+                for item in value:
+                    if isinstance(item, dict):
+                        for k, v in item.items():
+                            click.echo(f"    {k}: {v}")
+                        click.echo()
+                    else:
+                        click.echo(f"  - {item}")
+            elif isinstance(value, dict):
+                click.echo(f"\n{key}:")
+                for k, v in value.items():
+                    click.echo(f"  {k}: {v}")
+            else:
+                click.echo(f"{key}: {value}")
+
+    elif isinstance(results, str):
+        click.echo(results)
+
+    else:
+        click.echo(str(results))
+
+
+def _format_machloket_results(machloket_list: List[Any]) -> List[Dict[str, Any]]:
+    """Format machloket results for output.
+
+    Converts Machloket objects to dictionaries suitable for JSON serialization
+    and text display.
+
+    Args:
+        machloket_list: List of Machloket objects
+
+    Returns:
+        List of dictionaries representing the disputes
+    """
+    formatted = []
+    for m in machloket_list:
+        formatted.append({
+            "topic": m.topic,
+            "opinions": m.opinions,
+            "sources": m.sources if m.sources else {}
+        })
+    return formatted
+
+
+def _format_completeness_results(
+    result: Dict[str, Any],
+    include_results: bool = True
+) -> Dict[str, Any]:
+    """Format completeness check results for output.
+
+    Converts MissingFact objects to serializable dictionaries and formats
+    the overall completeness result.
+
+    Args:
+        result: Result from query_with_completeness
+        include_results: Whether to include query results
+
+    Returns:
+        Formatted dictionary for output
+    """
+    formatted: Dict[str, Any] = {
+        "complete": result.get("complete", False),
+        "world": result.get("world", "unknown"),
+        "query": result.get("query", "")
+    }
+
+    # Format missing facts
+    missing = result.get("missing", [])
+    if missing:
+        formatted["missing_facts"] = [
+            {
+                "predicate": mf.predicate,
+                "entity": mf.entity,
+                "question": mf.question
+            }
+            for mf in missing
+        ]
+    else:
+        formatted["missing_facts"] = []
+
+    # Include results if requested
+    if include_results:
+        formatted["results"] = result.get("results", [])
+
+    return formatted
+
+
+# ============================================================================
+# Main CLI Group
+# ============================================================================
+
+@click.group()
+@click.option(
+    "--ontology",
+    "-o",
+    type=click.Path(exists=False, path_type=Path),
+    default=None,
+    help="Path to ontology directory. Required for most commands."
+)
+@click.option(
+    "--format",
+    "-f",
+    "output_format",
+    type=click.Choice(["text", "json"], case_sensitive=False),
+    default="text",
+    help="Output format: 'text' for human-readable, 'json' for machine-parseable."
+)
+@click.pass_context
+def cli(ctx: click.Context, ontology: Optional[Path], output_format: str) -> None:
+    """HSRS - Halachic Symbolic Reasoning System CLI.
+
+    A command-line interface for querying and analyzing halachic rulings
+    using multi-world Kripke semantics.
+
+    Use --ontology to specify the ontology directory path.
+    Use --format to control output format (text or json).
+
+    \b
+    Examples:
+        hsrs --ontology ./core/ontology query "world(X)"
+        hsrs -o ./core/ontology -f json compare "status(X, Y)"
+        hsrs -o ./core/ontology machloket "status(fish_dairy, X)"
+    """
+    # Initialize context object
+    # Use a default path if not provided (for help commands)
+    if ontology is None:
+        # Try to find ontology relative to current directory
+        default_ontology = Path("core/ontology")
+        if not default_ontology.exists():
+            # Also try from project root
+            default_ontology = Path(__file__).parent.parent / "ontology"
+        ontology = default_ontology
+
+    ctx.obj = CLIContext(ontology, output_format)
+
+
+# ============================================================================
+# Query Command
+# ============================================================================
+
+@cli.command()
+@click.argument("pattern")
+@click.option(
+    "--world",
+    "-w",
+    default=None,
+    help="World context for the query (default: engine's default world)."
+)
+@click.option(
+    "--check-completeness",
+    is_flag=True,
+    default=False,
+    help="Check if all required OWA predicates have known values."
+)
+@click.option(
+    "--require-complete",
+    is_flag=True,
+    default=False,
+    help="Require completeness - return empty results if incomplete."
+)
+@click.pass_context
+def query(
+    ctx: click.Context,
+    pattern: str,
+    world: Optional[str],
+    check_completeness: bool,
+    require_complete: bool
+) -> None:
+    """Query for atoms matching a pattern.
+
+    PATTERN is an ASP atom pattern like "world(X)" or "forbidden(W, A, F, C)".
+    Variables are uppercase (X, Y, World), constants are lowercase.
+
+    \b
+    Examples:
+        hsrs query "world(X)"
+        hsrs query "holds(status(item, X), World)" --world mechaber
+        hsrs query "is_kosher(X)" --check-completeness
+        hsrs query "forbidden(food)" --require-complete
+
+    The --check-completeness flag adds completeness checking for Open World
+    Assumption (OWA) predicates, indicating if any required facts are missing.
+
+    The --require-complete flag additionally requires completeness - if any
+    OWA predicates are missing values, returns empty results instead of
+    potentially uncertain answers.
+    """
+    cli_ctx: CLIContext = ctx.obj
+    engine = cli_ctx.engine
+
+    try:
+        if check_completeness or require_complete:
+            # Use completeness-aware query
+            result = engine.query_with_completeness(
+                pattern=pattern,
+                world=world,
+                require_complete=require_complete
+            )
+            formatted = _format_completeness_results(result)
+            _output_results(ctx, formatted, f"Query: {pattern}")
+        else:
+            # Standard query
+            results = engine.query(pattern)
+            _output_results(ctx, results, f"Query: {pattern}")
+
+    except Exception as e:
+        raise click.ClickException(f"Query failed: {e}")
+
+
+# ============================================================================
+# Compare Command
+# ============================================================================
+
+@cli.command()
+@click.argument("pattern")
+@click.option(
+    "--worlds",
+    "-w",
+    default=None,
+    help="Comma-separated list of worlds to compare (default: all worlds)."
+)
+@click.pass_context
+def compare(
+    ctx: click.Context,
+    pattern: str,
+    worlds: Optional[str]
+) -> None:
+    """Compare query results across multiple worlds.
+
+    PATTERN is an ASP atom pattern to compare across worlds.
+
+    Without --worlds, compares across all available worlds.
+    With --worlds, compares only the specified worlds.
+
+    \b
+    Examples:
+        hsrs compare "status(X, Y)"
+        hsrs compare "holds(forbidden(item), W)" --worlds "mechaber,rema"
+        hsrs compare "permitted(food)" -w "base,ashk_mb,seph_by"
+
+    Useful for identifying where different halachic authorities agree or
+    disagree on specific rulings.
+    """
+    cli_ctx: CLIContext = ctx.obj
+    engine = cli_ctx.engine
+
+    # Parse worlds list
+    world_list: Optional[List[str]] = None
+    if worlds:
+        world_list = [w.strip() for w in worlds.split(",") if w.strip()]
+
+    try:
+        results = engine.compare(pattern, world_list)
+        _output_results(ctx, results, f"Comparison: {pattern}")
+
+    except Exception as e:
+        raise click.ClickException(f"Compare failed: {e}")
+
+
+# ============================================================================
+# Analyze Command
+# ============================================================================
+
+@cli.command()
+@click.argument("scenario")
+@click.option(
+    "--world",
+    "-w",
+    default=None,
+    help="World context for analysis (default: engine's default world)."
+)
+@click.pass_context
+def analyze(
+    ctx: click.Context,
+    scenario: str,
+    world: Optional[str]
+) -> None:
+    """Analyze a scenario (push mode).
+
+    SCENARIO can be either:
+    - A file path to an ASP/LP file containing the scenario
+    - Inline ASP code describing the scenario
+
+    The scenario facts are added to the engine and solved to determine
+    all derivable conclusions.
+
+    \b
+    Examples:
+        hsrs analyze scenario.lp --world base
+        hsrs analyze "is_food(chicken). food_cat(chicken, basar)."
+        hsrs analyze my_case.lp -w mechaber
+
+    This is useful for "what if" analysis - given these facts, what
+    conclusions can be derived according to halachic rules?
+    """
+    cli_ctx: CLIContext = ctx.obj
+    engine = cli_ctx.engine
+
+    # Determine if scenario is a file path or inline code
+    scenario_content: str
+    scenario_path = Path(scenario)
+
+    if scenario_path.exists() and scenario_path.is_file():
+        # Read scenario from file
+        try:
+            scenario_content = scenario_path.read_text(encoding="utf-8")
+        except Exception as e:
+            raise click.ClickException(f"Failed to read scenario file: {e}")
+    else:
+        # Treat as inline scenario code
+        scenario_content = scenario
+
+    try:
+        result = engine.analyze(scenario_content, world)
+        _output_results(ctx, result, "Analysis Results")
+
+    except Exception as e:
+        raise click.ClickException(f"Analysis failed: {e}")
+
+
+# ============================================================================
+# Explain Command
+# ============================================================================
+
+@cli.command()
+@click.argument("atom")
+@click.option(
+    "--world",
+    "-w",
+    default=None,
+    help="World context for the explanation (default: engine's default world)."
+)
+@click.option(
+    "--facts",
+    "-f",
+    default="",
+    help="Additional ASP facts to include in the program."
+)
+@click.pass_context
+def explain(
+    ctx: click.Context,
+    atom: str,
+    world: Optional[str],
+    facts: str
+) -> None:
+    """Generate an explanation for why an atom holds.
+
+    ATOM is the atom to explain, like "world(base)" or "forbidden(item)".
+
+    The explanation includes the derivation tree showing the reasoning
+    chain that led to the conclusion, including:
+    - Rule IDs that fired
+    - Supporting facts and intermediate conclusions
+    - Source citations (makor) when present
+
+    \b
+    Examples:
+        hsrs explain "world(base)"
+        hsrs explain "forbidden(fish_dairy)" --world mechaber
+        hsrs explain "permitted(item)" -w rema --facts "is_food(item)."
+
+    Uses xclingo2 when available for detailed explanations, falling back
+    to basic verification when xclingo is not installed.
+    """
+    cli_ctx: CLIContext = ctx.obj
+    engine = cli_ctx.engine
+
+    try:
+        result = engine.explain(atom, world, facts)
+
+        # For text output, prefer the tree representation
+        if cli_ctx.format == "text":
+            output = {
+                "atom": result.get("atom", atom),
+                "world": result.get("world", "unknown"),
+                "using_xclingo": result.get("using_xclingo", False),
+            }
+            if result.get("tree"):
+                output["explanation"] = result["tree"]
+            elif result.get("derivation"):
+                output["derivation"] = result["derivation"]
+            _output_results(ctx, output, f"Explanation: {atom}")
+        else:
+            # JSON format - include everything
+            _output_results(ctx, result)
+
+    except Exception as e:
+        raise click.ClickException(f"Explain failed: {e}")
+
+
+# ============================================================================
+# Machloket Command
+# ============================================================================
+
+@cli.command()
+@click.argument("pattern")
+@click.option(
+    "--worlds",
+    "-w",
+    default=None,
+    help="Comma-separated list of worlds to check (default: all worlds)."
+)
+@click.pass_context
+def machloket(
+    ctx: click.Context,
+    pattern: str,
+    worlds: Optional[str]
+) -> None:
+    """Find disputes (machloket) between halachic authorities.
+
+    PATTERN is an ASP pattern like "status(X, Y)" to check for disputes.
+
+    A machloket is identified when different worlds (authorities) derive
+    different conclusions for the same topic.
+
+    \b
+    Examples:
+        hsrs machloket "status(X, Y)"
+        hsrs machloket "status(fish_dairy, X)" --worlds "mechaber,rema"
+        hsrs machloket "permitted(X)" -w "ashk_mb,seph_by"
+
+    The output shows each dispute with:
+    - The topic of disagreement
+    - Each authority's opinion
+    - Sources (makor) where available
+    """
+    cli_ctx: CLIContext = ctx.obj
+    engine = cli_ctx.engine
+
+    # Parse worlds list
+    world_list: Optional[List[str]] = None
+    if worlds:
+        world_list = [w.strip() for w in worlds.split(",") if w.strip()]
+
+    try:
+        from core.engine.machloket import MachloketDetector
+
+        detector = MachloketDetector(engine)
+
+        if world_list:
+            machloket_list = detector.find_machloket_between(pattern, world_list)
+        else:
+            machloket_list = detector.find_machloket(pattern)
+
+        formatted = _format_machloket_results(machloket_list)
+
+        if not formatted:
+            if cli_ctx.format == "json":
+                _output_results(ctx, {"disputes": [], "count": 0})
+            else:
+                click.echo(f"\nNo disputes found for pattern: {pattern}")
+        else:
+            if cli_ctx.format == "json":
+                _output_results(ctx, {"disputes": formatted, "count": len(formatted)})
+            else:
+                click.echo(f"\nDisputes Found: {len(formatted)}")
+                click.echo("=" * 40)
+                for i, dispute in enumerate(formatted, 1):
+                    click.echo(f"\n[{i}] Topic: {dispute['topic']}")
+                    click.echo("    Opinions:")
+                    for authority, opinion in dispute["opinions"].items():
+                        click.echo(f"      {authority}: {opinion}")
+                    if dispute["sources"]:
+                        click.echo("    Sources:")
+                        for authority, source in dispute["sources"].items():
+                            click.echo(f"      {authority}: {source}")
+
+    except ImportError as e:
+        raise click.ClickException(
+            f"Failed to import MachloketDetector: {e}"
+        )
+    except Exception as e:
+        raise click.ClickException(f"Machloket detection failed: {e}")
+
+
+# ============================================================================
+# Entry Point
+# ============================================================================
+
+def main() -> None:
+    """Main entry point for the CLI.
+
+    This function is the entry point configured in setup.py/pyproject.toml
+    for the 'hsrs' console script.
+
+    It invokes the Click CLI group which handles argument parsing and
+    command dispatch.
+    """
+    cli(auto_envvar_prefix="HSRS")
+
+
+if __name__ == "__main__":
+    main()
