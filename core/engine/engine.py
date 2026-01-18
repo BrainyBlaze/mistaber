@@ -414,8 +414,6 @@ class HsrsEngine:
         Returns:
             List of dicts with variable bindings for matching atoms.
         """
-        import re
-
         results = []
         pred_name = pattern.split("(")[0]
 
@@ -456,9 +454,15 @@ class HsrsEngine:
 
             # Parse atoms from answer line
             if in_answer and not line.startswith("%"):
-                # Split atoms by whitespace
-                atoms = line.split()
-                current_answer.extend(atoms)
+                # Remove inline comments
+                comment_pos = line.find('%')
+                if comment_pos >= 0:
+                    line = line[:comment_pos]
+                line = line.strip()
+                if line:
+                    # Split atoms by whitespace
+                    atoms = line.split()
+                    current_answer.extend(atoms)
 
         # Use the last answer set if we have one
         if current_answer:
@@ -468,10 +472,10 @@ class HsrsEngine:
         for atom_str in answer_atoms:
             # Check if this atom matches our predicate
             if atom_str.startswith(pred_name + "("):
-                # Extract arguments from atom
-                args_match = re.match(r"(\w+)\(([^)]*)\)", atom_str)
-                if args_match:
-                    args_str = args_match.group(2)
+                # Extract arguments from atom - handle nested parens correctly
+                pred_end = atom_str.find('(')
+                if pred_end > 0 and atom_str.endswith(')'):
+                    args_str = atom_str[pred_end+1:-1]  # Everything between outer parens
                     # Handle nested terms carefully
                     atom_args = self._parse_atom_args(args_str)
 

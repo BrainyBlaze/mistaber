@@ -427,6 +427,18 @@ class TestEngineQueryPreferred:
         assert isinstance(result, list), \
             "Should return list even in fallback mode"
 
+    def test_query_preferred_with_nested_pattern(self):
+        """query_preferred should handle patterns with nested terms."""
+        from core.engine.engine import HsrsEngine
+
+        if not hasattr(HsrsEngine, 'query_preferred'):
+            pytest.skip("query_preferred not yet implemented")
+
+        engine = HsrsEngine(ONTOLOGY_PATH)
+        # Should not crash on complex patterns with nested terms
+        result = engine.query_preferred("derives(W, forbidden(A, F, C))")
+        assert isinstance(result, list)
+
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
 class TestCombinedPreference:
