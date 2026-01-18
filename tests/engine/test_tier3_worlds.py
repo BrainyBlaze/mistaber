@@ -56,13 +56,9 @@ class TestAshkMbWorld:
         assert result is True
 
 
-@pytest.mark.xfail(reason="ashk_ah.lp not yet implemented - placeholder for Task 7")
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
 class TestAshkAhWorld:
-    """Test ashk_ah (Aruch Hashulchan) world.
-
-    Placeholder tests for Task 7 implementation.
-    """
+    """Test ashk_ah (Aruch Hashulchan) world."""
 
     def test_ashk_ah_world_file_exists(self):
         """ashk_ah.lp should exist."""
