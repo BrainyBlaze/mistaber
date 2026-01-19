@@ -81,6 +81,17 @@ class HsrsEngine:
         if priorities_path.exists():
             self._ctl.load(str(priorities_path))
 
+        # Load interpretation layer rules
+        interpretations_path = self.ontology_path.parent / "engine" / "interpretations.lp"
+        if interpretations_path.exists():
+            self._ctl.load(str(interpretations_path))
+
+        # Load individual commentator interpretations
+        interpretations_dir = self.ontology_path / "interpretations"
+        if interpretations_dir.exists():
+            for lp_file in interpretations_dir.glob("*.lp"):
+                self._ctl.load(str(lp_file))
+
         # Ground the program
         self._ctl.ground([("base", [])])
         self._is_loaded = True
@@ -360,6 +371,17 @@ class HsrsEngine:
         priorities_path = self.ontology_path.parent / "engine" / "priorities.lp"
         if priorities_path.exists():
             scenario_ctl.load(str(priorities_path))
+
+        # Load interpretation layer rules
+        interpretations_path = self.ontology_path.parent / "engine" / "interpretations.lp"
+        if interpretations_path.exists():
+            scenario_ctl.load(str(interpretations_path))
+
+        # Load individual commentator interpretations
+        interpretations_dir = self.ontology_path / "interpretations"
+        if interpretations_dir.exists():
+            for lp_file in interpretations_dir.glob("*.lp"):
+                scenario_ctl.load(str(lp_file))
 
         # Add the scenario
         scenario_ctl.add("scenario", [], scenario)
