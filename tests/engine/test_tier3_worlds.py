@@ -90,7 +90,6 @@ class TestAshkAhWorld:
         assert result is True
 
 
-@pytest.mark.xfail(reason="sefardi_yo.lp not yet implemented - placeholder for Task 8")
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
 class TestSefardiYoWorld:
     """Test sefardi_yo (Yalkut Yosef) world.
