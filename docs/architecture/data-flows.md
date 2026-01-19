@@ -1,8 +1,16 @@
+---
+title: Data Flows
+project: Mistaber
+category: architecture
+version: 0.2.0
+last_updated: 2026-01-19
+---
+
 # Data Flows
 
 ## Overview
 
-This document describes how data flows through HSRS from user input to final reasoning results.
+This document describes how data flows through Mistaber from user input to final reasoning results.
 
 ## High-Level Flow
 

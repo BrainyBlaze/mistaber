@@ -1,8 +1,16 @@
+---
+title: HLL Compiler Pipeline
+project: Mistaber
+category: architecture
+version: 0.2.0
+last_updated: 2026-01-19
+---
+
 # HLL Compiler Pipeline
 
 ## Overview
 
-The HLL compiler transforms human-readable Halachic Logic Language into Answer Set Programming (ASP) code for the Clingo solver. The pipeline follows a classic four-stage architecture.
+The HLL compiler transforms human-readable Halachic Logic Language into Answer Set Programming (ASP) code for the Clingo solver. This is the compilation layer of the Mistaber system, following a classic four-stage architecture.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
