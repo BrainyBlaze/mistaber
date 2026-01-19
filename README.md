@@ -43,20 +43,22 @@ Mistaber makes eight primary contributions to the fields of computational halach
 ### CLI
 
 ```bash
-# Install
-pip install mistaber
+# Clone and install
+git clone https://github.com/your-org/mistaber.git
+cd mistaber
+pip install -e .
 
 # Query for worlds
-mistaber query "world(X)"
+hsrs -o ./core/ontology query "world(X)"
 
 # Compare rulings across authorities
-mistaber compare "holds(issur(achiila, M, Level), W)" --worlds "mechaber,rema"
+hsrs -o ./core/ontology compare "holds(issur(achiila, M, Level), W)" --worlds "mechaber,rema"
 
 # Detect disputes
-mistaber machloket "status(dag_chalav, X)"
+hsrs -o ./core/ontology machloket "status(dag_chalav, X)"
 
 # Explain a derivation
-mistaber explain "holds(heter(achiila, M), rema)" --world rema
+hsrs -o ./core/ontology explain "holds(heter(achiila, M), rema)" --world rema
 ```
 
 ### Python API
@@ -119,7 +121,7 @@ print(explanation["tree"])
 | **Domain** | Yoreh Deah Kashrut (simanim 87-92, basar bechalav pilot) |
 | **Worlds** | 7 authorities in 3-tier Kripke DAG |
 | **Commentators** | Shach, Taz interpretation layers |
-| **Tests** | 493 passing |
+| **Tests** | 495 tests (493 passing, 2 skipped) |
 
 ### World Hierarchy (Kripke DAG)
 

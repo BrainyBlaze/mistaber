@@ -1,7 +1,7 @@
 # core/cli/main.py
-"""HSRS Command Line Interface.
+"""Mistaber Command Line Interface.
 
-Provides a Click-based CLI for querying the Halachic Symbolic Reasoning System.
+Provides a Click-based CLI for querying Mistaber, the formal symbolic reasoning system for computational halacha.
 
 Commands:
     query     - Query for atoms matching a pattern
@@ -271,7 +271,7 @@ def _format_completeness_results(
 )
 @click.pass_context
 def cli(ctx: click.Context, ontology: Optional[Path], output_format: str) -> None:
-    """HSRS - Halachic Symbolic Reasoning System CLI.
+    """Mistaber - Computational Halacha Reasoning System CLI.
 
     A command-line interface for querying and analyzing halachic rulings
     using multi-world Kripke semantics.

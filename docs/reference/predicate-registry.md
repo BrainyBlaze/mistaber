@@ -21,7 +21,7 @@ The predicate registry (`core/dsl/vocabulary/base.yaml`) is the canonical specif
 
 ```yaml
 sorts:        # Domain types (29 sorts)
-predicates:   # Predicate definitions (73 predicates)
+predicates:   # Predicate definitions (69 predicates)
 enumerations: # Valid enum values (12 categories)
 metadata:     # Version and documentation
 ```

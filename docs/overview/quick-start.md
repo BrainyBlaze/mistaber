@@ -55,7 +55,7 @@ Expected output:
 ```
 Usage: hsrs [OPTIONS] COMMAND [ARGS]...
 
-  HSRS - Halachic Symbolic Reasoning System CLI.
+  Mistaber - Computational Halacha Reasoning System CLI.
 
   A command-line interface for querying and analyzing halachic rulings
   using multi-world Kripke semantics.

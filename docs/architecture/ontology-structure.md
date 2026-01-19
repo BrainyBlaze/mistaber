@@ -1,8 +1,16 @@
+---
+title: Ontology Structure
+project: Mistaber
+category: architecture
+version: 0.2.0
+last_updated: 2026-01-19
+---
+
 # Ontology Structure
 
 ## Overview
 
-The HSRS ontology provides the foundational knowledge for halachic reasoning. It is organized in three layers:
+The Mistaber ontology provides the foundational knowledge for halachic reasoning. It is organized in three layers:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
