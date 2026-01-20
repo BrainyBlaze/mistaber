@@ -94,3 +94,129 @@ or interpretations. Halachic reasoning has sophisticated rules for doubt:
 Every ruling traces to sources---verses, Talmudic passages, earlier authorities.
 A ruling without sources is considered ungrounded. We enforce this structurally:
 every rule in \mistaber{} requires a \texttt{@makor} annotation.
+
+\subsection{Kripke Semantics and Modal Logic}
+\label{sec:background-kripke}
+
+Kripke semantics~\cite{kripke1963} provides a formal framework for modal logic
+using possible worlds.
+
+\begin{definition}[Kripke Frame]
+A \emph{Kripke frame} is a pair $\mathcal{F} = \langle W, R \rangle$ where:
+\begin{itemize}
+  \item $W$ is a non-empty set of \emph{possible worlds}
+  \item $R \subseteq W \times W$ is an \emph{accessibility relation}
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Kripke Model]
+A \emph{Kripke model} is a triple $\mathcal{M} = \langle W, R, V \rangle$ where:
+\begin{itemize}
+  \item $\langle W, R \rangle$ is a Kripke frame
+  \item $V: \text{Prop} \to \mathcal{P}(W)$ is a \emph{valuation function} assigning
+    to each proposition the set of worlds where it is true
+\end{itemize}
+\end{definition}
+
+The modal operators are interpreted as:
+\begin{align}
+  \mathcal{M}, w \vDash \Box\phi &\iff \forall v (wRv \Rightarrow \mathcal{M}, v \vDash \phi) \\
+  \mathcal{M}, w \vDash \Diamond\phi &\iff \exists v (wRv \land \mathcal{M}, v \vDash \phi)
+\end{align}
+
+We adapt this for halachic reasoning by interpreting:
+\begin{itemize}
+  \item Worlds as legal authorities (poskim)
+  \item Accessibility as ``inherits from''
+  \item $\Box$: ``necessarily holds according to all inherited views''
+  \item $\Diamond$: ``possibly holds according to some inherited view''
+\end{itemize}
+
+\subsection{Deontic Logic}
+\label{sec:background-deontic}
+
+Deontic logic~\cite{vonwright1951} formalizes normative concepts of obligation,
+permission, and prohibition.
+
+\begin{definition}[Standard Deontic Logic]
+SDL introduces three modal operators:
+\begin{itemize}
+  \item $O(p)$: ``it is obligatory that $p$''
+  \item $P(p)$: ``it is permitted that $p$''
+  \item $F(p)$: ``it is forbidden that $p$''
+\end{itemize}
+with the interdefinability: $P(p) \equiv \neg O(\neg p)$ and $F(p) \equiv O(\neg p)$.
+\end{definition}
+
+\mistaber{} extends standard deontic logic with:
+\begin{enumerate}
+  \item \textbf{Graded obligations}: Obligations carry a madrega level
+  \item \textbf{Conditional norms}: Rules are typically conditional on contexts
+  \item \textbf{Defeasibility}: Later authorities can override earlier rulings
+\end{enumerate}
+
+\subsection{Answer Set Programming}
+\label{sec:background-asp}
+
+Answer Set Programming~\cite{gelfond1988,lifschitz2019} is a declarative paradigm
+for non-monotonic reasoning based on stable model semantics.
+
+\begin{definition}[Logic Program]
+A \emph{logic program} is a set of rules of the form:
+\[
+  h \leftarrow b_1, \ldots, b_m, \text{not } c_1, \ldots, \text{not } c_n
+\]
+where $h$ is the head, $b_i$ are positive body literals, and $c_j$ are
+literals under negation-as-failure.
+\end{definition}
+
+\begin{definition}[Stable Model]
+A set $S$ of ground atoms is a \emph{stable model} (answer set) of program $P$ if
+$S$ is the minimal model of the reduct $P^S$, where $P^S$ is obtained by:
+\begin{enumerate}
+  \item Removing rules with $\text{not } c$ where $c \in S$
+  \item Removing all $\text{not } c$ literals from remaining rules
+\end{enumerate}
+\end{definition}
+
+Key features relevant to \mistaber{}:
+
+\paragraph{Negation-as-Failure (NAF)}
+If a fact cannot be derived, it is assumed false (Closed World Assumption).
+This matches halachic reasoning where ``if not explicitly permitted, prohibited''
+for certain categories.
+
+\paragraph{Non-monotonicity}
+Adding information can invalidate previous conclusions---essential for
+modeling how later authorities override earlier ones.
+
+\paragraph{Constraint Handling}
+Integrity constraints eliminate models violating specified conditions,
+used to enforce ontological disjointness and logical consistency.
+
+We use \clingo{}~\cite{gebser2019clingo} as our ASP solver, which efficiently
+computes stable models for grounded programs.
+
+\subsection{Ontology Engineering Basics}
+\label{sec:background-ontology}
+
+An ontology formally specifies the concepts in a domain and their relationships.
+
+\begin{definition}[Description Logic Ontology]
+An ontology consists of:
+\begin{itemize}
+  \item \textbf{TBox} (terminological): Class definitions and axioms
+  \item \textbf{ABox} (assertional): Instance declarations and facts
+\end{itemize}
+\end{definition}
+
+\mistaber{}'s ontology uses:
+\begin{itemize}
+  \item \textbf{Sorts}: Type categories (e.g., \texttt{food}, \texttt{world})
+  \item \textbf{Subsumption}: Hierarchical relationships (e.g., \texttt{basar} $\sqsubseteq$ \texttt{maakhal})
+  \item \textbf{Disjointness}: Mutual exclusion (e.g., \texttt{basar} $\bot$ \texttt{chalav})
+  \item \textbf{Predicates}: Relations with typed arguments
+\end{itemize}
+
+Following standard practice~\cite{guarino1998,smith2004}, we distinguish between
+\emph{universals} (general categories) and \emph{particulars} (instances).
