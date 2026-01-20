@@ -38,6 +38,7 @@ Predicates for classifying foods by type, origin, and halachic category.
 \midrule
 \texttt{is\_food/1} & 1 & Entity is a food item \\
 \texttt{food\_cat/2} & 2 & Food has category (basar, chalav, etc.) \\
+\texttt{food\_instance/2} & 2 & Instance of food sort \\
 \texttt{food\_type/2} & 2 & Alias for food\_cat (DSL target) \\
 \texttt{min\_beheima/1} & 1 & Derives from domestic animal \\
 \texttt{min\_chaya/1} & 1 & Derives from wild animal \\
@@ -47,6 +48,8 @@ Predicates for classifying foods by type, origin, and halachic category.
 \texttt{is\_tavlin/1} & 1 & Food is a spice \\
 \texttt{is\_kosher/1} & 1 & Inherently kosher (OWA) \\
 \texttt{is\_treif/1} & 1 & Inherently non-kosher (OWA) \\
+\texttt{subcategory/2} & 2 & Direct subcategory relation \\
+\texttt{subcategory\_of/2} & 2 & Transitive subcategory closure \\
 \bottomrule
 \end{tabular}
 
@@ -153,10 +156,12 @@ Predicates for Kripke semantics and multi-world reasoning.
 \texttt{world/1} & 1 & Declares a possible world \\
 \texttt{actual\_world/1} & 1 & Designated actual world \\
 \texttt{accessible/2} & 2 & Modal accessibility relation (OWA) \\
+\texttt{asserts/2} & 2 & World asserts proposition \\
 \texttt{accessible\_transitive/2} & 2 & Transitive accessibility \\
 \texttt{ancestor/2} & 2 & Transitive world ancestry \\
 \texttt{holds/2} & 2 & Proposition holds in world \\
 \texttt{holds\_in/2} & 2 & Predicate holds in specific world (OWA) \\
+\texttt{override/3} & 3 & Local override of inherited value \\
 \texttt{overridden/2} & 2 & Proposition overridden in world \\
 \texttt{derives/2} & 2 & World derives conclusion \\
 \texttt{derives\_in\_world/2} & 2 & Derivation in specific world \\
@@ -180,6 +185,8 @@ Predicates for rule management and source attribution.
 \texttt{conflict/2} & 2 & Diamond inheritance conflict \\
 \texttt{makor/2} & 2 & Source citation for assertion \\
 \texttt{cites/2} & 2 & Rule cites source \\
+\texttt{machloket/4} & 4 & Records inter-world dispute \\
+\texttt{topic/3} & 3 & Associates topic with proposition \\
 \bottomrule
 \end{tabular}
 
@@ -197,6 +204,7 @@ Predicates for doubt handling and uncertainty propagation.
 \texttt{safek\_d\_rabanan/1} & 1 & Rabbinic doubt (lenient) \\
 \texttt{sfek\_sfeika/1} & 1 & Double doubt (simple) \\
 \texttt{sfek\_sfeika/4} & 4 & Double doubt with context \\
+\texttt{sfek\_sfeika\_strict/1} & 1 & Double doubt with strict resolution \\
 \texttt{unknown/2} & 2 & Explicit unknown marker \\
 \texttt{safek\_resolved/4} & 4 & Safek resolved via policy \\
 \texttt{unresolved\_safek/4} & 4 & Safek not yet resolved \\
