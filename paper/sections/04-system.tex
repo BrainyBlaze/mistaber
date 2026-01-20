@@ -312,3 +312,60 @@ asserts(rema, heter(achiila, M)) :-
 ?- holds(issur(achiila, fish_milk, sakana), mechaber).  % true
 ?- holds(heter(achiila, fish_milk), rema).              % true
 \end{lstlisting}
+
+\subsection{Interpretation Layer}
+\label{sec:system-interp}
+
+While worlds represent independent halachic authorities who issue rulings, commentators
+like the Shach and Taz occupy a different conceptual role: they \emph{interpret}
+existing authorities rather than issuing independent rulings. Modeling commentators
+as separate worlds would misrepresent their relationship to primary sources---they
+do not override or replace the Mechaber's rulings, but rather clarify, qualify,
+or correct them.
+
+We therefore introduce an \emph{interpretation layer} that operates at the rule
+level rather than the world level. Three predicates capture the interpretive moves
+commentators make:
+
+\begin{definition}[Interpretation Predicates]
+\begin{itemize}
+  \item \texttt{adds\_condition(C, R, Cond)}: Commentator $C$ adds condition $Cond$ to rule $R$
+  \item \texttt{removes\_condition(C, R, Cond)}: Commentator $C$ removes condition $Cond$ from rule $R$
+  \item \texttt{expands\_scope(C, R, Scope)}: Commentator $C$ expands the applicability of rule $R$ to include $Scope$
+\end{itemize}
+\end{definition}
+
+\paragraph{Example: Shach's Restriction}
+The Mechaber (YD 87:3) rules that fish cooked with dairy poses a health danger
+(\emph{sakana}). The Shach qualifies this ruling, arguing that the danger applies
+only when they are \emph{cooked together}:
+
+\begin{lstlisting}[language=ASP, caption={Shach interpretation: adding a condition}]
+% Shach adds condition that fish+dairy sakana only applies when cooked together
+adds_condition(shach, r_bb_dag_sakana, cooked_together).
+makor(interpretation(shach, r_bb_dag_sakana), shach("yd:87:5")).
+\end{lstlisting}
+
+Under this interpretation, eating fish with cold dairy would not trigger the prohibition.
+
+\paragraph{Example: Taz's Textual Correction}
+The Taz takes a more radical position, arguing that the health danger was a scribal
+error (\emph{ta'ut sofer})---the original text referred to meat (\emph{basar}), not
+dairy (\emph{chalav}). This removes the condition entirely:
+
+\begin{lstlisting}[language=ASP, caption={Taz interpretation: removing a condition and expanding scope}]
+% Taz removes the sakana condition entirely - claims scribal error
+removes_condition(taz, r_bb_dag_sakana, sakana).
+makor(interpretation(taz, r_bb_dag_sakana), taz("yd:87:3")).
+
+% Taz expands scope for bitul in case of financial loss
+expands_scope(taz, r_bitul_shishim, hefsed_merubeh).
+\end{lstlisting}
+
+The second example shows the Taz expanding the scope of the nullification rule
+(\emph{bitul b'shishim}) to apply in cases of significant financial loss.
+
+This interpretation layer provides finer-grained control than world inheritance:
+a user can query a world with or without specific interpretive overlays, enabling
+exploration of ``What if we follow Mechaber but accept Shach's reading?'' without
+constructing entirely new worlds.
