@@ -369,3 +369,74 @@ This interpretation layer provides finer-grained control than world inheritance:
 a user can query a world with or without specific interpretive overlays, enabling
 exploration of ``What if we follow Mechaber but accept Shach's reading?'' without
 constructing entirely new worlds.
+
+\subsection{Safek Calculus}
+\label{sec:system-safek}
+
+Halachic reasoning frequently confronts \emph{safek} (uncertainty)---situations where
+facts relevant to a ruling are unknown or disputed. The halachic tradition has developed
+sophisticated meta-rules for resolving such doubts, which \mistaber{} formalizes as
+a \emph{safek calculus} operating under Open World Assumption semantics.
+
+\paragraph{The safek/5 Predicate}
+We represent doubt with a five-argument predicate capturing the uncertainty's full context:
+
+\begin{lstlisting}[language=ASP, caption={Safek predicate signature}]
+safek(Status, World, Action, Food, Context)
+% Status:  forbidden (the doubtful status)
+% World:   halachic authority (e.g., mechaber, rema)
+% Action:  achiila (eating), bishul (cooking), hanaah (benefit)
+% Food:    the food or mixture under doubt
+% Context: ctx_normal, ctx_hefsed (financial loss), ctx_shaat_hadchak (exigency)
+\end{lstlisting}
+
+Safek propagates automatically when OWA predicates are unknown. For instance, if a
+food's type is unknown and that type would determine prohibition status, a safek
+is generated.
+
+\paragraph{Resolution Policies}
+Resolution follows two foundational principles:
+\begin{itemize}
+  \item \emph{Safek d'oraita l'chumra}: Biblical-level doubt is resolved stringently
+  \item \emph{Safek d'rabanan l'kula}: Rabbinic-level doubt is resolved leniently
+\end{itemize}
+
+Different worlds encode different policies via \texttt{safek\_policy/3}:
+
+\begin{table}[h]
+\centering
+\caption{Safek resolution policies by world}
+\label{tab:safek-policy}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{World} & \textbf{D'oraita} & \textbf{D'rabanan} \\
+\midrule
+Base, Mechaber, Rema & l\_chumra & l\_kula \\
+Sefardi-YO, Ashk-AH   & l\_chumra & l\_kula \\
+Gra, Ashk-MB          & l\_chumra & l\_chumra \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Gra and Mishna Berura traditions adopt a stricter approach, treating even rabbinic
+doubts stringently---a methodological stance reflected in their safek policies.
+
+\paragraph{Sfek Sfeika (Double Doubt)}
+When two \emph{independent} doubts apply to a single case, halachic tradition generally
+permits leniency even for Biblical matters. The \texttt{sfek\_sfeika/4} predicate
+captures this:
+
+\begin{lstlisting}[language=ASP, caption={Double doubt resolution}]
+sfek_sfeika(W, Act, F, Ctx) :-
+    safek(forbidden, W, Act, F, Ctx),
+    independent_doubt_count(W, Act, F, Ctx, N),
+    N >= 2.
+
+% Double doubt resolved leniently unless world is strict
+safek_resolved(W, Act, F, Ctx) :-
+    sfek_sfeika(W, Act, F, Ctx),
+    not sfek_sfeika_strict(W).
+\end{lstlisting}
+
+This enables nuanced reasoning about compound uncertainties while respecting
+authority-specific stringencies.
