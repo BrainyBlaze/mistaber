@@ -431,27 +431,32 @@ wrote commentaries that sometimes modify, restrict, or expand these rulings.
 This creates an inheritance hierarchy:
 \begin{center}
 \begin{tikzpicture}[
-    node distance=1.2cm,
+    node distance=1.2cm and 1.5cm,
     world/.style={rectangle, draw, minimum width=2cm, minimum height=0.7cm}
 ]
+  % Tier 1: Base (common ground)
   \node[world] (base) {Base};
-  \node[world, above left=of base] (mechaber) {Mechaber};
-  \node[world, above right=of base] (rema) {Rema};
-  \node[world, above right=of mechaber] (gra) {Gra};
-  \node[world, above=of mechaber, xshift=-1cm] (ashk_mb) {Ashk-MB};
-  \node[world, above=of gra] (ashk_ah) {Ashk-AH};
-  \node[world, above=of rema, xshift=1cm] (sef_yo) {Sef-YO};
 
-  \draw[->] (base) -- (mechaber);
-  \draw[->] (base) -- (rema);
-  \draw[->] (mechaber) -- (gra);
-  \draw[->] (rema) -- (gra);
-  \draw[->] (mechaber) -- (ashk_mb);
-  \draw[->] (gra) -- (ashk_mb);
-  \draw[->] (gra) -- (ashk_ah);
-  \draw[->] (rema) -- (ashk_ah);
-  \draw[->] (mechaber) -- (sef_yo);
-  \draw[->] (rema) -- (sef_yo);
+  % Tier 2: Primary authorities (all inherit from base only)
+  \node[world, above left=1.5cm and 0.5cm of base] (mechaber) {Mechaber};
+  \node[world, above=1.5cm of base] (rema) {Rema};
+  \node[world, above right=1.5cm and 0.5cm of base] (gra) {Gra};
+
+  % Tier 3: Modern authorities
+  \node[world, above=1.2cm of mechaber] (sef_yo) {Sef-YO};
+  \node[world, above=1.2cm of rema] (ashk_mb) {Ashk-MB};
+  \node[world, above right=1.2cm and 0.3cm of rema] (ashk_ah) {Ashk-AH};
+
+  % Tier 2 inheritance (all from base)
+  \draw[->] (mechaber) -- (base);
+  \draw[->] (rema) -- (base);
+  \draw[->] (gra) -- (base);
+
+  % Tier 3 inheritance
+  \draw[->] (sef_yo) -- (mechaber);          % Sefardi from Mechaber
+  \draw[->] (ashk_mb) -- (rema);             % MB from Rema
+  \draw[->] (ashk_ah) -- (rema);             % AH from Rema
+  \draw[->] (ashk_ah) -- (gra);              % AH also from Gra (multiple inheritance)
 \end{tikzpicture}
 \end{center}
 
@@ -1121,29 +1126,34 @@ The 7-world DAG captures major halachic traditions:
 \begin{figure}[h]
 \centering
 \begin{tikzpicture}[
-    node distance=1cm and 1.5cm,
+    node distance=1.2cm and 1.5cm,
     world/.style={circle, draw, minimum size=0.8cm, font=\footnotesize}
 ]
+  % Tier 1: Base
   \node[world] (base) {B};
-  \node[world, above left=of base] (mech) {M};
-  \node[world, above right=of base] (rema) {R};
-  \node[world, above=of mech, xshift=0.8cm] (gra) {G};
-  \node[world, above left=of gra] (amb) {MB};
-  \node[world, above right=of gra] (aah) {AH};
-  \node[world, above right=of rema, xshift=0.5cm] (syo) {YO};
 
-  \draw[->] (base) -- (mech);
-  \draw[->] (base) -- (rema);
-  \draw[->] (mech) -- (gra);
-  \draw[->] (rema) -- (gra);
-  \draw[->] (mech) -- (amb);
-  \draw[->] (gra) -- (amb);
-  \draw[->] (gra) -- (aah);
-  \draw[->] (rema) -- (aah);
-  \draw[->] (mech) -- (syo);
-  \draw[->] (rema) -- (syo);
+  % Tier 2: Primary authorities (all from base)
+  \node[world, above left=1.3cm and 0.8cm of base] (mech) {M};
+  \node[world, above=1.3cm of base] (rema) {R};
+  \node[world, above right=1.3cm and 0.8cm of base] (gra) {G};
+
+  % Tier 3: Modern authorities
+  \node[world, above=1.2cm of mech] (syo) {YO};
+  \node[world, above=1.2cm of rema] (amb) {MB};
+  \node[world, above right=1.2cm and 0.3cm of rema] (aah) {AH};
+
+  % Tier 2 arrows (from base)
+  \draw[->] (mech) -- (base);
+  \draw[->] (rema) -- (base);
+  \draw[->] (gra) -- (base);
+
+  % Tier 3 arrows
+  \draw[->] (syo) -- (mech);   % Sefardi from Mechaber only
+  \draw[->] (amb) -- (rema);   % MB from Rema only
+  \draw[->] (aah) -- (rema);   % AH from Rema
+  \draw[->] (aah) -- (gra);    % AH also from Gra (diamond)
 \end{tikzpicture}
-\caption{World inheritance DAG. B=Base, M=Mechaber, R=Rema, G=Gra, MB=Ashk-MB, AH=Ashk-AH, YO=Sefardi-YO}
+\caption{World inheritance DAG. B=Base, M=Mechaber, R=Rema, G=Gra, MB=Ashk-MB, AH=Ashk-AH, YO=Sefardi-YO. Arrows point from child to parent (accessibility direction).}
 \label{fig:worlds}
 \end{figure}
 
@@ -1159,22 +1169,22 @@ This gives us inheritance with override:
 
 \begin{lstlisting}[language=ASP, caption={Kripke inheritance rules}]
 % Explicit assertion
-holds(P, W) :- asserts(W, P).
+holds(P, W) :- asserts(W, P), world(W).
 
-% Inheritance from parent
-holds(P, W) :-
-    inherits(W, W_parent),
+% Inheritance from accessible (parent) world
+holds(P, W_child) :-
+    accessible(W_child, W_parent),
     holds(P, W_parent),
-    not overrides(W, P).
+    not overridden(P, W_child).
 
 % Override blocks inheritance
-overrides(W, P) :-
-    asserts(W, contrary(P)).
+overridden(P, W) :-
+    override(W, P, _).
 \end{lstlisting}
 
 \paragraph{Diamond Inheritance}
-When a world inherits from multiple parents (e.g., Gra inherits from both
-Mechaber and Rema), we face potential conflicts. Our semantics resolve this:
+When a world inherits from multiple parents (e.g., ashk\_ah inherits from both
+Rema and Gra), we face potential conflicts. Our semantics resolve this:
 
 \begin{theorem}[Diamond Confluence]
 \label{thm:diamond}
@@ -1192,16 +1202,19 @@ parent block inheritance uniformly.
 When authorities disagree, both positions coexist:
 
 \begin{lstlisting}[language=ASP, caption={Machloket representation}]
-% Mechaber permits fish with dairy
-asserts(mechaber, mutar(mix(dag, chalav), achiila)).
+% Mechaber prohibits fish with dairy (sakana - health danger)
+asserts(mechaber, issur(achiila, M, sakana)) :-
+    is_dag_chalav_mixture(M).
 
-% Rema prohibits as minhag
-asserts(rema, assur(mix(dag, chalav), achiila)).
-asserts(rema, madrega(assur(mix(dag, chalav), achiila), minhag)).
+% Rema permits fish with dairy (no sakana concern)
+override(rema, issur(achiila, M, sakana), permitted) :-
+    is_dag_chalav_mixture(M).
+asserts(rema, heter(achiila, M)) :-
+    is_dag_chalav_mixture(M).
 
 % Query in different worlds yields different results
-?- holds(assur(mix(dag, chalav), achiila), mechaber).  % false
-?- holds(assur(mix(dag, chalav), achiila), rema).      % true
+?- holds(issur(achiila, fish_milk, sakana), mechaber).  % true
+?- holds(heter(achiila, fish_milk), rema).              % true
 \end{lstlisting}
 ```
 
@@ -1305,10 +1318,10 @@ but tracking uncertainty through reasoning chains.
 
 \begin{definition}[Safek Predicate]
 \[
-\texttt{safek}(P, W, \text{Level}, \text{Source}, \text{Reason})
+\texttt{safek}(\text{Status}, W, \text{Action}, \text{Food}, \text{Context})
 \]
-Records that proposition $P$ is doubtful in world $W$ at normative level,
-traced to source with stated reason.
+Records uncertainty about status (typically \texttt{forbidden}) for a food item
+in world $W$ when performing action in context.
 \end{definition}
 
 \paragraph{Safek Propagation}
@@ -1316,19 +1329,20 @@ Doubt propagates through inference:
 
 \begin{lstlisting}[language=ASP, caption={Safek propagation rules}]
 % If ingredient status is doubtful, mixture status is doubtful
-safek(status(Mix, S), W, Level, Src, "component doubt") :-
-    component(Mix, Ingredient),
-    safek(status(Ingredient, S), W, Level, Src, _).
+safek(forbidden, W, Act, M, Ctx) :-
+    mixture(M), contains(M, F),
+    unknown(food_type, F),
+    potentially_forbidden_mixture(W, Act, M, Ctx).
 
-% Double-doubt (sfek sfeika)
-sfek_sfeika(P, W, Level, combined(S1, S2)) :-
-    safek(P, W, Level, S1, _),
-    safek(Condition, W, Level, S2, _),
-    depends_on(P, Condition).
+% Double-doubt (sfek sfeika) when multiple independent doubts exist
+sfek_sfeika(W, Act, F, Ctx) :-
+    safek(forbidden, W, Act, F, Ctx),
+    independent_doubt_count(W, Act, F, Ctx, N),
+    N >= 2.
 \end{lstlisting}
 
 \paragraph{Resolution Policies}
-Safek resolution depends on normative level:
+Safek resolution depends on world policy and normative level:
 
 \begin{itemize}
   \item \textbf{D'oraita}: Resolve strictly (\emph{safek d'oraita l'chumra})
@@ -1336,18 +1350,18 @@ Safek resolution depends on normative level:
   \item \textbf{Sfek sfeika}: Double-doubt permits even d'oraita matters
 \end{itemize}
 
-\begin{lstlisting}[language=ASP, caption={Safek resolution}]
-% D'oraita doubt -> strict
-resolved_status(P, assur, W) :-
-    safek(P, W, d_oraita, _, _).
+\begin{lstlisting}[language=ASP, caption={Safek resolution via world policy}]
+% World-level safek policies
+safek_policy(base, d_oraita, l_chumra).   % stringent
+safek_policy(base, d_rabanan, l_kula).    % lenient
 
-% D'rabanan doubt -> lenient
-resolved_status(P, mutar, W) :-
-    safek(P, W, d_rabanan, _, _).
+% Mishnah Berurah is stricter on rabbinic matters
+safek_policy(ashk_mb, d_rabanan, l_chumra).
 
 % Sfek sfeika -> lenient even for d'oraita
-resolved_status(P, mutar, W) :-
-    sfek_sfeika(P, W, d_oraita, _).
+safek_resolved(W, Act, F, Ctx) :-
+    sfek_sfeika(W, Act, F, Ctx),
+    not sfek_sfeika_strict(W).
 \end{lstlisting}
 
 This completes the \mistaber{} system description. The next section establishes
@@ -1806,7 +1820,8 @@ to all descendant worlds without override.
 Query: Is eating fish with dairy permitted?
 
 \begin{lstlisting}[language=ASP]
-?- status(achiila(dag, chalav), S, W), world(W).
+?- holds(issur(achiila, M, sakana), W), is_dag_chalav_mixture(M).
+?- holds(heter(achiila, M), W), is_dag_chalav_mixture(M).
 \end{lstlisting}
 
 Result: Worlds disagree based on lineage.
@@ -1814,17 +1829,18 @@ Result: Worlds disagree based on lineage.
 \begin{verbatim}
 World          Status   Madrega    Source
 --------------------------------------------
-mechaber       mutar    ---        YD 87:3
-rema           assur    minhag     Rema YD 87:3
-gra            assur    minhag     (inherited)
-ashk_mb        assur    minhag     (inherited)
-ashk_ah        assur    minhag     (inherited)
-sefardi_yo     mutar    ---        (inherited)
+mechaber       assur    sakana     SA YD 87:3 (health danger)
+rema           mutar    ---        Rema YD 87:3 (override)
+gra            mutar    ---        Biur HaGra YD 87:3
+ashk_mb        mutar    ---        (inherited from rema)
+ashk_ah        mutar    ---        (inherited from rema+gra)
+sefardi_yo     assur    sakana     (inherited from mechaber)
 \end{verbatim}
 
-The Mechaber permits fish with dairy; the Rema prohibits it as minhag.
-Ashkenazi worlds inherit the Rema's prohibition; Sephardi worlds inherit
-the Mechaber's permission. \mistaber{} correctly represents this machloket.
+The Mechaber prohibits fish with dairy due to sakana (health danger);
+the Rema overrides this, permitting it (Ashkenazi tradition).
+Ashkenazi worlds inherit Rema's permission; Sefardi worlds inherit
+the Mechaber's prohibition. \mistaber{} correctly represents this machloket.
 
 \paragraph{Case Study 3: Safek Resolution}
 
@@ -1850,25 +1866,29 @@ If the safek were d'oraita, resolution would be strict (assur).
 
 \paragraph{Case Study 4: Interpretation Layer (Shach Condition)}
 
-Query: Fish cooked in hot milk---permitted according to Mechaber + Shach?
+Query: When does Mechaber's fish+dairy sakana ruling apply according to Shach?
 
 \begin{lstlisting}[language=ASP]
-?- status_with_interp(bishul(dag, chalav), S, mechaber, shach),
-   temp(dag, roteiach), temp(chalav, roteiach).
+% Shach's interpretation (from shach.lp)
+adds_condition(shach, r_bb_dag_sakana, cooked_together).
+makor(interpretation(shach, r_bb_dag_sakana), shach("yd:87:5")).
 \end{lstlisting}
 
-Result: Shach's condition triggers restriction.
+Result: Shach narrows the Mechaber's sakana ruling.
 
 \begin{verbatim}
-Base rule (Mechaber): mutar
-Shach interpretation: adds_condition(both_cold)
-Condition satisfied: NO (both hot)
-Modified status: assur (sakanah concern)
+Base rule (Mechaber): issur(achiila, M, sakana) for all dag+chalav
+Shach interpretation: adds_condition(cooked_together)
+Effect: Sakana only applies when fish and dairy
+        are cooked together, not merely mixed cold
+
+Scenario 1: Fish cooked in milk -> sakana applies
+Scenario 2: Cold fish served with cold cheese -> no sakana
 \end{verbatim}
 
-The Shach's health-based restriction modifies the Mechaber's permission
-when the temperature condition is not met. \mistaber{} correctly applies
-the interpretation layer.
+The Shach restricts the Mechaber's health-based prohibition to cases
+where fish and dairy are actually cooked together, not just combined.
+\mistaber{} correctly applies the interpretation layer's condition modification.
 
 \paragraph{Performance}
 All case study queries complete in $<$100ms on commodity hardware.
