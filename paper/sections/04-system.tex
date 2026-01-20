@@ -65,3 +65,72 @@ corpus (specific laws), and interpretations (commentator modifications).
 \paragraph{Solver Layer}
 \clingo{} computes stable models of the grounded program. Query results
 are extracted from stable model atoms.
+
+\subsection{Formal Ontology}
+\label{sec:system-ontology}
+
+\mistaber{}'s ontology organizes halachic concepts into three domains:
+
+\begin{definition}[Ontology Domains]
+\begin{itemize}
+  \item \textbf{Physical Domain}: Substances, vessels, mixtures, temperatures
+  \item \textbf{Normative Domain}: Rules, worlds, statuses, levels, sources
+  \item \textbf{Classification Domain}: Categories, hierarchies, relationships
+\end{itemize}
+\end{definition}
+
+\paragraph{Sort Hierarchy}
+The ontology defines 29 sorts with subsumption relationships:
+
+\begin{lstlisting}[language=ASP, caption={Food category hierarchy}]
+food_category(maakhal).  % General food
+food_category(basar).    % Meat
+food_category(chalav).   % Dairy
+food_category(parve).    % Neutral
+
+subcategory(basar, maakhal).
+subcategory(beheima, basar).  % Domesticated animal
+subcategory(chaya, basar).    % Wild animal
+subcategory(of, basar).       % Poultry
+subcategory(dag, basar).      % Fish (debated)
+\end{lstlisting}
+
+The \texttt{subcategory\_of/2} predicate provides transitive closure.
+
+\paragraph{Predicate Registry}
+We define 69 predicates across domains:
+
+\begin{table}[h]
+\centering
+\caption{Predicate categories (counts)}
+\label{tab:predicates}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Domain} & \textbf{Category} & \textbf{Count} \\
+\midrule
+Physical & Substances and properties & 12 \\
+Physical & Vessels and temperatures & 8 \\
+Normative & Rules and statuses & 15 \\
+Normative & Worlds and inheritance & 9 \\
+Normative & Sources and levels & 7 \\
+Classification & Categories and hierarchies & 11 \\
+Reasoning & Safek and resolution & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Open vs. Closed World Assumptions}
+Each predicate is classified as CWA or OWA:
+
+\begin{itemize}
+  \item \textbf{CWA predicates}: If not derivable, false. Used for:
+    prohibitions (if not prohibited, permitted), category membership,
+    rule applicability.
+
+  \item \textbf{OWA predicates}: Absence means unknown, not false. Used for:
+    historical facts, unencoded authorities, future extensions.
+\end{itemize}
+
+This distinction is crucial: asking ``Is X prohibited?'' under CWA returns
+false (permitted) if no prohibition is derivable, while under OWA it returns
+unknown.
