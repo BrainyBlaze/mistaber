@@ -1,1 +1,92 @@
-% Placeholder - to be filled
+\section{Background \& Preliminaries}
+\label{sec:background}
+
+This section provides the necessary background for readers unfamiliar with
+halachic concepts, modal logic, or Answer Set Programming. We aim to make
+the paper self-contained for any computer science graduate student.
+
+\subsection{Halachic Concepts for Computer Scientists}
+\label{sec:background-halacha}
+
+Jewish law (halacha) is a normative system governing religious practice,
+developed through centuries of rabbinic interpretation. We introduce key
+concepts through analogy with familiar computational and legal structures.
+
+\paragraph{Authorities (Poskim)}
+A \emph{posek} (pl.\ poskim) is a rabbinic authority whose rulings carry
+weight for those who follow them. Unlike secular legal systems with a single
+supreme court, halacha has multiple authoritative lineages. The analogy is
+a distributed version control system where multiple branches are all
+considered ``main''---valid for their respective communities.
+
+\paragraph{The Shulchan Aruch Structure}
+The primary code consulted today is the \emph{Shulchan Aruch} (``Set Table''),
+compiled by Rabbi Yosef Karo in 1563, representing Sephardic practice.
+Rabbi Moshe Isserles added glosses called the \emph{Rema}, documenting
+Ashkenazic variations. Later authorities like the \emph{Shach} and \emph{Taz}
+wrote commentaries that sometimes modify, restrict, or expand these rulings.
+
+This creates an inheritance hierarchy:
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1.2cm and 1.5cm,
+    world/.style={rectangle, draw, minimum width=2cm, minimum height=0.7cm}
+]
+  % Tier 1: Base (common ground)
+  \node[world] (base) {Base};
+
+  % Tier 2: Primary authorities (all inherit from base only)
+  \node[world, above left=1.5cm and 0.5cm of base] (mechaber) {Mechaber};
+  \node[world, above=1.5cm of base] (rema) {Rema};
+  \node[world, above right=1.5cm and 0.5cm of base] (gra) {Gra};
+
+  % Tier 3: Modern authorities
+  \node[world, above=1.2cm of mechaber] (sef_yo) {Sef-YO};
+  \node[world, above=1.2cm of rema] (ashk_mb) {Ashk-MB};
+  \node[world, above right=1.2cm and 0.3cm of rema] (ashk_ah) {Ashk-AH};
+
+  % Tier 2 inheritance (all from base)
+  \draw[->] (mechaber) -- (base);
+  \draw[->] (rema) -- (base);
+  \draw[->] (gra) -- (base);
+
+  % Tier 3 inheritance
+  \draw[->] (sef_yo) -- (mechaber);          % Sefardi from Mechaber
+  \draw[->] (ashk_mb) -- (rema);             % MB from Rema
+  \draw[->] (ashk_ah) -- (rema);             % AH from Rema
+  \draw[->] (ashk_ah) -- (gra);              % AH also from Gra (multiple inheritance)
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Normative Levels (Madrega)}
+Halachic obligations vary in their binding force:
+
+\begin{definition}[Normative Level Hierarchy]
+\label{def:madrega}
+The \emph{madrega} hierarchy defines four levels of obligation:
+\begin{enumerate}
+  \item \textbf{D'oraita} (Biblical): Direct Torah commandments, strictest binding force
+  \item \textbf{D'rabanan} (Rabbinic): Enacted by the Sages, binding but with more leniencies
+  \item \textbf{Minhag} (Custom): Community practice, varies by tradition
+  \item \textbf{Chumra} (Stringency): Voluntary strictness beyond the law
+\end{enumerate}
+We formalize this as a partial order: $\text{d'oraita} \succ \text{d'rabanan} \succ \text{minhag} \succ \text{chumra}$.
+\end{definition}
+
+This hierarchy affects reasoning: a d'oraita prohibition cannot be overridden
+by a rabbinic leniency, while doubts about rabbinic law may be resolved leniently.
+
+\paragraph{Doubt (Safek)}
+\emph{Safek} refers to cases of genuine uncertainty---about facts, rule applicability,
+or interpretations. Halachic reasoning has sophisticated rules for doubt:
+
+\begin{itemize}
+  \item \emph{Safek d'oraita l'chumra}: Doubt about Biblical law is resolved strictly
+  \item \emph{Safek d'rabanan l'kula}: Doubt about Rabbinic law is resolved leniently
+  \item \emph{Sfek sfeika}: Double-doubt may permit even Biblical matters
+\end{itemize}
+
+\paragraph{Sources (Makor)}
+Every ruling traces to sources---verses, Talmudic passages, earlier authorities.
+A ruling without sources is considered ungrounded. We enforce this structurally:
+every rule in \mistaber{} requires a \texttt{@makor} annotation.
