@@ -1,1 +1,129 @@
-% Placeholder - to be filled
+\section{Introduction}
+\label{sec:introduction}
+
+% === 1.1 Opening Hook ===
+Consider a legal system where the answer to ``Is this action permitted?''
+depends not on a single authoritative ruling, but on which authority you follow.
+In such systems, multiple competing interpretations coexist, each internally
+consistent yet potentially contradictory with others. A practitioner must
+navigate not just the rules themselves, but \emph{which rules apply to them}
+based on their tradition, community, and circumstances.
+
+This is not a hypothetical scenario. Jewish law (halacha) has operated this way
+for over two millennia, with multiple ``supreme courts'' whose rulings remain
+binding on different communities. The sixteenth-century Shulchan Aruch codified
+Sephardic practice, while the Rema's glosses documented Ashkenazic variations.
+Later authorities---the Shach, Taz, and others---added interpretive layers
+that sometimes modify, extend, or restrict these rulings. Today, a practicing
+Jew might follow Ashkenazic rulings filtered through the Mishnah Berurah,
+or Sephardic rulings following the Yalkut Yosef, each representing a distinct
+yet legitimate ``view'' of what the law requires.
+
+% === 1.2 Problem Statement ===
+\subsection{The Challenge of Multi-Authority Reasoning}
+
+Existing computational law systems face fundamental limitations when applied
+to multi-authority domains:
+
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Single-source assumption}: Systems like LegalRuleML and LKIF
+    assume a single authoritative source, with conflicts resolved by
+    explicit priorities rather than coexisting interpretations.
+
+  \item \textbf{Flat disagreement}: When systems do represent disagreement,
+    they typically treat alternatives as flat choices rather than
+    modeling inheritance and override relationships.
+
+  \item \textbf{Lost provenance}: Rule-based systems often lose the chain
+    of sources justifying a conclusion, making rulings unauditable.
+
+  \item \textbf{No uncertainty calculus}: Doubt (safek) plays a central role
+    in halachic reasoning, with sophisticated rules for when and how
+    doubt affects conclusions.
+\end{enumerate}
+
+Meanwhile, modern large language models (LLMs) with retrieval-augmented
+generation (RAG) might seem promising for such complex reasoning tasks.
+However, as we demonstrate in \Cref{sec:symbolic-ai}, LLMs fundamentally
+lack the determinism, world-model persistence, logical inference, and
+provenance guarantees that normative reasoning requires.
+
+% === 1.3 The Mistaber Approach ===
+\subsection{The \mistaber{} Approach}
+
+We present \mistaber{} (Hebrew: ``it stands to reason''), a symbolic AI system
+that addresses these challenges through:
+
+\begin{itemize}
+  \item \textbf{Kripke semantics}: We model each legal authority (posek) as
+    a possible world, with accessibility relations capturing inheritance.
+    A ruling ``holds'' in a world if explicitly stated there or inherited
+    from an accessible world without override.
+
+  \item \textbf{Formal ontology}: We define 69 predicates across physical,
+    normative, and classification domains, with explicit sort hierarchies
+    and closed/open world assumptions per predicate.
+
+  \item \textbf{Domain-specific language}: \hll{} (Halachic Logic Language)
+    provides a surface syntax for encoding rules with mandatory source
+    citations and normative levels, compiled to Answer Set Programming.
+
+  \item \textbf{Non-monotonic reasoning}: \asp{} with \clingo{} enables
+    negation-as-failure, essential for the Closed World Assumption
+    central to halachic reasoning (``if not explicitly permitted, prohibited'').
+
+  \item \textbf{Interpretation layer}: Later commentators modify rules
+    through condition additions, scope expansions, and exception handling,
+    modeled as rule transformations rather than separate worlds.
+\end{itemize}
+
+% === 1.4 Contributions ===
+\subsection{Contributions}
+
+This paper makes the following contributions:
+
+\begin{enumerate}
+  \item \textbf{Kripke semantics for legal pluralism}: The first application
+    of modal possible-world semantics to model multiple coexisting legal
+    authorities with inheritance (\Cref{sec:system-kripke}).
+
+  \item \textbf{Deontic logic extensions}: Novel madrega (normative level)
+    predicates capturing the d'oraita/d'rabanan/minhag/chumra hierarchy
+    (\Cref{sec:system-ontology}).
+
+  \item \textbf{Formal upper ontology}: A complete ontology for halachic
+    concepts spanning physical substances, normative statuses, and
+    classification hierarchies (\Cref{sec:system-ontology}).
+
+  \item \textbf{Multi-world inheritance}: Formal semantics for truth
+    propagation across world hierarchies with override mechanisms
+    (\Cref{sec:system-kripke}).
+
+  \item \textbf{ASP encoding}: A complete Answer Set Programming
+    implementation enabling practical reasoning (\Cref{sec:system-asp}).
+
+  \item \textbf{Safek calculus}: Formal treatment of uncertainty with
+    propagation rules and resolution policies (\Cref{sec:system-safek}).
+
+  \item \textbf{Provenance preservation}: Every derived ruling carries
+    a complete chain of sources through the explain() mechanism
+    (\Cref{sec:proofs-provenance}).
+
+  \item \textbf{Interpretation layer}: Modeling how commentators modify
+    base rulings through conditions and scope changes
+    (\Cref{sec:system-interpretations}).
+\end{enumerate}
+
+% === 1.5 Paper Organization ===
+\subsection{Paper Organization}
+
+\Cref{sec:background} provides necessary background on halachic concepts,
+Kripke semantics, deontic logic, and Answer Set Programming.
+\Cref{sec:symbolic-ai} argues why symbolic approaches are necessary,
+contrasting with LLM limitations.
+\Cref{sec:system} presents the \mistaber{} system architecture.
+\Cref{sec:proofs} establishes formal properties with full proofs.
+\Cref{sec:evaluation} demonstrates coverage and case studies.
+\Cref{sec:related} positions our work in the literature.
+\Cref{sec:future} outlines a research roadmap.
+\Cref{sec:conclusion} concludes.
