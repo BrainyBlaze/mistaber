@@ -1,1 +1,77 @@
-% Placeholder - to be filled
+\section{HLL Grammar Specification}
+\label{app:grammar}
+
+This appendix provides the formal grammar for the Halachic Logic Language (\hll{})
+in Extended Backus-Naur Form (EBNF).
+
+\subsection{Lexical Elements}
+
+\begin{verbatim}
+<identifier>       ::= [a-z_][a-zA-Z0-9_]*
+<variable>         ::= [A-Z][a-zA-Z0-9_]*
+<string>           ::= '"' [^"]* '"'
+<number>           ::= '-'? [0-9]+
+<comment>          ::= '%' [^\n]*
+\end{verbatim}
+
+Identifiers denote predicates and constants; variables (uppercase) are universally
+quantified within rule scope.
+
+\subsection{Syntax Rules}
+
+\begin{verbatim}
+<program>          ::= (<directive> | <rule> | <fact>)*
+
+<directive>        ::= <world_decl> | <rule_decl>
+                     | <makor_decl> | <madrega_decl>
+<world_decl>       ::= '@world' '(' <identifier> ')'
+<rule_decl>        ::= '@rule' '(' <identifier> ')'
+<makor_decl>       ::= '@makor' '(' '[' <source_list> ']' ')'
+<madrega_decl>     ::= '@madrega' '(' <identifier> ')'
+<source_list>      ::= <source> (',' <source>)*
+<source>           ::= <identifier> '(' <string> ')'
+
+<rule>             ::= <head> ':-' <body> '.'
+<fact>             ::= <head> '.'
+<head>             ::= <atom>
+<body>             ::= <literal> (',' <literal>)*
+<literal>          ::= <atom> | 'not' <atom>
+
+<atom>             ::= <identifier> ('(' <term_list>? ')')?
+<term_list>        ::= <term> (',' <term>)*
+<term>             ::= <identifier> '(' <term_list> ')'
+                     | <identifier> | <variable>
+                     | <string> | <number>
+\end{verbatim}
+
+The \texttt{@world} directive declares a possible world (halachic authority).
+The \texttt{@makor} directive cites sources (e.g., \texttt{sa("yd:87:1")}).
+The \texttt{@madrega} directive specifies normative level: \texttt{d\_oraita},
+\texttt{d\_rabanan}, \texttt{minhag}, or \texttt{chumra}.
+The \texttt{not} operator implements negation-as-failure for default reasoning.
+
+\subsection{Reserved Predicates}
+
+\begin{verbatim}
+<world_pred>       ::= 'world' | 'accessible' | 'asserts'
+                     | 'holds' | 'override'
+<rule_pred>        ::= 'rule' | 'makor' | 'madrega' | 'scope'
+<interp_pred>      ::= 'adds_condition' | 'removes_condition'
+                     | 'expands_scope'
+<status_pred>      ::= 'issur' | 'heter' | 'sakana'
+\end{verbatim}
+
+\subsection{Example}
+
+\begin{lstlisting}[language=ASP]
+@world(mechaber)
+@rule(r_bb_beheima_achiila)
+@makor([sa("yd:87:1")])
+@madrega(d_oraita)
+
+asserts(mechaber, issur(achiila, M, d_oraita)) :-
+    is_beheima_chalav_mixture(M).
+\end{lstlisting}
+
+This fragment declares that in the Mechaber's world, eating a mixture of
+domesticated animal meat and dairy is prohibited at the Torah level.
