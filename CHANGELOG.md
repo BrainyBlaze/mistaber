@@ -37,7 +37,6 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Shach and Taz interpretation layers with formal modification predicates
   - `adds_condition/3` - adds preconditions to rules
   - `removes_condition/3` - removes conditions from rules
-  - `narrows_scope/3` - restricts rule applicability
   - `expands_scope/3` - extends rule applicability
 - Engine API methods:
   - `configure()` - runtime configuration for world, safek policy, interpretation precedence
@@ -89,7 +88,6 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **Interpretation Layer Predicates**:
   - `adds_condition(Commentator, RuleID, Condition)` - rule fires only if Condition holds
   - `removes_condition(Commentator, RuleID, Condition)` - condition no longer required
-  - `narrows_scope(Commentator, RuleID, Restriction)` - restricts rule applicability
   - `expands_scope(Commentator, RuleID, Extension)` - extends rule applicability
 
 - **Interpretation Precedence**:
@@ -125,7 +123,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   - Type checker with predicate registry validation
   - ASP code emitter
 - Predicate registry specification
-  - 73 predicates across multiple domains
+  - 69 predicates across multiple domains
   - 29 sorts (types)
   - 12 enumeration categories
   - CWA/OWA classification per predicate

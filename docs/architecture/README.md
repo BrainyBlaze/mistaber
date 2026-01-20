@@ -17,7 +17,7 @@ This directory contains comprehensive documentation for **Mistaber** (מסתבר
 | [System Overview](./system-overview.md) | High-level architecture and design principles |
 | [Compiler Pipeline](./compiler-pipeline.md) | Parser, normalizer, type checker, emitter |
 | [Data Flows](./data-flows.md) | How data moves through the system |
-| [Engine Internals](./engine-internals.md) | MistaberEngine class structure and methods |
+| [Engine Internals](./engine-internals.md) | HsrsEngine class structure and methods |
 | [Kripke Implementation](./kripke-implementation.md) | Multi-world semantics implementation |
 | [Ontology Structure](./ontology-structure.md) | Schema, base files, and builtins |
 
@@ -30,11 +30,11 @@ See [`docs/reference/`](../reference/) for detailed reference materials:
 ## Quick Start
 
 ```python
-from core.engine import MistaberEngine
+from core.engine import HsrsEngine
 from pathlib import Path
 
 # Initialize engine with ontology
-engine = MistaberEngine(
+engine = HsrsEngine(
     ontology_path=Path("core/ontology"),
     default_world="base"
 )
@@ -64,7 +64,7 @@ analysis = engine.analyze("""
 │  Compiler: Parse → Normalize →      │
 │            TypeCheck → Emit         │
 ├─────────────────────────────────────┤
-│  Engine: MistaberEngine             │
+│  Engine: HsrsEngine             │
 │          query, compare, analyze    │
 ├─────────────────────────────────────┤
 │  Logic Layer: Ontology + ASP        │

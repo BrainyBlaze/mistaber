@@ -73,13 +73,12 @@ mistaber/
 │   ├── engine/             # Reasoning engine
 │   │   ├── engine.py       # Main HsrsEngine class
 │   │   ├── safek.lp        # Uncertainty handling
-│   │   ├── interpretations.lp  # Commentator layer
-│   │   └── kripke_rules.lp # World semantics
+│   │   └── interpretations.lp  # Commentator layer
 │   ├── ontology/           # Knowledge base
 │   │   ├── schema/         # Sort and constraint definitions
 │   │   ├── base/           # Core ontology files
-│   │   ├── worlds/         # World definitions (mechaber, rema, etc.)
-│   │   ├── interpretations/ # Shach, Taz, etc.
+│   │   ├── worlds/         # World definitions + kripke_rules.lp
+│   │   ├── interpretations/ # Shach, Taz commentaries
 │   │   └── corpus/         # Encoded halachic content
 │   └── dsl/                # Domain-specific language
 │       ├── vocabulary/     # Predicate registry

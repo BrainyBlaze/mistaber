@@ -29,7 +29,7 @@ Documentation in this directory follows the **canonical source principle**:
 | [HLL Language Reference](hll-language-reference.md) | Complete specification of the Halachic Logic Language (HLL) DSL syntax, directives, and compilation |
 | [Predicate Registry](predicate-registry.md) | Canonical registry of all predicates, sorts, and enumeration values |
 | [ASP Rules Reference](asp-rules-reference.md) | Answer Set Programming patterns used in Mistaber's reasoning engine |
-| [Python API Reference](python-api-reference.md) | Complete Python API documentation for the MistaberEngine class |
+| [Python API Reference](python-api-reference.md) | Complete Python API documentation for the HsrsEngine class |
 | [CLI Reference](cli-reference.md) | Command-line interface usage, commands, and options |
 
 ## Document Categories

@@ -128,15 +128,15 @@ $$source\_ref ⊓ rule\_id = ⊥$$
 | Sort | Values | Domain |
 |------|--------|--------|
 | `food_category` | maakhal, basar, chalav, parve, beheima, chaya, of, dag, mashkeh, tavlin | food |
-| `action_type` | achiila, bishul, hanaah, melicha, kavush, netila | action |
+| `action_type` | achiila, bishul, hanaah | action |
 | `issur_type` | achiila, hanaah, bishul, taarovet, kli | prohibition |
 | `temp_status` | tzonen, cham, roteiach | food |
 | `kli_status` | kli_rishon, kli_sheni, kli_shlishi | vessel |
 | `madrega_type` | d_oraita, d_rabanan, minhag, chumra | rule |
 | `status_type` | assur, mutar, chiyuv, reshut, mitzvah, sakanah | conclusion |
 | `stringency_level` | lechatchila, bediavad | application |
-| `shiur_type` | k_zayit, k_beitza, shishim, noten_taam, mashehu, rov | measurement |
-| `context` | ctx_normal, ctx_hefsed, ctx_shaat_hadchak, ctx_choleh, ctx_pikuach_nefesh | situation |
+| `shiur_type` | k_zayit, k_beitza, shishim, noten_taam | measurement |
+| `context` | ctx_normal, ctx_hefsed, ctx_shaat_hadchak | situation |
 | `policy_type` | minhag_region, chumra_level, safek_treatment, shiur_standard, bitul_threshold | configuration |
 
 ## 4. TBox Axioms

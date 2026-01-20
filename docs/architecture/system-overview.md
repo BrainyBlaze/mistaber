@@ -39,7 +39,7 @@ The system translates human-readable halachic rules into formal logic, enabling 
 ┌──────────────────────────────▼──────────────────────────────────┐
 │                      ENGINE LAYER                                │
 │  ┌──────────────────────────────────────────────────────────┐  │
-│  │                    MistaberEngine                         │  │
+│  │                    HsrsEngine                         │  │
 │  │  • query(pattern) - Direct ASP queries                   │  │
 │  │  • ask(atom) - Boolean queries                           │  │
 │  │  • compare(pattern, worlds) - Cross-world comparison     │  │
@@ -108,7 +108,7 @@ asserts(mechaber, issur(achiila, M, d_oraita)) :-
     is_beheima_chalav_mixture(M).
 ```
 
-### 2. MistaberEngine
+### 2. HsrsEngine
 
 **Location**: `core/engine/engine.py`
 
@@ -144,7 +144,7 @@ Seven halachic worlds forming a directed acyclic graph:
 **Location**: `core/dsl/vocabulary/base.yaml`
 
 Canonical specification of all valid predicates:
-- 73+ predicates across multiple domains
+- 69 predicates across multiple domains
 - 29 sorts (types)
 - 12 enumeration categories
 - CWA/OWA classification for each predicate
@@ -253,11 +253,11 @@ Used for conflict resolution and safek handling.
 ## Usage Example
 
 ```python
-from core.engine import MistaberEngine
+from core.engine import HsrsEngine
 from pathlib import Path
 
 # 1. Initialize engine
-engine = MistaberEngine(
+engine = HsrsEngine(
     ontology_path=Path("core/ontology"),
     default_world="base"
 )

@@ -167,8 +167,8 @@ print(explanation["tree"])
 │  │  • query()   │  │  WorldManager│  │  Layer (Shach/Taz)    │ │
 │  │  • compare() │  │  • holds/2   │  │  • adds_condition/3   │ │
 │  │  • analyze() │  │  • override/3│  │  • removes_condition/3│ │
-│  │  • explain() │  │  • accessible│  │  • narrows_scope/3    │ │
-│  │  • ask()     │  │              │  │  • expands_scope/3    │ │
+│  │  • explain() │  │  • accessible│  │  • expands_scope/3    │ │
+│  │  • ask()     │  │              │  │                       │ │
 │  └──────────────┘  └──────────────┘  └───────────────────────┘ │
 └──────────────────────────────┬──────────────────────────────────┘
                                │
