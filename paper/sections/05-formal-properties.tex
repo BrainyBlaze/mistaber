@@ -1,1 +1,159 @@
-% Placeholder - to be filled
+\section{Formal Properties \& Proofs}
+\label{sec:proofs}
+
+This section establishes the core metatheoretic guarantees of \mistaber{}: soundness,
+completeness, termination, and decidability. These properties ensure that the system's
+reasoning is both faithful to the encoded halachic semantics and computationally tractable.
+
+\subsection{Soundness and Completeness}
+\label{sec:proofs-sound}
+
+We first establish that \mistaber{}'s derivations correctly capture the intended Kripke
+semantics. Let $\mathcal{M} = \langle W, R, V \rangle$ be the Kripke model where $W$ is
+the set of worlds, $R \subseteq W \times W$ is the accessibility relation (encoded by
+\texttt{accessible/2}), and $V: W \to 2^{\mathcal{P}}$ assigns propositions to worlds.
+
+\begin{theorem}[Soundness]
+\label{thm:soundness}
+If $\mistaber \vdash \mathit{holds}(P, W)$, then $\mathcal{M}, W \models P$.
+
+That is, any proposition derived by \mistaber{} is semantically entailed in the
+corresponding world of the Kripke model.
+\end{theorem}
+
+\begin{proof}
+By structural induction on the derivation of $\mathit{holds}(P, W)$.
+
+\textbf{Base case:} The derivation uses only the local assertion rule:
+\[
+\mathit{holds}(P, W) \leftarrow \mathit{asserts}(W, P), \mathit{world}(W)
+\]
+If $\mathit{asserts}(W, P)$ is a fact in the program, then by construction of $V$,
+we have $P \in V(W)$, hence $\mathcal{M}, W \models P$.
+
+\textbf{Inductive case:} The derivation uses the inheritance rule:
+\[
+\mathit{holds}(P, W_{\mathit{child}}) \leftarrow \mathit{accessible}(W_{\mathit{child}}, W_{\mathit{parent}}),
+\mathit{holds}(P, W_{\mathit{parent}}), \mathit{not\ overridden}(P, W_{\mathit{child}})
+\]
+By the induction hypothesis, $\mathcal{M}, W_{\mathit{parent}} \models P$. The
+\texttt{accessible/2} fact encodes $W_{\mathit{child}} R W_{\mathit{parent}}$.
+The condition $\mathit{not\ overridden}(P, W_{\mathit{child}})$ ensures no
+$\mathit{override}(W_{\mathit{child}}, P, \_)$ exists, meaning $P$ is not blocked.
+By the Kripke inheritance semantics (Definition~4.4), $P$ holds in $W_{\mathit{child}}$
+whenever it holds in an accessible parent and is not overridden.
+Thus $\mathcal{M}, W_{\mathit{child}} \models P$.
+\end{proof}
+
+\begin{theorem}[Completeness]
+\label{thm:completeness}
+If $\mathcal{M}, W \models P$ and $P$ is expressible in the ontology, then
+$\mistaber \vdash \mathit{holds}(P, W)$.
+
+That is, all propositions that semantically hold in a world are derivable by \mistaber{}.
+\end{theorem}
+
+\begin{proof}
+We prove completeness via the stable model characterization of ASP semantics.
+
+Let $\Pi$ be the \mistaber{} logic program and $S$ its unique stable model (uniqueness
+follows from the stratified nature of the program---see Theorem~\ref{thm:termination}).
+The stable model $S$ is the minimal model satisfying all rules under the
+Gelfond-Lifschitz reduct.
+
+Suppose $\mathcal{M}, W \models P$. By the semantics of truth in a world
+(Definition~4.4), either:
+
+\textbf{Case 1:} $P$ is explicitly asserted in $W$. Then $\mathit{asserts}(W, P)$
+is a fact, and $\mathit{holds}(P, W) \in S$ by the base rule.
+
+\textbf{Case 2:} $P$ is inherited from an accessible world $W'$ and not overridden.
+Then $\mathit{accessible}(W, W')$ holds, $\mathcal{M}, W' \models P$, and no
+override blocks $P$. By induction on the depth of the accessibility chain
+(finite by DAG structure), $\mathit{holds}(P, W') \in S$. Since
+$\mathit{overridden}(P, W) \notin S$ (no override fact exists), the inheritance
+rule fires and $\mathit{holds}(P, W) \in S$.
+
+The correspondence between $S$ and derivability ($\Pi \vdash \phi$ iff $\phi \in S$)
+is standard in ASP semantics, completing the proof.
+\end{proof}
+
+\subsection{Termination and Decidability}
+\label{sec:proofs-decide}
+
+We now establish the computational properties ensuring \mistaber{} queries always
+complete and return definitive answers.
+
+\begin{theorem}[Termination]
+\label{thm:termination}
+All \mistaber{} queries terminate in finite time.
+\end{theorem}
+
+\begin{proof}
+Termination follows from three structural properties of the \mistaber{} program:
+
+\textbf{(1) Finite World Graph:} The world graph $\mathcal{G}$ is a finite DAG with
+$|W| = 7$ worlds. The \texttt{accessible/2} relation contains at most $|W|^2 = 49$
+edges (in practice, 7 edges). The \texttt{accessible\_transitive/2} closure is
+bounded by $|W|^2$.
+
+\textbf{(2) Finite Domains:} The ontology defines 29 sorts with finitely many
+ground instances. Each predicate has bounded arity (maximum 5 arguments), yielding
+a finite Herbrand base. Let $n$ be the maximum domain size across all sorts;
+the grounded program size is $O(n^5 \cdot |W|)$.
+
+\textbf{(3) Stratified Negation:} The program is stratified---negation only occurs
+in \texttt{not overridden/2}, where \texttt{overridden/2} depends only on
+\texttt{override/3} facts, not on \texttt{holds/2}. This eliminates cycles through
+negation, ensuring a unique stable model computable by iterative fixpoint.
+
+The \texttt{holds/2} derivation terminates because: (a) the base case requires
+only fact lookup; (b) the recursive case strictly decreases along the finite
+DAG (from child to parent); (c) transitive closure over a finite DAG is bounded.
+
+\clingo{}'s grounding phase is polynomial in the Herbrand base size, and solving
+for stratified programs is polynomial in the grounded program size. Total
+complexity is $O(n^5 \cdot |W|)$ where $n$ bounds domain cardinality.
+\end{proof}
+
+\begin{theorem}[Decidability]
+\label{thm:decidability}
+The entailment problem ``Does $\mathit{holds}(P, W)$?'' is decidable for all
+ground propositions $P$ and worlds $W$.
+\end{theorem}
+
+\begin{proof}
+Decidability reduces to stable model computation for finite normal logic programs.
+
+Given a query $\mathit{holds}(P, W)$:
+\begin{enumerate}
+  \item Ground the \mistaber{} program $\Pi$ over the finite Herbrand universe.
+        By Theorem~\ref{thm:termination}, this produces a finite ground program $\Pi_G$.
+
+  \item Compute the stable model $S$ of $\Pi_G$. For stratified programs, $S$ is
+        unique and computable in polynomial time via bottom-up evaluation.
+
+  \item Check membership: $\mathit{holds}(P, W) \in S$.
+\end{enumerate}
+
+Each step is decidable: grounding is syntactic substitution over finite domains;
+stable model computation for stratified programs uses iterative fixpoint; set
+membership is trivially decidable. The composition of decidable procedures is
+decidable.
+
+Note that \mistaber{} avoids features that would compromise decidability:
+no function symbols (preventing infinite terms), no recursive aggregates
+(preventing non-terminating fixpoints), and no disjunctive heads (ensuring
+unique stable models for our stratified fragment).
+\end{proof}
+
+\begin{corollary}[Query Complexity]
+\label{cor:complexity}
+Given a fixed ontology schema, query answering in \mistaber{} is in \textsc{P}
+with respect to the size of the instance data.
+\end{corollary}
+
+This follows directly from the stratified nature of the program, which places
+it in the polynomial-time fragment of ASP. The practical import is that adding
+new food instances, mixtures, or rule citations scales linearly, while the
+world structure and inheritance semantics contribute only constant overhead.
