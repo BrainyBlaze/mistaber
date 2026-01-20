@@ -1,1 +1,67 @@
-% Placeholder - to be filled
+\section{The \mistaber{} System}
+\label{sec:system}
+
+This section presents the \mistaber{} system architecture, formal ontology,
+domain-specific language, and reasoning mechanisms.
+
+\subsection{Architecture Overview}
+\label{sec:system-arch}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    layer/.style={rectangle, draw, minimum width=8cm, minimum height=0.8cm, align=center},
+    component/.style={rectangle, draw, minimum width=2.2cm, minimum height=0.6cm, font=\small}
+]
+  % Layers
+  \node[layer] (user) {User Layer: CLI / API};
+  \node[layer, below=of user] (engine) {Engine Layer: HsrsEngine};
+  \node[layer, below=of engine] (compiler) {Compiler Pipeline};
+  \node[layer, below=of compiler] (ontology) {Ontology Layer};
+  \node[layer, below=of ontology] (solver) {Solver Layer: Clingo};
+
+  % Arrows
+  \draw[->, thick] (user) -- (engine);
+  \draw[->, thick] (engine) -- (compiler);
+  \draw[->, thick] (compiler) -- (ontology);
+  \draw[->, thick] (ontology) -- (solver);
+
+  % Component detail for compiler
+  \node[component, right=0.5cm of compiler, yshift=0.5cm] (parser) {Parser};
+  \node[component, right=of parser] (norm) {Normalizer};
+  \node[component, below=0.3cm of parser] (tc) {Type Checker};
+  \node[component, right=of tc] (emit) {ASP Emitter};
+
+  \draw[->] (parser) -- (norm);
+  \draw[->] (norm) -- (tc);
+  \draw[->] (tc) -- (emit);
+\end{tikzpicture}
+\caption{\mistaber{} system architecture with five-layer stack and compiler pipeline detail.}
+\label{fig:architecture}
+\end{figure}
+
+\Cref{fig:architecture} shows the layered architecture:
+
+\paragraph{User Layer}
+Command-line interface and Python API for queries, world activation,
+and result explanation. Users specify which ``world'' (authority) they follow.
+
+\paragraph{Engine Layer}
+The \texttt{HsrsEngine} class coordinates reasoning: loading ontology files,
+managing world state, dispatching queries to the solver, and formatting results.
+
+\paragraph{Compiler Pipeline}
+\hll{} source files pass through: (1) \emph{Parser}: concrete syntax to AST;
+(2) \emph{Normalizer}: desugar surface forms; (3) \emph{Type Checker}: validate
+sorts and predicate arities; (4) \emph{ASP Emitter}: generate Clingo-compatible
+logic programs.
+
+\paragraph{Ontology Layer}
+The formal ontology comprising sorts, predicates, world definitions, and
+domain rules. Organized into schema (types), base (fundamental categories),
+corpus (specific laws), and interpretations (commentator modifications).
+
+\paragraph{Solver Layer}
+\clingo{} computes stable models of the grounded program. Query results
+are extracted from stable model atoms.
