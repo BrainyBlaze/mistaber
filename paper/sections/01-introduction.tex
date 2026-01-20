@@ -85,33 +85,30 @@ This paper makes the following contributions:
 \begin{enumerate}
   \item \textbf{Kripke semantics for legal pluralism}: The first application
     of modal possible-world semantics to model multiple coexisting legal
-    authorities with inheritance (\Cref{sec:system-kripke}).
-
-  \item \textbf{Deontic logic extensions}: Novel madrega (normative level)
-    predicates capturing the d'oraita/d'rabanan/minhag/chumra hierarchy
-    (\Cref{sec:system-ontology}).
-
-  \item \textbf{Formal upper ontology}: A complete ontology for halachic
-    concepts spanning physical substances, normative statuses, and
-    classification hierarchies (\Cref{sec:system-ontology}).
-
-  \item \textbf{Multi-world inheritance}: Formal semantics for truth
-    propagation across world hierarchies with override mechanisms
+    authorities with inheritance and multi-world truth propagation
     (\Cref{sec:system-kripke}).
 
-  \item \textbf{ASP encoding}: A complete Answer Set Programming
-    implementation enabling practical reasoning (\Cref{sec:system-hll}).
+  \item \textbf{Domain-specific language and formal ontology}: \hll{} provides
+    a surface syntax for encoding halakhic rules with mandatory source citations,
+    compiled to Answer Set Programming, built atop a formal upper ontology
+    capturing halachic concepts with deontic madrega levels
+    (\Cref{sec:system-ontology,sec:system-hll}).
 
-  \item \textbf{Safek calculus}: Formal treatment of uncertainty with
-    propagation rules and resolution policies (\Cref{sec:system-safek}).
+  \item \textbf{Interpretation layer}: Modeling how later commentators modify
+    base rulings through condition additions, scope expansions, and exception
+    handling at rule granularity (\Cref{sec:system-interp}).
 
-  \item \textbf{Provenance preservation}: Every derived ruling carries
-    a complete chain of sources through the explain() mechanism
-    (\Cref{sec:proofs-provenance}).
+  \item \textbf{Safek calculus}: Formal treatment of uncertainty distinguishing
+    doubt levels with appropriate resolution policies (\textit{safek d'oraita
+    l'chumra}, \textit{safek d'rabanan l'kula}) (\Cref{sec:system-safek}).
 
-  \item \textbf{Interpretation layer}: Modeling how commentators modify
-    base rulings through conditions and scope changes
-    (\Cref{sec:system-interp}).
+  \item \textbf{Provenance preservation}: Every derived ruling maintains
+    a complete chain of halakhic sources through the explain() mechanism,
+    ensuring scholarly auditability (\Cref{sec:proofs-provenance}).
+
+  \item \textbf{Comprehensive evaluation}: Demonstration on Yoreh De'ah 87
+    covering \textit{basar b'chalav}, achieving 99.6\% test coverage across
+    495 cases, 7 worlds, and 2 commentators (\Cref{sec:evaluation}).
 \end{enumerate}
 
 % === 1.5 Paper Organization ===
