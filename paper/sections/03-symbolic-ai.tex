@@ -1,1 +1,119 @@
-% Placeholder - to be filled
+\section{Why Symbolic AI? The Limits of Generative Approaches}
+\label{sec:symbolic-ai}
+
+Before presenting \mistaber{}, we address a natural question: why not use
+modern large language models (LLMs) with retrieval-augmented generation (RAG)?
+This section argues that while LLMs excel at many tasks, normative reasoning
+requires capabilities they fundamentally lack.
+
+\subsection{The LLM+RAG Paradigm}
+\label{sec:symbolic-llm}
+
+The LLM+RAG approach combines:
+\begin{enumerate}
+  \item \textbf{Retrieval}: Query a vector database of source documents
+  \item \textbf{Augmentation}: Include retrieved passages in the prompt
+  \item \textbf{Generation}: LLM produces answer conditioned on context
+\end{enumerate}
+
+For halachic queries, this might embed Shulchan Aruch text, retrieve relevant
+sections for a question like ``Can I cook fish in milk?'', and generate
+a response based on those passages.
+
+While seemingly powerful, this approach fails on every requirement for
+rigorous normative reasoning.
+
+\subsection{Fundamental Limitations for Normative Reasoning}
+\label{sec:symbolic-limitations}
+
+\begin{table}[t]
+\centering
+\caption{LLM+RAG Limitations for Normative Reasoning}
+\label{tab:llm-limitations}
+\begin{tabular}{@{}lp{6cm}@{}}
+\toprule
+\textbf{Requirement} & \textbf{LLM+RAG Failure Mode} \\
+\midrule
+Determinism & Temperature variance, prompt sensitivity---same question yields different answers \\
+\addlinespace
+Context capacity & Full reasoning chain (sources $\to$ principles $\to$ application) exceeds any context window \\
+\addlinespace
+World model persistence & No mechanism for tracking ``I follow Ashkenazi tradition'' across queries \\
+\addlinespace
+Logical reasoning & Token prediction $\neq$ modus ponens, transitivity, or other inference rules \\
+\addlinespace
+Negation-as-failure & Closed World Assumption has no autoregressive equivalent \\
+\addlinespace
+Provenance integrity & Hallucination is architectural---cannot guarantee cited sources exist \\
+\addlinespace
+Formal verification & Black box with no proof certificates \\
+\addlinespace
+Combinatorial retrieval & Multi-factor queries (substance + temperature + vessel + authority) defeat chunking \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:llm-limitations} summarizes the fundamental mismatches between
+LLM capabilities and normative reasoning requirements. We elaborate on
+the most critical:
+
+\paragraph{Non-Determinism}
+Normative systems require that identical queries yield identical answers.
+LLMs are inherently stochastic; even with temperature=0, implementation
+details cause variance. A user asking the same question twice should not
+receive contradictory rulings.
+
+\paragraph{Lack of World Models}
+\mistaber{} maintains explicit world states---which authorities the user follows,
+which rules have been established, which safek conditions are active.
+LLMs have no persistent state between calls and no mechanism to reason
+about ``in world $W$, proposition $P$ holds.''
+
+\paragraph{Token Prediction vs. Logical Inference}
+Consider the inference chain:
+\begin{enumerate}
+  \item Beef is basar (meat)
+  \item Basar with chalav (dairy) is prohibited d'oraita
+  \item This is beef with milk
+  \item Therefore: prohibited d'oraita
+\end{enumerate}
+
+This requires: (1) class membership, (2) universal rule application,
+(3) conjunction identification, (4) modus ponens. LLMs approximate this
+statistically but cannot \emph{guarantee} correct inference.
+
+\paragraph{Provenance Failure}
+When \mistaber{} reports ``prohibited per Shulchan Aruch YD 87:1'', this is
+verifiable---the rule exists and the derivation is traceable. LLMs
+routinely cite non-existent sources or misattribute positions. For normative
+systems, false provenance is not a minor error but a category failure.
+
+\paragraph{Closed World Assumption}
+Halachic reasoning often requires: ``If no permission is stated, it is prohibited.''
+This Closed World Assumption is native to ASP (negation-as-failure) but has
+no equivalent in autoregressive generation. An LLM cannot reliably reason
+about the \emph{absence} of information.
+
+\subsection{The Case for Formal Methods}
+\label{sec:symbolic-case}
+
+Symbolic AI offers what LLMs cannot:
+
+\begin{itemize}
+  \item \textbf{Determinism}: Same query, same answer, every time
+  \item \textbf{Auditability}: Every conclusion traces to explicit rules and sources
+  \item \textbf{Formal verification}: Provable soundness, completeness, termination
+  \item \textbf{Explicit world models}: Multi-authority states maintained precisely
+  \item \textbf{Compositional reasoning}: Complex queries decompose correctly
+\end{itemize}
+
+The trade-off is manual encoding: every rule must be explicitly formalized.
+We argue this is a \emph{feature}, not a bug. The encoding process forces
+careful analysis of sources, reveals ambiguities, and produces a verifiable
+artifact. The human effort invested creates a knowledge base that can be
+formally reasoned about, extended, and critiqued---unlike an opaque neural
+network.
+
+\mistaber{} does not preclude LLM assistance in the encoding process or in
+explaining results to users. Our argument is narrower: the \emph{reasoning
+engine} must be symbolic to provide the guarantees normative systems require.
