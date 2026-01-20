@@ -1,1 +1,22 @@
-% Placeholder - to be filled
+% Abstract: ~200 words
+Legal systems with multiple competing authorities---where the question ``Is X permitted?''
+has no single answer---pose fundamental challenges for computational reasoning.
+Existing approaches to computational law assume a single authoritative source,
+while large language models lack the determinism, provenance tracking, and
+formal verification required for normative reasoning.
+
+We present \mistaber{}, a symbolic AI system for multi-authority normative reasoning
+in Jewish law (halacha). Our contributions include: (1) the first application of
+Kripke semantics to model multiple legal authorities (poskim) as possible worlds
+with inheritance relationships; (2) a formal upper ontology capturing halachic
+concepts across physical, normative, and classification domains; (3) \hll{}, a
+domain-specific language for encoding legal rules with provenance; (4) an Answer
+Set Programming implementation enabling non-monotonic reasoning with negation-as-failure;
+(5) a safek (doubt) calculus for principled uncertainty handling; and
+(6) an interpretation layer modeling how later commentators modify earlier rulings.
+
+We demonstrate \mistaber{} on six sections of the Shulchan Aruch covering
+basar b'chalav (meat and dairy) laws, achieving 99.6\% test coverage across
+495 test cases spanning 7 worlds and 2 commentators. Our system produces
+deterministic, auditable rulings with complete provenance chains, establishing
+computational halacha as a rigorous research domain.
