@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+
+% === Packages ===
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% === Custom Commands ===
+\newcommand{\mistaber}{\textsc{Mistaber}}
+\newcommand{\hll}{\textsc{HLL}}
+\newcommand{\asp}{\textsc{ASP}}
+\newcommand{\clingo}{\textsc{Clingo}}
+
+% === Theorem Environments ===
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+% === Listings Style for ASP ===
+\lstdefinelanguage{ASP}{
+  keywords={not, #show, #defined, #const},
+  keywordstyle=\color{blue}\bfseries,
+  comment=[l]{\%},
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{red},
+  sensitive=true
+}
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray}
+}
+
+% === Document Info ===
+\title{\mistaber: It Stands to Reason\\[0.5em]
+\large Kripke Semantics and Answer Set Programming for\\
+Multi-Authority Normative Reasoning in Computational Halacha}
+
+\author{
+  Anonymous Author(s)\\
+  \texttt{anonymous@example.com}
+}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+% Abstract goes here (~200 words)
+\input{sections/00-abstract}
+\end{abstract}
+
+% === Main Sections ===
+\input{sections/01-introduction}
+\input{sections/02-background}
+\input{sections/03-symbolic-ai}
+\input{sections/04-system}
+\input{sections/05-formal-properties}
+\input{sections/06-evaluation}
+\input{sections/07-related-work}
+\input{sections/08-future-work}
+\input{sections/09-conclusion}
+
+% === Bibliography ===
+\bibliographystyle{plain}
+\bibliography{references}
+
+% === Appendices ===
+\appendix
+\input{appendices/A-glossary}
+\input{appendices/B-predicates}
+\input{appendices/C-proofs}
+\input{appendices/D-grammar}
+
+\end{document}
