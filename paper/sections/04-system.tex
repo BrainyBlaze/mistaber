@@ -134,3 +134,71 @@ Each predicate is classified as CWA or OWA:
 This distinction is crucial: asking ``Is X prohibited?'' under CWA returns
 false (permitted) if no prohibition is derivable, while under OWA it returns
 unknown.
+
+\subsection{\hll{}: The Halachic Logic Language}
+\label{sec:system-hll}
+
+\hll{} provides a domain-specific surface syntax for encoding halachic rules,
+designed for readability while compiling to ASP.
+
+\paragraph{Core Directives}
+\hll{} uses four primary directives:
+
+\begin{lstlisting}[language=ASP, caption={HLL directive examples}]
+@world mechaber {
+  % Rules for Mechaber's world
+}
+
+@rule basar_b_chalav {
+  @makor "YD 87:1"
+  @madrega d_oraita
+
+  assur(mix(X, Y), achiila) :-
+    isa(X, beheima),
+    isa(Y, chalav).
+}
+\end{lstlisting}
+
+\begin{itemize}
+  \item \texttt{@world}: Declares a possible world (authority)
+  \item \texttt{@rule}: Names a rule with mandatory metadata
+  \item \texttt{@makor}: Source citation (required)
+  \item \texttt{@madrega}: Normative level (d\_oraita, d\_rabanan, minhag, chumra)
+\end{itemize}
+
+\paragraph{Surface Syntax Expansions}
+\hll{} desugars readable forms to explicit predicates:
+
+\begin{table}[h]
+\centering
+\caption{Surface syntax expansions}
+\label{tab:syntax}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Surface Form} & \textbf{Expansion} \\
+\midrule
+\texttt{assur(X, A)} & \texttt{has\_status(X, assur, A)} \\
+\texttt{mutar(X, A)} & \texttt{has\_status(X, mutar, A)} \\
+\texttt{isa(X, C)} & \texttt{food\_instance(X, C)} \\
+\texttt{mix(X, Y)} & \texttt{mixture(M), component(M, X), component(M, Y)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Compilation Pipeline}
+The compiler transforms \hll{} through four stages:
+
+\begin{enumerate}
+  \item \textbf{Parser}: Tokenizes and builds AST from surface syntax
+  \item \textbf{Normalizer}: Expands macros, resolves imports
+  \item \textbf{Type Checker}: Validates sort assignments, predicate arities,
+    required metadata presence
+  \item \textbf{ASP Emitter}: Generates Clingo-compatible output with world-scoping
+\end{enumerate}
+
+The type checker enforces that:
+\begin{itemize}
+  \item Every \texttt{@rule} has \texttt{@makor} and \texttt{@madrega}
+  \item Predicate arguments match declared sorts
+  \item World references exist in the world graph
+\end{itemize}
