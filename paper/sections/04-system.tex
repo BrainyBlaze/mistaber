@@ -202,3 +202,113 @@ The type checker enforces that:
   \item Predicate arguments match declared sorts
   \item World references exist in the world graph
 \end{itemize}
+
+\subsection{Multi-World Kripke Semantics}
+\label{sec:system-kripke}
+
+We model halachic authorities as possible worlds in a Kripke structure,
+with accessibility representing inheritance.
+
+\begin{definition}[Authority World Graph]
+The \mistaber{} world graph is a DAG $\mathcal{G} = \langle W, \rightarrow \rangle$ where:
+\begin{itemize}
+  \item $W = \{\text{base}, \text{mechaber}, \text{rema}, \text{gra}, \text{ashk\_mb}, \text{ashk\_ah}, \text{sefardi\_yo}\}$
+  \item $\rightarrow$ is the ``inherits from'' relation
+\end{itemize}
+\end{definition}
+
+The 7-world DAG captures major halachic traditions:
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+    node distance=1.2cm and 1.5cm,
+    world/.style={circle, draw, minimum size=0.8cm, font=\footnotesize}
+]
+  % Tier 1: Base
+  \node[world] (base) {B};
+
+  % Tier 2: Primary authorities (all from base)
+  \node[world, above left=1.3cm and 0.8cm of base] (mech) {M};
+  \node[world, above=1.3cm of base] (rema) {R};
+  \node[world, above right=1.3cm and 0.8cm of base] (gra) {G};
+
+  % Tier 3: Modern authorities
+  \node[world, above=1.2cm of mech] (syo) {YO};
+  \node[world, above=1.2cm of rema] (amb) {MB};
+  \node[world, above right=1.2cm and 0.3cm of rema] (aah) {AH};
+
+  % Tier 2 arrows (from base)
+  \draw[->] (mech) -- (base);
+  \draw[->] (rema) -- (base);
+  \draw[->] (gra) -- (base);
+
+  % Tier 3 arrows
+  \draw[->] (syo) -- (mech);   % Sefardi from Mechaber only
+  \draw[->] (amb) -- (rema);   % MB from Rema only
+  \draw[->] (aah) -- (rema);   % AH from Rema
+  \draw[->] (aah) -- (gra);    % AH also from Gra (diamond)
+\end{tikzpicture}
+\caption{World inheritance DAG. B=Base, M=Mechaber, R=Rema, G=Gra, MB=Ashk-MB, AH=Ashk-AH, YO=Sefardi-YO. Arrows point from child to parent (accessibility direction).}
+\label{fig:worlds}
+\end{figure}
+
+\begin{definition}[Truth in a World]
+A proposition $P$ \emph{holds} in world $W$, written $\text{holds}(P, W)$, iff:
+\begin{enumerate}
+  \item $P$ is explicitly asserted in $W$, or
+  \item $P$ holds in some $W'$ where $W \rightarrow W'$, and $P$ is not overridden in $W$
+\end{enumerate}
+\end{definition}
+
+This gives us inheritance with override:
+
+\begin{lstlisting}[language=ASP, caption={Kripke inheritance rules}]
+% Explicit assertion
+holds(P, W) :- asserts(W, P), world(W).
+
+% Inheritance from accessible (parent) world
+holds(P, W_child) :-
+    accessible(W_child, W_parent),
+    holds(P, W_parent),
+    not overridden(P, W_child).
+
+% Override blocks inheritance
+overridden(P, W) :-
+    override(W, P, _).
+\end{lstlisting}
+
+\paragraph{Diamond Inheritance}
+When a world inherits from multiple parents (e.g., ashk\_ah inherits from both
+Rema and Gra), we face potential conflicts. Our semantics resolve this:
+
+\begin{theorem}[Diamond Confluence]
+\label{thm:diamond}
+If $P$ holds in multiple parents of $W$, and none override it,
+then $P$ holds uniquely in $W$ (not duplicated).
+\end{theorem}
+
+\begin{proof}
+The \texttt{holds/2} predicate is idempotent---deriving $\text{holds}(P, W)$
+via multiple inheritance paths yields a single atom. Overrides from any
+parent block inheritance uniformly.
+\end{proof}
+
+\paragraph{Machloket (Disagreement)}
+When authorities disagree, both positions coexist:
+
+\begin{lstlisting}[language=ASP, caption={Machloket representation}]
+% Mechaber prohibits fish with dairy (sakana - health danger)
+asserts(mechaber, issur(achiila, M, sakana)) :-
+    is_dag_chalav_mixture(M).
+
+% Rema permits fish with dairy (no sakana concern)
+override(rema, issur(achiila, M, sakana), permitted) :-
+    is_dag_chalav_mixture(M).
+asserts(rema, heter(achiila, M)) :-
+    is_dag_chalav_mixture(M).
+
+% Query in different worlds yields different results
+?- holds(issur(achiila, fish_milk, sakana), mechaber).  % true
+?- holds(heter(achiila, fish_milk), rema).              % true
+\end{lstlisting}
