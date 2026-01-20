@@ -40,7 +40,7 @@ By the induction hypothesis, $\mathcal{M}, W_{\mathit{parent}} \models P$. The
 \texttt{accessible/2} fact encodes $W_{\mathit{child}} R W_{\mathit{parent}}$.
 The condition $\mathit{not\ overridden}(P, W_{\mathit{child}})$ ensures no
 $\mathit{override}(W_{\mathit{child}}, P, \_)$ exists, meaning $P$ is not blocked.
-By the Kripke inheritance semantics (Definition~4.4), $P$ holds in $W_{\mathit{child}}$
+By the Kripke inheritance semantics (Definition~4.3), $P$ holds in $W_{\mathit{child}}$
 whenever it holds in an accessible parent and is not overridden.
 Thus $\mathcal{M}, W_{\mathit{child}} \models P$.
 \end{proof}
@@ -62,7 +62,7 @@ The stable model $S$ is the minimal model satisfying all rules under the
 Gelfond-Lifschitz reduct.
 
 Suppose $\mathcal{M}, W \models P$. By the semantics of truth in a world
-(Definition~4.4), either:
+(Definition~4.3), either:
 
 \textbf{Case 1:} $P$ is explicitly asserted in $W$. Then $\mathit{asserts}(W, P)$
 is a fact, and $\mathit{holds}(P, W) \in S$ by the base rule.
