@@ -1,1 +1,55 @@
-% Placeholder - to be filled
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have presented \mistaber{} (from Hebrew \textit{mistaber}, ``it stands to reason''),
+a symbolic AI system for multi-authority normative reasoning in Jewish law. Our work
+makes six principal contributions:
+
+\begin{enumerate}
+  \item \textbf{Kripke semantics adaptation}: We introduced the first application of
+        possible-world semantics to model multiple legal authorities as distinct
+        worlds with inheritance relations, enabling representational plurality
+        without logical contradiction.
+
+  \item \textbf{Domain-specific language}: \hll{} provides a surface syntax for
+        encoding halakhic rules with mandatory source citations and normative
+        levels, compiled to Answer Set Programming for practical reasoning.
+
+  \item \textbf{Interpretation layer}: We formalized how later commentators modify
+        earlier rulings through condition additions, scope expansions, and
+        exception handling---operating at rule granularity rather than world level.
+
+  \item \textbf{Safek calculus}: Our principled treatment of uncertainty distinguishes
+        doubt levels and applies appropriate resolution policies (\textit{safek d'oraita
+        l'chumra}, \textit{safek d'rabanan l'kula}).
+
+  \item \textbf{Provenance preservation}: Every derived ruling maintains a complete
+        chain of halakhic sources (\textit{makor}), ensuring scholarly auditability
+        and distinguishing \mistaber{} from opaque reasoning systems.
+
+  \item \textbf{Comprehensive evaluation}: We demonstrated the system on six
+        \textit{simanim} of Yoreh De'ah (87--92) covering \textit{basar b'chalav},
+        achieving 99.6\% test coverage across 495 cases, 7 worlds, and 2 commentators.
+\end{enumerate}
+
+We established formal guarantees essential for normative reasoning: soundness and
+completeness ensure fidelity to encoded Kripke semantics; termination and decidability
+guarantee computational tractability; confluence prevents contradictory derivations
+within worlds; and provenance preservation maintains source chains throughout inference.
+
+While developed for halakha, the \mistaber{} architecture generalizes to other
+multi-authority normative systems. Islamic \textit{fiqh} exhibits similar plurality
+across \textit{madhahib} (schools of law); canon law involves layered authorities
+from papal decrees to local ordinances; and indigenous legal systems often feature
+overlapping customary authorities. The Kripke semantics framework and interpretation
+layer provide a principled foundation for computational modeling of such domains.
+
+\section*{Acknowledgments}
+
+% TODO: Add acknowledgments for funding sources, institutional support, and
+% individuals who contributed to this work.
+
+\section*{Data Availability}
+
+% TODO: Add statement regarding availability of code, ontology files, and test
+% suite. Include repository URL and licensing information.
