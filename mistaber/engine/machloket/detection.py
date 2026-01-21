@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from core.engine.engine import HsrsEngine
+    from mistaber.engine.engine import HsrsEngine
 
 
 @dataclass

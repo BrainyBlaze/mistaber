@@ -13,10 +13,10 @@ Available Commands:
     machloket - Find disputes between halachic authorities
 
 Usage:
-    from core.cli import cli
+    from mistaber.cli import cli
 
     # Or use the main() entry point
-    from core.cli import main
+    from mistaber.cli import main
     main()
 
 Example CLI Usage:
@@ -24,6 +24,6 @@ Example CLI Usage:
     hsrs -o ./core/ontology -f json compare "status(X, Y)"
 """
 
-from core.cli.main import cli, main
+from mistaber.cli.main import cli, main
 
 __all__ = ["cli", "main"]

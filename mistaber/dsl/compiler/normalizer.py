@@ -11,7 +11,7 @@ Surface forms (Hebrew-friendly):
 """
 from typing import Optional
 from dataclasses import dataclass, field
-from core.dsl.compiler.parser import ParseResult, Fact, Rule, Atom
+from mistaber.dsl.compiler.parser import ParseResult, Fact, Rule, Atom
 
 
 class NormalizationError(Exception):

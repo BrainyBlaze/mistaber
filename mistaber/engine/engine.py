@@ -9,9 +9,9 @@ try:
 except ImportError:
     raise ImportError("clingo is required. Install with: pip install clingo")
 
-from core.engine.kripke import WorldManager
-from core.engine.completeness import CompletenessChecker, MissingFact
-from core.engine.config import EngineConfig
+from mistaber.engine.kripke import WorldManager
+from mistaber.engine.completeness import CompletenessChecker, MissingFact
+from mistaber.engine.config import EngineConfig
 
 
 class HsrsEngine:
@@ -679,7 +679,7 @@ class HsrsEngine:
             >>> result = engine.explain("world(base)", world="base")
             >>> print(result["tree"])
         """
-        from core.engine.xclingo_explain import XclingoExplainer
+        from mistaber.engine.xclingo_explain import XclingoExplainer
 
         world = world or self.default_world
         explainer = XclingoExplainer(self.ontology_path)

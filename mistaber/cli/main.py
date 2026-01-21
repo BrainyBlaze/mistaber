@@ -79,7 +79,7 @@ class CLIContext:
             )
 
         try:
-            from core.engine import HsrsEngine
+            from mistaber.engine import HsrsEngine
             return HsrsEngine(self.ontology_path)
         except ImportError as e:
             raise click.ClickException(
@@ -597,7 +597,7 @@ def machloket(
         world_list = [w.strip() for w in worlds.split(",") if w.strip()]
 
     try:
-        from core.engine.machloket import MachloketDetector
+        from mistaber.engine.machloket import MachloketDetector
 
         detector = MachloketDetector(engine)
 

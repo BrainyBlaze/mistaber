@@ -7,9 +7,9 @@ This module provides explanation generation for HSRS derivations:
 - DerivationNode: Node structure for xclingo derivation trees
 """
 
-from core.engine.explain.derivation import Derivation, DerivationBuilder
-from core.engine.explain.formatter import ExplanationFormatter
-from core.engine.xclingo_explain import XclingoExplainer, DerivationNode
+from mistaber.engine.explain.derivation import Derivation, DerivationBuilder
+from mistaber.engine.explain.formatter import ExplanationFormatter
+from mistaber.engine.xclingo_explain import XclingoExplainer, DerivationNode
 
 __all__ = [
     "Derivation",

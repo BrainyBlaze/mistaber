@@ -4,10 +4,10 @@ Provides a simple interface to compile HLL to ASP.
 """
 from pathlib import Path
 from typing import Union, List
-from core.dsl.compiler.parser import HLLParser, ParseError
-from core.dsl.compiler.type_checker import TypeChecker, TypeCheckError
-from core.dsl.compiler.normalizer import Normalizer, NormalizationError
-from core.dsl.compiler.emitter import ASPEmitter, EmitterError
+from mistaber.dsl.compiler.parser import HLLParser, ParseError
+from mistaber.dsl.compiler.type_checker import TypeChecker, TypeCheckError
+from mistaber.dsl.compiler.normalizer import Normalizer, NormalizationError
+from mistaber.dsl.compiler.emitter import ASPEmitter, EmitterError
 
 
 class CompileError(Exception):

@@ -1,7 +1,7 @@
 """Human-readable explanation formatting."""
 
 from typing import List
-from core.engine.explain.derivation import Derivation
+from mistaber.engine.explain.derivation import Derivation
 
 
 class ExplanationFormatter:

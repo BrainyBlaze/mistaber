@@ -330,7 +330,7 @@ class CompletenessChecker:
 
         # Try to load from the vocabulary registry
         try:
-            from core.dsl.vocabulary.registry import PredicateRegistry
+            from mistaber.dsl.vocabulary.registry import PredicateRegistry
 
             # Determine the base.yaml path from engine's ontology_path
             base_yaml = self._engine.ontology_path.parent / "dsl" / "vocabulary" / "base.yaml"

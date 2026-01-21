@@ -1,7 +1,7 @@
 """World management for Kripke semantics."""
 
 from typing import Dict, List, Optional, Set
-from core.engine.kripke.validation import WorldDAGValidator, CyclicWorldError
+from mistaber.engine.kripke.validation import WorldDAGValidator, CyclicWorldError
 
 
 class WorldNotFoundError(Exception):

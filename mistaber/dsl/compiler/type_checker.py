@@ -13,9 +13,9 @@ This module performs semantic analysis on parsed HLL programs to ensure:
 from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Literal, Optional
-from core.dsl.vocabulary import PredicateRegistry
-from core.dsl.vocabulary.registry import Predicate
-from core.dsl.compiler.parser import ParseResult, Atom, Fact
+from mistaber.dsl.vocabulary import PredicateRegistry
+from mistaber.dsl.vocabulary.registry import Predicate
+from mistaber.dsl.compiler.parser import ParseResult, Atom, Fact
 
 
 @dataclass

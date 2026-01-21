@@ -3,7 +3,7 @@ ASP Emitter for HLL.
 Transforms HLL AST to normalized ASP code.
 """
 from typing import List
-from core.dsl.compiler.parser import ParseResult, Rule, Fact, Atom
+from mistaber.dsl.compiler.parser import ParseResult, Rule, Fact, Atom
 
 
 class EmitterError(Exception):

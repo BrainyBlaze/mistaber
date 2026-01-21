@@ -4,7 +4,7 @@ from enum import IntEnum
 from typing import List, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from core.engine.explain.derivation import Derivation
+    from mistaber.engine.explain.derivation import Derivation
 
 
 class Certainty(IntEnum):
