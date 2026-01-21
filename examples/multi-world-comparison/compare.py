@@ -21,8 +21,8 @@ project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 try:
-    from core.engine import HsrsEngine
-    from core.engine.machloket import MachloketDetector
+    from mistaber.engine import HsrsEngine
+    from mistaber.engine.machloket import MachloketDetector
 except ImportError as e:
     print(f"Error: Could not import required modules: {e}")
     print("Make sure you're running from the repository root directory.")

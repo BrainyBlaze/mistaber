@@ -67,7 +67,7 @@ last_updated: 2026-01-19
 
 ```
 mistaber/
-├── core/
+├── mistaber/
 │   ├── cli/                 # Command-line interface
 │   │   └── main.py         # CLI entry point
 │   ├── engine/             # Reasoning engine

@@ -173,9 +173,9 @@ machloket(dag_chalav, mechaber, rema, M) :-
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 scenario = """
 % === Define foods ===
@@ -306,9 +306,9 @@ accessible(ashk_ah, gra).
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Fish + dairy scenario
 scenario = """
@@ -363,7 +363,7 @@ ashk_ah         -> PERMITTED
 Every rule has traceable sources:
 
 ```python
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Query all makor citations for YD 87 rules
 makorot = engine.query("makor(Rule, Source)")
@@ -396,7 +396,7 @@ A restaurant wants to know if a dish is compliant for both Ashkenazi and Sefardi
 ```python
 def check_compliance(mixture_scenario, target_worlds):
     """Check if a dish is compliant across multiple traditions."""
-    engine = HsrsEngine(Path("core/ontology"))
+    engine = HsrsEngine(Path("mistaber/ontology"))
 
     compliance = {}
     for world in target_worlds:
@@ -432,7 +432,7 @@ Generate a comparison table for teaching:
 ```python
 def generate_comparison_table():
     """Generate a teaching comparison table."""
-    engine = HsrsEngine(Path("core/ontology"))
+    engine = HsrsEngine(Path("mistaber/ontology"))
 
     mixtures = {
         "beef_milk": ("beheima", "chalav"),

@@ -15,15 +15,15 @@
 ## Task 1: World DAG Validation Module
 
 **Files:**
-- Create: `core/engine/kripke/__init__.py`
-- Create: `core/engine/kripke/validation.py`
+- Create: `mistaber/engine/kripke/__init__.py`
+- Create: `mistaber/engine/kripke/validation.py`
 - Create: `tests/engine/test_kripke_validation.py`
 
 **Step 1: Create package structure**
 
 ```bash
-mkdir -p core/engine/kripke
-touch core/engine/kripke/__init__.py
+mkdir -p mistaber/engine/kripke
+touch mistaber/engine/kripke/__init__.py
 ```
 
 **Step 2: Write failing test for cycle detection**
@@ -33,7 +33,7 @@ touch core/engine/kripke/__init__.py
 """Tests for Kripke world DAG validation."""
 
 import pytest
-from core.engine.kripke.validation import WorldDAGValidator, CyclicWorldError
+from mistaber.engine.kripke.validation import WorldDAGValidator, CyclicWorldError
 
 
 class TestWorldDAGValidator:
@@ -97,7 +97,7 @@ Expected: FAIL with "ModuleNotFoundError: No module named 'core.engine.kripke.va
 **Step 4: Write minimal implementation**
 
 ```python
-# core/engine/kripke/validation.py
+# mistaber/engine/kripke/validation.py
 """World DAG validation for Kripke semantics."""
 
 from collections import defaultdict
@@ -175,10 +175,10 @@ class WorldDAGValidator:
 **Step 5: Update __init__.py**
 
 ```python
-# core/engine/kripke/__init__.py
+# mistaber/engine/kripke/__init__.py
 """Kripke semantics module for multi-world reasoning."""
 
-from core.engine.kripke.validation import WorldDAGValidator, CyclicWorldError
+from mistaber.engine.kripke.validation import WorldDAGValidator, CyclicWorldError
 
 __all__ = ["WorldDAGValidator", "CyclicWorldError"]
 ```
@@ -191,7 +191,7 @@ Expected: 6 passed
 **Step 7: Commit**
 
 ```bash
-git add core/engine/kripke/ tests/engine/test_kripke_validation.py
+git add mistaber/engine/kripke/ tests/engine/test_kripke_validation.py
 git commit -m "feat(engine): add world DAG validation with cycle detection"
 ```
 
@@ -200,9 +200,9 @@ git commit -m "feat(engine): add world DAG validation with cycle detection"
 ## Task 2: World Manager Module
 
 **Files:**
-- Create: `core/engine/kripke/worlds.py`
+- Create: `mistaber/engine/kripke/worlds.py`
 - Create: `tests/engine/test_worlds.py`
-- Modify: `core/engine/kripke/__init__.py`
+- Modify: `mistaber/engine/kripke/__init__.py`
 
 **Step 1: Write failing tests for WorldManager**
 
@@ -211,8 +211,8 @@ git commit -m "feat(engine): add world DAG validation with cycle detection"
 """Tests for World Manager."""
 
 import pytest
-from core.engine.kripke.worlds import WorldManager, WorldNotFoundError
-from core.engine.kripke.validation import CyclicWorldError
+from mistaber.engine.kripke.worlds import WorldManager, WorldNotFoundError
+from mistaber.engine.kripke.validation import CyclicWorldError
 
 
 class TestWorldManager:
@@ -290,11 +290,11 @@ Expected: FAIL with "ModuleNotFoundError"
 **Step 3: Write minimal implementation**
 
 ```python
-# core/engine/kripke/worlds.py
+# mistaber/engine/kripke/worlds.py
 """World management for Kripke semantics."""
 
 from typing import Dict, List, Optional, Set
-from core.engine.kripke.validation import WorldDAGValidator, CyclicWorldError
+from mistaber.engine.kripke.validation import WorldDAGValidator, CyclicWorldError
 
 
 class WorldNotFoundError(Exception):
@@ -416,11 +416,11 @@ class WorldManager:
 **Step 4: Update __init__.py**
 
 ```python
-# core/engine/kripke/__init__.py
+# mistaber/engine/kripke/__init__.py
 """Kripke semantics module for multi-world reasoning."""
 
-from core.engine.kripke.validation import WorldDAGValidator, CyclicWorldError
-from core.engine.kripke.worlds import WorldManager, WorldNotFoundError
+from mistaber.engine.kripke.validation import WorldDAGValidator, CyclicWorldError
+from mistaber.engine.kripke.worlds import WorldManager, WorldNotFoundError
 
 __all__ = [
     "WorldDAGValidator",
@@ -438,7 +438,7 @@ Expected: 8 passed
 **Step 6: Commit**
 
 ```bash
-git add core/engine/kripke/ tests/engine/test_worlds.py
+git add mistaber/engine/kripke/ tests/engine/test_worlds.py
 git commit -m "feat(engine): add WorldManager for DAG management"
 ```
 
@@ -447,9 +447,9 @@ git commit -m "feat(engine): add WorldManager for DAG management"
 ## Task 3: World Definition ASP Files
 
 **Files:**
-- Create: `core/ontology/worlds/base.lp`
-- Create: `core/ontology/worlds/mechaber.lp`
-- Create: `core/ontology/worlds/rema.lp`
+- Create: `mistaber/ontology/worlds/base.lp`
+- Create: `mistaber/ontology/worlds/mechaber.lp`
+- Create: `mistaber/ontology/worlds/rema.lp`
 - Create: `tests/engine/test_world_files.py`
 
 **Step 1: Write test for world file loading**
@@ -541,11 +541,11 @@ Expected: FAIL (directory doesn't exist)
 **Step 3: Create world definition files**
 
 ```bash
-mkdir -p core/ontology/worlds
+mkdir -p mistaber/ontology/worlds
 ```
 
 ```prolog
-% core/ontology/worlds/base.lp
+% mistaber/ontology/worlds/base.lp
 % Base world - common halachic ground from Shulchan Aruch
 
 % Declare this world
@@ -565,7 +565,7 @@ safek_policy(base, d_rabanan, l_kula).    % Rabbinic doubt -> lenient
 ```
 
 ```prolog
-% core/ontology/worlds/mechaber.lp
+% mistaber/ontology/worlds/mechaber.lp
 % Mechaber (R' Yosef Karo) - Author of Shulchan Aruch
 % Represents Sefardi tradition
 
@@ -584,7 +584,7 @@ accessible(mechaber, base).
 ```
 
 ```prolog
-% core/ontology/worlds/rema.lp
+% mistaber/ontology/worlds/rema.lp
 % Rema (R' Moshe Isserles) - Ashkenazi glosses on Shulchan Aruch
 % Represents Ashkenazi tradition
 
@@ -610,7 +610,7 @@ Expected: 7 passed
 **Step 5: Commit**
 
 ```bash
-git add core/ontology/worlds/ tests/engine/test_world_files.py
+git add mistaber/ontology/worlds/ tests/engine/test_world_files.py
 git commit -m "feat(ontology): add base world definition files"
 ```
 
@@ -619,8 +619,8 @@ git commit -m "feat(ontology): add base world definition files"
 ## Task 4: Basic HsrsEngine Shell
 
 **Files:**
-- Create: `core/engine/engine.py`
-- Modify: `core/engine/__init__.py`
+- Create: `mistaber/engine/engine.py`
+- Modify: `mistaber/engine/__init__.py`
 - Create: `tests/engine/test_engine.py`
 
 **Step 1: Write failing tests for basic engine**
@@ -638,7 +638,7 @@ try:
 except ImportError:
     CLINGO_AVAILABLE = False
 
-from core.engine.engine import HsrsEngine
+from mistaber.engine.engine import HsrsEngine
 
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
@@ -696,7 +696,7 @@ Expected: FAIL with "ModuleNotFoundError"
 **Step 3: Write minimal implementation**
 
 ```python
-# core/engine/engine.py
+# mistaber/engine/engine.py
 """HsrsEngine - Main interface for halachic reasoning."""
 
 from pathlib import Path
@@ -707,7 +707,7 @@ try:
 except ImportError:
     raise ImportError("clingo is required. Install with: pip install clingo")
 
-from core.engine.kripke import WorldManager
+from mistaber.engine.kripke import WorldManager
 
 
 class HsrsEngine:
@@ -812,10 +812,10 @@ class HsrsEngine:
 **Step 4: Update engine __init__.py**
 
 ```python
-# core/engine/__init__.py
+# mistaber/engine/__init__.py
 """HSRS Engine package."""
 
-from core.engine.engine import HsrsEngine
+from mistaber.engine.engine import HsrsEngine
 
 __all__ = ["HsrsEngine"]
 ```
@@ -828,7 +828,7 @@ Expected: 6 passed
 **Step 6: Commit**
 
 ```bash
-git add core/engine/ tests/engine/test_engine.py
+git add mistaber/engine/ tests/engine/test_engine.py
 git commit -m "feat(engine): add basic HsrsEngine with query interface"
 ```
 
@@ -837,7 +837,7 @@ git commit -m "feat(engine): add basic HsrsEngine with query interface"
 ## Task 5: Truth Propagation (Inheritance)
 
 **Files:**
-- Create: `core/ontology/worlds/kripke_rules.lp`
+- Create: `mistaber/ontology/worlds/kripke_rules.lp`
 - Create: `tests/engine/test_inheritance.py`
 
 **Step 1: Write failing tests for inheritance**
@@ -939,7 +939,7 @@ Expected: FAIL (kripke_rules.lp doesn't exist)
 **Step 3: Create Kripke rules file**
 
 ```prolog
-% core/ontology/worlds/kripke_rules.lp
+% mistaber/ontology/worlds/kripke_rules.lp
 % Kripke semantics rules for truth propagation
 
 % === Truth Propagation ===
@@ -979,7 +979,7 @@ Expected: 3 passed
 **Step 5: Commit**
 
 ```bash
-git add core/ontology/worlds/kripke_rules.lp tests/engine/test_inheritance.py
+git add mistaber/ontology/worlds/kripke_rules.lp tests/engine/test_inheritance.py
 git commit -m "feat(ontology): add Kripke truth propagation rules"
 ```
 
@@ -988,10 +988,10 @@ git commit -m "feat(ontology): add Kripke truth propagation rules"
 ## Task 6: Machloket Detection
 
 **Files:**
-- Create: `core/engine/machloket/__init__.py`
-- Create: `core/engine/machloket/detection.py`
+- Create: `mistaber/engine/machloket/__init__.py`
+- Create: `mistaber/engine/machloket/detection.py`
 - Create: `tests/engine/test_machloket.py`
-- Modify: `core/ontology/worlds/kripke_rules.lp`
+- Modify: `mistaber/ontology/worlds/kripke_rules.lp`
 
 **Step 1: Write failing tests for machloket detection**
 
@@ -1011,8 +1011,8 @@ except ImportError:
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
 
-from core.engine.engine import HsrsEngine
-from core.engine.machloket.detection import MachloketDetector, Machloket
+from mistaber.engine.engine import HsrsEngine
+from mistaber.engine.machloket.detection import MachloketDetector, Machloket
 
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
@@ -1064,23 +1064,23 @@ Expected: FAIL with "ModuleNotFoundError"
 **Step 3: Write minimal implementation**
 
 ```python
-# core/engine/machloket/__init__.py
+# mistaber/engine/machloket/__init__.py
 """Machloket (dispute) detection module."""
 
-from core.engine.machloket.detection import MachloketDetector, Machloket
+from mistaber.engine.machloket.detection import MachloketDetector, Machloket
 
 __all__ = ["MachloketDetector", "Machloket"]
 ```
 
 ```python
-# core/engine/machloket/detection.py
+# mistaber/engine/machloket/detection.py
 """Machloket detection for cross-world disputes."""
 
 from dataclasses import dataclass
 from typing import Dict, List, Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from core.engine.engine import HsrsEngine
+    from mistaber.engine.engine import HsrsEngine
 
 
 @dataclass
@@ -1202,7 +1202,7 @@ Expected: 2 passed
 **Step 5: Commit**
 
 ```bash
-git add core/engine/machloket/ tests/engine/test_machloket.py
+git add mistaber/engine/machloket/ tests/engine/test_machloket.py
 git commit -m "feat(engine): add machloket detection between worlds"
 ```
 
@@ -1211,8 +1211,8 @@ git commit -m "feat(engine): add machloket detection between worlds"
 ## Task 7: Safek Policy Module
 
 **Files:**
-- Create: `core/engine/safek/__init__.py`
-- Create: `core/engine/safek/policy.py`
+- Create: `mistaber/engine/safek/__init__.py`
+- Create: `mistaber/engine/safek/policy.py`
 - Create: `tests/engine/test_safek.py`
 
 **Step 1: Write failing tests for safek policy**
@@ -1222,7 +1222,7 @@ git commit -m "feat(engine): add machloket detection between worlds"
 """Tests for safek (doubt) handling."""
 
 import pytest
-from core.engine.safek.policy import SafekPolicy, SafekResolution
+from mistaber.engine.safek.policy import SafekPolicy, SafekResolution
 
 
 class TestSafekPolicy:
@@ -1267,16 +1267,16 @@ Expected: FAIL with "ModuleNotFoundError"
 **Step 3: Write minimal implementation**
 
 ```python
-# core/engine/safek/__init__.py
+# mistaber/engine/safek/__init__.py
 """Safek (doubt) handling module."""
 
-from core.engine.safek.policy import SafekPolicy, SafekResolution
+from mistaber.engine.safek.policy import SafekPolicy, SafekResolution
 
 __all__ = ["SafekPolicy", "SafekResolution"]
 ```
 
 ```python
-# core/engine/safek/policy.py
+# mistaber/engine/safek/policy.py
 """Safek policy definitions and resolution."""
 
 from enum import Enum
@@ -1348,7 +1348,7 @@ Expected: 5 passed
 **Step 5: Commit**
 
 ```bash
-git add core/engine/safek/ tests/engine/test_safek.py
+git add mistaber/engine/safek/ tests/engine/test_safek.py
 git commit -m "feat(engine): add safek policy module"
 ```
 
@@ -1357,8 +1357,8 @@ git commit -m "feat(engine): add safek policy module"
 ## Task 8: Explanation Derivation Trees
 
 **Files:**
-- Create: `core/engine/explain/__init__.py`
-- Create: `core/engine/explain/derivation.py`
+- Create: `mistaber/engine/explain/__init__.py`
+- Create: `mistaber/engine/explain/derivation.py`
 - Create: `tests/engine/test_explain.py`
 
 **Step 1: Write failing tests for derivation**
@@ -1368,7 +1368,7 @@ git commit -m "feat(engine): add safek policy module"
 """Tests for explanation generation."""
 
 import pytest
-from core.engine.explain.derivation import Derivation, DerivationBuilder
+from mistaber.engine.explain.derivation import Derivation, DerivationBuilder
 
 
 class TestDerivation:
@@ -1442,16 +1442,16 @@ Expected: FAIL with "ModuleNotFoundError"
 **Step 3: Write minimal implementation**
 
 ```python
-# core/engine/explain/__init__.py
+# mistaber/engine/explain/__init__.py
 """Explanation generation module."""
 
-from core.engine.explain.derivation import Derivation, DerivationBuilder
+from mistaber.engine.explain.derivation import Derivation, DerivationBuilder
 
 __all__ = ["Derivation", "DerivationBuilder"]
 ```
 
 ```python
-# core/engine/explain/derivation.py
+# mistaber/engine/explain/derivation.py
 """Derivation tree structures for explanation."""
 
 from dataclasses import dataclass, field
@@ -1560,7 +1560,7 @@ Expected: 4 passed
 **Step 5: Commit**
 
 ```bash
-git add core/engine/explain/ tests/engine/test_explain.py
+git add mistaber/engine/explain/ tests/engine/test_explain.py
 git commit -m "feat(engine): add derivation tree structures for explanation"
 ```
 

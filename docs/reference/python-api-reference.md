@@ -22,10 +22,10 @@ pip install mistaber clingo
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
 # Initialize engine with ontology path
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Simple query
 results = engine.query("world(X)")
@@ -65,10 +65,10 @@ class HsrsEngine:
 **Example:**
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
 engine = HsrsEngine(
-    ontology_path=Path("core/ontology"),
+    ontology_path=Path("mistaber/ontology"),
     default_world="mechaber"
 )
 ```
@@ -579,7 +579,7 @@ def find_machloket_between(
 
 **Example:**
 ```python
-from core.engine.machloket import MachloketDetector
+from mistaber.engine.machloket import MachloketDetector
 
 detector = MachloketDetector(engine)
 
@@ -665,14 +665,14 @@ Raised when:
 
 ```python
 # Main engine
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
 # Configuration
-from core.engine.config import EngineConfig
+from mistaber.engine.config import EngineConfig
 
 # Completeness checking
-from core.engine.completeness import CompletenessChecker, MissingFact
+from mistaber.engine.completeness import CompletenessChecker, MissingFact
 
 # Machloket detection
-from core.engine.machloket import MachloketDetector, Machloket
+from mistaber.engine.machloket import MachloketDetector, Machloket
 ```

@@ -114,7 +114,7 @@ $$\frac{safek(forbidden, w, act, f_{source}, ctx) \quad derives\_from\_safek(w, 
 
 ### 3.4 ASP Implementation
 
-**File:** `core/engine/safek.lp`
+**File:** `mistaber/engine/safek.lp`
 
 ```prolog
 % Unknown markers
@@ -407,7 +407,7 @@ safek(forbidden, W, Act, F_derived, Ctx) :-
 
 ### 10.1 Complete Safek Module
 
-**File:** `core/engine/safek.lp`
+**File:** `mistaber/engine/safek.lp`
 
 ```prolog
 % ============================================================

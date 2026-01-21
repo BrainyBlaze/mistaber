@@ -20,8 +20,8 @@
 ## Task 1: Safek ASP Rules (safek.lp)
 
 **Files:**
-- Create: `core/engine/safek.lp`
-- Modify: `core/engine/engine.py` (load safek.lp)
+- Create: `mistaber/engine/safek.lp`
+- Modify: `mistaber/engine/engine.py` (load safek.lp)
 - Create: `tests/engine/test_safek_asp.py`
 
 **Step 1: Write failing tests for safek ASP rules**
@@ -198,7 +198,7 @@ Expected: FAIL with "FileNotFoundError" (safek.lp doesn't exist)
 **Step 3: Create safek.lp with full implementation**
 
 ```prolog
-% core/engine/safek.lp
+% mistaber/engine/safek.lp
 % Safek (Uncertainty) Handling - Production Implementation
 % Per HSRS Design Doc Section 4.3
 
@@ -311,7 +311,7 @@ safek_resolved(W, Act, F, Ctx) :-
 
 **Step 4: Update engine.py to load safek.lp**
 
-Add to `_load_ontology()` method in `core/engine/engine.py` after loading worlds:
+Add to `_load_ontology()` method in `mistaber/engine/engine.py` after loading worlds:
 
 ```python
         # Load safek rules
@@ -328,7 +328,7 @@ Expected: 5 passed
 **Step 6: Commit**
 
 ```bash
-git add core/engine/safek.lp core/engine/engine.py tests/engine/test_safek_asp.py
+git add mistaber/engine/safek.lp mistaber/engine/engine.py tests/engine/test_safek_asp.py
 git commit -m "feat(engine): add production-grade ASP safek handling
 
 Implements Section 4.3 of design doc:
@@ -344,8 +344,8 @@ Implements Section 4.3 of design doc:
 ## Task 2: World Activation and Override Logic (priorities.lp)
 
 **Files:**
-- Create: `core/engine/priorities.lp`
-- Modify: `core/engine/engine.py` (load priorities.lp)
+- Create: `mistaber/engine/priorities.lp`
+- Modify: `mistaber/engine/engine.py` (load priorities.lp)
 - Create: `tests/engine/test_world_activation.py`
 
 **Step 1: Write failing tests**
@@ -585,7 +585,7 @@ Expected: FAIL with FileNotFoundError
 **Step 3: Create priorities.lp**
 
 ```prolog
-% core/engine/priorities.lp
+% mistaber/engine/priorities.lp
 % World Activation, Override Logic, and Priority Resolution
 % Per HSRS Design Doc Sections 7.2, 7.3, 7.4
 
@@ -730,7 +730,7 @@ Expected: All passed
 **Step 6: Commit**
 
 ```bash
-git add core/engine/priorities.lp core/engine/engine.py tests/engine/test_world_activation.py
+git add mistaber/engine/priorities.lp mistaber/engine/engine.py tests/engine/test_world_activation.py
 git commit -m "feat(engine): add rule activation, overrides, and diamond resolution
 
 Implements Design Doc Sections 7.2-7.4:
@@ -746,8 +746,8 @@ Implements Design Doc Sections 7.2-7.4:
 ## Task 3: asprin Preference Rules (preferences.lp)
 
 **Files:**
-- Create: `core/engine/preferences.lp`
-- Modify: `core/engine/engine.py` (add asprin integration)
+- Create: `mistaber/engine/preferences.lp`
+- Modify: `mistaber/engine/engine.py` (add asprin integration)
 - Create: `tests/engine/test_asprin.py`
 
 **Step 1: Write failing tests**
@@ -811,7 +811,7 @@ class TestAsprinPreferences:
 
     def test_engine_has_preferred_outcome_method(self):
         """Engine should have method to get preference-optimized outcome."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         assert hasattr(HsrsEngine, 'query_preferred'), \
             "Engine should have query_preferred method"
@@ -825,7 +825,7 @@ Expected: FAIL
 **Step 3: Create preferences.lp**
 
 ```prolog
-% core/engine/preferences.lp
+% mistaber/engine/preferences.lp
 % asprin Preference Specification for Deterministic Outcomes
 % Per HSRS Design Doc Section 9.2
 
@@ -1016,7 +1016,7 @@ Expected: Passed (or skipped if asprin not installed)
 **Step 6: Commit**
 
 ```bash
-git add core/engine/preferences.lp core/engine/engine.py tests/engine/test_asprin.py
+git add mistaber/engine/preferences.lp mistaber/engine/engine.py tests/engine/test_asprin.py
 git commit -m "feat(engine): add asprin preference-based outcome selection
 
 Implements Design Doc Section 9.2:
@@ -1031,9 +1031,9 @@ Implements Design Doc Section 9.2:
 ## Task 4: xclingo2 Integration (Replace ExplanationFormatter)
 
 **Files:**
-- Create: `core/engine/xclingo_explain.py`
-- Modify: `core/engine/engine.py` (add explain method)
-- Modify: `core/engine/explain/__init__.py`
+- Create: `mistaber/engine/xclingo_explain.py`
+- Modify: `mistaber/engine/engine.py` (add explain method)
+- Modify: `mistaber/engine/explain/__init__.py`
 - Create: `tests/engine/test_xclingo.py`
 
 **Step 1: Write failing tests**
@@ -1068,13 +1068,13 @@ class TestXclingoExplain:
 
     def test_engine_has_explain_method(self):
         """Engine should have explain() method."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         assert hasattr(HsrsEngine, 'explain'), "Engine should have explain method"
 
     def test_explain_returns_derivation_tree(self):
         """explain() should return derivation tree structure."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
 
@@ -1093,7 +1093,7 @@ class TestXclingoExplain:
     @pytest.mark.skipif(not XCLINGO_AVAILABLE, reason="xclingo not installed")
     def test_explain_uses_xclingo_traces(self):
         """Explanation should use xclingo2 trace annotations."""
-        from core.engine.xclingo_explain import XclingoExplainer
+        from mistaber.engine.xclingo_explain import XclingoExplainer
 
         explainer = XclingoExplainer(ONTOLOGY_PATH)
         assert explainer is not None
@@ -1101,7 +1101,7 @@ class TestXclingoExplain:
     @pytest.mark.skipif(not XCLINGO_AVAILABLE, reason="xclingo not installed")
     def test_explain_includes_makor(self):
         """Explanation should include source citations (makor)."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
 
@@ -1121,7 +1121,7 @@ Expected: FAIL
 **Step 3: Create xclingo_explain.py**
 
 ```python
-# core/engine/xclingo_explain.py
+# mistaber/engine/xclingo_explain.py
 """xclingo2-based explanation generation.
 
 Replaces the manual DerivationBuilder/ExplanationFormatter with
@@ -1371,7 +1371,7 @@ Add to HsrsEngine class:
         Returns:
             Dictionary with derivation tree and formatted text
         """
-        from core.engine.xclingo_explain import XclingoExplainer
+        from mistaber.engine.xclingo_explain import XclingoExplainer
 
         world = world or self.default_world
         explainer = XclingoExplainer(self.ontology_path)
@@ -1382,11 +1382,11 @@ Add to HsrsEngine class:
 **Step 5: Update explain/__init__.py**
 
 ```python
-# core/engine/explain/__init__.py
+# mistaber/engine/explain/__init__.py
 """Explanation generation module."""
 
-from core.engine.explain.derivation import Derivation, DerivationBuilder
-from core.engine.xclingo_explain import XclingoExplainer, DerivationNode
+from mistaber.engine.explain.derivation import Derivation, DerivationBuilder
+from mistaber.engine.xclingo_explain import XclingoExplainer, DerivationNode
 
 __all__ = [
     "Derivation",
@@ -1404,7 +1404,7 @@ Expected: Passed (or some skipped if xclingo not installed)
 **Step 7: Commit**
 
 ```bash
-git add core/engine/xclingo_explain.py core/engine/engine.py core/engine/explain/__init__.py tests/engine/test_xclingo.py
+git add mistaber/engine/xclingo_explain.py mistaber/engine/engine.py mistaber/engine/explain/__init__.py tests/engine/test_xclingo.py
 git commit -m "feat(engine): add xclingo2-based explanation generation
 
 Implements Design Doc Section 9.4:
@@ -1420,8 +1420,8 @@ Implements Design Doc Section 9.4:
 ## Task 5: Completeness Checking (completeness.py)
 
 **Files:**
-- Create: `core/engine/completeness.py`
-- Modify: `core/engine/engine.py` (add check_completeness)
+- Create: `mistaber/engine/completeness.py`
+- Modify: `mistaber/engine/engine.py` (add check_completeness)
 - Create: `tests/engine/test_completeness.py`
 
 **Step 1: Write failing tests**
@@ -1449,13 +1449,13 @@ class TestCompletenessChecker:
 
     def test_completeness_module_exists(self):
         """completeness.py should exist."""
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.completeness import CompletenessChecker
         assert CompletenessChecker is not None
 
     def test_check_completeness_with_all_facts(self):
         """Query with all required facts should be complete."""
-        from core.engine.completeness import CompletenessChecker
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -1479,8 +1479,8 @@ class TestCompletenessChecker:
 
     def test_check_completeness_missing_owa_predicate(self):
         """Query requiring OWA predicate without fact should be incomplete."""
-        from core.engine.completeness import CompletenessChecker
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -1504,8 +1504,8 @@ class TestCompletenessChecker:
 
     def test_check_returns_questions(self):
         """Incomplete query should return list of questions to ask."""
-        from core.engine.completeness import CompletenessChecker
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -1526,13 +1526,13 @@ class TestCompletenessChecker:
 
     def test_engine_has_check_completeness_method(self):
         """Engine should have check_completeness method."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         assert hasattr(HsrsEngine, 'check_completeness')
 
     def test_engine_query_with_completeness_check(self):
         """Engine.query() with check_completeness=True should verify first."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
 
@@ -1553,7 +1553,7 @@ Expected: FAIL
 **Step 3: Create completeness.py**
 
 ```python
-# core/engine/completeness.py
+# mistaber/engine/completeness.py
 """Query completeness checking for OWA predicates.
 
 Per HSRS Design Doc Section 4.4: Before inference, the engine checks
@@ -1783,7 +1783,7 @@ Add to HsrsEngine class:
         Returns:
             Tuple of (complete, missing_facts)
         """
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.completeness import CompletenessChecker
 
         checker = CompletenessChecker(self)
         return checker.check_completeness(query, facts)
@@ -1844,7 +1844,7 @@ Expected: Passed
 **Step 6: Commit**
 
 ```bash
-git add core/engine/completeness.py core/engine/engine.py tests/engine/test_completeness.py
+git add mistaber/engine/completeness.py mistaber/engine/engine.py tests/engine/test_completeness.py
 git commit -m "feat(engine): add query completeness checking
 
 Implements Design Doc Section 4.4:
@@ -1860,9 +1860,9 @@ Implements Design Doc Section 4.4:
 ## Task 6: CLI Query Interface
 
 **Files:**
-- Create: `core/cli/__init__.py`
-- Create: `core/cli/main.py`
-- Create: `core/cli/query.py`
+- Create: `mistaber/cli/__init__.py`
+- Create: `mistaber/cli/main.py`
+- Create: `mistaber/cli/query.py`
 - Create: `hsrs` (entry point script)
 - Modify: `pyproject.toml` or create `setup.py` (entry point)
 - Create: `tests/cli/test_cli.py`
@@ -1886,12 +1886,12 @@ class TestCLI:
 
     def test_cli_module_exists(self):
         """CLI module should exist."""
-        from core.cli.main import cli
+        from mistaber.cli.main import cli
         assert cli is not None
 
     def test_cli_help(self):
         """CLI should show help."""
-        from core.cli.main import cli
+        from mistaber.cli.main import cli
 
         runner = CliRunner()
         result = runner.invoke(cli, ["--help"])
@@ -1901,7 +1901,7 @@ class TestCLI:
 
     def test_cli_query_command(self):
         """CLI should have query command."""
-        from core.cli.main import cli
+        from mistaber.cli.main import cli
 
         runner = CliRunner()
         result = runner.invoke(cli, ["query", "--help"])
@@ -1911,7 +1911,7 @@ class TestCLI:
 
     def test_cli_query_with_world(self):
         """CLI query should accept --world option."""
-        from core.cli.main import cli
+        from mistaber.cli.main import cli
 
         runner = CliRunner()
         result = runner.invoke(cli, ["query", "world(X)", "--world", "base"])
@@ -1921,7 +1921,7 @@ class TestCLI:
 
     def test_cli_compare_command(self):
         """CLI should have compare command."""
-        from core.cli.main import cli
+        from mistaber.cli.main import cli
 
         runner = CliRunner()
         result = runner.invoke(cli, ["compare", "--help"])
@@ -1930,7 +1930,7 @@ class TestCLI:
 
     def test_cli_analyze_command(self):
         """CLI should have analyze command."""
-        from core.cli.main import cli
+        from mistaber.cli.main import cli
 
         runner = CliRunner()
         result = runner.invoke(cli, ["analyze", "--help"])
@@ -1939,7 +1939,7 @@ class TestCLI:
 
     def test_cli_explain_command(self):
         """CLI should have explain command."""
-        from core.cli.main import cli
+        from mistaber.cli.main import cli
 
         runner = CliRunner()
         result = runner.invoke(cli, ["explain", "--help"])
@@ -1948,7 +1948,7 @@ class TestCLI:
 
     def test_cli_completeness_check_flag(self):
         """CLI query should have --check-completeness flag."""
-        from core.cli.main import cli
+        from mistaber.cli.main import cli
 
         runner = CliRunner()
         result = runner.invoke(cli, ["query", "--help"])
@@ -1964,16 +1964,16 @@ Expected: FAIL (module not found)
 **Step 3: Create CLI module**
 
 ```python
-# core/cli/__init__.py
+# mistaber/cli/__init__.py
 """HSRS Command Line Interface."""
 
-from core.cli.main import cli
+from mistaber.cli.main import cli
 
 __all__ = ["cli"]
 ```
 
 ```python
-# core/cli/main.py
+# mistaber/cli/main.py
 """HSRS CLI main entry point.
 
 Provides command-line interface for halachic queries with:
@@ -2057,7 +2057,7 @@ def query(
 
         hsrs query "food_type(X, basar)" --check-completeness
     """
-    from core.engine.engine import HsrsEngine
+    from mistaber.engine.engine import HsrsEngine
 
     try:
         engine = HsrsEngine(ctx.obj["ontology"])
@@ -2108,7 +2108,7 @@ def compare(ctx, pattern: str, worlds: tuple):
 
         hsrs compare "forbidden(W, achiila, mixture_1, ctx_normal)"
     """
-    from core.engine.engine import HsrsEngine
+    from mistaber.engine.engine import HsrsEngine
 
     try:
         engine = HsrsEngine(ctx.obj["ontology"])
@@ -2154,7 +2154,7 @@ def analyze(ctx, scenario, world: str):
 
         echo "mixture(m1). contains(m1, beef). contains(m1, milk)." | hsrs analyze -
     """
-    from core.engine.engine import HsrsEngine
+    from mistaber.engine.engine import HsrsEngine
 
     try:
         engine = HsrsEngine(ctx.obj["ontology"])
@@ -2202,7 +2202,7 @@ def explain(ctx, atom: str, world: str, depth: int):
 
         hsrs explain "permitted(rema, achiila, fish_dairy, ctx_normal)" --world rema
     """
-    from core.engine.engine import HsrsEngine
+    from mistaber.engine.engine import HsrsEngine
 
     try:
         engine = HsrsEngine(ctx.obj["ontology"])
@@ -2247,8 +2247,8 @@ def machloket(ctx, pattern: str, world: str):
 
         hsrs machloket "status(fish_dairy, X)"
     """
-    from core.engine.engine import HsrsEngine
-    from core.engine.machloket.detection import MachloketDetector
+    from mistaber.engine.engine import HsrsEngine
+    from mistaber.engine.machloket.detection import MachloketDetector
 
     try:
         engine = HsrsEngine(ctx.obj["ontology"])
@@ -2301,7 +2301,7 @@ if __name__ == "__main__":
 #!/usr/bin/env python3
 # hsrs - HSRS CLI entry point
 
-from core.cli.main import main
+from mistaber.cli.main import main
 
 if __name__ == "__main__":
     main()
@@ -2324,7 +2324,7 @@ Expected: Passed
 **Step 7: Commit**
 
 ```bash
-git add core/cli/ tests/cli/ hsrs
+git add mistaber/cli/ tests/cli/ hsrs
 git commit -m "feat(cli): add production-grade CLI query interface
 
 Implements Design Doc Section 1 Query Interface:
@@ -2343,9 +2343,9 @@ Implements Design Doc Section 1 Query Interface:
 ## Task 7: Real Halachic Content (mechaber/rema rulings)
 
 **Files:**
-- Modify: `core/ontology/worlds/mechaber.lp`
-- Modify: `core/ontology/worlds/rema.lp`
-- Create: `core/ontology/corpus/yd_87/base.lp`
+- Modify: `mistaber/ontology/worlds/mechaber.lp`
+- Modify: `mistaber/ontology/worlds/rema.lp`
+- Create: `mistaber/ontology/corpus/yd_87/base.lp`
 - Create: `tests/integration/test_basar_bechalav.py`
 
 **Step 1: Write failing tests**
@@ -2363,7 +2363,7 @@ try:
 except ImportError:
     CLINGO_AVAILABLE = False
 
-from core.engine.engine import HsrsEngine
+from mistaber.engine.engine import HsrsEngine
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
@@ -2472,7 +2472,7 @@ Expected: Some failures (empty world files)
 **Step 3: Update mechaber.lp with real content**
 
 ```prolog
-% core/ontology/worlds/mechaber.lp
+% mistaber/ontology/worlds/mechaber.lp
 % Mechaber (R' Yosef Karo) - Sefardi tradition
 % Based on Shulchan Aruch Yoreh Deah
 
@@ -2572,7 +2572,7 @@ policy(mechaber, safek_rabanan, lenient).  % Safek d'rabanan l'kula
 **Step 4: Update rema.lp with real content**
 
 ```prolog
-% core/ontology/worlds/rema.lp
+% mistaber/ontology/worlds/rema.lp
 % Rema (R' Moshe Isserles) - Ashkenazi tradition
 % Glosses on Shulchan Aruch
 
@@ -2665,11 +2665,11 @@ policy(rema, ashkenazi_chumra, applies).
 **Step 5: Create corpus directory structure**
 
 ```bash
-mkdir -p core/ontology/corpus/yd_87
+mkdir -p mistaber/ontology/corpus/yd_87
 ```
 
 ```prolog
-% core/ontology/corpus/yd_87/base.lp
+% mistaber/ontology/corpus/yd_87/base.lp
 % YD Siman 87 - Basar Bechalav base rules
 % These are inherited by all worlds
 
@@ -2755,7 +2755,7 @@ Expected: Passed
 **Step 7: Commit**
 
 ```bash
-git add core/ontology/worlds/mechaber.lp core/ontology/worlds/rema.lp core/ontology/corpus/
+git add mistaber/ontology/worlds/mechaber.lp mistaber/ontology/worlds/rema.lp mistaber/ontology/corpus/
 git add tests/integration/test_basar_bechalav.py
 git commit -m "feat(ontology): add real halachic content for YD 87
 
@@ -2821,22 +2821,22 @@ class TestProductionGapsResolved:
 
     def test_cli_module_exists(self):
         """CLI module exists and is importable."""
-        from core.cli.main import cli
+        from mistaber.cli.main import cli
         assert cli is not None
 
     def test_completeness_module_exists(self):
         """Completeness checker exists."""
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.completeness import CompletenessChecker
         assert CompletenessChecker is not None
 
     def test_xclingo_explainer_exists(self):
         """xclingo explainer exists."""
-        from core.engine.xclingo_explain import XclingoExplainer
+        from mistaber.engine.xclingo_explain import XclingoExplainer
         assert XclingoExplainer is not None
 
     def test_engine_has_all_methods(self):
         """Engine has all required methods."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         required_methods = [
             "query",
@@ -2871,7 +2871,7 @@ class TestProductionGapsResolved:
 
     def test_full_query_workflow(self):
         """Test complete query workflow."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
@@ -2890,8 +2890,8 @@ class TestProductionGapsResolved:
 
     def test_machloket_detection_works(self):
         """Machloket detection finds real disputes."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.machloket.detection import MachloketDetector
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.machloket.detection import MachloketDetector
 
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
@@ -2913,7 +2913,7 @@ class TestProductionGapsResolved:
         result = subprocess.run(
             ["grep", "-rn", "TODO\\|FIXME\\|STUB\\|NotImplemented",
              "--include=*.py", "--include=*.lp",
-             "core/"],
+             "mistaber/"],
             capture_output=True,
             text=True,
             cwd=PROJECT_ROOT

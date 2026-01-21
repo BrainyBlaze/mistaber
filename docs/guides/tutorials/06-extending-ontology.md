@@ -33,7 +33,7 @@ This tutorial teaches you how to extend Mistaber's ontology by adding new foods,
 The ontology is organized as:
 
 ```
-core/ontology/
+mistaber/ontology/
 ├── schema/           # Type definitions and constraints
 │   ├── sorts.lp      # Basic sorts (food, vessel, world, etc.)
 │   ├── disjointness.lp

@@ -100,7 +100,7 @@ $$active\_in\_world(r, w) ∧ w' 𝐴^+ w ∧ ¬overridden\_in(r, w') → active
 
 ### 3.2 ASP Implementation
 
-**File:** `core/engine/priorities.lp`
+**File:** `mistaber/engine/priorities.lp`
 
 ```prolog
 % Direct activation
@@ -332,7 +332,7 @@ $$\quad ∧ ¬superseded(auth, rule, comm)$$
 
 ### 7.5 ASP Implementation
 
-**File:** `core/engine/interpretations.lp`
+**File:** `mistaber/engine/interpretations.lp`
 
 ```prolog
 % Commentator declarations
@@ -398,7 +398,7 @@ derives_in_world(W, Conclusion) :-
 
 ### 9.1 World Declarations
 
-**File:** `core/ontology/worlds/base.lp`
+**File:** `mistaber/ontology/worlds/base.lp`
 
 ```prolog
 world(base).
@@ -406,7 +406,7 @@ safek_policy(base, d_oraita, l_chumra).
 safek_policy(base, d_rabanan, l_kula).
 ```
 
-**File:** `core/ontology/worlds/rema.lp`
+**File:** `mistaber/ontology/worlds/rema.lp`
 
 ```prolog
 world(rema).
@@ -416,7 +416,7 @@ minhag_region(rema, ashkenaz).
 
 ### 9.2 Kripke Rules
 
-**File:** `core/ontology/worlds/kripke_rules.lp`
+**File:** `mistaber/ontology/worlds/kripke_rules.lp`
 
 ```prolog
 % Truth propagation
@@ -438,7 +438,7 @@ accessible_transitive(W1, W3) :-
 
 ### 9.3 Priority Rules
 
-**File:** `core/engine/priorities.lp`
+**File:** `mistaber/engine/priorities.lp`
 
 ```prolog
 % Ancestor relation

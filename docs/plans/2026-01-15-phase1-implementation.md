@@ -23,21 +23,21 @@ pip install lark pyyaml clingo pytest
 ## Task 1: Create Directory Structure
 
 **Files:**
-- Create: `core/` directory tree
+- Create: `mistaber/` directory tree
 
 **Step 1: Create all directories**
 
 ```bash
-mkdir -p core/ontology/schema
-mkdir -p core/ontology/base
-mkdir -p core/ontology/extensions
-mkdir -p core/dsl/vocabulary
-mkdir -p core/dsl/compiler
-mkdir -p core/dsl/builtins
-mkdir -p core/engine
-mkdir -p core/corpus/worlds/base
-mkdir -p core/corpus/yd
-mkdir -p core/processing
+mkdir -p mistaber/ontology/schema
+mkdir -p mistaber/ontology/base
+mkdir -p mistaber/ontology/extensions
+mkdir -p mistaber/dsl/vocabulary
+mkdir -p mistaber/dsl/compiler
+mkdir -p mistaber/dsl/builtins
+mkdir -p mistaber/engine
+mkdir -p mistaber/corpus/worlds/base
+mkdir -p mistaber/corpus/yd
+mkdir -p mistaber/processing
 mkdir -p data
 mkdir -p tests/ontology
 mkdir -p tests/dsl
@@ -48,13 +48,13 @@ mkdir -p tests/integration/gold_scenarios
 **Step 2: Create placeholder files**
 
 ```bash
-touch core/__init__.py
-touch core/ontology/__init__.py
-touch core/dsl/__init__.py
-touch core/dsl/compiler/__init__.py
-touch core/dsl/vocabulary/__init__.py
-touch core/engine/__init__.py
-touch core/processing/__init__.py
+touch mistaber/__init__.py
+touch mistaber/ontology/__init__.py
+touch mistaber/dsl/__init__.py
+touch mistaber/dsl/compiler/__init__.py
+touch mistaber/dsl/vocabulary/__init__.py
+touch mistaber/engine/__init__.py
+touch mistaber/processing/__init__.py
 touch tests/__init__.py
 touch tests/ontology/__init__.py
 touch tests/dsl/__init__.py
@@ -76,14 +76,14 @@ git commit -m "chore: initialize project directory structure"
 ## Task 2: Create Predicate Registry Schema
 
 **Files:**
-- Create: `core/dsl/vocabulary/base.yaml`
+- Create: `mistaber/dsl/vocabulary/base.yaml`
 
 **Step 1: Write the predicate registry**
 
 This registry must include ALL sorts and predicates from the design document.
 
 ```yaml
-# core/dsl/vocabulary/base.yaml
+# mistaber/dsl/vocabulary/base.yaml
 # Canonical predicate registry for HSRS
 # All predicates must be declared here with arity, sorts, and CWA/OWA flags
 
@@ -674,7 +674,7 @@ policy_values:
 **Step 2: Commit**
 
 ```bash
-git add core/dsl/vocabulary/base.yaml
+git add mistaber/dsl/vocabulary/base.yaml
 git commit -m "feat: add canonical predicate registry with all sorts and predicates"
 ```
 
@@ -683,7 +683,7 @@ git commit -m "feat: add canonical predicate registry with all sorts and predica
 ## Task 3: Create Registry Loader
 
 **Files:**
-- Create: `core/dsl/vocabulary/registry.py`
+- Create: `mistaber/dsl/vocabulary/registry.py`
 - Create: `tests/dsl/test_registry.py`
 
 **Step 1: Write the failing test**
@@ -691,7 +691,7 @@ git commit -m "feat: add canonical predicate registry with all sorts and predica
 ```python
 # tests/dsl/test_registry.py
 import pytest
-from core.dsl.vocabulary.registry import PredicateRegistry
+from mistaber.dsl.vocabulary.registry import PredicateRegistry
 
 def test_load_registry():
     registry = PredicateRegistry.load()
@@ -769,7 +769,7 @@ Expected: FAIL with "ModuleNotFoundError: No module named 'core.dsl.vocabulary.r
 **Step 3: Write the implementation**
 
 ```python
-# core/dsl/vocabulary/registry.py
+# mistaber/dsl/vocabulary/registry.py
 """
 Predicate registry loader and validator.
 Loads the canonical predicate definitions from base.yaml.
@@ -975,7 +975,7 @@ class PredicateRegistry:
 **Step 4: Create __init__.py for vocabulary**
 
 ```python
-# core/dsl/vocabulary/__init__.py
+# mistaber/dsl/vocabulary/__init__.py
 from .registry import PredicateRegistry, Predicate, Sort
 
 __all__ = ["PredicateRegistry", "Predicate", "Sort"]
@@ -992,7 +992,7 @@ Expected: All tests PASS
 **Step 6: Commit**
 
 ```bash
-git add core/dsl/vocabulary/registry.py core/dsl/vocabulary/__init__.py tests/dsl/test_registry.py
+git add mistaber/dsl/vocabulary/registry.py mistaber/dsl/vocabulary/__init__.py tests/dsl/test_registry.py
 git commit -m "feat: add predicate registry loader with sort validation"
 ```
 
@@ -1001,12 +1001,12 @@ git commit -m "feat: add predicate registry loader with sort validation"
 ## Task 4: Create HLL Grammar
 
 **Files:**
-- Create: `core/dsl/grammar.lark`
+- Create: `mistaber/dsl/grammar.lark`
 
 **Step 1: Write the Lark grammar**
 
 ```lark
-// core/dsl/grammar.lark
+// mistaber/dsl/grammar.lark
 // HLL (Halachic Logic Language) Grammar
 // Compiles to normalized ASP
 
@@ -1066,7 +1066,7 @@ NUMBER: /[0-9]+/
 **Step 2: Commit**
 
 ```bash
-git add core/dsl/grammar.lark
+git add mistaber/dsl/grammar.lark
 git commit -m "feat: add HLL grammar specification"
 ```
 
@@ -1075,7 +1075,7 @@ git commit -m "feat: add HLL grammar specification"
 ## Task 5: Create HLL Parser
 
 **Files:**
-- Create: `core/dsl/compiler/parser.py`
+- Create: `mistaber/dsl/compiler/parser.py`
 - Create: `tests/dsl/test_parser.py`
 
 **Step 1: Write the failing test**
@@ -1083,7 +1083,7 @@ git commit -m "feat: add HLL grammar specification"
 ```python
 # tests/dsl/test_parser.py
 import pytest
-from core.dsl.compiler.parser import HLLParser, ParseError
+from mistaber.dsl.compiler.parser import HLLParser, ParseError
 
 def test_parse_simple_fact():
     parser = HLLParser()
@@ -1150,7 +1150,7 @@ Expected: FAIL with "ModuleNotFoundError"
 **Step 3: Write the implementation**
 
 ```python
-# core/dsl/compiler/parser.py
+# mistaber/dsl/compiler/parser.py
 """
 HLL (Halachic Logic Language) Parser.
 Parses HLL source into an AST for further processing.
@@ -1320,7 +1320,7 @@ Expected: All tests PASS
 **Step 5: Commit**
 
 ```bash
-git add core/dsl/compiler/parser.py tests/dsl/test_parser.py
+git add mistaber/dsl/compiler/parser.py tests/dsl/test_parser.py
 git commit -m "feat: add HLL parser"
 ```
 
@@ -1329,7 +1329,7 @@ git commit -m "feat: add HLL parser"
 ## Task 6: Create Type Checker with Sort Enforcement
 
 **Files:**
-- Create: `core/dsl/compiler/type_checker.py`
+- Create: `mistaber/dsl/compiler/type_checker.py`
 - Create: `tests/dsl/test_type_checker.py`
 
 **Step 1: Write the failing test**
@@ -1337,8 +1337,8 @@ git commit -m "feat: add HLL parser"
 ```python
 # tests/dsl/test_type_checker.py
 import pytest
-from core.dsl.compiler.parser import HLLParser
-from core.dsl.compiler.type_checker import TypeChecker, TypeCheckError
+from mistaber.dsl.compiler.parser import HLLParser
+from mistaber.dsl.compiler.type_checker import TypeChecker, TypeCheckError
 
 @pytest.fixture
 def checker():
@@ -1435,15 +1435,15 @@ Expected: FAIL with "ModuleNotFoundError"
 **Step 3: Write the implementation**
 
 ```python
-# core/dsl/compiler/type_checker.py
+# mistaber/dsl/compiler/type_checker.py
 """
 Type checker for HLL.
 Validates predicates against the registry, including sort enforcement.
 """
 from dataclasses import dataclass
 from typing import Literal
-from core.dsl.vocabulary.registry import PredicateRegistry
-from core.dsl.compiler.parser import ParseResult, Atom
+from mistaber.dsl.vocabulary.registry import PredicateRegistry
+from mistaber.dsl.compiler.parser import ParseResult, Atom
 
 
 @dataclass
@@ -1606,7 +1606,7 @@ Expected: All tests PASS
 **Step 5: Commit**
 
 ```bash
-git add core/dsl/compiler/type_checker.py tests/dsl/test_type_checker.py
+git add mistaber/dsl/compiler/type_checker.py tests/dsl/test_type_checker.py
 git commit -m "feat: add HLL type checker with sort enforcement"
 ```
 
@@ -1615,7 +1615,7 @@ git commit -m "feat: add HLL type checker with sort enforcement"
 ## Task 7: Create DSL Normalizer
 
 **Files:**
-- Create: `core/dsl/compiler/normalizer.py`
+- Create: `mistaber/dsl/compiler/normalizer.py`
 - Create: `tests/dsl/test_normalizer.py`
 
 **Step 1: Write the failing test**
@@ -1623,8 +1623,8 @@ git commit -m "feat: add HLL type checker with sort enforcement"
 ```python
 # tests/dsl/test_normalizer.py
 import pytest
-from core.dsl.compiler.parser import HLLParser, Atom, Fact, Rule
-from core.dsl.compiler.normalizer import Normalizer
+from mistaber.dsl.compiler.parser import HLLParser, Atom, Fact, Rule
+from mistaber.dsl.compiler.normalizer import Normalizer
 
 @pytest.fixture
 def parser():
@@ -1701,7 +1701,7 @@ Expected: FAIL with "ModuleNotFoundError"
 **Step 3: Write the implementation**
 
 ```python
-# core/dsl/compiler/normalizer.py
+# mistaber/dsl/compiler/normalizer.py
 """
 HLL Normalizer.
 Transforms surface syntax to normalized ASP predicates.
@@ -1716,7 +1716,7 @@ Surface forms (Hebrew-friendly):
 """
 from dataclasses import dataclass, field
 from copy import deepcopy
-from core.dsl.compiler.parser import ParseResult, Fact, Rule, Atom
+from mistaber.dsl.compiler.parser import ParseResult, Fact, Rule, Atom
 
 
 class Normalizer:
@@ -1848,7 +1848,7 @@ Expected: All tests PASS
 **Step 5: Commit**
 
 ```bash
-git add core/dsl/compiler/normalizer.py tests/dsl/test_normalizer.py
+git add mistaber/dsl/compiler/normalizer.py tests/dsl/test_normalizer.py
 git commit -m "feat: add HLL normalizer for surface syntax expansion"
 ```
 
@@ -1857,7 +1857,7 @@ git commit -m "feat: add HLL normalizer for surface syntax expansion"
 ## Task 8: Create ASP Emitter
 
 **Files:**
-- Create: `core/dsl/compiler/emitter.py`
+- Create: `mistaber/dsl/compiler/emitter.py`
 - Create: `tests/dsl/test_emitter.py`
 
 **Step 1: Write the failing test**
@@ -1865,9 +1865,9 @@ git commit -m "feat: add HLL normalizer for surface syntax expansion"
 ```python
 # tests/dsl/test_emitter.py
 import pytest
-from core.dsl.compiler.parser import HLLParser
-from core.dsl.compiler.normalizer import Normalizer
-from core.dsl.compiler.emitter import ASPEmitter
+from mistaber.dsl.compiler.parser import HLLParser
+from mistaber.dsl.compiler.normalizer import Normalizer
+from mistaber.dsl.compiler.emitter import ASPEmitter
 
 @pytest.fixture
 def parser():
@@ -1953,12 +1953,12 @@ Expected: FAIL with "ModuleNotFoundError"
 **Step 3: Write the implementation**
 
 ```python
-# core/dsl/compiler/emitter.py
+# mistaber/dsl/compiler/emitter.py
 """
 ASP Emitter for HLL.
 Transforms HLL AST to normalized ASP code.
 """
-from core.dsl.compiler.parser import ParseResult, Rule, Fact, Atom
+from mistaber.dsl.compiler.parser import ParseResult, Rule, Fact, Atom
 
 
 class ASPEmitter:
@@ -2056,7 +2056,7 @@ Expected: All tests PASS
 **Step 5: Commit**
 
 ```bash
-git add core/dsl/compiler/emitter.py tests/dsl/test_emitter.py
+git add mistaber/dsl/compiler/emitter.py tests/dsl/test_emitter.py
 git commit -m "feat: add ASP emitter"
 ```
 
@@ -2065,7 +2065,7 @@ git commit -m "feat: add ASP emitter"
 ## Task 9: Create Compiler Facade
 
 **Files:**
-- Create: `core/dsl/compiler/compile.py`
+- Create: `mistaber/dsl/compiler/compile.py`
 - Create: `tests/dsl/test_compile.py`
 
 **Step 1: Write the failing test**
@@ -2073,7 +2073,7 @@ git commit -m "feat: add ASP emitter"
 ```python
 # tests/dsl/test_compile.py
 import pytest
-from core.dsl.compiler.compile import compile_hll, CompileError
+from mistaber.dsl.compiler.compile import compile_hll, CompileError
 
 def test_compile_valid_source():
     source = '''
@@ -2143,7 +2143,7 @@ def test_compile_file(tmp_path):
     hll_file = tmp_path / "test.hll"
     hll_file.write_text(source)
 
-    from core.dsl.compiler.compile import compile_hll_file
+    from mistaber.dsl.compiler.compile import compile_hll_file
     asp = compile_hll_file(hll_file)
     assert "food(chicken)." in asp
 ```
@@ -2159,17 +2159,17 @@ Expected: FAIL with "ModuleNotFoundError"
 **Step 3: Write the implementation**
 
 ```python
-# core/dsl/compiler/compile.py
+# mistaber/dsl/compiler/compile.py
 """
 HLL Compiler facade.
 Provides a simple interface to compile HLL to ASP.
 """
 from pathlib import Path
 from typing import Union
-from core.dsl.compiler.parser import HLLParser, ParseError
-from core.dsl.compiler.type_checker import TypeChecker, TypeCheckError
-from core.dsl.compiler.normalizer import Normalizer
-from core.dsl.compiler.emitter import ASPEmitter
+from mistaber.dsl.compiler.parser import HLLParser, ParseError
+from mistaber.dsl.compiler.type_checker import TypeChecker, TypeCheckError
+from mistaber.dsl.compiler.normalizer import Normalizer
+from mistaber.dsl.compiler.emitter import ASPEmitter
 
 
 class CompileError(Exception):
@@ -2251,7 +2251,7 @@ def compile_hll_file(
 **Step 4: Update compiler __init__.py**
 
 ```python
-# core/dsl/compiler/__init__.py
+# mistaber/dsl/compiler/__init__.py
 from .parser import HLLParser, ParseError, ParseResult, Atom, Fact, Rule
 from .type_checker import TypeChecker, TypeCheckError
 from .normalizer import Normalizer
@@ -2278,7 +2278,7 @@ Expected: All tests PASS
 **Step 6: Commit**
 
 ```bash
-git add core/dsl/compiler/compile.py core/dsl/compiler/__init__.py tests/dsl/test_compile.py
+git add mistaber/dsl/compiler/compile.py mistaber/dsl/compiler/__init__.py tests/dsl/test_compile.py
 git commit -m "feat: add HLL compiler facade with normalization"
 ```
 
@@ -2287,14 +2287,14 @@ git commit -m "feat: add HLL compiler facade with normalization"
 ## Task 10: Create Ontology Schema Files
 
 **Files:**
-- Create: `core/ontology/schema/sorts.lp`
-- Create: `core/ontology/schema/constraints.lp`
-- Create: `core/ontology/schema/disjointness.lp`
+- Create: `mistaber/ontology/schema/sorts.lp`
+- Create: `mistaber/ontology/schema/constraints.lp`
+- Create: `mistaber/ontology/schema/disjointness.lp`
 
 **Step 1: Write sorts.lp**
 
 ```prolog
-% core/ontology/schema/sorts.lp
+% mistaber/ontology/schema/sorts.lp
 % Sort declarations for HSRS ontology
 
 % === Physical domain sorts ===
@@ -2412,7 +2412,7 @@ policy_value(hefsed_merubeh, not_applies).
 **Step 2: Write constraints.lp**
 
 ```prolog
-% core/ontology/schema/constraints.lp
+% mistaber/ontology/schema/constraints.lp
 % Integrity constraints for HSRS ontology
 
 % Every food must have exactly one top-level classification
@@ -2459,7 +2459,7 @@ ancestor(W1, W3) :- inherits(W1, W2), ancestor(W2, W3).
 **Step 3: Write disjointness.lp**
 
 ```prolog
-% core/ontology/schema/disjointness.lp
+% mistaber/ontology/schema/disjointness.lp
 % Disjointness axioms for HSRS ontology
 
 % Food classification is mutually exclusive at top level
@@ -2496,7 +2496,7 @@ ancestor(W1, W3) :- inherits(W1, W2), ancestor(W2, W3).
 **Step 4: Commit**
 
 ```bash
-git add core/ontology/schema/sorts.lp core/ontology/schema/constraints.lp core/ontology/schema/disjointness.lp
+git add mistaber/ontology/schema/sorts.lp mistaber/ontology/schema/constraints.lp mistaber/ontology/schema/disjointness.lp
 git commit -m "feat: add ontology schema files with all sorts and constraints"
 ```
 
@@ -2505,18 +2505,18 @@ git commit -m "feat: add ontology schema files with all sorts and constraints"
 ## Task 11: Create Ontology Base Files
 
 **Files:**
-- Create: `core/ontology/base/substance.lp`
-- Create: `core/ontology/base/issur_types.lp`
-- Create: `core/ontology/base/madrega.lp`
-- Create: `core/ontology/base/status.lp`
-- Create: `core/ontology/base/context.lp`
-- Create: `core/ontology/base/shiur.lp`
-- Create: `core/ontology/base/temporal.lp`
+- Create: `mistaber/ontology/base/substance.lp`
+- Create: `mistaber/ontology/base/issur_types.lp`
+- Create: `mistaber/ontology/base/madrega.lp`
+- Create: `mistaber/ontology/base/status.lp`
+- Create: `mistaber/ontology/base/context.lp`
+- Create: `mistaber/ontology/base/shiur.lp`
+- Create: `mistaber/ontology/base/temporal.lp`
 
 **Step 1: Write substance.lp**
 
 ```prolog
-% core/ontology/base/substance.lp
+% mistaber/ontology/base/substance.lp
 % Substance-related predicates and rules
 
 % Include schema
@@ -2540,7 +2540,7 @@ classification_unknown(F) :- food(F), not known_food_type(F).
 **Step 2: Write issur_types.lp**
 
 ```prolog
-% core/ontology/base/issur_types.lp
+% mistaber/ontology/base/issur_types.lp
 % Issur (prohibition) type definitions and relationships
 
 % Base issur types (defined in schema)
@@ -2563,7 +2563,7 @@ issur_to_action(bishul, bishul).
 **Step 3: Write madrega.lp**
 
 ```prolog
-% core/ontology/base/madrega.lp
+% mistaber/ontology/base/madrega.lp
 % Normative level (madrega) definitions and relationships
 
 % Madrega hierarchy (defined in schema)
@@ -2591,7 +2591,7 @@ default_madrega(R, d_rabanan) :-
 **Step 4: Write status.lp**
 
 ```prolog
-% core/ontology/base/status.lp
+% mistaber/ontology/base/status.lp
 % Status modality definitions and relationships
 
 % Status types (defined in schema)
@@ -2624,7 +2624,7 @@ sakanah(F) :- food(F), has_sakanah_status(F).
 **Step 5: Write context.lp**
 
 ```prolog
-% core/ontology/base/context.lp
+% mistaber/ontology/base/context.lp
 % Context-related predicates and rules
 
 % Default context is normal
@@ -2656,7 +2656,7 @@ context_applies(ctx_normal) :- not context_applies(ctx_hefsed), not context_appl
 **Step 6: Write shiur.lp**
 
 ```prolog
-% core/ontology/base/shiur.lp
+% mistaber/ontology/base/shiur.lp
 % Measurement (shiur) definitions and rules
 
 % Shiur types (defined in schema)
@@ -2701,7 +2701,7 @@ below_shiur(F, S) :-
 **Step 7: Write temporal.lp**
 
 ```prolog
-% core/ontology/base/temporal.lp
+% mistaber/ontology/base/temporal.lp
 % Temporal reasoning predicates
 
 % Ben yomo: vessel used within 24 hours
@@ -2749,7 +2749,7 @@ is_yad_soledet(F) :-
 **Step 8: Commit**
 
 ```bash
-git add core/ontology/base/substance.lp core/ontology/base/issur_types.lp core/ontology/base/madrega.lp core/ontology/base/status.lp core/ontology/base/context.lp core/ontology/base/shiur.lp core/ontology/base/temporal.lp
+git add mistaber/ontology/base/substance.lp mistaber/ontology/base/issur_types.lp mistaber/ontology/base/madrega.lp mistaber/ontology/base/status.lp mistaber/ontology/base/context.lp mistaber/ontology/base/shiur.lp mistaber/ontology/base/temporal.lp
 git commit -m "feat: add all ontology base files"
 ```
 
@@ -2758,14 +2758,14 @@ git commit -m "feat: add all ontology base files"
 ## Task 12: Create DSL Builtins
 
 **Files:**
-- Create: `core/dsl/builtins/temporal.lp`
-- Create: `core/dsl/builtins/bitul.lp`
-- Create: `core/dsl/builtins/measures.lp`
+- Create: `mistaber/dsl/builtins/temporal.lp`
+- Create: `mistaber/dsl/builtins/bitul.lp`
+- Create: `mistaber/dsl/builtins/measures.lp`
 
 **Step 1: Write temporal.lp**
 
 ```prolog
-% core/dsl/builtins/temporal.lp
+% mistaber/dsl/builtins/temporal.lp
 % Temporal builtin rules for HLL
 
 % Re-export base temporal rules
@@ -2790,7 +2790,7 @@ status_changed_by_time(V, ben_yomo, eino_ben_yomo) :-
 **Step 2: Write bitul.lp**
 
 ```prolog
-% core/dsl/builtins/bitul.lp
+% mistaber/dsl/builtins/bitul.lp
 % Bitul (nullification) builtin rules for HLL
 
 % Standard bitul threshold
@@ -2839,7 +2839,7 @@ min_lo_batel(M) :-
 **Step 3: Write measures.lp**
 
 ```prolog
-% core/dsl/builtins/measures.lp
+% mistaber/dsl/builtins/measures.lp
 % Measurement builtin rules for HLL
 
 % Re-export shiur definitions
@@ -2874,7 +2874,7 @@ noten_taam(M, F) :-
 **Step 4: Commit**
 
 ```bash
-git add core/dsl/builtins/temporal.lp core/dsl/builtins/bitul.lp core/dsl/builtins/measures.lp
+git add mistaber/dsl/builtins/temporal.lp mistaber/dsl/builtins/bitul.lp mistaber/dsl/builtins/measures.lp
 git commit -m "feat: add DSL builtin rules"
 ```
 
@@ -2883,7 +2883,7 @@ git commit -m "feat: add DSL builtin rules"
 ## Task 13: Create Extensions README
 
 **Files:**
-- Create: `core/ontology/extensions/README.md`
+- Create: `mistaber/ontology/extensions/README.md`
 
 **Step 1: Write README.md**
 
@@ -2925,7 +2925,7 @@ new_concept(X) :- ...
 Run clingo to verify no conflicts:
 
 ```bash
-clingo core/ontology/schema/*.lp core/ontology/base/*.lp core/ontology/extensions/new_extension.lp --warn=none 0
+clingo mistaber/ontology/schema/*.lp mistaber/ontology/base/*.lp mistaber/ontology/extensions/new_extension.lp --warn=none 0
 ```
 
 Expected: SATISFIABLE
@@ -2996,7 +2996,7 @@ madrega(r_kitniyot, minhag).
 **Step 2: Commit**
 
 ```bash
-git add core/ontology/extensions/README.md
+git add mistaber/ontology/extensions/README.md
 git commit -m "docs: add ontology extensions protocol"
 ```
 
@@ -3015,7 +3015,7 @@ import pytest
 import subprocess
 from pathlib import Path
 
-ONTOLOGY_DIR = Path("core/ontology")
+ONTOLOGY_DIR = Path("mistaber/ontology")
 
 def run_clingo(files: list[Path], extra_args: list[str] = None) -> tuple[int, str, str]:
     """Run clingo on the given files and return (returncode, stdout, stderr)."""
@@ -3187,7 +3187,7 @@ import yaml
 from pathlib import Path
 
 SCENARIOS_DIR = Path("tests/integration/gold_scenarios")
-ONTOLOGY_DIR = Path("core/ontology")
+ONTOLOGY_DIR = Path("mistaber/ontology")
 
 def load_scenario(name: str) -> dict:
     """Load a gold scenario from YAML."""
@@ -3266,7 +3266,7 @@ Expected: All tests PASS
 **Step 2: Verify clingo loads all ontology files**
 
 ```bash
-clingo core/ontology/schema/*.lp core/ontology/base/*.lp --warn=none 0
+clingo mistaber/ontology/schema/*.lp mistaber/ontology/base/*.lp --warn=none 0
 ```
 
 Expected: "SATISFIABLE" with answer sets
@@ -3275,7 +3275,7 @@ Expected: "SATISFIABLE" with answer sets
 
 ```bash
 python -c "
-from core.dsl.compiler import compile_hll
+from mistaber.dsl.compiler import compile_hll
 
 source = '''
 @world(base)
@@ -3296,7 +3296,7 @@ Expected: Valid ASP output
 
 ```bash
 python -c "
-from core.dsl.compiler import compile_hll
+from mistaber.dsl.compiler import compile_hll
 
 source = '''
 @world(base)

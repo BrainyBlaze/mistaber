@@ -353,10 +353,10 @@ Welcome to the Mistaber documentation. This guide helps you find the right resou
 
 ## Quick Links
 
-- **Source Code**: `core/`
+- **Source Code**: `mistaber/`
 - **Tests**: `tests/`
 - **Examples**: `examples/`
-- **Ontology**: `core/ontology/`
+- **Ontology**: `mistaber/ontology/`
 
 ## Document Conventions
 
@@ -1317,7 +1317,7 @@ See [Modal Logic Foundations](../formal/01-modal-logic-foundations.md) for forma
 Each world is declared in ASP:
 
 ```prolog
-% core/ontology/worlds/mechaber.lp
+% mistaber/ontology/worlds/mechaber.lp
 world(mechaber).
 accessible(mechaber, base).
 ```
@@ -1480,7 +1480,7 @@ holds(Conclusion) :-
 ## File Organization
 
 ```
-core/ontology/worlds/
+mistaber/ontology/worlds/
 ├── base.lp           # Tier 1: Core Torah prohibitions
 ├── mechaber.lp       # Tier 2: Shulchan Aruch author
 ├── rema.lp           # Tier 2: Ashkenazi glosses
@@ -1490,7 +1490,7 @@ core/ontology/worlds/
 ├── sefardi_yo.lp     # Tier 3: Yalkut Yosef
 └── kripke_rules.lp   # Inheritance and activation rules
 
-core/ontology/interpretations/
+mistaber/ontology/interpretations/
 ├── shach.lp          # Sifsei Kohen interpretations
 └── taz.lp            # Turei Zahav interpretations
 ```
@@ -2745,8 +2745,8 @@ conflict(W, Phi) :-
 ### 7.1 ASP Realization
 
 The Kripke frame is implemented in:
-- `core/ontology/worlds/*.lp` - World declarations
-- `core/engine/priorities.lp` - Inheritance rules
+- `mistaber/ontology/worlds/*.lp` - World declarations
+- `mistaber/engine/priorities.lp` - Inheritance rules
 
 ### 7.2 Query Processing
 

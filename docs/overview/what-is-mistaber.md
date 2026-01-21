@@ -69,9 +69,9 @@ issur(achiila, m1, d_oraita) holds in mechaber because:
 Apply the correct safek (doubt) resolution based on normative level.
 
 ```python
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(ontology_path="./core/ontology")
+engine = HsrsEngine(ontology_path="./mistaber/ontology")
 
 # When food type is unknown, safek rules apply
 result = engine.query_with_completeness(

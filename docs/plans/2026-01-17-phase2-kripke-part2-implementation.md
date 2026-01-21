@@ -6,7 +6,7 @@
 
 **Architecture:** Extends the existing HsrsEngine with new query modes (compare, analyze), adds certainty tracking through derivations, and provides formatted explanation output. Builds on Tasks 1-8 completed in Part 1.
 
-**Tech Stack:** Python 3.11+, clingo (ASP solver), existing core/engine modules
+**Tech Stack:** Python 3.11+, clingo (ASP solver), existing mistaber/engine modules
 
 **Design Doc:** `docs/plans/2026-01-17-kripke-semantics-phase2-design.md`
 
@@ -15,8 +15,8 @@
 ## Task 9: Safek Propagation
 
 **Files:**
-- Create: `core/engine/safek/propagation.py`
-- Modify: `core/engine/safek/__init__.py`
+- Create: `mistaber/engine/safek/propagation.py`
+- Modify: `mistaber/engine/safek/__init__.py`
 - Create: `tests/engine/test_safek_propagation.py`
 
 **Step 1: Write failing tests for certainty propagation**
@@ -26,8 +26,8 @@
 """Tests for safek (doubt) propagation through derivations."""
 
 import pytest
-from core.engine.safek.propagation import CertaintyPropagator, Certainty
-from core.engine.explain.derivation import Derivation
+from mistaber.engine.safek.propagation import CertaintyPropagator, Certainty
+from mistaber.engine.explain.derivation import Derivation
 
 
 class TestCertainty:
@@ -96,14 +96,14 @@ Expected: FAIL with "ModuleNotFoundError"
 **Step 3: Write minimal implementation**
 
 ```python
-# core/engine/safek/propagation.py
+# mistaber/engine/safek/propagation.py
 """Certainty propagation through derivation chains."""
 
 from enum import IntEnum
 from typing import List, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from core.engine.explain.derivation import Derivation
+    from mistaber.engine.explain.derivation import Derivation
 
 
 class Certainty(IntEnum):
@@ -170,11 +170,11 @@ class CertaintyPropagator:
 **Step 4: Update __init__.py**
 
 ```python
-# core/engine/safek/__init__.py
+# mistaber/engine/safek/__init__.py
 """Safek (doubt) handling module."""
 
-from core.engine.safek.policy import SafekPolicy, SafekResolution
-from core.engine.safek.propagation import CertaintyPropagator, Certainty
+from mistaber.engine.safek.policy import SafekPolicy, SafekResolution
+from mistaber.engine.safek.propagation import CertaintyPropagator, Certainty
 
 __all__ = ["SafekPolicy", "SafekResolution", "CertaintyPropagator", "Certainty"]
 ```
@@ -187,7 +187,7 @@ Expected: 5 passed
 **Step 6: Commit**
 
 ```bash
-git add core/engine/safek/ tests/engine/test_safek_propagation.py
+git add mistaber/engine/safek/ tests/engine/test_safek_propagation.py
 git commit -m "feat(engine): add certainty propagation through derivations"
 ```
 
@@ -196,7 +196,7 @@ git commit -m "feat(engine): add certainty propagation through derivations"
 ## Task 10: Comparative Query Mode
 
 **Files:**
-- Modify: `core/engine/engine.py`
+- Modify: `mistaber/engine/engine.py`
 - Create: `tests/engine/test_compare.py`
 
 **Step 1: Write failing tests for compare mode**
@@ -214,7 +214,7 @@ try:
 except ImportError:
     CLINGO_AVAILABLE = False
 
-from core.engine.engine import HsrsEngine
+from mistaber.engine.engine import HsrsEngine
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
@@ -269,7 +269,7 @@ Expected: FAIL with "AttributeError: 'HsrsEngine' object has no attribute 'compa
 
 **Step 3: Add compare() method to engine**
 
-Add this method to `core/engine/engine.py` after the `query()` method:
+Add this method to `mistaber/engine/engine.py` after the `query()` method:
 
 ```python
     def compare(
@@ -349,7 +349,7 @@ Expected: 3 passed
 **Step 5: Commit**
 
 ```bash
-git add core/engine/engine.py tests/engine/test_compare.py
+git add mistaber/engine/engine.py tests/engine/test_compare.py
 git commit -m "feat(engine): add comparative query mode"
 ```
 
@@ -358,7 +358,7 @@ git commit -m "feat(engine): add comparative query mode"
 ## Task 11: Push Mode (Scenario Analysis)
 
 **Files:**
-- Modify: `core/engine/engine.py`
+- Modify: `mistaber/engine/engine.py`
 - Create: `tests/engine/test_analyze.py`
 
 **Step 1: Write failing tests for analyze mode**
@@ -376,7 +376,7 @@ try:
 except ImportError:
     CLINGO_AVAILABLE = False
 
-from core.engine.engine import HsrsEngine
+from mistaber.engine.engine import HsrsEngine
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
@@ -431,7 +431,7 @@ Expected: FAIL with "AttributeError: 'HsrsEngine' object has no attribute 'analy
 
 **Step 3: Add analyze() method to engine**
 
-Add this method to `core/engine/engine.py`:
+Add this method to `mistaber/engine/engine.py`:
 
 ```python
     def analyze(
@@ -501,7 +501,7 @@ Expected: 3 passed
 **Step 5: Commit**
 
 ```bash
-git add core/engine/engine.py tests/engine/test_analyze.py
+git add mistaber/engine/engine.py tests/engine/test_analyze.py
 git commit -m "feat(engine): add scenario analysis (push mode)"
 ```
 
@@ -510,8 +510,8 @@ git commit -m "feat(engine): add scenario analysis (push mode)"
 ## Task 12: Explanation Formatter
 
 **Files:**
-- Create: `core/engine/explain/formatter.py`
-- Modify: `core/engine/explain/__init__.py`
+- Create: `mistaber/engine/explain/formatter.py`
+- Modify: `mistaber/engine/explain/__init__.py`
 - Create: `tests/engine/test_formatter.py`
 
 **Step 1: Write failing tests for formatter**
@@ -521,8 +521,8 @@ git commit -m "feat(engine): add scenario analysis (push mode)"
 """Tests for explanation formatting."""
 
 import pytest
-from core.engine.explain.derivation import Derivation
-from core.engine.explain.formatter import ExplanationFormatter
+from mistaber.engine.explain.derivation import Derivation
+from mistaber.engine.explain.formatter import ExplanationFormatter
 
 
 class TestExplanationFormatter:
@@ -598,11 +598,11 @@ Expected: FAIL with "ModuleNotFoundError"
 **Step 3: Write minimal implementation**
 
 ```python
-# core/engine/explain/formatter.py
+# mistaber/engine/explain/formatter.py
 """Human-readable explanation formatting."""
 
 from typing import List
-from core.engine.explain.derivation import Derivation
+from mistaber.engine.explain.derivation import Derivation
 
 
 class ExplanationFormatter:
@@ -677,11 +677,11 @@ class ExplanationFormatter:
 **Step 4: Update __init__.py**
 
 ```python
-# core/engine/explain/__init__.py
+# mistaber/engine/explain/__init__.py
 """Explanation generation module."""
 
-from core.engine.explain.derivation import Derivation, DerivationBuilder
-from core.engine.explain.formatter import ExplanationFormatter
+from mistaber.engine.explain.derivation import Derivation, DerivationBuilder
+from mistaber.engine.explain.formatter import ExplanationFormatter
 
 __all__ = ["Derivation", "DerivationBuilder", "ExplanationFormatter"]
 ```
@@ -694,7 +694,7 @@ Expected: 4 passed
 **Step 6: Commit**
 
 ```bash
-git add core/engine/explain/ tests/engine/test_formatter.py
+git add mistaber/engine/explain/ tests/engine/test_formatter.py
 git commit -m "feat(engine): add human-readable explanation formatter"
 ```
 
@@ -720,12 +720,12 @@ try:
 except ImportError:
     CLINGO_AVAILABLE = False
 
-from core.engine.engine import HsrsEngine
-from core.engine.machloket.detection import MachloketDetector
-from core.engine.safek.policy import SafekPolicy, SafekResolution
-from core.engine.safek.propagation import CertaintyPropagator, Certainty
-from core.engine.explain.derivation import Derivation, DerivationBuilder
-from core.engine.explain.formatter import ExplanationFormatter
+from mistaber.engine.engine import HsrsEngine
+from mistaber.engine.machloket.detection import MachloketDetector
+from mistaber.engine.safek.policy import SafekPolicy, SafekResolution
+from mistaber.engine.safek.propagation import CertaintyPropagator, Certainty
+from mistaber.engine.explain.derivation import Derivation, DerivationBuilder
+from mistaber.engine.explain.formatter import ExplanationFormatter
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
@@ -883,7 +883,7 @@ Phase 2 extends HSRS with multi-world reasoning using Kripke semantics, enabling
 
 ## Components
 
-### World Management (`core/engine/kripke/`)
+### World Management (`mistaber/engine/kripke/`)
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -899,7 +899,7 @@ Phase 2 extends HSRS with multi-world reasoning using Kripke semantics, enabling
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### World Definitions (`core/ontology/worlds/`)
+### World Definitions (`mistaber/ontology/worlds/`)
 
 ```
 base.lp           Root world with default safek policies
@@ -930,7 +930,7 @@ holds(Prop, W_child) :-
 | Compare | `compare(pattern, worlds)` | Compare results across worlds |
 | Push | `analyze(scenario, world)` | Analyze scenario in context |
 
-### Machloket Detection (`core/engine/machloket/`)
+### Machloket Detection (`mistaber/engine/machloket/`)
 
 Detects disputes by comparing `holds/2` across worlds:
 
@@ -942,14 +942,14 @@ disputes = detector.find_machloket_between(
 )
 ```
 
-### Safek Handling (`core/engine/safek/`)
+### Safek Handling (`mistaber/engine/safek/`)
 
 Three-layer model:
 1. **World Policy** - Default resolution per madrega
 2. **Rule Marking** - Individual rule certainty
 3. **Propagation** - Certainty through derivation chains
 
-### Explanation (`core/engine/explain/`)
+### Explanation (`mistaber/engine/explain/`)
 
 ```
 Derivation (dataclass)

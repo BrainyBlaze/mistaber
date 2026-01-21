@@ -10,7 +10,7 @@ last_updated: 2026-01-19
 
 ## Overview
 
-The predicate registry (`core/dsl/vocabulary/base.yaml`) is the canonical specification of all valid predicates in Mistaber. It serves as:
+The predicate registry (`mistaber/dsl/vocabulary/base.yaml`) is the canonical specification of all valid predicates in Mistaber. It serves as:
 
 1. **Type System**: Defines predicate signatures with sort constraints
 2. **Vocabulary Reference**: Documents Hebrew terminology and English meanings
@@ -460,12 +460,12 @@ forbidden(W, achiila, M, C) :- ...
 ## Using the Registry in Python
 
 ```python
-from core.dsl.vocabulary import PredicateRegistry
+from mistaber.dsl.vocabulary import PredicateRegistry
 from pathlib import Path
 
 # Load registry
 registry = PredicateRegistry.load(
-    Path("core/dsl/vocabulary/base.yaml")
+    Path("mistaber/dsl/vocabulary/base.yaml")
 )
 
 # Check if predicate exists

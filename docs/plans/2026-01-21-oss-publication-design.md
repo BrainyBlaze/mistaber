@@ -123,15 +123,15 @@ addopts = "-v --tb=short"
 - Fill in License section (Apache 2.0)
 - Fill in Contributing section (link to CONTRIBUTING.md)
 
-### Package Rename: core/ → mistaber/
+### Package Rename: mistaber/ → mistaber/
 - Rename directory
-- Update all internal imports (`from core.` → `from mistaber.`)
+- Update all internal imports (`from mistaber.` → `from mistaber.`)
 - Update test imports
 - Update documentation references
 
 ## Implementation Order
 
-1. Rename `core/` → `mistaber/` and fix all imports
+1. Rename `mistaber/` → `mistaber/` and fix all imports
 2. Create `pyproject.toml`
 3. Create `LICENSE`
 4. Create `CONTRIBUTING.md`

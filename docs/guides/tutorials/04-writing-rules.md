@@ -84,7 +84,7 @@ This rule says: "According to base halacha, eating food with unknown source is r
 Use the compiler to convert HLL to ASP:
 
 ```python
-from core.dsl.compiler.compiler import compile_hll
+from mistaber.dsl.compiler.compiler import compile_hll
 
 hll_source = """
 @world(base)
@@ -221,7 +221,7 @@ The compiler checks for:
 4. **OWA negation warnings**: Using `not` on open-world predicates
 
 ```python
-from core.dsl.compiler.compiler import compile_hll, CompileError
+from mistaber.dsl.compiler.compiler import compile_hll, CompileError
 
 # This will raise an error - missing makor
 try:
@@ -279,8 +279,8 @@ After writing rules, test them:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
-from core.dsl.compiler.compiler import compile_hll
+from mistaber.engine import HsrsEngine
+from mistaber.dsl.compiler.compiler import compile_hll
 
 # Compile the HLL
 hll_source = """
@@ -295,7 +295,7 @@ asserts(base, custom_issur(F)) :- food(F), is_suspect(F).
 asp_code = compile_hll(hll_source)
 
 # Create scenario to test
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 test_scenario = f"""
 {asp_code}
@@ -443,7 +443,7 @@ conclusion(Args) :- body(Args).
 
 ```python
 # Compile HLL
-from core.dsl.compiler.compiler import compile_hll
+from mistaber.dsl.compiler.compiler import compile_hll
 asp = compile_hll(hll_source)
 asp, warnings = compile_hll(hll_source, return_warnings=True)
 ```

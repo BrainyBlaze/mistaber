@@ -94,7 +94,7 @@ Each formal document follows academic paper conventions:
 The formal documentation describes the theoretical foundations. The implementation resides in:
 
 ```
-core/
+mistaber/
 ├── engine/
 │   ├── priorities.lp      # Multi-world semantics (Doc 04)
 │   ├── safek.lp           # Uncertainty handling (Doc 05)

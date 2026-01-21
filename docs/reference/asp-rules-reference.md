@@ -22,7 +22,7 @@ Mistaber's ASP rules implement:
 
 ## World Structure Rules
 
-Located in `core/ontology/worlds/kripke_rules.lp` and individual world files.
+Located in `mistaber/ontology/worlds/kripke_rules.lp` and individual world files.
 
 ### World Declaration
 
@@ -77,7 +77,7 @@ safek_policy(base, d_rabanan, l_kula).    % Rabbinic doubt -> lenient
 
 ## Rule Activation
 
-Located in `core/engine/priorities.lp`.
+Located in `mistaber/engine/priorities.lp`.
 
 ### Ancestor Relation
 
@@ -162,7 +162,7 @@ derives_in_world(W, Conclusion) :-
 
 ### Forbidden and Permitted Patterns
 
-In world definition files (e.g., `core/ontology/worlds/mechaber.lp`):
+In world definition files (e.g., `mistaber/ontology/worlds/mechaber.lp`):
 
 ```prolog
 % Rule declaration
@@ -182,7 +182,7 @@ asserts(mechaber, heter(bishul, M)) :-
 
 ## Safek (Doubt) Handling
 
-Located in `core/engine/safek.lp`.
+Located in `mistaber/engine/safek.lp`.
 
 ### Explicit Unknown Markers (unknown/2)
 
@@ -279,7 +279,7 @@ safek_resolved(W, Act, F, Ctx) :-
 
 ## Interpretation Layer
 
-Located in `core/engine/interpretations.lp`.
+Located in `mistaber/engine/interpretations.lp`.
 
 ### Commentator Declarations
 
@@ -353,7 +353,7 @@ conflicts(adds_condition(C), removes_condition(C)) :-
 
 ## Integrity Constraints
 
-Located in `core/ontology/schema/constraints.lp`.
+Located in `mistaber/ontology/schema/constraints.lp`.
 
 ```prolog
 % Every food must have exactly one top-level classification
@@ -388,7 +388,7 @@ has_scope(R) :- rule(R), scope(R, _).
 
 ## Preference Optimization (asprin)
 
-Located in `core/engine/preferences.lp`. Used with asprin instead of clingo.
+Located in `mistaber/engine/preferences.lp`. Used with asprin instead of clingo.
 
 ### Madrega Weights
 

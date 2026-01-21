@@ -12,7 +12,7 @@ This document describes the internal structure of the `HsrsEngine` class (also r
 
 ## Engine Class Structure
 
-**Location**: `core/engine/engine.py`
+**Location**: `mistaber/engine/engine.py`
 
 ### Class Overview
 
@@ -413,7 +413,7 @@ Extract variable bindings from atoms matching a pattern.
 
 ## EngineConfig
 
-**Location**: `core/engine/config.py`
+**Location**: `mistaber/engine/config.py`
 
 ```python
 @dataclass
@@ -544,7 +544,7 @@ The engine is **not thread-safe**. Each thread should use its own engine instanc
 ## File Organization
 
 ```
-core/engine/
+mistaber/engine/
 ├── __init__.py           # Exports HsrsEngine
 ├── engine.py             # Main HsrsEngine class (875 lines)
 ├── config.py             # EngineConfig dataclass

@@ -71,9 +71,9 @@ Let's explore the world structure programmatically:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # List all worlds
 worlds = engine.query("world(W)")
@@ -120,9 +120,9 @@ Properties can hold in a world in two ways:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # What does mechaber directly assert?
 print("Mechaber directly asserts:")
@@ -150,9 +150,9 @@ This prevents the parent's ruling from being inherited. Let's see this in action
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Create a fish + dairy scenario
 scenario = """
@@ -204,9 +204,9 @@ Worlds can have different policies for handling doubt (safek):
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Query safek policies
 policies = engine.query("safek_policy(World, Level, Resolution)")
@@ -237,9 +237,9 @@ Use the `compare` method to see how all worlds rule on an issue:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Compare fish+dairy ruling across all Tier 2 worlds
 comparison = engine.compare(
@@ -259,9 +259,9 @@ Each world is associated with a geographic tradition:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 regions = engine.query("minhag_region(World, Region)")
 print("World minhag regions:")
@@ -316,7 +316,7 @@ For `ashk_mb`, trace back all ancestors. What do they inherit from each world?
 <summary>Solution</summary>
 
 ```python
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # ashk_mb -> rema -> base
 print("ashk_mb accessibility chain:")
@@ -337,7 +337,7 @@ Query for mixtures where mechaber and rema disagree:
 <summary>Solution</summary>
 
 ```python
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 machloket = engine.query("machloket(Topic, mechaber, rema, Item)")
 print("Disputes between Mechaber and Rema:")

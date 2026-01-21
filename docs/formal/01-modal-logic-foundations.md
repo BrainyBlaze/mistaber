@@ -233,7 +233,7 @@ $$\text{holds}(φ, 𝑤₁) ∧ \text{holds}(¬φ, 𝑤₂)$$
 
 The Kripke semantics is implemented in Answer Set Programming (Clingo):
 
-**File:** `core/ontology/worlds/kripke_rules.lp`
+**File:** `mistaber/ontology/worlds/kripke_rules.lp`
 
 ```prolog
 % Truth propagation
@@ -259,7 +259,7 @@ accessible_transitive(W1, W3) :-
 
 ### 6.2 World Declarations
 
-**File:** `core/ontology/worlds/base.lp`
+**File:** `mistaber/ontology/worlds/base.lp`
 
 ```prolog
 world(base).
@@ -269,7 +269,7 @@ safek_policy(base, d_rabanan, l_kula).
 
 ### 6.3 Constraint Enforcement
 
-**File:** `core/ontology/schema/constraints.lp`
+**File:** `mistaber/ontology/schema/constraints.lp`
 
 ```prolog
 % Acyclicity constraint

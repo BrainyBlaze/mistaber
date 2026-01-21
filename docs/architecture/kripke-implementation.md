@@ -24,14 +24,14 @@ Kripke semantics provides the formal framework for:
 Each halachic authority is declared as a world in ASP:
 
 ```prolog
-% core/ontology/worlds/base.lp
+% mistaber/ontology/worlds/base.lp
 world(base).
 
-% core/ontology/worlds/mechaber.lp
+% mistaber/ontology/worlds/mechaber.lp
 world(mechaber).
 accessible(mechaber, base).
 
-% core/ontology/worlds/rema.lp
+% mistaber/ontology/worlds/rema.lp
 world(rema).
 accessible(rema, base).
 ```
@@ -85,7 +85,7 @@ Mistaber includes seven halachic worlds organized in a DAG:
 The `ashk_ah` world demonstrates **multiple inheritance**:
 
 ```prolog
-% core/ontology/worlds/ashk_ah.lp
+% mistaber/ontology/worlds/ashk_ah.lp
 world(ashk_ah).
 
 % ashk_ah inherits from BOTH rema AND gra
@@ -120,7 +120,7 @@ The accessibility relation has these properties:
 The `ancestor/2` predicate computes transitive inheritance:
 
 ```prolog
-% core/engine/priorities.lp
+% mistaber/engine/priorities.lp
 
 % Direct parent is ancestor
 ancestor(W_child, W_parent) :-
@@ -141,7 +141,7 @@ ancestor(W1, W3) :-
 The core of Kripke semantics is truth propagation via `holds/2`:
 
 ```prolog
-% core/ontology/worlds/kripke_rules.lp
+% mistaber/ontology/worlds/kripke_rules.lp
 
 % Local assertions hold in their world
 holds(Prop, W) :-
@@ -176,7 +176,7 @@ scope(r_bb_beheima_achiila, mechaber).
 ### Rule Activation
 
 ```prolog
-% core/engine/priorities.lp
+% mistaber/engine/priorities.lp
 
 % A rule is active in a world if directly scoped to that world
 active_in_world(R, W) :-
@@ -201,7 +201,7 @@ active_in_world(R, W) :-
 Child worlds can override parent propositions:
 
 ```prolog
-% core/ontology/worlds/rema.lp
+% mistaber/ontology/worlds/rema.lp
 
 % Override the Mechaber's sakana ruling for fish + dairy
 override(rema, sakana(M), no_sakana) :-
@@ -225,7 +225,7 @@ overrides(R_child, R_parent, W, Override_type).
 ### Override Logic
 
 ```prolog
-% core/engine/priorities.lp
+% mistaber/engine/priorities.lp
 
 % A rule is overridden if another rule overrides it
 overridden_in(R, W) :-
@@ -246,7 +246,7 @@ When a world inherits from multiple parents with conflicting positions, explicit
 ### Conflict Detection
 
 ```prolog
-% core/engine/priorities.lp
+% mistaber/engine/priorities.lp
 
 % Detect conflict: world inherits conflicting positions
 conflict(W, topic(Topic)) :-
@@ -291,7 +291,7 @@ priority_winner(R, W) :-
 Commentators (Shach, Taz, etc.) are NOT separate worlds. They are interpretation functions that modify rule conditions WITHIN a world:
 
 ```prolog
-% core/engine/interpretations.lp
+% mistaber/engine/interpretations.lp
 
 % Commentator declarations
 commentator(shach).        % Sifsei Kohen
@@ -344,7 +344,7 @@ effective_precedence(Authority, Comm, Prec) :-
 ## File Organization
 
 ```
-core/ontology/worlds/
+mistaber/ontology/worlds/
 ├── base.lp           # Root world - common halachic ground
 ├── mechaber.lp       # Sefardi tradition (Shulchan Aruch author)
 ├── rema.lp           # Ashkenazi glosses (disagreements marked)
@@ -354,7 +354,7 @@ core/ontology/worlds/
 ├── sefardi_yo.lp     # Yalkut Yosef (follows Mechaber)
 └── kripke_rules.lp   # Truth propagation and override logic
 
-core/engine/
+mistaber/engine/
 ├── priorities.lp     # Rule activation, override, conflict resolution
 ├── interpretations.lp # Commentator interpretation layer
 ├── safek.lp          # Safek propagation with world awareness
@@ -369,7 +369,7 @@ core/engine/
 ### WorldManager
 
 ```python
-# core/engine/kripke/worlds.py
+# mistaber/engine/kripke/worlds.py
 
 class WorldManager:
     """Manages the world DAG for Kripke semantics."""
@@ -395,7 +395,7 @@ class WorldManager:
 ### WorldDAGValidator
 
 ```python
-# core/engine/kripke/validation.py
+# mistaber/engine/kripke/validation.py
 
 class WorldDAGValidator:
     """Validates that world accessibility forms a DAG."""
@@ -415,7 +415,7 @@ The fish + dairy case demonstrates world-based machloket handling:
 ### Mechaber's Position (sakana)
 
 ```prolog
-% core/ontology/worlds/mechaber.lp
+% mistaber/ontology/worlds/mechaber.lp
 
 rule(r_bb_dag_sakana).
 makor(r_bb_dag_sakana, sa("yd:87:3")).
@@ -432,7 +432,7 @@ asserts(mechaber, issur(achiila, M, sakana)) :-
 ### Rema's Position (no sakana)
 
 ```prolog
-% core/ontology/worlds/rema.lp
+% mistaber/ontology/worlds/rema.lp
 
 rule(r_rema_dag_chalav_mutar).
 makor(r_rema_dag_chalav_mutar, rema("yd:87:3")).

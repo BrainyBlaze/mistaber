@@ -14,7 +14,7 @@ HLL is a domain-specific language for expressing halachic rules in a formal, mac
 
 ## Grammar Structure
 
-The HLL grammar is defined in `core/dsl/grammar.lark`:
+The HLL grammar is defined in `mistaber/dsl/grammar.lark`:
 
 ```
 program     := (directive | rule | fact)*

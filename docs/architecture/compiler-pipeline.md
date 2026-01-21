@@ -26,7 +26,7 @@ The HLL compiler transforms human-readable Halachic Logic Language into Answer S
 │  • Tokenize HLL source                                                    │
 │  • Build parse tree (Lark LALR parser)                                   │
 │  • Transform to AST (dataclasses)                                        │
-│  Location: core/dsl/compiler/parser.py                                    │
+│  Location: mistaber/dsl/compiler/parser.py                                    │
 └──────────────────────────────────┬──────────────────────────────────────┘
                                    │ ParseResult
                                    ▼
@@ -35,7 +35,7 @@ The HLL compiler transforms human-readable Halachic Logic Language into Answer S
 │  • Expand surface syntax shortcuts                                       │
 │  • basar(X) → food_type(X, basar)                                        │
 │  • issur(A, F) → forbidden(W, A, F, ctx_normal)                          │
-│  Location: core/dsl/compiler/normalizer.py                                │
+│  Location: mistaber/dsl/compiler/normalizer.py                                │
 └──────────────────────────────────┬──────────────────────────────────────┘
                                    │ Normalized ParseResult
                                    ▼
@@ -45,7 +45,7 @@ The HLL compiler transforms human-readable Halachic Logic Language into Answer S
 │  • Check arity, sorts, enum values                                       │
 │  • Enforce @makor for normative rules                                    │
 │  • Warn on OWA predicate negation                                        │
-│  Location: core/dsl/compiler/type_checker.py                              │
+│  Location: mistaber/dsl/compiler/type_checker.py                              │
 └──────────────────────────────────┬──────────────────────────────────────┘
                                    │ Validated ParseResult + Warnings
                                    ▼
@@ -55,7 +55,7 @@ The HLL compiler transforms human-readable Halachic Logic Language into Answer S
 │  • Add metadata (rule IDs, makor, madrega)                               │
 │  • Add xclingo2 trace annotations                                        │
 │  • Sanitize arguments (prevent injection)                                │
-│  Location: core/dsl/compiler/emitter.py                                   │
+│  Location: mistaber/dsl/compiler/emitter.py                                   │
 └──────────────────────────────────┬──────────────────────────────────────┘
                                    │
                                    ▼
@@ -69,13 +69,13 @@ The HLL compiler transforms human-readable Halachic Logic Language into Answer S
 
 ## Stage 1: Parser
 
-**Location**: `core/dsl/compiler/parser.py`
+**Location**: `mistaber/dsl/compiler/parser.py`
 
 The parser uses [Lark](https://github.com/lark-parser/lark) with an LALR(1) grammar to tokenize and parse HLL source code.
 
 ### Grammar Location
 
-`core/dsl/grammar.lark` - The complete HLL grammar specification.
+`mistaber/dsl/grammar.lark` - The complete HLL grammar specification.
 
 ### AST Types
 
@@ -135,7 +135,7 @@ Common parse errors:
 
 ## Stage 2: Normalizer
 
-**Location**: `core/dsl/compiler/normalizer.py`
+**Location**: `mistaber/dsl/compiler/normalizer.py`
 
 The normalizer expands Hebrew-friendly surface syntax to canonical predicates. This stage **must** run before type checking because the registry only contains canonical predicates.
 
@@ -190,9 +190,9 @@ Common normalization errors:
 
 ## Stage 3: Type Checker
 
-**Location**: `core/dsl/compiler/type_checker.py`
+**Location**: `mistaber/dsl/compiler/type_checker.py`
 
-The type checker validates the normalized AST against the predicate registry (`core/dsl/vocabulary/base.yaml`).
+The type checker validates the normalized AST against the predicate registry (`mistaber/dsl/vocabulary/base.yaml`).
 
 ### Validation Checks
 
@@ -246,7 +246,7 @@ If `@madrega(invalid_value)` is used, an error is generated.
 
 ## Stage 4: Emitter
 
-**Location**: `core/dsl/compiler/emitter.py`
+**Location**: `mistaber/dsl/compiler/emitter.py`
 
 The emitter generates ASP code from the validated AST, adding metadata and safety measures.
 
@@ -305,7 +305,7 @@ Identifiers (predicates, worlds, rule IDs) must:
 
 ## Facade: compile_hll()
 
-**Location**: `core/dsl/compiler/compiler.py`
+**Location**: `mistaber/dsl/compiler/compiler.py`
 
 The `compile_hll()` function orchestrates the entire pipeline:
 
@@ -350,7 +350,7 @@ The registry contains only canonical predicates (`food_type`, not `basar`). Surf
 ### Usage Example
 
 ```python
-from core.dsl.compiler import compile_hll
+from mistaber.dsl.compiler import compile_hll
 
 source = """
 @world(base)

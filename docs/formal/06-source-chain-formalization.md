@@ -319,7 +319,7 @@ combined with the derivation semantics ensures no conclusion exists without mako
 
 ### 8.2 Makor in Rule Definitions
 
-**File:** `core/ontology/worlds/mechaber.lp`
+**File:** `mistaber/ontology/worlds/mechaber.lp`
 
 ```prolog
 % Rule with source attribution
@@ -334,7 +334,7 @@ asserts(mechaber, issur(achiila, M, d_oraita)) :-
 
 ### 8.3 Constraint Enforcement
 
-**File:** `core/ontology/schema/constraints.lp`
+**File:** `mistaber/ontology/schema/constraints.lp`
 
 ```prolog
 % Rules must have at least one makor
@@ -348,7 +348,7 @@ has_scope(R) :- rule(R), scope(R, _).
 
 ### 8.4 Predicate Registry
 
-**File:** `core/dsl/vocabulary/base.yaml`
+**File:** `mistaber/dsl/vocabulary/base.yaml`
 
 ```yaml
 predicates:

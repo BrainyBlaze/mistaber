@@ -192,7 +192,7 @@ The solver receives multiple inputs combined:
 │     • issur_types.lp  - Prohibition types                       │
 ├─────────────────────────────────────────────────────────────────┤
 │  3. Extensions (optional)                                        │
-│     • core/ontology/extensions/*.lp                             │
+│     • mistaber/ontology/extensions/*.lp                             │
 ├─────────────────────────────────────────────────────────────────┤
 │  4. User Program                                                 │
 │     • Compiled ASP from HLL                                     │
@@ -335,7 +335,7 @@ forbidden(W, achiila, M, ctx_normal) :-
 ### Compilation
 
 ```python
-from core.dsl.compiler import compile_hll
+from mistaber.dsl.compiler import compile_hll
 
 asp_code = compile_hll(hll_source)
 ```
@@ -348,9 +348,9 @@ import clingo
 ctl = clingo.Control(["--warn=none"])
 
 # Load ontology
-ctl.load("core/ontology/schema/sorts.lp")
-ctl.load("core/ontology/schema/disjointness.lp")
-ctl.load("core/ontology/base/substance.lp")
+ctl.load("mistaber/ontology/schema/sorts.lp")
+ctl.load("mistaber/ontology/schema/disjointness.lp")
+ctl.load("mistaber/ontology/base/substance.lp")
 
 # Add compiled user program
 ctl.add("user", [], asp_code)

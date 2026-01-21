@@ -382,7 +382,7 @@ engine.configure(
 ## 7. File Structure
 
 ```
-core/engine/
+mistaber/engine/
 ├── __init__.py
 ├── engine.py           # HsrsEngine main class
 ├── kripke/
@@ -410,7 +410,7 @@ core/engine/
     ├── pull.py
     └── compare.py
 
-core/ontology/
+mistaber/ontology/
 ├── schema/             # (existing)
 ├── base/               # (existing)
 ├── worlds/             # NEW

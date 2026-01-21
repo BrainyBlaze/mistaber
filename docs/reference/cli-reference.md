@@ -30,7 +30,7 @@ hsrs [GLOBAL_OPTIONS] COMMAND [COMMAND_OPTIONS] [ARGUMENTS]
 
 | Option | Short | Type | Default | Description |
 |--------|-------|------|---------|-------------|
-| `--ontology` | `-o` | PATH | `./core/ontology` | Path to ontology directory |
+| `--ontology` | `-o` | PATH | `./mistaber/ontology` | Path to ontology directory |
 | `--format` | `-f` | CHOICE | `text` | Output format: `text` or `json` |
 | `--help` | | | | Show help message and exit |
 

@@ -270,7 +270,7 @@ def ask(self, atom: str, world: Optional[str] = None) -> bool:
 ### 6.1 New Files
 
 ```
-core/
+mistaber/
 ├── engine/
 │   ├── config.py           # NEW: EngineConfig dataclass
 │   ├── policy.lp           # NEW: Policy-sensitive ASP rules
@@ -289,8 +289,8 @@ core/
 
 ### 6.2 Modified Files
 
-- `core/engine/engine.py` - Add configure(), ask(), policy parameter
-- `core/ontology/worlds/base.lp` - Add GRA accessibility if needed
+- `mistaber/engine/engine.py` - Add configure(), ask(), policy parameter
+- `mistaber/ontology/worlds/base.lp` - Add GRA accessibility if needed
 
 ---
 

@@ -22,7 +22,7 @@ project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 try:
-    from core.engine import HsrsEngine
+    from mistaber.engine import HsrsEngine
 except ImportError:
     print("Error: Could not import HsrsEngine.")
     print("Make sure you're running from the repository root directory.")

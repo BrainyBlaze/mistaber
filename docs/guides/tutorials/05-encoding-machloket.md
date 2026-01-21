@@ -117,10 +117,10 @@ Use the MachloketDetector to find disputes:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
-from core.engine.machloket import MachloketDetector
+from mistaber.engine import HsrsEngine
+from mistaber.engine.machloket import MachloketDetector
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Add a fish+dairy mixture
 scenario = """
@@ -158,10 +158,10 @@ The CLI has a dedicated machloket command:
 
 ```bash
 # Find all machloket on a pattern
-python -m core.cli.main --ontology ./core/ontology machloket "status(X, Y)"
+python -m core.cli.main --ontology ./mistaber/ontology machloket "status(X, Y)"
 
 # Find machloket between specific worlds
-python -m core.cli.main --ontology ./core/ontology machloket \
+python -m core.cli.main --ontology ./mistaber/ontology machloket \
     "holds(issur(achiila, M, D), W)" \
     --worlds "mechaber,rema"
 ```
@@ -219,9 +219,9 @@ Use the compare command to see all positions:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Compare a ruling across all worlds
 comparison = engine.compare(
@@ -267,9 +267,9 @@ When there's a machloket, some authorities use different safek policies:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Compare safek policies
 ashk_mb_policy = engine.query("safek_policy(ashk_mb, d_rabanan, P)")
@@ -335,7 +335,7 @@ Use the engine to find all existing machloket markers:
 <summary>Solution</summary>
 
 ```python
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 machloket = engine.query("machloket(Topic, Auth1, Auth2, Item)")
 for m in machloket:
     print(f"Dispute on {m['Topic']} between {m['Auth1']} and {m['Auth2']}")
@@ -395,7 +395,7 @@ removes_condition(commentator, rule, condition).
 
 ```python
 # Detect machloket
-from core.engine.machloket import MachloketDetector
+from mistaber.engine.machloket import MachloketDetector
 detector = MachloketDetector(engine)
 disputes = detector.find_machloket("pattern")
 disputes = detector.find_machloket_between("pattern", worlds=["a", "b"])

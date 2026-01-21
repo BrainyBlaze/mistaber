@@ -82,7 +82,7 @@ Let's query the available worlds in the system:
 ### Step 1: Query All Worlds
 
 ```bash
-hsrs -o ./core/ontology query "world(X)"
+hsrs -o ./mistaber/ontology query "world(X)"
 ```
 
 **Output:**
@@ -115,7 +115,7 @@ Query: world(X)
 ### Step 2: Query World Accessibility (Inheritance)
 
 ```bash
-hsrs -o ./core/ontology query "accessible(X, Y)"
+hsrs -o ./mistaber/ontology query "accessible(X, Y)"
 ```
 
 **Output:**
@@ -172,7 +172,7 @@ food_type(cream, chalav).
 Run the analysis:
 
 ```bash
-hsrs -o ./core/ontology analyze my_scenario.lp --world mechaber
+hsrs -o ./mistaber/ontology analyze my_scenario.lp --world mechaber
 ```
 
 **Output (abbreviated):**
@@ -206,11 +206,11 @@ For programmatic access, use the `HsrsEngine` class:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
 # Initialize the engine
 engine = HsrsEngine(
-    ontology_path=Path("./core/ontology"),
+    ontology_path=Path("./mistaber/ontology"),
     default_world="base"
 )
 
@@ -315,19 +315,19 @@ Analysis for chicken + butter (Rema):
 ### Find Disputes (Machloket)
 
 ```bash
-hsrs -o ./core/ontology machloket "holds(X, W)" --worlds "mechaber,rema"
+hsrs -o ./mistaber/ontology machloket "holds(X, W)" --worlds "mechaber,rema"
 ```
 
 ### Get JSON Output
 
 ```bash
-hsrs -o ./core/ontology -f json query "world(X)"
+hsrs -o ./mistaber/ontology -f json query "world(X)"
 ```
 
 ### Check Completeness
 
 ```bash
-hsrs -o ./core/ontology query "issur(achiila, item, X)" --check-completeness
+hsrs -o ./mistaber/ontology query "issur(achiila, item, X)" --check-completeness
 ```
 
 ---
@@ -339,7 +339,7 @@ Now that you have Mistaber running:
 1. **Learn the concepts**: Read [What is Mistaber?](what-is-mistaber.md)
 2. **Understand the science**: Review [Scientific Contributions](scientific-contributions.md)
 3. **Learn the vocabulary**: Browse the [Glossary](glossary.md)
-4. **Explore the ontology**: Look at files in `core/ontology/worlds/`
+4. **Explore the ontology**: Look at files in `mistaber/ontology/worlds/`
 
 ## Troubleshooting
 
@@ -355,7 +355,7 @@ pip install clingo
 Make sure you're running from the project root and the path is correct:
 ```bash
 # From project root
-hsrs -o ./core/ontology query "world(X)"
+hsrs -o ./mistaber/ontology query "world(X)"
 ```
 
 ### No Results Returned

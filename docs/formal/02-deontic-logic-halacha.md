@@ -247,7 +247,7 @@ $$\frac{O_{d\_rabanan}^{ctx\_normal}(¬φ) \quad hefsed\_merubeh}{may\_rely\_on\
 
 ### 7.1 Madrega Encoding
 
-**File:** `core/ontology/base/madrega.lp`
+**File:** `mistaber/ontology/base/madrega.lp`
 
 ```prolog
 % Madrega hierarchy
@@ -268,7 +268,7 @@ rule_madrega_stronger(R1, R2) :-
 
 ### 7.2 Status Encoding
 
-**File:** `core/ontology/schema/sorts.lp`
+**File:** `mistaber/ontology/schema/sorts.lp`
 
 ```prolog
 % Normative levels
@@ -292,7 +292,7 @@ stringency_level(bediavad).
 
 ### 7.3 Disjointness Constraints
 
-**File:** `core/ontology/schema/disjointness.lp`
+**File:** `mistaber/ontology/schema/disjointness.lp`
 
 ```prolog
 % Normative levels are mutually exclusive per rule

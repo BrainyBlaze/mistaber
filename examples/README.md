@@ -121,7 +121,7 @@ export PYTHONPATH=/path/to/mistaber:$PYTHONPATH
 python examples/basic-query/query.py
 ```
 
-### "FileNotFoundError: core/ontology"
+### "FileNotFoundError: mistaber/ontology"
 
 Ensure you're running from the repository root directory:
 

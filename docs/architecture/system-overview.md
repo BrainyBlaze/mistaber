@@ -89,7 +89,7 @@ The system translates human-readable halachic rules into formal logic, enabling 
 
 ### 1. HLL (Halachic Logic Language)
 
-**Location**: `core/dsl/grammar.lark`
+**Location**: `mistaber/dsl/grammar.lark`
 
 A domain-specific language designed for halachic reasoning:
 
@@ -110,7 +110,7 @@ asserts(mechaber, issur(achiila, M, d_oraita)) :-
 
 ### 2. HsrsEngine
 
-**Location**: `core/engine/engine.py`
+**Location**: `mistaber/engine/engine.py`
 
 The main interface for halachic reasoning, providing:
 
@@ -126,7 +126,7 @@ The main interface for halachic reasoning, providing:
 
 ### 3. Kripke World System
 
-**Location**: `core/ontology/worlds/`
+**Location**: `mistaber/ontology/worlds/`
 
 Seven halachic worlds forming a directed acyclic graph:
 
@@ -141,7 +141,7 @@ Seven halachic worlds forming a directed acyclic graph:
 
 ### 4. Predicate Registry
 
-**Location**: `core/dsl/vocabulary/base.yaml`
+**Location**: `mistaber/dsl/vocabulary/base.yaml`
 
 Canonical specification of all valid predicates:
 - 69 predicates across multiple domains
@@ -151,7 +151,7 @@ Canonical specification of all valid predicates:
 
 ### 5. Ontology
 
-**Location**: `core/ontology/`
+**Location**: `mistaber/ontology/`
 
 ```
 ontology/
@@ -253,12 +253,12 @@ Used for conflict resolution and safek handling.
 ## Usage Example
 
 ```python
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 from pathlib import Path
 
 # 1. Initialize engine
 engine = HsrsEngine(
-    ontology_path=Path("core/ontology"),
+    ontology_path=Path("mistaber/ontology"),
     default_world="base"
 )
 
@@ -311,4 +311,4 @@ print(explanation["tree"])
 6. **New Worlds**: Add `.lp` file in `ontology/worlds/`
 7. **New Commentators**: Add to `interpretations.lp`
 
-See [Extension Protocol](../../core/ontology/extensions/README.md) for detailed instructions.
+See [Extension Protocol](../../mistaber/ontology/extensions/README.md) for detailed instructions.

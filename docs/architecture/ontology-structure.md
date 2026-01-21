@@ -16,13 +16,13 @@ The Mistaber ontology provides the foundational knowledge for halachic reasoning
 ┌─────────────────────────────────────────────────────────────────┐
 │                      EXTENSIONS LAYER                            │
 │  User-defined concepts, local minhagim, custom foods            │
-│  Location: core/ontology/extensions/                             │
+│  Location: mistaber/ontology/extensions/                             │
 └──────────────────────────────────┬──────────────────────────────┘
                                    │ extends
 ┌──────────────────────────────────▼──────────────────────────────┐
 │                         BASE LAYER                               │
 │  Core halachic rules and derived predicates                     │
-│  Location: core/ontology/base/                                   │
+│  Location: mistaber/ontology/base/                                   │
 │  • substance.lp  - Food type inheritance, mixtures              │
 │  • madrega.lp    - Normative level hierarchy                    │
 │  • context.lp    - Situational leniency                         │
@@ -35,7 +35,7 @@ The Mistaber ontology provides the foundational knowledge for halachic reasoning
 ┌──────────────────────────────────▼──────────────────────────────┐
 │                        SCHEMA LAYER                              │
 │  Sort declarations, enumerations, integrity constraints          │
-│  Location: core/ontology/schema/                                 │
+│  Location: mistaber/ontology/schema/                                 │
 │  • sorts.lp       - All type definitions                        │
 │  • constraints.lp - General integrity rules                     │
 │  • disjointness.lp - Mutual exclusivity axioms                  │
@@ -386,7 +386,7 @@ Prohibition type classifications (eating, benefit, cooking, mixture, vessel).
 
 ## Extensions Layer
 
-User-defined extensions go in `core/ontology/extensions/`.
+User-defined extensions go in `mistaber/ontology/extensions/`.
 
 ### Extension Protocol
 
@@ -426,11 +426,11 @@ Extensions are automatically loaded after schema and base ontology. They can ref
 ## Loading Order
 
 ```
-1. core/ontology/schema/sorts.lp
-2. core/ontology/schema/constraints.lp
-3. core/ontology/schema/disjointness.lp
-4. core/ontology/base/*.lp
-5. core/ontology/extensions/*.lp (optional)
+1. mistaber/ontology/schema/sorts.lp
+2. mistaber/ontology/schema/constraints.lp
+3. mistaber/ontology/schema/disjointness.lp
+4. mistaber/ontology/base/*.lp
+5. mistaber/ontology/extensions/*.lp (optional)
 6. User-compiled HLL code
 ```
 
@@ -439,14 +439,14 @@ Extensions are automatically loaded after schema and base ontology. They can ref
 ### Satisfiability Test
 
 ```bash
-clingo core/ontology/schema/*.lp core/ontology/base/*.lp --warn=none 0
+clingo mistaber/ontology/schema/*.lp mistaber/ontology/base/*.lp --warn=none 0
 # Expected: SATISFIABLE
 ```
 
 ### With User Facts
 
 ```bash
-clingo core/ontology/schema/*.lp core/ontology/base/*.lp - <<EOF
+clingo mistaber/ontology/schema/*.lp mistaber/ontology/base/*.lp - <<EOF
 food(chicken).
 food_type(chicken, of).
 food(milk).
@@ -466,9 +466,9 @@ EOF
 import clingo
 
 ctl = clingo.Control(["--warn=none"])
-ctl.load("core/ontology/schema/sorts.lp")
-ctl.load("core/ontology/schema/disjointness.lp")
-ctl.load("core/ontology/base/substance.lp")
+ctl.load("mistaber/ontology/schema/sorts.lp")
+ctl.load("mistaber/ontology/schema/disjointness.lp")
+ctl.load("mistaber/ontology/base/substance.lp")
 
 ctl.add("user", [], """
 food(beef).

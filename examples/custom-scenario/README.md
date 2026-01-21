@@ -171,7 +171,7 @@ import sys
 project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
 
 def main():

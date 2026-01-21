@@ -65,7 +65,7 @@ This scenario declares two foods, classifies them, and creates a mixture contain
 Use the CLI to analyze this scenario:
 
 ```bash
-python -m core.cli.main --ontology ./core/ontology analyze beef_milk_scenario.lp --world mechaber
+python -m core.cli.main --ontology ./mistaber/ontology analyze beef_milk_scenario.lp --world mechaber
 ```
 
 You should see output showing the derived conclusions:
@@ -105,10 +105,10 @@ Now let's do the same thing using the Python API:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
 # Initialize engine
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Define the scenario
 scenario = """
@@ -146,9 +146,9 @@ Use pattern queries to extract specific information:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Query: What types of issur exist for our mixture?
 scenario = """
@@ -176,9 +176,9 @@ See how different authorities rule on the same scenario:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Compare issur holdings across mechaber and rema
 comparison = engine.compare(
@@ -199,9 +199,9 @@ Use `ask()` for simple yes/no questions:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Does the mechaber world exist?
 print(f"Mechaber world exists: {engine.ask('world(mechaber)')}")
@@ -325,9 +325,9 @@ Continue to [Tutorial 3: Understanding Worlds](03-understanding-worlds.md) to le
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Boolean query
 engine.ask("world(base)")  # True/False

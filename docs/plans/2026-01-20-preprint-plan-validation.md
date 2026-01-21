@@ -130,8 +130,8 @@ All 7 worlds confirmed:
 - base, mechaber, rema, gra, ashk_mb, ashk_ah, sefardi_yo
 
 ### 2.4 Commentators ✓
-- Shach - CONFIRMED in `/core/ontology/interpretations/shach.lp`
-- Taz - CONFIRMED in `/core/ontology/interpretations/taz.lp`
+- Shach - CONFIRMED in `/mistaber/ontology/interpretations/shach.lp`
+- Taz - CONFIRMED in `/mistaber/ontology/interpretations/taz.lp`
 
 ### 2.5 Interpretation Layer Predicates ✓
 - `adds_condition/3` - CONFIRMED
@@ -139,7 +139,7 @@ All 7 worlds confirmed:
 - `expands_scope/3` - CONFIRMED
 
 ### 2.6 Engine Class Name ✓
-- **HsrsEngine** (NOT MistaberEngine) - CONFIRMED in `/core/engine/engine.py`
+- **HsrsEngine** (NOT MistaberEngine) - CONFIRMED in `/mistaber/engine/engine.py`
 
 ### 2.7 Compiler Pipeline ✓
 - Parser → Normalizer → TypeChecker → Emitter - CONFIRMED
@@ -184,7 +184,7 @@ safek_policy(ashk_mb, d_rabanan, l_chumra). % MB stricter
 
 ### 3.4 Interpretation Layer (Shach) ✓
 
-**From `/core/ontology/interpretations/shach.lp`:**
+**From `/mistaber/ontology/interpretations/shach.lp`:**
 ```prolog
 adds_condition(shach, r_bb_dag_sakana, cooked_together).
 ```

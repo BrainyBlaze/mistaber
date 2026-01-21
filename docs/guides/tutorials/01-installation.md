@@ -40,7 +40,7 @@ The repository structure looks like this:
 
 ```
 mistaber/
-├── core/
+├── mistaber/
 │   ├── cli/          # Command-line interface
 │   ├── dsl/          # HLL compiler
 │   ├── engine/       # Reasoning engine
@@ -121,10 +121,10 @@ Test that the HSRS engine loads correctly:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
 # Initialize the engine with the ontology
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Check that it loaded
 print(f"Engine loaded: {engine.is_loaded}")
@@ -147,9 +147,9 @@ Run your first halachic query to verify everything works:
 
 ```python
 from pathlib import Path
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Ask a simple yes/no question
 print("Is 'base' a world?", engine.ask("world(base)"))
@@ -204,13 +204,13 @@ sudo apt-get install gringo
 pip install --force-reinstall clingo
 ```
 
-### "FileNotFoundError: core/ontology"
+### "FileNotFoundError: mistaber/ontology"
 
 Make sure you're running commands from the repository root directory:
 
 ```bash
 cd /path/to/mistaber
-python -c "from core.engine import HsrsEngine; print('OK')"
+python -c "from mistaber.engine import HsrsEngine; print('OK')"
 ```
 
 ### Slow Performance
@@ -239,5 +239,5 @@ source venv/bin/activate
 pip install clingo click
 
 # Verification
-python -c "from core.engine import HsrsEngine; print('OK')"
+python -c "from mistaber.engine import HsrsEngine; print('OK')"
 ```

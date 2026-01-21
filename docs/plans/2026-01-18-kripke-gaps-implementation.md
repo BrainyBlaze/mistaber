@@ -13,7 +13,7 @@
 ## Task 1: EngineConfig Dataclass
 
 **Files:**
-- Create: `core/engine/config.py`
+- Create: `mistaber/engine/config.py`
 - Test: `tests/engine/test_engine_config.py`
 
 **Step 1: Write the failing test**
@@ -30,37 +30,37 @@ class TestEngineConfigExists:
 
     def test_engine_config_importable(self):
         """EngineConfig should be importable."""
-        from core.engine.config import EngineConfig
+        from mistaber.engine.config import EngineConfig
         assert EngineConfig is not None
 
     def test_engine_config_has_default_world(self):
         """EngineConfig should have default world."""
-        from core.engine.config import EngineConfig
+        from mistaber.engine.config import EngineConfig
         config = EngineConfig()
         assert config.world == "base"
 
     def test_engine_config_has_interpretation_precedence(self):
         """EngineConfig should have interpretation_precedence list."""
-        from core.engine.config import EngineConfig
+        from mistaber.engine.config import EngineConfig
         config = EngineConfig()
         assert isinstance(config.interpretation_precedence, list)
         assert "shach" in config.interpretation_precedence
 
     def test_engine_config_has_safek_resolution(self):
         """EngineConfig should have safek_resolution."""
-        from core.engine.config import EngineConfig
+        from mistaber.engine.config import EngineConfig
         config = EngineConfig()
         assert config.safek_resolution in ["madrega", "chumra", "kula"]
 
     def test_engine_config_has_context(self):
         """EngineConfig should have context."""
-        from core.engine.config import EngineConfig
+        from mistaber.engine.config import EngineConfig
         config = EngineConfig()
         assert config.context in ["lechatchila", "bediavad"]
 
     def test_engine_config_has_policy_dict(self):
         """EngineConfig should have policy dict."""
-        from core.engine.config import EngineConfig
+        from mistaber.engine.config import EngineConfig
         config = EngineConfig()
         assert isinstance(config.policy, dict)
         assert "safek_issur" in config.policy
@@ -71,28 +71,28 @@ class TestEngineConfigToAsp:
 
     def test_to_asp_facts_returns_string(self):
         """to_asp_facts should return string."""
-        from core.engine.config import EngineConfig
+        from mistaber.engine.config import EngineConfig
         config = EngineConfig()
         result = config.to_asp_facts()
         assert isinstance(result, str)
 
     def test_to_asp_facts_contains_world(self):
         """to_asp_facts should contain config_world fact."""
-        from core.engine.config import EngineConfig
+        from mistaber.engine.config import EngineConfig
         config = EngineConfig(world="rema")
         result = config.to_asp_facts()
         assert 'config_world("rema")' in result
 
     def test_to_asp_facts_contains_policy(self):
         """to_asp_facts should contain config_policy facts."""
-        from core.engine.config import EngineConfig
+        from mistaber.engine.config import EngineConfig
         config = EngineConfig(policy={"safek_issur": "strict"})
         result = config.to_asp_facts()
         assert 'config_policy("safek_issur", "strict")' in result
 
     def test_to_asp_facts_contains_precedence(self):
         """to_asp_facts should contain interpretation precedence."""
-        from core.engine.config import EngineConfig
+        from mistaber.engine.config import EngineConfig
         config = EngineConfig(interpretation_precedence=["shach", "taz"])
         result = config.to_asp_facts()
         assert 'config_interp_precedence("shach", 1)' in result
@@ -107,7 +107,7 @@ Expected: FAIL with "ModuleNotFoundError: No module named 'core.engine.config'"
 **Step 3: Write minimal implementation**
 
 ```python
-# core/engine/config.py
+# mistaber/engine/config.py
 """Runtime configuration for HsrsEngine."""
 
 from dataclasses import dataclass, field
@@ -176,7 +176,7 @@ Expected: PASS (all 10 tests)
 **Step 5: Commit**
 
 ```bash
-git add core/engine/config.py tests/engine/test_engine_config.py
+git add mistaber/engine/config.py tests/engine/test_engine_config.py
 git commit -m "feat(engine): add EngineConfig dataclass for runtime configuration"
 ```
 
@@ -185,7 +185,7 @@ git commit -m "feat(engine): add EngineConfig dataclass for runtime configuratio
 ## Task 2: configure() Method on HsrsEngine
 
 **Files:**
-- Modify: `core/engine/engine.py`
+- Modify: `mistaber/engine/engine.py`
 - Test: `tests/engine/test_configure.py`
 
 **Step 1: Write the failing test**
@@ -205,12 +205,12 @@ class TestConfigureMethodExists:
 
     def test_engine_has_configure_method(self):
         """HsrsEngine should have configure method."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         assert hasattr(HsrsEngine, "configure")
 
     def test_configure_returns_self(self):
         """configure() should return self for chaining."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.configure(world="rema")
@@ -222,7 +222,7 @@ class TestConfigureWorld:
 
     def test_configure_sets_world(self):
         """configure(world=X) should set config world."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         engine.configure(world="mechaber")
@@ -234,7 +234,7 @@ class TestConfigurePolicy:
 
     def test_configure_updates_policy(self):
         """configure(policy=X) should update policy dict."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         engine.configure(policy={"safek_issur": "lenient"})
@@ -242,7 +242,7 @@ class TestConfigurePolicy:
 
     def test_configure_merges_policy(self):
         """configure(policy=X) should merge, not replace."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         original_shiur = engine._config.policy.get("shiur_system")
@@ -255,7 +255,7 @@ class TestConfigureInterpretation:
 
     def test_configure_sets_interpretation_precedence(self):
         """configure(interpretation_precedence=X) should set precedence."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         engine.configure(interpretation_precedence=["pri_chadash", "shach", "taz"])
@@ -267,7 +267,7 @@ class TestConfigureChaining:
 
     def test_configure_chaining(self):
         """configure() should support chaining."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         engine.configure(world="rema").configure(context="bediavad")
@@ -282,10 +282,10 @@ Expected: FAIL with "AttributeError: 'HsrsEngine' object has no attribute 'confi
 
 **Step 3: Write minimal implementation**
 
-Add to `core/engine/engine.py` after line 14 (imports):
+Add to `mistaber/engine/engine.py` after line 14 (imports):
 
 ```python
-from core.engine.config import EngineConfig
+from mistaber.engine.config import EngineConfig
 ```
 
 Add `_config` initialization in `__init__` after line 41 (after `self._completeness_checker = None`):
@@ -339,7 +339,7 @@ Expected: PASS (all 7 tests)
 **Step 5: Commit**
 
 ```bash
-git add core/engine/engine.py tests/engine/test_configure.py
+git add mistaber/engine/engine.py tests/engine/test_configure.py
 git commit -m "feat(engine): add configure() method for runtime configuration"
 ```
 
@@ -348,7 +348,7 @@ git commit -m "feat(engine): add configure() method for runtime configuration"
 ## Task 3: ask() Convenience Method
 
 **Files:**
-- Modify: `core/engine/engine.py`
+- Modify: `mistaber/engine/engine.py`
 - Test: `tests/engine/test_ask.py`
 
 **Step 1: Write the failing test**
@@ -368,7 +368,7 @@ class TestAskMethodExists:
 
     def test_engine_has_ask_method(self):
         """HsrsEngine should have ask method."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         assert hasattr(HsrsEngine, "ask")
 
 
@@ -377,7 +377,7 @@ class TestAskReturnsBool:
 
     def test_ask_returns_bool_true(self):
         """ask() should return True for existing atoms."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         # world(base) should always exist
@@ -386,7 +386,7 @@ class TestAskReturnsBool:
 
     def test_ask_returns_bool_false(self):
         """ask() should return False for non-existing atoms."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(nonexistent_world_xyz)")
@@ -398,7 +398,7 @@ class TestAskWithWorld:
 
     def test_ask_with_world_parameter(self):
         """ask() should accept world parameter."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         # This should not raise
@@ -413,7 +413,7 @@ Expected: FAIL with "AttributeError: 'HsrsEngine' object has no attribute 'ask'"
 
 **Step 3: Write minimal implementation**
 
-Add `ask()` method to `core/engine/engine.py` after `configure()`:
+Add `ask()` method to `mistaber/engine/engine.py` after `configure()`:
 
 ```python
     def ask(self, atom: str, world: Optional[str] = None) -> bool:
@@ -470,7 +470,7 @@ Expected: PASS (all 4 tests)
 **Step 5: Commit**
 
 ```bash
-git add core/engine/engine.py tests/engine/test_ask.py
+git add mistaber/engine/engine.py tests/engine/test_ask.py
 git commit -m "feat(engine): add ask() convenience method for boolean queries"
 ```
 
@@ -479,8 +479,8 @@ git commit -m "feat(engine): add ask() convenience method for boolean queries"
 ## Task 4: Policy Parameter in query()
 
 **Files:**
-- Modify: `core/engine/engine.py`
-- Create: `core/engine/policy.lp`
+- Modify: `mistaber/engine/engine.py`
+- Create: `mistaber/engine/policy.lp`
 - Test: `tests/engine/test_policy_param.py`
 
 **Step 1: Write the failing test**
@@ -500,7 +500,7 @@ class TestQueryPolicyParameter:
 
     def test_query_accepts_policy_parameter(self):
         """query() should accept policy parameter without error."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         # Should not raise
@@ -509,7 +509,7 @@ class TestQueryPolicyParameter:
 
     def test_query_policy_overrides_config(self):
         """query() policy should override configured policy."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         engine.configure(policy={"safek_issur": "strict"})
@@ -523,7 +523,7 @@ class TestComparePolicyParameter:
 
     def test_compare_accepts_policy_parameter(self):
         """compare() should accept policy parameter."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         results = engine.compare("world(X)", policy={"safek_issur": "lenient"})
@@ -535,7 +535,7 @@ class TestAnalyzePolicyParameter:
 
     def test_analyze_accepts_policy_parameter(self):
         """analyze() should accept policy parameter."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         results = engine.analyze("food(x).", policy={"safek_issur": "lenient"})
@@ -549,10 +549,10 @@ Expected: FAIL with "TypeError: query() got an unexpected keyword argument 'poli
 
 **Step 3: Write minimal implementation**
 
-Create `core/engine/policy.lp`:
+Create `mistaber/engine/policy.lp`:
 
 ```prolog
-% core/engine/policy.lp
+% mistaber/engine/policy.lp
 % Policy-sensitive ASP rules for runtime configuration
 
 % === Policy Parameter Processing ===
@@ -583,7 +583,7 @@ bitul_threshold(60) :- not config_policy("shiur_system", _).  % Default
 #show bitul_threshold/1.
 ```
 
-Modify `query()` method in `core/engine/engine.py` to add policy parameter:
+Modify `query()` method in `mistaber/engine/engine.py` to add policy parameter:
 
 ```python
     def query(
@@ -643,7 +643,7 @@ Expected: PASS (all 4 tests)
 **Step 5: Commit**
 
 ```bash
-git add core/engine/engine.py core/engine/policy.lp tests/engine/test_policy_param.py
+git add mistaber/engine/engine.py mistaber/engine/policy.lp tests/engine/test_policy_param.py
 git commit -m "feat(engine): add policy parameter to query methods"
 ```
 
@@ -652,7 +652,7 @@ git commit -m "feat(engine): add policy parameter to query methods"
 ## Task 5: Tier 2 World - gra (Vilna Gaon)
 
 **Files:**
-- Create: `core/ontology/worlds/gra.lp`
+- Create: `mistaber/ontology/worlds/gra.lp`
 - Test: `tests/engine/test_gra_world.py`
 
 **Background:**
@@ -690,7 +690,7 @@ class TestGraWorld:
 
     def test_gra_world_declared(self):
         """world(gra) should be declared."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(gra)")
@@ -698,7 +698,7 @@ class TestGraWorld:
 
     def test_gra_accessible_from_base(self):
         """gra should be accessible from base."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(gra, base)")
@@ -706,7 +706,7 @@ class TestGraWorld:
 
     def test_gra_is_tier2(self):
         """gra should be Tier 2 (same level as mechaber, rema)."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         # gra should NOT be accessible from mechaber or rema (peer relationship)
@@ -724,7 +724,7 @@ Expected: FAIL with "AssertionError: gra.lp should exist"
 **Step 3: Write minimal implementation**
 
 ```prolog
-% core/ontology/worlds/gra.lp
+% mistaber/ontology/worlds/gra.lp
 % GRA (Vilna Gaon) - R' Eliyahu ben Shlomo Zalman
 % Tier 2 Authority - Ashkenazi tradition (independent of Shulchan Aruch glosses)
 %
@@ -814,7 +814,7 @@ Expected: PASS (all 4 tests)
 **Step 5: Commit**
 
 ```bash
-git add core/ontology/worlds/gra.lp tests/engine/test_gra_world.py
+git add mistaber/ontology/worlds/gra.lp tests/engine/test_gra_world.py
 git commit -m "feat(ontology): add gra (Vilna Gaon) Tier 2 world"
 ```
 
@@ -823,7 +823,7 @@ git commit -m "feat(ontology): add gra (Vilna Gaon) Tier 2 world"
 ## Task 6: Tier 3 World - ashk_mb (Mishnah Berurah)
 
 **Files:**
-- Create: `core/ontology/worlds/ashk_mb.lp`
+- Create: `mistaber/ontology/worlds/ashk_mb.lp`
 - Test: `tests/engine/test_tier3_worlds.py`
 
 **Step 1: Write the failing test**
@@ -855,7 +855,7 @@ class TestAshkMbWorld:
 
     def test_ashk_mb_world_declared(self):
         """world(ashk_mb) should be declared."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(ashk_mb)")
@@ -863,7 +863,7 @@ class TestAshkMbWorld:
 
     def test_ashk_mb_accessible_from_rema(self):
         """ashk_mb should be accessible from rema."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(ashk_mb, rema)")
@@ -871,7 +871,7 @@ class TestAshkMbWorld:
 
     def test_ashk_mb_ancestor_includes_base(self):
         """ashk_mb should have base as ancestor (via transitive closure)."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         # Use accessible_transitive/2 which is defined in kripke_rules.lp
@@ -880,7 +880,7 @@ class TestAshkMbWorld:
 
     def test_ashk_mb_has_stricter_safek_policy(self):
         """ashk_mb should be stricter on d'rabanan (l'chumra)."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("safek_policy(ashk_mb, d_rabanan, l_chumra)")
@@ -898,7 +898,7 @@ class TestAshkAhWorld:
 
     def test_ashk_ah_world_declared(self):
         """world(ashk_ah) should be declared."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(ashk_ah)")
@@ -906,7 +906,7 @@ class TestAshkAhWorld:
 
     def test_ashk_ah_accessible_from_rema(self):
         """ashk_ah should be accessible from rema."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(ashk_ah, rema)")
@@ -914,7 +914,7 @@ class TestAshkAhWorld:
 
     def test_ashk_ah_also_accessible_from_gra(self):
         """ashk_ah should also be accessible from gra (per design)."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(ashk_ah, gra)")
@@ -932,7 +932,7 @@ class TestSefardiYoWorld:
 
     def test_sefardi_yo_world_declared(self):
         """world(sefardi_yo) should be declared."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(sefardi_yo)")
@@ -940,7 +940,7 @@ class TestSefardiYoWorld:
 
     def test_sefardi_yo_accessible_from_mechaber(self):
         """sefardi_yo should be accessible from mechaber."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(sefardi_yo, mechaber)")
@@ -953,7 +953,7 @@ class TestWorldDagValid:
 
     def test_no_self_cycles(self):
         """No world should be its own ancestor."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         # If DAG is invalid, grounding would fail or produce no models
@@ -970,7 +970,7 @@ Expected: FAIL with "AssertionError: ashk_mb.lp should exist"
 **Step 3: Write minimal implementation**
 
 ```prolog
-% core/ontology/worlds/ashk_mb.lp
+% mistaber/ontology/worlds/ashk_mb.lp
 % Ashkenazi - Mishnah Berurah tradition
 % R' Yisrael Meir Kagan (Chofetz Chaim)
 %
@@ -1041,7 +1041,7 @@ Expected: PASS (all 5 tests)
 **Step 5: Commit**
 
 ```bash
-git add core/ontology/worlds/ashk_mb.lp tests/engine/test_tier3_worlds.py
+git add mistaber/ontology/worlds/ashk_mb.lp tests/engine/test_tier3_worlds.py
 git commit -m "feat(ontology): add ashk_mb (Mishnah Berurah) Tier 3 world"
 ```
 
@@ -1050,7 +1050,7 @@ git commit -m "feat(ontology): add ashk_mb (Mishnah Berurah) Tier 3 world"
 ## Task 7: Tier 3 World - ashk_ah (Aruch Hashulchan)
 
 **Files:**
-- Create: `core/ontology/worlds/ashk_ah.lp`
+- Create: `mistaber/ontology/worlds/ashk_ah.lp`
 
 **Step 1: Tests already written in Task 6**
 
@@ -1062,7 +1062,7 @@ Expected: FAIL
 **Step 3: Write minimal implementation**
 
 ```prolog
-% core/ontology/worlds/ashk_ah.lp
+% mistaber/ontology/worlds/ashk_ah.lp
 % Ashkenazi - Aruch Hashulchan tradition
 % R' Yechiel Michel Epstein
 %
@@ -1136,7 +1136,7 @@ Expected: PASS (all 3 tests)
 **Step 5: Commit**
 
 ```bash
-git add core/ontology/worlds/ashk_ah.lp
+git add mistaber/ontology/worlds/ashk_ah.lp
 git commit -m "feat(ontology): add ashk_ah (Aruch Hashulchan) Tier 3 world"
 ```
 
@@ -1145,7 +1145,7 @@ git commit -m "feat(ontology): add ashk_ah (Aruch Hashulchan) Tier 3 world"
 ## Task 8: Tier 3 World - sefardi_yo (Yalkut Yosef)
 
 **Files:**
-- Create: `core/ontology/worlds/sefardi_yo.lp`
+- Create: `mistaber/ontology/worlds/sefardi_yo.lp`
 
 **Step 1: Tests already written in Task 6**
 
@@ -1157,7 +1157,7 @@ Expected: FAIL
 **Step 3: Write minimal implementation**
 
 ```prolog
-% core/ontology/worlds/sefardi_yo.lp
+% mistaber/ontology/worlds/sefardi_yo.lp
 % Sefardi - Yalkut Yosef tradition
 % R' Ovadia Yosef / R' Yitzhak Yosef
 %
@@ -1225,7 +1225,7 @@ Expected: PASS (all 3 tests)
 **Step 5: Commit**
 
 ```bash
-git add core/ontology/worlds/sefardi_yo.lp
+git add mistaber/ontology/worlds/sefardi_yo.lp
 git commit -m "feat(ontology): add sefardi_yo (Yalkut Yosef) Tier 3 world"
 ```
 
@@ -1234,9 +1234,9 @@ git commit -m "feat(ontology): add sefardi_yo (Yalkut Yosef) Tier 3 world"
 ## Task 9: Interpretation Layer ASP Rules
 
 **Files:**
-- Create: `core/engine/interpretations.lp`
-- Create: `core/ontology/interpretations/` (directory)
-- Modify: `core/engine/engine.py` (_load_ontology method)
+- Create: `mistaber/engine/interpretations.lp`
+- Create: `mistaber/ontology/interpretations/` (directory)
+- Modify: `mistaber/engine/engine.py` (_load_ontology method)
 - Test: `tests/engine/test_interpretations.py`
 
 **Step 1: Write the failing test**
@@ -1279,7 +1279,7 @@ class TestCommentatorDeclarations:
 
     def test_shach_declared(self):
         """commentator(shach) should exist."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("commentator(shach)")
@@ -1287,7 +1287,7 @@ class TestCommentatorDeclarations:
 
     def test_taz_declared(self):
         """commentator(taz) should exist."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("commentator(taz)")
@@ -1300,7 +1300,7 @@ class TestInterpretationRelations:
 
     def test_shach_interprets_mechaber(self):
         """Shach interprets Mechaber."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("interprets(shach, mechaber)")
@@ -1308,7 +1308,7 @@ class TestInterpretationRelations:
 
     def test_taz_interprets_mechaber(self):
         """Taz interprets Mechaber."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("interprets(taz, mechaber)")
@@ -1323,7 +1323,7 @@ Expected: FAIL
 **Step 3: Write minimal implementation**
 
 ```prolog
-% core/engine/interpretations.lp
+% mistaber/engine/interpretations.lp
 % Interpretation layer for commentators (Shach, Taz, etc.)
 %
 % Commentators are NOT separate worlds - they are interpretation functions
@@ -1433,12 +1433,12 @@ conflicts(expands_to(S), restricts_to(S)).
 **Step 3b: Create interpretations directory**
 
 ```bash
-mkdir -p core/ontology/interpretations
+mkdir -p mistaber/ontology/interpretations
 ```
 
 **Step 3c: Update _load_ontology() method**
 
-Add the following to `core/engine/engine.py` in `_load_ontology()` method, after loading priority/override rules (after line 81, inside the `if priorities_path.exists():` block or after it):
+Add the following to `mistaber/engine/engine.py` in `_load_ontology()` method, after loading priority/override rules (after line 81, inside the `if priorities_path.exists():` block or after it):
 
 ```python
         # Load interpretation layer rules
@@ -1461,7 +1461,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add core/engine/interpretations.lp core/engine/engine.py tests/engine/test_interpretations.py
+git add mistaber/engine/interpretations.lp mistaber/engine/engine.py tests/engine/test_interpretations.py
 git commit -m "feat(engine): add interpretation layer for commentators"
 ```
 
@@ -1470,7 +1470,7 @@ git commit -m "feat(engine): add interpretation layer for commentators"
 ## Task 10: Shach Interpretations Content
 
 **Files:**
-- Create: `core/ontology/interpretations/shach.lp`
+- Create: `mistaber/ontology/interpretations/shach.lp`
 - Test: `tests/engine/test_shach_interpretations.py`
 
 **Step 1: Write the failing test**
@@ -1512,7 +1512,7 @@ Expected: FAIL
 **Step 3: Write minimal implementation**
 
 ```prolog
-% core/ontology/interpretations/shach.lp
+% mistaber/ontology/interpretations/shach.lp
 % Shach (Sifsei Kohen) - R' Shabsai HaKohen
 % Commentary on Shulchan Aruch Yoreh Deah
 %
@@ -1562,7 +1562,7 @@ makor(interpretation(shach, r_bitul_shishim), shach("yd:98:1")).
 
 Create directory if needed:
 ```bash
-mkdir -p core/ontology/interpretations
+mkdir -p mistaber/ontology/interpretations
 ```
 
 **Step 4: Run test to verify it passes**
@@ -1573,7 +1573,7 @@ Expected: PASS
 **Step 5: Commit**
 
 ```bash
-git add core/ontology/interpretations/shach.lp tests/engine/test_shach_interpretations.py
+git add mistaber/ontology/interpretations/shach.lp tests/engine/test_shach_interpretations.py
 git commit -m "feat(ontology): add Shach interpretations for YD 87"
 ```
 
@@ -1582,7 +1582,7 @@ git commit -m "feat(ontology): add Shach interpretations for YD 87"
 ## Task 11: Taz Interpretations Content
 
 **Files:**
-- Create: `core/ontology/interpretations/taz.lp`
+- Create: `mistaber/ontology/interpretations/taz.lp`
 - Test: `tests/engine/test_taz_interpretations.py`
 
 **Step 1: Write the test**
@@ -1617,7 +1617,7 @@ class TestTazFileExists:
 **Step 3: Write minimal implementation**
 
 ```prolog
-% core/ontology/interpretations/taz.lp
+% mistaber/ontology/interpretations/taz.lp
 % Taz (Turei Zahav) - R' David HaLevi Segal
 % Commentary on Shulchan Aruch Yoreh Deah
 %
@@ -1696,7 +1696,7 @@ dispute(taz, shach, bitul_calculation).
 **Step 5: Commit**
 
 ```bash
-git add core/ontology/interpretations/taz.lp
+git add mistaber/ontology/interpretations/taz.lp
 git commit -m "feat(ontology): add Taz interpretations for YD 87"
 ```
 
@@ -1731,7 +1731,7 @@ class TestKripkeGapsResolved:
 
     def test_all_worlds_exist(self):
         """All 7 worlds should exist (base, 3 Tier 2, 3 Tier 3)."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 
@@ -1741,7 +1741,7 @@ class TestKripkeGapsResolved:
 
     def test_world_dag_is_valid(self):
         """World DAG should have no cycles."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 
@@ -1751,7 +1751,7 @@ class TestKripkeGapsResolved:
 
     def test_tier3_inherits_from_tier2(self):
         """Tier 3 worlds should inherit from Tier 2."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 
@@ -1761,7 +1761,7 @@ class TestKripkeGapsResolved:
 
     def test_commentators_declared(self):
         """Commentators should be declared."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 
@@ -1770,7 +1770,7 @@ class TestKripkeGapsResolved:
 
     def test_configure_method_works(self):
         """configure() should work."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 
@@ -1780,7 +1780,7 @@ class TestKripkeGapsResolved:
 
     def test_ask_method_works(self):
         """ask() should return boolean."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 
@@ -1789,7 +1789,7 @@ class TestKripkeGapsResolved:
 
     def test_policy_parameter_accepted(self):
         """query() should accept policy parameter."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 

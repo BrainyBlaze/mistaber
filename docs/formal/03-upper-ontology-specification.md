@@ -375,7 +375,7 @@ The base case provides direct subsumption; the recursive case provides transitiv
 
 ### 9.1 Sort Declarations
 
-**File:** `core/ontology/schema/sorts.lp`
+**File:** `mistaber/ontology/schema/sorts.lp`
 
 ```prolog
 % Physical domain sorts
@@ -405,7 +405,7 @@ subcategory(beheima, basar).
 
 ### 9.2 Disjointness Constraints
 
-**File:** `core/ontology/schema/disjointness.lp`
+**File:** `mistaber/ontology/schema/disjointness.lp`
 
 ```prolog
 % Food classification is mutually exclusive at top level
@@ -420,7 +420,7 @@ subcategory(beheima, basar).
 
 ### 9.3 Integrity Constraints
 
-**File:** `core/ontology/schema/constraints.lp`
+**File:** `mistaber/ontology/schema/constraints.lp`
 
 ```prolog
 % Every food must have classification (unless explicitly unknown)
@@ -437,7 +437,7 @@ has_makor(R) :- rule(R), makor(R, _).
 
 ### 9.4 Vocabulary Registry
 
-**File:** `core/dsl/vocabulary/base.yaml`
+**File:** `mistaber/dsl/vocabulary/base.yaml`
 
 The YAML registry provides machine-readable sort and predicate definitions:
 

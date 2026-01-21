@@ -30,12 +30,12 @@ See [`docs/reference/`](../reference/) for detailed reference materials:
 ## Quick Start
 
 ```python
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 from pathlib import Path
 
 # Initialize engine with ontology
 engine = HsrsEngine(
-    ontology_path=Path("core/ontology"),
+    ontology_path=Path("mistaber/ontology"),
     default_world="base"
 )
 

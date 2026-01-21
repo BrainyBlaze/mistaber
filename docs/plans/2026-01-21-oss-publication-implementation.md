@@ -4,7 +4,7 @@
 
 **Goal:** Prepare Mistaber for open source publication with proper packaging, licensing, and CI/CD.
 
-**Architecture:** Rename `core/` package to `mistaber/`, add Python packaging (pyproject.toml), Apache 2.0 license, contributor documentation, and GitHub Actions CI.
+**Architecture:** Rename `mistaber/` package to `mistaber/`, add Python packaging (pyproject.toml), Apache 2.0 license, contributor documentation, and GitHub Actions CI.
 
 **Tech Stack:** Python 3.10+, hatchling (build), ruff (lint), mypy (types), pytest (tests), GitHub Actions (CI)
 
@@ -13,7 +13,7 @@
 ## Task 1: Rename Package Directory
 
 **Files:**
-- Rename: `core/` → `mistaber/`
+- Rename: `mistaber/` → `mistaber/`
 
 **Step 1: Rename the directory**
 
@@ -31,7 +31,7 @@ Expected: Directory listing shows cli/, dsl/, engine/, ontology/, corpus/
 
 ```bash
 git add -A
-git commit -m "refactor: rename core/ to mistaber/ for package naming"
+git commit -m "refactor: rename mistaber/ to mistaber/ for package naming"
 ```
 
 ---
@@ -39,7 +39,7 @@ git commit -m "refactor: rename core/ to mistaber/ for package naming"
 ## Task 2: Update Internal Imports in mistaber/
 
 **Files:**
-- Modify: All `.py` files in `mistaber/` (replace `from core.` → `from mistaber.`)
+- Modify: All `.py` files in `mistaber/` (replace `from mistaber.` → `from mistaber.`)
 
 **Step 1: Update imports with sed**
 
@@ -739,11 +739,11 @@ With: `https://github.com/brainyblaze/mistaber.git`
 **Step 3: Update CLI examples**
 
 Replace all `hsrs` commands with `mistaber`:
-- `hsrs -o ./core/ontology` → `mistaber -o ./mistaber/ontology`
+- `hsrs -o ./mistaber/ontology` → `mistaber -o ./mistaber/ontology`
 
 **Step 4: Update paths in examples**
 
-Replace: `./core/ontology` → `./mistaber/ontology`
+Replace: `./mistaber/ontology` → `./mistaber/ontology`
 
 **Step 5: Update License section**
 

@@ -119,7 +119,7 @@ sort policy.      % Psak policy parameters
 The DSL compiler enforces sort correctness. Every predicate declaration specifies argument sorts:
 
 ```yaml
-# core/dsl/vocabulary/base.yaml
+# mistaber/dsl/vocabulary/base.yaml
 predicates:
   - name: food_type
     arity: 2
@@ -243,7 +243,7 @@ shiur_type(noten_taam).  % taste threshold
 ### 3.3 Extensibility Protocol
 
 ```
-core/ontology/
+mistaber/ontology/
 ├── schema/
 │   ├── sorts.lp              # Sort declarations
 │   ├── constraints.lp        # Integrity constraints
@@ -351,10 +351,10 @@ def check_completeness(query, facts):
 
 ### 5.1 Registry Format
 
-All predicates are declared in `core/dsl/vocabulary/base.yaml`:
+All predicates are declared in `mistaber/dsl/vocabulary/base.yaml`:
 
 ```yaml
-# core/dsl/vocabulary/base.yaml
+# mistaber/dsl/vocabulary/base.yaml
 
 sorts:
   - name: food
@@ -539,7 +539,7 @@ permitted(achiila, F, ctx_normal) :-
     food_type(F, dag),
     mixed_with(F, chalav).
 
-# Compiles to: core/corpus/worlds/rema/fish_dairy.lp
+# Compiles to: mistaber/corpus/worlds/rema/fish_dairy.lp
 % Auto-generated from HLL - do not edit
 % Source: yd/87/3/rema.hll
 
@@ -861,8 +861,8 @@ from clingo import Control
 class HsrsEngine:
     def __init__(self):
         self.ctl = Control()
-        self.ctl.load("core/ontology/schema/")
-        self.ctl.load("core/engine/worlds.lp")
+        self.ctl.load("mistaber/ontology/schema/")
+        self.ctl.load("mistaber/engine/worlds.lp")
         self.ctl.ground([("base", [])])
 
     def query(self, world, facts, goal):
@@ -1014,7 +1014,7 @@ Phase 3 is **semi-automated extraction** with mandatory human review:
 Controlled vocabulary for statement types:
 
 ```yaml
-# core/processing/statement_types.yaml
+# mistaber/processing/statement_types.yaml
 statement_types:
   - type: prohibition_rule
     template: "forbidden(W, {action}, {object}, {context}) :- {conditions}."
@@ -1042,7 +1042,7 @@ statement_types:
 Every rule includes full provenance:
 
 ```yaml
-# core/corpus/yd/87/1/metadata.yaml
+# mistaber/corpus/yd/87/1/metadata.yaml
 seif: "YD 87:1"
 extraction_date: "2026-01-20"
 text_version: "Sefaria Community Translation"
@@ -1091,7 +1091,7 @@ links = corpus.get_links("Shulchan Arukh, Yoreh De'ah 87:1")
 
 ```
 hsrs/
-├── core/
+├── mistaber/
 │   ├── ontology/
 │   │   ├── schema/
 │   │   │   ├── sorts.lp

@@ -57,10 +57,10 @@ mistaber explain "holds(issur(achiila, beef_milk, d_oraita), mechaber)"
 ### Python API Quick Start
 
 ```python
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 
 # Initialize engine
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Boolean query
 engine.ask("world(base)")  # True
