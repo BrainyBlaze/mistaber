@@ -28,7 +28,7 @@ except ImportError:
     CLINGO_AVAILABLE = False
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
-ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
+ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
 
 
 class TestCoreEngineFilesExist:
@@ -36,23 +36,23 @@ class TestCoreEngineFilesExist:
 
     def test_safek_lp_exists(self):
         """safek.lp should exist."""
-        safek_path = PROJECT_ROOT / "core" / "engine" / "safek.lp"
+        safek_path = PROJECT_ROOT / "mistaber" / "engine" / "safek.lp"
         assert safek_path.exists(), "safek.lp should exist"
 
     def test_priorities_lp_exists(self):
         """priorities.lp should exist."""
-        priorities_path = PROJECT_ROOT / "core" / "engine" / "priorities.lp"
+        priorities_path = PROJECT_ROOT / "mistaber" / "engine" / "priorities.lp"
         assert priorities_path.exists(), "priorities.lp should exist"
 
     def test_preferences_lp_exists(self):
         """preferences.lp should exist for asprin."""
-        prefs_path = PROJECT_ROOT / "core" / "engine" / "preferences.lp"
+        prefs_path = PROJECT_ROOT / "mistaber" / "engine" / "preferences.lp"
         assert prefs_path.exists(), "preferences.lp should exist"
 
     @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
     def test_safek_lp_loads_without_errors(self):
         """safek.lp should load without clingo errors."""
-        safek_path = PROJECT_ROOT / "core" / "engine" / "safek.lp"
+        safek_path = PROJECT_ROOT / "mistaber" / "engine" / "safek.lp"
         ctl = clingo.Control(["--warn=none"])
         # Should not raise any exceptions
         ctl.load(str(safek_path))
@@ -60,7 +60,7 @@ class TestCoreEngineFilesExist:
     @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
     def test_priorities_lp_loads_without_errors(self):
         """priorities.lp should load without clingo errors."""
-        priorities_path = PROJECT_ROOT / "core" / "engine" / "priorities.lp"
+        priorities_path = PROJECT_ROOT / "mistaber" / "engine" / "priorities.lp"
         ctl = clingo.Control(["--warn=none"])
         ctl.load(str(priorities_path))
 
@@ -144,61 +144,61 @@ class TestWorldFilesHaveRealContent:
 
     def test_mechaber_file_exists(self):
         """mechaber.lp should exist."""
-        mechaber_path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "mechaber.lp"
+        mechaber_path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "mechaber.lp"
         assert mechaber_path.exists(), "mechaber.lp should exist"
 
     def test_rema_file_exists(self):
         """rema.lp should exist."""
-        rema_path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "rema.lp"
+        rema_path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "rema.lp"
         assert rema_path.exists(), "rema.lp should exist"
 
     def test_mechaber_has_substantial_content(self):
         """Mechaber should have substantial real content."""
-        mechaber_path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "mechaber.lp"
+        mechaber_path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "mechaber.lp"
         mechaber = mechaber_path.read_text()
         # Should have at least 500 chars of real content
         assert len(mechaber) > 500, "Mechaber should have real content, not a stub"
 
     def test_rema_has_substantial_content(self):
         """Rema should have substantial real content."""
-        rema_path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "rema.lp"
+        rema_path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "rema.lp"
         rema = rema_path.read_text()
         # Should have at least 500 chars of real content
         assert len(rema) > 500, "Rema should have real content, not a stub"
 
     def test_mechaber_has_asserts_rules(self):
         """Mechaber should have asserts/2 predicates."""
-        mechaber_path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "mechaber.lp"
+        mechaber_path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "mechaber.lp"
         mechaber = mechaber_path.read_text()
         assert "asserts(" in mechaber, "Mechaber should have asserts/2 predicates"
 
     def test_rema_has_asserts_rules(self):
         """Rema should have asserts/2 predicates."""
-        rema_path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "rema.lp"
+        rema_path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "rema.lp"
         rema = rema_path.read_text()
         assert "asserts(" in rema, "Rema should have asserts/2 predicates"
 
     def test_mechaber_has_rule_declarations(self):
         """Mechaber should have rule/1 declarations."""
-        mechaber_path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "mechaber.lp"
+        mechaber_path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "mechaber.lp"
         mechaber = mechaber_path.read_text()
         assert "rule(" in mechaber, "Mechaber should have rule/1 declarations"
 
     def test_rema_has_rule_declarations(self):
         """Rema should have rule/1 declarations."""
-        rema_path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "rema.lp"
+        rema_path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "rema.lp"
         rema = rema_path.read_text()
         assert "rule(" in rema, "Rema should have rule/1 declarations"
 
     def test_mechaber_has_makor_citations(self):
         """Mechaber should have makor/2 source citations."""
-        mechaber_path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "mechaber.lp"
+        mechaber_path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "mechaber.lp"
         mechaber = mechaber_path.read_text()
         assert "makor(" in mechaber, "Mechaber should have makor/2 citations"
 
     def test_rema_has_makor_citations(self):
         """Rema should have makor/2 source citations."""
-        rema_path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "rema.lp"
+        rema_path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "rema.lp"
         rema = rema_path.read_text()
         assert "makor(" in rema, "Rema should have makor/2 citations"
 
@@ -322,25 +322,25 @@ class TestSafekLPContent:
 
     def test_safek_has_unknown_predicates(self):
         """safek.lp should define unknown/2 predicates."""
-        safek_path = PROJECT_ROOT / "core" / "engine" / "safek.lp"
+        safek_path = PROJECT_ROOT / "mistaber" / "engine" / "safek.lp"
         content = safek_path.read_text()
         assert "unknown(" in content, "safek.lp should define unknown/2 predicates"
 
     def test_safek_has_safek_predicates(self):
         """safek.lp should define safek/5 predicates."""
-        safek_path = PROJECT_ROOT / "core" / "engine" / "safek.lp"
+        safek_path = PROJECT_ROOT / "mistaber" / "engine" / "safek.lp"
         content = safek_path.read_text()
         assert "safek(" in content, "safek.lp should define safek predicates"
 
     def test_safek_has_resolution_rules(self):
         """safek.lp should have resolution rules."""
-        safek_path = PROJECT_ROOT / "core" / "engine" / "safek.lp"
+        safek_path = PROJECT_ROOT / "mistaber" / "engine" / "safek.lp"
         content = safek_path.read_text()
         assert "safek_resolved(" in content, "safek.lp should have resolution rules"
 
     def test_safek_has_sfek_sfeika(self):
         """safek.lp should handle sfek sfeika (double doubt)."""
-        safek_path = PROJECT_ROOT / "core" / "engine" / "safek.lp"
+        safek_path = PROJECT_ROOT / "mistaber" / "engine" / "safek.lp"
         content = safek_path.read_text()
         assert "sfek_sfeika(" in content, "safek.lp should handle sfek sfeika"
 
@@ -350,25 +350,25 @@ class TestPrioritiesLPContent:
 
     def test_priorities_has_ancestor_relation(self):
         """priorities.lp should define ancestor relation."""
-        priorities_path = PROJECT_ROOT / "core" / "engine" / "priorities.lp"
+        priorities_path = PROJECT_ROOT / "mistaber" / "engine" / "priorities.lp"
         content = priorities_path.read_text()
         assert "ancestor(" in content, "priorities.lp should define ancestor relation"
 
     def test_priorities_has_active_in_world(self):
         """priorities.lp should define active_in_world."""
-        priorities_path = PROJECT_ROOT / "core" / "engine" / "priorities.lp"
+        priorities_path = PROJECT_ROOT / "mistaber" / "engine" / "priorities.lp"
         content = priorities_path.read_text()
         assert "active_in_world(" in content, "priorities.lp should define active_in_world"
 
     def test_priorities_has_override_semantics(self):
         """priorities.lp should have override semantics."""
-        priorities_path = PROJECT_ROOT / "core" / "engine" / "priorities.lp"
+        priorities_path = PROJECT_ROOT / "mistaber" / "engine" / "priorities.lp"
         content = priorities_path.read_text()
         assert "overridden_in(" in content, "priorities.lp should have override semantics"
 
     def test_priorities_has_conflict_detection(self):
         """priorities.lp should have conflict detection."""
-        priorities_path = PROJECT_ROOT / "core" / "engine" / "priorities.lp"
+        priorities_path = PROJECT_ROOT / "mistaber" / "engine" / "priorities.lp"
         content = priorities_path.read_text()
         assert "conflict(" in content, "priorities.lp should have conflict detection"
 
@@ -378,19 +378,19 @@ class TestPreferencesLPContent:
 
     def test_preferences_has_madrega_weights(self):
         """preferences.lp should define madrega weights."""
-        prefs_path = PROJECT_ROOT / "core" / "engine" / "preferences.lp"
+        prefs_path = PROJECT_ROOT / "mistaber" / "engine" / "preferences.lp"
         content = prefs_path.read_text()
         assert "madrega_weight(" in content, "preferences.lp should define madrega weights"
 
     def test_preferences_has_asprin_directives(self):
         """preferences.lp should have asprin preference directives."""
-        prefs_path = PROJECT_ROOT / "core" / "engine" / "preferences.lp"
+        prefs_path = PROJECT_ROOT / "mistaber" / "engine" / "preferences.lp"
         content = prefs_path.read_text()
         assert "#preference(" in content, "preferences.lp should have asprin #preference directives"
 
     def test_preferences_has_optimize_directive(self):
         """preferences.lp should have asprin optimize directive."""
-        prefs_path = PROJECT_ROOT / "core" / "engine" / "preferences.lp"
+        prefs_path = PROJECT_ROOT / "mistaber" / "engine" / "preferences.lp"
         content = prefs_path.read_text()
         assert "#optimize(" in content, "preferences.lp should have asprin #optimize directive"
 

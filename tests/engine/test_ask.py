@@ -22,7 +22,7 @@ class TestAskReturnsBool:
     def test_ask_returns_bool_true(self):
         """ask() should return True for existing atoms."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         # world(base) should always exist
         result = engine.ask("world(base)")
@@ -31,7 +31,7 @@ class TestAskReturnsBool:
     def test_ask_returns_bool_false(self):
         """ask() should return False for non-existing atoms."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(nonexistent_world_xyz)")
         assert result is False
@@ -43,7 +43,7 @@ class TestAskWithWorld:
     def test_ask_with_world_parameter(self):
         """ask() should accept world parameter."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         # This should not raise
         result = engine.ask("world(base)", world="mechaber")

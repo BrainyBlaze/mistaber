@@ -11,7 +11,7 @@ except ImportError:
     CLINGO_AVAILABLE = False
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
-ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
+ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
 
 from mistaber.engine.engine import HsrsEngine
 from mistaber.engine.machloket.detection import MachloketDetector, Machloket

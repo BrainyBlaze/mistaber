@@ -19,13 +19,13 @@ class TestAshkMbWorld:
 
     def test_ashk_mb_world_file_exists(self):
         """ashk_mb.lp should exist."""
-        path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "ashk_mb.lp"
+        path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "ashk_mb.lp"
         assert path.exists(), "ashk_mb.lp should exist"
 
     def test_ashk_mb_world_declared(self):
         """world(ashk_mb) should be declared."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(ashk_mb)")
         assert result is True
@@ -33,7 +33,7 @@ class TestAshkMbWorld:
     def test_ashk_mb_accessible_from_rema(self):
         """ashk_mb should be accessible from rema."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(ashk_mb,rema)")
         assert result is True
@@ -41,7 +41,7 @@ class TestAshkMbWorld:
     def test_ashk_mb_ancestor_includes_base(self):
         """ashk_mb should have base as ancestor (via transitive closure)."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         # Use accessible_transitive/2 which is defined in kripke_rules.lp
         result = engine.ask("accessible_transitive(ashk_mb,base)")
@@ -50,7 +50,7 @@ class TestAshkMbWorld:
     def test_ashk_mb_has_stricter_safek_policy(self):
         """ashk_mb should be stricter on d'rabanan (l'chumra)."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("safek_policy(ashk_mb,d_rabanan,l_chumra)")
         assert result is True
@@ -62,13 +62,13 @@ class TestAshkAhWorld:
 
     def test_ashk_ah_world_file_exists(self):
         """ashk_ah.lp should exist."""
-        path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "ashk_ah.lp"
+        path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "ashk_ah.lp"
         assert path.exists()
 
     def test_ashk_ah_world_declared(self):
         """world(ashk_ah) should be declared."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(ashk_ah)")
         assert result is True
@@ -76,7 +76,7 @@ class TestAshkAhWorld:
     def test_ashk_ah_accessible_from_rema(self):
         """ashk_ah should be accessible from rema."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(ashk_ah,rema)")
         assert result is True
@@ -84,7 +84,7 @@ class TestAshkAhWorld:
     def test_ashk_ah_also_accessible_from_gra(self):
         """ashk_ah should also be accessible from gra (per design)."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(ashk_ah,gra)")
         assert result is True
@@ -99,13 +99,13 @@ class TestSefardiYoWorld:
 
     def test_sefardi_yo_world_file_exists(self):
         """sefardi_yo.lp should exist."""
-        path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "sefardi_yo.lp"
+        path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "sefardi_yo.lp"
         assert path.exists()
 
     def test_sefardi_yo_world_declared(self):
         """world(sefardi_yo) should be declared."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(sefardi_yo)")
         assert result is True
@@ -113,7 +113,7 @@ class TestSefardiYoWorld:
     def test_sefardi_yo_accessible_from_mechaber(self):
         """sefardi_yo should be accessible from mechaber."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(sefardi_yo,mechaber)")
         assert result is True
@@ -126,7 +126,7 @@ class TestWorldDagValid:
     def test_no_self_cycles(self):
         """No world should be its own ancestor."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         # If DAG is invalid, grounding would fail or produce no models
         worlds = engine.query("world(W)")

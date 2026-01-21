@@ -28,7 +28,7 @@ except ImportError:
 # Determine project paths
 TEST_DIR = Path(__file__).parent
 PROJECT_ROOT = TEST_DIR.parent.parent
-ONTOLOGY_DIR = PROJECT_ROOT / "core" / "ontology"
+ONTOLOGY_DIR = PROJECT_ROOT / "mistaber" / "ontology"
 WORLDS_DIR = ONTOLOGY_DIR / "worlds"
 CORPUS_DIR = ONTOLOGY_DIR / "corpus"
 

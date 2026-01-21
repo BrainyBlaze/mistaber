@@ -12,7 +12,7 @@ class TestShachFileExists:
 
     def test_shach_lp_exists(self):
         """shach.lp should exist in interpretations/."""
-        path = PROJECT_ROOT / "core" / "ontology" / "interpretations" / "shach.lp"
+        path = PROJECT_ROOT / "mistaber" / "ontology" / "interpretations" / "shach.lp"
         assert path.exists()
 
 
@@ -21,6 +21,6 @@ class TestShachInterpretations:
 
     def test_shach_has_fish_dairy_interpretation(self):
         """Shach should have interpretation on fish+dairy rule."""
-        path = PROJECT_ROOT / "core" / "ontology" / "interpretations" / "shach.lp"
+        path = PROJECT_ROOT / "mistaber" / "ontology" / "interpretations" / "shach.lp"
         content = path.read_text()
         assert "r_bb_dag_sakana" in content or "fish" in content.lower()

@@ -21,7 +21,7 @@ except ImportError:
     CLINGO_AVAILABLE = False
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
-ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
+ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
 
 
 def create_control_with_safek():
@@ -54,7 +54,7 @@ def create_control_with_safek():
         ctl.load(str(lp_file))
 
     # Load safek rules
-    safek_path = PROJECT_ROOT / "core" / "engine" / "safek.lp"
+    safek_path = PROJECT_ROOT / "mistaber" / "engine" / "safek.lp"
     ctl.load(str(safek_path))
 
     return ctl

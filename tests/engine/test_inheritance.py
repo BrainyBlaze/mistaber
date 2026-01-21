@@ -10,7 +10,7 @@ except ImportError:
     CLINGO_AVAILABLE = False
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
-WORLDS_DIR = PROJECT_ROOT / "core" / "ontology" / "worlds"
+WORLDS_DIR = PROJECT_ROOT / "mistaber" / "ontology" / "worlds"
 
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")

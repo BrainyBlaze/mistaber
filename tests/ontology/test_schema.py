@@ -22,7 +22,7 @@ except ImportError:
 # Determine project root relative to test file location
 TEST_DIR = Path(__file__).parent
 PROJECT_ROOT = TEST_DIR.parent.parent
-ONTOLOGY_DIR = PROJECT_ROOT / "core" / "ontology"
+ONTOLOGY_DIR = PROJECT_ROOT / "mistaber" / "ontology"
 
 
 def run_clingo(files: list[Path], extra_program: str = "", num_models: int = 0) -> tuple[bool, list[str], str]:

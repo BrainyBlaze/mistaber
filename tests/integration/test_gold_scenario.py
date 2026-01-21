@@ -31,7 +31,7 @@ from mistaber.dsl.compiler import compile_hll, CompileError
 # Determine project paths
 TEST_DIR = Path(__file__).parent
 PROJECT_ROOT = TEST_DIR.parent.parent
-ONTOLOGY_DIR = PROJECT_ROOT / "core" / "ontology"
+ONTOLOGY_DIR = PROJECT_ROOT / "mistaber" / "ontology"
 SCENARIOS_DIR = TEST_DIR / "gold_scenarios"
 
 

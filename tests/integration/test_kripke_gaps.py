@@ -20,7 +20,7 @@ class TestKripkeGapsResolved:
     def test_all_worlds_exist(self):
         """All 7 worlds should exist (base, 3 Tier 2, 3 Tier 3)."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
 
         expected_worlds = ["base", "mechaber", "rema", "gra", "ashk_mb", "ashk_ah", "sefardi_yo"]
@@ -30,7 +30,7 @@ class TestKripkeGapsResolved:
     def test_world_dag_is_valid(self):
         """World DAG should have no cycles."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
 
         # If DAG had cycles, grounding would fail
@@ -40,7 +40,7 @@ class TestKripkeGapsResolved:
     def test_tier3_inherits_from_tier2(self):
         """Tier 3 worlds should inherit from Tier 2."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
 
         # Note: clingo atom strings have no spaces after commas
@@ -51,7 +51,7 @@ class TestKripkeGapsResolved:
     def test_commentators_declared(self):
         """Commentators should be declared."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
 
         assert engine.ask("commentator(shach)")
@@ -60,7 +60,7 @@ class TestKripkeGapsResolved:
     def test_configure_method_works(self):
         """configure() should work."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
 
         result = engine.configure(world="ashk_mb", policy={"safek_issur": "strict"})
@@ -70,7 +70,7 @@ class TestKripkeGapsResolved:
     def test_ask_method_works(self):
         """ask() should return boolean."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
 
         assert engine.ask("world(base)") is True
@@ -79,7 +79,7 @@ class TestKripkeGapsResolved:
     def test_policy_parameter_accepted(self):
         """query() should accept policy parameter."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
 
         results = engine.query("world(X)", policy={"safek_issur": "lenient"})

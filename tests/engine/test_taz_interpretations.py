@@ -12,11 +12,11 @@ class TestTazFileExists:
 
     def test_taz_lp_exists(self):
         """taz.lp should exist in interpretations/."""
-        path = PROJECT_ROOT / "core" / "ontology" / "interpretations" / "taz.lp"
+        path = PROJECT_ROOT / "mistaber" / "ontology" / "interpretations" / "taz.lp"
         assert path.exists()
 
     def test_taz_has_fish_dairy_interpretation(self):
         """Taz should have interpretation on fish+dairy rule."""
-        path = PROJECT_ROOT / "core" / "ontology" / "interpretations" / "taz.lp"
+        path = PROJECT_ROOT / "mistaber" / "ontology" / "interpretations" / "taz.lp"
         content = path.read_text()
         assert "r_bb_dag_sakana" in content or "fish" in content.lower()

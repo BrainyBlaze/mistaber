@@ -18,7 +18,7 @@ from mistaber.engine.explain.derivation import Derivation, DerivationBuilder
 from mistaber.engine.explain.formatter import ExplanationFormatter
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
-ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
+ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
 
 
 def create_engine_with_facts(ontology_path: Path, extra_facts: str) -> HsrsEngine:

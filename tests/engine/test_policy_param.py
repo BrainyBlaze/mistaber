@@ -13,7 +13,7 @@ class TestQueryPolicyParameter:
     def test_query_accepts_policy_parameter(self):
         """query() should accept policy parameter without error."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         # Should not raise
         results = engine.query("world(X)", policy={"safek_issur": "lenient"})
@@ -22,7 +22,7 @@ class TestQueryPolicyParameter:
     def test_query_policy_overrides_config(self):
         """query() policy should override configured policy."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         engine.configure(policy={"safek_issur": "strict"})
         # Query with override - should not raise
@@ -36,7 +36,7 @@ class TestComparePolicyParameter:
     def test_compare_accepts_policy_parameter(self):
         """compare() should accept policy parameter."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         results = engine.compare("world(X)", policy={"safek_issur": "lenient"})
         assert isinstance(results, dict)
@@ -48,7 +48,7 @@ class TestAnalyzePolicyParameter:
     def test_analyze_accepts_policy_parameter(self):
         """analyze() should accept policy parameter."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         results = engine.analyze("food(x).", policy={"safek_issur": "lenient"})
         assert isinstance(results, dict)

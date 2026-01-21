@@ -18,7 +18,7 @@ except ImportError:
     CLINGO_AVAILABLE = False
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
-ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
+ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
 
 
 def create_control_with_priorities():
@@ -48,7 +48,7 @@ def create_control_with_priorities():
         ctl.load(str(lp_file))
 
     # Load priority rules
-    priorities_path = PROJECT_ROOT / "core" / "engine" / "priorities.lp"
+    priorities_path = PROJECT_ROOT / "mistaber" / "engine" / "priorities.lp"
     ctl.load(str(priorities_path))
 
     return ctl

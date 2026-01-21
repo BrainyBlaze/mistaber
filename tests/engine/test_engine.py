@@ -14,7 +14,7 @@ from mistaber.engine.engine import HsrsEngine
 
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
-ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
+ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
 
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")

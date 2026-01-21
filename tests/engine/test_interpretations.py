@@ -19,13 +19,13 @@ class TestInterpretationLayerExists:
 
     def test_interpretations_lp_exists(self):
         """interpretations.lp should exist."""
-        path = PROJECT_ROOT / "core" / "engine" / "interpretations.lp"
+        path = PROJECT_ROOT / "mistaber" / "engine" / "interpretations.lp"
         assert path.exists()
 
     def test_interpretations_lp_loads(self):
         """interpretations.lp should load without error."""
         ctl = clingo.Control()
-        path = PROJECT_ROOT / "core" / "engine" / "interpretations.lp"
+        path = PROJECT_ROOT / "mistaber" / "engine" / "interpretations.lp"
         ctl.load(str(path))  # Should not raise
 
 
@@ -36,7 +36,7 @@ class TestCommentatorDeclarations:
     def test_shach_declared(self):
         """commentator(shach) should exist."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("commentator(shach)")
         assert result is True
@@ -44,7 +44,7 @@ class TestCommentatorDeclarations:
     def test_taz_declared(self):
         """commentator(taz) should exist."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("commentator(taz)")
         assert result is True
@@ -57,7 +57,7 @@ class TestInterpretationRelations:
     def test_shach_interprets_mechaber(self):
         """Shach interprets Mechaber."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("interprets(shach,mechaber)")
         assert result is True
@@ -65,7 +65,7 @@ class TestInterpretationRelations:
     def test_taz_interprets_mechaber(self):
         """Taz interprets Mechaber."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("interprets(taz,mechaber)")
         assert result is True

@@ -37,8 +37,8 @@ except ImportError:
     CLINGO_AVAILABLE = False
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
-ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
-ENGINE_PATH = PROJECT_ROOT / "core" / "engine"
+ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
+ENGINE_PATH = PROJECT_ROOT / "mistaber" / "engine"
 
 
 def create_control_with_preferences():

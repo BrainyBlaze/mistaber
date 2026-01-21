@@ -23,7 +23,7 @@ except ImportError:
 
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
-ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
+ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
 
 
 class TestCompletenessModuleExists:
@@ -548,7 +548,7 @@ class TestCompletenessCheckerPredicateRegistry:
         assert hasattr(checker, "_registry")
 
         # If base.yaml exists and was loaded, should have predicates
-        base_yaml = PROJECT_ROOT / "core" / "dsl" / "vocabulary" / "base.yaml"
+        base_yaml = PROJECT_ROOT / "mistaber" / "dsl" / "vocabulary" / "base.yaml"
         if base_yaml.exists():
             assert checker._registry is not None
 

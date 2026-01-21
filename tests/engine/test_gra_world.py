@@ -19,13 +19,13 @@ class TestGraWorld:
 
     def test_gra_world_file_exists(self):
         """gra.lp should exist."""
-        path = PROJECT_ROOT / "core" / "ontology" / "worlds" / "gra.lp"
+        path = PROJECT_ROOT / "mistaber" / "ontology" / "worlds" / "gra.lp"
         assert path.exists(), "gra.lp should exist"
 
     def test_gra_world_declared(self):
         """world(gra) should be declared."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(gra)")
         assert result is True
@@ -33,7 +33,7 @@ class TestGraWorld:
     def test_gra_accessible_from_base(self):
         """gra should be accessible from base."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(gra,base)")
         assert result is True
@@ -41,7 +41,7 @@ class TestGraWorld:
     def test_gra_is_tier2(self):
         """gra should be Tier 2 (same level as mechaber, rema)."""
         from mistaber.engine.engine import HsrsEngine
-        ontology_path = PROJECT_ROOT / "core" / "ontology"
+        ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         # gra should NOT be accessible from mechaber or rema (peer relationship)
         result_from_mechaber = engine.ask("accessible(gra,mechaber)")
