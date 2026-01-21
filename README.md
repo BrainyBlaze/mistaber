@@ -1,5 +1,9 @@
 # Mistaber (מסתבר)
 
+[![CI](https://github.com/brainyblaze/mistaber/actions/workflows/ci.yml/badge.svg)](https://github.com/brainyblaze/mistaber/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+
 **The first formal symbolic reasoning system for computational halacha.**
 
 > *Mistaber* — "It stands to reason" — a symbolic AI research platform
@@ -44,21 +48,21 @@ Mistaber makes eight primary contributions to the fields of computational halach
 
 ```bash
 # Clone and install
-git clone https://github.com/your-org/mistaber.git
+git clone https://github.com/brainyblaze/mistaber.git
 cd mistaber
 pip install -e .
 
 # Query for worlds
-hsrs -o ./core/ontology query "world(X)"
+mistaber -o ./mistaber/ontology query "world(X)"
 
 # Compare rulings across authorities
-hsrs -o ./core/ontology compare "holds(issur(achiila, M, Level), W)" --worlds "mechaber,rema"
+mistaber -o ./mistaber/ontology compare "holds(issur(achiila, M, Level), W)" --worlds "mechaber,rema"
 
 # Detect disputes
-hsrs -o ./core/ontology machloket "status(dag_chalav, X)"
+mistaber -o ./mistaber/ontology machloket "status(dag_chalav, X)"
 
 # Explain a derivation
-hsrs -o ./core/ontology explain "holds(heter(achiila, M), rema)" --world rema
+mistaber -o ./mistaber/ontology explain "holds(heter(achiila, M), rema)" --world rema
 ```
 
 ### Python API
@@ -225,10 +229,17 @@ print(explanation["tree"])
 
 ## License
 
-[License information to be added]
+This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
 
 ---
 
 ## Contributing
 
-[Contribution guidelines to be added]
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details on:
+
+- Setting up the development environment
+- Running tests and quality checks
+- Submitting pull requests
+- Code style guidelines
+
+Please read our [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.
