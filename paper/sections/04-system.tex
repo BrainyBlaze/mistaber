@@ -10,34 +10,52 @@ domain-specific language, and reasoning mechanisms.
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
-    node distance=0.8cm,
-    layer/.style={rectangle, draw, minimum width=8cm, minimum height=0.8cm, align=center},
-    component/.style={rectangle, draw, minimum width=2.2cm, minimum height=0.6cm, font=\small}
+    node distance=0.7cm,
+    % Layer styles with gradient-like colors
+    layer/.style={rectangle, rounded corners=4pt, draw=#1!70, fill=#1!15,
+                  minimum width=7.5cm, minimum height=0.9cm, align=center,
+                  font=\small\bfseries},
+    % Pipeline component style
+    pipe/.style={rectangle, rounded corners=2pt, draw=purple!60, fill=purple!8,
+                 minimum width=1.6cm, minimum height=0.55cm, font=\scriptsize},
+    % Arrow styles
+    flow/.style={->, >=stealth, thick, draw=gray!50},
+    pipeflow/.style={->, >=stealth, draw=purple!50, thick}
 ]
-  % Layers
-  \node[layer] (user) {User Layer: CLI / API};
-  \node[layer, below=of user] (engine) {Engine Layer: HsrsEngine};
-  \node[layer, below=of engine] (compiler) {Compiler Pipeline};
-  \node[layer, below=of compiler] (ontology) {Ontology Layer};
-  \node[layer, below=of ontology] (solver) {Solver Layer: Clingo};
+  % Main layers (top to bottom)
+  \node[layer=blue] (user) {\textcolor{blue!70}{$\triangleright$} User Layer: CLI / Python API};
+  \node[layer=teal, below=of user] (engine) {\textcolor{teal!70}{$\circledcirc$} Engine Layer: HsrsEngine};
+  \node[layer=purple, below=of engine] (compiler) {\textcolor{purple!70}{$\rhd$} Compiler Pipeline};
+  \node[layer=orange, below=of compiler] (ontology) {\textcolor{orange!70}{$\diamond$} Ontology Layer: Schema + Corpus};
+  \node[layer=red, below=of ontology] (solver) {\textcolor{red!70}{$\bigstar$} Solver Layer: Clingo ASP};
 
-  % Arrows
-  \draw[->, thick] (user) -- (engine);
-  \draw[->, thick] (engine) -- (compiler);
-  \draw[->, thick] (compiler) -- (ontology);
-  \draw[->, thick] (ontology) -- (solver);
+  % Main flow arrows
+  \draw[flow] (user) -- node[right, font=\tiny, gray] {query} (engine);
+  \draw[flow] (engine) -- node[right, font=\tiny, gray] {.hll} (compiler);
+  \draw[flow] (compiler) -- node[right, font=\tiny, gray] {.lp} (ontology);
+  \draw[flow] (ontology) -- node[right, font=\tiny, gray] {ground} (solver);
 
-  % Component detail for compiler
-  \node[component, right=0.5cm of compiler, yshift=0.5cm] (parser) {Parser};
-  \node[component, right=of parser] (norm) {Normalizer};
-  \node[component, below=0.3cm of parser] (tc) {Type Checker};
-  \node[component, right=of tc] (emit) {ASP Emitter};
+  % Compiler pipeline detail (to the right)
+  \node[pipe, right=1.8cm of compiler, yshift=0.4cm] (parser) {Parser};
+  \node[pipe, right=0.4cm of parser] (norm) {Normalizer};
+  \node[pipe, below=0.25cm of parser] (tc) {TypeCheck};
+  \node[pipe, right=0.4cm of tc] (emit) {Emitter};
 
-  \draw[->] (parser) -- (norm);
-  \draw[->] (norm) -- (tc);
-  \draw[->] (tc) -- (emit);
+  \draw[pipeflow] (parser) -- (norm);
+  \draw[pipeflow] (norm) |- ($(norm.south)+(0,-0.15)$) -| (tc);
+  \draw[pipeflow] (tc) -- (emit);
+
+  % Pipeline box
+  \draw[dashed, purple!40, rounded corners=3pt]
+    ($(parser.north west)+(-0.15,0.15)$) rectangle ($(emit.south east)+(0.15,-0.15)$);
+  \node[above=0.05cm of parser.north west, anchor=south west, font=\tiny, purple!60] {HLL Compiler};
+
+  % Bidirectional arrow for results
+  \draw[<-, >=stealth, thick, draw=green!50]
+    ($(solver.south west)+(0.5,0)$) -- ++(0,-0.4) -| ($(user.south west)+(-0.3,0)$)
+    -- ($(user.south west)+(0,0)$) node[pos=0.3, below, font=\tiny, green!60!black] {results};
 \end{tikzpicture}
-\caption{\mistaber{} system architecture with five-layer stack and compiler pipeline detail.}
+\caption{\mistaber{} system architecture. Queries flow down through five layers; results return via the engine. The compiler pipeline (right) transforms HLL source to ASP.}
 \label{fig:architecture}
 \end{figure}
 
@@ -78,6 +96,35 @@ are extracted from stable model atoms.
   \item \textbf{Classification Domain}: Categories, hierarchies, relationships
 \end{itemize}
 \end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    domain/.style={ellipse, draw=#1!70, fill=#1!10, minimum width=3.2cm,
+                   minimum height=2cm, font=\small\bfseries, align=center},
+    item/.style={font=\tiny, text=#1!70}
+]
+  % Three overlapping domains
+  \node[domain=blue] (phys) at (-1.8, 0) {Physical};
+  \node[domain=red] (norm) at (1.8, 0) {Normative};
+  \node[domain=green!70!black] (class) at (0, 2.2) {Classification};
+
+  % Domain contents
+  \node[item=blue, below=0.1cm of phys.center, yshift=-0.3cm] {food, vessel,\\mixture, temp};
+  \node[item=red, below=0.1cm of norm.center, yshift=-0.3cm] {rule, world,\\status, makor};
+  \node[item=green!70!black, above=0.1cm of class.center, yshift=0.2cm] {category,\\hierarchy};
+
+  % Intersection labels
+  \node[font=\tiny, gray] at (0, 0) {issur};
+  \node[font=\tiny, gray] at (-0.9, 1.1) {type};
+  \node[font=\tiny, gray] at (0.9, 1.1) {scope};
+
+  % Legend
+  \node[font=\scriptsize, gray, align=left] at (4, 1.5) {Domains interact:\\issur = physical + normative\\type = physical + classification\\scope = normative + classification};
+\end{tikzpicture}
+\caption{The three ontology domains and their interactions. Predicates often span domains: \texttt{issur} connects physical substances to normative statuses.}
+\label{fig:ontology-domains}
+\end{figure}
 
 \paragraph{Sort Hierarchy}
 The ontology defines 29 sorts with subsumption relationships:
@@ -420,6 +467,52 @@ Gra, Ashk-MB          & l\_chumra & l\_chumra \\
 
 The Gra and Mishna Berura traditions adopt a stricter approach, treating even rabbinic
 doubts stringently---a methodological stance reflected in their safek policies.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.5cm,
+    % Node styles
+    start/.style={ellipse, draw=gray!70, fill=gray!10, minimum width=1.8cm,
+                  minimum height=0.7cm, font=\scriptsize},
+    decision/.style={diamond, draw=orange!70, fill=orange!10, minimum width=1.5cm,
+                     minimum height=1cm, font=\scriptsize, inner sep=1pt, aspect=2},
+    action/.style={rectangle, rounded corners=2pt, draw=blue!70, fill=blue!10,
+                   minimum width=1.8cm, minimum height=0.6cm, font=\scriptsize},
+    result/.style={rectangle, rounded corners=2pt, draw=green!70!black, fill=green!10,
+                   minimum width=1.6cm, minimum height=0.6cm, font=\scriptsize\bfseries},
+    % Arrow style
+    arr/.style={->, >=stealth, thick, draw=gray!60}
+]
+  % Start
+  \node[start] (start) {Safek Detected};
+
+  % First decision: sfek sfeika?
+  \node[decision, below=0.7cm of start] (ss) {Sfek\\Sfeika?};
+
+  % Second decision: madrega level
+  \node[decision, below left=0.8cm and 1.2cm of ss] (level) {D'oraita?};
+
+  % Third decision: world policy
+  \node[decision, below right=0.8cm and 0.3cm of level] (policy) {World\\Strict?};
+
+  % Results
+  \node[result, below left=0.7cm and 0.3cm of policy] (kula) {L'kula};
+  \node[result, below right=0.7cm and 0.3cm of policy] (chumra) {L'chumra};
+  \node[result, right=1.5cm of ss] (ssresult) {Mutar};
+
+  % Arrows
+  \draw[arr] (start) -- (ss);
+  \draw[arr] (ss) -- node[left, font=\tiny] {no} (level);
+  \draw[arr] (ss) -- node[above, font=\tiny] {yes} (ssresult);
+  \draw[arr] (level) -- node[left, font=\tiny] {no (d'rabanan)} (policy);
+  \draw[arr] (level.south) -- ++(0,-0.4) -| node[pos=0.25, below, font=\tiny] {yes} (chumra);
+  \draw[arr] (policy) -- node[left, font=\tiny] {no} (kula);
+  \draw[arr] (policy) -- node[right, font=\tiny] {yes} (chumra);
+\end{tikzpicture}
+\caption{Safek resolution flowchart. Double-doubt (sfek sfeika) permits leniency; otherwise, resolution depends on madrega level and world-specific policy.}
+\label{fig:safek-flow}
+\end{figure}
 
 \paragraph{Sfek Sfeika (Double Doubt)}
 When two \emph{independent} doubts apply to a single case, halachic tradition generally

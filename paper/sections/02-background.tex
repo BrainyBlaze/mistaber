@@ -28,37 +28,50 @@ wrote commentaries that sometimes modify, restrict, or expand these rulings.
 
 This creates an inheritance hierarchy:
 \begin{figure}[htbp]
-\begin{center}
+\centering
 \begin{tikzpicture}[
-    node distance=1.2cm and 1.5cm,
-    world/.style={rectangle, draw, minimum width=2cm, minimum height=0.7cm}
+    node distance=1.4cm and 1.8cm,
+    % Tier styling with colors
+    tier1/.style={rectangle, rounded corners=3pt, draw=black!70, fill=gray!20,
+                  minimum width=2.2cm, minimum height=0.8cm, font=\small\bfseries},
+    tier2/.style={rectangle, rounded corners=3pt, draw=blue!70, fill=blue!10,
+                  minimum width=2.2cm, minimum height=0.8cm, font=\small\bfseries},
+    tier3/.style={rectangle, rounded corners=3pt, draw=green!70!black, fill=green!10,
+                  minimum width=2.2cm, minimum height=0.8cm, font=\small\bfseries},
+    % Arrow styling
+    inherit/.style={->, >=stealth, thick, draw=gray!60},
+    diamond/.style={->, >=stealth, thick, draw=orange!70, dashed}
 ]
   % Tier 1: Base (common ground)
-  \node[world] (base) {Base};
+  \node[tier1] (base) {Base};
 
   % Tier 2: Primary authorities (all inherit from base only)
-  \node[world, above left=1.5cm and 0.5cm of base] (mechaber) {Mechaber};
-  \node[world, above=1.5cm of base] (rema) {Rema};
-  \node[world, above right=1.5cm and 0.5cm of base] (gra) {Gra};
+  \node[tier2, above left=1.6cm and 1cm of base] (mechaber) {Mechaber};
+  \node[tier2, above=1.6cm of base] (rema) {Rema};
+  \node[tier2, above right=1.6cm and 1cm of base] (gra) {Gra};
 
   % Tier 3: Modern authorities
-  \node[world, above=1.2cm of mechaber] (sef_yo) {Sef-YO};
-  \node[world, above=1.2cm of rema] (ashk_mb) {Ashk-MB};
-  \node[world, above right=1.2cm and 0.3cm of rema] (ashk_ah) {Ashk-AH};
+  \node[tier3, above=1.3cm of mechaber] (sef_yo) {Sefardi-YO};
+  \node[tier3, above=1.3cm of rema] (ashk_mb) {Ashk-MB};
+  \node[tier3, above right=1.3cm and 0.4cm of gra] (ashk_ah) {Ashk-AH};
 
   % Tier 2 inheritance (all from base)
-  \draw[->] (mechaber) -- (base);
-  \draw[->] (rema) -- (base);
-  \draw[->] (gra) -- (base);
+  \draw[inherit] (mechaber) -- (base);
+  \draw[inherit] (rema) -- (base);
+  \draw[inherit] (gra) -- (base);
 
   % Tier 3 inheritance
-  \draw[->] (sef_yo) -- (mechaber);          % Sefardi from Mechaber
-  \draw[->] (ashk_mb) -- (rema);             % MB from Rema
-  \draw[->] (ashk_ah) -- (rema);             % AH from Rema
-  \draw[->] (ashk_ah) -- (gra);              % AH also from Gra (multiple inheritance)
+  \draw[inherit] (sef_yo) -- (mechaber);
+  \draw[inherit] (ashk_mb) -- (rema);
+  \draw[inherit] (ashk_ah) -- (rema);
+  \draw[diamond] (ashk_ah) -- (gra);  % Diamond inheritance
+
+  % Tier labels on the right
+  \node[right=3.5cm of base, gray, font=\footnotesize\itshape] {Tier 1: Common Ground};
+  \node[right=3.5cm of rema, blue!70, font=\footnotesize\itshape] {Tier 2: Classical Authorities};
+  \node[right=3.5cm of ashk_mb, green!60!black, font=\footnotesize\itshape] {Tier 3: Modern Traditions};
 \end{tikzpicture}
-\end{center}
-\caption{Authority world inheritance hierarchy. Abbreviations: Sef-YO = Yalkut Yosef tradition (Sefardic), Ashk-MB = Mishnah Berurah tradition (Ashkenazic), Ashk-AH = Aruch Hashulchan tradition (Ashkenazic). Tier 2 authorities: Mechaber = R.\ Yosef Karo, Rema = R.\ Moshe Isserles, Gra = Vilna Gaon. Arrows indicate inheritance direction (child $\rightarrow$ parent).}
+\caption{Authority world inheritance hierarchy. Solid arrows show single inheritance; dashed orange arrow shows diamond inheritance (Ashk-AH inherits from both Rema and Gra). Mechaber = R.\ Yosef Karo (Sephardic), Rema = R.\ Moshe Isserles (Ashkenazic), Gra = Vilna Gaon.}
 \label{fig:world-hierarchy}
 \end{figure}
 
