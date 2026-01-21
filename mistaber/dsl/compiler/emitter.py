@@ -2,12 +2,15 @@
 ASP Emitter for HLL.
 Transforms HLL AST to normalized ASP code.
 """
+
 from typing import List
-from mistaber.dsl.compiler.parser import ParseResult, Rule, Fact, Atom
+
+from mistaber.dsl.compiler.parser import Atom, Fact, ParseResult, Rule
 
 
 class EmitterError(Exception):
     """Raised when emission fails due to invalid input."""
+
     pass
 
 
@@ -18,7 +21,7 @@ class ASPEmitter:
     """
 
     # Characters that could be used for ASP code injection
-    DANGEROUS_CHARS = {';', '\n', '\r', '%', '.', ':-', '#'}
+    DANGEROUS_CHARS = {";", "\n", "\r", "%", ".", ":-", "#"}
 
     @staticmethod
     def _sanitize_argument(arg: str) -> str:
@@ -37,7 +40,7 @@ class ASPEmitter:
             return arg
 
         # Check for dangerous characters
-        for char in [';', '\n', '\r', '%', '#']:
+        for char in [";", "\n", "\r", "%", "#"]:
             if char in arg:
                 raise EmitterError(
                     f"Invalid character '{char}' in argument '{arg}'. "
@@ -45,9 +48,9 @@ class ASPEmitter:
                 )
 
         # Check for ASP operators that could inject code
-        if ':-' in arg or '.' in arg:
+        if ":-" in arg or "." in arg:
             # Allow dots in numbers and compound terms, but not standalone
-            if not (arg.replace('.', '').replace('-', '').isdigit() or '(' in arg):
+            if not (arg.replace(".", "").replace("-", "").isdigit() or "(" in arg):
                 raise EmitterError(
                     f"Invalid sequence in argument '{arg}'. "
                     f"Arguments cannot contain ASP operators like ':-' or standalone '.'"
@@ -70,14 +73,12 @@ class ASPEmitter:
             raise EmitterError(f"{context} cannot be empty")
 
         # Check for dangerous characters
-        for char in [';', '\n', '\r', '%', '#', '.', ':', '(', ')']:
+        for char in [";", "\n", "\r", "%", "#", ".", ":", "(", ")"]:
             if char in identifier:
-                raise EmitterError(
-                    f"Invalid character '{char}' in {context} '{identifier}'"
-                )
+                raise EmitterError(f"Invalid character '{char}' in {context} '{identifier}'")
 
         # Identifier should start with lowercase letter or underscore
-        if not (identifier[0].islower() or identifier[0] == '_'):
+        if not (identifier[0].islower() or identifier[0] == "_"):
             raise EmitterError(
                 f"{context} '{identifier}' must start with lowercase letter or underscore"
             )

@@ -1,9 +1,10 @@
 """Tests for ASP Emitter."""
 
 import pytest
-from mistaber.dsl.compiler.parser import HLLParser, ParseResult, Fact, Atom
-from mistaber.dsl.compiler.normalizer import Normalizer
+
 from mistaber.dsl.compiler.emitter import ASPEmitter, EmitterError
+from mistaber.dsl.compiler.normalizer import Normalizer
+from mistaber.dsl.compiler.parser import Fact, HLLParser, ParseResult
 
 
 @pytest.fixture
@@ -155,6 +156,7 @@ def test_emit_rule_with_no_body(parser, normalizer, emitter):
 def test_emit_empty_parse_result(emitter):
     """Test emitting an empty parse result."""
     from mistaber.dsl.compiler.parser import ParseResult
+
     empty = ParseResult()
     asp = emitter.emit(empty)
     # Should just return empty string or minimal output
@@ -261,6 +263,7 @@ def test_emit_rule_with_mixed_negation(parser, normalizer, emitter):
 
 # Validation Error Tests
 
+
 def test_emit_with_none_ast_raises_error(emitter):
     """Test that passing None as AST raises EmitterError."""
     with pytest.raises(EmitterError, match="ParseResult cannot be None"):
@@ -333,7 +336,7 @@ def test_emit_allows_valid_numbers_with_dots(emitter):
 def test_emit_allows_compound_terms_with_dots(emitter):
     """Test that compound terms with dots are allowed."""
     fact = Fact(predicate="ref", args=["yd.87.1"])
-    ast = ParseResult(facts=[fact])
+    _ast = ParseResult(facts=[fact])  # noqa: F841
     # This should be allowed since it contains parentheses or looks like a number
     # Let's test with actual compound term
     fact2 = Fact(predicate="term", args=["f(x.y)"])

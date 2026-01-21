@@ -1,7 +1,7 @@
 """Machloket detection for cross-world disputes."""
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Dict, List
 
 if TYPE_CHECKING:
     from mistaber.engine.engine import HsrsEngine
@@ -38,11 +38,7 @@ class MachloketDetector:
 
         return self.find_machloket_between(pattern, worlds)
 
-    def find_machloket_between(
-        self,
-        pattern: str,
-        worlds: List[str]
-    ) -> List[Machloket]:
+    def find_machloket_between(self, pattern: str, worlds: List[str]) -> List[Machloket]:
         """
         Find machloket between specific worlds.
 
@@ -70,10 +66,7 @@ class MachloketDetector:
             values = set(opinions.values())
             if len(values) > 1:
                 # Dispute found
-                machloket_list.append(Machloket(
-                    topic=topic,
-                    opinions=opinions
-                ))
+                machloket_list.append(Machloket(topic=topic, opinions=opinions))
 
         return machloket_list
 
@@ -97,6 +90,7 @@ class MachloketDetector:
                 topic_idx = i
 
         # Query holds/2 atoms
+        assert self.engine._ctl is not None
         with self.engine._ctl.solve(yield_=True) as handle:
             for model in handle:
                 for atom in model.symbols(shown=True):

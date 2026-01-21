@@ -1,9 +1,10 @@
 # tests/engine/test_xclingo.py
 """Tests for xclingo2-based explanation generation."""
 
-import pytest
-from pathlib import Path
 import subprocess
+from pathlib import Path
+
+import pytest
 
 try:
     result = subprocess.run(["xclingo", "--version"], capture_output=True, text=True)
@@ -12,7 +13,8 @@ except FileNotFoundError:
     XCLINGO_AVAILABLE = False
 
 try:
-    import clingo
+    import clingo  # noqa: F401
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False
@@ -28,20 +30,24 @@ class TestXclingoExplain:
     def test_engine_has_explain_method(self):
         """Engine should have explain() method."""
         from mistaber.engine.engine import HsrsEngine
-        assert hasattr(HsrsEngine, 'explain'), "Engine should have explain method"
+
+        assert hasattr(HsrsEngine, "explain"), "Engine should have explain method"
 
     def test_explain_returns_derivation_tree(self):
         """explain() should return derivation tree structure."""
         from mistaber.engine.engine import HsrsEngine
+
         engine = HsrsEngine(ONTOLOGY_PATH)
         result = engine.explain("world(base)", world="base")
-        assert "derivation" in result or "tree" in result or isinstance(result, dict), \
+        assert "derivation" in result or "tree" in result or isinstance(result, dict), (
             "Should return derivation structure"
+        )
 
     @pytest.mark.skipif(not XCLINGO_AVAILABLE, reason="xclingo not installed")
     def test_explain_uses_xclingo_traces(self):
         """Explanation should use xclingo2 trace annotations."""
         from mistaber.engine.xclingo_explain import XclingoExplainer
+
         explainer = XclingoExplainer(ONTOLOGY_PATH)
         assert explainer is not None
 
@@ -49,6 +55,7 @@ class TestXclingoExplain:
     def test_explain_includes_makor(self):
         """Explanation should include source citations (makor)."""
         from mistaber.engine.engine import HsrsEngine
+
         engine = HsrsEngine(ONTOLOGY_PATH)
         result = engine.explain("world(base)", world="base")
         assert result is not None
@@ -61,12 +68,14 @@ class TestXclingoExplainerUnit:
     def test_explainer_init_with_path(self):
         """XclingoExplainer should initialize with ontology path."""
         from mistaber.engine.xclingo_explain import XclingoExplainer
+
         explainer = XclingoExplainer(ONTOLOGY_PATH)
         assert explainer.ontology_path == ONTOLOGY_PATH
 
     def test_explainer_check_xclingo_available(self):
         """Should detect xclingo availability."""
         from mistaber.engine.xclingo_explain import XclingoExplainer
+
         explainer = XclingoExplainer(ONTOLOGY_PATH)
         result = explainer._check_xclingo_available()
         assert result == XCLINGO_AVAILABLE
@@ -74,6 +83,7 @@ class TestXclingoExplainerUnit:
     def test_explainer_explain_returns_dict(self):
         """explain() should return a dictionary."""
         from mistaber.engine.xclingo_explain import XclingoExplainer
+
         explainer = XclingoExplainer(ONTOLOGY_PATH)
         result = explainer.explain("world(base)", world="base")
         assert isinstance(result, dict)
@@ -81,6 +91,7 @@ class TestXclingoExplainerUnit:
     def test_explainer_result_has_atom_key(self):
         """Result should contain the queried atom."""
         from mistaber.engine.xclingo_explain import XclingoExplainer
+
         explainer = XclingoExplainer(ONTOLOGY_PATH)
         result = explainer.explain("world(base)", world="base")
         assert "atom" in result
@@ -89,6 +100,7 @@ class TestXclingoExplainerUnit:
     def test_explainer_result_has_world_key(self):
         """Result should contain the world context."""
         from mistaber.engine.xclingo_explain import XclingoExplainer
+
         explainer = XclingoExplainer(ONTOLOGY_PATH)
         result = explainer.explain("world(base)", world="base")
         assert "world" in result
@@ -102,11 +114,8 @@ class TestDerivationNode:
     def test_derivation_node_creation(self):
         """DerivationNode should be creatable with basic fields."""
         from mistaber.engine.xclingo_explain import DerivationNode
-        node = DerivationNode(
-            atom="test(a)",
-            label="test fact",
-            rule_id="rule_1"
-        )
+
+        node = DerivationNode(atom="test(a)", label="test fact", rule_id="rule_1")
         assert node.atom == "test(a)"
         assert node.label == "test fact"
         assert node.rule_id == "rule_1"
@@ -114,23 +123,18 @@ class TestDerivationNode:
     def test_derivation_node_with_children(self):
         """DerivationNode should support children."""
         from mistaber.engine.xclingo_explain import DerivationNode
+
         child = DerivationNode(atom="child(x)", label="child")
-        parent = DerivationNode(
-            atom="parent(x)",
-            label="parent",
-            children=[child]
-        )
+        parent = DerivationNode(atom="parent(x)", label="parent", children=[child])
         assert len(parent.children) == 1
         assert parent.children[0].atom == "child(x)"
 
     def test_derivation_node_to_dict(self):
         """DerivationNode should convert to dictionary."""
         from mistaber.engine.xclingo_explain import DerivationNode
+
         node = DerivationNode(
-            atom="test(a)",
-            label="test fact",
-            rule_id="rule_1",
-            makor=["sa(YD:87:1)"]
+            atom="test(a)", label="test fact", rule_id="rule_1", makor=["sa(YD:87:1)"]
         )
         d = node.to_dict()
         assert d["atom"] == "test(a)"
@@ -141,12 +145,9 @@ class TestDerivationNode:
     def test_derivation_node_to_text(self):
         """DerivationNode should convert to text representation."""
         from mistaber.engine.xclingo_explain import DerivationNode
+
         child = DerivationNode(atom="child(x)", label="child fact")
-        parent = DerivationNode(
-            atom="parent(x)",
-            label="parent rule",
-            children=[child]
-        )
+        parent = DerivationNode(atom="parent(x)", label="parent rule", children=[child])
         text = parent.to_text()
         assert "parent(x)" in text or "parent rule" in text
         assert "child(x)" in text or "child fact" in text
@@ -159,15 +160,12 @@ class TestXclingoIntegration:
     def test_xclingo_produces_explanation_tree(self):
         """xclingo should produce explanation tree for simple program."""
         from mistaber.engine.xclingo_explain import XclingoExplainer
+
         explainer = XclingoExplainer(ONTOLOGY_PATH)
 
         # Create a simple test program
         test_facts = "test_fact(a). derived(X) :- test_fact(X)."
-        result = explainer.explain(
-            "derived(a)",
-            world="base",
-            additional_facts=test_facts
-        )
+        result = explainer.explain("derived(a)", world="base", additional_facts=test_facts)
 
         assert result is not None
         assert "derivation" in result or "tree" in result or "atom" in result
@@ -175,20 +173,22 @@ class TestXclingoIntegration:
     def test_parse_xclingo_output(self):
         """Should parse xclingo ASCII tree output."""
         from mistaber.engine.xclingo_explain import XclingoExplainer
+
         explainer = XclingoExplainer(ONTOLOGY_PATH)
 
         # Sample xclingo output
-        sample_output = '''##Explanation: 1.1
+        sample_output = """##Explanation: 1.1
   *
   |__"derived from fact"
   |  |__"base fact"
-'''
+"""
         tree = explainer._parse_xclingo_output(sample_output, "test(a)")
         assert tree is not None
 
     def test_extract_trace_content(self):
         """Should extract trace content from line."""
         from mistaber.engine.xclingo_explain import XclingoExplainer
+
         explainer = XclingoExplainer(ONTOLOGY_PATH)
 
         line = '  |__"this is a trace label"'
@@ -203,12 +203,11 @@ class TestFallbackExplanation:
     def test_fallback_returns_basic_info(self):
         """Fallback should return basic explanation info."""
         from mistaber.engine.xclingo_explain import XclingoExplainer
+
         explainer = XclingoExplainer(ONTOLOGY_PATH)
 
         result = explainer._fallback_explanation(
-            atom="world(base)",
-            world="base",
-            additional_facts=""
+            atom="world(base)", world="base", additional_facts=""
         )
 
         assert "atom" in result
@@ -219,12 +218,11 @@ class TestFallbackExplanation:
     def test_fallback_marks_as_fallback(self):
         """Fallback should indicate it's not using xclingo."""
         from mistaber.engine.xclingo_explain import XclingoExplainer
+
         explainer = XclingoExplainer(ONTOLOGY_PATH)
 
         result = explainer._fallback_explanation(
-            atom="world(base)",
-            world="base",
-            additional_facts=""
+            atom="world(base)", world="base", additional_facts=""
         )
 
         assert "using_xclingo" in result
@@ -238,9 +236,11 @@ class TestExplainExport:
     def test_xclingo_explainer_exported(self):
         """XclingoExplainer should be exported from explain module."""
         from mistaber.engine.explain import XclingoExplainer
+
         assert XclingoExplainer is not None
 
     def test_derivation_node_exported(self):
         """DerivationNode should be exported from explain module."""
         from mistaber.engine.explain import DerivationNode
+
         assert DerivationNode is not None

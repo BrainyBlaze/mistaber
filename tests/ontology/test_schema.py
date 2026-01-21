@@ -10,11 +10,13 @@ using clingo ASP solver. Tests check:
 - All required sorts and types are defined
 """
 
-import pytest
 from pathlib import Path
+
+import pytest
 
 try:
     import clingo
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False
@@ -25,7 +27,9 @@ PROJECT_ROOT = TEST_DIR.parent.parent
 ONTOLOGY_DIR = PROJECT_ROOT / "mistaber" / "ontology"
 
 
-def run_clingo(files: list[Path], extra_program: str = "", num_models: int = 0) -> tuple[bool, list[str], str]:
+def run_clingo(
+    files: list[Path], extra_program: str = "", num_models: int = 0
+) -> tuple[bool, list[str], str]:
     """
     Run clingo on the given files using the Python API.
 
@@ -71,8 +75,7 @@ def run_clingo(files: list[Path], extra_program: str = "", num_models: int = 0) 
 
 # Skip all tests if clingo is not available
 pytestmark = pytest.mark.skipif(
-    not CLINGO_AVAILABLE,
-    reason="clingo not installed - install with: pip install clingo"
+    not CLINGO_AVAILABLE, reason="clingo not installed - install with: pip install clingo"
 )
 
 
@@ -118,8 +121,7 @@ food_type(test_food, chalav).
 """
 
         satisfiable, _, _ = run_clingo(files, invalid_facts)
-        assert not satisfiable, \
-            "Should reject food classified as both basar and chalav"
+        assert not satisfiable, "Should reject food classified as both basar and chalav"
 
     def test_disjointness_prevents_basar_and_parve(self):
         """Cannot classify food as both basar and parve."""
@@ -135,8 +137,7 @@ food_type(test_food, parve).
 """
 
         satisfiable, _, _ = run_clingo(files, invalid_facts)
-        assert not satisfiable, \
-            "Should reject food classified as both basar and parve"
+        assert not satisfiable, "Should reject food classified as both basar and parve"
 
     def test_disjointness_prevents_chalav_and_parve(self):
         """Cannot classify food as both chalav and parve."""
@@ -152,8 +153,7 @@ food_type(test_food, parve).
 """
 
         satisfiable, _, _ = run_clingo(files, invalid_facts)
-        assert not satisfiable, \
-            "Should reject food classified as both chalav and parve"
+        assert not satisfiable, "Should reject food classified as both chalav and parve"
 
     def test_disjointness_allows_valid_classification(self):
         """Should allow valid food classifications."""
@@ -230,8 +230,9 @@ food_type(chicken, of).
         # Should derive food_type(chicken, basar) and food_type(chicken, maakhal)
         # from the subcategory relationships
         output = ground_atoms.replace(" ", "")
-        assert "food_type(chicken,basar)" in output or "food_type(chicken,of)" in output, \
+        assert "food_type(chicken,basar)" in output or "food_type(chicken,of)" in output, (
             f"Should inherit basar from of:\nAtoms: {ground_atoms}"
+        )
 
     def test_mixture_derivation(self):
         """Mixture properties should be derived from contents."""
@@ -254,12 +255,15 @@ contains(m1, milk).
         assert satisfiable, "Should be satisfiable"
         # Should derive mixture_contains_basar and mixture_contains_chalav
         output = ground_atoms.replace(" ", "")
-        assert "mixture_contains_basar(m1)" in output, \
+        assert "mixture_contains_basar(m1)" in output, (
             f"Should derive mixture_contains_basar:\nAtoms: {ground_atoms}"
-        assert "mixture_contains_chalav(m1)" in output, \
+        )
+        assert "mixture_contains_chalav(m1)" in output, (
             f"Should derive mixture_contains_chalav:\nAtoms: {ground_atoms}"
-        assert "mixture_is_basar_bechalav(m1)" in output, \
+        )
+        assert "mixture_is_basar_bechalav(m1)" in output, (
             f"Should derive mixture_is_basar_bechalav:\nAtoms: {ground_atoms}"
+        )
 
 
 class TestSortDefinitions:
@@ -272,8 +276,7 @@ class TestSortDefinitions:
         assert satisfiable, "Schema should be satisfiable"
 
         for madrega in ["d_oraita", "d_rabanan", "minhag", "chumra"]:
-            assert f"madrega_type({madrega})" in ground_atoms, \
-                f"Missing madrega_type: {madrega}"
+            assert f"madrega_type({madrega})" in ground_atoms, f"Missing madrega_type: {madrega}"
 
     def test_all_status_types_defined(self):
         """All status types should be defined in schema."""
@@ -282,8 +285,7 @@ class TestSortDefinitions:
         assert satisfiable, "Schema should be satisfiable"
 
         for status in ["assur", "mutar", "chiyuv", "reshut", "mitzvah", "sakanah"]:
-            assert f"status({status})" in ground_atoms, \
-                f"Missing status: {status}"
+            assert f"status({status})" in ground_atoms, f"Missing status: {status}"
 
     def test_all_shiur_types_defined(self):
         """All shiur types should be defined in schema."""
@@ -292,8 +294,7 @@ class TestSortDefinitions:
         assert satisfiable, "Schema should be satisfiable"
 
         for shiur in ["k_zayit", "k_beitza", "shishim", "noten_taam"]:
-            assert f"shiur_type({shiur})" in ground_atoms, \
-                f"Missing shiur_type: {shiur}"
+            assert f"shiur_type({shiur})" in ground_atoms, f"Missing shiur_type: {shiur}"
 
     def test_all_kli_statuses_defined(self):
         """All kli statuses should be defined in schema."""
@@ -302,8 +303,7 @@ class TestSortDefinitions:
         assert satisfiable, "Schema should be satisfiable"
 
         for kli in ["kli_rishon", "kli_sheni", "kli_shlishi"]:
-            assert f"kli_status({kli})" in ground_atoms, \
-                f"Missing kli_status: {kli}"
+            assert f"kli_status({kli})" in ground_atoms, f"Missing kli_status: {kli}"
 
     def test_all_food_categories_defined(self):
         """All food categories should be defined in schema."""
@@ -311,13 +311,11 @@ class TestSortDefinitions:
         satisfiable, _, ground_atoms = run_clingo(files)
         assert satisfiable, "Schema should be satisfiable"
 
-        categories = [
-            "maakhal", "basar", "chalav", "parve",
-            "beheima", "chaya", "of", "dag"
-        ]
+        categories = ["maakhal", "basar", "chalav", "parve", "beheima", "chaya", "of", "dag"]
         for category in categories:
-            assert f"food_category({category})" in ground_atoms, \
+            assert f"food_category({category})" in ground_atoms, (
                 f"Missing food_category: {category}"
+            )
 
     def test_subcategory_hierarchy(self):
         """Subcategory hierarchy should be properly defined."""
@@ -336,8 +334,9 @@ class TestSortDefinitions:
         ]
 
         for child, parent in relations:
-            assert f"subcategory({child},{parent})" in ground_atoms.replace(" ", ""), \
+            assert f"subcategory({child},{parent})" in ground_atoms.replace(" ", ""), (
                 f"Missing subcategory: {child} -> {parent}"
+            )
 
 
 class TestConstraintFiles:

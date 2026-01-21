@@ -1,5 +1,5 @@
 """Vocabulary module for predicate registry and validation."""
 
-from .registry import PredicateRegistry, Predicate, Sort
+from .registry import Predicate, PredicateRegistry, Sort
 
-__all__ = ['PredicateRegistry', 'Predicate', 'Sort']
+__all__ = ["PredicateRegistry", "Predicate", "Sort"]

@@ -94,5 +94,5 @@ class DerivationBuilder:
             certainty=self._certainty,
             premises=self._premises,
             inherited_from=self._inherited_from,
-            interpretation=self._interpretation
+            interpretation=self._interpretation,
         )

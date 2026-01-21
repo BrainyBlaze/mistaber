@@ -13,9 +13,10 @@ This module performs semantic analysis on parsed HLL programs to ensure:
 from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Literal, Optional
+
+from mistaber.dsl.compiler.parser import Atom, Fact, ParseResult
 from mistaber.dsl.vocabulary import PredicateRegistry
 from mistaber.dsl.vocabulary.registry import Predicate
-from mistaber.dsl.compiler.parser import ParseResult, Atom, Fact
 
 
 @dataclass
@@ -28,6 +29,7 @@ class TypeCheckError:
         predicate: Name of the predicate involved (if applicable)
         line: Line number in source (reserved for future use)
     """
+
     message: str
     severity: Literal["error", "warning"]
     predicate: str = ""
@@ -86,10 +88,12 @@ class TypeChecker:
         # Check madrega directive if present
         if ast.madrega:
             if ast.madrega not in self.registry.madrega_types:
-                errors.append(TypeCheckError(
-                    message=f"Invalid madrega value: '{ast.madrega}'. Valid values: {self.registry.madrega_types}",
-                    severity="error"
-                ))
+                errors.append(
+                    TypeCheckError(
+                        message=f"Invalid madrega value: '{ast.madrega}'. Valid values: {self.registry.madrega_types}",
+                        severity="error",
+                    )
+                )
 
         # Check all facts
         for fact in ast.facts:
@@ -105,18 +109,22 @@ class TypeChecker:
                 errors.extend(self._check_atom(lit))
                 # Warn about OWA predicates with negation
                 if lit.negated and self.registry.is_owa(lit.predicate):
-                    errors.append(TypeCheckError(
-                        message=f"Using negation on OWA predicate '{lit.predicate}' may cause unsafe permissiveness",
-                        severity="warning",
-                        predicate=lit.predicate
-                    ))
+                    errors.append(
+                        TypeCheckError(
+                            message=f"Using negation on OWA predicate '{lit.predicate}' may cause unsafe permissiveness",
+                            severity="warning",
+                            predicate=lit.predicate,
+                        )
+                    )
 
         # Check makor requirement for normative rules
         if has_normative_rule and (ast.sources is None or len(ast.sources) == 0):
-            errors.append(TypeCheckError(
-                message="Normative rules require @makor directive with source citations",
-                severity="error"
-            ))
+            errors.append(
+                TypeCheckError(
+                    message="Normative rules require @makor directive with source citations",
+                    severity="error",
+                )
+            )
 
         return errors
 
@@ -129,10 +137,7 @@ class TypeChecker:
         Returns:
             List of TypeCheckError objects
         """
-        return self._check_atom(Atom(
-            predicate=fact.predicate,
-            args=fact.args
-        ))
+        return self._check_atom(Atom(predicate=fact.predicate, args=fact.args))
 
     def _check_atom(self, atom: Atom) -> List[TypeCheckError]:
         """Check a single atom for type errors.
@@ -148,20 +153,24 @@ class TypeChecker:
         # Check if predicate is declared
         pred = self.registry.get_predicate(atom.predicate)
         if pred is None:
-            errors.append(TypeCheckError(
-                message=f"Undeclared predicate: '{atom.predicate}'",
-                severity="error",
-                predicate=atom.predicate
-            ))
+            errors.append(
+                TypeCheckError(
+                    message=f"Undeclared predicate: '{atom.predicate}'",
+                    severity="error",
+                    predicate=atom.predicate,
+                )
+            )
             return errors
 
         # Check arity
         if len(atom.args) != pred.arity:
-            errors.append(TypeCheckError(
-                message=f"Arity mismatch for '{atom.predicate}': expected {pred.arity}, got {len(atom.args)}",
-                severity="error",
-                predicate=atom.predicate
-            ))
+            errors.append(
+                TypeCheckError(
+                    message=f"Arity mismatch for '{atom.predicate}': expected {pred.arity}, got {len(atom.args)}",
+                    severity="error",
+                    predicate=atom.predicate,
+                )
+            )
             return errors
 
         # Check enumeration values for known positions
@@ -196,11 +205,13 @@ class TypeChecker:
             if sort in enum_sorts:
                 valid_values = enum_sorts[sort]
                 if arg not in valid_values:
-                    errors.append(TypeCheckError(
-                        message=f"Invalid value '{arg}' for {sort} in '{atom.predicate}'. Valid values: {valid_values}",
-                        severity="error",
-                        predicate=atom.predicate
-                    ))
+                    errors.append(
+                        TypeCheckError(
+                            message=f"Invalid value '{arg}' for {sort} in '{atom.predicate}'. Valid values: {valid_values}",
+                            severity="error",
+                            predicate=atom.predicate,
+                        )
+                    )
 
         return errors
 

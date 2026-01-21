@@ -23,13 +23,13 @@ Usage:
             print(f"Please clarify: {q}")
 """
 
-from dataclasses import dataclass, field
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple, Union
 import re
+from dataclasses import dataclass
+from typing import Any, Dict, List, Optional, Set, Tuple, Union
 
 try:
-    import yaml
+    import yaml  # noqa: F401
+
     YAML_AVAILABLE = True
 except ImportError:
     YAML_AVAILABLE = False
@@ -48,6 +48,7 @@ class MissingFact:
         question: Human-readable question to resolve the missing fact
         is_owa: True if this is an Open World Assumption predicate
     """
+
     predicate: str
     entity: str
     question: str
@@ -92,7 +93,6 @@ class CompletenessChecker:
             "question_template": "Is {0} inherently non-kosher (treif)?",
             "hebrew": "טריף",
         },
-
         # Issur predicates
         "issur_achiila": {
             "signature": ["food"],
@@ -104,7 +104,6 @@ class CompletenessChecker:
             "question_template": "Does {0} have a benefit prohibition?",
             "hebrew": "איסור_הנאה",
         },
-
         # Madrega predicates
         "is_d_oraita": {
             "signature": ["food"],
@@ -126,7 +125,6 @@ class CompletenessChecker:
             "question_template": "Is {0} subject to stringency beyond requirement?",
             "hebrew": "חומרה",
         },
-
         # Status modalities
         "status": {
             "signature": ["food", "status_type"],
@@ -164,7 +162,6 @@ class CompletenessChecker:
             "question_template": "Is {0} dangerous (medical/safety)?",
             "hebrew": "סכנה",
         },
-
         # Stringency level
         "lechatchila": {
             "signature": ["food"],
@@ -176,7 +173,6 @@ class CompletenessChecker:
             "question_template": "Is {0} permissible post facto (bediavad)?",
             "hebrew": "בדיעבד",
         },
-
         # Temporal predicates
         "before": {
             "signature": ["time_point", "time_point"],
@@ -188,7 +184,6 @@ class CompletenessChecker:
             "question_template": "What is the state of {0} at time {1}?",
             "hebrew": "בזמן",
         },
-
         # Vessel predicates
         "kli_rishon": {
             "signature": ["vessel"],
@@ -210,7 +205,6 @@ class CompletenessChecker:
             "question_template": "Has {0} been absorbed into vessel {1}?",
             "hebrew": "נבלע_בכלי",
         },
-
         # Temperature status
         "is_tzonen": {
             "signature": ["food"],
@@ -227,14 +221,12 @@ class CompletenessChecker:
             "question_template": "Is {0} boiling/actively cooking?",
             "hebrew": "רותח",
         },
-
         # Shiur predicates
         "noten_taam": {
             "signature": ["food", "food"],
             "question_template": "Does {0} impart taste to {1}?",
             "hebrew": "נותן_טעם",
         },
-
         # World structure
         "accessible": {
             "signature": ["world", "world"],
@@ -246,7 +238,6 @@ class CompletenessChecker:
             "question_template": "Does the property hold for {0} in world {1}?",
             "hebrew": "תקף_ב",
         },
-
         # Derived conclusions (OWA)
         "permitted": {
             "signature": ["food"],
@@ -272,7 +263,6 @@ class CompletenessChecker:
             "hebrew": "טעון_שאלה",
             "derived": True,
         },
-
         # Safek predicates
         "safek": {
             "signature": ["food"],
@@ -299,13 +289,42 @@ class CompletenessChecker:
     # CWA predicates - these don't need completeness checking
     # (absence = false in closed world)
     CWA_PREDICATES: Set[str] = {
-        "is_food", "is_vessel", "is_mixture", "is_agent", "is_location",
-        "food_cat", "food_type", "min_beheima", "min_chaya", "min_of", "min_dag",
-        "is_mashkeh", "is_tavlin", "issur_type", "madrega", "stringency",
-        "context_type", "during", "kli_status", "in_vessel", "temp_status",
-        "shiur_type", "has_shiur", "ratio", "action_type", "performed",
-        "achiila", "bishul", "hanaah", "mixed_with", "actual_world",
-        "policy_setting", "follows_shitah", "makor", "cites", "world",
+        "is_food",
+        "is_vessel",
+        "is_mixture",
+        "is_agent",
+        "is_location",
+        "food_cat",
+        "food_type",
+        "min_beheima",
+        "min_chaya",
+        "min_of",
+        "min_dag",
+        "is_mashkeh",
+        "is_tavlin",
+        "issur_type",
+        "madrega",
+        "stringency",
+        "context_type",
+        "during",
+        "kli_status",
+        "in_vessel",
+        "temp_status",
+        "shiur_type",
+        "has_shiur",
+        "ratio",
+        "action_type",
+        "performed",
+        "achiila",
+        "bishul",
+        "hanaah",
+        "mixed_with",
+        "actual_world",
+        "policy_setting",
+        "follows_shitah",
+        "makor",
+        "cites",
+        "world",
     }
 
     def __init__(self, engine: Any):
@@ -342,9 +361,7 @@ class CompletenessChecker:
             pass
 
     def check_completeness(
-        self,
-        query: str,
-        facts: Union[Set[str], List[str]]
+        self, query: str, facts: Union[Set[str], List[str]]
     ) -> Tuple[bool, List[MissingFact]]:
         """Check if all required OWA predicates have known values for the query.
 
@@ -383,7 +400,7 @@ class CompletenessChecker:
 
         # For queries with variables (X, Y, etc.), check all known entities
         query_has_variable = any(
-            c.isupper() and (i == 0 or not query[i-1].isalpha())
+            c.isupper() and (i == 0 or not query[i - 1].isalpha())
             for i, c in enumerate(query)
             if c.isalpha()
         )
@@ -420,12 +437,11 @@ class CompletenessChecker:
                 if not self._fact_is_known(pred_name, entity, facts_set):
                     # Generate question for this missing fact
                     question = self._generate_question(pred_name, entity, pred_info)
-                    missing.append(MissingFact(
-                        predicate=pred_name,
-                        entity=entity,
-                        question=question,
-                        is_owa=True
-                    ))
+                    missing.append(
+                        MissingFact(
+                            predicate=pred_name, entity=entity, question=question, is_owa=True
+                        )
+                    )
 
         is_complete = len(missing) == 0
         return (is_complete, missing)
@@ -451,7 +467,7 @@ class CompletenessChecker:
         # Handle nested predicates as well
 
         # Match predicate names followed by opening paren
-        pred_pattern = re.compile(r'([a-z_][a-z0-9_]*)\s*\(')
+        pred_pattern = re.compile(r"([a-z_][a-z0-9_]*)\s*\(")
         matches = pred_pattern.findall(query)
 
         for match in matches:
@@ -481,7 +497,7 @@ class CompletenessChecker:
         try:
             paren_start = query.index("(")
             paren_end = query.rindex(")")
-            args_str = query[paren_start + 1:paren_end]
+            args_str = query[paren_start + 1 : paren_end]
 
             # Parse arguments, handling nested terms
             args = self._parse_args(args_str)
@@ -514,9 +530,7 @@ class CompletenessChecker:
         entities: Set[str] = set()
 
         # Patterns for entity-declaring predicates
-        entity_declaring_preds = [
-            "is_food", "is_vessel", "is_mixture", "is_agent", "is_location"
-        ]
+        entity_declaring_preds = ["is_food", "is_vessel", "is_mixture", "is_agent", "is_location"]
 
         for fact in facts:
             fact = fact.strip().rstrip(".")
@@ -525,7 +539,7 @@ class CompletenessChecker:
                     try:
                         paren_start = fact.index("(")
                         paren_end = fact.rindex(")")
-                        entity = fact[paren_start + 1:paren_end].strip()
+                        entity = fact[paren_start + 1 : paren_end].strip()
                         if entity and not entity[0].isupper():
                             entities.add(entity)
                     except (ValueError, IndexError):
@@ -547,29 +561,24 @@ class CompletenessChecker:
         paren_depth = 0
 
         for char in args_str:
-            if char == '(':
+            if char == "(":
                 paren_depth += 1
                 current.append(char)
-            elif char == ')':
+            elif char == ")":
                 paren_depth -= 1
                 current.append(char)
-            elif char == ',' and paren_depth == 0:
-                args.append(''.join(current).strip())
+            elif char == "," and paren_depth == 0:
+                args.append("".join(current).strip())
                 current = []
             else:
                 current.append(char)
 
         if current:
-            args.append(''.join(current).strip())
+            args.append("".join(current).strip())
 
         return args
 
-    def _fact_is_known(
-        self,
-        pred_name: str,
-        entity: str,
-        facts: Set[str]
-    ) -> bool:
+    def _fact_is_known(self, pred_name: str, entity: str, facts: Set[str]) -> bool:
         """Check if a fact is known (either positive or negated assertion).
 
         Args:
@@ -615,7 +624,7 @@ class CompletenessChecker:
                 try:
                     paren_start = fact_for_check.index("(")
                     paren_end = fact_for_check.rindex(")")
-                    args_str = fact_for_check[paren_start + 1:paren_end]
+                    args_str = fact_for_check[paren_start + 1 : paren_end]
                     args = self._parse_args(args_str)
                     if args and args[0].strip() == entity:
                         return True
@@ -624,12 +633,7 @@ class CompletenessChecker:
 
         return False
 
-    def _generate_question(
-        self,
-        pred_name: str,
-        entity: str,
-        pred_info: Dict[str, Any]
-    ) -> str:
+    def _generate_question(self, pred_name: str, entity: str, pred_info: Dict[str, Any]) -> str:
         """Generate a human-readable question for a missing fact.
 
         Args:
@@ -640,21 +644,17 @@ class CompletenessChecker:
         Returns:
             Human-readable question string
         """
-        template = pred_info.get("question_template", "What is {0} for {1}?")
+        template: str = pred_info.get("question_template", "What is {0} for {1}?")
 
         # Format template with entity
         try:
-            question = template.format(entity, entity)
+            question: str = template.format(entity, entity)
         except (IndexError, KeyError):
             question = f"What is the value of {pred_name}({entity})?"
 
         return question
 
-    def get_questions(
-        self,
-        query: str,
-        facts: Union[Set[str], List[str]]
-    ) -> List[str]:
+    def get_questions(self, query: str, facts: Union[Set[str], List[str]]) -> List[str]:
         """Get human-readable questions for missing facts.
 
         Convenience method that returns just the question strings from

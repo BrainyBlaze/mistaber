@@ -1,21 +1,23 @@
 # tests/engine/test_phase2_integration.py
 """Integration tests for Phase 2 Kripke semantics."""
 
-import pytest
 from pathlib import Path
+
+import pytest
 
 try:
     import clingo
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False
 
 from mistaber.engine.engine import HsrsEngine
-from mistaber.engine.machloket.detection import MachloketDetector
-from mistaber.engine.safek.policy import SafekPolicy, SafekResolution
-from mistaber.engine.safek.propagation import CertaintyPropagator, Certainty
 from mistaber.engine.explain.derivation import Derivation, DerivationBuilder
 from mistaber.engine.explain.formatter import ExplanationFormatter
+from mistaber.engine.machloket.detection import MachloketDetector
+from mistaber.engine.safek.policy import SafekPolicy, SafekResolution
+from mistaber.engine.safek.propagation import Certainty, CertaintyPropagator
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
@@ -88,14 +90,13 @@ class TestPhase2Integration:
             """
             asserts(mechaber, position(topic1, view_a)).
             asserts(rema, position(topic1, view_b)).
-            """
+            """,
         )
         detector = MachloketDetector(engine)
 
         # Detect machloket
         disputes = detector.find_machloket_between(
-            "position(topic1, X)",
-            worlds=["mechaber", "rema"]
+            "position(topic1, X)", worlds=["mechaber", "rema"]
         )
 
         assert len(disputes) == 1
@@ -112,9 +113,7 @@ class TestPhase2Integration:
         assert policy.resolve("d_rabanan") == SafekResolution.L_KULA
 
         # Custom override
-        strict_policy = SafekPolicy(
-            overrides={"d_rabanan": SafekResolution.L_CHUMRA}
-        )
+        strict_policy = SafekPolicy(overrides={"d_rabanan": SafekResolution.L_CHUMRA})
         assert strict_policy.resolve("d_rabanan") == SafekResolution.L_CHUMRA
 
     def test_derivation_with_explanation(self):

@@ -12,26 +12,23 @@ For HSRS, preferences are used to select rulings based on:
 Per HSRS Design Doc Section 9.2
 """
 
-import pytest
-import subprocess
 import re
+import subprocess
 from pathlib import Path
 from typing import Set
 
+import pytest
+
 try:
     # Check if asprin is available
-    result = subprocess.run(
-        ["asprin", "--version"],
-        capture_output=True,
-        text=True,
-        timeout=5
-    )
+    result = subprocess.run(["asprin", "--version"], capture_output=True, text=True, timeout=5)
     ASPRIN_AVAILABLE = result.returncode == 0
 except (FileNotFoundError, subprocess.TimeoutExpired):
     ASPRIN_AVAILABLE = False
 
 try:
     import clingo
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False
@@ -107,9 +104,7 @@ class TestPreferencesFileExists:
     def test_preferences_file_exists(self):
         """preferences.lp should exist in core/engine directory."""
         prefs_path = ENGINE_PATH / "preferences.lp"
-        assert prefs_path.exists(), (
-            f"preferences.lp should exist at {prefs_path}"
-        )
+        assert prefs_path.exists(), f"preferences.lp should exist at {prefs_path}"
 
     def test_preferences_file_not_empty(self):
         """preferences.lp should have content."""
@@ -137,29 +132,29 @@ class TestPreferencesSyntax:
         in_preference_block = False
         brace_depth = 0
 
-        for line in content.split('\n'):
+        for line in content.split("\n"):
             stripped = line.strip()
 
             # Skip #optimize directives
-            if stripped.startswith('#optimize'):
+            if stripped.startswith("#optimize"):
                 continue
 
             # Track #preference blocks which span multiple lines
-            if stripped.startswith('#preference'):
+            if stripped.startswith("#preference"):
                 in_preference_block = True
                 brace_depth = 0
 
             if in_preference_block:
                 # Count braces to find end of block
-                brace_depth += stripped.count('{') - stripped.count('}')
+                brace_depth += stripped.count("{") - stripped.count("}")
                 # Block ends when we see closing brace and period
-                if '}.' in stripped or (brace_depth <= 0 and stripped.endswith('.')):
+                if "}." in stripped or (brace_depth <= 0 and stripped.endswith(".")):
                     in_preference_block = False
                 continue
 
             lines.append(line)
 
-        asp_content = '\n'.join(lines)
+        asp_content = "\n".join(lines)
 
         # Test parse with clingo
         ctl = clingo.Control(["--warn=none"])
@@ -177,8 +172,7 @@ class TestPreferencesSyntax:
 
         content = prefs_path.read_text()
 
-        assert "madrega_weight" in content, \
-            "Should define madrega_weight predicate"
+        assert "madrega_weight" in content, "Should define madrega_weight predicate"
         assert "d_oraita" in content, "Should reference d_oraita"
         assert "d_rabanan" in content, "Should reference d_rabanan"
 
@@ -190,8 +184,7 @@ class TestPreferencesSyntax:
 
         content = prefs_path.read_text()
 
-        assert "#preference" in content, \
-            "Should have #preference declarations for asprin"
+        assert "#preference" in content, "Should have #preference declarations for asprin"
 
     def test_preferences_has_optimize_directive(self):
         """preferences.lp should have #optimize directive."""
@@ -201,8 +194,7 @@ class TestPreferencesSyntax:
 
         content = prefs_path.read_text()
 
-        assert "#optimize" in content, \
-            "Should have #optimize directive for asprin"
+        assert "#optimize" in content, "Should have #optimize directive for asprin"
 
 
 @pytest.mark.skipif(not ASPRIN_AVAILABLE, reason="asprin not installed")
@@ -218,19 +210,15 @@ class TestAsprinIntegration:
 
         # Run asprin in gringo mode (syntax check only)
         result = subprocess.run(
-            ["asprin", str(prefs_path), "--mode=gringo"],
-            capture_output=True,
-            text=True,
-            timeout=30
+            ["asprin", str(prefs_path), "--mode=gringo"], capture_output=True, text=True, timeout=30
         )
 
-        assert result.returncode == 0, \
-            f"Invalid asprin syntax: {result.stderr}"
+        assert result.returncode == 0, f"Invalid asprin syntax: {result.stderr}"
 
     def test_asprin_can_run_with_ontology(self):
         """asprin should be able to process preferences.lp with ontology."""
-        import tempfile
         import os
+        import tempfile
 
         prefs_path = ENGINE_PATH / "preferences.lp"
         if not prefs_path.exists():
@@ -258,23 +246,19 @@ class TestAsprinIntegration:
                 program_parts.append(engine_path.read_text())
 
         # Write combined program
-        with tempfile.NamedTemporaryFile(
-            mode='w', suffix='.lp', delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".lp", delete=False) as f:
             f.write("\n".join(program_parts))
             temp_path = f.name
 
         try:
             result = subprocess.run(
-                ["asprin", temp_path, "-n", "1"],
-                capture_output=True,
-                text=True,
-                timeout=30
+                ["asprin", temp_path, "-n", "1"], capture_output=True, text=True, timeout=30
             )
 
             # Should not crash (returncode 0 or 10/20/30 for sat/unsat/unknown)
-            assert result.returncode in [0, 10, 20, 30], \
+            assert result.returncode in [0, 10, 20, 30], (
                 f"asprin failed unexpectedly: {result.stderr}"
+            )
         finally:
             os.unlink(temp_path)
 
@@ -301,8 +285,9 @@ class TestMadregaPreferenceOrdering:
         assert "d_oraita" in weights, "d_oraita weight should be defined"
         assert "d_rabanan" in weights, "d_rabanan weight should be defined"
 
-        assert weights["d_oraita"] > weights["d_rabanan"], \
+        assert weights["d_oraita"] > weights["d_rabanan"], (
             "d_oraita should have higher weight than d_rabanan"
+        )
 
     def test_madrega_weight_hierarchy(self):
         """Weights should follow: d_oraita > d_rabanan > minhag > chumra."""
@@ -324,9 +309,10 @@ class TestMadregaPreferenceOrdering:
             higher = expected_order[i]
             lower = expected_order[i + 1]
             if higher in weights and lower in weights:
-                assert weights[higher] > weights[lower], \
-                    f"{higher} (weight {weights[higher]}) should have higher " \
+                assert weights[higher] > weights[lower], (
+                    f"{higher} (weight {weights[higher]}) should have higher "
                     f"weight than {lower} (weight {weights[lower]})"
+                )
 
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
@@ -341,8 +327,9 @@ class TestWorldPriorityPreference:
 
         content = prefs_path.read_text()
 
-        assert "world_priority" in content or "priority" in content, \
+        assert "world_priority" in content or "priority" in content, (
             "Should define world priority preference"
+        )
 
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
@@ -357,8 +344,9 @@ class TestSpecificityPreference:
 
         content = prefs_path.read_text()
 
-        assert "specificity" in content or "condition_count" in content, \
+        assert "specificity" in content or "condition_count" in content, (
             "Should define specificity-based preference"
+        )
 
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
@@ -369,38 +357,37 @@ class TestEngineQueryPreferred:
         """HsrsEngine should have query_preferred method."""
         from mistaber.engine.engine import HsrsEngine
 
-        assert hasattr(HsrsEngine, 'query_preferred'), \
+        assert hasattr(HsrsEngine, "query_preferred"), (
             "HsrsEngine should have query_preferred method"
+        )
 
     def test_query_preferred_callable(self):
         """query_preferred should be a callable method."""
         from mistaber.engine.engine import HsrsEngine
 
-        if not hasattr(HsrsEngine, 'query_preferred'):
+        if not hasattr(HsrsEngine, "query_preferred"):
             pytest.skip("query_preferred not yet implemented")
 
         engine = HsrsEngine(ONTOLOGY_PATH)
-        assert callable(getattr(engine, 'query_preferred')), \
-            "query_preferred should be callable"
+        assert callable(getattr(engine, "query_preferred")), "query_preferred should be callable"
 
     def test_query_preferred_returns_list(self):
         """query_preferred should return a list."""
         from mistaber.engine.engine import HsrsEngine
 
-        if not hasattr(HsrsEngine, 'query_preferred'):
+        if not hasattr(HsrsEngine, "query_preferred"):
             pytest.skip("query_preferred not yet implemented")
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         result = engine.query_preferred("world(W)")
 
-        assert isinstance(result, list), \
-            "query_preferred should return a list"
+        assert isinstance(result, list), "query_preferred should return a list"
 
     def test_query_preferred_with_pattern(self):
         """query_preferred should handle atom patterns."""
         from mistaber.engine.engine import HsrsEngine
 
-        if not hasattr(HsrsEngine, 'query_preferred'):
+        if not hasattr(HsrsEngine, "query_preferred"):
             pytest.skip("query_preferred not yet implemented")
 
         engine = HsrsEngine(ONTOLOGY_PATH)
@@ -408,14 +395,13 @@ class TestEngineQueryPreferred:
 
         # Should return list of dicts with bindings
         if result:
-            assert all(isinstance(r, dict) for r in result), \
-                "Results should be dicts"
+            assert all(isinstance(r, dict) for r in result), "Results should be dicts"
 
     def test_query_preferred_fallback_without_asprin(self):
         """query_preferred should fallback to regular query without asprin."""
         from mistaber.engine.engine import HsrsEngine
 
-        if not hasattr(HsrsEngine, 'query_preferred'):
+        if not hasattr(HsrsEngine, "query_preferred"):
             pytest.skip("query_preferred not yet implemented")
 
         engine = HsrsEngine(ONTOLOGY_PATH)
@@ -424,14 +410,13 @@ class TestEngineQueryPreferred:
         result = engine.query_preferred("world(W)")
 
         # Should return some results (worlds exist in ontology)
-        assert isinstance(result, list), \
-            "Should return list even in fallback mode"
+        assert isinstance(result, list), "Should return list even in fallback mode"
 
     def test_query_preferred_with_nested_pattern(self):
         """query_preferred should handle patterns with nested terms."""
         from mistaber.engine.engine import HsrsEngine
 
-        if not hasattr(HsrsEngine, 'query_preferred'):
+        if not hasattr(HsrsEngine, "query_preferred"):
             pytest.skip("query_preferred not yet implemented")
 
         engine = HsrsEngine(ONTOLOGY_PATH)
@@ -453,8 +438,9 @@ class TestCombinedPreference:
         content = prefs_path.read_text()
 
         # Should have a combined/aggregate preference
-        assert "combined" in content or "pareto" in content, \
+        assert "combined" in content or "pareto" in content, (
             "Should define combined preference ordering"
+        )
 
     def test_optimize_uses_combined(self):
         """#optimize should reference the combined preference."""
@@ -468,8 +454,9 @@ class TestCombinedPreference:
         optimize_match = re.search(r"#optimize\((\w+)\)", content)
         if optimize_match:
             optimized_pref = optimize_match.group(1)
-            assert optimized_pref in content, \
+            assert optimized_pref in content, (
                 f"Optimized preference '{optimized_pref}' should be defined"
+            )
 
 
 def extract_pure_asp_from_preferences(content: str) -> str:
@@ -485,29 +472,29 @@ def extract_pure_asp_from_preferences(content: str) -> str:
     in_preference_block = False
     brace_depth = 0
 
-    for line in content.split('\n'):
+    for line in content.split("\n"):
         stripped = line.strip()
 
         # Skip #optimize directives
-        if stripped.startswith('#optimize'):
+        if stripped.startswith("#optimize"):
             continue
 
         # Track #preference blocks which span multiple lines
-        if stripped.startswith('#preference'):
+        if stripped.startswith("#preference"):
             in_preference_block = True
             brace_depth = 0
 
         if in_preference_block:
             # Count braces to find end of block
-            brace_depth += stripped.count('{') - stripped.count('}')
+            brace_depth += stripped.count("{") - stripped.count("}")
             # Block ends when we see closing brace and period
-            if '}.' in stripped or (brace_depth <= 0 and stripped.endswith('.')):
+            if "}." in stripped or (brace_depth <= 0 and stripped.endswith(".")):
                 in_preference_block = False
             continue
 
         lines.append(line)
 
-    return '\n'.join(lines)
+    return "\n".join(lines)
 
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
@@ -558,6 +545,7 @@ class TestPreferencesLoadsWithOntology:
 
         # World atoms should be unchanged
         # (preferences may add new atoms but shouldn't remove existing ones)
-        assert world_atoms_without.issubset(world_atoms_with) or \
-            world_atoms_without == world_atoms_with, \
-            "Preferences should not remove existing world atoms"
+        assert (
+            world_atoms_without.issubset(world_atoms_with)
+            or world_atoms_without == world_atoms_with
+        ), "Preferences should not remove existing world atoms"

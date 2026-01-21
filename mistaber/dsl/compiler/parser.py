@@ -4,18 +4,20 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-from lark import Lark, Transformer, Tree, Token
+from lark import Lark, Token, Transformer
 from lark.exceptions import LarkError
 
 
 class ParseError(Exception):
     """Raised when parsing fails."""
+
     pass
 
 
 @dataclass
 class Atom:
     """Represents an atom in the AST."""
+
     predicate: str
     args: List[str] = field(default_factory=list)
     negated: bool = False
@@ -24,6 +26,7 @@ class Atom:
 @dataclass
 class Fact:
     """Represents a fact in the AST."""
+
     predicate: str
     args: List[str] = field(default_factory=list)
 
@@ -31,6 +34,7 @@ class Fact:
 @dataclass
 class Rule:
     """Represents a rule in the AST."""
+
     head: Atom
     body: List[Atom] = field(default_factory=list)
 
@@ -38,6 +42,7 @@ class Rule:
 @dataclass
 class ParseResult:
     """Result of parsing HLL source code."""
+
     facts: List[Fact] = field(default_factory=list)
     rules: List[Rule] = field(default_factory=list)
     world: Optional[str] = None
@@ -211,14 +216,14 @@ class HLLParser:
         """Initialize parser with grammar."""
         # Load grammar from file
         grammar_path = Path(__file__).parent.parent / "grammar.lark"
-        with open(grammar_path, 'r') as f:
+        with open(grammar_path, "r") as f:
             grammar = f.read()
 
         # Create Lark parser
         self.parser = Lark(
             grammar,
-            parser='lalr',
-            start='start',
+            parser="lalr",
+            start="start",
         )
 
     def parse(self, source: str) -> ParseResult:
@@ -239,7 +244,7 @@ class HLLParser:
 
             # Transform parse tree to AST
             transformer = HLLTransformer()
-            result = transformer.transform(tree)
+            result: ParseResult = transformer.transform(tree)
 
             return result
 

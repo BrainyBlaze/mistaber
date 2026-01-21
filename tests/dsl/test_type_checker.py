@@ -1,16 +1,20 @@
 """Tests for HLL type checker with sort enforcement."""
 
-import pytest
 from pathlib import Path
+
+import pytest
+
 from mistaber.dsl.compiler.parser import HLLParser
-from mistaber.dsl.compiler.type_checker import TypeChecker, TypeCheckError
+from mistaber.dsl.compiler.type_checker import TypeChecker
 from mistaber.dsl.vocabulary import PredicateRegistry
 
 
 @pytest.fixture
 def registry():
     """Load the registry from base.yaml."""
-    base_yaml_path = Path(__file__).parent.parent.parent / "mistaber" / "dsl" / "vocabulary" / "base.yaml"
+    base_yaml_path = (
+        Path(__file__).parent.parent.parent / "mistaber" / "dsl" / "vocabulary" / "base.yaml"
+    )
     return PredicateRegistry.load(base_yaml_path)
 
 
@@ -64,12 +68,12 @@ def test_missing_makor_for_normative_rule(checker, parser):
 
 def test_valid_normative_rule_with_makor(checker, parser):
     """Normative rules with @makor pass type checking."""
-    source = '''
+    source = """
     @world(base)
     @rule(r_test)
     @makor([sa("yd:87:1")])
     forbidden(F) :- food_cat(F, basar).
-    '''
+    """
     result = parser.parse(source)
     errors = checker.check(result)
     assert len(errors) == 0
@@ -90,12 +94,12 @@ def test_warn_owa_with_negation(checker, parser):
 def test_valid_enumeration_value(checker, parser):
     """Valid enumeration values pass type checking."""
     # achiila is a valid action_type
-    source = '''
+    source = """
     @world(base)
     @rule(r_test)
     @makor([sa("yd:87:1")])
     forbidden(F) :- food_cat(F, basar), action_type(A, achiila).
-    '''
+    """
     result = parser.parse(source)
     errors = checker.check(result)
     errors_only = [e for e in errors if e.severity == "error"]
@@ -104,13 +108,13 @@ def test_valid_enumeration_value(checker, parser):
 
 def test_invalid_madrega_value(checker, parser):
     """Invalid madrega value generates error."""
-    source = '''
+    source = """
     @world(base)
     @rule(r_test)
     @makor([sa("yd:87:1")])
     @madrega(invalid_level)
     forbidden(W, achiila, F, ctx_normal) :- is_food(F).
-    '''
+    """
     result = parser.parse(source)
     errors = checker.check(result)
     errors_only = [e for e in errors if e.severity == "error"]
@@ -119,13 +123,13 @@ def test_invalid_madrega_value(checker, parser):
 
 def test_valid_madrega_value(checker, parser):
     """Valid madrega value passes type checking."""
-    source = '''
+    source = """
     @world(base)
     @rule(r_test)
     @makor([sa("yd:87:1")])
     @madrega(d_oraita)
     forbidden(F) :- is_food(F).
-    '''
+    """
     result = parser.parse(source)
     errors = checker.check(result)
     errors_only = [e for e in errors if e.severity == "error"]
@@ -134,12 +138,12 @@ def test_valid_madrega_value(checker, parser):
 
 def test_invalid_action_type(checker, parser):
     """Invalid action_type value generates error."""
-    source = '''
+    source = """
     @world(base)
     @rule(r_test)
     @makor([sa("yd:87:1")])
     forbidden(F) :- is_food(F), action_type(A, invalid_action).
-    '''
+    """
     result = parser.parse(source)
     errors = checker.check(result)
     errors_only = [e for e in errors if e.severity == "error"]
@@ -148,12 +152,12 @@ def test_invalid_action_type(checker, parser):
 
 def test_invalid_context_value(checker, parser):
     """Invalid context value generates error."""
-    source = '''
+    source = """
     @world(base)
     @rule(r_test)
     @makor([sa("yd:87:1")])
     forbidden(F) :- is_food(F), context_type(I, invalid_context).
-    '''
+    """
     result = parser.parse(source)
     errors = checker.check(result)
     errors_only = [e for e in errors if e.severity == "error"]
@@ -162,12 +166,12 @@ def test_invalid_context_value(checker, parser):
 
 def test_variables_not_checked_as_enums(checker, parser):
     """Variables (uppercase) are not checked against enumerations."""
-    source = '''
+    source = """
     @world(base)
     @rule(r_test)
     @makor([sa("yd:87:1")])
     forbidden(F) :- is_food(F), action_type(A, T), context_type(I, C).
-    '''
+    """
     result = parser.parse(source)
     errors = checker.check(result)
     errors_only = [e for e in errors if e.severity == "error"]
@@ -176,11 +180,11 @@ def test_variables_not_checked_as_enums(checker, parser):
 
 def test_multiple_errors(checker, parser):
     """Multiple errors are collected and reported."""
-    source = '''
+    source = """
     @world(base)
     @rule(r_test)
     forbidden(F) :- undefined_pred(F), action_type(A, invalid_action), context_type(I, invalid_context).
-    '''
+    """
     result = parser.parse(source)
     errors = checker.check(result)
     errors_only = [e for e in errors if e.severity == "error"]
@@ -207,12 +211,12 @@ def test_invalid_food_category_in_fact(checker, parser):
 
 def test_rule_with_valid_body(checker, parser):
     """Rule with valid body predicates passes type checking."""
-    source = '''
+    source = """
     @world(base)
     @rule(r_test)
     @makor([sa("yd:87:1")])
     forbidden(F) :- is_food(F), food_cat(F, basar).
-    '''
+    """
     result = parser.parse(source)
     errors = checker.check(result)
     errors_only = [e for e in errors if e.severity == "error"]
@@ -221,12 +225,12 @@ def test_rule_with_valid_body(checker, parser):
 
 def test_rule_with_invalid_body_predicate(checker, parser):
     """Rule with invalid body predicate generates error."""
-    source = '''
+    source = """
     @world(base)
     @rule(r_test)
     @makor([sa("yd:87:1")])
     forbidden(F) :- undefined_pred(F).
-    '''
+    """
     result = parser.parse(source)
     errors = checker.check(result)
     errors_only = [e for e in errors if e.severity == "error"]

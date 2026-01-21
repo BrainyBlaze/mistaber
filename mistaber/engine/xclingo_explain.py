@@ -14,13 +14,13 @@ explanations. This module:
 5. Falls back to basic explanation info when xclingo is unavailable
 """
 
-from dataclasses import dataclass, field
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+import os
 import re
 import subprocess
 import tempfile
-import os
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
 
 
 @dataclass
@@ -66,7 +66,7 @@ class DerivationNode:
             "makor": self.makor,
             "certainty": self.certainty,
             "children": [child.to_dict() for child in self.children],
-            "depth": self.depth
+            "depth": self.depth,
         }
 
     def to_text(self, indent: str = "  ", current_depth: int = 0) -> str:
@@ -146,10 +146,7 @@ class XclingoExplainer:
 
         try:
             result = subprocess.run(
-                ["xclingo", "--version"],
-                capture_output=True,
-                text=True,
-                timeout=5
+                ["xclingo", "--version"], capture_output=True, text=True, timeout=5
             )
             self._xclingo_available = result.returncode == 0
         except (FileNotFoundError, subprocess.TimeoutExpired):
@@ -157,12 +154,7 @@ class XclingoExplainer:
 
         return self._xclingo_available
 
-    def explain(
-        self,
-        atom: str,
-        world: str = "base",
-        additional_facts: str = ""
-    ) -> Dict[str, Any]:
+    def explain(self, atom: str, world: str = "base", additional_facts: str = "") -> Dict[str, Any]:
         """
         Generate an explanation for why an atom holds.
 
@@ -189,12 +181,7 @@ class XclingoExplainer:
 
         return self._xclingo_explanation(atom, world, additional_facts)
 
-    def _xclingo_explanation(
-        self,
-        atom: str,
-        world: str,
-        additional_facts: str
-    ) -> Dict[str, Any]:
+    def _xclingo_explanation(self, atom: str, world: str, additional_facts: str) -> Dict[str, Any]:
         """
         Generate explanation using xclingo2.
 
@@ -233,7 +220,7 @@ class XclingoExplainer:
             program_parts.append(additional_facts)
 
         # Add world context
-        program_parts.append(f"% Query context")
+        program_parts.append("% Query context")
         program_parts.append(f"query_world({world}).")
 
         # Add show_trace directive for the target atom
@@ -249,25 +236,24 @@ class XclingoExplainer:
         derivation = None
 
         try:
-            with tempfile.NamedTemporaryFile(
-                mode='w',
-                suffix='.lp',
-                delete=False
-            ) as f:
+            with tempfile.NamedTemporaryFile(mode="w", suffix=".lp", delete=False) as f:
                 f.write(full_program)
                 temp_path = f.name
 
             # Run xclingo with auto-tracing
             result = subprocess.run(
                 [
-                    "xclingo", temp_path,
+                    "xclingo",
+                    temp_path,
                     "--auto-tracing=all",
                     "--output=ascii-trees",
-                    "-n", "1", "3"  # 1 model, up to 3 explanations
+                    "-n",
+                    "1",
+                    "3",  # 1 model, up to 3 explanations
                 ],
                 capture_output=True,
                 text=True,
-                timeout=30
+                timeout=30,
             )
 
             raw_output = result.stdout + result.stderr
@@ -291,14 +277,10 @@ class XclingoExplainer:
             "using_xclingo": True,
             "derivation": derivation.to_dict() if derivation else None,
             "tree": tree_text,
-            "raw_output": raw_output
+            "raw_output": raw_output,
         }
 
-    def _parse_xclingo_output(
-        self,
-        output: str,
-        atom: str
-    ) -> Optional[DerivationNode]:
+    def _parse_xclingo_output(self, output: str, atom: str) -> Optional[DerivationNode]:
         """
         Parse xclingo ASCII tree output into a DerivationNode tree.
 
@@ -316,7 +298,7 @@ class XclingoExplainer:
             DerivationNode tree or None if parsing fails
         """
         lines = output.split("\n")
-        explanation_lines = []
+        explanation_lines: list[str] = []
         in_explanation = False
 
         # Extract lines belonging to explanations
@@ -332,19 +314,12 @@ class XclingoExplainer:
 
         if not explanation_lines:
             # No explanation found, create a basic node
-            return DerivationNode(
-                atom=atom,
-                label=f"No derivation trace available for {atom}"
-            )
+            return DerivationNode(atom=atom, label=f"No derivation trace available for {atom}")
 
         # Parse the tree structure
         return self._parse_tree_lines(explanation_lines, atom)
 
-    def _parse_tree_lines(
-        self,
-        lines: List[str],
-        root_atom: str
-    ) -> DerivationNode:
+    def _parse_tree_lines(self, lines: List[str], root_atom: str) -> DerivationNode:
         """
         Parse xclingo tree lines into a DerivationNode structure.
 
@@ -387,11 +362,7 @@ class XclingoExplainer:
 
             # Create new node
             new_node = DerivationNode(
-                atom=atom or label,
-                label=label,
-                rule_id=rule_id,
-                makor=makor,
-                depth=depth
+                atom=atom or label, label=label, rule_id=rule_id, makor=makor, depth=depth
             )
 
             # Find parent node by backtracking stack to appropriate depth
@@ -424,16 +395,13 @@ class XclingoExplainer:
             return match.group(1)
 
         # Also try without quotes for auto-traced atoms
-        match = re.search(r'\|__(\S+)', line)
+        match = re.search(r"\|__(\S+)", line)
         if match:
             return match.group(1)
 
         return ""
 
-    def _parse_label_metadata(
-        self,
-        label: str
-    ) -> Tuple[str, str, List[str]]:
+    def _parse_label_metadata(self, label: str) -> Tuple[str, str, List[str]]:
         """
         Extract structured metadata from a trace label.
 
@@ -453,29 +421,24 @@ class XclingoExplainer:
         makor: List[str] = []
 
         # Try to extract rule ID (pattern: r_something or rule_something)
-        rule_match = re.search(r'\b(r_\w+|rule_\w+)\b', label)
+        rule_match = re.search(r"\b(r_\w+|rule_\w+)\b", label)
         if rule_match:
             rule_id = rule_match.group(1)
 
         # Try to extract source citations (pattern: sa(X:Y:Z) or makor(...))
-        source_pattern = r'(?:sa|makor)\([^)]+\)'
+        source_pattern = r"(?:sa|makor)\([^)]+\)"
         sources = re.findall(source_pattern, label, re.IGNORECASE)
         if sources:
             makor = sources
 
         # Try to extract atom if it looks like a predicate
-        atom_match = re.match(r'^(\w+\([^)]*\))', label)
+        atom_match = re.match(r"^(\w+\([^)]*\))", label)
         if atom_match:
             atom = atom_match.group(1)
 
         return atom, rule_id, makor
 
-    def _fallback_explanation(
-        self,
-        atom: str,
-        world: str,
-        additional_facts: str
-    ) -> Dict[str, Any]:
+    def _fallback_explanation(self, atom: str, world: str, additional_facts: str) -> Dict[str, Any]:
         """
         Generate a basic explanation when xclingo is unavailable.
 
@@ -536,9 +499,7 @@ class XclingoExplainer:
 
         # Create a basic derivation node
         derivation = DerivationNode(
-            atom=atom,
-            label=f"{atom} (fallback explanation - xclingo not available)",
-            world=world
+            atom=atom, label=f"{atom} (fallback explanation - xclingo not available)", world=world
         )
 
         return {
@@ -549,5 +510,5 @@ class XclingoExplainer:
             "derivation": derivation.to_dict(),
             "tree": derivation.to_text(),
             "model_atoms": found_atoms[:20],  # Limit for readability
-            "note": "xclingo not available, using basic clingo verification"
+            "note": "xclingo not available, using basic clingo verification",
         }

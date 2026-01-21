@@ -5,9 +5,10 @@ predicate registry from base.yaml. It supports sort validation, arity
 checking, and closed/open world assumption queries.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Dict, List, Optional
+
 import yaml
 
 
@@ -18,6 +19,7 @@ class Sort:
     Sorts can be simple names (from the sorts list) or classification
     sorts that have enumeration values (from the enumerations dict).
     """
+
     name: str
     description: Optional[str] = None
 
@@ -37,6 +39,7 @@ class Predicate:
         derived: Whether this predicate is derived from others (optional)
         note: Additional documentation (optional)
     """
+
     name: str
     arity: int
     signature: List[str]
@@ -80,33 +83,33 @@ class PredicateRegistry:
         """
         registry = cls()
 
-        with open(path, 'r', encoding='utf-8') as f:
+        with open(path, "r", encoding="utf-8") as f:
             data = yaml.safe_load(f)
 
         # Load sorts
-        if 'sorts' in data:
-            for sort_name in data['sorts']:
+        if "sorts" in data:
+            for sort_name in data["sorts"]:
                 registry._sorts[sort_name] = Sort(name=sort_name)
 
         # Load predicates
-        if 'predicates' in data:
-            for pred_data in data['predicates']:
+        if "predicates" in data:
+            for pred_data in data["predicates"]:
                 predicate = Predicate(
-                    name=pred_data['name'],
-                    arity=pred_data['arity'],
-                    signature=pred_data['signature'],
-                    hebrew=pred_data['hebrew'],
-                    english=pred_data['english'],
-                    cwa=pred_data.get('cwa', True),
-                    mandatory=pred_data.get('mandatory', False),
-                    derived=pred_data.get('derived', False),
-                    note=pred_data.get('note')
+                    name=pred_data["name"],
+                    arity=pred_data["arity"],
+                    signature=pred_data["signature"],
+                    hebrew=pred_data["hebrew"],
+                    english=pred_data["english"],
+                    cwa=pred_data.get("cwa", True),
+                    mandatory=pred_data.get("mandatory", False),
+                    derived=pred_data.get("derived", False),
+                    note=pred_data.get("note"),
                 )
                 registry._predicates[predicate.name] = predicate
 
         # Load enumerations
-        if 'enumerations' in data:
-            registry._enumerations = data['enumerations']
+        if "enumerations" in data:
+            registry._enumerations = data["enumerations"]
 
         # Validate predicates after loading
         registry._validate_predicates()

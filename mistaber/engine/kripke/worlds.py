@@ -1,11 +1,13 @@
 """World management for Kripke semantics."""
 
 from typing import Dict, List, Optional, Set
-from mistaber.engine.kripke.validation import WorldDAGValidator, CyclicWorldError
+
+from mistaber.engine.kripke.validation import WorldDAGValidator
 
 
 class WorldNotFoundError(Exception):
     """Raised when referencing a non-existent world."""
+
     pass
 
 
@@ -34,10 +36,7 @@ class WorldManager:
         return self._actual_world
 
     def add_world(
-        self,
-        name: str,
-        parent: Optional[str] = None,
-        parents: Optional[List[str]] = None
+        self, name: str, parent: Optional[str] = None, parents: Optional[List[str]] = None
     ) -> None:
         """
         Add a world to the DAG.

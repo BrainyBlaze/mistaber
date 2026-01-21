@@ -1,8 +1,9 @@
 """Tests for HLL Normalizer."""
 
 import pytest
-from mistaber.dsl.compiler.parser import HLLParser, Atom, Fact, Rule
-from mistaber.dsl.compiler.normalizer import Normalizer, NormalizationError
+
+from mistaber.dsl.compiler.normalizer import NormalizationError, Normalizer
+from mistaber.dsl.compiler.parser import HLLParser
 
 
 @pytest.fixture
@@ -126,7 +127,7 @@ def test_normalize_preserves_negation(normalizer, parser):
     result = parser.parse(source)
     normalized = normalizer.normalize(result)
     assert len(normalized.rules) == 1
-    assert normalized.rules[0].body[0].negated == True
+    assert normalized.rules[0].body[0].negated is True
     assert normalized.rules[0].body[0].predicate == "food_type"
 
 

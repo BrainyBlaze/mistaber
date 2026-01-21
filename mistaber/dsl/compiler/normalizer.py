@@ -9,13 +9,15 @@ Surface forms (Hebrew-friendly):
   - chalav(X) -> food_type(X, chalav)
   - parve(X) -> food_type(X, parve)
 """
+
 from typing import Optional
-from dataclasses import dataclass, field
-from mistaber.dsl.compiler.parser import ParseResult, Fact, Rule, Atom
+
+from mistaber.dsl.compiler.parser import Atom, Fact, ParseResult, Rule
 
 
 class NormalizationError(Exception):
     """Raised when normalization fails."""
+
     pass
 
 
@@ -70,10 +72,7 @@ class Normalizer:
                     f"{fact.predicate}() expects exactly 1 argument, got {len(fact.args)}"
                 )
             category = self.FOOD_TYPE_SHORTCUTS[fact.predicate]
-            return [Fact(
-                predicate="food_type",
-                args=[fact.args[0], category]
-            )]
+            return [Fact(predicate="food_type", args=[fact.args[0], category])]
 
         # Check for issur/mutar shortcuts
         if fact.predicate == "issur":
@@ -83,10 +82,7 @@ class Normalizer:
                 )
             # issur(action, food) -> forbidden(W, action, food, ctx_normal)
             w = world if world else "W"
-            return [Fact(
-                predicate="forbidden",
-                args=[w, fact.args[0], fact.args[1], "ctx_normal"]
-            )]
+            return [Fact(predicate="forbidden", args=[w, fact.args[0], fact.args[1], "ctx_normal"])]
 
         if fact.predicate == "mutar":
             if len(fact.args) != 2:
@@ -95,10 +91,7 @@ class Normalizer:
                 )
             # mutar(action, food) -> permitted(W, action, food, ctx_normal)
             w = world if world else "W"
-            return [Fact(
-                predicate="permitted",
-                args=[w, fact.args[0], fact.args[1], "ctx_normal"]
-            )]
+            return [Fact(predicate="permitted", args=[w, fact.args[0], fact.args[1], "ctx_normal"])]
 
         # No normalization needed
         return [fact]
@@ -124,11 +117,7 @@ class Normalizer:
                     f"{atom.predicate}() expects exactly 1 argument, got {len(atom.args)}"
                 )
             category = self.FOOD_TYPE_SHORTCUTS[atom.predicate]
-            return Atom(
-                predicate="food_type",
-                args=[atom.args[0], category],
-                negated=atom.negated
-            )
+            return Atom(predicate="food_type", args=[atom.args[0], category], negated=atom.negated)
 
         # Check for issur/mutar shortcuts
         if atom.predicate == "issur":
@@ -140,7 +129,7 @@ class Normalizer:
             return Atom(
                 predicate="forbidden",
                 args=[w, atom.args[0], atom.args[1], "ctx_normal"],
-                negated=atom.negated
+                negated=atom.negated,
             )
 
         if atom.predicate == "mutar":
@@ -152,7 +141,7 @@ class Normalizer:
             return Atom(
                 predicate="permitted",
                 args=[w, atom.args[0], atom.args[1], "ctx_normal"],
-                negated=atom.negated
+                negated=atom.negated,
             )
 
         # No normalization needed

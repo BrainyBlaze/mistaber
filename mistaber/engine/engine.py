@@ -9,9 +9,9 @@ try:
 except ImportError:
     raise ImportError("clingo is required. Install with: pip install clingo")
 
-from mistaber.engine.kripke import WorldManager
 from mistaber.engine.completeness import CompletenessChecker, MissingFact
 from mistaber.engine.config import EngineConfig
+from mistaber.engine.kripke import WorldManager
 
 
 class HsrsEngine:
@@ -22,11 +22,7 @@ class HsrsEngine:
     Kripke semantics.
     """
 
-    def __init__(
-        self,
-        ontology_path: Path,
-        default_world: str = "base"
-    ):
+    def __init__(self, ontology_path: Path, default_world: str = "base"):
         """
         Initialize the engine.
 
@@ -102,7 +98,7 @@ class HsrsEngine:
         interpretation_precedence: Optional[List[str]] = None,
         safek_resolution: Optional[str] = None,
         context: Optional[str] = None,
-        policy: Optional[Dict[str, str]] = None
+        policy: Optional[Dict[str, str]] = None,
     ) -> "HsrsEngine":
         """
         Configure engine runtime settings.
@@ -144,7 +140,7 @@ class HsrsEngine:
             raise RuntimeError("Ontology not loaded")
 
         # Extract predicate name for query
-        pred_name = atom.split("(")[0]
+        _ = atom.split("(")[0]
 
         # Parse expected arguments from the atom pattern
         if "(" in atom:
@@ -158,6 +154,7 @@ class HsrsEngine:
 
         if not has_variables:
             # Ground atom - need to check exact match in model
+            assert self._ctl is not None
             with self._ctl.solve(yield_=True) as handle:
                 for model in handle:
                     for model_atom in model.symbols(shown=True):
@@ -170,11 +167,7 @@ class HsrsEngine:
         results = self.query(atom)
         return len(results) > 0
 
-    def query(
-        self,
-        pattern: str,
-        policy: Optional[Dict[str, str]] = None
-    ) -> List[Dict[str, Any]]:
+    def query(self, pattern: str, policy: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
         """
         Query for atoms matching a pattern.
 
@@ -189,13 +182,14 @@ class HsrsEngine:
             raise RuntimeError("Ontology not loaded")
 
         # Merge policy with config (query policy overrides config policy)
-        effective_policy = {**self._config.policy, **(policy or {})}
+        _ = {**self._config.policy, **(policy or {})}
 
         # Parse pattern to extract predicate and variables
         # Simple parsing for now - assumes pattern like "pred(X, Y, ...)"
         pred_name = pattern.split("(")[0]
 
         results = []
+        assert self._ctl is not None
         with self._ctl.solve(yield_=True) as handle:
             for model in handle:
                 for atom in model.symbols(shown=True):
@@ -221,7 +215,7 @@ class HsrsEngine:
         self,
         pattern: str,
         worlds: Optional[List[str]] = None,
-        policy: Optional[Dict[str, str]] = None
+        policy: Optional[Dict[str, str]] = None,
     ) -> Dict[str, List[Dict[str, Any]]]:
         """
         Compare query results across multiple worlds.
@@ -238,7 +232,7 @@ class HsrsEngine:
             raise RuntimeError("Ontology not loaded")
 
         # Merge policy with config (query policy overrides config policy)
-        effective_policy = {**self._config.policy, **(policy or {})}
+        _ = {**self._config.policy, **(policy or {})}
 
         # Get all worlds if not specified
         if worlds is None:
@@ -273,56 +267,54 @@ class HsrsEngine:
                 inner_pattern = pattern[inner_start:inner_end]
                 inner_pred_name = inner_pattern.split("(")[0]
 
-            with self._ctl.solve(yield_=True) as handle:
-                for model in handle:
-                    for atom in model.symbols(shown=True):
-                        if atom.name == "holds" and len(atom.arguments) == 2:
-                            prop = atom.arguments[0]
-                            w = str(atom.arguments[1])
+        assert self._ctl is not None
+        with self._ctl.solve(yield_=True) as handle:
+            for model in handle:
+                for atom in model.symbols(shown=True):
+                    if atom.name == "holds" and len(atom.arguments) == 2:
+                        prop = atom.arguments[0]
+                        w = str(atom.arguments[1])
 
-                            # For holds patterns, match inner predicate
-                            # For non-holds patterns, this branch won't match pred_name
-                            target_pred = inner_pred_name if is_holds_pattern else pred_name
-                            if w == world and prop.name == target_pred:
-                                # Extract bindings from inner pattern
-                                binding = {"_world": world}
-                                if is_holds_pattern:
-                                    # Parse args from inner pattern
-                                    args_str = inner_pattern.split("(")[1].rstrip(")")
-                                    args = [a.strip() for a in args_str.split(",")]
-                                else:
-                                    args = pattern.split("(")[1].rstrip(")").split(",")
-                                    args = [a.strip() for a in args]
-
-                                for i, arg in enumerate(args):
-                                    if arg and arg[0].isupper():
-                                        if i < len(prop.arguments):
-                                            binding[arg] = str(prop.arguments[i])
-
-                                world_results.append(binding)
-                        elif atom.name == pred_name and not is_holds_pattern:
-                            # Direct query (not via holds)
+                        # For holds patterns, match inner predicate
+                        # For non-holds patterns, this branch won't match pred_name
+                        target_pred = inner_pred_name if is_holds_pattern else pred_name
+                        if w == world and prop.name == target_pred:
+                            # Extract bindings from inner pattern
                             binding = {"_world": world}
-                            args = pattern.split("(")[1].rstrip(")").split(",")
-                            args = [a.strip() for a in args]
+                            if is_holds_pattern:
+                                # Parse args from inner pattern
+                                args_str = inner_pattern.split("(")[1].rstrip(")")
+                                args = [a.strip() for a in args_str.split(",")]
+                            else:
+                                args = pattern.split("(")[1].rstrip(")").split(",")
+                                args = [a.strip() for a in args]
 
                             for i, arg in enumerate(args):
                                 if arg and arg[0].isupper():
-                                    if i < len(atom.arguments):
-                                        binding[arg] = str(atom.arguments[i])
+                                    if i < len(prop.arguments):
+                                        binding[arg] = str(prop.arguments[i])
 
                             world_results.append(binding)
-                    break
+                    elif atom.name == pred_name and not is_holds_pattern:
+                        # Direct query (not via holds)
+                        binding = {"_world": world}
+                        args = pattern.split("(")[1].rstrip(")").split(",")
+                        args = [a.strip() for a in args]
+
+                        for i, arg in enumerate(args):
+                            if arg and arg[0].isupper():
+                                if i < len(atom.arguments):
+                                    binding[arg] = str(atom.arguments[i])
+
+                        world_results.append(binding)
+                break
 
             comparison[world] = world_results
 
         return comparison
 
     def analyze(
-        self,
-        scenario: str,
-        world: Optional[str] = None,
-        policy: Optional[Dict[str, str]] = None
+        self, scenario: str, world: Optional[str] = None, policy: Optional[Dict[str, str]] = None
     ) -> Dict[str, Any]:
         """
         Analyze a scenario (push mode).
@@ -339,7 +331,7 @@ class HsrsEngine:
             raise RuntimeError("Ontology not loaded")
 
         # Merge policy with config (query policy overrides config policy)
-        effective_policy = {**self._config.policy, **(policy or {})}
+        _ = {**self._config.policy, **(policy or {})}
 
         world = world or self.default_world
 
@@ -396,17 +388,9 @@ class HsrsEngine:
                 atoms = [str(a) for a in model.symbols(shown=True)]
                 break
 
-        return {
-            "world": world,
-            "atoms": atoms,
-            "scenario": scenario.strip()
-        }
+        return {"world": world, "atoms": atoms, "scenario": scenario.strip()}
 
-    def query_preferred(
-        self,
-        pattern: str,
-        world: Optional[str] = None
-    ) -> List[Dict[str, Any]]:
+    def query_preferred(self, pattern: str, world: Optional[str] = None) -> List[Dict[str, Any]]:
         """
         Query with asprin preference optimization.
 
@@ -427,9 +411,9 @@ class HsrsEngine:
             List of optimal results according to preference ordering.
             Each result is a dict with variable bindings from the pattern.
         """
+        import os
         import subprocess
         import tempfile
-        import os
 
         if not self._is_loaded:
             raise RuntimeError("Ontology not loaded")
@@ -464,11 +448,7 @@ class HsrsEngine:
         program_parts.append(f"query_world({world}).")
 
         # Write combined program to temp file
-        with tempfile.NamedTemporaryFile(
-            mode='w',
-            suffix='.lp',
-            delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".lp", delete=False) as f:
             f.write("\n".join(program_parts))
             temp_path = f.name
 
@@ -478,7 +458,7 @@ class HsrsEngine:
                 ["asprin", temp_path, "--opt-mode=optN", "-n", "1"],
                 capture_output=True,
                 text=True,
-                timeout=30
+                timeout=30,
             )
 
             if result.returncode not in [0, 10, 20, 30]:
@@ -504,22 +484,16 @@ class HsrsEngine:
             True if asprin can be executed, False otherwise.
         """
         import subprocess
+
         try:
             result = subprocess.run(
-                ["asprin", "--version"],
-                capture_output=True,
-                text=True,
-                timeout=5
+                ["asprin", "--version"], capture_output=True, text=True, timeout=5
             )
             return result.returncode == 0
         except (FileNotFoundError, subprocess.TimeoutExpired):
             return False
 
-    def _parse_asprin_output(
-        self,
-        output: str,
-        pattern: str
-    ) -> List[Dict[str, Any]]:
+    def _parse_asprin_output(self, output: str, pattern: str) -> List[Dict[str, Any]]:
         """Parse asprin output and extract matching atoms.
 
         asprin output format includes "Answer: N" lines followed by atom lists,
@@ -545,8 +519,8 @@ class HsrsEngine:
         # Track which answer sets we've seen
         # asprin outputs multiple answer sets, we want the optimal one
         # (the last one before OPTIMUM FOUND or the last one overall)
-        answer_atoms = []
-        current_answer = []
+        answer_atoms: list[str] = []
+        current_answer: list[str] = []
         in_answer = False
 
         for line in output.split("\n"):
@@ -573,7 +547,7 @@ class HsrsEngine:
             # Parse atoms from answer line
             if in_answer and not line.startswith("%"):
                 # Remove inline comments
-                comment_pos = line.find('%')
+                comment_pos = line.find("%")
                 if comment_pos >= 0:
                     line = line[:comment_pos]
                 line = line.strip()
@@ -591,9 +565,9 @@ class HsrsEngine:
             # Check if this atom matches our predicate
             if atom_str.startswith(pred_name + "("):
                 # Extract arguments from atom - handle nested parens correctly
-                pred_end = atom_str.find('(')
-                if pred_end > 0 and atom_str.endswith(')'):
-                    args_str = atom_str[pred_end+1:-1]  # Everything between outer parens
+                pred_end = atom_str.find("(")
+                if pred_end > 0 and atom_str.endswith(")"):
+                    args_str = atom_str[pred_end + 1 : -1]  # Everything between outer parens
                     # Handle nested terms carefully
                     atom_args = self._parse_atom_args(args_str)
 
@@ -623,29 +597,26 @@ class HsrsEngine:
         paren_depth = 0
 
         for char in args_str:
-            if char == '(' :
+            if char == "(":
                 paren_depth += 1
                 current.append(char)
-            elif char == ')':
+            elif char == ")":
                 paren_depth -= 1
                 current.append(char)
-            elif char == ',' and paren_depth == 0:
-                args.append(''.join(current).strip())
+            elif char == "," and paren_depth == 0:
+                args.append("".join(current).strip())
                 current = []
             else:
                 current.append(char)
 
         # Don't forget the last argument
         if current:
-            args.append(''.join(current).strip())
+            args.append("".join(current).strip())
 
         return args
 
     def explain(
-        self,
-        atom: str,
-        world: Optional[str] = None,
-        additional_facts: str = ""
+        self, atom: str, world: Optional[str] = None, additional_facts: str = ""
     ) -> Dict[str, Any]:
         """
         Generate an explanation for why an atom holds using xclingo2.
@@ -699,9 +670,7 @@ class HsrsEngine:
         return self._completeness_checker
 
     def check_completeness(
-        self,
-        query: str,
-        facts: Union[Set[str], List[str]]
+        self, query: str, facts: Union[Set[str], List[str]]
     ) -> Tuple[bool, List[MissingFact]]:
         """Check if all required OWA predicates have known values for the query.
 
@@ -741,7 +710,7 @@ class HsrsEngine:
         pattern: str,
         world: Optional[str] = None,
         require_complete: bool = False,
-        additional_facts: Optional[Union[Set[str], List[str]]] = None
+        additional_facts: Optional[Union[Set[str], List[str]]] = None,
     ) -> Dict[str, Any]:
         """Query with completeness checking for OWA predicates.
 
@@ -792,7 +761,9 @@ class HsrsEngine:
         # Prepare facts for completeness check
         facts: Set[str] = set()
         if additional_facts:
-            facts = set(additional_facts) if not isinstance(additional_facts, set) else additional_facts
+            facts = (
+                set(additional_facts) if not isinstance(additional_facts, set) else additional_facts
+            )
 
         # Also extract known facts from the engine's current state
         engine_facts = checker._extract_known_facts()
@@ -808,7 +779,7 @@ class HsrsEngine:
                 "results": [],
                 "missing": missing,
                 "world": world,
-                "query": pattern
+                "query": pattern,
             }
 
         # Run the query
@@ -827,14 +798,10 @@ class HsrsEngine:
             "results": results,
             "missing": missing,
             "world": world,
-            "query": pattern
+            "query": pattern,
         }
 
-    def _extract_pattern_matches(
-        self,
-        pattern: str,
-        atoms: List[str]
-    ) -> List[Dict[str, Any]]:
+    def _extract_pattern_matches(self, pattern: str, atoms: List[str]) -> List[Dict[str, Any]]:
         """Extract variable bindings from atoms matching a pattern.
 
         Helper method for query_with_completeness when analyzing scenarios.

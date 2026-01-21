@@ -1,14 +1,18 @@
 """Tests for predicate registry loader."""
 
-import pytest
 from pathlib import Path
-from mistaber.dsl.vocabulary import PredicateRegistry, Predicate, Sort
+
+import pytest
+
+from mistaber.dsl.vocabulary import Predicate, PredicateRegistry
 
 
 @pytest.fixture
 def registry():
     """Load the registry from base.yaml."""
-    base_yaml_path = Path(__file__).parent.parent.parent / "mistaber" / "dsl" / "vocabulary" / "base.yaml"
+    base_yaml_path = (
+        Path(__file__).parent.parent.parent / "mistaber" / "dsl" / "vocabulary" / "base.yaml"
+    )
     return PredicateRegistry.load(base_yaml_path)
 
 

@@ -1,7 +1,8 @@
 """Tests for Kripke world DAG validation."""
 
 import pytest
-from mistaber.engine.kripke.validation import WorldDAGValidator, CyclicWorldError
+
+from mistaber.engine.kripke.validation import CyclicWorldError, WorldDAGValidator
 
 
 class TestWorldDAGValidator:

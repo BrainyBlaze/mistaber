@@ -1,17 +1,18 @@
 # tests/engine/test_engine.py
 """Tests for HsrsEngine."""
 
-import pytest
 from pathlib import Path
 
+import pytest
+
 try:
-    import clingo
+    import clingo  # noqa: F401
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False
 
 from mistaber.engine.engine import HsrsEngine
-
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"

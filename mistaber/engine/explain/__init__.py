@@ -9,7 +9,7 @@ This module provides explanation generation for HSRS derivations:
 
 from mistaber.engine.explain.derivation import Derivation, DerivationBuilder
 from mistaber.engine.explain.formatter import ExplanationFormatter
-from mistaber.engine.xclingo_explain import XclingoExplainer, DerivationNode
+from mistaber.engine.xclingo_explain import DerivationNode, XclingoExplainer
 
 __all__ = [
     "Derivation",

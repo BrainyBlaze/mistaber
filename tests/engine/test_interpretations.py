@@ -1,11 +1,13 @@
 # tests/engine/test_interpretations.py
 """Tests for interpretation layer."""
 
-import pytest
 from pathlib import Path
+
+import pytest
 
 try:
     import clingo
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False
@@ -36,6 +38,7 @@ class TestCommentatorDeclarations:
     def test_shach_declared(self):
         """commentator(shach) should exist."""
         from mistaber.engine.engine import HsrsEngine
+
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("commentator(shach)")
@@ -44,6 +47,7 @@ class TestCommentatorDeclarations:
     def test_taz_declared(self):
         """commentator(taz) should exist."""
         from mistaber.engine.engine import HsrsEngine
+
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("commentator(taz)")
@@ -57,6 +61,7 @@ class TestInterpretationRelations:
     def test_shach_interprets_mechaber(self):
         """Shach interprets Mechaber."""
         from mistaber.engine.engine import HsrsEngine
+
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("interprets(shach,mechaber)")
@@ -65,6 +70,7 @@ class TestInterpretationRelations:
     def test_taz_interprets_mechaber(self):
         """Taz interprets Mechaber."""
         from mistaber.engine.engine import HsrsEngine
+
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("interprets(taz,mechaber)")

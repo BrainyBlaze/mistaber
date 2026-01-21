@@ -1,11 +1,13 @@
 # tests/engine/test_gra_world.py
 """Tests for GRA (Vilna Gaon) world."""
 
-import pytest
 from pathlib import Path
 
+import pytest
+
 try:
-    import clingo
+    import clingo  # noqa: F401
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False
@@ -25,6 +27,7 @@ class TestGraWorld:
     def test_gra_world_declared(self):
         """world(gra) should be declared."""
         from mistaber.engine.engine import HsrsEngine
+
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(gra)")
@@ -33,6 +36,7 @@ class TestGraWorld:
     def test_gra_accessible_from_base(self):
         """gra should be accessible from base."""
         from mistaber.engine.engine import HsrsEngine
+
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(gra,base)")
@@ -41,6 +45,7 @@ class TestGraWorld:
     def test_gra_is_tier2(self):
         """gra should be Tier 2 (same level as mechaber, rema)."""
         from mistaber.engine.engine import HsrsEngine
+
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
         engine = HsrsEngine(ontology_path)
         # gra should NOT be accessible from mechaber or rema (peer relationship)

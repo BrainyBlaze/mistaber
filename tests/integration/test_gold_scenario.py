@@ -15,18 +15,19 @@ full ontology predicates write ASP directly, while tests that validate the HLL
 compiler use the simplified vocabulary.
 """
 
+from pathlib import Path
+
 import pytest
 import yaml
-from pathlib import Path
-from typing import Optional
 
 try:
     import clingo
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False
 
-from mistaber.dsl.compiler import compile_hll, CompileError
+from mistaber.dsl.compiler import compile_hll
 
 # Determine project paths
 TEST_DIR = Path(__file__).parent
@@ -36,9 +37,7 @@ SCENARIOS_DIR = TEST_DIR / "gold_scenarios"
 
 
 def run_clingo_with_program(
-    files: list[Path],
-    extra_program: str = "",
-    num_models: int = 0
+    files: list[Path], extra_program: str = "", num_models: int = 0
 ) -> tuple[bool, list[str], str]:
     """
     Run clingo on the given files using the Python API.
@@ -99,8 +98,7 @@ def get_ontology_files() -> list[Path]:
 
 # Skip all tests if clingo is not available
 pytestmark = pytest.mark.skipif(
-    not CLINGO_AVAILABLE,
-    reason="clingo not installed - install with: pip install clingo"
+    not CLINGO_AVAILABLE, reason="clingo not installed - install with: pip install clingo"
 )
 
 
@@ -142,10 +140,7 @@ class TestBasarBechalavScenario:
 
         # Run with ontology
         files = get_ontology_files()
-        satisfiable, _, ground_atoms = run_clingo_with_program(
-            files,
-            extra_program=facts_content
-        )
+        satisfiable, _, ground_atoms = run_clingo_with_program(files, extra_program=facts_content)
 
         assert satisfiable, "Scenario should be satisfiable"
 
@@ -155,8 +150,9 @@ class TestBasarBechalavScenario:
 
         for must_derive in expected.get("must_derive", []):
             normalized_derive = must_derive.replace(" ", "")
-            assert normalized_derive in normalized_output, \
+            assert normalized_derive in normalized_output, (
                 f"Expected to derive {must_derive}, got: {ground_atoms}"
+            )
 
     def test_food_type_inheritance(self):
         """Test that food types inherit through subcategory hierarchy."""
@@ -165,19 +161,18 @@ food(beef_1).
 food_type(beef_1, beheima).
 """
         files = get_ontology_files()
-        satisfiable, _, ground_atoms = run_clingo_with_program(
-            files,
-            extra_program=facts
-        )
+        satisfiable, _, ground_atoms = run_clingo_with_program(files, extra_program=facts)
 
         assert satisfiable, "Should be satisfiable"
         normalized = ground_atoms.replace(" ", "")
 
         # beheima -> basar -> maakhal
-        assert "food_type(beef_1,basar)" in normalized, \
+        assert "food_type(beef_1,basar)" in normalized, (
             f"beheima should inherit basar: {ground_atoms}"
-        assert "food_type(beef_1,maakhal)" in normalized, \
+        )
+        assert "food_type(beef_1,maakhal)" in normalized, (
             f"basar should inherit maakhal: {ground_atoms}"
+        )
 
 
 class TestHLLCompilerIntegration:
@@ -211,16 +206,14 @@ food_type(chicken, of).
         test_facts = "food(chicken).\n"
         files = get_ontology_files()
         satisfiable, _, ground_atoms = run_clingo_with_program(
-            files,
-            extra_program=asp + "\n" + test_facts
+            files, extra_program=asp + "\n" + test_facts
         )
 
         assert satisfiable, "Compiled ASP should be satisfiable"
         normalized = ground_atoms.replace(" ", "")
 
         # Verify inheritance: of -> basar -> maakhal
-        assert "food_type(chicken,basar)" in normalized, \
-            f"of should inherit basar: {ground_atoms}"
+        assert "food_type(chicken,basar)" in normalized, f"of should inherit basar: {ground_atoms}"
 
     def test_compile_surface_syntax_normalization(self):
         """Test that surface syntax (basar, chalav) gets normalized."""
@@ -235,8 +228,9 @@ basar(meat_item).
         asp = compile_hll(source)
 
         # basar(X) should be normalized to food_type(X, basar)
-        assert "food_type(meat_item, basar)" in asp or "food_type(meat_item,basar)" in asp, \
+        assert "food_type(meat_item, basar)" in asp or "food_type(meat_item,basar)" in asp, (
             f"basar() should be normalized to food_type(): {asp}"
+        )
 
 
 class TestOntologyNormativeRules:
@@ -277,16 +271,16 @@ world(base).
 
         files = get_ontology_files()
         satisfiable, _, ground_atoms = run_clingo_with_program(
-            files,
-            extra_program=asp_rules + "\n" + scenario_facts
+            files, extra_program=asp_rules + "\n" + scenario_facts
         )
 
         assert satisfiable, "Should be satisfiable"
         normalized = ground_atoms.replace(" ", "")
 
         # Should derive the forbidden status
-        assert "forbidden(base,achiila,m1,ctx_normal)" in normalized, \
+        assert "forbidden(base,achiila,m1,ctx_normal)" in normalized, (
             f"Should derive forbidden for basar bechalav mixture: {ground_atoms}"
+        )
 
     def test_permitted_rule_derivation(self):
         """Test that permitted status is correctly derived for parve food."""
@@ -310,16 +304,16 @@ world(base).
 
         files = get_ontology_files()
         satisfiable, _, ground_atoms = run_clingo_with_program(
-            files,
-            extra_program=asp_rules + "\n" + scenario_facts
+            files, extra_program=asp_rules + "\n" + scenario_facts
         )
 
         assert satisfiable, "Should be satisfiable"
         normalized = ground_atoms.replace(" ", "")
 
         # Should derive permitted status for parve food
-        assert "permitted(base,achiila,carrot,ctx_normal)" in normalized, \
+        assert "permitted(base,achiila,carrot,ctx_normal)" in normalized, (
             f"Should derive permitted for parve food: {ground_atoms}"
+        )
 
 
 class TestEndToEndPipeline:
@@ -381,23 +375,23 @@ world(base).
         # Combine and run
         full_program = asp_rules + "\n" + scenario_facts
         files = get_ontology_files()
-        satisfiable, _, ground_atoms = run_clingo_with_program(
-            files,
-            extra_program=full_program
-        )
+        satisfiable, _, ground_atoms = run_clingo_with_program(files, extra_program=full_program)
 
         assert satisfiable, "Complete scenario should be satisfiable"
         normalized = ground_atoms.replace(" ", "")
 
         # Positive test: meat-milk mixture should be forbidden
-        assert "mixture_is_basar_bechalav(meat_milk_mix)" in normalized, \
+        assert "mixture_is_basar_bechalav(meat_milk_mix)" in normalized, (
             f"Should identify meat-milk mixture: {ground_atoms}"
-        assert "forbidden(base,achiila,meat_milk_mix,ctx_normal)" in normalized, \
+        )
+        assert "forbidden(base,achiila,meat_milk_mix,ctx_normal)" in normalized, (
             f"Meat-milk mixture should be forbidden: {ground_atoms}"
+        )
 
         # Negative test: parve mixture should NOT be forbidden
-        assert "mixture_is_basar_bechalav(parve_mix)" not in normalized, \
+        assert "mixture_is_basar_bechalav(parve_mix)" not in normalized, (
             f"Parve mixture should not be basar bechalav: {ground_atoms}"
+        )
 
     def test_multiple_worlds(self):
         """
@@ -436,21 +430,20 @@ world(lenient_world).
 
         full_program = asp_rules + "\n" + scenario_facts
         files = get_ontology_files()
-        satisfiable, _, ground_atoms = run_clingo_with_program(
-            files,
-            extra_program=full_program
-        )
+        satisfiable, _, ground_atoms = run_clingo_with_program(files, extra_program=full_program)
 
         assert satisfiable, "Multi-world scenario should be satisfiable"
         normalized = ground_atoms.replace(" ", "")
 
         # Strict world forbids any basar mixture
-        assert "forbidden(strict_world,achiila,chicken_only,ctx_normal)" in normalized, \
+        assert "forbidden(strict_world,achiila,chicken_only,ctx_normal)" in normalized, (
             f"Strict world should forbid basar-only mixture: {ground_atoms}"
+        )
 
         # Lenient world only forbids basar+chalav
-        assert "forbidden(lenient_world,achiila,chicken_only,ctx_normal)" not in normalized, \
+        assert "forbidden(lenient_world,achiila,chicken_only,ctx_normal)" not in normalized, (
             f"Lenient world should not forbid basar-only mixture: {ground_atoms}"
+        )
 
     def test_context_sensitivity(self):
         """
@@ -495,21 +488,20 @@ context_active(ctx_hefsed).
 
         full_program = asp_rules + "\n" + scenario_facts
         files = get_ontology_files()
-        satisfiable, _, ground_atoms = run_clingo_with_program(
-            files,
-            extra_program=full_program
-        )
+        satisfiable, _, ground_atoms = run_clingo_with_program(files, extra_program=full_program)
 
         assert satisfiable, "Context-sensitive scenario should be satisfiable"
         normalized = ground_atoms.replace(" ", "")
 
         # Normal context still forbids
-        assert "forbidden(base,achiila,m1,ctx_normal)" in normalized, \
+        assert "forbidden(base,achiila,m1,ctx_normal)" in normalized, (
             f"Should be forbidden in normal context: {ground_atoms}"
+        )
 
         # Hefsed context triggers bediavad consideration
-        assert "bediavad_applies(m1,ctx_hefsed)" in normalized, \
+        assert "bediavad_applies(m1,ctx_hefsed)" in normalized, (
             f"Should recognize hefsed context: {ground_atoms}"
+        )
 
 
 class TestYAMLScenarioRunner:
@@ -532,12 +524,10 @@ class TestYAMLScenarioRunner:
             files = get_ontology_files()
 
             satisfiable, _, ground_atoms = run_clingo_with_program(
-                files,
-                extra_program=facts_content
+                files, extra_program=facts_content
             )
 
-            assert satisfiable, \
-                f"Scenario {yaml_file.name} is unsatisfiable"
+            assert satisfiable, f"Scenario {yaml_file.name} is unsatisfiable"
 
     def test_all_yaml_scenarios_derive_expected(self):
         """All YAML scenarios should derive their expected atoms."""
@@ -554,8 +544,7 @@ class TestYAMLScenarioRunner:
             files = get_ontology_files()
 
             satisfiable, _, ground_atoms = run_clingo_with_program(
-                files,
-                extra_program=facts_content
+                files, extra_program=facts_content
             )
 
             assert satisfiable, f"Scenario {yaml_file.name} unsatisfiable"
@@ -566,12 +555,14 @@ class TestYAMLScenarioRunner:
             for world, expectations in scenario.get("expected", {}).items():
                 for must_derive in expectations.get("must_derive", []):
                     normalized_derive = must_derive.replace(" ", "")
-                    assert normalized_derive in normalized, \
-                        f"Scenario {yaml_file.name}, world {world}: " \
+                    assert normalized_derive in normalized, (
+                        f"Scenario {yaml_file.name}, world {world}: "
                         f"expected {must_derive}, got: {ground_atoms}"
+                    )
 
                 for must_not_derive in expectations.get("must_not_derive", []):
                     normalized_not = must_not_derive.replace(" ", "")
-                    assert normalized_not not in normalized, \
-                        f"Scenario {yaml_file.name}, world {world}: " \
+                    assert normalized_not not in normalized, (
+                        f"Scenario {yaml_file.name}, world {world}: "
                         f"should not derive {must_not_derive}, but did"
+                    )

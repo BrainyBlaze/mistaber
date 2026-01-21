@@ -1,6 +1,5 @@
 """Tests for explanation generation."""
 
-import pytest
 from mistaber.engine.explain.derivation import Derivation, DerivationBuilder
 
 
@@ -14,7 +13,7 @@ class TestDerivation:
             rule_id="r_basar_bechalav",
             world="base",
             madrega="d_oraita",
-            makor=["sa(YD:87:1)"]
+            makor=["sa(YD:87:1)"],
         )
         assert d.conclusion == "forbidden(base, achiila, m1, ctx_normal)"
 
@@ -25,7 +24,7 @@ class TestDerivation:
             rule_id="r_mixture_classification",
             world="base",
             madrega=None,
-            makor=[]
+            makor=[],
         )
         d = Derivation(
             conclusion="forbidden(base, achiila, m1, ctx_normal)",
@@ -33,7 +32,7 @@ class TestDerivation:
             world="base",
             madrega="d_oraita",
             makor=["sa(YD:87:1)"],
-            premises=[premise]
+            premises=[premise],
         )
         assert len(d.premises) == 1
         assert d.premises[0].conclusion == "mixture_is_basar_bechalav(m1)"
@@ -46,7 +45,7 @@ class TestDerivation:
             world="ashk_mb",
             madrega="d_rabanan",
             makor=[],
-            inherited_from="rema"
+            inherited_from="rema",
         )
         assert d.inherited_from == "rema"
 

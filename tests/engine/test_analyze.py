@@ -1,11 +1,13 @@
 # tests/engine/test_analyze.py
 """Tests for push mode (scenario analysis)."""
 
-import pytest
 from pathlib import Path
 
+import pytest
+
 try:
-    import clingo
+    import clingo  # noqa: F401
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False

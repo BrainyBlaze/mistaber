@@ -1,6 +1,7 @@
 """Tests for safek (doubt) handling."""
 
 import pytest
+
 from mistaber.engine.safek.policy import SafekPolicy, SafekResolution
 
 

@@ -1,13 +1,14 @@
 """Tests for HLL parser."""
 
 import pytest
+
 from mistaber.dsl.compiler.parser import (
-    HLLParser,
-    ParseError,
     Atom,
     Fact,
-    Rule,
+    HLLParser,
+    ParseError,
     ParseResult,
+    Rule,
 )
 
 

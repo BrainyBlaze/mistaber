@@ -1,20 +1,22 @@
 # tests/engine/test_machloket.py
 """Tests for machloket (dispute) detection."""
 
-import pytest
 from pathlib import Path
 
+import pytest
+
+from mistaber.engine.engine import HsrsEngine
+from mistaber.engine.machloket.detection import MachloketDetector
+
 try:
-    import clingo
+    import clingo  # noqa: F401
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
-
-from mistaber.engine.engine import HsrsEngine
-from mistaber.engine.machloket.detection import MachloketDetector, Machloket
 
 
 def create_engine_with_facts(ontology_path: Path, extra_facts: str) -> HsrsEngine:
@@ -69,10 +71,7 @@ class TestMachloketDetector:
 
     def test_no_machloket_when_worlds_agree(self):
         """No machloket when all worlds have same conclusion."""
-        engine = create_engine_with_facts(
-            ONTOLOGY_PATH,
-            "asserts(base, status(item1, permitted))."
-        )
+        engine = create_engine_with_facts(ONTOLOGY_PATH, "asserts(base, status(item1, permitted)).")
         detector = MachloketDetector(engine)
 
         machloket = detector.find_machloket("status(item1, X)")
@@ -85,13 +84,12 @@ class TestMachloketDetector:
             """
             asserts(mechaber, status(fish_dairy, forbidden)).
             asserts(rema, status(fish_dairy, permitted)).
-            """
+            """,
         )
         detector = MachloketDetector(engine)
 
         machloket = detector.find_machloket_between(
-            "status(fish_dairy, X)",
-            worlds=["mechaber", "rema"]
+            "status(fish_dairy, X)", worlds=["mechaber", "rema"]
         )
 
         assert len(machloket) == 1

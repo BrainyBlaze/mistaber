@@ -1,7 +1,7 @@
 """World DAG validation for Kripke semantics."""
 
 from collections import defaultdict
-from typing import List, Tuple, Optional
+from typing import List, Optional, Tuple
 
 
 class CyclicWorldError(Exception):

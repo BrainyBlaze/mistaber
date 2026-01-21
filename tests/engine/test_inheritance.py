@@ -1,10 +1,12 @@
 """Tests for world inheritance (truth propagation)."""
 
-import pytest
 from pathlib import Path
+
+import pytest
 
 try:
     import clingo
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False
@@ -25,9 +27,13 @@ class TestTruthPropagation:
         ctl.load(str(WORLDS_DIR / "kripke_rules.lp"))
 
         # Add a fact in base world
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             asserts(base, test_fact(foo)).
-        """)
+        """,
+        )
 
         ctl.ground([("base", []), ("test", [])])
 
@@ -47,10 +53,14 @@ class TestTruthPropagation:
         ctl.load(str(WORLDS_DIR / "mechaber.lp"))
         ctl.load(str(WORLDS_DIR / "kripke_rules.lp"))
 
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             asserts(base, test_fact(bar)).
             override(mechaber, test_fact(bar), negated).
-        """)
+        """,
+        )
 
         ctl.ground([("base", []), ("test", [])])
 
@@ -70,9 +80,13 @@ class TestTruthPropagation:
         ctl.load(str(WORLDS_DIR / "mechaber.lp"))
         ctl.load(str(WORLDS_DIR / "kripke_rules.lp"))
 
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             asserts(mechaber, local_fact(baz)).
-        """)
+        """,
+        )
 
         ctl.ground([("base", []), ("test", [])])
 

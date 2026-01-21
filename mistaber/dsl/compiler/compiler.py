@@ -2,22 +2,24 @@
 HLL Compiler facade.
 Provides a simple interface to compile HLL to ASP.
 """
+
 from pathlib import Path
-from typing import Union, List
+from typing import List, Union
+
+from mistaber.dsl.compiler.emitter import ASPEmitter, EmitterError
+from mistaber.dsl.compiler.normalizer import NormalizationError, Normalizer
 from mistaber.dsl.compiler.parser import HLLParser, ParseError
 from mistaber.dsl.compiler.type_checker import TypeChecker, TypeCheckError
-from mistaber.dsl.compiler.normalizer import Normalizer, NormalizationError
-from mistaber.dsl.compiler.emitter import ASPEmitter, EmitterError
 
 
 class CompileError(Exception):
     """Raised when compilation fails."""
+
     pass
 
 
 def compile_hll(
-    source: str,
-    return_warnings: bool = False
+    source: str, return_warnings: bool = False
 ) -> Union[str, tuple[str, List[TypeCheckError]]]:
     """
     Compile HLL source to ASP.
@@ -77,8 +79,7 @@ def compile_hll(
 
 
 def compile_hll_file(
-    path: Path,
-    return_warnings: bool = False
+    path: Path, return_warnings: bool = False
 ) -> Union[str, tuple[str, List[TypeCheckError]]]:
     """
     Compile an HLL file to ASP.
@@ -97,6 +98,6 @@ def compile_hll_file(
         IsADirectoryError: If the path is a directory instead of a file
         OSError: If other I/O errors occur
     """
-    with open(path, encoding='utf-8') as f:
+    with open(path, encoding="utf-8") as f:
         source = f.read()
     return compile_hll(source, return_warnings=return_warnings)

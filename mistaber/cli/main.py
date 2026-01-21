@@ -74,26 +74,22 @@ class CLIContext:
             click.ClickException: If ontology path doesn't exist or engine fails
         """
         if not self.ontology_path.exists():
-            raise click.ClickException(
-                f"Ontology path does not exist: {self.ontology_path}"
-            )
+            raise click.ClickException(f"Ontology path does not exist: {self.ontology_path}")
 
         try:
             from mistaber.engine import HsrsEngine
+
             return HsrsEngine(self.ontology_path)
         except ImportError as e:
             raise click.ClickException(
-                f"Failed to import HsrsEngine: {e}. "
-                "Ensure clingo is installed: pip install clingo"
+                f"Failed to import HsrsEngine: {e}. Ensure clingo is installed: pip install clingo"
             )
         except Exception as e:
             raise click.ClickException(f"Failed to initialize engine: {e}")
 
 
 def _output_results(
-    ctx: click.Context,
-    results: JsonSerializable,
-    title: Optional[str] = None
+    ctx: click.Context, results: JsonSerializable, title: Optional[str] = None
 ) -> None:
     """Format and output results based on context format setting.
 
@@ -198,17 +194,14 @@ def _format_machloket_results(machloket_list: List[Any]) -> List[Dict[str, Any]]
     """
     formatted = []
     for m in machloket_list:
-        formatted.append({
-            "topic": m.topic,
-            "opinions": m.opinions,
-            "sources": m.sources if m.sources else {}
-        })
+        formatted.append(
+            {"topic": m.topic, "opinions": m.opinions, "sources": m.sources if m.sources else {}}
+        )
     return formatted
 
 
 def _format_completeness_results(
-    result: Dict[str, Any],
-    include_results: bool = True
+    result: Dict[str, Any], include_results: bool = True
 ) -> Dict[str, Any]:
     """Format completeness check results for output.
 
@@ -225,18 +218,14 @@ def _format_completeness_results(
     formatted: Dict[str, Any] = {
         "complete": result.get("complete", False),
         "world": result.get("world", "unknown"),
-        "query": result.get("query", "")
+        "query": result.get("query", ""),
     }
 
     # Format missing facts
     missing = result.get("missing", [])
     if missing:
         formatted["missing_facts"] = [
-            {
-                "predicate": mf.predicate,
-                "entity": mf.entity,
-                "question": mf.question
-            }
+            {"predicate": mf.predicate, "entity": mf.entity, "question": mf.question}
             for mf in missing
         ]
     else:
@@ -253,13 +242,14 @@ def _format_completeness_results(
 # Main CLI Group
 # ============================================================================
 
+
 @click.group()
 @click.option(
     "--ontology",
     "-o",
     type=click.Path(exists=False, path_type=Path),
     default=None,
-    help="Path to ontology directory. Required for most commands."
+    help="Path to ontology directory. Required for most commands.",
 )
 @click.option(
     "--format",
@@ -267,7 +257,7 @@ def _format_completeness_results(
     "output_format",
     type=click.Choice(["text", "json"], case_sensitive=False),
     default="text",
-    help="Output format: 'text' for human-readable, 'json' for machine-parseable."
+    help="Output format: 'text' for human-readable, 'json' for machine-parseable.",
 )
 @click.pass_context
 def cli(ctx: click.Context, ontology: Optional[Path], output_format: str) -> None:
@@ -302,25 +292,26 @@ def cli(ctx: click.Context, ontology: Optional[Path], output_format: str) -> Non
 # Query Command
 # ============================================================================
 
+
 @cli.command()
 @click.argument("pattern")
 @click.option(
     "--world",
     "-w",
     default=None,
-    help="World context for the query (default: engine's default world)."
+    help="World context for the query (default: engine's default world).",
 )
 @click.option(
     "--check-completeness",
     is_flag=True,
     default=False,
-    help="Check if all required OWA predicates have known values."
+    help="Check if all required OWA predicates have known values.",
 )
 @click.option(
     "--require-complete",
     is_flag=True,
     default=False,
-    help="Require completeness - return empty results if incomplete."
+    help="Require completeness - return empty results if incomplete.",
 )
 @click.pass_context
 def query(
@@ -328,7 +319,7 @@ def query(
     pattern: str,
     world: Optional[str],
     check_completeness: bool,
-    require_complete: bool
+    require_complete: bool,
 ) -> None:
     """Query for atoms matching a pattern.
 
@@ -356,9 +347,7 @@ def query(
         if check_completeness or require_complete:
             # Use completeness-aware query
             result = engine.query_with_completeness(
-                pattern=pattern,
-                world=world,
-                require_complete=require_complete
+                pattern=pattern, world=world, require_complete=require_complete
             )
             formatted = _format_completeness_results(result)
             _output_results(ctx, formatted, f"Query: {pattern}")
@@ -375,20 +364,17 @@ def query(
 # Compare Command
 # ============================================================================
 
+
 @cli.command()
 @click.argument("pattern")
 @click.option(
     "--worlds",
     "-w",
     default=None,
-    help="Comma-separated list of worlds to compare (default: all worlds)."
+    help="Comma-separated list of worlds to compare (default: all worlds).",
 )
 @click.pass_context
-def compare(
-    ctx: click.Context,
-    pattern: str,
-    worlds: Optional[str]
-) -> None:
+def compare(ctx: click.Context, pattern: str, worlds: Optional[str]) -> None:
     """Compare query results across multiple worlds.
 
     PATTERN is an ASP atom pattern to compare across worlds.
@@ -425,20 +411,17 @@ def compare(
 # Analyze Command
 # ============================================================================
 
+
 @cli.command()
 @click.argument("scenario")
 @click.option(
     "--world",
     "-w",
     default=None,
-    help="World context for analysis (default: engine's default world)."
+    help="World context for analysis (default: engine's default world).",
 )
 @click.pass_context
-def analyze(
-    ctx: click.Context,
-    scenario: str,
-    world: Optional[str]
-) -> None:
+def analyze(ctx: click.Context, scenario: str, world: Optional[str]) -> None:
     """Analyze a scenario (push mode).
 
     SCENARIO can be either:
@@ -486,27 +469,18 @@ def analyze(
 # Explain Command
 # ============================================================================
 
+
 @cli.command()
 @click.argument("atom")
 @click.option(
     "--world",
     "-w",
     default=None,
-    help="World context for the explanation (default: engine's default world)."
+    help="World context for the explanation (default: engine's default world).",
 )
-@click.option(
-    "--facts",
-    "-f",
-    default="",
-    help="Additional ASP facts to include in the program."
-)
+@click.option("--facts", "-f", default="", help="Additional ASP facts to include in the program.")
 @click.pass_context
-def explain(
-    ctx: click.Context,
-    atom: str,
-    world: Optional[str],
-    facts: str
-) -> None:
+def explain(ctx: click.Context, atom: str, world: Optional[str], facts: str) -> None:
     """Generate an explanation for why an atom holds.
 
     ATOM is the atom to explain, like "world(base)" or "forbidden(item)".
@@ -556,20 +530,17 @@ def explain(
 # Machloket Command
 # ============================================================================
 
+
 @cli.command()
 @click.argument("pattern")
 @click.option(
     "--worlds",
     "-w",
     default=None,
-    help="Comma-separated list of worlds to check (default: all worlds)."
+    help="Comma-separated list of worlds to check (default: all worlds).",
 )
 @click.pass_context
-def machloket(
-    ctx: click.Context,
-    pattern: str,
-    worlds: Optional[str]
-) -> None:
+def machloket(ctx: click.Context, pattern: str, worlds: Optional[str]) -> None:
     """Find disputes (machloket) between halachic authorities.
 
     PATTERN is an ASP pattern like "status(X, Y)" to check for disputes.
@@ -630,9 +601,7 @@ def machloket(
                             click.echo(f"      {authority}: {source}")
 
     except ImportError as e:
-        raise click.ClickException(
-            f"Failed to import MachloketDetector: {e}"
-        )
+        raise click.ClickException(f"Failed to import MachloketDetector: {e}")
     except Exception as e:
         raise click.ClickException(f"Machloket detection failed: {e}")
 
@@ -640,6 +609,7 @@ def machloket(
 # ============================================================================
 # Entry Point
 # ============================================================================
+
 
 def main() -> None:
     """Main entry point for the CLI.

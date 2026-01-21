@@ -1,10 +1,12 @@
 """Tests for world definition files."""
 
-import pytest
 from pathlib import Path
+
+import pytest
 
 try:
     import clingo
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False

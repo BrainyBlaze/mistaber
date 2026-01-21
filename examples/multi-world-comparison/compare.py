@@ -13,8 +13,8 @@ Run from repository root:
     python examples/multi-world-comparison/compare.py
 """
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 # Add project root to path if needed
 project_root = Path(__file__).parent.parent.parent
@@ -22,7 +22,6 @@ sys.path.insert(0, str(project_root))
 
 try:
     from mistaber.engine import HsrsEngine
-    from mistaber.engine.machloket import MachloketDetector
 except ImportError as e:
     print(f"Error: Could not import required modules: {e}")
     print("Make sure you're running from the repository root directory.")
@@ -164,8 +163,7 @@ def main():
     print("-" * 70)
 
     # Check for explicit machloket markers
-    machloket_atoms = [a for a in engine.analyze(scenario, "base")["atoms"]
-                       if "machloket(" in a]
+    machloket_atoms = [a for a in engine.analyze(scenario, "base")["atoms"] if "machloket(" in a]
 
     if machloket_atoms:
         print("\nExplicit machloket markers found:")
@@ -197,10 +195,7 @@ Ashkenazi Communities (following Rema/MB/AH):
     print("USING engine.compare() API")
     print("-" * 70)
 
-    comparison = engine.compare(
-        "holds(sakana(M), W)",
-        worlds=["mechaber", "rema"]
-    )
+    comparison = engine.compare("holds(sakana(M), W)", worlds=["mechaber", "rema"])
 
     print("\nComparison for holds(sakana(M), W):")
     for world, results in comparison.items():

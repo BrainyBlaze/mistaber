@@ -1,6 +1,7 @@
 """Human-readable explanation formatting."""
 
 from typing import List
+
 from mistaber.engine.explain.derivation import Derivation
 
 
@@ -20,16 +21,11 @@ class ExplanationFormatter:
         Returns:
             Formatted explanation string
         """
-        lines = []
+        lines: List[str] = []
         self._format_derivation(derivation, lines, depth=0)
         return "\n".join(lines)
 
-    def _format_derivation(
-        self,
-        d: Derivation,
-        lines: List[str],
-        depth: int
-    ) -> None:
+    def _format_derivation(self, d: Derivation, lines: List[str], depth: int) -> None:
         """Recursively format a derivation."""
         prefix = self.indent * depth
 
@@ -45,7 +41,7 @@ class ExplanationFormatter:
                 "d_oraita": "D'Oraita (Biblical)",
                 "d_rabanan": "D'Rabanan (Rabbinic)",
                 "minhag": "Minhag (Custom)",
-                "chumra": "Chumra (Stringency)"
+                "chumra": "Chumra (Stringency)",
             }.get(d.madrega, d.madrega)
             lines.append(f"{prefix}Madrega: {madrega_display}")
 

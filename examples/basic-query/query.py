@@ -14,8 +14,8 @@ Run from repository root:
     python examples/basic-query/query.py
 """
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 # Add project root to path if needed
 project_root = Path(__file__).parent.parent.parent
@@ -69,8 +69,7 @@ def main():
 
     # Show derived issurim
     print("\n[2] Derived Issurim (Prohibitions):")
-    issurim = [a for a in result["atoms"]
-               if "issur(" in a and "beef_milk_mix" in a]
+    issurim = [a for a in result["atoms"] if "issur(" in a and "beef_milk_mix" in a]
     for issur in sorted(issurim):
         print(f"    {issur}")
 
@@ -91,8 +90,7 @@ def main():
     print("-" * 60)
 
     rema_result = engine.analyze(scenario, world="rema")
-    rema_issurim = [a for a in rema_result["atoms"]
-                    if "issur(" in a and "beef_milk_mix" in a]
+    rema_issurim = [a for a in rema_result["atoms"] if "issur(" in a and "beef_milk_mix" in a]
 
     print("\n[4] Rema's Ruling:")
     for issur in sorted(rema_issurim):

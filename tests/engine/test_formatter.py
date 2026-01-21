@@ -1,6 +1,5 @@
 """Tests for explanation formatting."""
 
-import pytest
 from mistaber.engine.explain.derivation import Derivation
 from mistaber.engine.explain.formatter import ExplanationFormatter
 
@@ -15,7 +14,7 @@ class TestExplanationFormatter:
             rule_id="r_basar_bechalav",
             world="base",
             madrega="d_oraita",
-            makor=["SA YD 87:1"]
+            makor=["SA YD 87:1"],
         )
         formatter = ExplanationFormatter()
         output = formatter.format(d)
@@ -30,7 +29,7 @@ class TestExplanationFormatter:
             conclusion="test(x)",
             rule_id="r_test",
             world="base",
-            makor=["SA YD 87:1", "Rambam Maachalot Asurot 9:1"]
+            makor=["SA YD 87:1", "Rambam Maachalot Asurot 9:1"],
         )
         formatter = ExplanationFormatter()
         output = formatter.format(d)
@@ -41,15 +40,13 @@ class TestExplanationFormatter:
     def test_format_with_premises(self):
         """Formatter should show premise chain."""
         premise = Derivation(
-            conclusion="mixture_is_basar_bechalav(m1)",
-            rule_id="r_classify",
-            world="base"
+            conclusion="mixture_is_basar_bechalav(m1)", rule_id="r_classify", world="base"
         )
         d = Derivation(
             conclusion="forbidden(base, achiila, m1, ctx_normal)",
             rule_id="r_basar_bechalav",
             world="base",
-            premises=[premise]
+            premises=[premise],
         )
         formatter = ExplanationFormatter()
         output = formatter.format(d)
@@ -62,7 +59,7 @@ class TestExplanationFormatter:
             conclusion="permitted(ashk_mb, achiila, x, ctx_normal)",
             rule_id="r_example",
             world="ashk_mb",
-            inherited_from="rema"
+            inherited_from="rema",
         )
         formatter = ExplanationFormatter()
         output = formatter.format(d)

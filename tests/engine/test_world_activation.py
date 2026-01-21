@@ -8,11 +8,13 @@ per HSRS Design Doc Sections 7.2, 7.3, 7.4:
 - Diamond inheritance conflict detection and priority-based resolution
 """
 
-import pytest
 from pathlib import Path
+
+import pytest
 
 try:
     import clingo
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False
@@ -66,12 +68,16 @@ class TestWorldActivation:
     def test_rule_active_in_scoped_world(self):
         """Rule is active in the world it's scoped to."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             % Declare a test rule scoped to base
             rule(r_test).
             scope(r_test, base).
             makor(r_test, test_source).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         found = False
@@ -89,12 +95,16 @@ class TestWorldActivation:
     def test_rule_inherits_to_child_world(self):
         """Rule scoped to parent is active in child world via inheritance."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             % Rule scoped to base should be active in mechaber (child of base)
             rule(r_parent_rule).
             scope(r_parent_rule, base).
             makor(r_parent_rule, test_source).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         # mechaber inherits from base (defined in mechaber.lp)
@@ -113,7 +123,10 @@ class TestWorldActivation:
     def test_rule_inherits_to_grandchild_world(self):
         """Rule scoped to grandparent is active in grandchild world."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             % Create a grandchild world
             world(grandchild).
             accessible(grandchild, mechaber).
@@ -122,7 +135,8 @@ class TestWorldActivation:
             rule(r_grandparent_rule).
             scope(r_grandparent_rule, base).
             makor(r_grandparent_rule, test_source).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         found_grandchild = False
@@ -140,12 +154,16 @@ class TestWorldActivation:
     def test_rule_not_active_in_sibling_world(self):
         """Rule scoped to one child is not active in sibling world."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             % Rule scoped only to mechaber
             rule(r_mechaber_only).
             scope(r_mechaber_only, mechaber).
             makor(r_mechaber_only, test_source).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         # rema is sibling to mechaber (both inherit from base)
@@ -175,7 +193,10 @@ class TestOverrideSemantics:
     def test_override_blocks_parent_rule(self):
         """Override in child world blocks parent rule."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             % Parent rule in base
             rule(r_parent).
             scope(r_parent, base).
@@ -186,7 +207,8 @@ class TestOverrideSemantics:
             scope(r_child, mechaber).
             makor(r_child, test_source).
             overrides(r_child, r_parent, mechaber, always).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         parent_active_in_mechaber = False
@@ -211,7 +233,10 @@ class TestOverrideSemantics:
     def test_override_does_not_affect_parent_world(self):
         """Override in child does not affect rule in parent world."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             rule(r_parent).
             scope(r_parent, base).
             makor(r_parent, test_source).
@@ -220,7 +245,8 @@ class TestOverrideSemantics:
             scope(r_child, mechaber).
             makor(r_child, test_source).
             overrides(r_child, r_parent, mechaber, always).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         parent_active_in_base = False
@@ -239,7 +265,10 @@ class TestOverrideSemantics:
     def test_conditional_override_applies_when_condition_holds(self):
         """Conditional override applies when condition is true."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             rule(r_base).
             scope(r_base, base).
             makor(r_base, test_source).
@@ -251,7 +280,8 @@ class TestOverrideSemantics:
 
             % Condition DOES hold
             condition_holds(hefsed_merubeh).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         base_active = False
@@ -276,7 +306,10 @@ class TestOverrideSemantics:
     def test_conditional_override_inactive_when_condition_false(self):
         """Conditional override does not apply when condition is false."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             rule(r_base).
             scope(r_base, base).
             makor(r_base, test_source).
@@ -288,7 +321,8 @@ class TestOverrideSemantics:
 
             % Condition does NOT hold (commented out)
             % condition_holds(hefsed_merubeh).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         base_active = False
@@ -313,7 +347,10 @@ class TestOverrideSemantics:
     def test_overridden_in_predicate(self):
         """Verify overridden_in/2 is correctly derived."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             rule(r_parent).
             scope(r_parent, base).
             makor(r_parent, test_source).
@@ -322,7 +359,8 @@ class TestOverrideSemantics:
             scope(r_child, mechaber).
             makor(r_child, test_source).
             overrides(r_child, r_parent, mechaber, always).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         overridden = False
@@ -350,7 +388,10 @@ class TestDiamondResolution:
     def test_conflict_detected_without_priority(self):
         """Conflict detected when diamond inheritance has no priority."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             % Create a diamond: base -> parent_a, base -> parent_b
             %                   diamond_child -> parent_a, diamond_child -> parent_b
             world(parent_a).
@@ -374,7 +415,8 @@ class TestDiamondResolution:
             rule_concludes(r_b, position(topic1, view_b)).
 
             % No priority declared - should cause conflict
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         has_conflict = False
@@ -390,7 +432,10 @@ class TestDiamondResolution:
     def test_priority_resolves_conflict(self):
         """Priority declaration resolves diamond conflict."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             world(parent_a).
             world(parent_b).
             world(diamond_child).
@@ -410,7 +455,8 @@ class TestDiamondResolution:
 
             % Declare priority: parent_a wins in diamond_child context
             priority(parent_a, parent_b, diamond_child).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         has_resolution = False
@@ -426,7 +472,10 @@ class TestDiamondResolution:
     def test_priority_determines_winning_rule(self):
         """Priority determines which parent's rule is effective."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             world(parent_a).
             world(parent_b).
             world(diamond_child).
@@ -446,7 +495,8 @@ class TestDiamondResolution:
 
             % parent_a has priority over parent_b in diamond_child
             priority(parent_a, parent_b, diamond_child).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         # Check which rule wins
@@ -472,7 +522,10 @@ class TestDiamondResolution:
     def test_no_conflict_without_contradiction(self):
         """No conflict when parent rules don't contradict."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             world(parent_a).
             world(parent_b).
             world(diamond_child).
@@ -491,7 +544,8 @@ class TestDiamondResolution:
             % Different topics - no conflict
             rule_concludes(r_a, position(topic1, view_a)).
             rule_concludes(r_b, position(topic2, view_b)).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         has_conflict = False
@@ -531,10 +585,14 @@ class TestAncestorRelation:
     def test_transitive_ancestor(self):
         """Grandparent world is ancestor via transitivity."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             world(grandchild).
             accessible(grandchild, mechaber).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         # grandchild -> mechaber -> base
@@ -558,13 +616,17 @@ class TestDerivation:
     def test_derives_from_active_rule(self):
         """Active rule with met conditions derives its conclusion."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             rule(r_derives_test).
             scope(r_derives_test, base).
             makor(r_derives_test, test_source).
             rule_concludes(r_derives_test, test_conclusion).
             rule_conditions_met(r_derives_test).
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         found = False
@@ -582,13 +644,17 @@ class TestDerivation:
     def test_no_derivation_without_conditions_met(self):
         """Rule without conditions_met does not derive conclusion."""
         ctl = create_control_with_priorities()
-        ctl.add("test", [], """
+        ctl.add(
+            "test",
+            [],
+            """
             rule(r_no_conditions).
             scope(r_no_conditions, base).
             makor(r_no_conditions, test_source).
             rule_concludes(r_no_conditions, unreached_conclusion).
             % rule_conditions_met is NOT declared
-        """)
+        """,
+        )
         ctl.ground([("base", []), ("test", [])])
 
         found = False

@@ -1,7 +1,7 @@
 """Certainty propagation through derivation chains."""
 
 from enum import IntEnum
-from typing import List, TYPE_CHECKING
+from typing import TYPE_CHECKING, List
 
 if TYPE_CHECKING:
     from mistaber.engine.explain.derivation import Derivation
@@ -9,9 +9,10 @@ if TYPE_CHECKING:
 
 class Certainty(IntEnum):
     """Certainty levels with ordering."""
+
     SFEK_SFEIKA = 1  # Double doubt (most lenient)
-    SAFEK = 2        # Single doubt
-    VADAI = 3        # Certain
+    SAFEK = 2  # Single doubt
+    VADAI = 3  # Certain
 
 
 class CertaintyPropagator:
@@ -25,9 +26,7 @@ class CertaintyPropagator:
     """
 
     def compute_certainty(
-        self,
-        premises: List["Derivation"],
-        independent_doubts: bool = False
+        self, premises: List["Derivation"], independent_doubts: bool = False
     ) -> Certainty:
         """
         Compute certainty of conclusion from premises.
@@ -44,12 +43,12 @@ class CertaintyPropagator:
 
         # Count safek premises
         safek_count = sum(
-            1 for p in premises
-            if p.certainty == "safek" or p.certainty == Certainty.SAFEK
+            1 for p in premises if p.certainty == "safek" or p.certainty == Certainty.SAFEK
         )
 
         sfek_sfeika_count = sum(
-            1 for p in premises
+            1
+            for p in premises
             if p.certainty == "sfek_sfeika" or p.certainty == Certainty.SFEK_SFEIKA
         )
 

@@ -19,16 +19,16 @@ class EngineConfig:
     """
 
     world: str = "base"
-    interpretation_precedence: List[str] = field(
-        default_factory=lambda: ["taz", "shach"]
-    )
+    interpretation_precedence: List[str] = field(default_factory=lambda: ["taz", "shach"])
     safek_resolution: str = "madrega"
     context: str = "lechatchila"
-    policy: Dict[str, str] = field(default_factory=lambda: {
-        "safek_issur": "strict",
-        "shiur_system": "chazon_ish",
-        "minhag_region": "ashkenaz",
-    })
+    policy: Dict[str, str] = field(
+        default_factory=lambda: {
+            "safek_issur": "strict",
+            "shiur_system": "chazon_ish",
+            "minhag_region": "ashkenaz",
+        }
+    )
 
     def to_asp_facts(self) -> str:
         """

@@ -23,6 +23,7 @@ import pytest
 
 try:
     import clingo
+
     CLINGO_AVAILABLE = True
 except ImportError:
     CLINGO_AVAILABLE = False
@@ -71,23 +72,27 @@ class TestPythonModulesExist:
     def test_cli_module_exists(self):
         """CLI module should exist and be importable."""
         from mistaber.cli.main import cli
+
         assert cli is not None
 
     def test_completeness_module_exists(self):
         """Completeness checker should exist and be importable."""
         from mistaber.engine.completeness import CompletenessChecker, MissingFact
+
         assert CompletenessChecker is not None
         assert MissingFact is not None
 
     def test_xclingo_explainer_exists(self):
         """xclingo explainer should exist and be importable."""
-        from mistaber.engine.xclingo_explain import XclingoExplainer, DerivationNode
+        from mistaber.engine.xclingo_explain import DerivationNode, XclingoExplainer
+
         assert XclingoExplainer is not None
         assert DerivationNode is not None
 
     def test_machloket_detector_exists(self):
         """MachloketDetector should exist and be importable."""
-        from mistaber.engine.machloket import MachloketDetector, Machloket
+        from mistaber.engine.machloket import Machloket, MachloketDetector
+
         assert MachloketDetector is not None
         assert Machloket is not None
 
@@ -99,42 +104,49 @@ class TestEngineHasAllMethods:
     def test_engine_has_query_method(self):
         """Engine should have query method."""
         from mistaber.engine.engine import HsrsEngine
+
         assert hasattr(HsrsEngine, "query")
         assert callable(getattr(HsrsEngine, "query"))
 
     def test_engine_has_compare_method(self):
         """Engine should have compare method."""
         from mistaber.engine.engine import HsrsEngine
+
         assert hasattr(HsrsEngine, "compare")
         assert callable(getattr(HsrsEngine, "compare"))
 
     def test_engine_has_analyze_method(self):
         """Engine should have analyze method."""
         from mistaber.engine.engine import HsrsEngine
+
         assert hasattr(HsrsEngine, "analyze")
         assert callable(getattr(HsrsEngine, "analyze"))
 
     def test_engine_has_explain_method(self):
         """Engine should have explain method."""
         from mistaber.engine.engine import HsrsEngine
+
         assert hasattr(HsrsEngine, "explain")
         assert callable(getattr(HsrsEngine, "explain"))
 
     def test_engine_has_check_completeness_method(self):
         """Engine should have check_completeness method."""
         from mistaber.engine.engine import HsrsEngine
+
         assert hasattr(HsrsEngine, "check_completeness")
         assert callable(getattr(HsrsEngine, "check_completeness"))
 
     def test_engine_has_query_with_completeness_method(self):
         """Engine should have query_with_completeness method."""
         from mistaber.engine.engine import HsrsEngine
+
         assert hasattr(HsrsEngine, "query_with_completeness")
         assert callable(getattr(HsrsEngine, "query_with_completeness"))
 
     def test_engine_has_query_preferred_method(self):
         """Engine should have query_preferred method."""
         from mistaber.engine.engine import HsrsEngine
+
         assert hasattr(HsrsEngine, "query_preferred")
         assert callable(getattr(HsrsEngine, "query_preferred"))
 
@@ -210,12 +222,14 @@ class TestFullQueryWorkflow:
     def test_engine_initializes(self):
         """Engine should initialize successfully."""
         from mistaber.engine.engine import HsrsEngine
+
         engine = HsrsEngine(ONTOLOGY_PATH)
         assert engine.is_loaded
 
     def test_query_returns_worlds(self):
         """Query should return at least base, mechaber, and rema worlds."""
         from mistaber.engine.engine import HsrsEngine
+
         engine = HsrsEngine(ONTOLOGY_PATH)
         results = engine.query("world(X)")
         worlds = [r["X"] for r in results]
@@ -228,6 +242,7 @@ class TestFullQueryWorkflow:
     def test_compare_returns_dict(self):
         """Compare should return a dict with world keys."""
         from mistaber.engine.engine import HsrsEngine
+
         engine = HsrsEngine(ONTOLOGY_PATH)
         comparison = engine.compare("world(X)")
         assert isinstance(comparison, dict), "Compare should return a dict"
@@ -237,6 +252,7 @@ class TestFullQueryWorkflow:
     def test_analyze_returns_atoms(self):
         """Analyze should return atoms from scenario."""
         from mistaber.engine.engine import HsrsEngine
+
         engine = HsrsEngine(ONTOLOGY_PATH)
         analysis = engine.analyze("food(test_item).", world="base")
         assert "atoms" in analysis, "Analysis should include 'atoms' key"
@@ -245,6 +261,7 @@ class TestFullQueryWorkflow:
     def test_explain_returns_structured_result(self):
         """Explain should return structured result."""
         from mistaber.engine.engine import HsrsEngine
+
         engine = HsrsEngine(ONTOLOGY_PATH)
         result = engine.explain("world(base)", world="base")
         assert "atom" in result, "Result should include 'atom' key"
@@ -259,6 +276,7 @@ class TestCompletenessCheckingWorks:
     def test_check_completeness_method_works(self):
         """check_completeness should work without errors."""
         from mistaber.engine.engine import HsrsEngine
+
         engine = HsrsEngine(ONTOLOGY_PATH)
         facts = {"is_food(chicken).", "food_cat(chicken, basar)."}
         is_complete, missing = engine.check_completeness("is_kosher(chicken)", facts)
@@ -269,11 +287,10 @@ class TestCompletenessCheckingWorks:
     def test_query_with_completeness_returns_structured_result(self):
         """query_with_completeness should return structured result."""
         from mistaber.engine.engine import HsrsEngine
+
         engine = HsrsEngine(ONTOLOGY_PATH)
         result = engine.query_with_completeness(
-            pattern="world(X)",
-            world="base",
-            require_complete=False
+            pattern="world(X)", world="base", require_complete=False
         )
         # Result should be a dict with expected keys
         assert isinstance(result, dict)
@@ -401,26 +418,31 @@ class TestCLIModuleContent:
     def test_cli_has_query_command(self):
         """CLI should have query command."""
         from mistaber.cli.main import query
+
         assert query is not None
 
     def test_cli_has_compare_command(self):
         """CLI should have compare command."""
         from mistaber.cli.main import compare
+
         assert compare is not None
 
     def test_cli_has_analyze_command(self):
         """CLI should have analyze command."""
         from mistaber.cli.main import analyze
+
         assert analyze is not None
 
     def test_cli_has_explain_command(self):
         """CLI should have explain command."""
         from mistaber.cli.main import explain
+
         assert explain is not None
 
     def test_cli_has_machloket_command(self):
         """CLI should have machloket command."""
         from mistaber.cli.main import machloket
+
         assert machloket is not None
 
 
@@ -431,18 +453,23 @@ class TestNoStubsOrTodos:
         """Find TODO, FIXME, STUB, or NotImplemented markers in production code."""
         result = subprocess.run(
             [
-                "grep", "-rn",
-                "-e", "TODO",
-                "-e", "FIXME",
-                "-e", "STUB",
-                "-e", "NotImplemented",
+                "grep",
+                "-rn",
+                "-e",
+                "TODO",
+                "-e",
+                "FIXME",
+                "-e",
+                "STUB",
+                "-e",
+                "NotImplemented",
                 "--include=*.py",
                 "--include=*.lp",
-                str(PROJECT_ROOT / "mistaber/")
+                str(PROJECT_ROOT / "mistaber/"),
             ],
             capture_output=True,
             text=True,
-            cwd=PROJECT_ROOT
+            cwd=PROJECT_ROOT,
         )
 
         # Filter out legitimate uses and test files
@@ -473,7 +500,7 @@ class TestNoStubsOrTodos:
         # If there are any problematic lines, fail the test
         if problematic_lines:
             # Format the error message nicely
-            msg = f"Found stubs/TODOs in production code:\n"
+            msg = "Found stubs/TODOs in production code:\n"
             for line in problematic_lines[:10]:  # Limit to first 10
                 msg += f"  {line}\n"
             if len(problematic_lines) > 10:
@@ -487,18 +514,21 @@ class TestXclingoExplainerAPI:
     def test_xclingo_explainer_has_explain_method(self):
         """XclingoExplainer should have explain method."""
         from mistaber.engine.xclingo_explain import XclingoExplainer
+
         assert hasattr(XclingoExplainer, "explain")
         assert callable(getattr(XclingoExplainer, "explain"))
 
     def test_derivation_node_has_to_dict(self):
         """DerivationNode should have to_dict method."""
         from mistaber.engine.xclingo_explain import DerivationNode
+
         assert hasattr(DerivationNode, "to_dict")
         assert callable(getattr(DerivationNode, "to_dict"))
 
     def test_derivation_node_has_to_text(self):
         """DerivationNode should have to_text method."""
         from mistaber.engine.xclingo_explain import DerivationNode
+
         assert hasattr(DerivationNode, "to_text")
         assert callable(getattr(DerivationNode, "to_text"))
 
@@ -509,18 +539,21 @@ class TestCompletenessCheckerAPI:
     def test_completeness_checker_has_check_completeness(self):
         """CompletenessChecker should have check_completeness method."""
         from mistaber.engine.completeness import CompletenessChecker
+
         assert hasattr(CompletenessChecker, "check_completeness")
         assert callable(getattr(CompletenessChecker, "check_completeness"))
 
     def test_completeness_checker_has_get_questions(self):
         """CompletenessChecker should have get_questions method."""
         from mistaber.engine.completeness import CompletenessChecker
+
         assert hasattr(CompletenessChecker, "get_questions")
         assert callable(getattr(CompletenessChecker, "get_questions"))
 
     def test_missing_fact_has_expected_attributes(self):
         """MissingFact should have expected attributes."""
         from mistaber.engine.completeness import MissingFact
+
         # Create an instance to verify attributes
         mf = MissingFact(predicate="test", entity="item", question="Is test?")
         assert hasattr(mf, "predicate")

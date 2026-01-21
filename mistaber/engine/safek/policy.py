@@ -6,8 +6,9 @@ from typing import Dict, Optional
 
 class SafekResolution(Enum):
     """Resolution strategy for safek."""
+
     L_CHUMRA = "l_chumra"  # Stringent
-    L_KULA = "l_kula"      # Lenient
+    L_KULA = "l_kula"  # Lenient
 
 
 class SafekPolicy:
