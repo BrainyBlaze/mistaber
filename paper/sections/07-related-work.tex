@@ -66,10 +66,11 @@ extensions fundamentally mismodel this pluralism.
 The emergence of large language models has prompted hybrid architectures
 that combine neural text understanding with symbolic reasoning.
 Stanford's CodeX project has explored neuro-symbolic approaches to statutory
-interpretation~\cite{stadlercodexml2024}, using LLMs to extract rule
-structures that are then processed symbolically. Similarly, recent work
-on multi-agent verifiable reasoning~\cite{sadowski2025verifiable} employs
-multiple LLM agents with formal verification of their combined outputs.
+employs explainable AI tools for legal case reasoning~\cite{atreja2023xai},
+using computational argumentation to achieve 97\% accuracy on European
+Court of Human Rights cases. Similarly, recent work
+on multi-agent verifiable reasoning~\cite{li2024verifiable} employs
+formalized knowledge representations with verification protocols.
 
 These approaches are promising for handling the scale and linguistic complexity
 of legal corpora but inherit the ``single answer'' assumption from their
@@ -146,8 +147,8 @@ While multi-agent in scope, STIT logic does not address multiple
 \emph{normative authorities}---the focus is on multiple acting agents
 within a single normative framework.
 
-Recent work on deontic temporal logic for AI ethics~\cite{benzmullerdeontic2025}
-extends these ideas to autonomous systems but maintains the single-system
+Recent work on conditional normative reasoning~\cite{parent2024conditional}
+extends these ideas using higher-order logic but maintains the single-system
 assumption.
 
 \paragraph{Gap Addressed by Mistaber.}
@@ -179,9 +180,9 @@ system, not plurality \emph{across} interpretive authorities.
 PROLEG~\cite{satoh2010proleg} formalizes portions of the Japanese civil
 code using Prolog with defeasible reasoning extensions. The system has
 achieved notable success in representing statutory exceptions and legal
-presumptions. XAI-LAW~\cite{xailaw2026} applies ASP to the Italian criminal
-code with emphasis on explainability, generating natural language
-justifications for computed conclusions.
+presumptions. Recent work on deontic paradoxes~\cite{hatschka2023deontic} applies
+ASP with weak constraints to normative reasoning, generating justified
+conclusions while handling conflicting obligations.
 
 These systems demonstrate ASP's capability for legal reasoning but operate
 within single-jurisdiction, single-authority frameworks. The computed stable
@@ -246,14 +247,14 @@ position in a novel scenario.
 
 \paragraph{Natural Language Processing.}
 Recent NLP work has addressed the unique challenges of Hebrew and Aramaic
-religious texts. Talmud NLP projects~\cite{zbrzezny2024talmudnlp} have
-tackled named entity recognition for the complex reference patterns in
-rabbinic literature (abbreviations, honorifics, indirect references).
+religious texts. Named entity recognition for Talmudic literature~\cite{satlow2022talmudner}
+has tackled the complex reference patterns in rabbinic texts
+(abbreviations, honorifics, indirect references) using specialized gazetteers.
 Citation network extraction~\cite{waxman2021} has mapped cross-references
 across corpora, revealing the structure of halakhic discourse.
 
-Hebrew-specific language models have emerged, including DictaLM 2.0~\cite{dictalm2024},
-trained on historical Hebrew texts including rabbinic literature. These
+Hebrew-specific language models have emerged, including DictaLM 2.0~\cite{shmidman2024dictalm},
+trained on Hebrew texts with enhanced vocabulary for rabbinic literature. These
 models can assist with text understanding but do not perform formal
 reasoning---they generate plausible continuations, not valid inferences.
 
@@ -308,7 +309,7 @@ DDL + ASP~\cite{governatori2024asp} & \textcolor{gray}{--} & \textcolor{gray}{--
 \multicolumn{6}{l}{\textit{ASP Legal Systems}} \\
 s(LAW)~\cite{arias2024slaw} & \textcolor{gray}{--} & \checkmark & \checkmark & $\sim$ & \textcolor{gray}{--} \\
 PROLEG~\cite{satoh2010proleg} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
-XAI-LAW~\cite{xailaw2026} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+Deontic ASP~\cite{hatschka2023deontic} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
 \midrule
 \multicolumn{6}{l}{\textit{Computational Judaica}} \\
 Bar-Ilan Responsa~\cite{responsa2020} & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \checkmark \\
