@@ -1,133 +1,291 @@
 \section{Related Work}
 \label{sec:related}
 
-Mistaber draws upon and contributes to four distinct research traditions:
-computational law and legal ontologies, modal and deontic logic,
-knowledge representation with Answer Set Programming, and computational
-approaches to religious and humanistic texts. We situate our work within
-each tradition before synthesizing how Mistaber uniquely combines elements
-from all four.
+Mistaber occupies a distinctive position at the intersection of four research
+traditions: computational law and legal ontologies, modal and deontic logic,
+Answer Set Programming for normative reasoning, and computational approaches
+to religious texts. While substantial progress has been made in each area,
+no existing system addresses the central challenge of \emph{multi-authority
+normative pluralism}---the coexistence of multiple valid interpretive frameworks
+without a mechanism to resolve them into a single ``correct'' answer.
+We survey each tradition, identify the specific gaps that motivated Mistaber's
+design, and position our contributions relative to the state of the art.
 
 %==============================================================================
 \subsection{Computational Law and Legal Ontologies}
 \label{sec:related-law}
 %==============================================================================
 
-The formalization of legal knowledge has a rich history spanning several decades.
-Early work on legal expert systems~\cite{prakken1997} established the importance
-of defeasible reasoning in legal domains, where rules may be overridden by
-exceptions or conflicting authorities.
+The formalization of legal knowledge has produced sophisticated frameworks
+for representing and reasoning about legal norms, yet these systems share
+a common assumption: that legal conflicts should ultimately resolve to a
+determinate answer.
 
-The Legal Knowledge Interchange Format (LKIF)~\cite{hoekstra2007} provided a
-foundational ontology for representing legal concepts, rules, and cases in a
-machine-readable format. Building on this, LegalRuleML~\cite{athan2013}
-standardized the representation of legal norms using rule-based formalisms,
-enabling interoperability between legal knowledge systems.
+\paragraph{Foundational Ontologies and Standards.}
+The Legal Knowledge Interchange Format Core (LKIF-Core)~\cite{hoekstra2007}
+provides a 15-module foundational ontology covering legal concepts from
+norms and roles to expressions and actions. While comprehensive for
+single-jurisdiction modeling, LKIF-Core lacks primitives for representing
+multiple concurrent normative authorities---its ontological commitments
+assume a unified legal system where conflicts are resolvable through
+hierarchical precedence.
 
-Sartor's contributions to computational models of legal argumentation
-established frameworks for handling conflicting legal interpretations.
-Similarly, Prakken and Sartor~\cite{prakken2015} developed formal models
-of legal argument that account for burden of proof and presumptions.
+LegalRuleML~\cite{athan2013}, the OASIS standard for legal rule markup,
+enables interoperable representation of legal norms using XML syntax derived
+from RuleML. Its strengths include support for defeasibility, temporal
+qualification, and jurisdictional annotation. However, LegalRuleML's design
+targets legislative and regulatory texts where normative authority is
+institutional and hierarchical. The standard provides no mechanism for
+representing the interpretive pluralism central to traditional legal systems
+like halakha, where authority derives from scholarly acceptance rather than
+institutional promulgation.
 
-\textbf{Distinction from Mistaber:} While these frameworks excel at modeling
-single-jurisdiction legal systems with hierarchical authority structures,
-they do not address the multi-authority pluralism characteristic of
-traditional legal systems like halakha. Mistaber extends these foundations
-to model multiple concurrent interpretive authorities without assuming
-a single ``correct'' resolution of conflicts.
+Akoma Ntoso~\cite{akomantoso2018} addresses legal document markup with
+sophisticated support for parliamentary and judicial texts. While valuable
+for document management, Akoma Ntoso focuses on structural representation
+rather than normative reasoning---it can represent \emph{that} a statute exists
+but not \emph{what follows} from its interaction with other norms.
+
+\paragraph{Argumentation Frameworks.}
+Prakken and Sartor's seminal work on legal argumentation~\cite{prakken1997,prakken2015}
+established formal models of defeasible reasoning in legal contexts. Their
+framework handles conflicting rules, burden of proof, and presumptions through
+a preference ordering that ultimately selects winning arguments.
+ASPIC+~\cite{modgil2014aspic} generalized these ideas into a structured
+argumentation framework that has been widely adopted in AI and law.
+
+The critical limitation for our purposes is that argumentation frameworks
+are designed to \emph{resolve} conflicts---to determine which argument
+prevails. In halakhic reasoning, the preservation of multiple valid positions
+(\emph{machloket}) is not a bug but a feature. When Beit Shammai and Beit
+Hillel disagree, both positions remain authoritative within their respective
+interpretive communities. Argumentation semantics that compute ``winning''
+extensions fundamentally mismodel this pluralism.
+
+\paragraph{Recent Neuro-Symbolic Approaches.}
+The emergence of large language models has prompted hybrid architectures
+that combine neural text understanding with symbolic reasoning.
+Stanford's CodeX project has explored neuro-symbolic approaches to statutory
+interpretation~\cite{stadlercodexml2024}, using LLMs to extract rule
+structures that are then processed symbolically. Similarly, recent work
+on multi-agent verifiable reasoning~\cite{sadowski2025verifiable} employs
+multiple LLM agents with formal verification of their combined outputs.
+
+These approaches are promising for handling the scale and linguistic complexity
+of legal corpora but inherit the ``single answer'' assumption from their
+symbolic components. Mistaber's contribution is orthogonal: we address
+the representation and reasoning challenges that arise \emph{after}
+text has been formalized, specifically the preservation of interpretive
+plurality.
+
+\paragraph{Gap Addressed by Mistaber.}
+Existing computational law systems assume a single normative system with
+a definite (if defeasible) resolution for conflicts. Mistaber introduces
+\emph{world-indexed norms}: each interpretive authority generates a
+distinct possible world, and our semantics preserves the plurality of
+valid positions rather than collapsing them through preference orderings.
 
 %==============================================================================
 \subsection{Modal and Deontic Logic}
 \label{sec:related-modal}
 %==============================================================================
 
-Kripke's possible world semantics~\cite{kripke1963} revolutionized modal logic
-by providing a formal interpretation of necessity and possibility through
-accessibility relations between possible worlds. This framework has proven
-invaluable for modeling knowledge, belief, and obligation.
+Deontic logic provides the formal foundations for reasoning about normative
+concepts, yet standard approaches assume a single, coherent normative system.
 
-Von Wright's pioneering work on deontic logic~\cite{vonwright1951} established
-the formal study of normative concepts---permission, obligation, and
-prohibition---as a branch of modal logic. Subsequent developments addressed
-paradoxes in deontic reasoning and extended the formalism to handle
-conditional norms and contrary-to-duty obligations~\cite{mcnamara2006}.
+\paragraph{Classical Deontic Logic.}
+Von Wright's foundational work~\cite{vonwright1951} established deontic logic
+as the study of obligation, permission, and prohibition using modal operators.
+Standard Deontic Logic (SDL) and its refinements~\cite{mcnamara2006} have
+addressed numerous paradoxes (Ross's paradox, Chisholm's paradox, the
+Good Samaritan paradox) but maintain the assumption that OA and O$\neg$A
+cannot both hold---normative conflict is a defect to be resolved, not a
+state to be represented.
 
-Standard Deontic Logic (SDL) and its extensions have been applied to
-legal and ethical reasoning, though challenges remain in handling
-normative conflicts and agent-relative obligations.
+Kripke's possible world semantics~\cite{kripke1963} provides the interpretive
+framework underlying modern deontic logic. Deontic operators are evaluated
+relative to accessibility relations between possible worlds, where $\Box$A
+holds at world $w$ if A holds at all accessible worlds. This machinery
+is powerful but typically applied with a single accessibility relation
+representing a unified normative system.
 
-\textbf{Our contribution:} Mistaber adapts Kripke semantics in a novel way
-by treating interpretive authorities as generating distinct ``possible worlds''
-of legal interpretation. The accessibility relation in our framework
-captures the authority structure inherent in halakhic reasoning, where
-certain authorities are recognized as authoritative by specific communities
-or traditions.
+\paragraph{Input/Output Logic.}
+Makinson and van der Torre's Input/Output (I/O) logic~\cite{makinson2000,makinson2001}
+offers a non-classical approach to normative reasoning, treating norms as
+input/output functions rather than propositions. This framework elegantly
+handles conditional norms and avoids certain paradoxes of classical
+deontic logic. The various I/O operations (simple-minded, basic, reusable)
+provide flexibility in norm application.
+
+I/O logic's limitation for our purposes is its treatment of the normative
+system as a \emph{single} set of input/output pairs. While the framework
+can represent conflict (outputs may be inconsistent), it does not provide
+machinery for indexing norms by interpretive authority or preserving
+plurality of normative positions.
+
+\paragraph{Defeasible Deontic Logic.}
+Horty's work on nonmonotonic deontic logic~\cite{horty1997} addresses how
+obligations change as new information arrives, using default logic and
+related formalisms. More recently, Governatori has explored the integration
+of defeasible deontic logic with Answer Set Programming~\cite{governatori2024asp},
+enabling practical computation of defeasible normative conclusions.
+The \emph{Handbook of Deontic Logic}~\cite{gabbay2013handbook,gabbay2021handbook}
+provides comprehensive surveys of the field's development.
+
+These approaches handle defeasibility---norms that can be overridden---but
+still assume that overriding produces a \emph{single} resulting obligation.
+Halakhic reasoning requires representing scenarios where different authorities
+reach different conclusions from the same premises, with both conclusions
+remaining valid within their respective frameworks.
+
+\paragraph{Multi-Agent Deontic Logic and STIT.}
+The ``seeing to it that'' (STIT) tradition~\cite{horty2001stit} models
+agency and obligation in multi-agent contexts. Agents have choices,
+and obligations are evaluated relative to what agents can bring about.
+While multi-agent in scope, STIT logic does not address multiple
+\emph{normative authorities}---the focus is on multiple acting agents
+within a single normative framework.
+
+Recent work on deontic temporal logic for AI ethics~\cite{benzmullerdeontic2025}
+extends these ideas to autonomous systems but maintains the single-system
+assumption.
+
+\paragraph{Gap Addressed by Mistaber.}
+Mistaber adapts Kripke semantics with a novel interpretation: interpretive
+authorities define \emph{accessibility relations}, where world $w'$ is
+accessible from $w$ according to authority $\mathcal{A}$ if $\mathcal{A}$'s
+interpretation generates $w'$. This reinterpretation enables multi-authority
+reasoning within a modal framework---deontic operators are indexed by
+authority, and both $O_{\mathcal{A}}$A and $O_{\mathcal{B}}\neg$A can
+hold simultaneously without contradiction.
 
 %==============================================================================
-\subsection{Knowledge Representation and Answer Set Programming}
-\label{sec:related-kr}
+\subsection{Answer Set Programming for Normative Reasoning}
+\label{sec:related-asp}
 %==============================================================================
 
-Answer Set Programming, developed by Gelfond and Lifschitz~\cite{gelfond1988},
-provides a declarative paradigm well-suited to knowledge representation
-and non-monotonic reasoning. The stable model semantics enables natural
-representation of defaults, exceptions, and incomplete knowledge.
+Answer Set Programming has emerged as a powerful paradigm for legal and
+normative reasoning, with several systems demonstrating its applicability
+to real-world legal domains.
 
-Modern ASP systems such as Clingo~\cite{gebser2014} combine grounding
-and solving with sophisticated optimization capabilities, making ASP
-practical for real-world applications in planning, scheduling, and
-knowledge representation.
+\paragraph{Legal ASP Systems.}
+s(LAW)~\cite{arias2024slaw} extends goal-directed ASP with explicit
+representation of legal discretion---the ability of decision-makers to
+choose among legally permissible options. The system has been applied to
+regulatory compliance, demonstrating ASP's suitability for legal reasoning.
+However, s(LAW) models discretion as \emph{choice within} a single legal
+system, not plurality \emph{across} interpretive authorities.
 
-The combination of ontologies with ASP has been explored in various
-contexts~\cite{eiter2008}, leveraging the strengths of both paradigms:
-ontologies for structured domain knowledge and ASP for defeasible reasoning.
+PROLEG~\cite{satoh2010proleg} formalizes portions of the Japanese civil
+code using Prolog with defeasible reasoning extensions. The system has
+achieved notable success in representing statutory exceptions and legal
+presumptions. XAI-LAW~\cite{xailaw2026} applies ASP to the Italian criminal
+code with emphasis on explainability, generating natural language
+justifications for computed conclusions.
 
-Hybrid approaches combining Description Logics with ASP rules have
-addressed the need for both taxonomic reasoning and rule-based inference
-in complex domains.
+These systems demonstrate ASP's capability for legal reasoning but operate
+within single-jurisdiction, single-authority frameworks. The computed stable
+models represent alternative \emph{factual} scenarios (different case facts),
+not alternative \emph{interpretive} positions on identical facts.
 
-\textbf{Mistaber's approach:} We leverage ASP's ability to compute multiple
-stable models to represent the plurality of valid interpretations in
-halakhic reasoning. Each stable model corresponds to a coherent interpretive
-position, and the solver enumerates all such positions rather than
-selecting a single ``answer.''
+\paragraph{ASP and Ontology Integration.}
+The combination of ASP with ontological knowledge has been explored through
+HEX programs~\cite{eiter2008}, which extend ASP with external atoms that
+can query ontological knowledge bases. This hybrid approach leverages
+Description Logic reasoning for taxonomic classification and ASP for
+defeasible inference.
+
+Mistaber builds on this tradition but introduces a crucial innovation:
+ontological inheritance is \emph{world-indexed}. A category's membership
+and associated obligations can differ across interpretive authorities,
+requiring the ontology itself to be parameterized by world.
+
+\paragraph{The Talmudic Logic Project.}
+The most relevant prior work for computational halakha is the Talmudic
+Logic Project of Gabbay, Abraham, and Schild~\cite{gabbay2008talmudic,abraham2009talmudic,gabbay2019talmudic},
+which analyzed Talmudic argumentation patterns using formal logic. This
+decade-long effort produced taxonomies of argument forms (kal va-chomer,
+gezerah shavah, binyan av) and explored their formalization using modal
+and non-monotonic logics.
+
+The Talmudic Logic Project made foundational contributions to understanding
+the \emph{structure} of halakhic reasoning. However, it remained primarily
+\emph{analytical}---describing argument patterns rather than implementing
+a reasoning system. Mistaber translates these insights into a computational
+framework, extending the theoretical analysis to a working implementation
+that can process halakhic texts and compute conclusions.
+
+\paragraph{Gap Addressed by Mistaber.}
+Existing ASP-based legal systems compute stable models representing factual
+alternatives within a single normative framework. Mistaber's innovation is
+using stable models to represent \emph{interpretive alternatives}---distinct
+coherent positions of different authorities on identical facts. The solver
+enumerates all valid interpretive positions rather than selecting one.
 
 %==============================================================================
-\subsection{Digital Humanities and Computational Jewish Studies}
+\subsection{Digital Humanities and Computational Judaica}
 \label{sec:related-dh}
 %==============================================================================
 
-Digital access to Jewish legal texts has been transformed by projects
-such as the Bar-Ilan Responsa Project~\cite{responsa2020}, which provides
-full-text search across centuries of halakhic literature. More recently,
-Sefaria~\cite{sefaria2017} has created an open-access digital library
-with extensive cross-references and translations.
+Digital access to Jewish texts has advanced dramatically, but computational
+\emph{reasoning} about halakha remains largely unexplored.
 
-Natural language processing approaches to Talmudic texts have addressed
-challenges including named entity recognition, argument structure
-extraction, and cross-reference identification~\cite{waxman2021,zhitomirsky2018}.
-These efforts focus primarily on text analysis and retrieval rather than
-formal reasoning.
+\paragraph{Text Access and Retrieval.}
+The Bar-Ilan Responsa Project~\cite{choueka1989responsa,responsa2020},
+initiated in 1963, pioneered full-text search for Hebrew religious texts
+long before modern search engines existed. Its contribution to making
+halakhic literature accessible cannot be overstated. Sefaria~\cite{sefaria2017}
+has built an open-access digital library with extensive cross-referencing,
+translations, and recently, AI-generated topic pages that summarize
+themes across texts.
 
-Limited work has applied formal methods to halakhic reasoning specifically.
-Existing computational halakha projects have focused on decision support
-for specific domains (e.g., calendar calculations, kashrut) rather than
-general-purpose reasoning frameworks.
+These projects enable \emph{finding} relevant texts but not \emph{reasoning}
+with them. A scholar can locate every instance where Maimonides discusses
+a topic but cannot computationally derive what follows from Maimonides'
+position in a novel scenario.
 
-\textbf{Distinction:} Mistaber differs fundamentally from text access
-projects in that it provides \emph{formal reasoning} capabilities, not
-merely search and retrieval. Our system can derive novel conclusions,
-identify conflicts, and trace the provenance of rulings through the
-interpretive tradition.
+\paragraph{Natural Language Processing.}
+Recent NLP work has addressed the unique challenges of Hebrew and Aramaic
+religious texts. Talmud NLP projects~\cite{zbrzezny2024talmudnlp} have
+tackled named entity recognition for the complex reference patterns in
+rabbinic literature (abbreviations, honorifics, indirect references).
+Citation network extraction~\cite{waxman2021} has mapped cross-references
+across corpora, revealing the structure of halakhic discourse.
+
+Hebrew-specific language models have emerged, including DictaLM 2.0~\cite{dictalm2024},
+trained on historical Hebrew texts including rabbinic literature. These
+models can assist with text understanding but do not perform formal
+reasoning---they generate plausible continuations, not valid inferences.
+
+\paragraph{Formal Methods for Religious Law.}
+Limited work has applied formal methods to halakha specifically. The
+Talmudic Logic Project (discussed above) provided theoretical foundations.
+Computational halakha implementations have focused on specific domains:
+calendar calculations (luach), kashrut checking for food ingredients,
+Shabbat boundary determination (eruvin). These domain-specific tools
+encode particular rules but do not provide general-purpose reasoning
+frameworks.
+
+Islamic jurisprudence (fiqh) presents analogous challenges with its
+multiple schools (madhhabs) and has received some computational attention,
+though without the multi-authority formalization we propose.
+
+\paragraph{Gap Addressed by Mistaber.}
+Mistaber is the first system providing \emph{formal reasoning} capabilities
+for halakha, as opposed to text access, NLP analysis, or domain-specific
+calculations. Our system can derive novel conclusions, identify conflicts
+across authorities, and trace the provenance of rulings through the
+interpretive tradition---while preserving the essential plurality of
+valid positions.
 
 %==============================================================================
-\subsection{Synthesis and Positioning}
+\subsection{Synthesis: Mistaber's Unique Position}
 \label{sec:related-synthesis}
 %==============================================================================
 
-Table~\ref{tab:related-comparison} compares Mistaber with representative
-systems from each research tradition across five dimensions critical
-for modeling halakhic reasoning.
+Table~\ref{tab:related-comparison} situates Mistaber relative to representative
+systems from each research tradition across five dimensions critical for
+modeling halakhic reasoning.
 
 \begin{table}[htbp]
 \centering
@@ -136,14 +294,26 @@ for modeling halakhic reasoning.
 \small
 \begin{tabular}{lccccc}
 \toprule
-\textbf{System/Approach} & \textbf{Multi-Auth.} & \textbf{Inherit.} & \textbf{Prov.} & \textbf{Uncert.} & \textbf{Relig.} \\
+\textbf{System/Approach} & \textbf{Multi-Auth.} & \textbf{Inherit.} & \textbf{Prov.} & \textbf{Plur.} & \textbf{Relig.} \\
 \midrule
-LegalRuleML & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
-LKIF & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
-SDL Extensions & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} \\
-ASP + Ontology & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} \\
-Sefaria & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \checkmark \\
-Responsa Project & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \checkmark \\
+\multicolumn{6}{l}{\textit{Computational Law}} \\
+LegalRuleML~\cite{athan2013} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+LKIF-Core~\cite{hoekstra2007} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+ASPIC+~\cite{modgil2014aspic} & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+\midrule
+\multicolumn{6}{l}{\textit{Deontic Logic}} \\
+I/O Logic~\cite{makinson2000} & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+DDL + ASP~\cite{governatori2024asp} & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+\midrule
+\multicolumn{6}{l}{\textit{ASP Legal Systems}} \\
+s(LAW)~\cite{arias2024slaw} & \textcolor{gray}{--} & \checkmark & \checkmark & $\sim$ & \textcolor{gray}{--} \\
+PROLEG~\cite{satoh2010proleg} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+XAI-LAW~\cite{xailaw2026} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+\midrule
+\multicolumn{6}{l}{\textit{Computational Judaica}} \\
+Bar-Ilan Responsa~\cite{responsa2020} & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \checkmark \\
+Sefaria~\cite{sefaria2017} & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \checkmark \\
+Talmudic Logic~\cite{gabbay2019talmudic} & $\sim$ & \textcolor{gray}{--} & \textcolor{gray}{--} & $\sim$ & \checkmark \\
 \midrule
 \textbf{Mistaber} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
 \bottomrule
@@ -151,23 +321,44 @@ Responsa Project & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \t
 \vspace{1ex}
 
 \footnotesize
-\textit{Legend:} Multi-Auth.~= Multi-authority pluralism;
-Inherit.~= Property inheritance;
+\textit{Legend:} Multi-Auth.~= Multi-authority representation;
+Inherit.~= Ontological inheritance;
 Prov.~= Provenance tracking;
-Uncert.~= Uncertainty handling;
+Plur.~= Preserves pluralism (no forced resolution);
 Relig.~= Religious law support.
-\checkmark~= supported; \textcolor{gray}{--}~= not supported.
+\checkmark~= supported; $\sim$~= partial; \textcolor{gray}{--}~= not supported.
 \end{table}
 
-\textbf{Gap statement:} To our knowledge, Mistaber is the first system
-that combines all five dimensions: (1)~native support for multi-authority
-pluralism without requiring conflict resolution to a single answer,
-(2)~property inheritance through ontological hierarchies,
-(3)~complete provenance tracking from conclusions back to sources,
-(4)~principled uncertainty handling for disputed matters, and
-(5)~specific design for religious legal traditions that prioritize
-interpretive continuity over legislative change.
+\paragraph{Five Gaps Addressed.}
+Mistaber uniquely combines capabilities that exist separately in prior work:
 
-This unique combination enables Mistaber to model halakhic reasoning
-with a fidelity not achievable by adapting systems designed for
-statutory law or general knowledge representation.
+\begin{enumerate}
+\item \textbf{Multi-authority representation}: Unlike computational law systems
+that assume hierarchical institutional authority, Mistaber represents
+concurrent interpretive authorities whose legitimacy derives from
+scholarly tradition rather than jurisdictional hierarchy.
+
+\item \textbf{Ontological inheritance with world-indexing}: While ASP-ontology
+hybrids support inheritance, Mistaber's inheritance is parameterized by
+interpretive world---the same category can have different membership
+conditions across authorities.
+
+\item \textbf{Complete provenance}: Every derived conclusion traces back
+through intermediate rules to source texts and interpretive decisions,
+enabling scholarly verification and debate.
+
+\item \textbf{Preservation of pluralism}: Rather than computing ``winning''
+arguments or preferred extensions, Mistaber enumerates all coherent
+interpretive positions---the system's output \emph{is} the set of
+valid positions, not a selection from them.
+
+\item \textbf{Design for religious legal traditions}: Mistaber's semantics
+reflect the epistemological commitments of halakha: interpretive continuity,
+multiple valid positions, and authority derived from learning rather than
+legislation.
+\end{enumerate}
+
+This combination enables Mistaber to model halakhic reasoning with a
+fidelity not achievable by adapting systems designed for statutory law,
+general argumentation, or text retrieval.
+
