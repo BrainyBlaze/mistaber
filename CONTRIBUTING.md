@@ -21,7 +21,7 @@ Welcome! We appreciate your interest in contributing to Mistaber, the formal sym
 
 ```bash
 # Clone the repository
-git clone https://github.com/brainyblaze/mistaber.git
+git clone https://github.com/BrainyBlaze/mistraber.git
 cd mistaber
 
 # Install in development mode with dev dependencies
@@ -121,7 +121,7 @@ Examples:
 ## Questions?
 
 - Open an issue with the **"question"** label
-- Check existing [discussions](https://github.com/brainyblaze/mistaber/discussions) (if enabled)
+- Check existing [discussions](https://github.com/BrainyBlaze/mistraber/discussions) (if enabled)
 
 ## Code of Conduct
 
