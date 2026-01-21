@@ -1,4 +1,4 @@
-% core/ontology/base/issur_types.lp
+% mistaber/ontology/base/issur_types.lp
 % Issur (prohibition) type definitions and relationships
 
 % Base issur types (defined in schema)

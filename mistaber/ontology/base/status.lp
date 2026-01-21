@@ -1,4 +1,4 @@
-% core/ontology/base/status.lp
+% mistaber/ontology/base/status.lp
 % Status modality definitions and relationships
 
 % Status types (defined in schema)

@@ -1,4 +1,4 @@
-% core/ontology/worlds/base.lp
+% mistaber/ontology/worlds/base.lp
 % Base world - common halachic ground from Shulchan Aruch
 
 % Declare this world

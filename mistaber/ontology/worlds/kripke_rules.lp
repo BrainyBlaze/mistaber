@@ -1,4 +1,4 @@
-% core/ontology/worlds/kripke_rules.lp
+% mistaber/ontology/worlds/kripke_rules.lp
 % Kripke semantics rules for truth propagation
 
 % === Truth Propagation ===

@@ -1,4 +1,4 @@
-% core/ontology/worlds/sefardi_yo.lp
+% mistaber/ontology/worlds/sefardi_yo.lp
 % Sefardi - Yalkut Yosef tradition
 % R' Ovadia Yosef (1920-2013) / R' Yitzhak Yosef
 %

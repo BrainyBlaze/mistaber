@@ -1,4 +1,4 @@
-% core/engine/preferences.lp
+% mistaber/engine/preferences.lp
 % asprin Preference Specification for Deterministic Outcome Selection
 % Per HSRS Design Doc Section 9.2
 %

@@ -1,4 +1,4 @@
-% core/ontology/worlds/ashk_ah.lp
+% mistaber/ontology/worlds/ashk_ah.lp
 % Ashkenazi - Aruch Hashulchan tradition
 % R' Yechiel Michel Epstein (1829-1908)
 %

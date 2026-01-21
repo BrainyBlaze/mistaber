@@ -1,4 +1,4 @@
-% core/ontology/base/temporal.lp
+% mistaber/ontology/base/temporal.lp
 % Temporal reasoning predicates
 
 % Ben yomo: vessel used within 24 hours

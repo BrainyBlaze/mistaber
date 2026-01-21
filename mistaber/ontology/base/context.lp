@@ -1,4 +1,4 @@
-% core/ontology/base/context.lp
+% mistaber/ontology/base/context.lp
 % Context-related predicates and rules
 
 % Default context is normal

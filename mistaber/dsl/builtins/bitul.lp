@@ -1,4 +1,4 @@
-% core/dsl/builtins/bitul.lp
+% mistaber/dsl/builtins/bitul.lp
 % Bitul (nullification) builtin rules for HLL
 
 % Standard bitul threshold

@@ -1,4 +1,4 @@
-% core/ontology/corpus/yd_87/base.lp
+% mistaber/ontology/corpus/yd_87/base.lp
 % Yoreh Deah Siman 87: Basar Bechalav (Meat and Milk)
 %
 % This file contains the foundational predicates and rules for reasoning

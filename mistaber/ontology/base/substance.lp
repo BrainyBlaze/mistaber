@@ -1,4 +1,4 @@
-% core/ontology/base/substance.lp
+% mistaber/ontology/base/substance.lp
 % Substance-related predicates and rules
 
 % Include schema

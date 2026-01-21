@@ -1,4 +1,4 @@
-% core/ontology/base/madrega.lp
+% mistaber/ontology/base/madrega.lp
 % Normative level (madrega) definitions and relationships
 
 % Madrega hierarchy (defined in schema)

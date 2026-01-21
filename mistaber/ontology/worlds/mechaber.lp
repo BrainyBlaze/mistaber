@@ -1,4 +1,4 @@
-% core/ontology/worlds/mechaber.lp
+% mistaber/ontology/worlds/mechaber.lp
 % Mechaber (R' Yosef Karo) - Author of Shulchan Aruch
 % Represents Sefardi tradition
 %

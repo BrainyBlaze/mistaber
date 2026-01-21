@@ -1,4 +1,4 @@
-% core/ontology/worlds/rema.lp
+% mistaber/ontology/worlds/rema.lp
 % Rema (R' Moshe Isserles) - Ashkenazi glosses on Shulchan Aruch
 % Represents Ashkenazi tradition
 %

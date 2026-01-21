@@ -1,4 +1,4 @@
-% core/ontology/schema/constraints.lp
+% mistaber/ontology/schema/constraints.lp
 % Integrity constraints for HSRS ontology
 
 % Every food must have exactly one top-level classification

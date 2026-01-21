@@ -1,4 +1,4 @@
-% core/engine/interpretations.lp
+% mistaber/engine/interpretations.lp
 % Interpretation layer for commentators (Shach, Taz, etc.)
 %
 % Commentators are NOT separate worlds - they are interpretation functions

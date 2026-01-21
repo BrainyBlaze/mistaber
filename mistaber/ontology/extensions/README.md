@@ -35,7 +35,7 @@ new_concept(X) :- ...
 Run clingo to verify no conflicts:
 
 ```bash
-clingo core/ontology/schema/*.lp core/ontology/base/*.lp core/ontology/extensions/new_extension.lp --warn=none 0
+clingo mistaber/ontology/schema/*.lp mistaber/ontology/base/*.lp mistaber/ontology/extensions/new_extension.lp --warn=none 0
 ```
 
 Expected: SATISFIABLE
@@ -115,7 +115,7 @@ Always check which sort your concept belongs to:
 - `rule/1` - Halachic rules
 - `world/1` - Possible worlds (for modal reasoning)
 
-See `core/ontology/schema/sorts.lp` for the full list.
+See `mistaber/ontology/schema/sorts.lp` for the full list.
 
 ### 2. Use Proper Citation Format
 
@@ -132,7 +132,7 @@ The schema enforces disjointness between core sorts. Your extensions must not vi
 - An issur_type cannot be a context
 - A madrega cannot be a rule
 
-See `core/ontology/schema/disjointness.lp` for all disjointness constraints.
+See `mistaber/ontology/schema/disjointness.lp` for all disjointness constraints.
 
 ### 4. Document Your Reasoning
 
@@ -225,7 +225,7 @@ forbidden(W, ActionType, Entity, Context) :-
 
 Extensions are compiled alongside the base ontology. To use extensions in your queries:
 
-1. Place your extension file in `core/ontology/extensions/`
+1. Place your extension file in `mistaber/ontology/extensions/`
 2. The compiler automatically includes all `.lp` files in this directory
 3. Extensions are loaded after schema and base ontology
 4. Extensions can reference all schema sorts and base predicates
@@ -258,8 +258,8 @@ If queries become slow:
 
 ## Further Reading
 
-- `core/ontology/schema/` - Schema definitions
-- `core/ontology/base/` - Base ontology files
+- `mistaber/ontology/schema/` - Schema definitions
+- `mistaber/ontology/base/` - Base ontology files
 - `docs/ontology/` - Ontology documentation
 - `docs/language_spec.md` - DSL language specification
 

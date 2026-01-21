@@ -1,4 +1,4 @@
-% core/ontology/interpretations/shach.lp
+% mistaber/ontology/interpretations/shach.lp
 % Shach (Sifsei Kohen) - R' Shabsai HaKohen
 % Commentary on Shulchan Aruch Yoreh Deah
 %

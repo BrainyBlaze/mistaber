@@ -1,4 +1,4 @@
-% core/ontology/worlds/ashk_mb.lp
+% mistaber/ontology/worlds/ashk_mb.lp
 % Ashkenazi - Mishnah Berurah tradition
 % R' Yisrael Meir Kagan (Chofetz Chaim)
 %

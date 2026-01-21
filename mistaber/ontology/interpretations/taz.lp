@@ -1,4 +1,4 @@
-% core/ontology/interpretations/taz.lp
+% mistaber/ontology/interpretations/taz.lp
 % Taz (Turei Zahav) - R' David HaLevi Segal
 % Commentary on Shulchan Aruch Yoreh Deah
 %

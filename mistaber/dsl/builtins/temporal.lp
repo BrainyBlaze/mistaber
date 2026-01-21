@@ -1,4 +1,4 @@
-% core/dsl/builtins/temporal.lp
+% mistaber/dsl/builtins/temporal.lp
 % Temporal builtin rules for HLL
 
 % Re-export base temporal rules

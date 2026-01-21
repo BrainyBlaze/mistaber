@@ -1,4 +1,4 @@
-% core/engine/priorities.lp
+% mistaber/engine/priorities.lp
 % World Activation, Override Logic, and Priority Resolution
 % Per HSRS Design Doc Sections 7.2, 7.3, 7.4
 %

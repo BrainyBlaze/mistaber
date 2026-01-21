@@ -1,4 +1,4 @@
-% core/ontology/schema/disjointness.lp
+% mistaber/ontology/schema/disjointness.lp
 % Disjointness axioms for HSRS ontology
 
 % Food classification is mutually exclusive at top level

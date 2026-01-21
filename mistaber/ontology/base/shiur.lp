@@ -1,4 +1,4 @@
-% core/ontology/base/shiur.lp
+% mistaber/ontology/base/shiur.lp
 % Measurement (shiur) definitions and rules
 
 % Shiur types (defined in schema)

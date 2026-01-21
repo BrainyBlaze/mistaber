@@ -1,4 +1,4 @@
-% core/dsl/builtins/measures.lp
+% mistaber/dsl/builtins/measures.lp
 % Measurement builtin rules for HLL
 
 % Re-export shiur definitions

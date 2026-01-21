@@ -1,4 +1,4 @@
-% core/ontology/worlds/gra.lp
+% mistaber/ontology/worlds/gra.lp
 % GRA (Vilna Gaon) - R' Eliyahu ben Shlomo Zalman
 % Tier 2 Authority - Ashkenazi tradition (independent of Shulchan Aruch glosses)
 %

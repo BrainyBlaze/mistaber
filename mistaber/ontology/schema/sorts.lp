@@ -1,4 +1,4 @@
-% core/ontology/schema/sorts.lp
+% mistaber/ontology/schema/sorts.lp
 % Sort declarations for HSRS ontology
 
 % === Physical domain sorts ===

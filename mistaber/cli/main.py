@@ -337,10 +337,10 @@ def query(
 
     \b
     Examples:
-        hsrs query "world(X)"
-        hsrs query "holds(status(item, X), World)" --world mechaber
-        hsrs query "is_kosher(X)" --check-completeness
-        hsrs query "forbidden(food)" --require-complete
+        mistaber query "world(X)"
+        mistaber query "holds(status(item, X), World)" --world mechaber
+        mistaber query "is_kosher(X)" --check-completeness
+        mistaber query "forbidden(food)" --require-complete
 
     The --check-completeness flag adds completeness checking for Open World
     Assumption (OWA) predicates, indicating if any required facts are missing.
@@ -398,9 +398,9 @@ def compare(
 
     \b
     Examples:
-        hsrs compare "status(X, Y)"
-        hsrs compare "holds(forbidden(item), W)" --worlds "mechaber,rema"
-        hsrs compare "permitted(food)" -w "base,ashk_mb,seph_by"
+        mistaber compare "status(X, Y)"
+        mistaber compare "holds(forbidden(item), W)" --worlds "mechaber,rema"
+        mistaber compare "permitted(food)" -w "base,ashk_mb,seph_by"
 
     Useful for identifying where different halachic authorities agree or
     disagree on specific rulings.
@@ -450,9 +450,9 @@ def analyze(
 
     \b
     Examples:
-        hsrs analyze scenario.lp --world base
-        hsrs analyze "is_food(chicken). food_cat(chicken, basar)."
-        hsrs analyze my_case.lp -w mechaber
+        mistaber analyze scenario.lp --world base
+        mistaber analyze "is_food(chicken). food_cat(chicken, basar)."
+        mistaber analyze my_case.lp -w mechaber
 
     This is useful for "what if" analysis - given these facts, what
     conclusions can be derived according to halachic rules?
@@ -519,9 +519,9 @@ def explain(
 
     \b
     Examples:
-        hsrs explain "world(base)"
-        hsrs explain "forbidden(fish_dairy)" --world mechaber
-        hsrs explain "permitted(item)" -w rema --facts "is_food(item)."
+        mistaber explain "world(base)"
+        mistaber explain "forbidden(fish_dairy)" --world mechaber
+        mistaber explain "permitted(item)" -w rema --facts "is_food(item)."
 
     Uses xclingo2 when available for detailed explanations, falling back
     to basic verification when xclingo is not installed.
@@ -579,9 +579,9 @@ def machloket(
 
     \b
     Examples:
-        hsrs machloket "status(X, Y)"
-        hsrs machloket "status(fish_dairy, X)" --worlds "mechaber,rema"
-        hsrs machloket "permitted(X)" -w "ashk_mb,seph_by"
+        mistaber machloket "status(X, Y)"
+        mistaber machloket "status(fish_dairy, X)" --worlds "mechaber,rema"
+        mistaber machloket "permitted(X)" -w "ashk_mb,seph_by"
 
     The output shows each dispute with:
     - The topic of disagreement
