@@ -20,8 +20,8 @@ Usage:
     main()
 
 Example CLI Usage:
-    hsrs --ontology ./core/ontology query "world(X)"
-    hsrs -o ./core/ontology -f json compare "status(X, Y)"
+    mistaber --ontology ./mistaber/ontology query "world(X)"
+    mistaber -o ./mistaber/ontology -f json compare "status(X, Y)"
 """
 
 from mistaber.cli.main import cli, main

@@ -438,7 +438,7 @@ class TestNoStubsOrTodos:
                 "-e", "NotImplemented",
                 "--include=*.py",
                 "--include=*.lp",
-                str(PROJECT_ROOT / "core/")
+                str(PROJECT_ROOT / "mistaber/")
             ],
             capture_output=True,
             text=True,

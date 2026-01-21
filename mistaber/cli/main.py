@@ -15,11 +15,11 @@ Global Options:
     --format    Output format (text or json)
 
 Example Usage:
-    hsrs --ontology ./core/ontology query "world(X)"
-    hsrs --ontology ./core/ontology compare "status(X, Y)" --worlds "mechaber,rema"
-    hsrs --ontology ./core/ontology analyze scenario.lp --world base
-    hsrs --ontology ./core/ontology explain "forbidden(item)" --world mechaber
-    hsrs --ontology ./core/ontology machloket "status(fish_dairy, X)"
+    mistaber --ontology ./mistaber/ontology query "world(X)"
+    mistaber --ontology ./mistaber/ontology compare "status(X, Y)" --worlds "mechaber,rema"
+    mistaber --ontology ./mistaber/ontology analyze scenario.lp --world base
+    mistaber --ontology ./mistaber/ontology explain "forbidden(item)" --world mechaber
+    mistaber --ontology ./mistaber/ontology machloket "status(fish_dairy, X)"
 """
 
 import json
@@ -281,15 +281,15 @@ def cli(ctx: click.Context, ontology: Optional[Path], output_format: str) -> Non
 
     \b
     Examples:
-        hsrs --ontology ./core/ontology query "world(X)"
-        hsrs -o ./core/ontology -f json compare "status(X, Y)"
-        hsrs -o ./core/ontology machloket "status(fish_dairy, X)"
+        mistaber --ontology ./mistaber/ontology query "world(X)"
+        mistaber -o ./mistaber/ontology -f json compare "status(X, Y)"
+        mistaber -o ./mistaber/ontology machloket "status(fish_dairy, X)"
     """
     # Initialize context object
     # Use a default path if not provided (for help commands)
     if ontology is None:
         # Try to find ontology relative to current directory
-        default_ontology = Path("core/ontology")
+        default_ontology = Path("mistaber/ontology")
         if not default_ontology.exists():
             # Also try from project root
             default_ontology = Path(__file__).parent.parent / "ontology"
