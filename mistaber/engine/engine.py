@@ -267,47 +267,47 @@ class HsrsEngine:
                 inner_pattern = pattern[inner_start:inner_end]
                 inner_pred_name = inner_pattern.split("(")[0]
 
-        assert self._ctl is not None
-        with self._ctl.solve(yield_=True) as handle:
-            for model in handle:
-                for atom in model.symbols(shown=True):
-                    if atom.name == "holds" and len(atom.arguments) == 2:
-                        prop = atom.arguments[0]
-                        w = str(atom.arguments[1])
+            assert self._ctl is not None
+            with self._ctl.solve(yield_=True) as handle:
+                for model in handle:
+                    for atom in model.symbols(shown=True):
+                        if atom.name == "holds" and len(atom.arguments) == 2:
+                            prop = atom.arguments[0]
+                            w = str(atom.arguments[1])
 
-                        # For holds patterns, match inner predicate
-                        # For non-holds patterns, this branch won't match pred_name
-                        target_pred = inner_pred_name if is_holds_pattern else pred_name
-                        if w == world and prop.name == target_pred:
-                            # Extract bindings from inner pattern
+                            # For holds patterns, match inner predicate
+                            # For non-holds patterns, this branch won't match pred_name
+                            target_pred = inner_pred_name if is_holds_pattern else pred_name
+                            if w == world and prop.name == target_pred:
+                                # Extract bindings from inner pattern
+                                binding: Dict[str, Any] = {"_world": world}
+                                if is_holds_pattern:
+                                    # Parse args from inner pattern
+                                    args_str = inner_pattern.split("(")[1].rstrip(")")
+                                    args = [a.strip() for a in args_str.split(",")]
+                                else:
+                                    args = pattern.split("(")[1].rstrip(")").split(",")
+                                    args = [a.strip() for a in args]
+
+                                for i, arg in enumerate(args):
+                                    if arg and arg[0].isupper():
+                                        if i < len(prop.arguments):
+                                            binding[arg] = str(prop.arguments[i])
+
+                                world_results.append(binding)
+                        elif atom.name == pred_name and not is_holds_pattern:
+                            # Direct query (not via holds)
                             binding = {"_world": world}
-                            if is_holds_pattern:
-                                # Parse args from inner pattern
-                                args_str = inner_pattern.split("(")[1].rstrip(")")
-                                args = [a.strip() for a in args_str.split(",")]
-                            else:
-                                args = pattern.split("(")[1].rstrip(")").split(",")
-                                args = [a.strip() for a in args]
+                            args = pattern.split("(")[1].rstrip(")").split(",")
+                            args = [a.strip() for a in args]
 
                             for i, arg in enumerate(args):
                                 if arg and arg[0].isupper():
-                                    if i < len(prop.arguments):
-                                        binding[arg] = str(prop.arguments[i])
+                                    if i < len(atom.arguments):
+                                        binding[arg] = str(atom.arguments[i])
 
                             world_results.append(binding)
-                    elif atom.name == pred_name and not is_holds_pattern:
-                        # Direct query (not via holds)
-                        binding = {"_world": world}
-                        args = pattern.split("(")[1].rstrip(")").split(",")
-                        args = [a.strip() for a in args]
-
-                        for i, arg in enumerate(args):
-                            if arg and arg[0].isupper():
-                                if i < len(atom.arguments):
-                                    binding[arg] = str(atom.arguments[i])
-
-                        world_results.append(binding)
-                break
+                    break
 
             comparison[world] = world_results
 
