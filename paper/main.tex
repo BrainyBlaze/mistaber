@@ -5,7 +5,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,shadows,backgrounds}
 \usepackage{listings}
 \usepackage{booktabs}
 \usepackage{multirow}
@@ -34,12 +34,15 @@
 
 % === Listings Style for ASP ===
 \lstdefinelanguage{ASP}{
-  keywords={not, #show, #defined, #const},
+  keywords={not},
+  morekeywords={[2]show,defined,const},
   keywordstyle=\color{blue}\bfseries,
-  comment=[l]{\%},
+  keywordstyle=[2]\color{purple}\bfseries,
+  morecomment=[l]{\%},
   commentstyle=\color{gray}\itshape,
   stringstyle=\color{red},
-  sensitive=true
+  sensitive=true,
+  literate={:-}{{\textcolor{blue}{:-}}}2
 }
 \lstset{
   basicstyle=\ttfamily\small,

@@ -10,52 +10,67 @@ domain-specific language, and reasoning mechanisms.
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
-    node distance=0.7cm,
-    % Layer styles with gradient-like colors
-    layer/.style={rectangle, rounded corners=4pt, draw=#1!70, fill=#1!15,
-                  minimum width=7.5cm, minimum height=0.9cm, align=center,
-                  font=\small\bfseries},
+    node distance=0.8cm,
+    % Layer styles with professional shadows
+    layer/.style={rectangle, rounded corners=5pt, draw=#1!70, fill=#1!12,
+                  minimum width=6.8cm, minimum height=1cm, align=center,
+                  font=\small\bfseries,
+                  drop shadow={shadow xshift=0.7pt, shadow yshift=-0.7pt, opacity=0.25}},
     % Pipeline component style
-    pipe/.style={rectangle, rounded corners=2pt, draw=purple!60, fill=purple!8,
-                 minimum width=1.6cm, minimum height=0.55cm, font=\scriptsize},
+    pipe/.style={rectangle, rounded corners=3pt, draw=purple!70, fill=purple!8,
+                 minimum width=1.5cm, minimum height=0.6cm, font=\scriptsize\bfseries,
+                 drop shadow={shadow xshift=0.4pt, shadow yshift=-0.4pt, opacity=0.2}},
     % Arrow styles
-    flow/.style={->, >=stealth, thick, draw=gray!50},
-    pipeflow/.style={->, >=stealth, draw=purple!50, thick}
+    flow/.style={-{Stealth[length=2.5mm]}, thick, draw=gray!60},
+    pipeflow/.style={-{Stealth[length=2.5mm]}, draw=purple!70, thick},
+    returnflow/.style={-{Stealth[length=2.5mm]}, thick, draw=green!60!black}
 ]
-  % Main layers (top to bottom)
+  % === Main Architecture Stack ===
   \node[layer=blue] (user) {\textcolor{blue!70}{$\triangleright$} User Layer: CLI / Python API};
   \node[layer=teal, below=of user] (engine) {\textcolor{teal!70}{$\circledcirc$} Engine Layer: HsrsEngine};
-  \node[layer=purple, below=of engine] (compiler) {\textcolor{purple!70}{$\rhd$} Compiler Pipeline};
+  \node[layer=violet, below=of engine] (compiler) {\textcolor{violet!70}{$\rhd$} Compiler Pipeline};
   \node[layer=orange, below=of compiler] (ontology) {\textcolor{orange!70}{$\diamond$} Ontology Layer: Schema + Corpus};
   \node[layer=red, below=of ontology] (solver) {\textcolor{red!70}{$\bigstar$} Solver Layer: Clingo ASP};
 
-  % Main flow arrows
-  \draw[flow] (user) -- node[right, font=\tiny, gray] {query} (engine);
-  \draw[flow] (engine) -- node[right, font=\tiny, gray] {.hll} (compiler);
-  \draw[flow] (compiler) -- node[right, font=\tiny, gray] {.lp} (ontology);
-  \draw[flow] (ontology) -- node[right, font=\tiny, gray] {ground} (solver);
+  % === Downward Flow Arrows ===
+  \draw[flow] (user) -- node[right, font=\scriptsize, gray!70, xshift=2pt] {\textsf{query}} (engine);
+  \draw[flow] (engine) -- node[right, font=\scriptsize, gray!70, xshift=2pt] {\textsf{.hll}} (compiler);
+  \draw[flow] (compiler) -- node[right, font=\scriptsize, gray!70, xshift=2pt] {\textsf{.lp}} (ontology);
+  \draw[flow] (ontology) -- node[right, font=\scriptsize, gray!70, xshift=2pt] {\textsf{ground}} (solver);
 
-  % Compiler pipeline detail (to the right)
-  \node[pipe, right=1.8cm of compiler, yshift=0.4cm] (parser) {Parser};
-  \node[pipe, right=0.4cm of parser] (norm) {Normalizer};
-  \node[pipe, below=0.25cm of parser] (tc) {TypeCheck};
-  \node[pipe, right=0.4cm of tc] (emit) {Emitter};
+  % === Results Return Path (left side, clean) ===
+  \draw[returnflow]
+    (solver.west) -- ++(-0.8,0) |- (user.west)
+    node[pos=0.25, left, font=\scriptsize, green!50!black] {\textsf{results}};
 
-  \draw[pipeflow] (parser) -- (norm);
-  \draw[pipeflow] (norm) |- ($(norm.south)+(0,-0.15)$) -| (tc);
-  \draw[pipeflow] (tc) -- (emit);
+  % === Compiler Pipeline Detail (right side) ===
+  % First draw the background container
+  \begin{scope}[on background layer]
+    \fill[violet!5, rounded corners=4pt]
+      ($(compiler.east)+(1.2,1.0)$) rectangle ($(compiler.east)+(6.0,-1.0)$);
+    \draw[rounded corners=4pt, draw=violet!50, dashed, thick]
+      ($(compiler.east)+(1.2,1.0)$) rectangle ($(compiler.east)+(6.0,-1.0)$);
+  \end{scope}
 
-  % Pipeline box
-  \draw[dashed, purple!40, rounded corners=3pt]
-    ($(parser.north west)+(-0.15,0.15)$) rectangle ($(emit.south east)+(0.15,-0.15)$);
-  \node[above=0.05cm of parser.north west, anchor=south west, font=\tiny, purple!60] {HLL Compiler};
+  % Pipeline label (centered)
+  \node[font=\scriptsize\bfseries, violet!70] at ($(compiler.east)+(3.6,1.15)$) {HLL Compiler};
 
-  % Bidirectional arrow for results
-  \draw[<-, >=stealth, thick, draw=green!50]
-    ($(solver.south west)+(0.5,0)$) -- ++(0,-0.4) -| ($(user.south west)+(-0.3,0)$)
-    -- ($(user.south west)+(0,0)$) node[pos=0.3, below, font=\tiny, green!60!black] {results};
+  % Pipeline nodes - 2x2 grid with proper spacing (wider horizontal gap)
+  \node[pipe] (parser) at ($(compiler.east)+(2.0,0.5)$) {Parser};
+  \node[pipe] (norm) at ($(compiler.east)+(4.5,0.5)$) {Normalizer};
+  \node[pipe] (tc) at ($(compiler.east)+(2.0,-0.5)$) {TypeCheck};
+  \node[pipe] (emit) at ($(compiler.east)+(4.5,-0.5)$) {Emitter};
+
+  % Pipeline flow arrows - stacked 2x2 flow
+  \draw[-{Stealth[length=3mm]}, purple!80, very thick] (parser.east) -- (norm.west);
+  \draw[-{Stealth[length=3mm]}, purple!80, very thick] (parser.south) -- (tc.north);
+  \draw[-{Stealth[length=3mm]}, purple!80, very thick] (norm.south) -- (emit.north);
+  \draw[-{Stealth[length=3mm]}, purple!80, very thick] (tc.east) -- (emit.west);
+
+  % Connection line from main to detail
+  \draw[dotted, gray!50, thick] (compiler.east) -- (parser.west);
 \end{tikzpicture}
-\caption{\mistaber{} system architecture. Queries flow down through five layers; results return via the engine. The compiler pipeline (right) transforms HLL source to ASP.}
+\caption{\mistaber{} system architecture. Queries flow down through five layers; results return via the engine (left path). The HLL compiler pipeline (right) transforms domain-specific source to ASP.}
 \label{fig:architecture}
 \end{figure}
 
@@ -100,29 +115,48 @@ are extracted from stable model atoms.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-    domain/.style={ellipse, draw=#1!70, fill=#1!10, minimum width=3.2cm,
-                   minimum height=2cm, font=\small\bfseries, align=center},
-    item/.style={font=\tiny, text=#1!70}
+    % Venn diagram circles with transparency
+    venn/.style={circle, draw=#1!80, fill=#1!15, fill opacity=0.6,
+                 minimum size=3.5cm, font=\small\bfseries, text opacity=1},
+    % Labels inside domains
+    domainlabel/.style={font=\footnotesize\bfseries, text=#1!80},
+    itemlist/.style={font=\tiny, text=#1!70, align=center},
+    % Intersection labels
+    interlabel/.style={font=\scriptsize\bfseries, text=black!70,
+                       fill=white, fill opacity=0.8, text opacity=1,
+                       rounded corners=2pt, inner sep=2pt}
 ]
-  % Three overlapping domains
-  \node[domain=blue] (phys) at (-1.8, 0) {Physical};
-  \node[domain=red] (norm) at (1.8, 0) {Normative};
-  \node[domain=green!70!black] (class) at (0, 2.2) {Classification};
+  % === Three Overlapping Circles (Venn Diagram) ===
+  \node[venn=blue] (phys) at (-1.2, -0.5) {};
+  \node[venn=red!80!black] (norm) at (1.2, -0.5) {};
+  \node[venn=green!60!black] (class) at (0, 1.6) {};
 
-  % Domain contents
-  \node[item=blue, below=0.1cm of phys.center, yshift=-0.3cm] {food, vessel,\\mixture, temp};
-  \node[item=red, below=0.1cm of norm.center, yshift=-0.3cm] {rule, world,\\status, makor};
-  \node[item=green!70!black, above=0.1cm of class.center, yshift=0.2cm] {category,\\hierarchy};
+  % === Domain Labels (outside overlap areas) ===
+  \node[domainlabel=blue] at (-2.2, -1.2) {Physical};
+  \node[domainlabel=red!80!black] at (2.2, -1.2) {Normative};
+  \node[domainlabel=green!60!black] at (0, 3) {Classification};
 
-  % Intersection labels
-  \node[font=\tiny, gray] at (0, 0) {issur};
-  \node[font=\tiny, gray] at (-0.9, 1.1) {type};
-  \node[font=\tiny, gray] at (0.9, 1.1) {scope};
+  % === Domain Contents (in non-overlapping regions) ===
+  \node[itemlist=blue] at (-2, 0.2) {food, vessel,\\mixture, temp};
+  \node[itemlist=red!80!black] at (2, 0.2) {rule, world,\\status, makor};
+  \node[itemlist=green!60!black] at (0, 2.3) {category,\\hierarchy};
 
-  % Legend
-  \node[font=\scriptsize, gray, align=left] at (4, 1.5) {Domains interact:\\issur = physical + normative\\type = physical + classification\\scope = normative + classification};
+  % === Intersection Labels (in overlap regions) ===
+  \node[interlabel] at (0, -0.8) {\texttt{issur}};
+  \node[interlabel] at (-0.85, 0.8) {\texttt{type}};
+  \node[interlabel] at (0.85, 0.8) {\texttt{scope}};
+
+  % === Legend Box ===
+  \node[draw=gray!40, rounded corners=4pt, fill=gray!5,
+        font=\scriptsize, align=left, anchor=north west,
+        inner sep=6pt] at (3.2, 2.5) {
+    \textbf{Domain Interactions:}\\[2pt]
+    \texttt{issur} = physical $\cap$ normative\\
+    \texttt{type} = physical $\cap$ classification\\
+    \texttt{scope} = normative $\cap$ classification
+  };
 \end{tikzpicture}
-\caption{The three ontology domains and their interactions. Predicates often span domains: \texttt{issur} connects physical substances to normative statuses.}
+\caption{The three ontology domains as a Venn diagram showing interactions. Predicates span domains: \texttt{issur} connects physical substances to normative statuses.}
 \label{fig:ontology-domains}
 \end{figure}
 
@@ -192,26 +226,26 @@ designed for readability while compiling to ASP.
 \hll{} uses four primary directives:
 
 \begin{lstlisting}[language=ASP, caption={HLL directive examples}]
-@world mechaber {
-  % Rules for Mechaber's world
-}
+@world(mechaber)
 
-@rule basar_b_chalav {
-  @makor "YD 87:1"
-  @madrega d_oraita
+@rule(basar_b_chalav)
+@makor([sa("yd:87:1")])
+@madrega(d_oraita)
 
-  assur(mix(X, Y), achiila) :-
-    isa(X, beheima),
-    isa(Y, chalav).
-}
+asserts(mechaber, issur(achiila, M, d_oraita)) :-
+    is_mixture(M),
+    has_component(M, X), isa(X, beheima),
+    has_component(M, Y), isa(Y, chalav).
 \end{lstlisting}
 
 \begin{itemize}
-  \item \texttt{@world}: Declares a possible world (authority)
-  \item \texttt{@rule}: Names a rule with mandatory metadata
-  \item \texttt{@makor}: Source citation (required)
-  \item \texttt{@madrega}: Normative level (d\_oraita, d\_rabanan, minhag, chumra)
+  \item \texttt{@world(id)}: Declares a possible world (authority)
+  \item \texttt{@rule(id)}: Names a rule with mandatory metadata
+  \item \texttt{@makor([sources])}: Source citations as typed list, e.g., \texttt{sa("yd:87:1")} for Shulchan Aruch
+  \item \texttt{@madrega(level)}: Normative level (d\_oraita, d\_rabanan, minhag, chumra)
 \end{itemize}
+
+See \Cref{app:grammar} for the complete formal grammar specification.
 
 \paragraph{Surface Syntax Expansions}
 \hll{} desugars readable forms to explicit predicates:
@@ -227,7 +261,7 @@ designed for readability while compiling to ASP.
 \texttt{assur(X, A)} & \texttt{has\_status(X, assur, A)} \\
 \texttt{mutar(X, A)} & \texttt{has\_status(X, mutar, A)} \\
 \texttt{isa(X, C)} & \texttt{food\_instance(X, C)} \\
-\texttt{mix(X, Y)} & \texttt{mixture(M), component(M, X), component(M, Y)} \\
+\texttt{mix(X, Y)} & \texttt{is\_mixture(M), has\_component(M, X), has\_component(M, Y)} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -269,34 +303,63 @@ The 7-world DAG captures major halachic traditions:
 \begin{figure}[h]
 \centering
 \begin{tikzpicture}[
-    node distance=1.2cm and 1.5cm,
-    world/.style={circle, draw, minimum size=0.8cm, font=\footnotesize}
+    % Professional circular node styles with color coding
+    tier1/.style={circle, draw=gray!80, fill=gray!15, minimum size=1cm,
+                  font=\footnotesize\bfseries,
+                  drop shadow={shadow xshift=0.4pt, shadow yshift=-0.4pt, opacity=0.2}},
+    tier2/.style={circle, draw=blue!70, fill=blue!10, minimum size=1cm,
+                  font=\footnotesize\bfseries,
+                  drop shadow={shadow xshift=0.4pt, shadow yshift=-0.4pt, opacity=0.2}},
+    tier3/.style={circle, draw=green!60!black, fill=green!10, minimum size=1cm,
+                  font=\footnotesize\bfseries,
+                  drop shadow={shadow xshift=0.4pt, shadow yshift=-0.4pt, opacity=0.2}},
+    % Arrow styles
+    inherit/.style={-{Stealth[length=2mm]}, thick, draw=gray!60},
+    diamond/.style={-{Stealth[length=2mm]}, thick, draw=orange!70, densely dashed}
 ]
-  % Tier 1: Base
-  \node[world] (base) {B};
+  % === TIER 1: Base ===
+  \node[tier1] (base) at (0, 0) {B};
 
-  % Tier 2: Primary authorities (all from base)
-  \node[world, above left=1.3cm and 0.8cm of base] (mech) {M};
-  \node[world, above=1.3cm of base] (rema) {R};
-  \node[world, above right=1.3cm and 0.8cm of base] (gra) {G};
+  % === TIER 2: Classical Authorities ===
+  \node[tier2] (mech) at (-2.2, 1.8) {M};
+  \node[tier2] (rema) at (0, 1.8) {R};
+  \node[tier2] (gra) at (2.2, 1.8) {G};
 
-  % Tier 3: Modern authorities
-  \node[world, above=1.2cm of mech] (syo) {YO};
-  \node[world, above=1.2cm of rema] (amb) {MB};
-  \node[world, above right=1.2cm and 0.3cm of rema] (aah) {AH};
+  % === TIER 3: Modern Traditions ===
+  \node[tier3] (syo) at (-2.2, 3.6) {YO};
+  \node[tier3] (amb) at (0, 3.6) {MB};
+  \node[tier3] (aah) at (2.2, 3.6) {AH};
 
-  % Tier 2 arrows (from base)
-  \draw[->] (mech) -- (base);
-  \draw[->] (rema) -- (base);
-  \draw[->] (gra) -- (base);
+  % === Inheritance Arrows (child → parent) ===
+  % Tier 2 → Tier 1
+  \draw[inherit] (mech) -- (base);
+  \draw[inherit] (rema) -- (base);
+  \draw[inherit] (gra) -- (base);
 
-  % Tier 3 arrows
-  \draw[->] (syo) -- (mech);   % Sefardi from Mechaber only
-  \draw[->] (amb) -- (rema);   % MB from Rema only
-  \draw[->] (aah) -- (rema);   % AH from Rema
-  \draw[->] (aah) -- (gra);    % AH also from Gra (diamond)
+  % Tier 3 → Tier 2
+  \draw[inherit] (syo) -- (mech);
+  \draw[inherit] (amb) -- (rema);
+  \draw[inherit] (aah) -- (rema);
+  \draw[diamond] (aah) -- (gra);  % Diamond inheritance
+
+  % === Legend ===
+  \node[font=\tiny, anchor=north west, align=left] at (3.5, 3.8) {
+    \textbf{Legend:}\\
+    B = Base\\
+    M = Mechaber\\
+    R = Rema\\
+    G = Gra\\
+    YO = Sefardi-YO\\
+    MB = Ashk-MB\\
+    AH = Ashk-AH
+  };
+
+  % === Tier indicators ===
+  \node[font=\tiny\itshape, gray] at (-3.5, 0) {Tier 1};
+  \node[font=\tiny\itshape, blue!70] at (-3.5, 1.8) {Tier 2};
+  \node[font=\tiny\itshape, green!60!black] at (-3.5, 3.6) {Tier 3};
 \end{tikzpicture}
-\caption{World inheritance DAG. B=Base, M=Mechaber, R=Rema, G=Gra, MB=Ashk-MB, AH=Ashk-AH, YO=Sefardi-YO. Arrows point from child to parent (accessibility direction).}
+\caption{World inheritance DAG with color-coded tiers. Solid arrows indicate single inheritance; the dashed orange arrow shows diamond inheritance (AH inherits from both R and G).}
 \label{fig:worlds}
 \end{figure}
 
@@ -471,46 +534,51 @@ doubts stringently---a methodological stance reflected in their safek policies.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-    node distance=0.8cm and 1.5cm,
-    % Node styles
-    start/.style={ellipse, draw=gray!70, fill=gray!10, minimum width=1.8cm,
-                  minimum height=0.7cm, font=\scriptsize},
-    decision/.style={diamond, draw=orange!70, fill=orange!10, minimum width=1.5cm,
-                     minimum height=1cm, font=\scriptsize, inner sep=1pt, aspect=2},
-    action/.style={rectangle, rounded corners=2pt, draw=blue!70, fill=blue!10,
-                   minimum width=1.8cm, minimum height=0.6cm, font=\scriptsize},
-    result/.style={rectangle, rounded corners=2pt, draw=green!70!black, fill=green!10,
-                   minimum width=1.6cm, minimum height=0.6cm, font=\scriptsize\bfseries},
-    % Arrow style
-    arr/.style={->, >=stealth, thick, draw=gray!60}
+    node distance=1.4cm and 2.5cm,
+    % Professional node styles
+    start/.style={ellipse, draw=gray!70, fill=gray!10, minimum width=2.4cm,
+                  minimum height=0.9cm, font=\scriptsize\bfseries,
+                  drop shadow={shadow xshift=0.4pt, shadow yshift=-0.4pt, opacity=0.2}},
+    decision/.style={diamond, draw=orange!70, fill=orange!8, minimum width=2cm,
+                     minimum height=1.3cm, font=\scriptsize\bfseries, inner sep=2pt,
+                     aspect=2.5, align=center,
+                     drop shadow={shadow xshift=0.4pt, shadow yshift=-0.4pt, opacity=0.2}},
+    result/.style={rectangle, rounded corners=4pt, draw=#1!70, fill=#1!10,
+                   minimum width=2.2cm, minimum height=0.9cm, font=\scriptsize\bfseries,
+                   drop shadow={shadow xshift=0.4pt, shadow yshift=-0.4pt, opacity=0.2}},
+    % Arrow and label styles
+    arr/.style={-{Stealth[length=2.5mm]}, thick, draw=gray!60},
+    yeslabel/.style={font=\scriptsize\bfseries, text=green!50!black, fill=white, inner sep=2pt, rounded corners=1pt},
+    nolabel/.style={font=\scriptsize\bfseries, text=red!60!black, fill=white, inner sep=2pt, rounded corners=1pt}
 ]
-  % Start
-  \node[start] (start) {Safek Detected};
+  % === Row 1: Start ===
+  \node[start] (start) at (0, 0) {Safek Detected};
 
-  % First decision: sfek sfeika?
-  \node[decision, below=0.7cm of start] (ss) {Sfek\\Sfeika?};
+  % === Row 2: Sfek Sfeika decision ===
+  \node[decision] (ss) at (0, -1.8) {Sfek\\Sfeika?};
+  \node[result=green!60!black] (mutar) at (4, -1.8) {Mutar};
 
-  % Second decision: madrega level
-  \node[decision, below left=0.8cm and 1.2cm of ss] (level) {D'oraita?};
+  % === Row 3: D'oraita decision ===
+  \node[decision] (level) at (0, -4) {D'oraita?};
 
-  % Third decision: world policy
-  \node[decision, below right=0.8cm and 0.3cm of level] (policy) {World\\Strict?};
+  % === Row 4: World Strict decision (offset right) ===
+  \node[decision] (policy) at (2.5, -6.2) {World\\Strict?};
 
-  % Results
-  \node[result, below left=0.7cm and 0.3cm of policy] (kula) {L'kula};
-  \node[result, below right=0.7cm and 0.3cm of policy] (chumra) {L'chumra};
-  \node[result, right=1.5cm of ss] (ssresult) {Mutar};
+  % === Row 5: Final results (well-spaced) ===
+  \node[result=green!60!black] (chumra1) at (-2, -6.2) {L'chumra};
+  \node[result=blue] (kula) at (1, -8.2) {L'kula};
+  \node[result=green!60!black] (chumra2) at (4, -8.2) {L'chumra};
 
-  % Arrows
+  % === Arrows with clear labels ===
   \draw[arr] (start) -- (ss);
-  \draw[arr] (ss) -- node[left, font=\tiny] {no} (level);
-  \draw[arr] (ss) -- node[above, font=\tiny] {yes} (ssresult);
-  \draw[arr] (level) -- node[left, font=\tiny] {no (d'rabanan)} (policy);
-  \draw[arr] (level.south) -- ++(0,-0.4) -| node[pos=0.25, below, font=\tiny] {yes} (chumra);
-  \draw[arr] (policy) -- node[left, font=\tiny] {no} (kula);
-  \draw[arr] (policy) -- node[right, font=\tiny] {yes} (chumra);
+  \draw[arr] (ss) -- node[yeslabel, above] {yes} (mutar);
+  \draw[arr] (ss) -- node[nolabel, left] {no} (level);
+  \draw[arr] (level) -- node[yeslabel, above left] {yes} (chumra1);
+  \draw[arr] (level) -- node[nolabel, above right, pos=0.4] {no} (policy);
+  \draw[arr] (policy) -- node[nolabel, above left] {no} (kula);
+  \draw[arr] (policy) -- node[yeslabel, above right] {yes} (chumra2);
 \end{tikzpicture}
-\caption{Safek resolution flowchart. Double-doubt (sfek sfeika) permits leniency; otherwise, resolution depends on madrega level and world-specific policy.}
+\caption{Safek resolution flowchart. Double-doubt (sfek sfeika) immediately permits; single doubt resolution depends on normative level (d'oraita always strict) and world-specific policy for rabbinic matters.}
 \label{fig:safek-flow}
 \end{figure}
 

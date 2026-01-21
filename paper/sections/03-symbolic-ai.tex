@@ -44,7 +44,7 @@ Logical reasoning & Token prediction $\neq$ modus ponens, transitivity, or other
 \addlinespace
 Negation-as-failure & Closed World Assumption has no autoregressive equivalent \\
 \addlinespace
-Provenance integrity & Hallucination is architectural---cannot guarantee cited sources exist \\
+Provenance integrity & Current approaches cannot guarantee cited sources exist or are accurately quoted \\
 \addlinespace
 Formal verification & Black box with no proof certificates \\
 \addlinespace
@@ -82,11 +82,13 @@ This requires: (1) class membership, (2) universal rule application,
 (3) conjunction identification, (4) modus ponens. LLMs approximate this
 statistically but cannot \emph{guarantee} correct inference.
 
-\paragraph{Provenance Failure}
+\paragraph{Provenance Challenges}
 When \mistaber{} reports ``prohibited per Shulchan Aruch YD 87:1'', this is
-verifiable---the rule exists and the derivation is traceable. LLMs
-routinely cite non-existent sources or misattribute positions. For normative
-systems, false provenance is not a minor error but a category failure.
+verifiable---the rule exists and the derivation is traceable. Current LLM
+approaches, even with RAG, can cite non-existent sources or misattribute
+positions~\cite{ji2023hallucination}. While constrained generation and
+verification layers can mitigate this, normative systems demand guarantees
+that current practice cannot reliably provide.
 
 \paragraph{Closed World Assumption}
 Halachic reasoning often requires: ``If no permission is stated, it is prohibited.''

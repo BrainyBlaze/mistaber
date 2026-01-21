@@ -37,7 +37,7 @@ qualification, and jurisdictional annotation. However, LegalRuleML's design
 targets legislative and regulatory texts where normative authority is
 institutional and hierarchical. The standard provides no mechanism for
 representing the interpretive pluralism central to traditional legal systems
-like halakha, where authority derives from scholarly acceptance rather than
+like halacha, where authority derives from scholarly acceptance rather than
 institutional promulgation.
 
 Akoma Ntoso~\cite{akomantoso2018} addresses legal document markup with
@@ -65,8 +65,7 @@ extensions fundamentally mismodel this pluralism.
 \paragraph{Recent Neuro-Symbolic Approaches.}
 The emergence of large language models has prompted hybrid architectures
 that combine neural text understanding with symbolic reasoning.
-Stanford's CodeX project has explored neuro-symbolic approaches to statutory
-employs explainable AI tools for legal case reasoning~\cite{atreja2023xai},
+Recent work employs explainable AI tools for legal case reasoning~\cite{atreja2023xai},
 using computational argumentation to achieve 97\% accuracy on European
 Court of Human Rights cases. Similarly, recent work
 on multi-agent verifiable reasoning~\cite{li2024verifiable} employs
@@ -202,7 +201,7 @@ and associated obligations can differ across interpretive authorities,
 requiring the ontology itself to be parameterized by world.
 
 \paragraph{The Talmudic Logic Project.}
-The most relevant prior work for computational halakha is the Talmudic
+The most relevant prior work for computational halacha is the Talmudic
 Logic Project of Gabbay, Abraham, and Schild~\cite{gabbay2008talmudic,abraham2009talmudic,gabbay2019talmudic},
 which analyzed Talmudic argumentation patterns using formal logic. This
 decade-long effort produced taxonomies of argument forms (kal va-chomer,
@@ -229,10 +228,10 @@ enumerates all valid interpretive positions rather than selecting one.
 %==============================================================================
 
 Digital access to Jewish texts has advanced dramatically, but computational
-\emph{reasoning} about halakha remains largely unexplored.
+\emph{reasoning} about halacha remains largely unexplored.
 
 \paragraph{Text Access and Retrieval.}
-The Bar-Ilan Responsa Project~\cite{choueka1989responsa,responsa2020},
+The Bar-Ilan Responsa Project~\cite{choueka1980responsa,responsa2020},
 initiated in 1963, pioneered full-text search for Hebrew religious texts
 long before modern search engines existed. Its contribution to making
 halakhic literature accessible cannot be overstated. Sefaria~\cite{sefaria2017}
@@ -259,9 +258,9 @@ models can assist with text understanding but do not perform formal
 reasoning---they generate plausible continuations, not valid inferences.
 
 \paragraph{Formal Methods for Religious Law.}
-Limited work has applied formal methods to halakha specifically. The
+Limited work has applied formal methods to halacha specifically. The
 Talmudic Logic Project (discussed above) provided theoretical foundations.
-Computational halakha implementations have focused on specific domains:
+Computational halacha implementations have focused on specific domains:
 calendar calculations (luach), kashrut checking for food ingredients,
 Shabbat boundary determination (eruvin). These domain-specific tools
 encode particular rules but do not provide general-purpose reasoning
@@ -272,8 +271,8 @@ multiple schools (madhhabs) and has received some computational attention,
 though without the multi-authority formalization we propose.
 
 \paragraph{Gap Addressed by Mistaber.}
-Mistaber is the first system providing \emph{formal reasoning} capabilities
-for halakha, as opposed to text access, NLP analysis, or domain-specific
+To our knowledge, Mistaber is the first system providing \emph{formal deductive reasoning}
+capabilities for halacha, as opposed to text access, NLP analysis, or domain-specific
 calculations. Our system can derive novel conclusions, identify conflicts
 across authorities, and trace the provenance of rulings through the
 interpretive tradition---while preserving the essential plurality of
@@ -354,7 +353,7 @@ interpretive positions---the system's output \emph{is} the set of
 valid positions, not a selection from them.
 
 \item \textbf{Design for religious legal traditions}: Mistaber's semantics
-reflect the epistemological commitments of halakha: interpretive continuity,
+reflect the epistemological commitments of halacha: interpretive continuity,
 multiple valid positions, and authority derived from learning rather than
 legislation.
 \end{enumerate}

@@ -1,7 +1,7 @@
 \section{Evaluation}
 \label{sec:evaluation}
 
-We evaluate Mistaber along three dimensions: coverage of the halakhic domain,
+We evaluate Mistaber along three dimensions: coverage of the halachic domain,
 correctness of encoded rules, and the system's ability to capture interpretive
 disagreements across decisors and commentators. This section presents quantitative
 metrics demonstrating the breadth and depth of our implementation.
@@ -9,9 +9,9 @@ metrics demonstrating the breadth and depth of our implementation.
 \subsection{Coverage Analysis}
 \label{sec:eval-coverage}
 
-Coverage analysis measures the extent to which Mistaber captures the halakhic
+Coverage analysis measures the extent to which Mistaber captures the halachic
 domain of \textit{basar b'chalav} (meat and dairy mixtures). We report on domain
-scope, test coverage, encoding status, and ontology metrics.
+scope, test validation results, encoding status, and ontology metrics.
 
 \paragraph{Domain Scope}
 The current implementation encodes Yoreh De'ah 87, the foundational \textit{siman}
@@ -22,21 +22,23 @@ practical relevance to contemporary observance.
 The encoded corpus includes:
 \begin{itemize}
     \item \textbf{Primary sources:} Yoreh De'ah 87 containing approximately
-          100 distinct halakhic rules from the Mechaber and Rema
+          100 distinct halachic rules from the Mechaber and Rema
     \item \textbf{Worlds:} Seven Kripke worlds representing major decisor positions
           (base, mechaber, rema, gra, ashk\_mb, ashk\_ah, sefardi\_yo)
     \item \textbf{Commentators:} Two major Acharonim---Shach and Taz---whose
           interpretations are modeled as epistemic overlays
 \end{itemize}
 
-\paragraph{Test Coverage}
+\paragraph{Test Suite Validation}
 We employ a comprehensive test suite to validate encoding correctness and
-cross-world consistency. Table~\ref{tab:test-coverage} summarizes the test metrics.
+cross-world consistency. Each test case specifies a scenario (food items, mixtures,
+world context) and expected normative status, derived from our encoding of primary
+sources. Table~\ref{tab:test-results} summarizes the validation results.
 
 \begin{table}[htbp]
 \centering
-\caption{Test Coverage Metrics}
-\label{tab:test-coverage}
+\caption{Test Suite Results}
+\label{tab:test-results}
 \begin{tabular}{lr}
 \toprule
 \textbf{Metric} & \textbf{Value} \\
@@ -46,16 +48,22 @@ Passing tests & 493 \\
 Skipped tests & 2 \\
 Pass rate & 99.6\% \\
 \midrule
-World coverage & 7/7 (100\%) \\
-Commentator coverage & 2/2 (100\%) \\
+Worlds tested & 7/7 (100\%) \\
+Commentators tested & 2/2 (100\%) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The two skipped tests correspond to edge cases involving Kripke accessibility
-relations that require additional theoretical work on epistemic closure properties.
-The high pass rate reflects both encoding accuracy and the rigor of our
-test-driven development methodology.
+\textbf{Note:} This is \emph{internal consistency validation}---tests verify that our
+encoding produces results matching our interpretation of the sources. External
+validation (e.g., blind expert review) is planned for future work.
+
+The two skipped tests correspond to edge cases involving epistemic closure
+properties of the Kripke accessibility relation. These cases expose a theoretical
+limitation: when a world inherits from multiple parents with conflicting status
+assignments, the current resolution strategy may not match all intuitions about
+authority precedence. We flag these for future investigation rather than encode
+a potentially contentious default.
 
 \paragraph{Encoding Status by Se'if}
 Table~\ref{tab:encoding-status} details the encoding status for Yoreh De'ah 87,
@@ -85,7 +93,7 @@ whether the \textit{se'if} (subsection) has been fully encoded for the given dec
 \end{table}
 
 \paragraph{Ontology Metrics}
-The Mistaber ontology provides the formal vocabulary for encoding halakhic concepts.
+The Mistaber ontology provides the formal vocabulary for encoding halachic concepts.
 Table~\ref{tab:ontology-metrics} summarizes the ontology's scope.
 
 \begin{table}[htbp]
@@ -118,9 +126,9 @@ enumeration categories encode closed-world classifications including food types
 \label{sec:eval-cases}
 
 We present four case studies demonstrating \mistaber{}'s reasoning capabilities across
-the spectrum of halakhic scenarios: universal agreement, cross-authority machloket,
+the spectrum of halachic scenarios: universal agreement, cross-authority machloket,
 safek resolution, and commentator interpretation. These cases illustrate the system's
-ability to derive correct conclusions while preserving the plurality of halakhic opinion.
+ability to derive correct conclusions while preserving the plurality of halachic opinion.
 
 \paragraph{Case Study 1: Universal Agreement (Beheima + Chalav)}
 
@@ -129,12 +137,12 @@ with milk (\textit{chalav})---the paradigmatic \textit{basar b'chalav} prohibiti
 We query: \emph{Is a mixture of beef and milk permitted for eating?}
 
 \begin{lstlisting}[language=ASP, caption={Query scenario for beheima + chalav}]
-food(beef_portion).  food(cow_milk).
+is_food(beef_portion).  is_food(cow_milk).
 food_type(beef_portion, beheima).
 food_type(cow_milk, chalav).
-mixture(beef_milk_mix).
-contains(beef_milk_mix, beef_portion).
-contains(beef_milk_mix, cow_milk).
+is_mixture(beef_milk_mix).
+has_component(beef_milk_mix, beef_portion).
+has_component(beef_milk_mix, cow_milk).
 \end{lstlisting}
 
 Table~\ref{tab:case1-results} shows the results across all seven worlds.
@@ -171,15 +179,15 @@ Fish (\textit{dag}) with dairy presents the key machloket demonstrating cross-au
 disagreement. We query: \emph{Is a mixture of salmon and cream permitted?}
 
 \begin{lstlisting}[language=ASP, caption={Query scenario for dag + chalav}]
-food(salmon_fillet).  food(cream).
+is_food(salmon_fillet).  is_food(cream).
 food_type(salmon_fillet, dag).
 food_type(cream, chalav).
-mixture(fish_dairy_mix).
-contains(fish_dairy_mix, salmon_fillet).
-contains(fish_dairy_mix, cream).
+is_mixture(fish_dairy_mix).
+has_component(fish_dairy_mix, salmon_fillet).
+has_component(fish_dairy_mix, cream).
 \end{lstlisting}
 
-Table~\ref{tab:case2-results} reveals the halakhic divergence.
+Table~\ref{tab:case2-results} reveals the halachic divergence.
 
 \begin{table}[htbp]
 \centering
@@ -215,7 +223,7 @@ The system correctly derives:
 This case study validates the override mechanism: the Rema's explicit permission
 prevents inheritance of the Mechaber's prohibition, while the Sefardi world (sefardi\_yo)
 inherits the prohibition from its Mechaber ancestor. The system enables querying
-``According to whom?''---a fundamental requirement for practical halakhic guidance.
+``According to whom?''---a fundamental requirement for practical halachic guidance.
 
 \paragraph{Case Study 3: Safek Resolution}
 
@@ -224,13 +232,13 @@ dairy ingredient. The ingredient might be actual milk or might be a pareve subst
 This generates a \textit{safek}---is the mixture prohibited?
 
 \begin{lstlisting}[language=ASP, caption={Safek scenario with uncertain ingredient}]
-food(meat_dish).  food(unknown_white).
+is_food(meat_dish).  is_food(unknown_white).
 food_type(meat_dish, beheima).
 % unknown_white: might be chalav, might be pareve
 unknown_food_type(unknown_white).
-mixture(uncertain_mix).
-contains(uncertain_mix, meat_dish).
-contains(uncertain_mix, unknown_white).
+is_mixture(uncertain_mix).
+has_component(uncertain_mix, meat_dish).
+has_component(uncertain_mix, unknown_white).
 \end{lstlisting}
 
 Under Open World Assumption, the food type of \texttt{unknown\_white} is genuinely
@@ -334,7 +342,7 @@ Interpretation overlay & 61 & 15 & 76 \\
 
 The system scales linearly with ontology size for grounding and remains constant
 for solving within our domain, as the number of stable models is bounded by the
-deterministic nature of halakhic reasoning (typically one model per world configuration).
+deterministic nature of halachic reasoning (typically one model per world configuration).
 
 \paragraph{Summary}
 
@@ -350,6 +358,6 @@ These four case studies demonstrate \mistaber{}'s core capabilities:
           level, enabling exploration of interpretive variants
 \end{enumerate}
 
-Together, these capabilities address the core challenge of computational halakha:
+Together, these capabilities address the core challenge of computational halacha:
 modeling a legal system where multiple authoritative opinions coexist, inheritance
-is non-monotonic, and uncertainty must be resolved according to meta-halakhic principles.
+is non-monotonic, and uncertainty must be resolved according to meta-halachic principles.

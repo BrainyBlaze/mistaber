@@ -30,48 +30,60 @@ This creates an inheritance hierarchy:
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-    node distance=1.4cm and 1.8cm,
-    % Tier styling with colors
-    tier1/.style={rectangle, rounded corners=3pt, draw=black!70, fill=gray!20,
-                  minimum width=2.2cm, minimum height=0.8cm, font=\small\bfseries},
-    tier2/.style={rectangle, rounded corners=3pt, draw=blue!70, fill=blue!10,
-                  minimum width=2.2cm, minimum height=0.8cm, font=\small\bfseries},
-    tier3/.style={rectangle, rounded corners=3pt, draw=green!70!black, fill=green!10,
-                  minimum width=2.2cm, minimum height=0.8cm, font=\small\bfseries},
+    % Professional node styling
+    base/.style={rectangle, rounded corners=4pt, draw=black!80, fill=gray!15,
+                 minimum width=2.4cm, minimum height=0.9cm, font=\small\bfseries,
+                 drop shadow={shadow xshift=0.5pt, shadow yshift=-0.5pt, opacity=0.3}},
+    classical/.style={rectangle, rounded corners=4pt, draw=blue!70, fill=blue!8,
+                      minimum width=2.4cm, minimum height=0.9cm, font=\small\bfseries,
+                      drop shadow={shadow xshift=0.5pt, shadow yshift=-0.5pt, opacity=0.3}},
+    modern/.style={rectangle, rounded corners=4pt, draw=green!60!black, fill=green!8,
+                   minimum width=2.4cm, minimum height=0.9cm, font=\small\bfseries,
+                   drop shadow={shadow xshift=0.5pt, shadow yshift=-0.5pt, opacity=0.3}},
     % Arrow styling
-    inherit/.style={->, >=stealth, thick, draw=gray!60},
-    diamond/.style={->, >=stealth, thick, draw=orange!70, dashed}
+    inherit/.style={-{Stealth[length=2.5mm]}, thick, draw=gray!70},
+    diamond/.style={-{Stealth[length=2.5mm]}, thick, draw=orange!80, densely dashed},
+    % Tier label styling
+    tierlabel/.style={font=\footnotesize\itshape, anchor=west}
 ]
-  % Tier 1: Base (common ground)
-  \node[tier1] (base) {Base};
+  % === TIER 1: Base ===
+  \node[base] (base) at (0, 0) {Base};
 
-  % Tier 2: Primary authorities (all inherit from base only)
-  \node[tier2, above left=1.6cm and 1cm of base] (mechaber) {Mechaber};
-  \node[tier2, above=1.6cm of base] (rema) {Rema};
-  \node[tier2, above right=1.6cm and 1cm of base] (gra) {Gra};
+  % === TIER 2: Classical Authorities ===
+  \node[classical] (mechaber) at (-3.2, 2) {Mechaber};
+  \node[classical] (rema) at (0, 2) {Rema};
+  \node[classical] (gra) at (3.2, 2) {Gra};
 
-  % Tier 3: Modern authorities
-  \node[tier3, above=1.3cm of mechaber] (sef_yo) {Sefardi-YO};
-  \node[tier3, above=1.3cm of rema] (ashk_mb) {Ashk-MB};
-  \node[tier3, above right=1.3cm and 0.4cm of gra] (ashk_ah) {Ashk-AH};
+  % === TIER 3: Modern Traditions ===
+  \node[modern] (sefardi) at (-3.2, 4) {Sefardi-YO};
+  \node[modern] (ashk_mb) at (0, 4) {Ashk-MB};
+  \node[modern] (ashk_ah) at (3.2, 4) {Ashk-AH};
 
-  % Tier 2 inheritance (all from base)
+  % === Inheritance Arrows (child → parent) ===
+  % Tier 2 → Tier 1
   \draw[inherit] (mechaber) -- (base);
   \draw[inherit] (rema) -- (base);
   \draw[inherit] (gra) -- (base);
 
-  % Tier 3 inheritance
-  \draw[inherit] (sef_yo) -- (mechaber);
+  % Tier 3 → Tier 2
+  \draw[inherit] (sefardi) -- (mechaber);
   \draw[inherit] (ashk_mb) -- (rema);
   \draw[inherit] (ashk_ah) -- (rema);
   \draw[diamond] (ashk_ah) -- (gra);  % Diamond inheritance
 
-  % Tier labels on the right
-  \node[right=3.5cm of base, gray, font=\footnotesize\itshape] {Tier 1: Common Ground};
-  \node[right=3.5cm of rema, blue!70, font=\footnotesize\itshape] {Tier 2: Classical Authorities};
-  \node[right=3.5cm of ashk_mb, green!60!black, font=\footnotesize\itshape] {Tier 3: Modern Traditions};
+  % === Tier Labels (right side, well-spaced) ===
+  \node[tierlabel, gray!80] at (5.5, 0) {Tier 1: Common Ground};
+  \node[tierlabel, blue!70] at (5.5, 2) {Tier 2: Classical Authorities};
+  \node[tierlabel, green!50!black] at (5.5, 4) {Tier 3: Modern Traditions};
+
+  % === Decorative tier background bands ===
+  \begin{scope}[on background layer]
+    \fill[gray!8, rounded corners=3pt] (-4.8, -0.6) rectangle (4.8, 0.6);
+    \fill[blue!5, rounded corners=3pt] (-4.8, 1.4) rectangle (4.8, 2.6);
+    \fill[green!5, rounded corners=3pt] (-4.8, 3.4) rectangle (4.8, 4.6);
+  \end{scope}
 \end{tikzpicture}
-\caption{Authority world inheritance hierarchy. Solid arrows show single inheritance; dashed orange arrow shows diamond inheritance (Ashk-AH inherits from both Rema and Gra). Mechaber = R.\ Yosef Karo (Sephardic), Rema = R.\ Moshe Isserles (Ashkenazic), Gra = Vilna Gaon.}
+\caption{Authority world inheritance hierarchy. Solid arrows indicate single inheritance; the dashed orange arrow shows diamond inheritance (Ashk-AH inherits from both Rema and Gra). Mechaber = R.\ Yosef Karo (Sephardic), Rema = R.\ Moshe Isserles (Ashkenazic), Gra = Vilna Gaon, Ashk-MB = Ashkenazi tradition following the Mishna Berura (R.\ Yisrael Meir Kagan), Ashk-AH = Ashkenazi tradition following the Aruch HaShulchan (R.\ Yechiel Michel Epstein), Sefardi-YO = Sephardic tradition following R.\ Ovadia Yosef. While the Mishna Berura primarily comments on Orach Chaim, ``Ashk-MB'' here represents the broader stringent Ashkenazi approach that the Chofetz Chaim's methodology exemplifies, applied to Yoreh De'ah matters through associated rulings.}
 \label{fig:world-hierarchy}
 \end{figure}
 
@@ -202,8 +214,11 @@ Key features relevant to \mistaber{}:
 
 \paragraph{Negation-as-Failure (NAF)}
 If a fact cannot be derived, it is assumed false (Closed World Assumption).
-This matches halachic reasoning where ``if not explicitly permitted, prohibited''
-for certain categories.
+For prohibition predicates, this yields permission-default semantics:
+``if not prohibited, permitted''---reflecting the halakhic principle
+\emph{kol davar shelo ne'esar, mutar} (anything not forbidden is permitted).
+Note that \mistaber{} classifies predicates individually as CWA or OWA
+depending on domain requirements (\Cref{sec:system-ontology}).
 
 \paragraph{Non-monotonicity}
 Adding information can invalidate previous conclusions---essential for

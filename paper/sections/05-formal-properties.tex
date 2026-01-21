@@ -112,8 +112,11 @@ only fact lookup; (b) the recursive case strictly decreases along the finite
 DAG (from child to parent); (c) transitive closure over a finite DAG is bounded.
 
 \clingo{}'s grounding phase is polynomial in the Herbrand base size, and solving
-for stratified programs is polynomial in the grounded program size. Total
-complexity is $O(n^5 \cdot |W|)$ where $n$ bounds domain cardinality.
+for stratified programs is polynomial in the grounded program size. The grounding
+phase produces $O(n^5 \cdot |W|)$ atoms; the solving phase is $O(\text{grounding}^2)$
+in the worst case, yielding total complexity $O(n^{10})$ for fixed $|W|$.
+See Appendix~\ref{app:proofs-complexity} for detailed analysis. While the exponent
+is large, typical halachic knowledge bases have small $n$, making this tractable.
 \end{proof}
 
 \begin{theorem}[Decidability]
@@ -154,9 +157,10 @@ with respect to the size of the instance data.
 \end{corollary}
 
 This follows directly from the stratified nature of the program, which places
-it in the polynomial-time fragment of ASP. The practical import is that adding
-new food instances, mixtures, or rule citations scales linearly, while the
-world structure and inheritance semantics contribute only constant overhead.
+it in the polynomial-time fragment of ASP. The practical import is that
+the world structure and inheritance semantics contribute only constant overhead
+(since $|W|$ is fixed by the ontology), while adding new instance data
+(food items, mixtures, rules) scales polynomially.
 
 \subsection{Confluence of Inheritance}
 \label{sec:proofs-confluence}
