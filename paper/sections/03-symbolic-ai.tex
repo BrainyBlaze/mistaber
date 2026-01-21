@@ -26,36 +26,8 @@ rigorous normative reasoning.
 \subsection{Fundamental Limitations for Normative Reasoning}
 \label{sec:symbolic-limitations}
 
-\begin{table}[t]
-\centering
-\caption{LLM+RAG Limitations for Normative Reasoning}
-\label{tab:llm-limitations}
-\begin{tabular}{@{}lp{6cm}@{}}
-\toprule
-\textbf{Requirement} & \textbf{LLM+RAG Failure Mode} \\
-\midrule
-Determinism & Temperature variance, prompt sensitivity---same question yields different answers \\
-\addlinespace
-Context capacity & Full reasoning chain (sources $\to$ principles $\to$ application) exceeds any context window \\
-\addlinespace
-World model persistence & No mechanism for tracking ``I follow Ashkenazi tradition'' across queries \\
-\addlinespace
-Logical reasoning & Token prediction $\neq$ modus ponens, transitivity, or other inference rules \\
-\addlinespace
-Negation-as-failure & Closed World Assumption has no autoregressive equivalent \\
-\addlinespace
-Provenance integrity & Current approaches cannot guarantee cited sources exist or are accurately quoted \\
-\addlinespace
-Formal verification & Black box with no proof certificates \\
-\addlinespace
-Combinatorial retrieval & Multi-factor queries (substance + temperature + vessel + authority) defeat chunking \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\Cref{tab:llm-limitations} summarizes the fundamental mismatches between
-LLM capabilities and normative reasoning requirements. We elaborate on
-the most critical:
+LLMs fail on every requirement for rigorous normative reasoning.
+We elaborate on the most critical limitations (summarized in \Cref{tab:llm-limitations}):
 
 \paragraph{Non-Determinism}
 Normative systems require that identical queries yield identical answers.
@@ -95,6 +67,33 @@ Halachic reasoning often requires: ``If no permission is stated, it is prohibite
 This Closed World Assumption is native to ASP (negation-as-failure) but has
 no equivalent in autoregressive generation. An LLM cannot reliably reason
 about the \emph{absence} of information.
+
+\begin{table}[htbp]
+\centering
+\caption{LLM+RAG Limitations for Normative Reasoning}
+\label{tab:llm-limitations}
+\begin{tabular}{@{}lp{6cm}@{}}
+\toprule
+\textbf{Requirement} & \textbf{LLM+RAG Failure Mode} \\
+\midrule
+Determinism & Temperature variance, prompt sensitivity---same question yields different answers \\
+\addlinespace
+Context capacity & Full reasoning chain (sources $\to$ principles $\to$ application) exceeds any context window \\
+\addlinespace
+World model persistence & No mechanism for tracking ``I follow Ashkenazi tradition'' across queries \\
+\addlinespace
+Logical reasoning & Token prediction $\neq$ modus ponens, transitivity, or other inference rules \\
+\addlinespace
+Negation-as-failure & Closed World Assumption has no autoregressive equivalent \\
+\addlinespace
+Provenance integrity & Current approaches cannot guarantee cited sources exist or are accurately quoted \\
+\addlinespace
+Formal verification & Black box with no proof certificates \\
+\addlinespace
+Combinatorial retrieval & Multi-factor queries (substance + temperature + vessel + authority) defeat chunking \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{The Case for Formal Methods}
 \label{sec:symbolic-case}

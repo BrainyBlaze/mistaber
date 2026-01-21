@@ -35,6 +35,17 @@ cross-world consistency. Each test case specifies a scenario (food items, mixtur
 world context) and expected normative status, derived from our encoding of primary
 sources. Table~\ref{tab:test-results} summarizes the validation results.
 
+\textbf{Note:} This is \emph{internal consistency validation}---tests verify that our
+encoding produces results matching our interpretation of the sources. External
+validation (e.g., blind expert review) is planned for future work.
+
+The two skipped tests correspond to edge cases involving epistemic closure
+properties of the Kripke accessibility relation. These cases expose a theoretical
+limitation: when a world inherits from multiple parents with conflicting status
+assignments, the current resolution strategy may not match all intuitions about
+authority precedence. We flag these for future investigation rather than encode
+a potentially contentious default.
+
 \begin{table}[htbp]
 \centering
 \caption{Test Suite Results}
@@ -53,17 +64,6 @@ Commentators tested & 2/2 (100\%) \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\textbf{Note:} This is \emph{internal consistency validation}---tests verify that our
-encoding produces results matching our interpretation of the sources. External
-validation (e.g., blind expert review) is planned for future work.
-
-The two skipped tests correspond to edge cases involving epistemic closure
-properties of the Kripke accessibility relation. These cases expose a theoretical
-limitation: when a world inherits from multiple parents with conflicting status
-assignments, the current resolution strategy may not match all intuitions about
-authority precedence. We flag these for future investigation rather than encode
-a potentially contentious default.
 
 \paragraph{Encoding Status by Se'if}
 Table~\ref{tab:encoding-status} details the encoding status for Yoreh De'ah 87,
@@ -94,6 +94,13 @@ whether the \textit{se'if} (subsection) has been fully encoded for the given dec
 
 \paragraph{Ontology Metrics}
 The Mistaber ontology provides the formal vocabulary for encoding halachic concepts.
+The 69 predicates capture domain-specific concepts such as mixture types,
+cooking methods, nullification ratios, and prohibition statuses. The 29 sorts
+provide type safety through Answer Set Programming's sort mechanism, ensuring
+that predicates receive arguments of appropriate semantic categories. The 12
+enumeration categories encode closed-world classifications including food types
+(\textit{meat}, \textit{dairy}, \textit{pareve}), mixture modes (\textit{cooking},
+\textit{soaking}, \textit{salting}), and taste transfer mechanisms.
 Table~\ref{tab:ontology-metrics} summarizes the ontology's scope.
 
 \begin{table}[htbp]
@@ -113,14 +120,6 @@ Python modules (.py) & 38 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-The 69 predicates capture domain-specific concepts such as mixture types,
-cooking methods, nullification ratios, and prohibition statuses. The 29 sorts
-provide type safety through Answer Set Programming's sort mechanism, ensuring
-that predicates receive arguments of appropriate semantic categories. The 12
-enumeration categories encode closed-world classifications including food types
-(\textit{meat}, \textit{dairy}, \textit{pareve}), mixture modes (\textit{cooking},
-\textit{soaking}, \textit{salting}), and taste transfer mechanisms.
 
 \subsection{Reasoning Case Studies}
 \label{sec:eval-cases}
@@ -146,6 +145,12 @@ has_component(beef_milk_mix, cow_milk).
 \end{lstlisting}
 
 Table~\ref{tab:case1-results} shows the results across all seven worlds.
+All worlds return \texttt{holds(issur(achiila, beef\_milk\_mix, d\_oraita), W)}---the
+mixture is biblically prohibited for eating, cooking, and deriving benefit. This
+unanimous result demonstrates correct inheritance: the base world asserts the biblical
+prohibition (YD 87:1), and all derivative worlds inherit it without override.
+The system correctly identifies the three-fold prohibition: \textit{achiila} (eating),
+\textit{bishul} (cooking), and \textit{hanaah} (benefit)---all at d'oraita level.
 
 \begin{table}[htbp]
 \centering
@@ -166,13 +171,6 @@ sefardi\_yo & assur & d\_oraita \\
 \end{tabular}
 \end{table}
 
-All worlds return \texttt{holds(issur(achiila, beef\_milk\_mix, d\_oraita), W)}---the
-mixture is biblically prohibited for eating, cooking, and deriving benefit. This
-unanimous result demonstrates correct inheritance: the base world asserts the biblical
-prohibition (YD 87:1), and all derivative worlds inherit it without override.
-The system correctly identifies the three-fold prohibition: \textit{achiila} (eating),
-\textit{bishul} (cooking), and \textit{hanaah} (benefit)---all at d'oraita level.
-
 \paragraph{Case Study 2: Machloket (Dag + Chalav)}
 
 Fish (\textit{dag}) with dairy presents the key machloket demonstrating cross-authority
@@ -188,6 +186,22 @@ has_component(fish_dairy_mix, cream).
 \end{lstlisting}
 
 Table~\ref{tab:case2-results} reveals the halachic divergence.
+The Mechaber (YD 87:3) rules that fish cooked with dairy is forbidden due to
+\textit{sakana}---a health danger mentioned in early medical texts. The Rema explicitly
+overrides this ruling, asserting a \textit{heter} (permission). This override blocks
+inheritance of the Mechaber's prohibition into Ashkenazi worlds.
+
+The system correctly derives:
+\begin{itemize}
+    \item \texttt{holds(issur(achiila, fish\_dairy\_mix, sakana), mechaber)}
+    \item \texttt{holds(heter(achiila, fish\_dairy\_mix), rema)}
+    \item \texttt{overridden(issur(achiila, fish\_dairy\_mix, sakana), rema)}
+\end{itemize}
+
+This case study validates the override mechanism: the Rema's explicit permission
+prevents inheritance of the Mechaber's prohibition, while the Sefardi world (sefardi\_yo)
+inherits the prohibition from its Mechaber ancestor. The system enables querying
+``According to whom?''---a fundamental requirement for practical halachic guidance.
 
 \begin{table}[htbp]
 \centering
@@ -208,23 +222,6 @@ sefardi\_yo & assur  & inherited from Mechaber \\
 \end{tabular}
 \end{table}
 
-The Mechaber (YD 87:3) rules that fish cooked with dairy is forbidden due to
-\textit{sakana}---a health danger mentioned in early medical texts. The Rema explicitly
-overrides this ruling, asserting a \textit{heter} (permission). This override blocks
-inheritance of the Mechaber's prohibition into Ashkenazi worlds.
-
-The system correctly derives:
-\begin{itemize}
-    \item \texttt{holds(issur(achiila, fish\_dairy\_mix, sakana), mechaber)}
-    \item \texttt{holds(heter(achiila, fish\_dairy\_mix), rema)}
-    \item \texttt{overridden(issur(achiila, fish\_dairy\_mix, sakana), rema)}
-\end{itemize}
-
-This case study validates the override mechanism: the Rema's explicit permission
-prevents inheritance of the Mechaber's prohibition, while the Sefardi world (sefardi\_yo)
-inherits the prohibition from its Mechaber ancestor. The system enables querying
-``According to whom?''---a fundamental requirement for practical halachic guidance.
-
 \paragraph{Case Study 3: Safek Resolution}
 
 Consider a scenario with uncertain provenance: a packaged food item with an unclear
@@ -243,7 +240,23 @@ has_component(uncertain_mix, unknown_white).
 
 Under Open World Assumption, the food type of \texttt{unknown\_white} is genuinely
 unknown, generating \texttt{safek(issur, W, achiila, uncertain\_mix, ctx\_normal)}.
-The resolution depends on the prohibition's level:
+The resolution depends on the prohibition's level (\Cref{tab:case3-results}).
+Because \textit{beheima} + \textit{chalav} is a d'oraita prohibition, the safek
+is resolved stringently (\textit{l'chumra}): the mixture is treated as forbidden.
+Had the meat been poultry (\textit{of})---where the prohibition is only d'rabanan---the
+safek would resolve leniently (\textit{l'kula}), permitting consumption.
+
+The system correctly encodes this asymmetry:
+\begin{lstlisting}[language=ASP, caption={Safek resolution rules}]
+resolved_status(W, Act, F, assur) :-
+    safek(issur, W, Act, F, Ctx),
+    safek_madrega(W, Act, F, d_oraita).
+
+resolved_status(W, Act, F, mutar) :-
+    safek(issur, W, Act, F, Ctx),
+    safek_madrega(W, Act, F, d_rabanan),
+    safek_policy(W, d_rabanan, l_kula).
+\end{lstlisting}
 
 \begin{table}[htbp]
 \centering
@@ -262,23 +275,6 @@ Hypothetical d'rabanan case & d'rabanan & l\_kula & mutar \\
 \end{tabular}
 \end{table}
 
-Because \textit{beheima} + \textit{chalav} is a d'oraita prohibition, the safek
-is resolved stringently (\textit{l'chumra}): the mixture is treated as forbidden.
-Had the meat been poultry (\textit{of})---where the prohibition is only d'rabanan---the
-safek would resolve leniently (\textit{l'kula}), permitting consumption.
-
-The system correctly encodes this asymmetry:
-\begin{lstlisting}[language=ASP, caption={Safek resolution rules}]
-resolved_status(W, Act, F, assur) :-
-    safek(issur, W, Act, F, Ctx),
-    safek_madrega(W, Act, F, d_oraita).
-
-resolved_status(W, Act, F, mutar) :-
-    safek(issur, W, Act, F, Ctx),
-    safek_madrega(W, Act, F, d_rabanan),
-    safek_policy(W, d_rabanan, l_kula).
-\end{lstlisting}
-
 \paragraph{Case Study 4: Interpretation Layer (Shach's Condition)}
 
 The interpretation layer provides rule-level modifications without creating new worlds.
@@ -292,7 +288,15 @@ adds_condition(shach, r_bb_dag_sakana, cooked_together).
 makor(interpretation(shach, r_bb_dag_sakana), shach("yd:87:5")).
 \end{lstlisting}
 
-This interpretation narrows the Mechaber's ruling. Consider two scenarios:
+This interpretation narrows the Mechaber's ruling (\Cref{tab:case4-results}).
+Without the Shach overlay, the Mechaber prohibits both scenarios. With the Shach
+interpretation active, only the cooked scenario triggers the prohibition. The Rema
+permits both regardless, having rejected the \textit{sakana} concern entirely.
+
+This demonstrates the interpretation layer's utility: users can query ``Mechaber
+according to Shach'' without constructing a new world, exploring how commentator
+readings affect practical rulings. The \texttt{adds\_condition/3} predicate
+operates at the rule level, providing finer granularity than world inheritance.
 
 \begin{table}[htbp]
 \centering
@@ -307,15 +311,6 @@ Cold lox with cream cheese & assur (sakana) & mutar (cold) & mutar \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-Without the Shach overlay, the Mechaber prohibits both scenarios. With the Shach
-interpretation active, only the cooked scenario triggers the prohibition. The Rema
-permits both regardless, having rejected the \textit{sakana} concern entirely.
-
-This demonstrates the interpretation layer's utility: users can query ``Mechaber
-according to Shach'' without constructing a new world, exploring how commentator
-readings affect practical rulings. The \texttt{adds\_condition/3} predicate
-operates at the rule level, providing finer granularity than world inheritance.
 
 \paragraph{Performance Characteristics}
 

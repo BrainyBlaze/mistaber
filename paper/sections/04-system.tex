@@ -7,7 +7,32 @@ domain-specific language, and reasoning mechanisms.
 \subsection{Architecture Overview}
 \label{sec:system-arch}
 
-\begin{figure}[t]
+The \mistaber{} system follows a layered architecture (\Cref{fig:architecture}):
+
+\paragraph{User Layer}
+Command-line interface and Python API for queries, world activation,
+and result explanation. Users specify which ``world'' (authority) they follow.
+
+\paragraph{Engine Layer}
+The \texttt{HsrsEngine} class coordinates reasoning: loading ontology files,
+managing world state, dispatching queries to the solver, and formatting results.
+
+\paragraph{Compiler Pipeline}
+\hll{} source files pass through: (1) \emph{Parser}: concrete syntax to AST;
+(2) \emph{Normalizer}: desugar surface forms; (3) \emph{Type Checker}: validate
+sorts and predicate arities; (4) \emph{ASP Emitter}: generate Clingo-compatible
+logic programs.
+
+\paragraph{Ontology Layer}
+The formal ontology comprising sorts, predicates, world definitions, and
+domain rules. Organized into schema (types), base (fundamental categories),
+corpus (specific laws), and interpretations (commentator modifications).
+
+\paragraph{Solver Layer}
+\clingo{} computes stable models of the grounded program. Query results
+are extracted from stable model atoms.
+
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
     node distance=0.8cm,
@@ -73,31 +98,6 @@ domain-specific language, and reasoning mechanisms.
 \caption{\mistaber{} system architecture. Queries flow down through five layers; results return via the engine (left path). The HLL compiler pipeline (right) transforms domain-specific source to ASP.}
 \label{fig:architecture}
 \end{figure}
-
-\Cref{fig:architecture} shows the layered architecture:
-
-\paragraph{User Layer}
-Command-line interface and Python API for queries, world activation,
-and result explanation. Users specify which ``world'' (authority) they follow.
-
-\paragraph{Engine Layer}
-The \texttt{HsrsEngine} class coordinates reasoning: loading ontology files,
-managing world state, dispatching queries to the solver, and formatting results.
-
-\paragraph{Compiler Pipeline}
-\hll{} source files pass through: (1) \emph{Parser}: concrete syntax to AST;
-(2) \emph{Normalizer}: desugar surface forms; (3) \emph{Type Checker}: validate
-sorts and predicate arities; (4) \emph{ASP Emitter}: generate Clingo-compatible
-logic programs.
-
-\paragraph{Ontology Layer}
-The formal ontology comprising sorts, predicates, world definitions, and
-domain rules. Organized into schema (types), base (fundamental categories),
-corpus (specific laws), and interpretations (commentator modifications).
-
-\paragraph{Solver Layer}
-\clingo{} computes stable models of the grounded program. Query results
-are extracted from stable model atoms.
 
 \subsection{Formal Ontology}
 \label{sec:system-ontology}
@@ -179,9 +179,23 @@ subcategory(dag, basar).      % Fish (debated)
 The \texttt{subcategory\_of/2} predicate provides transitive closure.
 
 \paragraph{Predicate Registry}
-We define 69 predicates across domains:
+We define 69 predicates across domains (\Cref{tab:predicates}).
+Each predicate is classified as CWA or OWA:
 
-\begin{table}[h]
+\begin{itemize}
+  \item \textbf{CWA predicates}: If not derivable, false. Used for:
+    prohibitions (if not prohibited, permitted), category membership,
+    rule applicability.
+
+  \item \textbf{OWA predicates}: Absence means unknown, not false. Used for:
+    historical facts, unencoded authorities, future extensions.
+\end{itemize}
+
+This distinction is crucial: asking ``Is X prohibited?'' under CWA returns
+false (permitted) if no prohibition is derivable, while under OWA it returns
+unknown.
+
+\begin{table}[htbp]
 \centering
 \caption{Predicate categories (counts)}
 \label{tab:predicates}
@@ -199,22 +213,6 @@ Reasoning & Safek and resolution & 7 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\paragraph{Open vs. Closed World Assumptions}
-Each predicate is classified as CWA or OWA:
-
-\begin{itemize}
-  \item \textbf{CWA predicates}: If not derivable, false. Used for:
-    prohibitions (if not prohibited, permitted), category membership,
-    rule applicability.
-
-  \item \textbf{OWA predicates}: Absence means unknown, not false. Used for:
-    historical facts, unencoded authorities, future extensions.
-\end{itemize}
-
-This distinction is crucial: asking ``Is X prohibited?'' under CWA returns
-false (permitted) if no prohibition is derivable, while under OWA it returns
-unknown.
 
 \subsection{\hll{}: The Halachic Logic Language}
 \label{sec:system-hll}
@@ -248,23 +246,7 @@ asserts(mechaber, issur(achiila, M, d_oraita)) :-
 See \Cref{app:grammar} for the complete formal grammar specification.
 
 \paragraph{Surface Syntax Expansions}
-\hll{} desugars readable forms to explicit predicates:
-
-\begin{table}[h]
-\centering
-\caption{Surface syntax expansions}
-\label{tab:syntax}
-\begin{tabular}{@{}ll@{}}
-\toprule
-\textbf{Surface Form} & \textbf{Expansion} \\
-\midrule
-\texttt{assur(X, A)} & \texttt{has\_status(X, assur, A)} \\
-\texttt{mutar(X, A)} & \texttt{has\_status(X, mutar, A)} \\
-\texttt{isa(X, C)} & \texttt{food\_instance(X, C)} \\
-\texttt{mix(X, Y)} & \texttt{is\_mixture(M), has\_component(M, X), has\_component(M, Y)} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\hll{} desugars readable forms to explicit predicates (\Cref{tab:syntax}).
 
 \paragraph{Compilation Pipeline}
 The compiler transforms \hll{} through four stages:
@@ -284,6 +266,22 @@ The type checker enforces that:
   \item World references exist in the world graph
 \end{itemize}
 
+\begin{table}[htbp]
+\centering
+\caption{Surface syntax expansions}
+\label{tab:syntax}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Surface Form} & \textbf{Expansion} \\
+\midrule
+\texttt{assur(X, A)} & \texttt{has\_status(X, assur, A)} \\
+\texttt{mutar(X, A)} & \texttt{has\_status(X, mutar, A)} \\
+\texttt{isa(X, C)} & \texttt{food\_instance(X, C)} \\
+\texttt{mix(X, Y)} & \texttt{is\_mixture(M), has\_component(M, X), has\_component(M, Y)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Multi-World Kripke Semantics}
 \label{sec:system-kripke}
 
@@ -300,7 +298,7 @@ The \mistaber{} world graph is a DAG $\mathcal{G} = \langle W, \rightarrow \rang
 
 The 7-world DAG captures major halachic traditions:
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
     % Professional circular node styles with color coding
@@ -511,9 +509,12 @@ Resolution follows two foundational principles:
   \item \emph{Safek d'rabanan l'kula}: Rabbinic-level doubt is resolved leniently
 \end{itemize}
 
-Different worlds encode different policies via \texttt{safek\_policy/3}:
+Different worlds encode different policies via \texttt{safek\_policy/3}.
+The Gra and Mishna Berura traditions adopt a stricter approach, treating even rabbinic
+doubts stringently---a methodological stance reflected in their safek policies.
+Table~\ref{tab:safek-policy} summarizes these policies.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{Safek resolution policies by world}
 \label{tab:safek-policy}
@@ -527,9 +528,27 @@ Gra, Ashk-MB          & l\_chumra & l\_chumra \\
 \bottomrule
 \end{tabular}
 \end{table}
+The resolution process is illustrated in \Cref{fig:safek-flow}.
 
-The Gra and Mishna Berura traditions adopt a stricter approach, treating even rabbinic
-doubts stringently---a methodological stance reflected in their safek policies.
+\paragraph{Sfek Sfeika (Double Doubt)}
+When two \emph{independent} doubts apply to a single case, halachic tradition generally
+permits leniency even for Biblical matters. The \texttt{sfek\_sfeika/4} predicate
+captures this:
+
+\begin{lstlisting}[language=ASP, caption={Double doubt resolution}]
+sfek_sfeika(W, Act, F, Ctx) :-
+    safek(forbidden, W, Act, F, Ctx),
+    independent_doubt_count(W, Act, F, Ctx, N),
+    N >= 2.
+
+% Double doubt resolved leniently unless world is strict
+safek_resolved(W, Act, F, Ctx) :-
+    sfek_sfeika(W, Act, F, Ctx),
+    not sfek_sfeika_strict(W).
+\end{lstlisting}
+
+This enables nuanced reasoning about compound uncertainties while respecting
+authority-specific stringencies.
 
 \begin{figure}[htbp]
 \centering
@@ -581,23 +600,3 @@ doubts stringently---a methodological stance reflected in their safek policies.
 \caption{Safek resolution flowchart. Double-doubt (sfek sfeika) immediately permits; single doubt resolution depends on normative level (d'oraita always strict) and world-specific policy for rabbinic matters.}
 \label{fig:safek-flow}
 \end{figure}
-
-\paragraph{Sfek Sfeika (Double Doubt)}
-When two \emph{independent} doubts apply to a single case, halachic tradition generally
-permits leniency even for Biblical matters. The \texttt{sfek\_sfeika/4} predicate
-captures this:
-
-\begin{lstlisting}[language=ASP, caption={Double doubt resolution}]
-sfek_sfeika(W, Act, F, Ctx) :-
-    safek(forbidden, W, Act, F, Ctx),
-    independent_doubt_count(W, Act, F, Ctx, N),
-    N >= 2.
-
-% Double doubt resolved leniently unless world is strict
-safek_resolved(W, Act, F, Ctx) :-
-    sfek_sfeika(W, Act, F, Ctx),
-    not sfek_sfeika_strict(W).
-\end{lstlisting}
-
-This enables nuanced reasoning about compound uncertainties while respecting
-authority-specific stringencies.
