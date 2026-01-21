@@ -19,7 +19,7 @@ class TestKripkeGapsResolved:
 
     def test_all_worlds_exist(self):
         """All 7 worlds should exist (base, 3 Tier 2, 3 Tier 3)."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 
@@ -29,7 +29,7 @@ class TestKripkeGapsResolved:
 
     def test_world_dag_is_valid(self):
         """World DAG should have no cycles."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 
@@ -39,7 +39,7 @@ class TestKripkeGapsResolved:
 
     def test_tier3_inherits_from_tier2(self):
         """Tier 3 worlds should inherit from Tier 2."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 
@@ -50,7 +50,7 @@ class TestKripkeGapsResolved:
 
     def test_commentators_declared(self):
         """Commentators should be declared."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 
@@ -59,7 +59,7 @@ class TestKripkeGapsResolved:
 
     def test_configure_method_works(self):
         """configure() should work."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 
@@ -69,7 +69,7 @@ class TestKripkeGapsResolved:
 
     def test_ask_method_works(self):
         """ask() should return boolean."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 
@@ -78,7 +78,7 @@ class TestKripkeGapsResolved:
 
     def test_policy_parameter_accepted(self):
         """query() should accept policy parameter."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
 

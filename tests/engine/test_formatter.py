@@ -1,8 +1,8 @@
 """Tests for explanation formatting."""
 
 import pytest
-from core.engine.explain.derivation import Derivation
-from core.engine.explain.formatter import ExplanationFormatter
+from mistaber.engine.explain.derivation import Derivation
+from mistaber.engine.explain.formatter import ExplanationFormatter
 
 
 class TestExplanationFormatter:

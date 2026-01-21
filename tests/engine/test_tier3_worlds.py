@@ -24,7 +24,7 @@ class TestAshkMbWorld:
 
     def test_ashk_mb_world_declared(self):
         """world(ashk_mb) should be declared."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(ashk_mb)")
@@ -32,7 +32,7 @@ class TestAshkMbWorld:
 
     def test_ashk_mb_accessible_from_rema(self):
         """ashk_mb should be accessible from rema."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(ashk_mb,rema)")
@@ -40,7 +40,7 @@ class TestAshkMbWorld:
 
     def test_ashk_mb_ancestor_includes_base(self):
         """ashk_mb should have base as ancestor (via transitive closure)."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         # Use accessible_transitive/2 which is defined in kripke_rules.lp
@@ -49,7 +49,7 @@ class TestAshkMbWorld:
 
     def test_ashk_mb_has_stricter_safek_policy(self):
         """ashk_mb should be stricter on d'rabanan (l'chumra)."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("safek_policy(ashk_mb,d_rabanan,l_chumra)")
@@ -67,7 +67,7 @@ class TestAshkAhWorld:
 
     def test_ashk_ah_world_declared(self):
         """world(ashk_ah) should be declared."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(ashk_ah)")
@@ -75,7 +75,7 @@ class TestAshkAhWorld:
 
     def test_ashk_ah_accessible_from_rema(self):
         """ashk_ah should be accessible from rema."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(ashk_ah,rema)")
@@ -83,7 +83,7 @@ class TestAshkAhWorld:
 
     def test_ashk_ah_also_accessible_from_gra(self):
         """ashk_ah should also be accessible from gra (per design)."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(ashk_ah,gra)")
@@ -104,7 +104,7 @@ class TestSefardiYoWorld:
 
     def test_sefardi_yo_world_declared(self):
         """world(sefardi_yo) should be declared."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(sefardi_yo)")
@@ -112,7 +112,7 @@ class TestSefardiYoWorld:
 
     def test_sefardi_yo_accessible_from_mechaber(self):
         """sefardi_yo should be accessible from mechaber."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("accessible(sefardi_yo,mechaber)")
@@ -125,7 +125,7 @@ class TestWorldDagValid:
 
     def test_no_self_cycles(self):
         """No world should be its own ancestor."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         # If DAG is invalid, grounding would fail or produce no models

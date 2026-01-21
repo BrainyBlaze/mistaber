@@ -31,7 +31,7 @@ class TestCompletenessModuleExists:
 
     def test_completeness_module_exists(self):
         """Completeness module should be importable."""
-        from core.engine.completeness import (
+        from mistaber.engine.completeness import (
             MissingFact,
             CompletenessChecker,
         )
@@ -40,7 +40,7 @@ class TestCompletenessModuleExists:
 
     def test_missing_fact_is_dataclass(self):
         """MissingFact should be a dataclass with required fields."""
-        from core.engine.completeness import MissingFact
+        from mistaber.engine.completeness import MissingFact
         import dataclasses
 
         assert dataclasses.is_dataclass(MissingFact)
@@ -54,7 +54,7 @@ class TestCompletenessModuleExists:
 
     def test_missing_fact_can_be_instantiated(self):
         """MissingFact should be instantiable with required fields."""
-        from core.engine.completeness import MissingFact
+        from mistaber.engine.completeness import MissingFact
 
         mf = MissingFact(
             predicate="is_kosher",
@@ -69,14 +69,14 @@ class TestCompletenessModuleExists:
 
     def test_completeness_checker_has_owa_predicates(self):
         """CompletenessChecker should have OWA_PREDICATES attribute."""
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.completeness import CompletenessChecker
 
         assert hasattr(CompletenessChecker, "OWA_PREDICATES")
         assert isinstance(CompletenessChecker.OWA_PREDICATES, dict)
 
     def test_completeness_checker_owa_predicates_has_expected_entries(self):
         """OWA_PREDICATES should include key predicates from base.yaml."""
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.completeness import CompletenessChecker
 
         # These are OWA predicates from base.yaml (cwa: false)
         expected_owa_predicates = [
@@ -101,8 +101,8 @@ class TestCompletenessCheckerWithAllFacts:
 
     def test_check_completeness_with_all_facts_returns_true(self):
         """When all OWA predicates have values, check_completeness returns True."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -124,8 +124,8 @@ class TestCompletenessCheckerWithAllFacts:
 
     def test_check_completeness_with_derived_predicate_and_base_facts(self):
         """Derived predicates don't require direct assertion if base facts present."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -146,8 +146,8 @@ class TestCompletenessCheckerWithAllFacts:
 
     def test_check_completeness_empty_facts_with_cwa_query(self):
         """CWA predicates with no facts are complete (closed world = false)."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -168,8 +168,8 @@ class TestCompletenessCheckerMissingOWA:
 
     def test_check_completeness_missing_owa_predicate(self):
         """Missing OWA predicate for queried entity returns incomplete."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker, MissingFact
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker, MissingFact
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -192,8 +192,8 @@ class TestCompletenessCheckerMissingOWA:
 
     def test_check_completeness_missing_multiple_owa_predicates(self):
         """Multiple missing OWA predicates are all reported."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -217,8 +217,8 @@ class TestCompletenessCheckerMissingOWA:
 
     def test_check_completeness_partial_owa_coverage(self):
         """Some OWA predicates present, others missing."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -245,8 +245,8 @@ class TestCompletenessCheckerQuestions:
 
     def test_check_returns_questions_with_predicate_info(self):
         """Missing facts include human-readable questions."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -270,8 +270,8 @@ class TestCompletenessCheckerQuestions:
 
     def test_get_questions_returns_list_of_strings(self):
         """get_questions should return human-readable question strings."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -290,8 +290,8 @@ class TestCompletenessCheckerQuestions:
 
     def test_get_questions_empty_when_complete(self):
         """get_questions returns empty list when all facts present."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -313,7 +313,7 @@ class TestEngineCheckCompleteness:
 
     def test_engine_has_check_completeness_method(self):
         """HsrsEngine should have check_completeness method."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         assert hasattr(engine, "check_completeness")
@@ -321,7 +321,7 @@ class TestEngineCheckCompleteness:
 
     def test_engine_check_completeness_signature(self):
         """check_completeness should accept query and facts, return tuple."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
 
@@ -338,8 +338,8 @@ class TestEngineCheckCompleteness:
 
     def test_engine_check_completeness_returns_missing_facts(self):
         """Engine check_completeness should return MissingFact objects."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import MissingFact
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import MissingFact
 
         engine = HsrsEngine(ONTOLOGY_PATH)
 
@@ -360,7 +360,7 @@ class TestEngineQueryWithCompleteness:
 
     def test_engine_has_query_with_completeness_method(self):
         """HsrsEngine should have query_with_completeness method."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         assert hasattr(engine, "query_with_completeness")
@@ -368,7 +368,7 @@ class TestEngineQueryWithCompleteness:
 
     def test_engine_query_with_completeness_returns_dict(self):
         """query_with_completeness should return dict with expected keys."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
 
@@ -385,7 +385,7 @@ class TestEngineQueryWithCompleteness:
 
     def test_engine_query_with_completeness_complete_true_when_cwa(self):
         """CWA predicates should report as complete."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
 
@@ -402,7 +402,7 @@ class TestEngineQueryWithCompleteness:
 
     def test_engine_query_with_completeness_require_complete_false(self):
         """When require_complete=False, query runs even with missing facts."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
 
@@ -419,7 +419,7 @@ class TestEngineQueryWithCompleteness:
 
     def test_engine_query_with_completeness_require_complete_true_incomplete(self):
         """When require_complete=True and incomplete, results should be empty/marked."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
 
@@ -439,7 +439,7 @@ class TestEngineQueryWithCompleteness:
 
     def test_engine_query_with_completeness_with_additional_facts(self):
         """query_with_completeness should accept and use additional_facts."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         engine = HsrsEngine(ONTOLOGY_PATH)
 
@@ -465,8 +465,8 @@ class TestCompletenessCheckerPredicateAnalysis:
 
     def test_analyze_required_predicates_extracts_from_query(self):
         """_analyze_required_predicates should identify predicates in query."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -478,8 +478,8 @@ class TestCompletenessCheckerPredicateAnalysis:
 
     def test_analyze_required_predicates_handles_complex_queries(self):
         """Should handle queries with multiple predicates."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -493,8 +493,8 @@ class TestCompletenessCheckerPredicateAnalysis:
 
     def test_fact_is_known_returns_true_when_present(self):
         """_fact_is_known should return True when fact exists."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -506,8 +506,8 @@ class TestCompletenessCheckerPredicateAnalysis:
 
     def test_fact_is_known_returns_false_when_missing(self):
         """_fact_is_known should return False when fact is missing."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -519,8 +519,8 @@ class TestCompletenessCheckerPredicateAnalysis:
 
     def test_fact_is_known_handles_negation(self):
         """Should recognize negated facts as known."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -538,8 +538,8 @@ class TestCompletenessCheckerPredicateRegistry:
 
     def test_load_predicate_registry_from_yaml(self):
         """_load_predicate_registry should load from dsl/vocabulary/base.yaml."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -554,8 +554,8 @@ class TestCompletenessCheckerPredicateRegistry:
 
     def test_owa_predicates_match_registry(self):
         """OWA_PREDICATES should match cwa=false predicates from registry."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -576,8 +576,8 @@ class TestCompletenessEdgeCases:
 
     def test_empty_query_string(self):
         """Empty query should be handled gracefully."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -591,8 +591,8 @@ class TestCompletenessEdgeCases:
 
     def test_malformed_query_handled(self):
         """Malformed query should be handled without crashing."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -611,8 +611,8 @@ class TestCompletenessEdgeCases:
 
     def test_facts_as_set_or_list(self):
         """Should accept facts as set or list."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
@@ -630,8 +630,8 @@ class TestCompletenessEdgeCases:
 
     def test_variable_in_query_entity(self):
         """Query with variable should check all entities."""
-        from core.engine.engine import HsrsEngine
-        from core.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.completeness import CompletenessChecker
 
         engine = HsrsEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)

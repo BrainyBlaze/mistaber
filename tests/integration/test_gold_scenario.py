@@ -26,7 +26,7 @@ try:
 except ImportError:
     CLINGO_AVAILABLE = False
 
-from core.dsl.compiler import compile_hll, CompileError
+from mistaber.dsl.compiler import compile_hll, CompileError
 
 # Determine project paths
 TEST_DIR = Path(__file__).parent

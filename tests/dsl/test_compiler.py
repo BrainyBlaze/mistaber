@@ -1,6 +1,6 @@
 """Tests for HLL compiler facade."""
 import pytest
-from core.dsl.compiler.compiler import compile_hll, compile_hll_file, CompileError
+from mistaber.dsl.compiler.compiler import compile_hll, compile_hll_file, CompileError
 
 
 def test_compile_valid_source():

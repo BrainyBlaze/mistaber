@@ -1,8 +1,8 @@
 """Tests for World Manager."""
 
 import pytest
-from core.engine.kripke.worlds import WorldManager, WorldNotFoundError
-from core.engine.kripke.validation import CyclicWorldError
+from mistaber.engine.kripke.worlds import WorldManager, WorldNotFoundError
+from mistaber.engine.kripke.validation import CyclicWorldError
 
 
 class TestWorldManager:

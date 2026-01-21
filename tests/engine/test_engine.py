@@ -10,7 +10,7 @@ try:
 except ImportError:
     CLINGO_AVAILABLE = False
 
-from core.engine.engine import HsrsEngine
+from mistaber.engine.engine import HsrsEngine
 
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent

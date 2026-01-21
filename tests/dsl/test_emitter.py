@@ -1,9 +1,9 @@
 """Tests for ASP Emitter."""
 
 import pytest
-from core.dsl.compiler.parser import HLLParser, ParseResult, Fact, Atom
-from core.dsl.compiler.normalizer import Normalizer
-from core.dsl.compiler.emitter import ASPEmitter, EmitterError
+from mistaber.dsl.compiler.parser import HLLParser, ParseResult, Fact, Atom
+from mistaber.dsl.compiler.normalizer import Normalizer
+from mistaber.dsl.compiler.emitter import ASPEmitter, EmitterError
 
 
 @pytest.fixture
@@ -154,7 +154,7 @@ def test_emit_rule_with_no_body(parser, normalizer, emitter):
 
 def test_emit_empty_parse_result(emitter):
     """Test emitting an empty parse result."""
-    from core.dsl.compiler.parser import ParseResult
+    from mistaber.dsl.compiler.parser import ParseResult
     empty = ParseResult()
     asp = emitter.emit(empty)
     # Should just return empty string or minimal output

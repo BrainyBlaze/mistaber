@@ -2,9 +2,9 @@
 
 import pytest
 from pathlib import Path
-from core.dsl.compiler.parser import HLLParser
-from core.dsl.compiler.type_checker import TypeChecker, TypeCheckError
-from core.dsl.vocabulary import PredicateRegistry
+from mistaber.dsl.compiler.parser import HLLParser
+from mistaber.dsl.compiler.type_checker import TypeChecker, TypeCheckError
+from mistaber.dsl.vocabulary import PredicateRegistry
 
 
 @pytest.fixture

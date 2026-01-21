@@ -10,12 +10,12 @@ try:
 except ImportError:
     CLINGO_AVAILABLE = False
 
-from core.engine.engine import HsrsEngine
-from core.engine.machloket.detection import MachloketDetector
-from core.engine.safek.policy import SafekPolicy, SafekResolution
-from core.engine.safek.propagation import CertaintyPropagator, Certainty
-from core.engine.explain.derivation import Derivation, DerivationBuilder
-from core.engine.explain.formatter import ExplanationFormatter
+from mistaber.engine.engine import HsrsEngine
+from mistaber.engine.machloket.detection import MachloketDetector
+from mistaber.engine.safek.policy import SafekPolicy, SafekResolution
+from mistaber.engine.safek.propagation import CertaintyPropagator, Certainty
+from mistaber.engine.explain.derivation import Derivation, DerivationBuilder
+from mistaber.engine.explain.formatter import ExplanationFormatter
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"

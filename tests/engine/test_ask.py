@@ -12,7 +12,7 @@ class TestAskMethodExists:
 
     def test_engine_has_ask_method(self):
         """HsrsEngine should have ask method."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         assert hasattr(HsrsEngine, "ask")
 
 
@@ -21,7 +21,7 @@ class TestAskReturnsBool:
 
     def test_ask_returns_bool_true(self):
         """ask() should return True for existing atoms."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         # world(base) should always exist
@@ -30,7 +30,7 @@ class TestAskReturnsBool:
 
     def test_ask_returns_bool_false(self):
         """ask() should return False for non-existing atoms."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         result = engine.ask("world(nonexistent_world_xyz)")
@@ -42,7 +42,7 @@ class TestAskWithWorld:
 
     def test_ask_with_world_parameter(self):
         """ask() should accept world parameter."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
         ontology_path = PROJECT_ROOT / "core" / "ontology"
         engine = HsrsEngine(ontology_path)
         # This should not raise

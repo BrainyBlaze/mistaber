@@ -13,8 +13,8 @@ except ImportError:
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "core" / "ontology"
 
-from core.engine.engine import HsrsEngine
-from core.engine.machloket.detection import MachloketDetector, Machloket
+from mistaber.engine.engine import HsrsEngine
+from mistaber.engine.machloket.detection import MachloketDetector, Machloket
 
 
 def create_engine_with_facts(ontology_path: Path, extra_facts: str) -> HsrsEngine:
@@ -24,7 +24,7 @@ def create_engine_with_facts(ontology_path: Path, extra_facts: str) -> HsrsEngin
     This helper ensures facts are available when kripke rules are grounded,
     which is required for holds/2 derivation to work correctly.
     """
-    from core.engine.config import EngineConfig
+    from mistaber.engine.config import EngineConfig
 
     engine = HsrsEngine.__new__(HsrsEngine)
     engine.ontology_path = Path(ontology_path)

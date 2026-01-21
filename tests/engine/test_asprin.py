@@ -367,14 +367,14 @@ class TestEngineQueryPreferred:
 
     def test_engine_has_query_preferred_method(self):
         """HsrsEngine should have query_preferred method."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         assert hasattr(HsrsEngine, 'query_preferred'), \
             "HsrsEngine should have query_preferred method"
 
     def test_query_preferred_callable(self):
         """query_preferred should be a callable method."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         if not hasattr(HsrsEngine, 'query_preferred'):
             pytest.skip("query_preferred not yet implemented")
@@ -385,7 +385,7 @@ class TestEngineQueryPreferred:
 
     def test_query_preferred_returns_list(self):
         """query_preferred should return a list."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         if not hasattr(HsrsEngine, 'query_preferred'):
             pytest.skip("query_preferred not yet implemented")
@@ -398,7 +398,7 @@ class TestEngineQueryPreferred:
 
     def test_query_preferred_with_pattern(self):
         """query_preferred should handle atom patterns."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         if not hasattr(HsrsEngine, 'query_preferred'):
             pytest.skip("query_preferred not yet implemented")
@@ -413,7 +413,7 @@ class TestEngineQueryPreferred:
 
     def test_query_preferred_fallback_without_asprin(self):
         """query_preferred should fallback to regular query without asprin."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         if not hasattr(HsrsEngine, 'query_preferred'):
             pytest.skip("query_preferred not yet implemented")
@@ -429,7 +429,7 @@ class TestEngineQueryPreferred:
 
     def test_query_preferred_with_nested_pattern(self):
         """query_preferred should handle patterns with nested terms."""
-        from core.engine.engine import HsrsEngine
+        from mistaber.engine.engine import HsrsEngine
 
         if not hasattr(HsrsEngine, 'query_preferred'):
             pytest.skip("query_preferred not yet implemented")

@@ -1,7 +1,7 @@
 """Tests for explanation generation."""
 
 import pytest
-from core.engine.explain.derivation import Derivation, DerivationBuilder
+from mistaber.engine.explain.derivation import Derivation, DerivationBuilder
 
 
 class TestDerivation:

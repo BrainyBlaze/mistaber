@@ -1,8 +1,8 @@
 """Tests for safek (doubt) propagation through derivations."""
 
 import pytest
-from core.engine.safek.propagation import CertaintyPropagator, Certainty
-from core.engine.explain.derivation import Derivation
+from mistaber.engine.safek.propagation import CertaintyPropagator, Certainty
+from mistaber.engine.explain.derivation import Derivation
 
 
 class TestCertainty:

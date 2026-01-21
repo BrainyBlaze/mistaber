@@ -2,7 +2,7 @@
 
 import pytest
 from pathlib import Path
-from core.dsl.vocabulary import PredicateRegistry, Predicate, Sort
+from mistaber.dsl.vocabulary import PredicateRegistry, Predicate, Sort
 
 
 @pytest.fixture

@@ -1,8 +1,8 @@
 """Tests for HLL Normalizer."""
 
 import pytest
-from core.dsl.compiler.parser import HLLParser, Atom, Fact, Rule
-from core.dsl.compiler.normalizer import Normalizer, NormalizationError
+from mistaber.dsl.compiler.parser import HLLParser, Atom, Fact, Rule
+from mistaber.dsl.compiler.normalizer import Normalizer, NormalizationError
 
 
 @pytest.fixture

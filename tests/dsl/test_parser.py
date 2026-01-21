@@ -1,7 +1,7 @@
 """Tests for HLL parser."""
 
 import pytest
-from core.dsl.compiler.parser import (
+from mistaber.dsl.compiler.parser import (
     HLLParser,
     ParseError,
     Atom,
