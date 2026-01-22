@@ -20,7 +20,7 @@ Ask whether something is permitted or forbidden according to different halachic 
 
 ```bash
 # Query the status of fish with dairy according to different traditions
-hsrs query "holds(issur(achiila, M, sakana), mechaber)" \
+mistaber query "holds(issur(achiila, M, sakana), mechaber)" \
     --facts "mixture(m1). contains(m1, salmon). contains(m1, butter). food_type(salmon, dag). food_type(butter, chalav)."
 
 # Result: Mechaber forbids due to sakana (health danger)
@@ -33,7 +33,7 @@ Identify where poskim (halachic authorities) agree or disagree.
 
 ```bash
 # Compare rulings on fish+dairy across all worlds
-hsrs compare "holds(issur(achiila, M, X), W)" \
+mistaber compare "holds(issur(achiila, M, X), W)" \
     --facts "is_dag_chalav_mixture(m1)."
 ```
 
@@ -49,7 +49,7 @@ Output shows the machloket (dispute):
 Understand *why* a ruling holds, with references to primary sources.
 
 ```bash
-hsrs explain "holds(issur(achiila, m1, d_oraita), mechaber)" \
+mistaber explain "holds(issur(achiila, m1, d_oraita), mechaber)" \
     --facts "is_beheima_chalav_mixture(m1)."
 ```
 
@@ -89,7 +89,7 @@ result = engine.query_with_completeness(
 Given a set of facts, derive all applicable conclusions.
 
 ```bash
-hsrs analyze "mixture(m1). contains(m1, chicken). contains(m1, cream). \
+mistaber analyze "mixture(m1). contains(m1, chicken). contains(m1, cream). \
               food_type(chicken, of). food_type(cream, chalav)." \
     --world ashk_mb
 ```

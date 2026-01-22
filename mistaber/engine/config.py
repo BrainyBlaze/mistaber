@@ -1,4 +1,4 @@
-# core/engine/config.py
+# mistaber/engine/config.py
 """Runtime configuration for HsrsEngine."""
 
 from dataclasses import dataclass, field

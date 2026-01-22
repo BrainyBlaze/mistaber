@@ -430,7 +430,7 @@ has_scope(R) :- rule(R), scope(R, _).
 The `explain` command traces the full derivation:
 
 ```bash
-hsrs explain "holds(issur(achiila, m1, d_oraita), mechaber)"
+mistaber explain "holds(issur(achiila, m1, d_oraita), mechaber)"
 ```
 
 Output includes the complete reasoning chain with sources.

@@ -1,5 +1,5 @@
-# core/engine/__init__.py
-"""HSRS Engine package."""
+# mistaber/engine/__init__.py
+"""Mistaber Engine package."""
 
 from mistaber.engine.engine import HsrsEngine
 

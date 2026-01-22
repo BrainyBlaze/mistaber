@@ -1,4 +1,4 @@
-# core/cli/main.py
+# mistaber/cli/main.py
 """Mistaber Command Line Interface.
 
 Provides a Click-based CLI for querying Mistaber, the formal symbolic reasoning system for computational halacha.

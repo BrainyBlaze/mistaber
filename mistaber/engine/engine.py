@@ -1,4 +1,4 @@
-# core/engine/engine.py
+# mistaber/engine/engine.py
 """HsrsEngine - Main interface for halachic reasoning."""
 
 from pathlib import Path

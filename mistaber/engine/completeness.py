@@ -1,4 +1,4 @@
-# core/engine/completeness.py
+# mistaber/engine/completeness.py
 """Completeness checking for Open World Assumption (OWA) predicates.
 
 In OWA, missing facts are unknown (not false). Before querying, we must verify

@@ -18,12 +18,12 @@ The CLI is installed as part of Mistaber:
 pip install mistaber
 ```
 
-The command `hsrs` becomes available in your PATH.
+The command `mistaber` becomes available in your PATH.
 
 ## Synopsis
 
 ```
-hsrs [GLOBAL_OPTIONS] COMMAND [COMMAND_OPTIONS] [ARGUMENTS]
+mistaber [GLOBAL_OPTIONS] COMMAND [COMMAND_OPTIONS] [ARGUMENTS]
 ```
 
 ## Global Options
@@ -42,8 +42,8 @@ The ontology path should point to a directory containing:
 - `worlds/` - World definition files
 
 ```bash
-hsrs --ontology /path/to/ontology query "world(X)"
-hsrs -o ./custom_ontology query "world(X)"
+mistaber --ontology /path/to/ontology query "world(X)"
+mistaber -o ./custom_ontology query "world(X)"
 ```
 
 ### Output Format
@@ -51,7 +51,7 @@ hsrs -o ./custom_ontology query "world(X)"
 **Text format** (default): Human-readable output
 
 ```bash
-hsrs query "world(X)"
+mistaber query "world(X)"
 # Query: world(X)
 # =============
 #
@@ -65,7 +65,7 @@ hsrs query "world(X)"
 **JSON format**: Machine-parseable output
 
 ```bash
-hsrs --format json query "world(X)"
+mistaber --format json query "world(X)"
 # [
 #   {"X": "base"},
 #   {"X": "mechaber"}
@@ -81,7 +81,7 @@ hsrs --format json query "world(X)"
 Query for atoms matching a pattern.
 
 ```
-hsrs query [OPTIONS] PATTERN
+mistaber query [OPTIONS] PATTERN
 ```
 
 **Arguments:**
@@ -105,19 +105,19 @@ hsrs query [OPTIONS] PATTERN
 
 ```bash
 # Query all worlds
-hsrs query "world(X)"
+mistaber query "world(X)"
 
 # Query with world context
-hsrs query "holds(status(item, X), World)" --world mechaber
+mistaber query "holds(status(item, X), World)" --world mechaber
 
 # Query with completeness check
-hsrs query "is_kosher(X)" --check-completeness
+mistaber query "is_kosher(X)" --check-completeness
 
 # Require complete data
-hsrs query "forbidden(food)" --require-complete
+mistaber query "forbidden(food)" --require-complete
 
 # JSON output
-hsrs -f json query "world(X)"
+mistaber -f json query "world(X)"
 ```
 
 **Output (text):**
@@ -168,7 +168,7 @@ Query: world(X)
 Compare query results across multiple worlds.
 
 ```
-hsrs compare [OPTIONS] PATTERN
+mistaber compare [OPTIONS] PATTERN
 ```
 
 **Arguments:**
@@ -185,16 +185,16 @@ hsrs compare [OPTIONS] PATTERN
 
 ```bash
 # Compare across all worlds
-hsrs compare "status(X, Y)"
+mistaber compare "status(X, Y)"
 
 # Compare specific worlds
-hsrs compare "holds(forbidden(item), W)" --worlds "mechaber,rema"
+mistaber compare "holds(forbidden(item), W)" --worlds "mechaber,rema"
 
 # Short form
-hsrs compare "permitted(food)" -w "base,ashk_mb,seph_by"
+mistaber compare "permitted(food)" -w "base,ashk_mb,seph_by"
 
 # JSON output
-hsrs -f json compare "status(fish_dairy, X)"
+mistaber -f json compare "status(fish_dairy, X)"
 ```
 
 **Output (text):**
@@ -226,7 +226,7 @@ rema:
 Analyze a scenario (push mode).
 
 ```
-hsrs analyze [OPTIONS] SCENARIO
+mistaber analyze [OPTIONS] SCENARIO
 ```
 
 **Arguments:**
@@ -243,13 +243,13 @@ hsrs analyze [OPTIONS] SCENARIO
 
 ```bash
 # Analyze from file
-hsrs analyze scenario.lp --world base
+mistaber analyze scenario.lp --world base
 
 # Analyze inline code
-hsrs analyze "is_food(chicken). food_cat(chicken, basar)."
+mistaber analyze "is_food(chicken). food_cat(chicken, basar)."
 
 # With world context
-hsrs analyze my_case.lp -w mechaber
+mistaber analyze my_case.lp -w mechaber
 ```
 
 **Output (text):**
@@ -289,7 +289,7 @@ atoms:
 Generate an explanation for why an atom holds.
 
 ```
-hsrs explain [OPTIONS] ATOM
+mistaber explain [OPTIONS] ATOM
 ```
 
 **Arguments:**
@@ -307,13 +307,13 @@ hsrs explain [OPTIONS] ATOM
 
 ```bash
 # Explain world existence
-hsrs explain "world(base)"
+mistaber explain "world(base)"
 
 # Explain with world context
-hsrs explain "forbidden(fish_dairy)" --world mechaber
+mistaber explain "forbidden(fish_dairy)" --world mechaber
 
 # Add additional facts
-hsrs explain "permitted(item)" -w rema --facts "is_food(item)."
+mistaber explain "permitted(item)" -w rema --facts "is_food(item)."
 ```
 
 **Output (text):**
@@ -357,7 +357,7 @@ explanation:
 Find disputes (machloket) between halachic authorities.
 
 ```
-hsrs machloket [OPTIONS] PATTERN
+mistaber machloket [OPTIONS] PATTERN
 ```
 
 **Arguments:**
@@ -374,13 +374,13 @@ hsrs machloket [OPTIONS] PATTERN
 
 ```bash
 # Find all disputes on status
-hsrs machloket "status(X, Y)"
+mistaber machloket "status(X, Y)"
 
 # Check specific topic between authorities
-hsrs machloket "status(fish_dairy, X)" --worlds "mechaber,rema"
+mistaber machloket "status(fish_dairy, X)" --worlds "mechaber,rema"
 
 # Check permitted items
-hsrs machloket "permitted(X)" -w "ashk_mb,seph_by"
+mistaber machloket "permitted(X)" -w "ashk_mb,seph_by"
 ```
 
 **Output (text):**
@@ -426,18 +426,18 @@ No disputes found for pattern: status(chicken, X)
 
 ## Environment Variables
 
-The CLI supports environment variable configuration with the `HSRS_` prefix:
+The CLI supports environment variable configuration with the `MISTABER_` prefix:
 
 | Variable | Description |
 |----------|-------------|
-| `HSRS_ONTOLOGY` | Default ontology path |
-| `HSRS_FORMAT` | Default output format (`text` or `json`) |
+| `MISTABER_ONTOLOGY` | Default ontology path |
+| `MISTABER_FORMAT` | Default output format (`text` or `json`) |
 
 **Example:**
 ```bash
-export HSRS_ONTOLOGY=/path/to/ontology
-export HSRS_FORMAT=json
-hsrs query "world(X)"  # Uses environment defaults
+export MISTABER_ONTOLOGY=/path/to/ontology
+export MISTABER_FORMAT=json
+mistaber query "world(X)"  # Uses environment defaults
 ```
 
 ---
@@ -488,20 +488,20 @@ engine:
 
 ```bash
 # What's forbidden in a world?
-hsrs query "holds(issur(A, F), W)" -w mechaber
+mistaber query "holds(issur(A, F), W)" -w mechaber
 
 # What's permitted?
-hsrs query "holds(heter(A, F), W)" -w rema
+mistaber query "holds(heter(A, F), W)" -w rema
 ```
 
 ### Comparing Authorities
 
 ```bash
 # How do authorities differ on fish with dairy?
-hsrs machloket "status(fish_dairy, X)"
+mistaber machloket "status(fish_dairy, X)"
 
 # Compare specific rulings
-hsrs compare "holds(issur(achiila, M), W)" -w "mechaber,rema,gra"
+mistaber compare "holds(issur(achiila, M), W)" -w "mechaber,rema,gra"
 ```
 
 ### Scenario Analysis
@@ -516,20 +516,20 @@ food_type(chicken, of).
 food_type(milk, chalav).
 EOF
 
-hsrs analyze scenario.lp -w mechaber
+mistaber analyze scenario.lp -w mechaber
 ```
 
 ### Debugging
 
 ```bash
 # Why is something forbidden?
-hsrs explain "holds(issur(achiila, beef_milk), mechaber)"
+mistaber explain "holds(issur(achiila, beef_milk), mechaber)"
 
 # Check what worlds exist
-hsrs query "world(X)"
+mistaber query "world(X)"
 
 # Check world inheritance
-hsrs query "accessible(X, Y)"
+mistaber query "accessible(X, Y)"
 ```
 
 ---
@@ -545,7 +545,7 @@ hsrs query "accessible(X, Y)"
 ITEM=$1
 
 echo "Checking status of $ITEM..."
-hsrs -f json compare "status($ITEM, X)" | jq .
+mistaber -f json compare "status($ITEM, X)" | jq .
 ```
 
 ### Python Script
@@ -555,15 +555,15 @@ hsrs -f json compare "status($ITEM, X)" | jq .
 import subprocess
 import json
 
-def query_hsrs(pattern):
+def query_mistaber(pattern):
     result = subprocess.run(
-        ["hsrs", "-f", "json", "query", pattern],
+        ["mistaber", "-f", "json", "query", pattern],
         capture_output=True,
         text=True
     )
     return json.loads(result.stdout)
 
-results = query_hsrs("world(X)")
+results = query_mistaber("world(X)")
 for r in results:
     print(f"World: {r['X']}")
 ```
@@ -572,11 +572,11 @@ for r in results:
 
 ```bash
 # Get list of worlds as plain text
-hsrs -f json query "world(X)" | jq -r '.[].X'
+mistaber -f json query "world(X)" | jq -r '.[].X'
 
 # Find disputes and format nicely
-hsrs -f json machloket "status(X, Y)" | jq '.disputes[] | "\(.topic): \(.opinions)"'
+mistaber -f json machloket "status(X, Y)" | jq '.disputes[] | "\(.topic): \(.opinions)"'
 
 # Count atoms in analysis
-hsrs -f json analyze scenario.lp | jq '.atoms | length'
+mistaber -f json analyze scenario.lp | jq '.atoms | length'
 ```

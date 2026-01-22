@@ -1,4 +1,4 @@
-# core/engine/xclingo_explain.py
+# mistaber/engine/xclingo_explain.py
 """xclingo2-based explanation generation for HSRS derivations.
 
 This module provides integration with xclingo2 to generate explanation trees

@@ -1,4 +1,4 @@
-# core/cli/__init__.py
+# mistaber/cli/__init__.py
 """HSRS Command Line Interface package.
 
 This package provides a Click-based CLI for the Halachic Symbolic Reasoning

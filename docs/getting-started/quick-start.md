@@ -48,12 +48,12 @@ This installs:
 ### 4. Verify Installation
 
 ```bash
-hsrs --help
+mistaber --help
 ```
 
 Expected output:
 ```
-Usage: hsrs [OPTIONS] COMMAND [ARGS]...
+Usage: mistaber [OPTIONS] COMMAND [ARGS]...
 
   Mistaber - Computational Halacha Reasoning System CLI.
 
@@ -82,7 +82,7 @@ Let's query the available worlds in the system:
 ### Step 1: Query All Worlds
 
 ```bash
-hsrs -o ./mistaber/ontology query "world(X)"
+mistaber -o ./mistaber/ontology query "world(X)"
 ```
 
 **Output:**
@@ -115,7 +115,7 @@ Query: world(X)
 ### Step 2: Query World Accessibility (Inheritance)
 
 ```bash
-hsrs -o ./mistaber/ontology query "accessible(X, Y)"
+mistaber -o ./mistaber/ontology query "accessible(X, Y)"
 ```
 
 **Output:**
@@ -172,7 +172,7 @@ food_type(cream, chalav).
 Run the analysis:
 
 ```bash
-hsrs -o ./mistaber/ontology analyze my_scenario.lp --world mechaber
+mistaber -o ./mistaber/ontology analyze my_scenario.lp --world mechaber
 ```
 
 **Output (abbreviated):**
@@ -315,19 +315,19 @@ Analysis for chicken + butter (Rema):
 ### Find Disputes (Machloket)
 
 ```bash
-hsrs -o ./mistaber/ontology machloket "holds(X, W)" --worlds "mechaber,rema"
+mistaber -o ./mistaber/ontology machloket "holds(X, W)" --worlds "mechaber,rema"
 ```
 
 ### Get JSON Output
 
 ```bash
-hsrs -o ./mistaber/ontology -f json query "world(X)"
+mistaber -o ./mistaber/ontology -f json query "world(X)"
 ```
 
 ### Check Completeness
 
 ```bash
-hsrs -o ./mistaber/ontology query "issur(achiila, item, X)" --check-completeness
+mistaber -o ./mistaber/ontology query "issur(achiila, item, X)" --check-completeness
 ```
 
 ---
@@ -355,7 +355,7 @@ pip install clingo
 Make sure you're running from the project root and the path is correct:
 ```bash
 # From project root
-hsrs -o ./mistaber/ontology query "world(X)"
+mistaber -o ./mistaber/ontology query "world(X)"
 ```
 
 ### No Results Returned
@@ -363,8 +363,8 @@ hsrs -o ./mistaber/ontology query "world(X)"
 Check that your query pattern matches the predicate signature. Use uppercase for variables:
 ```bash
 # Correct: X is a variable
-hsrs query "world(X)"
+mistaber query "world(X)"
 
 # Wrong: x is a constant (will find nothing unless there's literally a world named 'x')
-hsrs query "world(x)"
+mistaber query "world(x)"
 ```
