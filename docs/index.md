@@ -6,65 +6,53 @@ hide:
 
 # Mistaber (מסתבר)
 
-**The first formal symbolic reasoning system for computational halacha.**
+<p class="subtitle"><strong>The first formal symbolic reasoning system for computational halacha</strong></p>
 
-> *Mistaber* — "It stands to reason" — a symbolic AI research platform
-> that applies Kripke semantics and answer set programming to Jewish law.
+> *"It stands to reason"* — A symbolic AI platform that models halachic authority
+> using Kripke semantics, enabling formal analysis of how rulings propagate and
+> diverge across different poskim.
 
-<div class="grid cards" markdown>
+## The World Hierarchy
 
--   :material-rocket-launch:{ .lg .middle } **Getting Started**
+Different halachic authorities (poskim) form an inheritance hierarchy.
+Child worlds inherit rulings from parents but can override them:
 
-    ---
+```
+                        ┌─────────┐
+                        │  base   │ ← Shared halachic foundations
+                        │ (שו"ע)  │
+                        └────┬────┘
+              ┌──────────────┼──────────────┐
+              │              │              │
+         ┌────▼────┐    ┌────▼────┐    ┌────▼────┐
+         │מחבר     │    │ רמ"א    │    │  גר"א   │
+         │Mechaber │    │  Rema   │    │   GRA   │
+         │(Sefardi)│    │ (Ashk)  │    │ (Litvish)│
+         └────┬────┘    └────┬────┘    └────┬────┘
+              │              │              │
+         ┌────▼────┐    ┌────▼────┬────────▼────┐
+         │ילקוט    │    │ משנה   │    ערוך      │
+         │יוסף     │    │ ברורה  │   השולחן     │
+         │Yalkut Y │    │  M.B.  │    A.H.      │
+         └─────────┘    └────────┴──────────────┘
+```
 
-    New to Mistaber? Learn what it is and get up and running.
+When you query Mistaber, it traverses this graph to derive rulings
+with full source chains — and detects where authorities **disagree**.
 
-    [:octicons-arrow-right-24: Quick Start](getting-started/quick-start.md)
+---
 
--   :material-school:{ .lg .middle } **Tutorials**
+## See It In Action: The Fish & Dairy Dispute
 
-    ---
+A classic machloket (dispute): **Can you eat fish with dairy?**
 
-    Step-by-step guides to learn Mistaber's features.
-
-    [:octicons-arrow-right-24: Your First Query](tutorials/01-first-query.md)
-
--   :material-book-open-variant:{ .lg .middle } **Reference**
-
-    ---
-
-    CLI commands, Python API, and language specifications.
-
-    [:octicons-arrow-right-24: Python API](reference/api.md)
-
--   :material-brain:{ .lg .middle } **Explanation**
-
-    ---
-
-    Deep dives into architecture and formal foundations.
-
-    [:octicons-arrow-right-24: Architecture](explanation/architecture/system-overview.md)
-
-</div>
-
-## What Does Mistaber Do?
-
-- **Derives** halachic rulings with full source chains under specified authorities
-- **Detects** disputes (machloket) between poskim and maps their boundaries
-- **Traces** any halacha to its roots (SA → Tur → Rambam → Gemara → Torah)
-- **Handles** uncertainty (safek) with formal resolution policies
-- **Explains** every conclusion with provable derivation trees
-
-!!! warning "Not a Posek"
-    Mistaber is a research tool for analyzing the formal structure of halachic
-    reasoning. It is **not** a substitute for consulting a qualified rabbi.
-
-## Quick Example
+The Mechaber (Shulchan Aruch YD 87:3) forbids it due to health concerns (sakana).
+The Rema permits it, rejecting the health argument. Let's query both:
 
 === "CLI"
 
     ```bash
-    mistaber query "holds(issur(achiila, M, D), W)" --worlds mechaber,rema
+    mistaber compare "holds(status(fish_dairy, X), W)" --worlds mechaber,rema
     ```
 
 === "Python"
@@ -73,11 +61,148 @@ hide:
     from mistaber.engine import HsrsEngine
 
     engine = HsrsEngine("./mistaber/ontology")
-    results = engine.compare(
-        "holds(issur(achiila, M, D), W)",
-        worlds=["mechaber", "rema"]
-    )
+    dispute = engine.detect_machloket("status(fish_dairy, X)")
+
+    for world, ruling in dispute.items():
+        print(f"{world}: {ruling}")
     ```
 
-[Get Started :material-arrow-right:](getting-started/installation.md){ .md-button .md-button--primary }
-[View on GitHub :material-github:](https://github.com/BrainyBlaze/mistraber){ .md-button }
+=== "Output"
+
+    ```
+    mechaber: forbidden (sakana)
+    rema:     permitted
+    gra:      permitted (follows Rema)
+    ashk_mb:  permitted (follows Rema)
+    sefardi:  forbidden (follows Mechaber)
+    ```
+
+**What just happened?**
+
+1. Mistaber loaded rulings from 7 halachic authorities
+2. It detected a **machloket** between Mechaber and Rema
+3. It traced how modern poskim (M.B., Yalkut Yosef) inherit their positions
+4. Every ruling links back to sources in Shulchan Aruch
+
+---
+
+## Scientific Contributions
+
+Mistaber introduces eight novel contributions to computational law and symbolic AI:
+
+<div class="grid cards" markdown>
+
+-   :material-graph: **Kripke Semantics for Halacha**
+
+    First application of possible-world semantics to model halachic authority variation
+
+-   :material-scale-balance: **Deontic Logic Extensions**
+
+    Halacha-specific operators: madrega levels, safek resolution, context modifiers
+
+-   :material-file-tree: **Formal Upper Ontology**
+
+    69 predicates, 29 sorts — rigorous type system for halachic concepts
+
+-   :material-source-branch: **Multi-World Inheritance**
+
+    DAG-based authority chains with override semantics
+
+-   :material-head-question: **Safek Calculus**
+
+    Formal doubt propagation: ספק דאורייתא לחומרא, ספק דרבנן לקולא
+
+-   :material-link-variant: **Provenance Chains**
+
+    Every ruling traceable to Shulchan Aruch → Tur → Rambam → Gemara
+
+</div>
+
+[:material-file-document: Read the Paper](https://github.com/BrainyBlaze/mistraber/blob/main/paper/main.pdf){ .md-button }
+[:material-flask: Scientific Details](getting-started/scientific-contributions.md){ .md-button }
+
+---
+
+## Explore the Documentation
+
+<div class="grid cards" markdown>
+
+-   :material-rocket-launch:{ .lg .middle } **Getting Started**
+
+    ---
+
+    Install Mistaber and run your first query in 5 minutes.
+
+    Perfect for: **Developers**, **Researchers**
+
+    [:octicons-arrow-right-24: Installation Guide](getting-started/installation.md)
+
+-   :material-school:{ .lg .middle } **Tutorials**
+
+    ---
+
+    Learn to encode halachic rules, model disputes, and extend the ontology.
+
+    Perfect for: **All users**
+
+    [:octicons-arrow-right-24: Start Learning](tutorials/index.md)
+
+-   :material-book-open-variant:{ .lg .middle } **Reference**
+
+    ---
+
+    CLI commands, Python API, HLL syntax, and predicate registry.
+
+    Perfect for: **Developers**
+
+    [:octicons-arrow-right-24: API Reference](reference/api.md)
+
+-   :material-brain:{ .lg .middle } **Formal Foundations**
+
+    ---
+
+    Modal logic, deontic operators, Kripke frames, and formal proofs.
+
+    Perfect for: **Researchers**, **Scholars**
+
+    [:octicons-arrow-right-24: Deep Dive](explanation/index.md)
+
+</div>
+
+---
+
+!!! warning "Important: Not a Posek"
+    Mistaber is a **research tool** for analyzing the formal structure of halachic
+    reasoning. It is not a substitute for consulting a qualified rabbi. Always seek
+    proper halachic guidance for practical questions.
+
+---
+
+<div class="grid" markdown>
+
+<div markdown>
+## Ready to Start?
+
+```bash
+pip install mistaber
+mistaber --help
+```
+
+[:material-download: Installation Guide](getting-started/installation.md){ .md-button .md-button--primary }
+[:material-github: View on GitHub](https://github.com/BrainyBlaze/mistraber){ .md-button }
+
+</div>
+
+<div markdown>
+## Get Involved
+
+- :material-star: Star us on GitHub
+- :material-bug: Report issues or request features
+- :material-account-group: Contribute to the ontology
+- :material-email: Contact: [levi@brainyblaze.com](mailto:levi@brainyblaze.com)
+
+[:material-heart: Contributing Guide](development/contributing.md){ .md-button }
+
+</div>
+
+</div>
