@@ -13,7 +13,7 @@ hide:
 > diverge across different poskim.
 
 <div class="video-container" style="margin: 2rem 0;">
-<video controls width="100%" style="max-width: 800px; display: block; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+<video controls width="100%" style="display: block; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
   <source src="https://github.com/user-attachments/assets/0f771f27-3251-4508-8fca-0ea4c6aba139" type="video/mp4">
   Your browser does not support the video tag.
 </video>
@@ -24,24 +24,26 @@ hide:
 Different halachic authorities (poskim) form an inheritance hierarchy.
 Child worlds inherit rulings from parents but can override them:
 
-```
-                        ┌─────────┐
-                        │  base   │ ← Shared halachic foundations
-                        │ (שו"ע)  │
-                        └────┬────┘
-              ┌──────────────┼──────────────┐
-              │              │              │
-         ┌────▼────┐    ┌────▼────┐    ┌────▼────┐
-         │מחבר     │    │ רמ"א    │    │  גר"א   │
-         │Mechaber │    │  Rema   │    │   GRA   │
-         │(Sefardi)│    │ (Ashk)  │    │ (Litvish)│
-         └────┬────┘    └────┬────┘    └────┬────┘
-              │              │              │
-         ┌────▼────┐    ┌────▼────┬────────▼────┐
-         │ילקוט    │    │ משנה   │    ערוך      │
-         │יוסף     │    │ ברורה  │   השולחן     │
-         │Yalkut Y │    │  M.B.  │    A.H.      │
-         └─────────┘    └────────┴──────────────┘
+```mermaid
+graph TD
+    base["base<br/><small>Shulchan Aruch</small>"]
+
+    base --> mechaber["Mechaber<br/><small>Sefardi</small>"]
+    base --> rema["Rema<br/><small>Ashkenazi</small>"]
+    base --> gra["GRA<br/><small>Vilna Gaon</small>"]
+
+    mechaber --> sefardi_yo["Yalkut Yosef<br/><small>Modern Sefardi</small>"]
+    rema --> ashk_mb["Mishnah Berurah<br/><small>Modern Ashkenazi</small>"]
+    rema --> ashk_ah["Aruch HaShulchan"]
+    gra --> ashk_ah
+
+    style base fill:#4a5568,stroke:#718096,color:#fff
+    style mechaber fill:#2d3748,stroke:#4a5568,color:#fff
+    style rema fill:#2d3748,stroke:#4a5568,color:#fff
+    style gra fill:#2d3748,stroke:#4a5568,color:#fff
+    style sefardi_yo fill:#1a202c,stroke:#2d3748,color:#fff
+    style ashk_mb fill:#1a202c,stroke:#2d3748,color:#fff
+    style ashk_ah fill:#1a202c,stroke:#2d3748,color:#fff
 ```
 
 When you query Mistaber, it traverses this graph to derive rulings
