@@ -10,6 +10,12 @@
 > *Mistaber* — "It stands to reason" — a symbolic AI research platform
 > that applies Kripke semantics and answer set programming to Jewish law.
 
+<div align="center">
+
+https://github.com/user-attachments/assets/c609ec3d-fd4d-4f13-b21a-014ae39ebc26
+
+</div>
+
 ---
 
 ## What is Mistaber?
