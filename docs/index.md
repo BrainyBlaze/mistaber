@@ -12,11 +12,11 @@ hide:
 > using Kripke semantics, enabling formal analysis of how rulings propagate and
 > diverge across different poskim.
 
-<div class="video-container" style="margin: 2rem 0;">
-<video controls width="100%" style="display: block; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-  <source src="https://github.com/user-attachments/assets/0f771f27-3251-4508-8fca-0ea4c6aba139" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+<div style="text-align: center; margin: 2rem 0;">
+  <a href="https://github.com/BrainyBlaze/mistraber/issues/1" target="_blank">
+    <img src="https://img.shields.io/badge/▶_Watch_Demo_Video-blue?style=for-the-badge&logo=github" alt="Watch Demo Video">
+  </a>
+  <p><em>Click to watch the demo video on GitHub</em></p>
 </div>
 
 ## The World Hierarchy
