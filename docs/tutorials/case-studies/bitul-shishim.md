@@ -464,6 +464,6 @@ The bitul system shows Mistaber's ability to handle:
 
 ## Related Resources
 
-- [Basar Bechalav Complete](basar-bechalav-complete.md) - Context for meat/milk bitul
-- [Tutorial 4: Writing Rules](../tutorials/04-writing-rules.md)
-- [Tutorial 6: Extending Ontology](../tutorials/06-extending-ontology.md)
+- [Basar Bechalav Complete](basar-bechalav.md) - Context for meat/milk bitul
+- [Tutorial 4: Writing Rules](../03-writing-rules.md)
+- [Tutorial 6: Extending Ontology](../05-extending-ontology.md)

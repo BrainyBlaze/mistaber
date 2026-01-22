@@ -18,7 +18,7 @@ This tutorial teaches you how to encode halachic disputes (machloket) between au
 
 ## Prerequisites
 
-- [Tutorial 4: Writing Rules](04-writing-rules.md) completed
+- [Tutorial 4: Writing Rules](03-writing-rules.md) completed
 - Understanding of world inheritance
 
 ## Estimated Time
@@ -377,7 +377,7 @@ machloket(waiting_time, ashk_standard, ashk_dutch, meat_to_dairy).
 
 ## Next Steps
 
-Continue to [Tutorial 6: Extending Ontology](06-extending-ontology.md) to learn how to add new foods and rules to Mistaber.
+Continue to [Tutorial 6: Extending Ontology](05-extending-ontology.md) to learn how to add new foods and rules to Mistaber.
 
 ## Quick Reference
 

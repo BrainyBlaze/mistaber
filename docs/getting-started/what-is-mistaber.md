@@ -284,4 +284,4 @@ The following predicates form the core vocabulary:
 
 - **Developers**: Follow the [Quick Start Guide](quick-start.md)
 - **Researchers**: Read [Scientific Contributions](scientific-contributions.md)
-- **Everyone**: Browse the [Glossary](glossary.md)
+- **Everyone**: Browse the [Glossary](../explanation/glossary.md)

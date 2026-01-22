@@ -338,7 +338,7 @@ Now that you have Mistaber running:
 
 1. **Learn the concepts**: Read [What is Mistaber?](what-is-mistaber.md)
 2. **Understand the science**: Review [Scientific Contributions](scientific-contributions.md)
-3. **Learn the vocabulary**: Browse the [Glossary](glossary.md)
+3. **Learn the vocabulary**: Browse the [Glossary](../explanation/glossary.md)
 4. **Explore the ontology**: Look at files in `mistaber/ontology/worlds/`
 
 ## Troubleshooting

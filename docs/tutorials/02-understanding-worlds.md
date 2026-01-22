@@ -18,7 +18,7 @@ This tutorial explains Mistaber's multi-world Kripke semantics - the formal foun
 
 ## Prerequisites
 
-- [Tutorial 2: Your First Query](02-first-query.md) completed
+- [Tutorial 2: Your First Query](01-first-query.md) completed
 - Basic understanding of halachic authority structure
 
 ## Estimated Time
@@ -369,7 +369,7 @@ Create a scenario with unknown food type, which triggers safek. The two worlds h
 
 ## Next Steps
 
-Continue to [Tutorial 4: Writing Rules](04-writing-rules.md) to learn how to author your own halachic rules.
+Continue to [Tutorial 4: Writing Rules](03-writing-rules.md) to learn how to author your own halachic rules.
 
 ## Quick Reference
 

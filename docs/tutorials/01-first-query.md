@@ -18,7 +18,7 @@ This tutorial introduces Mistaber's query system through a practical example: de
 
 ## Prerequisites
 
-- [Tutorial 1: Installation](01-installation.md) completed
+- [Tutorial 1: Installation](../getting-started/installation.md) completed
 - Mistaber environment set up
 
 ## Estimated Time
@@ -319,7 +319,7 @@ rema_result = engine.analyze(scenario, world="rema")
 
 ## Next Steps
 
-Continue to [Tutorial 3: Understanding Worlds](03-understanding-worlds.md) to learn about Mistaber's multi-world Kripke semantics.
+Continue to [Tutorial 3: Understanding Worlds](02-understanding-worlds.md) to learn about Mistaber's multi-world Kripke semantics.
 
 ## Quick Reference
 

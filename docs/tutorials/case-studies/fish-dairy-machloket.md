@@ -410,6 +410,6 @@ This machloket is particularly interesting because it involves not just disagree
 
 ## Related Resources
 
-- [Basar Bechalav Complete](basar-bechalav-complete.md) - Full YD 87 walkthrough
-- [Tutorial 5: Encoding Machloket](../tutorials/05-encoding-machloket.md)
+- [Basar Bechalav Complete](basar-bechalav.md) - Full YD 87 walkthrough
+- [Tutorial 5: Encoding Machloket](../04-encoding-machloket.md)
 - [Example: Multi-World Comparison](../../../examples/multi-world-comparison/)

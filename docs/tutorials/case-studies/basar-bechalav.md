@@ -471,5 +471,5 @@ The basar bechalav encoding shows Mistaber's power: formally encoding complex, m
 ## Related Resources
 
 - [Fish and Dairy Machloket](fish-dairy-machloket.md) - Deep dive into the dispute
-- [Tutorial 3: Understanding Worlds](../tutorials/03-understanding-worlds.md)
-- [Tutorial 5: Encoding Machloket](../tutorials/05-encoding-machloket.md)
+- [Tutorial 3: Understanding Worlds](../02-understanding-worlds.md)
+- [Tutorial 5: Encoding Machloket](../04-encoding-machloket.md)

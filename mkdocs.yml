@@ -1,0 +1,121 @@
+site_name: Mistaber Documentation
+site_description: Formal symbolic reasoning system for computational halacha
+site_url: https://brainyblaze.github.io/mistraber/
+repo_url: https://github.com/BrainyBlaze/mistraber
+repo_name: BrainyBlaze/mistraber
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: orange
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: orange
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.tabs.link
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+          options:
+            show_source: true
+            show_root_heading: true
+            heading_level: 2
+            members_order: source
+            docstring_style: google
+            show_signature_annotations: true
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+
+  - Getting Started:
+    - getting-started/index.md
+    - What is Mistaber?: getting-started/what-is-mistaber.md
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quick-start.md
+    - Scientific Contributions: getting-started/scientific-contributions.md
+
+  - Tutorials:
+    - tutorials/index.md
+    - Your First Query: tutorials/01-first-query.md
+    - Understanding Worlds: tutorials/02-understanding-worlds.md
+    - Writing Rules: tutorials/03-writing-rules.md
+    - Encoding Machloket: tutorials/04-encoding-machloket.md
+    - Extending Ontology: tutorials/05-extending-ontology.md
+    - Case Studies:
+      - Basar Bechalav: tutorials/case-studies/basar-bechalav.md
+      - Fish & Dairy Dispute: tutorials/case-studies/fish-dairy-machloket.md
+      - Bitul Shishim: tutorials/case-studies/bitul-shishim.md
+
+  - Reference:
+    - reference/index.md
+    - CLI Reference: reference/cli.md
+    - Python API: reference/api.md
+    - HLL Language: reference/hll-language.md
+    - Predicate Registry: reference/predicates.md
+    - ASP Rules: reference/asp-rules.md
+
+  - Explanation:
+    - explanation/index.md
+    - Architecture:
+      - System Overview: explanation/architecture/system-overview.md
+      - Engine Internals: explanation/architecture/engine-internals.md
+      - Compiler Pipeline: explanation/architecture/compiler-pipeline.md
+      - Kripke Implementation: explanation/architecture/kripke-implementation.md
+      - Ontology Structure: explanation/architecture/ontology-structure.md
+      - Data Flows: explanation/architecture/data-flows.md
+    - Formal Foundations:
+      - Modal Logic: explanation/formal/modal-logic.md
+      - Deontic Logic: explanation/formal/deontic-logic.md
+      - Upper Ontology: explanation/formal/upper-ontology.md
+      - Multi-World Semantics: explanation/formal/multi-world-semantics.md
+      - Safek Calculus: explanation/formal/safek-calculus.md
+      - Source Chain: explanation/formal/source-chain.md
+    - Glossary: explanation/glossary.md
+
+  - Development:
+    - development/index.md
+    - Contributing: development/contributing.md
+    - Code of Conduct: development/code-of-conduct.md
+    - Changelog: development/changelog.md

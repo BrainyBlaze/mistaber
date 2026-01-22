@@ -226,7 +226,7 @@ For large queries, ensure you have sufficient memory (2GB+ recommended). The sol
 
 ## Next Steps
 
-Continue to [Tutorial 2: Your First Query](02-first-query.md) to learn how to use Mistaber for halachic reasoning.
+Continue to [Tutorial 2: Your First Query](../tutorials/01-first-query.md) to learn how to use Mistaber for halachic reasoning.
 
 ## Quick Reference
 

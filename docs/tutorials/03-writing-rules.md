@@ -19,7 +19,7 @@ This tutorial teaches you how to write halachic rules using HLL (Halachic Logic 
 
 ## Prerequisites
 
-- [Tutorial 3: Understanding Worlds](03-understanding-worlds.md) completed
+- [Tutorial 3: Understanding Worlds](02-understanding-worlds.md) completed
 - Basic understanding of logical rules
 
 ## Estimated Time
@@ -427,7 +427,7 @@ asserts(rema, heter(achiila, item_x)) :- condition(item_x).
 
 ## Next Steps
 
-Continue to [Tutorial 5: Encoding Machloket](05-encoding-machloket.md) to learn how to model halachic disputes.
+Continue to [Tutorial 5: Encoding Machloket](04-encoding-machloket.md) to learn how to model halachic disputes.
 
 ## Quick Reference
 

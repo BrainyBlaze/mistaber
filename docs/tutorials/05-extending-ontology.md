@@ -19,7 +19,7 @@ This tutorial teaches you how to extend Mistaber's ontology by adding new foods,
 
 ## Prerequisites
 
-- [Tutorial 5: Encoding Machloket](05-encoding-machloket.md) completed
+- [Tutorial 5: Encoding Machloket](04-encoding-machloket.md) completed
 - Understanding of ASP syntax
 
 ## Estimated Time
