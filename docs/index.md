@@ -12,6 +12,13 @@ hide:
 > using Kripke semantics, enabling formal analysis of how rulings propagate and
 > diverge across different poskim.
 
+<div class="video-container" style="margin: 2rem 0;">
+<video controls width="100%" style="max-width: 800px; display: block; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+  <source src="https://github.com/user-attachments/assets/0f771f27-3251-4508-8fca-0ea4c6aba139" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+</div>
+
 ## The World Hierarchy
 
 Different halachic authorities (poskim) form an inheritance hierarchy.
