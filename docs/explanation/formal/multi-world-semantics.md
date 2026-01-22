@@ -19,19 +19,19 @@ This document formalizes the multi-world inheritance mechanism of Mistaber, wher
 
 Halachic traditions do not exist in isolation. The Shulchan Aruch provides a foundation; the Rema glosses it for Ashkenazi practice; later authorities like the Mishnah Berurah and Aruch HaShulchan refine these further. This creates a complex inheritance structure:
 
+```mermaid
+graph TD
+    base --> mechaber
+    base --> rema
+    base --> gra
+
+    mechaber --> sefardi_yo
+    rema --> ashk_mb
+    rema --> ashk_ah
+    gra --> ashk_ah
 ```
-                    base
-                      │
-         ┌────────────┼────────────┐
-         ▼            ▼            ▼
-     mechaber       rema          gra
-         │       ┌────┴────┐       │
-         │       ▼         │       │
-         │   ashk_mb       └───────┤
-         ▼                         ▼
-    sefardi_yo                 ashk_ah
-                          (inherits from rema AND gra)
-```
+
+*Note: ashk_ah inherits from both rema AND gra (diamond inheritance)*
 
 When `ashk_mb` queries a ruling, it should inherit from `rema` (and transitively from `base`) unless explicitly overridden. The diamond structure where `ashk_ah` inherits from both `rema` and `gra` (and thus has two paths to `base`) requires careful handling.
 
@@ -459,10 +459,12 @@ ancestor(W1, W3) :-
 Consider querying whether eating fish with cheese is permitted.
 
 **World Structure:**
-```
-base ─┬─ mechaber ─── sefardi_yo
-      └─ rema ─┬─ ashk_mb
-               └─ ashk_ah
+
+```mermaid
+graph LR
+    base --> mechaber --> sefardi_yo
+    base --> rema --> ashk_mb
+    rema --> ashk_ah
 ```
 
 **Rules:**

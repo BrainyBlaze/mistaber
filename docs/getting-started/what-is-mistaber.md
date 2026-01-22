@@ -142,34 +142,26 @@ Mistaber currently covers a limited domain:
 
 Mistaber organizes halachic knowledge using Kripke semantics with seven worlds representing different traditions:
 
-```
-                    ┌─────────┐
-                    │  base   │
-                    │ (common │
-                    │ ground) │
-                    └────┬────┘
-                         │
-          ┌──────────────┼──────────────┐
-          │              │              │
-          ▼              ▼              ▼
-    ┌──────────┐  ┌──────────┐  ┌──────────┐
-    │ mechaber │  │   rema   │  │   gra    │
-    │(Sefardi) │  │(Ashkenaz)│  │ (Vilna)  │
-    └────┬─────┘  └────┬─────┘  └────┬─────┘
-         │             │              │
-         ▼             │              │
-    ┌──────────┐       │              │
-    │sefardi_yo│       │              │
-    │(Yalkut   │       └──────┬───────┘
-    │ Yosef)   │              │
-    └──────────┘         ┌────┴────┐
-                         │         │
-                         ▼         ▼
-                   ┌──────────┐ ┌──────────┐
-                   │ ashk_mb  │ │ ashk_ah  │
-                   │(Mishnah  │ │ (Aruch   │
-                   │ Berurah) │ │Hashulchan)│
-                   └──────────┘ └──────────┘
+```mermaid
+graph TD
+    base["base<br/>(common ground)"]
+
+    mechaber["mechaber<br/>(Sefardi)"]
+    rema["rema<br/>(Ashkenaz)"]
+    gra["gra<br/>(Vilna)"]
+
+    sefardi_yo["sefardi_yo<br/>(Yalkut Yosef)"]
+    ashk_mb["ashk_mb<br/>(Mishnah Berurah)"]
+    ashk_ah["ashk_ah<br/>(Aruch Hashulchan)"]
+
+    base --> mechaber
+    base --> rema
+    base --> gra
+
+    mechaber --> sefardi_yo
+    rema --> ashk_mb
+    rema --> ashk_ah
+    gra --> ashk_ah
 ```
 
 ### World Descriptions

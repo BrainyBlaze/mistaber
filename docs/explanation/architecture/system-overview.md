@@ -21,68 +21,45 @@ The system translates human-readable halachic rules into formal logic, enabling 
 
 ## System Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                         USER LAYER                               │
-│  HLL Source Code with directives, facts, and rules              │
-└──────────────────────────────┬──────────────────────────────────┘
-                               │
-┌──────────────────────────────▼──────────────────────────────────┐
-│                      COMPILER PIPELINE                           │
-│  ┌──────────┐  ┌────────────┐  ┌────────────┐  ┌─────────────┐ │
-│  │  Parser  │→│ Normalizer │→│TypeChecker │→│   Emitter   │ │
-│  │ (Lark)   │  │ (Surface→ │  │ (Registry  │  │ (ASP Code   │ │
-│  │          │  │  Canonical)│  │  Validation│  │  Generation)│ │
-│  └──────────┘  └────────────┘  └────────────┘  └─────────────┘ │
-└──────────────────────────────┬──────────────────────────────────┘
-                               │
-┌──────────────────────────────▼──────────────────────────────────┐
-│                      ENGINE LAYER                                │
-│  ┌──────────────────────────────────────────────────────────┐  │
-│  │                    HsrsEngine                         │  │
-│  │  • query(pattern) - Direct ASP queries                   │  │
-│  │  • ask(atom) - Boolean queries                           │  │
-│  │  • compare(pattern, worlds) - Cross-world comparison     │  │
-│  │  • analyze(scenario, world) - Scenario analysis          │  │
-│  │  • explain(atom) - Derivation tree explanation           │  │
-│  │  • query_preferred(pattern) - asprin optimization        │  │
-│  └──────────────────────────────────────────────────────────┘  │
-└──────────────────────────────┬──────────────────────────────────┘
-                               │
-┌──────────────────────────────▼──────────────────────────────────┐
-│                        LOGIC LAYER                               │
-│  ┌─────────────────┐  ┌──────────────────┐  ┌────────────────┐ │
-│  │ Ontology Schema │  │  Ontology Base   │  │  World Defs    │ │
-│  │ • sorts.lp      │  │ • substance.lp   │  │ • base.lp      │ │
-│  │ • constraints.lp│  │ • madrega.lp     │  │ • mechaber.lp  │ │
-│  │ • disjointness  │  │ • issur_types.lp │  │ • rema.lp      │ │
-│  └─────────────────┘  │ • status.lp      │  │ • gra.lp       │ │
-│                       │ • shiur.lp       │  │ • ashk_mb.lp   │ │
-│  ┌─────────────────┐  │ • temporal.lp    │  │ • ashk_ah.lp   │ │
-│  │  Engine Rules   │  │ • context.lp     │  │ • sefardi_yo.lp│ │
-│  │ • priorities.lp │  └──────────────────┘  └────────────────┘ │
-│  │ • safek.lp      │                                           │
-│  │ • interp.lp     │  ┌──────────────────────────────────────┐ │
-│  │ • preferences.lp│  │         kripke_rules.lp              │ │
-│  └─────────────────┘  │  Truth propagation & override logic  │ │
-│                       └──────────────────────────────────────┘ │
-└──────────────────────────────┬──────────────────────────────────┘
-                               │
-┌──────────────────────────────▼──────────────────────────────────┐
-│                       SOLVER LAYER                               │
-│                    Clingo ASP Engine                             │
-│              Answer Set / Stable Model Computation               │
-│           Optional: asprin for preference optimization           │
-└──────────────────────────────┬──────────────────────────────────┘
-                               │
-┌──────────────────────────────▼──────────────────────────────────┐
-│                     RESULTS LAYER                                │
-│  • Forbidden/Permitted determinations per world                 │
-│  • Machloket (dispute) identification                           │
-│  • Safek (doubt) propagation and resolution                     │
-│  • Source traceability via makor                                │
-│  • Derivation explanations via xclingo                          │
-└─────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph USER["USER LAYER"]
+        hll["HLL Source Code<br/>directives, facts, rules"]
+    end
+
+    subgraph COMPILER["COMPILER PIPELINE"]
+        parser["Parser (Lark)"]
+        norm["Normalizer<br/>Surface→Canonical"]
+        tc["TypeChecker<br/>Registry Validation"]
+        emit["Emitter<br/>ASP Generation"]
+        parser --> norm --> tc --> emit
+    end
+
+    subgraph ENGINE["ENGINE LAYER"]
+        hsrs["HsrsEngine<br/>• query(pattern)<br/>• ask(atom)<br/>• compare(pattern, worlds)<br/>• analyze(scenario)<br/>• explain(atom)"]
+    end
+
+    subgraph LOGIC["LOGIC LAYER"]
+        schema["Schema<br/>sorts.lp | constraints.lp"]
+        base_ont["Base Ontology<br/>substance.lp | madrega.lp"]
+        worlds["World Defs<br/>base.lp | mechaber.lp<br/>rema.lp | gra.lp"]
+        engine_rules["Engine Rules<br/>priorities.lp | safek.lp"]
+        kripke["kripke_rules.lp<br/>Truth propagation"]
+    end
+
+    subgraph SOLVER["SOLVER LAYER"]
+        clingo["Clingo ASP Engine<br/>+ asprin optimization"]
+    end
+
+    subgraph RESULTS["RESULTS LAYER"]
+        output["Forbidden/Permitted • Machloket<br/>Safek resolution • Source traceability"]
+    end
+
+    USER --> COMPILER
+    COMPILER --> ENGINE
+    ENGINE --> LOGIC
+    LOGIC --> SOLVER
+    SOLVER --> RESULTS
 ```
 
 ## Core Components
@@ -130,14 +107,18 @@ The main interface for halachic reasoning, providing:
 
 Seven halachic worlds forming a directed acyclic graph:
 
+```mermaid
+graph TD
+    base --> mechaber
+    base --> rema
+    base --> gra
+    mechaber --> sefardi_yo
+    rema --> ashk_mb
+    rema --> ashk_ah
+    gra --> ashk_ah
 ```
-                    base
-                   /    \
-            mechaber    rema ←───── gra
-               │          │          │
-          sefardi_yo   ashk_mb   ashk_ah
-                                   (inherits from rema AND gra)
-```
+
+*Note: ashk_ah inherits from both rema AND gra (multiple inheritance)*
 
 ### 4. Predicate Registry
 

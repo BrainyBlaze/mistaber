@@ -138,81 +138,73 @@ print(explanation["tree"])
 
 ### World Hierarchy (Kripke DAG)
 
-```
-                    ┌─────────┐
-                    │  base   │  Tier 1: Common ground
-                    └────┬────┘
-           ┌─────────────┼─────────────┐
-           │             │             │
-     ┌─────▼─────┐ ┌─────▼─────┐ ┌─────▼─────┐
-     │ mechaber  │ │   rema    │ │    gra    │  Tier 2: Primary authorities
-     │ (Sefardi) │ │(Ashkenazi)│ │  (Vilna)  │
-     └─────┬─────┘ └─────┬─────┘ └─────┬─────┘
-           │       ┌─────┴─────┐       │
-           │       │           │       │
-     ┌─────▼─────┐ │     ┌─────▼───────▼─────┐
-     │sefardi_yo │ │     │     ashk_ah       │  Tier 3: Modern authorities
-     │ (Yalkut   │ │     │  (Aruch HaShulchan│
-     │  Yosef)   │ │     │   - inherits from │
-     └───────────┘ │     │   both rema & gra)│
-                   │     └───────────────────┘
-             ┌─────▼─────┐
-             │  ashk_mb  │
-             │ (Mishnah  │
-             │  Berurah) │
-             └───────────┘
+```mermaid
+graph TD
+    subgraph tier1["Tier 1: Common Ground"]
+        base["base<br/>(Shulchan Aruch)"]
+    end
+
+    subgraph tier2["Tier 2: Primary Authorities"]
+        mechaber["mechaber<br/>(Sefardi)"]
+        rema["rema<br/>(Ashkenazi)"]
+        gra["gra<br/>(Vilna)"]
+    end
+
+    subgraph tier3["Tier 3: Modern Authorities"]
+        sefardi_yo["sefardi_yo<br/>(Yalkut Yosef)"]
+        ashk_mb["ashk_mb<br/>(Mishnah Berurah)"]
+        ashk_ah["ashk_ah<br/>(Aruch HaShulchan)"]
+    end
+
+    base --> mechaber
+    base --> rema
+    base --> gra
+    mechaber --> sefardi_yo
+    rema --> ashk_mb
+    rema --> ashk_ah
+    gra --> ashk_ah
 ```
 
 ---
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                         USER LAYER                              │
-│   CLI Commands / Python API / HLL Source Files                  │
-└──────────────────────────────┬──────────────────────────────────┘
-                               │
-┌──────────────────────────────▼──────────────────────────────────┐
-│                       ENGINE LAYER                              │
-│  ┌──────────────┐  ┌──────────────┐  ┌───────────────────────┐ │
-│  │  HsrsEngine  │  │   Kripke     │  │  Interpretation       │ │
-│  │  • query()   │  │  WorldManager│  │  Layer (Shach/Taz)    │ │
-│  │  • compare() │  │  • holds/2   │  │  • adds_condition/3   │ │
-│  │  • analyze() │  │  • override/3│  │  • removes_condition/3│ │
-│  │  • explain() │  │  • accessible│  │  • expands_scope/3    │ │
-│  │  • ask()     │  │              │  │                       │ │
-│  └──────────────┘  └──────────────┘  └───────────────────────┘ │
-└──────────────────────────────┬──────────────────────────────────┘
-                               │
-┌──────────────────────────────▼──────────────────────────────────┐
-│                      COMPILER PIPELINE                          │
-│  ┌──────────┐  ┌────────────┐  ┌────────────┐  ┌─────────────┐ │
-│  │  Parser  │─▶│ Normalizer │─▶│TypeChecker │─▶│   Emitter   │ │
-│  │  (Lark)  │  │ (Surface─▶ │  │ (Registry  │  │ (ASP Code   │ │
-│  │          │  │  Canonical)│  │  Validation│  │  Generation)│ │
-│  └──────────┘  └────────────┘  └────────────┘  └─────────────┘ │
-└──────────────────────────────┬──────────────────────────────────┘
-                               │
-┌──────────────────────────────▼──────────────────────────────────┐
-│                        ONTOLOGY LAYER                           │
-│  ┌─────────────────┐  ┌──────────────────┐  ┌────────────────┐ │
-│  │ Schema          │  │  Base Ontology   │  │    Worlds      │ │
-│  │ • sorts.lp      │  │ • substance.lp   │  │ • base.lp      │ │
-│  │ • constraints.lp│  │ • madrega.lp     │  │ • mechaber.lp  │ │
-│  │ • disjointness  │  │ • issur_types.lp │  │ • rema.lp      │ │
-│  └─────────────────┘  │ • status.lp      │  │ • gra.lp       │ │
-│                       │ • shiur.lp       │  │ • ashk_mb.lp   │ │
-│                       │ • temporal.lp    │  │ • ashk_ah.lp   │ │
-│                       └──────────────────┘  │ • sefardi_yo.lp│ │
-│                                             └────────────────┘ │
-└──────────────────────────────┬──────────────────────────────────┘
-                               │
-┌──────────────────────────────▼──────────────────────────────────┐
-│                       SOLVER LAYER                              │
-│                    Clingo ASP Engine                            │
-│              Answer Set / Stable Model Computation              │
-└─────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph USER["USER LAYER"]
+        cli["CLI Commands"]
+        api["Python API"]
+        hll["HLL Source Files"]
+    end
+
+    subgraph ENGINE["ENGINE LAYER"]
+        hsrs["HsrsEngine<br/>query() | compare()<br/>analyze() | explain()"]
+        kripke["Kripke WorldManager<br/>holds/2 | override/3"]
+        interp["Interpretation Layer<br/>Shach/Taz"]
+    end
+
+    subgraph COMPILER["COMPILER PIPELINE"]
+        parser["Parser<br/>(Lark)"]
+        norm["Normalizer"]
+        tc["TypeChecker"]
+        emit["Emitter"]
+        parser --> norm --> tc --> emit
+    end
+
+    subgraph ONTOLOGY["ONTOLOGY LAYER"]
+        schema["Schema<br/>sorts.lp<br/>constraints.lp"]
+        base_ont["Base Ontology<br/>substance.lp<br/>madrega.lp"]
+        worlds["Worlds<br/>base.lp | mechaber.lp<br/>rema.lp | gra.lp"]
+    end
+
+    subgraph SOLVER["SOLVER LAYER"]
+        clingo["Clingo ASP Engine<br/>Answer Set Computation"]
+    end
+
+    USER --> ENGINE
+    ENGINE --> COMPILER
+    COMPILER --> ONTOLOGY
+    ONTOLOGY --> SOLVER
 ```
 
 ---

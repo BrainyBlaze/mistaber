@@ -12,59 +12,37 @@ last_updated: 2026-01-19
 
 The HLL compiler transforms human-readable Halachic Logic Language into Answer Set Programming (ASP) code for the Clingo solver. This is the compilation layer of the Mistaber system, following a classic four-stage architecture.
 
-```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                          HLL SOURCE CODE                                 │
-│   @world(base)                                                           │
-│   basar(chicken).                                                        │
-│   forbidden(W, achiila, M, ctx_normal) :- mixture_is_basar_bechalav(M). │
-└──────────────────────────────────┬──────────────────────────────────────┘
-                                   │
-                                   ▼
-┌──────────────────────────────────────────────────────────────────────────┐
-│  STAGE 1: PARSER                                                          │
-│  • Tokenize HLL source                                                    │
-│  • Build parse tree (Lark LALR parser)                                   │
-│  • Transform to AST (dataclasses)                                        │
-│  Location: mistaber/dsl/compiler/parser.py                                    │
-└──────────────────────────────────┬──────────────────────────────────────┘
-                                   │ ParseResult
-                                   ▼
-┌──────────────────────────────────────────────────────────────────────────┐
-│  STAGE 2: NORMALIZER                                                      │
-│  • Expand surface syntax shortcuts                                       │
-│  • basar(X) → food_type(X, basar)                                        │
-│  • issur(A, F) → forbidden(W, A, F, ctx_normal)                          │
-│  Location: mistaber/dsl/compiler/normalizer.py                                │
-└──────────────────────────────────┬──────────────────────────────────────┘
-                                   │ Normalized ParseResult
-                                   ▼
-┌──────────────────────────────────────────────────────────────────────────┐
-│  STAGE 3: TYPE CHECKER                                                    │
-│  • Validate predicates against registry                                  │
-│  • Check arity, sorts, enum values                                       │
-│  • Enforce @makor for normative rules                                    │
-│  • Warn on OWA predicate negation                                        │
-│  Location: mistaber/dsl/compiler/type_checker.py                              │
-└──────────────────────────────────┬──────────────────────────────────────┘
-                                   │ Validated ParseResult + Warnings
-                                   ▼
-┌──────────────────────────────────────────────────────────────────────────┐
-│  STAGE 4: EMITTER                                                         │
-│  • Generate ASP code                                                      │
-│  • Add metadata (rule IDs, makor, madrega)                               │
-│  • Add xclingo2 trace annotations                                        │
-│  • Sanitize arguments (prevent injection)                                │
-│  Location: mistaber/dsl/compiler/emitter.py                                   │
-└──────────────────────────────────┬──────────────────────────────────────┘
-                                   │
-                                   ▼
-┌──────────────────────────────────────────────────────────────────────────┐
-│                            ASP OUTPUT                                     │
-│   % World: base                                                           │
-│   food_type(chicken, basar).                                              │
-│   forbidden(W, achiila, M, ctx_normal) :- mixture_is_basar_bechalav(M).  │
-└──────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph INPUT["HLL SOURCE CODE"]
+        hll["@world(base)<br/>basar(chicken).<br/>forbidden(W, achiila, M, ctx_normal) :- ..."]
+    end
+
+    subgraph S1["STAGE 1: PARSER"]
+        parser["• Tokenize HLL source<br/>• Build parse tree (Lark LALR)<br/>• Transform to AST<br/><i>mistaber/dsl/compiler/parser.py</i>"]
+    end
+
+    subgraph S2["STAGE 2: NORMALIZER"]
+        norm["• Expand surface shortcuts<br/>• basar(X) → food_type(X, basar)<br/>• issur(A,F) → forbidden(W,A,F,ctx)<br/><i>mistaber/dsl/compiler/normalizer.py</i>"]
+    end
+
+    subgraph S3["STAGE 3: TYPE CHECKER"]
+        tc["• Validate predicates<br/>• Check arity, sorts, enums<br/>• Enforce @makor<br/><i>mistaber/dsl/compiler/type_checker.py</i>"]
+    end
+
+    subgraph S4["STAGE 4: EMITTER"]
+        emit["• Generate ASP code<br/>• Add metadata (rule IDs, makor)<br/>• Add xclingo2 trace<br/><i>mistaber/dsl/compiler/emitter.py</i>"]
+    end
+
+    subgraph OUTPUT["ASP OUTPUT"]
+        asp["% World: base<br/>food_type(chicken, basar).<br/>forbidden(W, achiila, M, ctx_normal) :- ..."]
+    end
+
+    INPUT --> S1
+    S1 -->|ParseResult| S2
+    S2 -->|Normalized| S3
+    S3 -->|Validated| S4
+    S4 --> OUTPUT
 ```
 
 ## Stage 1: Parser

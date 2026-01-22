@@ -14,29 +14,25 @@ This document describes how data flows through Mistaber from user input to final
 
 ## High-Level Flow
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                              USER INPUT                                      │
-│  HLL Source Code: @world, @rule, @makor, @madrega, facts, rules             │
-└──────────────────────────────────┬──────────────────────────────────────────┘
-                                   │
-                                   ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                           COMPILATION FLOW                                    │
-│  HLL Source → AST → Normalized AST → Validated AST → ASP Code               │
-└──────────────────────────────────┬──────────────────────────────────────────┘
-                                   │
-                                   ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                             REASONING FLOW                                    │
-│  ASP Code + Ontology → Clingo Solver → Answer Sets → Results                │
-└──────────────────────────────────┬──────────────────────────────────────────┘
-                                   │
-                                   ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                               OUTPUT                                          │
-│  Forbidden/Permitted determinations, source traceability, explanations       │
-└──────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph INPUT["USER INPUT"]
+        hll["HLL Source Code<br/>@world, @rule, @makor, facts, rules"]
+    end
+
+    subgraph COMPILE["COMPILATION FLOW"]
+        comp["HLL → AST → Normalized → Validated → ASP"]
+    end
+
+    subgraph REASON["REASONING FLOW"]
+        reason["ASP + Ontology → Clingo → Answer Sets"]
+    end
+
+    subgraph OUTPUT["OUTPUT"]
+        out["Forbidden/Permitted • Source traceability • Explanations"]
+    end
+
+    INPUT --> COMPILE --> REASON --> OUTPUT
 ```
 
 ## 1. Compilation Flow
@@ -173,30 +169,17 @@ forbidden(W, achiila, M, ctx_normal) :- mixture(M), mixture_is_basar_bechalav(M)
 
 The solver receives multiple inputs combined:
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        CLINGO INPUT                              │
-├─────────────────────────────────────────────────────────────────┤
-│  1. Schema Files                                                 │
-│     • sorts.lp        - Type declarations                       │
-│     • constraints.lp  - Integrity rules                         │
-│     • disjointness.lp - Mutual exclusivity                      │
-├─────────────────────────────────────────────────────────────────┤
-│  2. Base Ontology                                                │
-│     • substance.lp    - Food inheritance, mixtures              │
-│     • madrega.lp      - Normative levels                        │
-│     • context.lp      - Situational leniency                    │
-│     • temporal.lp     - Time-based rules                        │
-│     • status.lp       - Status modalities                       │
-│     • shiur.lp        - Measurements                            │
-│     • issur_types.lp  - Prohibition types                       │
-├─────────────────────────────────────────────────────────────────┤
-│  3. Extensions (optional)                                        │
-│     • mistaber/ontology/extensions/*.lp                             │
-├─────────────────────────────────────────────────────────────────┤
-│  4. User Program                                                 │
-│     • Compiled ASP from HLL                                     │
-└─────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+    subgraph CLINGO["CLINGO INPUT"]
+        direction TB
+        schema["1. Schema Files<br/>sorts.lp | constraints.lp | disjointness.lp"]
+        base["2. Base Ontology<br/>substance.lp | madrega.lp | context.lp<br/>temporal.lp | status.lp | shiur.lp"]
+        ext["3. Extensions (optional)<br/>ontology/extensions/*.lp"]
+        user["4. User Program<br/>Compiled ASP from HLL"]
+    end
+
+    schema --> base --> ext --> user
 ```
 
 ### Grounding Phase

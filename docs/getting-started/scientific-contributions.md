@@ -47,14 +47,15 @@ overridden(Prop, W) :-
 
 ### The Seven-World Structure
 
-```
-         base
-        /  |  \
-       /   |   \
-mechaber  rema  gra
-    |      |  \   \
-    |      |   \   \
-sefardi_yo ashk_mb ashk_ah
+```mermaid
+graph TD
+    base --> mechaber
+    base --> rema
+    base --> gra
+    mechaber --> sefardi_yo
+    rema --> ashk_mb
+    rema --> ashk_ah
+    gra --> ashk_ah
 ```
 
 Each world inherits from its parent(s) and can override specific rulings:
@@ -445,17 +446,22 @@ Mistaber separates **world rulings** (what an authority holds) from **interpreta
 
 ### Architecture
 
-```
-World Layer          Interpretation Layer
-─────────────        ────────────────────
-mechaber  ◄────────── shach
-   │                     │
-   │      ◄────────── taz
-   │                     │
-   │      ◄────────── pri_megadim
-   │                        │
-   │                   interprets both
-   │                   shach and taz
+```mermaid
+graph LR
+    subgraph world["World Layer"]
+        mechaber["mechaber"]
+    end
+
+    subgraph interp["Interpretation Layer"]
+        shach["shach"]
+        taz["taz"]
+        pri["pri_megadim"]
+    end
+
+    shach --> mechaber
+    taz --> mechaber
+    pri --> shach
+    pri --> taz
 ```
 
 ### Commentator Declarations

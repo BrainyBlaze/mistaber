@@ -465,27 +465,29 @@ config_interp_precedence("shach", 2).
 
 ## Query Processing Flow
 
-```
-User Query
-    │
-    ├─── ask(atom) ─────────────┐
-    │                           │
-    ├─── query(pattern) ────────┼───► Parse pattern
-    │                           │         │
-    ├─── compare(pattern) ──────┤         ▼
-    │                           │    Solve with clingo.Control
-    └─── analyze(scenario) ─────┘         │
-                                          ▼
-                                    Extract model symbols
-                                          │
-                                          ▼
-                                    Match against predicate
-                                          │
-                                          ▼
-                                    Build variable bindings
-                                          │
-                                          ▼
-                                    Return results
+```mermaid
+flowchart TB
+    query["User Query"]
+
+    ask["ask(atom)"]
+    qry["query(pattern)"]
+    cmp["compare(pattern)"]
+    anl["analyze(scenario)"]
+
+    parse["Parse pattern"]
+    solve["Solve with clingo.Control"]
+    extract["Extract model symbols"]
+    match["Match against predicate"]
+    bind["Build variable bindings"]
+    result["Return results"]
+
+    query --> ask & qry & cmp & anl
+    ask & qry & cmp & anl --> parse
+    parse --> solve
+    solve --> extract
+    extract --> match
+    match --> bind
+    bind --> result
 ```
 
 ## Error Handling
