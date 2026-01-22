@@ -75,11 +75,11 @@ mistaber -o ./mistaber/ontology explain "holds(heter(achiila, M), rema)" --world
 ### Python API
 
 ```python
-from core.engine import HsrsEngine
+from mistaber.engine import HsrsEngine
 from pathlib import Path
 
 # Initialize engine
-engine = HsrsEngine(Path("core/ontology"))
+engine = HsrsEngine(Path("mistaber/ontology"))
 
 # Query for all worlds
 worlds = engine.query("world(W)")
@@ -115,13 +115,15 @@ print(explanation["tree"])
 
 ## Documentation
 
+📚 **[Full Documentation](https://brainyblaze.github.io/mistraber/)**
+
 | Track | Audience | Start Here |
 |-------|----------|------------|
-| **Overview** | Everyone | [What is Mistaber?](docs/overview/what-is-mistaber.md) |
-| **Formal** | Researchers | [Modal Logic Foundations](docs/formal/01-modal-logic-foundations.md) |
-| **Technical** | Developers | [System Architecture](docs/architecture/system-overview.md) |
-| **Guides** | Users | [Installation](docs/guides/tutorials/01-installation.md) |
-| **Reference** | All | [HLL Language Reference](docs/reference/hll-language-reference.md) |
+| **Getting Started** | Everyone | [What is Mistaber?](https://brainyblaze.github.io/mistraber/getting-started/what-is-mistaber/) |
+| **Tutorials** | Users | [Your First Query](https://brainyblaze.github.io/mistraber/tutorials/01-first-query/) |
+| **Reference** | Developers | [Python API](https://brainyblaze.github.io/mistraber/reference/api/) |
+| **Formal Foundations** | Researchers | [Modal Logic](https://brainyblaze.github.io/mistraber/explanation/formal/modal-logic/) |
+| **Architecture** | Developers | [System Overview](https://brainyblaze.github.io/mistraber/explanation/architecture/system-overview/) |
 
 ---
 
