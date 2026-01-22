@@ -214,8 +214,9 @@ flowchart TB
 ```bibtex
 @software{mistaber2026,
   title = {Mistaber: A Formal Symbolic Reasoning System for Computational Halacha},
+  author = {Dubrovin, Levi},
   year = {2026},
-  url = {https://github.com/...},
+  url = {https://github.com/BrainyBlaze/mistraber},
   note = {First application of Kripke semantics to multi-posek halachic reasoning}
 }
 ```

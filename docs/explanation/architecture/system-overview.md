@@ -292,4 +292,4 @@ print(explanation["tree"])
 6. **New Worlds**: Add `.lp` file in `ontology/worlds/`
 7. **New Commentators**: Add to `interpretations.lp`
 
-See [Extension Protocol](../../mistaber/ontology/extensions/README.md) for detailed instructions.
+See [Extension Protocol](../../reference/extension-protocol.md) for detailed instructions.

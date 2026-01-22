@@ -93,9 +93,9 @@ mypy mistaber/
 
 Mistaber deals with halachic (Jewish legal) reasoning. If you're unfamiliar with the domain:
 
-- **[docs/formal/](docs/formal/)** - Formal foundations (modal logic, Kripke semantics)
-- **[docs/guides/tutorials/](docs/guides/tutorials/)** - Step-by-step tutorials
-- **[docs/overview/](docs/overview/)** - Project overview and concepts
+- **[Formal Foundations](../explanation/formal/modal-logic.md)** - Modal logic, Kripke semantics
+- **[Tutorials](../tutorials/index.md)** - Step-by-step tutorials
+- **[Getting Started](../getting-started/what-is-mistaber.md)** - Project overview and concepts
 
 Don't worry if you're not a halacha expert! Many contributions (tests, documentation, tooling) don't require deep domain knowledge.
 
