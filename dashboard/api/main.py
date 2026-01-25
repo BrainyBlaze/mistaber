@@ -3,6 +3,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from dashboard.api.routes import engine
+
 app = FastAPI(
     title="Mistaber Validator Dashboard",
     description="API for validating halacha encodings",
@@ -16,6 +18,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Include routers
+app.include_router(engine.router)
 
 
 @app.get("/api/health")
