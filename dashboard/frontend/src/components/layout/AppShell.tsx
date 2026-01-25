@@ -11,6 +11,7 @@ import { QueryView } from "@/views/QueryView"
 import { WorldsView } from "@/views/WorldsView"
 import { SourcesView } from "@/views/SourcesView"
 import { TestsView } from "@/views/TestsView"
+import { ChecklistView } from "@/views/ChecklistView"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useState } from "react"
 
@@ -39,16 +40,7 @@ export function AppShell() {
       case "tests":
         return <TestsView />
       case "checklist":
-        return (
-          <div className="text-muted-foreground text-center py-12">
-            <div className="text-2xl mb-2">✅ Checklist View</div>
-            <p className="text-sm max-w-md mx-auto">
-              Systematic verification checklist with sign-off tracking.
-              Categories: Halachic, Technical, Testing, Quality.
-            </p>
-            <p className="text-xs mt-4">Phase 3 Implementation</p>
-          </div>
-        )
+        return <ChecklistView />
       case "coverage":
         return (
           <div className="text-muted-foreground text-center py-12">
