@@ -76,7 +76,7 @@ def main():
     """Main hook execution."""
     output = {
         "continue": True,  # Never block session end
-        "message": ""
+        "message": "",
     }
 
     session = load_session_state()
@@ -119,9 +119,9 @@ def main():
         output["message"] = (
             "═══════════════════════════════════════════\n"
             "📋 **Mistaber Session Summary**\n"
-            "═══════════════════════════════════════════\n\n" +
-            "\n\n".join(messages) +
-            "\n\n═══════════════════════════════════════════"
+            "═══════════════════════════════════════════\n\n"
+            + "\n\n".join(messages)
+            + "\n\n═══════════════════════════════════════════"
         )
 
         # Update session with last activity

@@ -72,15 +72,15 @@ class ReviewPackageGenerator:
             encoding_content = self.encoding_file.read_text()
 
         # Count rules
-        rules_count = len(re.findall(r'rule\([^)]+\)', encoding_content))
+        rules_count = len(re.findall(r"rule\([^)]+\)", encoding_content))
 
         # Find worlds
-        worlds = set(re.findall(r'scope\([^,]+,\s*(\w+)\)', encoding_content))
+        worlds = set(re.findall(r"scope\([^,]+,\s*(\w+)\)", encoding_content))
         if not worlds:
             worlds = {"base"}
 
         # Count machloket
-        machloket_count = len(re.findall(r'machloket\(', encoding_content))
+        machloket_count = len(re.findall(r"machloket\(", encoding_content))
 
         # Determine topic from corpus if available
         topic = f"YD {self.siman}:{self.seif}"
@@ -101,7 +101,7 @@ class ReviewPackageGenerator:
 | Metric | Value |
 |--------|-------|
 | Rules Encoded | {rules_count} |
-| Worlds Covered | {', '.join(sorted(worlds))} |
+| Worlds Covered | {", ".join(sorted(worlds))} |
 | Machloket Count | {machloket_count} |
 
 ### Checkpoint Status
@@ -154,16 +154,16 @@ class ReviewPackageGenerator:
             encoding_content = self.encoding_file.read_text()
 
         # Count rules per world
-        base_count = len(re.findall(r'scope\([^,]+,\s*base\)', encoding_content))
-        mechaber_count = len(re.findall(r'scope\([^,]+,\s*mechaber\)', encoding_content))
-        rema_count = len(re.findall(r'scope\([^,]+,\s*rema\)', encoding_content))
+        base_count = len(re.findall(r"scope\([^,]+,\s*base\)", encoding_content))
+        mechaber_count = len(re.findall(r"scope\([^,]+,\s*mechaber\)", encoding_content))
+        rema_count = len(re.findall(r"scope\([^,]+,\s*rema\)", encoding_content))
 
         return f"""## Encoding Review
 
 ### Full Encoding File
 
 ```prolog
-{encoding_content[:3000]}{'...[truncated]' if len(encoding_content) > 3000 else ''}
+{encoding_content[:3000]}{"...[truncated]" if len(encoding_content) > 3000 else ""}
 ```
 
 ### Rule Summary
@@ -194,7 +194,7 @@ See encoding-mapping-{self.ref}.yaml for complete traceability."""
             "negative_tests": "5/5",
             "edge_cases": "3/3",
             "machloket": "✅ Verified",
-            "regression": "All passed"
+            "regression": "All passed",
         }
 
         if self.validation_results.exists() and yaml:
@@ -210,14 +210,14 @@ See encoding-mapping-{self.ref}.yaml for complete traceability."""
 
 | Category | Result |
 |----------|--------|
-| HLL Compilation | {results['compilation']} |
-| ASP Grounding | {results['grounding']} |
-| Satisfiability | {results['satisfiability']} |
-| Positive Tests | {results['positive_tests']} |
-| Negative Tests | {results['negative_tests']} |
-| Edge Cases | {results['edge_cases']} |
-| Machloket | {results['machloket']} |
-| Regression | {results['regression']} |
+| HLL Compilation | {results["compilation"]} |
+| ASP Grounding | {results["grounding"]} |
+| Satisfiability | {results["satisfiability"]} |
+| Positive Tests | {results["positive_tests"]} |
+| Negative Tests | {results["negative_tests"]} |
+| Edge Cases | {results["edge_cases"]} |
+| Machloket | {results["machloket"]} |
+| Regression | {results["regression"]} |
 
 ### Semantic Validation
 
@@ -368,13 +368,9 @@ def main():
         "--artifacts-dir",
         type=Path,
         default=Path(".mistaber-artifacts"),
-        help="Directory containing artifacts"
+        help="Directory containing artifacts",
     )
-    parser.add_argument(
-        "--output", "-o",
-        type=Path,
-        help="Output file"
-    )
+    parser.add_argument("--output", "-o", type=Path, help="Output file")
 
     args = parser.parse_args()
 

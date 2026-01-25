@@ -108,9 +108,7 @@ class CorpusValidator:
             if field not in corpus:
                 self.errors.append(f"Missing required top-level field: {field}")
 
-        unknown_fields = set(corpus.keys()) - set(
-            self.REQUIRED_TOP_LEVEL + self.OPTIONAL_TOP_LEVEL
-        )
+        unknown_fields = set(corpus.keys()) - set(self.REQUIRED_TOP_LEVEL + self.OPTIONAL_TOP_LEVEL)
         if unknown_fields:
             self.warnings.append(f"Unknown top-level fields: {unknown_fields}")
 
@@ -124,8 +122,7 @@ class CorpusValidator:
         parts = ref.split(":")
         if len(parts) < 2:
             self.warnings.append(
-                f"Reference format may be non-standard: {ref}. "
-                "Expected format like 'YD:88:1'"
+                f"Reference format may be non-standard: {ref}. Expected format like 'YD:88:1'"
             )
 
     def _validate_primary(self, corpus: dict[str, Any]) -> None:
@@ -156,9 +153,7 @@ class CorpusValidator:
         for i, stmt in enumerate(statements):
             self._validate_statement(stmt, i, seen_ids)
 
-    def _validate_statement(
-        self, stmt: dict[str, Any], index: int, seen_ids: set[str]
-    ) -> None:
+    def _validate_statement(self, stmt: dict[str, Any], index: int, seen_ids: set[str]) -> None:
         """Validate individual statement."""
         prefix = f"Statement [{index}]"
 
@@ -193,23 +188,17 @@ class CorpusValidator:
         tier1 = ["shach", "taz"]
         for commentator in tier1:
             if commentator not in commentaries:
-                self.warnings.append(
-                    f"TIER 1 commentator '{commentator}' not in commentaries"
-                )
+                self.warnings.append(f"TIER 1 commentator '{commentator}' not in commentaries")
 
         for name, entries in commentaries.items():
             if not isinstance(entries, list):
-                self.errors.append(
-                    f"Commentary '{name}' should be a list of entries"
-                )
+                self.errors.append(f"Commentary '{name}' should be a list of entries")
                 continue
 
             for i, entry in enumerate(entries):
                 self._validate_commentary_entry(entry, name, i)
 
-    def _validate_commentary_entry(
-        self, entry: dict[str, Any], name: str, index: int
-    ) -> None:
+    def _validate_commentary_entry(self, entry: dict[str, Any], name: str, index: int) -> None:
         """Validate individual commentary entry."""
         prefix = f"Commentary {name}[{index}]"
 
@@ -277,9 +266,7 @@ class CorpusValidator:
                 self.errors.append(f"{prefix}: Missing 'id' field")
             else:
                 if entry["id"] in seen_ids:
-                    self.errors.append(
-                        f"{prefix}: Duplicate machloket id '{entry['id']}'"
-                    )
+                    self.errors.append(f"{prefix}: Duplicate machloket id '{entry['id']}'")
                 seen_ids.add(entry["id"])
 
             if "topic" not in entry:
@@ -291,13 +278,9 @@ class CorpusValidator:
                 else:
                     position = entry[pos]
                     if "authority" not in position:
-                        self.errors.append(
-                            f"{prefix}.{pos}: Missing 'authority' field"
-                        )
+                        self.errors.append(f"{prefix}.{pos}: Missing 'authority' field")
                     if "ruling" not in position:
-                        self.errors.append(
-                            f"{prefix}.{pos}: Missing 'ruling' field"
-                        )
+                        self.errors.append(f"{prefix}.{pos}: Missing 'ruling' field")
 
     def _validate_gap_analysis(self, corpus: dict[str, Any]) -> None:
         """Validate gap analysis section."""
@@ -313,9 +296,7 @@ class CorpusValidator:
         if "world_coverage" in gap:
             coverage = gap["world_coverage"]
             if "existing_worlds" not in coverage:
-                self.warnings.append(
-                    "Gap analysis: world_coverage missing 'existing_worlds'"
-                )
+                self.warnings.append("Gap analysis: world_coverage missing 'existing_worlds'")
 
     def _validate_questions(self, corpus: dict[str, Any]) -> None:
         """Validate questions for human review."""
@@ -368,9 +349,7 @@ def main() -> int:
         action="store_true",
         help="Enable strict validation with additional checks",
     )
-    parser.add_argument(
-        "--quiet", "-q", action="store_true", help="Only show errors, not warnings"
-    )
+    parser.add_argument("--quiet", "-q", action="store_true", help="Only show errors, not warnings")
 
     args = parser.parse_args()
 

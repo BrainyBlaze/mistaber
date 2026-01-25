@@ -19,6 +19,7 @@ from pathlib import Path
 @dataclass
 class ValidationResult:
     """Result of HLL validation."""
+
     valid: bool = True
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
@@ -85,10 +86,7 @@ class HLLValidator:
     }
 
     # Valid worlds
-    VALID_WORLDS = {
-        "base", "mechaber", "rema", "gra",
-        "sefardi_yo", "ashk_mb", "ashk_ah"
-    }
+    VALID_WORLDS = {"base", "mechaber", "rema", "gra", "sefardi_yo", "ashk_mb", "ashk_ah"}
 
     # Valid madrega levels
     VALID_MADREGA = {"d_oraita", "d_rabanan", "minhag", "chumra"}
@@ -150,16 +148,12 @@ class HLLValidator:
 
             # Check for double periods
             if ".." in stripped and not stripped.startswith("#"):
-                self.result.add_error(
-                    f"Line {i}: Double period found - possible typo"
-                )
+                self.result.add_error(f"Line {i}: Double period found - possible typo")
 
             # Check for unbalanced quotes
             quote_count = stripped.count('"')
             if quote_count % 2 != 0:
-                self.result.add_error(
-                    f"Line {i}: Unbalanced quotes"
-                )
+                self.result.add_error(f"Line {i}: Unbalanced quotes")
 
     def _validate_terminators(self) -> None:
         """Check all rules end with period."""
@@ -185,15 +179,14 @@ class HLLValidator:
 
         if in_rule:
             self.result.add_error(
-                f"Rule starting at line {rule_start_line} "
-                "does not end with period"
+                f"Rule starting at line {rule_start_line} does not end with period"
             )
 
     def _validate_parentheses(self) -> None:
         """Check balanced parentheses."""
         # Remove comments and strings for checking
-        code = re.sub(r'%.*$', '', self.content, flags=re.MULTILINE)
-        code = re.sub(r'"[^"]*"', '', code)
+        code = re.sub(r"%.*$", "", self.content, flags=re.MULTILINE)
+        code = re.sub(r'"[^"]*"', "", code)
 
         paren_count = 0
         for i, char in enumerate(code):
@@ -203,9 +196,7 @@ class HLLValidator:
                 paren_count -= 1
 
             if paren_count < 0:
-                self.result.add_error(
-                    "Unbalanced parentheses: extra closing parenthesis"
-                )
+                self.result.add_error("Unbalanced parentheses: extra closing parenthesis")
                 return
 
         if paren_count != 0:
@@ -219,24 +210,23 @@ class HLLValidator:
         """Check variable naming conventions."""
         # Find all terms that look like variables (capitalized)
         # Variables should start with uppercase
-        code = re.sub(r'%.*$', '', self.content, flags=re.MULTILINE)
-        code = re.sub(r'"[^"]*"', '', code)
+        code = re.sub(r"%.*$", "", self.content, flags=re.MULTILINE)
+        code = re.sub(r'"[^"]*"', "", code)
 
         # Find words that might be invalid variable names
-        words = re.findall(r'\b([A-Z][a-z_0-9]*)\b', code)
+        words = re.findall(r"\b([A-Z][a-z_0-9]*)\b", code)
         for word in words:
             # Valid variable names start with uppercase
             # Check for suspicious patterns
             if word.lower() in self.VALID_WORLDS:
                 self.result.add_warning(
-                    f"Variable '{word}' looks like world name - "
-                    "should it be lowercase?"
+                    f"Variable '{word}' looks like world name - should it be lowercase?"
                 )
 
     def _validate_predicates(self) -> None:
         """Check predicates are registered and have correct arity."""
         # Find predicate uses: name(args)
-        predicate_pattern = r'([a-z_][a-z0-9_]*)\s*\('
+        predicate_pattern = r"([a-z_][a-z0-9_]*)\s*\("
 
         for i, line in enumerate(self.lines, 1):
             stripped = line.strip()
@@ -259,7 +249,7 @@ class HLLValidator:
 
     def _validate_rules(self) -> None:
         """Check rule declarations and IDs."""
-        rule_pattern = r'rule\(([^)]+)\)'
+        rule_pattern = r"rule\(([^)]+)\)"
         declared_rules = set()
 
         for i, line in enumerate(self.lines, 1):
@@ -274,7 +264,7 @@ class HLLValidator:
                 declared_rules.add(rule_id)
 
                 # Check rule ID format: r_{topic}_{specific} (topic-based naming)
-                if not re.match(r'r_[a-z]+(_[a-z_]+)*', rule_id):
+                if not re.match(r"r_[a-z]+(_[a-z_]+)*", rule_id):
                     self.result.add_warning(
                         f"Line {i}: Rule ID '{rule_id}' doesn't follow "
                         "topic-based convention r_{{topic}}_{{specific}}"
@@ -284,7 +274,7 @@ class HLLValidator:
 
     def _validate_makor(self) -> None:
         """Check makor (source) citations."""
-        makor_pattern = r'makor\(([^,]+),\s*([^)]+)\)'
+        makor_pattern = r"makor\(([^,]+),\s*([^)]+)\)"
         rules_with_makor = set()
         makor_count = 0
 
@@ -302,10 +292,7 @@ class HLLValidator:
                 makor_count += 1
 
                 # Validate source format
-                valid_format = any(
-                    re.match(pattern, source)
-                    for pattern in self.MAKOR_PATTERNS
-                )
+                valid_format = any(re.match(pattern, source) for pattern in self.MAKOR_PATTERNS)
                 if not valid_format:
                     self.result.add_warning(
                         f"Line {i}: Makor source format not recognized: {source}"
@@ -316,7 +303,7 @@ class HLLValidator:
 
     def _validate_madrega(self) -> None:
         """Check madrega (normative level) assignments."""
-        madrega_pattern = r'madrega\(([^,]+),\s*([^)]+)\)'
+        madrega_pattern = r"madrega\(([^,]+),\s*([^)]+)\)"
         rules_with_madrega = set()
 
         for i, line in enumerate(self.lines, 1):
@@ -343,10 +330,10 @@ class HLLValidator:
         """Check world references."""
         # Find world references in asserts, scope, override
         world_patterns = [
-            r'asserts\(([^,]+),',
-            r'scope\([^,]+,\s*([^)]+)\)',
-            r'override\(([^,]+),',
-            r'holds\([^,]+,\s*([^)]+)\)',
+            r"asserts\(([^,]+),",
+            r"scope\([^,]+,\s*([^)]+)\)",
+            r"override\(([^,]+),",
+            r"holds\([^,]+,\s*([^)]+)\)",
         ]
 
         referenced_worlds = set()
@@ -380,33 +367,31 @@ class HLLValidator:
         """Collect file statistics."""
         # Count non-comment, non-empty lines
         code_lines = sum(
-            1 for line in self.lines
-            if line.strip() and not line.strip().startswith("%")
+            1 for line in self.lines if line.strip() and not line.strip().startswith("%")
         )
 
         # Count comment lines
-        comment_lines = sum(
-            1 for line in self.lines
-            if line.strip().startswith("%")
-        )
+        comment_lines = sum(1 for line in self.lines if line.strip().startswith("%"))
 
         # Count asserts
-        asserts_count = len(re.findall(r'asserts\(', self.content))
+        asserts_count = len(re.findall(r"asserts\(", self.content))
 
         # Count overrides
-        override_count = len(re.findall(r'override\(', self.content))
+        override_count = len(re.findall(r"override\(", self.content))
 
         # Count machloket markers
-        machloket_count = len(re.findall(r'machloket\(', self.content))
+        machloket_count = len(re.findall(r"machloket\(", self.content))
 
-        self.result.stats.update({
-            "total_lines": len(self.lines),
-            "code_lines": code_lines,
-            "comment_lines": comment_lines,
-            "asserts_count": asserts_count,
-            "override_count": override_count,
-            "machloket_count": machloket_count,
-        })
+        self.result.stats.update(
+            {
+                "total_lines": len(self.lines),
+                "code_lines": code_lines,
+                "comment_lines": comment_lines,
+                "asserts_count": asserts_count,
+                "override_count": override_count,
+                "machloket_count": machloket_count,
+            }
+        )
 
 
 def format_result(result: ValidationResult) -> str:

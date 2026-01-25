@@ -19,6 +19,7 @@ from pathlib import Path
 @dataclass
 class PredicateUsage:
     """Track predicate usage."""
+
     name: str
     arity: int
     count: int = 0
@@ -103,7 +104,7 @@ class PredicateChecker:
         """Find all predicate uses in the file."""
         # Pattern to match predicates: name(arg1, arg2, ...)
         # We need to handle nested predicates
-        predicate_pattern = r'([a-z_][a-z0-9_]*)\s*\('
+        predicate_pattern = r"([a-z_][a-z0-9_]*)\s*\("
 
         for line_num, line in enumerate(self.lines, 1):
             stripped = line.strip()
@@ -125,10 +126,7 @@ class PredicateChecker:
                 if arity is not None:
                     key = (pred_name, arity)
                     if key not in self.predicates:
-                        self.predicates[key] = PredicateUsage(
-                            name=pred_name,
-                            arity=arity
-                        )
+                        self.predicates[key] = PredicateUsage(name=pred_name, arity=arity)
                     self.predicates[key].count += 1
                     self.predicates[key].lines.append(line_num)
 
@@ -144,7 +142,7 @@ class PredicateChecker:
         for i in range(start_pos, len(line)):
             char = line[i]
 
-            if char == '"' and (i == 0 or line[i-1] != '\\'):
+            if char == '"' and (i == 0 or line[i - 1] != "\\"):
                 in_string = not in_string
                 continue
 
@@ -158,7 +156,7 @@ class PredicateChecker:
                 if depth == 0:
                     # Found matching close
                     # Check if any content between parens
-                    inner = line[start_pos+1:i].strip()
+                    inner = line[start_pos + 1 : i].strip()
                     if not inner:
                         return 0
                     return comma_count + 1
@@ -211,7 +209,7 @@ class PredicateChecker:
                 "registered_count": len(registered),
                 "unregistered_count": len(unregistered),
                 "arity_mismatch_count": len(arity_mismatch),
-            }
+            },
         }
 
 
@@ -278,8 +276,7 @@ def format_report(report: dict) -> str:
             )
         if summary["arity_mismatch_count"] > 0:
             output.append(
-                f"❌ {summary['arity_mismatch_count']} arity mismatch(es) - "
-                "MUST be fixed"
+                f"❌ {summary['arity_mismatch_count']} arity mismatch(es) - MUST be fixed"
             )
 
     return "\n".join(output)

@@ -50,10 +50,7 @@ def save_source_log(log: list) -> None:
 
     log_path = log_dir / "source-chain-log.yaml"
 
-    data = {
-        "source_chain": log,
-        "last_updated": datetime.now().isoformat()
-    }
+    data = {"source_chain": log, "last_updated": datetime.now().isoformat()}
 
     try:
         with open(log_path, "w") as f:
@@ -122,7 +119,7 @@ def main():
 
     output = {
         "continue": True,  # Never block - logging only
-        "message": ""
+        "message": "",
     }
 
     # Extract reference

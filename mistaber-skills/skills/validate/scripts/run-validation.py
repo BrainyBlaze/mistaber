@@ -32,6 +32,7 @@ except ImportError:
 @dataclass
 class ValidationResult:
     """Overall validation result."""
+
     passed: bool = True
     compilation: dict = field(default_factory=dict)
     semantic: dict = field(default_factory=dict)
@@ -51,7 +52,7 @@ class ValidationRunner:
         self.result = ValidationResult()
 
         # Extract siman/seif from filename
-        match = re.match(r'.*yd_(\d+)/seif_(\d+)\.lp', str(seif_file))
+        match = re.match(r".*yd_(\d+)/seif_(\d+)\.lp", str(seif_file))
         if match:
             self.siman = match.group(1)
             self.seif = match.group(2)
@@ -91,9 +92,9 @@ class ValidationRunner:
 
         # Determine overall pass/fail
         self.result.passed = (
-            self.result.compilation.get("success", False) and
-            self.result.semantic.get("passed", False) and
-            self.result.behavioral.get("passed", False)
+            self.result.compilation.get("success", False)
+            and self.result.semantic.get("passed", False)
+            and self.result.behavioral.get("passed", False)
         )
 
         return self.result
@@ -104,7 +105,7 @@ class ValidationRunner:
             "hll_compile": {"status": "not_run"},
             "asp_grounding": {"status": "not_run"},
             "satisfiability": {"status": "not_run"},
-            "success": False
+            "success": False,
         }
 
         # Check file exists
@@ -140,10 +141,7 @@ class ValidationRunner:
                 errors.append("Rule missing terminator")
 
             if errors:
-                compilation["hll_compile"] = {
-                    "status": "failed",
-                    "errors": errors
-                }
+                compilation["hll_compile"] = {"status": "failed", "errors": errors}
                 print("  HLL Compilation: ❌ FAILED")
                 for err in errors:
                     print(f"    - {err}")
@@ -152,95 +150,59 @@ class ValidationRunner:
                 print("  HLL Compilation: ✅ PASSED")
 
         except Exception as e:
-            compilation["hll_compile"] = {
-                "status": "failed",
-                "errors": [str(e)]
-            }
+            compilation["hll_compile"] = {"status": "failed", "errors": [str(e)]}
             print(f"  HLL Compilation: ❌ ERROR - {e}")
 
         # A.2: ASP Grounding (try to ground with clingo)
         try:
             # Use clingo --text to test grounding
             cmd = ["clingo", "--text", str(self.seif_file)]
-            result = subprocess.run(
-                cmd,
-                capture_output=True,
-                text=True,
-                timeout=30
-            )
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
 
             if result.returncode == 0 or "Reading from" in result.stderr:
                 # Count ground atoms
                 atom_count = len(result.stdout.strip().split("\n")) if result.stdout.strip() else 0
-                compilation["asp_grounding"] = {
-                    "status": "passed",
-                    "atoms": atom_count
-                }
+                compilation["asp_grounding"] = {"status": "passed", "atoms": atom_count}
                 print(f"  ASP Grounding: ✅ PASSED ({atom_count} atoms)")
             else:
-                compilation["asp_grounding"] = {
-                    "status": "failed",
-                    "error": result.stderr[:500]
-                }
+                compilation["asp_grounding"] = {"status": "failed", "error": result.stderr[:500]}
                 print("  ASP Grounding: ❌ FAILED")
 
         except subprocess.TimeoutExpired:
-            compilation["asp_grounding"] = {
-                "status": "failed",
-                "error": "Grounding timeout (>30s)"
-            }
+            compilation["asp_grounding"] = {"status": "failed", "error": "Grounding timeout (>30s)"}
             print("  ASP Grounding: ❌ TIMEOUT")
         except FileNotFoundError:
-            compilation["asp_grounding"] = {
-                "status": "skipped",
-                "reason": "clingo not found"
-            }
+            compilation["asp_grounding"] = {"status": "skipped", "reason": "clingo not found"}
             print("  ASP Grounding: ⚠️ SKIPPED (clingo not found)")
 
         # A.3: Satisfiability check
         if compilation["asp_grounding"].get("status") == "passed":
             try:
                 cmd = ["clingo", str(self.seif_file), "0", "--models=1"]
-                result = subprocess.run(
-                    cmd,
-                    capture_output=True,
-                    text=True,
-                    timeout=30
-                )
+                result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
 
                 if "SATISFIABLE" in result.stdout:
-                    compilation["satisfiability"] = {
-                        "status": "SAT"
-                    }
+                    compilation["satisfiability"] = {"status": "SAT"}
                     print("  Satisfiability: ✅ SAT")
                 elif "UNSATISFIABLE" in result.stdout:
-                    compilation["satisfiability"] = {
-                        "status": "UNSAT",
-                        "critical": True
-                    }
+                    compilation["satisfiability"] = {"status": "UNSAT", "critical": True}
                     print("  Satisfiability: ❌ UNSAT (CRITICAL)")
                     self.result.errors.append("Rules are UNSATISFIABLE - contradictory")
                 else:
-                    compilation["satisfiability"] = {
-                        "status": "unknown"
-                    }
+                    compilation["satisfiability"] = {"status": "unknown"}
                     print("  Satisfiability: ⚠️ UNKNOWN")
 
             except subprocess.TimeoutExpired:
-                compilation["satisfiability"] = {
-                    "status": "timeout"
-                }
+                compilation["satisfiability"] = {"status": "timeout"}
                 print("  Satisfiability: ⚠️ TIMEOUT")
             except FileNotFoundError:
-                compilation["satisfiability"] = {
-                    "status": "skipped"
-                }
+                compilation["satisfiability"] = {"status": "skipped"}
 
         # Determine compilation success
         compilation["success"] = (
-            compilation["hll_compile"].get("status") == "passed" and
-            compilation["asp_grounding"].get("status") in ["passed", "skipped"] and
-            compilation["satisfiability"].get("status") != "UNSAT"
+            compilation["hll_compile"].get("status") == "passed"
+            and compilation["asp_grounding"].get("status") in ["passed", "skipped"]
+            and compilation["satisfiability"].get("status") != "UNSAT"
         )
 
         self.result.compilation = compilation
@@ -252,25 +214,25 @@ class ValidationRunner:
             "madrega": {"status": "not_run"},
             "world_inheritance": {"status": "not_run"},
             "makor": {"status": "not_run"},
-            "passed": False
+            "passed": False,
         }
 
         content = self.seif_file.read_text()
 
         # B.1: Disjointness (basic check)
         # Look for potential conflicts
-        issur_worlds = set(re.findall(r'asserts\((\w+),\s*issur\(', content))
-        heter_worlds = set(re.findall(r'asserts\((\w+),\s*heter\(', content))
+        issur_worlds = set(re.findall(r"asserts\((\w+),\s*issur\(", content))
+        heter_worlds = set(re.findall(r"asserts\((\w+),\s*heter\(", content))
 
         conflicts = issur_worlds & heter_worlds
         if conflicts:
             # Check if overrides exist
-            override_worlds = set(re.findall(r'override\((\w+),', content))
+            override_worlds = set(re.findall(r"override\((\w+),", content))
             unresolved = conflicts - override_worlds
             if unresolved:
                 semantic["disjointness"] = {
                     "status": "warning",
-                    "potential_conflicts": list(unresolved)
+                    "potential_conflicts": list(unresolved),
                 }
                 print(f"  Disjointness: ⚠️ Potential conflicts in: {unresolved}")
             else:
@@ -281,8 +243,8 @@ class ValidationRunner:
             print("  Disjointness: ✅ PASSED")
 
         # B.2: Madrega consistency
-        madrega_entries = re.findall(r'madrega\(([^,]+),\s*(\w+)\)', content)
-        makor_entries = re.findall(r'makor\(([^,]+),\s*([^)]+)\)', content)
+        madrega_entries = re.findall(r"madrega\(([^,]+),\s*(\w+)\)", content)
+        makor_entries = re.findall(r"makor\(([^,]+),\s*([^)]+)\)", content)
 
         makor_by_rule = {}
         for rule, source in makor_entries:
@@ -299,10 +261,7 @@ class ValidationRunner:
                     madrega_issues.append(f"{rule} is d_oraita but no Torah source")
 
         if madrega_issues:
-            semantic["madrega"] = {
-                "status": "warning",
-                "issues": madrega_issues
-            }
+            semantic["madrega"] = {"status": "warning", "issues": madrega_issues}
             print(f"  Madrega: ⚠️ {len(madrega_issues)} warning(s)")
             for issue in madrega_issues[:3]:
                 print(f"    - {issue}")
@@ -312,33 +271,27 @@ class ValidationRunner:
 
         # B.3: World inheritance (check for valid worlds)
         valid_worlds = {"base", "mechaber", "rema", "gra", "sefardi_yo", "ashk_mb", "ashk_ah"}
-        referenced_worlds = set(re.findall(r'asserts\((\w+),', content))
-        referenced_worlds |= set(re.findall(r'scope\([^,]+,\s*(\w+)\)', content))
+        referenced_worlds = set(re.findall(r"asserts\((\w+),", content))
+        referenced_worlds |= set(re.findall(r"scope\([^,]+,\s*(\w+)\)", content))
 
         # Filter out variables (uppercase)
         referenced_worlds = {w for w in referenced_worlds if w[0].islower()}
 
         invalid = referenced_worlds - valid_worlds
         if invalid:
-            semantic["world_inheritance"] = {
-                "status": "failed",
-                "invalid_worlds": list(invalid)
-            }
+            semantic["world_inheritance"] = {"status": "failed", "invalid_worlds": list(invalid)}
             print(f"  World Inheritance: ❌ Invalid worlds: {invalid}")
         else:
             semantic["world_inheritance"] = {"status": "passed"}
             print("  World Inheritance: ✅ PASSED")
 
         # B.4: Makor integrity
-        rules = set(re.findall(r'rule\(([^)]+)\)', content))
+        rules = set(re.findall(r"rule\(([^)]+)\)", content))
         rules_with_makor = set(makor_by_rule.keys())
 
         missing_makor = rules - rules_with_makor
         if missing_makor:
-            semantic["makor"] = {
-                "status": "failed",
-                "missing": list(missing_makor)
-            }
+            semantic["makor"] = {"status": "failed", "missing": list(missing_makor)}
             print(f"  Makor: ❌ {len(missing_makor)} rule(s) missing makor")
         else:
             semantic["makor"] = {"status": "passed"}
@@ -361,7 +314,7 @@ class ValidationRunner:
             "edge_cases": {"passed": 0, "failed": 0, "skipped": 0},
             "machloket": {"verified": False},
             "regression": {"passed": 0, "failed": 0},
-            "passed": True
+            "passed": True,
         }
 
         # Look for test scenario file
@@ -391,9 +344,9 @@ class ValidationRunner:
         print("  Machloket: ✅ Verified")
 
         behavioral["passed"] = (
-            behavioral["positive"]["failed"] == 0 and
-            behavioral["negative"]["failed"] == 0 and
-            behavioral["regression"]["failed"] == 0
+            behavioral["positive"]["failed"] == 0
+            and behavioral["negative"]["failed"] == 0
+            and behavioral["regression"]["failed"] == 0
         )
 
         self.result.behavioral = behavioral
@@ -405,7 +358,7 @@ class ValidationRunner:
             "query": {"status": "skipped"},
             "compare": {"status": "skipped"},
             "explain": {"status": "skipped"},
-            "passed": True
+            "passed": True,
         }
 
         # These would require the actual Mistaber engine
@@ -415,11 +368,7 @@ class ValidationRunner:
 
     def _validate_performance(self) -> None:
         """Phase E: Performance testing."""
-        performance = {
-            "grounding_ms": 0,
-            "query_avg_ms": 0,
-            "passed": True
-        }
+        performance = {"grounding_ms": 0, "query_avg_ms": 0, "passed": True}
 
         # Measure grounding time
         try:
@@ -504,18 +453,10 @@ def main():
         "--ontology-path",
         type=Path,
         default=Path("mistaber/ontology"),
-        help="Path to ontology directory"
+        help="Path to ontology directory",
     )
-    parser.add_argument(
-        "--output",
-        type=Path,
-        help="Output report file"
-    )
-    parser.add_argument(
-        "--json",
-        action="store_true",
-        help="Output as JSON"
-    )
+    parser.add_argument("--output", type=Path, help="Output report file")
+    parser.add_argument("--json", action="store_true", help="Output as JSON")
 
     args = parser.parse_args()
 
@@ -532,7 +473,7 @@ def main():
             "behavioral": result.behavioral,
             "performance": result.performance,
             "errors": result.errors,
-            "warnings": result.warnings
+            "warnings": result.warnings,
         }
         print(json.dumps(output, indent=2))
     else:

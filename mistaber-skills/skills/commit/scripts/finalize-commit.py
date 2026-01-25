@@ -148,7 +148,7 @@ class CommitFinalizer:
                 ["pytest", "tests/ontology/", "-v", "--tb=short", "-q"],
                 capture_output=True,
                 text=True,
-                timeout=300
+                timeout=300,
             )
 
             if result.returncode == 0:
@@ -213,33 +213,30 @@ class CommitFinalizer:
             "encoding": {
                 "date": datetime.now().isoformat(),
                 "reviewer": self.session.get("reviewer", "Unknown"),
-                "corpus_artifact": f"corpus-sources-YD-{self.siman}-{self.seif}.yaml"
+                "corpus_artifact": f"corpus-sources-YD-{self.siman}-{self.seif}.yaml",
             },
             "metrics": {
                 "rules_count": metrics.get("rules_count", 0),
                 "base_rules": metrics.get("base_rules", 0),
                 "world_specific_rules": metrics.get("world_specific_rules", 0),
                 "machloket_markers": metrics.get("machloket_count", 0),
-                "worlds_covered": metrics.get("worlds", ["base"])
+                "worlds_covered": metrics.get("worlds", ["base"]),
             },
             "sources": {
                 "primary": f"SA YD {self.siman}:{self.seif}",
                 "commentaries": self.session.get("commentaries", []),
                 "chain_depth": metrics.get("chain_depth", 0),
-                "chain_terminus": self.session.get("chain_terminus", "Unknown")
+                "chain_terminus": self.session.get("chain_terminus", "Unknown"),
             },
             "validation": {
                 "tests_total": metrics.get("test_count", 0),
                 "tests_passed": metrics.get("tests_passed", 0),
-                "regression_passed": True
+                "regression_passed": True,
             },
             "checkpoints": {
-                name: {
-                    "status": cp.get("status"),
-                    "timestamp": cp.get("timestamp")
-                }
+                name: {"status": cp.get("status"), "timestamp": cp.get("timestamp")}
                 for name, cp in checkpoints.items()
-            }
+            },
         }
 
         path.write_text(yaml.dump(metadata, default_flow_style=False, allow_unicode=True))
@@ -261,8 +258,8 @@ class CommitFinalizer:
                 "coverage": {
                     "total_seifim": self.session.get("total_seifim", 0),
                     "encoded_seifim": 0,
-                    "percentage": 0.0
-                }
+                    "percentage": 0.0,
+                },
             }
 
         # Add/update seif entry
@@ -271,7 +268,7 @@ class CommitFinalizer:
             "title": self.session.get("topic", f"Seif {self.seif}"),
             "encoded_at": datetime.now().isoformat(),
             "rules_count": self.session.get("metrics", {}).get("rules_count", 0),
-            "status": "complete"
+            "status": "complete",
         }
 
         # Update or append
@@ -291,13 +288,15 @@ class CommitFinalizer:
         if manifest["coverage"]["total_seifim"] > 0:
             manifest["coverage"]["percentage"] = round(
                 100 * manifest["coverage"]["encoded_seifim"] / manifest["coverage"]["total_seifim"],
-                1
+                1,
             )
 
         if self.dry_run:
             print(f"    [DRY RUN] Would update: {manifest_path}")
         else:
-            manifest_path.write_text(yaml.dump(manifest, default_flow_style=False, allow_unicode=True))
+            manifest_path.write_text(
+                yaml.dump(manifest, default_flow_style=False, allow_unicode=True)
+            )
             print(f"    ✅ Updated: {manifest_path}")
 
         return True
@@ -339,7 +338,7 @@ class CommitFinalizer:
             f"mistaber/ontology/corpus/yd_{self.siman}/seif_{self.seif}.lp",
             f"mistaber/ontology/corpus/yd_{self.siman}/seif_{self.seif}_metadata.yaml",
             f"mistaber/ontology/corpus/yd_{self.siman}/manifest.yaml",
-            f"docs/encoding-sessions/yd_{self.siman}_{self.seif}_{self.date}/"
+            f"docs/encoding-sessions/yd_{self.siman}_{self.seif}_{self.date}/",
         ]
 
         # Add test file if exists
@@ -351,11 +350,7 @@ class CommitFinalizer:
             if self.dry_run:
                 print(f"    [DRY RUN] Would stage: {file_path}")
             else:
-                result = subprocess.run(
-                    ["git", "add", file_path],
-                    capture_output=True,
-                    text=True
-                )
+                result = subprocess.run(["git", "add", file_path], capture_output=True, text=True)
                 if result.returncode == 0:
                     print(f"    Staged: {file_path}")
                 else:
@@ -379,14 +374,14 @@ class CommitFinalizer:
 Encode Shulchan Aruch Yoreh Deah {self.siman}:{self.seif} ({topic_full}).
 
 Encoding Summary:
-- {metrics.get('rules_count', 0)} rules encoded
-- Worlds: {', '.join(worlds)}
+- {metrics.get("rules_count", 0)} rules encoded
+- Worlds: {", ".join(worlds)}
 - Machloket: {machloket}
-- Tests: {metrics.get('test_count', 0)} scenarios
+- Tests: {metrics.get("test_count", 0)} scenarios
 
 Sources:
 - Primary: SA YD {self.siman}:{self.seif}
-- Commentaries: {', '.join(commentaries)}
+- Commentaries: {", ".join(commentaries)}
 
 Reviewed-by: {reviewer}
 Corpus-artifact: corpus-sources-YD-{self.siman}-{self.seif}.yaml
@@ -404,17 +399,13 @@ Corpus-artifact: corpus-sources-YD-{self.siman}-{self.seif}.yaml
 
         try:
             result = subprocess.run(
-                ["git", "commit", "-m", message],
-                capture_output=True,
-                text=True
+                ["git", "commit", "-m", message], capture_output=True, text=True
             )
 
             if result.returncode == 0:
                 # Get commit hash
                 hash_result = subprocess.run(
-                    ["git", "rev-parse", "--short", "HEAD"],
-                    capture_output=True,
-                    text=True
+                    ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True
                 )
                 commit_hash = hash_result.stdout.strip()
                 self.session["commit_hash"] = commit_hash
@@ -450,14 +441,14 @@ Corpus-artifact: corpus-sources-YD-{self.siman}-{self.seif}.yaml
                 "title": self.session.get("siman_title", f"Siman {self.siman}"),
                 "total_seifim": self.session.get("total_seifim", 0),
                 "encoded": [],
-                "remaining": []
+                "remaining": [],
             }
 
         # Add encoded seif
         entry = {
             "seif": int(self.seif),
             "date": self.date,
-            "commit": self.session.get("commit_hash", "unknown")
+            "commit": self.session.get("commit_hash", "unknown"),
         }
 
         # Check if already exists
@@ -531,12 +522,10 @@ def main():
         type=Path,
         nargs="?",
         default=Path(".mistaber-session.yaml"),
-        help="Session state file (default: .mistaber-session.yaml)"
+        help="Session state file (default: .mistaber-session.yaml)",
     )
     parser.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="Show what would be done without making changes"
+        "--dry-run", action="store_true", help="Show what would be done without making changes"
     )
 
     args = parser.parse_args()

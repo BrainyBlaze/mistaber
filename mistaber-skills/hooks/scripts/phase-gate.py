@@ -54,20 +54,13 @@ def parse_tool_input(tool_input: str) -> dict:
 def is_ontology_file(file_path: str) -> bool:
     """Check if file is an ontology .lp file."""
     path = Path(file_path)
-    return (
-        path.suffix == ".lp" and
-        "ontology" in str(path) and
-        "corpus" in str(path)
-    )
+    return path.suffix == ".lp" and "ontology" in str(path) and "corpus" in str(path)
 
 
 def is_seif_file(file_path: str) -> bool:
     """Check if file is a seif encoding file."""
     path = Path(file_path)
-    return (
-        path.suffix == ".lp" and
-        "seif_" in path.name
-    )
+    return path.suffix == ".lp" and "seif_" in path.name
 
 
 def get_required_checkpoint(file_path: str) -> str | None:
@@ -86,10 +79,7 @@ def main():
     data = parse_tool_input(tool_input)
     file_path = data.get("file_path", "")
 
-    output = {
-        "continue": True,
-        "message": ""
-    }
+    output = {"continue": True, "message": ""}
 
     # Only check ontology .lp files
     if not is_ontology_file(file_path):
@@ -115,7 +105,7 @@ def main():
             "1. Invoke the corpus-prep skill\n"
             "2. Complete corpus preparation\n"
             "3. Get human approval at checkpoint\n\n"
-            "Start with: \"Prepare corpus for YD {siman}:{seif}\""
+            'Start with: "Prepare corpus for YD {siman}:{seif}"'
         )
         print(json.dumps(output))
         return 1
