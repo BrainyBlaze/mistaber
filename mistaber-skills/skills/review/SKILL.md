@@ -1,0 +1,419 @@
+---
+name: review
+description: This skill should be used when the user asks to "review encoding", "prepare review", "final review", "create review package", "check before commit", "assemble review", or when the validate checkpoint has been approved. Provides comprehensive guidance for Phase 4 of the encoding pipeline - assembling the complete review package for final human approval.
+---
+
+# Review Skill
+
+## Purpose
+
+Assemble a comprehensive review package containing all artifacts, checklists, and interactive query capabilities for final human expert approval before committing the encoding.
+
+## Prerequisites
+
+Before invoking this skill:
+1. Validate checkpoint MUST be approved
+2. All validation tests passed
+3. Session state shows `validate.status: approved`
+
+## Review Package Assembly
+
+### Component 1: Executive Summary
+
+Create a concise summary of the encoding:
+
+```markdown
+## Executive Summary
+
+**Reference:** Yoreh Deah {siman}:{seif}
+**Topic:** {topic_description}
+
+### Encoding Metrics
+| Metric | Value |
+|--------|-------|
+| Rules Encoded | {N} |
+| Worlds Covered | {list} |
+| Machloket Count | {N} |
+| Complexity Score | {N}/10 |
+
+### Status
+- Corpus Preparation: ✅ Approved
+- HLL Encoding: ✅ Approved
+- Validation: ✅ Passed
+
+### Key Decisions
+1. {decision_1}
+2. {decision_2}
+```
+
+### Component 2: Source Verification
+
+Present original sources for human verification:
+
+```markdown
+## Source Verification
+
+### Original Hebrew Text
+```hebrew
+{hebrew_text_from_corpus}
+```
+
+### English Translation
+{english_translation}
+
+### Translation Comparison
+| Version | Text |
+|---------|------|
+| Sefaria | {text} |
+| Artscroll | {text} |
+
+### Derivation Chain
+
+```mermaid
+{mermaid_diagram_from_corpus}
+```
+
+### Commentary Excerpts
+
+#### Shach
+> {shach_excerpt}
+
+Classification: {type}
+
+#### Taz
+> {taz_excerpt}
+
+Classification: {type}
+```
+
+### Component 3: Encoding Review
+
+Present the encoded rules with highlighting:
+
+```markdown
+## Encoding Review
+
+### Base World Rules
+
+```prolog
+% === UNIVERSAL RULINGS ===
+% These apply to all authorities
+% NOTE: Topic-based naming (r_dag_*), not siman-seif (r_87_3_*)
+
+rule(r_dag_no_bb).
+makor(r_dag_no_bb, sa("yd:87:3")).
+scope(r_dag_no_bb, base).
+
+% Fish has no basar bechalav prohibition
+asserts(base, no_bb_issur(M)) :-
+    is_dag_chalav_mixture(M).
+```
+
+### Mechaber World Rules
+
+```prolog
+% === MECHABER (SEFARDI) ===
+% Fish + dairy has SAKANA concern
+
+rule(r_dag_sakana).
+makor(r_dag_sakana, sa("yd:87:3")).
+makor(r_dag_sakana, beit_yosef("yd:87")).
+scope(r_dag_sakana, mechaber).
+
+asserts(mechaber, sakana(M)) :-    % <-- KEY RULING
+    is_dag_chalav_mixture(M).
+```
+
+### Rema World Rules
+
+```prolog
+% === REMA (ASHKENAZI) ===
+% DISAGREES - Fish + dairy is PERMITTED
+% Authority prefix: r_rema_*
+
+rule(r_rema_dag_chalav_mutar).
+makor(r_rema_dag_chalav_mutar, rema("yd:87:3")).
+scope(r_rema_dag_chalav_mutar, rema).
+
+override(rema, sakana(M), no_sakana) :-    % <-- OVERRIDE (descriptive value)
+    is_dag_chalav_mixture(M).
+
+asserts(rema, heter(achiila, M)) :-    % <-- OPPOSITE RULING
+    is_dag_chalav_mixture(M).
+```
+
+### Statement→Rule Traceability
+
+| Statement | Rule ID | Predicate | World |
+|-----------|---------|-----------|-------|
+| s1: "דגים... אין איסור" | r_dag_no_bb | no_bb_issur | base |
+| s2: "מותר לבשלם" | r_dag_bishul_heter | heter(bishul) | base |
+| s3: "מפני הסכנה" | r_dag_sakana | sakana | mechaber |
+| s3 (Rema disagrees) | r_rema_dag_chalav_mutar | heter(achiila) | rema |
+
+### World Inheritance Diagram
+
+```mermaid
+graph TD
+    BASE["base<br/>no_bb_issur(M)"] --> MECH["mechaber<br/>+ sakana(M)"]
+    BASE --> REMA["rema<br/>+ heter(achiila, M)<br/>override sakana"]
+    MECH --> SEF["sefardi_yo<br/>(inherits sakana)"]
+    REMA --> ASHK_MB["ashk_mb<br/>(inherits heter)"]
+    REMA --> ASHK_AH["ashk_ah<br/>(inherits heter)"]
+```
+
+### Machloket Details
+
+**Topic:** dag_chalav (Fish and Dairy)
+
+| Aspect | Mechaber | Rema |
+|--------|----------|------|
+| Ruling | Forbidden (sakana) | Permitted |
+| Basis | Medical sources | Ashkenazi practice |
+| Practical | No lox + cream cheese | Lox + cream cheese OK |
+```
+
+### Component 4: Validation Evidence
+
+Present test results and query outputs:
+
+```markdown
+## Validation Evidence
+
+### Test Results
+
+| Category | Passed | Failed | Total |
+|----------|--------|--------|-------|
+| Positive Tests | 10 | 0 | 10 |
+| Negative Tests | 5 | 0 | 5 |
+| Edge Cases | 3 | 0 | 3 |
+| Machloket | ✅ | - | 1 |
+| Regression | 495 | 0 | 495 |
+
+### Sample Queries
+
+#### Query 1: Fish + Dairy in Mechaber World
+```
+>>> engine.ask("holds(sakana(m1), mechaber)")
+True
+
+>>> engine.analyze('''
+...     food(salmon). food_type(salmon, dag).
+...     food(cream). food_type(cream, chalav).
+...     mixture(m1). contains(m1, salmon). contains(m1, cream).
+... ''', world="mechaber")
+
+Relevant atoms:
+- is_dag_chalav_mixture(m1)
+- sakana(m1)
+- issur(achiila, m1, sakana)
+```
+
+#### Query 2: Same Scenario in Rema World
+```
+>>> engine.ask("holds(sakana(m1), rema)")
+False
+
+>>> engine.ask("holds(heter(achiila, m1), rema)")
+True
+```
+
+#### Query 3: Machloket Detection
+```
+>>> engine.query("machloket(dag_chalav, A, B, M)")
+[{'A': 'mechaber', 'B': 'rema', 'M': 'm1'}]
+```
+
+### Derivation Tree Sample
+
+```
+holds(sakana(m1), mechaber)
+├─ asserts(mechaber, sakana(m1))
+│  ├─ is_dag_chalav_mixture(m1)
+│  │  ├─ mixture_has_basar(m1, dag)
+│  │  │  └─ food_type(salmon, dag)
+│  │  └─ mixture_has_chalav(m1)
+│  │     └─ food_type(cream, chalav)
+│  └─ rule(r_dag_sakana)
+│     └─ makor(r_dag_sakana, sa("yd:87:3"))
+└─ world(mechaber)
+```
+```
+
+### Component 5: Questions & Concerns
+
+Document any open issues:
+
+```markdown
+## Questions & Concerns
+
+### Open Questions from Corpus Preparation
+
+#### Q1: Sakana Scope
+**Question:** Does the sakana prohibition include cooking or only eating?
+**Context:** SA says "לאכלם" (to eat them), but some extend to cooking.
+**Resolution:** Encoded only for eating per literal reading.
+**Confidence:** Medium - may need follow-up with posek.
+
+#### Q2: Medical Basis
+**Question:** Which medical sources did Beit Yosef rely on?
+**Resolution:** Left as generic "medical_sources" - specific citations unclear.
+
+### Agent Uncertainty Flags
+
+| Issue | Severity | Notes |
+|-------|----------|-------|
+| Shach sk 5 interpretation | Low | Multiple readings possible |
+| Modern practice divergence | Info | Some Sefardim follow Rema |
+
+### Recommended Follow-Up
+
+1. Consult with posek on sakana scope question
+2. Consider encoding Yalkut Yosef's position on chumra
+3. Add cross-reference to YD 116 (general sakana rules)
+```
+
+## Checklists
+
+### Halachic Accuracy Checklist
+
+Present to human reviewer:
+
+```markdown
+## Halachic Accuracy Checklist
+
+Please verify each item:
+
+- [ ] **Ruling Accuracy:** Encoding accurately represents the SA's ruling
+- [ ] **Conditions Complete:** All conditions from the source are captured
+- [ ] **Exceptions Encoded:** All exceptions are properly encoded
+- [ ] **Madrega Correct:** d_oraita/d_rabanan/minhag levels are accurate
+- [ ] **Machloket Positions:** Both/all positions are accurately represented
+- [ ] **Makor Chain:** Source citations are accurate and complete
+- [ ] **Context Sensitivity:** Lechatchila/bedieved distinctions are correct
+- [ ] **Practical Alignment:** Encoded rules match practical psak
+
+### Specific Verifications
+
+1. SA YD 87:3 states: "דגים וחגבים אין בהם איסור בשר בחלב"
+   - [ ] Encoded as `no_bb_issur(M)` for dag - CORRECT?
+
+2. Mechaber holds fish + dairy = sakana
+   - [ ] Encoded as `asserts(mechaber, sakana(M))` - CORRECT?
+
+3. Rema/Ashkenazi practice permits
+   - [ ] Encoded as `override` + `heter` - CORRECT?
+```
+
+### Technical Accuracy Checklist
+
+```markdown
+## Technical Accuracy Checklist
+
+- [ ] **Predicates:** Used correctly per registry
+- [ ] **Variables:** Scoped properly (no unsafe vars)
+- [ ] **NAF:** Used appropriately for exceptions
+- [ ] **World Inheritance:** Leveraged correctly
+- [ ] **Override Mechanism:** Used for disagreements
+- [ ] **Style:** Follows project conventions
+- [ ] **Comments:** Explain non-obvious logic
+- [ ] **Rule IDs:** Follow naming convention
+```
+
+## Interactive Query Testing
+
+Provide interface for human to test queries:
+
+```markdown
+## Interactive Testing
+
+The human reviewer can test queries using the Mistaber CLI or Python API:
+
+### CLI Examples
+```bash
+# Test specific scenario
+mistaber -o ./mistaber/ontology analyze '''
+food(lox). food_type(lox, dag).
+food(cream_cheese). food_type(cream_cheese, chalav).
+mixture(m1). contains(m1, lox). contains(m1, cream_cheese).
+''' --world mechaber
+
+# Compare across worlds
+mistaber -o ./mistaber/ontology compare "holds(sakana(M), W)" --worlds mechaber,rema
+
+# Explain derivation
+mistaber -o ./mistaber/ontology explain "holds(sakana(m1), mechaber)" --world mechaber
+```
+
+### Python API
+```python
+from mistaber.engine import HsrsEngine
+from pathlib import Path
+
+engine = HsrsEngine(Path("mistaber/ontology"))
+
+# Test scenario
+result = engine.analyze('''
+    food(lox). food_type(lox, dag).
+    food(cream_cheese). food_type(cream_cheese, chalav).
+    mixture(m1). contains(m1, lox). contains(m1, cream_cheese).
+''', world="mechaber")
+
+print("Mechaber world atoms:")
+for atom in result['atoms']:
+    if 'sakana' in atom or 'issur' in atom or 'heter' in atom:
+        print(f"  {atom}")
+```
+
+### Questions to Test
+
+1. Does `lox + cream cheese` trigger sakana in mechaber?
+2. Does `lox + cream cheese` show heter in rema?
+3. Is machloket(dag_chalav, ...) detected?
+4. Do inheritance rules work correctly?
+```
+
+## Review Package Output
+
+Generate complete review package:
+
+`review-package-YD-{siman}-{seif}.md`
+
+Combine all components into single document.
+
+## Checkpoint Criteria
+
+Before marking review complete, human must confirm:
+
+- [ ] Halachic accuracy checklist - ALL items verified
+- [ ] Technical accuracy checklist - ALL items verified
+- [ ] Interactive queries behave as expected
+- [ ] All open questions documented or resolved
+- [ ] Ready for permanent inclusion in ontology
+
+## Session State Update
+
+After human approval:
+
+```yaml
+current_phase: review
+checkpoints:
+  review:
+    status: approved  # Set by human
+    approved_by: "{human_name}"
+    timestamp: "{timestamp}"
+    artifacts:
+      - review-package-YD-{siman}-{seif}.md
+    checklist_complete: true
+    interactive_testing: passed
+```
+
+## Additional Resources
+
+### Reference Files
+
+- **`references/review-checklist.md`** - Detailed checklist guidance
+
+### Utility Scripts
+
+- **`scripts/generate-review.py`** - Generate review package
