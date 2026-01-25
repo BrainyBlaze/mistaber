@@ -42,7 +42,7 @@ interface DashboardState {
 
 export const useDashboardStore = create<DashboardState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       // World context - default to mechaber (commonly used world)
       currentWorld: "mechaber",
       setCurrentWorld: (world) => set({ currentWorld: world }),

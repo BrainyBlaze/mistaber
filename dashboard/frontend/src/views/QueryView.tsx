@@ -33,7 +33,7 @@ import {
 } from "@/hooks/useEngine"
 import { DerivationTree } from "@/components/DerivationTree"
 import { useDashboardStore } from "@/stores/dashboardStore"
-import type { Predicate, Sort } from "@/lib/api"
+import type { Predicate } from "@/lib/api"
 
 // Argument configuration for the query builder
 interface ArgConfig {
@@ -65,8 +65,8 @@ export function QueryView() {
   const [holdsWorldIsVariable, setHoldsWorldIsVariable] = useState(true)
   const [holdsWorldValue, setHoldsWorldValue] = useState("W")
 
-  // Compare mode state
-  const [compareWorlds, setCompareWorlds] = useState<string[]>([])
+  // Compare mode state (setter unused for now - will add world selector UI later)
+  const [compareWorlds] = useState<string[]>([])
 
   // Analyze mode state
   const [scenario, setScenario] = useState("")
@@ -194,15 +194,6 @@ export function QueryView() {
       world: currentWorld,
     })
   }, [generatedPattern, currentWorld, explainMutation])
-
-  // Toggle world selection for compare
-  const toggleCompareWorld = useCallback((worldId: string) => {
-    setCompareWorlds((prev) =>
-      prev.includes(worldId)
-        ? prev.filter((w) => w !== worldId)
-        : [...prev, worldId]
-    )
-  }, [])
 
   const isPending =
     queryMutation.isPending ||
@@ -808,7 +799,7 @@ tavlin(m1, false)."
                 <div className="mt-4">
                   <div className="text-sm font-medium mb-2">Derivation Tree</div>
                   <DerivationTree
-                    tree={explainMutation.data.tree}
+                    tree={explainMutation.data.tree ?? null}
                     atom={explainMutation.data.atom}
                     method={explainMutation.data.method}
                   />

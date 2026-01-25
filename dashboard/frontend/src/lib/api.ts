@@ -145,17 +145,116 @@ export interface HealthResponse {
 }
 
 // ============================================================================
+// Artifact Types
+// ============================================================================
+
+export interface EncodingFile {
+  name: string
+  content: string
+  path: string
+}
+
+export interface ExtractedRule {
+  text: string
+  head: string
+  body: string | null
+  type: "rule" | "fact"
+}
+
+export interface EncodingResponse {
+  reference: string
+  exists: boolean
+  files: EncodingFile[]
+  rules: ExtractedRule[]
+  predicates_used: string[]
+}
+
+export interface SourceTextResponse {
+  reference: string
+  sefaria_reference: string
+  sefaria_url: string
+  mechaber: { hebrew: string | null; english: string | null } | null
+  rema: { hebrew: string | null; english: string | null } | null
+  commentaries: Array<{ name: string; code: string; has_encoding: boolean }>
+}
+
+export interface CorpusReference {
+  reference: string
+  directory: string
+  file_count: number
+  files: string[]
+}
+
+// ============================================================================
+// Test Types
+// ============================================================================
+
+export interface TestCase {
+  id: string
+  name: string
+  category: string
+  setup_facts: string[]
+  query: string
+  expected: Record<string, unknown>
+  world: string
+  reference?: string
+}
+
+export interface TestResult {
+  test_id: string
+  passed: boolean
+  expected: Record<string, unknown>
+  actual: Record<string, unknown>
+  diagnosis: string | null
+  derivation: Record<string, unknown> | null
+}
+
+export interface TestSuiteResponse {
+  total: number
+  passed: number
+  failed: number
+  skipped: number
+  results: TestResult[]
+  pass_rate: number
+}
+
+// ============================================================================
+// Session Types
+// ============================================================================
+
+export interface ChecklistItem {
+  id: string
+  category: string
+  label: string
+  description: string
+  signed: boolean
+  signed_at: string | null
+  evidence: string | null
+}
+
+export interface Session {
+  id: string
+  reference: string
+  created_at: string
+  updated_at: string
+  status: "in_progress" | "approved" | "rejected"
+  checklist: ChecklistItem[]
+  notes: string | null
+}
+
+// ============================================================================
 // API Error Handling
 // ============================================================================
 
 export class ApiError extends Error {
-  constructor(
-    message: string,
-    public status: number,
-    public detail?: string
-  ) {
+  status: number
+  detail?: string
+
+  constructor(message: string, status: number, detail?: string) {
     super(message)
     this.name = "ApiError"
+    this.status = status
+    this.detail = detail
   }
 }
 
@@ -285,6 +384,194 @@ export const api = {
   async health(): Promise<HealthResponse> {
     const res = await fetch(`${API_BASE}/health`)
     return handleResponse<HealthResponse>(res)
+  },
+
+  // ==========================================================================
+  // Artifact Methods
+  // ==========================================================================
+
+  /**
+   * List all available corpus references.
+   *
+   * @returns Directory listing with file counts
+   */
+  async listArtifacts(): Promise<CorpusReference[]> {
+    const res = await fetch(`${API_BASE}/artifacts`)
+    return handleResponse<CorpusReference[]>(res)
+  },
+
+  /**
+   * Get encoding files for a reference.
+   *
+   * @param reference - Reference string (e.g., 'YD 87' or 'yd_87')
+   * @returns LP files with extracted rules and predicates
+   */
+  async getEncoding(reference: string): Promise<EncodingResponse> {
+    const res = await fetch(
+      `${API_BASE}/artifacts/${encodeURIComponent(reference)}/encoding`
+    )
+    return handleResponse<EncodingResponse>(res)
+  },
+
+  /**
+   * Get source text for a reference.
+   *
+   * @param reference - Reference string (e.g., 'YD 87:3')
+   * @returns Hebrew source text and Sefaria reference
+   */
+  async getSourceText(reference: string): Promise<SourceTextResponse> {
+    const res = await fetch(
+      `${API_BASE}/artifacts/${encodeURIComponent(reference)}/source`
+    )
+    return handleResponse<SourceTextResponse>(res)
+  },
+
+  // ==========================================================================
+  // Test Methods
+  // ==========================================================================
+
+  /**
+   * List available tests.
+   *
+   * @param reference - Optional reference filter
+   * @returns Tests list with count
+   */
+  async listTests(
+    reference?: string
+  ): Promise<{ tests: TestCase[]; count: number }> {
+    const url = reference
+      ? `${API_BASE}/tests?reference=${encodeURIComponent(reference)}`
+      : `${API_BASE}/tests`
+    const res = await fetch(url)
+    return handleResponse(res)
+  },
+
+  /**
+   * Run test suite.
+   *
+   * @param reference - Optional reference filter
+   * @returns Test suite results
+   */
+  async runTests(reference?: string): Promise<TestSuiteResponse> {
+    const url = reference
+      ? `${API_BASE}/tests/run?reference=${encodeURIComponent(reference)}`
+      : `${API_BASE}/tests/run`
+    const res = await fetch(url, { method: "POST" })
+    return handleResponse<TestSuiteResponse>(res)
+  },
+
+  /**
+   * Run a single test by ID.
+   *
+   * @param testId - Test identifier
+   * @returns Individual test result
+   */
+  async runSingleTest(testId: string): Promise<TestResult> {
+    const res = await fetch(
+      `${API_BASE}/tests/${encodeURIComponent(testId)}/run`,
+      { method: "POST" }
+    )
+    return handleResponse<TestResult>(res)
+  },
+
+  // ==========================================================================
+  // Session Methods
+  // ==========================================================================
+
+  /**
+   * Create a new validation session.
+   *
+   * @param reference - Reference to validate
+   * @returns Created session
+   */
+  async createSession(reference: string): Promise<Session> {
+    const res = await fetch(`${API_BASE}/session`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reference }),
+    })
+    return handleResponse<Session>(res)
+  },
+
+  /**
+   * List all sessions.
+   *
+   * @param reference - Optional reference filter
+   * @returns Sessions list
+   */
+  async listSessions(reference?: string): Promise<Session[]> {
+    const url = reference
+      ? `${API_BASE}/session?reference=${encodeURIComponent(reference)}`
+      : `${API_BASE}/session`
+    const res = await fetch(url)
+    return handleResponse<Session[]>(res)
+  },
+
+  /**
+   * Get session by ID.
+   *
+   * @param sessionId - Session identifier
+   * @returns Session details
+   */
+  async getSession(sessionId: string): Promise<Session> {
+    const res = await fetch(`${API_BASE}/session/${sessionId}`)
+    return handleResponse<Session>(res)
+  },
+
+  /**
+   * Update a checklist item.
+   *
+   * @param sessionId - Session identifier
+   * @param itemId - Checklist item ID
+   * @param signed - Whether to sign off
+   * @param evidence - Optional evidence/notes
+   * @returns Updated session
+   */
+  async updateChecklist(
+    sessionId: string,
+    itemId: string,
+    signed: boolean,
+    evidence?: string
+  ): Promise<Session> {
+    const res = await fetch(
+      `${API_BASE}/session/${sessionId}/checklist/${itemId}`,
+      {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ signed, evidence }),
+      }
+    )
+    return handleResponse<Session>(res)
+  },
+
+  /**
+   * Approve a session.
+   *
+   * @param sessionId - Session identifier
+   * @param notes - Optional approval notes
+   * @returns Updated session
+   */
+  async approveSession(sessionId: string, notes?: string): Promise<Session> {
+    const url = notes
+      ? `${API_BASE}/session/${sessionId}/approve?notes=${encodeURIComponent(notes)}`
+      : `${API_BASE}/session/${sessionId}/approve`
+    const res = await fetch(url, { method: "POST" })
+    return handleResponse<Session>(res)
+  },
+
+  /**
+   * Reject a session.
+   *
+   * @param sessionId - Session identifier
+   * @param notes - Optional rejection notes
+   * @returns Updated session
+   */
+  async rejectSession(sessionId: string, notes?: string): Promise<Session> {
+    const url = notes
+      ? `${API_BASE}/session/${sessionId}/reject?notes=${encodeURIComponent(notes)}`
+      : `${API_BASE}/session/${sessionId}/reject`
+    const res = await fetch(url, { method: "POST" })
+    return handleResponse<Session>(res)
   },
 }
 
