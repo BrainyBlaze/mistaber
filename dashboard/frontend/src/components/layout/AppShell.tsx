@@ -12,6 +12,7 @@ import { WorldsView } from "@/views/WorldsView"
 import { SourcesView } from "@/views/SourcesView"
 import { TestsView } from "@/views/TestsView"
 import { ChecklistView } from "@/views/ChecklistView"
+import { CoverageView } from "@/views/CoverageView"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useState } from "react"
 
@@ -42,16 +43,7 @@ export function AppShell() {
       case "checklist":
         return <ChecklistView />
       case "coverage":
-        return (
-          <div className="text-muted-foreground text-center py-12">
-            <div className="text-2xl mb-2">📊 Coverage View</div>
-            <p className="text-sm max-w-md mx-auto">
-              Big-picture view of Shulchan Aruch encoding progress.
-              Heatmaps, timelines, and quality metrics.
-            </p>
-            <p className="text-xs mt-4">Phase 4 Implementation</p>
-          </div>
-        )
+        return <CoverageView />
       case "files":
         return (
           <div className="text-muted-foreground text-center py-12">
