@@ -32,6 +32,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+---
+
+## [0.3.1] - 2026-01-25
+
 ### Added
 
 - **mistaber-skills Claude Code plugin** for AI-assisted halacha encoding
@@ -233,6 +237,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 | Version | Date | Highlights |
 |---------|------|------------|
+| 0.3.1 | 2026-01-25 | mistaber-skills Claude Code plugin, documentation site |
 | 0.3.0 | 2026-01-21 | OSS release, Apache 2.0, pyproject.toml, CI/CD |
 | 0.2.0 | 2026-01-19 | Kripke gaps, interpretation layer, CLI, 7 worlds |
 | 0.1.0 | 2026-01-15 | HLL compiler, predicate registry, base ontology |
