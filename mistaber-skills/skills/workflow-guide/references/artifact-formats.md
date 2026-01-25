@@ -525,11 +525,11 @@ asserts(base, issur(achiila, M, d_oraita)) :-
 % === MECHABER-SPECIFIC RULES ===
 % Topic-based naming: r_{topic}_{specific}
 
-rule(r_dag_sakana).
-makor(r_dag_sakana, sa("yd:87:3")).
-makor(r_dag_sakana, beit_yosef("yd:87")).
-scope(r_dag_sakana, mechaber).
-madrega(r_dag_sakana, chumra).
+rule(r_bb_dag_sakana).
+makor(r_bb_dag_sakana, sa("yd:87:3")).
+makor(r_bb_dag_sakana, beit_yosef("yd:87")).
+scope(r_bb_dag_sakana, mechaber).
+madrega(r_bb_dag_sakana, chumra).
 
 asserts(mechaber, sakana(M)) :-
     is_dag_chalav_mixture(M).

@@ -374,7 +374,7 @@ Common prefixes:
 
 **Examples:**
 - ✅ `r_bb_beheima_achiila` (topic-based)
-- ✅ `r_dag_sakana` (topic-based)
+- ✅ `r_bb_dag_sakana` (topic-based)
 - ✅ `r_rema_dag_chalav_mutar` (authority prefix for dispute)
 - ❌ `dag_rule` (missing r_ prefix)
 - ❌ `r_87_3_1` (wrong pattern - should be topic-based)

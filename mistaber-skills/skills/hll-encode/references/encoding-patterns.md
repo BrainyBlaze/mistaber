@@ -508,9 +508,9 @@ asserts(mechaber, sakana(M)) :-
     is_dag_chalav_mixture(M).
 
 % CORRECT
-rule(r_dag_sakana).
-makor(r_dag_sakana, sa("yd:87:3")).
-scope(r_dag_sakana, mechaber).
+rule(r_bb_dag_sakana).
+makor(r_bb_dag_sakana, sa("yd:87:3")).
+scope(r_bb_dag_sakana, mechaber).
 
 asserts(mechaber, sakana(M)) :-
     is_dag_chalav_mixture(M).

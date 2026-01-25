@@ -560,13 +560,13 @@ Corpus-artifact: corpus-sources-YD-87-2.yaml
 **Correction:**
 
 ```
-fix(ontology): correct makor chain for r_dag_sakana
+fix(ontology): correct makor chain for r_bb_dag_sakana
 
-The makor chain for r_dag_sakana was missing the Beit Yosef reference
+The makor chain for r_bb_dag_sakana was missing the Beit Yosef reference
 that documents the medical source basis.
 
 Changes:
-- Added makor(r_dag_sakana, beit_yosef("yd:87"))
+- Added makor(r_bb_dag_sakana, beit_yosef("yd:87"))
 - Updated manifest
 
 Reviewed-by: Rabbi Expert

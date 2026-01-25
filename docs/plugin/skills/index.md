@@ -365,7 +365,7 @@ If issues are found after approval:
 
 1. **Minor fixes:** Request revision
    ```
-   User: "Needs revision: Rule r_dag_sakana should use sakana/1 not sakana/2"
+   User: "Needs revision: Rule r_bb_dag_sakana should use sakana/1 not sakana/2"
    ```
 
 2. **Major issues:** May need to return to earlier phase

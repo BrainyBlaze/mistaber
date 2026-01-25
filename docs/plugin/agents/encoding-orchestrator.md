@@ -395,7 +395,7 @@ If UNSAT or syntax error:
 ```
 Agent: "Compilation failed with error:
 
-  UNSAT: Rule r_dag_sakana creates contradiction
+  UNSAT: Rule r_bb_dag_sakana creates contradiction
 
   Analysis:
   - Line 45: asserts(mechaber, issur(D, achiila, mechaber))

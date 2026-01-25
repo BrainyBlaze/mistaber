@@ -223,7 +223,7 @@ Rules use **topic-based naming**, not siman-seif references:
 
 | Correct | Incorrect |
 |---------|-----------|
-| `r_dag_sakana` | `r_87_3` |
+| `r_bb_dag_sakana` | `r_87_3` |
 | `r_bb_beheima_achiila` | `r_yd_87_1` |
 | `r_bb_of_bishul` | `r_siman87_seif1` |
 

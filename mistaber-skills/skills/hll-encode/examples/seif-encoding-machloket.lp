@@ -39,7 +39,7 @@ rule(r_dag_bishul_mutar).
 rule(r_dag_achiila_base).
 
 % Mechaber world rules (Sefardi) - defined in worlds/mechaber.lp
-rule(r_dag_sakana).
+rule(r_bb_dag_sakana).
 rule(r_dag_issur_sakana).
 
 % Rema world rules (Ashkenazi) - defined in worlds/rema.lp
@@ -59,8 +59,8 @@ makor(r_dag_bishul_mutar, sa("yd:87:3")).
 makor(r_dag_achiila_base, sa("yd:87:3")).
 
 % --- Mechaber sources ---
-makor(r_dag_sakana, sa("yd:87:3")).
-makor(r_dag_sakana, beit_yosef("yd:87")).
+makor(r_bb_dag_sakana, sa("yd:87:3")).
+makor(r_bb_dag_sakana, beit_yosef("yd:87")).
 
 makor(r_dag_issur_sakana, sa("yd:87:3")).
 
@@ -80,7 +80,7 @@ makor(r_rema_dag_no_sakana, taz("yd:87:3")).
 % No madrega for definitional rules
 
 % Mechaber's sakana ruling - treated as chumra
-madrega(r_dag_sakana, chumra).
+madrega(r_bb_dag_sakana, chumra).
 madrega(r_dag_issur_sakana, chumra).
 
 % Rema's permission - explicit (counteracts mechaber)
@@ -96,7 +96,7 @@ scope(r_dag_bishul_mutar, base).
 scope(r_dag_achiila_base, base).
 
 % Mechaber-specific rules
-scope(r_dag_sakana, mechaber).
+scope(r_bb_dag_sakana, mechaber).
 scope(r_dag_issur_sakana, mechaber).
 
 % Rema-specific rules

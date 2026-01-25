@@ -115,10 +115,10 @@ asserts(base, no_bb_issur(M)) :-
 % === MECHABER (SEFARDI) ===
 % Fish + dairy has SAKANA concern
 
-rule(r_dag_sakana).
-makor(r_dag_sakana, sa("yd:87:3")).
-makor(r_dag_sakana, beit_yosef("yd:87")).
-scope(r_dag_sakana, mechaber).
+rule(r_bb_dag_sakana).
+makor(r_bb_dag_sakana, sa("yd:87:3")).
+makor(r_bb_dag_sakana, beit_yosef("yd:87")).
+scope(r_bb_dag_sakana, mechaber).
 
 asserts(mechaber, sakana(M)) :-    % <-- KEY RULING
     is_dag_chalav_mixture(M).
@@ -148,7 +148,7 @@ asserts(rema, heter(achiila, M)) :-    % <-- OPPOSITE RULING
 |-----------|---------|-----------|-------|
 | s1: "דגים... אין איסור" | r_dag_no_bb | no_bb_issur | base |
 | s2: "מותר לבשלם" | r_dag_bishul_heter | heter(bishul) | base |
-| s3: "מפני הסכנה" | r_dag_sakana | sakana | mechaber |
+| s3: "מפני הסכנה" | r_bb_dag_sakana | sakana | mechaber |
 | s3 (Rema disagrees) | r_rema_dag_chalav_mutar | heter(achiila) | rema |
 
 ### World Inheritance Diagram
@@ -234,8 +234,8 @@ holds(sakana(m1), mechaber)
 │  │  │  └─ food_type(salmon, dag)
 │  │  └─ mixture_has_chalav(m1)
 │  │     └─ food_type(cream, chalav)
-│  └─ rule(r_dag_sakana)
-│     └─ makor(r_dag_sakana, sa("yd:87:3"))
+│  └─ rule(r_bb_dag_sakana)
+│     └─ makor(r_bb_dag_sakana, sa("yd:87:3"))
 └─ world(mechaber)
 ```
 ```

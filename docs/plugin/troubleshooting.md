@@ -138,7 +138,7 @@ BLOCKED: HLL Encoding Validation Failed
 File: mistaber/ontology/corpus/yd_87/seif_3.lp
 
 Issues Found:
-  - Rule 'r_dag_sakana' uses normative predicate but has no makor
+  - Rule 'r_bb_dag_sakana' uses normative predicate but has no makor
   - Unknown world referenced: 'mechaver' (typo of 'mechaber')
 
 Please fix these issues before writing the file.
@@ -155,9 +155,9 @@ Encoding Requirements:
 
 1. **Add missing makor attribution:**
    ```prolog
-   rule(r_dag_sakana).
-   makor(r_dag_sakana, sa("yd:87:3")).  % Add this
-   scope(r_dag_sakana, mechaber).
+   rule(r_bb_dag_sakana).
+   makor(r_bb_dag_sakana, sa("yd:87:3")).  % Add this
+   scope(r_bb_dag_sakana, mechaber).
 
    asserts(mechaber, sakana(M)) :-
        is_dag_chalav_mixture(M).

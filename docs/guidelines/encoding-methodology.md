@@ -102,7 +102,7 @@ Rule identifiers must be semantically meaningful:
 % CORRECT - descriptive names
 r_bb_beheima_achiila      % basar bechalav beheima eating
 r_bb_of_bishul_mutar      % basar bechalav poultry cooking permitted
-r_dag_sakana              % fish danger concern
+r_bb_dag_sakana           % fish danger in bb laws
 r_rema_waiting_time       % Rema's waiting time ruling
 
 % WRONG - opaque names

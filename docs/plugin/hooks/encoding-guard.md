@@ -68,7 +68,7 @@ When issues are found:
 ```json
 {
   "continue": false,
-  "message": "BLOCKED: HLL Encoding Validation Failed\n\nFile: mistaber/ontology/corpus/yd_87/base.lp\n\nIssues Found:\n  - Rule 'r_dag_sakana' uses normative predicate but has no makor\n  - Unknown world referenced: 'mechaver'\n\nPlease fix these issues before writing the file.\n\nEncoding Requirements:\n- All normative rules must have @makor attribution\n- All worlds must be valid (base, mechaber, rema, etc.)\n- All predicates must exist in the registry"
+  "message": "BLOCKED: HLL Encoding Validation Failed\n\nFile: mistaber/ontology/corpus/yd_87/base.lp\n\nIssues Found:\n  - Rule 'r_bb_dag_sakana' uses normative predicate but has no makor\n  - Unknown world referenced: 'mechaver'\n\nPlease fix these issues before writing the file.\n\nEncoding Requirements:\n- All normative rules must have @makor attribution\n- All worlds must be valid (base, mechaber, rema, etc.)\n- All predicates must exist in the registry"
 }
 ```
 
@@ -122,12 +122,12 @@ def check_normative_predicates(content: str) -> list[str]:
 
 ```prolog
 % BLOCKED - no makor
-rule(r_dag_sakana).
+rule(r_bb_dag_sakana).
 asserts(mechaber, sakana(M)) :- is_dag_chalav_mixture(M).
 
 % ALLOWED - has makor
-rule(r_dag_sakana).
-makor(r_dag_sakana, sa("yd:87:3")).
+rule(r_bb_dag_sakana).
+makor(r_bb_dag_sakana, sa("yd:87:3")).
 asserts(mechaber, sakana(M)) :- is_dag_chalav_mixture(M).
 ```
 
@@ -274,7 +274,7 @@ BLOCKED: HLL Encoding Validation Failed
 File: mistaber/ontology/corpus/yd_87/base.lp
 
 Issues Found:
-  - Rule 'r_dag_sakana' uses normative predicate but has no makor
+  - Rule 'r_bb_dag_sakana' uses normative predicate but has no makor
 
 Please fix these issues before writing the file.
 
@@ -305,7 +305,7 @@ BLOCKED: HLL Encoding Validation Failed
 File: mistaber/ontology/corpus/yd_87/base.lp
 
 Issues Found:
-  - Rule 'r_dag_sakana' uses normative predicate but has no makor
+  - Rule 'r_bb_dag_sakana' uses normative predicate but has no makor
   - Rule 'r_bb_achiila' uses normative predicate but has no makor
   - Unknown world referenced: 'mechaver'
   - Unknown world referenced: 'rema_world'
@@ -335,16 +335,16 @@ graph TD
 % This content passes all validation
 
 % Rule declaration
-rule(r_dag_sakana).
+rule(r_bb_dag_sakana).
 
 % Makor attribution (required for normative predicates)
-makor(r_dag_sakana, sa("yd:87:3")).
+makor(r_bb_dag_sakana, sa("yd:87:3")).
 
 % Madrega level
-madrega(r_dag_sakana, sakana).
+madrega(r_bb_dag_sakana, sakana).
 
 % Scope declaration
-scope(r_dag_sakana, mechaber).
+scope(r_bb_dag_sakana, mechaber).
 
 % The rule itself (uses valid world 'mechaber')
 asserts(mechaber, sakana(M)) :-
@@ -383,7 +383,7 @@ echo '{"file_path": "mistaber/ontology/corpus/yd_1/test.lp", "content": "'"$(cat
 python3 << 'EOF'
 import re
 content = '''
-rule(r_dag_sakana).
+rule(r_bb_dag_sakana).
 rule(r_bb_achiila).
 '''
 pattern = r'rule\(([a-z_0-9]+)\)'

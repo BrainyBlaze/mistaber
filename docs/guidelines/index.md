@@ -139,7 +139,7 @@ Rules use topic-based naming with `r_` prefix:
 
 ```prolog
 % CORRECT - descriptive topic-based names
-r_dag_sakana           % fish danger rule
+r_bb_dag_sakana        % fish danger in bb laws
 r_bb_beheima_achiila   % meat eating rule
 r_bb_of_bishul_mutar   % poultry cooking permission
 

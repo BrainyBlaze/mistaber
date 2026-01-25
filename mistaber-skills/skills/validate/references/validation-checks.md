@@ -420,8 +420,8 @@ test:
   expected_derivation_contains:
     - "asserts(mechaber, sakana(m1))"
     - "is_dag_chalav_mixture(m1)"
-    - "rule(r_dag_sakana)"
-    - "makor(r_dag_sakana, sa(\"yd:87:3\"))"
+    - "rule(r_bb_dag_sakana)"
+    - "makor(r_bb_dag_sakana, sa(\"yd:87:3\"))"
 ```
 
 ### D.3 Performance Tests

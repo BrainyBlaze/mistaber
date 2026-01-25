@@ -251,8 +251,8 @@ Encoding Summary:
 - Tests: 25 scenarios (all passing)
 
 Key Rules:
-- r_dag_no_bb: Fish has no basar bechalav issur (base)
-- r_dag_sakana: Fish + dairy = sakana (mechaber)
+- r_bb_dag_no_bb: Fish has no basar bechalav issur (base)
+- r_bb_dag_sakana: Fish + dairy = sakana (mechaber)
 - r_rema_dag_chalav_mutar: Fish + dairy permitted (rema)
 
 Sources:
