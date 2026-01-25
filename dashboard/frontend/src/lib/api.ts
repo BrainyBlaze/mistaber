@@ -254,6 +254,71 @@ export interface Session {
 }
 
 // ============================================================================
+// Coverage Types
+// ============================================================================
+
+export interface OverallProgress {
+  simanim_encoded: number
+  simanim_total: number
+  seifim_encoded: number
+  seifim_total: number
+  percent_complete: number
+  encoded_references: string[]
+}
+
+export interface SectionProgress {
+  id: string
+  name: string
+  name_hebrew: string
+  siman_range: string
+  seifim_encoded: number
+  seifim_total: number
+  percent: number
+}
+
+export interface SeifStatus {
+  seif: number
+  reference: string
+  status: "approved" | "in_review" | "in_progress" | "queued" | "not_started"
+  has_encoding: boolean
+  session_id: string | null
+}
+
+export interface SimanDetails {
+  siman: number
+  chelek: string
+  seifim: SeifStatus[]
+  total_seifim: number
+  encoded_count: number
+  approved_count: number
+}
+
+export interface HeatmapSiman {
+  siman: number
+  seifim: Array<{ seif: number; status: string }>
+  encoded_ratio: number
+  approved_ratio: number
+}
+
+export interface QualityMetrics {
+  test_coverage_percent: number
+  avg_tests_per_seif: number
+  machloket_per_seif: number
+  avg_review_time_min: number
+  total_approved: number
+  total_in_progress: number
+  total_rejected: number
+  avg_checklist_completion: number
+}
+
+export interface TimelineEntry {
+  date: string
+  created: number
+  updated: number
+  approved: number
+}
+
+// ============================================================================
 // API Error Handling
 // ============================================================================
 
@@ -583,6 +648,79 @@ export const api = {
       : `${API_BASE}/session/${sessionId}/reject`
     const res = await fetch(url, { method: "POST" })
     return handleResponse<Session>(res)
+  },
+
+  // ==========================================================================
+  // Coverage Methods
+  // ==========================================================================
+
+  /**
+   * Get overall encoding progress.
+   *
+   * @returns Progress counts and percentages
+   */
+  async getCoverageProgress(): Promise<OverallProgress> {
+    const res = await fetch(`${API_BASE}/coverage/progress`)
+    return handleResponse<OverallProgress>(res)
+  },
+
+  /**
+   * Get progress by section.
+   *
+   * @returns Section progress list
+   */
+  async getCoverageSections(): Promise<SectionProgress[]> {
+    const res = await fetch(`${API_BASE}/coverage/sections`)
+    return handleResponse<SectionProgress[]>(res)
+  },
+
+  /**
+   * Get detailed status for a siman.
+   *
+   * @param siman - Siman number
+   * @returns Siman details with seif statuses
+   */
+  async getSimanDetails(siman: number): Promise<SimanDetails> {
+    const res = await fetch(`${API_BASE}/coverage/siman/${siman}`)
+    return handleResponse<SimanDetails>(res)
+  },
+
+  /**
+   * Get heatmap data for visualization.
+   *
+   * @param section - Optional section filter
+   * @returns Heatmap data for all simanim
+   */
+  async getHeatmapData(section?: string): Promise<HeatmapSiman[]> {
+    const url = section
+      ? `${API_BASE}/coverage/heatmap?section=${encodeURIComponent(section)}`
+      : `${API_BASE}/coverage/heatmap`
+    const res = await fetch(url)
+    return handleResponse<HeatmapSiman[]>(res)
+  },
+
+  /**
+   * Get quality metrics.
+   *
+   * @returns Quality metrics across all encodings
+   */
+  async getQualityMetrics(): Promise<QualityMetrics> {
+    const res = await fetch(`${API_BASE}/coverage/metrics`)
+    return handleResponse<QualityMetrics>(res)
+  },
+
+  /**
+   * Get activity timeline.
+   *
+   * @param days - Number of days to look back
+   * @returns Daily activity entries
+   */
+  async getActivityTimeline(days?: number): Promise<TimelineEntry[]> {
+    const url = days
+      ? `${API_BASE}/coverage/timeline?days=${days}`
+      : `${API_BASE}/coverage/timeline`
+    const res = await fetch(url)
+    return handleResponse<TimelineEntry[]>(res)
   },
 }
 

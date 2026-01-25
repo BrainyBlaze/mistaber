@@ -310,3 +310,83 @@ export function useRejectSessionMutation() {
     mutationFn: ({ sessionId, notes }) => api.rejectSession(sessionId, notes),
   })
 }
+
+// =============================================================================
+// Coverage Hooks
+// =============================================================================
+
+import type {
+  OverallProgress,
+  SectionProgress,
+  SimanDetails,
+  HeatmapSiman,
+  QualityMetrics,
+  TimelineEntry,
+} from "@/lib/api"
+
+/**
+ * Fetch overall coverage progress.
+ */
+export function useCoverageProgress() {
+  return useQuery<OverallProgress>({
+    queryKey: ["coverage", "progress"],
+    queryFn: () => api.getCoverageProgress(),
+    staleTime: 60000,
+  })
+}
+
+/**
+ * Fetch section-level progress.
+ */
+export function useCoverageSections() {
+  return useQuery<SectionProgress[]>({
+    queryKey: ["coverage", "sections"],
+    queryFn: () => api.getCoverageSections(),
+    staleTime: 60000,
+  })
+}
+
+/**
+ * Fetch siman details.
+ */
+export function useSimanDetails(siman: number | null) {
+  return useQuery<SimanDetails>({
+    queryKey: ["coverage", "siman", siman],
+    queryFn: () => api.getSimanDetails(siman!),
+    enabled: siman !== null,
+    staleTime: 30000,
+  })
+}
+
+/**
+ * Fetch heatmap data.
+ */
+export function useHeatmapData(section?: string) {
+  return useQuery<HeatmapSiman[]>({
+    queryKey: ["coverage", "heatmap", section],
+    queryFn: () => api.getHeatmapData(section),
+    staleTime: 60000,
+  })
+}
+
+/**
+ * Fetch quality metrics.
+ */
+export function useQualityMetrics() {
+  return useQuery<QualityMetrics>({
+    queryKey: ["coverage", "metrics"],
+    queryFn: () => api.getQualityMetrics(),
+    staleTime: 60000,
+  })
+}
+
+/**
+ * Fetch activity timeline.
+ */
+export function useActivityTimeline(days?: number) {
+  return useQuery<TimelineEntry[]>({
+    queryKey: ["coverage", "timeline", days],
+    queryFn: () => api.getActivityTimeline(days),
+    staleTime: 60000,
+  })
+}
