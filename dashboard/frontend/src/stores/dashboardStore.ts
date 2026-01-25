@@ -1,0 +1,85 @@
+/**
+ * Dashboard global state store using Zustand.
+ *
+ * Manages:
+ * - Current world context for all queries
+ * - Current encoding reference being validated
+ * - Query history for quick access
+ * - UI preferences
+ */
+
+import { create } from "zustand"
+import { persist } from "zustand/middleware"
+
+export interface QueryHistoryItem {
+  id: string
+  pattern: string
+  world: string | null
+  timestamp: number
+  resultCount: number
+}
+
+interface DashboardState {
+  // World context
+  currentWorld: string
+  setCurrentWorld: (world: string) => void
+
+  // Encoding reference
+  currentReference: string
+  setCurrentReference: (reference: string) => void
+
+  // Query history (persisted)
+  queryHistory: QueryHistoryItem[]
+  addToHistory: (item: Omit<QueryHistoryItem, "id" | "timestamp">) => void
+  clearHistory: () => void
+
+  // UI state
+  sidebarCollapsed: boolean
+  toggleSidebar: () => void
+  bottomPanelHeight: number
+  setBottomPanelHeight: (height: number) => void
+}
+
+export const useDashboardStore = create<DashboardState>()(
+  persist(
+    (set, get) => ({
+      // World context - default to mechaber (commonly used world)
+      currentWorld: "mechaber",
+      setCurrentWorld: (world) => set({ currentWorld: world }),
+
+      // Encoding reference
+      currentReference: "YD 87:3",
+      setCurrentReference: (reference) => set({ currentReference: reference }),
+
+      // Query history
+      queryHistory: [],
+      addToHistory: (item) => {
+        const newItem: QueryHistoryItem = {
+          ...item,
+          id: crypto.randomUUID(),
+          timestamp: Date.now(),
+        }
+        set((state) => ({
+          queryHistory: [newItem, ...state.queryHistory.slice(0, 19)], // Keep last 20
+        }))
+      },
+      clearHistory: () => set({ queryHistory: [] }),
+
+      // UI state
+      sidebarCollapsed: false,
+      toggleSidebar: () =>
+        set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
+      bottomPanelHeight: 200,
+      setBottomPanelHeight: (height) => set({ bottomPanelHeight: height }),
+    }),
+    {
+      name: "mistaber-dashboard",
+      partialize: (state) => ({
+        currentWorld: state.currentWorld,
+        queryHistory: state.queryHistory,
+        sidebarCollapsed: state.sidebarCollapsed,
+        bottomPanelHeight: state.bottomPanelHeight,
+      }),
+    }
+  )
+)
