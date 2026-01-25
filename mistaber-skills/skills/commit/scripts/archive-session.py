@@ -12,7 +12,6 @@ Usage:
 
 import argparse
 import hashlib
-import json
 import re
 import shutil
 import sys
@@ -123,7 +122,7 @@ class SessionArchiver:
         dest = self.archive_dir / "session-state.yaml"
         shutil.copy2(self.session_file, dest)
         self._add_to_manifest(dest, "Session state tracking file")
-        print(f"    ✅ Archived: session-state.yaml")
+        print("    ✅ Archived: session-state.yaml")
 
     def _archive_artifacts(self) -> None:
         """Archive all artifacts from .mistaber-artifacts directory."""
@@ -241,7 +240,7 @@ class SessionArchiver:
 
         manifest_path = self.archive_dir / "MANIFEST.yaml"
         manifest_path.write_text(yaml.dump(self.manifest, default_flow_style=False, allow_unicode=True))
-        print(f"    ✅ Created: MANIFEST.yaml")
+        print("    ✅ Created: MANIFEST.yaml")
 
     def _generate_archive_readme(self) -> None:
         """Generate README for the archive."""
@@ -322,7 +321,7 @@ To reproduce this encoding session:
 
         readme_path = self.archive_dir / "README.md"
         readme_path.write_text(readme)
-        print(f"    ✅ Created: README.md")
+        print("    ✅ Created: README.md")
 
     def _print_summary(self) -> None:
         """Print archive summary."""

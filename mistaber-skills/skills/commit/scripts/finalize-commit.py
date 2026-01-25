@@ -11,7 +11,6 @@ Usage:
 """
 
 import argparse
-import os
 import re
 import shutil
 import subprocess
@@ -327,7 +326,7 @@ class CommitFinalizer:
         # Copy session state
         if self.session_file.exists():
             shutil.copy2(self.session_file, archive_dir / "session-state.yaml")
-            print(f"    Archived: session-state.yaml")
+            print("    Archived: session-state.yaml")
 
         print(f"    ✅ Session archived to: {archive_dir}")
         return True

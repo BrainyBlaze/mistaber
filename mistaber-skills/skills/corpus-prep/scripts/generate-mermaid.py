@@ -10,8 +10,8 @@ Usage:
     python generate-mermaid.py corpus-sources-YD-88-1.yaml -o chain.mermaid
 """
 
-import sys
 import argparse
+import sys
 from pathlib import Path
 from typing import Any
 

@@ -12,10 +12,8 @@ Usage:
 
 import argparse
 import re
-import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Any
 
 try:
     import yaml
@@ -155,10 +153,10 @@ class ReviewPackageGenerator:
         if self.encoding_file.exists():
             encoding_content = self.encoding_file.read_text()
 
-        # Extract sections
-        base_rules = self._extract_section(encoding_content, "BASE WORLD", "MECHABER")
-        mechaber_rules = self._extract_section(encoding_content, "MECHABER", "REMA")
-        rema_rules = self._extract_section(encoding_content, "REMA", "MACHLOKET")
+        # Count rules per world
+        base_count = len(re.findall(r'scope\([^,]+,\s*base\)', encoding_content))
+        mechaber_count = len(re.findall(r'scope\([^,]+,\s*mechaber\)', encoding_content))
+        rema_count = len(re.findall(r'scope\([^,]+,\s*rema\)', encoding_content))
 
         return f"""## Encoding Review
 
@@ -172,9 +170,9 @@ class ReviewPackageGenerator:
 
 | Category | Count |
 |----------|-------|
-| Base World | {len(re.findall(r'scope\([^,]+,\s*base\)', encoding_content))} |
-| Mechaber | {len(re.findall(r'scope\([^,]+,\s*mechaber\)', encoding_content))} |
-| Rema | {len(re.findall(r'scope\([^,]+,\s*rema\)', encoding_content))} |
+| Base World | {base_count} |
+| Mechaber | {mechaber_count} |
+| Rema | {rema_count} |
 
 ### Statement→Rule Mapping
 
@@ -201,8 +199,8 @@ See encoding-mapping-{self.ref}.yaml for complete traceability."""
 
         if self.validation_results.exists() and yaml:
             try:
-                data = yaml.safe_load(self.validation_results.read_text())
-                # Update from actual results
+                yaml.safe_load(self.validation_results.read_text())
+                # Could update from actual results if needed
             except Exception:
                 pass
 
@@ -269,7 +267,7 @@ Please verify each item:
 
     def _generate_interactive_testing(self) -> str:
         """Generate interactive testing section."""
-        return f"""## Interactive Testing
+        return """## Interactive Testing
 
 ### Quick Test Commands
 
@@ -329,7 +327,7 @@ _List any recommended follow-up actions._"""
 
     def _generate_approval_section(self) -> str:
         """Generate final approval section."""
-        return f"""---
+        return """---
 
 ## Final Approval
 
