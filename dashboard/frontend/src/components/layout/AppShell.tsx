@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Header } from "./Header"
 import { Sidebar } from "./Sidebar"
+import { QueryView } from "@/views/QueryView"
 
 type View =
   | "sources"
@@ -17,6 +18,21 @@ export function AppShell() {
   const [currentWorld, setCurrentWorld] = useState("mechaber")
   const currentReference = "YD 87:3"
 
+  const renderView = () => {
+    switch (currentView) {
+      case "query":
+        return <QueryView />
+      default:
+        return (
+          <div className="text-muted-foreground text-center py-12">
+            {currentView.charAt(0).toUpperCase() + currentView.slice(1)} View
+            <br />
+            <span className="text-sm">Coming soon...</span>
+          </div>
+        )
+    }
+  }
+
   return (
     <div className="h-screen flex flex-col">
       <Header
@@ -29,11 +45,7 @@ export function AppShell() {
         <Sidebar currentView={currentView} onViewChange={setCurrentView} />
 
         <main className="flex-1 overflow-auto p-4">
-          <div className="text-muted-foreground text-center py-12">
-            {currentView.charAt(0).toUpperCase() + currentView.slice(1)} View
-            <br />
-            <span className="text-sm">Coming soon...</span>
-          </div>
+          {renderView()}
         </main>
       </div>
     </div>
