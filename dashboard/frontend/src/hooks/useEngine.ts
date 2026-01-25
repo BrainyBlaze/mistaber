@@ -1,5 +1,6 @@
 import { useQuery, useMutation } from "@tanstack/react-query"
-import { api, QueryRequest } from "@/lib/api"
+import { api } from "@/lib/api"
+import type { QueryRequest } from "@/lib/api"
 
 export function useWorlds() {
   return useQuery({
