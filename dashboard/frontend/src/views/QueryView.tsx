@@ -31,6 +31,7 @@ import {
   useAnalyzeMutation,
   useExplainMutation,
 } from "@/hooks/useEngine"
+import { DerivationTree } from "@/components/DerivationTree"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import type { Predicate, Sort } from "@/lib/api"
 
@@ -803,14 +804,15 @@ tavlin(m1, false)."
                   <span className="text-muted-foreground">Method:</span>{" "}
                   {explainMutation.data.method}
                 </div>
-                {explainMutation.data.tree && (
-                  <div className="mt-4">
-                    <div className="text-sm font-medium mb-2">Derivation Tree</div>
-                    <pre className="bg-muted p-4 rounded text-sm overflow-auto max-h-48">
-                      {JSON.stringify(explainMutation.data.tree, null, 2)}
-                    </pre>
-                  </div>
-                )}
+                {/* Derivation Tree Visualization */}
+                <div className="mt-4">
+                  <div className="text-sm font-medium mb-2">Derivation Tree</div>
+                  <DerivationTree
+                    tree={explainMutation.data.tree}
+                    atom={explainMutation.data.atom}
+                    method={explainMutation.data.method}
+                  />
+                </div>
               </div>
             </CardContent>
           </Card>
