@@ -1,0 +1,314 @@
+# Corpus Preparation Example: YD 87:3 - Fish and Dairy Machloket
+# This is a complex example demonstrating machloket handling
+
+reference: "YD:87:3"
+fetched_at: "2026-01-25T10:00:00Z"
+complexity_score: 7
+
+primary:
+  hebrew: |
+    דגים וחגבים אין בהם איסור בשר בחלב אפילו מדרבנן.
+    ומותר לבשלם בחלב ולאכלם.
+    אבל מפני הסכנה יש ליזהר שלא לאכלם עם החלב.
+
+  english: |
+    Fish and locusts have no prohibition of meat and milk, even rabbinically.
+    It is permitted to cook them in milk and eat them.
+    However, due to danger (sakana), one should be careful not to eat them with milk.
+
+  translations:
+    - version: "Sefaria Community Translation"
+      text: "Fish and locusts have no prohibition of meat and milk..."
+    - version: "Artscroll"
+      text: "Regarding fish and locusts, there is no prohibition..."
+
+statements:
+  - id: s1
+    type: DEFINITION
+    text_he: "דגים וחגבים אין בהם איסור בשר בחלב"
+    text_en: "Fish and locusts have no meat-milk prohibition"
+    scope: universal
+    world_context: all
+
+  - id: s2
+    type: HETER
+    text_he: "מותר לבשלם בחלב ולאכלם"
+    text_en: "Permitted to cook them in milk and eat them"
+    scope: universal
+    world_context: all
+
+  - id: s3
+    type: ISSUR_SAKANA
+    text_he: "מפני הסכנה יש ליזהר שלא לאכלם עם החלב"
+    text_en: "Due to danger one should be careful not to eat with milk"
+    scope: mechaber_only
+    world_context: mechaber
+    disputed: true
+
+commentaries:
+  rema:
+    - location: "gloss"
+      text_he: "[No gloss - silence indicates disagreement]"
+      text_en: "The Rema does not comment, indicating Ashkenazi practice permits"
+      type: DISPUTE
+      affects_rules: true
+      encoding_notes: "Rema's silence = disagreement. Ashkenazi practice permits fish+dairy"
+
+  shach:
+    - location: "sk 5"
+      text_he: "יש מי שכתב דבדגים אין לחוש לסכנה"
+      text_en: "There are those who wrote that with fish there is no danger concern"
+      type: DISPUTE
+      affects_rules: true
+      supports: rema
+      encoding_notes: "Shach cites lenient opinion, practically permits"
+
+  taz:
+    - location: "sk 3"
+      text_he: "כבר נהגו בכל מקומותינו להקל"
+      text_en: "The practice in all our places is already to be lenient"
+      type: PRACTICAL
+      affects_rules: true
+      supports: rema
+      encoding_notes: "Taz confirms Ashkenazi lenient practice"
+
+  pri_megadim:
+    - location: "MZ sk 3"
+      text_he: "ובפרט שהרופאים עכשיו אינם סוברים כן"
+      text_en: "Especially since modern doctors do not hold this way"
+      type: LENIENCY
+      affects_rules: false
+      encoding_notes: "Notes medical opinion has changed"
+
+  aruch_hashulchan:
+    - location: "87:15"
+      text_he: "ובמדינותינו אין נוהגין בזה כלל"
+      text_en: "In our countries this is not practiced at all"
+      type: PRACTICAL
+      affects_rules: true
+      supports: rema
+      encoding_notes: "Confirms Ashkenazi practice"
+
+  yalkut_yosef:
+    - location: "87:3"
+      text_he: "יש להחמיר שלא לאכול דג עם חלב"
+      text_en: "One should be strict not to eat fish with milk"
+      type: STRINGENCY
+      affects_rules: true
+      supports: mechaber
+      encoding_notes: "Sefardi practice follows Mechaber"
+
+derivation_chain:
+  - level: 0
+    source: "SA YD 87:3"
+    ref: "Shulchan Arukh, Yoreh De'ah 87:3"
+    text: "Fish and locusts..."
+    branch: main
+
+  - level: 1
+    source: "Beit Yosef YD 87"
+    ref: "Beit Yosef, Yoreh De'ah 87"
+    text: "The reason for sakana is..."
+    branch: mechaber_chain
+
+  - level: 2
+    source: "Medical Sources"
+    ref: "Cited in BY"
+    text: "Fish with dairy causes tzara'at/skin disease"
+    branch: mechaber_chain
+    terminus: true
+    type: medical_opinion
+
+  - level: 1
+    source: "Tosafot Chullin 104b"
+    ref: "Tosafot on Chullin 104b"
+    text: "No mention of sakana for fish"
+    branch: rema_chain
+
+  - level: 2
+    source: "Chullin 104b"
+    ref: "Chullin 104b"
+    text: "Dagim v'chagavim mutarim"
+    branch: rema_chain
+
+  - level: 3
+    source: "Chullin 8:1"
+    ref: "Mishnah Chullin 8:1"
+    text: "Fish and locusts are permitted"
+    branch: rema_chain
+    terminus: true
+    type: mishnah
+
+machloket:
+  - id: m1
+    topic: dag_bechalav
+    summary: "Is fish with dairy forbidden due to health danger (sakana)?"
+
+    position_a:
+      authority: mechaber
+      ruling: assur_sakana
+      level: sakana
+      reasoning: "Medical sources cited in Beit Yosef indicate health danger"
+      practical: "Fish cooked/eaten with dairy is forbidden"
+      sources:
+        - "Beit Yosef YD 87"
+        - "Medical authorities"
+
+    position_b:
+      authority: rema
+      ruling: mutar
+      level: permitted
+      reasoning: "Ashkenazi tradition does not accept sakana concern for fish+dairy"
+      practical: "Fish with dairy is fully permitted"
+      sources:
+        - "Rema silence (disagreement by omission)"
+        - "Taz YD 87:3"
+        - "Shach YD 87:5"
+
+    practical_difference:
+      - "Lox with cream cheese"
+      - "Fish in cream sauce"
+      - "Gefilte fish with dairy sides"
+
+    modern_practice:
+      sefardi: "Strict - follows Mechaber"
+      ashkenazi: "Lenient - follows Rema"
+
+semantic_enrichment:
+  topics:
+    - slug: meat-and-milk
+      relevance: primary
+    - slug: health-dangers
+      relevance: secondary
+
+  technical_terms:
+    - term: "סכנה"
+      transliteration: "sakana"
+      meaning: "danger, health risk"
+      dictionary_ref: "Jastrow 1019"
+
+    - term: "דגים וחגבים"
+      transliteration: "dagim v'chagavim"
+      meaning: "fish and locusts"
+      notes: "Category excluded from basar bechalav"
+
+  cross_references:
+    - ref: "YD 116"
+      topic: "General sakana rules"
+    - ref: "YD 87:1"
+      topic: "Base basar bechalav prohibition"
+
+gap_analysis:
+  ontology_coverage:
+    existing_predicates:
+      - "sakana/1"
+      - "is_dag_chalav_mixture/1"
+      - "heter/2"
+    missing_predicates: []
+
+  world_coverage:
+    existing_worlds:
+      - "mechaber"
+      - "rema"
+      - "sefardi_yo"
+      - "ashk_mb"
+    missing_worlds: []
+
+  prerequisites:
+    - ref: "YD:87:1"
+      status: encoded
+    - ref: "YD:87:2"
+      status: encoded
+
+questions:
+  - id: q1
+    phase: C
+    type: INTERPRETATION
+    question: "Should the sakana prohibition include cooking or only eating?"
+    context: "SA says 'not to eat' but some extend to cooking"
+    options:
+      - "Only eating (literal reading)"
+      - "Cooking and eating (extended reading)"
+    default: 0
+    resolution: null
+
+  - id: q2
+    phase: D
+    type: SOURCING
+    question: "Which medical sources did the Beit Yosef rely on?"
+    context: "BY cites 'doctors' but specific sources unclear"
+    options:
+      - "Leave as generic 'medical_sources'"
+      - "Research specific citations"
+    default: 0
+    resolution: null
+
+encoding_plan:
+  base_world:
+    - "No rules - fish excluded from BB by all"
+
+  mechaber_world:
+    rules:
+      - id: r_dag_sakana
+        type: issur_sakana
+        predicate: "sakana(M)"
+        conditions: "is_dag_chalav_mixture(M)"
+
+      - id: r_dag_achiila_issur
+        type: issur_achiila
+        predicate: "issur(achiila, M, sakana)"
+        conditions: "is_dag_chalav_mixture(M)"
+
+  rema_world:
+    overrides:
+      - target: "sakana(M)"
+        override_to: "no_sakana"
+        reason: "Ashkenazi practice"
+
+    rules:
+      - id: r_dag_achiila_heter
+        type: heter
+        predicate: "heter(achiila, M)"
+        conditions: "is_dag_chalav_mixture(M)"
+
+      - id: r_dag_bishul_heter
+        type: heter
+        predicate: "heter(bishul, M)"
+        conditions: "is_dag_chalav_mixture(M)"
+
+  machloket_marker:
+    predicate: "machloket(dag_chalav, mechaber, rema, M)"
+    conditions: "is_dag_chalav_mixture(M)"
+
+source_chain_log:
+  - tool: clarify_name_argument
+    input: "YD 87:3"
+    timestamp: "2026-01-25T10:00:00Z"
+    success: true
+
+  - tool: get_text
+    ref: "Shulchan Arukh, Yoreh De'ah 87:3"
+    timestamp: "2026-01-25T10:00:30Z"
+    success: true
+
+  - tool: get_english_translations
+    ref: "Shulchan Arukh, Yoreh De'ah 87:3"
+    timestamp: "2026-01-25T10:01:00Z"
+    success: true
+    translations_found: 2
+
+  - tool: get_links_between_texts
+    ref: "Shulchan Arukh, Yoreh De'ah 87:3"
+    timestamp: "2026-01-25T10:01:30Z"
+    success: true
+    links_found: 23
+
+  - tool: get_text
+    ref: "Shakh on Shulchan Arukh, Yoreh De'ah 87:5"
+    timestamp: "2026-01-25T10:02:00Z"
+    success: true
+
+  - tool: get_text
+    ref: "Taz on Shulchan Arukh, Yoreh De'ah 87:3"
+    timestamp: "2026-01-25T10:02:30Z"
+    success: true

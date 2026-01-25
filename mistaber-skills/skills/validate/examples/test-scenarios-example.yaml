@@ -1,0 +1,308 @@
+# Test Scenarios Example: YD 87:3 (Dag Bechalav)
+#
+# This file demonstrates the complete test scenario format for HLL validation.
+# Use as reference when generating test scenarios for new encodings.
+
+schema_version: "1.0"
+reference: "YD:87:3"
+generated_at: "2026-01-25T14:00:00Z"
+
+# Common setup facts used across multiple tests
+common_setup:
+  foods:
+    - "food(beef). food_type(beef, beheima)."
+    - "food(chicken). food_type(chicken, of)."
+    - "food(salmon). food_type(salmon, dag)."
+    - "food(milk). food_type(milk, chalav)."
+    - "food(butter). food_type(butter, chalav)."
+    - "food(cheese). food_type(cheese, chalav)."
+
+# ============================================================================
+# POSITIVE TESTS - Verify expected behavior holds
+# ============================================================================
+positive_tests:
+  - id: pos_87_3_dag_no_bb_01
+    description: "Fish + dairy has no basar bechalav prohibition (universal)"
+    setup:
+      - "food(salmon). food_type(salmon, dag)."
+      - "food(milk). food_type(milk, chalav)."
+      - "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+    world: base
+    query: "holds(no_bb_issur(m1), base)"
+    expected: true
+    notes: "All authorities agree fish is not subject to BB prohibition"
+
+  - id: pos_87_3_dag_bishul_mutar_01
+    description: "Cooking fish with dairy is permitted (universal)"
+    setup:
+      - "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+    world: base
+    query: "holds(heter(bishul, m1), base)"
+    expected: true
+    notes: "SA explicitly permits cooking fish with milk"
+
+  - id: pos_87_3_dag_sakana_mechaber_01
+    description: "Fish + dairy triggers sakana for Mechaber (Sefardi)"
+    setup:
+      - "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+    world: mechaber
+    query: "holds(sakana(m1), mechaber)"
+    expected: true
+    notes: "Mechaber holds fish + dairy is dangerous based on Beit Yosef"
+
+  - id: pos_87_3_dag_issur_mechaber_01
+    description: "Eating fish + dairy is forbidden for Mechaber due to sakana"
+    setup:
+      - "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+    world: mechaber
+    query: "holds(issur(achiila, m1, sakana), mechaber)"
+    expected: true
+    notes: "Sakana prohibition on eating"
+
+  - id: pos_87_3_dag_heter_rema_01
+    description: "Eating fish + dairy is permitted for Rema (Ashkenazi)"
+    setup:
+      - "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+    world: rema
+    query: "holds(heter(achiila, m1), rema)"
+    expected: true
+    notes: "Rema (with Taz/Shach) permits fish + dairy"
+
+  - id: pos_87_3_no_sakana_rema_01
+    description: "Rema explicitly asserts no sakana"
+    setup:
+      - "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+    world: rema
+    query: "holds(no_sakana(m1), rema)"
+    expected: true
+    notes: "Rema's position is that there is no health danger"
+
+# ============================================================================
+# NEGATIVE TESTS - Verify things that should NOT hold
+# ============================================================================
+negative_tests:
+  - id: neg_87_3_dag_doraita_01
+    description: "Fish + dairy should NOT have d'oraita issur"
+    setup:
+      - "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+    world: base
+    query: "holds(issur(achiila, m1, d_oraita), base)"
+    expected: false
+    notes: "BB prohibition is only for beheima, not dag"
+
+  - id: neg_87_3_sakana_rema_01
+    description: "Sakana should NOT hold in Rema world"
+    setup:
+      - "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+    world: rema
+    query: "holds(sakana(m1), rema)"
+    expected: false
+    notes: "Override mechanism should prevent sakana in rema"
+
+  - id: neg_87_3_hanaah_issur_01
+    description: "Benefit from fish + dairy should NOT be forbidden"
+    setup:
+      - "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+    world: base
+    query: "holds(issur(hanaah, m1, _), base)"
+    expected: false
+    notes: "No hanaah prohibition for fish + dairy"
+
+# ============================================================================
+# EDGE CASES - Boundary conditions and unusual inputs
+# ============================================================================
+edge_cases:
+  - id: edge_87_3_empty_mixture
+    description: "Empty mixture should not trigger any rules"
+    setup:
+      - "mixture(m_empty)."
+      # No contains/2 facts
+    world: base
+    query: "holds(sakana(m_empty), _)"
+    expected: false
+    notes: "No components means no rule should fire"
+
+  - id: edge_87_3_only_fish
+    description: "Fish alone is not a dag_chalav mixture"
+    setup:
+      - "mixture(m_fish_only)."
+      - "contains(m_fish_only, salmon)."
+      # No dairy
+    world: base
+    query: "is_dag_chalav_mixture(m_fish_only)"
+    expected: false
+    notes: "Need BOTH fish AND dairy"
+
+  - id: edge_87_3_only_dairy
+    description: "Dairy alone is not a dag_chalav mixture"
+    setup:
+      - "mixture(m_dairy_only)."
+      - "contains(m_dairy_only, milk)."
+      # No fish
+    world: base
+    query: "is_dag_chalav_mixture(m_dairy_only)"
+    expected: false
+    notes: "Need BOTH fish AND dairy"
+
+  - id: edge_87_3_beheima_not_dag
+    description: "Beheima + dairy is BB, not dag_chalav"
+    setup:
+      - "mixture(m_bb)."
+      - "contains(m_bb, beef)."
+      - "contains(m_bb, milk)."
+    world: base
+    query: "is_dag_chalav_mixture(m_bb)"
+    expected: false
+    notes: "This is beheima_chalav, not dag_chalav"
+
+  - id: edge_87_3_multiple_fish
+    description: "Multiple fish with dairy still triggers dag_chalav"
+    setup:
+      - "food(tuna). food_type(tuna, dag)."
+      - "mixture(m_multi)."
+      - "contains(m_multi, salmon)."
+      - "contains(m_multi, tuna)."
+      - "contains(m_multi, milk)."
+    world: mechaber
+    query: "holds(sakana(m_multi), mechaber)"
+    expected: true
+    notes: "Any dag + chalav triggers the rule"
+
+# ============================================================================
+# MACHLOKET TESTS - Verify disputes are correctly modeled
+# ============================================================================
+machloket_tests:
+  - id: mach_87_3_dag_chalav_full
+    topic: dag_chalav
+    description: "Complete machloket verification for fish + dairy"
+
+    setup:
+      - "food(salmon). food_type(salmon, dag)."
+      - "food(milk). food_type(milk, chalav)."
+      - "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+
+    positions:
+      - authority: mechaber
+        world: mechaber
+        expected_holding: "sakana(m1)"
+        tests:
+          - query: "holds(sakana(m1), mechaber)"
+            expected: true
+          - query: "holds(issur(achiila, m1, sakana), mechaber)"
+            expected: true
+
+      - authority: rema
+        world: rema
+        expected_holding: "heter(achiila, m1)"
+        tests:
+          - query: "holds(heter(achiila, m1), rema)"
+            expected: true
+          - query: "holds(no_sakana(m1), rema)"
+            expected: true
+
+    disagreement_tests:
+      - description: "Mechaber's sakana should NOT hold in rema"
+        query: "holds(sakana(m1), rema)"
+        expected: false
+
+      - description: "Rema's heter should NOT override mechaber's issur in mechaber world"
+        query: "holds(heter(achiila, m1), mechaber)"
+        expected: false
+
+    marker_test:
+      query: "machloket(dag_chalav, mechaber, rema, m1)"
+      expected: true
+      notes: "Machloket marker should identify the dispute"
+
+# ============================================================================
+# INHERITANCE TESTS - Verify world inheritance works
+# ============================================================================
+inheritance_tests:
+  - id: inherit_87_3_sefardi_yo
+    description: "Sefardi_yo should inherit Mechaber's sakana"
+
+    setup:
+      - "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+
+    parent:
+      world: mechaber
+      assertion: "sakana(m1)"
+      query: "holds(sakana(m1), mechaber)"
+      expected: true
+
+    child:
+      world: sefardi_yo
+      query: "holds(sakana(m1), sefardi_yo)"
+      expected: true
+      notes: "Sefardi_yo inherits from mechaber via accessible/2"
+
+  - id: inherit_87_3_ashk_mb
+    description: "Ashk_mb should inherit Rema's heter"
+
+    setup:
+      - "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+
+    parent:
+      world: rema
+      assertion: "heter(achiila, m1)"
+      query: "holds(heter(achiila, m1), rema)"
+      expected: true
+
+    child:
+      world: ashk_mb
+      query: "holds(heter(achiila, m1), ashk_mb)"
+      expected: true
+      notes: "Ashk_mb inherits from rema via accessible/2"
+
+  - id: inherit_87_3_ashk_ah
+    description: "Ashk_ah should inherit Rema's heter (also accessible from gra)"
+
+    setup:
+      - "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+
+    parent:
+      world: rema
+      query: "holds(heter(achiila, m1), rema)"
+      expected: true
+
+    child:
+      world: ashk_ah
+      query: "holds(heter(achiila, m1), ashk_ah)"
+      expected: true
+      notes: "Ashk_ah inherits from both rema and gra"
+
+# ============================================================================
+# REGRESSION TESTS - Ensure existing behavior preserved
+# ============================================================================
+regression_tests:
+  - id: reg_87_1_still_works
+    description: "YD 87:1 beheima issur should still work"
+    original_encoding:
+      base: "corpus/yd_87/base.lp"
+      worlds: ["worlds/mechaber.lp", "worlds/rema.lp"]
+
+    setup:
+      - "mixture(m_bb). contains(m_bb, beef). contains(m_bb, milk)."
+
+    baseline:
+      - query: "holds(issur(achiila, m_bb, d_oraita), base)"
+        expected: true
+        since: "2026-01-20"
+
+      - query: "holds(issur(bishul, m_bb, d_oraita), base)"
+        expected: true
+        since: "2026-01-20"
+
+# ============================================================================
+# METADATA
+# ============================================================================
+metadata:
+  total_tests: 25
+  coverage:
+    positive: 6
+    negative: 3
+    edge_cases: 5
+    machloket: 1
+    inheritance: 3
+    regression: 1
+  estimated_runtime_ms: 500
