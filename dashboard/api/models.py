@@ -51,3 +51,25 @@ class World(BaseModel):
 class WorldsResponse(BaseModel):
     """Worlds response body."""
     worlds: List[World]
+
+
+class Predicate(BaseModel):
+    """Predicate info from registry."""
+    name: str
+    arity: int
+    category: str
+    signature: List[str]
+    cwa: bool
+    description: str
+
+
+class Sort(BaseModel):
+    """Sort (type) info."""
+    name: str
+    values: List[str]
+
+
+class PredicatesResponse(BaseModel):
+    """Predicates response body."""
+    predicates: List[Predicate]
+    sorts: List[Sort]

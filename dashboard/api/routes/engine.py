@@ -10,8 +10,11 @@ from dashboard.api.models import (
     CompareRequest,
     CompareResponse,
     ExplainRequest,
+    Predicate,
+    PredicatesResponse,
     QueryRequest,
     QueryResponse,
+    Sort,
     World,
     WorldsResponse,
 )
@@ -83,5 +86,19 @@ async def get_worlds() -> WorldsResponse:
         engine = get_engine()
         worlds = engine.get_worlds()
         return WorldsResponse(worlds=[World(**w) for w in worlds])
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/ontology/predicates", response_model=PredicatesResponse)
+async def get_predicates() -> PredicatesResponse:
+    """Get predicate registry."""
+    try:
+        engine = get_engine()
+        data = engine.get_predicates()
+        return PredicatesResponse(
+            predicates=[Predicate(**p) for p in data["predicates"]],
+            sorts=[Sort(**s) for s in data["sorts"]]
+        )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

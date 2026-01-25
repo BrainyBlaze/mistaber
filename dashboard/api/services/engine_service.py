@@ -108,3 +108,75 @@ class EngineService:
             })
 
         return worlds
+
+    def get_predicates(self) -> Dict[str, Any]:
+        """
+        Get predicate registry.
+
+        Returns:
+            Dict with predicates and sorts
+        """
+        # Define known predicates (from schema/predicate_registry)
+        predicates = [
+            {"name": "issur", "arity": 3, "category": "normative",
+             "signature": ["action", "mixture", "madrega"], "cwa": False,
+             "description": "Prohibition on action for mixture at level"},
+            {"name": "heter", "arity": 2, "category": "normative",
+             "signature": ["action", "mixture"], "cwa": False,
+             "description": "Permission for action on mixture"},
+            {"name": "sakana", "arity": 1, "category": "normative",
+             "signature": ["mixture"], "cwa": False,
+             "description": "Health danger applies to mixture"},
+            {"name": "holds", "arity": 2, "category": "world",
+             "signature": ["proposition", "world"], "cwa": False,
+             "description": "Proposition holds in world"},
+            {"name": "asserts", "arity": 2, "category": "world",
+             "signature": ["world", "proposition"], "cwa": False,
+             "description": "World directly asserts proposition"},
+            {"name": "override", "arity": 3, "category": "world",
+             "signature": ["world", "proposition", "value"], "cwa": False,
+             "description": "World overrides inherited proposition"},
+            {"name": "accessible", "arity": 2, "category": "world",
+             "signature": ["world", "world"], "cwa": True,
+             "description": "Child world inherits from parent"},
+            {"name": "world", "arity": 1, "category": "world",
+             "signature": ["world"], "cwa": True,
+             "description": "Declares a world"},
+            {"name": "machloket", "arity": 4, "category": "world",
+             "signature": ["topic", "world", "world", "entity"], "cwa": False,
+             "description": "Dispute between authorities"},
+            {"name": "food", "arity": 1, "category": "definitional",
+             "signature": ["food"], "cwa": True,
+             "description": "Declares a food item"},
+            {"name": "food_type", "arity": 2, "category": "definitional",
+             "signature": ["food", "food_category"], "cwa": True,
+             "description": "Assigns food category"},
+            {"name": "mixture", "arity": 1, "category": "definitional",
+             "signature": ["mixture"], "cwa": True,
+             "description": "Declares a mixture"},
+            {"name": "contains", "arity": 2, "category": "definitional",
+             "signature": ["mixture", "food"], "cwa": True,
+             "description": "Mixture contains food"},
+            {"name": "rule", "arity": 1, "category": "metadata",
+             "signature": ["rule_id"], "cwa": True,
+             "description": "Declares a rule ID"},
+            {"name": "makor", "arity": 2, "category": "metadata",
+             "signature": ["rule_id", "source"], "cwa": True,
+             "description": "Rule source citation"},
+            {"name": "madrega", "arity": 2, "category": "metadata",
+             "signature": ["rule_id", "level"], "cwa": True,
+             "description": "Rule normative level"},
+            {"name": "scope", "arity": 2, "category": "metadata",
+             "signature": ["rule_id", "world"], "cwa": True,
+             "description": "Rule applies in world"},
+        ]
+
+        sorts = [
+            {"name": "action", "values": ["achiila", "bishul", "hanaah"]},
+            {"name": "madrega", "values": ["d_oraita", "d_rabanan", "minhag", "chumra"]},
+            {"name": "food_category", "values": ["basar", "chalav", "dag", "of", "chaya", "beheima", "parve"]},
+            {"name": "world", "values": ["base", "mechaber", "rema", "gra", "sefardi_yo", "ashk_mb", "ashk_ah"]},
+            {"name": "context", "values": ["lechatchila", "bediavad", "shaas_hadchak"]},
+        ]
+
+        return {"predicates": predicates, "sorts": sorts}
