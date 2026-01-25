@@ -1,7 +1,7 @@
 """Engine API routes."""
 
 from pathlib import Path
-from typing import Optional
+from typing import Any, Dict, Optional
 
 from fastapi import APIRouter, HTTPException
 
@@ -12,6 +12,7 @@ from dashboard.api.models import (
     ExplainRequest,
     QueryRequest,
     QueryResponse,
+    World,
     WorldsResponse,
 )
 from dashboard.api.services.engine_service import EngineService
@@ -32,7 +33,7 @@ def get_engine() -> EngineService:
 
 
 @router.post("/query", response_model=QueryResponse)
-async def query(request: QueryRequest):
+async def query(request: QueryRequest) -> QueryResponse:
     """Execute a query pattern."""
     try:
         engine = get_engine()
@@ -43,7 +44,7 @@ async def query(request: QueryRequest):
 
 
 @router.post("/compare", response_model=CompareResponse)
-async def compare(request: CompareRequest):
+async def compare(request: CompareRequest) -> CompareResponse:
     """Compare query across worlds."""
     try:
         engine = get_engine()
@@ -54,7 +55,7 @@ async def compare(request: CompareRequest):
 
 
 @router.post("/analyze")
-async def analyze(request: AnalyzeRequest):
+async def analyze(request: AnalyzeRequest) -> Dict[str, Any]:
     """Analyze a scenario."""
     try:
         engine = get_engine()
@@ -65,7 +66,7 @@ async def analyze(request: AnalyzeRequest):
 
 
 @router.post("/explain")
-async def explain(request: ExplainRequest):
+async def explain(request: ExplainRequest) -> Dict[str, Any]:
     """Get derivation explanation."""
     try:
         engine = get_engine()
@@ -76,11 +77,11 @@ async def explain(request: ExplainRequest):
 
 
 @router.get("/ontology/worlds", response_model=WorldsResponse)
-async def get_worlds():
+async def get_worlds() -> WorldsResponse:
     """Get all worlds with relationships."""
     try:
         engine = get_engine()
         worlds = engine.get_worlds()
-        return WorldsResponse(worlds=worlds)
+        return WorldsResponse(worlds=[World(**w) for w in worlds])
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

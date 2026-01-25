@@ -1,5 +1,7 @@
 """Mistaber Validator Dashboard API."""
 
+from typing import Dict
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -24,6 +26,6 @@ app.include_router(engine.router)
 
 
 @app.get("/api/health")
-async def health_check():
+async def health_check() -> Dict[str, str]:
     """Health check endpoint."""
     return {"status": "ok", "service": "mistaber-dashboard"}
