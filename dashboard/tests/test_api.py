@@ -33,3 +33,14 @@ class TestEngineAPI:
         data = response.json()
         assert "worlds" in data
         assert len(data["worlds"]) >= 7
+
+    def test_predicates_endpoint(self, client):
+        """GET /api/ontology/predicates should return predicate registry."""
+        response = client.get("/api/ontology/predicates")
+        assert response.status_code == 200
+        data = response.json()
+        assert "predicates" in data
+        assert "sorts" in data
+        # Should have known predicates
+        pred_names = [p["name"] for p in data["predicates"]]
+        assert "issur" in pred_names or "holds" in pred_names
