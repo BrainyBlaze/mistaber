@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Header } from "./Header"
 import { Sidebar } from "./Sidebar"
 import { QueryView } from "@/views/QueryView"
+import { WorldsView } from "@/views/WorldsView"
 
 type View =
   | "sources"
@@ -22,6 +23,8 @@ export function AppShell() {
     switch (currentView) {
       case "query":
         return <QueryView />
+      case "worlds":
+        return <WorldsView />
       default:
         return (
           <div className="text-muted-foreground text-center py-12">
