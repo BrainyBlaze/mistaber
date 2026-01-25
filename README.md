@@ -124,6 +124,60 @@ print(explanation["tree"])
 | **Reference** | Developers | [Python API](https://brainyblaze.github.io/mistraber/reference/api/) |
 | **Formal Foundations** | Researchers | [Modal Logic](https://brainyblaze.github.io/mistraber/explanation/formal/modal-logic/) |
 | **Architecture** | Developers | [System Overview](https://brainyblaze.github.io/mistraber/explanation/architecture/system-overview/) |
+| **Encoding Guide** | Contributors | [Encoding Workflow](https://brainyblaze.github.io/mistraber/encoding/) |
+| **Plugin** | Contributors | [Plugin Documentation](https://brainyblaze.github.io/mistraber/plugin/) |
+
+---
+
+## Claude Code Plugin
+
+Mistaber includes **mistaber-skills**, a Claude Code plugin that provides AI-assisted encoding of halacha into the formal ontology. The plugin enforces a structured 5-phase workflow with human supervision at every step.
+
+### Installation
+
+```bash
+# Install as Claude Code plugin
+claude plugins install ./mistaber-skills
+```
+
+### Encoding Workflow
+
+The plugin guides you through encoding new halachic rulings:
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│  Phase 1: Corpus Prep  →  Fetch & analyze sources from Sefaria │
+│  Phase 2: HLL Encode   →  Transform to formal logic rules      │
+│  Phase 3: Validate     →  ASP compilation, tests, semantics    │
+│  Phase 4: Review       →  Human approval checkpoints           │
+│  Phase 5: Commit       →  Archive session, create commit       │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### Features
+
+| Component | Description |
+|-----------|-------------|
+| **5 Skills** | Corpus prep, HLL encoding, validation, review, commit |
+| **7 Hooks** | Session init, phase gates, encoding guards, validation handlers |
+| **1 Agent** | Encoding orchestrator for multi-seif workflows |
+| **Sefaria MCP** | Direct integration with Sefaria API for text corpora |
+
+### Quick Start
+
+```bash
+# Start an encoding session
+claude "Help me encode YD 87:3 (fish and dairy)"
+
+# The plugin automatically:
+# 1. Fetches texts from Sefaria
+# 2. Builds derivation chains
+# 3. Generates HLL encoding
+# 4. Runs validation tests
+# 5. Presents for human review
+```
+
+📚 **[Plugin Documentation](https://brainyblaze.github.io/mistraber/plugin/)**
 
 ---
 
