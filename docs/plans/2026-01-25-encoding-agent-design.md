@@ -479,7 +479,7 @@ questions_pending: 2
 ## 5. Plugin Structure
 
 ```
-mistaber-encoding-plugin/
+mistaber-skills/
 ├── .claude-plugin/
 │   └── plugin.json
 ├── skills/
