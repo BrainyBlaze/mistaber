@@ -429,6 +429,13 @@ asserts(rema, heter(achiila, item_x)) :- condition(item_x).
 
 Continue to [Tutorial 5: Encoding Machloket](04-encoding-machloket.md) to learn how to model halachic disputes.
 
+---
+
+!!! tip "Production Encoding Workflow"
+    For systematic encoding of halacha with human review checkpoints, see the
+    [Encoding Workflow Guide](../encoding/index.md) which uses the **mistaber-skills**
+    Claude Code plugin for AI-assisted encoding.
+
 ## Quick Reference
 
 ```

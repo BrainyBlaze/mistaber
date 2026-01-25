@@ -108,7 +108,7 @@ MACHLOKET DETECTED: mechaber and rema disagree on dag_chalav
 3. Modify `query.py` to check your specific questions
 4. Run and interpret results
 
-See [Tutorial 6: Extending Ontology](../docs/guides/tutorials/06-extending-ontology.md) for detailed guidance.
+See [Tutorial: Extending Ontology](../docs/tutorials/05-extending-ontology.md) for detailed guidance.
 
 ## Troubleshooting
 
@@ -139,6 +139,7 @@ Check that your scenario file has valid ASP syntax. Common issues:
 
 ## Related Resources
 
-- [Tutorials](../docs/guides/tutorials/) - Step-by-step learning
-- [Case Studies](../docs/guides/case-studies/) - Deep dives into halachic topics
-- [Architecture](../docs/architecture/) - Technical documentation
+- [Tutorials](../docs/tutorials/) - Step-by-step learning
+- [Case Studies](../docs/tutorials/case-studies/) - Deep dives into halachic topics
+- [Architecture](../docs/explanation/architecture/) - Technical documentation
+- [Encoding Workflow](../docs/encoding/) - Contribute to the ontology

@@ -271,3 +271,89 @@ A comprehensive glossary of Hebrew, English, and formal terms used in Mistaber.
 | **ASP** | Answer Set Programming | Logic programming paradigm |
 | **OWA** | Open World Assumption | Unknown is not false |
 | **CWA** | Closed World Assumption | Unknown is false |
+
+---
+
+## Encoding Workflow Terms
+
+| Term | Definition | Related |
+|------|------------|---------|
+| **Corpus Preparation** | First phase of encoding: fetching and organizing source texts | `corpus-prep` skill |
+| **HLL Encoding** | Transforming source text into Halachic Logic Language rules | `hll-encode` skill |
+| **Validation** | Compiling and testing encoded rules | `validate` skill |
+| **Review Package** | Collection of artifacts for human review | `review` skill |
+| **Checkpoint** | Human approval point in encoding workflow | All phases |
+| **Session State** | Persistent encoding session tracking | `.mistaber-session.yaml` |
+| **Corpus Report** | Generated summary of source texts | corpus-prep output |
+| **Encoding Report** | Generated summary of rules created | hll-encode output |
+| **Test Scenario** | YAML definition of test cases | validation input |
+| **Derivation Chain** | Complete source tracing from rule to origin | makor chain |
+| **Seif Granularity** | Encoding at single seif level | Best practice |
+| **Phase Gate** | Hook preventing out-of-sequence actions | phase-gate hook |
+| **Approval State** | Checkpoint approval tracking | session state |
+
+---
+
+## Plugin Architecture Terms
+
+| Term | Definition | Example |
+|------|------------|---------|
+| **Skill** | Self-contained capability with workflow instructions | corpus-prep, hll-encode |
+| **Hook** | Event-triggered code that intercepts tool calls | phase-gate, encoding-guard |
+| **Agent** | Autonomous workflow coordinator | encoding-orchestrator |
+| **SKILL.md** | Skill definition file with metadata and instructions | skills/*/SKILL.md |
+| **hooks.json** | Hook configuration file | hooks/hooks.json |
+| **plugin.json** | Plugin manifest file | .claude-plugin/plugin.json |
+| **PreToolUse** | Hook event before tool execution | Hook event type |
+| **PostToolUse** | Hook event after tool execution | Hook event type |
+| **SessionStart** | Hook event at session initialization | Hook event type |
+| **Stop** | Hook event when Claude stops processing | Hook event type |
+| **MCP Server** | Model Context Protocol server for external data | Sefaria MCP |
+| **CLAUDE_PLUGIN_ROOT** | Environment variable for plugin path | ${CLAUDE_PLUGIN_ROOT} |
+
+---
+
+## Sefaria Integration Terms
+
+| Term | Definition | API |
+|------|------------|-----|
+| **get_text** | Retrieves text content by reference | mcp__sefaria-texts__get_text |
+| **text_search** | Searches for passages by keyword | mcp__sefaria-texts__text_search |
+| **get_links** | Retrieves cross-references | mcp__sefaria-texts__get_links_between_texts |
+| **Sefaria Reference** | Standard text citation format | "Shulchan Aruch, Yoreh De'ah 87:3" |
+| **Sefaria Logger** | Hook that logs all Sefaria API calls | sefaria-logger hook |
+| **Commentary Depth** | Number of commentary tiers to fetch | Configuration option |
+| **Linked Texts** | Cross-referenced sources | Links API |
+| **English Semantic Search** | AI-powered meaning search | mcp__sefaria-texts__english_semantic_search |
+
+---
+
+## Testing Terms
+
+| Term | Definition | Example |
+|------|------------|---------|
+| **Positive Test** | Test expecting a specific positive result | `assert issur(achiila, mix)` |
+| **Negative Test** | Test expecting absence of result | `assert not issur(bishul, item)` |
+| **Edge Case Test** | Test for boundary conditions | Empty mixture, single item |
+| **Multi-World Test** | Same query across multiple worlds | Compare mechaber vs rema |
+| **Machloket Test** | Verifies both positions in dispute | Test both override paths |
+| **Test Scenario File** | YAML file defining test cases | tests/yd_87/scenarios.yaml |
+| **conftest.py** | Pytest fixture configuration | Shared test setup |
+| **Test Coverage** | Minimum: 5 positive, 3 negative, 2 edge | Quality standard |
+| **Behavioral Test** | Tests rule derivation behavior | Query-based testing |
+| **Semantic Test** | Tests meaning preservation | Makor chain validation |
+
+---
+
+## File Organization Terms
+
+| Term | Definition | Path Pattern |
+|------|------------|--------------|
+| **Corpus Directory** | Seif-specific rule files | corpus/yd_XX/ |
+| **Worlds Directory** | World-specific overrides | worlds/*.lp |
+| **Base Rules** | Shared definitions for a seif | corpus/yd_XX/base.lp |
+| **World Override File** | World-specific rule modifications | worlds/mechaber.lp |
+| **Test Directory** | Test files for a seif | tests/yd_XX/ |
+| **Ontology Root** | Core Mistaber definitions | mistaber/ontology/ |
+| **Plugin Root** | mistaber-skills plugin directory | mistaber-skills/ |
+| **Session File** | Encoding session state | .mistaber-session.yaml |
