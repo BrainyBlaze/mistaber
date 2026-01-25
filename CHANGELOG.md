@@ -34,6 +34,32 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **mistaber-skills Claude Code plugin** for AI-assisted halacha encoding
+  - 5-phase encoding workflow: Corpus Prep → HLL Encode → Validate → Review → Commit
+  - Human supervision checkpoints at every phase transition
+  - Sefaria MCP integration for text corpora access
+  - Skills:
+    - `corpus-prep` - Fetch and analyze sources from Sefaria, build derivation chains
+    - `hll-encode` - Transform halachic statements to formal HLL rules
+    - `validate` - ASP compilation, behavioral tests, semantic validation
+    - `review` - Generate review packages for human approval
+    - `commit` - Archive session artifacts and finalize commits
+  - Hooks:
+    - `session-init` - Initialize encoding session state
+    - `phase-gate` - Enforce phase transition requirements
+    - `encoding-guard` - Validate HLL syntax before writes
+    - `sefaria-logger` - Log all Sefaria API interactions
+    - `validation-handler` - Run validation on encoding changes
+    - `checkpoint-enforcement` - Require human approval at checkpoints
+    - `git-commit-guard` - Enforce commit message conventions
+  - Agents:
+    - `encoding-orchestrator` - Multi-seif encoding coordination
+- Comprehensive documentation site with MkDocs Material
+  - Navigation tabs for top-level sections
+  - Encoding tutorials and guidelines
+  - Plugin documentation with skills, hooks, and agents reference
+  - Formal foundations (modal logic, deontic logic, Kripke semantics)
+
 ### Changed
 
 ### Formal Specification Changes
