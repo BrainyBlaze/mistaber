@@ -176,6 +176,26 @@ Mistaber introduces eight novel contributions to computational law and symbolic 
 
     [:octicons-arrow-right-24: Deep Dive](explanation/index.md)
 
+-   :material-pencil:{ .lg .middle } **Encode Halacha**
+
+    ---
+
+    Contribute to the ontology using our AI-assisted encoding workflow with the mistaber-skills plugin.
+
+    Perfect for: **Contributors**, **Scholars**
+
+    [:octicons-arrow-right-24: Start Encoding](encoding/index.md)
+
+-   :material-puzzle:{ .lg .middle } **Plugin Documentation**
+
+    ---
+
+    Complete guide to the mistaber-skills Claude Code plugin: skills, hooks, and agents.
+
+    Perfect for: **Contributors**, **Developers**
+
+    [:octicons-arrow-right-24: Plugin Guide](plugin/index.md)
+
 </div>
 
 ---

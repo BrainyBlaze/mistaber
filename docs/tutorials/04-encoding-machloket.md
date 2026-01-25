@@ -379,6 +379,13 @@ machloket(waiting_time, ashk_standard, ashk_dutch, meat_to_dairy).
 
 Continue to [Tutorial 6: Extending Ontology](05-extending-ontology.md) to learn how to add new foods and rules to Mistaber.
 
+---
+
+!!! tip "Production Encoding Workflow"
+    For systematic encoding of machloket with human review checkpoints, see the
+    [Handling Machloket Tutorial](encoding/02-handling-machloket.md) in the Encoding
+    Tutorials section, which uses the **mistaber-skills** Claude Code plugin.
+
 ## Quick Reference
 
 ```prolog

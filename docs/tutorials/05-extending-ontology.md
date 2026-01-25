@@ -485,9 +485,17 @@ safek_policy(kaf_hachaim, d_rabanan, l_kula).
 
 You've completed the tutorial series! Consider:
 
-- Reading the [Case Studies](../case-studies/) for real-world examples
-- Exploring the [Architecture Documentation](../../architecture/)
+- Reading the [Case Studies](case-studies/) for real-world examples
+- Exploring the [Architecture Documentation](../explanation/architecture/) for technical details
 - Contributing your extensions back to the project
+- Using the [Encoding Workflow](../encoding/index.md) for AI-assisted production encoding
+
+---
+
+!!! tip "Production Encoding Workflow"
+    Ready to contribute to the Mistaber ontology? The [Encoding Workflow Guide](../encoding/index.md)
+    provides a systematic, AI-assisted pipeline with human review checkpoints using the
+    **mistaber-skills** Claude Code plugin.
 
 ## Quick Reference
 

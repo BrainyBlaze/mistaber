@@ -123,6 +123,136 @@ The system applies:
 
 ---
 
+## Encoding & Plugin
+
+### What is the mistaber-skills plugin?
+
+**mistaber-skills** is a Claude Code plugin that provides an AI-assisted workflow for encoding halachic content into Mistaber. It includes 6 skills, 7 enforcement hooks, and 1 orchestrating agent to guide you through the encoding pipeline with human checkpoints at each phase.
+
+### How do I start encoding halacha?
+
+1. Install the plugin: `claude plugins add ./mistaber-skills`
+2. Start a session: `claude "I want to encode YD 87:3"`
+3. Follow the guided workflow through 4 checkpoints
+4. Each phase requires human approval before proceeding
+
+See the [Encoding Workflow Guide](../encoding/index.md) for detailed instructions.
+
+### What are checkpoints?
+
+Checkpoints are mandatory human approval points in the encoding workflow:
+
+| Checkpoint | Phase | What You Review |
+|------------|-------|-----------------|
+| Checkpoint 1 | corpus-prep | Source texts, derivation chains |
+| Checkpoint 2 | hll-encode | Generated HLL rules |
+| Checkpoint 3 | validate | Test results, compilation |
+| Checkpoint 4 | review | Full encoding package |
+
+You must type "approved" at each checkpoint to proceed.
+
+### What's the difference between override and asserts?
+
+**`asserts/2`** creates a positive assertion in a world:
+```prolog
+asserts(mechaber, issur(achiila, fish_dairy, sakana)).
+```
+
+**`override/3`** blocks inheritance of a rule from parent worlds with a descriptive reason:
+```prolog
+override(dag_bechalav_is_sakana, rema, no_sakana).
+```
+
+Key rule: Override's third argument must be a **descriptive value** (like `no_sakana`), never `invalid`.
+
+### Why can't I write .lp files directly?
+
+The phase-gate hook prevents writing `.lp` files until you've completed the corpus-prep checkpoint. This ensures:
+
+1. You've reviewed the source texts
+2. The derivation chain is complete
+3. You understand what you're encoding
+
+To bypass (not recommended), you'd need to modify the hook configuration.
+
+### How do I handle a machloket (dispute)?
+
+1. Encode the **base position** in the `base` world
+2. Use **`override/3`** in disagreeing worlds with descriptive reasons
+3. Test **both positions** with multi-world queries
+4. Document the machloket in your encoding report
+
+Example (fish & dairy):
+```prolog
+% Base: fish with dairy is dangerous
+asserts(base, sakana(fish_dairy)).
+
+% Rema: no danger
+override(dag_bechalav_is_sakana, rema, no_sakana).
+```
+
+See the [Machloket Handling Tutorial](../tutorials/encoding/02-handling-machloket.md).
+
+### What test coverage is required?
+
+Minimum test requirements for each encoding:
+
+| Test Type | Minimum Count | Purpose |
+|-----------|---------------|---------|
+| Positive tests | 5 | Verify expected rulings |
+| Negative tests | 3 | Verify boundaries |
+| Edge case tests | 2 | Cover unusual scenarios |
+| Multi-world tests | 2 (if applicable) | Verify inheritance |
+
+See the [Testing Requirements](../guidelines/testing-requirements.md) guide.
+
+### What sources can I use for encoding?
+
+The plugin integrates with **Sefaria MCP** for fetching sources. Supported sources include:
+
+- Shulchan Aruch (primary)
+- Major commentators (Shach, Taz, Pri Megadim)
+- Later authorities (Mishnah Berurah, Aruch HaShulchan, Yalkut Yosef)
+- Talmudic sources for derivation chains
+
+The corpus-prep skill helps you gather and organize all relevant sources.
+
+### How are rules named?
+
+Rules use **topic-based naming**, not siman-seif references:
+
+| Correct | Incorrect |
+|---------|-----------|
+| `r_dag_sakana` | `r_87_3` |
+| `r_bb_beheima_achiila` | `r_yd_87_1` |
+| `r_bb_of_bishul` | `r_siman87_seif1` |
+
+This makes rules more readable and maintainable.
+
+### What are the 7 Kripke worlds?
+
+| World | Authority | Tradition | Inherits From |
+|-------|-----------|-----------|---------------|
+| `base` | Shulchan Aruch | Universal | — |
+| `mechaber` | R' Yosef Karo | Sefardi | base |
+| `rema` | R' Moshe Isserles | Ashkenazi | base |
+| `gra` | Vilna Gaon | Litvish | base |
+| `sefardi_yo` | Yalkut Yosef | Modern Sefardi | mechaber |
+| `ashk_mb` | Mishnah Berurah | Litvish | rema |
+| `ashk_ah` | Aruch HaShulchan | Russian | rema, gra |
+
+### Where can I learn more about encoding?
+
+| Resource | Description |
+|----------|-------------|
+| [Encoding Guide](../encoding/index.md) | Overview of the encoding workflow |
+| [Encoding Tutorials](../tutorials/encoding/index.md) | Hands-on tutorials |
+| [Encoding Guidelines](../guidelines/index.md) | Best practices and standards |
+| [Plugin Documentation](../plugin/index.md) | Detailed plugin docs |
+| [Glossary](../explanation/glossary.md) | Terms and definitions |
+
+---
+
 ## Contributing
 
 ### How can I contribute?
