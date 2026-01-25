@@ -10,26 +10,6 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
-## [0.3.0] - 2026-01-21
-
-### Added
-- Apache 2.0 open source license
-- `pyproject.toml` for modern Python packaging
-- `CONTRIBUTING.md` with development setup guide
-- `CODE_OF_CONDUCT.md` (community standards)
-- GitHub Actions CI workflow (lint, type-check, test)
-- GitHub issue and PR templates
-
-### Changed
-- Renamed package from `core` to `mistaber` for PyPI distribution
-- CLI command changed from `hsrs` to `mistaber`
-- Updated all documentation with new package name and paths
-
-### Fixed
-- Float positioning for all tables and figures in paper
-
----
-
 ## [Unreleased]
 
 ---
@@ -64,15 +44,25 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   - Plugin documentation with skills, hooks, and agents reference
   - Formal foundations (modal logic, deontic logic, Kripke semantics)
 
+---
+
+## [0.3.0] - 2026-01-21
+
+### Added
+- Apache 2.0 open source license
+- `pyproject.toml` for modern Python packaging
+- `CONTRIBUTING.md` with development setup guide
+- `CODE_OF_CONDUCT.md` (community standards)
+- GitHub Actions CI workflow (lint, type-check, test)
+- GitHub issue and PR templates
+
 ### Changed
-
-### Formal Specification Changes
-
-### Deprecated
-
-### Removed
+- Renamed package from `core` to `mistaber` for PyPI distribution
+- CLI command changed from `hsrs` to `mistaber`
+- Updated all documentation with new package name and paths
 
 ### Fixed
+- Float positioning for all tables and figures in paper
 
 ---
 
