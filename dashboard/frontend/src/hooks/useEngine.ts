@@ -21,6 +21,13 @@ import type {
   WorldsResponse,
   PredicatesResponse,
   HealthResponse,
+  TestCase,
+  TestSuiteResponse,
+  TestResult,
+  CorpusReference,
+  EncodingResponse,
+  SourceTextResponse,
+  Session,
 } from "@/lib/api"
 import { useDashboardStore } from "@/stores/dashboardStore"
 
@@ -162,4 +169,144 @@ export function useQueryOperations() {
       analyzeMutation.isPending ||
       explainMutation.isPending,
   }
+}
+
+// =============================================================================
+// Artifact Hooks
+// =============================================================================
+
+/**
+ * Fetch all available corpus references.
+ */
+export function useArtifacts() {
+  return useQuery<CorpusReference[]>({
+    queryKey: ["artifacts"],
+    queryFn: () => api.listArtifacts(),
+    staleTime: 60000,
+  })
+}
+
+/**
+ * Fetch encoding for a specific reference.
+ */
+export function useEncoding(reference: string | null) {
+  return useQuery<EncodingResponse>({
+    queryKey: ["encoding", reference],
+    queryFn: () => api.getEncoding(reference!),
+    enabled: !!reference,
+    staleTime: Infinity,
+  })
+}
+
+/**
+ * Fetch source text for a reference.
+ */
+export function useSourceText(reference: string | null) {
+  return useQuery<SourceTextResponse>({
+    queryKey: ["sourceText", reference],
+    queryFn: () => api.getSourceText(reference!),
+    enabled: !!reference,
+    staleTime: 60000,
+  })
+}
+
+// =============================================================================
+// Test Hooks
+// =============================================================================
+
+/**
+ * Fetch available tests.
+ */
+export function useTests(reference?: string) {
+  return useQuery<{ tests: TestCase[]; count: number }>({
+    queryKey: ["tests", reference],
+    queryFn: () => api.listTests(reference),
+    staleTime: 30000,
+  })
+}
+
+/**
+ * Run test suite mutation.
+ */
+export function useRunTestsMutation() {
+  return useMutation<TestSuiteResponse, Error, string | undefined>({
+    mutationFn: (reference) => api.runTests(reference),
+  })
+}
+
+/**
+ * Run single test mutation.
+ */
+export function useRunSingleTestMutation() {
+  return useMutation<TestResult, Error, string>({
+    mutationFn: (testId) => api.runSingleTest(testId),
+  })
+}
+
+// =============================================================================
+// Session Hooks
+// =============================================================================
+
+/**
+ * Fetch sessions.
+ */
+export function useSessions(reference?: string) {
+  return useQuery<Session[]>({
+    queryKey: ["sessions", reference],
+    queryFn: () => api.listSessions(reference),
+    staleTime: 30000,
+  })
+}
+
+/**
+ * Fetch single session.
+ */
+export function useSession(sessionId: string | null) {
+  return useQuery<Session>({
+    queryKey: ["session", sessionId],
+    queryFn: () => api.getSession(sessionId!),
+    enabled: !!sessionId,
+    staleTime: 10000,
+  })
+}
+
+/**
+ * Create session mutation.
+ */
+export function useCreateSessionMutation() {
+  return useMutation<Session, Error, string>({
+    mutationFn: (reference) => api.createSession(reference),
+  })
+}
+
+/**
+ * Update checklist item mutation.
+ */
+export function useUpdateChecklistMutation() {
+  return useMutation<
+    Session,
+    Error,
+    { sessionId: string; itemId: string; signed: boolean; evidence?: string }
+  >({
+    mutationFn: ({ sessionId, itemId, signed, evidence }) =>
+      api.updateChecklist(sessionId, itemId, signed, evidence),
+  })
+}
+
+/**
+ * Approve session mutation.
+ */
+export function useApproveSessionMutation() {
+  return useMutation<Session, Error, { sessionId: string; notes?: string }>({
+    mutationFn: ({ sessionId, notes }) => api.approveSession(sessionId, notes),
+  })
+}
+
+/**
+ * Reject session mutation.
+ */
+export function useRejectSessionMutation() {
+  return useMutation<Session, Error, { sessionId: string; notes?: string }>({
+    mutationFn: ({ sessionId, notes }) => api.rejectSession(sessionId, notes),
+  })
 }

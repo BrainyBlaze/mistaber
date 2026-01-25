@@ -10,6 +10,7 @@ import { Sidebar } from "./Sidebar"
 import { QueryView } from "@/views/QueryView"
 import { WorldsView } from "@/views/WorldsView"
 import { SourcesView } from "@/views/SourcesView"
+import { TestsView } from "@/views/TestsView"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useState } from "react"
 
@@ -36,16 +37,7 @@ export function AppShell() {
       case "sources":
         return <SourcesView />
       case "tests":
-        return (
-          <div className="text-muted-foreground text-center py-12">
-            <div className="text-2xl mb-2">🧪 Tests View</div>
-            <p className="text-sm max-w-md mx-auto">
-              Execute behavioral tests with drill-down into failures.
-              Auto-diagnosis explains why unexpected results occurred.
-            </p>
-            <p className="text-xs mt-4">Phase 2 Implementation</p>
-          </div>
-        )
+        return <TestsView />
       case "checklist":
         return (
           <div className="text-muted-foreground text-center py-12">
