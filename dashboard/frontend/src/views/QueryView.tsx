@@ -1,79 +1,841 @@
-import { useState } from "react"
+/**
+ * Query Builder View
+ *
+ * Schema-aware query builder deeply connected to the ontology.
+ * Provides visual predicate selection, argument configuration,
+ * and multiple query actions (query, compare, analyze, explain).
+ */
+
+import { useState, useMemo, useCallback } from "react"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { useQueryMutation } from "@/hooks/useEngine"
+import { Label } from "@/components/ui/label"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Textarea } from "@/components/ui/textarea"
+import { ScrollArea } from "@/components/ui/scroll-area"
+import {
+  useWorlds,
+  usePredicates,
+  useQueryMutation,
+  useCompareMutation,
+  useAnalyzeMutation,
+  useExplainMutation,
+} from "@/hooks/useEngine"
+import { useDashboardStore } from "@/stores/dashboardStore"
+import type { Predicate, Sort } from "@/lib/api"
+
+// Argument configuration for the query builder
+interface ArgConfig {
+  isVariable: boolean
+  value: string // Variable name or constant value
+}
 
 export function QueryView() {
-  const [pattern, setPattern] = useState("world(X)")
-  const queryMutation = useQueryMutation()
+  // Global state
+  const { currentWorld, setCurrentWorld, queryHistory } = useDashboardStore()
 
-  const handleQuery = () => {
-    queryMutation.mutate({ pattern })
+  // API data
+  const { data: worldsData, isLoading: worldsLoading } = useWorlds()
+  const { data: predicatesData, isLoading: predicatesLoading } = usePredicates()
+
+  // Mutations
+  const queryMutation = useQueryMutation()
+  const compareMutation = useCompareMutation()
+  const analyzeMutation = useAnalyzeMutation()
+  const explainMutation = useExplainMutation()
+
+  // Query builder state
+  const [selectedCategory, setSelectedCategory] = useState<string>("all")
+  const [selectedPredicate, setSelectedPredicate] = useState<Predicate | null>(
+    null
+  )
+  const [args, setArgs] = useState<ArgConfig[]>([])
+  const [wrapInHolds, setWrapInHolds] = useState(false)
+  const [holdsWorldIsVariable, setHoldsWorldIsVariable] = useState(true)
+  const [holdsWorldValue, setHoldsWorldValue] = useState("W")
+
+  // Compare mode state
+  const [compareWorlds, setCompareWorlds] = useState<string[]>([])
+
+  // Analyze mode state
+  const [scenario, setScenario] = useState("")
+  const [filterPattern, setFilterPattern] = useState("")
+
+  // Raw pattern input (for advanced users)
+  const [rawPattern, setRawPattern] = useState("world(X)")
+  const [useRawPattern, setUseRawPattern] = useState(false)
+
+  // Sort values lookup
+  const sortsMap = useMemo(() => {
+    const map: Record<string, string[]> = {}
+    if (predicatesData?.sorts) {
+      for (const sort of predicatesData.sorts) {
+        map[sort.name] = sort.values
+      }
+    }
+    return map
+  }, [predicatesData])
+
+  // Filter predicates by category
+  const filteredPredicates = useMemo(() => {
+    if (!predicatesData?.predicates) return []
+    if (selectedCategory === "all") return predicatesData.predicates
+    return predicatesData.predicates.filter(
+      (p) => p.category === selectedCategory
+    )
+  }, [predicatesData, selectedCategory])
+
+  // Categories for filter
+  const categories = useMemo(() => {
+    if (!predicatesData?.predicates) return []
+    const cats = new Set(predicatesData.predicates.map((p) => p.category))
+    return ["all", ...Array.from(cats).sort()]
+  }, [predicatesData])
+
+  // Generate ASP pattern from builder state
+  const generatedPattern = useMemo(() => {
+    if (useRawPattern) return rawPattern
+
+    if (!selectedPredicate) return ""
+
+    // Build inner atom
+    const argStrings = args.map((arg) => {
+      if (arg.isVariable) {
+        return arg.value || "_"
+      }
+      return arg.value || "_"
+    })
+
+    let pattern = `${selectedPredicate.name}(${argStrings.join(", ")})`
+
+    // Wrap in holds/2 if enabled
+    if (wrapInHolds) {
+      const worldArg = holdsWorldIsVariable ? holdsWorldValue : holdsWorldValue
+      pattern = `holds(${pattern}, ${worldArg})`
+    }
+
+    return pattern
+  }, [
+    useRawPattern,
+    rawPattern,
+    selectedPredicate,
+    args,
+    wrapInHolds,
+    holdsWorldIsVariable,
+    holdsWorldValue,
+  ])
+
+  // Handle predicate selection
+  const handlePredicateSelect = useCallback(
+    (predicate: Predicate) => {
+      setSelectedPredicate(predicate)
+      // Initialize arguments with variables based on signature
+      const newArgs: ArgConfig[] = predicate.signature.map((_, i) => ({
+        isVariable: true,
+        value: String.fromCharCode(65 + i), // A, B, C, etc.
+      }))
+      setArgs(newArgs)
+      setUseRawPattern(false)
+    },
+    []
+  )
+
+  // Update argument configuration
+  const updateArg = useCallback((index: number, config: Partial<ArgConfig>) => {
+    setArgs((prev) =>
+      prev.map((arg, i) => (i === index ? { ...arg, ...config } : arg))
+    )
+  }, [])
+
+  // Execute query
+  const handleQuery = useCallback(() => {
+    if (!generatedPattern) return
+    queryMutation.mutate({
+      pattern: generatedPattern,
+      world: currentWorld,
+    })
+  }, [generatedPattern, currentWorld, queryMutation])
+
+  // Execute compare across worlds
+  const handleCompare = useCallback(() => {
+    if (!generatedPattern) return
+    compareMutation.mutate({
+      pattern: generatedPattern,
+      worlds: compareWorlds.length > 0 ? compareWorlds : undefined,
+    })
+  }, [generatedPattern, compareWorlds, compareMutation])
+
+  // Execute analyze (push scenario)
+  const handleAnalyze = useCallback(() => {
+    if (!scenario) return
+    analyzeMutation.mutate({
+      scenario,
+      world: currentWorld,
+      filter_pattern: filterPattern || undefined,
+    })
+  }, [scenario, currentWorld, filterPattern, analyzeMutation])
+
+  // Execute explain
+  const handleExplain = useCallback(() => {
+    if (!generatedPattern) return
+    explainMutation.mutate({
+      atom: generatedPattern,
+      world: currentWorld,
+    })
+  }, [generatedPattern, currentWorld, explainMutation])
+
+  // Toggle world selection for compare
+  const toggleCompareWorld = useCallback((worldId: string) => {
+    setCompareWorlds((prev) =>
+      prev.includes(worldId)
+        ? prev.filter((w) => w !== worldId)
+        : [...prev, worldId]
+    )
+  }, [])
+
+  const isPending =
+    queryMutation.isPending ||
+    compareMutation.isPending ||
+    analyzeMutation.isPending ||
+    explainMutation.isPending
+
+  if (predicatesLoading || worldsLoading) {
+    return (
+      <div className="text-center py-12 text-muted-foreground">
+        Loading ontology...
+      </div>
+    )
   }
 
   return (
-    <div className="space-y-4">
-      <Card>
-        <CardHeader>
-          <CardTitle>Query Builder</CardTitle>
+    <div className="flex gap-4 h-full">
+      {/* Ontology Browser Sidebar */}
+      <Card className="w-72 flex-shrink-0">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-medium">
+            Ontology Browser
+          </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex gap-2">
-            <Input
-              placeholder="Enter query pattern..."
-              value={pattern}
-              onChange={(e) => setPattern(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleQuery()}
-              className="font-mono"
-            />
-            <Button onClick={handleQuery} disabled={queryMutation.isPending}>
-              {queryMutation.isPending ? "Running..." : "Run"}
-            </Button>
-          </div>
+        <CardContent className="p-2">
+          {/* Category Filter */}
+          <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+            <SelectTrigger className="mb-2">
+              <SelectValue placeholder="Category" />
+            </SelectTrigger>
+            <SelectContent>
+              {categories.map((cat) => (
+                <SelectItem key={cat} value={cat}>
+                  {cat === "all" ? "All Categories" : cat}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-          <div className="flex gap-2 flex-wrap">
-            <span className="text-sm text-muted-foreground">Quick:</span>
-            {["world(X)", "holds(sakana(M), W)", "machloket(T, A, B, E)"].map((q) => (
-              <Badge
-                key={q}
-                variant="outline"
-                className="cursor-pointer hover:bg-secondary"
-                onClick={() => setPattern(q)}
-              >
-                {q}
-              </Badge>
-            ))}
+          {/* Predicate List */}
+          <ScrollArea className="h-[300px]">
+            <div className="space-y-1">
+              {filteredPredicates.map((pred) => (
+                <div
+                  key={pred.name}
+                  className={`p-2 rounded cursor-pointer hover:bg-muted transition-colors ${
+                    selectedPredicate?.name === pred.name ? "bg-muted" : ""
+                  }`}
+                  onClick={() => handlePredicateSelect(pred)}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-sm">{pred.name}</span>
+                    <Badge variant="outline" className="text-xs">
+                      /{pred.arity}
+                    </Badge>
+                  </div>
+                  <div className="text-xs text-muted-foreground truncate">
+                    {pred.description}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </ScrollArea>
+
+          {/* Sorts Reference */}
+          <div className="mt-4 pt-4 border-t">
+            <div className="text-xs font-medium mb-2">Sorts</div>
+            <ScrollArea className="h-[150px]">
+              <div className="space-y-2">
+                {predicatesData?.sorts.map((sort) => (
+                  <div key={sort.name} className="text-xs">
+                    <span className="font-mono text-primary">{sort.name}</span>
+                    <div className="text-muted-foreground pl-2">
+                      {sort.values.join(", ")}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </ScrollArea>
           </div>
         </CardContent>
       </Card>
 
-      {queryMutation.data && (
+      {/* Main Query Builder Area */}
+      <div className="flex-1 space-y-4">
+        {/* World Context Selector */}
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center justify-between">
-              Results
-              <Badge variant="secondary">{queryMutation.data.count} results</Badge>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <pre className="bg-muted p-4 rounded-lg overflow-auto max-h-96 text-sm">
-              {JSON.stringify(queryMutation.data.results, null, 2)}
-            </pre>
+          <CardContent className="py-3">
+            <div className="flex items-center gap-4">
+              <Label className="whitespace-nowrap">World Context:</Label>
+              <Select value={currentWorld} onValueChange={setCurrentWorld}>
+                <SelectTrigger className="w-40">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {worldsData?.worlds.map((world) => (
+                    <SelectItem key={world.id} value={world.id}>
+                      {world.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <div className="text-sm text-muted-foreground">
+                Queries will use this world as context
+              </div>
+            </div>
           </CardContent>
         </Card>
-      )}
 
-      {queryMutation.error && (
-        <Card className="border-destructive">
-          <CardContent className="pt-4">
-            <p className="text-destructive">
-              Error: {(queryMutation.error as Error).message}
-            </p>
+        {/* Query Builder Tabs */}
+        <Tabs defaultValue="builder">
+          <TabsList>
+            <TabsTrigger value="builder">Visual Builder</TabsTrigger>
+            <TabsTrigger value="raw">Raw Pattern</TabsTrigger>
+            <TabsTrigger value="analyze">Analyze (Push)</TabsTrigger>
+            <TabsTrigger value="history">History</TabsTrigger>
+          </TabsList>
+
+          {/* Visual Query Builder */}
+          <TabsContent value="builder" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">
+                  {selectedPredicate ? (
+                    <>
+                      <span className="font-mono">{selectedPredicate.name}</span>
+                      <span className="text-muted-foreground font-normal">
+                        {" "}
+                        / arity {selectedPredicate.arity}
+                      </span>
+                    </>
+                  ) : (
+                    "Select a Predicate"
+                  )}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {selectedPredicate ? (
+                  <>
+                    {/* Predicate Info */}
+                    <div className="flex gap-4 text-sm">
+                      <div>
+                        <span className="text-muted-foreground">Category: </span>
+                        <Badge variant="secondary">
+                          {selectedPredicate.category}
+                        </Badge>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground">CWA: </span>
+                        <span>{selectedPredicate.cwa ? "Yes" : "No (OWA)"}</span>
+                      </div>
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      {selectedPredicate.description}
+                    </div>
+
+                    {/* Arguments Configuration */}
+                    <div className="space-y-3 pt-2">
+                      <div className="text-sm font-medium">Arguments</div>
+                      {selectedPredicate.signature.map((sort, i) => (
+                        <div
+                          key={i}
+                          className="flex items-center gap-4 p-3 border rounded-lg"
+                        >
+                          <div className="w-24">
+                            <div className="text-sm font-medium">Arg {i + 1}</div>
+                            <div className="text-xs text-muted-foreground">
+                              {sort}
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            <Checkbox
+                              id={`var-${i}`}
+                              checked={args[i]?.isVariable}
+                              onCheckedChange={(checked) =>
+                                updateArg(i, {
+                                  isVariable: !!checked,
+                                  value: checked ? String.fromCharCode(65 + i) : "",
+                                })
+                              }
+                            />
+                            <Label htmlFor={`var-${i}`} className="text-sm">
+                              Variable
+                            </Label>
+                          </div>
+
+                          {args[i]?.isVariable ? (
+                            <Input
+                              className="w-20 font-mono"
+                              value={args[i]?.value || ""}
+                              onChange={(e) =>
+                                updateArg(i, { value: e.target.value })
+                              }
+                              placeholder="X"
+                            />
+                          ) : (
+                            <Select
+                              value={args[i]?.value || ""}
+                              onValueChange={(value) =>
+                                updateArg(i, { value })
+                              }
+                            >
+                              <SelectTrigger className="w-40">
+                                <SelectValue placeholder="Select value" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {(sortsMap[sort] || []).map((val) => (
+                                  <SelectItem key={val} value={val}>
+                                    {val}
+                                  </SelectItem>
+                                ))}
+                                {/* Allow custom value */}
+                                <SelectItem value="_custom">
+                                  Custom...
+                                </SelectItem>
+                              </SelectContent>
+                            </Select>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Holds Wrapper */}
+                    <div className="p-3 border rounded-lg space-y-3">
+                      <div className="flex items-center gap-2">
+                        <Checkbox
+                          id="wrap-holds"
+                          checked={wrapInHolds}
+                          onCheckedChange={(checked) =>
+                            setWrapInHolds(!!checked)
+                          }
+                        />
+                        <Label htmlFor="wrap-holds" className="text-sm">
+                          Wrap in holds/2
+                        </Label>
+                      </div>
+                      {wrapInHolds && (
+                        <div className="flex items-center gap-4 pl-6">
+                          <div className="flex items-center gap-2">
+                            <Checkbox
+                              id="holds-var"
+                              checked={holdsWorldIsVariable}
+                              onCheckedChange={(checked) =>
+                                setHoldsWorldIsVariable(!!checked)
+                              }
+                            />
+                            <Label htmlFor="holds-var" className="text-sm">
+                              Variable
+                            </Label>
+                          </div>
+                          {holdsWorldIsVariable ? (
+                            <Input
+                              className="w-20 font-mono"
+                              value={holdsWorldValue}
+                              onChange={(e) => setHoldsWorldValue(e.target.value)}
+                              placeholder="W"
+                            />
+                          ) : (
+                            <Select
+                              value={holdsWorldValue}
+                              onValueChange={setHoldsWorldValue}
+                            >
+                              <SelectTrigger className="w-40">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {worldsData?.worlds.map((world) => (
+                                  <SelectItem key={world.id} value={world.id}>
+                                    {world.name}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <div className="text-center py-8 text-muted-foreground">
+                    Select a predicate from the ontology browser to build your
+                    query
+                  </div>
+                )}
+
+                {/* Generated Pattern Preview */}
+                {generatedPattern && (
+                  <div className="p-3 bg-muted rounded-lg">
+                    <div className="text-xs text-muted-foreground mb-1">
+                      Generated Pattern
+                    </div>
+                    <code className="text-sm font-mono">{generatedPattern}</code>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Raw Pattern Input */}
+          <TabsContent value="raw">
+            <Card>
+              <CardHeader>
+                <CardTitle>Raw ASP Pattern</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <Input
+                  className="font-mono"
+                  value={rawPattern}
+                  onChange={(e) => {
+                    setRawPattern(e.target.value)
+                    setUseRawPattern(true)
+                  }}
+                  placeholder="Enter ASP pattern..."
+                  onKeyDown={(e) => e.key === "Enter" && handleQuery()}
+                />
+                <div className="flex gap-2 flex-wrap">
+                  <span className="text-sm text-muted-foreground">
+                    Quick patterns:
+                  </span>
+                  {[
+                    "world(X)",
+                    "holds(sakana(M), W)",
+                    "machloket(T, A, B, E)",
+                    "accessible(Child, Parent)",
+                    "forbidden(W, A, S, C)",
+                  ].map((q) => (
+                    <Badge
+                      key={q}
+                      variant="outline"
+                      className="cursor-pointer hover:bg-secondary"
+                      onClick={() => {
+                        setRawPattern(q)
+                        setUseRawPattern(true)
+                      }}
+                    >
+                      {q}
+                    </Badge>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Analyze (Push Mode) */}
+          <TabsContent value="analyze">
+            <Card>
+              <CardHeader>
+                <CardTitle>Scenario Analysis (Push Mode)</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label>Scenario Facts (ASP)</Label>
+                  <Textarea
+                    className="font-mono mt-1"
+                    rows={6}
+                    value={scenario}
+                    onChange={(e) => setScenario(e.target.value)}
+                    placeholder="% Enter ASP facts describing the scenario
+mixture(m1).
+food(m1, basar).
+food(m1, dag).
+tavlin(m1, false)."
+                  />
+                </div>
+                <div>
+                  <Label>Filter Pattern (optional)</Label>
+                  <Input
+                    className="font-mono mt-1"
+                    value={filterPattern}
+                    onChange={(e) => setFilterPattern(e.target.value)}
+                    placeholder="forbidden(W, A, m1, C)"
+                  />
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Query History */}
+          <TabsContent value="history">
+            <Card>
+              <CardHeader>
+                <CardTitle>Recent Queries</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {queryHistory.length === 0 ? (
+                  <div className="text-center py-8 text-muted-foreground">
+                    No queries yet
+                  </div>
+                ) : (
+                  <ScrollArea className="h-[300px]">
+                    <div className="space-y-2">
+                      {queryHistory.map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex items-center justify-between p-2 hover:bg-muted rounded cursor-pointer"
+                          onClick={() => {
+                            setRawPattern(item.pattern)
+                            setUseRawPattern(true)
+                          }}
+                        >
+                          <div>
+                            <code className="text-sm">{item.pattern}</code>
+                            {item.world && (
+                              <span className="text-xs text-muted-foreground ml-2">
+                                @ {item.world}
+                              </span>
+                            )}
+                          </div>
+                          <Badge variant="secondary">{item.resultCount}</Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </ScrollArea>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+
+        {/* Action Buttons */}
+        <Card>
+          <CardContent className="py-3">
+            <div className="flex gap-2">
+              <Button
+                onClick={handleQuery}
+                disabled={isPending || !generatedPattern}
+              >
+                {queryMutation.isPending ? "Querying..." : "Query"}
+              </Button>
+              <Button
+                variant="outline"
+                onClick={handleCompare}
+                disabled={isPending || !generatedPattern}
+              >
+                {compareMutation.isPending ? "Comparing..." : "Compare"}
+              </Button>
+              <Button
+                variant="outline"
+                onClick={handleAnalyze}
+                disabled={isPending || !scenario}
+              >
+                {analyzeMutation.isPending ? "Analyzing..." : "Analyze"}
+              </Button>
+              <Button
+                variant="outline"
+                onClick={handleExplain}
+                disabled={isPending || !generatedPattern}
+              >
+                {explainMutation.isPending ? "Explaining..." : "Explain"}
+              </Button>
+            </div>
           </CardContent>
         </Card>
-      )}
+
+        {/* Results Display */}
+        {queryMutation.data && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between">
+                Query Results
+                <Badge variant="secondary">
+                  {queryMutation.data.count} results
+                </Badge>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ScrollArea className="h-[300px]">
+                <div className="space-y-2">
+                  {queryMutation.data.results.map((result, i) => (
+                    <div
+                      key={i}
+                      className="p-2 bg-muted rounded font-mono text-sm"
+                    >
+                      {Object.entries(result).map(([k, v]) => (
+                        <span key={k} className="mr-4">
+                          <span className="text-muted-foreground">{k}:</span>{" "}
+                          <span>{String(v)}</span>
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </ScrollArea>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Compare Results */}
+        {compareMutation.data && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Compare Results</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ScrollArea className="h-[300px]">
+                <div className="space-y-4">
+                  {Object.entries(compareMutation.data.results).map(
+                    ([world, results]) => (
+                      <div key={world}>
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="font-medium">{world}</span>
+                          <Badge variant="secondary">
+                            {(results as unknown[]).length}
+                          </Badge>
+                        </div>
+                        <div className="pl-4 space-y-1">
+                          {(results as Record<string, unknown>[]).map(
+                            (result, i) => (
+                              <div
+                                key={i}
+                                className="p-2 bg-muted rounded font-mono text-sm"
+                              >
+                                {Object.entries(result).map(([k, v]) => (
+                                  <span key={k} className="mr-4">
+                                    <span className="text-muted-foreground">
+                                      {k}:
+                                    </span>{" "}
+                                    <span>{String(v)}</span>
+                                  </span>
+                                ))}
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </div>
+                    )
+                  )}
+                </div>
+              </ScrollArea>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Analyze Results */}
+        {analyzeMutation.data && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between">
+                Analyze Results
+                <Badge variant="secondary">
+                  {analyzeMutation.data.atoms.length} atoms derived
+                </Badge>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-sm text-muted-foreground mb-2">
+                World: {analyzeMutation.data.world}
+              </div>
+              {analyzeMutation.data.filtered && (
+                <div className="mb-4">
+                  <div className="text-sm font-medium mb-1">
+                    Filtered ({analyzeMutation.data.filtered.length})
+                  </div>
+                  <div className="space-y-1">
+                    {analyzeMutation.data.filtered.map((atom, i) => (
+                      <div key={i} className="p-2 bg-primary/10 rounded font-mono text-sm">
+                        {atom}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <ScrollArea className="h-[200px]">
+                <div className="space-y-1">
+                  {analyzeMutation.data.atoms.map((atom, i) => (
+                    <div key={i} className="p-2 bg-muted rounded font-mono text-sm">
+                      {atom}
+                    </div>
+                  ))}
+                </div>
+              </ScrollArea>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Explain Results */}
+        {explainMutation.data && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between">
+                Explanation
+                <Badge variant={explainMutation.data.holds ? "default" : "secondary"}>
+                  {explainMutation.data.holds ? "HOLDS" : "DOES NOT HOLD"}
+                </Badge>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2">
+                <div className="text-sm">
+                  <span className="text-muted-foreground">Atom:</span>{" "}
+                  <code>{explainMutation.data.atom}</code>
+                </div>
+                <div className="text-sm">
+                  <span className="text-muted-foreground">World:</span>{" "}
+                  {explainMutation.data.world}
+                </div>
+                <div className="text-sm">
+                  <span className="text-muted-foreground">Method:</span>{" "}
+                  {explainMutation.data.method}
+                </div>
+                {explainMutation.data.tree && (
+                  <div className="mt-4">
+                    <div className="text-sm font-medium mb-2">Derivation Tree</div>
+                    <pre className="bg-muted p-4 rounded text-sm overflow-auto max-h-48">
+                      {JSON.stringify(explainMutation.data.tree, null, 2)}
+                    </pre>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Error Display */}
+        {(queryMutation.error ||
+          compareMutation.error ||
+          analyzeMutation.error ||
+          explainMutation.error) && (
+          <Card className="border-destructive">
+            <CardContent className="pt-4">
+              <p className="text-destructive">
+                Error:{" "}
+                {(
+                  queryMutation.error ||
+                  compareMutation.error ||
+                  analyzeMutation.error ||
+                  explainMutation.error
+                )?.message}
+              </p>
+            </CardContent>
+          </Card>
+        )}
+      </div>
     </div>
   )
 }
