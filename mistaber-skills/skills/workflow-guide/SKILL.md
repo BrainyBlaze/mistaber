@@ -333,3 +333,17 @@ When encoding disputes:
 - **validate** - Detailed validation guidance
 - **review** - Detailed review guidance
 - **commit** - Detailed commit guidance
+
+## Main Documentation Links
+
+For comprehensive documentation, see the main Mistaber documentation site:
+
+| Resource | Description |
+|----------|-------------|
+| [HLL Language Reference](https://brainyblaze.github.io/mistraber/reference/hll-language/) | Complete HLL syntax and directives |
+| [Predicate Registry](https://brainyblaze.github.io/mistraber/reference/predicates/) | All available predicates |
+| [World Hierarchy](https://brainyblaze.github.io/mistraber/explanation/architecture/kripke-implementation/) | Kripke world implementation |
+| [Encoding Guidelines](https://brainyblaze.github.io/mistraber/guidelines/) | Best practices for encoding |
+| [Glossary](https://brainyblaze.github.io/mistraber/explanation/glossary/) | Terms and definitions |
+| [Troubleshooting](https://brainyblaze.github.io/mistraber/getting-started/troubleshooting/) | Common issues and solutions |
+| [Detailed Workflow Guide](https://brainyblaze.github.io/mistraber/plugin/skills/workflow-guide/) | In-depth skill documentation |

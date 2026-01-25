@@ -1,0 +1,246 @@
+# mistaber-skills
+
+Claude Code plugin for systematic halacha encoding into the [Mistaber](https://github.com/BrainyBlaze/mistraber) formal reasoning system.
+
+[![CI](https://github.com/BrainyBlaze/mistraber/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BrainyBlaze/mistraber/actions/workflows/ci.yml)
+[![Documentation](https://img.shields.io/badge/docs-latest-blue.svg)](https://brainyblaze.github.io/mistraber/)
+
+## Overview
+
+**mistaber-skills** provides an AI-assisted workflow for encoding halachic content into Mistaber's formal ontology. The plugin enforces a structured, checkpoint-based pipeline that ensures quality through human review at every phase.
+
+### The Encoding Pipeline
+
+```
+Seif Reference → corpus-prep → hll-encode → validate → review → commit
+                     ↓              ↓            ↓          ↓
+                [CHECKPOINT]  [CHECKPOINT]  [CHECKPOINT]  [CHECKPOINT]
+                Human review  Human review  Human review  Final approval
+```
+
+## Features
+
+| Component | Count | Purpose |
+|-----------|-------|---------|
+| **Skills** | 6 | Guided workflows for each encoding phase |
+| **Hooks** | 7 | Enforcement of workflow rules and quality gates |
+| **Agents** | 1 | Autonomous orchestration of the full pipeline |
+
+### Skills
+
+| Skill | Purpose |
+|-------|---------|
+| `corpus-prep` | Fetch and organize source texts from Sefaria |
+| `hll-encode` | Transform sources to HLL/ASP rules |
+| `validate` | Compile rules and run test suites |
+| `review` | Generate review package for human approval |
+| `commit` | Finalize encoding and create git commit |
+| `workflow-guide` | End-to-end workflow documentation |
+
+### Hooks
+
+| Hook | Event | Purpose |
+|------|-------|---------|
+| `session-init` | SessionStart | Initialize encoding session state |
+| `phase-gate` | PreToolUse | Enforce phase ordering |
+| `encoding-guard` | PreToolUse | Validate HLL syntax before writing |
+| `sefaria-logger` | PostToolUse | Log all Sefaria MCP calls |
+| `validation-handler` | PostToolUse | Process test results |
+| `checkpoint-enforcement` | Stop | Require checkpoint approvals |
+| `git-commit-guard` | PreToolUse | Prevent commits without review approval |
+
+### Agents
+
+| Agent | Purpose |
+|-------|---------|
+| `encoding-orchestrator` | Coordinate the full encoding workflow autonomously |
+
+## Installation
+
+### Prerequisites
+
+- [Claude Code](https://claude.ai/code) CLI installed
+- [Mistaber](https://github.com/BrainyBlaze/mistraber) development environment
+- Sefaria MCP server configured (included in plugin)
+
+### Install the Plugin
+
+```bash
+# Clone the Mistaber repository (includes mistaber-skills)
+git clone https://github.com/BrainyBlaze/mistraber.git
+cd mistraber
+
+# Install as local plugin
+claude plugins add ./mistaber-skills
+```
+
+### Verify Installation
+
+```bash
+claude plugins list
+# Should show: mistaber-skills
+```
+
+## Quick Start
+
+Start an encoding session:
+
+```bash
+claude "I want to encode YD 87:3"
+```
+
+Claude will:
+1. Activate the `corpus-prep` skill
+2. Fetch sources from Sefaria
+3. Present the corpus report for your review
+4. Guide you through the full pipeline with checkpoints
+
+### Example Session
+
+```
+You: I want to encode YD 87:3
+
+Claude: I'll help you encode Yoreh Deah 87:3 (fish and dairy).
+        Starting corpus preparation...
+
+        ═══════════════════════════════════════════
+                    CORPUS PREPARATION REPORT
+                           YD 87:3
+        ═══════════════════════════════════════════
+
+        PRIMARY SOURCE
+        ───────────────────────────────────────────
+        Reference: Shulchan Arukh, Yoreh De'ah 87:3
+        Hebrew: אין לאכול דגים בחלב מפני הסכנה
+        Translation: One should not eat fish with milk due to danger
+
+        CHECKPOINT 1: Please review the corpus report.
+        Type "approved" to continue to HLL encoding.
+
+You: approved
+
+Claude: Proceeding to HLL encoding...
+```
+
+## Documentation
+
+- **[Main Mistaber Docs](https://brainyblaze.github.io/mistraber/)** - Complete documentation
+- **[Encoding Workflow Guide](https://brainyblaze.github.io/mistraber/encoding/)** - Step-by-step encoding guide
+- **[Plugin Documentation](https://brainyblaze.github.io/mistraber/plugin/)** - Detailed plugin docs
+- **[Encoding Guidelines](https://brainyblaze.github.io/mistraber/guidelines/)** - Quality standards
+
+### Tutorials
+
+- [Your First Encoding](https://brainyblaze.github.io/mistraber/tutorials/encoding/01-your-first-encoding/) - Complete walkthrough
+- [Handling Machloket](https://brainyblaze.github.io/mistraber/tutorials/encoding/02-handling-machloket/) - Encoding disputes
+- [Testing Strategies](https://brainyblaze.github.io/mistraber/tutorials/encoding/04-testing-strategies/) - Test coverage
+
+## Technical Details
+
+### Kripke Worlds
+
+The plugin supports Mistaber's 7-world hierarchy:
+
+```
+base (Shulchan Aruch)
+├── mechaber (Sefardi)
+│   └── sefardi_yo (Yalkut Yosef)
+├── rema (Ashkenazi)
+│   ├── ashk_mb (Mishnah Berurah)
+│   └── ashk_ah (Aruch HaShulchan)
+└── gra (Vilna Gaon)
+    └── ashk_ah (shared)
+```
+
+### Override Semantics
+
+Overrides use **descriptive values**, never `invalid`:
+
+```prolog
+% CORRECT
+override(dag_bechalav_is_sakana, mechaber, sakana_fish_dairy).
+override(dag_bechalav_is_sakana, rema, no_sakana).
+
+% WRONG - never use 'invalid'
+% override(some_rule, world, invalid).
+```
+
+### Rule Naming
+
+Rules use **topic-based naming**, not siman-seif:
+
+```prolog
+% CORRECT
+r_dag_sakana        % fish danger rule
+r_bb_beheima_achiila  % meat eating rule
+
+% WRONG
+% r_87_3  % siman-seif based
+```
+
+## Configuration
+
+### Session State
+
+The plugin maintains session state in `.mistaber-session.yaml`:
+
+```yaml
+session:
+  seif_reference: "YD 87:3"
+  current_phase: "hll-encode"
+  checkpoints:
+    corpus-prep: approved
+    hll-encode: pending
+  artifacts:
+    corpus_report: "artifacts/corpus-report.md"
+```
+
+### MCP Server
+
+The plugin includes Sefaria MCP configuration in `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "sefaria-texts": {
+      "command": "uvx",
+      "args": ["mcp-sefaria"]
+    }
+  }
+}
+```
+
+## Contributing
+
+Contributions are welcome! Please see:
+
+- [Contributing Guide](https://brainyblaze.github.io/mistraber/development/contributing/)
+- [Code of Conduct](https://brainyblaze.github.io/mistraber/development/code-of-conduct/)
+
+### Development
+
+```bash
+# Clone the repository
+git clone https://github.com/BrainyBlaze/mistraber.git
+cd mistraber
+
+# Install development dependencies
+pip install -e ".[dev]"
+
+# Run tests
+pytest tests/
+
+# Run linting
+ruff check .
+mypy .
+```
+
+## License
+
+MIT License - see [LICENSE](../LICENSE) for details.
+
+## Support
+
+- **Documentation**: [brainyblaze.github.io/mistraber](https://brainyblaze.github.io/mistraber/)
+- **Issues**: [GitHub Issues](https://github.com/BrainyBlaze/mistraber/issues)
+- **Email**: [levi@brainyblaze.com](mailto:levi@brainyblaze.com)

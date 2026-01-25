@@ -474,3 +474,17 @@ Working examples in `examples/`:
 Scripts in `scripts/`:
 - **`scripts/validate-corpus.py`** - Validate corpus YAML structure
 - **`scripts/generate-mermaid.py`** - Generate derivation chain diagram
+
+## Main Documentation Links
+
+For comprehensive documentation, see the main Mistaber documentation site:
+
+| Resource | Description |
+|----------|-------------|
+| [HLL Language Reference](https://brainyblaze.github.io/mistraber/reference/hll-language/) | Complete HLL syntax and directives |
+| [Predicate Registry](https://brainyblaze.github.io/mistraber/reference/predicates/) | All available predicates |
+| [World Hierarchy](https://brainyblaze.github.io/mistraber/explanation/architecture/kripke-implementation/) | Kripke world implementation |
+| [Encoding Guidelines](https://brainyblaze.github.io/mistraber/guidelines/) | Best practices for encoding |
+| [Glossary](https://brainyblaze.github.io/mistraber/explanation/glossary/) | Terms and definitions |
+| [Troubleshooting](https://brainyblaze.github.io/mistraber/getting-started/troubleshooting/) | Common issues and solutions |
+| [Detailed Corpus-Prep Docs](https://brainyblaze.github.io/mistraber/plugin/skills/corpus-prep/) | In-depth skill documentation |
