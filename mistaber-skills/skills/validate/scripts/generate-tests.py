@@ -27,6 +27,7 @@ except ImportError:
 @dataclass
 class TestScenario:
     """Represents a test scenario."""
+
     id: str
     type: str
     description: str
@@ -48,7 +49,7 @@ class TestGenerator:
         self.scenarios: list[TestScenario] = []
 
         # Extract siman/seif
-        match = re.search(r'YD-(\d+)-(\d+)', str(corpus_path))
+        match = re.search(r"YD-(\d+)-(\d+)", str(corpus_path))
         if match:
             self.siman = match.group(1)
             self.seif = match.group(2)
@@ -86,10 +87,7 @@ class TestGenerator:
     def _generate_positive_tests(self) -> None:
         """Generate positive test scenarios."""
         # Extract asserts from encoding
-        asserts = re.findall(
-            r'asserts\((\w+),\s*(\w+)\(([^)]+)\)\)',
-            self.encoding_content
-        )
+        asserts = re.findall(r"asserts\((\w+),\s*(\w+)\(([^)]+)\)\)", self.encoding_content)
 
         for i, (world, predicate, args) in enumerate(asserts[:5], 1):
             # Skip metadata predicates
@@ -103,7 +101,7 @@ class TestGenerator:
                 world=world,
                 query=f"holds({predicate}({args}), {world})",
                 expected=True,
-                notes=f"Tests that {predicate} is asserted in {world} world"
+                notes=f"Tests that {predicate} is asserted in {world} world",
             )
 
             # Generate setup based on predicate
@@ -114,10 +112,7 @@ class TestGenerator:
     def _generate_negative_tests(self) -> None:
         """Generate negative test scenarios."""
         # Find overrides - these create negative tests
-        overrides = re.findall(
-            r'override\((\w+),\s*(\w+)\(([^)]+)\)',
-            self.encoding_content
-        )
+        overrides = re.findall(r"override\((\w+),\s*(\w+)\(([^)]+)\)", self.encoding_content)
 
         for i, (world, predicate, args) in enumerate(overrides[:3], 1):
             scenario = TestScenario(
@@ -127,7 +122,7 @@ class TestGenerator:
                 world=world,
                 query=f"holds({predicate}({args}), {world})",
                 expected=False,
-                notes=f"Override should prevent {predicate} in {world}"
+                notes=f"Override should prevent {predicate} in {world}",
             )
 
             scenario.setup = self._generate_setup_for_predicate(predicate, args)
@@ -136,96 +131,105 @@ class TestGenerator:
     def _generate_edge_cases(self) -> None:
         """Generate edge case test scenarios."""
         # Empty mixture
-        self.scenarios.append(TestScenario(
-            id=f"edge_{self.siman}_{self.seif}_empty_mixture",
-            type="edge_case",
-            description="Empty mixture should not trigger any rules",
-            setup=["mixture(m_empty)."],
-            world="base",
-            query="holds(issur(achiila, m_empty, _), base)",
-            expected=False,
-            notes="No contains/2 means no rule should fire"
-        ))
+        self.scenarios.append(
+            TestScenario(
+                id=f"edge_{self.siman}_{self.seif}_empty_mixture",
+                type="edge_case",
+                description="Empty mixture should not trigger any rules",
+                setup=["mixture(m_empty)."],
+                world="base",
+                query="holds(issur(achiila, m_empty, _), base)",
+                expected=False,
+                notes="No contains/2 means no rule should fire",
+            )
+        )
 
         # Single component
-        self.scenarios.append(TestScenario(
-            id=f"edge_{self.siman}_{self.seif}_single_component",
-            type="edge_case",
-            description="Single component mixture is not basar bechalav",
-            setup=[
-                "food(beef). food_type(beef, beheima).",
-                "mixture(m_single). contains(m_single, beef)."
-            ],
-            world="base",
-            query="is_beheima_chalav_mixture(m_single)",
-            expected=False,
-            notes="Need both meat AND dairy for BB mixture"
-        ))
+        self.scenarios.append(
+            TestScenario(
+                id=f"edge_{self.siman}_{self.seif}_single_component",
+                type="edge_case",
+                description="Single component mixture is not basar bechalav",
+                setup=[
+                    "food(beef). food_type(beef, beheima).",
+                    "mixture(m_single). contains(m_single, beef).",
+                ],
+                world="base",
+                query="is_beheima_chalav_mixture(m_single)",
+                expected=False,
+                notes="Need both meat AND dairy for BB mixture",
+            )
+        )
 
         # Unknown food type
-        self.scenarios.append(TestScenario(
-            id=f"edge_{self.siman}_{self.seif}_unknown_type",
-            type="edge_case",
-            description="Food without type should not match",
-            setup=[
-                "food(mystery).",
-                "food(milk). food_type(milk, chalav).",
-                "mixture(m_mystery). contains(m_mystery, mystery). contains(m_mystery, milk)."
-            ],
-            world="base",
-            query="is_beheima_chalav_mixture(m_mystery)",
-            expected=False,
-            notes="Unknown type cannot be classified as beheima"
-        ))
+        self.scenarios.append(
+            TestScenario(
+                id=f"edge_{self.siman}_{self.seif}_unknown_type",
+                type="edge_case",
+                description="Food without type should not match",
+                setup=[
+                    "food(mystery).",
+                    "food(milk). food_type(milk, chalav).",
+                    "mixture(m_mystery). contains(m_mystery, mystery). contains(m_mystery, milk).",
+                ],
+                world="base",
+                query="is_beheima_chalav_mixture(m_mystery)",
+                expected=False,
+                notes="Unknown type cannot be classified as beheima",
+            )
+        )
 
     def _generate_machloket_tests(self) -> None:
         """Generate machloket test scenarios."""
         # Find machloket markers
-        machlokets = re.findall(
-            r'machloket\((\w+),\s*(\w+),\s*(\w+)',
-            self.encoding_content
-        )
+        machlokets = re.findall(r"machloket\((\w+),\s*(\w+),\s*(\w+)", self.encoding_content)
 
         for topic, auth_a, auth_b in machlokets:
             # Test authority A position
-            self.scenarios.append(TestScenario(
-                id=f"mach_{self.siman}_{self.seif}_{topic}_{auth_a}",
-                type="machloket",
-                description=f"Verify {auth_a}'s position on {topic}",
-                setup=self._generate_machloket_setup(topic),
-                world=auth_a,
-                query=f"machloket({topic}, {auth_a}, {auth_b}, _)",
-                expected=True,
-                notes=f"Machloket marker should exist for {topic}"
-            ))
+            self.scenarios.append(
+                TestScenario(
+                    id=f"mach_{self.siman}_{self.seif}_{topic}_{auth_a}",
+                    type="machloket",
+                    description=f"Verify {auth_a}'s position on {topic}",
+                    setup=self._generate_machloket_setup(topic),
+                    world=auth_a,
+                    query=f"machloket({topic}, {auth_a}, {auth_b}, _)",
+                    expected=True,
+                    notes=f"Machloket marker should exist for {topic}",
+                )
+            )
 
     def _generate_inheritance_tests(self) -> None:
         """Generate world inheritance test scenarios."""
         # Test mechaber -> sefardi_yo inheritance
         if "mechaber" in self.encoding_content:
-            self.scenarios.append(TestScenario(
-                id=f"inherit_{self.siman}_{self.seif}_sefardi_yo",
-                type="inheritance",
-                description="Sefardi_yo inherits from mechaber",
-                setup=self._get_common_setup(),
-                world="sefardi_yo",
-                query="accessible(mechaber, sefardi_yo)",
-                expected=True,
-                notes="World inheritance should be respected"
-            ))
+            self.scenarios.append(
+                TestScenario(
+                    id=f"inherit_{self.siman}_{self.seif}_sefardi_yo",
+                    type="inheritance",
+                    description="Sefardi_yo inherits from mechaber",
+                    setup=self._get_common_setup(),
+                    world="sefardi_yo",
+                    query="accessible(mechaber, sefardi_yo)",
+                    expected=True,
+                    notes="World inheritance should be respected",
+                )
+            )
 
         # Test rema -> ashk_mb inheritance
         if "rema" in self.encoding_content:
-            self.scenarios.append(TestScenario(
-                id=f"inherit_{self.siman}_{self.seif}_ashk_mb",
-                type="inheritance",
-                description="Ashk_mb inherits from rema",
-                setup=self._get_common_setup(),
-                world="ashk_mb",
-                query="accessible(rema, ashk_mb)",
-                expected=True,
-                notes="World inheritance should be respected"
-            ))
+            self.scenarios.append(
+                TestScenario(
+                    id=f"inherit_{self.siman}_{self.seif}_ashk_mb",
+                    type="inheritance",
+                    description="Ashk_mb inherits from rema",
+                    setup=self._get_common_setup(),
+                    world="ashk_mb",
+                    query="accessible(rema, ashk_mb)",
+                    expected=True,
+                    notes="World inheritance should be respected",
+                )
+            )
 
     def _generate_setup_for_predicate(self, predicate: str, args: str) -> list[str]:
         """Generate setup facts for a predicate test."""
@@ -249,7 +253,7 @@ class TestGenerator:
             return [
                 "food(salmon). food_type(salmon, dag).",
                 "food(milk). food_type(milk, chalav).",
-                "mixture(m1). contains(m1, salmon). contains(m1, milk)."
+                "mixture(m1). contains(m1, salmon). contains(m1, milk).",
             ]
         else:
             return self._get_common_setup()
@@ -259,7 +263,7 @@ class TestGenerator:
         return [
             "food(beef). food_type(beef, beheima).",
             "food(milk). food_type(milk, chalav).",
-            f"mixture({var_name}). contains({var_name}, beef). contains({var_name}, milk)."
+            f"mixture({var_name}). contains({var_name}, beef). contains({var_name}, milk).",
         ]
 
     def _get_common_setup(self) -> list[str]:
@@ -268,7 +272,7 @@ class TestGenerator:
             "food(beef). food_type(beef, beheima).",
             "food(chicken). food_type(chicken, of).",
             "food(salmon). food_type(salmon, dag).",
-            "food(milk). food_type(milk, chalav)."
+            "food(milk). food_type(milk, chalav).",
         ]
 
     def _format_output(self) -> dict:
@@ -277,14 +281,12 @@ class TestGenerator:
             "schema_version": "1.0",
             "reference": f"YD:{self.siman}:{self.seif}",
             "generated_at": datetime.now().isoformat(),
-            "common_setup": {
-                "foods": self._get_common_setup()
-            },
+            "common_setup": {"foods": self._get_common_setup()},
             "positive_tests": [],
             "negative_tests": [],
             "edge_cases": [],
             "machloket_tests": [],
-            "inheritance_tests": []
+            "inheritance_tests": [],
         }
 
         for scenario in self.scenarios:
@@ -295,7 +297,7 @@ class TestGenerator:
                 "world": scenario.world,
                 "query": scenario.query,
                 "expected": scenario.expected,
-                "notes": scenario.notes
+                "notes": scenario.notes,
             }
 
             if scenario.type == "positive":
@@ -316,11 +318,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate test scenarios")
     parser.add_argument("corpus_file", type=Path, help="Corpus YAML file")
     parser.add_argument("encoding_file", type=Path, help="Encoding LP file")
-    parser.add_argument(
-        "--output", "-o",
-        type=Path,
-        help="Output YAML file"
-    )
+    parser.add_argument("--output", "-o", type=Path, help="Output YAML file")
 
     args = parser.parse_args()
 
@@ -337,11 +335,11 @@ def main():
 
     # Summary
     total = (
-        len(output["positive_tests"]) +
-        len(output["negative_tests"]) +
-        len(output["edge_cases"]) +
-        len(output["machloket_tests"]) +
-        len(output["inheritance_tests"])
+        len(output["positive_tests"])
+        + len(output["negative_tests"])
+        + len(output["edge_cases"])
+        + len(output["machloket_tests"])
+        + len(output["inheritance_tests"])
     )
     print(f"\nGenerated {total} test scenarios:", file=sys.stderr)
     print(f"  Positive: {len(output['positive_tests'])}", file=sys.stderr)

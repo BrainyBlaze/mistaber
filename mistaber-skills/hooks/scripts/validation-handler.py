@@ -56,10 +56,10 @@ def save_session_state(session: dict) -> None:
 def parse_pytest_output(output: str) -> dict | None:
     """Parse pytest output for pass/fail counts."""
     # Match patterns like "10 passed", "5 failed", "2 skipped"
-    passed_match = re.search(r'(\d+)\s+passed', output)
-    failed_match = re.search(r'(\d+)\s+failed', output)
-    skipped_match = re.search(r'(\d+)\s+skipped', output)
-    error_match = re.search(r'(\d+)\s+error', output)
+    passed_match = re.search(r"(\d+)\s+passed", output)
+    failed_match = re.search(r"(\d+)\s+failed", output)
+    skipped_match = re.search(r"(\d+)\s+skipped", output)
+    error_match = re.search(r"(\d+)\s+error", output)
 
     # Only process if this looks like pytest output
     if not any([passed_match, failed_match]):
@@ -89,7 +89,7 @@ def parse_compile_output(output: str) -> dict | None:
     if "SAT" in output or "SATISFIABLE" in output:
         return {"success": True, "status": "sat"}
 
-    if "Models" in output and re.search(r'Models\s*:\s*[1-9]', output):
+    if "Models" in output and re.search(r"Models\s*:\s*[1-9]", output):
         return {"success": True, "status": "sat"}
 
     return None
@@ -98,9 +98,17 @@ def parse_compile_output(output: str) -> dict | None:
 def is_validation_command(output: str) -> bool:
     """Check if output is from a validation-related command."""
     indicators = [
-        "pytest", "passed", "failed", "PASSED", "FAILED",
-        "clingo", "grounding", "UNSAT", "SAT",
-        "compile", "syntax error"
+        "pytest",
+        "passed",
+        "failed",
+        "PASSED",
+        "FAILED",
+        "clingo",
+        "grounding",
+        "UNSAT",
+        "SAT",
+        "compile",
+        "syntax error",
     ]
     return any(ind in output for ind in indicators)
 
@@ -111,7 +119,7 @@ def main():
 
     output = {
         "continue": True,  # Never block - post-processing only
-        "message": ""
+        "message": "",
     }
 
     # Check if this is validation-related output

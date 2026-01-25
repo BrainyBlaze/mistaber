@@ -66,7 +66,7 @@ def main():
 
     output = {
         "continue": True,  # Always continue - this is informational
-        "message": ""
+        "message": "",
     }
 
     messages = []
@@ -76,7 +76,7 @@ def main():
         messages.append(
             "📋 **Mistaber Encoding Plugin Active**\n"
             "No active encoding session found.\n"
-            "To start encoding: \"Prepare corpus for YD {siman}:{seif}\""
+            'To start encoding: "Prepare corpus for YD {siman}:{seif}"'
         )
     elif "parse_error" in session:
         messages.append(

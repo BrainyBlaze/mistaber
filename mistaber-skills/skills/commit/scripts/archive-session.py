@@ -41,7 +41,7 @@ class SessionArchiver:
             "version": "1.0",
             "archived_at": datetime.now().isoformat(),
             "files": [],
-            "checksums": {}
+            "checksums": {},
         }
 
     def archive(self) -> bool:
@@ -104,7 +104,9 @@ class SessionArchiver:
             # Create unique suffix
             suffix = 1
             while self.archive_dir.exists():
-                self.archive_dir = self.output_dir / f"yd_{self.siman}_{self.seif}_{self.date}_{suffix}"
+                self.archive_dir = (
+                    self.output_dir / f"yd_{self.siman}_{self.seif}_{self.date}_{suffix}"
+                )
                 suffix += 1
 
         try:
@@ -147,7 +149,7 @@ class SessionArchiver:
             f"validation-results-YD-{self.siman}-{self.seif}.yaml": "Validation results data",
             f"test-scenarios-YD-{self.siman}-{self.seif}.yaml": "Test scenario definitions",
             f"performance-metrics-YD-{self.siman}-{self.seif}.yaml": "Performance metrics",
-            f"review-package-YD-{self.siman}-{self.seif}.md": "Final review package"
+            f"review-package-YD-{self.siman}-{self.seif}.md": "Final review package",
         }
 
         archived = 0
@@ -200,12 +202,14 @@ class SessionArchiver:
         rel_path = file_path.name
         checksum = self._compute_checksum(file_path)
 
-        self.manifest["files"].append({
-            "name": rel_path,
-            "description": description,
-            "size": file_path.stat().st_size,
-            "checksum": checksum
-        })
+        self.manifest["files"].append(
+            {
+                "name": rel_path,
+                "description": description,
+                "size": file_path.stat().st_size,
+                "checksum": checksum,
+            }
+        )
         self.manifest["checksums"][rel_path] = checksum
 
     def _compute_checksum(self, file_path: Path) -> str:
@@ -227,19 +231,18 @@ class SessionArchiver:
             "started": self.session.get("started"),
             "completed": datetime.now().isoformat(),
             "checkpoints": {
-                name: {
-                    "status": cp.get("status"),
-                    "timestamp": cp.get("timestamp")
-                }
+                name: {"status": cp.get("status"), "timestamp": cp.get("timestamp")}
                 for name, cp in self.session.get("checkpoints", {}).items()
-            }
+            },
         }
 
         # Add metrics
         self.manifest["metrics"] = self.session.get("metrics", {})
 
         manifest_path = self.archive_dir / "MANIFEST.yaml"
-        manifest_path.write_text(yaml.dump(self.manifest, default_flow_style=False, allow_unicode=True))
+        manifest_path.write_text(
+            yaml.dump(self.manifest, default_flow_style=False, allow_unicode=True)
+        )
         print("    ✅ Created: MANIFEST.yaml")
 
     def _generate_archive_readme(self) -> None:
@@ -353,13 +356,13 @@ def main():
         type=Path,
         nargs="?",
         default=Path(".mistaber-session.yaml"),
-        help="Session state file (default: .mistaber-session.yaml)"
+        help="Session state file (default: .mistaber-session.yaml)",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
         default=Path("docs/encoding-sessions"),
-        help="Output directory for archives (default: docs/encoding-sessions)"
+        help="Output directory for archives (default: docs/encoding-sessions)",
     )
 
     args = parser.parse_args()

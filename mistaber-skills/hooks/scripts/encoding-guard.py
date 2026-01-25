@@ -25,10 +25,7 @@ NORMATIVE_PREDICATES = {
 }
 
 # Known worlds
-VALID_WORLDS = {
-    "base", "mechaber", "rema", "gra",
-    "sefardi_yo", "ashk_mb", "ashk_ah"
-}
+VALID_WORLDS = {"base", "mechaber", "rema", "gra", "sefardi_yo", "ashk_mb", "ashk_ah"}
 
 # Known madrega levels
 VALID_MADREGA = {"d_oraita", "d_rabanan", "minhag", "chumra"}
@@ -46,35 +43,32 @@ def parse_tool_input(tool_input: str) -> dict:
 def is_ontology_lp_file(file_path: str) -> bool:
     """Check if file is an ontology .lp file."""
     path = Path(file_path)
-    return (
-        path.suffix == ".lp" and
-        "ontology" in str(path)
-    )
+    return path.suffix == ".lp" and "ontology" in str(path)
 
 
 def extract_rules_from_content(content: str) -> list[str]:
     """Extract rule IDs declared in content."""
     # Match rule(r_xxx) declarations
-    pattern = r'rule\(([a-z_0-9]+)\)'
+    pattern = r"rule\(([a-z_0-9]+)\)"
     return re.findall(pattern, content)
 
 
 def extract_makor_rules(content: str) -> set[str]:
     """Extract rule IDs that have makor declarations."""
-    pattern = r'makor\(([a-z_0-9]+),'
+    pattern = r"makor\(([a-z_0-9]+),"
     return set(re.findall(pattern, content))
 
 
 def extract_madrega_rules(content: str) -> set[str]:
     """Extract rule IDs that have madrega declarations."""
-    pattern = r'madrega\(([a-z_0-9]+),'
+    pattern = r"madrega\(([a-z_0-9]+),"
     return set(re.findall(pattern, content))
 
 
 def extract_used_worlds(content: str) -> set[str]:
     """Extract worlds referenced in asserts/override predicates."""
     # Match asserts(world, ...) and override(world, ...)
-    pattern = r'(?:asserts|override)\(([a-z_]+),'
+    pattern = r"(?:asserts|override)\(([a-z_]+),"
     return set(re.findall(pattern, content))
 
 
@@ -84,7 +78,7 @@ def check_normative_predicates(content: str) -> list[str]:
 
     # Find all rules that assert normative predicates
     for pred, arity in NORMATIVE_PREDICATES.items():
-        pattern = rf'asserts\([^,]+,\s*{pred}\([^)]+\)\)'
+        pattern = rf"asserts\([^,]+,\s*{pred}\([^)]+\)\)"
         matches = re.findall(pattern, content)
 
         if matches:
@@ -94,9 +88,7 @@ def check_normative_predicates(content: str) -> list[str]:
 
             for rule in rules:
                 if rule not in makor_rules:
-                    issues.append(
-                        f"Rule '{rule}' uses normative predicate but has no makor"
-                    )
+                    issues.append(f"Rule '{rule}' uses normative predicate but has no makor")
 
     return issues
 
@@ -117,24 +109,25 @@ def validate_syntax(content: str) -> list[str]:
     """Basic syntax validation."""
     issues = []
 
-    lines = content.split('\n')
+    lines = content.split("\n")
     for i, line in enumerate(lines, 1):
         line = line.strip()
 
         # Skip comments and empty lines
-        if not line or line.startswith('%'):
+        if not line or line.startswith("%"):
             continue
 
         # Skip includes and show directives
-        if line.startswith('#'):
+        if line.startswith("#"):
             continue
 
         # Check for missing period (common error)
-        if (line.endswith(')') and
-            not line.endswith(').') and
-            ':-' not in line and
-            not any(line.startswith(kw) for kw in ['rule', 'makor', 'madrega', 'scope'])):
-
+        if (
+            line.endswith(")")
+            and not line.endswith(").")
+            and ":-" not in line
+            and not any(line.startswith(kw) for kw in ["rule", "makor", "madrega", "scope"])
+        ):
             # This might be a multi-line rule body, check next lines
             pass
 
@@ -149,10 +142,7 @@ def main():
     file_path = data.get("file_path", "")
     content = data.get("content", "")
 
-    output = {
-        "continue": True,
-        "message": ""
-    }
+    output = {"continue": True, "message": ""}
 
     # Only check .lp files in ontology
     if not is_ontology_lp_file(file_path):

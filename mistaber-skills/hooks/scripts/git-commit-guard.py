@@ -52,9 +52,9 @@ def is_git_commit_command(command: str) -> bool:
     """Check if command is a git commit."""
     # Match various git commit patterns
     patterns = [
-        r'^git\s+commit\b',
-        r'&&\s*git\s+commit\b',
-        r';\s*git\s+commit\b',
+        r"^git\s+commit\b",
+        r"&&\s*git\s+commit\b",
+        r";\s*git\s+commit\b",
     ]
     return any(re.search(pattern, command) for pattern in patterns)
 
@@ -63,19 +63,16 @@ def has_ontology_files_staged() -> bool:
     """Check if any ontology .lp files are staged for commit."""
     try:
         result = subprocess.run(
-            ["git", "diff", "--cached", "--name-only"],
-            capture_output=True,
-            text=True,
-            timeout=5
+            ["git", "diff", "--cached", "--name-only"], capture_output=True, text=True, timeout=5
         )
 
         if result.returncode != 0:
             return False
 
-        staged_files = result.stdout.strip().split('\n')
+        staged_files = result.stdout.strip().split("\n")
 
         for file in staged_files:
-            if file.endswith('.lp') and 'ontology' in file:
+            if file.endswith(".lp") and "ontology" in file:
                 return True
 
         return False
@@ -87,17 +84,14 @@ def get_staged_ontology_files() -> list[str]:
     """Get list of staged ontology files."""
     try:
         result = subprocess.run(
-            ["git", "diff", "--cached", "--name-only"],
-            capture_output=True,
-            text=True,
-            timeout=5
+            ["git", "diff", "--cached", "--name-only"], capture_output=True, text=True, timeout=5
         )
 
         if result.returncode != 0:
             return []
 
-        staged_files = result.stdout.strip().split('\n')
-        return [f for f in staged_files if f.endswith('.lp') and 'ontology' in f]
+        staged_files = result.stdout.strip().split("\n")
+        return [f for f in staged_files if f.endswith(".lp") and "ontology" in f]
     except Exception:
         return []
 
@@ -108,10 +102,7 @@ def main():
 
     command = parse_bash_command(tool_input)
 
-    output = {
-        "continue": True,
-        "message": ""
-    }
+    output = {"continue": True, "message": ""}
 
     # Only check git commit commands
     if not is_git_commit_command(command):
@@ -142,7 +133,7 @@ def main():
             "3. Validation → approval\n"
             "4. Review → approval\n"
             "5. Then commit\n\n"
-            "Start with: \"Prepare corpus for YD {siman}:{seif}\""
+            'Start with: "Prepare corpus for YD {siman}:{seif}"'
         )
         print(json.dumps(output))
         return 1

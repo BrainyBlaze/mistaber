@@ -77,7 +77,7 @@ def generate_mermaid(corpus: dict[str, Any]) -> str:
     """Generate Mermaid diagram from corpus derivation chain."""
     chain = corpus.get("derivation_chain", [])
     if not chain:
-        return "graph TD\n    EMPTY[\"No derivation chain found\"]"
+        return 'graph TD\n    EMPTY["No derivation chain found"]'
 
     # Group by branch
     branches: dict[str, list[dict[str, Any]]] = {}
