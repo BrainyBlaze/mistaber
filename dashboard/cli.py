@@ -1,5 +1,6 @@
 """CLI for Mistaber Validator Dashboard."""
 
+import os
 import webbrowser
 from pathlib import Path
 
@@ -21,7 +22,6 @@ def cli():
 @click.option("--no-browser", is_flag=True, help="Don't open browser automatically")
 def serve(ontology: str, port: int, host: str, no_browser: bool):
     """Start the validator dashboard server."""
-    import os
     os.environ["MISTABER_ONTOLOGY_PATH"] = str(Path(ontology).resolve())
 
     click.echo(f"Starting Mistaber Validator Dashboard...")
