@@ -15,8 +15,8 @@ Usage:
     python validate-corpus.py --strict corpus-sources-YD-88-1.yaml
 """
 
-import sys
 import argparse
+import sys
 from pathlib import Path
 from typing import Any
 

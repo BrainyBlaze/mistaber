@@ -15,7 +15,6 @@ This hook runs at the start of every Claude Code session and:
 import json
 import sys
 from pathlib import Path
-from datetime import datetime
 
 try:
     import yaml

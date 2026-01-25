@@ -12,9 +12,8 @@ Usage:
 
 import re
 import sys
-from pathlib import Path
 from dataclasses import dataclass, field
-from typing import Optional
+from pathlib import Path
 
 
 @dataclass

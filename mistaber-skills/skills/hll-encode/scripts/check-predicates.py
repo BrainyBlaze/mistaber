@@ -12,9 +12,8 @@ Usage:
 
 import re
 import sys
-from pathlib import Path
-from collections import defaultdict
 from dataclasses import dataclass, field
+from pathlib import Path
 
 
 @dataclass
@@ -237,7 +236,7 @@ def format_report(report: dict) -> str:
     if report["registered"]:
         output.append("REGISTERED PREDICATES:")
         for pred in report["registered"]:
-            lines_str = ", ".join(str(l) for l in pred["lines"])
+            lines_str = ", ".join(str(ln) for ln in pred["lines"])
             more = "..." if pred["more_lines"] else ""
             output.append(
                 f"  ✅ {pred['name']}/{pred['arity']} "
@@ -249,7 +248,7 @@ def format_report(report: dict) -> str:
     if report["unregistered"]:
         output.append("UNREGISTERED PREDICATES:")
         for pred in report["unregistered"]:
-            lines_str = ", ".join(str(l) for l in pred["lines"])
+            lines_str = ", ".join(str(ln) for ln in pred["lines"])
             more = "..." if pred["more_lines"] else ""
             output.append(
                 f"  ⚠️  {pred['name']}/{pred['arity']} "

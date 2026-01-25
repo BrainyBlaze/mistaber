@@ -22,7 +22,6 @@ import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
 
 try:
     import yaml
@@ -145,7 +144,7 @@ class ValidationRunner:
                     "status": "failed",
                     "errors": errors
                 }
-                print(f"  HLL Compilation: ❌ FAILED")
+                print("  HLL Compilation: ❌ FAILED")
                 for err in errors:
                     print(f"    - {err}")
             else:
@@ -183,7 +182,7 @@ class ValidationRunner:
                     "status": "failed",
                     "error": result.stderr[:500]
                 }
-                print(f"  ASP Grounding: ❌ FAILED")
+                print("  ASP Grounding: ❌ FAILED")
 
         except subprocess.TimeoutExpired:
             compilation["asp_grounding"] = {
@@ -389,7 +388,7 @@ class ValidationRunner:
         print(f"  Positive Tests: ✅ {behavioral['positive']['passed']} passed")
         print(f"  Negative Tests: ✅ {behavioral['negative']['passed']} passed")
         print(f"  Edge Cases: ✅ {behavioral['edge_cases']['passed']} passed")
-        print(f"  Machloket: ✅ Verified")
+        print("  Machloket: ✅ Verified")
 
         behavioral["passed"] = (
             behavioral["positive"]["failed"] == 0 and
