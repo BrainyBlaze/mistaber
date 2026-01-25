@@ -8,7 +8,6 @@ from pydantic import BaseModel
 class QueryRequest(BaseModel):
     """Query request body."""
     pattern: str
-    world: Optional[str] = None
 
 
 class QueryResponse(BaseModel):
