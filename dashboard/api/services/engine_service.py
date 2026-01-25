@@ -47,14 +47,13 @@ class EngineService:
         return self._engine.compare(pattern, worlds)
 
     def analyze(
-        self, scenario: str, query: str, world: str = "base"
+        self, scenario: str, world: str = "base"
     ) -> Dict[str, Any]:
         """
         Analyze a scenario with additional facts.
 
         Args:
             scenario: Additional ASP facts
-            query: Query pattern to evaluate
             world: World context
 
         Returns:
@@ -63,7 +62,7 @@ class EngineService:
         return self._engine.analyze(scenario, world)
 
     def explain(
-        self, atom: str, world: str = "base", facts: str = ""
+        self, atom: str, world: str = "base", additional_facts: str = ""
     ) -> Dict[str, Any]:
         """
         Get derivation explanation for an atom.
@@ -71,12 +70,12 @@ class EngineService:
         Args:
             atom: Atom to explain
             world: World context
-            facts: Additional facts
+            additional_facts: Additional facts
 
         Returns:
             Derivation tree
         """
-        return self._engine.explain(atom, world, facts)
+        return self._engine.explain(atom, world, additional_facts)
 
     def get_worlds(self) -> List[Dict[str, Any]]:
         """
