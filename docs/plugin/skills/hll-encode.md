@@ -91,7 +91,7 @@ r_{topic}_{specific}
 | Prefix | Topic |
 |--------|-------|
 | `r_bb_*` | Basar bechalav (meat and milk) |
-| `r_dag_*` | Fish-related rules |
+| `r_bb_dag_*` | Fish-related rules within basar bechalav |
 | `r_rema_*` | Rema-specific (authority prefix) |
 | `r_yo_*` | Yalkut Yosef rules |
 | `r_mb_*` | Mishnah Berurah rules |
@@ -101,7 +101,7 @@ r_{topic}_{specific}
 | Rule ID | Meaning |
 |---------|---------|
 | `r_bb_beheima_achiila` | Basar bechalav beheima eating |
-| `r_dag_no_bb` | Fish has no BB issur |
+| `r_bb_dag_no_bb` | Fish has no BB issur |
 | `r_rema_dag_chalav_mutar` | Rema's fish-dairy permission |
 | `r_yo_dag_sakana` | Yalkut Yosef's fish sakana |
 
@@ -183,7 +183,7 @@ madrega(r_bb_achiila, d_oraita).
 madrega(r_extended_rule, d_rabanan).
 
 % Sakana - health danger (special level)
-madrega(r_dag_sakana, sakana).
+madrega(r_bb_dag_sakana, sakana).
 
 % Minhag - custom
 madrega(r_minhag_rule, minhag).
@@ -250,9 +250,9 @@ asserts(base, issur(achiila, M, d_oraita)) :-
 
 % === SEIF 3: FISH HAS NO BB ISSUR (UNIVERSAL) ===
 % All agree: Fish has no basar bechalav prohibition
-rule(r_dag_no_bb).
-makor(r_dag_no_bb, sa("yd:87:3")).
-scope(r_dag_no_bb, base).
+rule(r_bb_dag_no_bb).
+makor(r_bb_dag_no_bb, sa("yd:87:3")).
+scope(r_bb_dag_no_bb, base).
 
 asserts(base, no_bb_issur(M)) :-
     is_dag_chalav_mixture(M).
@@ -269,11 +269,11 @@ For Sefardi-specific rulings, rules go in `worlds/mechaber.lp`:
 #include "../corpus/yd_87/base.lp".
 
 % === YD 87:3 - DAG + CHALAV SAKANA (MECHABER ONLY) ===
-rule(r_dag_sakana).
-makor(r_dag_sakana, sa("yd:87:3")).
-makor(r_dag_sakana, beit_yosef("yd:87")).
-madrega(r_dag_sakana, sakana).
-scope(r_dag_sakana, mechaber).
+rule(r_bb_dag_sakana).
+makor(r_bb_dag_sakana, sa("yd:87:3")).
+makor(r_bb_dag_sakana, beit_yosef("yd:87")).
+madrega(r_bb_dag_sakana, sakana).
+scope(r_bb_dag_sakana, mechaber).
 
 % Fish + dairy triggers sakana
 asserts(mechaber, sakana(M)) :-
@@ -441,7 +441,7 @@ Every normative rule MUST have at least one makor:
 
 ```prolog
 % Required: SA citation
-makor(r_dag_sakana, sa("yd:87:3")).
+makor(r_bb_dag_sakana, sa("yd:87:3")).
 ```
 
 ### Full Chain for D'oraita Rules
@@ -533,17 +533,17 @@ encoded_at: "2026-01-25T14:00:00Z"
 
 mappings:
   - statement_id: s1
-    rule_ids: [r_dag_no_bb]
+    rule_ids: [r_bb_dag_no_bb]
     predicate: "definition"
     notes: "Definition - no BB prohibition for fish"
 
   - statement_id: s2
-    rule_ids: [r_dag_bishul_mutar, r_dag_achiila_mutar]
+    rule_ids: [r_bb_dag_bishul_mutar, r_bb_dag_achiila_mutar]
     predicate: "heter"
     notes: "Permission to cook and eat"
 
   - statement_id: s3
-    rule_ids: [r_dag_sakana]
+    rule_ids: [r_bb_dag_sakana]
     predicate: "sakana/issur"
     world: mechaber
     machloket: true
@@ -592,7 +592,7 @@ checkpoints:
 The encoding-guard hook will block writes if rules lack makor:
 
 ```
-BLOCKED: Rule 'r_dag_sakana' uses normative predicate but has no makor
+BLOCKED: Rule 'r_bb_dag_sakana' uses normative predicate but has no makor
 ```
 
 **Solution:** Add makor facts for all normative rules.

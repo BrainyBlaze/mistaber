@@ -90,7 +90,7 @@ test(corpus): add machloket verification tests
 ```
 feat(ontology): encode YD 87:3 - Dag Bechalav machloket
 feat(ontology): encode YD 88:1 - Bitul Shishim
-fix(ontology): correct sakana scope in r_dag_sakana
+fix(ontology): correct sakana scope in r_bb_dag_sakana
 refactor(ontology): restructure yd_87 with base.lp
 ```
 
@@ -218,8 +218,8 @@ fix(ontology): correct sakana scope in YD 87:3
 The sakana predicate was incorrectly scoped to base world,
 causing it to assert in all worlds including rema.
 
-Changed scope(r_dag_sakana, base) to
-scope(r_dag_sakana, mechaber).
+Changed scope(r_bb_dag_sakana, base) to
+scope(r_bb_dag_sakana, mechaber).
 
 Tests updated to verify sakana only holds in mechaber world.
 

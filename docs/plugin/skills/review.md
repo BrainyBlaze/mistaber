@@ -114,9 +114,9 @@ The encoding review section presents all encoded rules:
 ### Base World Rules (Universal)
 ```prolog
 % All agree: Fish has no basar bechalav prohibition
-rule(r_dag_no_bb).
-makor(r_dag_no_bb, sa("yd:87:3")).
-scope(r_dag_no_bb, base).
+rule(r_bb_dag_no_bb).
+makor(r_bb_dag_no_bb, sa("yd:87:3")).
+scope(r_bb_dag_no_bb, base).
 
 asserts(base, no_bb_issur(M)) :-
     is_dag_chalav_mixture(M).
@@ -125,10 +125,10 @@ asserts(base, no_bb_issur(M)) :-
 ### Mechaber World Rules
 ```prolog
 % Mechaber: Fish + dairy = sakana
-rule(r_dag_sakana).
-makor(r_dag_sakana, sa("yd:87:3")).
-makor(r_dag_sakana, beit_yosef("yd:87")).
-scope(r_dag_sakana, mechaber).
+rule(r_bb_dag_sakana).
+makor(r_bb_dag_sakana, sa("yd:87:3")).
+makor(r_bb_dag_sakana, beit_yosef("yd:87")).
+scope(r_bb_dag_sakana, mechaber).
 
 asserts(mechaber, sakana(M)) :-    % <-- KEY RULING
     is_dag_chalav_mixture(M).
@@ -157,9 +157,9 @@ asserts(rema, heter(achiila, M)) :-
 
 | Statement | Rule ID | Predicate | World |
 |-----------|---------|-----------|-------|
-| s1: Fish has no BB issur | r_dag_no_bb | no_bb_issur | base |
-| s2: Permitted to cook | r_dag_bishul_heter | heter(bishul) | base |
-| s3: Forbidden due to sakana | r_dag_sakana | sakana, issur | mechaber |
+| s1: Fish has no BB issur | r_bb_dag_no_bb | no_bb_issur | base |
+| s2: Permitted to cook | r_bb_dag_bishul_heter | heter(bishul) | base |
+| s3: Forbidden due to sakana | r_bb_dag_sakana | sakana, issur | mechaber |
 | s3 (Rema disagrees) | r_rema_dag_chalav_mutar | heter, no_sakana | rema |
 
 ### World Inheritance Diagram
@@ -242,8 +242,8 @@ holds(sakana(m1), mechaber)
 │  │  │  └─ food_type(salmon, dag)
 │  │  └─ mixture_has_chalav(m1)
 │  │     └─ food_type(cream, chalav)
-│  └─ rule(r_dag_sakana)
-│     └─ makor(r_dag_sakana, sa("yd:87:3"))
+│  └─ rule(r_bb_dag_sakana)
+│     └─ makor(r_bb_dag_sakana, sa("yd:87:3"))
 └─ world(mechaber)
 ```
 ```

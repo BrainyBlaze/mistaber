@@ -347,13 +347,17 @@ A comprehensive glossary of Hebrew, English, and formal terms used in Mistaber.
 
 ## File Organization Terms
 
+!!! note "Path Convention"
+    Paths like `corpus/`, `worlds/`, and `schema/` are **relative to the ontology root** (`mistaber/ontology/`).
+    The full path from project root is `mistaber/ontology/corpus/yd_XX/base.lp`.
+
 | Term | Definition | Path Pattern |
 |------|------------|--------------|
-| **Corpus Directory** | Seif-specific rule files | corpus/yd_XX/ |
-| **Worlds Directory** | World-specific overrides | worlds/*.lp |
-| **Base Rules** | Shared definitions for a seif | corpus/yd_XX/base.lp |
-| **World Override File** | World-specific rule modifications | worlds/mechaber.lp |
-| **Test Directory** | Test files for a seif | tests/yd_XX/ |
-| **Ontology Root** | Core Mistaber definitions | mistaber/ontology/ |
-| **Plugin Root** | mistaber-skills plugin directory | mistaber-skills/ |
-| **Session File** | Encoding session state | .mistaber-session.yaml |
+| **Ontology Root** | Core Mistaber definitions | `mistaber/ontology/` |
+| **Corpus Directory** | Seif-specific rule files | `mistaber/ontology/corpus/yd_XX/` |
+| **Worlds Directory** | World-specific overrides | `mistaber/ontology/worlds/*.lp` |
+| **Base Rules** | Shared definitions for a seif | `mistaber/ontology/corpus/yd_XX/base.lp` |
+| **World Override File** | World-specific rule modifications | `mistaber/ontology/worlds/mechaber.lp` |
+| **Test Directory** | Test files for a seif | `tests/yd_XX/` |
+| **Plugin Root** | mistaber-skills plugin directory | `mistaber-skills/` |
+| **Session File** | Encoding session state | `.mistaber-session.yaml` |

@@ -357,12 +357,12 @@ graph TD
 
 ```prolog
 % WRONG - fish+dairy sakana is NOT universal
-scope(r_dag_sakana, base).
+scope(r_bb_dag_sakana, base).
 asserts(base, sakana(M)) :- is_dag_chalav_mixture(M).
 % This would propagate to rema, which disagrees!
 
 % CORRECT - scope to mechaber
-scope(r_dag_sakana, mechaber).
+scope(r_bb_dag_sakana, mechaber).
 asserts(mechaber, sakana(M)) :- is_dag_chalav_mixture(M).
 ```
 

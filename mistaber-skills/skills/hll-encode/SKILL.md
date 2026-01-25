@@ -207,10 +207,10 @@ For Sefardi-specific rulings (in `worlds/mechaber.lp`):
 
 % === MECHABER-SPECIFIC: DAG + CHALAV SAKANA ===
 
-rule(r_dag_sakana).
-makor(r_dag_sakana, sa("yd:87:3")).
-makor(r_dag_sakana, beit_yosef("yd:87")).
-scope(r_dag_sakana, mechaber).
+rule(r_bb_dag_sakana).
+makor(r_bb_dag_sakana, sa("yd:87:3")).
+makor(r_bb_dag_sakana, beit_yosef("yd:87")).
+scope(r_bb_dag_sakana, mechaber).
 
 asserts(mechaber, sakana(M)) :-
     is_dag_chalav_mixture(M).
@@ -526,7 +526,7 @@ mappings:
 
   - statement_id: s3
     rule_ids:
-      - r_dag_sakana
+      - r_bb_dag_sakana
     predicate: "sakana/issur"
     world: mechaber
     machloket: true

@@ -231,10 +231,10 @@ When sources disagree, encode each position in appropriate worlds:
 
 ```prolog
 % === Mechaber's Position ===
-rule(r_mechaber_dag_sakana).
-makor(r_mechaber_dag_sakana, sa("yd:87:3")).
-makor(r_mechaber_dag_sakana, beit_yosef("yd:87")).
-scope(r_mechaber_dag_sakana, mechaber).
+rule(r_bb_dag_sakana).
+makor(r_bb_dag_sakana, sa("yd:87:3")).
+makor(r_bb_dag_sakana, beit_yosef("yd:87")).
+scope(r_bb_dag_sakana, mechaber).
 
 asserts(mechaber, sakana(M)) :-
     is_dag_chalav_mixture(M).

@@ -27,7 +27,7 @@ Rule identifiers use the `r_` prefix:
 % CORRECT - descriptive, topic-based
 r_bb_beheima_achiila      % basar bechalav beheima eating
 r_bb_of_bishul_mutar      % basar bechalav of cooking permitted
-r_dag_sakana              % fish danger
+r_bb_dag_sakana           % fish danger in bb laws
 r_rema_dag_chalav_mutar   % Rema's fish+dairy permission
 
 % WRONG - opaque, location-based

@@ -101,7 +101,7 @@ r_{topic}_{specific}
 | Prefix | Topic | Example |
 |--------|-------|---------|
 | `r_bb_*` | basar bechalav (meat and milk) | `r_bb_beheima_achiila` |
-| `r_dag_*` | fish-related rules | `r_dag_no_bb` |
+| `r_bb_dag_*` | fish-related rules within basar bechalav | `r_bb_dag_no_bb` |
 | `r_rema_*` | Rema-specific rules | `r_rema_dag_chalav_mutar` |
 | `r_yo_*` | Yalkut Yosef rules | `r_yo_dag_sakana` |
 
@@ -111,7 +111,7 @@ r_{topic}_{specific}
 |---------|---------|
 | `r_bb_beheima_achiila` | Basar bechalav prohibition for eating beheima |
 | `r_bb_bishul_doraita` | Basar bechalav cooking prohibition (d'oraita) |
-| `r_dag_no_bb` | Fish has no basar bechalav issur |
+| `r_bb_dag_no_bb` | Fish has no basar bechalav issur |
 | `r_rema_dag_chalav_mutar` | Rema's permission for fish with dairy |
 
 ### Step 4: Load Encoding Templates
@@ -285,10 +285,10 @@ For Sefardi-specific rulings:
 % === MECHABER-SPECIFIC: DAG + CHALAV SAKANA ===
 % Mechaber holds: Fish + dairy has SAKANA (health danger)
 
-rule(r_dag_sakana).
-makor(r_dag_sakana, sa("yd:87:3")).
-makor(r_dag_sakana, beit_yosef("yd:87")).
-scope(r_dag_sakana, mechaber).
+rule(r_bb_dag_sakana).
+makor(r_bb_dag_sakana, sa("yd:87:3")).
+makor(r_bb_dag_sakana, beit_yosef("yd:87")).
+scope(r_bb_dag_sakana, mechaber).
 
 % Assert sakana for fish-dairy mixture
 asserts(mechaber, sakana(M)) :-
@@ -619,8 +619,8 @@ mistaber/ontology/
 2. `r_bb_beheima_bishul` - Beheima cooking prohibition
 
 ### Mechaber World (3 rules)
-3. `r_dag_sakana` - Fish-dairy sakana
-4. `r_dag_issur` - Fish-dairy prohibition
+3. `r_bb_dag_sakana` - Fish-dairy sakana
+4. `r_bb_dag_issur` - Fish-dairy prohibition
 5. `r_bb_hanaah` - Benefit prohibition
 
 ### Rema World (3 rules)
@@ -649,20 +649,20 @@ encoded_at: "2026-01-25T14:00:00Z"
 mappings:
   - statement_id: s1
     rule_ids:
-      - r_dag_no_bb
+      - r_bb_dag_no_bb
     predicate: "definition"
     notes: "Definition - no BB prohibition for fish"
 
   - statement_id: s2
     rule_ids:
-      - r_dag_bishul_mutar
-      - r_dag_achiila_mutar
+      - r_bb_dag_bishul_mutar
+      - r_bb_dag_achiila_mutar
     predicate: "heter"
     notes: "Permission to cook and eat"
 
   - statement_id: s3
     rule_ids:
-      - r_dag_sakana
+      - r_bb_dag_sakana
     predicate: "sakana/issur"
     world: mechaber
     machloket: true

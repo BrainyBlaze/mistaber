@@ -142,20 +142,20 @@ Present the encoded rules with highlighting:
 ```prolog
 % === UNIVERSAL RULINGS ===
 % These apply to all authorities
-% NOTE: Topic-based naming (r_dag_*), not siman-seif (r_87_3_*)
+% NOTE: Topic-based naming (r_bb_dag_*), not siman-seif (r_87_3_*)
 
 % Fish has no basar bechalav prohibition
-rule(r_dag_no_bb).
-makor(r_dag_no_bb, sa("yd:87:3")).
-scope(r_dag_no_bb, base).
+rule(r_bb_dag_no_bb).
+makor(r_bb_dag_no_bb, sa("yd:87:3")).
+scope(r_bb_dag_no_bb, base).
 
 asserts(base, no_bb_issur(M)) :-
     is_dag_chalav_mixture(M).
 
 % Cooking fish with milk is permitted
-rule(r_dag_bishul_mutar).
-makor(r_dag_bishul_mutar, sa("yd:87:3")).
-scope(r_dag_bishul_mutar, base).
+rule(r_bb_dag_bishul_mutar).
+makor(r_bb_dag_bishul_mutar, sa("yd:87:3")).
+scope(r_bb_dag_bishul_mutar, base).
 
 asserts(base, heter(bishul, M)) :-
     is_dag_chalav_mixture(M).
@@ -167,10 +167,10 @@ asserts(base, heter(bishul, M)) :-
 % === MECHABER (SEFARDI) ===
 % Fish + dairy has SAKANA concern
 
-rule(r_dag_sakana).
-makor(r_dag_sakana, sa("yd:87:3")).
-makor(r_dag_sakana, beit_yosef("yd:87")).
-scope(r_dag_sakana, mechaber).
+rule(r_bb_dag_sakana).
+makor(r_bb_dag_sakana, sa("yd:87:3")).
+makor(r_bb_dag_sakana, beit_yosef("yd:87")).
+scope(r_bb_dag_sakana, mechaber).
 
 asserts(mechaber, sakana(M)) :-    % <-- KEY RULING
     is_dag_chalav_mixture(M).
@@ -207,9 +207,9 @@ asserts(rema, no_sakana(M)) :-
 
 | Statement | Rule ID | Predicate | World |
 |-----------|---------|-----------|-------|
-| s1: "דגים... אין איסור בשר בחלב" | r_dag_no_bb | no_bb_issur | base |
-| s2: "מותר לבשלם בחלב" | r_dag_bishul_mutar | heter(bishul) | base |
-| s3: "מפני הסכנה" | r_dag_sakana | sakana, issur | mechaber |
+| s1: "דגים... אין איסור בשר בחלב" | r_bb_dag_no_bb | no_bb_issur | base |
+| s2: "מותר לבשלם בחלב" | r_bb_dag_bishul_mutar | heter(bishul) | base |
+| s3: "מפני הסכנה" | r_bb_dag_sakana | sakana, issur | mechaber |
 | s3 (Rema disagrees) | r_rema_dag_chalav_mutar | heter, no_sakana | rema |
 
 ### World Inheritance Diagram
@@ -300,8 +300,8 @@ holds(sakana(m1), mechaber)
 │  │  │  └─ food_type(salmon, dag)
 │  │  └─ mixture_has_chalav(m1)
 │  │     └─ food_type(cream, chalav)
-│  └─ rule(r_dag_sakana)
-│     └─ makor(r_dag_sakana, sa("yd:87:3"))
+│  └─ rule(r_bb_dag_sakana)
+│     └─ makor(r_bb_dag_sakana, sa("yd:87:3"))
 └─ world(mechaber)
 ```
 ```
@@ -430,7 +430,7 @@ Please verify each item:
       - Override condition matches original: VERIFIED?
 
 - [ ] **Style:** Follows project conventions
-      - Topic-based rule IDs (r_dag_*): VERIFIED?
+      - Topic-based rule IDs (r_bb_dag_*): VERIFIED?
       - Proper comment blocks: VERIFIED?
       - Consistent indentation: VERIFIED?
 
@@ -544,7 +544,7 @@ The skill updates session state and proceeds to commit phase.
 If issues are found:
 
 ```
-User: "Issue with rule r_dag_sakana - makor should include
+User: "Issue with rule r_bb_dag_sakana - makor should include
        specific Beit Yosef section reference"
 ```
 

@@ -391,7 +391,7 @@ makor(r_bb_beheima_achiila, torah("shemot:23:19")).
 **Examples:**
 ```prolog
 madrega(r_bb_beheima_achiila, d_oraita).
-madrega(r_dag_sakana, chumra).
+madrega(r_bb_dag_sakana, chumra).
 ```
 
 ### scope/2 - World Scope
@@ -412,7 +412,7 @@ madrega(r_dag_sakana, chumra).
 **Examples:**
 ```prolog
 scope(r_bb_beheima_achiila, base).
-scope(r_dag_sakana, mechaber).
+scope(r_bb_dag_sakana, mechaber).
 ```
 
 ---

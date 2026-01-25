@@ -110,8 +110,8 @@ graph TD
 **ASP Encoding:**
 ```prolog
 % Mechaber's position
-makor(r_dag_sakana_mechaber, sa("yd:87:3")).
-makor(r_dag_sakana_mechaber, beit_yosef("yd:87")).
+makor(r_bb_dag_sakana_mechaber, sa("yd:87:3")).
+makor(r_bb_dag_sakana_mechaber, beit_yosef("yd:87")).
 asserts(mechaber, sakana(M)) :- is_dag_chalav_mixture(M).
 
 % Rema's position

@@ -171,7 +171,7 @@ Rules use **topic-based naming**, not siman-seif:
 
 ```prolog
 % CORRECT
-r_dag_sakana        % fish danger rule
+r_bb_dag_sakana        % fish danger rule
 r_bb_beheima_achiila  % meat eating rule
 
 % WRONG
