@@ -1,0 +1,399 @@
+/**
+ * Sources View - Side-by-side source text and encoding verification.
+ *
+ * Displays:
+ * - Hebrew source text (Mechaber, Rema) with Sefaria integration
+ * - Encoded rules in LP format
+ * - Commentary references
+ * - Predicate usage analysis
+ */
+
+import { useState, useEffect } from "react"
+import { useQuery } from "@tanstack/react-query"
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { ScrollArea } from "@/components/ui/scroll-area"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { CodeEditor } from "@/components/CodeEditor"
+import { api } from "@/lib/api"
+import { useDashboardStore } from "@/stores/dashboardStore"
+
+export function SourcesView() {
+  const { currentReference, setCurrentReference } = useDashboardStore()
+  const [selectedFile, setSelectedFile] = useState<string | null>(null)
+
+  // Fetch available references
+  const {
+    data: artifacts,
+    isLoading: artifactsLoading,
+    error: artifactsError,
+  } = useQuery({
+    queryKey: ["artifacts"],
+    queryFn: () => api.listArtifacts(),
+  })
+
+  // Fetch encoding for current reference
+  const {
+    data: encoding,
+    isLoading: encodingLoading,
+    error: encodingError,
+  } = useQuery({
+    queryKey: ["encoding", currentReference],
+    queryFn: () => api.getEncoding(currentReference),
+    enabled: !!currentReference,
+  })
+
+  // Fetch source text for current reference
+  const {
+    data: sourceText,
+    isLoading: sourceLoading,
+    error: sourceError,
+  } = useQuery({
+    queryKey: ["sourceText", currentReference],
+    queryFn: () => api.getSourceText(currentReference),
+    enabled: !!currentReference,
+  })
+
+  // Auto-select first artifact if none selected
+  useEffect(() => {
+    if (!currentReference && artifacts && artifacts.length > 0) {
+      setCurrentReference(artifacts[0].reference)
+    }
+  }, [artifacts, currentReference, setCurrentReference])
+
+  // Reset selected file when reference changes
+  useEffect(() => {
+    setSelectedFile(null)
+  }, [currentReference])
+
+  const isLoading = encodingLoading || sourceLoading
+
+  // Get currently selected file content
+  const selectedFileContent =
+    encoding?.files.find((f) => f.name === selectedFile)?.content ||
+    encoding?.files[0]?.content ||
+    ""
+
+  // Set selected file to first file if not set
+  useEffect(() => {
+    if (encoding?.files.length && !selectedFile) {
+      setSelectedFile(encoding.files[0].name)
+    }
+  }, [encoding, selectedFile])
+
+  return (
+    <div className="flex gap-4 h-full min-h-0">
+      {/* Left Panel - Source Text */}
+      <div className="flex-1 flex flex-col min-w-0">
+        <Card className="flex-1 flex flex-col min-h-0">
+          <CardHeader className="pb-3 flex-shrink-0">
+            <CardTitle className="flex items-center justify-between">
+              <span>Hebrew Source</span>
+              <Select
+                value={currentReference || ""}
+                onValueChange={setCurrentReference}
+              >
+                <SelectTrigger className="w-44">
+                  <SelectValue placeholder="Select reference" />
+                </SelectTrigger>
+                <SelectContent>
+                  {artifactsLoading && (
+                    <SelectItem value="_loading" disabled>
+                      Loading...
+                    </SelectItem>
+                  )}
+                  {artifacts?.map((ref) => (
+                    <SelectItem key={ref.directory} value={ref.reference}>
+                      {ref.reference}
+                      <span className="text-muted-foreground ml-2">
+                        ({ref.file_count} files)
+                      </span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex-1 overflow-auto">
+            {artifactsError && (
+              <div className="text-center py-8 text-destructive">
+                Error loading artifacts:{" "}
+                {(artifactsError as Error).message}
+              </div>
+            )}
+            {isLoading ? (
+              <div className="text-center py-8 text-muted-foreground">
+                <div className="animate-pulse">Loading source...</div>
+              </div>
+            ) : sourceText ? (
+              <div className="space-y-4">
+                {/* Mechaber Text */}
+                <div className="p-4 border rounded-lg bg-card">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Badge className="bg-blue-600">Mechaber</Badge>
+                    <span className="text-sm text-muted-foreground">
+                      {sourceText.sefaria_reference}
+                    </span>
+                  </div>
+                  {sourceText.mechaber?.hebrew ? (
+                    <p
+                      className="text-lg leading-loose font-serif"
+                      dir="rtl"
+                      lang="he"
+                    >
+                      {sourceText.mechaber.hebrew}
+                    </p>
+                  ) : (
+                    <p className="text-muted-foreground">
+                      Hebrew text not available.{" "}
+                      <a
+                        href={sourceText.sefaria_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary hover:underline"
+                      >
+                        View on Sefaria →
+                      </a>
+                    </p>
+                  )}
+                  {sourceText.mechaber?.english && (
+                    <p className="mt-3 text-sm text-muted-foreground italic border-t pt-3">
+                      {sourceText.mechaber.english}
+                    </p>
+                  )}
+                </div>
+
+                {/* Rema Text */}
+                {sourceText.rema?.hebrew && (
+                  <div className="p-4 border rounded-lg bg-muted/30">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Badge variant="outline" className="border-green-600 text-green-600">
+                        Rema
+                      </Badge>
+                    </div>
+                    <p
+                      className="text-lg leading-loose font-serif"
+                      dir="rtl"
+                      lang="he"
+                    >
+                      {sourceText.rema.hebrew}
+                    </p>
+                    {sourceText.rema?.english && (
+                      <p className="mt-3 text-sm text-muted-foreground italic border-t pt-3">
+                        {sourceText.rema.english}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {/* Commentaries */}
+                {sourceText.commentaries.length > 0 && (
+                  <div className="pt-4 border-t">
+                    <div className="text-sm font-medium mb-3">
+                      Available Commentaries
+                    </div>
+                    <div className="flex gap-2 flex-wrap">
+                      {sourceText.commentaries.map((comm) => (
+                        <Badge
+                          key={comm.code}
+                          variant={comm.has_encoding ? "default" : "outline"}
+                          className="cursor-default"
+                        >
+                          {comm.name}
+                          {comm.has_encoding && (
+                            <span className="ml-1 text-green-400">✓</span>
+                          )}
+                        </Badge>
+                      ))}
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-2">
+                      ✓ = Encoding available in corpus
+                    </p>
+                  </div>
+                )}
+
+                {/* Sefaria Link */}
+                <div className="pt-4 flex gap-2">
+                  <Button variant="outline" size="sm" asChild>
+                    <a
+                      href={sourceText.sefaria_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open in Sefaria →
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            ) : currentReference ? (
+              <div className="text-center py-8 text-muted-foreground">
+                {sourceError
+                  ? `Error: ${(sourceError as Error).message}`
+                  : "No source text available for this reference"}
+              </div>
+            ) : (
+              <div className="text-center py-8 text-muted-foreground">
+                Select a reference to view source text
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Right Panel - Encoding */}
+      <div className="flex-1 flex flex-col min-w-0">
+        <Card className="flex-1 flex flex-col min-h-0">
+          <CardHeader className="pb-3 flex-shrink-0">
+            <CardTitle className="flex items-center justify-between">
+              <span>Encoded Rules</span>
+              {encoding?.exists && (
+                <Badge variant="secondary">
+                  {encoding.files.length} file
+                  {encoding.files.length !== 1 ? "s" : ""}
+                </Badge>
+              )}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex-1 flex flex-col min-h-0">
+            {isLoading ? (
+              <div className="text-center py-8 text-muted-foreground">
+                <div className="animate-pulse">Loading encoding...</div>
+              </div>
+            ) : encoding?.exists ? (
+              <Tabs defaultValue="code" className="flex-1 flex flex-col min-h-0">
+                <TabsList className="w-full justify-start flex-shrink-0">
+                  <TabsTrigger value="code">Code</TabsTrigger>
+                  <TabsTrigger value="rules">
+                    Rules ({encoding.rules.length})
+                  </TabsTrigger>
+                  <TabsTrigger value="predicates">
+                    Predicates ({encoding.predicates_used.length})
+                  </TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="code" className="flex-1 flex flex-col mt-4 min-h-0">
+                  {/* File Selector */}
+                  {encoding.files.length > 1 && (
+                    <Select
+                      value={selectedFile || encoding.files[0]?.name}
+                      onValueChange={setSelectedFile}
+                    >
+                      <SelectTrigger className="mb-3">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {encoding.files.map((file) => (
+                          <SelectItem key={file.name} value={file.name}>
+                            {file.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+
+                  {/* Code Editor */}
+                  <div className="flex-1 min-h-0">
+                    <CodeEditor
+                      value={selectedFileContent}
+                      language="asp"
+                      height="100%"
+                      className="h-full"
+                    />
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="rules" className="flex-1 min-h-0 mt-4">
+                  <ScrollArea className="h-full">
+                    <div className="space-y-2 pr-4">
+                      {encoding.rules.map((rule, i) => (
+                        <div
+                          key={i}
+                          className="p-3 bg-slate-900 rounded-lg font-mono text-sm"
+                        >
+                          <div className="flex items-start gap-2">
+                            <Badge
+                              variant={
+                                rule.type === "fact" ? "default" : "secondary"
+                              }
+                              className="text-xs flex-shrink-0"
+                            >
+                              {rule.type}
+                            </Badge>
+                            <div className="min-w-0 flex-1">
+                              <span className="text-blue-400 break-all">
+                                {rule.head}
+                              </span>
+                              {rule.body && (
+                                <>
+                                  <span className="text-yellow-400"> :- </span>
+                                  <span className="text-slate-300 break-all">
+                                    {rule.body}
+                                  </span>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                      {encoding.rules.length === 0 && (
+                        <div className="text-center py-8 text-muted-foreground">
+                          No rules extracted
+                        </div>
+                      )}
+                    </div>
+                  </ScrollArea>
+                </TabsContent>
+
+                <TabsContent value="predicates" className="flex-1 min-h-0 mt-4">
+                  <ScrollArea className="h-full">
+                    <div className="flex flex-wrap gap-2 pr-4">
+                      {encoding.predicates_used.map((pred) => (
+                        <Badge
+                          key={pred}
+                          variant="outline"
+                          className="font-mono cursor-default hover:bg-muted"
+                        >
+                          {pred}
+                        </Badge>
+                      ))}
+                      {encoding.predicates_used.length === 0 && (
+                        <div className="text-center py-8 text-muted-foreground w-full">
+                          No predicates found
+                        </div>
+                      )}
+                    </div>
+                    <div className="mt-4 pt-4 border-t">
+                      <p className="text-xs text-muted-foreground">
+                        {encoding.predicates_used.length} unique predicates used
+                        in this encoding. Click a predicate in the Query Builder
+                        to explore its definition and usage.
+                      </p>
+                    </div>
+                  </ScrollArea>
+                </TabsContent>
+              </Tabs>
+            ) : (
+              <div className="text-center py-8 text-muted-foreground">
+                {currentReference
+                  ? encodingError
+                    ? `Error: ${(encodingError as Error).message}`
+                    : `No encoding found for ${currentReference}`
+                  : "Select a reference to view encoding"}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  )
+}
+
+export default SourcesView

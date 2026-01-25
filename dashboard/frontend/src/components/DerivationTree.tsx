@@ -6,11 +6,9 @@
  * allowing users to trace why a conclusion was reached.
  */
 
-import { useMemo, useCallback } from "react"
+import { useMemo } from "react"
 import {
   ReactFlow,
-  Node,
-  Edge,
   Background,
   Controls,
   useNodesState,
@@ -18,6 +16,7 @@ import {
   ConnectionMode,
   MarkerType,
 } from "@xyflow/react"
+import type { Node, Edge } from "@xyflow/react"
 import "@xyflow/react/dist/style.css"
 
 interface DerivationNode {
@@ -37,7 +36,7 @@ interface DerivationTreeProps {
 /**
  * Custom node colors based on depth and type.
  */
-function getNodeStyle(depth: number, isRoot: boolean, hasPremises: boolean) {
+function getNodeStyle(_depth: number, isRoot: boolean, hasPremises: boolean) {
   if (isRoot) {
     return {
       background: "#3b82f6", // Blue for root/conclusion
@@ -184,19 +183,8 @@ export function DerivationTree({ tree, atom, method }: DerivationTreeProps) {
     return { initialNodes: nodes, initialEdges: edges }
   }, [tree])
 
-  const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes)
-  const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges)
-
-  // Reset nodes/edges when tree changes
-  const resetLayout = useCallback(() => {
-    if (tree && typeof tree === "object" && Object.keys(tree).length > 0) {
-      const { nodes: newNodes, edges: newEdges } = parseTree(
-        tree as DerivationNode
-      )
-      setNodes(newNodes)
-      setEdges(newEdges)
-    }
-  }, [tree, setNodes, setEdges])
+  const [nodes, , onNodesChange] = useNodesState(initialNodes)
+  const [edges, , onEdgesChange] = useEdgesState(initialEdges)
 
   if (
     !tree ||

@@ -9,6 +9,7 @@ import { Header } from "./Header"
 import { Sidebar } from "./Sidebar"
 import { QueryView } from "@/views/QueryView"
 import { WorldsView } from "@/views/WorldsView"
+import { SourcesView } from "@/views/SourcesView"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useState } from "react"
 
@@ -33,16 +34,7 @@ export function AppShell() {
       case "worlds":
         return <WorldsView />
       case "sources":
-        return (
-          <div className="text-muted-foreground text-center py-12">
-            <div className="text-2xl mb-2">📖 Sources View</div>
-            <p className="text-sm max-w-md mx-auto">
-              Side-by-side view for verifying Hebrew source text matches the
-              encoded HLL rules. Requires Monaco Editor integration.
-            </p>
-            <p className="text-xs mt-4">Phase 2 Implementation</p>
-          </div>
-        )
+        return <SourcesView />
       case "tests":
         return (
           <div className="text-muted-foreground text-center py-12">
