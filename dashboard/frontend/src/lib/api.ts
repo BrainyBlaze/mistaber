@@ -175,7 +175,18 @@ export interface SourceTextResponse {
   sefaria_url: string
   mechaber: { hebrew: string | null; english: string | null } | null
   rema: { hebrew: string | null; english: string | null } | null
-  commentaries: Array<{ name: string; code: string; has_encoding: boolean }>
+  commentaries: Array<{
+    name: string
+    code: string
+    has_encoding: boolean
+    sefaria_ref?: string
+    sefaria_url?: string
+  }>
+  metadata?: {
+    he_title?: string
+    en_title?: string
+    api_error?: string
+  }
 }
 
 export interface CorpusReference {
