@@ -194,6 +194,16 @@ export function SourcesView() {
                   </div>
                 )}
 
+                {/* API Error Notice */}
+                {sourceText.metadata?.api_error && (
+                  <div className="p-3 border border-yellow-600/50 bg-yellow-600/10 rounded-lg">
+                    <div className="text-sm text-yellow-500">
+                      <span className="font-medium">Note:</span> Could not fetch
+                      text from Sefaria API. Using direct link instead.
+                    </div>
+                  </div>
+                )}
+
                 {/* Commentaries */}
                 {sourceText.commentaries.length > 0 && (
                   <div className="pt-4 border-t">
@@ -201,21 +211,42 @@ export function SourcesView() {
                       Available Commentaries
                     </div>
                     <div className="flex gap-2 flex-wrap">
-                      {sourceText.commentaries.map((comm) => (
-                        <Badge
-                          key={comm.code}
-                          variant={comm.has_encoding ? "default" : "outline"}
-                          className="cursor-default"
-                        >
-                          {comm.name}
-                          {comm.has_encoding && (
-                            <span className="ml-1 text-green-400">✓</span>
-                          )}
-                        </Badge>
-                      ))}
+                      {sourceText.commentaries.map((comm) =>
+                        comm.sefaria_url ? (
+                          <a
+                            key={comm.code}
+                            href={comm.sefaria_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="no-underline"
+                          >
+                            <Badge
+                              variant={comm.has_encoding ? "default" : "outline"}
+                              className="cursor-pointer hover:bg-muted transition-colors"
+                            >
+                              {comm.name}
+                              {comm.has_encoding && (
+                                <span className="ml-1 text-green-400">✓</span>
+                              )}
+                              <span className="ml-1 text-xs opacity-60">↗</span>
+                            </Badge>
+                          </a>
+                        ) : (
+                          <Badge
+                            key={comm.code}
+                            variant={comm.has_encoding ? "default" : "outline"}
+                            className="cursor-default"
+                          >
+                            {comm.name}
+                            {comm.has_encoding && (
+                              <span className="ml-1 text-green-400">✓</span>
+                            )}
+                          </Badge>
+                        )
+                      )}
                     </div>
                     <p className="text-xs text-muted-foreground mt-2">
-                      ✓ = Encoding available in corpus
+                      ✓ = Encoding available in corpus • Click to view on Sefaria
                     </p>
                   </div>
                 )}
