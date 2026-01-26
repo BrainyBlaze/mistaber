@@ -34,7 +34,7 @@ import {
 } from "@/hooks/useEngine"
 import { DerivationTree } from "@/components/DerivationTree"
 import { toast } from "sonner"
-import { FlaskConical, Play, Copy, BookOpen } from "lucide-react"
+import { FlaskConical, Play, Copy, BookOpen, Download } from "lucide-react"
 import { ViewContextMenu } from "@/components/ViewContextMenu"
 import type { ContextAction } from "@/components/ViewContextMenu"
 import { EmptyState } from "@/components/EmptyState"
@@ -42,6 +42,7 @@ import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useSSE } from "@/hooks/useSSE"
 import { api } from "@/lib/api"
+import { exportTestsPDF } from "@/lib/pdf-export"
 import type { TestResult, TestCase, TestSuiteResponse, RegressionComparison } from "@/lib/api"
 
 // Test category configuration
@@ -281,6 +282,34 @@ export function TestsView() {
                 </span>
               </div>
               <div className="flex gap-2">
+                {testResults && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      exportTestsPDF({
+                        reference: currentReference || null,
+                        total: testResults.total,
+                        passed: testResults.passed,
+                        failed: testResults.failed,
+                        skipped: testResults.skipped,
+                        pass_rate: testResults.pass_rate,
+                        results: testResults.results.map((r) => ({
+                          test_id: r.test_id,
+                          passed: r.passed,
+                          category: tests.find((t) => t.id === r.test_id)?.category,
+                          diagnosis: r.diagnosis,
+                        })),
+                      })
+                      toast.success("Report exported", {
+                        description: "PDF saved to your downloads folder.",
+                      })
+                    }}
+                  >
+                    <Download className="size-3.5" />
+                    Export PDF
+                  </Button>
+                )}
                 <Button
                   onClick={() => {
                     if (isStreaming) {
