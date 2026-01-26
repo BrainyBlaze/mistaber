@@ -9,6 +9,7 @@
 
 import { Header } from "./Header"
 import { Sidebar } from "./Sidebar"
+import { StatusBar } from "./StatusBar"
 import { QueryView } from "@/views/QueryView"
 import { WorldsView } from "@/views/WorldsView"
 import { SourcesView } from "@/views/SourcesView"
@@ -132,7 +133,7 @@ export function AppShell() {
         <main className="flex-1 overflow-auto p-4">{renderView()}</main>
       </div>
 
-      {/* StatusBar will be rendered here in Task 6.4 */}
+      <StatusBar />
 
       <KeyboardShortcutsDialog
         open={shortcutsDialogOpen}

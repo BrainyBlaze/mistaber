@@ -38,6 +38,10 @@ interface DashboardState {
   toggleSidebar: () => void
   bottomPanelHeight: number
   setBottomPanelHeight: (height: number) => void
+
+  // Save tracking
+  lastSavedAt: number | null
+  setLastSavedAt: (ts: number) => void
 }
 
 export const useDashboardStore = create<DashboardState>()(
@@ -71,6 +75,10 @@ export const useDashboardStore = create<DashboardState>()(
         set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
       bottomPanelHeight: 200,
       setBottomPanelHeight: (height) => set({ bottomPanelHeight: height }),
+
+      // Save tracking
+      lastSavedAt: null,
+      setLastSavedAt: (ts) => set({ lastSavedAt: ts }),
     }),
     {
       name: "mistaber-dashboard",
@@ -79,6 +87,7 @@ export const useDashboardStore = create<DashboardState>()(
         queryHistory: state.queryHistory,
         sidebarCollapsed: state.sidebarCollapsed,
         bottomPanelHeight: state.bottomPanelHeight,
+        lastSavedAt: state.lastSavedAt,
       }),
     }
   )
