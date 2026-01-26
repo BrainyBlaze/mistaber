@@ -8,6 +8,7 @@
  */
 
 import { Header } from "./Header"
+import { ConnectionBanner } from "@/components/ConnectionBanner"
 import { ResizableLayout } from "./ResizableLayout"
 import { Sidebar } from "./Sidebar"
 import { StatusBar } from "./StatusBar"
@@ -127,6 +128,7 @@ export function AppShell() {
         onWorldChange={setCurrentWorld}
         onShowShortcuts={handleShowShortcuts}
       />
+      <ConnectionBanner />
 
       <div className="flex-1 overflow-hidden">
         <ResizableLayout
