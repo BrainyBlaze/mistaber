@@ -34,6 +34,8 @@ import {
 import { DerivationTree } from "@/components/DerivationTree"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { downloadJson } from "@/lib/download"
+import { exportQueryPDF } from "@/lib/pdf-export"
+import { exportAsYAML } from "@/lib/yaml-export"
 import type { Predicate } from "@/lib/api"
 
 // Argument configuration for the query builder
@@ -718,27 +720,63 @@ tavlin(m1, false)."
                     {queryMutation.data.count} results
                   </Badge>
                 </span>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    const exportData = {
-                      export_type: "query_results",
-                      export_version: "1.0",
-                      exported_at: new Date().toISOString(),
-                      query: {
-                        pattern: generatedPattern,
+                <div className="flex gap-1">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      const exportData = {
+                        export_type: "query_results",
+                        export_version: "1.0",
+                        exported_at: new Date().toISOString(),
+                        query: {
+                          pattern: generatedPattern,
+                          world: currentWorld,
+                        },
+                        results: queryMutation.data?.results ?? [],
+                        count: queryMutation.data?.count ?? 0,
+                      }
+                      const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, "-")
+                      downloadJson(exportData, `query_results_${timestamp}.json`)
+                    }}
+                  >
+                    JSON
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      if (!queryMutation.data) return
+                      exportQueryPDF({
+                        pattern: generatedPattern || rawPattern,
                         world: currentWorld,
-                      },
-                      results: queryMutation.data?.results ?? [],
-                      count: queryMutation.data?.count ?? 0,
-                    }
-                    const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, "-")
-                    downloadJson(exportData, `query_results_${timestamp}.json`)
-                  }}
-                >
-                  Export
-                </Button>
+                        results: queryMutation.data.results,
+                        count: queryMutation.data.count,
+                        timestamp: new Date().toISOString(),
+                      })
+                    }}
+                  >
+                    PDF
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      if (!queryMutation.data) return
+                      exportAsYAML(
+                        {
+                          pattern: generatedPattern || rawPattern,
+                          world: currentWorld,
+                          ...queryMutation.data,
+                          exported_at: new Date().toISOString(),
+                        },
+                        `query-results.yaml`,
+                      )
+                    }}
+                  >
+                    YAML
+                  </Button>
+                </div>
               </CardTitle>
             </CardHeader>
             <CardContent>
