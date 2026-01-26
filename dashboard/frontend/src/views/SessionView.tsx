@@ -20,6 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { toast } from "sonner"
 import { FileCheck } from "lucide-react"
 import { EmptyState } from "@/components/EmptyState"
 import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
@@ -63,13 +64,22 @@ export function SessionView() {
 
   const handleCreateSession = () => {
     if (currentReference) {
-      createSession.mutate(currentReference)
+      createSession.mutate(currentReference, {
+        onSuccess: (session) => {
+          setSelectedSessionId(session.id)
+          toast.success(`Session created for ${currentReference}`)
+        },
+        onError: (error) => {
+          toast.error("Failed to create session", { description: error.message })
+        },
+      })
     }
   }
 
   const handleResumeSession = (sessionId: string, reference: string) => {
     setSelectedSessionId(sessionId)
     setCurrentReference(reference)
+    toast.info(`Resumed session for ${reference}`)
   }
 
   const handleExportJson = () => {

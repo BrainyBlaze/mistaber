@@ -39,6 +39,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { toast } from "sonner"
 import { ClipboardCheck } from "lucide-react"
 import { EmptyState } from "@/components/EmptyState"
 import { CardSkeleton } from "@/components/skeletons/CardSkeleton"
@@ -165,6 +166,10 @@ export function ChecklistView() {
       onSuccess: (session) => {
         setSelectedSessionId(session.id)
         queryClient.invalidateQueries({ queryKey: ["sessions"] })
+        toast.success(`Session created for ${currentReference}`)
+      },
+      onError: (error) => {
+        toast.error("Failed to create session", { description: error.message })
       },
     })
   }
@@ -180,6 +185,10 @@ export function ChecklistView() {
             queryClient.invalidateQueries({
               queryKey: ["session", selectedSessionId],
             })
+            toast.success("Checklist updated")
+          },
+          onError: (error) => {
+            toast.error("Failed to update checklist", { description: error.message })
           },
         }
       )
@@ -205,6 +214,10 @@ export function ChecklistView() {
           setApprovalNotes("")
           queryClient.invalidateQueries({ queryKey: ["session", selectedSessionId] })
           queryClient.invalidateQueries({ queryKey: ["sessions"] })
+          toast.success("Session approved")
+        },
+        onError: (error) => {
+          toast.error("Failed to approve session", { description: error.message })
         },
       }
     )
@@ -221,6 +234,10 @@ export function ChecklistView() {
           setApprovalNotes("")
           queryClient.invalidateQueries({ queryKey: ["session", selectedSessionId] })
           queryClient.invalidateQueries({ queryKey: ["sessions"] })
+          toast.success("Session rejected")
+        },
+        onError: (error) => {
+          toast.error("Failed to reject session", { description: error.message })
         },
       }
     )

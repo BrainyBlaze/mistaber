@@ -33,6 +33,7 @@ import {
   useArtifacts,
 } from "@/hooks/useEngine"
 import { DerivationTree } from "@/components/DerivationTree"
+import { toast } from "sonner"
 import { FlaskConical } from "lucide-react"
 import { EmptyState } from "@/components/EmptyState"
 import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
@@ -160,11 +161,21 @@ export function TestsView() {
         setStreamProgress(null)
         stopSSE()
         compareRegression(results)
+        if (data.failed > 0) {
+          toast.error(`Tests completed: ${data.passed}/${data.total} passed`, {
+            description: `${data.failed} failed, ${data.skipped} skipped`,
+          })
+        } else {
+          toast.success(`Tests completed: ${data.passed}/${data.total} passed`, {
+            description: data.skipped > 0 ? `${data.skipped} skipped` : undefined,
+          })
+        }
       },
       "test:error": (data) => {
         console.error("SSE test error:", data.error)
         setStreamProgress(null)
         stopSSE()
+        toast.error("Test run failed", { description: data.error })
       },
     },
   })
@@ -200,6 +211,16 @@ export function TestsView() {
     runSingleTestMutation.mutate(testId, {
       onSuccess: (result) => {
         setSelectedTest(result)
+        if (result.passed) {
+          toast.success(`Test passed: ${testId}`)
+        } else {
+          toast.error(`Test failed: ${testId}`, {
+            description: result.diagnosis || undefined,
+          })
+        }
+      },
+      onError: (error) => {
+        toast.error("Test run failed", { description: error.message })
       },
     })
   }
