@@ -35,7 +35,8 @@ import {
 import { DerivationTree } from "@/components/DerivationTree"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useSSE } from "@/hooks/useSSE"
-import type { TestResult, TestCase, TestSuiteResponse } from "@/lib/api"
+import { api } from "@/lib/api"
+import type { TestResult, TestCase, TestSuiteResponse, RegressionComparison } from "@/lib/api"
 
 // Test category configuration
 const CATEGORIES = [
@@ -74,6 +75,20 @@ export function TestsView() {
   } | null>(null)
 
   const [streamResults, setStreamResults] = useState<TestSuiteResponse | null>(null)
+  const [regression, setRegression] = useState<RegressionComparison | null>(null)
+
+  const compareRegression = async (results: TestSuiteResponse) => {
+    const ref = currentReference || "all"
+    try {
+      const comparison = await api.compareWithBaseline(ref, results)
+      setRegression(comparison)
+      // Save to history automatically
+      await api.saveTestResults(ref, results)
+    } catch {
+      // No baseline yet, that's fine
+      setRegression(null)
+    }
+  }
 
   const apiBase = import.meta.env.VITE_API_BASE || "http://localhost:8080/api"
 
@@ -130,16 +145,18 @@ export function TestsView() {
         })
       },
       "test:complete": (data) => {
-        setStreamResults({
+        const results: TestSuiteResponse = {
           total: data.total,
           passed: data.passed,
           failed: data.failed,
           skipped: data.skipped,
           pass_rate: data.pass_rate,
           results: data.results,
-        })
+        }
+        setStreamResults(results)
         setStreamProgress(null)
         stopSSE()
+        compareRegression(results)
       },
       "test:error": (data) => {
         console.error("SSE test error:", data.error)
@@ -328,6 +345,103 @@ export function TestsView() {
                 value={testResults.pass_rate}
                 className="mt-4 h-2"
               />
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Regression Analysis */}
+        {regression && (
+          <Card className={`mb-4 flex-shrink-0 ${regression.has_regressions ? "border-red-500" : regression.has_baseline ? "border-green-500" : ""}`}>
+            <CardHeader className="pb-2">
+              <CardTitle className="flex items-center gap-2 text-lg">
+                Regression Analysis
+                {regression.has_regressions ? (
+                  <Badge className="bg-red-600">Regressions Detected</Badge>
+                ) : regression.has_baseline ? (
+                  <Badge className="bg-green-600">No Regressions</Badge>
+                ) : (
+                  <Badge variant="outline">No Baseline</Badge>
+                )}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {regression.has_baseline ? (
+                <>
+                  <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <span className="text-muted-foreground">Baseline: </span>
+                      <span className="font-medium">{regression.baseline_pass_rate}%</span>
+                      {regression.baseline_timestamp && (
+                        <span className="text-xs text-muted-foreground ml-1">
+                          ({new Date(regression.baseline_timestamp).toLocaleDateString()})
+                        </span>
+                      )}
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Current: </span>
+                      <span className="font-medium">{regression.current_pass_rate}%</span>
+                    </div>
+                  </div>
+
+                  {regression.new_failures.length > 0 && (
+                    <div className="p-2 bg-red-500/10 rounded">
+                      <div className="text-sm font-medium text-red-500 mb-1">
+                        New Failures ({regression.new_failures.length})
+                      </div>
+                      {regression.new_failures.map((id) => (
+                        <div key={id} className="text-xs font-mono text-red-400">
+                          {id}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {regression.new_passes.length > 0 && (
+                    <div className="p-2 bg-green-500/10 rounded">
+                      <div className="text-sm font-medium text-green-500 mb-1">
+                        Newly Passing ({regression.new_passes.length})
+                      </div>
+                      {regression.new_passes.map((id) => (
+                        <div key={id} className="text-xs font-mono text-green-400">
+                          {id}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="flex gap-2 pt-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        if (testResults) {
+                          api.saveTestBaseline(currentReference || "all", testResults).then(() => {
+                            compareRegression(testResults)
+                          })
+                        }
+                      }}
+                    >
+                      Update Baseline
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <span>{regression.message}</span>
+                  <Button
+                    size="sm"
+                    onClick={() => {
+                      if (testResults) {
+                        api.saveTestBaseline(currentReference || "all", testResults).then(() => {
+                          compareRegression(testResults)
+                        })
+                      }
+                    }}
+                  >
+                    Save as Baseline
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
         )}
