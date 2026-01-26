@@ -34,7 +34,9 @@ import {
 } from "@/hooks/useEngine"
 import { DerivationTree } from "@/components/DerivationTree"
 import { toast } from "sonner"
-import { FlaskConical } from "lucide-react"
+import { FlaskConical, Play, Copy, BookOpen } from "lucide-react"
+import { ViewContextMenu } from "@/components/ViewContextMenu"
+import type { ContextAction } from "@/components/ViewContextMenu"
 import { EmptyState } from "@/components/EmptyState"
 import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
 import { useDashboardStore } from "@/stores/dashboardStore"
@@ -542,53 +544,77 @@ export function TestsView() {
                         </CollapsibleTrigger>
                         <CollapsibleContent>
                           <div className="ml-4 mt-2 space-y-1">
-                            {catTests.map((test) => (
-                              <div
-                                key={test.id}
-                                className={`flex items-center justify-between p-2 rounded cursor-pointer hover:bg-muted/50 transition-colors ${
-                                  selectedTest?.test_id === test.id
-                                    ? "bg-muted"
-                                    : ""
-                                }`}
-                                onClick={() => {
-                                  const result = resultsById[test.id]
-                                  if (result) {
-                                    setSelectedTest(result)
-                                  } else {
-                                    handleRunSingle(test.id)
-                                  }
-                                }}
-                              >
-                                <div className="flex-1 min-w-0">
-                                  <div className="flex items-center gap-2">
-                                    <span className="font-mono text-xs text-muted-foreground">
-                                      {test.id}
-                                    </span>
-                                    {getStatusBadge(test.id)}
-                                  </div>
-                                  <div className="text-sm truncate">
-                                    {test.name}
-                                  </div>
-                                  {test.reference && (
-                                    <div className="text-xs text-muted-foreground">
-                                      {test.reference}
+                            {catTests.map((test) => {
+                              const testActions: ContextAction[] = [
+                                {
+                                  label: "Run This Test",
+                                  icon: Play,
+                                  onClick: () => handleRunSingle(test.id),
+                                },
+                                {
+                                  label: "Copy Test ID",
+                                  icon: Copy,
+                                  onClick: () => navigator.clipboard.writeText(test.id),
+                                },
+                                {
+                                  label: "View Source",
+                                  icon: BookOpen,
+                                  onClick: () => {
+                                    if (test.reference) setCurrentReference(test.reference)
+                                  },
+                                  disabled: !test.reference,
+                                  separator: true,
+                                },
+                              ]
+                              return (
+                                <ViewContextMenu key={test.id} actions={testActions}>
+                                  <div
+                                    className={`flex items-center justify-between p-2 rounded cursor-pointer hover:bg-muted/50 transition-colors ${
+                                      selectedTest?.test_id === test.id
+                                        ? "bg-muted"
+                                        : ""
+                                    }`}
+                                    onClick={() => {
+                                      const result = resultsById[test.id]
+                                      if (result) {
+                                        setSelectedTest(result)
+                                      } else {
+                                        handleRunSingle(test.id)
+                                      }
+                                    }}
+                                  >
+                                    <div className="flex-1 min-w-0">
+                                      <div className="flex items-center gap-2">
+                                        <span className="font-mono text-xs text-muted-foreground">
+                                          {test.id}
+                                        </span>
+                                        {getStatusBadge(test.id)}
+                                      </div>
+                                      <div className="text-sm truncate">
+                                        {test.name}
+                                      </div>
+                                      {test.reference && (
+                                        <div className="text-xs text-muted-foreground">
+                                          {test.reference}
+                                        </div>
+                                      )}
                                     </div>
-                                  )}
-                                </div>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  className="ml-2 flex-shrink-0"
-                                  onClick={(e) => {
-                                    e.stopPropagation()
-                                    handleRunSingle(test.id)
-                                  }}
-                                  disabled={runSingleTestMutation.isPending}
-                                >
-                                  ▶
-                                </Button>
-                              </div>
-                            ))}
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="ml-2 flex-shrink-0"
+                                      onClick={(e) => {
+                                        e.stopPropagation()
+                                        handleRunSingle(test.id)
+                                      }}
+                                      disabled={runSingleTestMutation.isPending}
+                                    >
+                                      ▶
+                                    </Button>
+                                  </div>
+                                </ViewContextMenu>
+                              )
+                            })}
                           </div>
                         </CollapsibleContent>
                       </Collapsible>

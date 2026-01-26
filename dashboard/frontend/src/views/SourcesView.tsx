@@ -23,7 +23,9 @@ import {
 } from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CodeEditor } from "@/components/CodeEditor"
-import { BookOpen } from "lucide-react"
+import { BookOpen, Copy, Clipboard, ExternalLink } from "lucide-react"
+import { ViewContextMenu } from "@/components/ViewContextMenu"
+import type { ContextAction } from "@/components/ViewContextMenu"
 import { EmptyState } from "@/components/EmptyState"
 import { ErrorState } from "@/components/ErrorState"
 import { TextBlockSkeleton } from "@/components/skeletons/TextBlockSkeleton"
@@ -208,7 +210,37 @@ export function SourcesView() {
             ) : sourceText ? (
               <div className="space-y-4">
                 {/* Mechaber Text */}
-                <div className="p-4 border rounded-lg bg-card">
+                {(() => {
+                  const sourceActions: ContextAction[] = sourceText ? [
+                    {
+                      label: "Copy Hebrew Text",
+                      icon: Copy,
+                      onClick: () => {
+                        if (sourceText.mechaber?.hebrew) {
+                          navigator.clipboard.writeText(sourceText.mechaber.hebrew)
+                        }
+                      },
+                      disabled: !sourceText.mechaber?.hebrew,
+                    },
+                    {
+                      label: "Copy Reference",
+                      icon: Clipboard,
+                      onClick: () => {
+                        if (currentReference) navigator.clipboard.writeText(currentReference)
+                      },
+                    },
+                    {
+                      label: "Open on Sefaria",
+                      icon: ExternalLink,
+                      onClick: () => {
+                        if (sourceText.sefaria_url) window.open(sourceText.sefaria_url, "_blank")
+                      },
+                      separator: true,
+                    },
+                  ] : []
+                  return (
+                    <ViewContextMenu actions={sourceActions}>
+                      <div className="p-4 border rounded-lg bg-card">
                   <div className="flex items-center gap-2 mb-3">
                     <Badge className="bg-status-info">Mechaber</Badge>
                     <span className="text-sm text-muted-foreground">
@@ -256,7 +288,10 @@ export function SourcesView() {
                       {sourceText.mechaber.english}
                     </p>
                   )}
-                </div>
+                      </div>
+                    </ViewContextMenu>
+                  )
+                })()}
 
                 {/* Rema Text */}
                 {sourceText.rema?.hebrew && (
