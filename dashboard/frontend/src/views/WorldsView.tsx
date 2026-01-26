@@ -199,7 +199,7 @@ export function WorldsView() {
       <div className="flex-1 space-y-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center justify-between">
+            <CardTitle className="text-sm font-semibold flex items-center justify-between">
               <span>Kripke World Hierarchy</span>
               <div className="flex gap-2 text-sm font-normal">
                 <Badge variant="outline" className="bg-status-info-soft">
@@ -240,7 +240,7 @@ export function WorldsView() {
         {/* World Grid */}
         <Card>
           <CardHeader>
-            <CardTitle>All Worlds</CardTitle>
+            <CardTitle className="text-sm font-semibold">All Worlds</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -300,7 +300,7 @@ export function WorldsView() {
             {selectedWorld ? (
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg">
+                  <CardTitle className="text-sm font-semibold">
                     {WORLD_NAMES[selectedWorld.id] || selectedWorld.name}
                   </CardTitle>
                 </CardHeader>
@@ -426,7 +426,7 @@ export function WorldsView() {
           <TabsContent value="compare">
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Compare Worlds</CardTitle>
+                <CardTitle className="text-sm font-semibold">Compare Worlds</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
@@ -486,7 +486,7 @@ export function WorldsView() {
         {queryMutation.data && (
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm flex items-center justify-between">
+              <CardTitle className="text-sm font-semibold flex items-center justify-between">
                 Query Results
                 <Badge variant="secondary">{queryMutation.data.count}</Badge>
               </CardTitle>
@@ -517,7 +517,7 @@ export function WorldsView() {
         {diffMutation.data && (
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm">World Diff</CardTitle>
+              <CardTitle className="text-sm font-semibold">World Diff</CardTitle>
             </CardHeader>
             <CardContent>
               <WorldDiff

@@ -221,7 +221,7 @@ export function CoverageView() {
           {/* Section Breakdown */}
           <Card className="h-full">
             <CardHeader className="pb-2">
-              <CardTitle className="text-lg">Section Progress</CardTitle>
+              <CardTitle className="text-sm font-semibold">Section Progress</CardTitle>
             </CardHeader>
             <CardContent>
               {sectionsLoading ? (
@@ -277,7 +277,7 @@ export function CoverageView() {
         <div className="space-y-4">
           <Card className="h-full flex flex-col">
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center justify-between text-lg">
+              <CardTitle className="flex items-center justify-between text-sm font-semibold">
                 <span>Siman Heatmap</span>
                 <Select
                   value={selectedSection || "all"}
@@ -388,7 +388,7 @@ export function CoverageView() {
           {/* Siman Details */}
           <Card className="flex-1">
             <CardHeader className="pb-2">
-              <CardTitle className="text-lg">
+              <CardTitle className="text-sm font-semibold">
                 {selectedSiman ? `Siman ${selectedSiman}` : "Siman Details"}
               </CardTitle>
             </CardHeader>
@@ -459,7 +459,7 @@ export function CoverageView() {
           {/* Quality Metrics */}
           <Card className="shadow-none bg-muted/30 border-transparent">
             <CardHeader className="pb-2">
-              <CardTitle className="text-lg">Quality Metrics</CardTitle>
+              <CardTitle className="text-sm font-semibold">Quality Metrics</CardTitle>
             </CardHeader>
             <CardContent>
               {metricsLoading ? (
@@ -531,7 +531,7 @@ export function CoverageView() {
           {/* Activity Timeline */}
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-lg">Activity Timeline</CardTitle>
+              <CardTitle className="text-sm font-semibold">Activity Timeline</CardTitle>
             </CardHeader>
             <CardContent>
               {timelineLoading ? (

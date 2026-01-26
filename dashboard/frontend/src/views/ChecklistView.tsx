@@ -237,7 +237,7 @@ export function ChecklistView() {
         {/* Reference & Session Selection */}
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-lg">Session</CardTitle>
+            <CardTitle className="text-sm font-semibold">Session</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {/* Reference selector */}
@@ -320,7 +320,7 @@ export function ChecklistView() {
         {progress && currentSession && (
           <Card className="shadow-none bg-muted/30 border-transparent">
             <CardHeader className="pb-2">
-              <CardTitle className="text-lg flex items-center justify-between">
+              <CardTitle className="text-sm font-semibold flex items-center justify-between">
                 Progress
                 <Badge
                   variant={

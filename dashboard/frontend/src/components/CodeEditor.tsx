@@ -89,7 +89,7 @@ export function CodeEditor({
               <div
                 key={i}
                 className={cn(
-                  "hover:bg-slate-800/30",
+                  "hover:bg-slate-800/30 transition-colors",
                   highlightedLines?.includes(i) && "bg-yellow-400/10 border-l-2 border-yellow-400",
                 )}
                 onClick={() => onLineClick?.(i)}

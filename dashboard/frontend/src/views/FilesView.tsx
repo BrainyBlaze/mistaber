@@ -80,7 +80,7 @@ export function FilesView() {
                   })
                   .map(([group, refs]) => (
                     <Collapsible key={group} defaultOpen={refs.length <= 5}>
-                      <CollapsibleTrigger className="flex items-center gap-2 w-full py-1.5 px-2 rounded hover:bg-muted text-sm font-medium">
+                      <CollapsibleTrigger className="flex items-center gap-2 w-full py-1.5 px-2 rounded hover:bg-muted text-sm font-medium transition-colors">
                         <span className="text-xs text-muted-foreground">▶</span>
                         {group}
                         <Badge variant="secondary" className="ml-auto text-xs">
@@ -202,7 +202,7 @@ export function FilesView() {
                 {encoding.rules.length > 0 && (
                   <Card>
                     <CardHeader className="pb-2">
-                      <CardTitle className="text-sm">
+                      <CardTitle className="text-sm font-semibold">
                         Extracted Rules ({encoding.rules.length})
                       </CardTitle>
                     </CardHeader>

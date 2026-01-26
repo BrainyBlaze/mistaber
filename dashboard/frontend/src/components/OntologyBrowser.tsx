@@ -156,7 +156,7 @@ export function OntologyBrowser({
           <ScrollArea className="flex-1" style={{ maxHeight: "400px" }}>
             {Object.entries(grouped).map(([category, preds]) => (
               <Collapsible key={category} defaultOpen>
-                <CollapsibleTrigger className="flex items-center gap-2 py-1 px-1 w-full text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider hover:text-foreground">
+                <CollapsibleTrigger className="flex items-center gap-2 py-1 px-1 w-full text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider hover:text-foreground transition-colors">
                   {CATEGORY_CONFIG[category]?.label || category}
                   <Badge variant="outline" className="text-xs">
                     {preds.length}
