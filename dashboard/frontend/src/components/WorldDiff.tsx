@@ -149,7 +149,7 @@ export function WorldDiff({ data, worldNames = {} }: WorldDiffProps) {
 
       {/* Shared atoms (collapsible) */}
       <details className="border rounded-lg">
-        <summary className="p-2 text-sm cursor-pointer hover:bg-muted">
+        <summary className="p-2 text-sm cursor-pointer hover:bg-muted transition-colors">
           Shared atoms ({data.shared_count})
         </summary>
         <ScrollArea className="h-[150px]">

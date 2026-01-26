@@ -323,7 +323,7 @@ export function SessionView() {
             {/* Checklist detail */}
             <Card className="flex-1">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">Checklist Items</CardTitle>
+                <CardTitle className="text-sm font-semibold">Checklist Items</CardTitle>
               </CardHeader>
               <CardContent className="p-0">
                 <ScrollArea className="h-[calc(100%-3rem)]">
@@ -392,7 +392,7 @@ export function SessionView() {
             {selectedSession.notes && (
               <Card>
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm">
+                  <CardTitle className="text-sm font-semibold">
                     {selectedSession.status === "approved"
                       ? "Approval Notes"
                       : selectedSession.status === "rejected"

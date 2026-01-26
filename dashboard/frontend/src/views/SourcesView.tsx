@@ -167,7 +167,7 @@ export function SourcesView() {
       <div className="flex-1 flex flex-col min-w-0">
         <Card className="flex-1 flex flex-col min-h-0">
           <CardHeader className="pb-3 flex-shrink-0">
-            <CardTitle className="flex items-center justify-between">
+            <CardTitle className="text-sm font-semibold flex items-center justify-between">
               <span>Hebrew Source</span>
               <Select
                 value={currentReference || ""}
@@ -378,7 +378,7 @@ export function SourcesView() {
       <div className="flex-1 flex flex-col min-w-0">
         <Card className="flex-1 flex flex-col min-h-0">
           <CardHeader className="pb-3 flex-shrink-0">
-            <CardTitle className="flex items-center justify-between">
+            <CardTitle className="text-sm font-semibold flex items-center justify-between">
               <span>Encoded Rules</span>
               {encoding?.exists && (
                 <Badge variant="secondary">
@@ -499,7 +499,7 @@ export function SourcesView() {
                         <Badge
                           key={pred}
                           variant="outline"
-                          className="font-mono cursor-default hover:bg-muted"
+                          className="font-mono cursor-default hover:bg-muted transition-colors"
                         >
                           {pred}
                         </Badge>

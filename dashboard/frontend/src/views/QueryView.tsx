@@ -212,7 +212,7 @@ export function QueryView() {
       {/* Ontology Browser Sidebar */}
       <Card className="w-72 flex-shrink-0">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-medium">
+          <CardTitle className="text-sm font-semibold">
             Ontology Browser
           </CardTitle>
         </CardHeader>
@@ -265,7 +265,7 @@ export function QueryView() {
           <TabsContent value="builder" className="space-y-4">
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">
+                <CardTitle className="text-sm font-semibold">
                   {selectedPredicate ? (
                     <>
                       <span className="font-mono">{selectedPredicate.name}</span>
@@ -446,7 +446,7 @@ export function QueryView() {
           <TabsContent value="raw">
             <Card>
               <CardHeader>
-                <CardTitle>Raw ASP Pattern</CardTitle>
+                <CardTitle className="text-sm font-semibold">Raw ASP Pattern</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <Input
@@ -473,7 +473,7 @@ export function QueryView() {
                     <Badge
                       key={q}
                       variant="outline"
-                      className="cursor-pointer hover:bg-secondary"
+                      className="cursor-pointer hover:bg-secondary transition-colors"
                       onClick={() => {
                         setRawPattern(q)
                         setUseRawPattern(true)
@@ -491,7 +491,7 @@ export function QueryView() {
           <TabsContent value="analyze">
             <Card>
               <CardHeader>
-                <CardTitle>Scenario Analysis (Push Mode)</CardTitle>
+                <CardTitle className="text-sm font-semibold">Scenario Analysis (Push Mode)</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
@@ -525,7 +525,7 @@ tavlin(m1, false)."
           <TabsContent value="history">
             <Card>
               <CardHeader>
-                <CardTitle>Recent Queries</CardTitle>
+                <CardTitle className="text-sm font-semibold">Recent Queries</CardTitle>
               </CardHeader>
               <CardContent>
                 {queryHistory.length === 0 ? (
@@ -538,7 +538,7 @@ tavlin(m1, false)."
                       {queryHistory.map((item) => (
                         <div
                           key={item.id}
-                          className="flex items-center justify-between p-2 hover:bg-muted rounded cursor-pointer"
+                          className="flex items-center justify-between p-2 hover:bg-muted rounded cursor-pointer transition-colors"
                           onClick={() => {
                             setRawPattern(item.pattern)
                             setUseRawPattern(true)
@@ -648,7 +648,7 @@ tavlin(m1, false)."
         {queryMutation.data && (
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center justify-between">
+              <CardTitle className="text-sm font-semibold flex items-center justify-between">
                 <span className="flex items-center gap-2">
                   Query Results
                   <Badge variant="secondary">
@@ -740,7 +740,7 @@ tavlin(m1, false)."
         {compareMutation.data && (
           <Card>
             <CardHeader>
-              <CardTitle>Compare Results</CardTitle>
+              <CardTitle className="text-sm font-semibold">Compare Results</CardTitle>
             </CardHeader>
             <CardContent>
               <ScrollArea className="h-[300px]">
@@ -786,7 +786,7 @@ tavlin(m1, false)."
         {analyzeMutation.data && (
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center justify-between">
+              <CardTitle className="text-sm font-semibold flex items-center justify-between">
                 Analyze Results
                 <Badge variant="secondary">
                   {analyzeMutation.data.atoms.length} atoms derived
@@ -828,7 +828,7 @@ tavlin(m1, false)."
         {explainMutation.data && (
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center justify-between">
+              <CardTitle className="text-sm font-semibold flex items-center justify-between">
                 Explanation
                 <Badge variant={explainMutation.data.holds ? "default" : "secondary"}>
                   {explainMutation.data.holds ? "HOLDS" : "DOES NOT HOLD"}

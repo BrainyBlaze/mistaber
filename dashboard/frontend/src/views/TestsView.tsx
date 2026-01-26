@@ -355,7 +355,7 @@ export function TestsView() {
         {regression && (
           <Card className={`mb-3 flex-shrink-0 ${regression.has_regressions ? "border-t-2 border-t-status-error" : regression.has_baseline ? "border-t-2 border-t-status-success" : ""}`}>
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-lg">
+              <CardTitle className="flex items-center gap-2 text-sm font-semibold">
                 Regression Analysis
                 {regression.has_regressions ? (
                   <Badge className="bg-status-error">Regressions Detected</Badge>
@@ -585,7 +585,7 @@ export function TestsView() {
       <div className="w-[450px] flex-shrink-0">
         <Card className="h-full flex flex-col">
           <CardHeader className="pb-2 flex-shrink-0">
-            <CardTitle className="text-lg">
+            <CardTitle className="text-sm font-semibold">
               {selectedTest ? "Test Result" : "Select a Test"}
             </CardTitle>
           </CardHeader>
