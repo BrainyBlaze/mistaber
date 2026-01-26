@@ -11,6 +11,8 @@ import {
   TooltipTrigger,
   TooltipContent,
 } from "@/components/ui/tooltip"
+import { Separator } from "@/components/ui/separator"
+import { Globe, Keyboard } from "lucide-react"
 
 interface HeaderProps {
   currentReference: string
@@ -36,16 +38,36 @@ export function Header({
   onShowShortcuts,
 }: HeaderProps) {
   return (
-    <header className="h-14 border-b bg-background px-4 flex items-center justify-between">
-      <div className="flex items-center gap-4">
-        <h1 className="text-lg font-semibold">Mistaber Validator</h1>
-        <span className="text-muted-foreground">{currentReference}</span>
+    <header className="h-12 border-b bg-background/80 backdrop-blur-sm px-4 flex items-center justify-between">
+      {/* Left: Brand + Reference */}
+      <div className="flex items-center gap-3">
+        {/* Logo mark */}
+        <div className="size-7 rounded-md bg-primary flex items-center justify-center">
+          <span className="text-primary-foreground text-sm font-bold leading-none">
+            מ
+          </span>
+        </div>
+
+        {/* Brand name — two lines */}
+        <div className="flex flex-col leading-none">
+          <span className="text-sm font-semibold">Mistaber</span>
+          <span className="text-[10px] text-muted-foreground">Validator</span>
+        </div>
+
+        {/* Vertical separator */}
+        <Separator orientation="vertical" className="h-5" />
+
+        {/* Reference as mono code badge */}
+        <span className="text-xs font-mono bg-muted px-2 py-0.5 rounded">
+          {currentReference}
+        </span>
       </div>
 
+      {/* Right: World selector + Help */}
       <div className="flex items-center gap-2">
-        <span className="text-sm text-muted-foreground">World:</span>
+        <Globe className="size-3.5 text-muted-foreground" />
         <Select value={currentWorld} onValueChange={onWorldChange}>
-          <SelectTrigger className="w-40">
+          <SelectTrigger className="w-36 h-7 text-xs">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -62,11 +84,11 @@ export function Header({
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
-                size="icon-sm"
+                size="icon-xs"
                 onClick={onShowShortcuts}
                 aria-label="Keyboard shortcuts"
               >
-                <span className="text-sm font-medium">?</span>
+                <Keyboard className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent>
