@@ -223,7 +223,7 @@ export function SessionView() {
         {selectedSessionId && selectedSession ? (
           <>
             {/* Session header */}
-            <Card>
+            <Card className="shadow-none bg-muted/30 border-transparent">
               <CardContent className="py-4">
                 <div className="flex items-center justify-between mb-3">
                   <div>

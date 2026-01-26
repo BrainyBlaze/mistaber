@@ -229,7 +229,7 @@ export function QueryView() {
       {/* Main Query Builder Area */}
       <div className="flex-1 space-y-4">
         {/* World Context Selector */}
-        <Card>
+        <Card className="shadow-none bg-muted/30 border-transparent">
           <CardContent className="py-3">
             <div className="flex items-center gap-4">
               <Label className="whitespace-nowrap">World Context:</Label>
@@ -798,7 +798,7 @@ tavlin(m1, false)."
                 World: {analyzeMutation.data.world}
               </div>
               {analyzeMutation.data.filtered && (
-                <div className="mb-4">
+                <div className="mb-3">
                   <div className="text-sm font-medium mb-1">
                     Filtered ({analyzeMutation.data.filtered.length})
                   </div>

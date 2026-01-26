@@ -232,7 +232,7 @@ export function TestsView() {
       {/* Left Panel - Test Suite */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Header with controls */}
-        <Card className="mb-4 flex-shrink-0">
+        <Card className="mb-3 flex-shrink-0 shadow-none bg-muted/30 border-transparent">
           <CardContent className="py-4">
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-4">
@@ -278,7 +278,7 @@ export function TestsView() {
 
         {/* Live Progress Panel */}
         {streamProgress && (
-          <Card className="mb-4 flex-shrink-0">
+          <Card className="mb-3 flex-shrink-0 border-t-2 border-t-status-info">
             <CardContent className="py-4 space-y-2">
               <div className="flex items-center justify-between text-sm">
                 <span>
@@ -315,7 +315,7 @@ export function TestsView() {
 
         {/* Results Summary Dashboard */}
         {testResults && (
-          <Card className="mb-4 flex-shrink-0">
+          <Card className="mb-3 flex-shrink-0 shadow-none bg-muted/30 border-transparent">
             <CardContent className="py-4">
               <div className="grid grid-cols-4 gap-4">
                 <div className="text-center p-3 bg-status-success-soft rounded-lg">
@@ -353,7 +353,7 @@ export function TestsView() {
 
         {/* Regression Analysis */}
         {regression && (
-          <Card className={`mb-4 flex-shrink-0 ${regression.has_regressions ? "border-status-error" : regression.has_baseline ? "border-status-success" : ""}`}>
+          <Card className={`mb-3 flex-shrink-0 ${regression.has_regressions ? "border-t-2 border-t-status-error" : regression.has_baseline ? "border-t-2 border-t-status-success" : ""}`}>
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-lg">
                 Regression Analysis
