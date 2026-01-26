@@ -21,7 +21,9 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { toast } from "sonner"
-import { FileCheck } from "lucide-react"
+import { FileCheck, Play, Download, Copy } from "lucide-react"
+import { ViewContextMenu } from "@/components/ViewContextMenu"
+import type { ContextAction } from "@/components/ViewContextMenu"
 import { EmptyState } from "@/components/EmptyState"
 import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
 import { CardSkeleton } from "@/components/skeletons/CardSkeleton"
@@ -192,28 +194,58 @@ export function SessionView() {
                 {sortedSessions.map((session) => {
                   const progress = getChecklistProgress(session.checklist)
                   const isSelected = selectedSessionId === session.id
+                  const sessionActions: ContextAction[] = [
+                    {
+                      label: "Resume Session",
+                      icon: Play,
+                      onClick: () => handleResumeSession(session.id, session.reference),
+                      disabled: session.status !== "in_progress",
+                    },
+                    {
+                      label: "Export JSON",
+                      icon: Download,
+                      onClick: () => {
+                        const exportData = {
+                          export_type: "session",
+                          export_version: "1.0",
+                          exported_at: new Date().toISOString(),
+                          session,
+                        }
+                        const ref = session.reference.replace(/\s+/g, "_").replace(/:/g, "-")
+                        const shortId = session.id.slice(0, 8)
+                        downloadJson(exportData, `session_${ref}_${shortId}.json`)
+                      },
+                    },
+                    {
+                      label: "Copy Session ID",
+                      icon: Copy,
+                      onClick: () => navigator.clipboard.writeText(session.id),
+                      separator: true,
+                    },
+                  ]
                   return (
-                    <button
-                      key={session.id}
-                      className={`w-full text-left p-3 rounded-lg border transition-colors ${
-                        isSelected
-                          ? "ring-2 ring-primary border-primary"
-                          : "hover:bg-muted/50"
-                      }`}
-                      onClick={() => setSelectedSessionId(session.id)}
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="font-medium text-sm">
-                          {session.reference}
-                        </span>
-                        {getStatusBadge(session.status)}
-                      </div>
-                      <Progress value={progress} className="h-1.5 mb-1" />
-                      <div className="flex items-center justify-between text-xs text-muted-foreground">
-                        <span>{progress}% complete</span>
-                        <span>{formatDate(session.updated_at)}</span>
-                      </div>
-                    </button>
+                    <ViewContextMenu key={session.id} actions={sessionActions}>
+                      <button
+                        className={`w-full text-left p-3 rounded-lg border transition-colors ${
+                          isSelected
+                            ? "ring-2 ring-primary border-primary"
+                            : "hover:bg-muted/50"
+                        }`}
+                        onClick={() => setSelectedSessionId(session.id)}
+                      >
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="font-medium text-sm">
+                            {session.reference}
+                          </span>
+                          {getStatusBadge(session.status)}
+                        </div>
+                        <Progress value={progress} className="h-1.5 mb-1" />
+                        <div className="flex items-center justify-between text-xs text-muted-foreground">
+                          <span>{progress}% complete</span>
+                          <span>{formatDate(session.updated_at)}</span>
+                        </div>
+                      </button>
+                    </ViewContextMenu>
                   )
                 })}
               </div>
