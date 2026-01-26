@@ -335,6 +335,24 @@ export interface RegressionComparison {
 }
 
 // ============================================================================
+// World Diff Types
+// ============================================================================
+
+export interface WorldDiffResponse {
+  world_a: string
+  world_b: string
+  pattern: string
+  only_in_a: string[]
+  only_in_b: string[]
+  shared: string[]
+  total_a: number
+  total_b: number
+  shared_count: number
+  similarity_pct: number
+  machloket_related: string[]
+}
+
+// ============================================================================
 // API Error Handling
 // ============================================================================
 
@@ -776,6 +794,31 @@ export const api = {
       : `${API_BASE}/regression/history/${encodeURIComponent(reference)}`
     const res = await fetch(url)
     return handleResponse<unknown[]>(res)
+  },
+
+  // ==========================================================================
+  // World Diff Methods
+  // ==========================================================================
+
+  /**
+   * Compute semantic diff between two worlds.
+   *
+   * @param worldA - First world ID
+   * @param worldB - Second world ID
+   * @param pattern - Query pattern (default: "holds(X, W)")
+   * @returns Diff with only-in-A, only-in-B, shared, and machloket atoms
+   */
+  async diffWorlds(worldA: string, worldB: string, pattern?: string): Promise<WorldDiffResponse> {
+    const res = await fetch(`${API_BASE}/diff/worlds`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        world_a: worldA,
+        world_b: worldB,
+        pattern: pattern || "holds(X, W)",
+      }),
+    })
+    return handleResponse<WorldDiffResponse>(res)
   },
 }
 
