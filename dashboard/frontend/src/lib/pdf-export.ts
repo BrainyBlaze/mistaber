@@ -252,3 +252,95 @@ export function exportQueryPDF(data: QueryExportData): void {
 
   doc.save(`query-results-${new Date().toISOString().slice(0, 10)}.pdf`)
 }
+
+interface TestsExportData {
+  reference: string | null
+  total: number
+  passed: number
+  failed: number
+  skipped: number
+  pass_rate: number
+  results: Array<{
+    test_id: string
+    passed: boolean
+    category?: string
+    diagnosis?: string | null
+  }>
+}
+
+export function exportTestsPDF(data: TestsExportData): void {
+  const doc = new jsPDF()
+
+  doc.setFontSize(18)
+  doc.text("Test Results Report", 14, 20)
+
+  doc.setFontSize(12)
+  doc.text(`Reference: ${data.reference || "All references"}`, 14, 32)
+  doc.text(`Generated: ${new Date().toLocaleString()}`, 14, 40)
+
+  // Summary
+  doc.setFontSize(14)
+  doc.text("Summary", 14, 54)
+
+  autoTable(doc, {
+    startY: 60,
+    head: [["Metric", "Value"]],
+    body: [
+      ["Total Tests", String(data.total)],
+      ["Passed", String(data.passed)],
+      ["Failed", String(data.failed)],
+      ["Skipped", String(data.skipped)],
+      ["Pass Rate", `${data.pass_rate.toFixed(1)}%`],
+    ],
+    theme: "striped",
+    headStyles: { fillColor: [51, 65, 85] },
+  })
+
+  let y = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 12
+
+  // Results table
+  if (data.results.length > 0) {
+    doc.setFontSize(14)
+    doc.text("Test Results", 14, y)
+
+    autoTable(doc, {
+      startY: y + 6,
+      head: [["Test ID", "Status", "Category", "Diagnosis"]],
+      body: data.results.map((r) => [
+        r.test_id,
+        r.passed ? "PASS" : "FAIL",
+        r.category || "-",
+        r.diagnosis || "-",
+      ]),
+      theme: "grid",
+      styles: { fontSize: 8 },
+      headStyles: { fillColor: [51, 65, 85] },
+      columnStyles: {
+        0: { cellWidth: 50 },
+        1: { cellWidth: 20 },
+        2: { cellWidth: 30 },
+        3: { cellWidth: "auto" },
+      },
+    })
+  }
+
+  // Footer on all pages
+  const pageCount = doc.getNumberOfPages()
+  for (let i = 1; i <= pageCount; i++) {
+    doc.setPage(i)
+    doc.setFontSize(8)
+    doc.text(
+      `Mistaber Validator Dashboard - ${new Date().toISOString()}`,
+      14,
+      doc.internal.pageSize.height - 10,
+    )
+    doc.text(
+      `Page ${i} of ${pageCount}`,
+      doc.internal.pageSize.width - 40,
+      doc.internal.pageSize.height - 10,
+    )
+  }
+
+  const ref = data.reference?.replace(/[^a-zA-Z0-9]/g, "-") || "all"
+  doc.save(`test-report-${ref}-${new Date().toISOString().slice(0, 10)}.pdf`)
+}
