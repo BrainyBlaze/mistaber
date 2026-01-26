@@ -45,6 +45,8 @@ export const SHORTCUT_DEFINITIONS: ShortcutDefinition[] = [
   { key: "alt+7", label: "Go to Files", category: "navigation" },
   { key: "alt+8", label: "Go to Session", category: "navigation" },
   { key: "ctrl+enter", label: "Run query", category: "query" },
+  { key: "ctrl+k", label: "Open command palette", category: "global" },
+  { key: "ctrl+b", label: "Toggle sidebar", category: "global" },
   { key: "shift+?", label: "Show keyboard shortcuts", category: "global" },
 ]
 
