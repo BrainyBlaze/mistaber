@@ -17,6 +17,8 @@ interface CodeEditorProps {
   height?: string
   className?: string
   showLineNumbers?: boolean
+  highlightedLines?: number[]
+  onLineClick?: (lineIndex: number) => void
 }
 
 
@@ -28,6 +30,8 @@ export function CodeEditor({
   height = "300px",
   className,
   showLineNumbers = true,
+  highlightedLines,
+  onLineClick,
 }: CodeEditorProps) {
   const lines = value.split("\n")
 
@@ -63,7 +67,15 @@ export function CodeEditor({
         {showLineNumbers && (
           <div className="flex-shrink-0 bg-slate-900/50 text-slate-500 text-right pr-3 pl-2 py-3 font-mono text-sm select-none border-r border-slate-800">
             {lines.map((_, i) => (
-              <div key={i} className="leading-5">
+              <div
+                key={i}
+                className={cn(
+                  "leading-5",
+                  onLineClick && "cursor-pointer hover:text-slate-300",
+                  highlightedLines?.includes(i) && "bg-yellow-400/20 text-yellow-300",
+                )}
+                onClick={() => onLineClick?.(i)}
+              >
                 {i + 1}
               </div>
             ))}
@@ -74,7 +86,15 @@ export function CodeEditor({
         {readOnly ? (
           <pre className="flex-1 p-3 font-mono text-sm text-slate-200 overflow-x-auto whitespace-pre leading-5">
             {lines.map((line, i) => (
-              <div key={i} className="hover:bg-slate-800/30">
+              <div
+                key={i}
+                className={cn(
+                  "hover:bg-slate-800/30",
+                  highlightedLines?.includes(i) && "bg-yellow-400/10 border-l-2 border-yellow-400",
+                )}
+                onClick={() => onLineClick?.(i)}
+                style={onLineClick ? { cursor: "pointer" } : undefined}
+              >
                 <CodeLine line={line} language={language} />
               </div>
             ))}
