@@ -8,7 +8,7 @@
  * - Predicate usage analysis
  */
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -25,6 +25,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CodeEditor } from "@/components/CodeEditor"
 import { api } from "@/lib/api"
 import { useDashboardStore } from "@/stores/dashboardStore"
+import { useHighlightStore } from "@/stores/highlightStore"
+import { cn } from "@/lib/utils"
+
+/** Split Hebrew text into sentence-level segments for highlighting. */
+function splitIntoSegments(text: string): string[] {
+  const segments = text.split(/(?<=[.׃:])\s+/).filter(Boolean)
+  return segments.length > 0 ? segments : [text]
+}
 
 export function SourcesView() {
   const { currentReference, setCurrentReference } = useDashboardStore()
@@ -89,6 +97,66 @@ export function SourcesView() {
     }
   }, [encoding, selectedFile])
 
+  const {
+    highlightedRuleId,
+    highlightedSourceSegment,
+    setHighlightedRule,
+    setHighlightedSource,
+    setMappings,
+    clearHighlight,
+  } = useHighlightStore()
+
+  // Count source segments
+  const sourceSegmentCount = useMemo(() => {
+    if (!sourceText?.mechaber?.hebrew) return 0
+    return splitIntoSegments(sourceText.mechaber.hebrew).length
+  }, [sourceText])
+
+  // Build rule-to-source mappings when encoding data loads
+  useEffect(() => {
+    if (!encoding?.rules || sourceSegmentCount === 0) {
+      setMappings({}, {})
+      return
+    }
+
+    const ruleToSource: Record<string, number[]> = {}
+    const sourceToRule: Record<number, string[]> = {}
+    const totalRules = encoding.rules.length
+
+    encoding.rules.forEach((_, idx) => {
+      const ruleId = `rule-${idx}`
+      const segmentIdx = Math.min(
+        Math.floor((idx / totalRules) * sourceSegmentCount),
+        sourceSegmentCount - 1,
+      )
+      ruleToSource[ruleId] = [segmentIdx]
+      if (!sourceToRule[segmentIdx]) sourceToRule[segmentIdx] = []
+      sourceToRule[segmentIdx].push(ruleId)
+    })
+
+    setMappings(ruleToSource, sourceToRule)
+    return () => clearHighlight()
+  }, [encoding, sourceSegmentCount, setMappings, clearHighlight])
+
+  // Compute highlighted lines from rule ID
+  const highlightedCodeLines = useMemo(() => {
+    if (!highlightedRuleId || !encoding?.rules) return []
+    const ruleIdx = parseInt(highlightedRuleId.replace("rule-", ""), 10)
+    if (isNaN(ruleIdx)) return []
+
+    const rule = encoding.rules[ruleIdx]
+    if (!rule) return []
+
+    const lines = selectedFileContent.split("\n")
+    const matchingLines: number[] = []
+    lines.forEach((line, lineIdx) => {
+      if (line.includes(rule.head)) {
+        matchingLines.push(lineIdx)
+      }
+    })
+    return matchingLines
+  }, [highlightedRuleId, encoding, selectedFileContent])
+
   return (
     <div className="flex gap-4 h-full min-h-0">
       {/* Left Panel - Source Text */}
@@ -144,13 +212,28 @@ export function SourcesView() {
                     </span>
                   </div>
                   {sourceText.mechaber?.hebrew ? (
-                    <p
+                    <div
                       className="text-lg leading-loose font-serif"
                       dir="rtl"
                       lang="he"
                     >
-                      {sourceText.mechaber.hebrew}
-                    </p>
+                      {splitIntoSegments(sourceText.mechaber.hebrew).map(
+                        (segment, idx) => (
+                          <span
+                            key={idx}
+                            className={cn(
+                              "cursor-pointer rounded px-0.5 transition-colors",
+                              highlightedSourceSegment === idx
+                                ? "bg-yellow-300/40 ring-1 ring-yellow-400"
+                                : "hover:bg-muted/50",
+                            )}
+                            onClick={() => setHighlightedSource(idx)}
+                          >
+                            {segment}{" "}
+                          </span>
+                        ),
+                      )}
+                    </div>
                   ) : (
                     <p className="text-muted-foreground">
                       Hebrew text not available.{" "}
@@ -337,6 +420,18 @@ export function SourcesView() {
                       language="asp"
                       height="100%"
                       className="h-full"
+                      highlightedLines={highlightedCodeLines}
+                      onLineClick={(lineIdx) => {
+                        const lines = selectedFileContent.split("\n")
+                        const line = lines[lineIdx]
+                        if (!line || !encoding?.rules) return
+                        const ruleIdx = encoding.rules.findIndex(
+                          (r) => line.includes(r.head),
+                        )
+                        if (ruleIdx >= 0) {
+                          setHighlightedRule(`rule-${ruleIdx}`)
+                        }
+                      }}
                     />
                   </div>
                 </TabsContent>
