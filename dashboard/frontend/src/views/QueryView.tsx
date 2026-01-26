@@ -6,7 +6,7 @@
  * and multiple query actions (query, compare, analyze, explain).
  */
 
-import { useState, useMemo, useCallback } from "react"
+import { useState, useMemo, useCallback, useEffect } from "react"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -194,6 +194,17 @@ export function QueryView() {
       world: currentWorld,
     })
   }, [generatedPattern, currentWorld, explainMutation])
+
+  // Listen for the global "mistaber:run-query" custom event (fired by Ctrl+Enter shortcut)
+  useEffect(() => {
+    function onRunQuery() {
+      handleQuery()
+    }
+    document.addEventListener("mistaber:run-query", onRunQuery)
+    return () => {
+      document.removeEventListener("mistaber:run-query", onRunQuery)
+    }
+  }, [handleQuery])
 
   const isPending =
     queryMutation.isPending ||
