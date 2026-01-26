@@ -254,6 +254,7 @@ export function SessionView() {
                 icon={FileCheck}
                 title="No sessions found"
                 description="Create a new session to begin validation."
+                hint="Click 'New Session' to begin validation"
               />
             )}
           </ScrollArea>

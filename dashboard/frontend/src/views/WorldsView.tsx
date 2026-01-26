@@ -219,6 +219,7 @@ export function WorldsView() {
       <ErrorState
         message="Failed to load world data. Check that the engine is running."
         onRetry={() => refetch()}
+        hint="Check: mistaber serve is running"
       />
     )
   }

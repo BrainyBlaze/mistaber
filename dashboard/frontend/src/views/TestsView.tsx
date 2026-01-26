@@ -485,6 +485,7 @@ export function TestsView() {
                 icon={FlaskConical}
                 title="No tests available"
                 description="Add YAML test files to tests/integration/gold_scenarios/ to begin testing."
+                hint="Add YAML files to tests/integration/gold_scenarios/"
               />
             ) : (
               <ScrollArea className="h-full pr-4">
