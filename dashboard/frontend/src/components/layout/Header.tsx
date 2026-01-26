@@ -22,6 +22,28 @@ interface HeaderProps {
   onShowShortcuts?: () => void
 }
 
+function ReferenceBreadcrumb({ reference }: { reference: string }) {
+  const match = reference.match(/^(\w+)\s+(\d+):(\d+)$/)
+  if (!match) {
+    return (
+      <span className="text-xs font-mono bg-muted px-2 py-0.5 rounded">
+        {reference}
+      </span>
+    )
+  }
+
+  const [, tractate, siman, seif] = match
+  return (
+    <div className="flex items-center gap-0.5 text-xs font-mono">
+      <span className="bg-muted px-1.5 py-0.5 rounded-l">{tractate}</span>
+      <span className="text-muted-foreground">&rsaquo;</span>
+      <span className="bg-muted px-1.5 py-0.5">Siman {siman}</span>
+      <span className="text-muted-foreground">&rsaquo;</span>
+      <span className="bg-muted px-1.5 py-0.5 rounded-r">Seif {seif}</span>
+    </div>
+  )
+}
+
 const WORLDS = [
   { id: "base", label: "Base (SA)" },
   { id: "mechaber", label: "Mechaber" },
@@ -58,10 +80,8 @@ export function Header({
         {/* Vertical separator */}
         <Separator orientation="vertical" className="h-5" />
 
-        {/* Reference as mono code badge */}
-        <span className="text-xs font-mono bg-muted px-2 py-0.5 rounded">
-          {currentReference}
-        </span>
+        {/* Reference breadcrumb */}
+        <ReferenceBreadcrumb reference={currentReference} />
       </div>
 
       {/* Right: World selector + Help */}
