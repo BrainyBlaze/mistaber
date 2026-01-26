@@ -37,6 +37,9 @@ import {
   useActivityTimeline,
 } from "@/hooks/useEngine"
 import { useDashboardStore } from "@/stores/dashboardStore"
+import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
+import { PanelSkeleton } from "@/components/skeletons/PanelSkeleton"
+import { CardSkeleton } from "@/components/skeletons/CardSkeleton"
 import { downloadJson } from "@/lib/download"
 import { exportCoveragePDF } from "@/lib/pdf-export"
 import { exportAsYAML } from "@/lib/yaml-export"
@@ -225,9 +228,7 @@ export function CoverageView() {
             </CardHeader>
             <CardContent>
               {sectionsLoading ? (
-                <div className="text-center py-8 text-muted-foreground">
-                  Loading sections...
-                </div>
+                <ListSkeleton rows={6} />
               ) : sections && sections.length > 0 ? (
                 <div className="space-y-4">
                   {sections.map((section) => (
@@ -301,9 +302,7 @@ export function CoverageView() {
             </CardHeader>
             <CardContent className="flex-1 overflow-hidden">
               {heatmapLoading ? (
-                <div className="text-center py-8 text-muted-foreground">
-                  Loading heatmap...
-                </div>
+                <PanelSkeleton blocks={3} />
               ) : heatmap && heatmap.length > 0 ? (
                 <ScrollArea className="h-full">
                   <TooltipProvider>
@@ -395,9 +394,7 @@ export function CoverageView() {
             <CardContent>
               {selectedSiman ? (
                 simanLoading ? (
-                  <div className="text-center py-4 text-muted-foreground">
-                    Loading...
-                  </div>
+                  <CardSkeleton count={1} lines={4} />
                 ) : simanDetails ? (
                   <div className="space-y-3">
                     <div className="flex justify-between text-sm">
@@ -463,9 +460,7 @@ export function CoverageView() {
             </CardHeader>
             <CardContent>
               {metricsLoading ? (
-                <div className="text-center py-4 text-muted-foreground">
-                  Loading metrics...
-                </div>
+                <CardSkeleton count={2} lines={3} />
               ) : metrics ? (
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
@@ -535,9 +530,7 @@ export function CoverageView() {
             </CardHeader>
             <CardContent>
               {timelineLoading ? (
-                <div className="text-center py-4 text-muted-foreground">
-                  Loading timeline...
-                </div>
+                <ListSkeleton rows={5} showIcon />
               ) : timeline && timeline.length > 0 ? (
                 <div className="space-y-2">
                   {/* Bar chart representation */}

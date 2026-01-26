@@ -34,6 +34,7 @@ import {
 import { Network } from "lucide-react"
 import { EmptyState } from "@/components/EmptyState"
 import { ErrorState } from "@/components/ErrorState"
+import { CardSkeleton } from "@/components/skeletons/CardSkeleton"
 import { useWorlds, useQueryMutation } from "@/hooks/useEngine"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useMutation } from "@tanstack/react-query"
@@ -178,9 +179,7 @@ export function WorldsView() {
 
   if (isLoading) {
     return (
-      <div className="text-center py-12 text-muted-foreground">
-        Loading worlds...
-      </div>
+      <CardSkeleton count={4} lines={2} />
     )
   }
 

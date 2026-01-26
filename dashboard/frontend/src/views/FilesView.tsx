@@ -21,6 +21,8 @@ import {
 import { CodeEditor } from "@/components/CodeEditor"
 import { FolderOpen } from "lucide-react"
 import { EmptyState } from "@/components/EmptyState"
+import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
+import { TextBlockSkeleton } from "@/components/skeletons/TextBlockSkeleton"
 import { useArtifacts, useEncoding } from "@/hooks/useEngine"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import type { CorpusReference } from "@/lib/api"
@@ -67,9 +69,7 @@ export function FilesView() {
         <CardContent className="flex-1 overflow-hidden p-0">
           <ScrollArea className="h-full px-4 pb-4">
             {artifactsLoading ? (
-              <div className="text-center py-8 text-muted-foreground">
-                Loading artifacts...
-              </div>
+              <ListSkeleton rows={6} showIcon />
             ) : artifacts && artifacts.length > 0 ? (
               <div className="space-y-1">
                 {Object.entries(groupedArtifacts)
@@ -158,9 +158,7 @@ export function FilesView() {
 
             {/* File tabs */}
             {encodingLoading ? (
-              <div className="text-center py-8 text-muted-foreground">
-                Loading encoding...
-              </div>
+              <TextBlockSkeleton lines={8} />
             ) : encoding?.exists ? (
               <>
                 <div className="flex gap-1 border-b pb-0">

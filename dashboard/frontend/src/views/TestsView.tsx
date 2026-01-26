@@ -35,6 +35,7 @@ import {
 import { DerivationTree } from "@/components/DerivationTree"
 import { FlaskConical } from "lucide-react"
 import { EmptyState } from "@/components/EmptyState"
+import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useSSE } from "@/hooks/useSSE"
 import { api } from "@/lib/api"
@@ -455,9 +456,7 @@ export function TestsView() {
           </CardHeader>
           <CardContent className="flex-1 overflow-hidden">
             {testsLoading ? (
-              <div className="text-center py-8 text-muted-foreground">
-                Loading tests...
-              </div>
+              <ListSkeleton rows={6} showIcon showBadge />
             ) : tests.length === 0 ? (
               <EmptyState
                 icon={FlaskConical}
