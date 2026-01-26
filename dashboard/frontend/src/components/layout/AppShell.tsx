@@ -13,16 +13,19 @@ import { ResizableLayout } from "./ResizableLayout"
 import { Sidebar } from "./Sidebar"
 import type { SidebarBadge } from "./Sidebar"
 import { StatusBar } from "./StatusBar"
-import { QueryView } from "@/views/QueryView"
-import { WorldsView } from "@/views/WorldsView"
-import { SourcesView } from "@/views/SourcesView"
-import { TestsView } from "@/views/TestsView"
-import { ChecklistView } from "@/views/ChecklistView"
-import { CoverageView } from "@/views/CoverageView"
-import { FilesView } from "@/views/FilesView"
-import { SessionView } from "@/views/SessionView"
+import { LoadingSpinner } from "@/components/LoadingSpinner"
 import { useDashboardStore } from "@/stores/dashboardStore"
-import { useState, useMemo, useCallback } from "react"
+import { lazy, Suspense, useState, useMemo, useCallback } from "react"
+
+// Lazy-loaded views – each resolves to a separate JS chunk
+const QueryView = lazy(() => import("@/views/QueryView"))
+const WorldsView = lazy(() => import("@/views/WorldsView"))
+const SourcesView = lazy(() => import("@/views/SourcesView"))
+const TestsView = lazy(() => import("@/views/TestsView"))
+const ChecklistView = lazy(() => import("@/views/ChecklistView"))
+const CoverageView = lazy(() => import("@/views/CoverageView"))
+const FilesView = lazy(() => import("@/views/FilesView"))
+const SessionView = lazy(() => import("@/views/SessionView"))
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts"
 import { KeyboardShortcutsDialog } from "@/components/KeyboardShortcutsDialog"
 import { CommandPalette } from "@/components/CommandPalette"
@@ -237,12 +240,20 @@ export function AppShell() {
           }
           main={
             <main className="flex-1 overflow-auto p-4 h-full">
-              <div
-                key={currentView}
-                className="animate-in fade-in duration-150 h-full"
+              <Suspense
+                fallback={
+                  <div className="flex items-center justify-center h-full">
+                    <LoadingSpinner label="Loading view…" size="lg" />
+                  </div>
+                }
               >
-                {renderView()}
-              </div>
+                <div
+                  key={currentView}
+                  className="animate-in fade-in duration-150 h-full"
+                >
+                  {renderView()}
+                </div>
+              </Suspense>
             </main>
           }
         />

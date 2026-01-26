@@ -460,3 +460,5 @@ export function SessionView() {
     </div>
   )
 }
+
+export default SessionView

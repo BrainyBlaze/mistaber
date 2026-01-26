@@ -608,3 +608,5 @@ export function CoverageView() {
     </div>
   )
 }
+
+export default CoverageView

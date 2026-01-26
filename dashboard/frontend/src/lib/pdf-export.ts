@@ -7,8 +7,15 @@
  * - Query results reports
  */
 
-import { jsPDF } from "jspdf"
-import autoTable from "jspdf-autotable"
+// jsPDF and jspdf-autotable are loaded dynamically to avoid bundling ~420 kB
+// upfront. They are fetched on first export click.
+async function loadPdfLibs() {
+  const [{ jsPDF }, { default: autoTable }] = await Promise.all([
+    import("jspdf"),
+    import("jspdf-autotable"),
+  ])
+  return { jsPDF, autoTable }
+}
 
 interface SessionExportData {
   id: string
@@ -57,7 +64,8 @@ interface QueryExportData {
   timestamp: string
 }
 
-export function exportSessionPDF(data: SessionExportData): void {
+export async function exportSessionPDF(data: SessionExportData): Promise<void> {
+  const { jsPDF, autoTable } = await loadPdfLibs()
   const doc = new jsPDF()
 
   // Title
@@ -147,7 +155,8 @@ export function exportSessionPDF(data: SessionExportData): void {
   doc.save(`validation-report-${data.reference.replace(/[^a-zA-Z0-9]/g, "-")}.pdf`)
 }
 
-export function exportCoveragePDF(data: CoverageExportData): void {
+export async function exportCoveragePDF(data: CoverageExportData): Promise<void> {
+  const { jsPDF, autoTable } = await loadPdfLibs()
   const doc = new jsPDF()
 
   doc.setFontSize(18)
@@ -219,7 +228,8 @@ export function exportCoveragePDF(data: CoverageExportData): void {
   doc.save(`coverage-report-${new Date().toISOString().slice(0, 10)}.pdf`)
 }
 
-export function exportQueryPDF(data: QueryExportData): void {
+export async function exportQueryPDF(data: QueryExportData): Promise<void> {
+  const { jsPDF, autoTable } = await loadPdfLibs()
   const doc = new jsPDF()
 
   doc.setFontSize(18)
@@ -268,7 +278,8 @@ interface TestsExportData {
   }>
 }
 
-export function exportTestsPDF(data: TestsExportData): void {
+export async function exportTestsPDF(data: TestsExportData): Promise<void> {
+  const { jsPDF, autoTable } = await loadPdfLibs()
   const doc = new jsPDF()
 
   doc.setFontSize(18)
