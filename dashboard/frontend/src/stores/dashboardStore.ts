@@ -36,8 +36,10 @@ interface DashboardState {
   // UI state
   sidebarCollapsed: boolean
   toggleSidebar: () => void
-  bottomPanelHeight: number
-  setBottomPanelHeight: (height: number) => void
+  sidebarSize: number
+  setSidebarSize: (size: number) => void
+  bottomPanelSize: number
+  setBottomPanelSize: (size: number) => void
 
   // Save tracking
   lastSavedAt: number | null
@@ -73,8 +75,10 @@ export const useDashboardStore = create<DashboardState>()(
       sidebarCollapsed: false,
       toggleSidebar: () =>
         set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
-      bottomPanelHeight: 200,
-      setBottomPanelHeight: (height) => set({ bottomPanelHeight: height }),
+      sidebarSize: 15,
+      setSidebarSize: (size) => set({ sidebarSize: size }),
+      bottomPanelSize: 30,
+      setBottomPanelSize: (size) => set({ bottomPanelSize: size }),
 
       // Save tracking
       lastSavedAt: null,
@@ -86,7 +90,8 @@ export const useDashboardStore = create<DashboardState>()(
         currentWorld: state.currentWorld,
         queryHistory: state.queryHistory,
         sidebarCollapsed: state.sidebarCollapsed,
-        bottomPanelHeight: state.bottomPanelHeight,
+        sidebarSize: state.sidebarSize,
+        bottomPanelSize: state.bottomPanelSize,
         lastSavedAt: state.lastSavedAt,
       }),
     }
