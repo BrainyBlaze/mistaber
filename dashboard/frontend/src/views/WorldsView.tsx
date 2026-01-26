@@ -573,3 +573,5 @@ export function WorldsView() {
     </div>
   )
 }
+
+export default WorldsView

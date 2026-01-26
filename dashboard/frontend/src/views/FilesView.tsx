@@ -274,3 +274,5 @@ export function FilesView() {
     </div>
   )
 }
+
+export default FilesView

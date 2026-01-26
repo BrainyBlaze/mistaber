@@ -932,3 +932,5 @@ tavlin(m1, false)."
     </div>
   )
 }
+
+export default QueryView
