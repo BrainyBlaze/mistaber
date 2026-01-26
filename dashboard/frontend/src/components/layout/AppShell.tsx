@@ -155,7 +155,12 @@ export function AppShell() {
           }
           main={
             <main className="flex-1 overflow-auto p-4 h-full">
-              {renderView()}
+              <div
+                key={currentView}
+                className="animate-in fade-in duration-150 h-full"
+              >
+                {renderView()}
+              </div>
             </main>
           }
         />

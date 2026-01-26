@@ -78,7 +78,13 @@ export function ResizableLayout({
       </Panel>
 
       {/* Resize Handle */}
-      <Separator className="w-1.5 bg-border hover:bg-primary/20 active:bg-primary/30 transition-colors" />
+      <Separator className="w-1.5 bg-border hover:bg-primary/20 active:bg-primary/30 transition-colors relative group">
+        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="w-0.5 h-0.5 rounded-full bg-muted-foreground/50" />
+          <div className="w-0.5 h-0.5 rounded-full bg-muted-foreground/50" />
+          <div className="w-0.5 h-0.5 rounded-full bg-muted-foreground/50" />
+        </div>
+      </Separator>
 
       {/* Main Content Area */}
       <Panel id={MAIN_PANEL_ID} minSize="50%">
@@ -101,7 +107,13 @@ export function ResizableLayout({
             </Panel>
 
             {/* Vertical Resize Handle */}
-            <Separator className="h-1.5 bg-border hover:bg-primary/20 active:bg-primary/30 transition-colors" />
+            <Separator className="h-1.5 bg-border hover:bg-primary/20 active:bg-primary/30 transition-colors relative group">
+              <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="w-0.5 h-0.5 rounded-full bg-muted-foreground/50" />
+                <div className="w-0.5 h-0.5 rounded-full bg-muted-foreground/50" />
+                <div className="w-0.5 h-0.5 rounded-full bg-muted-foreground/50" />
+              </div>
+            </Separator>
 
             {/* Bottom Panel */}
             <Panel
