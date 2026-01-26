@@ -94,6 +94,14 @@ export function AppShell() {
       handler: () => setCommandPaletteOpen(true),
     })
 
+    // Ctrl+B: Toggle sidebar
+    actions.push({
+      key: "ctrl+b",
+      label: "Toggle sidebar",
+      category: "global",
+      handler: () => useDashboardStore.getState().toggleSidebar(),
+    })
+
     // Shift+?: Show keyboard shortcuts help
     actions.push({
       key: "shift+?",
