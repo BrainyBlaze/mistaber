@@ -26,6 +26,8 @@ import { CodeEditor } from "@/components/CodeEditor"
 import { BookOpen } from "lucide-react"
 import { EmptyState } from "@/components/EmptyState"
 import { ErrorState } from "@/components/ErrorState"
+import { TextBlockSkeleton } from "@/components/skeletons/TextBlockSkeleton"
+import { LoadingSpinner } from "@/components/LoadingSpinner"
 import { api } from "@/lib/api"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useHighlightStore } from "@/stores/highlightStore"
@@ -179,7 +181,7 @@ export function SourcesView() {
                 <SelectContent>
                   {artifactsLoading && (
                     <SelectItem value="_loading" disabled>
-                      Loading...
+                      <LoadingSpinner size="sm" />
                     </SelectItem>
                   )}
                   {artifacts?.map((ref) => (
@@ -202,9 +204,7 @@ export function SourcesView() {
               />
             )}
             {isLoading ? (
-              <div className="text-center py-8 text-muted-foreground">
-                <div className="animate-pulse">Loading source...</div>
-              </div>
+              <TextBlockSkeleton lines={10} rtl />
             ) : sourceText ? (
               <div className="space-y-4">
                 {/* Mechaber Text */}
@@ -390,9 +390,7 @@ export function SourcesView() {
           </CardHeader>
           <CardContent className="flex-1 flex flex-col min-h-0">
             {isLoading ? (
-              <div className="text-center py-8 text-muted-foreground">
-                <div className="animate-pulse">Loading encoding...</div>
-              </div>
+              <TextBlockSkeleton lines={8} />
             ) : encoding?.exists ? (
               <Tabs defaultValue="code" className="flex-1 flex flex-col min-h-0">
                 <TabsList className="w-full justify-start flex-shrink-0">

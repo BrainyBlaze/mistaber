@@ -33,6 +33,7 @@ import {
 } from "@/hooks/useEngine"
 import { DerivationTree } from "@/components/DerivationTree"
 import { OntologyBrowser } from "@/components/OntologyBrowser"
+import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { downloadJson } from "@/lib/download"
 import { exportQueryPDF } from "@/lib/pdf-export"
@@ -201,9 +202,7 @@ export function QueryView() {
 
   if (predicatesLoading || worldsLoading) {
     return (
-      <div className="text-center py-12 text-muted-foreground">
-        Loading ontology...
-      </div>
+      <ListSkeleton rows={8} showIcon />
     )
   }
 

@@ -41,6 +41,7 @@ import {
 } from "@/components/ui/dialog"
 import { ClipboardCheck } from "lucide-react"
 import { EmptyState } from "@/components/EmptyState"
+import { CardSkeleton } from "@/components/skeletons/CardSkeleton"
 import {
   useSessions,
   useSession,
@@ -412,9 +413,7 @@ export function ChecklistView() {
         </CardHeader>
         <CardContent className="flex-1 overflow-hidden">
           {sessionLoading ? (
-            <div className="text-center py-8 text-muted-foreground">
-              Loading session...
-            </div>
+            <CardSkeleton count={5} lines={2} />
           ) : !currentSession ? (
             <EmptyState
               icon={ClipboardCheck}

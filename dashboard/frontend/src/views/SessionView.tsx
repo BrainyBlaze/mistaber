@@ -22,6 +22,8 @@ import {
 } from "@/components/ui/select"
 import { FileCheck } from "lucide-react"
 import { EmptyState } from "@/components/EmptyState"
+import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
+import { CardSkeleton } from "@/components/skeletons/CardSkeleton"
 import {
   useSessions,
   useSession,
@@ -174,9 +176,7 @@ export function SessionView() {
         <CardContent className="flex-1 overflow-hidden p-0">
           <ScrollArea className="h-full px-4 pb-4">
             {sessionsLoading ? (
-              <div className="text-center py-8 text-muted-foreground">
-                Loading sessions...
-              </div>
+              <ListSkeleton rows={4} showBadge />
             ) : sortedSessions.length > 0 ? (
               <div className="space-y-2">
                 {sortedSessions.map((session) => {
@@ -329,9 +329,7 @@ export function SessionView() {
                 <ScrollArea className="h-[calc(100%-3rem)]">
                   <div className="px-4 pb-4 space-y-1">
                     {sessionLoading ? (
-                      <div className="text-center py-8 text-muted-foreground">
-                        Loading...
-                      </div>
+                      <CardSkeleton count={3} lines={3} />
                     ) : selectedSession.checklist.length > 0 ? (
                       selectedSession.checklist.map((item) => (
                         <div
