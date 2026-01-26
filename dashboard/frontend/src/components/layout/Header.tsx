@@ -5,11 +5,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Button } from "@/components/ui/button"
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip"
 
 interface HeaderProps {
   currentReference: string
   currentWorld: string
   onWorldChange: (world: string) => void
+  onShowShortcuts?: () => void
 }
 
 const WORLDS = [
@@ -22,7 +29,12 @@ const WORLDS = [
   { id: "ashk_ah", label: "Ashk (AH)" },
 ]
 
-export function Header({ currentReference, currentWorld, onWorldChange }: HeaderProps) {
+export function Header({
+  currentReference,
+  currentWorld,
+  onWorldChange,
+  onShowShortcuts,
+}: HeaderProps) {
   return (
     <header className="h-14 border-b bg-background px-4 flex items-center justify-between">
       <div className="flex items-center gap-4">
@@ -44,6 +56,24 @@ export function Header({ currentReference, currentWorld, onWorldChange }: Header
             ))}
           </SelectContent>
         </Select>
+
+        {onShowShortcuts && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                onClick={onShowShortcuts}
+                aria-label="Keyboard shortcuts"
+              >
+                <span className="text-sm font-medium">?</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Keyboard shortcuts (Shift+?)</p>
+            </TooltipContent>
+          </Tooltip>
+        )}
       </div>
     </header>
   )

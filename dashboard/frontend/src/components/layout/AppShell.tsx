@@ -3,6 +3,8 @@
  *
  * Provides the persistent header, sidebar navigation, and main content area.
  * Uses Zustand store for global state (world context, current reference).
+ * Registers global keyboard shortcuts for view navigation, query execution,
+ * and the shortcuts help dialog.
  */
 
 import { Header } from "./Header"
@@ -16,7 +18,10 @@ import { CoverageView } from "@/views/CoverageView"
 import { FilesView } from "@/views/FilesView"
 import { SessionView } from "@/views/SessionView"
 import { useDashboardStore } from "@/stores/dashboardStore"
-import { useState } from "react"
+import { useState, useMemo, useCallback } from "react"
+import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts"
+import { KeyboardShortcutsDialog } from "@/components/KeyboardShortcutsDialog"
+import type { ShortcutAction } from "@/hooks/useKeyboardShortcuts"
 
 type View =
   | "sources"
@@ -28,9 +33,66 @@ type View =
   | "files"
   | "session"
 
+/**
+ * Ordered list of views corresponding to Alt+1 through Alt+8 shortcuts.
+ */
+const VIEW_ORDER: View[] = [
+  "sources",
+  "query",
+  "tests",
+  "worlds",
+  "checklist",
+  "coverage",
+  "files",
+  "session",
+]
+
 export function AppShell() {
   const [currentView, setCurrentView] = useState<View>("query")
+  const [shortcutsDialogOpen, setShortcutsDialogOpen] = useState(false)
   const { currentWorld, setCurrentWorld, currentReference } = useDashboardStore()
+
+  const handleShowShortcuts = useCallback(() => {
+    setShortcutsDialogOpen(true)
+  }, [])
+
+  // Build the keyboard shortcuts array with handlers
+  const shortcuts = useMemo<ShortcutAction[]>(() => {
+    const actions: ShortcutAction[] = []
+
+    // Alt+1..8: Navigate to views
+    for (let i = 0; i < VIEW_ORDER.length; i++) {
+      const view = VIEW_ORDER[i]
+      actions.push({
+        key: `alt+${i + 1}`,
+        label: `Go to ${view.charAt(0).toUpperCase() + view.slice(1)}`,
+        category: "navigation",
+        handler: () => setCurrentView(view),
+      })
+    }
+
+    // Ctrl+Enter: Run query via custom DOM event
+    actions.push({
+      key: "ctrl+enter",
+      label: "Run query",
+      category: "query",
+      handler: () => {
+        document.dispatchEvent(new CustomEvent("mistaber:run-query"))
+      },
+    })
+
+    // Shift+?: Show keyboard shortcuts help
+    actions.push({
+      key: "shift+?",
+      label: "Show keyboard shortcuts",
+      category: "global",
+      handler: () => setShortcutsDialogOpen(true),
+    })
+
+    return actions
+  }, [])
+
+  useKeyboardShortcuts(shortcuts)
 
   const renderView = () => {
     switch (currentView) {
@@ -61,6 +123,7 @@ export function AppShell() {
         currentReference={currentReference}
         currentWorld={currentWorld}
         onWorldChange={setCurrentWorld}
+        onShowShortcuts={handleShowShortcuts}
       />
 
       <div className="flex-1 flex overflow-hidden">
@@ -68,6 +131,13 @@ export function AppShell() {
 
         <main className="flex-1 overflow-auto p-4">{renderView()}</main>
       </div>
+
+      {/* StatusBar will be rendered here in Task 6.4 */}
+
+      <KeyboardShortcutsDialog
+        open={shortcutsDialogOpen}
+        onOpenChange={setShortcutsDialogOpen}
+      />
     </div>
   )
 }
