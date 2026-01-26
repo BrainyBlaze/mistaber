@@ -334,6 +334,12 @@ export interface RegressionComparison {
   message?: string
 }
 
+export interface TestHistoryRecord {
+  reference: string
+  timestamp: string
+  results: TestSuiteResponse
+}
+
 // ============================================================================
 // World Diff Types
 // ============================================================================
@@ -788,12 +794,12 @@ export const api = {
     return handleResponse<RegressionComparison>(res)
   },
 
-  async getTestHistory(reference: string, limit?: number): Promise<unknown[]> {
+  async getTestHistory(reference: string, limit?: number): Promise<TestHistoryRecord[]> {
     const url = limit
       ? `${API_BASE}/regression/history/${encodeURIComponent(reference)}?limit=${limit}`
       : `${API_BASE}/regression/history/${encodeURIComponent(reference)}`
     const res = await fetch(url)
-    return handleResponse<unknown[]>(res)
+    return handleResponse<TestHistoryRecord[]>(res)
   },
 
   // ==========================================================================
