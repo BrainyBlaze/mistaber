@@ -8,6 +8,7 @@
  */
 
 import { Header } from "./Header"
+import { ResizableLayout } from "./ResizableLayout"
 import { Sidebar } from "./Sidebar"
 import { StatusBar } from "./StatusBar"
 import { QueryView } from "@/views/QueryView"
@@ -127,10 +128,17 @@ export function AppShell() {
         onShowShortcuts={handleShowShortcuts}
       />
 
-      <div className="flex-1 flex overflow-hidden">
-        <Sidebar currentView={currentView} onViewChange={setCurrentView} />
-
-        <main className="flex-1 overflow-auto p-4">{renderView()}</main>
+      <div className="flex-1 overflow-hidden">
+        <ResizableLayout
+          sidebar={
+            <Sidebar currentView={currentView} onViewChange={setCurrentView} />
+          }
+          main={
+            <main className="flex-1 overflow-auto p-4 h-full">
+              {renderView()}
+            </main>
+          }
+        />
       </div>
 
       <StatusBar />
