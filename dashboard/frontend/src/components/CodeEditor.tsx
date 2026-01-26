@@ -1,8 +1,9 @@
 /**
- * Code editor component with syntax highlighting hints.
+ * Code editor component with ASP/HLL syntax highlighting.
  *
- * Uses a styled textarea for code display. Monaco Editor can be added later
- * for full syntax highlighting if needed.
+ * Provides line numbers, read-only or editable modes, and regex-based
+ * syntax coloring for ASP logic programs (predicates, operators, comments,
+ * directives, strings, negation-as-failure).
  */
 
 import type { ReactElement } from "react"

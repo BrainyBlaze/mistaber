@@ -66,8 +66,8 @@ export function QueryView() {
   const [holdsWorldIsVariable, setHoldsWorldIsVariable] = useState(true)
   const [holdsWorldValue, setHoldsWorldValue] = useState("W")
 
-  // Compare mode state (setter unused for now - will add world selector UI later)
-  const [compareWorlds] = useState<string[]>([])
+  // Worlds selected for Compare action (empty = compare all worlds)
+  const [compareWorlds, setCompareWorlds] = useState<string[]>([])
 
   // Analyze mode state
   const [scenario, setScenario] = useState("")
@@ -628,7 +628,7 @@ tavlin(m1, false)."
 
         {/* Action Buttons */}
         <Card>
-          <CardContent className="py-3">
+          <CardContent className="py-3 space-y-3">
             <div className="flex gap-2">
               <Button
                 onClick={handleQuery}
@@ -658,6 +658,52 @@ tavlin(m1, false)."
                 {explainMutation.isPending ? "Explaining..." : "Explain"}
               </Button>
             </div>
+
+            {/* Compare world selector */}
+            {worldsData && (
+              <div className="flex items-center gap-3">
+                <Label className="text-xs text-muted-foreground whitespace-nowrap">
+                  Compare worlds:
+                </Label>
+                <div className="flex flex-wrap gap-1">
+                  {worldsData.worlds.map((world) => {
+                    const isSelected = compareWorlds.includes(world.id)
+                    return (
+                      <Button
+                        key={world.id}
+                        variant={isSelected ? "default" : "outline"}
+                        size="sm"
+                        className="h-6 text-xs px-2"
+                        onClick={() => {
+                          setCompareWorlds((prev) =>
+                            isSelected
+                              ? prev.filter((w) => w !== world.id)
+                              : [...prev, world.id]
+                          )
+                        }}
+                      >
+                        {world.name}
+                      </Button>
+                    )
+                  })}
+                </div>
+                {compareWorlds.length > 0 && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-6 text-xs"
+                    onClick={() => setCompareWorlds([])}
+                  >
+                    Clear
+                  </Button>
+                )}
+                <span className="text-xs text-muted-foreground">
+                  {compareWorlds.length === 0
+                    ? "(all worlds)"
+                    : `(${compareWorlds.length} selected)`}
+                </span>
+              </div>
+            )}
           </CardContent>
         </Card>
 
