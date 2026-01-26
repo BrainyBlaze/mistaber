@@ -522,26 +522,24 @@ export function SourcesView() {
                   </ScrollArea>
                 </TabsContent>
               </Tabs>
-            ) : (
-              {currentReference ? (
-                encodingError ? (
-                  <ErrorState
-                    message="Failed to load encoding. Check that the engine is running."
-                  />
-                ) : (
-                  <EmptyState
-                    icon={BookOpen}
-                    title="No encoding found"
-                    description={`No encoding found for ${currentReference}.`}
-                  />
-                )
+            ) : currentReference ? (
+              encodingError ? (
+                <ErrorState
+                  message="Failed to load encoding. Check that the engine is running."
+                />
               ) : (
                 <EmptyState
                   icon={BookOpen}
-                  title="No reference selected"
-                  description="Select a reference to view encoding."
+                  title="No encoding found"
+                  description={`No encoding found for ${currentReference}.`}
                 />
-              )}
+              )
+            ) : (
+              <EmptyState
+                icon={BookOpen}
+                title="No reference selected"
+                description="Select a reference to view encoding."
+              />
             )}
           </CardContent>
         </Card>
