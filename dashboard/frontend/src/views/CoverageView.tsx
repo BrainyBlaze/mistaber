@@ -12,6 +12,7 @@
 import { useState, useMemo } from "react"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import {
@@ -35,6 +36,7 @@ import {
   useSimanDetails,
 } from "@/hooks/useEngine"
 import { useDashboardStore } from "@/stores/dashboardStore"
+import { downloadJson } from "@/lib/download"
 import type { HeatmapSiman, SeifStatus } from "@/lib/api"
 
 // Status colors for heatmap
@@ -95,6 +97,20 @@ export function CoverageView() {
     }
   }
 
+  const handleExportCoverage = () => {
+    const exportData = {
+      export_type: "coverage",
+      export_version: "1.0",
+      exported_at: new Date().toISOString(),
+      progress: progress ?? null,
+      sections: sections ?? [],
+      metrics: metrics ?? null,
+      heatmap: heatmap ?? [],
+    }
+    const timestamp = new Date().toISOString().slice(0, 10)
+    downloadJson(exportData, `coverage_${timestamp}.json`)
+  }
+
   return (
     <div className="space-y-4 h-full">
       {/* Overall Progress Banner */}
@@ -107,14 +123,19 @@ export function CoverageView() {
                 Track encoding and validation progress across Shulchan Aruch
               </p>
             </div>
-            {progress && (
-              <div className="text-right">
-                <div className="text-4xl font-bold text-primary">
-                  {progress.percent_complete}%
+            <div className="flex items-center gap-4">
+              {progress && (
+                <div className="text-right">
+                  <div className="text-4xl font-bold text-primary">
+                    {progress.percent_complete}%
+                  </div>
+                  <div className="text-sm text-muted-foreground">Complete</div>
                 </div>
-                <div className="text-sm text-muted-foreground">Complete</div>
-              </div>
-            )}
+              )}
+              <Button variant="outline" size="sm" onClick={handleExportCoverage}>
+                Export
+              </Button>
+            </div>
           </div>
 
           {progress && (
