@@ -31,6 +31,7 @@ import {
   useAnalyzeMutation,
   useExplainMutation,
 } from "@/hooks/useEngine"
+import { toast } from "sonner"
 import { DerivationTree } from "@/components/DerivationTree"
 import { OntologyBrowser } from "@/components/OntologyBrowser"
 import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
@@ -149,38 +150,84 @@ export function QueryView() {
   // Execute query
   const handleQuery = useCallback(() => {
     if (!generatedPattern) return
-    queryMutation.mutate({
-      pattern: generatedPattern,
-      world: currentWorld,
-    })
+    queryMutation.mutate(
+      {
+        pattern: generatedPattern,
+        world: currentWorld,
+      },
+      {
+        onSuccess: (data) => {
+          toast.success(`Query returned ${data.count} result${data.count !== 1 ? "s" : ""}`)
+        },
+        onError: (error) => {
+          toast.error("Query failed", { description: error.message })
+        },
+      }
+    )
   }, [generatedPattern, currentWorld, queryMutation])
 
   // Execute compare across worlds
   const handleCompare = useCallback(() => {
     if (!generatedPattern) return
-    compareMutation.mutate({
-      pattern: generatedPattern,
-      worlds: compareWorlds.length > 0 ? compareWorlds : undefined,
-    })
+    compareMutation.mutate(
+      {
+        pattern: generatedPattern,
+        worlds: compareWorlds.length > 0 ? compareWorlds : undefined,
+      },
+      {
+        onSuccess: (data) => {
+          const worldCount = Object.keys(data.results).length
+          toast.success(`Comparison complete across ${worldCount} world${worldCount !== 1 ? "s" : ""}`)
+        },
+        onError: (error) => {
+          toast.error("Comparison failed", { description: error.message })
+        },
+      }
+    )
   }, [generatedPattern, compareWorlds, compareMutation])
 
   // Execute analyze (push scenario)
   const handleAnalyze = useCallback(() => {
     if (!scenario) return
-    analyzeMutation.mutate({
-      scenario,
-      world: currentWorld,
-      filter_pattern: filterPattern || undefined,
-    })
+    analyzeMutation.mutate(
+      {
+        scenario,
+        world: currentWorld,
+        filter_pattern: filterPattern || undefined,
+      },
+      {
+        onSuccess: (data) => {
+          toast.success(`Analysis complete: ${data.atoms.length} atom${data.atoms.length !== 1 ? "s" : ""} derived`, {
+            description: data.filtered ? `${data.filtered.length} matched filter` : undefined,
+          })
+        },
+        onError: (error) => {
+          toast.error("Analysis failed", { description: error.message })
+        },
+      }
+    )
   }, [scenario, currentWorld, filterPattern, analyzeMutation])
 
   // Execute explain
   const handleExplain = useCallback(() => {
     if (!generatedPattern) return
-    explainMutation.mutate({
-      atom: generatedPattern,
-      world: currentWorld,
-    })
+    explainMutation.mutate(
+      {
+        atom: generatedPattern,
+        world: currentWorld,
+      },
+      {
+        onSuccess: (data) => {
+          toast.success(
+            data.holds ? "Atom holds" : "Atom does not hold",
+            { description: `${data.atom} via ${data.method}` }
+          )
+        },
+        onError: (error) => {
+          toast.error("Explanation failed", { description: error.message })
+        },
+      }
+    )
   }, [generatedPattern, currentWorld, explainMutation])
 
   // Listen for the global "mistaber:run-query" custom event (fired by Ctrl+Enter shortcut)

@@ -31,6 +31,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { toast } from "sonner"
 import { Network } from "lucide-react"
 import { EmptyState } from "@/components/EmptyState"
 import { ErrorState } from "@/components/ErrorState"
@@ -70,6 +71,12 @@ export function WorldsView() {
   const diffMutation = useMutation({
     mutationFn: ({ worldA, worldB }: { worldA: string; worldB: string }) =>
       api.diffWorlds(worldA, worldB),
+    onSuccess: () => {
+      toast.success("World comparison complete")
+    },
+    onError: (error: Error) => {
+      toast.error("Comparison failed", { description: error.message })
+    },
   })
   const { currentWorld, setCurrentWorld } = useDashboardStore()
 
@@ -152,10 +159,22 @@ export function WorldsView() {
   // Query what holds in a specific world
   const queryHoldsInWorld = useCallback(
     (worldId: string) => {
-      queryMutation.mutate({
-        pattern: `holds(P, ${worldId})`,
-        world: worldId,
-      })
+      queryMutation.mutate(
+        {
+          pattern: `holds(P, ${worldId})`,
+          world: worldId,
+        },
+        {
+          onSuccess: (data) => {
+            toast.success(`Query returned ${data.count} result${data.count !== 1 ? "s" : ""}`, {
+              description: `holds(P, ${worldId})`,
+            })
+          },
+          onError: (error) => {
+            toast.error("Query failed", { description: error.message })
+          },
+        }
+      )
     },
     [queryMutation]
   )
@@ -163,10 +182,22 @@ export function WorldsView() {
   // Query assertions in a world
   const queryAssertions = useCallback(
     (worldId: string) => {
-      queryMutation.mutate({
-        pattern: `asserts(${worldId}, P)`,
-        world: worldId,
-      })
+      queryMutation.mutate(
+        {
+          pattern: `asserts(${worldId}, P)`,
+          world: worldId,
+        },
+        {
+          onSuccess: (data) => {
+            toast.success(`Query returned ${data.count} result${data.count !== 1 ? "s" : ""}`, {
+              description: `asserts(${worldId}, P)`,
+            })
+          },
+          onError: (error) => {
+            toast.error("Query failed", { description: error.message })
+          },
+        }
+      )
     },
     [queryMutation]
   )
