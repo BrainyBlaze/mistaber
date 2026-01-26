@@ -119,7 +119,7 @@ export function CoverageView() {
   return (
     <div className="space-y-4 h-full">
       {/* Overall Progress Banner */}
-      <Card>
+      <Card className="shadow-none bg-muted/30 border-transparent">
         <CardContent className="pt-4">
           <div className="flex items-center justify-between mb-2">
             <div>
@@ -457,7 +457,7 @@ export function CoverageView() {
           </Card>
 
           {/* Quality Metrics */}
-          <Card>
+          <Card className="shadow-none bg-muted/30 border-transparent">
             <CardHeader className="pb-2">
               <CardTitle className="text-lg">Quality Metrics</CardTitle>
             </CardHeader>

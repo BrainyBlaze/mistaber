@@ -318,7 +318,7 @@ export function ChecklistView() {
 
         {/* Progress Dashboard */}
         {progress && currentSession && (
-          <Card>
+          <Card className="shadow-none bg-muted/30 border-transparent">
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center justify-between">
                 Progress
