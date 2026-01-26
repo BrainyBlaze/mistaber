@@ -11,6 +11,7 @@ import { Header } from "./Header"
 import { ConnectionBanner } from "@/components/ConnectionBanner"
 import { ResizableLayout } from "./ResizableLayout"
 import { Sidebar } from "./Sidebar"
+import type { SidebarBadge } from "./Sidebar"
 import { StatusBar } from "./StatusBar"
 import { QueryView } from "@/views/QueryView"
 import { WorldsView } from "@/views/WorldsView"
@@ -25,6 +26,7 @@ import { useState, useMemo, useCallback } from "react"
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts"
 import { KeyboardShortcutsDialog } from "@/components/KeyboardShortcutsDialog"
 import { CommandPalette } from "@/components/CommandPalette"
+import { useTests, useCoverageProgress, useSessions } from "@/hooks/useEngine"
 import type { ShortcutAction } from "@/hooks/useKeyboardShortcuts"
 
 type View =
@@ -51,11 +53,87 @@ const VIEW_ORDER: View[] = [
   "session",
 ]
 
+/**
+ * Compute a sidebar badge for the Tests view.
+ *
+ * Uses the total test count from `useTests()`. Since individual test
+ * pass/fail status is only available after running the test suite,
+ * the badge displays the total count with neutral status.
+ */
+function computeTestsBadge(
+  testsData: { tests: { id: string }[]; count: number } | undefined
+): SidebarBadge | undefined {
+  if (!testsData) return undefined
+  const total = testsData.count
+  if (total === 0) return undefined
+  return { label: `${total}`, status: "neutral" }
+}
+
+/**
+ * Compute a sidebar badge for the Coverage view.
+ *
+ * Shows the overall encoding progress percentage with color coding:
+ * - >80% = success (green)
+ * - >50% = warning (amber)
+ * - <=50% = error (red)
+ */
+function computeCoverageBadge(
+  progressData: { percent_complete: number } | undefined
+): SidebarBadge | undefined {
+  if (!progressData) return undefined
+  const pct = Math.round(progressData.percent_complete)
+  let status: SidebarBadge["status"]
+  if (pct > 80) {
+    status = "success"
+  } else if (pct > 50) {
+    status = "warning"
+  } else {
+    status = "error"
+  }
+  return { label: `${pct}%`, status }
+}
+
+/**
+ * Compute a sidebar badge for the Checklist view.
+ *
+ * Counts sessions with `status === "in_progress"`. Shown only when
+ * at least one active session exists.
+ */
+function computeChecklistBadge(
+  sessionsData: { status: string }[] | undefined
+): SidebarBadge | undefined {
+  if (!sessionsData) return undefined
+  const inProgress = sessionsData.filter((s) => s.status === "in_progress").length
+  if (inProgress === 0) return undefined
+  return { label: `${inProgress} active`, status: "neutral" }
+}
+
 export function AppShell() {
   const [currentView, setCurrentView] = useState<View>("query")
   const [shortcutsDialogOpen, setShortcutsDialogOpen] = useState(false)
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false)
   const { currentWorld, setCurrentWorld, currentReference } = useDashboardStore()
+
+  // Data hooks for sidebar badge computation
+  const { data: testsData } = useTests()
+  const { data: coverageData } = useCoverageProgress()
+  const { data: sessionsData } = useSessions()
+
+  // Compute badge values, memoized to avoid recalculation on unrelated renders
+  const badges = useMemo<Partial<Record<View, SidebarBadge>>>(() => {
+    const result: Partial<Record<View, SidebarBadge>> = {}
+
+    const testsBadge = computeTestsBadge(testsData)
+    if (testsBadge) result.tests = testsBadge
+
+    const coverageBadge = computeCoverageBadge(coverageData)
+    if (coverageBadge) result.coverage = coverageBadge
+
+    const checklistBadge = computeChecklistBadge(sessionsData)
+    if (checklistBadge) result.checklist = checklistBadge
+
+    return result
+  }, [testsData, coverageData, sessionsData])
 
   const handleShowShortcuts = useCallback(() => {
     setShortcutsDialogOpen(true)
@@ -151,7 +229,11 @@ export function AppShell() {
       <div className="flex-1 overflow-hidden">
         <ResizableLayout
           sidebar={
-            <Sidebar currentView={currentView} onViewChange={setCurrentView} />
+            <Sidebar
+              currentView={currentView}
+              onViewChange={setCurrentView}
+              badges={badges}
+            />
           }
           main={
             <main className="flex-1 overflow-auto p-4 h-full">

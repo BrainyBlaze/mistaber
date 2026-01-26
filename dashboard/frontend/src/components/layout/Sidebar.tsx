@@ -32,9 +32,15 @@ type View =
   | "files"
   | "session"
 
+export interface SidebarBadge {
+  label: string
+  status?: "success" | "error" | "warning" | "neutral"
+}
+
 interface SidebarProps {
   currentView: View
   onViewChange: (view: View) => void
+  badges?: Partial<Record<View, SidebarBadge>>
 }
 
 interface NavItem {
@@ -58,18 +64,54 @@ const UTIL_ITEMS: NavItem[] = [
   { id: "session", label: "Session", icon: FileCheck, shortcut: "Alt+8" },
 ]
 
+/**
+ * Maps a badge status to the corresponding OKLCH-based Tailwind classes.
+ * Returns [backgroundClass, textClass] for the pill, and dotColorClass for the collapsed indicator.
+ */
+function badgeStatusClasses(status: SidebarBadge["status"]): {
+  pill: string
+  dot: string
+} {
+  switch (status) {
+    case "success":
+      return {
+        pill: "bg-status-success-soft text-status-success",
+        dot: "bg-status-success",
+      }
+    case "error":
+      return {
+        pill: "bg-status-error-soft text-status-error",
+        dot: "bg-status-error",
+      }
+    case "warning":
+      return {
+        pill: "bg-status-warning-soft text-status-warning",
+        dot: "bg-status-warning",
+      }
+    case "neutral":
+    default:
+      return {
+        pill: "bg-muted text-muted-foreground",
+        dot: "bg-muted-foreground",
+      }
+  }
+}
+
 function NavButton({
   item,
   isActive,
   collapsed,
+  badge,
   onClick,
 }: {
   item: NavItem
   isActive: boolean
   collapsed: boolean
+  badge?: SidebarBadge
   onClick: () => void
 }) {
   const Icon = item.icon
+  const statusClasses = badge ? badgeStatusClasses(badge.status) : null
 
   return (
     <Tooltip>
@@ -86,12 +128,36 @@ function NavButton({
           )}
           onClick={onClick}
         >
-          <Icon className="size-4 shrink-0" />
-          {!collapsed && (
+          {collapsed ? (
+            <span className="relative inline-flex">
+              <Icon className="size-4 shrink-0" />
+              {badge && statusClasses && (
+                <span
+                  className={cn(
+                    "absolute -top-1 -right-1 size-2 rounded-full ring-1 ring-background",
+                    statusClasses.dot
+                  )}
+                  aria-hidden="true"
+                />
+              )}
+            </span>
+          ) : (
             <>
+              <Icon className="size-4 shrink-0" />
               {item.label}
-              {isActive && (
-                <span className="size-1.5 rounded-full bg-primary ml-auto" />
+              {badge && statusClasses ? (
+                <span
+                  className={cn(
+                    "ml-auto inline-flex items-center rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none",
+                    statusClasses.pill
+                  )}
+                >
+                  {badge.label}
+                </span>
+              ) : (
+                isActive && (
+                  <span className="size-1.5 rounded-full bg-primary ml-auto" />
+                )
               )}
             </>
           )}
@@ -99,12 +165,13 @@ function NavButton({
       </TooltipTrigger>
       <TooltipContent side="right">
         {item.label} ({item.shortcut})
+        {badge && ` \u2014 ${badge.label}`}
       </TooltipContent>
     </Tooltip>
   )
 }
 
-export function Sidebar({ currentView, onViewChange }: SidebarProps) {
+export function Sidebar({ currentView, onViewChange, badges }: SidebarProps) {
   const { sidebarCollapsed: collapsed, toggleSidebar } = useDashboardStore()
 
   return (
@@ -127,6 +194,7 @@ export function Sidebar({ currentView, onViewChange }: SidebarProps) {
               item={item}
               isActive={currentView === item.id}
               collapsed={collapsed}
+              badge={badges?.[item.id]}
               onClick={() => onViewChange(item.id)}
             />
           ))}
@@ -146,6 +214,7 @@ export function Sidebar({ currentView, onViewChange }: SidebarProps) {
               item={item}
               isActive={currentView === item.id}
               collapsed={collapsed}
+              badge={badges?.[item.id]}
               onClick={() => onViewChange(item.id)}
             />
           ))}
