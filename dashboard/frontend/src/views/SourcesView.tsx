@@ -206,7 +206,7 @@ export function SourcesView() {
                 {/* Mechaber Text */}
                 <div className="p-4 border rounded-lg bg-card">
                   <div className="flex items-center gap-2 mb-3">
-                    <Badge className="bg-blue-600">Mechaber</Badge>
+                    <Badge className="bg-status-info">Mechaber</Badge>
                     <span className="text-sm text-muted-foreground">
                       {sourceText.sefaria_reference}
                     </span>
@@ -224,7 +224,7 @@ export function SourcesView() {
                             className={cn(
                               "cursor-pointer rounded px-0.5 transition-colors",
                               highlightedSourceSegment === idx
-                                ? "bg-yellow-300/40 ring-1 ring-yellow-400"
+                                ? "bg-status-warning-soft ring-1 ring-status-warning"
                                 : "hover:bg-muted/50",
                             )}
                             onClick={() => setHighlightedSource(idx)}
@@ -258,7 +258,7 @@ export function SourcesView() {
                 {sourceText.rema?.hebrew && (
                   <div className="p-4 border rounded-lg bg-muted/30">
                     <div className="flex items-center gap-2 mb-3">
-                      <Badge variant="outline" className="border-green-600 text-green-600">
+                      <Badge variant="outline" className="border-status-success text-status-success">
                         Rema
                       </Badge>
                     </div>
@@ -279,8 +279,8 @@ export function SourcesView() {
 
                 {/* API Error Notice */}
                 {sourceText.metadata?.api_error && (
-                  <div className="p-3 border border-yellow-600/50 bg-yellow-600/10 rounded-lg">
-                    <div className="text-sm text-yellow-500">
+                  <div className="p-3 border border-status-warning-muted bg-status-warning-soft rounded-lg">
+                    <div className="text-sm text-status-warning">
                       <span className="font-medium">Note:</span> Could not fetch
                       text from Sefaria API. Using direct link instead.
                     </div>
@@ -309,7 +309,7 @@ export function SourcesView() {
                             >
                               {comm.name}
                               {comm.has_encoding && (
-                                <span className="ml-1 text-green-400">✓</span>
+                                <span className="ml-1 text-status-success">✓</span>
                               )}
                               <span className="ml-1 text-xs opacity-60">↗</span>
                             </Badge>
@@ -322,7 +322,7 @@ export function SourcesView() {
                           >
                             {comm.name}
                             {comm.has_encoding && (
-                              <span className="ml-1 text-green-400">✓</span>
+                              <span className="ml-1 text-status-success">✓</span>
                             )}
                           </Badge>
                         )
@@ -454,12 +454,12 @@ export function SourcesView() {
                               {rule.type}
                             </Badge>
                             <div className="min-w-0 flex-1">
-                              <span className="text-blue-400 break-all">
+                              <span className="text-status-info break-all">
                                 {rule.head}
                               </span>
                               {rule.body && (
                                 <>
-                                  <span className="text-yellow-400"> :- </span>
+                                  <span className="text-status-warning"> :- </span>
                                   <span className="text-slate-300 break-all">
                                     {rule.body}
                                   </span>
