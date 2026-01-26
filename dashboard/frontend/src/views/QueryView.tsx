@@ -32,6 +32,7 @@ import {
   useExplainMutation,
 } from "@/hooks/useEngine"
 import { DerivationTree } from "@/components/DerivationTree"
+import { OntologyBrowser } from "@/components/OntologyBrowser"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { downloadJson } from "@/lib/download"
 import { exportQueryPDF } from "@/lib/pdf-export"
@@ -59,7 +60,6 @@ export function QueryView() {
   const explainMutation = useExplainMutation()
 
   // Query builder state
-  const [selectedCategory, setSelectedCategory] = useState<string>("all")
   const [selectedPredicate, setSelectedPredicate] = useState<Predicate | null>(
     null
   )
@@ -88,22 +88,6 @@ export function QueryView() {
       }
     }
     return map
-  }, [predicatesData])
-
-  // Filter predicates by category
-  const filteredPredicates = useMemo(() => {
-    if (!predicatesData?.predicates) return []
-    if (selectedCategory === "all") return predicatesData.predicates
-    return predicatesData.predicates.filter(
-      (p) => p.category === selectedCategory
-    )
-  }, [predicatesData, selectedCategory])
-
-  // Categories for filter
-  const categories = useMemo(() => {
-    if (!predicatesData?.predicates) return []
-    const cats = new Set(predicatesData.predicates.map((p) => p.category))
-    return ["all", ...Array.from(cats).sort()]
   }, [predicatesData])
 
   // Generate ASP pattern from builder state
@@ -233,61 +217,12 @@ export function QueryView() {
           </CardTitle>
         </CardHeader>
         <CardContent className="p-2">
-          {/* Category Filter */}
-          <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-            <SelectTrigger className="mb-2">
-              <SelectValue placeholder="Category" />
-            </SelectTrigger>
-            <SelectContent>
-              {categories.map((cat) => (
-                <SelectItem key={cat} value={cat}>
-                  {cat === "all" ? "All Categories" : cat}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          {/* Predicate List */}
-          <ScrollArea className="h-[300px]">
-            <div className="space-y-1">
-              {filteredPredicates.map((pred) => (
-                <div
-                  key={pred.name}
-                  className={`p-2 rounded cursor-pointer hover:bg-muted transition-colors ${
-                    selectedPredicate?.name === pred.name ? "bg-muted" : ""
-                  }`}
-                  onClick={() => handlePredicateSelect(pred)}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-sm">{pred.name}</span>
-                    <Badge variant="outline" className="text-xs">
-                      /{pred.arity}
-                    </Badge>
-                  </div>
-                  <div className="text-xs text-muted-foreground truncate">
-                    {pred.description}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </ScrollArea>
-
-          {/* Sorts Reference */}
-          <div className="mt-4 pt-4 border-t">
-            <div className="text-xs font-medium mb-2">Sorts</div>
-            <ScrollArea className="h-[150px]">
-              <div className="space-y-2">
-                {predicatesData?.sorts.map((sort) => (
-                  <div key={sort.name} className="text-xs">
-                    <span className="font-mono text-primary">{sort.name}</span>
-                    <div className="text-muted-foreground pl-2">
-                      {sort.values.join(", ")}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </ScrollArea>
-          </div>
+          <OntologyBrowser
+            predicates={predicatesData?.predicates ?? []}
+            sorts={predicatesData?.sorts ?? []}
+            onSelectPredicate={handlePredicateSelect}
+            selectedPredicate={selectedPredicate}
+          />
         </CardContent>
       </Card>
 
