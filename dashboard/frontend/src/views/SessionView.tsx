@@ -20,6 +20,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { FileCheck } from "lucide-react"
+import { EmptyState } from "@/components/EmptyState"
 import {
   useSessions,
   useSession,
@@ -206,13 +208,11 @@ export function SessionView() {
                 })}
               </div>
             ) : (
-              <div className="text-center py-8 text-muted-foreground text-sm">
-                No sessions found.
-                <br />
-                <span className="text-xs">
-                  Create a new session to begin validation.
-                </span>
-              </div>
+              <EmptyState
+                icon={FileCheck}
+                title="No sessions found"
+                description="Create a new session to begin validation."
+              />
             )}
           </ScrollArea>
         </CardContent>
@@ -377,9 +377,11 @@ export function SessionView() {
                         </div>
                       ))
                     ) : (
-                      <div className="text-center py-8 text-muted-foreground text-sm">
-                        No checklist items
-                      </div>
+                      <EmptyState
+                        icon={FileCheck}
+                        title="No checklist items"
+                        description="This session does not have any checklist items."
+                      />
                     )}
                   </div>
                 </ScrollArea>
@@ -405,16 +407,12 @@ export function SessionView() {
             )}
           </>
         ) : (
-          <div className="flex-1 flex items-center justify-center text-muted-foreground">
-            <div className="text-center">
-              <div className="text-4xl mb-4">📋</div>
-              <p className="text-sm">
-                Select a session to view its details
-              </p>
-              <p className="text-xs mt-2">
-                Or create a new session for the current reference
-              </p>
-            </div>
+          <div className="flex-1 flex items-center justify-center">
+            <EmptyState
+              icon={FileCheck}
+              title="Select a session"
+              description="Choose a session from the list or create a new one for the current reference."
+            />
           </div>
         )}
       </div>

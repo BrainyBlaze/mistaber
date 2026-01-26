@@ -31,6 +31,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Network } from "lucide-react"
+import { EmptyState } from "@/components/EmptyState"
+import { ErrorState } from "@/components/ErrorState"
 import { useWorlds, useQueryMutation } from "@/hooks/useEngine"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useMutation } from "@tanstack/react-query"
@@ -61,7 +64,7 @@ const WORLD_NAMES: Record<string, string> = {
 }
 
 export function WorldsView() {
-  const { data, isLoading, error } = useWorlds()
+  const { data, isLoading, error, refetch } = useWorlds()
   const queryMutation = useQueryMutation()
   const diffMutation = useMutation({
     mutationFn: ({ worldA, worldB }: { worldA: string; worldB: string }) =>
@@ -183,13 +186,10 @@ export function WorldsView() {
 
   if (error) {
     return (
-      <Card className="border-destructive">
-        <CardContent className="pt-4">
-          <p className="text-destructive">
-            Error loading worlds: {(error as Error).message}
-          </p>
-        </CardContent>
-      </Card>
+      <ErrorState
+        message="Failed to load world data. Check that the engine is running."
+        onRetry={() => refetch()}
+      />
     )
   }
 
@@ -411,8 +411,12 @@ export function WorldsView() {
               </Card>
             ) : (
               <Card>
-                <CardContent className="py-8 text-center text-muted-foreground">
-                  Select a world from the graph or grid to see details
+                <CardContent className="py-8">
+                  <EmptyState
+                    icon={Network}
+                    title="Select a world"
+                    description="Click a world from the graph or grid to see its details."
+                  />
                 </CardContent>
               </Card>
             )}
