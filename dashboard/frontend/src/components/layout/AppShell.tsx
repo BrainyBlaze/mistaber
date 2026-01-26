@@ -24,6 +24,7 @@ import { useDashboardStore } from "@/stores/dashboardStore"
 import { useState, useMemo, useCallback } from "react"
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts"
 import { KeyboardShortcutsDialog } from "@/components/KeyboardShortcutsDialog"
+import { CommandPalette } from "@/components/CommandPalette"
 import type { ShortcutAction } from "@/hooks/useKeyboardShortcuts"
 
 type View =
@@ -53,6 +54,7 @@ const VIEW_ORDER: View[] = [
 export function AppShell() {
   const [currentView, setCurrentView] = useState<View>("query")
   const [shortcutsDialogOpen, setShortcutsDialogOpen] = useState(false)
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false)
   const { currentWorld, setCurrentWorld, currentReference } = useDashboardStore()
 
   const handleShowShortcuts = useCallback(() => {
@@ -82,6 +84,14 @@ export function AppShell() {
       handler: () => {
         document.dispatchEvent(new CustomEvent("mistaber:run-query"))
       },
+    })
+
+    // Ctrl+K: Open command palette
+    actions.push({
+      key: "ctrl+k",
+      label: "Open command palette",
+      category: "global",
+      handler: () => setCommandPaletteOpen(true),
     })
 
     // Shift+?: Show keyboard shortcuts help
@@ -148,6 +158,13 @@ export function AppShell() {
       <KeyboardShortcutsDialog
         open={shortcutsDialogOpen}
         onOpenChange={setShortcutsDialogOpen}
+      />
+
+      <CommandPalette
+        open={commandPaletteOpen}
+        onOpenChange={setCommandPaletteOpen}
+        currentView={currentView}
+        onViewChange={setCurrentView}
       />
     </div>
   )
