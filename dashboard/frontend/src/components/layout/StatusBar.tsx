@@ -75,10 +75,10 @@ function EngineStatusIndicator({
 }) {
   const dotColor =
     status === "ok"
-      ? "bg-green-500"
+      ? "bg-status-success"
       : status === "degraded"
-        ? "bg-yellow-500"
-        : "bg-red-500"
+        ? "bg-status-warning"
+        : "bg-status-error"
 
   const label =
     status === "ok"
@@ -91,11 +91,13 @@ function EngineStatusIndicator({
     <Tooltip>
       <TooltipTrigger asChild>
         <span className="inline-flex items-center gap-1.5">
-          <span
-            className={`inline-block size-2 rounded-full ${dotColor}`}
-            aria-hidden="true"
-          />
-          <span>Engine: {label}</span>
+          <span className="relative flex size-2" aria-hidden="true">
+            {status === "ok" && (
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-status-success opacity-40" />
+            )}
+            <span className={`relative inline-flex size-2 rounded-full ${dotColor}`} />
+          </span>
+          <span className="font-medium">Engine: {label}</span>
         </span>
       </TooltipTrigger>
       <TooltipContent side="top">{tooltipContent}</TooltipContent>
@@ -238,7 +240,7 @@ export function StatusBar() {
 
   return (
     <div
-      className="h-7 border-t bg-muted/30 flex items-center px-3 text-xs text-muted-foreground select-none cursor-default shrink-0"
+      className="h-7 border-t bg-muted/20 flex items-center px-3 text-[11px] font-mono text-muted-foreground select-none cursor-default shrink-0"
       role="status"
       aria-label="Application status"
     >
