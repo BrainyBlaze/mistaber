@@ -31,9 +31,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { useWorlds, useQueryMutation, useCompareMutation } from "@/hooks/useEngine"
+import { useWorlds, useQueryMutation } from "@/hooks/useEngine"
 import { useDashboardStore } from "@/stores/dashboardStore"
+import { useMutation } from "@tanstack/react-query"
+import { api } from "@/lib/api"
 import type { World } from "@/lib/api"
+import { WorldDiff } from "@/components/WorldDiff"
 
 // Layout positions for Kripke hierarchy
 const POSITIONS: Record<string, { x: number; y: number }> = {
@@ -60,7 +63,10 @@ const WORLD_NAMES: Record<string, string> = {
 export function WorldsView() {
   const { data, isLoading, error } = useWorlds()
   const queryMutation = useQueryMutation()
-  const compareMutation = useCompareMutation()
+  const diffMutation = useMutation({
+    mutationFn: ({ worldA, worldB }: { worldA: string; worldB: string }) =>
+      api.diffWorlds(worldA, worldB),
+  })
   const { currentWorld, setCurrentWorld } = useDashboardStore()
 
   // Selected world for detail panel
@@ -164,11 +170,8 @@ export function WorldsView() {
   // Compare two worlds
   const handleCompare = useCallback(() => {
     if (!compareWorld1 || !compareWorld2) return
-    compareMutation.mutate({
-      pattern: "holds(P, W)",
-      worlds: [compareWorld1, compareWorld2],
-    })
-  }, [compareWorld1, compareWorld2, compareMutation])
+    diffMutation.mutate({ worldA: compareWorld1, worldB: compareWorld2 })
+  }, [compareWorld1, compareWorld2, diffMutation])
 
   if (isLoading) {
     return (
@@ -465,10 +468,10 @@ export function WorldsView() {
                     !compareWorld1 ||
                     !compareWorld2 ||
                     compareWorld1 === compareWorld2 ||
-                    compareMutation.isPending
+                    diffMutation.isPending
                   }
                 >
-                  {compareMutation.isPending ? "Comparing..." : "Compare"}
+                  {diffMutation.isPending ? "Comparing..." : "Compare"}
                 </Button>
               </CardContent>
             </Card>
@@ -506,62 +509,27 @@ export function WorldsView() {
           </Card>
         )}
 
-        {/* Compare Results */}
-        {compareMutation.data && (
+        {/* Diff Results */}
+        {diffMutation.data && (
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm">Comparison Results</CardTitle>
+              <CardTitle className="text-sm">World Diff</CardTitle>
             </CardHeader>
             <CardContent>
-              <ScrollArea className="h-[200px]">
-                <div className="space-y-3">
-                  {Object.entries(compareMutation.data.results).map(
-                    ([world, results]) => (
-                      <div key={world}>
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="text-sm font-medium">
-                            {WORLD_NAMES[world] || world}
-                          </span>
-                          <Badge variant="secondary">
-                            {(results as unknown[]).length}
-                          </Badge>
-                        </div>
-                        <div className="space-y-1 pl-2">
-                          {(results as Record<string, unknown>[])
-                            .slice(0, 5)
-                            .map((result, i) => (
-                              <div
-                                key={i}
-                                className="p-1 bg-muted rounded text-xs font-mono"
-                              >
-                                {Object.entries(result).map(([k, v]) => (
-                                  <span key={k} className="mr-2">
-                                    {String(v)}
-                                  </span>
-                                ))}
-                              </div>
-                            ))}
-                          {(results as unknown[]).length > 5 && (
-                            <div className="text-xs text-muted-foreground">
-                              ... and {(results as unknown[]).length - 5} more
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )
-                  )}
-                </div>
-              </ScrollArea>
+              <WorldDiff
+                data={diffMutation.data}
+                worldNames={WORLD_NAMES}
+              />
             </CardContent>
           </Card>
         )}
 
         {/* Error Display */}
-        {(queryMutation.error || compareMutation.error) && (
+        {(queryMutation.error || diffMutation.error) && (
           <Card className="border-destructive">
             <CardContent className="py-3">
               <p className="text-sm text-destructive">
-                {(queryMutation.error || compareMutation.error)?.message}
+                {(queryMutation.error || diffMutation.error)?.message}
               </p>
             </CardContent>
           </Card>
