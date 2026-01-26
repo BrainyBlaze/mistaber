@@ -44,10 +44,10 @@ import type { HeatmapSiman, SeifStatus } from "@/lib/api"
 
 // Status colors for heatmap
 const STATUS_COLORS: Record<string, string> = {
-  approved: "bg-green-500",
-  in_review: "bg-yellow-500",
-  in_progress: "bg-blue-500",
-  queued: "bg-purple-300",
+  approved: "bg-status-success",
+  in_review: "bg-status-warning",
+  in_progress: "bg-status-info",
+  queued: "bg-status-neutral",
   not_started: "bg-muted",
 }
 
@@ -320,11 +320,11 @@ export function CoverageView() {
                                       : ""
                                   } ${
                                     siman.approved_ratio > 0.5
-                                      ? "bg-green-500 text-white"
+                                      ? "bg-status-success text-white"
                                       : siman.encoded_ratio > 0.5
-                                      ? "bg-blue-500 text-white"
+                                      ? "bg-status-info text-white"
                                       : siman.encoded_ratio > 0
-                                      ? "bg-blue-300"
+                                      ? "bg-status-info-soft"
                                       : "bg-muted"
                                   }`}
                                   onClick={() =>
@@ -361,11 +361,11 @@ export function CoverageView() {
                   {/* Legend */}
                   <div className="flex gap-3 mt-4 pt-4 border-t text-xs">
                     <div className="flex items-center gap-1">
-                      <div className="w-3 h-3 rounded bg-green-500" />
+                      <div className="w-3 h-3 rounded bg-status-success" />
                       <span>Approved</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <div className="w-3 h-3 rounded bg-blue-500" />
+                      <div className="w-3 h-3 rounded bg-status-info" />
                       <span>Encoded</span>
                     </div>
                     <div className="flex items-center gap-1">
@@ -507,14 +507,14 @@ export function CoverageView() {
                     </span>
                   </div>
                   <div className="border-t pt-3 flex gap-2">
-                    <Badge className="bg-green-500">
+                    <Badge className="bg-status-success">
                       {metrics.total_approved} Approved
                     </Badge>
-                    <Badge className="bg-blue-500">
+                    <Badge className="bg-status-info">
                       {metrics.total_in_progress} In Progress
                     </Badge>
                     {metrics.total_rejected > 0 && (
-                      <Badge className="bg-red-500">
+                      <Badge className="bg-status-error">
                         {metrics.total_rejected} Rejected
                       </Badge>
                     )}
@@ -561,13 +561,13 @@ export function CoverageView() {
                               >
                                 {entry.approved > 0 && (
                                   <div
-                                    className="bg-green-500"
+                                    className="bg-status-success"
                                     style={{ height: `${approvedPercent}%` }}
                                   />
                                 )}
                                 {entry.created > 0 && (
                                   <div
-                                    className="bg-blue-500"
+                                    className="bg-status-info"
                                     style={{
                                       height: `${100 - approvedPercent}%`,
                                     }}
@@ -591,11 +591,11 @@ export function CoverageView() {
                   {/* Legend */}
                   <div className="flex gap-3 text-xs pt-1 border-t">
                     <div className="flex items-center gap-1">
-                      <div className="w-3 h-3 rounded bg-blue-500" />
+                      <div className="w-3 h-3 rounded bg-status-info" />
                       <span>Created</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <div className="w-3 h-3 rounded bg-green-500" />
+                      <div className="w-3 h-3 rounded bg-status-success" />
                       <span>Approved</span>
                     </div>
                     <span className="ml-auto text-muted-foreground">

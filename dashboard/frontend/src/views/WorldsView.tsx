@@ -96,7 +96,7 @@ export function WorldsView() {
               {world.assertion_count} assertions
             </div>
             {world.override_count > 0 && (
-              <div className="text-xs text-yellow-300">
+              <div className="text-xs text-status-warning">
                 {world.override_count} overrides
               </div>
             )}
@@ -202,7 +202,7 @@ export function WorldsView() {
             <CardTitle className="flex items-center justify-between">
               <span>Kripke World Hierarchy</span>
               <div className="flex gap-2 text-sm font-normal">
-                <Badge variant="outline" className="bg-blue-600/20">
+                <Badge variant="outline" className="bg-status-info-soft">
                   Current: {WORLD_NAMES[currentWorld] || currentWorld}
                 </Badge>
                 <Badge variant="secondary">
@@ -253,7 +253,7 @@ export function WorldsView() {
                       : "hover:bg-muted"
                   } ${
                     world.id === selectedWorld?.id
-                      ? "ring-2 ring-green-500"
+                      ? "ring-2 ring-status-success"
                       : ""
                   }`}
                   onClick={() => setSelectedWorld(world)}
@@ -265,7 +265,7 @@ export function WorldsView() {
                   <div className="text-xs text-muted-foreground mt-1">
                     {world.assertion_count} assertions
                     {world.override_count > 0 && (
-                      <span className="text-yellow-600 ml-2">
+                      <span className="text-status-warning ml-2">
                         +{world.override_count} overrides
                       </span>
                     )}

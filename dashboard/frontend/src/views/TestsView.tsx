@@ -219,7 +219,7 @@ export function TestsView() {
     const result = resultsById[testId]
     if (!result) return null
     return result.passed ? (
-      <Badge className="bg-green-600">PASS</Badge>
+      <Badge className="bg-status-success">PASS</Badge>
     ) : (
       <Badge variant="destructive">FAIL</Badge>
     )
@@ -286,10 +286,10 @@ export function TestsView() {
               </div>
               <Progress value={streamProgress.progress_pct} />
               <div className="flex gap-3 text-xs text-muted-foreground">
-                <span className="text-green-500">
+                <span className="text-status-success">
                   Passed: {streamProgress.running_passed}
                 </span>
-                <span className="text-red-500">
+                <span className="text-status-error">
                   Failed: {streamProgress.running_failed}
                 </span>
                 {streamProgress.latest_test && (
@@ -298,8 +298,8 @@ export function TestsView() {
                     <span
                       className={
                         streamProgress.latest_passed
-                          ? "text-green-500"
-                          : "text-red-500"
+                          ? "text-status-success"
+                          : "text-status-error"
                       }
                     >
                       {streamProgress.latest_test}
@@ -316,26 +316,26 @@ export function TestsView() {
           <Card className="mb-4 flex-shrink-0">
             <CardContent className="py-4">
               <div className="grid grid-cols-4 gap-4">
-                <div className="text-center p-3 bg-green-600/10 rounded-lg">
-                  <div className="text-2xl font-bold text-green-500">
+                <div className="text-center p-3 bg-status-success-soft rounded-lg">
+                  <div className="text-2xl font-bold text-status-success">
                     {testResults.passed}
                   </div>
                   <div className="text-sm text-muted-foreground">Passed</div>
                 </div>
-                <div className="text-center p-3 bg-red-600/10 rounded-lg">
-                  <div className="text-2xl font-bold text-red-500">
+                <div className="text-center p-3 bg-status-error-soft rounded-lg">
+                  <div className="text-2xl font-bold text-status-error">
                     {testResults.failed}
                   </div>
                   <div className="text-sm text-muted-foreground">Failed</div>
                 </div>
-                <div className="text-center p-3 bg-yellow-600/10 rounded-lg">
-                  <div className="text-2xl font-bold text-yellow-500">
+                <div className="text-center p-3 bg-status-warning-soft rounded-lg">
+                  <div className="text-2xl font-bold text-status-warning">
                     {testResults.skipped}
                   </div>
                   <div className="text-sm text-muted-foreground">Skipped</div>
                 </div>
-                <div className="text-center p-3 bg-blue-600/10 rounded-lg">
-                  <div className="text-2xl font-bold text-blue-500">
+                <div className="text-center p-3 bg-status-info-soft rounded-lg">
+                  <div className="text-2xl font-bold text-status-info">
                     {testResults.pass_rate.toFixed(0)}%
                   </div>
                   <div className="text-sm text-muted-foreground">Pass Rate</div>
@@ -351,14 +351,14 @@ export function TestsView() {
 
         {/* Regression Analysis */}
         {regression && (
-          <Card className={`mb-4 flex-shrink-0 ${regression.has_regressions ? "border-red-500" : regression.has_baseline ? "border-green-500" : ""}`}>
+          <Card className={`mb-4 flex-shrink-0 ${regression.has_regressions ? "border-status-error" : regression.has_baseline ? "border-status-success" : ""}`}>
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-lg">
                 Regression Analysis
                 {regression.has_regressions ? (
-                  <Badge className="bg-red-600">Regressions Detected</Badge>
+                  <Badge className="bg-status-error">Regressions Detected</Badge>
                 ) : regression.has_baseline ? (
-                  <Badge className="bg-green-600">No Regressions</Badge>
+                  <Badge className="bg-status-success">No Regressions</Badge>
                 ) : (
                   <Badge variant="outline">No Baseline</Badge>
                 )}
@@ -384,12 +384,12 @@ export function TestsView() {
                   </div>
 
                   {regression.new_failures.length > 0 && (
-                    <div className="p-2 bg-red-500/10 rounded">
-                      <div className="text-sm font-medium text-red-500 mb-1">
+                    <div className="p-2 bg-status-error-soft rounded">
+                      <div className="text-sm font-medium text-status-error mb-1">
                         New Failures ({regression.new_failures.length})
                       </div>
                       {regression.new_failures.map((id) => (
-                        <div key={id} className="text-xs font-mono text-red-400">
+                        <div key={id} className="text-xs font-mono text-status-error">
                           {id}
                         </div>
                       ))}
@@ -397,12 +397,12 @@ export function TestsView() {
                   )}
 
                   {regression.new_passes.length > 0 && (
-                    <div className="p-2 bg-green-500/10 rounded">
-                      <div className="text-sm font-medium text-green-500 mb-1">
+                    <div className="p-2 bg-status-success-soft rounded">
+                      <div className="text-sm font-medium text-status-success mb-1">
                         Newly Passing ({regression.new_passes.length})
                       </div>
                       {regression.new_passes.map((id) => (
-                        <div key={id} className="text-xs font-mono text-green-400">
+                        <div key={id} className="text-xs font-mono text-status-success">
                           {id}
                         </div>
                       ))}
@@ -498,7 +498,7 @@ export function TestsView() {
                                   {passedInCat > 0 && (
                                     <Badge
                                       variant="outline"
-                                      className="text-green-500 border-green-500/50"
+                                      className="text-status-success border-status-success-muted"
                                     >
                                       {passedInCat}✓
                                     </Badge>
@@ -506,7 +506,7 @@ export function TestsView() {
                                   {failedInCat > 0 && (
                                     <Badge
                                       variant="outline"
-                                      className="text-red-500 border-red-500/50"
+                                      className="text-status-error border-status-error-muted"
                                     >
                                       {failedInCat}✗
                                     </Badge>
@@ -599,8 +599,8 @@ export function TestsView() {
                 <div
                   className={`p-4 rounded-lg ${
                     selectedTest.passed
-                      ? "bg-green-600/10 border border-green-600/30"
-                      : "bg-red-600/10 border border-red-600/30"
+                      ? "bg-status-success-soft border border-status-success-muted"
+                      : "bg-status-error-soft border border-status-error-muted"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -608,7 +608,7 @@ export function TestsView() {
                       {selectedTest.test_id}
                     </span>
                     {selectedTest.passed ? (
-                      <Badge className="bg-green-600">PASSED</Badge>
+                      <Badge className="bg-status-success">PASSED</Badge>
                     ) : (
                       <Badge variant="destructive">FAILED</Badge>
                     )}
@@ -633,8 +633,8 @@ export function TestsView() {
 
                 {/* Auto-Diagnosis */}
                 {selectedTest.diagnosis && (
-                  <div className="p-4 border border-yellow-600/30 bg-yellow-600/10 rounded-lg">
-                    <div className="text-sm font-medium text-yellow-500 mb-2">
+                  <div className="p-4 border border-status-warning-muted bg-status-warning-soft rounded-lg">
+                    <div className="text-sm font-medium text-status-warning mb-2">
                       Auto-Diagnosis
                     </div>
                     <div className="text-sm">{selectedTest.diagnosis}</div>
