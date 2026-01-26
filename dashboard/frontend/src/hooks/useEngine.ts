@@ -272,17 +272,26 @@ export function useSession(sessionId: string | null) {
 
 /**
  * Create session mutation.
+ * Updates lastSavedAt on success since creating a session is a save action.
  */
 export function useCreateSessionMutation() {
+  const setLastSavedAt = useDashboardStore((state) => state.setLastSavedAt)
+
   return useMutation<Session, Error, string>({
     mutationFn: (reference) => api.createSession(reference),
+    onSuccess: () => {
+      setLastSavedAt(Date.now())
+    },
   })
 }
 
 /**
  * Update checklist item mutation.
+ * Updates lastSavedAt on success.
  */
 export function useUpdateChecklistMutation() {
+  const setLastSavedAt = useDashboardStore((state) => state.setLastSavedAt)
+
   return useMutation<
     Session,
     Error,
@@ -290,24 +299,39 @@ export function useUpdateChecklistMutation() {
   >({
     mutationFn: ({ sessionId, itemId, signed, evidence }) =>
       api.updateChecklist(sessionId, itemId, signed, evidence),
+    onSuccess: () => {
+      setLastSavedAt(Date.now())
+    },
   })
 }
 
 /**
  * Approve session mutation.
+ * Updates lastSavedAt on success.
  */
 export function useApproveSessionMutation() {
+  const setLastSavedAt = useDashboardStore((state) => state.setLastSavedAt)
+
   return useMutation<Session, Error, { sessionId: string; notes?: string }>({
     mutationFn: ({ sessionId, notes }) => api.approveSession(sessionId, notes),
+    onSuccess: () => {
+      setLastSavedAt(Date.now())
+    },
   })
 }
 
 /**
  * Reject session mutation.
+ * Updates lastSavedAt on success.
  */
 export function useRejectSessionMutation() {
+  const setLastSavedAt = useDashboardStore((state) => state.setLastSavedAt)
+
   return useMutation<Session, Error, { sessionId: string; notes?: string }>({
     mutationFn: ({ sessionId, notes }) => api.rejectSession(sessionId, notes),
+    onSuccess: () => {
+      setLastSavedAt(Date.now())
+    },
   })
 }
 
