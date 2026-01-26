@@ -38,6 +38,8 @@ import {
 } from "@/hooks/useEngine"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { downloadJson } from "@/lib/download"
+import { exportCoveragePDF } from "@/lib/pdf-export"
+import { exportAsYAML } from "@/lib/yaml-export"
 import type { HeatmapSiman, SeifStatus } from "@/lib/api"
 
 // Status colors for heatmap
@@ -135,9 +137,61 @@ export function CoverageView() {
                   <div className="text-sm text-muted-foreground">Complete</div>
                 </div>
               )}
-              <Button variant="outline" size="sm" onClick={handleExportCoverage}>
-                Export
-              </Button>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" onClick={handleExportCoverage}>
+                  JSON
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    exportCoveragePDF({
+                      progress: {
+                        total_simanim: progress?.simanim_total ?? 0,
+                        encoded_simanim: progress?.simanim_encoded ?? 0,
+                        total_seifim: progress?.seifim_total ?? 0,
+                        approved_seifim: 0,
+                        in_review_seifim: 0,
+                        in_progress_seifim: 0,
+                      },
+                      quality_metrics: {
+                        test_coverage: metrics?.test_coverage_percent ?? 0,
+                        avg_tests_per_seif: metrics?.avg_tests_per_seif ?? 0,
+                        machloket_per_seif: metrics?.machloket_per_seif ?? 0,
+                      },
+                      sections: (sections ?? []).map((s) => ({
+                        name: s.name,
+                        range: s.siman_range,
+                        progress_pct: s.percent,
+                        siman_count: 0,
+                      })),
+                    })
+                  }}
+                >
+                  PDF
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    exportAsYAML(
+                      {
+                        export_type: "coverage",
+                        export_version: "1.0",
+                        exported_at: new Date().toISOString(),
+                        progress: progress ?? null,
+                        sections: sections ?? [],
+                        metrics: metrics ?? null,
+                        heatmap: heatmap ?? [],
+                        timeline: timeline ?? [],
+                      },
+                      `coverage-${new Date().toISOString().slice(0, 10)}.yaml`,
+                    )
+                  }}
+                >
+                  YAML
+                </Button>
+              </div>
             </div>
           </div>
 

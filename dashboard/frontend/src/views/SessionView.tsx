@@ -28,6 +28,8 @@ import {
 } from "@/hooks/useEngine"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { downloadJson, downloadFromApi } from "@/lib/download"
+import { exportSessionPDF } from "@/lib/pdf-export"
+import { exportAsYAML } from "@/lib/yaml-export"
 
 type StatusFilter = "all" | "in_progress" | "approved" | "rejected"
 
@@ -248,6 +250,41 @@ export function SessionView() {
                       onClick={handleExportZip}
                     >
                       Export ZIP
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        if (!selectedSession) return
+                        exportSessionPDF({
+                          id: selectedSession.id,
+                          reference: selectedSession.reference,
+                          status: selectedSession.status,
+                          created_at: selectedSession.created_at,
+                          checklist: selectedSession.checklist,
+                          notes: selectedSession.notes ?? null,
+                        })
+                      }}
+                    >
+                      Export PDF
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        if (!selectedSession) return
+                        exportAsYAML(
+                          {
+                            export_type: "session",
+                            export_version: "1.0",
+                            exported_at: new Date().toISOString(),
+                            session: selectedSession,
+                          },
+                          `session-${selectedSession.reference.replace(/[^a-zA-Z0-9]/g, "-")}.yaml`,
+                        )
+                      }}
+                    >
+                      Export YAML
                     </Button>
                     {selectedSession.status === "in_progress" && (
                       <Button

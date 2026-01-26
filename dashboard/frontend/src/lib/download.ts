@@ -50,6 +50,11 @@ export function downloadJson(data: unknown, filename: string): void {
  * @param fallbackFilename - Filename to use if Content-Disposition is missing
  * @throws Error if the fetch fails or returns a non-OK status
  */
+/** Download a Blob as a file (public API for other modules). */
+export function downloadFile(blob: Blob, filename: string): void {
+  triggerDownload(blob, filename)
+}
+
 export async function downloadFromApi(
   path: string,
   fallbackFilename: string
