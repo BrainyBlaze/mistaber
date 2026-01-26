@@ -33,6 +33,7 @@ import {
 } from "@/hooks/useEngine"
 import { DerivationTree } from "@/components/DerivationTree"
 import { useDashboardStore } from "@/stores/dashboardStore"
+import { downloadJson } from "@/lib/download"
 import type { Predicate } from "@/lib/api"
 
 // Argument configuration for the query builder
@@ -665,10 +666,33 @@ tavlin(m1, false)."
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center justify-between">
-                Query Results
-                <Badge variant="secondary">
-                  {queryMutation.data.count} results
-                </Badge>
+                <span className="flex items-center gap-2">
+                  Query Results
+                  <Badge variant="secondary">
+                    {queryMutation.data.count} results
+                  </Badge>
+                </span>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    const exportData = {
+                      export_type: "query_results",
+                      export_version: "1.0",
+                      exported_at: new Date().toISOString(),
+                      query: {
+                        pattern: generatedPattern,
+                        world: currentWorld,
+                      },
+                      results: queryMutation.data?.results ?? [],
+                      count: queryMutation.data?.count ?? 0,
+                    }
+                    const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, "-")
+                    downloadJson(exportData, `query_results_${timestamp}.json`)
+                  }}
+                >
+                  Export
+                </Button>
               </CardTitle>
             </CardHeader>
             <CardContent>

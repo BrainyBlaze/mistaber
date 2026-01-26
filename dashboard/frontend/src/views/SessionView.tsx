@@ -27,6 +27,7 @@ import {
   useCreateSessionMutation,
 } from "@/hooks/useEngine"
 import { useDashboardStore } from "@/stores/dashboardStore"
+import { downloadJson, downloadFromApi } from "@/lib/download"
 
 type StatusFilter = "all" | "in_progress" | "approved" | "rejected"
 
@@ -63,6 +64,39 @@ export function SessionView() {
   const handleResumeSession = (sessionId: string, reference: string) => {
     setSelectedSessionId(sessionId)
     setCurrentReference(reference)
+  }
+
+  const handleExportJson = () => {
+    if (!selectedSession) return
+    const exportData = {
+      export_type: "session",
+      export_version: "1.0",
+      exported_at: new Date().toISOString(),
+      session: selectedSession,
+      progress: {
+        total: selectedSession.checklist.length,
+        signed: selectedSession.checklist.filter((item) => item.signed).length,
+        percent: getChecklistProgress(selectedSession.checklist),
+      },
+    }
+    const ref = selectedSession.reference.replace(/\s+/g, "_").replace(/:/g, "-")
+    const shortId = selectedSession.id.slice(0, 8)
+    downloadJson(exportData, `session_${ref}_${shortId}.json`)
+  }
+
+  const handleExportZip = async () => {
+    if (!selectedSession) return
+    const ref = selectedSession.reference.replace(/\s+/g, "_").replace(/:/g, "-")
+    const shortId = selectedSession.id.slice(0, 8)
+    try {
+      await downloadFromApi(
+        `/export/session/${selectedSession.id}/zip`,
+        `session_${ref}_${shortId}.zip`
+      )
+    } catch (err) {
+      // Log error; user sees no download if it fails
+      console.error("ZIP export failed:", err)
+    }
   }
 
   const getStatusBadge = (status: string) => {
@@ -201,6 +235,20 @@ export function SessionView() {
                   </div>
                   <div className="flex items-center gap-3">
                     {getStatusBadge(selectedSession.status)}
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={handleExportJson}
+                    >
+                      Export JSON
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={handleExportZip}
+                    >
+                      Export ZIP
+                    </Button>
                     {selectedSession.status === "in_progress" && (
                       <Button
                         size="sm"
