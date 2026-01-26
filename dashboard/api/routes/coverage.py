@@ -8,13 +8,13 @@ Provides REST endpoints for:
 """
 
 import logging
+from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, HTTPException
 
 from dashboard.api.services.coverage_service import CoverageService
 from dashboard.api.services.artifact_service import ArtifactService
-from dashboard.api.services.session_service import SessionService
 from dashboard.api.routes.engine import get_engine
 from dashboard.api.routes.sessions import get_session_service
 
@@ -30,11 +30,19 @@ def get_coverage_service() -> CoverageService:
     """Get or create coverage service."""
     global _coverage_service
     if _coverage_service is None:
-        # Initialize with artifact and session services
         engine = get_engine()
         artifact_service = ArtifactService(engine.ontology_path)
         session_service = get_session_service()
-        _coverage_service = CoverageService(artifact_service, session_service)
+
+        # Resolve test path from project root
+        project_root = Path(__file__).parent.parent.parent.parent
+        test_path = project_root / "tests" / "integration" / "gold_scenarios"
+
+        _coverage_service = CoverageService(
+            artifact_service=artifact_service,
+            session_service=session_service,
+            test_path=test_path,
+        )
     return _coverage_service
 
 

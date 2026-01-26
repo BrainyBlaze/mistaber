@@ -13,6 +13,8 @@ import { SourcesView } from "@/views/SourcesView"
 import { TestsView } from "@/views/TestsView"
 import { ChecklistView } from "@/views/ChecklistView"
 import { CoverageView } from "@/views/CoverageView"
+import { FilesView } from "@/views/FilesView"
+import { SessionView } from "@/views/SessionView"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useState } from "react"
 
@@ -45,27 +47,9 @@ export function AppShell() {
       case "coverage":
         return <CoverageView />
       case "files":
-        return (
-          <div className="text-muted-foreground text-center py-12">
-            <div className="text-2xl mb-2">📁 Files View</div>
-            <p className="text-sm max-w-md mx-auto">
-              Artifact browser with Monaco editor for HLL/ASP syntax.
-              Real-time syntax validation.
-            </p>
-            <p className="text-xs mt-4">Phase 3 Implementation</p>
-          </div>
-        )
+        return <FilesView />
       case "session":
-        return (
-          <div className="text-muted-foreground text-center py-12">
-            <div className="text-2xl mb-2">📋 Session View</div>
-            <p className="text-sm max-w-md mx-auto">
-              Track validation session with activity log.
-              Resume interrupted sessions, export checkpoints.
-            </p>
-            <p className="text-xs mt-4">Phase 3 Implementation</p>
-          </div>
-        )
+        return <SessionView />
       default:
         return null
     }
