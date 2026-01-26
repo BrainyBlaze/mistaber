@@ -319,6 +319,22 @@ export interface TimelineEntry {
 }
 
 // ============================================================================
+// Regression Types
+// ============================================================================
+
+export interface RegressionComparison {
+  has_baseline: boolean
+  has_regressions: boolean
+  new_failures: string[]
+  new_passes: string[]
+  unchanged: string[]
+  baseline_pass_rate: number | null
+  current_pass_rate: number
+  baseline_timestamp?: string
+  message?: string
+}
+
+// ============================================================================
 // API Error Handling
 // ============================================================================
 
@@ -721,6 +737,45 @@ export const api = {
       : `${API_BASE}/coverage/timeline`
     const res = await fetch(url)
     return handleResponse<TimelineEntry[]>(res)
+  },
+
+  // ==========================================================================
+  // Regression Methods
+  // ==========================================================================
+
+  async saveTestResults(reference: string, results: TestSuiteResponse): Promise<{ path: string; timestamp: string }> {
+    const res = await fetch(`${API_BASE}/regression/save?reference=${encodeURIComponent(reference)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(results),
+    })
+    return handleResponse<{ path: string; timestamp: string }>(res)
+  },
+
+  async saveTestBaseline(reference: string, results: TestSuiteResponse): Promise<{ path: string; timestamp: string }> {
+    const res = await fetch(`${API_BASE}/regression/baseline?reference=${encodeURIComponent(reference)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(results),
+    })
+    return handleResponse<{ path: string; timestamp: string }>(res)
+  },
+
+  async compareWithBaseline(reference: string, results: TestSuiteResponse): Promise<RegressionComparison> {
+    const res = await fetch(`${API_BASE}/regression/compare?reference=${encodeURIComponent(reference)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(results),
+    })
+    return handleResponse<RegressionComparison>(res)
+  },
+
+  async getTestHistory(reference: string, limit?: number): Promise<unknown[]> {
+    const url = limit
+      ? `${API_BASE}/regression/history/${encodeURIComponent(reference)}?limit=${limit}`
+      : `${API_BASE}/regression/history/${encodeURIComponent(reference)}`
+    const res = await fetch(url)
+    return handleResponse<unknown[]>(res)
   },
 }
 
