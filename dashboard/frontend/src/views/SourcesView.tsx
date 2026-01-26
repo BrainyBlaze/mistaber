@@ -23,6 +23,9 @@ import {
 } from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CodeEditor } from "@/components/CodeEditor"
+import { BookOpen } from "lucide-react"
+import { EmptyState } from "@/components/EmptyState"
+import { ErrorState } from "@/components/ErrorState"
 import { api } from "@/lib/api"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useHighlightStore } from "@/stores/highlightStore"
@@ -43,6 +46,7 @@ export function SourcesView() {
     data: artifacts,
     isLoading: artifactsLoading,
     error: artifactsError,
+    refetch: refetchArtifacts,
   } = useQuery({
     queryKey: ["artifacts"],
     queryFn: () => api.listArtifacts(),
@@ -192,10 +196,10 @@ export function SourcesView() {
           </CardHeader>
           <CardContent className="flex-1 overflow-auto">
             {artifactsError && (
-              <div className="text-center py-8 text-destructive">
-                Error loading artifacts:{" "}
-                {(artifactsError as Error).message}
-              </div>
+              <ErrorState
+                message="Failed to load source artifacts. Check that the engine is running."
+                onRetry={() => refetchArtifacts()}
+              />
             )}
             {isLoading ? (
               <div className="text-center py-8 text-muted-foreground">
@@ -348,15 +352,23 @@ export function SourcesView() {
                 </div>
               </div>
             ) : currentReference ? (
-              <div className="text-center py-8 text-muted-foreground">
-                {sourceError
-                  ? `Error: ${(sourceError as Error).message}`
-                  : "No source text available for this reference"}
-              </div>
+              sourceError ? (
+                <ErrorState
+                  message="Failed to load source text. Check that the engine is running."
+                />
+              ) : (
+                <EmptyState
+                  icon={BookOpen}
+                  title="No source text"
+                  description="No source text available for this reference."
+                />
+              )
             ) : (
-              <div className="text-center py-8 text-muted-foreground">
-                Select a reference to view source text
-              </div>
+              <EmptyState
+                icon={BookOpen}
+                title="No reference selected"
+                description="Select a reference to view source text."
+              />
             )}
           </CardContent>
         </Card>
@@ -470,9 +482,11 @@ export function SourcesView() {
                         </div>
                       ))}
                       {encoding.rules.length === 0 && (
-                        <div className="text-center py-8 text-muted-foreground">
-                          No rules extracted
-                        </div>
+                        <EmptyState
+                          icon={BookOpen}
+                          title="No rules extracted"
+                          description="This encoding does not contain any extractable rules."
+                        />
                       )}
                     </div>
                   </ScrollArea>
@@ -491,9 +505,11 @@ export function SourcesView() {
                         </Badge>
                       ))}
                       {encoding.predicates_used.length === 0 && (
-                        <div className="text-center py-8 text-muted-foreground w-full">
-                          No predicates found
-                        </div>
+                        <EmptyState
+                          icon={BookOpen}
+                          title="No predicates found"
+                          description="This encoding does not use any predicates."
+                        />
                       )}
                     </div>
                     <div className="mt-4 pt-4 border-t">
@@ -507,13 +523,25 @@ export function SourcesView() {
                 </TabsContent>
               </Tabs>
             ) : (
-              <div className="text-center py-8 text-muted-foreground">
-                {currentReference
-                  ? encodingError
-                    ? `Error: ${(encodingError as Error).message}`
-                    : `No encoding found for ${currentReference}`
-                  : "Select a reference to view encoding"}
-              </div>
+              {currentReference ? (
+                encodingError ? (
+                  <ErrorState
+                    message="Failed to load encoding. Check that the engine is running."
+                  />
+                ) : (
+                  <EmptyState
+                    icon={BookOpen}
+                    title="No encoding found"
+                    description={`No encoding found for ${currentReference}.`}
+                  />
+                )
+              ) : (
+                <EmptyState
+                  icon={BookOpen}
+                  title="No reference selected"
+                  description="Select a reference to view encoding."
+                />
+              )}
             )}
           </CardContent>
         </Card>

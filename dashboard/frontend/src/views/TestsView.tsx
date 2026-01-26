@@ -33,6 +33,8 @@ import {
   useArtifacts,
 } from "@/hooks/useEngine"
 import { DerivationTree } from "@/components/DerivationTree"
+import { FlaskConical } from "lucide-react"
+import { EmptyState } from "@/components/EmptyState"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useSSE } from "@/hooks/useSSE"
 import { api } from "@/lib/api"
@@ -457,12 +459,11 @@ export function TestsView() {
                 Loading tests...
               </div>
             ) : tests.length === 0 ? (
-              <div className="text-center py-8 text-muted-foreground">
-                <div className="mb-2">No tests available</div>
-                <div className="text-xs">
-                  Add YAML test files to tests/integration/gold_scenarios/
-                </div>
-              </div>
+              <EmptyState
+                icon={FlaskConical}
+                title="No tests available"
+                description="Add YAML test files to tests/integration/gold_scenarios/ to begin testing."
+              />
             ) : (
               <ScrollArea className="h-full pr-4">
                 <div className="space-y-3">
@@ -667,13 +668,11 @@ export function TestsView() {
                 </div>
               </div>
             ) : (
-              <div className="text-center py-12 text-muted-foreground">
-                <div className="text-4xl mb-4">🧪</div>
-                <div>Select a test to view details</div>
-                <div className="text-xs mt-2">
-                  Or run all tests to see results
-                </div>
-              </div>
+              <EmptyState
+                icon={FlaskConical}
+                title="Select a test"
+                description="Choose a test from the list or run all tests to see detailed results."
+              />
             )}
           </CardContent>
         </Card>

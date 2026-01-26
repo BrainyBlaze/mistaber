@@ -39,6 +39,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { ClipboardCheck } from "lucide-react"
+import { EmptyState } from "@/components/EmptyState"
 import {
   useSessions,
   useSession,
@@ -414,13 +416,11 @@ export function ChecklistView() {
               Loading session...
             </div>
           ) : !currentSession ? (
-            <div className="text-center py-12 text-muted-foreground">
-              <div className="text-4xl mb-4">✅</div>
-              <div>Select or create a validation session</div>
-              <div className="text-xs mt-2">
-                Choose a reference and session to view the checklist
-              </div>
-            </div>
+            <EmptyState
+              icon={ClipboardCheck}
+              title="No session selected"
+              description="Choose a reference and session to view the validation checklist."
+            />
           ) : (
             <ScrollArea className="h-full pr-4">
               <div className="space-y-4">

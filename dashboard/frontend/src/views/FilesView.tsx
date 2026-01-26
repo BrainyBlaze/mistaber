@@ -19,6 +19,8 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
 import { CodeEditor } from "@/components/CodeEditor"
+import { FolderOpen } from "lucide-react"
+import { EmptyState } from "@/components/EmptyState"
 import { useArtifacts, useEncoding } from "@/hooks/useEngine"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import type { CorpusReference } from "@/lib/api"
@@ -113,13 +115,11 @@ export function FilesView() {
                   ))}
               </div>
             ) : (
-              <div className="text-center py-8 text-muted-foreground text-sm">
-                No corpus artifacts found.
-                <br />
-                <span className="text-xs">
-                  Ensure ontology/corpus/ contains encoding directories.
-                </span>
-              </div>
+              <EmptyState
+                icon={FolderOpen}
+                title="No artifacts"
+                description="Run the encoder to generate LP files and other artifacts."
+              />
             )}
           </ScrollArea>
         </CardContent>
@@ -191,9 +191,11 @@ export function FilesView() {
                     />
                   </div>
                 ) : (
-                  <div className="text-center py-12 text-muted-foreground text-sm">
-                    Select a file tab to view its contents
-                  </div>
+                  <EmptyState
+                    icon={FolderOpen}
+                    title="Select a file"
+                    description="Click a file tab above to view its contents."
+                  />
                 )}
 
                 {/* Extracted rules summary */}
@@ -253,19 +255,20 @@ export function FilesView() {
                 )}
               </>
             ) : (
-              <div className="text-center py-12 text-muted-foreground">
-                No encoding found for {selectedRef}
-              </div>
+              <EmptyState
+                icon={FolderOpen}
+                title="No encoding found"
+                description={`No encoding found for ${selectedRef}.`}
+              />
             )}
           </>
         ) : (
-          <div className="flex-1 flex items-center justify-center text-muted-foreground">
-            <div className="text-center">
-              <div className="text-4xl mb-4">📁</div>
-              <p className="text-sm">
-                Select an artifact from the browser to view its contents
-              </p>
-            </div>
+          <div className="flex-1 flex items-center justify-center">
+            <EmptyState
+              icon={FolderOpen}
+              title="Select an artifact"
+              description="Choose an artifact from the browser to view its contents."
+            />
           </div>
         )}
       </div>
