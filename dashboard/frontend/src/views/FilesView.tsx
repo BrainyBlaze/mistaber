@@ -119,6 +119,7 @@ export function FilesView() {
                 icon={FolderOpen}
                 title="No artifacts"
                 description="Run the encoder to generate LP files and other artifacts."
+                hint="Run: mistaber load <reference> to load artifacts"
               />
             )}
           </ScrollArea>

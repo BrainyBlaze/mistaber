@@ -9,9 +9,11 @@ interface EmptyStateProps {
     label: string
     onClick: () => void
   }
+  /** Contextual hint shown as a monospace code block (e.g. CLI command) */
+  hint?: string
 }
 
-export function EmptyState({ icon: Icon, title, description, action }: EmptyStateProps) {
+export function EmptyState({ icon: Icon, title, description, action, hint }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center py-12 px-4">
       <div className="size-12 rounded-xl bg-muted flex items-center justify-center mb-4">
@@ -21,6 +23,11 @@ export function EmptyState({ icon: Icon, title, description, action }: EmptyStat
       <p className="text-xs text-muted-foreground text-center max-w-[240px]">
         {description}
       </p>
+      {hint && (
+        <code className="mt-3 block text-xs font-mono bg-muted px-3 py-1.5 rounded text-muted-foreground">
+          {hint}
+        </code>
+      )}
       {action && (
         <Button
           size="sm"
