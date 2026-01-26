@@ -34,6 +34,7 @@ import {
   useHeatmapData,
   useQualityMetrics,
   useSimanDetails,
+  useActivityTimeline,
 } from "@/hooks/useEngine"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { downloadJson } from "@/lib/download"
@@ -67,6 +68,7 @@ export function CoverageView() {
   const { data: heatmap, isLoading: heatmapLoading } = useHeatmapData(selectedSection)
   const { data: metrics, isLoading: metricsLoading } = useQualityMetrics()
   const { data: simanDetails, isLoading: simanLoading } = useSimanDetails(selectedSiman)
+  const { data: timeline, isLoading: timelineLoading } = useActivityTimeline(30)
 
   // Calculate heatmap dimensions
   const heatmapRows = useMemo(() => {
@@ -106,6 +108,7 @@ export function CoverageView() {
       sections: sections ?? [],
       metrics: metrics ?? null,
       heatmap: heatmap ?? [],
+      timeline: timeline ?? [],
     }
     const timestamp = new Date().toISOString().slice(0, 10)
     downloadJson(exportData, `coverage_${timestamp}.json`)
@@ -466,6 +469,89 @@ export function CoverageView() {
               ) : (
                 <div className="text-center py-4 text-muted-foreground">
                   No metrics available
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Activity Timeline */}
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-lg">Activity Timeline</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {timelineLoading ? (
+                <div className="text-center py-4 text-muted-foreground">
+                  Loading timeline...
+                </div>
+              ) : timeline && timeline.length > 0 ? (
+                <div className="space-y-2">
+                  {/* Bar chart representation */}
+                  <div className="flex items-end gap-px h-24">
+                    {timeline.map((entry) => {
+                      const total = entry.created + entry.approved
+                      const maxVal = Math.max(
+                        ...timeline.map((e) => e.created + e.approved),
+                        1
+                      )
+                      const heightPercent = (total / maxVal) * 100
+                      const approvedPercent =
+                        total > 0 ? (entry.approved / total) * 100 : 0
+                      return (
+                        <TooltipProvider key={entry.date}>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <div
+                                className="flex-1 min-w-[4px] rounded-t flex flex-col justify-end overflow-hidden cursor-default"
+                                style={{ height: `${heightPercent}%` }}
+                              >
+                                {entry.approved > 0 && (
+                                  <div
+                                    className="bg-green-500"
+                                    style={{ height: `${approvedPercent}%` }}
+                                  />
+                                )}
+                                {entry.created > 0 && (
+                                  <div
+                                    className="bg-blue-500"
+                                    style={{
+                                      height: `${100 - approvedPercent}%`,
+                                    }}
+                                  />
+                                )}
+                              </div>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <div className="text-xs">
+                                <div className="font-medium">{entry.date}</div>
+                                <div>Created: {entry.created}</div>
+                                <div>Approved: {entry.approved}</div>
+                              </div>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
+                      )
+                    })}
+                  </div>
+
+                  {/* Legend */}
+                  <div className="flex gap-3 text-xs pt-1 border-t">
+                    <div className="flex items-center gap-1">
+                      <div className="w-3 h-3 rounded bg-blue-500" />
+                      <span>Created</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <div className="w-3 h-3 rounded bg-green-500" />
+                      <span>Approved</span>
+                    </div>
+                    <span className="ml-auto text-muted-foreground">
+                      Last {timeline.length} days
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center py-4 text-muted-foreground text-sm">
+                  No activity recorded yet
                 </div>
               )}
             </CardContent>
