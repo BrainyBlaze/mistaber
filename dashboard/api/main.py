@@ -5,7 +5,7 @@ from typing import Dict
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from dashboard.api.routes import engine, artifacts, sessions, coverage, export
+from dashboard.api.routes import engine, artifacts, sessions, coverage, export, sse
 
 app = FastAPI(
     title="Mistaber Validator Dashboard",
@@ -27,6 +27,7 @@ app.include_router(artifacts.router)
 app.include_router(sessions.router)
 app.include_router(coverage.router)
 app.include_router(export.router)
+app.include_router(sse.router)
 
 
 @app.get("/api/health")

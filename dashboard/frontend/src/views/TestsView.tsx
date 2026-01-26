@@ -9,7 +9,6 @@
  */
 
 import { useState, useMemo } from "react"
-import { useQueryClient } from "@tanstack/react-query"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -35,7 +34,8 @@ import {
 } from "@/hooks/useEngine"
 import { DerivationTree } from "@/components/DerivationTree"
 import { useDashboardStore } from "@/stores/dashboardStore"
-import type { TestResult, TestCase } from "@/lib/api"
+import { useSSE } from "@/hooks/useSSE"
+import type { TestResult, TestCase, TestSuiteResponse } from "@/lib/api"
 
 // Test category configuration
 const CATEGORIES = [
@@ -47,7 +47,6 @@ const CATEGORIES = [
 ]
 
 export function TestsView() {
-  const queryClient = useQueryClient()
   const { currentReference, setCurrentReference } = useDashboardStore()
 
   // State
@@ -62,8 +61,96 @@ export function TestsView() {
   const runTestsMutation = useRunTestsMutation()
   const runSingleTestMutation = useRunSingleTestMutation()
 
+  // SSE streaming state
+  const [streamProgress, setStreamProgress] = useState<{
+    index: number
+    total: number
+    running_passed: number
+    running_failed: number
+    running_skipped: number
+    progress_pct: number
+    latest_test: string
+    latest_passed: boolean
+  } | null>(null)
+
+  const [streamResults, setStreamResults] = useState<TestSuiteResponse | null>(null)
+
+  const apiBase = import.meta.env.VITE_API_BASE || "http://localhost:8080/api"
+
+  const { isStreaming, start: startSSE, stop: stopSSE } = useSSE<{
+    "test:start": { total: number; reference: string | null }
+    "test:progress": {
+      index: number
+      total: number
+      test_id: string
+      test_name: string
+      category: string
+      passed: boolean
+      diagnosis: string | null
+      running_passed: number
+      running_failed: number
+      running_skipped: number
+      progress_pct: number
+    }
+    "test:complete": {
+      total: number
+      passed: number
+      failed: number
+      skipped: number
+      pass_rate: number
+      results: TestResult[]
+    }
+    "test:error": { error: string }
+  }>({
+    url: `${apiBase}/sse/tests/run${currentReference ? `?reference=${encodeURIComponent(currentReference)}` : ""}`,
+    handlers: {
+      "test:start": (data) => {
+        setStreamProgress({
+          index: 0,
+          total: data.total,
+          running_passed: 0,
+          running_failed: 0,
+          running_skipped: 0,
+          progress_pct: 0,
+          latest_test: "",
+          latest_passed: true,
+        })
+        setStreamResults(null)
+      },
+      "test:progress": (data) => {
+        setStreamProgress({
+          index: data.index + 1,
+          total: data.total,
+          running_passed: data.running_passed,
+          running_failed: data.running_failed,
+          running_skipped: data.running_skipped,
+          progress_pct: data.progress_pct,
+          latest_test: data.test_name,
+          latest_passed: data.passed,
+        })
+      },
+      "test:complete": (data) => {
+        setStreamResults({
+          total: data.total,
+          passed: data.passed,
+          failed: data.failed,
+          skipped: data.skipped,
+          pass_rate: data.pass_rate,
+          results: data.results,
+        })
+        setStreamProgress(null)
+        stopSSE()
+      },
+      "test:error": (data) => {
+        console.error("SSE test error:", data.error)
+        setStreamProgress(null)
+        stopSSE()
+      },
+    },
+  })
+
   // Computed values
-  const testResults = runTestsMutation.data
+  const testResults = streamResults ?? runTestsMutation.data ?? null
   const tests = testsData?.tests ?? []
 
   // Group tests by category
@@ -87,15 +174,6 @@ export function TestsView() {
     }
     return map
   }, [testResults])
-
-  // Run all tests
-  const handleRunAll = () => {
-    runTestsMutation.mutate(currentReference || undefined, {
-      onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ["tests"] })
-      },
-    })
-  }
 
   // Run single test
   const handleRunSingle = (testId: string) => {
@@ -130,8 +208,6 @@ export function TestsView() {
     )
   }
 
-  const isPending = runTestsMutation.isPending || runSingleTestMutation.isPending
-
   return (
     <div className="flex gap-4 h-full min-h-0">
       {/* Left Panel - Test Suite */}
@@ -161,12 +237,62 @@ export function TestsView() {
                   {tests.length} tests available
                 </span>
               </div>
-              <Button onClick={handleRunAll} disabled={isPending || tests.length === 0}>
-                {runTestsMutation.isPending ? "Running..." : "Run All Tests"}
-              </Button>
+              <div className="flex gap-2">
+                <Button
+                  onClick={() => {
+                    if (isStreaming) {
+                      stopSSE()
+                      setStreamProgress(null)
+                    } else {
+                      startSSE()
+                    }
+                  }}
+                  disabled={tests.length === 0}
+                  variant={isStreaming ? "destructive" : "default"}
+                >
+                  {isStreaming ? "Stop" : "Run All (Live)"}
+                </Button>
+              </div>
             </div>
           </CardContent>
         </Card>
+
+        {/* Live Progress Panel */}
+        {streamProgress && (
+          <Card className="mb-4 flex-shrink-0">
+            <CardContent className="py-4 space-y-2">
+              <div className="flex items-center justify-between text-sm">
+                <span>
+                  Running test {streamProgress.index}/{streamProgress.total}
+                </span>
+                <span>{streamProgress.progress_pct}%</span>
+              </div>
+              <Progress value={streamProgress.progress_pct} />
+              <div className="flex gap-3 text-xs text-muted-foreground">
+                <span className="text-green-500">
+                  Passed: {streamProgress.running_passed}
+                </span>
+                <span className="text-red-500">
+                  Failed: {streamProgress.running_failed}
+                </span>
+                {streamProgress.latest_test && (
+                  <span>
+                    Latest:{" "}
+                    <span
+                      className={
+                        streamProgress.latest_passed
+                          ? "text-green-500"
+                          : "text-red-500"
+                      }
+                    >
+                      {streamProgress.latest_test}
+                    </span>
+                  </span>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Results Summary Dashboard */}
         {testResults && (
