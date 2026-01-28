@@ -153,9 +153,9 @@ export function CoverageView() {
                         total_simanim: progress?.simanim_total ?? 0,
                         encoded_simanim: progress?.simanim_encoded ?? 0,
                         total_seifim: progress?.seifim_total ?? 0,
-                        approved_seifim: 0,
-                        in_review_seifim: 0,
-                        in_progress_seifim: 0,
+                        approved_seifim: metrics?.total_approved ?? 0,
+                        in_review_seifim: metrics?.total_rejected ?? 0,
+                        in_progress_seifim: metrics?.total_in_progress ?? 0,
                       },
                       quality_metrics: {
                         test_coverage: metrics?.test_coverage_percent ?? 0,
@@ -166,7 +166,7 @@ export function CoverageView() {
                         name: s.name,
                         range: s.siman_range,
                         progress_pct: s.percent,
-                        siman_count: 0,
+                        siman_count: s.seifim_total ?? 0,
                       })),
                     })
                   }}
