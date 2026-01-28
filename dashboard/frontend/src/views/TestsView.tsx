@@ -34,7 +34,9 @@ import {
 } from "@/hooks/useEngine"
 import { DerivationTree } from "@/components/DerivationTree"
 import { toast } from "sonner"
-import { FlaskConical, Play, Copy, BookOpen, Download } from "lucide-react"
+import { FlaskConical, Play, Copy, BookOpen, Download, Search, Loader2, Square, CheckSquare } from "lucide-react"
+import { Input } from "@/components/ui/input"
+import { Checkbox } from "@/components/ui/checkbox"
 import { ViewContextMenu } from "@/components/ViewContextMenu"
 import type { ContextAction } from "@/components/ViewContextMenu"
 import { EmptyState } from "@/components/EmptyState"
@@ -62,6 +64,9 @@ export function TestsView() {
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(
     new Set(["positive", "negative"])
   )
+  const [searchQuery, setSearchQuery] = useState("")
+  const [selectedTests, setSelectedTests] = useState<Set<string>>(new Set())
+  const [focusedTestIndex, setFocusedTestIndex] = useState<number>(-1)
 
   // Data fetching
   const { data: artifacts } = useArtifacts()
@@ -187,16 +192,33 @@ export function TestsView() {
   const testResults = streamResults ?? runTestsMutation.data ?? null
   const tests = testsData?.tests ?? []
 
-  // Group tests by category
+  // Filter tests by search query
+  const filteredTests = useMemo(() => {
+    if (!searchQuery.trim()) return tests
+    const query = searchQuery.toLowerCase()
+    return tests.filter(
+      (test) =>
+        test.id.toLowerCase().includes(query) ||
+        test.name.toLowerCase().includes(query) ||
+        (test.reference && test.reference.toLowerCase().includes(query))
+    )
+  }, [tests, searchQuery])
+
+  // Flat list of all filtered tests for keyboard navigation
+  const flatFilteredTests = useMemo(() => {
+    return filteredTests
+  }, [filteredTests])
+
+  // Group tests by category (using filtered tests)
   const testsByCategory = useMemo(() => {
     const grouped: Record<string, TestCase[]> = {}
-    for (const test of tests) {
+    for (const test of filteredTests) {
       const cat = test.category || "positive"
       if (!grouped[cat]) grouped[cat] = []
       grouped[cat].push(test)
     }
     return grouped
-  }, [tests])
+  }, [filteredTests])
 
   // Build result lookup
   const resultsById = useMemo(() => {
@@ -243,13 +265,83 @@ export function TestsView() {
 
   // Get status badge for test result
   const getStatusBadge = (testId: string) => {
+    // Check if this test is currently running (during SSE stream)
+    if (streamProgress && streamProgress.latest_test === testId) {
+      return (
+        <Badge className="bg-status-info animate-pulse">
+          <Loader2 className="size-3 mr-1 animate-spin" />
+          RUNNING
+        </Badge>
+      )
+    }
+
     const result = resultsById[testId]
-    if (!result) return null
+    if (!result) {
+      // Show PENDING badge if we have results but this test wasn't run yet
+      if (testResults && testResults.results.length > 0) {
+        return <Badge variant="outline" className="text-status-neutral border-status-neutral-muted">PENDING</Badge>
+      }
+      return null
+    }
     return result.passed ? (
       <Badge className="bg-status-success">PASS</Badge>
     ) : (
       <Badge variant="destructive">FAIL</Badge>
     )
+  }
+
+  // Toggle test selection
+  const toggleTestSelection = (testId: string) => {
+    setSelectedTests((prev) => {
+      const next = new Set(prev)
+      if (next.has(testId)) {
+        next.delete(testId)
+      } else {
+        next.add(testId)
+      }
+      return next
+    })
+  }
+
+  // Select/deselect all tests
+  const toggleAllTests = () => {
+    if (selectedTests.size === filteredTests.length) {
+      setSelectedTests(new Set())
+    } else {
+      setSelectedTests(new Set(filteredTests.map((t) => t.id)))
+    }
+  }
+
+  // Keyboard navigation handler
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (flatFilteredTests.length === 0) return
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault()
+      setFocusedTestIndex((prev) =>
+        prev < flatFilteredTests.length - 1 ? prev + 1 : prev
+      )
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault()
+      setFocusedTestIndex((prev) => (prev > 0 ? prev - 1 : prev))
+    } else if (e.key === "Enter" && focusedTestIndex >= 0) {
+      e.preventDefault()
+      const test = flatFilteredTests[focusedTestIndex]
+      if (test) {
+        const result = resultsById[test.id]
+        if (result) {
+          setSelectedTest(result)
+        } else {
+          handleRunSingle(test.id)
+        }
+      }
+    } else if (e.key === " " && focusedTestIndex >= 0) {
+      e.preventDefault()
+      const test = flatFilteredTests[focusedTestIndex]
+      if (test) {
+        toggleTestSelection(test.id)
+      }
+    }
   }
 
   return (
@@ -277,8 +369,19 @@ export function TestsView() {
                     ))}
                   </SelectContent>
                 </Select>
+                <div className="relative">
+                  <Search className="absolute left-2 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                  <Input
+                    className="pl-8 w-48"
+                    placeholder="Search tests..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                  />
+                </div>
                 <span className="text-sm text-muted-foreground">
-                  {tests.length} tests available
+                  {filteredTests.length === tests.length
+                    ? `${tests.length} tests`
+                    : `${filteredTests.length}/${tests.length} tests`}
                 </span>
               </div>
               <div className="flex gap-2">
@@ -308,6 +411,20 @@ export function TestsView() {
                   >
                     <Download className="size-3.5" />
                     Export PDF
+                  </Button>
+                )}
+                {selectedTests.size > 0 && (
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      // Run selected tests one by one
+                      for (const testId of selectedTests) {
+                        handleRunSingle(testId)
+                      }
+                      setSelectedTests(new Set())
+                    }}
+                  >
+                    Run Selected ({selectedTests.size})
                   </Button>
                 )}
                 <Button
@@ -502,9 +619,31 @@ export function TestsView() {
         )}
 
         {/* Test List by Category */}
-        <Card className="flex-1 flex flex-col min-h-0">
+        <Card className="flex-1 flex flex-col min-h-0" onKeyDown={handleKeyDown} tabIndex={0}>
           <CardHeader className="pb-2 flex-shrink-0">
-            <CardTitle className="text-lg">Test Cases</CardTitle>
+            <CardTitle className="text-lg flex items-center justify-between">
+              <span>Test Cases</span>
+              {filteredTests.length > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-xs h-7"
+                  onClick={toggleAllTests}
+                >
+                  {selectedTests.size === filteredTests.length ? (
+                    <>
+                      <CheckSquare className="size-3.5 mr-1" />
+                      Deselect All
+                    </>
+                  ) : (
+                    <>
+                      <Square className="size-3.5 mr-1" />
+                      Select All
+                    </>
+                  )}
+                </Button>
+              )}
+            </CardTitle>
           </CardHeader>
           <CardContent className="flex-1 overflow-hidden">
             {testsLoading ? (
@@ -515,6 +654,12 @@ export function TestsView() {
                 title="No tests available"
                 description="Add YAML test files to tests/integration/gold_scenarios/ to begin testing."
                 hint="Add YAML files to tests/integration/gold_scenarios/"
+              />
+            ) : filteredTests.length === 0 ? (
+              <EmptyState
+                icon={Search}
+                title="No matching tests"
+                description={`No tests match "${searchQuery}". Try a different search term.`}
               />
             ) : (
               <ScrollArea className="h-full pr-4">
@@ -575,6 +720,9 @@ export function TestsView() {
                         <CollapsibleContent>
                           <div className="ml-4 mt-2 space-y-1">
                             {catTests.map((test) => {
+                              const testIndex = flatFilteredTests.findIndex((t) => t.id === test.id)
+                              const isFocused = testIndex === focusedTestIndex
+                              const isSelected = selectedTests.has(test.id)
                               const testActions: ContextAction[] = [
                                 {
                                   label: "Run This Test",
@@ -599,12 +747,15 @@ export function TestsView() {
                               return (
                                 <ViewContextMenu key={test.id} actions={testActions}>
                                   <div
-                                    className={`flex items-center justify-between p-2 rounded cursor-pointer hover:bg-muted/50 transition-colors ${
+                                    className={`flex items-center justify-between p-2 rounded cursor-pointer transition-colors ${
                                       selectedTest?.test_id === test.id
                                         ? "bg-muted"
-                                        : ""
+                                        : isFocused
+                                        ? "bg-muted/70 ring-1 ring-primary"
+                                        : "hover:bg-muted/50"
                                     }`}
                                     onClick={() => {
+                                      setFocusedTestIndex(testIndex)
                                       const result = resultsById[test.id]
                                       if (result) {
                                         setSelectedTest(result)
@@ -613,21 +764,29 @@ export function TestsView() {
                                       }
                                     }}
                                   >
-                                    <div className="flex-1 min-w-0">
-                                      <div className="flex items-center gap-2">
-                                        <span className="font-mono text-xs text-muted-foreground">
-                                          {test.id}
-                                        </span>
-                                        {getStatusBadge(test.id)}
-                                      </div>
-                                      <div className="text-sm truncate">
-                                        {test.name}
-                                      </div>
-                                      {test.reference && (
-                                        <div className="text-xs text-muted-foreground">
-                                          {test.reference}
+                                    <div className="flex items-center gap-2">
+                                      <Checkbox
+                                        checked={isSelected}
+                                        onCheckedChange={() => toggleTestSelection(test.id)}
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="flex-shrink-0"
+                                      />
+                                      <div className="flex-1 min-w-0">
+                                        <div className="flex items-center gap-2">
+                                          <span className="font-mono text-xs text-muted-foreground">
+                                            {test.id}
+                                          </span>
+                                          {getStatusBadge(test.id)}
                                         </div>
-                                      )}
+                                        <div className="text-sm truncate">
+                                          {test.name}
+                                        </div>
+                                        {test.reference && (
+                                          <div className="text-xs text-muted-foreground">
+                                            {test.reference}
+                                          </div>
+                                        )}
+                                      </div>
                                     </div>
                                     <Button
                                       variant="ghost"

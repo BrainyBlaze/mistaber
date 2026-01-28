@@ -39,6 +39,7 @@ import { useDashboardStore } from "@/stores/dashboardStore"
 import { downloadJson } from "@/lib/download"
 import { exportQueryPDF } from "@/lib/pdf-export"
 import { exportAsYAML } from "@/lib/yaml-export"
+import { Copy } from "lucide-react"
 import type { Predicate } from "@/lib/api"
 
 // Argument configuration for the query builder
@@ -81,6 +82,9 @@ export function QueryView() {
   const [rawPattern, setRawPattern] = useState("world(X)")
   const [useRawPattern, setUseRawPattern] = useState(false)
 
+  // Custom value input state for each argument
+  const [customValues, setCustomValues] = useState<Record<number, string>>({})
+
   // Sort values lookup
   const sortsMap = useMemo(() => {
     const map: Record<string, string[]> = {}
@@ -110,7 +114,7 @@ export function QueryView() {
 
     // Wrap in holds/2 if enabled
     if (wrapInHolds) {
-      const worldArg = holdsWorldIsVariable ? holdsWorldValue : holdsWorldValue
+      const worldArg = holdsWorldIsVariable ? holdsWorldValue : `"${holdsWorldValue}"`
       pattern = `holds(${pattern}, ${worldArg})`
     }
 
@@ -385,12 +389,46 @@ export function QueryView() {
                               }
                               placeholder="X"
                             />
+                          ) : args[i]?.value === "_custom" ? (
+                            <div className="flex gap-2">
+                              <Input
+                                className="w-32 font-mono"
+                                value={customValues[i] || ""}
+                                onChange={(e) => {
+                                  setCustomValues((prev) => ({
+                                    ...prev,
+                                    [i]: e.target.value,
+                                  }))
+                                  updateArg(i, { value: e.target.value || "_custom" })
+                                }}
+                                placeholder="Enter value"
+                                autoFocus
+                              />
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => {
+                                  updateArg(i, { value: "" })
+                                  setCustomValues((prev) => {
+                                    const next = { ...prev }
+                                    delete next[i]
+                                    return next
+                                  })
+                                }}
+                              >
+                                ×
+                              </Button>
+                            </div>
                           ) : (
                             <Select
                               value={args[i]?.value || ""}
-                              onValueChange={(value) =>
-                                updateArg(i, { value })
-                              }
+                              onValueChange={(value) => {
+                                if (value === "_custom") {
+                                  updateArg(i, { value: "_custom" })
+                                } else {
+                                  updateArg(i, { value })
+                                }
+                              }}
                             >
                               <SelectTrigger className="w-40">
                                 <SelectValue placeholder="Select value" />
@@ -702,6 +740,25 @@ tavlin(m1, false)."
                   </Badge>
                 </span>
                 <div className="flex gap-1">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      if (!queryMutation.data) return
+                      const text = queryMutation.data.results
+                        .map((r) =>
+                          Object.entries(r)
+                            .map(([k, v]) => `${k}=${String(v)}`)
+                            .join(", ")
+                        )
+                        .join("\n")
+                      navigator.clipboard.writeText(text)
+                      toast.success("Results copied to clipboard")
+                    }}
+                  >
+                    <Copy className="size-3.5 mr-1" />
+                    Copy
+                  </Button>
                   <Button
                     variant="outline"
                     size="sm"
