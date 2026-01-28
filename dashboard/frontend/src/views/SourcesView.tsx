@@ -487,7 +487,7 @@ export function SourcesView() {
                       {encoding.rules.map((rule, i) => (
                         <div
                           key={i}
-                          className="p-3 bg-slate-900 rounded-lg font-mono text-sm"
+                          className="p-3 bg-muted rounded-lg font-mono text-sm"
                         >
                           <div className="flex items-start gap-2">
                             <Badge
@@ -505,7 +505,7 @@ export function SourcesView() {
                               {rule.body && (
                                 <>
                                   <span className="text-status-warning"> :- </span>
-                                  <span className="text-slate-300 break-all">
+                                  <span className="text-muted-foreground break-all">
                                     {rule.body}
                                   </span>
                                 </>
