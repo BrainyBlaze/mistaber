@@ -14,6 +14,9 @@ accessible(mechaber, base).
 % === Include YD 87 Corpus ===
 #include "../corpus/yd_87/base.lp".
 
+% === Include YD 89 Corpus ===
+#include "../corpus/yd_89/seif_1.lp".
+
 % ============================================================================
 % YOREH DEAH SIMAN 87: BASAR BECHALAV RULINGS
 % ============================================================================
