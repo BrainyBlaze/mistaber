@@ -1,6 +1,6 @@
 ---
-name: workflow-guide
-description: This skill should be used when the user asks "how does encoding work", "what is the workflow", "explain the pipeline", "encoding overview", "how to encode halacha", "what are the steps", "workflow help", or when starting a new encoding project. Provides comprehensive overview of the Mistaber encoding pipeline with checkpoint requirements and skill invocation guidance.
+name: using-mistaber
+description: You MUST use this skill when working with the Mistaber halachic encoding system. Use when the user asks "how does encoding work", "what is the workflow", "explain the pipeline", "encoding overview", "how to encode halacha", "what are the steps", "start encoding", or when starting any encoding project. Provides the complete Mistaber encoding pipeline with checkpoint requirements and skill invocation guidance.
 ---
 
 # Mistaber Encoding Workflow Guide
