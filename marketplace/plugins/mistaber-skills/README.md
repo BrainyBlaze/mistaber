@@ -30,12 +30,12 @@ Seif Reference → corpus-prep → hll-encode → validate → review → commit
 
 | Skill | Purpose |
 |-------|---------|
+| `using-mistaber` | **Entry point** - Complete workflow guide and pipeline overview |
 | `corpus-prep` | Fetch and organize source texts from Sefaria |
 | `hll-encode` | Transform sources to HLL/ASP rules |
 | `validate` | Compile rules and run test suites |
 | `review` | Generate review package for human approval |
 | `commit` | Finalize encoding and create git commit |
-| `workflow-guide` | End-to-end workflow documentation |
 
 ### Hooks
 

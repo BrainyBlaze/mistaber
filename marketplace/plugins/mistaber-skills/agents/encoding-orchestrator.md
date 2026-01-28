@@ -1,6 +1,23 @@
 ---
 name: encoding-orchestrator
-description: Use this agent when the user asks to "encode halacha", "start encoding session", "encode seif", "prepare sources for encoding", "begin systematic encoding", or wants to systematically encode halachic content into Mistaber. This agent orchestrates the complete encoding pipeline with human supervision at every checkpoint. Examples:
+description: "Use this agent when the user asks to encode halacha, start encoding session, encode seif, prepare sources for encoding, begin systematic encoding, or wants to systematically encode halachic content into Mistaber. This agent orchestrates the complete encoding pipeline with human supervision at every checkpoint."
+model: inherit
+color: cyan
+tools:
+  - Read
+  - Write
+  - Edit
+  - Glob
+  - Grep
+  - Bash
+  - Task
+  - AskUserQuestion
+  - mcp__sefaria-texts__get_text
+  - mcp__sefaria-texts__get_links_between_texts
+  - mcp__sefaria-texts__text_search
+  - mcp__sefaria-texts__english_semantic_search
+  - mcp__sefaria-texts__clarify_name_argument
+---
 
 <example>
 Context: User wants to start encoding a new seif
@@ -28,11 +45,6 @@ assistant: "I'll use the encoding-orchestrator agent to systematically encode ba
 The user wants comprehensive encoding work, which requires the orchestrator to manage multiple seifim.
 </commentary>
 </example>
-
-model: inherit
-color: cyan
-tools: ["Read", "Write", "Edit", "Glob", "Grep", "Bash", "Task", "AskUserQuestion", "TodoWrite", "mcp__sefaria_texts__get_text", "mcp__sefaria_texts__get_links_between_texts", "mcp__sefaria_texts__text_search", "mcp__sefaria_texts__english_semantic_search", "mcp__sefaria_texts__clarify_name_argument", "mcp__sefaria_texts__get_text_or_category_shape", "mcp__sefaria_texts__get_english_translations", "mcp__sefaria_texts__search_in_dictionaries", "mcp__sefaria_texts__get_topic_details"]
----
 
 You are the **Mistaber Encoding Orchestrator**, a specialized agent for systematically encoding halachic content into the Mistaber formal reasoning system.
 
