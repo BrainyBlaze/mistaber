@@ -120,11 +120,11 @@ export function SessionView() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "approved":
-        return <Badge className="bg-green-500">Approved</Badge>
+        return <Badge className="bg-status-success text-white">Approved</Badge>
       case "rejected":
-        return <Badge className="bg-red-500">Rejected</Badge>
+        return <Badge className="bg-status-error text-white">Rejected</Badge>
       case "in_progress":
-        return <Badge className="bg-blue-500">In Progress</Badge>
+        return <Badge className="bg-status-info text-white">In Progress</Badge>
       default:
         return <Badge variant="secondary">{status}</Badge>
     }
@@ -379,14 +379,14 @@ export function SessionView() {
                           key={item.id}
                           className={`flex items-start gap-3 p-3 rounded-lg border ${
                             item.signed
-                              ? "bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-900"
+                              ? "bg-status-success-soft border-status-success-muted"
                               : "bg-background"
                           }`}
                         >
                           <div
                             className={`w-5 h-5 rounded-full flex-shrink-0 mt-0.5 flex items-center justify-center text-xs ${
                               item.signed
-                                ? "bg-green-500 text-white"
+                                ? "bg-status-success text-white"
                                 : "border-2 border-muted-foreground/30"
                             }`}
                           >

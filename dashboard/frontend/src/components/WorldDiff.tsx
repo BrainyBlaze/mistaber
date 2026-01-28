@@ -61,16 +61,16 @@ export function WorldDiff({ data, worldNames = {} }: WorldDiffProps) {
 
       {/* Machloket markers */}
       {data.machloket_related.length > 0 && (
-        <div className="p-3 border rounded-lg bg-amber-500/5">
+        <div className="p-3 border rounded-lg bg-status-warning-soft">
           <div className="text-sm font-medium mb-1 flex items-center gap-2">
             Machloket
-            <Badge variant="outline" className="text-amber-500 border-amber-500/30">
+            <Badge variant="outline" className="text-status-warning border-status-warning-muted">
               {data.machloket_related.length} disputes
             </Badge>
           </div>
           <div className="space-y-0.5">
             {data.machloket_related.map((m, i) => (
-              <div key={i} className="text-xs font-mono text-amber-400">
+              <div key={i} className="text-xs font-mono text-status-warning">
                 {m}
               </div>
             ))}
@@ -84,7 +84,7 @@ export function WorldDiff({ data, worldNames = {} }: WorldDiffProps) {
         <div>
           <div className="text-sm font-medium mb-1 flex items-center gap-2">
             Only in {nameA}
-            <Badge variant="outline" className="text-red-400 border-red-500/30">
+            <Badge variant="outline" className="text-status-error border-status-error-muted">
               {data.only_in_a.length}
             </Badge>
           </div>
@@ -95,10 +95,10 @@ export function WorldDiff({ data, worldNames = {} }: WorldDiffProps) {
                   key={i}
                   className={cn(
                     "text-xs font-mono px-2 py-0.5 rounded",
-                    "bg-red-500/10 text-red-300",
+                    "bg-status-error-soft text-status-error",
                     data.machloket_related.some((m) =>
                       atom.includes(m),
-                    ) && "ring-1 ring-amber-400/50",
+                    ) && "ring-1 ring-status-warning-muted",
                   )}
                 >
                   {atom}
@@ -117,7 +117,7 @@ export function WorldDiff({ data, worldNames = {} }: WorldDiffProps) {
         <div>
           <div className="text-sm font-medium mb-1 flex items-center gap-2">
             Only in {nameB}
-            <Badge variant="outline" className="text-blue-400 border-blue-500/30">
+            <Badge variant="outline" className="text-status-info border-status-info-muted">
               {data.only_in_b.length}
             </Badge>
           </div>
@@ -128,10 +128,10 @@ export function WorldDiff({ data, worldNames = {} }: WorldDiffProps) {
                   key={i}
                   className={cn(
                     "text-xs font-mono px-2 py-0.5 rounded",
-                    "bg-blue-500/10 text-blue-300",
+                    "bg-status-info-soft text-status-info",
                     data.machloket_related.some((m) =>
                       atom.includes(m),
-                    ) && "ring-1 ring-amber-400/50",
+                    ) && "ring-1 ring-status-warning-muted",
                   )}
                 >
                   {atom}

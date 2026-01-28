@@ -42,7 +42,6 @@ import { useWorlds, useQueryMutation } from "@/hooks/useEngine"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useMutation } from "@tanstack/react-query"
 import { api } from "@/lib/api"
-import type { World } from "@/lib/api"
 import { WorldDiff } from "@/components/WorldDiff"
 
 // Layout positions for Kripke hierarchy
