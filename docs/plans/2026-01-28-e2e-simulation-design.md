@@ -50,34 +50,155 @@ This simulation validates the complete Mistaber ecosystem by having a fresh Clau
 
 ## Setup Script Requirements
 
-The setup script must:
+### Script Flags
 
-1. **Create directory structure**
-   - `~/mistaber-e2e-test/workspace/` - Claude's working directory
-   - `~/mistaber-e2e-test/artifacts/` - Screenshots, logs, exports
-   - `~/mistaber-e2e-test/scripts/` - Automation scripts
+| Flag | Purpose |
+|------|---------|
+| `--skip-clone` | Skip git clone (use existing repo path) |
+| `--repo-path <path>` | Path to existing mistaber repo (default: clone fresh) |
+| `--workspace <path>` | Custom workspace location (default: `~/mistaber-e2e-test`) |
+| `--verbose` | Show detailed output for debugging |
+| `--dry-run` | Print what would be done without executing |
 
-2. **Set up Python environment**
-   - Create venv in workspace
-   - Install mistaber engine from source (`/home/dev/prj/hsrs`)
-   - Install PyYAML for plugin hooks
+### Phase 0: System Prerequisites Check
 
-3. **Configure MCP servers**
-   - Create `.mcp.json` with Sefaria SSE endpoint
-   - Verify MCP connection works
+Check if required tools are installed. If missing, attempt to install or fail with clear instructions.
 
-4. **Install mistaber-skills plugin**
-   - Symlink plugin to `.claude/` in workspace
-   - Validate plugin structure
+| Tool | Minimum Version | Check Command | Install Method |
+|------|-----------------|---------------|----------------|
+| Python | 3.11+ | `python3 --version` | OS package manager or pyenv |
+| pip | latest | `pip --version` | Bundled with Python |
+| Node.js | 20+ | `node --version` | nvm or OS package manager |
+| npm | 10+ | `npm --version` | Bundled with Node.js |
+| git | 2.0+ | `git --version` | OS package manager |
+| tmux | 3.0+ | `tmux -V` | OS package manager |
+| Claude CLI | latest | `claude --version` | npm install -g @anthropic-ai/claude-code |
+| curl | any | `curl --version` | OS package manager (for health checks) |
 
-5. **Install dashboard dependencies**
-   - Backend: pip install in dashboard directory
-   - Frontend: npm install
+**Behavior:**
+- If tool exists and meets version: ✓ Skip, log "Found {tool} {version}"
+- If tool missing: Attempt install, or fail with instructions
+- If version too old: Warn and attempt upgrade
 
-6. **Launch services in tmux**
-   - Backend on port 8000
-   - Frontend on port 5173
-   - Health check both before proceeding
+### Phase 1: Repository Setup
+
+| Step | Action | Condition |
+|------|--------|-----------|
+| 1.1 | Create workspace root directory | Always |
+| 1.2 | Clone mistaber repo from GitHub | If `--skip-clone` NOT set |
+| 1.3 | Use existing repo at `--repo-path` | If `--skip-clone` IS set |
+| 1.4 | Verify repo structure (check for mistaber/, dashboard/, mistaber-skills/) | Always |
+
+**Clone source:** `https://github.com/BrainyBlaze/mistaber.git` (or configured origin)
+
+### Phase 2: Python Environment Setup
+
+| Step | Action | Validation |
+|------|--------|------------|
+| 2.1 | Create Python venv in `{workspace}/venv/` | Directory exists |
+| 2.2 | Activate venv | `which python` points to venv |
+| 2.3 | Upgrade pip to latest | `pip --version` shows recent |
+| 2.4 | Install mistaber package from repo | `mistaber --version` works |
+| 2.5 | Install dashboard backend dependencies | All imports succeed |
+| 2.6 | Install PyYAML (for plugin hooks) | `python -c "import yaml"` works |
+| 2.7 | Install clingo (ASP solver) | `clingo --version` works |
+
+### Phase 3: Node.js Environment Setup
+
+| Step | Action | Validation |
+|------|--------|------------|
+| 3.1 | Navigate to dashboard/frontend/ | Directory exists |
+| 3.2 | Run npm install | node_modules/ created |
+| 3.3 | Verify build works | `npm run build` succeeds |
+
+### Phase 4: Workspace Configuration
+
+| Step | Action | Creates |
+|------|--------|---------|
+| 4.1 | Create workspace subdirectories | `encoding/`, `artifacts/`, `scripts/` |
+| 4.2 | Create `.mcp.json` with Sefaria MCP config | `{workspace}/.mcp.json` |
+| 4.3 | Create `.claude/` directory | `{workspace}/.claude/` |
+| 4.4 | Symlink mistaber-skills plugin | `{workspace}/.claude/mistaber-skills` → repo |
+| 4.5 | Initialize git repo in workspace | For encoding commits |
+
+### Phase 5: Service Startup
+
+| Step | Service | Port | tmux Pane |
+|------|---------|------|-----------|
+| 5.1 | Create tmux session `mistaber-e2e` | - | - |
+| 5.2 | Start FastAPI backend | 8000 | Window 0, Pane 0 |
+| 5.3 | Start Vite frontend | 5173 | Window 0, Pane 1 |
+| 5.4 | Wait for services to initialize | - | 10 second delay |
+
+### Phase 6: Plugin and MCP Installation
+
+| Step | Action | Validation |
+|------|--------|------------|
+| 6.1 | Validate plugin structure | `claude plugin validate` passes |
+| 6.2 | Test MCP connection to Sefaria | HTTP request to SSE endpoint succeeds |
+| 6.3 | Create test Claude session (non-interactive) | Plugin loads, MCP connects |
+
+### Phase 7: Full Health Check
+
+| Check | Method | Expected Result |
+|-------|--------|-----------------|
+| Python venv active | `which python` | Points to `{workspace}/venv/bin/python` |
+| Mistaber installed | `mistaber --version` | Version string returned |
+| Clingo installed | `clingo --version` | Version string returned |
+| Backend health | `curl http://localhost:8000/health` | HTTP 200, JSON response |
+| Frontend health | `curl http://localhost:5173` | HTTP 200, HTML response |
+| Plugin valid | `claude plugin validate {plugin_path}` | Exit code 0 |
+| MCP reachable | `curl https://mcp.sefaria.org/sse` | Connection established |
+| Workspace structure | Check all directories exist | All present |
+
+### Health Check Summary Output
+
+```
+═══════════════════════════════════════════════════════════════
+                    MISTABER E2E SETUP COMPLETE
+═══════════════════════════════════════════════════════════════
+
+System Prerequisites:
+  ✓ Python 3.11.4
+  ✓ Node.js 20.10.0
+  ✓ npm 10.2.3
+  ✓ git 2.43.0
+  ✓ tmux 3.4
+  ✓ Claude CLI 1.0.x
+
+Environment:
+  ✓ Venv created and activated
+  ✓ Mistaber 0.3.1 installed
+  ✓ Clingo 5.6.2 installed
+  ✓ Dashboard dependencies installed
+
+Services:
+  ✓ Backend running on http://localhost:8000
+  ✓ Frontend running on http://localhost:5173
+
+Plugin & MCP:
+  ✓ mistaber-skills plugin valid
+  ✓ Sefaria MCP server reachable
+
+Workspace: ~/mistaber-e2e-test/workspace
+Artifacts: ~/mistaber-e2e-test/artifacts
+tmux session: mistaber-e2e
+
+Ready to begin simulation!
+═══════════════════════════════════════════════════════════════
+```
+
+### Error Handling During Setup
+
+| Error | Detection | Action |
+|-------|-----------|--------|
+| Missing system tool | Command not found | Print install instructions, exit 1 |
+| Clone fails | git exit code non-zero | Check network, retry, or exit |
+| pip install fails | Exit code non-zero | Show error log, suggest fixes |
+| npm install fails | Exit code non-zero | Clear cache, retry, or exit |
+| Port already in use | Service won't start | Kill existing process or use alternate port |
+| MCP unreachable | Connection timeout | Warn (may work later), continue |
+| Plugin invalid | Validation fails | Show errors, exit |
 
 ---
 
@@ -239,12 +360,25 @@ The setup script must:
 
 | Category | Criterion | How Verified |
 |----------|-----------|--------------|
-| **Setup** | Python venv created and activated | `which python` points to venv |
-| **Setup** | Mistaber engine installed | `mistaber --version` succeeds |
-| **Setup** | Plugin loads without errors | No errors in session start |
-| **Setup** | Sefaria MCP connects | MCP tool calls succeed |
-| **Setup** | Dashboard backend responds | HTTP 200 on /health |
-| **Setup** | Dashboard frontend loads | Page renders in browser |
+| **Prerequisites** | Python 3.11+ available | `python3 --version` |
+| **Prerequisites** | Node.js 20+ available | `node --version` |
+| **Prerequisites** | npm available | `npm --version` |
+| **Prerequisites** | git available | `git --version` |
+| **Prerequisites** | tmux available | `tmux -V` |
+| **Prerequisites** | Claude CLI available | `claude --version` |
+| **Repository** | Mistaber repo cloned/found | Directory structure valid |
+| **Python Env** | Venv created and activated | `which python` points to venv |
+| **Python Env** | Mistaber engine installed | `mistaber --version` succeeds |
+| **Python Env** | Clingo solver installed | `clingo --version` succeeds |
+| **Python Env** | PyYAML installed | `python -c "import yaml"` succeeds |
+| **Node Env** | npm dependencies installed | `node_modules/` exists |
+| **Node Env** | Frontend builds | `npm run build` succeeds |
+| **Services** | Dashboard backend responds | HTTP 200 on /health |
+| **Services** | Dashboard frontend loads | HTTP 200 on localhost:5173 |
+| **Plugin** | Plugin structure valid | `claude plugin validate` passes |
+| **Plugin** | Plugin loads in Claude | No errors in session start |
+| **MCP** | Sefaria MCP reachable | Connection to SSE endpoint |
+| **MCP** | MCP tools available | Tool list includes sefaria functions |
 | **Encoding** | Source texts retrieved | Files exist with Hebrew content |
 | **Encoding** | Corpus analysis complete | Analysis markdown has all sections |
 | **Encoding** | ASP files generated | 3 .lp files in asp/ folder |
@@ -316,23 +450,30 @@ The setup script must:
 
 | Time (est.) | Phase | Actions |
 |-------------|-------|---------|
-| 0:00 - 0:03 | Setup | Create directories, install dependencies, configure MCP |
-| 0:03 - 0:05 | Services | Launch backend, frontend, verify health |
-| 0:05 - 0:07 | Claude Init | Start Claude CLI, verify plugin loaded |
-| 0:07 - 0:10 | Workflow | Run /workflow-guide, initialize session |
-| 0:10 - 0:15 | Source Fetch | Sefaria MCP calls, save Hebrew texts |
-| 0:15 - 0:20 | Corpus Prep | Run /corpus-prep, generate analysis |
-| 0:20 - 0:28 | Encoding | Run /hll-encode, generate ASP files |
-| 0:28 - 0:30 | Syntax Check | Compile and validate ASP |
-| 0:30 - 0:35 | Test Gen | Run /validate --generate-tests |
-| 0:35 - 0:38 | Test Run | Execute test suite via CLI |
-| 0:38 - 0:50 | Dashboard | Browser validation of all 8 views |
-| 0:50 - 0:55 | Review | Run /review, complete checklist |
-| 0:55 - 0:58 | Approval | Approve session in dashboard |
-| 0:58 - 1:00 | Commit | Run /commit, export reports |
-| 1:00 - 1:02 | Report | Generate final simulation report |
+| 0:00 - 0:02 | Prerequisites | Check/install system tools (Python, Node, git, tmux, Claude CLI) |
+| 0:02 - 0:05 | Repository | Clone repo (or use existing with --skip-clone) |
+| 0:05 - 0:10 | Python Env | Create venv, install mistaber, clingo, PyYAML |
+| 0:10 - 0:13 | Node Env | npm install dashboard frontend |
+| 0:13 - 0:15 | Workspace | Create directories, configure MCP, symlink plugin |
+| 0:15 - 0:17 | Services | Launch backend and frontend in tmux |
+| 0:17 - 0:20 | Health Check | Verify all systems operational |
+| 0:20 - 0:22 | Claude Init | Start Claude CLI, verify plugin loaded |
+| 0:22 - 0:25 | Workflow | Run /workflow-guide, initialize session |
+| 0:25 - 0:30 | Source Fetch | Sefaria MCP calls, save Hebrew texts |
+| 0:30 - 0:35 | Corpus Prep | Run /corpus-prep, generate analysis |
+| 0:35 - 0:45 | Encoding | Run /hll-encode, generate ASP files |
+| 0:45 - 0:47 | Syntax Check | Compile and validate ASP |
+| 0:47 - 0:52 | Test Gen | Run /validate --generate-tests |
+| 0:52 - 0:55 | Test Run | Execute test suite via CLI |
+| 0:55 - 1:10 | Dashboard | Browser validation of all 8 views |
+| 1:10 - 1:15 | Review | Run /review, complete checklist |
+| 1:15 - 1:18 | Approval | Approve session in dashboard |
+| 1:18 - 1:20 | Commit | Run /commit, export reports |
+| 1:20 - 1:22 | Report | Generate final simulation report |
 
-**Total Estimated Duration: ~60-65 minutes**
+**Total Estimated Duration: ~80-85 minutes**
+
+Note: First run with `--skip-clone` will be faster (~70 minutes) since repo already exists.
 
 ---
 
