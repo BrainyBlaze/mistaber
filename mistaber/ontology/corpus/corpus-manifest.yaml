@@ -1,0 +1,85 @@
+# Mistaber Corpus Manifest
+# Tracks all encoded seifim in the halachic reasoning system
+#
+# Each entry records:
+# - Reference to the seif
+# - Files created
+# - Rules encoded
+# - Source attributions
+# - Validation status
+# - Encoding date
+
+version: "1.0"
+last_updated: "2026-01-28"
+
+encoded_seifim:
+  # Yoreh De'ah Siman 87: Basar Bechalav (Meat and Milk)
+  yd_87:
+    siman: 87
+    topic: "Basar Bechalav - Prohibition of meat and milk"
+    status: partial
+    seifim:
+      base:
+        file: "yd_87/base.lp"
+        description: "Base definitions for basar bechalav categories"
+        encoded_date: "2026-01-15"
+
+  # Yoreh De'ah Siman 89: Waiting Between Meat and Dairy
+  yd_89:
+    siman: 89
+    topic: "Waiting between meat and dairy"
+    status: in_progress
+    seifim:
+      seif_1:
+        file: "yd_89/seif_1.lp"
+        base_file: "yd_89/base.lp"
+        description: "Waiting period requirement - 6 hours"
+        rules_count: 12
+        makor_count: 25
+        worlds: ["mechaber", "rema"]
+        validation_status: passed
+        tests_passed: 12
+        tests_total: 12
+        encoded_date: "2026-01-28"
+        session_id: "yd-89-1-20260128"
+        key_rulings:
+          - "Six-hour waiting (mechaber and rema default)"
+          - "Applies to beheima, chaya, of"
+          - "Meat between teeth must be removed"
+          - "Chewing for child requires waiting"
+        machloket:
+          - id: "waiting_time"
+            mechaber: "6 hours"
+            rema_default: "6 hours (nachon la'asos)"
+            rema_alternatives:
+              - "yesh_omrim: immediate with conditions"
+              - "minhag: 1 hour with birkat hamazon"
+        artifacts:
+          - ".mistaber-artifacts/corpus-report-YD-89-1.md"
+          - ".mistaber-artifacts/encoding-report-YD-89-1.md"
+          - ".mistaber-artifacts/validation-report-YD-89-1.md"
+          - ".mistaber-artifacts/review-package-YD-89-1.md"
+
+# Progress tracking
+progress:
+  total_simanim_started: 2
+  total_seifim_encoded: 2
+  total_rules: 12  # From YD 89:1 (YD 87 base doesn't have counted rules)
+  total_makor: 25
+
+# Next targets (suggested)
+next_targets:
+  - ref: "YD 89:2"
+    topic: "Eating meat after dairy (reverse direction)"
+    priority: high
+    notes: "Natural continuation of YD 89:1"
+
+  - ref: "YD 89:3"
+    topic: "Hard cheese requiring waiting"
+    priority: medium
+    notes: "Machloket about aged cheese"
+
+  - ref: "YD 87:2"
+    topic: "Beheima details"
+    priority: medium
+    notes: "Expand YD 87 base"

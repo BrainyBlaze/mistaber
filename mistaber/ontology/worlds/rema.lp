@@ -14,6 +14,9 @@ accessible(rema, base).
 % === Include YD 87 Corpus ===
 #include "../corpus/yd_87/base.lp".
 
+% === Include YD 89 Corpus ===
+#include "../corpus/yd_89/seif_1.lp".
+
 % ============================================================================
 % YOREH DEAH SIMAN 87: REMA'S GLOSSES AND RULINGS
 % ============================================================================
@@ -186,21 +189,8 @@ minhag_region(rema, ashkenaz).
 % ADDITIONAL REMA RULINGS ON BASAR BECHALAV
 % ============================================================================
 
-% ----------------------------------------------------------------------------
-% Waiting period between meat and dairy (related but separate from YD 87)
-% This is typically in YD 89, but included here for completeness
-% ----------------------------------------------------------------------------
-
-% The Rema's position on waiting time is 6 hours for Ashkenazim
-% (vs. 1 hour for Dutch Jews, 3 hours for German Jews in some communities)
-% This is primarily YD 89, but affects basar bechalav practice
-
-rule(r_rema_waiting_time).
-makor(r_rema_waiting_time, rema("yd:89:1")).
-scope(r_rema_waiting_time, rema).
-
-% Standard Ashkenazi waiting period
-ashkenazi_waiting_hours(6).
+% Note: Waiting period rules (YD 89) are now in ../corpus/yd_89/seif_1.lp
+% which is included above.
 
 % ============================================================================
 % SHOW DIRECTIVES
