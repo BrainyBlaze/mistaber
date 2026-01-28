@@ -200,13 +200,26 @@ export interface CorpusReference {
 // Test Types
 // ============================================================================
 
+export interface TestExpected {
+  holds?: string | string[]
+  not_holds?: string | string[]
+  count?: number
+}
+
+export interface TestActual {
+  error?: string
+  query_matches?: Record<string, unknown>[]
+  query_error?: string
+  atoms?: unknown[]
+}
+
 export interface TestCase {
   id: string
   name: string
   category: string
   setup_facts: string[]
   query: string
-  expected: Record<string, unknown>
+  expected: TestExpected
   world: string
   reference?: string
 }
@@ -214,8 +227,8 @@ export interface TestCase {
 export interface TestResult {
   test_id: string
   passed: boolean
-  expected: Record<string, unknown>
-  actual: Record<string, unknown>
+  expected: TestExpected
+  actual: TestActual
   diagnosis: string | null
   derivation: Record<string, unknown> | null
 }

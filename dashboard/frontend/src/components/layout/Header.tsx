@@ -22,24 +22,43 @@ interface HeaderProps {
   onShowShortcuts?: () => void
 }
 
+/**
+ * Expand tractate abbreviations to full names.
+ */
+const TRACTATE_NAMES: Record<string, string> = {
+  // Shulchan Aruch sections
+  YD: "Yoreh Deah",
+  OC: "Orach Chaim",
+  EH: "Even HaEzer",
+  CM: "Choshen Mishpat",
+  // Common variations
+  "Yoreh Deah": "Yoreh Deah",
+  "Orach Chaim": "Orach Chaim",
+  "Even HaEzer": "Even HaEzer",
+  "Choshen Mishpat": "Choshen Mishpat",
+}
+
 function ReferenceBreadcrumb({ reference }: { reference: string }) {
-  const match = reference.match(/^(\w+)\s+(\d+):(\d+)$/)
+  // Match patterns like "YD 87:3" or "Yoreh Deah 87:3"
+  const match = reference.match(/^([\w\s]+?)\s+(\d+):(\d+)$/)
   if (!match) {
     return (
       <span className="text-xs font-mono bg-muted px-2 py-0.5 rounded">
-        {reference}
+        {reference || "—"}
       </span>
     )
   }
 
-  const [, tractate, siman, seif] = match
+  const [, tractateRaw, siman, seif] = match
+  const tractate = TRACTATE_NAMES[tractateRaw.trim()] || tractateRaw.trim()
+
   return (
-    <div className="flex items-center gap-0.5 text-xs font-mono">
-      <span className="bg-muted px-1.5 py-0.5 rounded-l">{tractate}</span>
+    <div className="flex items-center gap-0.5 text-xs">
+      <span className="bg-muted px-1.5 py-0.5 rounded-l font-medium">{tractate}</span>
       <span className="text-muted-foreground">&rsaquo;</span>
-      <span className="bg-muted px-1.5 py-0.5">Siman {siman}</span>
+      <span className="bg-muted px-1.5 py-0.5 font-mono">Siman {siman}</span>
       <span className="text-muted-foreground">&rsaquo;</span>
-      <span className="bg-muted px-1.5 py-0.5 rounded-r">Seif {seif}</span>
+      <span className="bg-muted px-1.5 py-0.5 rounded-r font-mono">Seif {seif}</span>
     </div>
   )
 }

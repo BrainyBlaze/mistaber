@@ -385,7 +385,7 @@ export function ChecklistView() {
                         <span
                           className={
                             isComplete
-                              ? "text-green-500 font-medium"
+                              ? "text-status-success font-medium"
                               : "text-muted-foreground"
                           }
                         >
@@ -456,7 +456,7 @@ export function ChecklistView() {
                         <div
                           className={`flex items-center justify-between p-3 rounded-lg cursor-pointer hover:bg-muted transition-colors ${
                             allSigned
-                              ? "bg-green-600/10 border border-green-600/30"
+                              ? "bg-status-success-soft border border-status-success-muted"
                               : "bg-muted/50"
                           }`}
                         >
@@ -471,7 +471,7 @@ export function ChecklistView() {
                           </div>
                           <div className="flex items-center gap-2">
                             {allSigned && (
-                              <Badge className="bg-green-600">Complete</Badge>
+                              <Badge className="bg-status-success">Complete</Badge>
                             )}
                             <span className="text-muted-foreground">
                               {expandedCategories.has(cat) ? "▼" : "▶"}
@@ -486,7 +486,7 @@ export function ChecklistView() {
                               key={item.id}
                               className={`p-4 border rounded-lg transition-colors ${
                                 item.signed
-                                  ? "bg-green-600/5 border-green-600/20"
+                                  ? "bg-status-success-soft border-status-success-muted"
                                   : "bg-card"
                               }`}
                             >
@@ -507,7 +507,7 @@ export function ChecklistView() {
                                   <Label
                                     htmlFor={item.id}
                                     className={`font-medium cursor-pointer ${
-                                      item.signed ? "text-green-600" : ""
+                                      item.signed ? "text-status-success" : ""
                                     }`}
                                   >
                                     {item.id}: {item.label}

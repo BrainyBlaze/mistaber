@@ -34,14 +34,22 @@ interface DerivationTreeProps {
 }
 
 /**
+ * Read a CSS variable value from the document root.
+ */
+function getCSSVar(name: string): string {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+}
+
+/**
  * Custom node colors based on depth and type.
+ * Uses CSS custom properties for theme-awareness.
  */
 function getNodeStyle(_depth: number, isRoot: boolean, hasPremises: boolean) {
   if (isRoot) {
     return {
-      background: "#3b82f6", // Blue for root/conclusion
+      background: getCSSVar("--derivation-root") || "oklch(0.55 0.15 250)",
       color: "white",
-      border: "2px solid #2563eb",
+      border: `2px solid ${getCSSVar("--derivation-root-border") || "oklch(0.45 0.18 250)"}`,
       borderRadius: 8,
       minWidth: 150,
       padding: "4px 8px",
@@ -51,9 +59,9 @@ function getNodeStyle(_depth: number, isRoot: boolean, hasPremises: boolean) {
   if (!hasPremises) {
     // Leaf nodes (facts/axioms)
     return {
-      background: "#10b981", // Green for facts
+      background: getCSSVar("--derivation-fact") || "oklch(0.55 0.18 165)",
       color: "white",
-      border: "1px solid #059669",
+      border: `1px solid ${getCSSVar("--derivation-fact-border") || "oklch(0.45 0.2 165)"}`,
       borderRadius: 8,
       minWidth: 120,
       padding: "4px 8px",
@@ -62,9 +70,9 @@ function getNodeStyle(_depth: number, isRoot: boolean, hasPremises: boolean) {
 
   // Intermediate nodes (derived via rules)
   return {
-    background: "#2d3748",
+    background: getCSSVar("--derivation-derived") || "oklch(0.35 0.03 260)",
     color: "white",
-    border: "1px solid #4a5568",
+    border: `1px solid ${getCSSVar("--derivation-derived-border") || "oklch(0.45 0.03 260)"}`,
     borderRadius: 8,
     minWidth: 140,
     padding: "4px 8px",
@@ -131,15 +139,16 @@ function parseTree(tree: DerivationNode | Record<string, unknown>) {
     })
 
     if (parentId) {
+      const edgeColor = getCSSVar("--derivation-edge") || "oklch(0.55 0.02 260)"
       edges.push({
         id: `edge-${parentId}-${id}`,
         source: parentId,
         target: id,
         type: "smoothstep",
-        style: { stroke: "#718096", strokeWidth: 2 },
+        style: { stroke: edgeColor, strokeWidth: 2 },
         markerEnd: {
           type: MarkerType.ArrowClosed,
-          color: "#718096",
+          color: edgeColor,
         },
       })
     }
@@ -207,7 +216,7 @@ export function DerivationTree({ tree, atom, method }: DerivationTreeProps) {
   }
 
   return (
-    <div className="h-[350px] border rounded-lg bg-slate-900/50">
+    <div className="h-[350px] border rounded-lg bg-derivation-background/50">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -220,26 +229,26 @@ export function DerivationTree({ tree, atom, method }: DerivationTreeProps) {
         maxZoom={1.5}
         proOptions={{ hideAttribution: true }}
       >
-        <Background color="#4a5568" gap={16} />
+        <Background color="var(--derivation-edge)" gap={16} />
         <Controls
           position="bottom-right"
           showInteractive={false}
-          className="bg-slate-800 border-slate-700"
+          className="bg-muted border-border"
         />
       </ReactFlow>
 
       {/* Legend */}
       <div className="absolute bottom-2 left-2 flex gap-3 text-xs text-muted-foreground bg-background/80 p-2 rounded">
         <div className="flex items-center gap-1">
-          <div className="w-3 h-3 rounded bg-blue-500" />
+          <div className="w-3 h-3 rounded bg-derivation-root" />
           <span>Conclusion</span>
         </div>
         <div className="flex items-center gap-1">
-          <div className="w-3 h-3 rounded bg-slate-700" />
+          <div className="w-3 h-3 rounded bg-derivation-derived" />
           <span>Derived</span>
         </div>
         <div className="flex items-center gap-1">
-          <div className="w-3 h-3 rounded bg-emerald-500" />
+          <div className="w-3 h-3 rounded bg-derivation-fact" />
           <span>Fact</span>
         </div>
       </div>
