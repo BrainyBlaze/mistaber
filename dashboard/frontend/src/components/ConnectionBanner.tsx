@@ -30,7 +30,7 @@ export function ConnectionBanner() {
   const Icon = isDisconnected ? WifiOff : AlertTriangle
 
   const message = isDisconnected
-    ? "Engine disconnected \u2014 start the backend with mistaber serve to enable validation features."
+    ? "Engine disconnected \u2014 start the backend to enable validation features."
     : `Engine degraded: ${health?.error || "Some services unavailable"}`
 
   return (

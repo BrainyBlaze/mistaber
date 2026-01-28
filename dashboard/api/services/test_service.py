@@ -115,9 +115,15 @@ class TestService:
             world = test.get("world", "base")
             expected = test.get("expected", {})
 
-            # Run analysis with the scenario
-            result = self._engine.analyze(scenario, world=world)
-            atoms = result.get("atoms", [])
+            # Run analysis with the scenario (skip if no setup facts)
+            atoms: list = []
+            if scenario.strip():
+                try:
+                    result = self._engine.analyze(scenario, world=world)
+                    atoms = result.get("atoms", [])
+                except Exception as e:
+                    logger.warning(f"Analyze failed for test {test.get('id')}: {e}")
+                    atoms = []
 
             # Initialize result tracking
             passed = True

@@ -693,18 +693,86 @@ export function TestsView() {
                 </div>
 
                 {/* Expected vs Actual */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-3">
+                  {/* Expected section */}
                   <div>
-                    <div className="text-sm font-medium mb-2">Expected</div>
-                    <pre className="p-3 bg-muted rounded text-xs overflow-auto max-h-32">
-                      {JSON.stringify(selectedTest.expected, null, 2)}
-                    </pre>
+                    <div className="text-sm font-medium mb-1.5">Expected</div>
+                    <div className="p-3 bg-muted rounded text-xs space-y-1.5">
+                      {selectedTest.expected.holds && (
+                        <div>
+                          <span className="text-muted-foreground">Should hold: </span>
+                          <span className="font-mono text-status-success">
+                            {Array.isArray(selectedTest.expected.holds)
+                              ? selectedTest.expected.holds.join(", ")
+                              : selectedTest.expected.holds}
+                          </span>
+                        </div>
+                      )}
+                      {selectedTest.expected.not_holds && (
+                        <div>
+                          <span className="text-muted-foreground">Should not hold: </span>
+                          <span className="font-mono text-status-error">
+                            {Array.isArray(selectedTest.expected.not_holds)
+                              ? selectedTest.expected.not_holds.join(", ")
+                              : selectedTest.expected.not_holds}
+                          </span>
+                        </div>
+                      )}
+                      {selectedTest.expected.count !== undefined && (
+                        <div>
+                          <span className="text-muted-foreground">Expected matches: </span>
+                          <span className="font-mono font-semibold">{selectedTest.expected.count}</span>
+                        </div>
+                      )}
+                    </div>
                   </div>
+
+                  {/* Actual section */}
                   <div>
-                    <div className="text-sm font-medium mb-2">Actual</div>
-                    <pre className="p-3 bg-muted rounded text-xs overflow-auto max-h-32">
-                      {JSON.stringify(selectedTest.actual, null, 2)}
-                    </pre>
+                    <div className="text-sm font-medium mb-1.5">Actual</div>
+                    <div className="p-3 bg-muted rounded text-xs space-y-1.5">
+                      {selectedTest.actual.error ? (
+                        <div className="text-status-error font-medium">
+                          Error: {selectedTest.actual.error}
+                        </div>
+                      ) : (
+                        <>
+                          {selectedTest.actual.query_matches && selectedTest.actual.query_matches.length > 0 && (
+                            <div>
+                              <span className="text-muted-foreground">
+                                Query matches ({selectedTest.actual.query_matches.length}):
+                              </span>
+                              <ScrollArea className="max-h-24 mt-1">
+                                <div className="space-y-0.5">
+                                  {selectedTest.actual.query_matches.map((match: Record<string, unknown>, i: number) => (
+                                    <div key={i} className="font-mono pl-2 border-l-2 border-muted-foreground/20">
+                                      {Object.entries(match).map(([k, v]) => (
+                                        <span key={k} className="mr-2">
+                                          <span className="text-muted-foreground">{k}=</span>
+                                          {String(v)}
+                                        </span>
+                                      ))}
+                                    </div>
+                                  ))}
+                                </div>
+                              </ScrollArea>
+                            </div>
+                          )}
+                          {selectedTest.actual.query_error && (
+                            <div className="text-status-error">
+                              Query error: {selectedTest.actual.query_error}
+                            </div>
+                          )}
+                          {selectedTest.actual.atoms && (
+                            <div>
+                              <span className="text-muted-foreground">
+                                Derived atoms: {selectedTest.actual.atoms.length}
+                              </span>
+                            </div>
+                          )}
+                        </>
+                      )}
+                    </div>
                   </div>
                 </div>
 

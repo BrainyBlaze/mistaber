@@ -8,7 +8,7 @@
  * - "What holds here" query capability
  */
 
-import { useMemo, useState, useCallback } from "react"
+import { useMemo, useState, useCallback, useEffect, memo } from "react"
 import {
   ReactFlow,
   Background,
@@ -16,8 +16,10 @@ import {
   MiniMap,
   useNodesState,
   useEdgesState,
+  Handle,
+  Position,
 } from "@xyflow/react"
-import type { Node, Edge } from "@xyflow/react"
+import type { Node, Edge, NodeProps } from "@xyflow/react"
 import "@xyflow/react/dist/style.css"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -65,6 +67,58 @@ const WORLD_NAMES: Record<string, string> = {
   ashk_ah: "Ashkenazi AH",
 }
 
+/** Data passed to each custom world node. Plain serialisable — no JSX. */
+interface WorldNodeData {
+  worldId: string
+  displayName: string
+  assertionCount: number
+  overrideCount: number
+  isCurrent: boolean
+  isSelected: boolean
+  [key: string]: unknown
+}
+
+/**
+ * Custom React Flow node for world visualisation.
+ *
+ * Using a registered node type avoids putting JSX inside node `data`,
+ * which would create new object references on every render and trigger
+ * an infinite update loop with useEffect/setNodes.
+ */
+const WorldNode = memo(function WorldNode({ data }: NodeProps<Node<WorldNodeData>>) {
+  return (
+    <div
+      className="text-center px-3 py-2 rounded-lg border min-w-[120px]"
+      style={{
+        background: data.isCurrent
+          ? "var(--color-primary)"
+          : "var(--color-muted)",
+        color: data.isCurrent
+          ? "var(--color-primary-foreground)"
+          : "var(--color-foreground)",
+        borderColor: data.isSelected
+          ? "var(--color-chart-2)"
+          : "var(--color-border)",
+        borderWidth: data.isSelected ? 2 : 1,
+      }}
+    >
+      <Handle type="target" position={Position.Top} className="!bg-border" />
+      <div className="font-semibold text-sm">{data.displayName}</div>
+      <div className="text-xs opacity-80 mt-1">
+        {data.assertionCount} assertions
+      </div>
+      {data.overrideCount > 0 && (
+        <div className="text-xs text-status-warning">
+          {data.overrideCount} overrides
+        </div>
+      )}
+      <Handle type="source" position={Position.Bottom} className="!bg-border" />
+    </div>
+  )
+})
+
+const NODE_TYPES = { worldNode: WorldNode }
+
 export function WorldsView() {
   const { data, isLoading, error, refetch } = useWorlds()
   const queryMutation = useQueryMutation()
@@ -81,55 +135,40 @@ export function WorldsView() {
   const { currentWorld, setCurrentWorld } = useDashboardStore()
 
   // Selected world for detail panel
-  const [selectedWorld, setSelectedWorld] = useState<World | null>(null)
+  const [selectedWorldId, setSelectedWorldId] = useState<string | null>(null)
 
   // Comparison mode
   const [compareWorld1, setCompareWorld1] = useState<string>("")
   const [compareWorld2, setCompareWorld2] = useState<string>("")
 
-  // Build React Flow nodes and edges
-  const { nodes, edges } = useMemo(() => {
-    if (!data?.worlds) return { nodes: [], edges: [] }
+  // Look up the full World object from the selected ID
+  const selectedWorld = useMemo(
+    () => data?.worlds.find((w) => w.id === selectedWorldId) ?? null,
+    [data, selectedWorldId],
+  )
 
-    const nodes: Node[] = data.worlds.map((world) => ({
+  // Build React Flow nodes — plain data only, no JSX
+  const initialNodes = useMemo<Node<WorldNodeData>[]>(() => {
+    if (!data?.worlds) return []
+    return data.worlds.map((world) => ({
       id: world.id,
+      type: "worldNode",
       position: POSITIONS[world.id] || { x: 0, y: 0 },
       data: {
-        label: (
-          <div
-            className="text-center cursor-pointer"
-            onClick={() => setSelectedWorld(world)}
-          >
-            <div className="font-semibold text-sm">
-              {WORLD_NAMES[world.id] || world.name}
-            </div>
-            <div className="text-xs opacity-80 mt-1">
-              {world.assertion_count} assertions
-            </div>
-            {world.override_count > 0 && (
-              <div className="text-xs text-status-warning">
-                {world.override_count} overrides
-              </div>
-            )}
-          </div>
-        ),
-      },
-      style: {
-        background:
-          world.id === currentWorld
-            ? "#3b82f6"
-            : world.id === "base"
-            ? "#4a5568"
-            : "#2d3748",
-        color: "white",
-        border: world.id === selectedWorld?.id ? "2px solid #10b981" : "1px solid #718096",
-        borderRadius: 8,
-        padding: 12,
-        minWidth: 120,
+        worldId: world.id,
+        displayName: WORLD_NAMES[world.id] || world.name,
+        assertionCount: world.assertion_count,
+        overrideCount: world.override_count,
+        isCurrent: world.id === currentWorld,
+        isSelected: world.id === selectedWorldId,
       },
     }))
+  }, [data, currentWorld, selectedWorldId])
 
-    const edges: Edge[] = data.worlds
+  // Build React Flow edges
+  const initialEdges = useMemo<Edge[]>(() => {
+    if (!data?.worlds) return []
+    return data.worlds
       .filter((w) => w.parent)
       .map((world) => ({
         id: `${world.parent}-${world.id}`,
@@ -137,24 +176,29 @@ export function WorldsView() {
         target: world.id,
         type: "smoothstep",
         animated: true,
-        style: { stroke: "#718096", strokeWidth: 2 },
-        markerEnd: {
-          type: "arrowclosed" as const,
-          color: "#718096",
-        },
+        style: { stroke: "var(--color-border)", strokeWidth: 2 },
       }))
+  }, [data])
 
-    return { nodes, edges }
-  }, [data, currentWorld, selectedWorld])
+  const [nodesState, setNodes, onNodesChange] = useNodesState(initialNodes)
+  const [edgesState, setEdges, onEdgesChange] = useEdgesState(initialEdges)
 
-  const [nodesState, setNodes, onNodesChange] = useNodesState(nodes)
-  const [edgesState, setEdges, onEdgesChange] = useEdgesState(edges)
+  // Only sync when the *identity* of initialNodes/initialEdges actually changes
+  useEffect(() => {
+    setNodes(initialNodes)
+  }, [initialNodes, setNodes])
 
-  // Update nodes when data changes
-  useMemo(() => {
-    setNodes(nodes)
-    setEdges(edges)
-  }, [nodes, edges, setNodes, setEdges])
+  useEffect(() => {
+    setEdges(initialEdges)
+  }, [initialEdges, setEdges])
+
+  // Handle node click inside React Flow
+  const onNodeClick = useCallback(
+    (_: React.MouseEvent, node: Node) => {
+      setSelectedWorldId(node.id)
+    },
+    [],
+  )
 
   // Query what holds in a specific world
   const queryHoldsInWorld = useCallback(
@@ -219,7 +263,7 @@ export function WorldsView() {
       <ErrorState
         message="Failed to load world data. Check that the engine is running."
         onRetry={() => refetch()}
-        hint="Check: mistaber serve is running"
+        hint="Check that the backend server is running"
       />
     )
   }
@@ -249,15 +293,18 @@ export function WorldsView() {
                 edges={edgesState}
                 onNodesChange={onNodesChange}
                 onEdgesChange={onEdgesChange}
+                onNodeClick={onNodeClick}
+                nodeTypes={NODE_TYPES}
                 fitView
                 proOptions={{ hideAttribution: true }}
               >
                 <Background />
                 <Controls />
                 <MiniMap
-                  nodeColor={(node) =>
-                    node.id === currentWorld ? "#3b82f6" : "#4a5568"
-                  }
+                  nodeColor={(node) => {
+                    const d = node.data as WorldNodeData | undefined
+                    return d?.isCurrent ? "var(--color-primary)" : "var(--color-muted)"
+                  }}
                 />
               </ReactFlow>
             </div>
@@ -283,11 +330,11 @@ export function WorldsView() {
                       ? "bg-primary/10 border-primary"
                       : "hover:bg-muted"
                   } ${
-                    world.id === selectedWorld?.id
+                    world.id === selectedWorldId
                       ? "ring-2 ring-status-success"
                       : ""
                   }`}
-                  onClick={() => setSelectedWorld(world)}
+                  onClick={() => setSelectedWorldId(world.id)}
                   onDoubleClick={() => setCurrentWorld(world.id)}
                 >
                   <div className="font-semibold text-sm">
@@ -363,12 +410,7 @@ export function WorldsView() {
                       {selectedWorld.parent ? (
                         <span
                           className="text-primary cursor-pointer hover:underline"
-                          onClick={() => {
-                            const parent = data?.worlds.find(
-                              (w) => w.id === selectedWorld.parent
-                            )
-                            if (parent) setSelectedWorld(parent)
-                          }}
+                          onClick={() => setSelectedWorldId(selectedWorld.parent!)}
                         >
                           {WORLD_NAMES[selectedWorld.parent] ||
                             selectedWorld.parent}
@@ -388,12 +430,7 @@ export function WorldsView() {
                               {i > 0 && ", "}
                               <span
                                 className="text-primary cursor-pointer hover:underline"
-                                onClick={() => {
-                                  const child = data?.worlds.find(
-                                    (w) => w.id === childId
-                                  )
-                                  if (child) setSelectedWorld(child)
-                                }}
+                                onClick={() => setSelectedWorldId(childId)}
                               >
                                 {WORLD_NAMES[childId] || childId}
                               </span>

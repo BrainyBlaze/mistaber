@@ -166,19 +166,19 @@ class SefariaClient:
                 "en_title": data.get("title"),
             }
 
-            # Extract Hebrew text
+            # Extract Hebrew text (strip Sefaria HTML tags)
             he_text = data.get("he")
             if isinstance(he_text, list):
                 result["hebrew"] = self._flatten_text(he_text)
             elif isinstance(he_text, str):
-                result["hebrew"] = he_text
+                result["hebrew"] = self._strip_html(he_text)
 
-            # Extract English text
+            # Extract English text (strip Sefaria HTML tags)
             en_text = data.get("text")
             if isinstance(en_text, list):
                 result["english"] = self._flatten_text(en_text)
             elif isinstance(en_text, str):
-                result["english"] = en_text
+                result["english"] = self._strip_html(en_text)
 
             return result
 
@@ -196,13 +196,32 @@ class SefariaClient:
         """Recursively flatten nested text arrays to single string.
 
         Sefaria returns nested arrays for segmented texts.
+        HTML tags (e.g. ``<i data-commentator="...">``, ``<small>``,
+        ``<b>``, ``<br>``) are stripped so the frontend receives
+        clean plain text.
         """
         if isinstance(text, str):
-            return text
+            return self._strip_html(text)
         if isinstance(text, list):
             parts = [self._flatten_text(item, separator) for item in text if item]
             return separator.join(parts)
         return str(text) if text else ""
+
+    @staticmethod
+    def _strip_html(text: str) -> str:
+        """Remove HTML tags from Sefaria text content.
+
+        Handles common Sefaria markup: ``<i data-commentator>`` position
+        markers, ``<small>`` Rema gloss wrappers, ``<b>`` emphasis,
+        and ``<br>`` line breaks (replaced with spaces).
+        """
+        # Replace <br> variants with space before stripping
+        cleaned = re.sub(r"<br\s*/?>", " ", text)
+        # Strip all remaining HTML tags
+        cleaned = re.sub(r"<[^>]+>", "", cleaned)
+        # Collapse multiple spaces
+        cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
+        return cleaned
 
     def close(self) -> None:
         """Close HTTP client."""

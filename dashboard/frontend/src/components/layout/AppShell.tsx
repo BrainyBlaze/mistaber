@@ -9,7 +9,6 @@
 
 import { Header } from "./Header"
 import { ConnectionBanner } from "@/components/ConnectionBanner"
-import { ResizableLayout } from "./ResizableLayout"
 import { Sidebar } from "./Sidebar"
 import type { SidebarBadge } from "./Sidebar"
 import { StatusBar } from "./StatusBar"
@@ -84,16 +83,18 @@ function computeCoverageBadge(
   progressData: { percent_complete: number } | undefined
 ): SidebarBadge | undefined {
   if (!progressData) return undefined
-  const pct = Math.round(progressData.percent_complete)
+  const raw = progressData.percent_complete
+  // Show "<1%" for small non-zero values to avoid misleading "0%"
+  const label = raw > 0 && raw < 1 ? "<1%" : `${Math.round(raw)}%`
   let status: SidebarBadge["status"]
-  if (pct > 80) {
+  if (raw > 80) {
     status = "success"
-  } else if (pct > 50) {
+  } else if (raw > 50) {
     status = "warning"
   } else {
     status = "error"
   }
-  return { label: `${pct}%`, status }
+  return { label, status }
 }
 
 /**
@@ -229,34 +230,28 @@ export function AppShell() {
       />
       <ConnectionBanner />
 
-      <div className="flex-1 overflow-hidden">
-        <ResizableLayout
-          sidebar={
-            <Sidebar
-              currentView={currentView}
-              onViewChange={setCurrentView}
-              badges={badges}
-            />
-          }
-          main={
-            <main className="flex-1 overflow-auto p-4 h-full">
-              <Suspense
-                fallback={
-                  <div className="flex items-center justify-center h-full">
-                    <LoadingSpinner label="Loading view…" size="lg" />
-                  </div>
-                }
-              >
-                <div
-                  key={currentView}
-                  className="animate-in fade-in duration-150 h-full"
-                >
-                  {renderView()}
-                </div>
-              </Suspense>
-            </main>
-          }
+      <div className="flex-1 flex overflow-hidden">
+        <Sidebar
+          currentView={currentView}
+          onViewChange={setCurrentView}
+          badges={badges}
         />
+        <main className="flex-1 overflow-auto p-4">
+          <Suspense
+            fallback={
+              <div className="flex items-center justify-center h-full">
+                <LoadingSpinner label="Loading view…" size="lg" />
+              </div>
+            }
+          >
+            <div
+              key={currentView}
+              className="animate-in fade-in duration-150 h-full"
+            >
+              {renderView()}
+            </div>
+          </Suspense>
+        </main>
       </div>
 
       <StatusBar />
