@@ -5,7 +5,10 @@ import strawberry
 from typing import Optional, List
 
 from app.graphql.types.ontology import Predicate
+from app.graphql.types.query import QueryResult
 from app.graphql.resolvers.ontology import get_predicates, get_predicate
+from app.graphql.resolvers.query import execute_query as _execute_query
+from app.graphql.resolvers.query import execute_file as _execute_file
 
 
 @strawberry.type
@@ -57,4 +60,40 @@ class Query:
         return get_predicate(name)
 
 
-schema = strawberry.Schema(query=Query)
+@strawberry.type
+class Mutation:
+    """Root mutation type."""
+
+    @strawberry.mutation
+    def execute_query(
+        self,
+        pattern: str,
+        world: Optional[str] = None,
+    ) -> QueryResult:
+        """
+        Execute a Clingo query pattern.
+
+        Args:
+            pattern: ASP atom pattern like "world(X)" or "waiting_hours(W, H)"
+            world: Optional world context for the query
+
+        Returns:
+            QueryResult with atoms, timing, and any warnings
+        """
+        return _execute_query(pattern, world)
+
+    @strawberry.mutation
+    def execute_file(self, path: str) -> QueryResult:
+        """
+        Execute queries from a .lp file.
+
+        Args:
+            path: Path to the .lp file to execute
+
+        Returns:
+            QueryResult with atoms from file execution
+        """
+        return _execute_file(path)
+
+
+schema = strawberry.Schema(query=Query, mutation=Mutation)
