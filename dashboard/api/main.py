@@ -2,8 +2,10 @@
 
 import sys
 from typing import Dict
+import asyncio
+import uuid
 
-from fastapi import FastAPI
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from strawberry.fastapi import GraphQLRouter
 
@@ -12,6 +14,7 @@ from dashboard.api.routes import engine, artifacts, sessions, coverage, export, 
 # Add backend to path for GraphQL schema imports
 sys.path.insert(0, '/home/dev/prj/hsrs/dashboard/backend')
 from app.graphql.schema import schema
+from app.services.terminal_manager import TerminalManager
 
 app = FastAPI(
     title="Mistaber Validator Dashboard",
@@ -46,3 +49,38 @@ app.include_router(graphql_app, prefix="/graphql")
 async def health_check() -> Dict[str, str]:
     """Health check endpoint."""
     return {"status": "ok", "service": "mistaber-dashboard"}
+
+
+# Terminal WebSocket endpoint
+terminal_manager = TerminalManager()
+
+
+@app.websocket("/ws/terminal")
+async def terminal_websocket(websocket: WebSocket):
+    """WebSocket endpoint for interactive terminal sessions."""
+    await websocket.accept()
+    session_id = str(uuid.uuid4())
+
+    try:
+        # Spawn bash shell
+        terminal_manager.spawn_shell(session_id, "bash")
+
+        async def read_terminal():
+            while True:
+                data = await terminal_manager.read_async(session_id)
+                if data:
+                    await websocket.send_bytes(data)
+                await asyncio.sleep(0.01)
+
+        read_task = asyncio.create_task(read_terminal())
+
+        try:
+            while True:
+                data = await websocket.receive_bytes()
+                terminal_manager.write(session_id, data)
+        except WebSocketDisconnect:
+            pass
+        finally:
+            read_task.cancel()
+    finally:
+        terminal_manager.kill(session_id)
