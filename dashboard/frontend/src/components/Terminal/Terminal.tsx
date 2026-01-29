@@ -14,7 +14,7 @@ export function Terminal({ height = 200 }: TerminalProps) {
   const terminalRef = useRef<XTerm | null>(null)
   const wsRef = useRef<WebSocket | null>(null)
   const fitAddonRef = useRef<FitAddon | null>(null)
-  const [isConnected, setIsConnected] = useState(false)
+  const [_isConnected, setIsConnected] = useState(false)
 
   useEffect(() => {
     if (!containerRef.current) return
