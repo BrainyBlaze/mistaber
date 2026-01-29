@@ -9,6 +9,7 @@ from app.graphql.types.query import QueryResult
 from app.graphql.types.session import Session
 from app.graphql.types.sefaria import SefariaText
 from app.graphql.types.coverage import CoverageReport
+from app.graphql.subscriptions import Subscription
 from app.graphql.resolvers.ontology import get_predicates, get_predicate
 from app.graphql.resolvers.sefaria import get_sefaria_text as _get_sefaria_text
 from app.graphql.resolvers.coverage import get_coverage as _get_coverage
@@ -190,4 +191,4 @@ class Mutation:
         return _advance_phase(session_id)
 
 
-schema = strawberry.Schema(query=Query, mutation=Mutation)
+schema = strawberry.Schema(query=Query, mutation=Mutation, subscription=Subscription)
