@@ -76,8 +76,13 @@ async def terminal_websocket(websocket: WebSocket):
 
         try:
             while True:
-                data = await websocket.receive_bytes()
-                terminal_manager.write(session_id, data)
+                message = await websocket.receive()
+                if "bytes" in message:
+                    terminal_manager.write(session_id, message["bytes"])
+                elif "text" in message:
+                    terminal_manager.write(session_id, message["text"].encode())
+                elif message.get("type") == "websocket.disconnect":
+                    break
         except WebSocketDisconnect:
             pass
         finally:
