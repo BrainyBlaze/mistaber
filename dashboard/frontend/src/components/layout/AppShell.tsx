@@ -1,7 +1,8 @@
 /**
  * Main application shell layout.
  *
- * Provides the persistent header, sidebar navigation, and main content area.
+ * Provides the persistent header, sidebar navigation, main content area,
+ * and resizable terminal footer.
  * Uses Zustand store for global state (world context, current reference).
  * Registers global keyboard shortcuts for view navigation, query execution,
  * and the shortcuts help dialog.
@@ -12,6 +13,8 @@ import { ConnectionBanner } from "@/components/ConnectionBanner"
 import { Sidebar } from "./Sidebar"
 import type { SidebarBadge } from "./Sidebar"
 import { StatusBar } from "./StatusBar"
+import { ResizableFooter } from "./ResizableFooter"
+import { Terminal } from "@/components/Terminal/Terminal"
 import { LoadingSpinner } from "@/components/LoadingSpinner"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { lazy, Suspense, useState, useMemo, useCallback } from "react"
@@ -116,6 +119,8 @@ export function AppShell() {
   const [currentView, setCurrentView] = useState<View>("query")
   const [shortcutsDialogOpen, setShortcutsDialogOpen] = useState(false)
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false)
+  const [terminalHeight, setTerminalHeight] = useState(200)
+  const [terminalVisible, setTerminalVisible] = useState(true)
   const { currentWorld, setCurrentWorld, currentReference } = useDashboardStore()
 
   // Data hooks for sidebar badge computation
@@ -192,6 +197,14 @@ export function AppShell() {
       handler: () => setShortcutsDialogOpen(true),
     })
 
+    // Ctrl+`: Toggle terminal
+    actions.push({
+      key: "ctrl+`",
+      label: "Toggle terminal",
+      category: "global",
+      handler: () => setTerminalVisible((v) => !v),
+    })
+
     return actions
   }, [])
 
@@ -221,7 +234,7 @@ export function AppShell() {
   }
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-screen flex flex-col bg-background">
       <Header
         currentReference={currentReference}
         currentWorld={currentWorld}
@@ -240,7 +253,7 @@ export function AppShell() {
           <Suspense
             fallback={
               <div className="flex items-center justify-center h-full">
-                <LoadingSpinner label="Loading view…" size="lg" />
+                <LoadingSpinner label="Loading view..." size="lg" />
               </div>
             }
           >
@@ -253,6 +266,18 @@ export function AppShell() {
           </Suspense>
         </main>
       </div>
+
+      {/* Resizable terminal footer */}
+      {terminalVisible && (
+        <ResizableFooter
+          defaultHeight={terminalHeight}
+          minHeight={100}
+          maxHeight={600}
+          onHeightChange={setTerminalHeight}
+        >
+          <Terminal height={terminalHeight} />
+        </ResizableFooter>
+      )}
 
       <StatusBar />
 
