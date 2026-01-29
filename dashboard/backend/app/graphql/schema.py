@@ -8,8 +8,10 @@ from app.graphql.types.ontology import Predicate
 from app.graphql.types.query import QueryResult
 from app.graphql.types.session import Session
 from app.graphql.types.sefaria import SefariaText
+from app.graphql.types.coverage import CoverageReport
 from app.graphql.resolvers.ontology import get_predicates, get_predicate
 from app.graphql.resolvers.sefaria import get_sefaria_text as _get_sefaria_text
+from app.graphql.resolvers.coverage import get_coverage as _get_coverage
 from app.graphql.resolvers.query import execute_query as _execute_query
 from app.graphql.resolvers.query import execute_file as _execute_file
 from app.graphql.resolvers.session import (
@@ -114,6 +116,16 @@ class Query:
             SefariaText if successful, None if API unavailable or error
         """
         return _get_sefaria_text(reference)
+
+    @strawberry.field
+    def coverage(self) -> CoverageReport:
+        """
+        Get coverage report with code, feature, and API metrics.
+
+        Returns:
+            CoverageReport with aggregate coverage data
+        """
+        return _get_coverage()
 
 
 @strawberry.type
