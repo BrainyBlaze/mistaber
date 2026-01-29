@@ -7,7 +7,9 @@ from typing import Optional, List
 from app.graphql.types.ontology import Predicate
 from app.graphql.types.query import QueryResult
 from app.graphql.types.session import Session
+from app.graphql.types.sefaria import SefariaText
 from app.graphql.resolvers.ontology import get_predicates, get_predicate
+from app.graphql.resolvers.sefaria import get_sefaria_text as _get_sefaria_text
 from app.graphql.resolvers.query import execute_query as _execute_query
 from app.graphql.resolvers.query import execute_file as _execute_file
 from app.graphql.resolvers.session import (
@@ -99,6 +101,19 @@ class Query:
             The active session if one exists, None otherwise
         """
         return _get_active_session()
+
+    @strawberry.field
+    def sefaria_text(self, reference: str) -> Optional[SefariaText]:
+        """
+        Fetch text from Sefaria API.
+
+        Args:
+            reference: Text reference (e.g., "Genesis 1:1", "Berakhot 2a")
+
+        Returns:
+            SefariaText if successful, None if API unavailable or error
+        """
+        return _get_sefaria_text(reference)
 
 
 @strawberry.type
