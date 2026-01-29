@@ -6,9 +6,17 @@ from typing import Optional, List
 
 from app.graphql.types.ontology import Predicate
 from app.graphql.types.query import QueryResult
+from app.graphql.types.session import Session
 from app.graphql.resolvers.ontology import get_predicates, get_predicate
 from app.graphql.resolvers.query import execute_query as _execute_query
 from app.graphql.resolvers.query import execute_file as _execute_file
+from app.graphql.resolvers.session import (
+    get_sessions as _get_sessions,
+    get_session as _get_session,
+    get_active_session as _get_active_session,
+    create_session as _create_session,
+    advance_phase as _advance_phase,
+)
 
 
 @strawberry.type
@@ -59,6 +67,39 @@ class Query:
         """
         return get_predicate(name)
 
+    @strawberry.field
+    def sessions(self) -> List[Session]:
+        """
+        Get all encoding sessions.
+
+        Returns:
+            List of all sessions
+        """
+        return _get_sessions()
+
+    @strawberry.field
+    def session(self, id: str) -> Optional[Session]:
+        """
+        Get a session by ID.
+
+        Args:
+            id: The session ID
+
+        Returns:
+            The session if found, None otherwise
+        """
+        return _get_session(id)
+
+    @strawberry.field
+    def active_session(self) -> Optional[Session]:
+        """
+        Get the most recent active (non-committed) session.
+
+        Returns:
+            The active session if one exists, None otherwise
+        """
+        return _get_active_session()
+
 
 @strawberry.type
 class Mutation:
@@ -94,6 +135,32 @@ class Mutation:
             QueryResult with atoms from file execution
         """
         return _execute_file(path)
+
+    @strawberry.mutation
+    def create_session(self, seif: str) -> Session:
+        """
+        Create a new encoding session.
+
+        Args:
+            seif: The seif reference (e.g., "YD_89_1")
+
+        Returns:
+            The newly created session
+        """
+        return _create_session(seif)
+
+    @strawberry.mutation
+    def advance_phase(self, session_id: str) -> Optional[Session]:
+        """
+        Advance a session to the next phase.
+
+        Args:
+            session_id: The session ID to advance
+
+        Returns:
+            The updated session, or None if session not found
+        """
+        return _advance_phase(session_id)
 
 
 schema = strawberry.Schema(query=Query, mutation=Mutation)
