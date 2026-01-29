@@ -99,9 +99,9 @@ export function OntologyBrowser({
   }, [filteredPredicates])
 
   return (
-    <div className="flex flex-col h-full">
-      <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="w-full">
+    <div className="flex flex-col h-full overflow-hidden">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="flex flex-col flex-1 min-h-0">
+        <TabsList className="w-full flex-shrink-0">
           <TabsTrigger value="predicates" className="flex-1">
             Predicates
           </TabsTrigger>

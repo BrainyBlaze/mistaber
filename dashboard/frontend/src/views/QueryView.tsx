@@ -260,13 +260,13 @@ export function QueryView() {
   return (
     <div className="flex gap-4 h-full">
       {/* Ontology Browser Sidebar */}
-      <Card className="w-72 flex-shrink-0">
-        <CardHeader className="pb-2">
+      <Card className="w-72 flex-shrink-0 flex flex-col h-full overflow-hidden">
+        <CardHeader className="pb-2 flex-shrink-0">
           <CardTitle className="text-sm font-semibold">
             Ontology Browser
           </CardTitle>
         </CardHeader>
-        <CardContent className="p-2">
+        <CardContent className="p-2 flex-1 overflow-hidden">
           <OntologyBrowser
             predicates={predicatesData?.predicates ?? []}
             sorts={predicatesData?.sorts ?? []}
@@ -303,7 +303,7 @@ export function QueryView() {
         </Card>
 
         {/* Query Builder Tabs */}
-        <Tabs defaultValue="builder">
+        <Tabs defaultValue="builder" onValueChange={(v) => setUseRawPattern(v === "raw")}>
           <TabsList>
             <TabsTrigger value="builder">Visual Builder</TabsTrigger>
             <TabsTrigger value="raw">Raw Pattern</TabsTrigger>
