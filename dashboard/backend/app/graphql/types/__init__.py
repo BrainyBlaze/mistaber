@@ -3,6 +3,7 @@
 
 from app.graphql.types.ontology import Predicate, Rule
 from app.graphql.types.query import Atom, QueryResult, TestAssertion, TestResult
+from app.graphql.types.session import Session, Phase, Checkpoint, Artifact
 
 __all__ = [
     "Predicate",
@@ -11,4 +12,8 @@ __all__ = [
     "QueryResult",
     "TestAssertion",
     "TestResult",
+    "Session",
+    "Phase",
+    "Checkpoint",
+    "Artifact",
 ]
