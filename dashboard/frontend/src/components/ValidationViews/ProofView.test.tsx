@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
-import { ProofView, ProofNode } from "./ProofView"
+import { ProofView } from "./ProofView"
+import type { ProofNode } from "./ProofView"
 
 const mockProofTree: ProofNode = {
   type: "goal",

@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
-import { NarrativeView, NarrativeStep } from "./NarrativeView"
+import { NarrativeView } from "./NarrativeView"
+import type { NarrativeStep } from "./NarrativeView"
 
 const mockSteps: NarrativeStep[] = [
   {

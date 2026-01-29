@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from "@testing-library/react"
 import { describe, it, expect } from "vitest"
-import { DiffView, AtomComparison } from "./DiffView"
+import { DiffView } from "./DiffView"
+import type { AtomComparison } from "./DiffView"
 
 const mockComparisons: AtomComparison[] = [
   {
