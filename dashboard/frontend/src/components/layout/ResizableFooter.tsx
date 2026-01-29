@@ -1,4 +1,5 @@
-import { useState, useCallback, useEffect, ReactNode } from 'react'
+import { useState, useCallback, useEffect } from 'react'
+import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 interface ResizableFooterProps {
