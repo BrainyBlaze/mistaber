@@ -87,7 +87,7 @@ Check if required tools are installed. If missing, attempt to install or fail wi
 | 1.1 | Create workspace root directory | Always |
 | 1.2 | Clone mistaber repo from GitHub | If `--skip-clone` NOT set |
 | 1.3 | Use existing repo at `--repo-path` | If `--skip-clone` IS set |
-| 1.4 | Verify repo structure (check for mistaber/, dashboard/, mistaber-skills/) | Always |
+| 1.4 | Verify repo structure (check for mistaber/, dashboard/, marketplace/) | Always |
 
 **Clone source:** `https://github.com/BrainyBlaze/mistaber.git` (or configured origin)
 
@@ -117,9 +117,9 @@ Check if required tools are installed. If missing, attempt to install or fail wi
 |------|--------|---------|
 | 4.1 | Create workspace subdirectories | `encoding/`, `artifacts/`, `scripts/` |
 | 4.2 | Create `.mcp.json` with Sefaria MCP config | `{workspace}/.mcp.json` |
-| 4.3 | Create `.claude/` directory | `{workspace}/.claude/` |
-| 4.4 | Symlink mistaber-skills plugin | `{workspace}/.claude/mistaber-skills` → repo |
-| 4.5 | Initialize git repo in workspace | For encoding commits |
+| 4.3 | Initialize git repo in workspace | For encoding commits |
+
+**Note:** Plugin installation is done in Phase 6 via marketplace, NOT via symlinks.
 
 ### Phase 5: Service Startup
 
@@ -130,13 +130,22 @@ Check if required tools are installed. If missing, attempt to install or fail wi
 | 5.3 | Start Vite frontend | 5173 | Window 0, Pane 1 |
 | 5.4 | Wait for services to initialize | - | 10 second delay |
 
-### Phase 6: Plugin and MCP Installation
+### Phase 6: Plugin Installation via Marketplace
+
+**IMPORTANT:** Plugins must be installed via marketplace, NOT via `--plugin-dir` or symlinks.
 
 | Step | Action | Validation |
 |------|--------|------------|
-| 6.1 | Validate plugin structure | `claude plugin validate` passes |
-| 6.2 | Test MCP connection to Sefaria | HTTP request to SSE endpoint succeeds |
-| 6.3 | Create test Claude session (non-interactive) | Plugin loads, MCP connects |
+| 6.1 | Add local marketplace | `claude plugin marketplace add {repo}/marketplace` |
+| 6.2 | Install plugin from marketplace | `claude plugin install mistaber-skills@mistaber-marketplace` |
+| 6.3 | Verify plugin enabled | `claude plugin list` shows "✔ enabled" |
+| 6.4 | Verify all 6 skills discovered | Skills appear in Claude's available skills |
+| 6.5 | Test MCP connection to Sefaria | HTTP request to SSE endpoint succeeds |
+
+**Why Marketplace Installation?**
+- `--plugin-dir` only validates but does NOT load skills into Claude
+- Marketplace installation properly registers skills for discovery
+- Plugin structure: `marketplace/plugins/mistaber-skills/`
 
 ### Phase 7: Full Health Check
 
@@ -147,7 +156,8 @@ Check if required tools are installed. If missing, attempt to install or fail wi
 | Clingo installed | `clingo --version` | Version string returned |
 | Backend health | `curl http://localhost:8000/health` | HTTP 200, JSON response |
 | Frontend health | `curl http://localhost:5173` | HTTP 200, HTML response |
-| Plugin valid | `claude plugin validate {plugin_path}` | Exit code 0 |
+| Plugin installed | `claude plugin list` | Shows "mistaber-skills@mistaber-marketplace ✔ enabled" |
+| Skills discovered | Start Claude, check skill list | All 6 skills available |
 | MCP reachable | `curl https://mcp.sefaria.org/sse` | Connection established |
 | Workspace structure | Check all directories exist | All present |
 
@@ -177,7 +187,9 @@ Services:
   ✓ Frontend running on http://localhost:5173
 
 Plugin & MCP:
-  ✓ mistaber-skills plugin valid
+  ✓ mistaber-skills installed via marketplace
+  ✓ All 6 skills discovered (using-mistaber, corpus-prep, hll-encode, validate, review, commit)
+  ✓ encoding-orchestrator agent available
   ✓ Sefaria MCP server reachable
 
 Workspace: ~/mistaber-e2e-test/workspace
@@ -209,7 +221,7 @@ Ready to begin simulation!
 | Step | Action | Expected Outcome | Validation |
 |------|--------|------------------|------------|
 | 1.1 | Launch Claude CLI with mistaber-skills plugin | Plugin loads, MCP connects, welcome displayed | Screenshot, check loaded plugins |
-| 1.2 | Invoke `/workflow-guide` skill | Workflow overview displayed, session file created | File exists with initial state |
+| 1.2 | Invoke `/using-mistaber` skill | Workflow overview displayed, session file created | File exists with initial state |
 
 ### Phase 2: Corpus Preparation
 
@@ -250,15 +262,30 @@ Ready to begin simulation!
 
 ### Phase 5: Dashboard Validation (Browser)
 
+**CRITICAL: ALL UI components MUST be tested with real browser automation. No shortcuts or early success declarations.**
+
 | Step | Action | Expected Outcome | Validation |
 |------|--------|------------------|------------|
 | 5.1 | Open dashboard, load YD 89 | Dashboard shows correct reference | Screenshot, header breadcrumb |
-| 5.2 | TestsView - Run All | All tests run with live progress | PASS badges, screenshot |
-| 5.3 | TestsView - Inspect derivation | Tree renders for selected test | ReactFlow canvas, node colors |
-| 5.4 | SourcesView - Hebrew text | RTL text displays correctly | Hebrew readable, no tofu |
-| 5.5 | QueryView - Run query | Query returns expected results | Results table, copy works |
-| 5.6 | WorldsView - Compare worlds | Diff shows Mechaber vs Rema differences | Graph renders, diff colors |
-| 5.7 | CoverageView - Export PDF | PDF generated with real metrics | File saved, contents verified |
+| 5.2 | **SourcesView** - Hebrew text | RTL text displays correctly | Hebrew readable, no tofu, proper alignment |
+| 5.3 | **QueryView** - Browse ontology | All predicates listed (72+) | All tabs work (Predicates, Functions, Constants, Types) |
+| 5.4 | **QueryView** - Run query | Query returns expected results | Results table, bound variables shown |
+| 5.5 | **TestsView** - View tests | Test list with categories | Positive tests, Inheritance tests visible |
+| 5.6 | **TestsView** - Run All | All tests run with live progress | PASS badges, screenshot |
+| 5.7 | **TestsView** - Inspect derivation | Tree renders for selected test | ReactFlow canvas, node colors |
+| 5.8 | **WorldsView** - View hierarchy | Kripke world graph renders | 7 worlds visible, arrows show inheritance |
+| 5.9 | **WorldsView** - Select world | World details panel opens | Parent/children shown, assertion counts |
+| 5.10 | **WorldsView** - Compare worlds | Diff shows Mechaber vs Rema differences | Graph renders, diff colors |
+| 5.11 | **CoverageView** - View metrics | Coverage percentage displayed | Progress bars, world coverage breakdown |
+| 5.12 | **CoverageView** - Select world | World coverage details shown | Direct assertions vs overrides |
+| 5.13 | **ChecklistView** - View checklist | Checklist categories displayed | Halachic, Technical, Coverage, Quality |
+| 5.14 | **ChecklistView** - Complete items | Items can be checked | Progress updates in real-time |
+
+**Dashboard Views (6 total):**
+- Sources, Query, Tests, Worlds, Checklist, Coverage
+
+**Utilities (2 total):**
+- Files, Session
 
 ### Phase 6: Quality Review
 
@@ -312,26 +339,26 @@ Ready to begin simulation!
 
 | # | Filename | Captures |
 |---|----------|----------|
-| 01 | session-start.png | Claude CLI with plugin loaded |
-| 02 | workflow-init.png | Workflow guide skill output |
-| 03 | source-fetch.png | Sefaria MCP response with Hebrew |
-| 04 | corpus-prep.png | Analysis with entities/predicates |
-| 05 | hll-encode.png | Generated ASP file confirmation |
-| 06 | test-generation.png | Test suite categories |
-| 07 | dashboard-home.png | Dashboard initial load |
-| 08 | tests-running.png | Tests with RUNNING badges |
-| 09 | tests-complete.png | All tests PASS |
-| 10 | derivation-tree.png | ReactFlow tree visualization |
-| 11 | sources-hebrew.png | RTL Hebrew text display |
-| 12 | query-results.png | Query with bound variables |
-| 13 | world-graph.png | 7-node world hierarchy |
-| 14 | world-diff.png | Mechaber vs Rema comparison |
-| 15 | coverage-metrics.png | Coverage progress bars |
-| 16 | review-checklist.png | CLI review skill output |
-| 17 | checklist-progress.png | Dashboard checklist in progress |
-| 18 | checklist-complete.png | 100% completion |
-| 19 | session-approved.png | Green approved badge |
-| 20 | commit-complete.png | Git commit confirmation |
+| 01 | dashboard-home.png | Dashboard initial load |
+| 02 | sources-hebrew.png | SourcesView - RTL Hebrew text display |
+| 03 | query-ontology.png | QueryView - Ontology browser with 72+ predicates |
+| 04 | query-tabs.png | QueryView - All tabs (Predicates, Functions, Constants, Types) |
+| 05 | tests-list.png | TestsView - Test list with categories |
+| 06 | tests-running.png | TestsView - Tests with RUNNING badges |
+| 07 | tests-complete.png | TestsView - All tests PASS |
+| 08 | derivation-tree.png | TestsView - ReactFlow derivation tree |
+| 09 | worlds-hierarchy.png | WorldsView - 7-node Kripke hierarchy |
+| 10 | worlds-detail.png | WorldsView - World selection with details panel |
+| 11 | worlds-compare.png | WorldsView - Mechaber vs Rema comparison |
+| 12 | coverage-overview.png | CoverageView - Coverage percentage and breakdown |
+| 13 | coverage-world.png | CoverageView - World-specific coverage details |
+| 14 | checklist-view.png | ChecklistView - Checklist categories |
+| 15 | checklist-progress.png | ChecklistView - Items being checked |
+| 16 | checklist-complete.png | ChecklistView - 100% completion |
+| 17 | session-approved.png | Session approved badge |
+| 18 | commit-complete.png | Git commit confirmation |
+
+**Note:** All 6 dashboard views MUST have at least one screenshot as evidence.
 
 ### Log Files
 
@@ -375,8 +402,9 @@ Ready to begin simulation!
 | **Node Env** | Frontend builds | `npm run build` succeeds |
 | **Services** | Dashboard backend responds | HTTP 200 on /health |
 | **Services** | Dashboard frontend loads | HTTP 200 on localhost:5173 |
-| **Plugin** | Plugin structure valid | `claude plugin validate` passes |
-| **Plugin** | Plugin loads in Claude | No errors in session start |
+| **Plugin** | Plugin installed via marketplace | `claude plugin list` shows enabled |
+| **Plugin** | All 6 skills discovered | Skill list in Claude session |
+| **Plugin** | encoding-orchestrator agent available | Agent appears in Task tool options |
 | **MCP** | Sefaria MCP reachable | Connection to SSE endpoint |
 | **MCP** | MCP tools available | Tool list includes sefaria functions |
 | **Encoding** | Source texts retrieved | Files exist with Hebrew content |
@@ -385,7 +413,7 @@ Ready to begin simulation!
 | **Encoding** | Syntax validation passes | Compiler exit code 0 |
 | **Testing** | Test suite generated | YAML with 4 categories |
 | **Testing** | All tests pass | 100% pass rate |
-| **Dashboard** | All 8 views load | No console errors |
+| **Dashboard** | All 6 views load | No console errors |
 | **Dashboard** | Hebrew renders correctly | No tofu/boxes |
 | **Dashboard** | Derivation tree renders | ReactFlow canvas visible |
 | **Dashboard** | World diff works | Comparison shows differences |
@@ -398,8 +426,8 @@ Ready to begin simulation!
 
 | Failure Type | Detection | Recovery Action |
 |--------------|-----------|-----------------|
-| MCP connection fails | Timeout on Sefaria call | Retry 3x, then abort with error logged |
-| Plugin doesn't load | Missing in claude output | Check symlink, reinstall, retry |
+| MCP connection fails | Timeout on Sefaria call | Retry 3x, log error, continue with cached data if available |
+| Plugin doesn't load | Missing in claude output | Reinstall via marketplace, verify with `claude plugin list` |
 | ASP syntax error | Non-zero compiler exit | Log error, pause for manual fix |
 | Test failure | Pass rate < 100% | Log failing tests, continue to capture evidence |
 | Dashboard won't load | HTTP error or timeout | Check services running, restart if needed |
@@ -458,7 +486,7 @@ Ready to begin simulation!
 | 0:15 - 0:17 | Services | Launch backend and frontend in tmux |
 | 0:17 - 0:20 | Health Check | Verify all systems operational |
 | 0:20 - 0:22 | Claude Init | Start Claude CLI, verify plugin loaded |
-| 0:22 - 0:25 | Workflow | Run /workflow-guide, initialize session |
+| 0:22 - 0:25 | Workflow | Run /using-mistaber, initialize session |
 | 0:25 - 0:30 | Source Fetch | Sefaria MCP calls, save Hebrew texts |
 | 0:30 - 0:35 | Corpus Prep | Run /corpus-prep, generate analysis |
 | 0:35 - 0:45 | Encoding | Run /hll-encode, generate ASP files |
@@ -483,3 +511,36 @@ Note: First run with `--skip-clone` will be faster (~70 minutes) since repo alre
 - Debug issues as they arise
 - Adjust timeouts and retries based on actual behavior
 - Document any deviations from this design in the final report
+
+### External Service Handling
+
+**CRITICAL:** External service outages (e.g., Sefaria MCP) are NOT excuses to stop testing early.
+
+| Scenario | Action |
+|----------|--------|
+| Sefaria MCP down | Log error, continue testing all OTHER components (dashboard views, plugin skills, etc.) |
+| Partial data retrieved | Use what's available, document gaps |
+| Complete failure | Test with mock/cached data if available |
+
+**The E2E simulation tests OUR infrastructure. External service issues should be noted but NEVER used as reason to declare incomplete work as "success".**
+
+### Plugin Installation (SOLVED)
+
+The correct plugin installation method is:
+
+```bash
+# Add local marketplace
+claude plugin marketplace add /path/to/repo/marketplace
+
+# Install plugin from marketplace
+claude plugin install mistaber-skills@mistaber-marketplace
+
+# Verify installation
+claude plugin list
+# Should show: mistaber-skills@mistaber-marketplace ✔ enabled (user scope)
+```
+
+**DO NOT use:**
+- `--plugin-dir` flag (only validates, does NOT load skills)
+- Symlinks to `.claude/` directory
+- Manual plugin copying
