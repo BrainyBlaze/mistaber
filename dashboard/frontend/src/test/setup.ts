@@ -1,5 +1,8 @@
 import '@testing-library/jest-dom'
 
+// Mock scrollIntoView for Radix UI components
+window.HTMLElement.prototype.scrollIntoView = function() {}
+
 // Mock WebSocket
 class MockWebSocket {
   static CONNECTING = 0
