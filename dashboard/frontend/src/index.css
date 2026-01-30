@@ -67,121 +67,87 @@
   --color-derivation-background: var(--derivation-background);
 }
 
+/* Claude Code Dark Theme - Dark Only */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-  --status-success: oklch(0.55 0.18 145);
-  --status-success-soft: oklch(0.55 0.18 145 / 10%);
-  --status-success-muted: oklch(0.55 0.18 145 / 50%);
-  --status-error: oklch(0.55 0.22 25);
-  --status-error-soft: oklch(0.55 0.22 25 / 10%);
-  --status-error-muted: oklch(0.55 0.22 25 / 50%);
-  --status-warning: oklch(0.75 0.15 85);
-  --status-warning-soft: oklch(0.75 0.15 85 / 10%);
-  --status-warning-muted: oklch(0.75 0.15 85 / 50%);
-  --status-info: oklch(0.55 0.15 250);
-  --status-info-soft: oklch(0.55 0.15 250 / 10%);
-  --status-info-muted: oklch(0.55 0.15 250 / 50%);
-  --status-neutral: oklch(0.55 0.02 260);
-  --status-neutral-soft: oklch(0.55 0.02 260 / 10%);
-  --status-neutral-muted: oklch(0.55 0.02 260 / 50%);
+  --radius: 0.5rem;
+
+  /* Claude Code Dark Theme Colors */
+  --background: #1a1a1a;           /* deep charcoal */
+  --foreground: #d4d4d4;           /* light gray text */
+
+  --card: #1f1f1f;                 /* slightly lighter than bg */
+  --card-foreground: #d4d4d4;
+
+  --popover: #242424;              /* popover bg */
+  --popover-foreground: #d4d4d4;
+
+  --primary: #da7756;              /* Claude orange/coral */
+  --primary-foreground: #1a1a1a;
+
+  --secondary: #2d2d2d;            /* subtle dark */
+  --secondary-foreground: #d4d4d4;
+
+  --muted: #2d2d2d;
+  --muted-foreground: #6b7280;     /* gray */
+
+  --accent: #6b9ded;               /* blue accent */
+  --accent-foreground: #1a1a1a;
+
+  --destructive: #e06c75;          /* red */
+  --destructive-foreground: #ffffff;
+
+  --border: #2d2d2d;               /* subtle dark border */
+  --input: #242424;
+  --ring: #da7756;                 /* Claude orange */
+
+  /* Chart colors */
+  --chart-1: #da7756;              /* Claude orange */
+  --chart-2: #6b9ded;              /* Blue */
+  --chart-3: #7dcc8a;              /* Green */
+  --chart-4: #d4a656;              /* Amber */
+  --chart-5: #c678dd;              /* Magenta */
+
+  /* Sidebar */
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #d4d4d4;
+  --sidebar-primary: #da7756;
+  --sidebar-primary-foreground: #1a1a1a;
+  --sidebar-accent: #2d2d2d;
+  --sidebar-accent-foreground: #d4d4d4;
+  --sidebar-border: #2d2d2d;
+  --sidebar-ring: #da7756;
+
+  /* Status colors */
+  --status-success: #7dcc8a;
+  --status-success-soft: rgba(125, 204, 138, 0.12);
+  --status-success-muted: rgba(125, 204, 138, 0.5);
+  --status-error: #e06c75;
+  --status-error-soft: rgba(224, 108, 117, 0.12);
+  --status-error-muted: rgba(224, 108, 117, 0.5);
+  --status-warning: #d4a656;
+  --status-warning-soft: rgba(212, 166, 86, 0.12);
+  --status-warning-muted: rgba(212, 166, 86, 0.5);
+  --status-info: #6b9ded;
+  --status-info-soft: rgba(107, 157, 237, 0.12);
+  --status-info-muted: rgba(107, 157, 237, 0.5);
+  --status-neutral: #6b7280;
+  --status-neutral-soft: rgba(107, 114, 128, 0.12);
+  --status-neutral-muted: rgba(107, 114, 128, 0.5);
+
   /* Derivation tree node colors */
-  --derivation-root: oklch(0.55 0.15 250);
-  --derivation-root-border: oklch(0.45 0.18 250);
-  --derivation-fact: oklch(0.55 0.18 165);
-  --derivation-fact-border: oklch(0.45 0.2 165);
-  --derivation-derived: oklch(0.35 0.03 260);
-  --derivation-derived-border: oklch(0.45 0.03 260);
-  --derivation-edge: oklch(0.55 0.02 260);
-  --derivation-background: oklch(0.45 0.03 260);
+  --derivation-root: #6b9ded;
+  --derivation-root-border: #5a8ad9;
+  --derivation-fact: #7dcc8a;
+  --derivation-fact-border: #6ab878;
+  --derivation-derived: #3d3d3d;
+  --derivation-derived-border: #4d4d4d;
+  --derivation-edge: #6b7280;
+  --derivation-background: #252525;
 }
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
-  --status-success: oklch(0.65 0.2 145);
-  --status-success-soft: oklch(0.65 0.2 145 / 12%);
-  --status-success-muted: oklch(0.65 0.2 145 / 50%);
-  --status-error: oklch(0.65 0.22 25);
-  --status-error-soft: oklch(0.65 0.22 25 / 12%);
-  --status-error-muted: oklch(0.65 0.22 25 / 50%);
-  --status-warning: oklch(0.78 0.15 85);
-  --status-warning-soft: oklch(0.78 0.15 85 / 12%);
-  --status-warning-muted: oklch(0.78 0.15 85 / 50%);
-  --status-info: oklch(0.65 0.15 250);
-  --status-info-soft: oklch(0.65 0.15 250 / 12%);
-  --status-info-muted: oklch(0.65 0.15 250 / 50%);
-  --status-neutral: oklch(0.65 0.02 260);
-  --status-neutral-soft: oklch(0.65 0.02 260 / 12%);
-  --status-neutral-muted: oklch(0.65 0.02 260 / 50%);
-  /* Derivation tree node colors - dark mode */
-  --derivation-root: oklch(0.6 0.18 250);
-  --derivation-root-border: oklch(0.5 0.2 250);
-  --derivation-fact: oklch(0.6 0.2 165);
-  --derivation-fact-border: oklch(0.5 0.22 165);
-  --derivation-derived: oklch(0.3 0.02 260);
-  --derivation-derived-border: oklch(0.4 0.02 260);
-  --derivation-edge: oklch(0.5 0.02 260);
-  --derivation-background: oklch(0.4 0.02 260);
+/* No light theme - Claude Code is dark only */
+html {
+  color-scheme: dark;
 }
 
 @layer base {
@@ -190,7 +156,7 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
 
   /* Keyboard focus rings — only visible during keyboard navigation */
@@ -209,26 +175,30 @@
   [data-slot="card"]:focus-visible {
     outline-offset: -2px;
   }
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: oklch(0.7 0.02 260 / 30%);
-    border-radius: 3px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: oklch(0.7 0.02 260 / 50%);
-  }
-  .dark ::-webkit-scrollbar-thumb {
-    background: oklch(0.5 0.02 260 / 30%);
-  }
-  .dark ::-webkit-scrollbar-thumb:hover {
-    background: oklch(0.5 0.02 260 / 50%);
-  }
+}
+
+/* Scrollbar styling to match Claude Code */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(218, 119, 86, 0.3);
 }
 
 /* Print styles for clean paper output */
