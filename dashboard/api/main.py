@@ -1,6 +1,8 @@
 """Mistaber Validator Dashboard API."""
 
+import os
 import sys
+from pathlib import Path
 from typing import Dict
 import asyncio
 import uuid
@@ -11,8 +13,14 @@ from strawberry.fastapi import GraphQLRouter
 
 from dashboard.api.routes import engine, artifacts, sessions, coverage, export, sse, regression, diff
 
+# Derive paths from this file's location
+# main.py is at: <repo>/dashboard/api/main.py
+_THIS_DIR = Path(__file__).resolve().parent  # dashboard/api
+_DASHBOARD_DIR = _THIS_DIR.parent            # dashboard
+REPO_ROOT = _DASHBOARD_DIR.parent            # repo root
+
 # Add backend to path for GraphQL schema imports
-sys.path.insert(0, '/home/dev/prj/hsrs/dashboard/backend')
+sys.path.insert(0, str(_DASHBOARD_DIR / "backend"))
 from app.graphql.schema import schema
 from app.services.terminal_manager import TerminalManager
 
@@ -62,8 +70,8 @@ async def terminal_websocket(websocket: WebSocket):
     session_id = str(uuid.uuid4())
 
     try:
-        # Spawn bash shell
-        terminal_manager.spawn_shell(session_id, "bash")
+        # Spawn Claude Code in repo root
+        terminal_manager.spawn_shell(session_id, "claude", cwd=str(REPO_ROOT))
 
         async def read_terminal():
             while True:
