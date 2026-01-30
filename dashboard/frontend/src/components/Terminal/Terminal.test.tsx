@@ -1,6 +1,15 @@
 import { render, screen } from '@testing-library/react'
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, beforeAll } from 'vitest'
 import { Terminal } from './Terminal'
+
+// Mock ResizeObserver for tests
+beforeAll(() => {
+  global.ResizeObserver = class ResizeObserver {
+    observe = vi.fn()
+    unobserve = vi.fn()
+    disconnect = vi.fn()
+  }
+})
 
 // Mock xterm with proper class syntax
 vi.mock('@xterm/xterm', () => {
