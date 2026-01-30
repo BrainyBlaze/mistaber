@@ -13,8 +13,8 @@ interface ResizableFooterProps {
 
 export function ResizableFooter({
   children,
-  defaultHeight = 200,
-  minHeight = 100,
+  defaultHeight = 300,
+  minHeight = 150,
   maxHeight = 600,
   onHeightChange,
   className,

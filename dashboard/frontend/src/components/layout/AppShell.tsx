@@ -270,12 +270,11 @@ export function AppShell() {
       {/* Resizable terminal footer */}
       {terminalVisible && (
         <ResizableFooter
-          defaultHeight={terminalHeight}
-          minHeight={100}
+          minHeight={150}
           maxHeight={600}
           onHeightChange={setTerminalHeight}
         >
-          <Terminal height={terminalHeight} />
+          <Terminal />
         </ResizableFooter>
       )}
 
