@@ -13,7 +13,6 @@ import {
 } from "@/components/ui/tooltip"
 import { Separator } from "@/components/ui/separator"
 import { Globe, Keyboard } from "lucide-react"
-import { ThemeToggle } from "@/components/ThemeToggle"
 
 interface HeaderProps {
   currentReference: string
@@ -118,8 +117,6 @@ export function Header({
             ))}
           </SelectContent>
         </Select>
-
-        <ThemeToggle />
 
         {onShowShortcuts && (
           <Tooltip>

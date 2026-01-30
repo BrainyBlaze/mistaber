@@ -33,7 +33,25 @@ export function Terminal({ className }: TerminalProps) {
       theme: {
         background: '#1a1a1a',
         foreground: '#d4d4d4',
-        cursor: '#d4d4d4',
+        cursor: '#da7756',        // Claude orange cursor
+        cursorAccent: '#1a1a1a',
+        selectionBackground: '#da775640',
+        black: '#1a1a1a',
+        red: '#e06c75',
+        green: '#7dcc8a',
+        yellow: '#d4a656',
+        blue: '#6b9ded',
+        magenta: '#c678dd',
+        cyan: '#56b6c2',
+        white: '#d4d4d4',
+        brightBlack: '#5c6370',
+        brightRed: '#e06c75',
+        brightGreen: '#7dcc8a',
+        brightYellow: '#d4a656',
+        brightBlue: '#6b9ded',
+        brightMagenta: '#c678dd',
+        brightCyan: '#56b6c2',
+        brightWhite: '#ffffff',
       },
     })
 
