@@ -69,7 +69,6 @@ async def terminal_websocket(websocket: WebSocket):
     """WebSocket endpoint for interactive terminal sessions."""
     await websocket.accept()
     session_id = str(uuid.uuid4())
-    running = True
 
     try:
         # Spawn interactive login shell in repo root
@@ -83,29 +82,28 @@ async def terminal_websocket(websocket: WebSocket):
         await asyncio.sleep(0.2)
         terminal_manager.write(session_id, b"claude\n")
 
-        async def read_terminal():
-            nonlocal running
-            while running:
+        async def read_loop():
+            """Read from terminal and send to websocket."""
+            while terminal_manager.is_alive(session_id):
                 try:
-                    # Check if process is still alive
-                    if not terminal_manager.is_alive(session_id):
-                        await websocket.send_text("\r\n[Process exited]\r\n")
-                        break
-
                     data = await terminal_manager.read_async(session_id)
                     if data:
                         await websocket.send_bytes(data)
                     else:
                         await asyncio.sleep(0.01)
                 except Exception as e:
-                    # Log but don't crash the loop
                     print(f"Terminal read error: {e}")
                     await asyncio.sleep(0.1)
+            # Notify client that process has exited
+            try:
+                await websocket.send_text("\r\n[Process exited]\r\n")
+            except Exception:
+                pass
 
-        read_task = asyncio.create_task(read_terminal())
+        read_task = asyncio.create_task(read_loop())
 
         try:
-            while running:
+            while True:
                 message = await websocket.receive()
                 if "bytes" in message:
                     terminal_manager.write(session_id, message["bytes"])
@@ -130,7 +128,6 @@ async def terminal_websocket(websocket: WebSocket):
         except WebSocketDisconnect:
             pass
         finally:
-            running = False
             read_task.cancel()
             try:
                 await read_task
