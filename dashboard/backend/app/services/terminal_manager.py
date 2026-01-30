@@ -1,7 +1,10 @@
 # dashboard/backend/app/services/terminal_manager.py
+import fcntl
 import os
 import pty
 import select
+import struct
+import termios
 import asyncio
 from typing import Optional
 from dataclasses import dataclass
@@ -25,13 +28,19 @@ class TerminalManager:
         session_id: str,
         command: str = "bash",
         args: list[str] = None,
-        cwd: str = None
+        cwd: str = None,
+        rows: int = 24,
+        cols: int = 80
     ) -> TerminalSession:
         """Spawn a new PTY shell session."""
         if args is None:
             args = []
 
         master_fd, slave_fd = pty.openpty()
+
+        # Set initial terminal size BEFORE fork
+        winsize = struct.pack('HHHH', rows, cols, 0, 0)
+        fcntl.ioctl(slave_fd, termios.TIOCSWINSZ, winsize)
 
         pid = os.fork()
         if pid == 0:
@@ -42,6 +51,12 @@ class TerminalManager:
             os.dup2(slave_fd, 2)
             os.close(master_fd)
             os.close(slave_fd)
+
+            # Set terminal environment
+            os.environ['TERM'] = 'xterm-256color'
+            os.environ['COLORTERM'] = 'truecolor'
+            os.environ['LANG'] = 'en_US.UTF-8'
+
             # Change to working directory if specified
             if cwd:
                 os.chdir(cwd)
@@ -106,10 +121,6 @@ class TerminalManager:
         session = self._sessions.get(session_id)
         if not session or not session.active:
             return False
-
-        import fcntl
-        import struct
-        import termios
 
         try:
             winsize = struct.pack('HHHH', rows, cols, 0, 0)

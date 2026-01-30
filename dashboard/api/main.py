@@ -72,8 +72,16 @@ async def terminal_websocket(websocket: WebSocket):
     running = True
 
     try:
-        # Spawn Claude Code in repo root
-        terminal_manager.spawn_shell(session_id, "claude", cwd=str(REPO_ROOT))
+        # Spawn interactive login shell in repo root
+        terminal_manager.spawn_shell(
+            session_id,
+            "bash",
+            args=["--login", "-i"],
+            cwd=str(REPO_ROOT)
+        )
+        # Small delay for shell to initialize, then launch claude
+        await asyncio.sleep(0.2)
+        terminal_manager.write(session_id, b"claude\n")
 
         async def read_terminal():
             nonlocal running
