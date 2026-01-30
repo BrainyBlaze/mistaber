@@ -1,5 +1,6 @@
 """Mistaber Validator Dashboard API."""
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -88,7 +89,21 @@ async def terminal_websocket(websocket: WebSocket):
                 if "bytes" in message:
                     terminal_manager.write(session_id, message["bytes"])
                 elif "text" in message:
-                    terminal_manager.write(session_id, message["text"].encode())
+                    text = message["text"]
+                    # Check if it's a JSON control message
+                    try:
+                        ctrl = json.loads(text)
+                        if ctrl.get("type") == "resize":
+                            terminal_manager.resize(
+                                session_id,
+                                ctrl.get("rows", 24),
+                                ctrl.get("cols", 80)
+                            )
+                        continue
+                    except json.JSONDecodeError:
+                        pass
+                    # Regular terminal input
+                    terminal_manager.write(session_id, text.encode())
                 elif message.get("type") == "websocket.disconnect":
                     break
         except WebSocketDisconnect:

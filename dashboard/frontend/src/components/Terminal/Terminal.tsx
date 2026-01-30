@@ -1,20 +1,27 @@
-import { useRef, useEffect, useState } from 'react'
+import { useRef, useEffect, useState, useCallback } from 'react'
 import { Terminal as XTerm } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
 import { WebLinksAddon } from '@xterm/addon-web-links'
 import '@xterm/xterm/css/xterm.css'
 
 interface TerminalProps {
-  height?: number
-  onResize?: (height: number) => void
+  className?: string
 }
 
-export function Terminal({ height = 200 }: TerminalProps) {
+export function Terminal({ className }: TerminalProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const terminalRef = useRef<XTerm | null>(null)
   const wsRef = useRef<WebSocket | null>(null)
   const fitAddonRef = useRef<FitAddon | null>(null)
   const [_isConnected, setIsConnected] = useState(false)
+
+  // Send resize command to backend PTY
+  const sendResize = useCallback((rows: number, cols: number) => {
+    const ws = wsRef.current
+    if (ws?.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({ type: 'resize', rows, cols }))
+    }
+  }, [])
 
   useEffect(() => {
     if (!containerRef.current) return
@@ -48,6 +55,8 @@ export function Terminal({ height = 200 }: TerminalProps) {
     ws.onopen = () => {
       setIsConnected(true)
       term.write('Connected to terminal\r\n')
+      // Send initial size
+      sendResize(term.rows, term.cols)
     }
 
     ws.onmessage = (event) => {
@@ -81,15 +90,38 @@ export function Terminal({ height = 200 }: TerminalProps) {
     }
   }, [])
 
+  // Fit terminal to container and handle window resize
   useEffect(() => {
-    fitAddonRef.current?.fit()
-  }, [height])
+    const container = containerRef.current
+    const fitAddon = fitAddonRef.current
+    const term = terminalRef.current
+    if (!container || !fitAddon || !term) return
+
+    const doFit = () => {
+      fitAddon.fit()
+      sendResize(term.rows, term.cols)
+    }
+
+    // Use ResizeObserver to detect container size changes
+    const resizeObserver = new ResizeObserver(() => {
+      doFit()
+    })
+    resizeObserver.observe(container)
+
+    // Also handle window resize
+    window.addEventListener('resize', doFit)
+
+    return () => {
+      resizeObserver.disconnect()
+      window.removeEventListener('resize', doFit)
+    }
+  }, [sendResize])
 
   return (
     <div
       data-testid="terminal-container"
-      className="terminal-wrapper"
-      style={{ height, backgroundColor: '#1a1a1a' }}
+      className={`terminal-wrapper h-full w-full ${className || ''}`}
+      style={{ backgroundColor: '#1a1a1a' }}
     >
       <div ref={containerRef} className="h-full w-full" />
     </div>
