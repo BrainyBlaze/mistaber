@@ -24,7 +24,8 @@ class TerminalManager:
         self,
         session_id: str,
         command: str = "bash",
-        args: list[str] = None
+        args: list[str] = None,
+        cwd: str = None
     ) -> TerminalSession:
         """Spawn a new PTY shell session."""
         if args is None:
@@ -41,6 +42,9 @@ class TerminalManager:
             os.dup2(slave_fd, 2)
             os.close(master_fd)
             os.close(slave_fd)
+            # Change to working directory if specified
+            if cwd:
+                os.chdir(cwd)
             os.execvp(command, [command] + args)
         else:
             # Parent process
