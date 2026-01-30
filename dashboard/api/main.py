@@ -69,22 +69,35 @@ async def terminal_websocket(websocket: WebSocket):
     """WebSocket endpoint for interactive terminal sessions."""
     await websocket.accept()
     session_id = str(uuid.uuid4())
+    running = True
 
     try:
         # Spawn Claude Code in repo root
         terminal_manager.spawn_shell(session_id, "claude", cwd=str(REPO_ROOT))
 
         async def read_terminal():
-            while True:
-                data = await terminal_manager.read_async(session_id)
-                if data:
-                    await websocket.send_bytes(data)
-                await asyncio.sleep(0.01)
+            nonlocal running
+            while running:
+                try:
+                    # Check if process is still alive
+                    if not terminal_manager.is_alive(session_id):
+                        await websocket.send_text("\r\n[Process exited]\r\n")
+                        break
+
+                    data = await terminal_manager.read_async(session_id)
+                    if data:
+                        await websocket.send_bytes(data)
+                    else:
+                        await asyncio.sleep(0.01)
+                except Exception as e:
+                    # Log but don't crash the loop
+                    print(f"Terminal read error: {e}")
+                    await asyncio.sleep(0.1)
 
         read_task = asyncio.create_task(read_terminal())
 
         try:
-            while True:
+            while running:
                 message = await websocket.receive()
                 if "bytes" in message:
                     terminal_manager.write(session_id, message["bytes"])
@@ -99,7 +112,7 @@ async def terminal_websocket(websocket: WebSocket):
                                 ctrl.get("rows", 24),
                                 ctrl.get("cols", 80)
                             )
-                        continue
+                            continue
                     except json.JSONDecodeError:
                         pass
                     # Regular terminal input
@@ -109,6 +122,11 @@ async def terminal_websocket(websocket: WebSocket):
         except WebSocketDisconnect:
             pass
         finally:
+            running = False
             read_task.cancel()
+            try:
+                await read_task
+            except asyncio.CancelledError:
+                pass
     finally:
         terminal_manager.kill(session_id)

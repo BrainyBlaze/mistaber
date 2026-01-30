@@ -65,7 +65,7 @@ class TerminalManager:
             session.active = False
             return False
 
-    def read(self, session_id: str, timeout: float = 0.1) -> Optional[bytes]:
+    def read(self, session_id: str, timeout: float = 0.05) -> Optional[bytes]:
         """Read available data from terminal session."""
         session = self._sessions.get(session_id)
         if not session or not session.active:
@@ -74,14 +74,31 @@ class TerminalManager:
         try:
             r, _, _ = select.select([session.master_fd], [], [], timeout)
             if r:
-                return os.read(session.master_fd, 4096)
+                # Read larger buffer for rich TUI output
+                return os.read(session.master_fd, 65536)
+        except OSError as e:
+            # Check if process is still alive
+            try:
+                os.kill(session.pid, 0)
+            except OSError:
+                session.active = False
+        return None
+
+    def is_alive(self, session_id: str) -> bool:
+        """Check if terminal session is still alive."""
+        session = self._sessions.get(session_id)
+        if not session:
+            return False
+        try:
+            os.kill(session.pid, 0)
+            return True
         except OSError:
             session.active = False
-        return None
+            return False
 
     async def read_async(self, session_id: str) -> Optional[bytes]:
         """Async read from terminal session."""
-        loop = asyncio.get_event_loop()
+        loop = asyncio.get_running_loop()
         return await loop.run_in_executor(None, self.read, session_id)
 
     def resize(self, session_id: str, rows: int, cols: int) -> bool:
