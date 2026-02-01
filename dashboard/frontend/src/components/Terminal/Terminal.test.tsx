@@ -4,7 +4,7 @@ import { Terminal } from './Terminal'
 
 // Mock ResizeObserver for tests
 beforeAll(() => {
-  global.ResizeObserver = class ResizeObserver {
+  (globalThis as unknown as { ResizeObserver: typeof ResizeObserver }).ResizeObserver = class MockResizeObserver {
     observe = vi.fn()
     unobserve = vi.fn()
     disconnect = vi.fn()

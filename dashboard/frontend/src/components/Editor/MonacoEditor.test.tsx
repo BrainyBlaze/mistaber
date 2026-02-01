@@ -2,9 +2,15 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MonacoEditor } from './MonacoEditor'
 
+interface MockEditorProps {
+  value: string
+  onChange?: (value: string) => void
+  language?: string
+}
+
 // Mock Monaco Editor
 vi.mock('@monaco-editor/react', () => ({
-  default: ({ value, onChange, language }: any) => (
+  default: ({ value, onChange, language }: MockEditorProps) => (
     <div data-testid="monaco-editor" data-language={language}>
       <textarea
         value={value}

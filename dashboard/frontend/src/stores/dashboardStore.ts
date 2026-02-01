@@ -36,6 +36,8 @@ interface DashboardState {
   // UI state
   sidebarCollapsed: boolean
   toggleSidebar: () => void
+  terminalCollapsed: boolean
+  toggleTerminal: () => void
 
   // Save tracking
   lastSavedAt: number | null
@@ -71,6 +73,9 @@ export const useDashboardStore = create<DashboardState>()(
       sidebarCollapsed: false,
       toggleSidebar: () =>
         set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
+      terminalCollapsed: false,
+      toggleTerminal: () =>
+        set((state) => ({ terminalCollapsed: !state.terminalCollapsed })),
 
       // Save tracking
       lastSavedAt: null,
@@ -82,6 +87,7 @@ export const useDashboardStore = create<DashboardState>()(
         currentWorld: state.currentWorld,
         queryHistory: state.queryHistory,
         sidebarCollapsed: state.sidebarCollapsed,
+        terminalCollapsed: state.terminalCollapsed,
         lastSavedAt: state.lastSavedAt,
       }),
     }

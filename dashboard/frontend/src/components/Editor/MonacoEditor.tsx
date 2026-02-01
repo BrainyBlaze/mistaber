@@ -32,7 +32,7 @@ export function MonacoEditor({
     editorRef.current = editor
 
     // Register Clingo/ASP language if not exists
-    if (!monaco.languages.getLanguages().some((l) => l.id === 'clingo')) {
+    if (!monaco.languages.getLanguages().some((l: { id: string }) => l.id === 'clingo')) {
       monaco.languages.register({ id: 'clingo' })
       monaco.languages.setMonarchTokensProvider('clingo', {
         tokenizer: {
