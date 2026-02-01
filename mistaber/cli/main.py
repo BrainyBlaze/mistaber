@@ -546,7 +546,8 @@ def explain(ctx: click.Context, atom: str, world: Optional[str], facts: str) -> 
     engine = cli_ctx.engine
 
     try:
-        result = engine.explain(atom, world, facts)
+        facts_src = _read_facts_arg(facts)
+        result = engine.explain(atom, world, facts_src)
 
         # For text output, prefer the tree representation
         if cli_ctx.format == "text":
