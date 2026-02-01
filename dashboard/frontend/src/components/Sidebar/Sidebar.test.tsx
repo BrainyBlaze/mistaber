@@ -2,9 +2,9 @@ import { render, screen } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { Sidebar } from "./Sidebar"
-import type { WorldsResponse } from "@/lib/api"
+import type { WorldsResponse, Session } from "@/lib/api"
 
-// Mock the useWorlds hook
+// Mock the useWorlds and useSessions hooks
 vi.mock("@/hooks/useEngine", () => ({
   useWorlds: vi.fn(() => ({
     data: {
@@ -27,6 +27,43 @@ vi.mock("@/hooks/useEngine", () => ({
         },
       ],
     } as WorldsResponse,
+    isLoading: false,
+    isError: false,
+    error: null,
+    refetch: vi.fn(),
+  })),
+  useSessions: vi.fn(() => ({
+    data: [
+      {
+        id: "1",
+        reference: "YD 89:1",
+        created_at: "2024-01-15T10:00:00Z",
+        updated_at: "2024-01-15T12:00:00Z",
+        status: "in_progress",
+        checklist: [
+          { id: "item-1", category: "syntax", label: "Test", description: "", signed: true, signed_at: null, evidence: null },
+        ],
+        notes: null,
+      },
+      {
+        id: "2",
+        reference: "YD 87:3",
+        created_at: "2024-01-15T10:00:00Z",
+        updated_at: "2024-01-15T12:00:00Z",
+        status: "in_progress",
+        checklist: [],
+        notes: null,
+      },
+      {
+        id: "3",
+        reference: "YD 91:2",
+        created_at: "2024-01-15T10:00:00Z",
+        updated_at: "2024-01-15T12:00:00Z",
+        status: "approved",
+        checklist: [],
+        notes: null,
+      },
+    ] as Session[],
     isLoading: false,
     isError: false,
     error: null,
