@@ -116,6 +116,14 @@ class TestCLIQueryCommand:
         # Should fail when pattern is missing
         assert result.exit_code != 0
 
+    def test_cli_query_has_facts_option(self):
+        """Query command should support --facts injection."""
+        from mistaber.cli.main import cli
+
+        runner = CliRunner()
+        result = runner.invoke(cli, ["query", "--help"])
+        assert "--facts" in result.output
+
     @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
     def test_cli_query_command(self):
         """Query command should execute and return results."""
@@ -194,6 +202,14 @@ class TestCLICompareCommand:
         runner = CliRunner()
         result = runner.invoke(cli, ["compare", "--help"])
         assert "--worlds" in result.output
+
+    def test_cli_compare_has_facts_option(self):
+        """Compare command should support --facts injection."""
+        from mistaber.cli.main import cli
+
+        runner = CliRunner()
+        result = runner.invoke(cli, ["compare", "--help"])
+        assert "--facts" in result.output
 
     @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
     def test_cli_compare_command(self):
