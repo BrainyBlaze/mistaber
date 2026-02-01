@@ -4,7 +4,15 @@ from pathlib import Path
 
 import pytest
 
+try:
+    import clingo  # noqa: F401
 
+    CLINGO_AVAILABLE = True
+except ImportError:
+    CLINGO_AVAILABLE = False
+
+
+@pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
 class TestEngineService:
     """Test engine service wrapper."""
 
