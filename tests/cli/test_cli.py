@@ -318,6 +318,15 @@ class TestCLIExplainCommand:
         result = runner.invoke(cli, ["explain", "--help"])
         assert "--world" in result.output
 
+    def test_cli_explain_has_facts_option(self):
+        """Explain command should support --facts injection (using -F short flag)."""
+        from mistaber.cli.main import cli
+
+        runner = CliRunner()
+        result = runner.invoke(cli, ["explain", "--help"])
+        assert "--facts" in result.output
+        assert " -F," in result.output or "-F" in result.output
+
     @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
     def test_cli_explain_command(self):
         """Explain command should execute and return explanation."""
