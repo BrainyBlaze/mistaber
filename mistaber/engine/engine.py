@@ -14,6 +14,7 @@ except ImportError:
 from mistaber.engine.completeness import CompletenessChecker, MissingFact
 from mistaber.engine.config import EngineConfig
 from mistaber.engine.kripke import WorldManager
+from mistaber.engine.query_eval import compare_atoms, query_atoms
 
 
 class HsrsEngine:
@@ -144,33 +145,10 @@ class HsrsEngine:
         if not self._is_loaded:
             raise RuntimeError("Ontology not loaded")
 
-        # Extract predicate name for query
-        _ = atom.split("(")[0]
-
-        # Parse expected arguments from the atom pattern
-        if "(" in atom:
-            args_str = atom.split("(")[1].rstrip(")")
-            expected_args = [a.strip() for a in args_str.split(",")]
-        else:
-            expected_args = []
-
-        # For ground atoms (no variables), check if ANY result was found
-        has_variables = any(arg and arg[0].isupper() for arg in expected_args)
-
-        if not has_variables:
-            # Ground atom - need to check exact match in model
-            assert self._ctl is not None
-            with self._ctl.solve(yield_=True) as handle:
-                for model in handle:
-                    for model_atom in model.symbols(shown=True):
-                        if str(model_atom) == atom:
-                            return True
-                    break
-            return False
-
-        # For patterns with variables, check if we got any results
-        results = self.query(atom)
-        return len(results) > 0
+        # World-aware queries are handled at the ASP level via holds/2.
+        # At the engine level, ask() is a boolean existence check for a pattern.
+        _ = world  # reserved for future world-scoped query sugar
+        return len(self.query(atom)) > 0
 
     def query(self, pattern: str, policy: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
         """
@@ -189,32 +167,12 @@ class HsrsEngine:
         # Merge policy with config (query policy overrides config policy)
         _ = {**self._config.policy, **(policy or {})}
 
-        # Parse pattern to extract predicate and variables
-        # Simple parsing for now - assumes pattern like "pred(X, Y, ...)"
-        pred_name = pattern.split("(")[0]
-
-        results = []
         assert self._ctl is not None
         with self._ctl.solve(yield_=True) as handle:
             for model in handle:
-                for atom in model.symbols(shown=True):
-                    if atom.name == pred_name:
-                        # Extract variable bindings
-                        binding = {}
-                        args = pattern.split("(")[1].rstrip(")").split(",")
-                        args = [a.strip() for a in args]
-
-                        for i, arg in enumerate(args):
-                            if arg and arg[0].isupper():
-                                # It's a variable
-                                if i < len(atom.arguments):
-                                    binding[arg] = str(atom.arguments[i])
-
-                        if binding:
-                            results.append(binding)
-                break  # Only need one model for basic queries
-
-        return results
+                atoms = [str(a) for a in model.symbols(atoms=True)]
+                return query_atoms(pattern, atoms)
+        return []
 
     def compare(
         self,
@@ -239,84 +197,12 @@ class HsrsEngine:
         # Merge policy with config (query policy overrides config policy)
         _ = {**self._config.policy, **(policy or {})}
 
-        # Get all worlds if not specified
-        if worlds is None:
-            world_results = self.query("world(W)")
-            worlds = [r["W"] for r in world_results]
-
-        comparison = {}
-        for world in worlds:
-            # Query holds/2 for this world
-            world_results = []
-            pred_name = pattern.split("(")[0]
-
-            # Check if pattern is holds(inner_pattern, W)
-            is_holds_pattern = pred_name == "holds"
-            if is_holds_pattern:
-                # Extract inner pattern from holds(inner_pattern, W)
-                inner_start = pattern.index("(") + 1
-                # Find matching close paren for inner pattern
-                paren_depth = 0
-                inner_end = inner_start
-                for i, c in enumerate(pattern[inner_start:], inner_start):
-                    if c == "(":
-                        paren_depth += 1
-                    elif c == ")":
-                        if paren_depth == 0:
-                            inner_end = i
-                            break
-                        paren_depth -= 1
-                    elif c == "," and paren_depth == 0:
-                        inner_end = i
-                        break
-                inner_pattern = pattern[inner_start:inner_end]
-                inner_pred_name = inner_pattern.split("(")[0]
-
-            assert self._ctl is not None
-            with self._ctl.solve(yield_=True) as handle:
-                for model in handle:
-                    for atom in model.symbols(shown=True):
-                        if atom.name == "holds" and len(atom.arguments) == 2:
-                            prop = atom.arguments[0]
-                            w = str(atom.arguments[1])
-
-                            # For holds patterns, match inner predicate
-                            # For non-holds patterns, this branch won't match pred_name
-                            target_pred = inner_pred_name if is_holds_pattern else pred_name
-                            if w == world and prop.name == target_pred:
-                                # Extract bindings from inner pattern
-                                binding: Dict[str, Any] = {"_world": world}
-                                if is_holds_pattern:
-                                    # Parse args from inner pattern
-                                    args_str = inner_pattern.split("(")[1].rstrip(")")
-                                    args = [a.strip() for a in args_str.split(",")]
-                                else:
-                                    args = pattern.split("(")[1].rstrip(")").split(",")
-                                    args = [a.strip() for a in args]
-
-                                for i, arg in enumerate(args):
-                                    if arg and arg[0].isupper():
-                                        if i < len(prop.arguments):
-                                            binding[arg] = str(prop.arguments[i])
-
-                                world_results.append(binding)
-                        elif atom.name == pred_name and not is_holds_pattern:
-                            # Direct query (not via holds)
-                            binding = {"_world": world}
-                            args = pattern.split("(")[1].rstrip(")").split(",")
-                            args = [a.strip() for a in args]
-
-                            for i, arg in enumerate(args):
-                                if arg and arg[0].isupper():
-                                    if i < len(atom.arguments):
-                                        binding[arg] = str(atom.arguments[i])
-
-                            world_results.append(binding)
-                    break
-
-            comparison[world] = world_results
-
-        return comparison
+        assert self._ctl is not None
+        with self._ctl.solve(yield_=True) as handle:
+            for model in handle:
+                atoms = [str(a) for a in model.symbols(atoms=True)]
+                return compare_atoms(pattern, atoms, worlds=worlds)
+        return {}
 
     def analyze(
         self, scenario: str, world: Optional[str] = None, policy: Optional[Dict[str, str]] = None
