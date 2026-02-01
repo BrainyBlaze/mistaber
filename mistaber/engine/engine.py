@@ -1,13 +1,15 @@
 # mistaber/engine/engine.py
 """HsrsEngine - Main interface for halachic reasoning."""
 
+from __future__ import annotations
+
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple, Union
 
 try:
     import clingo
 except ImportError:
-    raise ImportError("clingo is required. Install with: pip install clingo")
+    clingo = None  # type: ignore[assignment]
 
 from mistaber.engine.completeness import CompletenessChecker, MissingFact
 from mistaber.engine.config import EngineConfig
@@ -30,6 +32,9 @@ class HsrsEngine:
             ontology_path: Path to ontology directory
             default_world: Default world for queries
         """
+        if clingo is None:
+            raise ImportError("clingo is required to use HsrsEngine. Install with: pip install clingo")
+
         self.ontology_path = Path(ontology_path)
         self.default_world = default_world
         self._world_manager = WorldManager()
