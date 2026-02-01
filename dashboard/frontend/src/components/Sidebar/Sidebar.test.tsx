@@ -2,9 +2,9 @@ import { render, screen } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { Sidebar } from "./Sidebar"
-import type { WorldsResponse, Session } from "@/lib/api"
+import type { WorldsResponse, Session, QualityMetrics, OverallProgress } from "@/lib/api"
 
-// Mock the useWorlds and useSessions hooks
+// Mock the useWorlds, useSessions, useQualityMetrics, and useCoverageProgress hooks
 vi.mock("@/hooks/useEngine", () => ({
   useWorlds: vi.fn(() => ({
     data: {
@@ -69,6 +69,36 @@ vi.mock("@/hooks/useEngine", () => ({
     error: null,
     refetch: vi.fn(),
   })),
+  useQualityMetrics: vi.fn(() => ({
+    data: {
+      test_coverage_percent: 85,
+      avg_tests_per_seif: 4.2,
+      machloket_per_seif: 1.5,
+      avg_review_time_min: 15,
+      total_approved: 45,
+      total_in_progress: 10,
+      total_rejected: 5,
+      avg_checklist_completion: 0.92,
+    } as QualityMetrics,
+    isLoading: false,
+    isError: false,
+    error: null,
+    refetch: vi.fn(),
+  })),
+  useCoverageProgress: vi.fn(() => ({
+    data: {
+      simanim_encoded: 25,
+      simanim_total: 50,
+      seifim_encoded: 150,
+      seifim_total: 300,
+      percent_complete: 50,
+      encoded_references: ["YD 87:1", "YD 87:2"],
+    } as OverallProgress,
+    isLoading: false,
+    isError: false,
+    error: null,
+    refetch: vi.fn(),
+  })),
 }))
 
 // Mock the dashboard store
@@ -125,8 +155,8 @@ describe("Sidebar", () => {
 
   it("renders coverage metrics", () => {
     render(<Sidebar />, { wrapper: createWrapper() })
-    expect(screen.getByText("Code:")).toBeInTheDocument()
-    expect(screen.getByText("Feature:")).toBeInTheDocument()
-    expect(screen.getByText("API:")).toBeInTheDocument()
+    expect(screen.getByText("Encoding:")).toBeInTheDocument()
+    expect(screen.getByText("Tests:")).toBeInTheDocument()
+    expect(screen.getByText("Approval:")).toBeInTheDocument()
   })
 })
