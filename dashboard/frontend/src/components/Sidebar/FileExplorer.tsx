@@ -1,16 +1,20 @@
 /**
- * FileExplorer - Shows file tree with expandable folders.
+ * FileExplorer - Shows file tree from live artifacts API.
  *
- * Currently uses mock data; will be wired to API later.
+ * Transforms CorpusReference[] from useArtifacts() into a hierarchical
+ * file tree structure. Each reference's directory path creates nested
+ * folders, with files inside the leaf folders.
  */
 
-import { useState } from "react"
+import { useState, useMemo } from "react"
 import { cn } from "@/lib/utils"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
+import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 import {
   ChevronRight,
   ChevronDown,
@@ -18,34 +22,101 @@ import {
   FolderOpen,
   FileText,
   FileCode,
+  AlertCircle,
+  RefreshCw,
 } from "lucide-react"
+import { useArtifacts } from "@/hooks/useEngine"
+import type { CorpusReference } from "@/lib/api"
 
 interface FileNode {
   name: string
   type: "file" | "folder"
+  path: string
   children?: FileNode[]
 }
 
-// Mock file tree data
-const MOCK_FILE_TREE: FileNode[] = [
-  {
-    name: ".mistaber-artifacts",
-    type: "folder",
-    children: [
-      { name: "corpus", type: "folder", children: [] },
-      { name: "queries", type: "folder", children: [] },
-      { name: "session.yaml", type: "file" },
-    ],
-  },
-  {
-    name: "mistaber/ontology",
-    type: "folder",
-    children: [
-      { name: "predicates.yaml", type: "file" },
-      { name: "sources.yaml", type: "file" },
-    ],
-  },
-]
+/**
+ * Transform CorpusReference[] into a hierarchical FileNode tree.
+ *
+ * Creates nested folder structure from directory paths and places
+ * files inside their corresponding leaf folders.
+ */
+function transformArtifactsToTree(artifacts: CorpusReference[]): FileNode[] {
+  // Use a nested structure to build the tree
+  interface TreeBuilder {
+    [key: string]: {
+      node: FileNode
+      children: TreeBuilder
+    }
+  }
+
+  const root: TreeBuilder = {}
+
+  for (const artifact of artifacts) {
+    // Parse directory path, removing leading slash
+    // e.g., "/corpus/yd/87/1" -> ["corpus", "yd", "87", "1"]
+    const pathParts = artifact.directory.replace(/^\//, "").split("/")
+
+    let current = root
+    let currentPath = ""
+
+    // Create or traverse folder hierarchy
+    for (let i = 0; i < pathParts.length; i++) {
+      const part = pathParts[i]
+      currentPath = currentPath ? `${currentPath}/${part}` : `/${part}`
+
+      if (!current[part]) {
+        current[part] = {
+          node: {
+            name: part,
+            type: "folder",
+            path: currentPath,
+            children: [],
+          },
+          children: {},
+        }
+      }
+
+      // If at leaf folder, add files
+      if (i === pathParts.length - 1) {
+        const existingFileNames = new Set(
+          current[part].node.children
+            ?.filter((c) => c.type === "file")
+            .map((c) => c.name) ?? []
+        )
+
+        for (const fileName of artifact.files) {
+          if (!existingFileNames.has(fileName)) {
+            current[part].node.children!.push({
+              name: fileName,
+              type: "file",
+              path: `${currentPath}/${fileName}`,
+            })
+          }
+        }
+      }
+
+      current = current[part].children
+    }
+  }
+
+  // Convert TreeBuilder to FileNode[] recursively
+  function buildNodeArray(builder: TreeBuilder): FileNode[] {
+    return Object.values(builder)
+      .map(({ node, children }) => {
+        const childNodes = buildNodeArray(children)
+        // Merge folder children from nested structure with any file children already added
+        const folderChildren = node.children?.filter((c) => c.type === "file") ?? []
+        return {
+          ...node,
+          children: [...childNodes, ...folderChildren],
+        }
+      })
+      .sort((a, b) => a.name.localeCompare(b.name))
+  }
+
+  return buildNodeArray(root)
+}
 
 interface FileNodeProps {
   node: FileNode
@@ -54,17 +125,20 @@ interface FileNodeProps {
 }
 
 function FileNodeItem({ node, depth, onSelect }: FileNodeProps) {
-  const [isOpen, setIsOpen] = useState(depth === 0)
+  // Default to open for root level (depth 0), closed for others
+  const initialOpen = depth === 0
+  const [isOpen, setIsOpen] = useState(initialOpen)
 
   const handleClick = () => {
     if (node.type === "file") {
-      onSelect?.(node.name)
+      onSelect?.(node.path)
     }
   }
 
   if (node.type === "file") {
+    const isLp = node.name.endsWith(".lp")
     const isYaml = node.name.endsWith(".yaml") || node.name.endsWith(".yml")
-    const Icon = isYaml ? FileCode : FileText
+    const Icon = isLp || isYaml ? FileCode : FileText
 
     return (
       <button
@@ -81,6 +155,14 @@ function FileNodeItem({ node, depth, onSelect }: FileNodeProps) {
       </button>
     )
   }
+
+  // Sort children: folders first, then files, alphabetically within each group
+  const sortedChildren = [...(node.children ?? [])].sort((a, b) => {
+    if (a.type !== b.type) {
+      return a.type === "folder" ? -1 : 1
+    }
+    return a.name.localeCompare(b.name)
+  })
 
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -108,9 +190,9 @@ function FileNodeItem({ node, depth, onSelect }: FileNodeProps) {
         </button>
       </CollapsibleTrigger>
       <CollapsibleContent>
-        {node.children?.map((child, index) => (
+        {sortedChildren.map((child) => (
           <FileNodeItem
-            key={`${child.name}-${index}`}
+            key={child.path}
             node={child}
             depth={depth + 1}
             onSelect={onSelect}
@@ -121,16 +203,75 @@ function FileNodeItem({ node, depth, onSelect }: FileNodeProps) {
   )
 }
 
+function LoadingSkeleton() {
+  return (
+    <div className="py-1 px-2 space-y-1">
+      {[1, 2, 3, 4].map((i) => (
+        <div
+          key={i}
+          data-testid="file-skeleton"
+          className="flex items-center gap-1.5 px-2 py-1"
+        >
+          <Skeleton className="size-3 shrink-0" />
+          <Skeleton className="size-3.5 shrink-0" />
+          <Skeleton className="h-4 flex-1" />
+        </div>
+      ))}
+    </div>
+  )
+}
+
 interface FileExplorerProps {
   onFileSelect?: (path: string) => void
 }
 
 export function FileExplorer({ onFileSelect }: FileExplorerProps) {
+  const { data, isLoading, isError, refetch } = useArtifacts()
+
+  const fileTree = useMemo(() => {
+    if (!data || data.length === 0) return []
+    return transformArtifactsToTree(data)
+  }, [data])
+
+  if (isLoading) {
+    return <LoadingSkeleton />
+  }
+
+  if (isError) {
+    return (
+      <div className="py-2 px-2">
+        <div className="flex flex-col items-center gap-2 text-center py-2">
+          <AlertCircle className="size-5 text-destructive" />
+          <p className="text-xs text-muted-foreground">Failed to load artifacts</p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => refetch()}
+            className="h-7 text-xs gap-1"
+          >
+            <RefreshCw className="size-3" />
+            Retry
+          </Button>
+        </div>
+      </div>
+    )
+  }
+
+  if (!data || data.length === 0) {
+    return (
+      <div className="py-2 px-2">
+        <p className="text-xs text-muted-foreground text-center py-2">
+          No artifacts found
+        </p>
+      </div>
+    )
+  }
+
   return (
     <div className="py-1">
-      {MOCK_FILE_TREE.map((node, index) => (
+      {fileTree.map((node) => (
         <FileNodeItem
-          key={`${node.name}-${index}`}
+          key={node.path}
           node={node}
           depth={0}
           onSelect={onFileSelect}
