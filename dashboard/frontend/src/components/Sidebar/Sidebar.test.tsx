@@ -2,10 +2,24 @@ import { render, screen } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { Sidebar } from "./Sidebar"
-import type { WorldsResponse, Session, QualityMetrics, OverallProgress } from "@/lib/api"
+import type { WorldsResponse, Session, QualityMetrics, OverallProgress, CorpusReference } from "@/lib/api"
 
-// Mock the useWorlds, useSessions, useQualityMetrics, and useCoverageProgress hooks
+// Mock the useWorlds, useSessions, useQualityMetrics, useCoverageProgress, and useArtifacts hooks
 vi.mock("@/hooks/useEngine", () => ({
+  useArtifacts: vi.fn(() => ({
+    data: [
+      {
+        reference: "YD 87:1",
+        directory: "/corpus/yd/87/1",
+        file_count: 2,
+        files: ["mechaber.lp", "shach.lp"],
+      },
+    ] as CorpusReference[],
+    isLoading: false,
+    isError: false,
+    error: null,
+    refetch: vi.fn(),
+  })),
   useWorlds: vi.fn(() => ({
     data: {
       worlds: [
@@ -138,8 +152,8 @@ describe("Sidebar", () => {
 
   it("renders file explorer items", () => {
     render(<Sidebar />, { wrapper: createWrapper() })
-    expect(screen.getByText(".mistaber-artifacts")).toBeInTheDocument()
-    expect(screen.getByText("mistaber/ontology")).toBeInTheDocument()
+    // FileExplorer now uses live API data, should render corpus folder from mock data
+    expect(screen.getByText("corpus")).toBeInTheDocument()
   })
 
   it("renders world options", () => {
