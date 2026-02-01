@@ -15,7 +15,7 @@ import { ConnectionBanner } from '@/components/ConnectionBanner'
 import { ExplorerPanel } from '@/components/Sidebar/ExplorerPanel'
 import { EditorTabs } from '@/components/Editor/EditorTabs'
 import { BottomPanel } from '@/components/BottomPanel/BottomPanel'
-import { MonacoEditor } from '@/components/Editor/MonacoEditor'
+import { EditorContent } from '@/components/Editor/EditorContent'
 import { useEditorStore } from '@/stores/editorStore'
 import { useDashboardStore } from '@/stores/dashboardStore'
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog'
@@ -57,15 +57,10 @@ export function AppShell() {
 
   const handleFileSelect = useCallback(
     (path: string) => {
-      // Open file in editor tab
       openFile(
         path,
         path.split('/').pop() ?? path,
-        <MonacoEditor
-          value={`% Content of ${path}\n% TODO: Load from API`}
-          onChange={() => {}}
-          filename={path}
-        />
+        <EditorContent filePath={path} />
       )
     },
     [openFile]
