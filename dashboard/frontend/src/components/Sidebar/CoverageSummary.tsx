@@ -1,27 +1,33 @@
 /**
  * CoverageSummary - Mini progress bars for coverage metrics.
  *
- * Shows Code, Feature, and API coverage at a glance.
+ * Shows Encoding, Tests, and Approval coverage at a glance.
+ * Data is fetched from the coverage API endpoints.
  */
 
 import { Progress } from "@/components/ui/progress"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { useQualityMetrics, useCoverageProgress } from "@/hooks/useEngine"
 
 interface CoverageMetric {
   label: string
   value: number
-  color?: string
 }
 
-// Mock coverage data - will be replaced with API call
-const MOCK_COVERAGE: CoverageMetric[] = [
-  { label: "Code", value: 98 },
-  { label: "Feature", value: 85 },
-  { label: "API", value: 100 },
-]
-
 function formatPercent(value: number): string {
-  return `${value}%`
+  return `${Math.round(value)}%`
+}
+
+function calculateApprovalRate(
+  approved: number,
+  inProgress: number,
+  rejected: number
+): number {
+  const total = approved + inProgress + rejected
+  if (total === 0) return 0
+  return (approved / total) * 100
 }
 
 interface CoverageSummaryProps {
@@ -29,9 +35,66 @@ interface CoverageSummaryProps {
 }
 
 export function CoverageSummary({ className }: CoverageSummaryProps) {
+  const qualityMetrics = useQualityMetrics()
+  const coverageProgress = useCoverageProgress()
+
+  const isLoading = qualityMetrics.isLoading || coverageProgress.isLoading
+  const isError = qualityMetrics.isError || coverageProgress.isError
+
+  const handleRetry = () => {
+    qualityMetrics.refetch()
+    coverageProgress.refetch()
+  }
+
+  if (isLoading) {
+    return (
+      <div className={cn("py-2 px-3 space-y-2", className)}>
+        {[1, 2, 3].map((i) => (
+          <div key={i} className="space-y-1" data-testid="coverage-skeleton">
+            <div className="flex items-center justify-between">
+              <Skeleton className="h-3 w-16" />
+              <Skeleton className="h-3 w-8" />
+            </div>
+            <Skeleton className="h-1.5 w-full" />
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <div className={cn("py-2 px-3 space-y-2", className)}>
+        <p className="text-xs text-destructive">Failed to load coverage</p>
+        <Button variant="ghost" size="xs" onClick={handleRetry}>
+          Retry
+        </Button>
+      </div>
+    )
+  }
+
+  const metrics: CoverageMetric[] = [
+    {
+      label: "Encoding",
+      value: coverageProgress.data?.percent_complete ?? 0,
+    },
+    {
+      label: "Tests",
+      value: qualityMetrics.data?.test_coverage_percent ?? 0,
+    },
+    {
+      label: "Approval",
+      value: calculateApprovalRate(
+        qualityMetrics.data?.total_approved ?? 0,
+        qualityMetrics.data?.total_in_progress ?? 0,
+        qualityMetrics.data?.total_rejected ?? 0
+      ),
+    },
+  ]
+
   return (
     <div className={cn("py-2 px-3 space-y-2", className)}>
-      {MOCK_COVERAGE.map((metric) => (
+      {metrics.map((metric) => (
         <div key={metric.label} className="space-y-1">
           <div className="flex items-center justify-between text-xs">
             <span className="text-muted-foreground">{metric.label}:</span>
