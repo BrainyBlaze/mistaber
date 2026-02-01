@@ -63,8 +63,8 @@ class EngineService:
             Number of atoms in the loaded model
         """
         try:
-            all_atoms = self._engine.query("_")
-            return len(all_atoms) if all_atoms else 0
+            atoms = self._engine.atoms()
+            return len(atoms) if atoms else 0
         except Exception as e:
             logger.warning(f"Failed to count atoms: {e}")
             return 0

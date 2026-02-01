@@ -174,6 +174,17 @@ class HsrsEngine:
                 return query_atoms(pattern, atoms)
         return []
 
+    def atoms(self) -> List[str]:
+        """Return all atoms from the first stable model as strings."""
+        if not self._is_loaded:
+            raise RuntimeError("Ontology not loaded")
+
+        assert self._ctl is not None
+        with self._ctl.solve(yield_=True) as handle:
+            for model in handle:
+                return [str(a) for a in model.symbols(atoms=True)]
+        return []
+
     def compare(
         self,
         pattern: str,
