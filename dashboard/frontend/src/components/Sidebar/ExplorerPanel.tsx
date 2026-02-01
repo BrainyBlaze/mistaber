@@ -1,4 +1,6 @@
 // dashboard/frontend/src/components/Sidebar/ExplorerPanel.tsx
+// Note: onFileSelect and onSessionSelect are passed through to child components
+// in Task 8 (Wire Up New IDE Layout) when real components are integrated.
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Input } from '@/components/ui/input'
 import { Search, ChevronDown, FolderOpen, Globe, FileText, BarChart3 } from 'lucide-react'
@@ -37,7 +39,7 @@ interface ExplorerPanelProps {
   onSessionSelect?: (sessionId: string) => void
 }
 
-export function ExplorerPanel({ onFileSelect, onSessionSelect }: ExplorerPanelProps) {
+export function ExplorerPanel(_props: ExplorerPanelProps) {
   const [searchQuery, setSearchQuery] = useState('')
 
   return (

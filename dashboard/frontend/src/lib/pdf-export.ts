@@ -307,7 +307,7 @@ export async function exportTestsPDF(data: TestsExportData): Promise<void> {
     headStyles: { fillColor: [51, 65, 85] },
   })
 
-  let y = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 12
+  const y = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 12
 
   // Results table
   if (data.results.length > 0) {

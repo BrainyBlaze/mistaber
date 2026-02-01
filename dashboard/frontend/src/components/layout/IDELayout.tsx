@@ -1,9 +1,10 @@
 // dashboard/frontend/src/components/layout/IDELayout.tsx
-import { useState, type ReactNode } from 'react'
+import { useState, useEffect, useRef, type ReactNode } from 'react'
 import {
   Panel,
-  PanelGroup,
-  PanelResizeHandle,
+  Group,
+  Separator,
+  usePanelRef,
 } from 'react-resizable-panels'
 import { ActivityBar, type PanelId } from './ActivityBar'
 import { cn } from '@/lib/utils'
@@ -14,6 +15,7 @@ interface IDELayoutProps {
   terminal: ReactNode
   header?: ReactNode
   statusBar?: ReactNode
+  terminalCollapsed?: boolean
 }
 
 export function IDELayout({
@@ -22,9 +24,44 @@ export function IDELayout({
   terminal,
   header,
   statusBar,
+  terminalCollapsed = false,
 }: IDELayoutProps) {
   const [activePanel, setActivePanel] = useState<PanelId | null>('explorer')
   const [sidebarVisible, setSidebarVisible] = useState(true)
+  const terminalPanelRef = usePanelRef()
+  const sidebarPanelRef = usePanelRef()
+
+  // Sync terminal collapsed state with panel (skip initial mount)
+  const terminalInitialized = useRef(false)
+  useEffect(() => {
+    if (!terminalInitialized.current) {
+      terminalInitialized.current = true
+      return
+    }
+    if (terminalPanelRef.current) {
+      if (terminalCollapsed) {
+        terminalPanelRef.current.collapse()
+      } else {
+        terminalPanelRef.current.expand()
+      }
+    }
+  }, [terminalCollapsed])
+
+  // Sync sidebar visibility with panel (skip initial mount)
+  const sidebarInitialized = useRef(false)
+  useEffect(() => {
+    if (!sidebarInitialized.current) {
+      sidebarInitialized.current = true
+      return
+    }
+    if (sidebarPanelRef.current) {
+      if (sidebarVisible) {
+        sidebarPanelRef.current.expand()
+      } else {
+        sidebarPanelRef.current.collapse()
+      }
+    }
+  }, [sidebarVisible])
 
   const handlePanelChange = (panel: PanelId) => {
     if (activePanel === panel) {
@@ -48,63 +85,60 @@ export function IDELayout({
         />
 
         {/* Main Content Area */}
-        <PanelGroup direction="horizontal" className="flex-1">
-          {/* Sidebar Panel */}
-          {sidebarVisible && (
-            <>
-              <Panel
-                id="sidebar"
-                order={1}
-                defaultSize={20}
-                minSize={15}
-                maxSize={40}
-                className="bg-muted/20"
-              >
-                {sidebar}
-              </Panel>
-              <PanelResizeHandle
-                className={cn(
-                  'w-1 bg-border hover:bg-primary/50 transition-colors',
-                  'data-[resize-handle-state=drag]:bg-primary'
-                )}
-              />
-            </>
-          )}
+        <Group id="main-horizontal" orientation="horizontal" className="flex-1">
+          {/* Sidebar Panel - always render, use collapse/expand for visibility */}
+          <Panel
+            panelRef={sidebarPanelRef}
+            id="sidebar"
+            defaultSize="20%"
+            minSize="15%"
+            maxSize="40%"
+            collapsible
+            collapsedSize="0%"
+            className="bg-muted/20"
+          >
+            {sidebar}
+          </Panel>
+          <Separator
+            className={cn(
+              'w-1 bg-border hover:bg-primary/50 transition-colors cursor-col-resize',
+              'data-[separator=active]:bg-primary'
+            )}
+          />
 
           {/* Editor + Terminal Area */}
-          <Panel id="main" order={2} defaultSize={80}>
-            <PanelGroup direction="vertical">
+          <Panel id="main" defaultSize="80%">
+            <Group id="editor-terminal" orientation="vertical">
               {/* Editor Panel */}
               <Panel
                 id="editor"
-                order={1}
-                defaultSize={70}
-                minSize={30}
+                defaultSize="70%"
+                minSize="30%"
               >
                 {editor}
               </Panel>
 
-              <PanelResizeHandle
+              <Separator
                 className={cn(
-                  'h-1 bg-border hover:bg-primary/50 transition-colors',
-                  'data-[resize-handle-state=drag]:bg-primary'
+                  'h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize',
+                  'data-[separator=active]:bg-primary'
                 )}
               />
 
               {/* Terminal Panel */}
               <Panel
+                panelRef={terminalPanelRef}
                 id="terminal"
-                order={2}
-                defaultSize={30}
-                minSize={10}
-                maxSize={60}
+                defaultSize="30%"
+                minSize="10%"
+                maxSize="60%"
                 collapsible
               >
                 {terminal}
               </Panel>
-            </PanelGroup>
+            </Group>
           </Panel>
-        </PanelGroup>
+        </Group>
       </div>
 
       {statusBar}

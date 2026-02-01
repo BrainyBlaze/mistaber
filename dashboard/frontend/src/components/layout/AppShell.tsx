@@ -52,7 +52,7 @@ export function AppShell() {
   const [currentView, setCurrentView] = useState<View>('query')
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false)
-  const { currentWorld, setCurrentWorld, currentReference } = useDashboardStore()
+  const { currentWorld, setCurrentWorld, currentReference, terminalCollapsed } = useDashboardStore()
   const { tabs, activeTabId, openFile, closeTab, setActiveTab } = useEditorStore()
 
   const handleFileSelect = useCallback(
@@ -124,6 +124,14 @@ export function AppShell() {
       handler: () => setShortcutsOpen(true),
     })
 
+    // Ctrl+`: Toggle terminal
+    actions.push({
+      key: 'ctrl+`',
+      label: 'Toggle terminal',
+      category: 'global',
+      handler: () => useDashboardStore.getState().toggleTerminal(),
+    })
+
     return actions
   }, [])
 
@@ -154,6 +162,7 @@ export function AppShell() {
         }
         terminal={<BottomPanel />}
         statusBar={<StatusBar />}
+        terminalCollapsed={terminalCollapsed}
       />
 
       <KeyboardShortcutsDialog
