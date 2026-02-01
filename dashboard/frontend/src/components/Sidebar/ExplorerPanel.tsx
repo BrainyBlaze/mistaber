@@ -1,6 +1,3 @@
-// dashboard/frontend/src/components/Sidebar/ExplorerPanel.tsx
-// Note: onFileSelect and onSessionSelect are passed through to child components
-// in Task 8 (Wire Up New IDE Layout) when real components are integrated.
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Input } from '@/components/ui/input'
 import { Search, ChevronDown, FolderOpen, Globe, FileText, BarChart3 } from 'lucide-react'
@@ -11,6 +8,10 @@ import {
 } from '@/components/ui/collapsible'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
+import { FileExplorer } from './FileExplorer'
+import { WorldsPanel } from './WorldsPanel'
+import { SessionsPanel } from './SessionsPanel'
+import { CoverageSummary } from './CoverageSummary'
 
 interface SectionProps {
   title: string
@@ -39,12 +40,11 @@ interface ExplorerPanelProps {
   onSessionSelect?: (sessionId: string) => void
 }
 
-export function ExplorerPanel(_props: ExplorerPanelProps) {
+export function ExplorerPanel({ onFileSelect, onSessionSelect }: ExplorerPanelProps) {
   const [searchQuery, setSearchQuery] = useState('')
 
   return (
     <div className="h-full flex flex-col">
-      {/* Search */}
       <div className="p-2 border-b">
         <div className="relative">
           <Search className="absolute left-2 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
@@ -58,35 +58,21 @@ export function ExplorerPanel(_props: ExplorerPanelProps) {
         </div>
       </div>
 
-      {/* Scrollable sections */}
       <ScrollArea className="flex-1">
         <Section title="Explorer" icon={<FolderOpen className="size-3.5" />}>
-          <div className="px-3 py-2 text-xs text-muted-foreground">
-            {/* Placeholder - will integrate FileExplorer component */}
-            <p>File tree will be shown here</p>
-            <p className="mt-1">Filter: {searchQuery || '(none)'}</p>
-          </div>
+          <FileExplorer onFileSelect={onFileSelect} filterQuery={searchQuery} />
         </Section>
 
         <Section title="Worlds" icon={<Globe className="size-3.5" />}>
-          <div className="px-3 py-2 text-xs text-muted-foreground">
-            {/* Placeholder - will integrate WorldsPanel component */}
-            <p>World selector will be shown here</p>
-          </div>
+          <WorldsPanel />
         </Section>
 
         <Section title="Sessions" icon={<FileText className="size-3.5" />}>
-          <div className="px-3 py-2 text-xs text-muted-foreground">
-            {/* Placeholder - will integrate SessionsPanel component */}
-            <p>Encoding sessions will be shown here</p>
-          </div>
+          <SessionsPanel onSessionSelect={onSessionSelect} />
         </Section>
 
         <Section title="Coverage" icon={<BarChart3 className="size-3.5" />} defaultOpen={false}>
-          <div className="px-3 py-2 text-xs text-muted-foreground">
-            {/* Placeholder - will integrate CoverageSummary component */}
-            <p>Coverage summary will be shown here</p>
-          </div>
+          <CoverageSummary />
         </Section>
       </ScrollArea>
     </div>
