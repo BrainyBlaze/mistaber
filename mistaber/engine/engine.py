@@ -53,50 +53,49 @@ class HsrsEngine:
 
     def _load_ontology(self) -> None:
         """Load all ontology files."""
-        self._ctl = clingo.Control(["--warn=none"])
+        self._ctl = self._build_control(config=self._config)
+        self._is_loaded = True
 
-        # Load schema files
-        schema_dir = self.ontology_path / "schema"
-        if schema_dir.exists():
-            for lp_file in schema_dir.glob("*.lp"):
-                self._ctl.load(str(lp_file))
+    def _build_control(
+        self, *, config: EngineConfig, extra_facts: str = ""
+    ) -> "clingo.Control":
+        """Build a fresh clingo control with ontology + engine modules + runtime config.
 
-        # Load base ontology files
-        base_dir = self.ontology_path / "base"
-        if base_dir.exists():
-            for lp_file in base_dir.glob("*.lp"):
-                self._ctl.load(str(lp_file))
+        `extra_facts` are injected as an additional program part named "scenario".
+        """
+        assert clingo is not None
+        ctl = clingo.Control(["--warn=none"])
 
-        # Load world definitions
-        worlds_dir = self.ontology_path / "worlds"
-        if worlds_dir.exists():
-            for lp_file in worlds_dir.glob("*.lp"):
-                self._ctl.load(str(lp_file))
+        # Load ontology files (schema/base/worlds)
+        for lp_dir in ("schema", "base", "worlds"):
+            dir_path = self.ontology_path / lp_dir
+            if dir_path.exists():
+                for lp_file in sorted(dir_path.glob("*.lp")):
+                    ctl.load(str(lp_file))
 
-        # Load safek rules
-        safek_path = self.ontology_path.parent / "engine" / "safek.lp"
-        if safek_path.exists():
-            self._ctl.load(str(safek_path))
-
-        # Load priority/override rules
-        priorities_path = self.ontology_path.parent / "engine" / "priorities.lp"
-        if priorities_path.exists():
-            self._ctl.load(str(priorities_path))
-
-        # Load interpretation layer rules
-        interpretations_path = self.ontology_path.parent / "engine" / "interpretations.lp"
-        if interpretations_path.exists():
-            self._ctl.load(str(interpretations_path))
+        # Load engine rules (must be clingo-compatible)
+        engine_dir = self.ontology_path.parent / "engine"
+        for name in ("safek.lp", "priorities.lp", "interpretations.lp", "policy.lp"):
+            path = engine_dir / name
+            if path.exists():
+                ctl.load(str(path))
 
         # Load individual commentator interpretations
         interpretations_dir = self.ontology_path / "interpretations"
         if interpretations_dir.exists():
-            for lp_file in interpretations_dir.glob("*.lp"):
-                self._ctl.load(str(lp_file))
+            for lp_file in sorted(interpretations_dir.glob("*.lp")):
+                ctl.load(str(lp_file))
 
-        # Ground the program
-        self._ctl.ground([("base", [])])
-        self._is_loaded = True
+        # Inject runtime configuration facts into the base program.
+        ctl.add("base", [], config.to_asp_facts())
+
+        if extra_facts.strip():
+            ctl.add("scenario", [], extra_facts)
+            ctl.ground([("base", []), ("scenario", [])])
+        else:
+            ctl.ground([("base", [])])
+
+        return ctl
 
     def configure(
         self,
@@ -129,6 +128,8 @@ class HsrsEngine:
             self._config.context = context
         if policy is not None:
             self._config.policy.update(policy)
+        # Apply new runtime config to the solver.
+        self._load_ontology()
         return self
 
     def ask(self, atom: str, world: Optional[str] = None) -> bool:
@@ -164,11 +165,18 @@ class HsrsEngine:
         if not self._is_loaded:
             raise RuntimeError("Ontology not loaded")
 
-        # Merge policy with config (query policy overrides config policy)
-        _ = {**self._config.policy, **(policy or {})}
+        import copy
 
-        assert self._ctl is not None
-        with self._ctl.solve(yield_=True) as handle:
+        # If policy overrides are provided, evaluate against a temporary control
+        # with the merged config injected as facts.
+        ctl = self._ctl
+        if policy:
+            cfg = copy.deepcopy(self._config)
+            cfg.policy.update(policy)
+            ctl = self._build_control(config=cfg)
+
+        assert ctl is not None
+        with ctl.solve(yield_=True) as handle:
             for model in handle:
                 atoms = [str(a) for a in model.symbols(atoms=True)]
                 return query_atoms(pattern, atoms)
@@ -205,11 +213,16 @@ class HsrsEngine:
         if not self._is_loaded:
             raise RuntimeError("Ontology not loaded")
 
-        # Merge policy with config (query policy overrides config policy)
-        _ = {**self._config.policy, **(policy or {})}
+        import copy
 
-        assert self._ctl is not None
-        with self._ctl.solve(yield_=True) as handle:
+        ctl = self._ctl
+        if policy:
+            cfg = copy.deepcopy(self._config)
+            cfg.policy.update(policy)
+            ctl = self._build_control(config=cfg)
+
+        assert ctl is not None
+        with ctl.solve(yield_=True) as handle:
             for model in handle:
                 atoms = [str(a) for a in model.symbols(atoms=True)]
                 return compare_atoms(pattern, atoms, worlds=worlds)
@@ -232,63 +245,23 @@ class HsrsEngine:
         if not self._is_loaded:
             raise RuntimeError("Ontology not loaded")
 
-        # Merge policy with config (query policy overrides config policy)
-        _ = {**self._config.policy, **(policy or {})}
+        import copy
 
         world = world or self.default_world
 
-        # Create a fresh control for scenario analysis
-        scenario_ctl = clingo.Control(["--warn=none"])
+        cfg = copy.deepcopy(self._config)
+        cfg.world = world
+        if policy:
+            cfg.policy.update(policy)
 
-        # Load all ontology files
-        schema_dir = self.ontology_path / "schema"
-        if schema_dir.exists():
-            for lp_file in schema_dir.glob("*.lp"):
-                scenario_ctl.load(str(lp_file))
+        scenario_ctl = self._build_control(config=cfg, extra_facts=scenario)
 
-        base_dir = self.ontology_path / "base"
-        if base_dir.exists():
-            for lp_file in base_dir.glob("*.lp"):
-                scenario_ctl.load(str(lp_file))
-
-        worlds_dir = self.ontology_path / "worlds"
-        if worlds_dir.exists():
-            for lp_file in worlds_dir.glob("*.lp"):
-                scenario_ctl.load(str(lp_file))
-
-        # Load safek rules
-        safek_path = self.ontology_path.parent / "engine" / "safek.lp"
-        if safek_path.exists():
-            scenario_ctl.load(str(safek_path))
-
-        # Load priority/override rules
-        priorities_path = self.ontology_path.parent / "engine" / "priorities.lp"
-        if priorities_path.exists():
-            scenario_ctl.load(str(priorities_path))
-
-        # Load interpretation layer rules
-        interpretations_path = self.ontology_path.parent / "engine" / "interpretations.lp"
-        if interpretations_path.exists():
-            scenario_ctl.load(str(interpretations_path))
-
-        # Load individual commentator interpretations
-        interpretations_dir = self.ontology_path / "interpretations"
-        if interpretations_dir.exists():
-            for lp_file in interpretations_dir.glob("*.lp"):
-                scenario_ctl.load(str(lp_file))
-
-        # Add the scenario
-        scenario_ctl.add("scenario", [], scenario)
-
-        # Ground everything
-        scenario_ctl.ground([("base", []), ("scenario", [])])
-
-        # Solve and collect results
-        atoms = []
         with scenario_ctl.solve(yield_=True) as handle:
             for model in handle:
-                atoms = [str(a) for a in model.symbols(shown=True)]
+                atoms = [str(a) for a in model.symbols(atoms=True)]
                 break
+            else:
+                atoms = []
 
         return {"world": world, "atoms": atoms, "scenario": scenario.strip()}
 

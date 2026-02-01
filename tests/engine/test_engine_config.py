@@ -66,7 +66,7 @@ class TestEngineConfigToAsp:
 
         config = EngineConfig(world="rema")
         result = config.to_asp_facts()
-        assert 'config_world("rema")' in result
+        assert "config_world(rema)." in result
 
     def test_to_asp_facts_contains_policy(self):
         """to_asp_facts should contain config_policy facts."""
@@ -74,7 +74,7 @@ class TestEngineConfigToAsp:
 
         config = EngineConfig(policy={"safek_issur": "strict"})
         result = config.to_asp_facts()
-        assert 'config_policy("safek_issur", "strict")' in result
+        assert "config_policy(safek_issur, strict)." in result
 
     def test_to_asp_facts_contains_precedence(self):
         """to_asp_facts should contain interpretation precedence."""
@@ -82,5 +82,5 @@ class TestEngineConfigToAsp:
 
         config = EngineConfig(interpretation_precedence=["shach", "taz"])
         result = config.to_asp_facts()
-        assert 'config_interp_precedence("shach", 1)' in result
-        assert 'config_interp_precedence("taz", 2)' in result
+        assert "config_interp_precedence(shach, 1)." in result
+        assert "config_interp_precedence(taz, 2)." in result
