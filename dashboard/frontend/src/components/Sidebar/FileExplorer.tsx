@@ -221,17 +221,55 @@ function LoadingSkeleton() {
   )
 }
 
-interface FileExplorerProps {
-  onFileSelect?: (path: string) => void
+/**
+ * Filter the file tree by a search query.
+ * Includes a node if its name matches or any descendant matches.
+ */
+function filterTree(nodes: FileNode[], query: string): FileNode[] {
+  if (!query.trim()) return nodes
+
+  const lowerQuery = query.toLowerCase()
+
+  function nodeMatches(node: FileNode): boolean {
+    if (node.name.toLowerCase().includes(lowerQuery)) return true
+    if (node.children) {
+      return node.children.some(nodeMatches)
+    }
+    return false
+  }
+
+  function filterNode(node: FileNode): FileNode | null {
+    if (node.type === "file") {
+      return node.name.toLowerCase().includes(lowerQuery) ? node : null
+    }
+
+    const filteredChildren = node.children
+      ?.map(filterNode)
+      .filter((n): n is FileNode => n !== null)
+
+    if (node.name.toLowerCase().includes(lowerQuery) || (filteredChildren && filteredChildren.length > 0)) {
+      return { ...node, children: filteredChildren }
+    }
+
+    return null
+  }
+
+  return nodes.map(filterNode).filter((n): n is FileNode => n !== null)
 }
 
-export function FileExplorer({ onFileSelect }: FileExplorerProps) {
+interface FileExplorerProps {
+  onFileSelect?: (path: string) => void
+  filterQuery?: string
+}
+
+export function FileExplorer({ onFileSelect, filterQuery = "" }: FileExplorerProps) {
   const { data, isLoading, isError, refetch } = useArtifacts()
 
   const fileTree = useMemo(() => {
     if (!data || data.length === 0) return []
-    return transformArtifactsToTree(data)
-  }, [data])
+    const tree = transformArtifactsToTree(data)
+    return filterQuery ? filterTree(tree, filterQuery) : tree
+  }, [data, filterQuery])
 
   if (isLoading) {
     return <LoadingSkeleton />

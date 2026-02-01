@@ -288,4 +288,67 @@ describe("FileExplorer", () => {
       expect(corpusButtons).toHaveLength(1)
     })
   })
+
+  describe("filtering", () => {
+    beforeEach(() => {
+      vi.mocked(useEngineModule.useArtifacts).mockReturnValue({
+        data: mockArtifactsData,
+        isLoading: false,
+        isError: false,
+        error: null,
+        refetch: vi.fn(),
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
+    })
+
+    it("shows all items when filterQuery is empty", () => {
+      render(<FileExplorer filterQuery="" />, { wrapper: createWrapper() })
+
+      expect(screen.getByText("corpus")).toBeInTheDocument()
+    })
+
+    it("filters tree by folder name - keeps matching branch", () => {
+      render(<FileExplorer filterQuery="yd" />, { wrapper: createWrapper() })
+
+      // Parent "corpus" should be visible along with matching "yd"
+      expect(screen.getByText("corpus")).toBeInTheDocument()
+      expect(screen.getByText("yd")).toBeInTheDocument()
+    })
+
+    it("filters tree by file name - keeps branch with matching file", () => {
+      render(<FileExplorer filterQuery="shach" />, { wrapper: createWrapper() })
+
+      // corpus/yd/87/1 has shach.lp, so the entire parent path should be visible
+      expect(screen.getByText("corpus")).toBeInTheDocument()
+    })
+
+    it("removes branches with no matches", () => {
+      vi.mocked(useEngineModule.useArtifacts).mockReturnValue({
+        data: [
+          {
+            reference: "Test",
+            directory: "/test",
+            file_count: 1,
+            files: ["file.lp"],
+          },
+        ],
+        isLoading: false,
+        isError: false,
+        error: null,
+        refetch: vi.fn(),
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
+
+      render(<FileExplorer filterQuery="nonexistent" />, {
+        wrapper: createWrapper(),
+      })
+
+      // No matching items should be rendered
+      expect(screen.queryByText("test")).not.toBeInTheDocument()
+    })
+
+    it("filter is case-insensitive", () => {
+      render(<FileExplorer filterQuery="CORPUS" />, { wrapper: createWrapper() })
+
+      expect(screen.getByText("corpus")).toBeInTheDocument()
+    })
+  })
 })
