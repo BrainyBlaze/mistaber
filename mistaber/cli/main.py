@@ -515,7 +515,12 @@ def analyze(ctx: click.Context, scenario: str, world: Optional[str]) -> None:
     default=None,
     help="World context for the explanation (default: engine's default world).",
 )
-@click.option("--facts", "-f", default="", help="Additional ASP facts to include in the program.")
+@click.option(
+    "--facts",
+    "-F",
+    default="",
+    help="Additional ASP facts to include in the program (inline or @file).",
+)
 @click.pass_context
 def explain(ctx: click.Context, atom: str, world: Optional[str], facts: str) -> None:
     """Generate an explanation for why an atom holds.
