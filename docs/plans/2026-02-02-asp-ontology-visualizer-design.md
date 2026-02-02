@@ -24,15 +24,16 @@ A WebVOWL-inspired visualization tool for the Mistaber ASP ontology, built with 
 
 ### Node Types
 
+Based on `base.yaml` domain categories (from YAML comments):
+
 | ASP Concept | Shape | Color | Rationale |
 |------------|-------|-------|-----------|
-| **Sort** (physical) | Circle | `#aaccff` (light blue) | Primary entities like `food`, `vessel` |
-| **Sort** (normative) | Circle | `#c4e0a5` (light green) | Status/state like `madrega`, `issur` |
-| **Sort** (epistemic) | Circle | `#d4a5e0` (light purple) | World-related: `posek`, `kripke_world` |
-| **Enum Type** | Rounded rect | `#ffc` (yellow) | Closed sets: `food_category`, `nat_source` |
-| **Enum Value** | Small circle | `#fc9` (orange) | Individual values: `basar`, `chalav` |
-| **Predicate** (relation) | Rhombus | `#69c` (blue) | Binary relations between sorts |
-| **Predicate** (property) | Small rhombus | `#9cf` (lighter blue) | Unary attributes |
+| **Sort** (physical) | Circle | `#aaccff` (light blue) | `food`, `vessel`, `mixture`, `action`, `agent`, `time_point`, `location`, `quantity` |
+| **Sort** (normative) | Circle | `#c4e0a5` (light green) | `issue`, `ruling`, `rule_id`, `source_ref`, `posek`, `world`, `policy` |
+| **Sort** (classification) | Circle | `#ffc` (yellow) | Enumerated sorts: `food_category`, `action_type`, `madrega_type`, etc. |
+| **Enum Value** | Small circle | `#fc9` (orange) | Individual enum values: `basar`, `chalav`, `d_oraita` |
+| **Predicate** (relation) | Rhombus | `#69c` (blue) | Binary+ predicates: `food_cat/2`, `bishul/3` |
+| **Predicate** (property) | Small rhombus | `#9cf` (lighter blue) | Unary predicates: `is_food/1`, `assur/1` |
 | **External/Owl** | Dashed circle | `#eee` (gray) | Future OWL integration points |
 
 ### Edge Types
@@ -44,6 +45,13 @@ A WebVOWL-inspired visualization tool for the Mistaber ASP ontology, built with 
 | `enum membership` | Dotted | None | (none) |
 | `ordering` | Dashed | Arrow | `<` |
 | `constraint` | Red dotted | None | constraint name |
+
+**Note on subsort edges:**
+The current `base.yaml` does not define sort hierarchies. Subsort edges will only appear if:
+1. `subsort/2` facts are added to `ontology/schema/sorts.lp`, OR
+2. A future `base.yaml` revision adds a `subsorts` section
+
+For now, the visualizer will show a flat sort structure with predicate connections.
 
 ---
 
@@ -87,6 +95,20 @@ from typing import Any
 import yaml
 
 
+# Domain classification based on base.yaml YAML comments
+# These sets must be kept in sync with base.yaml section headers
+PHYSICAL_SORTS = {"food", "vessel", "mixture", "action", "agent", "time_point", "location", "quantity"}
+NORMATIVE_SORTS = {"issue", "ruling", "rule_id", "source_ref", "posek", "world", "policy"}
+CLASSIFICATION_SORTS = {
+    "food_category", "action_type", "issur_type", "temp_status", "kli_status",
+    "context", "madrega_type", "status_type", "stringency_level", "shiur_type",
+    "condition", "integer", "policy_type", "policy_value"
+}
+
+# Sorts with intrinsic ordering (for ordering_def generation)
+ORDERED_SORTS = {"madrega_type", "stringency_level"}
+
+
 def load_vocabulary(path: Path | None = None) -> dict[str, Any]:
     """Load the canonical vocabulary from base.yaml."""
     if path is None:
@@ -96,7 +118,13 @@ def load_vocabulary(path: Path | None = None) -> dict[str, Any]:
 
 
 def generate_meta_lp(vocab: dict[str, Any]) -> str:
-    """Generate meta.lp content from vocabulary."""
+    """Generate meta.lp content from vocabulary.
+
+    base.yaml schema:
+    - sorts: list[str]
+    - predicates: list[dict] with keys: name, arity, signature, english, cwa, etc.
+    - enumerations: dict[str, list[str]]
+    """
     lines = [
         "%% =============================================================================",
         "%% META-ONTOLOGY: Auto-generated from base.yaml — DO NOT EDIT",
@@ -109,12 +137,11 @@ def generate_meta_lp(vocab: dict[str, Any]) -> str:
     lines.append("%% Domain classification")
     lines.append("%% domain(SortName, DomainType)")
     for sort in vocab.get("sorts", []):
-        # Infer domain from sort name or explicit metadata
         domain = _infer_domain(sort, vocab)
         lines.append(f"domain({sort}, {domain}).")
     lines.append("")
 
-    # Enumeration types
+    # Enumeration types (sorts that have enum values)
     lines.append("%% Enumeration types")
     lines.append("%% enum_type(TypeName)")
     for enum_name in vocab.get("enumerations", {}).keys():
@@ -129,42 +156,42 @@ def generate_meta_lp(vocab: dict[str, Any]) -> str:
             lines.append(f"enum_value({enum_name}, {value}).")
     lines.append("")
 
-    # Predicate definitions
+    # Predicate definitions (from flat list)
     lines.append("%% Predicate definitions")
-    lines.append("%% predicate_def(Name, Arity, PredicateType, Description)")
-    for category, predicates in vocab.get("predicates", {}).items():
-        for pred in predicates:
-            name = pred["name"]
-            arity = len(pred.get("args", []))
-            pred_type = "object" if arity > 1 else "datatype"
-            desc = pred.get("description", "")
-            lines.append(f'predicate_def({name}, {arity}, {pred_type}, "{desc}").')
+    lines.append("%% predicate_def(Name, Arity, CWA, Description)")
+    for pred in vocab.get("predicates", []):
+        name = pred["name"]
+        arity = pred["arity"]
+        cwa = "true" if pred.get("cwa", True) else "false"
+        desc = pred.get("english", "").replace('"', '\\"')
+        lines.append(f'predicate_def({name}, {arity}, {cwa}, "{desc}").')
     lines.append("")
 
-    # Predicate argument types
+    # Predicate argument types (from signature)
     lines.append("%% Predicate argument types")
-    lines.append("%% predicate_arg(PredicateName, ArgPosition, SortName, ArgRole)")
-    for category, predicates in vocab.get("predicates", {}).items():
-        for pred in predicates:
-            name = pred["name"]
-            for i, arg in enumerate(pred.get("args", []), 1):
-                sort = arg.get("type", "any")
-                role = "domain" if i == 1 else "range"
-                lines.append(f"predicate_arg({name}, {i}, {sort}, {role}).")
+    lines.append("%% predicate_arg(PredicateName, ArgPosition, SortName)")
+    for pred in vocab.get("predicates", []):
+        name = pred["name"]
+        signature = pred.get("signature", [])
+        for i, sort in enumerate(signature, 1):
+            lines.append(f"predicate_arg({name}, {i}, {sort}).")
     lines.append("")
 
-    # Ordering definitions (from sorts with ordering)
+    # Ordering definitions (for ordered sorts)
     lines.append("%% Ordering definitions")
     lines.append("%% ordering_def(SortName, OrderingPredicate)")
     for sort in vocab.get("sorts", []):
-        if sort in ("madrega", "stringency_level"):
+        if sort in ORDERED_SORTS:
             lines.append(f"ordering_def({sort}, {sort}_order).")
     lines.append("")
 
-    # Constraint definitions (placeholder — extend as needed)
-    lines.append("%% Constraint definitions")
-    lines.append("%% constraint_def(ConstraintName, ConstraintType, Description)")
-    lines.append('constraint_def(basar_chalav_disjoint, disjoint, "Meat and dairy are mutually exclusive").')
+    # Constraint definitions
+    # NOTE: Constraints are NOT derived from base.yaml — they're defined in
+    # ontology/schema/disjointness.lp and ontology/schema/constraints.lp.
+    # This section generates a placeholder; actual constraints are read
+    # by the extractor from those ASP files directly.
+    lines.append("%% Constraint definitions (manual — see ontology/schema/)")
+    lines.append("%% constraint_def/3 facts should be added to ontology/schema/constraints.lp")
     lines.append("")
 
     # Visualization hints (based on domain)
@@ -173,7 +200,6 @@ def generate_meta_lp(vocab: dict[str, Any]) -> str:
     domain_colors = {
         "physical": "#aaccff",
         "normative": "#c4e0a5",
-        "epistemic": "#d4a5e0",
         "classification": "#ffc",
     }
     for sort in vocab.get("sorts", []):
@@ -185,21 +211,24 @@ def generate_meta_lp(vocab: dict[str, Any]) -> str:
 
 
 def _infer_domain(sort: str, vocab: dict[str, Any]) -> str:
-    """Infer domain type from sort name."""
-    physical = {"food", "vessel", "mixture", "action", "agent", "time_point", "location", "quantity"}
-    normative = {"issue", "ruling", "rule_id", "source_ref", "posek", "world", "policy", "madrega_type", "status_type", "stringency_level"}
-    classification = {"food_category", "action_type", "issur_type", "temp_status", "kli_status", "context", "shiur_type", "condition", "integer", "policy_type", "policy_value"}
+    """Infer domain type from sort name.
 
-    if sort in physical:
+    Domain classification follows base.yaml section headers:
+    - Physical Domain Sorts
+    - Normative Domain Sorts
+    - Classification Domain Sorts (Enumerated)
+    """
+    if sort in PHYSICAL_SORTS:
         return "physical"
-    elif sort in normative:
+    elif sort in NORMATIVE_SORTS:
         return "normative"
-    elif sort in classification:
+    elif sort in CLASSIFICATION_SORTS:
         return "classification"
     elif sort in vocab.get("enumerations", {}):
         return "classification"
     else:
-        return "normative"  # default
+        # Unknown sort — log warning in real implementation
+        return "normative"
 
 
 def write_meta_lp(output_path: Path | None = None) -> Path:
@@ -253,6 +282,7 @@ class PredicateNode:
     arity: int
     domain_sort: str
     range_sort: Optional[str] = None
+    cwa: bool = True  # Closed World Assumption
     is_functional: bool = False
     world_sensitive: bool = False
     description: Optional[str] = None
@@ -424,9 +454,10 @@ class OntologyExtractor:
                 sorts_map[sort_name].description = desc
 
         elif name == "predicate_def" and len(args) == 4:
+            # predicate_def(Name, Arity, CWA, Description)
             pred_name = str(args[0])
             arity = args[1].number
-            pred_type = str(args[2])
+            cwa = str(args[2]) == "true"
             desc = str(args[3]).strip('"')
             predicates_map[pred_name] = PredicateNode(
                 id=f"pred_{pred_name}",
@@ -434,24 +465,30 @@ class OntologyExtractor:
                 arity=arity,
                 domain_sort="",
                 description=desc,
+                cwa=cwa,
             )
 
-        elif name == "predicate_arg" and len(args) == 4:
+        elif name == "predicate_arg" and len(args) == 3:
+            # predicate_arg(PredicateName, ArgPosition, SortName)
             pred_name = str(args[0])
+            arg_pos = args[1].number
             sort_name = str(args[2])
-            role = str(args[3])
             if pred_name in predicates_map:
-                if role == "domain":
+                # First arg is domain, subsequent are range
+                if arg_pos == 1:
                     predicates_map[pred_name].domain_sort = sort_name
-                elif role == "range":
-                    predicates_map[pred_name].range_sort = sort_name
-                # Create edge
-                if role in ("domain", "range"):
                     graph.edges.append(GraphEdge(
-                        source=f"sort_{sort_name}" if role == "domain" else f"pred_{pred_name}",
-                        target=f"pred_{pred_name}" if role == "domain" else f"sort_{sort_name}",
+                        source=f"sort_{sort_name}",
+                        target=f"pred_{pred_name}",
                         edge_type="predicate",
-                        label=pred_name if role == "range" else None,
+                    ))
+                else:
+                    predicates_map[pred_name].range_sort = sort_name
+                    graph.edges.append(GraphEdge(
+                        source=f"pred_{pred_name}",
+                        target=f"sort_{sort_name}",
+                        edge_type="predicate",
+                        label=pred_name,
                     ))
 
         elif name == "enum_type" and len(args) == 1:
@@ -595,6 +632,7 @@ class PredicateNode:
     arity: int
     domain_sort: str
     range_sort: Optional[str] = None
+    cwa: bool = True  # Closed World Assumption
     is_functional: bool = False
     world_sensitive: bool = False
     description: Optional[str] = None
@@ -647,6 +685,50 @@ class OntologyGraph:
 ```
 
 **Wire up in:** `dashboard/backend/app/graphql/schema.py`
+
+**GraphQL Query (add to Query type):**
+
+```graphql
+type Query {
+  # ... existing queries ...
+
+  """Fetch the full ontology graph for visualization."""
+  ontologyGraph: OntologyGraph!
+
+  """Fetch a single sort by name."""
+  ontologySort(name: String!): SortNode
+
+  """Fetch a single predicate by name."""
+  ontologyPredicate(name: String!): PredicateNode
+}
+```
+
+**Resolver implementation:**
+
+```python
+# dashboard/backend/app/graphql/resolvers/ontology.py (extended)
+from mistaber.viz.extractor import OntologyExtractor
+
+_extractor = OntologyExtractor()
+
+@strawberry.field
+def ontology_graph(self) -> OntologyGraph:
+    """Return the full ontology graph."""
+    graph = _extractor.extract()
+    return _convert_to_graphql(graph)
+
+@strawberry.field
+def ontology_sort(self, name: str) -> Optional[SortNode]:
+    """Return a specific sort by name."""
+    sort = _extractor.get_sort(name)
+    return _convert_sort(sort) if sort else None
+
+@strawberry.field
+def ontology_predicate(self, name: str) -> Optional[PredicateNode]:
+    """Return a specific predicate by name."""
+    pred = _extractor.get_predicate(name)
+    return _convert_predicate(pred) if pred else None
+```
 
 ---
 
@@ -785,13 +867,17 @@ dashboard/frontend/src/components/ontology-visualizer/
 
 ### E2E Tests (Playwright)
 
-**`dashboard/e2e/ontology-visualizer.spec.ts`**
+**Setup required:** Playwright is not yet configured. Add during Phase 7.
+
+**`dashboard/frontend/e2e/ontology-visualizer.spec.ts`** (proposed location)
 - Navigate to ontology view
 - Wait for graph to render
 - Click a node → right sidebar shows details
 - Use filter panel → nodes filter correctly
 - Zoom in/out → canvas scales
 - Export SVG → file downloads
+
+**Playwright config:** `dashboard/frontend/playwright.config.ts`
 
 ---
 
@@ -814,9 +900,13 @@ dashboard/frontend/src/components/ontology-visualizer/
 
 ### Phase 3: Remove @xyflow/react, Add viASP
 - Remove `@xyflow/react` from `dashboard/frontend/package.json`
-- Refactor `WorldsView.tsx` to embed viASP (iframe or API)
-- Refactor `DerivationTree.tsx` to use viASP
+- **DerivationTree.tsx** → Refactor to use viASP (derivation/explanation viz)
+- **WorldsView.tsx** → Refactor to use D3.js (Kripke DAG is NOT a derivation tree)
 - Add `viasp` to Python dependencies for backend derivation viz
+
+**Note:** viASP is for ASP derivation/explanation visualization (how conclusions are derived).
+WorldsView shows Kripke world accessibility (modal logic DAG) — a different concept.
+Both will use D3.js; only DerivationTree uses viASP.
 
 ### Phase 4: React Component Shell
 - Create `dashboard/frontend/src/components/ontology-visualizer/` directory
@@ -853,7 +943,15 @@ Files affected:
 - `dashboard/frontend/src/components/DerivationTree.tsx`
 - `dashboard/frontend/package.json`
 
-Replace with viASP integration (options):
+**Replacement strategy:**
+
+| Component | Current | Replacement | Rationale |
+|-----------|---------|-------------|-----------|
+| `DerivationTree.tsx` | @xyflow/react | viASP | viASP is designed for ASP derivation visualization |
+| `WorldsView.tsx` | @xyflow/react | D3.js | Kripke DAG is modal logic structure, not derivation |
+| `OntologyVisualizer` | (new) | D3.js | WebVOWL-style schema visualization |
+
+**viASP integration options for DerivationTree:**
 1. **Iframe embed** — viASP runs as standalone server, frontend embeds via iframe
 2. **API integration** — Backend runs viASP, exposes graph data via GraphQL, frontend renders with D3
 3. **viASP Python API** — Use `viasp` package programmatically to generate graph JSON
