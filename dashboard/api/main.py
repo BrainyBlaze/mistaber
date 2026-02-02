@@ -112,7 +112,7 @@ async def terminal_websocket(websocket: WebSocket):
                     # Check if it's a JSON control message
                     try:
                         ctrl = json.loads(text)
-                        if ctrl.get("type") == "resize":
+                        if isinstance(ctrl, dict) and ctrl.get("type") == "resize":
                             terminal_manager.resize(
                                 session_id,
                                 ctrl.get("rows", 24),

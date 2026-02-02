@@ -7,15 +7,15 @@ import {
 } from '@/components/ui/tooltip'
 import {
   Files,
-  Search,
-  Globe,
   FlaskConical,
+  ClipboardList,
   BarChart3,
+  Network,
   Settings,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
-export type PanelId = 'explorer' | 'search' | 'worlds' | 'tests' | 'coverage'
+export type PanelId = 'explorer' | 'tests' | 'session' | 'coverage' | 'ontology'
 
 interface ActivityItem {
   id: PanelId
@@ -25,18 +25,19 @@ interface ActivityItem {
 
 const ACTIVITY_ITEMS: ActivityItem[] = [
   { id: 'explorer', label: 'Explorer', icon: Files },
-  { id: 'search', label: 'Search', icon: Search },
-  { id: 'worlds', label: 'Worlds', icon: Globe },
   { id: 'tests', label: 'Tests', icon: FlaskConical },
+  { id: 'session', label: 'Session', icon: ClipboardList },
   { id: 'coverage', label: 'Coverage', icon: BarChart3 },
+  { id: 'ontology', label: 'Ontology', icon: Network },
 ]
 
 interface ActivityBarProps {
   activePanel: PanelId | null
   onPanelChange: (panel: PanelId) => void
+  onSettingsClick?: () => void
 }
 
-export function ActivityBar({ activePanel, onPanelChange }: ActivityBarProps) {
+export function ActivityBar({ activePanel, onPanelChange, onSettingsClick }: ActivityBarProps) {
   return (
     <div className="flex flex-col items-center w-12 bg-muted/30 border-r py-2 gap-1">
       {ACTIVITY_ITEMS.map((item) => {
@@ -74,6 +75,7 @@ export function ActivityBar({ activePanel, onPanelChange }: ActivityBarProps) {
             size="icon"
             aria-label="Settings"
             className="size-10 text-muted-foreground hover:text-foreground"
+            onClick={onSettingsClick}
           >
             <Settings className="size-5" />
           </Button>

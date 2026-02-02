@@ -8,7 +8,7 @@
 
 import { useState } from "react"
 import { WifiOff, AlertTriangle, RefreshCw, X } from "lucide-react"
-import { useHealth } from "@/hooks/useEngine"
+import { useHealth } from "@/hooks/useGraphQL"
 import { Button } from "@/components/ui/button"
 
 export function ConnectionBanner() {

@@ -99,11 +99,17 @@ export function BottomPanel({ onClose, onMaximize, isMaximized }: BottomPanelPro
         </div>
       </div>
 
-      {/* Content */}
-      <div className="flex-1 overflow-hidden">
-        {activeTab === 'terminal' && <Terminal />}
-        {activeTab === 'output' && <OutputPanel />}
-        {activeTab === 'problems' && <ProblemsPanel />}
+      {/* Content - all panels stay mounted to preserve state */}
+      <div className="flex-1 overflow-hidden relative">
+        <div className={cn('absolute inset-0', activeTab !== 'terminal' && 'invisible')}>
+          <Terminal />
+        </div>
+        <div className={cn('absolute inset-0', activeTab !== 'output' && 'hidden')}>
+          <OutputPanel />
+        </div>
+        <div className={cn('absolute inset-0', activeTab !== 'problems' && 'hidden')}>
+          <ProblemsPanel />
+        </div>
       </div>
     </div>
   )

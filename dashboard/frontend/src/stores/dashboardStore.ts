@@ -38,6 +38,8 @@ interface DashboardState {
   toggleSidebar: () => void
   terminalCollapsed: boolean
   toggleTerminal: () => void
+  terminalMaximized: boolean
+  toggleTerminalMaximize: () => void
 
   // Save tracking
   lastSavedAt: number | null
@@ -76,6 +78,9 @@ export const useDashboardStore = create<DashboardState>()(
       terminalCollapsed: false,
       toggleTerminal: () =>
         set((state) => ({ terminalCollapsed: !state.terminalCollapsed })),
+      terminalMaximized: false,
+      toggleTerminalMaximize: () =>
+        set((state) => ({ terminalMaximized: !state.terminalMaximized })),
 
       // Save tracking
       lastSavedAt: null,

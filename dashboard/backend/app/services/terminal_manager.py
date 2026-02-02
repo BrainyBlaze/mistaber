@@ -187,3 +187,12 @@ class TerminalManager:
             return True
         except Exception:
             return False
+
+    async def cleanup(self):
+        """Clean up all terminal sessions."""
+        for session_id in list(self._sessions.keys()):
+            self.kill(session_id)
+
+
+# Singleton instance
+terminal_manager = TerminalManager()
