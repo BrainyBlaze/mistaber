@@ -33,7 +33,8 @@ def create_control_with_safek():
     1. Schema files (sorts, constraints, disjointness)
     2. Base ontology files (substance, context, etc.)
     3. World definitions (base, mechaber, rema, kripke_rules)
-    4. Safek rules from core/engine/safek.lp
+    4. Safek rules from mistaber/engine/safek.lp
+    5. Policy layer from mistaber/engine/policy.lp
 
     Returns:
         clingo.Control: Configured control object ready for grounding.
@@ -58,6 +59,13 @@ def create_control_with_safek():
     # Load safek rules
     safek_path = PROJECT_ROOT / "mistaber" / "engine" / "safek.lp"
     ctl.load(str(safek_path))
+
+    # Load policy layer (used by safek resolution + global policy constraints).
+    policy_path = PROJECT_ROOT / "mistaber" / "engine" / "policy.lp"
+    ctl.load(str(policy_path))
+
+    # Provide required global policy defaults so the combined program is satisfiable.
+    ctl.add("base", [], "config_policy(shiur_system, chazon_ish).")
 
     return ctl
 
@@ -316,7 +324,7 @@ class TestSafekResolution:
             madrega_of_safek(base, achiila, item1, ctx_normal, d_oraita).
 
             % Set strict policy
-            policy(base, safek_issur, strict).
+            config_policy(safek_issur, strict).
         """,
         )
         atoms = get_shown_atoms(ctl, [("base", []), ("test", [])])
@@ -343,7 +351,7 @@ class TestSafekResolution:
             safek(forbidden, base, achiila, item2, ctx_normal).
 
             % Set lenient policy
-            policy(base, safek_issur, lenient).
+            config_policy(safek_issur, lenient).
         """,
         )
         atoms = get_shown_atoms(ctl, [("base", []), ("test", [])])
@@ -370,7 +378,7 @@ class TestSafekResolution:
             safek(forbidden, base, achiila, item3, ctx_normal).
 
             % Set lenient policy
-            policy(base, safek_issur, lenient).
+            config_policy(safek_issur, lenient).
         """,
         )
         atoms = get_shown_atoms(ctl, [("base", []), ("test", [])])
@@ -559,7 +567,7 @@ class TestIntegration:
             classification_unknown(mech_item).
 
             safek(forbidden, mechaber, achiila, mech_item, ctx_normal).
-            policy(mechaber, safek_issur, strict).
+            config_policy(safek_issur, strict).
             madrega_of_safek(mechaber, achiila, mech_item, ctx_normal, d_oraita).
         """,
         )
