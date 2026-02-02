@@ -32,3 +32,9 @@ export type {
   SourceFetch,
   Question,
 } from './MetricsGrid'
+
+export { DependenciesCard } from './DependenciesCard'
+export type { DependenciesCardProps, Dependency } from './DependenciesCard'
+
+export { NotesLog } from './NotesLog'
+export type { NotesLogProps, Note } from './NotesLog'
