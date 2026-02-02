@@ -14,8 +14,7 @@ shiur_value(k_zayit, 29, rav_chaim_naeh). % 29cc
 shiur_value(k_beitza, 54, chazon_ish).    % 54cc
 shiur_value(k_beitza, 58, rav_chaim_naeh). % 58cc
 
-% Bitul threshold
-bitul_threshold(60).  % Standard 1:60 ratio
+% Bitul threshold (policy-driven; see mistaber/engine/policy.lp)
 
 % Bitul rules
 nullified(M) :-
