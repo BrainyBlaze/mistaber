@@ -338,11 +338,12 @@ export function CurrentPhaseCard({
             type="button"
             onClick={onArtifactsClick}
             disabled={!onArtifactsClick || artifactsCount === 0}
+            aria-label={artifactsCount === 0 ? 'No artifacts available' : 'View artifacts'}
             className={cn(
               'flex items-baseline gap-1 mt-1',
-              onArtifactsClick &&
-                artifactsCount > 0 &&
-                'hover:text-primary cursor-pointer transition-colors'
+              onArtifactsClick && artifactsCount > 0
+                ? 'hover:text-primary cursor-pointer transition-colors'
+                : 'cursor-default opacity-60'
             )}
           >
             <MetricValue>{artifactsCount}</MetricValue>
