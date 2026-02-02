@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useState } from "react"
-import { useHealth } from "@/hooks/useEngine"
+import { useHealth } from "@/hooks/useGraphQL"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import {
   Tooltip,

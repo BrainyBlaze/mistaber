@@ -65,8 +65,10 @@ export function Terminal({ className }: TerminalProps) {
     terminalRef.current = term
     fitAddonRef.current = fitAddon
 
-    // Connect WebSocket
-    const wsUrl = `ws://${window.location.hostname}:8000/ws/terminal`
+    // Connect WebSocket - use same port as API
+    const apiBase = import.meta.env.VITE_API_BASE || 'http://localhost:8001/api'
+    const apiUrl = new URL(apiBase)
+    const wsUrl = `ws://${apiUrl.hostname}:${apiUrl.port}/ws/terminal`
     const ws = new WebSocket(wsUrl)
     wsRef.current = ws
 
