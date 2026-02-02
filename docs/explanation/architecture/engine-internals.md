@@ -454,14 +454,14 @@ Convert configuration to ASP facts for solver injection.
 
 **Output Format**:
 ```prolog
-config_world("base").
-config_context("lechatchila").
-config_safek_resolution("madrega").
-config_policy("safek_issur", "strict").
-config_policy("shiur_system", "chazon_ish").
-config_policy("minhag_region", "ashkenaz").
-config_interp_precedence("taz", 1).
-config_interp_precedence("shach", 2).
+config_world(base).
+config_context(lechatchila).
+config_safek_resolution(madrega).
+config_policy(safek_issur, strict).
+config_policy(shiur_system, chazon_ish).
+config_policy(minhag_region, ashkenaz).
+config_interp_precedence(taz, 1).
+config_interp_precedence(shach, 2).
 ```
 
 ## Query Processing Flow
