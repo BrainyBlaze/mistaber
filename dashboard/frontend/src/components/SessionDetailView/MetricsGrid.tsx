@@ -211,7 +211,7 @@ function RadarChart({ factors, size = 80, className }: RadarChartProps) {
 
   // Generate data polygon
   const dataPoints = factorKeys.map((key, i) => {
-    const value = factors[key] / 10 // Normalize to 0-1
+    const value = Math.max(0, Math.min(10, factors[key])) / 10 // Clamp to 0-10 and normalize to 0-1
     const angle = startAngle + i * angleStep
     const radius = value * maxRadius
     return {
@@ -406,7 +406,6 @@ function SourceChainCard({
             <div className="space-y-2">
               {data.map((fetch, index) => {
                 const Icon = getToolIcon(fetch.tool)
-                const isClickable = !!fetch.url && !!onLinkClick
 
                 return (
                   <div key={index} className="relative flex gap-2">
@@ -427,10 +426,11 @@ function SourceChainCard({
                       </div>
 
                       {/* Reference */}
-                      {isClickable ? (
+                      {fetch.url && onLinkClick ? (
                         <button
                           type="button"
-                          onClick={() => onLinkClick(fetch.url!)}
+                          onClick={() => onLinkClick(fetch.url)}
+                          aria-label={`Open ${fetch.reference} in Sefaria`}
                           className="flex items-center gap-1 text-[13px] hover:underline mt-0.5 text-left"
                           style={{ color: SEFARIA_LINK_COLOR }}
                         >
