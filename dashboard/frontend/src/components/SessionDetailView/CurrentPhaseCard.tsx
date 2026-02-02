@@ -8,12 +8,10 @@
  *   - VALIDATE: test results (passed/failed/skipped), compile status
  *   - REVIEW: checklist progress
  *   - HLL_ENCODE: rules count, worlds list
- *   - CORPUS_PREP: sources info
  */
 
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
-import { Progress } from '@/components/ui/progress'
 import type { Phase } from '@/lib/graphql-operations'
 
 // =============================================================================
@@ -50,10 +48,6 @@ export interface PhaseMetrics {
 
   // REVIEW phase
   checklistProgress?: ChecklistProgress
-
-  // CORPUS_PREP phase
-  sourcesFetched?: number
-  sourcesTotal?: number
 }
 
 export interface CurrentPhaseCardProps {
@@ -175,12 +169,8 @@ interface ValidateMetricsProps {
 }
 
 function ValidateMetrics({ testResults, compileStatus }: ValidateMetricsProps) {
-  const totalTests = testResults
-    ? testResults.passed + testResults.failed + testResults.skipped
-    : 0
-
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
       {testResults && (
         <div>
           <SectionHeader>Test Results</SectionHeader>
@@ -206,12 +196,6 @@ function ValidateMetrics({ testResults, compileStatus }: ValidateMetricsProps) {
               </div>
             )}
           </div>
-          {totalTests > 0 && (
-            <Progress
-              value={(testResults.passed / totalTests) * 100}
-              className="h-1.5 mt-2"
-            />
-          )}
         </div>
       )}
 
@@ -245,11 +229,6 @@ interface ReviewMetricsProps {
 function ReviewMetrics({ checklistProgress }: ReviewMetricsProps) {
   if (!checklistProgress) return null
 
-  const percentage =
-    checklistProgress.total > 0
-      ? (checklistProgress.completed / checklistProgress.total) * 100
-      : 0
-
   return (
     <div>
       <SectionHeader>Checklist Progress</SectionHeader>
@@ -259,7 +238,6 @@ function ReviewMetrics({ checklistProgress }: ReviewMetricsProps) {
           / {checklistProgress.total} items
         </span>
       </div>
-      <Progress value={percentage} className="h-1.5 mt-2" />
     </div>
   )
 }
@@ -271,7 +249,7 @@ interface EncodeMetricsProps {
 
 function EncodeMetrics({ rulesCount, worlds }: EncodeMetricsProps) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
       {rulesCount !== undefined && (
         <div>
           <SectionHeader>Rules</SectionHeader>
@@ -293,35 +271,6 @@ function EncodeMetrics({ rulesCount, worlds }: EncodeMetricsProps) {
             ))}
           </div>
         </div>
-      )}
-    </div>
-  )
-}
-
-interface CorpusPrepMetricsProps {
-  sourcesFetched?: number
-  sourcesTotal?: number
-}
-
-function CorpusPrepMetrics({ sourcesFetched, sourcesTotal }: CorpusPrepMetricsProps) {
-  if (sourcesFetched === undefined) return null
-
-  const percentage =
-    sourcesTotal && sourcesTotal > 0 ? (sourcesFetched / sourcesTotal) * 100 : 0
-
-  return (
-    <div>
-      <SectionHeader>Sources</SectionHeader>
-      <div className="flex items-baseline gap-2 mt-1">
-        <MetricValue>{sourcesFetched}</MetricValue>
-        {sourcesTotal !== undefined && (
-          <span className="text-[13px] text-muted-foreground">
-            / {sourcesTotal} fetched
-          </span>
-        )}
-      </div>
-      {sourcesTotal !== undefined && sourcesTotal > 0 && (
-        <Progress value={percentage} className="h-1.5 mt-2" />
       )}
     </div>
   )
@@ -360,12 +309,6 @@ export function CurrentPhaseCard({
           <EncodeMetrics rulesCount={metrics.rulesCount} worlds={metrics.worlds} />
         )
       case 'CORPUS_PREP':
-        return (
-          <CorpusPrepMetrics
-            sourcesFetched={metrics.sourcesFetched}
-            sourcesTotal={metrics.sourcesTotal}
-          />
-        )
       case 'COMMIT':
         return null
       default:
@@ -387,7 +330,7 @@ export function CurrentPhaseCard({
       </header>
 
       {/* Content */}
-      <div className="mt-3 space-y-3">
+      <div className="mt-3 space-y-2">
         {/* Artifacts count */}
         <div>
           <SectionHeader>Artifacts</SectionHeader>
