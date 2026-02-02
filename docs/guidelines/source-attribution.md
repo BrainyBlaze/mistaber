@@ -311,7 +311,7 @@ If a citation cannot be verified:
 % Example:
 % UNVERIFIED: Some claim this derives from Yerushalmi Chullin X:Y
 % but this citation could not be located. Requires research.
-% TRACKING: Issue #XXX
+% TRACKING: Create a research ticket in the project tracker.
 ```
 
 ### Missing Rema Gloss
