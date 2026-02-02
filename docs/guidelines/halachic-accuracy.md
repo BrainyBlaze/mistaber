@@ -197,7 +197,7 @@ Use structured comments:
 %
 % IMPACT: This affects rules r_xxx and r_yyy
 %
-% TRACKING: Issue #XXX
+% TRACKING: Create a tracking issue in the project tracker.
 % ============================================================
 ```
 

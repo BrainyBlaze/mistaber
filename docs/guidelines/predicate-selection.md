@@ -326,7 +326,7 @@ forbidden(W, A, F, C).  % derived, not directly stated
 %   is_X_Y_mixture(M) :- mixture(M), contains(M, X_item), contains(M, Y_item).
 %
 % Added: 2026-01-25
-% PR: #XXX
+% Change: Record the PR/reference that introduced this predicate.
 % ============================================================
 
 is_X_Y_mixture(M) :-
