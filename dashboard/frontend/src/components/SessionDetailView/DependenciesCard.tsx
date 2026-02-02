@@ -152,7 +152,7 @@ export function DependenciesCard({
               <div className="space-y-0.5">
                 {requiredDeps.map((dep) => (
                   <DependencyRow
-                    key={dep.reference}
+                    key={`required-${dep.reference}`}
                     dependency={dep}
                     onClick={onDependencyClick}
                   />
@@ -170,7 +170,7 @@ export function DependenciesCard({
               <div className="space-y-0.5 opacity-60">
                 {optionalDeps.map((dep) => (
                   <DependencyRow
-                    key={dep.reference}
+                    key={`optional-${dep.reference}`}
                     dependency={dep}
                     onClick={onDependencyClick}
                   />
