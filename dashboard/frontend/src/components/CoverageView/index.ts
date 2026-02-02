@@ -14,3 +14,10 @@ export type {
 
 export { QualityMetrics } from './QualityMetrics'
 export type { QualityMetricsProps, QualityMetricsData } from './QualityMetrics'
+
+export { ActivityTimeline } from './ActivityTimeline'
+export type {
+  ActivityTimelineProps,
+  ActivityTimelineData,
+  DailyActivity,
+} from './ActivityTimeline'
