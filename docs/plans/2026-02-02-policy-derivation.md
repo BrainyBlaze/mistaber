@@ -269,7 +269,7 @@ git commit -m "test(asp): route safek tests through policy layer"
 **Step 1: Update quoted config facts to unquoted identifiers**
 
 Example change:
-- from: `config_policy("shiur_system", "chazon_ish").`
+- from: `config_policy(shiur_system, chazon_ish).`
 - to:   `config_policy(shiur_system, chazon_ish).`
 
 **Step 2: Run quick doc grep to ensure consistency**
