@@ -178,11 +178,13 @@ def generate_meta_lp(vocab: dict[str, Any]) -> str:
     lines.append("")
 
     # Ordering definitions (for ordered sorts)
+    # Note: OrderingPredicate is a label, not necessarily a real predicate.
+    # The visualizer treats this as metadata indicating the sort has intrinsic order.
     lines.append("%% Ordering definitions")
-    lines.append("%% ordering_def(SortName, OrderingPredicate)")
+    lines.append("%% ordering_def(SortName, OrderingLabel)")
     for sort in vocab.get("sorts", []):
         if sort in ORDERED_SORTS:
-            lines.append(f"ordering_def({sort}, {sort}_order).")
+            lines.append(f'ordering_def({sort}, "{sort}_order").')
     lines.append("")
 
     # Constraint definitions
@@ -280,12 +282,21 @@ class PredicateNode:
     id: str
     name: str
     arity: int
-    domain_sort: str
-    range_sort: Optional[str] = None
+    signature: list[str] = field(default_factory=list)  # Full [sort1, sort2, ...] from base.yaml
     cwa: bool = True  # Closed World Assumption
     is_functional: bool = False
     world_sensitive: bool = False
     description: Optional[str] = None
+
+    @property
+    def domain_sort(self) -> str:
+        """First argument sort (convenience accessor)."""
+        return self.signature[0] if self.signature else ""
+
+    @property
+    def range_sorts(self) -> list[str]:
+        """Non-domain argument sorts."""
+        return self.signature[1:] if len(self.signature) > 1 else []
 
 
 @dataclass
@@ -463,7 +474,7 @@ class OntologyExtractor:
                 id=f"pred_{pred_name}",
                 name=pred_name,
                 arity=arity,
-                domain_sort="",
+                signature=[],  # Populated by predicate_arg atoms
                 description=desc,
                 cwa=cwa,
             )
@@ -474,21 +485,24 @@ class OntologyExtractor:
             arg_pos = args[1].number
             sort_name = str(args[2])
             if pred_name in predicates_map:
-                # First arg is domain, subsequent are range
+                pred = predicates_map[pred_name]
+                # Ensure signature list is long enough
+                while len(pred.signature) < arg_pos:
+                    pred.signature.append("")
+                pred.signature[arg_pos - 1] = sort_name
+                # Create edges: domain (first arg) or range (subsequent)
                 if arg_pos == 1:
-                    predicates_map[pred_name].domain_sort = sort_name
                     graph.edges.append(GraphEdge(
                         source=f"sort_{sort_name}",
                         target=f"pred_{pred_name}",
                         edge_type="predicate",
                     ))
                 else:
-                    predicates_map[pred_name].range_sort = sort_name
                     graph.edges.append(GraphEdge(
                         source=f"pred_{pred_name}",
                         target=f"sort_{sort_name}",
                         edge_type="predicate",
-                        label=pred_name,
+                        label=pred_name if arg_pos == 2 else None,  # Label only on first range edge
                     ))
 
         elif name == "enum_type" and len(args) == 1:
@@ -527,13 +541,16 @@ class OntologyExtractor:
                 predicates_map[pred_name].world_sensitive = is_sensitive
 
         elif name == "ordering_def" and len(args) == 2:
+            # ordering_def(SortName, "OrderingLabel")
+            # The label is metadata indicating this sort has intrinsic order.
+            # Visualized as a self-loop edge with the ordering label.
             sort_name = str(args[0])
-            ordering_pred = str(args[1])
+            ordering_label = str(args[1]).strip('"')
             graph.edges.append(GraphEdge(
                 source=f"sort_{sort_name}",
-                target=f"pred_{ordering_pred}",
+                target=f"sort_{sort_name}",  # Self-loop indicates "has ordering"
                 edge_type="ordering",
-                label="<",
+                label=ordering_label,
             ))
 
         elif name == "constraint_def" and len(args) == 3:
@@ -602,7 +619,6 @@ from enum import Enum
 class DomainType(Enum):
     PHYSICAL = "physical"
     NORMATIVE = "normative"
-    EPISTEMIC = "epistemic"
     CLASSIFICATION = "classification"
 
 @strawberry.enum
@@ -630,12 +646,21 @@ class PredicateNode:
     id: str
     name: str
     arity: int
-    domain_sort: str
-    range_sort: Optional[str] = None
+    signature: List[str]  # Full [sort1, sort2, ...] — captures all args for 3+ arity
     cwa: bool = True  # Closed World Assumption
     is_functional: bool = False
     world_sensitive: bool = False
     description: Optional[str] = None
+
+    @strawberry.field
+    def domain_sort(self) -> str:
+        """First argument sort (convenience accessor)."""
+        return self.signature[0] if self.signature else ""
+
+    @strawberry.field
+    def range_sorts(self) -> List[str]:
+        """Non-domain argument sorts."""
+        return self.signature[1:] if len(self.signature) > 1 else []
 
 @strawberry.type
 class EnumNode:
@@ -707,27 +732,50 @@ type Query {
 
 ```python
 # dashboard/backend/app/graphql/resolvers/ontology.py (extended)
+# Plain functions called by Query class methods
 from mistaber.viz.extractor import OntologyExtractor
 
 _extractor = OntologyExtractor()
 
-@strawberry.field
-def ontology_graph(self) -> OntologyGraph:
+def get_ontology_graph() -> OntologyGraph:
     """Return the full ontology graph."""
     graph = _extractor.extract()
     return _convert_to_graphql(graph)
 
-@strawberry.field
-def ontology_sort(self, name: str) -> Optional[SortNode]:
+def get_ontology_sort(name: str) -> Optional[SortNode]:
     """Return a specific sort by name."""
     sort = _extractor.get_sort(name)
     return _convert_sort(sort) if sort else None
 
-@strawberry.field
-def ontology_predicate(self, name: str) -> Optional[PredicateNode]:
+def get_ontology_predicate(name: str) -> Optional[PredicateNode]:
     """Return a specific predicate by name."""
     pred = _extractor.get_predicate(name)
     return _convert_predicate(pred) if pred else None
+```
+
+```python
+# dashboard/backend/app/graphql/schema.py (add to Query class)
+from app.graphql.resolvers.ontology import (
+    get_ontology_graph,
+    get_ontology_sort,
+    get_ontology_predicate,
+)
+
+@strawberry.type
+class Query:
+    # ... existing fields ...
+
+    @strawberry.field
+    def ontology_graph(self) -> OntologyGraph:
+        return get_ontology_graph()
+
+    @strawberry.field
+    def ontology_sort(self, name: str) -> Optional[SortNode]:
+        return get_ontology_sort(name)
+
+    @strawberry.field
+    def ontology_predicate(self, name: str) -> Optional[PredicateNode]:
+        return get_ontology_predicate(name)
 ```
 
 ---
@@ -834,7 +882,7 @@ dashboard/frontend/src/components/ontology-visualizer/
 - `test_load_vocabulary()` — verifies base.yaml loads correctly
 - `test_generate_meta_lp_sorts()` — all sorts from base.yaml appear as `domain/2` facts
 - `test_generate_meta_lp_enums()` — all enumerations generate `enum_type/1` and `enum_value/2`
-- `test_generate_meta_lp_predicates()` — predicates generate `predicate_def/4` and `predicate_arg/4`
+- `test_generate_meta_lp_predicates()` — predicates generate `predicate_def/4` and `predicate_arg/3`
 - `test_infer_domain()` — domain inference matches expected categories
 - `test_roundtrip()` — generated meta.lp can be loaded by clingo without errors
 
