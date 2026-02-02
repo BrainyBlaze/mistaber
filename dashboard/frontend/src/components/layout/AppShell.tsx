@@ -12,10 +12,16 @@ import { IDELayout } from './IDELayout'
 import { Header } from './Header'
 import { StatusBar } from './StatusBar'
 import { ConnectionBanner } from '@/components/ConnectionBanner'
-import { ExplorerPanel } from '@/components/Sidebar/ExplorerPanel'
+import { FileExplorer } from '@/components/Sidebar/FileExplorer'
+import { SessionsPanel } from '@/components/Sidebar/SessionsPanel'
+import { CoverageSummary } from '@/components/Sidebar/CoverageSummary'
+import { WorldsPanel } from '@/components/Sidebar/WorldsPanel'
 import { EditorTabs } from '@/components/Editor/EditorTabs'
 import { BottomPanel } from '@/components/BottomPanel/BottomPanel'
 import { EditorContent } from '@/components/Editor/EditorContent'
+import { SessionView, SessionDetailView, OntologyView, SettingsView } from '@/components/EditorViews'
+import { CoverageView } from '@/views/CoverageView'
+import type { GqlSession } from '@/lib/graphql-operations'
 import { useEditorStore } from '@/stores/editorStore'
 import { useDashboardStore } from '@/stores/dashboardStore'
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog'
@@ -23,6 +29,7 @@ import { CommandPalette } from '@/components/CommandPalette'
 import { useState, useCallback, useMemo } from 'react'
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts'
 import type { ShortcutAction } from '@/hooks/useKeyboardShortcuts'
+import type { PanelId } from './ActivityBar'
 
 type View =
   | 'sources'
@@ -52,7 +59,8 @@ export function AppShell() {
   const [currentView, setCurrentView] = useState<View>('query')
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false)
-  const { currentWorld, setCurrentWorld, currentReference, terminalCollapsed } = useDashboardStore()
+  const [activePanel, setActivePanel] = useState<PanelId>('explorer')
+  const { currentWorld, setCurrentWorld, currentReference, terminalCollapsed, terminalMaximized, toggleTerminalMaximize } = useDashboardStore()
   const { tabs, activeTabId, openFile, closeTab, setActiveTab } = useEditorStore()
 
   const handleFileSelect = useCallback(
@@ -69,6 +77,37 @@ export function AppShell() {
   const handleShowShortcuts = useCallback(() => {
     setShortcutsOpen(true)
   }, [])
+
+  // Open editor view when panel changes (for panels that have main views)
+  const handlePanelChange = useCallback((panel: PanelId) => {
+    setActivePanel(panel)
+
+    // Open corresponding editor view for panels that have them
+    const viewConfigs: Partial<Record<PanelId, { id: string; title: string; content: React.ReactNode }>> = {
+      session: { id: 'session-view', title: 'Sessions', content: <SessionView /> },
+      coverage: { id: 'coverage-view', title: 'Coverage', content: <CoverageView /> },
+      ontology: { id: 'ontology-view', title: 'Ontology', content: <OntologyView /> },
+    }
+
+    const config = viewConfigs[panel]
+    if (config) {
+      openFile(config.id, config.title, config.content)
+    }
+  }, [openFile])
+
+  // Open settings view
+  const handleOpenSettings = useCallback(() => {
+    openFile('settings-view', 'Settings', <SettingsView />)
+  }, [openFile])
+
+  // Open session detail view when a session is selected from sidebar
+  const handleSessionSelect = useCallback((session: GqlSession) => {
+    openFile(
+      `session-${session.id}`,
+      session.seif,
+      <SessionDetailView sessionId={session.id} />
+    )
+  }, [openFile])
 
   // Build the keyboard shortcuts array with handlers
   const shortcuts = useMemo<ShortcutAction[]>(() => {
@@ -132,6 +171,30 @@ export function AppShell() {
 
   useKeyboardShortcuts(shortcuts)
 
+  // Sidebar content for each panel
+  const sidebarContent: Partial<Record<PanelId, React.ReactNode>> = {
+    explorer: <FileExplorer onFileSelect={handleFileSelect} />,
+    tests: (
+      <div className="p-4">
+        <h3 className="font-semibold mb-2">Tests</h3>
+        <FileExplorer onFileSelect={handleFileSelect} />
+      </div>
+    ),
+    session: <SessionsPanel onSessionSelect={handleSessionSelect} />,
+    coverage: (
+      <div className="p-4 space-y-4">
+        <h3 className="font-semibold">Coverage</h3>
+        <CoverageSummary />
+      </div>
+    ),
+    ontology: (
+      <div className="p-4 space-y-4">
+        <h3 className="font-semibold mb-2">Ontology</h3>
+        <WorldsPanel />
+      </div>
+    ),
+  }
+
   return (
     <>
       <IDELayout
@@ -146,7 +209,10 @@ export function AppShell() {
             <ConnectionBanner />
           </>
         }
-        sidebar={<ExplorerPanel onFileSelect={handleFileSelect} />}
+        sidebarContent={sidebarContent}
+        activePanel={activePanel}
+        onPanelChange={handlePanelChange}
+        onSettingsClick={handleOpenSettings}
         editor={
           <EditorTabs
             tabs={tabs}
@@ -155,9 +221,10 @@ export function AppShell() {
             onTabClose={closeTab}
           />
         }
-        terminal={<BottomPanel />}
+        terminal={<BottomPanel onMaximize={toggleTerminalMaximize} isMaximized={terminalMaximized} />}
         statusBar={<StatusBar />}
         terminalCollapsed={terminalCollapsed}
+        terminalMaximized={terminalMaximized}
       />
 
       <KeyboardShortcutsDialog

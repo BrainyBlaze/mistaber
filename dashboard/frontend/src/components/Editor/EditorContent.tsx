@@ -17,22 +17,31 @@ interface EditorContentProps {
 }
 
 /**
- * Parse reference from corpus file path.
+ * Parse reference from file path.
  *
- * Input: /corpus/yd/87/3/mechaber.lp
- * Output: YD 87:3
+ * Handles multiple path formats:
+ * - /corpus/yd/87/3/mechaber.lp -> YD 87:3
+ * - /yd_87/base.lp -> YD 87
+ * - /yd_89/seif_1.lp -> YD 89
  *
  * Returns null if path doesn't match expected format.
  */
 function parseReferenceFromPath(filePath: string): string | null {
-  // Match pattern: /corpus/{chelek}/{siman}/{seif}/filename
-  const match = filePath.match(/\/corpus\/([a-z]+)\/(\d+)\/(\d+)\//)
-  if (!match) {
-    return null
+  // Try full corpus path: /corpus/{chelek}/{siman}/{seif}/filename
+  const corpusMatch = filePath.match(/\/corpus\/([a-z]+)\/(\d+)\/(\d+)\//)
+  if (corpusMatch) {
+    const [, chelek, siman, seif] = corpusMatch
+    return `${chelek.toUpperCase()} ${siman}:${seif}`
   }
 
-  const [, chelek, siman, seif] = match
-  return `${chelek.toUpperCase()} ${siman}:${seif}`
+  // Try simplified directory format: /yd_87/filename or yd_87/filename
+  const simpleMatch = filePath.match(/\/?([a-z]+)_(\d+)\//)
+  if (simpleMatch) {
+    const [, chelek, siman] = simpleMatch
+    return `${chelek.toUpperCase()} ${siman}`
+  }
+
+  return null
 }
 
 /**

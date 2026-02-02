@@ -1,0 +1,35 @@
+/**
+ * GraphQL client configuration for HsrsEngine dashboard.
+ *
+ * Uses graphql-request for type-safe GraphQL operations.
+ */
+
+import { GraphQLClient } from 'graphql-request'
+
+const GRAPHQL_ENDPOINT = import.meta.env.VITE_GRAPHQL_ENDPOINT || 'http://localhost:8001/graphql'
+
+export const graphqlClient = new GraphQLClient(GRAPHQL_ENDPOINT, {
+  headers: {
+    'Content-Type': 'application/json',
+  },
+})
+
+/**
+ * Execute a GraphQL query with error handling.
+ */
+export async function executeQuery<T>(
+  query: string,
+  variables?: Record<string, unknown>
+): Promise<T> {
+  try {
+    return await graphqlClient.request<T>(query, variables)
+  } catch (error) {
+    // Extract meaningful error message from GraphQL errors
+    if (error instanceof Error && 'response' in error) {
+      const gqlError = error as { response?: { errors?: Array<{ message: string }> } }
+      const message = gqlError.response?.errors?.[0]?.message || error.message
+      throw new Error(`GraphQL Error: ${message}`)
+    }
+    throw error
+  }
+}
