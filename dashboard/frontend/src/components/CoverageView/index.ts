@@ -11,3 +11,6 @@ export type {
   Seif,
   SeifStatus,
 } from './CoverageHeatmap'
+
+export { QualityMetrics } from './QualityMetrics'
+export type { QualityMetricsProps, QualityMetricsData } from './QualityMetrics'
