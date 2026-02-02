@@ -16,3 +16,6 @@ export type {
   TestResults,
   ChecklistProgress,
 } from './CurrentPhaseCard'
+
+export { ArtifactsList } from './ArtifactsList'
+export type { ArtifactsListProps, Artifact } from './ArtifactsList'
