@@ -21,3 +21,10 @@ export type {
   ActivityTimelineData,
   DailyActivity,
 } from './ActivityTimeline'
+
+export { SeifDetails } from './SeifDetails'
+export type {
+  SeifDetailsProps,
+  SeifDetailsData,
+  SeifStatus as SeifDetailsStatus,
+} from './SeifDetails'
