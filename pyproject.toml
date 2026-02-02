@@ -52,7 +52,7 @@ dev = [
     "types-PyYAML>=6.0",
     # External ASP tooling used by the engine + test suite.
     "xclingo>=2.0b18",
-    "asprin>=3.1.0",
+    "asprin @ git+https://github.com/potassco/asprin.git@bc5a0cf7d9ba346cf91cba66282b5946dbf1331c",
 ]
 explain = ["xclingo>=2.0b18"]
 dashboard = [
@@ -74,6 +74,9 @@ Issues = "https://github.com/BrainyBlaze/mistraber/issues"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["mistaber"]
