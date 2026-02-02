@@ -19,3 +19,16 @@ export type {
 
 export { ArtifactsList } from './ArtifactsList'
 export type { ArtifactsListProps, Artifact } from './ArtifactsList'
+
+export {
+  MetricsGrid,
+  ComplexityCard,
+  SourceChainCard,
+  QuestionsCard,
+} from './MetricsGrid'
+export type {
+  MetricsGridProps,
+  ComplexityData,
+  SourceFetch,
+  Question,
+} from './MetricsGrid'
