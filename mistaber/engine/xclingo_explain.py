@@ -17,10 +17,15 @@ explanations. This module:
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+from mistaber.engine.external_tools import find_tool
+
+_INCLUDE_RE = re.compile(r'^\s*#include\s+"([^"]+)"\s*\.\s*$')
 
 
 @dataclass
@@ -134,6 +139,81 @@ class XclingoExplainer:
         self.ontology_path = Path(ontology_path)
         self._xclingo_available: Optional[bool] = None
 
+    def _collect_program_files(self) -> List[str]:
+        """Collect ontology + engine file paths for clingo/xclingo.
+
+        Important: we pass real file paths (not concatenated text) so `#include`
+        directives in ontology files resolve relative to their source location.
+        """
+        files: List[str] = []
+
+        # Load ontology files
+        for subdir in ("schema", "base", "worlds"):
+            dir_path = self.ontology_path / subdir
+            if dir_path.exists():
+                files.extend(str(p) for p in sorted(dir_path.glob("*.lp")))
+
+        # Load engine rules (clingo-compatible only; exclude asprin preferences).
+        engine_dir = self.ontology_path.parent / "engine"
+        for engine_file in ("safek.lp", "priorities.lp", "interpretations.lp", "policy.lp"):
+            engine_path = engine_dir / engine_file
+            if engine_path.exists():
+                files.append(str(engine_path))
+
+        # Load individual commentator interpretations
+        interpretations_dir = self.ontology_path / "interpretations"
+        if interpretations_dir.exists():
+            files.extend(str(p) for p in sorted(interpretations_dir.glob("*.lp")))
+
+        return files
+
+    def _expand_includes(self, path: Path, seen: set[Path]) -> str:
+        """Inline `#include` directives for xclingo compatibility.
+
+        xclingo parses programs via clingo's AST pipeline, which resolves include
+        paths relative to the current working directory instead of the including
+        file. The Mistaber ontology uses relative `#include` statements, so we
+        pre-expand them to a single self-contained program for xclingo.
+        """
+        resolved = path.resolve()
+        if resolved in seen:
+            return ""
+        seen.add(resolved)
+
+        text = resolved.read_text()
+        out: List[str] = [f"% BEGIN INCLUDE {resolved}"]
+        for raw_line in text.splitlines():
+            # Strip trailing ASP comments for include detection, but keep the
+            # original line when emitting.
+            probe = raw_line.split("%", 1)[0].strip()
+            m = _INCLUDE_RE.match(probe)
+            if m:
+                inc_rel = m.group(1)
+                inc_path = (resolved.parent / inc_rel).resolve()
+                out.append(self._expand_includes(inc_path, seen))
+                continue
+            out.append(raw_line)
+        out.append(f"% END INCLUDE {resolved}")
+        return "\n".join(out) + "\n"
+
+    def _render_xclingo_program(self, atom: str, world: str, additional_facts: str) -> str:
+        """Render a single self-contained ASP program for xclingo."""
+        seen: set[Path] = set()
+        parts: List[str] = []
+
+        for p in self._collect_program_files():
+            parts.append(self._expand_includes(Path(p), seen))
+
+        if additional_facts.strip():
+            parts.append("% Additional facts")
+            parts.append(additional_facts.strip())
+
+        parts.append("% Query context")
+        parts.append(f"query_world({world}).")
+        parts.append(f"%!show_trace{{{atom}}}.")
+
+        return "\n".join(parts) + "\n"
+
     def _check_xclingo_available(self) -> bool:
         """
         Check if xclingo is available on the system.
@@ -144,9 +224,14 @@ class XclingoExplainer:
         if self._xclingo_available is not None:
             return self._xclingo_available
 
+        xclingo_bin = find_tool("xclingo")
+        if xclingo_bin is None:
+            self._xclingo_available = False
+            return self._xclingo_available
+
         try:
             result = subprocess.run(
-                ["xclingo", "--version"], capture_output=True, text=True, timeout=5
+                [xclingo_bin, "--version"], capture_output=True, text=True, timeout=5
             )
             self._xclingo_available = result.returncode == 0
         except (FileNotFoundError, subprocess.TimeoutExpired):
@@ -193,42 +278,7 @@ class XclingoExplainer:
         Returns:
             Dictionary with explanation results
         """
-        # Build the combined program
-        program_parts = []
-
-        # Load ontology files
-        for subdir in ["schema", "base", "worlds"]:
-            dir_path = self.ontology_path / subdir
-            if dir_path.exists():
-                for lp_file in sorted(dir_path.glob("*.lp")):
-                    content = lp_file.read_text()
-                    program_parts.append(f"% From {lp_file.name}")
-                    program_parts.append(content)
-
-        # Load engine rules (safek, priorities, preferences)
-        engine_dir = self.ontology_path.parent / "engine"
-        for engine_file in ["safek.lp", "priorities.lp", "preferences.lp"]:
-            engine_path = engine_dir / engine_file
-            if engine_path.exists():
-                content = engine_path.read_text()
-                program_parts.append(f"% From {engine_file}")
-                program_parts.append(content)
-
-        # Add additional facts
-        if additional_facts:
-            program_parts.append("% Additional facts")
-            program_parts.append(additional_facts)
-
-        # Add world context
-        program_parts.append("% Query context")
-        program_parts.append(f"query_world({world}).")
-
-        # Add show_trace directive for the target atom
-        # xclingo syntax: %!show_trace{atom}.
-        program_parts.append(f"%!show_trace{{{atom}}}.")
-
-        # Combine program
-        full_program = "\n".join(program_parts)
+        full_program = self._render_xclingo_program(atom, world, additional_facts)
 
         # Write to temp file and run xclingo
         raw_output = ""
@@ -240,16 +290,20 @@ class XclingoExplainer:
                 f.write(full_program)
                 temp_path = f.name
 
-            # Run xclingo with auto-tracing
+            # Run xclingo via our runner so we can patch compatibility issues
+            # (notably clingo>=5.8 AST comparisons).
             result = subprocess.run(
                 [
-                    "xclingo",
-                    temp_path,
+                    sys.executable,
+                    "-m",
+                    "mistaber.engine._xclingo_runner",
                     "--auto-tracing=all",
                     "--output=ascii-trees",
                     "-n",
                     "1",
                     "3",  # 1 model, up to 3 explanations
+                    "--warn=none",
+                    temp_path,
                 ],
                 capture_output=True,
                 text=True,
@@ -257,6 +311,15 @@ class XclingoExplainer:
             )
 
             raw_output = result.stdout + result.stderr
+            if result.returncode != 0:
+                # Provide the error output in the fallback result for debugging.
+                fallback = self._fallback_explanation(atom, world, additional_facts)
+                fallback["note"] = (
+                    "xclingo failed; falling back to clingo verification. "
+                    "See raw_output for details."
+                )
+                fallback["raw_output"] = raw_output
+                return fallback
 
             # Parse the output into a derivation tree
             derivation = self._parse_xclingo_output(raw_output, atom)
@@ -455,43 +518,29 @@ class XclingoExplainer:
         """
         import clingo
 
-        # Build a simple program to check if the atom holds
-        program_parts = []
-
-        # Load ontology files
-        for subdir in ["schema", "base", "worlds"]:
-            dir_path = self.ontology_path / subdir
-            if dir_path.exists():
-                for lp_file in sorted(dir_path.glob("*.lp")):
-                    program_parts.append(lp_file.read_text())
-
-        # Load engine rules
-        engine_dir = self.ontology_path.parent / "engine"
-        for engine_file in ["safek.lp", "priorities.lp"]:
-            engine_path = engine_dir / engine_file
-            if engine_path.exists():
-                program_parts.append(engine_path.read_text())
-
-        # Add additional facts
-        if additional_facts:
-            program_parts.append(additional_facts)
-
-        full_program = "\n".join(program_parts)
-
         # Check if atom holds using clingo
         atom_holds = False
         found_atoms: List[str] = []
 
         try:
             ctl = clingo.Control(["--warn=none"])
-            ctl.add("base", [], full_program)
-            ctl.ground([("base", [])])
+            for path in self._collect_program_files():
+                ctl.load(path)
+
+            ctl.add("query_ctx", [], f"query_world({world}).")
+            parts = [("base", []), ("query_ctx", [])]
+
+            if additional_facts.strip():
+                ctl.add("scenario", [], additional_facts.strip())
+                parts.append(("scenario", []))
+
+            ctl.ground(parts)
 
             with ctl.solve(yield_=True) as handle:
                 for model in handle:
-                    found_atoms = [str(a) for a in model.symbols(shown=True)]
-                    # Check if our atom (or a matching pattern) is in the model
-                    if atom in [str(a) for a in model.symbols(atoms=True)]:
+                    all_atoms = [str(a) for a in model.symbols(atoms=True)]
+                    found_atoms = all_atoms[:20]
+                    if atom in all_atoms:
                         atom_holds = True
                     break
         except Exception as e:

@@ -28,6 +28,8 @@ from typing import Any, Dict, List, Optional, Union
 
 import click
 
+from mistaber.engine.query_eval import compare_atoms, query_atoms
+
 # Type aliases for clarity
 JsonSerializable = Union[Dict[str, Any], List[Any], str, int, float, bool, None]
 OutputFormat = str  # "text" or "json"
@@ -117,6 +119,19 @@ def _output_json(results: JsonSerializable) -> None:
         results: JSON-serializable data
     """
     click.echo(json.dumps(results, indent=2, ensure_ascii=False, default=str))
+
+
+def _read_facts_arg(facts: str) -> str:
+    """Parse --facts argument.
+
+    Accepts either inline ASP facts or @filename to read from a file.
+    """
+    facts = (facts or "").strip()
+    if not facts:
+        return ""
+    if facts.startswith("@"):
+        return Path(facts[1:]).read_text(encoding="utf-8")
+    return facts
 
 
 def _output_text(results: JsonSerializable, title: Optional[str] = None) -> None:
@@ -313,6 +328,12 @@ def cli(ctx: click.Context, ontology: Optional[Path], output_format: str) -> Non
     default=False,
     help="Require completeness - return empty results if incomplete.",
 )
+@click.option(
+    "--facts",
+    "-F",
+    default="",
+    help="Additional ASP facts to include in the program (inline or @file).",
+)
 @click.pass_context
 def query(
     ctx: click.Context,
@@ -320,6 +341,7 @@ def query(
     world: Optional[str],
     check_completeness: bool,
     require_complete: bool,
+    facts: str,
 ) -> None:
     """Query for atoms matching a pattern.
 
@@ -352,8 +374,12 @@ def query(
             formatted = _format_completeness_results(result)
             _output_results(ctx, formatted, f"Query: {pattern}")
         else:
-            # Standard query
-            results = engine.query(pattern)
+            facts_src = _read_facts_arg(facts)
+            if facts_src:
+                analysis = engine.analyze(facts_src, world)
+                results = query_atoms(pattern, analysis.get("atoms", []))
+            else:
+                results = engine.query(pattern)
             _output_results(ctx, results, f"Query: {pattern}")
 
     except Exception as e:
@@ -373,8 +399,14 @@ def query(
     default=None,
     help="Comma-separated list of worlds to compare (default: all worlds).",
 )
+@click.option(
+    "--facts",
+    "-F",
+    default="",
+    help="Additional ASP facts to include in the program (inline or @file).",
+)
 @click.pass_context
-def compare(ctx: click.Context, pattern: str, worlds: Optional[str]) -> None:
+def compare(ctx: click.Context, pattern: str, worlds: Optional[str], facts: str) -> None:
     """Compare query results across multiple worlds.
 
     PATTERN is an ASP atom pattern to compare across worlds.
@@ -400,7 +432,12 @@ def compare(ctx: click.Context, pattern: str, worlds: Optional[str]) -> None:
         world_list = [w.strip() for w in worlds.split(",") if w.strip()]
 
     try:
-        results = engine.compare(pattern, world_list)
+        facts_src = _read_facts_arg(facts)
+        if facts_src:
+            analysis = engine.analyze(facts_src, world=None)
+            results = compare_atoms(pattern, analysis.get("atoms", []), worlds=world_list)
+        else:
+            results = engine.compare(pattern, world_list)
         _output_results(ctx, results, f"Comparison: {pattern}")
 
     except Exception as e:
@@ -478,7 +515,12 @@ def analyze(ctx: click.Context, scenario: str, world: Optional[str]) -> None:
     default=None,
     help="World context for the explanation (default: engine's default world).",
 )
-@click.option("--facts", "-f", default="", help="Additional ASP facts to include in the program.")
+@click.option(
+    "--facts",
+    "-F",
+    default="",
+    help="Additional ASP facts to include in the program (inline or @file).",
+)
 @click.pass_context
 def explain(ctx: click.Context, atom: str, world: Optional[str], facts: str) -> None:
     """Generate an explanation for why an atom holds.
@@ -504,7 +546,8 @@ def explain(ctx: click.Context, atom: str, world: Optional[str], facts: str) -> 
     engine = cli_ctx.engine
 
     try:
-        result = engine.explain(atom, world, facts)
+        facts_src = _read_facts_arg(facts)
+        result = engine.explain(atom, world, facts_src)
 
         # For text output, prefer the tree representation
         if cli_ctx.format == "text":

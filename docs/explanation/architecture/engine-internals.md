@@ -250,7 +250,7 @@ Query with asprin preference optimization, returning only optimal outcomes.
 1. **Madrega strength**: d_oraita > d_rabanan > minhag > chumra
 2. **Safek handling**: Stringent for biblical, lenient for rabbinic
 3. **World priority**: Explicit priority declarations
-4. **Rule specificity**: More conditions = more specific = preferred
+4. **Specificity / quality tie-breaker**: Prefer rules with more direct sources (makor)
 
 **Parameters**:
 - `pattern`: ASP atom pattern
@@ -259,11 +259,12 @@ Query with asprin preference optimization, returning only optimal outcomes.
 **Returns**: List of optimal results according to preference ordering
 
 **Implementation**:
-1. Check if asprin is available (`_check_asprin_available()`)
+1. Locate asprin via `mistaber.engine.external_tools.find_tool("asprin")` and verify it runs
 2. If not available, fall back to regular `query()`
-3. Build combined program from all ontology files
-4. Write to temp file and run asprin subprocess
-5. Parse asprin output with `_parse_asprin_output()`
+3. Build the file list using real file paths (preserves `#include` resolution)
+4. Create a small temp `.lp` file containing runtime config facts plus `#show.` (so matching does not depend on existing `#show` directives)
+5. Run asprin with `-q 1 -n 1` to compute a single optimal model
+6. Parse the final model's atoms and match `pattern` using the engine's `query_eval.query_atoms()`
 
 ### explain()
 
