@@ -400,56 +400,46 @@ madrega_weight(minhag, 25).
 madrega_weight(chumra, 10).
 ```
 
-### Specificity (Condition Count)
+### Specificity / Quality Tie-Breaker
 
 ```prolog
-% Count conditions for specificity comparison
-condition_count(R, 0) :-
+% Prefer rules with more direct sources (makor) as a proxy for specificity.
+rule_source_count(R, N) :-
     rule(R),
-    not has_condition(R).
-
-condition_count(R, N) :-
-    rule(R),
-    has_condition(R),
-    N = #count { C : rule_condition(R, C) }.
+    N = #count { S : makor(R, S) }.
 ```
 
 ### Preference Declarations
 
 ```prolog
-% Prefer outcomes from higher madrega rules
-#preference(ruling_by_madrega, subset) {
-    name(derives_forbidden(W, Act, F, Ctx)) :
-        derives(W, forbidden(Act, F, Ctx)),
-        active_in_world(R, W),
-        effective_madrega(R, M),
-        madrega_weight(M, N)
-    >>
-    name(derives_permitted(W2, Act, F, Ctx)) :
-        derives(W2, permitted(Act, F, Ctx)),
-        effective_madrega(R2, M2),
-        madrega_weight(M2, N2),
-        N > N2
+% Prefer models that activate higher-madrega rules.
+#preference(ruling_by_madrega, more(weight)) {
+    N,W,R :: active_rule_madrega_weight(W, R, N)
 }.
 
-% For d_oraita safek, prefer forbidden (stringent)
-#preference(safek_stringency, subset) {
-    name(derives_forbidden(W, Act, F, Ctx)) :
-        safek(forbidden, W, Act, F, Ctx),
-        madrega_of_safek(W, Act, F, Ctx, d_oraita)
-    >>
-    name(derives_permitted(W, Act, F, Ctx)) :
-        safek(forbidden, W, Act, F, Ctx),
-        madrega_of_safek(W, Act, F, Ctx, d_oraita)
+% Avoid kula in safek d'oraita (penalize deriving permitted under d'oraita safek).
+#preference(safek_doraita, less(weight)) {
+    1000,W,Act,F,Ctx :: safek_bad_doraita(W, Act, F, Ctx)
 }.
 
-% Combined preference ordering
-#preference(combined, pareto) {
-    **ruling_by_madrega,
-    **safek_stringency,
-    **safek_leniency,
-    **world_priority,
-    **specificity
+% World priority is a partial order declared via priority/3.
+#preference(world_priority, poset) {
+    world(W);
+    world(W1) >> world(W2) : priority(W1, W2, _)
+}.
+
+% Tie-breaker: prefer rules with more sources.
+#preference(specificity, more(weight)) {
+    N,W,R :: active_rule_source_count(W, R, N)
+}.
+
+% Combined preference ordering (lexicographic).
+#preference(combined, lexico) {
+    1 :: **ruling_by_madrega;
+    2 :: **safek_doraita;
+    3 :: **safek_drabanan;
+    4 :: **world_priority;
+    5 :: **specificity
 }.
 
 #optimize(combined).

@@ -151,6 +151,27 @@ class HsrsEngine:
         _ = world  # reserved for future world-scoped query sugar
         return len(self.query(atom)) > 0
 
+    def _asprin_show_for_pattern(self, pattern: str) -> str:
+        """Return a `#show` directive to minimize asprin output for a given pattern.
+
+        asprin (like clingo) prints only shown atoms. For preferred queries we
+        only need atoms of the predicate being matched. This keeps I/O bounded
+        for large ontologies.
+        """
+        pattern = pattern.strip()
+        if pattern == "_":
+            return "#show.\n"
+
+        from mistaber.engine.asp_pattern import parse_term
+
+        term = parse_term(pattern)
+        if term.kind == "fun":
+            return f"#show {term.name}/{len(term.args)}.\n"
+        if term.kind == "const":
+            return f"#show {term.name}/0.\n"
+        # Variables / wildcards match anything; show all atoms.
+        return "#show.\n"
+
     def query(self, pattern: str, policy: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
         """
         Query for atoms matching a pattern.
@@ -286,51 +307,64 @@ class HsrsEngine:
             List of optimal results according to preference ordering.
             Each result is a dict with variable bindings from the pattern.
         """
+        import copy
         import os
         import subprocess
         import tempfile
+
+        from mistaber.engine.external_tools import find_tool
 
         if not self._is_loaded:
             raise RuntimeError("Ontology not loaded")
 
         world = world or self.default_world
 
-        # Check if asprin is available
-        asprin_available = self._check_asprin_available()
-
-        if not asprin_available:
-            # Fall back to regular query if asprin not available
+        asprin_bin = find_tool("asprin")
+        if asprin_bin is None:
             return self.query(pattern)
 
-        # Build combined program for asprin
-        program_parts = []
+        cfg = copy.deepcopy(self._config)
+        cfg.world = world
 
-        # Load all ontology files
-        for lp_dir in ["schema", "base", "worlds"]:
-            dir_path = self.ontology_path / lp_dir
-            if dir_path.exists():
-                for lp_file in sorted(dir_path.glob("*.lp")):
-                    program_parts.append(lp_file.read_text())
+        # Build the file list using real paths to preserve #include resolution.
+        schema_files = sorted((self.ontology_path / "schema").glob("*.lp"))
+        base_files = sorted((self.ontology_path / "base").glob("*.lp"))
+        world_files = sorted((self.ontology_path / "worlds").glob("*.lp"))
 
-        # Load engine rules
         engine_dir = self.ontology_path.parent / "engine"
-        for engine_file in ["safek.lp", "priorities.lp", "preferences.lp"]:
-            engine_path = engine_dir / engine_file
-            if engine_path.exists():
-                program_parts.append(engine_path.read_text())
+        engine_files = [
+            engine_dir / "safek.lp",
+            engine_dir / "priorities.lp",
+            engine_dir / "interpretations.lp",
+            engine_dir / "policy.lp",
+            engine_dir / "preferences.lp",
+        ]
 
-        # Add world context fact
-        program_parts.append(f"query_world({world}).")
+        interp_dir = self.ontology_path / "interpretations"
+        interp_files = sorted(interp_dir.glob("*.lp")) if interp_dir.exists() else []
 
-        # Write combined program to temp file
+        # Inject runtime config and force showing all atoms so pattern matching
+        # does not depend on existing #show directives in the ontology.
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lp", delete=False) as f:
-            f.write("\n".join(program_parts))
+            f.write(cfg.to_asp_facts())
+            f.write("\n")
+            f.write(self._asprin_show_for_pattern(pattern))
             temp_path = f.name
 
         try:
             # Run asprin with optimization
             result = subprocess.run(
-                ["asprin", temp_path, "--opt-mode=optN", "-n", "1"],
+                [
+                    asprin_bin,
+                    "-q",
+                    "1",  # print only optimal models
+                    "-n",
+                    "1",
+                    *map(str, schema_files + base_files + world_files),
+                    *[str(p) for p in engine_files if p.exists()],
+                    *map(str, interp_files),
+                    temp_path,
+                ],
                 capture_output=True,
                 text=True,
                 timeout=30,
@@ -360,12 +394,18 @@ class HsrsEngine:
         """
         import subprocess
 
+        from mistaber.engine.external_tools import find_tool
+
+        asprin_bin = find_tool("asprin")
+        if asprin_bin is None:
+            return False
+
         try:
             result = subprocess.run(
-                ["asprin", "--version"], capture_output=True, text=True, timeout=5
+                [asprin_bin, "--version"], capture_output=True, text=True, timeout=5
             )
             return result.returncode == 0
-        except (FileNotFoundError, subprocess.TimeoutExpired):
+        except (OSError, subprocess.TimeoutExpired):
             return False
 
     def _parse_asprin_output(self, output: str, pattern: str) -> List[Dict[str, Any]]:
@@ -381,31 +421,18 @@ class HsrsEngine:
         Returns:
             List of dicts with variable bindings for matching atoms.
         """
-        results = []
-        pred_name = pattern.split("(")[0]
-
-        # Extract pattern arguments for variable binding
-        if "(" in pattern:
-            pattern_args_str = pattern.split("(")[1].rstrip(")")
-            pattern_args = [a.strip() for a in pattern_args_str.split(",")]
-        else:
-            pattern_args = []
-
-        # Track which answer sets we've seen
-        # asprin outputs multiple answer sets, we want the optimal one
-        # (the last one before OPTIMUM FOUND or the last one overall)
+        # Track which answer sets we've seen. asprin outputs one or more
+        # improving models; the last "Answer:" block corresponds to the final
+        # (optimal) model when using `-q 1`.
         answer_atoms: list[str] = []
         current_answer: list[str] = []
         in_answer = False
 
         for line in output.split("\n"):
             line = line.strip()
-
-            # Skip empty lines
-            if not line:
+            if not line or line.startswith("%"):
                 continue
 
-            # Detect answer set start
             if line.startswith("Answer:"):
                 if current_answer:
                     answer_atoms = current_answer
@@ -413,50 +440,28 @@ class HsrsEngine:
                 in_answer = True
                 continue
 
-            # Skip info/status lines
+            # End markers.
             if line.startswith("OPTIMUM") or line.startswith("SATISFIABLE"):
                 if current_answer:
                     answer_atoms = current_answer
                 continue
 
-            # Parse atoms from answer line
-            if in_answer and not line.startswith("%"):
-                # Remove inline comments
+            if in_answer:
                 comment_pos = line.find("%")
                 if comment_pos >= 0:
-                    line = line[:comment_pos]
-                line = line.strip()
+                    line = line[:comment_pos].strip()
                 if line:
-                    # Split atoms by whitespace
-                    atoms = line.split()
-                    current_answer.extend(atoms)
+                    for tok in line.split():
+                        # clingo/asprin can print solver statistics after the model.
+                        # Answer-set atoms always start with a lowercase predicate name.
+                        if tok and (tok[0].islower() or tok[0] == "_"):
+                            current_answer.append(tok)
 
-        # Use the last answer set if we have one
         if current_answer:
             answer_atoms = current_answer
 
-        # Now extract matching atoms
-        for atom_str in answer_atoms:
-            # Check if this atom matches our predicate
-            if atom_str.startswith(pred_name + "("):
-                # Extract arguments from atom - handle nested parens correctly
-                pred_end = atom_str.find("(")
-                if pred_end > 0 and atom_str.endswith(")"):
-                    args_str = atom_str[pred_end + 1 : -1]  # Everything between outer parens
-                    # Handle nested terms carefully
-                    atom_args = self._parse_atom_args(args_str)
-
-                    # Create binding dict
-                    binding = {}
-                    for i, parg in enumerate(pattern_args):
-                        # Check if it's a variable (starts with uppercase)
-                        if parg and parg[0].isupper() and i < len(atom_args):
-                            binding[parg] = atom_args[i]
-
-                    if binding:
-                        results.append(binding)
-
-        return results
+        # Reuse the engine's clingo-free matcher for robust nested-term unification.
+        return query_atoms(pattern, answer_atoms)
 
     def _parse_atom_args(self, args_str: str) -> List[str]:
         """Parse atom arguments, handling nested terms.
