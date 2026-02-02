@@ -6,11 +6,18 @@ from pathlib import Path
 
 import pytest
 
+from mistaber.engine.external_tools import find_tool
+
 try:
-    result = subprocess.run(["xclingo", "--version"], capture_output=True, text=True)
-    XCLINGO_AVAILABLE = result.returncode == 0
-except FileNotFoundError:
+    XCLINGO_BIN = find_tool("xclingo")
+    if XCLINGO_BIN is None:
+        XCLINGO_AVAILABLE = False
+    else:
+        result = subprocess.run([XCLINGO_BIN, "--version"], capture_output=True, text=True)
+        XCLINGO_AVAILABLE = result.returncode == 0
+except OSError:
     XCLINGO_AVAILABLE = False
+    XCLINGO_BIN = None
 
 try:
     import clingo  # noqa: F401
@@ -169,6 +176,19 @@ class TestXclingoIntegration:
 
         assert result is not None
         assert "derivation" in result or "tree" in result or "atom" in result
+
+    def test_xclingo_resolves_includes_from_real_files(self):
+        """xclingo should run without include path errors when ontology files use #include."""
+        from mistaber.engine.xclingo_explain import XclingoExplainer
+
+        explainer = XclingoExplainer(ONTOLOGY_PATH)
+        result = explainer.explain("world(base)", world="base")
+        raw = (result.get("raw_output") or "").lower()
+        assert result.get("using_xclingo") is True, "Expected xclingo to be used for ontology explain()"
+        assert "file could not be opened" not in raw
+        assert "lexer error" not in raw
+        assert "unsafe variables" not in raw
+        assert "error:" not in raw
 
     def test_parse_xclingo_output(self):
         """Should parse xclingo ASCII tree output."""

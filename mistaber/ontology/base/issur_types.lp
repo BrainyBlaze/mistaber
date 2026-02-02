@@ -10,7 +10,7 @@
 
 % Issur type relationships
 % Certain issurim imply others
-implies_issur(achiila, hanaah) :- .  % If eating forbidden, benefit usually is too (with exceptions)
+implies_issur(achiila, hanaah).  % If eating forbidden, benefit usually is too (with exceptions)
 
 % Issur type to action type mapping
 issur_to_action(achiila, achiila).

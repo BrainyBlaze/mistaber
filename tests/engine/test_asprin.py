@@ -19,12 +19,18 @@ from typing import Set
 
 import pytest
 
+from mistaber.engine.external_tools import find_tool
+
 try:
-    # Check if asprin is available
-    result = subprocess.run(["asprin", "--version"], capture_output=True, text=True, timeout=5)
-    ASPRIN_AVAILABLE = result.returncode == 0
-except (FileNotFoundError, subprocess.TimeoutExpired):
+    ASPRIN_BIN = find_tool("asprin")
+    if ASPRIN_BIN is None:
+        ASPRIN_AVAILABLE = False
+    else:
+        result = subprocess.run([ASPRIN_BIN, "--version"], capture_output=True, text=True, timeout=5)
+        ASPRIN_AVAILABLE = result.returncode == 0
+except (OSError, subprocess.TimeoutExpired):
     ASPRIN_AVAILABLE = False
+    ASPRIN_BIN = None
 
 try:
     import clingo
@@ -208,59 +214,40 @@ class TestAsprinIntegration:
         if not prefs_path.exists():
             pytest.skip("preferences.lp not yet created")
 
-        # Run asprin in gringo mode (syntax check only)
+        assert ASPRIN_BIN is not None
+
+        # Print-programs forces parsing/translation and exits without solving.
         result = subprocess.run(
-            ["asprin", str(prefs_path), "--mode=gringo"], capture_output=True, text=True, timeout=30
+            [ASPRIN_BIN, str(prefs_path), "--print-programs"],
+            capture_output=True,
+            text=True,
+            timeout=30,
         )
 
         assert result.returncode == 0, f"Invalid asprin syntax: {result.stderr}"
 
     def test_asprin_can_run_with_ontology(self):
         """asprin should be able to process preferences.lp with ontology."""
-        import os
-        import tempfile
-
         prefs_path = ENGINE_PATH / "preferences.lp"
         if not prefs_path.exists():
             pytest.skip("preferences.lp not yet created")
 
-        # Build combined program
-        program_parts = []
+        assert ASPRIN_BIN is not None
 
-        # Load schema
-        for lp_file in sorted((ONTOLOGY_PATH / "schema").glob("*.lp")):
-            program_parts.append(lp_file.read_text())
+        # Pass actual file paths to preserve #include relative resolution.
+        schema_files = sorted((ONTOLOGY_PATH / "schema").glob("*.lp"))
+        base_files = sorted((ONTOLOGY_PATH / "base").glob("*.lp"))
+        world_files = sorted((ONTOLOGY_PATH / "worlds").glob("*.lp"))
+        engine_files = [ENGINE_PATH / p for p in ("safek.lp", "priorities.lp", "preferences.lp")]
 
-        # Load base ontology
-        for lp_file in sorted((ONTOLOGY_PATH / "base").glob("*.lp")):
-            program_parts.append(lp_file.read_text())
+        args = [ASPRIN_BIN, "-n", "1"]
+        args.extend(str(p) for p in schema_files + base_files + world_files)
+        args.extend(str(p) for p in engine_files if p.exists())
 
-        # Load worlds
-        for lp_file in sorted((ONTOLOGY_PATH / "worlds").glob("*.lp")):
-            program_parts.append(lp_file.read_text())
+        result = subprocess.run(args, capture_output=True, text=True, timeout=30)
 
-        # Load engine rules
-        for engine_file in ["safek.lp", "priorities.lp", "preferences.lp"]:
-            engine_path = ENGINE_PATH / engine_file
-            if engine_path.exists():
-                program_parts.append(engine_path.read_text())
-
-        # Write combined program
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".lp", delete=False) as f:
-            f.write("\n".join(program_parts))
-            temp_path = f.name
-
-        try:
-            result = subprocess.run(
-                ["asprin", temp_path, "-n", "1"], capture_output=True, text=True, timeout=30
-            )
-
-            # Should not crash (returncode 0 or 10/20/30 for sat/unsat/unknown)
-            assert result.returncode in [0, 10, 20, 30], (
-                f"asprin failed unexpectedly: {result.stderr}"
-            )
-        finally:
-            os.unlink(temp_path)
+        # Should not crash (returncode 0 or 10/20/30 for sat/unsat/unknown)
+        assert result.returncode in [0, 10, 20, 30], f"asprin failed unexpectedly: {result.stderr}"
 
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
@@ -411,6 +398,49 @@ class TestEngineQueryPreferred:
 
         # Should return some results (worlds exist in ontology)
         assert isinstance(result, list), "Should return list even in fallback mode"
+
+    def test_asprin_show_directive_for_wildcard(self):
+        """Wildcard pattern should show all atoms for asprin parsing."""
+        from mistaber.engine.engine import HsrsEngine
+
+        engine = HsrsEngine(ONTOLOGY_PATH)
+        assert engine._asprin_show_for_pattern("_") == "#show.\n"
+
+    def test_asprin_show_directive_for_predicate(self):
+        """Pattern should produce a predicate-specific #show directive for efficiency."""
+        from mistaber.engine.engine import HsrsEngine
+
+        engine = HsrsEngine(ONTOLOGY_PATH)
+        assert engine._asprin_show_for_pattern("world(W)") == "#show world/1.\n"
+
+    def test_asprin_show_directive_for_nested_pattern(self):
+        """Nested patterns should show the top-level predicate only."""
+        from mistaber.engine.engine import HsrsEngine
+
+        engine = HsrsEngine(ONTOLOGY_PATH)
+        assert engine._asprin_show_for_pattern("holds(issur(achiila,M,B),W)") == "#show holds/2.\n"
+
+    @pytest.mark.skipif(not ASPRIN_AVAILABLE, reason="asprin not installed")
+    def test_engine_detects_asprin_when_installed_in_venv(self):
+        """Engine should detect asprin even when venv bin/ is not on PATH."""
+        from mistaber.engine.engine import HsrsEngine
+
+        engine = HsrsEngine(ONTOLOGY_PATH)
+        assert engine._check_asprin_available() is True
+
+    @pytest.mark.skipif(not ASPRIN_AVAILABLE, reason="asprin not installed")
+    def test_query_preferred_uses_asprin_when_available(self, monkeypatch):
+        """When asprin is available, query_preferred should not fall back to query()."""
+        from mistaber.engine.engine import HsrsEngine
+
+        engine = HsrsEngine(ONTOLOGY_PATH)
+
+        def _boom(*_args, **_kwargs):
+            raise AssertionError("query_preferred fell back to query() unexpectedly")
+
+        monkeypatch.setattr(engine, "query", _boom)
+        result = engine.query_preferred("world(W)")
+        assert isinstance(result, list)
 
     def test_query_preferred_with_nested_pattern(self):
         """query_preferred should handle patterns with nested terms."""

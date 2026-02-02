@@ -116,6 +116,14 @@ class TestCLIQueryCommand:
         # Should fail when pattern is missing
         assert result.exit_code != 0
 
+    def test_cli_query_has_facts_option(self):
+        """Query command should support --facts injection."""
+        from mistaber.cli.main import cli
+
+        runner = CliRunner()
+        result = runner.invoke(cli, ["query", "--help"])
+        assert "--facts" in result.output
+
     @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
     def test_cli_query_command(self):
         """Query command should execute and return results."""
@@ -194,6 +202,14 @@ class TestCLICompareCommand:
         runner = CliRunner()
         result = runner.invoke(cli, ["compare", "--help"])
         assert "--worlds" in result.output
+
+    def test_cli_compare_has_facts_option(self):
+        """Compare command should support --facts injection."""
+        from mistaber.cli.main import cli
+
+        runner = CliRunner()
+        result = runner.invoke(cli, ["compare", "--help"])
+        assert "--facts" in result.output
 
     @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
     def test_cli_compare_command(self):
@@ -301,6 +317,53 @@ class TestCLIExplainCommand:
         runner = CliRunner()
         result = runner.invoke(cli, ["explain", "--help"])
         assert "--world" in result.output
+
+    def test_cli_explain_has_facts_option(self):
+        """Explain command should support --facts injection (using -F short flag)."""
+        from mistaber.cli.main import cli
+
+        runner = CliRunner()
+        result = runner.invoke(cli, ["explain", "--help"])
+        assert "--facts" in result.output
+        assert " -F," in result.output or "-F" in result.output
+
+    def test_cli_explain_reads_facts_from_at_file(self, tmp_path, monkeypatch):
+        """Explain should support --facts @file and pass file contents to the engine."""
+        from mistaber.cli.main import CLIContext, cli
+
+        facts_file = tmp_path / "facts.lp"
+        facts_file.write_text("is_food(chicken).\n", encoding="utf-8")
+
+        observed = {}
+
+        class FakeEngine:
+            def explain(self, atom, world, additional_facts=""):
+                observed["atom"] = atom
+                observed["world"] = world
+                observed["facts"] = additional_facts
+                return {
+                    "atom": atom,
+                    "world": world or "base",
+                    "using_xclingo": False,
+                    "tree": "",
+                }
+
+        monkeypatch.setattr(CLIContext, "_create_engine", lambda self: FakeEngine())
+
+        runner = CliRunner()
+        result = runner.invoke(
+            cli,
+            [
+                "--ontology",
+                str(tmp_path),
+                "explain",
+                "world(base)",
+                "--facts",
+                f"@{facts_file}",
+            ],
+        )
+        assert result.exit_code == 0, result.output
+        assert observed["facts"] == "is_food(chicken).\n"
 
     @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
     def test_cli_explain_command(self):
