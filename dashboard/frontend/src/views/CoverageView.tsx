@@ -3,31 +3,33 @@
  *
  * Provides:
  * - Overall progress (percentage, siman/seif counts)
- * - Section breakdown with progress bars
- * - Siman heatmap visualization
- * - Quality metrics dashboard
+ * - Section filter chips
+ * - Full-width heatmap grid (hero component)
+ * - Quality metrics panel
  * - Activity timeline
+ * - Selected seif details
  */
 
-import { useState, useMemo } from "react"
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Progress } from "@/components/ui/progress"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { useState, useMemo, useCallback } from "react"
+import { TooltipProvider } from "@/components/ui/tooltip"
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+  CoverageHeader,
+  SectionChips,
+  CoverageHeatmap,
+  QualityMetrics,
+  ActivityTimeline,
+  SeifDetails,
+} from "@/components/CoverageView"
+import type {
+  CoverageStats,
+  Section,
+  HeatmapRow,
+  Seif,
+  SeifStatus as HeatmapSeifStatus,
+  QualityMetricsData,
+  ActivityTimelineData,
+  SeifDetailsData,
+} from "@/components/CoverageView"
 import {
   useCoverageProgress,
   useCoverageSections,
@@ -39,573 +41,384 @@ import {
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
 import { PanelSkeleton } from "@/components/skeletons/PanelSkeleton"
-import { CardSkeleton } from "@/components/skeletons/CardSkeleton"
 import { downloadJson } from "@/lib/download"
 import { exportCoveragePDF } from "@/lib/pdf-export"
 import { exportAsYAML } from "@/lib/yaml-export"
-import type { HeatmapSiman, SeifStatus } from "@/lib/api"
+import type { HeatmapSiman, SectionProgress, TimelineEntry } from "@/lib/api"
 
-// Status colors for heatmap
-const STATUS_COLORS: Record<string, string> = {
-  approved: "bg-status-success",
-  in_review: "bg-status-warning",
-  in_progress: "bg-status-info",
-  queued: "bg-status-neutral",
-  not_started: "bg-muted",
+// =============================================================================
+// Data Mapping Helpers
+// =============================================================================
+
+/**
+ * Map API progress data to CoverageHeader stats.
+ */
+function mapProgressToStats(
+  progress: { simanim_encoded: number; simanim_total: number; seifim_encoded: number; seifim_total: number } | undefined,
+  metrics: { total_approved: number; total_in_progress: number; total_rejected: number } | undefined
+): CoverageStats {
+  if (!progress) {
+    return {
+      total: 0,
+      encoded: 0,
+      approved: 0,
+      inReview: metrics?.total_rejected ?? 0, // rejected serves as "in review" in the current API
+      inProgress: metrics?.total_in_progress ?? 0,
+      notStarted: 0,
+    }
+  }
+
+  return {
+    total: progress.seifim_total,
+    encoded: progress.seifim_encoded,
+    approved: metrics?.total_approved ?? 0,
+    inReview: metrics?.total_rejected ?? 0,
+    inProgress: metrics?.total_in_progress ?? 0,
+    notStarted: progress.seifim_total - progress.seifim_encoded,
+  }
 }
 
-const STATUS_LABELS: Record<string, string> = {
-  approved: "Approved",
-  in_review: "In Review",
-  in_progress: "In Progress",
-  queued: "Queued",
-  not_started: "Not Started",
+/**
+ * Map API sections to SectionChips sections.
+ */
+function mapSectionsToChips(sections: SectionProgress[] | undefined): Section[] {
+  if (!sections) return []
+
+  return sections.map((s) => {
+    // Parse siman_range like "69-111" into tuple
+    const rangeParts = s.siman_range.split("-").map((n) => parseInt(n.trim(), 10))
+    const simanRange: [number, number] = [rangeParts[0] || 0, rangeParts[1] || rangeParts[0] || 0]
+
+    return {
+      id: s.id,
+      name: s.name,
+      hebrewName: s.name_hebrew,
+      simanRange,
+    }
+  })
 }
+
+/**
+ * Map API heatmap data to CoverageHeatmap rows.
+ */
+function mapHeatmapToRows(heatmap: HeatmapSiman[] | undefined): HeatmapRow[] {
+  if (!heatmap) return []
+
+  return heatmap.map((siman) => ({
+    siman: siman.siman,
+    seifim: siman.seifim.map((s) => ({
+      siman: siman.siman,
+      seif: s.seif,
+      status: s.status as HeatmapSeifStatus,
+      sessionId: undefined, // API doesn't provide this at heatmap level
+    })),
+  }))
+}
+
+/**
+ * Map API quality metrics to QualityMetrics data.
+ */
+function mapQualityMetrics(
+  metrics: {
+    test_coverage_percent: number
+    avg_tests_per_seif: number
+    machloket_per_seif: number
+    avg_review_time_min: number
+    avg_checklist_completion: number
+    total_approved: number
+    total_in_progress: number
+    total_rejected: number
+  } | undefined
+): QualityMetricsData | undefined {
+  if (!metrics) return undefined
+
+  return {
+    testCoverage: metrics.test_coverage_percent,
+    testsPerSeif: metrics.avg_tests_per_seif,
+    machloketPerSeif: metrics.machloket_per_seif,
+    avgReviewMinutes: metrics.avg_review_time_min,
+    checklistCompletion: metrics.avg_checklist_completion,
+    statusCounts: {
+      approved: metrics.total_approved,
+      inReview: metrics.total_in_progress, // Map in_progress to inReview for display
+      rejected: metrics.total_rejected,
+    },
+  }
+}
+
+/**
+ * Map API timeline data to ActivityTimeline data.
+ */
+function mapTimelineData(timeline: TimelineEntry[] | undefined): ActivityTimelineData | undefined {
+  if (!timeline || timeline.length === 0) return undefined
+
+  const daily = timeline.map((e) => ({
+    date: e.date,
+    created: e.created,
+    approved: e.approved,
+  }))
+
+  // Calculate stats
+  const totalCreated = daily.reduce((sum, d) => sum + d.created, 0)
+  const avgPerDay = daily.length > 0 ? totalCreated / daily.length : 0
+
+  // Find peak day
+  let peak = { count: 0, date: "" }
+  for (const day of daily) {
+    const total = day.created + day.approved
+    if (total > peak.count) {
+      peak = { count: total, date: day.date }
+    }
+  }
+
+  // Calculate streak (consecutive days with activity from most recent)
+  let currentStreak = 0
+  for (let i = daily.length - 1; i >= 0; i--) {
+    if (daily[i].created + daily[i].approved > 0) {
+      currentStreak++
+    } else {
+      break
+    }
+  }
+
+  return {
+    daily,
+    avgPerDay,
+    peak,
+    currentStreak,
+  }
+}
+
+// =============================================================================
+// CoverageView Component
+// =============================================================================
 
 export function CoverageView() {
   const { setCurrentReference } = useDashboardStore()
-  const [selectedSection, setSelectedSection] = useState<string | undefined>()
-  const [selectedSiman, setSelectedSiman] = useState<number | null>(null)
+  const [selectedSection, setSelectedSection] = useState<string | null>(null)
+  const [selectedSeif, setSelectedSeif] = useState<Seif | null>(null)
 
   // Fetch coverage data
-  const { data: progress } = useCoverageProgress()
-  const { data: sections, isLoading: sectionsLoading } = useCoverageSections()
-  const { data: heatmap, isLoading: heatmapLoading } = useHeatmapData(selectedSection)
-  const { data: metrics, isLoading: metricsLoading } = useQualityMetrics()
-  const { data: simanDetails, isLoading: simanLoading } = useSimanDetails(selectedSiman)
-  const { data: timeline, isLoading: timelineLoading } = useActivityTimeline(30)
+  const { data: progress, refetch: refetchProgress, isFetching: isProgressFetching } = useCoverageProgress()
+  const { data: sections, isLoading: sectionsLoading, refetch: refetchSections } = useCoverageSections()
+  const { data: heatmap, isLoading: heatmapLoading, refetch: refetchHeatmap } = useHeatmapData(selectedSection ?? undefined)
+  const { data: metrics, isLoading: metricsLoading, refetch: refetchMetrics } = useQualityMetrics()
+  const { data: simanDetails, isLoading: simanLoading } = useSimanDetails(selectedSeif?.siman ?? null)
+  const { data: timeline, isLoading: timelineLoading, refetch: refetchTimeline } = useActivityTimeline(30)
 
-  // Calculate heatmap dimensions
-  const heatmapRows = useMemo(() => {
-    if (!heatmap) return []
+  // Check if any data is refreshing
+  const isRefreshing = isProgressFetching
 
-    // Group simanim into rows of ~10
-    const rows: HeatmapSiman[][] = []
-    let currentRow: HeatmapSiman[] = []
+  // Map data to component props
+  const stats = useMemo(() => mapProgressToStats(progress, metrics), [progress, metrics])
+  const sectionChips = useMemo(() => mapSectionsToChips(sections), [sections])
+  const heatmapRows = useMemo(() => mapHeatmapToRows(heatmap), [heatmap])
+  const qualityData = useMemo(() => mapQualityMetrics(metrics), [metrics])
+  const timelineData = useMemo(() => mapTimelineData(timeline), [timeline])
 
-    for (const siman of heatmap) {
-      currentRow.push(siman)
-      if (currentRow.length >= 10) {
-        rows.push(currentRow)
-        currentRow = []
+  // Map selected seif to SeifDetails data
+  const seifDetailsData = useMemo((): SeifDetailsData | null => {
+    if (!selectedSeif) return null
+
+    // Get additional data from simanDetails if available
+    const seifInfo = simanDetails?.seifim.find((s) => s.seif === selectedSeif.seif)
+
+    return {
+      siman: selectedSeif.siman,
+      seif: selectedSeif.seif,
+      status: selectedSeif.status,
+      sessionId: seifInfo?.session_id ?? selectedSeif.sessionId,
+      sefariaUrl: seifInfo?.reference ? `https://www.sefaria.org/${encodeURIComponent(seifInfo.reference)}` : undefined,
+    }
+  }, [selectedSeif, simanDetails])
+
+  // Handlers
+  const handleRefresh = useCallback(() => {
+    refetchProgress()
+    refetchSections()
+    refetchHeatmap()
+    refetchMetrics()
+    refetchTimeline()
+  }, [refetchProgress, refetchSections, refetchHeatmap, refetchMetrics, refetchTimeline])
+
+  const handleExport = useCallback(
+    (format: "json" | "pdf" | "yaml") => {
+      const exportData = {
+        export_type: "coverage",
+        export_version: "1.0",
+        exported_at: new Date().toISOString(),
+        progress: progress ?? null,
+        sections: sections ?? [],
+        metrics: metrics ?? null,
+        heatmap: heatmap ?? [],
+        timeline: timeline ?? [],
       }
-    }
-    if (currentRow.length > 0) {
-      rows.push(currentRow)
-    }
+      const timestamp = new Date().toISOString().slice(0, 10)
 
-    return rows
-  }, [heatmap])
+      switch (format) {
+        case "json":
+          downloadJson(exportData, `coverage_${timestamp}.json`)
+          break
+        case "pdf":
+          exportCoveragePDF({
+            progress: {
+              total_simanim: progress?.simanim_total ?? 0,
+              encoded_simanim: progress?.simanim_encoded ?? 0,
+              total_seifim: progress?.seifim_total ?? 0,
+              approved_seifim: metrics?.total_approved ?? 0,
+              in_review_seifim: metrics?.total_rejected ?? 0,
+              in_progress_seifim: metrics?.total_in_progress ?? 0,
+            },
+            quality_metrics: {
+              test_coverage: metrics?.test_coverage_percent ?? 0,
+              avg_tests_per_seif: metrics?.avg_tests_per_seif ?? 0,
+              machloket_per_seif: metrics?.machloket_per_seif ?? 0,
+            },
+            sections: (sections ?? []).map((s) => ({
+              name: s.name,
+              range: s.siman_range,
+              progress_pct: s.percent,
+              siman_count: s.seifim_total ?? 0,
+            })),
+          })
+          break
+        case "yaml":
+          exportAsYAML(exportData, `coverage-${timestamp}.yaml`)
+          break
+      }
+    },
+    [progress, sections, metrics, heatmap, timeline]
+  )
 
-  // Handle seif click to navigate
-  const handleSeifClick = (seif: SeifStatus) => {
-    if (seif.reference) {
-      setCurrentReference(seif.reference)
-    }
-  }
+  const handleSectionChange = useCallback((sectionId: string | null) => {
+    setSelectedSection(sectionId)
+    setSelectedSeif(null) // Clear selection when changing section
+  }, [])
 
-  const handleExportCoverage = () => {
-    const exportData = {
-      export_type: "coverage",
-      export_version: "1.0",
-      exported_at: new Date().toISOString(),
-      progress: progress ?? null,
-      sections: sections ?? [],
-      metrics: metrics ?? null,
-      heatmap: heatmap ?? [],
-      timeline: timeline ?? [],
-    }
-    const timestamp = new Date().toISOString().slice(0, 10)
-    downloadJson(exportData, `coverage_${timestamp}.json`)
+  const handleSeifSelect = useCallback((seif: Seif | null) => {
+    setSelectedSeif(seif)
+  }, [])
+
+  const handleSeifDoubleClick = useCallback(
+    (seif: Seif) => {
+      // Navigate to the seif reference
+      const reference = `YD ${seif.siman}:${seif.seif}`
+      setCurrentReference(reference)
+    },
+    [setCurrentReference]
+  )
+
+  const handleOpenSession = useCallback(
+    (sessionId: string) => {
+      // Navigate to session - for now, set reference which triggers session view
+      if (selectedSeif) {
+        const reference = `YD ${selectedSeif.siman}:${selectedSeif.seif}`
+        setCurrentReference(reference)
+      }
+    },
+    [selectedSeif, setCurrentReference]
+  )
+
+  const handleOpenSource = useCallback((url: string) => {
+    window.open(url, "_blank", "noopener,noreferrer")
+  }, [])
+
+  // Loading state
+  const isInitialLoading = sectionsLoading && heatmapLoading && metricsLoading && timelineLoading
+
+  if (isInitialLoading) {
+    return (
+      <div className="flex flex-col h-full">
+        <PanelSkeleton blocks={1} />
+        <div className="flex-1 p-4">
+          <PanelSkeleton blocks={3} />
+        </div>
+      </div>
+    )
   }
 
   return (
-    <div className="space-y-4 h-full">
-      {/* Overall Progress Banner */}
-      <Card className="shadow-none bg-muted/30 border-transparent">
-        <CardContent className="pt-4">
-          <div className="flex items-center justify-between mb-2">
-            <div>
-              <h2 className="text-xl font-bold">Yoreh Deah Encoding Progress</h2>
-              <p className="text-muted-foreground text-sm">
-                Track encoding and validation progress across Shulchan Aruch
-              </p>
-            </div>
-            <div className="flex items-center gap-4">
-              {progress && (
-                <div className="text-right">
-                  <div className="text-4xl font-bold text-primary">
-                    {progress.percent_complete}%
-                  </div>
-                  <div className="text-sm text-muted-foreground">Complete</div>
-                </div>
-              )}
-              <div className="flex gap-2">
-                <Button variant="outline" size="sm" onClick={handleExportCoverage}>
-                  JSON
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    exportCoveragePDF({
-                      progress: {
-                        total_simanim: progress?.simanim_total ?? 0,
-                        encoded_simanim: progress?.simanim_encoded ?? 0,
-                        total_seifim: progress?.seifim_total ?? 0,
-                        approved_seifim: metrics?.total_approved ?? 0,
-                        in_review_seifim: metrics?.total_rejected ?? 0,
-                        in_progress_seifim: metrics?.total_in_progress ?? 0,
-                      },
-                      quality_metrics: {
-                        test_coverage: metrics?.test_coverage_percent ?? 0,
-                        avg_tests_per_seif: metrics?.avg_tests_per_seif ?? 0,
-                        machloket_per_seif: metrics?.machloket_per_seif ?? 0,
-                      },
-                      sections: (sections ?? []).map((s) => ({
-                        name: s.name,
-                        range: s.siman_range,
-                        progress_pct: s.percent,
-                        siman_count: s.seifim_total ?? 0,
-                      })),
-                    })
-                  }}
-                >
-                  PDF
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    exportAsYAML(
-                      {
-                        export_type: "coverage",
-                        export_version: "1.0",
-                        exported_at: new Date().toISOString(),
-                        progress: progress ?? null,
-                        sections: sections ?? [],
-                        metrics: metrics ?? null,
-                        heatmap: heatmap ?? [],
-                        timeline: timeline ?? [],
-                      },
-                      `coverage-${new Date().toISOString().slice(0, 10)}.yaml`,
-                    )
-                  }}
-                >
-                  YAML
-                </Button>
-              </div>
-            </div>
+    <TooltipProvider>
+      <div className="flex flex-col h-full">
+        {/* Header */}
+        <CoverageHeader
+          stats={stats}
+          onRefresh={handleRefresh}
+          onExport={handleExport}
+          isRefreshing={isRefreshing}
+        />
+
+        {/* Section Chips */}
+        <div className="px-4 py-3 border-b">
+          {sectionsLoading ? (
+            <ListSkeleton rows={1} />
+          ) : (
+            <SectionChips
+              sections={sectionChips}
+              selectedSection={selectedSection}
+              onSectionChange={handleSectionChange}
+            />
+          )}
+        </div>
+
+        {/* Main Content Area */}
+        <div className="flex-1 flex flex-col overflow-hidden">
+          {/* Heatmap (Hero) */}
+          <div className="flex-1 p-4 overflow-auto min-h-[300px]">
+            {heatmapLoading ? (
+              <PanelSkeleton blocks={3} />
+            ) : (
+              <CoverageHeatmap
+                rows={heatmapRows}
+                selectedSeif={selectedSeif ? { siman: selectedSeif.siman, seif: selectedSeif.seif } : null}
+                onSeifSelect={handleSeifSelect}
+                onSeifDoubleClick={handleSeifDoubleClick}
+              />
+            )}
           </div>
 
-          {progress && (
-            <>
-              <Progress value={progress.percent_complete} className="h-3 mb-3" />
-              <div className="flex gap-8 text-sm">
-                <div>
-                  <span className="font-medium">{progress.simanim_encoded}</span>
-                  <span className="text-muted-foreground">/{progress.simanim_total} Simanim</span>
-                </div>
-                <div>
-                  <span className="font-medium">{progress.seifim_encoded}</span>
-                  <span className="text-muted-foreground">
-                    /{progress.seifim_total} Seifim (est.)
-                  </span>
-                </div>
-              </div>
-            </>
-          )}
-        </CardContent>
-      </Card>
-
-      <div className="grid grid-cols-3 gap-4 h-[calc(100%-120px)]">
-        {/* Left Column - Section Progress */}
-        <div className="space-y-4">
-          {/* Section Breakdown */}
-          <Card className="h-full">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-semibold">Section Progress</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {sectionsLoading ? (
-                <ListSkeleton rows={6} />
-              ) : sections && sections.length > 0 ? (
-                <div className="space-y-4">
-                  {sections.map((section) => (
-                    <div
-                      key={section.id}
-                      className={`p-3 border rounded-lg cursor-pointer transition-colors ${
-                        selectedSection === section.id
-                          ? "ring-2 ring-primary border-primary"
-                          : "hover:bg-muted/50"
-                      }`}
-                      onClick={() =>
-                        setSelectedSection(
-                          selectedSection === section.id ? undefined : section.id
-                        )
-                      }
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <div>
-                          <div className="font-medium">{section.name}</div>
-                          <div className="text-xs text-muted-foreground">
-                            {section.name_hebrew} ({section.siman_range})
-                          </div>
-                        </div>
-                        <Badge
-                          variant={section.percent > 50 ? "default" : "secondary"}
-                        >
-                          {section.percent}%
-                        </Badge>
-                      </div>
-                      <Progress value={section.percent} className="h-2" />
-                      <div className="text-xs text-muted-foreground mt-1">
-                        {section.seifim_encoded}/{section.seifim_total} seifim
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="text-center py-8 text-muted-foreground">
-                  No sections available
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Center Column - Heatmap */}
-        <div className="space-y-4">
-          <Card className="h-full flex flex-col">
-            <CardHeader className="pb-2">
-              <CardTitle className="flex items-center justify-between text-sm font-semibold">
-                <span>Siman Heatmap</span>
-                <Select
-                  value={selectedSection || "all"}
-                  onValueChange={(v) =>
-                    setSelectedSection(v === "all" ? undefined : v)
-                  }
-                >
-                  <SelectTrigger className="w-40">
-                    <SelectValue placeholder="All sections" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Sections</SelectItem>
-                    {sections?.map((s) => (
-                      <SelectItem key={s.id} value={s.id}>
-                        {s.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="flex-1 overflow-hidden">
-              {heatmapLoading ? (
-                <PanelSkeleton blocks={3} />
-              ) : heatmap && heatmap.length > 0 ? (
-                <ScrollArea className="h-full">
-                  <TooltipProvider>
-                    <div className="space-y-1">
-                      {heatmapRows.map((row, rowIdx) => (
-                        <div key={rowIdx} className="flex gap-1">
-                          {row.map((siman) => (
-                            <Tooltip key={siman.siman}>
-                              <TooltipTrigger asChild>
-                                <button
-                                  className={`w-8 h-8 rounded text-xs font-medium transition-colors ${
-                                    selectedSiman === siman.siman
-                                      ? "ring-2 ring-primary"
-                                      : ""
-                                  } ${
-                                    siman.approved_ratio > 0.5
-                                      ? "bg-status-success text-white"
-                                      : siman.encoded_ratio > 0.5
-                                      ? "bg-status-info text-white"
-                                      : siman.encoded_ratio > 0
-                                      ? "bg-status-info-soft"
-                                      : "bg-muted"
-                                  }`}
-                                  onClick={() =>
-                                    setSelectedSiman(
-                                      selectedSiman === siman.siman
-                                        ? null
-                                        : siman.siman
-                                    )
-                                  }
-                                >
-                                  {siman.siman}
-                                </button>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                <div>
-                                  <div className="font-medium">
-                                    Siman {siman.siman}
-                                  </div>
-                                  <div className="text-xs">
-                                    Encoded: {Math.round(siman.encoded_ratio * 100)}%
-                                  </div>
-                                  <div className="text-xs">
-                                    Approved: {Math.round(siman.approved_ratio * 100)}%
-                                  </div>
-                                </div>
-                              </TooltipContent>
-                            </Tooltip>
-                          ))}
-                        </div>
-                      ))}
-                    </div>
-                  </TooltipProvider>
-
-                  {/* Legend */}
-                  <div className="flex gap-3 mt-4 pt-4 border-t text-xs">
-                    <div className="flex items-center gap-1">
-                      <div className="w-3 h-3 rounded bg-status-success" />
-                      <span>Approved</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <div className="w-3 h-3 rounded bg-status-info" />
-                      <span>Encoded</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <div className="w-3 h-3 rounded bg-muted" />
-                      <span>Not Started</span>
-                    </div>
-                  </div>
-                </ScrollArea>
-              ) : (
-                <div className="text-center py-8 text-muted-foreground">
-                  No heatmap data available
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Right Column - Details & Metrics */}
-        <div className="space-y-4 flex flex-col">
-          {/* Siman Details */}
-          <Card className="flex-1">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-semibold">
-                {selectedSiman ? `Siman ${selectedSiman}` : "Siman Details"}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {selectedSiman ? (
-                simanLoading ? (
-                  <CardSkeleton count={1} lines={4} />
-                ) : simanDetails ? (
-                  <div className="space-y-3">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">Encoded:</span>
-                      <span className="font-medium">
-                        {simanDetails.encoded_count}/{simanDetails.total_seifim}
-                      </span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">Approved:</span>
-                      <span className="font-medium">
-                        {simanDetails.approved_count}/{simanDetails.total_seifim}
-                      </span>
-                    </div>
-
-                    <div className="border-t pt-3">
-                      <div className="text-sm font-medium mb-2">Seifim</div>
-                      <div className="grid grid-cols-5 gap-1">
-                        {simanDetails.seifim.map((seif) => (
-                          <TooltipProvider key={seif.seif}>
-                            <Tooltip>
-                              <TooltipTrigger asChild>
-                                <button
-                                  className={`w-full aspect-square rounded text-xs font-medium ${STATUS_COLORS[seif.status]}`}
-                                  onClick={() => handleSeifClick(seif)}
-                                >
-                                  {seif.seif}
-                                </button>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                <div>
-                                  <div className="font-medium">
-                                    {seif.reference}
-                                  </div>
-                                  <div className="text-xs">
-                                    {STATUS_LABELS[seif.status]}
-                                  </div>
-                                </div>
-                              </TooltipContent>
-                            </Tooltip>
-                          </TooltipProvider>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="text-center py-4 text-muted-foreground">
-                    No details available
-                  </div>
-                )
-              ) : (
-                <div className="text-center py-8 text-muted-foreground">
-                  Select a siman from the heatmap
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
-          {/* Quality Metrics */}
-          <Card className="shadow-none bg-muted/30 border-transparent">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-semibold">Quality Metrics</CardTitle>
-            </CardHeader>
-            <CardContent>
+          {/* Bottom Panel - Three Columns */}
+          <div className="border-t grid grid-cols-3 min-h-[280px]">
+            {/* Quality Metrics */}
+            <div className="border-r">
               {metricsLoading ? (
-                <CardSkeleton count={2} lines={3} />
-              ) : metrics ? (
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-muted-foreground">
-                      Test Coverage
-                    </span>
-                    <Badge
-                      variant={
-                        metrics.test_coverage_percent > 80
-                          ? "default"
-                          : "secondary"
-                      }
-                    >
-                      {metrics.test_coverage_percent}%
-                    </Badge>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-muted-foreground">
-                      Avg Tests/Seif
-                    </span>
-                    <span className="font-medium">
-                      {metrics.avg_tests_per_seif.toFixed(1)}
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-muted-foreground">
-                      Machloket/Seif
-                    </span>
-                    <span className="font-medium">
-                      {metrics.machloket_per_seif.toFixed(2)}
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-muted-foreground">
-                      Checklist Completion
-                    </span>
-                    <span className="font-medium">
-                      {metrics.avg_checklist_completion.toFixed(0)}%
-                    </span>
-                  </div>
-                  <div className="border-t pt-3 flex gap-2">
-                    <Badge className="bg-status-success">
-                      {metrics.total_approved} Approved
-                    </Badge>
-                    <Badge className="bg-status-info">
-                      {metrics.total_in_progress} In Progress
-                    </Badge>
-                    {metrics.total_rejected > 0 && (
-                      <Badge className="bg-status-error">
-                        {metrics.total_rejected} Rejected
-                      </Badge>
-                    )}
-                  </div>
+                <div className="p-3">
+                  <ListSkeleton rows={5} />
                 </div>
               ) : (
-                <div className="text-center py-4 text-muted-foreground">
-                  No metrics available
-                </div>
+                <QualityMetrics data={qualityData} />
               )}
-            </CardContent>
-          </Card>
+            </div>
 
-          {/* Activity Timeline */}
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-semibold">Activity Timeline</CardTitle>
-            </CardHeader>
-            <CardContent>
+            {/* Activity Timeline */}
+            <div className="border-r">
               {timelineLoading ? (
-                <ListSkeleton rows={5} showIcon />
-              ) : timeline && timeline.length > 0 ? (
-                <div className="space-y-2">
-                  {/* Bar chart representation */}
-                  <div className="flex items-end gap-px h-24">
-                    {timeline.map((entry) => {
-                      const total = entry.created + entry.approved
-                      const maxVal = Math.max(
-                        ...timeline.map((e) => e.created + e.approved),
-                        1
-                      )
-                      const heightPercent = (total / maxVal) * 100
-                      const approvedPercent =
-                        total > 0 ? (entry.approved / total) * 100 : 0
-                      return (
-                        <TooltipProvider key={entry.date}>
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <div
-                                className="flex-1 min-w-[4px] rounded-t flex flex-col justify-end overflow-hidden cursor-default"
-                                style={{ height: `${heightPercent}%` }}
-                              >
-                                {entry.approved > 0 && (
-                                  <div
-                                    className="bg-status-success"
-                                    style={{ height: `${approvedPercent}%` }}
-                                  />
-                                )}
-                                {entry.created > 0 && (
-                                  <div
-                                    className="bg-status-info"
-                                    style={{
-                                      height: `${100 - approvedPercent}%`,
-                                    }}
-                                  />
-                                )}
-                              </div>
-                            </TooltipTrigger>
-                            <TooltipContent>
-                              <div className="text-xs">
-                                <div className="font-medium">{entry.date}</div>
-                                <div>Created: {entry.created}</div>
-                                <div>Approved: {entry.approved}</div>
-                              </div>
-                            </TooltipContent>
-                          </Tooltip>
-                        </TooltipProvider>
-                      )
-                    })}
-                  </div>
-
-                  {/* Legend */}
-                  <div className="flex gap-3 text-xs pt-1 border-t">
-                    <div className="flex items-center gap-1">
-                      <div className="w-3 h-3 rounded bg-status-info" />
-                      <span>Created</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <div className="w-3 h-3 rounded bg-status-success" />
-                      <span>Approved</span>
-                    </div>
-                    <span className="ml-auto text-muted-foreground">
-                      Last {timeline.length} days
-                    </span>
-                  </div>
+                <div className="p-3">
+                  <PanelSkeleton blocks={1} />
                 </div>
               ) : (
-                <div className="text-center py-4 text-muted-foreground text-sm">
-                  No activity recorded yet
-                </div>
+                <ActivityTimeline data={timelineData} />
               )}
-            </CardContent>
-          </Card>
+            </div>
+
+            {/* Seif Details */}
+            <div>
+              {simanLoading && selectedSeif ? (
+                <div className="p-3">
+                  <ListSkeleton rows={4} />
+                </div>
+              ) : (
+                <SeifDetails
+                  seif={seifDetailsData}
+                  onOpenSession={handleOpenSession}
+                  onOpenSource={handleOpenSource}
+                />
+              )}
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </TooltipProvider>
   )
 }
 
