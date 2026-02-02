@@ -250,25 +250,25 @@ export function SessionDetailView({ sessionId }: SessionDetailViewProps) {
 
         {/* Main content */}
         <main className="flex-1 min-w-0 overflow-y-auto p-4 space-y-4">
-          {/* Current Phase Card + Artifacts in a row on larger screens */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {/* Current Phase Details */}
-            <CurrentPhaseCard
-              phase={session.phase}
-              status={currentPhaseStatus}
-              artifacts={mappedArtifacts.map((a) => a.path)}
-              // metrics not available in current GraphQL schema - omitted for now
-            />
+          {/* Current Phase Details - unified section with status + artifacts */}
+          <article className="rounded-lg border bg-card p-3">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {/* Status and phase-specific metrics */}
+              <CurrentPhaseCard
+                phase={session.phase}
+                status={currentPhaseStatus}
+                artifacts={mappedArtifacts.map((a) => a.path)}
+                // metrics not available in current GraphQL schema - omitted for now
+              />
 
-            {/* Artifacts List */}
-            <article className="rounded-lg border bg-card p-3">
+              {/* Artifacts List */}
               <ArtifactsList
                 artifacts={mappedArtifacts}
                 showOpenAll={false}
                 // onFileOpen not implemented - read-only view
               />
-            </article>
-          </div>
+            </div>
+          </article>
 
           {/* Metrics Grid */}
           <MetricsGrid
