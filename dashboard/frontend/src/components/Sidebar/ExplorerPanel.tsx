@@ -1,6 +1,6 @@
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Input } from '@/components/ui/input'
-import { Search, ChevronDown, FolderOpen, Globe, FileText, BarChart3 } from 'lucide-react'
+import { Search, ChevronDown, FolderOpen, FileText, BarChart3 } from 'lucide-react'
 import {
   Collapsible,
   CollapsibleContent,
@@ -9,7 +9,6 @@ import {
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { FileExplorer } from './FileExplorer'
-import { WorldsPanel } from './WorldsPanel'
 import { SessionsPanel } from './SessionsPanel'
 import { CoverageSummary } from './CoverageSummary'
 
@@ -61,10 +60,6 @@ export function ExplorerPanel({ onFileSelect, onSessionSelect }: ExplorerPanelPr
       <ScrollArea className="flex-1">
         <Section title="Explorer" icon={<FolderOpen className="size-3.5" />}>
           <FileExplorer onFileSelect={onFileSelect} filterQuery={searchQuery} />
-        </Section>
-
-        <Section title="Worlds" icon={<Globe className="size-3.5" />}>
-          <WorldsPanel />
         </Section>
 
         <Section title="Sessions" icon={<FileText className="size-3.5" />}>
