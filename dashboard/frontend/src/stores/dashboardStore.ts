@@ -102,6 +102,7 @@ export const useDashboardStore = create<DashboardState>()(
         sidebarCollapsed: state.sidebarCollapsed,
         terminalCollapsed: state.terminalCollapsed,
         lastSavedAt: state.lastSavedAt,
+        activeSessionId: state.activeSessionId,
       }),
     }
   )
