@@ -15,7 +15,10 @@ import { ConnectionBanner } from '@/components/ConnectionBanner'
 import { FileExplorer } from '@/components/Sidebar/FileExplorer'
 import { SessionsPanel } from '@/components/Sidebar/SessionsPanel'
 import { CoverageSummary } from '@/components/Sidebar/CoverageSummary'
+import { CoverageNavigation } from '@/components/Sidebar/CoverageNavigation'
 import { WorldsPanel } from '@/components/Sidebar/WorldsPanel'
+import { SidebarSection } from '@/components/Sidebar/SidebarSection'
+import { TestsPanel } from '@/components/Sidebar/TestsPanel'
 import { EditorTabs } from '@/components/Editor/EditorTabs'
 import { BottomPanel } from '@/components/BottomPanel/BottomPanel'
 import { EditorContent } from '@/components/Editor/EditorContent'
@@ -59,7 +62,7 @@ export function AppShell() {
   const [currentView, setCurrentView] = useState<View>('query')
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false)
-  const [activePanel, setActivePanel] = useState<PanelId>('explorer')
+const [activePanel, setActivePanel] = useState<PanelId>('session')
   const { currentWorld, setCurrentWorld, currentReference, terminalCollapsed, terminalMaximized, toggleTerminalMaximize, activeSessionId, setActiveSessionId } = useDashboardStore()
   const { tabs, activeTabId, openFile, closeTab, setActiveTab } = useEditorStore()
 
@@ -174,27 +177,38 @@ export function AppShell() {
 
   useKeyboardShortcuts(shortcuts)
 
-  // Sidebar content for each panel
+  // Sidebar content for each panel - all use consistent SidebarSection pattern
   const sidebarContent: Partial<Record<PanelId, React.ReactNode>> = {
-    explorer: <FileExplorer onFileSelect={handleFileSelect} />,
-    tests: (
-      <div className="p-4">
-        <h3 className="font-semibold mb-2">Tests</h3>
+    explorer: (
+      <SidebarSection title="Explorer">
         <FileExplorer onFileSelect={handleFileSelect} />
-      </div>
+      </SidebarSection>
+    ),
+    tests: (
+      <SidebarSection title="Tests">
+        <TestsPanel />
+      </SidebarSection>
     ),
     session: <SessionsPanel onSessionSelect={handleSessionSelect} />,
     coverage: (
-      <div className="p-4 space-y-4">
-        <h3 className="font-semibold">Coverage</h3>
-        <CoverageSummary />
+      <div className="flex flex-col h-full">
+        {/* Navigation section */}
+        <SidebarSection title="Coverage" className="flex-1 min-h-0">
+          <CoverageNavigation />
+        </SidebarSection>
+        {/* Summary section */}
+        <div className="shrink-0 border-t">
+          <div className="p-3 border-b">
+            <h3 className="text-sm font-semibold">Quick Stats</h3>
+          </div>
+          <CoverageSummary />
+        </div>
       </div>
     ),
     ontology: (
-      <div className="p-4 space-y-4">
-        <h3 className="font-semibold mb-2">Ontology</h3>
+      <SidebarSection title="Ontology">
         <WorldsPanel />
-      </div>
+      </SidebarSection>
     ),
   }
 
@@ -203,12 +217,7 @@ export function AppShell() {
       <IDELayout
         header={
           <>
-            <Header
-              currentReference={currentReference}
-              currentWorld={currentWorld}
-              onWorldChange={setCurrentWorld}
-              onShowShortcuts={handleShowShortcuts}
-            />
+            <Header onShowShortcuts={handleShowShortcuts} />
             <ConnectionBanner />
           </>
         }

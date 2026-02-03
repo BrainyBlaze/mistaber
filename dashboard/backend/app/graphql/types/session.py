@@ -18,6 +18,18 @@ class Phase(Enum):
     COMMIT = "commit"
 
 
+@strawberry.enum
+class SessionStatus(Enum):
+    """Session lifecycle status."""
+
+    INITIALIZING = "initializing"
+    READY = "ready"
+    ACTIVE = "active"
+    PAUSED = "paused"
+    COMPLETED = "completed"
+    ERROR = "error"
+
+
 @strawberry.type
 class Checkpoint:
     """A checkpoint marking completion of a phase."""
@@ -38,11 +50,28 @@ class Artifact:
 
 @strawberry.type
 class Session:
-    """An encoding session tracking workflow through phases."""
+    """An encoding session with isolated git worktree and terminal."""
 
     id: str
+    name: str
     seif: str
     phase: Phase
+    status: SessionStatus
     checkpoints: List[Checkpoint]
     artifacts: List[Artifact]
     created_at: datetime
+
+    # Git worktree info
+    branch_name: Optional[str] = None
+    worktree_path: Optional[str] = None
+
+    # Terminal info
+    terminal_id: Optional[str] = None
+    terminal_active: bool = False
+
+    # Claude Code agent info
+    agent_pid: Optional[int] = None
+    agent_active: bool = False
+
+    # Error info
+    error_message: Optional[str] = None

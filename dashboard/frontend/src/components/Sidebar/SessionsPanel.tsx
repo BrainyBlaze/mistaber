@@ -1,7 +1,8 @@
 /**
  * SessionsPanel - Sidebar panel showing session list with create button.
  *
- * Displays session list with encoding reference and current phase.
+ * Displays session list with name, phase, and status indicators.
+ * Sessions have their own git worktree, terminal, and Claude Code agent.
  * Uses GraphQL via useSessions hook.
  * Clicking a session opens it in the editor area.
  */
@@ -12,7 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { cn } from "@/lib/utils"
 import { useSessions, useCreateSession } from "@/hooks/useGraphQL"
-import type { GqlSession, Phase } from "@/lib/graphql-operations"
+import type { GqlSession, Phase, SessionStatus } from "@/lib/graphql-operations"
 import {
   Play,
   Pause,
@@ -22,6 +23,9 @@ import {
   AlertCircle,
   Plus,
   FileText,
+  Terminal,
+  GitBranch,
+  Loader2,
 } from "lucide-react"
 
 const PHASE_CONFIG: Record<Phase, { icon: typeof Play; color: string; label: string }> = {
@@ -30,6 +34,15 @@ const PHASE_CONFIG: Record<Phase, { icon: typeof Play; color: string; label: str
   VALIDATE: { icon: Play, color: 'text-blue-500', label: 'Validate' },
   REVIEW: { icon: Pause, color: 'text-purple-500', label: 'Review' },
   COMMIT: { icon: CheckCircle, color: 'text-green-500', label: 'Done' },
+}
+
+const STATUS_CONFIG: Record<SessionStatus, { color: string; label: string }> = {
+  INITIALIZING: { color: 'text-yellow-500', label: 'Starting...' },
+  READY: { color: 'text-green-500', label: 'Ready' },
+  ACTIVE: { color: 'text-blue-500', label: 'Active' },
+  PAUSED: { color: 'text-slate-400', label: 'Paused' },
+  COMPLETED: { color: 'text-green-500', label: 'Done' },
+  ERROR: { color: 'text-red-500', label: 'Error' },
 }
 
 function getPhaseVariant(
@@ -58,10 +71,9 @@ export function SessionsPanel({ activeSessionId, onSessionSelect, className }: S
   const createSession = useCreateSession()
 
   const handleCreateSession = () => {
-    // For now, prompt for seif or use a default
-    const seif = prompt('Enter seif reference (e.g., YD 87:3):')
-    if (seif) {
-      createSession.mutate(seif)
+    const name = prompt('Enter session name:')
+    if (name && name.trim()) {
+      createSession.mutate(name.trim())
     }
   }
 
@@ -124,28 +136,61 @@ export function SessionsPanel({ activeSessionId, onSessionSelect, className }: S
         ) : (
           <div className="py-1 px-2 space-y-0.5">
             {sessions.map((session) => {
-              const config = PHASE_CONFIG[session.phase]
-              const Icon = config.icon
+              const phaseConfig = PHASE_CONFIG[session.phase]
+              const statusConfig = STATUS_CONFIG[session.status]
+              const PhaseIcon = phaseConfig.icon
               const isActive = session.id === activeSessionId
+              const hasError = session.status === 'ERROR'
+              const isInitializing = session.status === 'INITIALIZING'
 
               return (
                 <button
                   key={session.id}
                   onClick={() => onSessionSelect?.(session)}
                   className={cn(
-                    "flex items-center gap-2 w-full px-2 py-1.5 rounded-sm text-left",
+                    "flex flex-col gap-1 w-full px-2 py-2 rounded-sm text-left",
                     "hover:bg-accent transition-colors",
-                    isActive && "bg-accent"
+                    isActive && "bg-accent",
+                    hasError && "border-l-2 border-red-500"
                   )}
                 >
-                  <Icon className={cn("size-3.5 shrink-0", config.color)} />
-                  <span className="flex-1 text-xs truncate font-mono">{session.seif}</span>
-                  <Badge
-                    variant={getPhaseVariant(session.phase)}
-                    className="text-[10px] px-1.5 py-0"
-                  >
-                    {config.label}
-                  </Badge>
+                  {/* Top row: name and phase badge */}
+                  <div className="flex items-center gap-2 w-full">
+                    {isInitializing ? (
+                      <Loader2 className="size-3.5 shrink-0 text-yellow-500 animate-spin" />
+                    ) : (
+                      <PhaseIcon className={cn("size-3.5 shrink-0", phaseConfig.color)} />
+                    )}
+                    <span className="flex-1 text-xs truncate font-medium">{session.name}</span>
+                    <Badge
+                      variant={hasError ? "destructive" : getPhaseVariant(session.phase)}
+                      className="text-[10px] px-1.5 py-0"
+                    >
+                      {hasError ? 'Error' : phaseConfig.label}
+                    </Badge>
+                  </div>
+
+                  {/* Bottom row: status indicators */}
+                  <div className="flex items-center gap-2 pl-5 text-[10px] text-muted-foreground">
+                    {session.branchName && (
+                      <span className="flex items-center gap-0.5" title={session.branchName}>
+                        <GitBranch className="size-2.5" />
+                        <span className="truncate max-w-16">
+                          {session.branchName.replace('session/', '')}
+                        </span>
+                      </span>
+                    )}
+                    {session.terminalActive && (
+                      <span className="flex items-center gap-0.5 text-green-500" title="Terminal active">
+                        <Terminal className="size-2.5" />
+                      </span>
+                    )}
+                    {session.errorMessage && (
+                      <span className="flex items-center gap-0.5 text-red-500" title={session.errorMessage}>
+                        <AlertCircle className="size-2.5" />
+                      </span>
+                    )}
+                  </div>
                 </button>
               )
             })}

@@ -8,6 +8,8 @@
  * - Quality metrics panel
  * - Activity timeline
  * - Selected seif details
+ *
+ * Data comes from corpus-manifest.yaml via GraphQL backend.
  */
 
 import { useState, useMemo, useCallback } from "react"
@@ -30,140 +32,234 @@ import type {
   ActivityTimelineData,
   SeifDetailsData,
 } from "@/components/CoverageView"
-import {
-  useCoverageProgress,
-  useCoverageSections,
-  useHeatmapData,
-  useQualityMetrics,
-  useSimanDetails,
-  useActivityTimeline,
-} from "@/hooks/useEngine"
+import { useCorpusCoverage } from "@/hooks/useGraphQL"
+import type { CorpusCoverage, CorpusSection, EncodedSeif } from "@/lib/graphql-operations"
 import { useDashboardStore } from "@/stores/dashboardStore"
-import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
 import { PanelSkeleton } from "@/components/skeletons/PanelSkeleton"
 import { downloadJson } from "@/lib/download"
 import { exportCoveragePDF } from "@/lib/pdf-export"
 import { exportAsYAML } from "@/lib/yaml-export"
-import type { HeatmapSiman, SectionProgress, TimelineEntry } from "@/lib/api"
 
 // =============================================================================
-// Data Mapping Helpers
+// Data Mapping Helpers (GraphQL to Component Props)
 // =============================================================================
 
 /**
- * Map API progress data to CoverageHeader stats.
+ * Map GraphQL corpus coverage to CoverageHeader stats.
  */
-function mapProgressToStats(
-  progress: { simanim_encoded: number; simanim_total: number; seifim_encoded: number; seifim_total: number } | undefined,
-  metrics: { total_approved: number; total_in_progress: number; total_rejected: number } | undefined
-): CoverageStats {
-  if (!progress) {
+function mapCoverageToStats(coverage: CorpusCoverage | undefined): CoverageStats {
+  if (!coverage) {
     return {
       total: 0,
       encoded: 0,
       approved: 0,
-      inReview: metrics?.total_rejected ?? 0, // rejected serves as "in review" in the current API
-      inProgress: metrics?.total_in_progress ?? 0,
+      inReview: 0,
+      inProgress: 0,
       notStarted: 0,
     }
   }
 
+  const { progress, encodedSeifim } = coverage
+  // Estimate total seifim (rough average of 10 per siman across all sections)
+  const estimatedTotal = coverage.sections.reduce((sum, s) => sum + s.totalSeifim, 0)
+
+  // Count by status from encoded seifim
+  const statusCounts = encodedSeifim.reduce(
+    (acc, seif) => {
+      const status = seif.status.toLowerCase()
+      if (status === 'complete' || status === 'approved') acc.approved++
+      else if (status === 'review' || status === 'in_review') acc.inReview++
+      else if (status === 'active' || status === 'in_progress') acc.inProgress++
+      return acc
+    },
+    { approved: 0, inReview: 0, inProgress: 0 }
+  )
+
   return {
-    total: progress.seifim_total,
-    encoded: progress.seifim_encoded,
-    approved: metrics?.total_approved ?? 0,
-    inReview: metrics?.total_rejected ?? 0,
-    inProgress: metrics?.total_in_progress ?? 0,
-    notStarted: progress.seifim_total - progress.seifim_encoded,
+    total: estimatedTotal,
+    encoded: progress.totalSeifimEncoded,
+    approved: statusCounts.approved,
+    inReview: statusCounts.inReview,
+    inProgress: statusCounts.inProgress,
+    notStarted: estimatedTotal - progress.totalSeifimEncoded,
   }
 }
 
 /**
- * Map API sections to SectionChips sections.
+ * Map GraphQL sections to SectionChips sections.
  */
-function mapSectionsToChips(sections: SectionProgress[] | undefined): Section[] {
+function mapSectionsToChips(sections: CorpusSection[] | undefined): Section[] {
   if (!sections) return []
 
-  return sections.map((s) => {
-    // Parse siman_range like "69-111" into tuple
-    const rangeParts = s.siman_range.split("-").map((n) => parseInt(n.trim(), 10))
-    const simanRange: [number, number] = [rangeParts[0] || 0, rangeParts[1] || rangeParts[0] || 0]
-
-    return {
-      id: s.id,
-      name: s.name,
-      hebrewName: s.name_hebrew,
-      simanRange,
-    }
-  })
-}
-
-/**
- * Map API heatmap data to CoverageHeatmap rows.
- */
-function mapHeatmapToRows(heatmap: HeatmapSiman[] | undefined): HeatmapRow[] {
-  if (!heatmap) return []
-
-  return heatmap.map((siman) => ({
-    siman: siman.siman,
-    seifim: siman.seifim.map((s) => ({
-      siman: siman.siman,
-      seif: s.seif,
-      status: s.status as HeatmapSeifStatus,
-      sessionId: undefined, // API doesn't provide this at heatmap level
-    })),
+  return sections.map((s) => ({
+    id: s.id,
+    name: s.name,
+    hebrewName: s.nameHebrew,
+    simanRange: [s.simanStart, s.simanEnd] as [number, number],
   }))
 }
 
 /**
- * Map API quality metrics to QualityMetrics data.
+ * Build heatmap data from encoded seifim, filtered by section.
  */
-function mapQualityMetrics(
-  metrics: {
-    test_coverage_percent: number
-    avg_tests_per_seif: number
-    machloket_per_seif: number
-    avg_review_time_min: number
-    avg_checklist_completion: number
-    total_approved: number
-    total_in_progress: number
-    total_rejected: number
-  } | undefined
-): QualityMetricsData | undefined {
-  if (!metrics) return undefined
+function buildHeatmapRows(
+  encodedSeifim: EncodedSeif[] | undefined,
+  sections: CorpusSection[] | undefined,
+  selectedSection: string | null
+): HeatmapRow[] {
+  if (!sections || sections.length === 0) {
+    return []
+  }
+
+  // Determine siman range based on selected section
+  let simanStart = 69
+  let simanEnd = 111
+  if (selectedSection) {
+    const section = sections.find(s => s.id === selectedSection)
+    if (section) {
+      simanStart = section.simanStart
+      simanEnd = section.simanEnd
+    }
+  } else {
+    // Use full range from all sections
+    simanStart = Math.min(...sections.map(s => s.simanStart))
+    simanEnd = Math.max(...sections.map(s => s.simanEnd))
+  }
+
+  // Build a map of encoded seifim by siman
+  const encodedBySiman = new Map<number, Map<number, EncodedSeif>>()
+  for (const seif of encodedSeifim ?? []) {
+    if (seif.siman >= simanStart && seif.siman <= simanEnd) {
+      if (!encodedBySiman.has(seif.siman)) {
+        encodedBySiman.set(seif.siman, new Map())
+      }
+      if (seif.seif !== null) {
+        encodedBySiman.get(seif.siman)!.set(seif.seif, seif)
+      }
+    }
+  }
+
+  // Build rows for each siman in range
+  const rows: HeatmapRow[] = []
+  for (let siman = simanStart; siman <= simanEnd; siman++) {
+    const simanSeifim = encodedBySiman.get(siman) ?? new Map()
+    // Estimate 10 seifim per siman (typical average)
+    const estimatedSeifCount = 10
+    const seifim: Seif[] = []
+
+    for (let seif = 1; seif <= estimatedSeifCount; seif++) {
+      const encoded = simanSeifim.get(seif)
+      let status: HeatmapSeifStatus = 'not_started'
+      if (encoded) {
+        const s = encoded.status.toLowerCase()
+        if (s === 'complete' || s === 'approved') status = 'approved'
+        else if (s === 'review' || s === 'in_review') status = 'in_review'
+        else if (s === 'active' || s === 'in_progress') status = 'in_progress'
+        else status = 'in_progress' // Default encoded seifim to in_progress
+      }
+      seifim.push({
+        siman,
+        seif,
+        status,
+        sessionId: encoded?.sessionId ?? undefined,
+      })
+    }
+    rows.push({ siman, seifim })
+  }
+
+  return rows
+}
+
+/**
+ * Derive quality metrics from encoded seifim.
+ */
+function deriveQualityMetrics(encodedSeifim: EncodedSeif[] | undefined): QualityMetricsData | undefined {
+  if (!encodedSeifim || encodedSeifim.length === 0) return undefined
+
+  // Calculate metrics from available data
+  let totalTests = 0
+  let seifimWithTests = 0
+  let totalRules = 0
+
+  for (const seif of encodedSeifim) {
+    if (seif.testsTotal !== null && seif.testsTotal > 0) {
+      totalTests += seif.testsTotal
+      seifimWithTests++
+    }
+    if (seif.rulesCount !== null) {
+      totalRules += seif.rulesCount
+    }
+  }
+
+  const avgTestsPerSeif = seifimWithTests > 0 ? totalTests / seifimWithTests : 0
+
+  // Count by status
+  const statusCounts = encodedSeifim.reduce(
+    (acc, seif) => {
+      const status = seif.status.toLowerCase()
+      if (status === 'complete' || status === 'approved') acc.approved++
+      else if (status === 'review' || status === 'in_review') acc.inReview++
+      else acc.rejected++ // Use rejected for other statuses
+      return acc
+    },
+    { approved: 0, inReview: 0, rejected: 0 }
+  )
+
+  // Calculate test pass rate as "coverage"
+  let passed = 0
+  let total = 0
+  for (const seif of encodedSeifim) {
+    if (seif.testsPassed !== null && seif.testsTotal !== null) {
+      passed += seif.testsPassed
+      total += seif.testsTotal
+    }
+  }
+  const testCoverage = total > 0 ? (passed / total) * 100 : 0
 
   return {
-    testCoverage: metrics.test_coverage_percent,
-    testsPerSeif: metrics.avg_tests_per_seif,
-    machloketPerSeif: metrics.machloket_per_seif,
-    avgReviewMinutes: metrics.avg_review_time_min,
-    checklistCompletion: metrics.avg_checklist_completion,
-    statusCounts: {
-      approved: metrics.total_approved,
-      inReview: metrics.total_in_progress, // Map in_progress to inReview for display
-      rejected: metrics.total_rejected,
-    },
+    testCoverage,
+    testsPerSeif: avgTestsPerSeif,
+    machloketPerSeif: 0, // Not available in manifest
+    avgReviewMinutes: 0, // Not available in manifest
+    checklistCompletion: statusCounts.approved > 0 ? 100 : 0,
+    statusCounts,
   }
 }
 
 /**
- * Map API timeline data to ActivityTimeline data.
+ * Derive activity timeline from encoded seifim dates.
  */
-function mapTimelineData(timeline: TimelineEntry[] | undefined): ActivityTimelineData | undefined {
-  if (!timeline || timeline.length === 0) return undefined
+function deriveTimelineData(encodedSeifim: EncodedSeif[] | undefined): ActivityTimelineData | undefined {
+  if (!encodedSeifim || encodedSeifim.length === 0) return undefined
 
-  const daily = timeline.map((e) => ({
-    date: e.date,
-    created: e.created,
-    approved: e.approved,
-  }))
+  // Group by encoded_date
+  const byDate = new Map<string, { created: number; approved: number }>()
+  for (const seif of encodedSeifim) {
+    if (seif.encodedDate) {
+      const date = seif.encodedDate.slice(0, 10) // YYYY-MM-DD
+      if (!byDate.has(date)) {
+        byDate.set(date, { created: 0, approved: 0 })
+      }
+      const entry = byDate.get(date)!
+      entry.created++
+      if (seif.status.toLowerCase() === 'complete' || seif.status.toLowerCase() === 'approved') {
+        entry.approved++
+      }
+    }
+  }
 
-  // Calculate stats
+  if (byDate.size === 0) return undefined
+
+  // Sort by date
+  const daily = Array.from(byDate.entries())
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([date, counts]) => ({ date, ...counts }))
+
   const totalCreated = daily.reduce((sum, d) => sum + d.created, 0)
   const avgPerDay = daily.length > 0 ? totalCreated / daily.length : 0
 
   // Find peak day
-  let peak = { count: 0, date: "" }
+  let peak = { count: 0, date: '' }
   for (const day of daily) {
     const total = day.created + day.approved
     if (total > peak.count) {
@@ -171,21 +267,11 @@ function mapTimelineData(timeline: TimelineEntry[] | undefined): ActivityTimelin
     }
   }
 
-  // Calculate streak (consecutive days with activity from most recent)
-  let currentStreak = 0
-  for (let i = daily.length - 1; i >= 0; i--) {
-    if (daily[i].created + daily[i].approved > 0) {
-      currentStreak++
-    } else {
-      break
-    }
-  }
-
   return {
     daily,
     avgPerDay,
     peak,
-    currentStreak,
+    currentStreak: daily.length, // Simplified: count of days with activity
   }
 }
 
@@ -194,52 +280,53 @@ function mapTimelineData(timeline: TimelineEntry[] | undefined): ActivityTimelin
 // =============================================================================
 
 export function CoverageView() {
-  const { setCurrentReference } = useDashboardStore()
-  const [selectedSection, setSelectedSection] = useState<string | null>(null)
+  const { setCurrentReference, selectedCoverageSection, setSelectedCoverageSection } = useDashboardStore()
+  // Use store's section selection, synced with sidebar navigation
+  const selectedSection = selectedCoverageSection
   const [selectedSeif, setSelectedSeif] = useState<Seif | null>(null)
 
-  // Fetch coverage data
-  const { data: progress, refetch: refetchProgress, isFetching: isProgressFetching } = useCoverageProgress()
-  const { data: sections, isLoading: sectionsLoading, refetch: refetchSections } = useCoverageSections()
-  const { data: heatmap, isLoading: heatmapLoading, refetch: refetchHeatmap } = useHeatmapData(selectedSection ?? undefined)
-  const { data: metrics, isLoading: metricsLoading, refetch: refetchMetrics } = useQualityMetrics()
-  const { data: simanDetails, isLoading: simanLoading } = useSimanDetails(selectedSeif?.siman ?? null)
-  const { data: timeline, isLoading: timelineLoading, refetch: refetchTimeline } = useActivityTimeline(30)
+  // Fetch corpus coverage from GraphQL (reads corpus-manifest.yaml)
+  const { data: coverage, isLoading, isFetching, refetch } = useCorpusCoverage()
 
   // Check if any data is refreshing
-  const isRefreshing = isProgressFetching
+  const isRefreshing = isFetching
 
-  // Map data to component props
-  const stats = useMemo(() => mapProgressToStats(progress, metrics), [progress, metrics])
-  const sectionChips = useMemo(() => mapSectionsToChips(sections), [sections])
-  const heatmapRows = useMemo(() => mapHeatmapToRows(heatmap), [heatmap])
-  const qualityData = useMemo(() => mapQualityMetrics(metrics), [metrics])
-  const timelineData = useMemo(() => mapTimelineData(timeline), [timeline])
+  // Map GraphQL data to component props
+  const stats = useMemo(() => mapCoverageToStats(coverage), [coverage])
+  const sectionChips = useMemo(() => mapSectionsToChips(coverage?.sections), [coverage?.sections])
+  const heatmapRows = useMemo(
+    () => buildHeatmapRows(coverage?.encodedSeifim, coverage?.sections, selectedSection),
+    [coverage?.encodedSeifim, coverage?.sections, selectedSection]
+  )
+  const qualityData = useMemo(() => deriveQualityMetrics(coverage?.encodedSeifim), [coverage?.encodedSeifim])
+  const timelineData = useMemo(() => deriveTimelineData(coverage?.encodedSeifim), [coverage?.encodedSeifim])
 
   // Map selected seif to SeifDetails data
   const seifDetailsData = useMemo((): SeifDetailsData | null => {
     if (!selectedSeif) return null
 
-    // Get additional data from simanDetails if available
-    const seifInfo = simanDetails?.seifim.find((s) => s.seif === selectedSeif.seif)
+    // Find the encoded seif from coverage data
+    const encodedSeif = coverage?.encodedSeifim.find(
+      (s) => s.siman === selectedSeif.siman && s.seif === selectedSeif.seif
+    )
+
+    // Build Sefaria reference URL
+    const reference = `Shulchan Arukh, Yoreh De'ah ${selectedSeif.siman}:${selectedSeif.seif}`
+    const sefariaUrl = `https://www.sefaria.org/${encodeURIComponent(reference)}`
 
     return {
       siman: selectedSeif.siman,
       seif: selectedSeif.seif,
       status: selectedSeif.status,
-      sessionId: seifInfo?.session_id ?? selectedSeif.sessionId,
-      sefariaUrl: seifInfo?.reference ? `https://www.sefaria.org/${encodeURIComponent(seifInfo.reference)}` : undefined,
+      sessionId: encodedSeif?.sessionId ?? selectedSeif.sessionId,
+      sefariaUrl,
     }
-  }, [selectedSeif, simanDetails])
+  }, [selectedSeif, coverage?.encodedSeifim])
 
   // Handlers
   const handleRefresh = useCallback(() => {
-    refetchProgress()
-    refetchSections()
-    refetchHeatmap()
-    refetchMetrics()
-    refetchTimeline()
-  }, [refetchProgress, refetchSections, refetchHeatmap, refetchMetrics, refetchTimeline])
+    refetch()
+  }, [refetch])
 
   const handleExport = useCallback(
     (format: "json" | "pdf" | "yaml") => {
@@ -247,11 +334,9 @@ export function CoverageView() {
         export_type: "coverage",
         export_version: "1.0",
         exported_at: new Date().toISOString(),
-        progress: progress ?? null,
-        sections: sections ?? [],
-        metrics: metrics ?? null,
-        heatmap: heatmap ?? [],
-        timeline: timeline ?? [],
+        progress: coverage?.progress ?? null,
+        sections: coverage?.sections ?? [],
+        encodedSeifim: coverage?.encodedSeifim ?? [],
       }
       const timestamp = new Date().toISOString().slice(0, 10)
 
@@ -262,23 +347,23 @@ export function CoverageView() {
         case "pdf":
           exportCoveragePDF({
             progress: {
-              total_simanim: progress?.simanim_total ?? 0,
-              encoded_simanim: progress?.simanim_encoded ?? 0,
-              total_seifim: progress?.seifim_total ?? 0,
-              approved_seifim: metrics?.total_approved ?? 0,
-              in_review_seifim: metrics?.total_rejected ?? 0,
-              in_progress_seifim: metrics?.total_in_progress ?? 0,
+              total_simanim: coverage?.progress.totalSimanimStarted ?? 0,
+              encoded_simanim: coverage?.progress.totalSimanimStarted ?? 0,
+              total_seifim: stats.total,
+              approved_seifim: stats.approved,
+              in_review_seifim: stats.inReview,
+              in_progress_seifim: stats.inProgress,
             },
             quality_metrics: {
-              test_coverage: metrics?.test_coverage_percent ?? 0,
-              avg_tests_per_seif: metrics?.avg_tests_per_seif ?? 0,
-              machloket_per_seif: metrics?.machloket_per_seif ?? 0,
+              test_coverage: qualityData?.testCoverage ?? 0,
+              avg_tests_per_seif: qualityData?.testsPerSeif ?? 0,
+              machloket_per_seif: qualityData?.machloketPerSeif ?? 0,
             },
-            sections: (sections ?? []).map((s) => ({
+            sections: (coverage?.sections ?? []).map((s) => ({
               name: s.name,
-              range: s.siman_range,
+              range: s.simanRange,
               progress_pct: s.percent,
-              siman_count: s.seifim_total ?? 0,
+              siman_count: s.totalSeifim,
             })),
           })
           break
@@ -287,13 +372,13 @@ export function CoverageView() {
           break
       }
     },
-    [progress, sections, metrics, heatmap, timeline]
+    [coverage, stats, qualityData]
   )
 
   const handleSectionChange = useCallback((sectionId: string | null) => {
-    setSelectedSection(sectionId)
+    setSelectedCoverageSection(sectionId)
     setSelectedSeif(null) // Clear selection when changing section
-  }, [])
+  }, [setSelectedCoverageSection])
 
   const handleSeifSelect = useCallback((seif: Seif | null) => {
     setSelectedSeif(seif)
@@ -309,7 +394,7 @@ export function CoverageView() {
   )
 
   const handleOpenSession = useCallback(
-    (sessionId: string) => {
+    (_sessionId: string) => {
       // Navigate to session - for now, set reference which triggers session view
       if (selectedSeif) {
         const reference = `YD ${selectedSeif.siman}:${selectedSeif.seif}`
@@ -324,9 +409,7 @@ export function CoverageView() {
   }, [])
 
   // Loading state
-  const isInitialLoading = sectionsLoading && heatmapLoading && metricsLoading && timelineLoading
-
-  if (isInitialLoading) {
+  if (isLoading) {
     return (
       <div className="flex flex-col h-full">
         <PanelSkeleton blocks={1} />
@@ -350,70 +433,44 @@ export function CoverageView() {
 
         {/* Section Chips */}
         <div className="px-4 py-3 border-b">
-          {sectionsLoading ? (
-            <ListSkeleton rows={1} />
-          ) : (
-            <SectionChips
-              sections={sectionChips}
-              selectedSection={selectedSection}
-              onSectionChange={handleSectionChange}
-            />
-          )}
+          <SectionChips
+            sections={sectionChips}
+            selectedSection={selectedSection}
+            onSectionChange={handleSectionChange}
+          />
         </div>
 
         {/* Main Content Area */}
         <div className="flex-1 flex flex-col min-h-0 overflow-y-auto">
           {/* Heatmap (Hero) */}
           <div className="flex-1 p-4 overflow-auto min-h-[300px]">
-            {heatmapLoading ? (
-              <PanelSkeleton blocks={3} />
-            ) : (
-              <CoverageHeatmap
-                rows={heatmapRows}
-                selectedSeif={selectedSeif ? { siman: selectedSeif.siman, seif: selectedSeif.seif } : null}
-                onSeifSelect={handleSeifSelect}
-                onSeifDoubleClick={handleSeifDoubleClick}
-              />
-            )}
+            <CoverageHeatmap
+              rows={heatmapRows}
+              selectedSeif={selectedSeif ? { siman: selectedSeif.siman, seif: selectedSeif.seif } : null}
+              onSeifSelect={handleSeifSelect}
+              onSeifDoubleClick={handleSeifDoubleClick}
+            />
           </div>
 
           {/* Bottom Panel - Three Columns */}
           <div className="border-t grid grid-cols-3 min-h-[280px]">
             {/* Quality Metrics */}
             <div className="border-r">
-              {metricsLoading ? (
-                <div className="p-3">
-                  <ListSkeleton rows={5} />
-                </div>
-              ) : (
-                <QualityMetrics data={qualityData} />
-              )}
+              <QualityMetrics data={qualityData} />
             </div>
 
             {/* Activity Timeline */}
             <div className="border-r">
-              {timelineLoading ? (
-                <div className="p-3">
-                  <PanelSkeleton blocks={1} />
-                </div>
-              ) : (
-                <ActivityTimeline data={timelineData} />
-              )}
+              <ActivityTimeline data={timelineData} />
             </div>
 
             {/* Seif Details */}
             <div>
-              {simanLoading && selectedSeif ? (
-                <div className="p-3">
-                  <ListSkeleton rows={4} />
-                </div>
-              ) : (
-                <SeifDetails
-                  seif={seifDetailsData}
-                  onOpenSession={handleOpenSession}
-                  onOpenSource={handleOpenSource}
-                />
-              )}
+              <SeifDetails
+                seif={seifDetailsData}
+                onOpenSession={handleOpenSession}
+                onOpenSource={handleOpenSource}
+              />
             </div>
           </div>
         </div>
