@@ -7,6 +7,7 @@ import signal
 import struct
 import termios
 import asyncio
+import re
 from typing import Optional
 from dataclasses import dataclass
 
@@ -20,6 +21,8 @@ class TerminalSession:
 
 class TerminalManager:
     """Manages PTY sessions for embedded terminal."""
+
+    MAX_BUFFER_SIZE = 10 * 1024  # 10KB should be enough for session ID
 
     def __init__(self):
         self._sessions: dict[str, TerminalSession] = {}
@@ -187,6 +190,34 @@ class TerminalManager:
             return True
         except Exception:
             return False
+
+    async def capture_claude_session_id(self, session_id: str, timeout: float = 15.0) -> Optional[str]:
+        """Read terminal output looking for Claude session ID.
+
+        Claude outputs session info on startup. Look for pattern like:
+        "Session: abc123-def456-..."
+        """
+        if session_id not in self._sessions:
+            return None
+
+        pattern = re.compile(r'(?:Session|session):\s*([a-fA-F0-9-]{36})', re.IGNORECASE)
+        loop = asyncio.get_running_loop()
+        start_time = loop.time()
+        buffer = b""
+
+        while (loop.time() - start_time) < timeout:
+            data = await self.read_async(session_id)
+            if data:
+                buffer += data
+                if len(buffer) > self.MAX_BUFFER_SIZE:
+                    buffer = buffer[-self.MAX_BUFFER_SIZE:]
+                text = buffer.decode("utf-8", errors="ignore")
+                match = pattern.search(text)
+                if match:
+                    return match.group(1)
+            await asyncio.sleep(0.1)
+
+        return None
 
     async def cleanup(self):
         """Clean up all terminal sessions."""
