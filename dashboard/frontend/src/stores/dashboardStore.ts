@@ -28,6 +28,10 @@ interface DashboardState {
   currentReference: string
   setCurrentReference: (reference: string) => void
 
+  // Active session for terminal connection
+  activeSessionId: string | null
+  setActiveSessionId: (sessionId: string | null) => void
+
   // Query history (persisted)
   queryHistory: QueryHistoryItem[]
   addToHistory: (item: Omit<QueryHistoryItem, "id" | "timestamp">) => void
@@ -56,6 +60,10 @@ export const useDashboardStore = create<DashboardState>()(
       // Encoding reference
       currentReference: "YD 87:3",
       setCurrentReference: (reference) => set({ currentReference: reference }),
+
+      // Active session for terminal connection
+      activeSessionId: null,
+      setActiveSessionId: (sessionId) => set({ activeSessionId: sessionId }),
 
       // Query history
       queryHistory: [],
