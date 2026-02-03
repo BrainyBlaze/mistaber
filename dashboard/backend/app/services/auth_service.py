@@ -1,6 +1,7 @@
 # dashboard/backend/app/services/auth_service.py
 """Authentication service for user management."""
 
+import re
 from datetime import datetime
 from typing import Optional, Tuple
 
@@ -16,6 +17,22 @@ class AuthError(Exception):
     pass
 
 
+def _validate_registration(username: str, email: str, password: str) -> None:
+    """Validate registration input."""
+    if not username or len(username) < 3:
+        raise AuthError("Username must be at least 3 characters")
+    if len(username) > 50:
+        raise AuthError("Username must be 50 characters or less")
+    if not re.match(r'^[\w.-]+$', username):
+        raise AuthError("Username can only contain letters, numbers, underscores, dots, and hyphens")
+    if not email or '@' not in email:
+        raise AuthError("Invalid email address")
+    if len(email) > 255:
+        raise AuthError("Email must be 255 characters or less")
+    if not password or len(password) < 6:
+        raise AuthError("Password must be at least 6 characters")
+
+
 async def register_user(
     db: AsyncSession,
     username: str,
@@ -27,6 +44,8 @@ async def register_user(
     Returns: (user, token) tuple
     Raises: AuthError if username or email already exists
     """
+    _validate_registration(username, email, password)
+
     # Check if username exists
     result = await db.execute(select(User).where(User.username == username))
     if result.scalar_one_or_none():
