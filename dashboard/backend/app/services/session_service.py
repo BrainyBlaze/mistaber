@@ -1,7 +1,7 @@
 # dashboard/backend/app/services/session_service.py
 """Session management service with SQLAlchemy persistence."""
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import List, Optional
 
 from sqlalchemy import select
@@ -80,7 +80,7 @@ class SessionService:
                 setattr(session, key, value)
                 new_values[key] = value
 
-        session.updated_at = datetime.utcnow()
+        session.updated_at = datetime.now(timezone.utc)
         await self.db.commit()
         await self.db.refresh(session)
 
