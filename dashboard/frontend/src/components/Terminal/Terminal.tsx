@@ -3,12 +3,14 @@ import { Terminal as XTerm } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
 import { WebLinksAddon } from '@xterm/addon-web-links'
 import '@xterm/xterm/css/xterm.css'
+import { useAuthStore } from '@/stores/authStore'
 
 interface TerminalProps {
   className?: string
+  sessionId?: string  // Optional session ID for session-specific terminal
 }
 
-export function Terminal({ className }: TerminalProps) {
+export function Terminal({ className, sessionId }: TerminalProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const terminalRef = useRef<XTerm | null>(null)
   const wsRef = useRef<WebSocket | null>(null)
@@ -68,7 +70,13 @@ export function Terminal({ className }: TerminalProps) {
     // Connect WebSocket - use same port as API
     const apiBase = import.meta.env.VITE_API_BASE || 'http://localhost:8001/api'
     const apiUrl = new URL(apiBase)
-    const wsUrl = `ws://${apiUrl.hostname}:${apiUrl.port}/ws/terminal`
+    const token = useAuthStore.getState().token
+
+    // Build WebSocket URL - session-specific or shared
+    const wsPath = sessionId ? `/ws/terminal/${sessionId}` : '/ws/terminal'
+    const wsUrl = token
+      ? `ws://${apiUrl.hostname}:${apiUrl.port}${wsPath}?token=${token}`
+      : `ws://${apiUrl.hostname}:${apiUrl.port}${wsPath}`
     const ws = new WebSocket(wsUrl)
     wsRef.current = ws
 
@@ -108,7 +116,7 @@ export function Terminal({ className }: TerminalProps) {
       ws.close()
       term.dispose()
     }
-  }, [])
+  }, [sessionId])  // Re-run when sessionId changes
 
   // Fit terminal to container and handle window resize
   useEffect(() => {
