@@ -16,7 +16,6 @@ import { FileExplorer } from '@/components/Sidebar/FileExplorer'
 import { SessionsPanel } from '@/components/Sidebar/SessionsPanel'
 import { CoverageSummary } from '@/components/Sidebar/CoverageSummary'
 import { CoverageNavigation } from '@/components/Sidebar/CoverageNavigation'
-import { WorldsPanel } from '@/components/Sidebar/WorldsPanel'
 import { SidebarSection } from '@/components/Sidebar/SidebarSection'
 import { TestsPanel } from '@/components/Sidebar/TestsPanel'
 import { EditorTabs } from '@/components/Editor/EditorTabs'
@@ -207,7 +206,9 @@ const [activePanel, setActivePanel] = useState<PanelId>('session')
     ),
     ontology: (
       <SidebarSection title="Ontology">
-        <WorldsPanel />
+        <div className="p-3 text-xs text-muted-foreground">
+          Select a predicate or world to explore
+        </div>
       </SidebarSection>
     ),
   }
