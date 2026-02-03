@@ -10,6 +10,8 @@
 
 export type Phase = 'CORPUS_PREP' | 'HLL_ENCODE' | 'VALIDATE' | 'REVIEW' | 'COMMIT'
 
+export type SessionStatus = 'INITIALIZING' | 'READY' | 'ACTIVE' | 'PAUSED' | 'COMPLETED' | 'ERROR'
+
 export interface Checkpoint {
   phase: Phase
   completed: boolean
@@ -24,11 +26,24 @@ export interface Artifact {
 
 export interface GqlSession {
   id: string
+  name: string
   seif: string
   phase: Phase
+  status: SessionStatus
   checkpoints: Checkpoint[]
   artifacts: Artifact[]
   createdAt: string
+  // Git worktree info
+  branchName: string | null
+  worktreePath: string | null
+  // Terminal info
+  terminalId: string | null
+  terminalActive: boolean
+  // Agent info
+  agentPid: number | null
+  agentActive: boolean
+  // Error info
+  errorMessage: string | null
 }
 
 export interface GqlPredicate {
@@ -77,11 +92,100 @@ export interface SefariaLink {
   snippet: string | null
 }
 
+// =============================================================================
+// Corpus Coverage Types (from corpus-manifest.yaml)
+// =============================================================================
+
+export interface EncodedSeif {
+  reference: string
+  siman: number
+  seif: number | null
+  file: string
+  description: string
+  status: string
+  rulesCount: number | null
+  makorCount: number | null
+  testsPassed: number | null
+  testsTotal: number | null
+  encodedDate: string | null
+  sessionId: string | null
+}
+
+export interface CorpusSection {
+  id: string
+  name: string
+  nameHebrew: string
+  simanRange: string
+  simanStart: number
+  simanEnd: number
+  totalSimanim: number
+  encodedSimanim: number
+  totalSeifim: number
+  encodedSeifim: number
+  percent: number
+}
+
+export interface CorpusProgress {
+  totalSimanimStarted: number
+  totalSeifimEncoded: number
+  totalRules: number
+  totalMakor: number
+  percentComplete: number
+}
+
+export interface CorpusCoverage {
+  version: string
+  lastUpdated: string
+  progress: CorpusProgress
+  sections: CorpusSection[]
+  encodedSeifim: EncodedSeif[]
+}
+
 export interface SefariaText {
   reference: string
   hebrew: string
   english: string | null
   links: SefariaLink[]
+}
+
+// =============================================================================
+// File System Types
+// =============================================================================
+
+export type FileType = 'FILE' | 'DIRECTORY'
+
+export interface OntologyFile {
+  name: string
+  path: string
+  fileType: FileType
+  size: number | null
+  extension: string | null
+  children: OntologyFile[] | null
+}
+
+export interface TestFile {
+  id: string
+  name: string
+  path: string
+  module: string
+  testCount: number | null
+}
+
+export interface TestResult {
+  testId: string
+  name: string
+  passed: boolean
+  durationMs: number
+  errorMessage: string | null
+  output: string | null
+}
+
+export interface TestSuiteResult {
+  total: number
+  passed: number
+  failed: number
+  durationMs: number
+  results: TestResult[]
 }
 
 // =============================================================================
@@ -101,8 +205,10 @@ export const SESSIONS_QUERY = `
   query Sessions {
     sessions {
       id
+      name
       seif
       phase
+      status
       checkpoints {
         phase
         completed
@@ -114,6 +220,13 @@ export const SESSIONS_QUERY = `
         size
       }
       createdAt
+      branchName
+      worktreePath
+      terminalId
+      terminalActive
+      agentPid
+      agentActive
+      errorMessage
     }
   }
 `
@@ -122,8 +235,10 @@ export const SESSION_QUERY = `
   query Session($id: String!) {
     session(id: $id) {
       id
+      name
       seif
       phase
+      status
       checkpoints {
         phase
         completed
@@ -135,6 +250,13 @@ export const SESSION_QUERY = `
         size
       }
       createdAt
+      branchName
+      worktreePath
+      terminalId
+      terminalActive
+      agentPid
+      agentActive
+      errorMessage
     }
   }
 `
@@ -143,8 +265,10 @@ export const ACTIVE_SESSION_QUERY = `
   query ActiveSession {
     activeSession {
       id
+      name
       seif
       phase
+      status
       checkpoints {
         phase
         completed
@@ -156,6 +280,13 @@ export const ACTIVE_SESSION_QUERY = `
         size
       }
       createdAt
+      branchName
+      worktreePath
+      terminalId
+      terminalActive
+      agentPid
+      agentActive
+      errorMessage
     }
   }
 `
@@ -225,16 +356,111 @@ export const SEFARIA_TEXT_QUERY = `
   }
 `
 
+export const CORPUS_COVERAGE_QUERY = `
+  query CorpusCoverage {
+    corpusCoverage {
+      version
+      lastUpdated
+      progress {
+        totalSimanimStarted
+        totalSeifimEncoded
+        totalRules
+        totalMakor
+        percentComplete
+      }
+      sections {
+        id
+        name
+        nameHebrew
+        simanRange
+        simanStart
+        simanEnd
+        totalSimanim
+        encodedSimanim
+        totalSeifim
+        encodedSeifim
+        percent
+      }
+      encodedSeifim {
+        reference
+        siman
+        seif
+        file
+        description
+        status
+        rulesCount
+        makorCount
+        testsPassed
+        testsTotal
+        encodedDate
+        sessionId
+      }
+    }
+  }
+`
+
+export const ONTOLOGY_FILES_QUERY = `
+  query OntologyFiles($subpath: String) {
+    ontologyFiles(subpath: $subpath) {
+      name
+      path
+      fileType
+      size
+      extension
+      children {
+        name
+        path
+        fileType
+        size
+        extension
+        children {
+          name
+          path
+          fileType
+          size
+          extension
+        }
+      }
+    }
+  }
+`
+
+export const FILE_CONTENT_QUERY = `
+  query FileContent($path: String!) {
+    fileContent(path: $path)
+  }
+`
+
+export const TEST_FILES_QUERY = `
+  query TestFiles($module: String) {
+    testFiles(module: $module) {
+      id
+      name
+      path
+      module
+      testCount
+    }
+  }
+`
+
+export const TEST_MODULES_QUERY = `
+  query TestModules {
+    testModules
+  }
+`
+
 // =============================================================================
 // Mutations
 // =============================================================================
 
 export const CREATE_SESSION_MUTATION = `
-  mutation CreateSession($seif: String!) {
-    createSession(seif: $seif) {
+  mutation CreateSession($name: String!) {
+    createSession(name: $name) {
       id
+      name
       seif
       phase
+      status
       checkpoints {
         phase
         completed
@@ -246,7 +472,20 @@ export const CREATE_SESSION_MUTATION = `
         size
       }
       createdAt
+      branchName
+      worktreePath
+      terminalId
+      terminalActive
+      agentPid
+      agentActive
+      errorMessage
     }
+  }
+`
+
+export const DELETE_SESSION_MUTATION = `
+  mutation DeleteSession($sessionId: String!) {
+    deleteSession(sessionId: $sessionId)
   }
 `
 
@@ -254,8 +493,10 @@ export const ADVANCE_PHASE_MUTATION = `
   mutation AdvancePhase($sessionId: String!) {
     advancePhase(sessionId: $sessionId) {
       id
+      name
       seif
       phase
+      status
       checkpoints {
         phase
         completed
@@ -267,6 +508,13 @@ export const ADVANCE_PHASE_MUTATION = `
         size
       }
       createdAt
+      branchName
+      worktreePath
+      terminalId
+      terminalActive
+      agentPid
+      agentActive
+      errorMessage
     }
   }
 `
@@ -297,6 +545,38 @@ export const EXECUTE_FILE_MUTATION = `
       groundingTime
       solveTime
       warnings
+    }
+  }
+`
+
+export const RUN_TEST_MUTATION = `
+  mutation RunTest($path: String!) {
+    runTest(path: $path) {
+      testId
+      name
+      passed
+      durationMs
+      errorMessage
+      output
+    }
+  }
+`
+
+export const RUN_TEST_MODULE_MUTATION = `
+  mutation RunTestModule($module: String!) {
+    runTestModule(module: $module) {
+      total
+      passed
+      failed
+      durationMs
+      results {
+        testId
+        name
+        passed
+        durationMs
+        errorMessage
+        output
+      }
     }
   }
 `
@@ -337,8 +617,16 @@ export interface SefariaTextQueryResponse {
   sefariaText: SefariaText | null
 }
 
+export interface CorpusCoverageQueryResponse {
+  corpusCoverage: CorpusCoverage
+}
+
 export interface CreateSessionMutationResponse {
   createSession: GqlSession
+}
+
+export interface DeleteSessionMutationResponse {
+  deleteSession: boolean
 }
 
 export interface AdvancePhaseMutationResponse {
@@ -351,4 +639,28 @@ export interface ExecuteQueryMutationResponse {
 
 export interface ExecuteFileMutationResponse {
   executeFile: QueryResult
+}
+
+export interface OntologyFilesQueryResponse {
+  ontologyFiles: OntologyFile[]
+}
+
+export interface FileContentQueryResponse {
+  fileContent: string | null
+}
+
+export interface TestFilesQueryResponse {
+  testFiles: TestFile[]
+}
+
+export interface TestModulesQueryResponse {
+  testModules: string[]
+}
+
+export interface RunTestMutationResponse {
+  runTest: TestResult
+}
+
+export interface RunTestModuleMutationResponse {
+  runTestModule: TestSuiteResult
 }

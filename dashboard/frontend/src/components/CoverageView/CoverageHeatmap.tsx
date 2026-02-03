@@ -46,7 +46,7 @@ const STATUS_COLORS: Record<SeifStatus, string> = {
   in_review: '#a855f7',    // purple-500
   in_progress: '#f59e0b',  // amber-500
   queued: '#3b82f6',       // blue-500 (outline)
-  not_started: '#374151',  // gray-700
+  not_started: '#4b5563',  // gray-600 - more visible on dark backgrounds
 }
 
 /**

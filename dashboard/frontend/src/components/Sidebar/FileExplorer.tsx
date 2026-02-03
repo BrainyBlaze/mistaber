@@ -1,9 +1,8 @@
 /**
- * FileExplorer - Shows file tree from live artifacts API.
+ * FileExplorer - Shows ontology file tree from GraphQL backend.
  *
- * Transforms CorpusReference[] from useArtifacts() into a hierarchical
- * file tree structure. Each reference's directory path creates nested
- * folders, with files inside the leaf folders.
+ * Displays .lp and .yaml files from the ontology directory structure.
+ * Data comes from the ontologyFiles GraphQL query.
  */
 
 import { useState, useMemo } from "react"
@@ -25,119 +24,28 @@ import {
   AlertCircle,
   RefreshCw,
 } from "lucide-react"
-import { useArtifacts } from "@/hooks/useEngine"
-import type { CorpusReference } from "@/lib/api"
-
-interface FileNode {
-  name: string
-  type: "file" | "folder"
-  path: string
-  children?: FileNode[]
-}
-
-/**
- * Transform CorpusReference[] into a hierarchical FileNode tree.
- *
- * Creates nested folder structure from directory paths and places
- * files inside their corresponding leaf folders.
- */
-function transformArtifactsToTree(artifacts: CorpusReference[]): FileNode[] {
-  // Use a nested structure to build the tree
-  interface TreeBuilder {
-    [key: string]: {
-      node: FileNode
-      children: TreeBuilder
-    }
-  }
-
-  const root: TreeBuilder = {}
-
-  for (const artifact of artifacts) {
-    // Parse directory path, removing leading slash
-    // e.g., "/corpus/yd/87/1" -> ["corpus", "yd", "87", "1"]
-    const pathParts = artifact.directory.replace(/^\//, "").split("/")
-
-    let current = root
-    let currentPath = ""
-
-    // Create or traverse folder hierarchy
-    for (let i = 0; i < pathParts.length; i++) {
-      const part = pathParts[i]
-      currentPath = currentPath ? `${currentPath}/${part}` : `/${part}`
-
-      if (!current[part]) {
-        current[part] = {
-          node: {
-            name: part,
-            type: "folder",
-            path: currentPath,
-            children: [],
-          },
-          children: {},
-        }
-      }
-
-      // If at leaf folder, add files
-      if (i === pathParts.length - 1) {
-        const existingFileNames = new Set(
-          current[part].node.children
-            ?.filter((c) => c.type === "file")
-            .map((c) => c.name) ?? []
-        )
-
-        for (const fileName of artifact.files) {
-          if (!existingFileNames.has(fileName)) {
-            current[part].node.children!.push({
-              name: fileName,
-              type: "file",
-              path: `${currentPath}/${fileName}`,
-            })
-          }
-        }
-      }
-
-      current = current[part].children
-    }
-  }
-
-  // Convert TreeBuilder to FileNode[] recursively
-  function buildNodeArray(builder: TreeBuilder): FileNode[] {
-    return Object.values(builder)
-      .map(({ node, children }) => {
-        const childNodes = buildNodeArray(children)
-        // Merge folder children from nested structure with any file children already added
-        const folderChildren = node.children?.filter((c) => c.type === "file") ?? []
-        return {
-          ...node,
-          children: [...childNodes, ...folderChildren],
-        }
-      })
-      .sort((a, b) => a.name.localeCompare(b.name))
-  }
-
-  return buildNodeArray(root)
-}
+import { useOntologyFiles } from "@/hooks/useGraphQL"
+import type { OntologyFile } from "@/lib/graphql-operations"
 
 interface FileNodeProps {
-  node: FileNode
+  node: OntologyFile
   depth: number
   onSelect?: (path: string) => void
 }
 
 function FileNodeItem({ node, depth, onSelect }: FileNodeProps) {
   // Default to open for root level (depth 0), closed for others
-  const initialOpen = depth === 0
-  const [isOpen, setIsOpen] = useState(initialOpen)
+  const [isOpen, setIsOpen] = useState(depth === 0)
 
   const handleClick = () => {
-    if (node.type === "file") {
+    if (node.fileType === "FILE") {
       onSelect?.(node.path)
     }
   }
 
-  if (node.type === "file") {
-    const isLp = node.name.endsWith(".lp")
-    const isYaml = node.name.endsWith(".yaml") || node.name.endsWith(".yml")
+  if (node.fileType === "FILE") {
+    const isLp = node.extension === "lp"
+    const isYaml = node.extension === "yaml" || node.extension === "yml"
     const Icon = isLp || isYaml ? FileCode : FileText
 
     return (
@@ -158,8 +66,8 @@ function FileNodeItem({ node, depth, onSelect }: FileNodeProps) {
 
   // Sort children: folders first, then files, alphabetically within each group
   const sortedChildren = [...(node.children ?? [])].sort((a, b) => {
-    if (a.type !== b.type) {
-      return a.type === "folder" ? -1 : 1
+    if (a.fileType !== b.fileType) {
+      return a.fileType === "DIRECTORY" ? -1 : 1
     }
     return a.name.localeCompare(b.name)
   })
@@ -225,27 +133,19 @@ function LoadingSkeleton() {
  * Filter the file tree by a search query.
  * Includes a node if its name matches or any descendant matches.
  */
-function filterTree(nodes: FileNode[], query: string): FileNode[] {
+function filterTree(nodes: OntologyFile[], query: string): OntologyFile[] {
   if (!query.trim()) return nodes
 
   const lowerQuery = query.toLowerCase()
 
-  function nodeMatches(node: FileNode): boolean {
-    if (node.name.toLowerCase().includes(lowerQuery)) return true
-    if (node.children) {
-      return node.children.some(nodeMatches)
-    }
-    return false
-  }
-
-  function filterNode(node: FileNode): FileNode | null {
-    if (node.type === "file") {
+  function filterNode(node: OntologyFile): OntologyFile | null {
+    if (node.fileType === "FILE") {
       return node.name.toLowerCase().includes(lowerQuery) ? node : null
     }
 
     const filteredChildren = node.children
       ?.map(filterNode)
-      .filter((n): n is FileNode => n !== null)
+      .filter((n): n is OntologyFile => n !== null)
 
     if (node.name.toLowerCase().includes(lowerQuery) || (filteredChildren && filteredChildren.length > 0)) {
       return { ...node, children: filteredChildren }
@@ -254,7 +154,7 @@ function filterTree(nodes: FileNode[], query: string): FileNode[] {
     return null
   }
 
-  return nodes.map(filterNode).filter((n): n is FileNode => n !== null)
+  return nodes.map(filterNode).filter((n): n is OntologyFile => n !== null)
 }
 
 interface FileExplorerProps {
@@ -263,12 +163,11 @@ interface FileExplorerProps {
 }
 
 export function FileExplorer({ onFileSelect, filterQuery = "" }: FileExplorerProps) {
-  const { data, isLoading, isError, refetch } = useArtifacts()
+  const { data, isLoading, isError, refetch } = useOntologyFiles()
 
   const fileTree = useMemo(() => {
     if (!data || data.length === 0) return []
-    const tree = transformArtifactsToTree(data)
-    return filterQuery ? filterTree(tree, filterQuery) : tree
+    return filterQuery ? filterTree(data, filterQuery) : data
   }, [data, filterQuery])
 
   if (isLoading) {
@@ -280,7 +179,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "" }: FileExplorerPro
       <div className="py-2 px-2">
         <div className="flex flex-col items-center gap-2 text-center py-2">
           <AlertCircle className="size-5 text-destructive" />
-          <p className="text-xs text-muted-foreground">Failed to load artifacts</p>
+          <p className="text-xs text-muted-foreground">Failed to load files</p>
           <Button
             variant="outline"
             size="sm"
@@ -299,7 +198,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "" }: FileExplorerPro
     return (
       <div className="py-2 px-2">
         <p className="text-xs text-muted-foreground text-center py-2">
-          No artifacts found
+          No files found
         </p>
       </div>
     )
