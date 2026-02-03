@@ -12,7 +12,9 @@ import {
   TooltipContent,
 } from "@/components/ui/tooltip"
 import { Separator } from "@/components/ui/separator"
-import { Globe, Keyboard } from "lucide-react"
+import { Globe, Keyboard, LogOut } from "lucide-react"
+import { useAuthStore } from "@/stores/authStore"
+import { useNavigate } from "react-router-dom"
 
 interface HeaderProps {
   currentReference: string
@@ -78,6 +80,14 @@ export function Header({
   onWorldChange,
   onShowShortcuts,
 }: HeaderProps) {
+  const { user, clearAuth } = useAuthStore()
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    clearAuth()
+    navigate("/auth")
+  }
+
   return (
     <header className="h-12 border-b bg-background/80 backdrop-blur-sm px-4 flex items-center justify-between">
       {/* Left: Brand + Reference */}
@@ -132,6 +142,24 @@ export function Header({
             </TooltipTrigger>
             <TooltipContent>
               <p>Keyboard shortcuts (Shift+?)</p>
+            </TooltipContent>
+          </Tooltip>
+        )}
+
+        {user && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon-xs"
+                onClick={handleLogout}
+                aria-label="Logout"
+              >
+                <LogOut className="size-3.5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Logout</p>
             </TooltipContent>
           </Tooltip>
         )}
