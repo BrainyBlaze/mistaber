@@ -3,7 +3,7 @@
 
 import os
 import warnings
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 import bcrypt
@@ -45,12 +45,12 @@ def create_access_token(user_id: str, username: str, expires_delta: Optional[tim
     if expires_delta is None:
         expires_delta = timedelta(days=ACCESS_TOKEN_EXPIRE_DAYS)
 
-    expire = datetime.utcnow() + expires_delta
+    expire = datetime.now(timezone.utc) + expires_delta
     payload = {
         "sub": user_id,
         "username": username,
         "exp": expire,
-        "iat": datetime.utcnow(),
+        "iat": datetime.now(timezone.utc),
     }
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 
