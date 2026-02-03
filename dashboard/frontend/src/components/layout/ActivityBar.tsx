@@ -24,11 +24,11 @@ interface ActivityItem {
 }
 
 const ACTIVITY_ITEMS: ActivityItem[] = [
-  { id: 'explorer', label: 'Explorer', icon: Files },
-  { id: 'tests', label: 'Tests', icon: FlaskConical },
-  { id: 'session', label: 'Session', icon: ClipboardList },
+  { id: 'session', label: 'Sessions', icon: ClipboardList },
   { id: 'coverage', label: 'Coverage', icon: BarChart3 },
   { id: 'ontology', label: 'Ontology', icon: Network },
+  { id: 'explorer', label: 'Files', icon: Files },
+  { id: 'tests', label: 'Tests', icon: FlaskConical },
 ]
 
 interface ActivityBarProps {

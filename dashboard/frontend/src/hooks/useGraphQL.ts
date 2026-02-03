@@ -15,11 +15,19 @@ import {
   PREDICATES_QUERY,
   PREDICATE_QUERY,
   COVERAGE_QUERY,
+  CORPUS_COVERAGE_QUERY,
   SEFARIA_TEXT_QUERY,
+  ONTOLOGY_FILES_QUERY,
+  FILE_CONTENT_QUERY,
+  TEST_FILES_QUERY,
+  TEST_MODULES_QUERY,
   CREATE_SESSION_MUTATION,
+  DELETE_SESSION_MUTATION,
   ADVANCE_PHASE_MUTATION,
   EXECUTE_QUERY_MUTATION,
   EXECUTE_FILE_MUTATION,
+  RUN_TEST_MUTATION,
+  RUN_TEST_MODULE_MUTATION,
   type HealthQueryResponse,
   type SessionsQueryResponse,
   type SessionQueryResponse,
@@ -27,15 +35,28 @@ import {
   type PredicatesQueryResponse,
   type PredicateQueryResponse,
   type CoverageQueryResponse,
+  type CorpusCoverageQueryResponse,
   type SefariaTextQueryResponse,
+  type OntologyFilesQueryResponse,
+  type FileContentQueryResponse,
+  type TestFilesQueryResponse,
+  type TestModulesQueryResponse,
   type CreateSessionMutationResponse,
+  type DeleteSessionMutationResponse,
   type AdvancePhaseMutationResponse,
   type ExecuteQueryMutationResponse,
   type ExecuteFileMutationResponse,
+  type RunTestMutationResponse,
+  type RunTestModuleMutationResponse,
   type GqlSession,
   type GqlPredicate,
   type CoverageReport,
+  type CorpusCoverage,
   type QueryResult,
+  type OntologyFile,
+  type TestFile,
+  type TestResult,
+  type TestSuiteResult,
 } from '@/lib/graphql-operations'
 
 // =============================================================================
@@ -152,21 +173,114 @@ export function useSefariaText(reference: string | null) {
   })
 }
 
+/**
+ * Fetch corpus coverage from corpus-manifest.yaml.
+ * This is the encoding progress for Shulchan Aruch.
+ */
+export function useCorpusCoverage() {
+  return useQuery({
+    queryKey: ['corpusCoverage'],
+    queryFn: () => executeQuery<CorpusCoverageQueryResponse>(CORPUS_COVERAGE_QUERY),
+    staleTime: 60000, // Refresh every minute
+    select: (data) => data.corpusCoverage,
+  })
+}
+
+/**
+ * Fetch ontology files as a tree structure.
+ * Lists .lp, .yaml files from the ontology directory.
+ */
+export function useOntologyFiles(subpath?: string) {
+  return useQuery({
+    queryKey: ['ontologyFiles', subpath],
+    queryFn: () =>
+      executeQuery<OntologyFilesQueryResponse>(ONTOLOGY_FILES_QUERY, {
+        subpath: subpath || null,
+      }),
+    staleTime: 60000,
+    select: (data) => data.ontologyFiles,
+  })
+}
+
+/**
+ * Fetch content of an ontology file.
+ */
+export function useFileContent(path: string | null) {
+  return useQuery({
+    queryKey: ['fileContent', path],
+    queryFn: () =>
+      executeQuery<FileContentQueryResponse>(FILE_CONTENT_QUERY, { path }),
+    enabled: !!path,
+    staleTime: 30000,
+    select: (data) => data.fileContent,
+  })
+}
+
+/**
+ * Fetch test files from the tests directory.
+ * Supports optional module filter.
+ */
+export function useTestFiles(module?: string) {
+  return useQuery({
+    queryKey: ['testFiles', module],
+    queryFn: () =>
+      executeQuery<TestFilesQueryResponse>(TEST_FILES_QUERY, {
+        module: module || null,
+      }),
+    staleTime: 60000,
+    select: (data) => data.testFiles,
+  })
+}
+
+/**
+ * Fetch list of test modules.
+ */
+export function useTestModules() {
+  return useQuery({
+    queryKey: ['testModules'],
+    queryFn: () => executeQuery<TestModulesQueryResponse>(TEST_MODULES_QUERY),
+    staleTime: Infinity, // Module list rarely changes
+    select: (data) => data.testModules,
+  })
+}
+
 // =============================================================================
 // Mutation Hooks
 // =============================================================================
 
 /**
- * Create a new encoding session.
+ * Create a new encoding session with git worktree and terminal.
+ *
+ * This creates:
+ * - A git branch for the session
+ * - A git worktree in sessions/{name}
+ * - A terminal running in the worktree
+ * - Claude Code agent in the terminal
  */
 export function useCreateSession() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: (seif: string) =>
-      executeQuery<CreateSessionMutationResponse>(CREATE_SESSION_MUTATION, { seif }),
+    mutationFn: (name: string) =>
+      executeQuery<CreateSessionMutationResponse>(CREATE_SESSION_MUTATION, { name }),
     onSuccess: () => {
       // Invalidate sessions cache to refetch
+      queryClient.invalidateQueries({ queryKey: ['sessions'] })
+      queryClient.invalidateQueries({ queryKey: ['activeSession'] })
+    },
+  })
+}
+
+/**
+ * Delete a session, cleaning up worktree and terminal.
+ */
+export function useDeleteSession() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (sessionId: string) =>
+      executeQuery<DeleteSessionMutationResponse>(DELETE_SESSION_MUTATION, { sessionId }),
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['sessions'] })
       queryClient.invalidateQueries({ queryKey: ['activeSession'] })
     },
@@ -214,8 +328,38 @@ export function useExecuteFile() {
   })
 }
 
+/**
+ * Run a single test file.
+ */
+export function useRunTest() {
+  return useMutation({
+    mutationFn: (path: string) =>
+      executeQuery<RunTestMutationResponse>(RUN_TEST_MUTATION, { path }),
+  })
+}
+
+/**
+ * Run all tests in a module.
+ */
+export function useRunTestModule() {
+  return useMutation({
+    mutationFn: (module: string) =>
+      executeQuery<RunTestModuleMutationResponse>(RUN_TEST_MODULE_MUTATION, { module }),
+  })
+}
+
 // =============================================================================
 // Convenience Types (re-exported for consumers)
 // =============================================================================
 
-export type { GqlSession, GqlPredicate, CoverageReport, QueryResult }
+export type {
+  GqlSession,
+  GqlPredicate,
+  CoverageReport,
+  CorpusCoverage,
+  QueryResult,
+  OntologyFile,
+  TestFile,
+  TestResult,
+  TestSuiteResult,
+}

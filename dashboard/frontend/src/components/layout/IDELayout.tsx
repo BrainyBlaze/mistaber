@@ -105,9 +105,9 @@ export function IDELayout({
           <Panel
             panelRef={sidebarPanelRef}
             id="sidebar"
-            defaultSize="20%"
-            minSize="15%"
-            maxSize="40%"
+            defaultSize="15%"
+            minSize="12%"
+            maxSize="35%"
             collapsible
             collapsedSize="0%"
             className="bg-muted/20"
@@ -122,7 +122,7 @@ export function IDELayout({
           />
 
           {/* Editor + Terminal Area */}
-          <Panel id="main" defaultSize="80%" className="relative overflow-hidden">
+          <Panel id="main" defaultSize="85%" className="relative overflow-hidden">
             <Group id="editor-terminal" orientation="vertical">
               {/* Editor Panel - hidden when terminal maximized */}
               <Panel

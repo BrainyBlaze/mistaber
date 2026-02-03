@@ -48,6 +48,10 @@ interface DashboardState {
   // Save tracking
   lastSavedAt: number | null
   setLastSavedAt: (ts: number) => void
+
+  // Coverage navigation
+  selectedCoverageSection: string | null
+  setSelectedCoverageSection: (sectionId: string | null) => void
 }
 
 export const useDashboardStore = create<DashboardState>()(
@@ -93,6 +97,10 @@ export const useDashboardStore = create<DashboardState>()(
       // Save tracking
       lastSavedAt: null,
       setLastSavedAt: (ts) => set({ lastSavedAt: ts }),
+
+      // Coverage navigation
+      selectedCoverageSection: null,
+      setSelectedCoverageSection: (sectionId) => set({ selectedCoverageSection: sectionId }),
     }),
     {
       name: "mistaber-dashboard",
@@ -103,6 +111,7 @@ export const useDashboardStore = create<DashboardState>()(
         terminalCollapsed: state.terminalCollapsed,
         lastSavedAt: state.lastSavedAt,
         activeSessionId: state.activeSessionId,
+        selectedCoverageSection: state.selectedCoverageSection,
       }),
     }
   )

@@ -2,14 +2,15 @@
  * CoverageSummary - Mini progress bars for coverage metrics.
  *
  * Shows Encoding, Tests, and Approval coverage at a glance.
- * Data is fetched from the coverage API endpoints.
+ * Data comes from corpus-manifest.yaml via GraphQL.
  */
 
+import { useMemo } from "react"
 import { Progress } from "@/components/ui/progress"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { useQualityMetrics, useCoverageProgress } from "@/hooks/useEngine"
+import { useCorpusCoverage } from "@/hooks/useGraphQL"
 
 interface CoverageMetric {
   label: string
@@ -20,31 +21,52 @@ function formatPercent(value: number): string {
   return `${Math.round(value)}%`
 }
 
-function calculateApprovalRate(
-  approved: number,
-  inProgress: number,
-  rejected: number
-): number {
-  const total = approved + inProgress + rejected
-  if (total === 0) return 0
-  return (approved / total) * 100
-}
-
 interface CoverageSummaryProps {
   className?: string
 }
 
 export function CoverageSummary({ className }: CoverageSummaryProps) {
-  const qualityMetrics = useQualityMetrics()
-  const coverageProgress = useCoverageProgress()
+  const { data: coverage, isLoading, isError, refetch } = useCorpusCoverage()
 
-  const isLoading = qualityMetrics.isLoading || coverageProgress.isLoading
-  const isError = qualityMetrics.isError || coverageProgress.isError
+  // Derive metrics from corpus coverage
+  const metrics = useMemo((): CoverageMetric[] => {
+    if (!coverage) {
+      return [
+        { label: "Encoding", value: 0 },
+        { label: "Tests", value: 0 },
+        { label: "Approval", value: 0 },
+      ]
+    }
 
-  const handleRetry = () => {
-    qualityMetrics.refetch()
-    coverageProgress.refetch()
-  }
+    // Encoding progress
+    const encodingPercent = coverage.progress.percentComplete
+
+    // Test pass rate from encoded seifim
+    let testsPassed = 0
+    let testsTotal = 0
+    let approved = 0
+    for (const seif of coverage.encodedSeifim) {
+      if (seif.testsPassed !== null && seif.testsTotal !== null) {
+        testsPassed += seif.testsPassed
+        testsTotal += seif.testsTotal
+      }
+      const status = seif.status.toLowerCase()
+      if (status === 'complete' || status === 'approved') {
+        approved++
+      }
+    }
+    const testPercent = testsTotal > 0 ? (testsPassed / testsTotal) * 100 : 0
+
+    // Approval rate
+    const totalEncoded = coverage.encodedSeifim.length
+    const approvalPercent = totalEncoded > 0 ? (approved / totalEncoded) * 100 : 0
+
+    return [
+      { label: "Encoding", value: encodingPercent },
+      { label: "Tests", value: testPercent },
+      { label: "Approval", value: approvalPercent },
+    ]
+  }, [coverage])
 
   if (isLoading) {
     return (
@@ -66,31 +88,12 @@ export function CoverageSummary({ className }: CoverageSummaryProps) {
     return (
       <div className={cn("py-2 px-3 space-y-2", className)}>
         <p className="text-xs text-destructive">Failed to load coverage</p>
-        <Button variant="ghost" size="xs" onClick={handleRetry}>
+        <Button variant="ghost" size="xs" onClick={() => refetch()}>
           Retry
         </Button>
       </div>
     )
   }
-
-  const metrics: CoverageMetric[] = [
-    {
-      label: "Encoding",
-      value: coverageProgress.data?.percent_complete ?? 0,
-    },
-    {
-      label: "Tests",
-      value: qualityMetrics.data?.test_coverage_percent ?? 0,
-    },
-    {
-      label: "Approval",
-      value: calculateApprovalRate(
-        qualityMetrics.data?.total_approved ?? 0,
-        qualityMetrics.data?.total_in_progress ?? 0,
-        qualityMetrics.data?.total_rejected ?? 0
-      ),
-    },
-  ]
 
   return (
     <div className={cn("py-2 px-3 space-y-2", className)}>

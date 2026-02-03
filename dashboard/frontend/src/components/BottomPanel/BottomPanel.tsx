@@ -14,6 +14,7 @@ import {
   ChevronUp,
 } from 'lucide-react'
 import { useOutputStore } from '@/stores/outputStore'
+import { useActiveSession } from '@/hooks/useGraphQL'
 
 type BottomTab = 'terminal' | 'output' | 'problems'
 
@@ -27,6 +28,7 @@ interface BottomPanelProps {
 export function BottomPanel({ onClose, onMaximize, isMaximized, sessionId }: BottomPanelProps) {
   const [activeTab, setActiveTab] = useState<BottomTab>('terminal')
   const { problems } = useOutputStore()
+  const { data: activeSession } = useActiveSession()
 
   const errorCount = problems.filter((p) => p.severity === 'error').length
   const warningCount = problems.filter((p) => p.severity === 'warning').length
@@ -103,7 +105,7 @@ export function BottomPanel({ onClose, onMaximize, isMaximized, sessionId }: Bot
       {/* Content - all panels stay mounted to preserve state */}
       <div className="flex-1 overflow-hidden relative">
         <div className={cn('absolute inset-0', activeTab !== 'terminal' && 'invisible')}>
-          <Terminal sessionId={sessionId ?? undefined} />
+          <Terminal sessionId={sessionId ?? activeSession?.id} isMaximized={isMaximized} />
         </div>
         <div className={cn('absolute inset-0', activeTab !== 'output' && 'hidden')}>
           <OutputPanel />
