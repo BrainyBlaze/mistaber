@@ -3,7 +3,10 @@
 
 import strawberry
 from typing import Optional, List
+from strawberry.types import Info
 
+from app.graphql.types.auth import User as AuthUser, AuthPayload
+from app.graphql.resolvers.auth import resolve_register, resolve_login, resolve_me
 from app.graphql.types.ontology import (
     OntologyGraph,
     Predicate,
@@ -179,6 +182,16 @@ class Query:
         """
         return get_ontology_predicate_node(name)
 
+    # =========================================================================
+    # Auth Queries
+    # =========================================================================
+
+    @strawberry.field
+    async def me(self, info: Info) -> Optional[AuthUser]:
+        """Get current authenticated user."""
+        token = info.context.get("token")
+        return await resolve_me(token)
+
 
 @strawberry.type
 class Mutation:
@@ -240,6 +253,20 @@ class Mutation:
             The updated session, or None if session not found
         """
         return _advance_phase(session_id)
+
+    # =========================================================================
+    # Auth Mutations
+    # =========================================================================
+
+    @strawberry.mutation
+    async def register(self, username: str, email: str, password: str) -> AuthPayload:
+        """Register a new user account."""
+        return await resolve_register(username, email, password)
+
+    @strawberry.mutation
+    async def login(self, username: str, password: str) -> AuthPayload:
+        """Login and get access token."""
+        return await resolve_login(username, password)
 
 
 schema = strawberry.Schema(query=Query, mutation=Mutation, subscription=Subscription)
