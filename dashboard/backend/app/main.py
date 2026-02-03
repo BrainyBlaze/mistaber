@@ -3,10 +3,32 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.requests import Request
+from starlette.websockets import WebSocket
 from strawberry.fastapi import GraphQLRouter
 
 from app.graphql.schema import schema
 from app.services.terminal_manager import terminal_manager
+
+
+async def get_context(request: Request = None, websocket: WebSocket = None) -> dict:
+    """Extract authentication token from request headers."""
+    context = {"token": None, "current_user": None}
+
+    # Get token from HTTP request
+    if request:
+        auth_header = request.headers.get("Authorization", "")
+        if auth_header.startswith("Bearer "):
+            context["token"] = auth_header[7:]
+
+    # Get token from WebSocket query params
+    if websocket:
+        token = websocket.query_params.get("token")
+        if token:
+            context["token"] = token
+
+    return context
+
 
 app = FastAPI(
     title="Mistaber Dashboard API",
@@ -24,7 +46,7 @@ app.add_middleware(
 )
 
 # Mount GraphQL router
-graphql_app = GraphQLRouter(schema)
+graphql_app = GraphQLRouter(schema, context_getter=get_context)
 app.include_router(graphql_app, prefix="/graphql")
 
 
