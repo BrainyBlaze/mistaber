@@ -3,6 +3,8 @@
 
 from typing import Optional
 
+from strawberry.exceptions import GraphQLError
+
 from app.db.database import AsyncSessionLocal
 from app.db.models import User as UserModel
 from app.services.auth_service import register_user, login_user, get_user_from_token, AuthError
@@ -30,7 +32,7 @@ async def resolve_register(username: str, email: str, password: str) -> AuthPayl
                 user=_user_model_to_type(user),
             )
         except AuthError as e:
-            raise Exception(str(e))
+            raise GraphQLError(str(e))
 
 
 async def resolve_login(username: str, password: str) -> AuthPayload:
@@ -43,7 +45,7 @@ async def resolve_login(username: str, password: str) -> AuthPayload:
                 user=_user_model_to_type(user),
             )
         except AuthError as e:
-            raise Exception(str(e))
+            raise GraphQLError(str(e))
 
 
 async def resolve_me(token: Optional[str]) -> Optional[User]:
