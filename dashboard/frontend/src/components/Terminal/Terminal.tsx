@@ -15,7 +15,10 @@ export function Terminal({ className, sessionId }: TerminalProps) {
   const terminalRef = useRef<XTerm | null>(null)
   const wsRef = useRef<WebSocket | null>(null)
   const fitAddonRef = useRef<FitAddon | null>(null)
-  const [_isConnected, setIsConnected] = useState(false)
+  const [isConnected, setIsConnected] = useState(false)
+  const reconnectAttempts = useRef(0)
+  const maxReconnectAttempts = 5
+  const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // Send resize command to backend PTY
   const sendResize = useCallback((rows: number, cols: number) => {
@@ -24,6 +27,68 @@ export function Terminal({ className, sessionId }: TerminalProps) {
       ws.send(JSON.stringify({ type: 'resize', rows, cols }))
     }
   }, [])
+
+  // Connect function for WebSocket with reconnection support
+  const connect = useCallback((term: XTerm) => {
+    // Connect WebSocket - use same port as API
+    const apiBase = import.meta.env.VITE_API_BASE || 'http://localhost:8001/api'
+    const apiUrl = new URL(apiBase)
+    const token = useAuthStore.getState().token
+
+    // Build WebSocket URL - session-specific or shared
+    const wsPath = sessionId ? `/ws/terminal/${sessionId}` : '/ws/terminal'
+    const wsUrl = token
+      ? `ws://${apiUrl.hostname}:${apiUrl.port}${wsPath}?token=${token}`
+      : `ws://${apiUrl.hostname}:${apiUrl.port}${wsPath}`
+    const ws = new WebSocket(wsUrl)
+    wsRef.current = ws
+
+    ws.onopen = () => {
+      setIsConnected(true)
+      reconnectAttempts.current = 0  // Reset on successful connection
+      term.write('Connected to terminal\r\n')
+      // Send initial size
+      sendResize(term.rows, term.cols)
+    }
+
+    ws.onmessage = (event) => {
+      if (event.data instanceof Blob) {
+        event.data.arrayBuffer().then((buffer) => {
+          term.write(new Uint8Array(buffer))
+        })
+      } else {
+        term.write(event.data)
+      }
+    }
+
+    ws.onclose = () => {
+      setIsConnected(false)
+
+      if (reconnectAttempts.current < maxReconnectAttempts) {
+        const delay = Math.min(1000 * Math.pow(2, reconnectAttempts.current), 30000)
+        term.write(`\r\nDisconnected. Reconnecting in ${delay / 1000}s...\r\n`)
+
+        reconnectTimeoutRef.current = setTimeout(() => {
+          reconnectAttempts.current++
+          connect(term)
+        }, delay)
+      } else {
+        term.write('\r\nDisconnected. Max reconnection attempts reached.\r\n')
+      }
+    }
+
+    ws.onerror = () => {
+      term.write('\r\nConnection error\r\n')
+    }
+
+    term.onData((data) => {
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send(data)
+      }
+    })
+
+    return ws
+  }, [sessionId, sendResize])
 
   useEffect(() => {
     if (!containerRef.current) return
@@ -67,56 +132,17 @@ export function Terminal({ className, sessionId }: TerminalProps) {
     terminalRef.current = term
     fitAddonRef.current = fitAddon
 
-    // Connect WebSocket - use same port as API
-    const apiBase = import.meta.env.VITE_API_BASE || 'http://localhost:8001/api'
-    const apiUrl = new URL(apiBase)
-    const token = useAuthStore.getState().token
-
-    // Build WebSocket URL - session-specific or shared
-    const wsPath = sessionId ? `/ws/terminal/${sessionId}` : '/ws/terminal'
-    const wsUrl = token
-      ? `ws://${apiUrl.hostname}:${apiUrl.port}${wsPath}?token=${token}`
-      : `ws://${apiUrl.hostname}:${apiUrl.port}${wsPath}`
-    const ws = new WebSocket(wsUrl)
-    wsRef.current = ws
-
-    ws.onopen = () => {
-      setIsConnected(true)
-      term.write('Connected to terminal\r\n')
-      // Send initial size
-      sendResize(term.rows, term.cols)
-    }
-
-    ws.onmessage = (event) => {
-      if (event.data instanceof Blob) {
-        event.data.arrayBuffer().then((buffer) => {
-          term.write(new Uint8Array(buffer))
-        })
-      } else {
-        term.write(event.data)
-      }
-    }
-
-    ws.onclose = () => {
-      setIsConnected(false)
-      term.write('\r\nDisconnected\r\n')
-    }
-
-    ws.onerror = () => {
-      term.write('\r\nConnection error\r\n')
-    }
-
-    term.onData((data) => {
-      if (ws.readyState === WebSocket.OPEN) {
-        ws.send(data)
-      }
-    })
+    // Initial connection
+    connect(term)
 
     return () => {
-      ws.close()
+      if (reconnectTimeoutRef.current) {
+        clearTimeout(reconnectTimeoutRef.current)
+      }
+      wsRef.current?.close()
       term.dispose()
     }
-  }, [sessionId])  // Re-run when sessionId changes
+  }, [connect])  // Re-run when connect changes (which depends on sessionId)
 
   // Fit terminal to container and handle window resize
   useEffect(() => {
