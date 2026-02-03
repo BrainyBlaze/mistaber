@@ -1,13 +1,13 @@
 # dashboard/backend/app/graphql/resolvers/session.py
 """Resolvers for session management queries and mutations."""
 
-from datetime import datetime
 from typing import List, Optional
 
+from sqlalchemy.ext.asyncio import AsyncSession
 from strawberry.types import Info
 
 from app.db.database import AsyncSessionLocal
-from app.db.models import Session as SessionModel
+from app.db.models import Session as SessionModel, User
 from app.services.session_service import SessionService
 from app.services.git_service import create_session_worktree
 from app.services.auth_service import get_user_from_token
@@ -57,18 +57,14 @@ def _session_model_to_type(model: SessionModel) -> Session:
     )
 
 
-async def get_current_user_id(info: Info) -> Optional[str]:
-    """Extract current user ID from GraphQL context.
+async def get_current_user(db: AsyncSession, token: Optional[str]) -> Optional[User]:
+    """Get current user from token using provided db session.
 
-    Returns None if not authenticated.
+    Returns None if no token or invalid token.
     """
-    token = info.context.get("token")
     if not token:
         return None
-
-    async with AsyncSessionLocal() as db:
-        user = await get_user_from_token(db, token)
-        return user.id if user else None
+    return await get_user_from_token(db, token)
 
 
 async def get_sessions(info: Info) -> List[Session]:
@@ -76,13 +72,15 @@ async def get_sessions(info: Info) -> List[Session]:
 
     Returns empty list if not authenticated.
     """
-    user_id = await get_current_user_id(info)
-    if not user_id:
-        return []
+    token = info.context.get("token")
 
     async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return []
+
         service = SessionService(db)
-        sessions = await service.get_user_sessions(user_id)
+        sessions = await service.get_user_sessions(user.id)
         return [_session_model_to_type(s) for s in sessions]
 
 
@@ -91,14 +89,16 @@ async def get_session(info: Info, session_id: str) -> Optional[Session]:
 
     Returns None if not authenticated or not owner.
     """
-    user_id = await get_current_user_id(info)
-    if not user_id:
-        return None
+    token = info.context.get("token")
 
     async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return None
+
         service = SessionService(db)
         session = await service.get_session(session_id)
-        if session and session.user_id == user_id:
+        if session and session.user_id == user.id:
             return _session_model_to_type(session)
         return None
 
@@ -108,13 +108,15 @@ async def get_active_session(info: Info) -> Optional[Session]:
 
     Returns None if not authenticated or no active sessions.
     """
-    user_id = await get_current_user_id(info)
-    if not user_id:
-        return None
+    token = info.context.get("token")
 
     async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return None
+
         service = SessionService(db)
-        sessions = await service.get_user_sessions(user_id)
+        sessions = await service.get_user_sessions(user.id)
 
         # Find sessions that are not committed
         active_sessions = [
@@ -134,20 +136,22 @@ async def create_session(info: Info, seif: str) -> Optional[Session]:
 
     Returns None if not authenticated.
     """
-    user_id = await get_current_user_id(info)
-    if not user_id:
-        return None
-
-    # Create session name from seif
-    session_name = seif.replace("_", " ")
-
-    # Create git worktree for user isolation
-    worktree_info = create_session_worktree(session_name, user_id)
+    token = info.context.get("token")
 
     async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return None
+
+        # Create session name from seif
+        session_name = seif.replace("_", " ")
+
+        # Create git worktree for user isolation
+        worktree_info = create_session_worktree(session_name, user.id)
+
         service = SessionService(db)
         session = await service.create_session(
-            user_id=user_id,
+            user_id=user.id,
             name=session_name,
             seif=seif,
             branch_name=worktree_info.branch_name if worktree_info.success else None,
@@ -170,16 +174,18 @@ async def advance_phase(info: Info, session_id: str) -> Optional[Session]:
 
     Returns None if not authenticated, not owner, or error.
     """
-    user_id = await get_current_user_id(info)
-    if not user_id:
-        return None
+    token = info.context.get("token")
 
     async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return None
+
         service = SessionService(db)
         session = await service.get_session(session_id)
 
         # Verify ownership
-        if not session or session.user_id != user_id:
+        if not session or session.user_id != user.id:
             return None
 
         # Find current phase and next phase
