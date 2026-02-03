@@ -1,0 +1,49 @@
+# dashboard/backend/app/db/database.py
+"""Database configuration and session management."""
+
+import os
+from pathlib import Path
+from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
+from sqlalchemy.orm import declarative_base
+
+from app.services.git_service import get_repo_root
+
+
+def get_database_url() -> str:
+    """Get database URL, creating .mistaber directory if needed."""
+    repo_root = get_repo_root()
+    db_dir = Path(repo_root) / ".mistaber"
+    db_dir.mkdir(exist_ok=True)
+    db_path = db_dir / "dashboard.db"
+    return f"sqlite+aiosqlite:///{db_path}"
+
+
+DATABASE_URL = get_database_url()
+
+engine = create_async_engine(
+    DATABASE_URL,
+    echo=os.getenv("DB_ECHO", "").lower() == "true",
+)
+
+AsyncSessionLocal = async_sessionmaker(
+    engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
+)
+
+Base = declarative_base()
+
+
+async def get_db() -> AsyncSession:
+    """Dependency for getting database session."""
+    async with AsyncSessionLocal() as session:
+        try:
+            yield session
+        finally:
+            await session.close()
+
+
+async def init_db():
+    """Initialize database tables."""
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
