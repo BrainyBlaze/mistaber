@@ -4,7 +4,16 @@
 from pathlib import Path
 from typing import List, Optional
 
-from app.graphql.types.ontology import Predicate
+from app.graphql.types.ontology import (
+    ConstraintNode,
+    EnumNode,
+    GraphEdge,
+    OntologyGraph,
+    OntologyStatistics,
+    Predicate,
+    PredicateNodeGQL,
+    SortNode,
+)
 
 # Path to the vocabulary registry
 VOCABULARY_PATH = Path(__file__).parents[5] / "mistaber" / "dsl" / "vocabulary" / "base.yaml"
@@ -87,6 +96,190 @@ def get_predicate(name: str) -> Optional[Predicate]:
             domain=pred_domain,
             signature=signature_str,
             description=pred.english,
+        )
+
+    except Exception:
+        return None
+
+
+# =============================================================================
+# Ontology Graph Resolvers (for Visualizer)
+# =============================================================================
+
+
+def get_ontology_graph() -> OntologyGraph:
+    """
+    Get the complete ontology graph for visualization.
+
+    Returns:
+        OntologyGraph with all sorts, predicates, enums, constraints, and edges.
+    """
+    try:
+        from mistaber.viz.extractor import OntologyExtractor
+
+        extractor = OntologyExtractor()
+        graph = extractor.extract()
+
+        # Convert to GraphQL types
+        sorts = [
+            SortNode(
+                id=s.id,
+                name=s.name,
+                domain=s.domain,
+                iri=s.iri,
+                description=s.description,
+                parent=s.parent,
+                cwa=s.cwa,
+            )
+            for s in graph.sorts
+        ]
+
+        predicates = [
+            PredicateNodeGQL(
+                id=p.id,
+                name=p.name,
+                arity=p.arity,
+                signature=p.signature,
+                cwa=p.cwa,
+                is_functional=p.is_functional,
+                world_sensitive=p.world_sensitive,
+                description=p.description,
+            )
+            for p in graph.predicates
+        ]
+
+        enums = [
+            EnumNode(
+                id=e.id,
+                name=e.name,
+                values=e.values,
+                parent_sort=e.parent_sort,
+            )
+            for e in graph.enums
+        ]
+
+        constraints = [
+            ConstraintNode(
+                id=c.id,
+                name=c.name,
+                constraint_type=c.constraint_type,
+                description=c.description,
+            )
+            for c in graph.constraints
+        ]
+
+        edges = [
+            GraphEdge(
+                source=e.source,
+                target=e.target,
+                edge_type=e.edge_type,
+                label=e.label,
+            )
+            for e in graph.edges
+        ]
+
+        statistics = OntologyStatistics(
+            sort_count=graph.statistics.sort_count,
+            predicate_count=graph.statistics.predicate_count,
+            enum_type_count=graph.statistics.enum_type_count,
+            enum_value_count=graph.statistics.enum_value_count,
+            constraint_count=graph.statistics.constraint_count,
+            edge_count=graph.statistics.edge_count,
+        )
+
+        return OntologyGraph(
+            sorts=sorts,
+            predicates=predicates,
+            enums=enums,
+            constraints=constraints,
+            edges=edges,
+            viz_hints=graph.viz_hints,
+            statistics=statistics,
+            version=graph.version,
+        )
+
+    except Exception:
+        # Return empty graph on error
+        return OntologyGraph(
+            sorts=[],
+            predicates=[],
+            enums=[],
+            constraints=[],
+            edges=[],
+            viz_hints={},
+            statistics=OntologyStatistics(
+                sort_count=0,
+                predicate_count=0,
+                enum_type_count=0,
+                enum_value_count=0,
+                constraint_count=0,
+                edge_count=0,
+            ),
+            version="1.0.0",
+        )
+
+
+def get_ontology_sort(name: str) -> Optional[SortNode]:
+    """
+    Get a single sort by name.
+
+    Args:
+        name: The sort name to look up.
+
+    Returns:
+        SortNode if found, None otherwise.
+    """
+    try:
+        from mistaber.viz.extractor import OntologyExtractor
+
+        extractor = OntologyExtractor()
+        sort = extractor.get_sort(name)
+
+        if sort is None:
+            return None
+
+        return SortNode(
+            id=sort.id,
+            name=sort.name,
+            domain=sort.domain,
+            iri=sort.iri,
+            description=sort.description,
+            parent=sort.parent,
+            cwa=sort.cwa,
+        )
+
+    except Exception:
+        return None
+
+
+def get_ontology_predicate_node(name: str) -> Optional[PredicateNodeGQL]:
+    """
+    Get a single predicate node by name (for graph visualization).
+
+    Args:
+        name: The predicate name to look up.
+
+    Returns:
+        PredicateNodeGQL if found, None otherwise.
+    """
+    try:
+        from mistaber.viz.extractor import OntologyExtractor
+
+        extractor = OntologyExtractor()
+        pred = extractor.get_predicate(name)
+
+        if pred is None:
+            return None
+
+        return PredicateNodeGQL(
+            id=pred.id,
+            name=pred.name,
+            arity=pred.arity,
+            signature=pred.signature,
+            cwa=pred.cwa,
+            is_functional=pred.is_functional,
+            world_sensitive=pred.world_sensitive,
+            description=pred.description,
         )
 
     except Exception:
