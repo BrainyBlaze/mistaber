@@ -268,5 +268,12 @@ class Mutation:
         """Login and get access token."""
         return await resolve_login(username, password)
 
+    @strawberry.mutation
+    async def logout(self, info: Info) -> bool:
+        """Logout current user (client should clear token)."""
+        # Server-side logout is a no-op for JWT (stateless)
+        # In the future, could implement token blacklisting
+        return True
+
 
 schema = strawberry.Schema(query=Query, mutation=Mutation, subscription=Subscription)
