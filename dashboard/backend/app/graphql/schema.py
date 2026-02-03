@@ -4,13 +4,24 @@
 import strawberry
 from typing import Optional, List
 
-from app.graphql.types.ontology import Predicate
+from app.graphql.types.ontology import (
+    OntologyGraph,
+    Predicate,
+    PredicateNodeGQL,
+    SortNode,
+)
 from app.graphql.types.query import QueryResult
 from app.graphql.types.session import Session
 from app.graphql.types.sefaria import SefariaText
 from app.graphql.types.coverage import CoverageReport
 from app.graphql.subscriptions import Subscription
-from app.graphql.resolvers.ontology import get_predicates, get_predicate
+from app.graphql.resolvers.ontology import (
+    get_ontology_graph,
+    get_ontology_predicate_node,
+    get_ontology_sort,
+    get_predicate,
+    get_predicates,
+)
 from app.graphql.resolvers.sefaria import get_sefaria_text as _get_sefaria_text
 from app.graphql.resolvers.coverage import get_coverage as _get_coverage
 from app.graphql.resolvers.query import execute_query as _execute_query
@@ -127,6 +138,46 @@ class Query:
             CoverageReport with aggregate coverage data
         """
         return _get_coverage()
+
+    # =========================================================================
+    # Ontology Graph Queries (for Visualizer)
+    # =========================================================================
+
+    @strawberry.field
+    def ontology_graph(self) -> OntologyGraph:
+        """
+        Get the complete ontology graph for visualization.
+
+        Returns:
+            OntologyGraph with sorts, predicates, enums, edges, and statistics.
+        """
+        return get_ontology_graph()
+
+    @strawberry.field
+    def ontology_sort(self, name: str) -> Optional[SortNode]:
+        """
+        Get a single sort by name.
+
+        Args:
+            name: The sort name (e.g., "food", "vessel")
+
+        Returns:
+            SortNode if found, None otherwise.
+        """
+        return get_ontology_sort(name)
+
+    @strawberry.field
+    def ontology_predicate_node(self, name: str) -> Optional[PredicateNodeGQL]:
+        """
+        Get a single predicate node for graph visualization.
+
+        Args:
+            name: The predicate name
+
+        Returns:
+            PredicateNodeGQL if found, None otherwise.
+        """
+        return get_ontology_predicate_node(name)
 
 
 @strawberry.type

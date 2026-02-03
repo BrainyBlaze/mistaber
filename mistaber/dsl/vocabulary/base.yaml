@@ -14,39 +14,97 @@
 
 sorts:
   # Physical Domain Sorts
-  - food              # Physical food items
-  - vessel            # Cooking vessels (kelim)
-  - mixture           # Combined food substances
-  - action            # Physical actions performed
-  - agent             # Entities performing actions
-  - time_point        # Temporal instants
-  - location          # Physical places
-  - quantity          # Numeric measurements
+  - name: food
+    domain: physical
+    description: Physical food items
+  - name: vessel
+    domain: physical
+    description: Cooking vessels (kelim)
+  - name: mixture
+    domain: physical
+    description: Combined food substances
+  - name: action
+    domain: physical
+    description: Physical actions performed
+  - name: agent
+    domain: physical
+    description: Entities performing actions
+  - name: time_point
+    domain: physical
+    description: Temporal instants
+  - name: location
+    domain: physical
+    description: Physical places
+  - name: quantity
+    domain: physical
+    description: Numeric measurements
 
   # Normative Domain Sorts
-  - issue             # Halachic questions/scenarios
-  - ruling            # Halachic determinations (Reserved for Phase 2)
-  - rule_id           # Formal rule identifiers
-  - source_ref        # Citations to sources
-  - posek             # Halachic authorities
-  - world             # Possible worlds in modal logic
-  - policy            # Policy configurations (Reserved for Phase 2)
+  - name: issue
+    domain: normative
+    description: Halachic questions/scenarios
+  - name: ruling
+    domain: normative
+    description: Halachic determinations (Reserved for Phase 2)
+  - name: rule_id
+    domain: normative
+    description: Formal rule identifiers
+  - name: source_ref
+    domain: normative
+    description: Citations to sources
+  - name: posek
+    domain: normative
+    description: Halachic authorities
+  - name: world
+    domain: normative
+    description: Possible worlds in modal logic
+  - name: policy
+    domain: normative
+    description: Policy configurations (Reserved for Phase 2)
 
   # Classification Domain Sorts (Enumerated)
-  - food_category     # Types of food (basar, chalav, etc.)
-  - action_type       # Types of actions (achiila, bishul, etc.)
-  - issur_type        # Types of prohibitions
-  - temp_status       # Temperature states
-  - kli_status        # Vessel usage status
-  - context           # Situational contexts
-  - madrega_type      # Levels of obligation (d'oraita, etc.)
-  - status_type       # Normative statuses (assur, mutar, etc.)
-  - stringency_level  # Application levels (lechatchila, etc.)
-  - shiur_type        # Measurement types
-  - condition         # Boolean conditions (Reserved for Phase 2)
-  - integer           # Numeric values
-  - policy_type       # Policy setting categories
-  - policy_value      # Policy setting values
+  - name: food_category
+    domain: classification
+    description: Types of food (basar, chalav, etc.)
+  - name: action_type
+    domain: classification
+    description: Types of actions (achiila, bishul, etc.)
+  - name: issur_type
+    domain: classification
+    description: Types of prohibitions
+  - name: temp_status
+    domain: classification
+    description: Temperature states
+  - name: kli_status
+    domain: classification
+    description: Vessel usage status
+  - name: context
+    domain: classification
+    description: Situational contexts
+  - name: madrega_type
+    domain: classification
+    description: Levels of obligation (d'oraita, etc.)
+  - name: status_type
+    domain: classification
+    description: Normative statuses (assur, mutar, etc.)
+  - name: stringency_level
+    domain: classification
+    description: Application levels (lechatchila, etc.)
+  - name: shiur_type
+    domain: classification
+    description: Measurement types
+  - name: condition
+    domain: classification
+    description: Boolean conditions (Reserved for Phase 2)
+  - name: integer
+    domain: classification
+    description: Numeric values
+  - name: policy_type
+    domain: classification
+    description: Policy setting categories
+  - name: policy_value
+    domain: classification
+    description: Policy setting values
 
 # =============================================================================
 # PREDICATES DEFINITION
