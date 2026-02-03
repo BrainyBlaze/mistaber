@@ -1,0 +1,251 @@
+# dashboard/backend/app/services/git_service.py
+"""Git operations service for session management.
+
+Handles creating branches and worktrees for encoding sessions.
+Each session gets its own isolated worktree to work in.
+"""
+
+import subprocess
+import re
+from pathlib import Path
+from typing import Optional, Tuple
+from dataclasses import dataclass
+
+
+@dataclass
+class WorktreeInfo:
+    """Information about a created worktree."""
+    branch_name: str
+    worktree_path: str
+    success: bool
+    error: Optional[str] = None
+
+
+def _find_repo_root() -> Path:
+    """Find the main git repository root.
+
+    Handles both regular repos and worktrees by finding the main .git directory.
+    """
+    current = Path(__file__).resolve().parent
+
+    for _ in range(10):
+        git_path = current / ".git"
+
+        if git_path.exists():
+            if git_path.is_dir():
+                # Regular repo - this is the root
+                return current
+            elif git_path.is_file():
+                # Worktree - parse gitdir to find main repo
+                content = git_path.read_text().strip()
+                if content.startswith("gitdir:"):
+                    # Format: "gitdir: /path/to/main/.git/worktrees/name"
+                    main_git = Path(content.split(":", 1)[1].strip())
+                    # Go up from .git/worktrees/name to main repo
+                    main_repo = main_git.parent.parent.parent
+                    if (main_repo / ".git").is_dir():
+                        return main_repo
+
+        parent = current.parent
+        if parent == current:
+            break
+        current = parent
+
+    raise RuntimeError("Could not find git repository root")
+
+
+def _sanitize_branch_name(name: str) -> str:
+    """Sanitize a string to be a valid git branch name.
+
+    Replaces spaces and special characters with underscores.
+    """
+    # Replace spaces and common separators with underscores
+    name = re.sub(r'[\s:]+', '_', name)
+    # Remove invalid git branch characters
+    name = re.sub(r'[^\w\-/.]', '', name)
+    # Remove leading/trailing underscores
+    name = name.strip('_')
+    return name
+
+
+def _run_git_command(args: list[str], cwd: Path) -> Tuple[bool, str, str]:
+    """Run a git command and return (success, stdout, stderr)."""
+    try:
+        result = subprocess.run(
+            ["git"] + args,
+            cwd=cwd,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        return result.returncode == 0, result.stdout, result.stderr
+    except subprocess.TimeoutExpired:
+        return False, "", "Command timed out"
+    except Exception as e:
+        return False, "", str(e)
+
+
+def create_session_worktree(session_name: str, user_id: str) -> WorktreeInfo:
+    """Create a new git branch and worktree for a session.
+
+    Args:
+        session_name: Human-readable session name (e.g., "YD 87:3")
+        user_id: User ID for isolation
+
+    Creates:
+        - Git branch: session/{user_id}/{sanitized_name}
+        - Worktree at: .worktrees/sessions/{user_id}/{sanitized_name}/
+
+    Returns:
+        WorktreeInfo with branch name, worktree path, and status
+    """
+    try:
+        repo_root = _find_repo_root()
+    except RuntimeError as e:
+        return WorktreeInfo(
+            branch_name="",
+            worktree_path="",
+            success=False,
+            error=str(e),
+        )
+
+    # Sanitize session name for git branch
+    branch_name = f"session/{user_id}/{_sanitize_branch_name(session_name)}"
+
+    # Worktree path under .worktrees/sessions/{user_id} directory
+    sessions_dir = repo_root / ".worktrees" / "sessions" / user_id
+    worktree_path = sessions_dir / _sanitize_branch_name(session_name)
+
+    # Create sessions directory if needed
+    sessions_dir.mkdir(exist_ok=True)
+
+    # Check if worktree already exists
+    if worktree_path.exists():
+        return WorktreeInfo(
+            branch_name=branch_name,
+            worktree_path=str(worktree_path),
+            success=False,
+            error=f"Worktree already exists at {worktree_path}",
+        )
+
+    # Check if branch already exists
+    success, stdout, stderr = _run_git_command(
+        ["rev-parse", "--verify", branch_name],
+        repo_root
+    )
+
+    if success:
+        # Branch exists - create worktree from existing branch
+        success, stdout, stderr = _run_git_command(
+            ["worktree", "add", str(worktree_path), branch_name],
+            repo_root
+        )
+    else:
+        # Branch doesn't exist - create new branch and worktree from HEAD
+        success, stdout, stderr = _run_git_command(
+            ["worktree", "add", "-b", branch_name, str(worktree_path), "HEAD"],
+            repo_root
+        )
+
+    if not success:
+        return WorktreeInfo(
+            branch_name=branch_name,
+            worktree_path=str(worktree_path),
+            success=False,
+            error=f"Failed to create worktree: {stderr}",
+        )
+
+    return WorktreeInfo(
+        branch_name=branch_name,
+        worktree_path=str(worktree_path),
+        success=True,
+    )
+
+
+def remove_session_worktree(session_name: str, user_id: str) -> Tuple[bool, Optional[str]]:
+    """Remove a session's worktree.
+
+    Args:
+        session_name: Session name used when creating the worktree
+        user_id: User ID for isolation
+
+    Returns:
+        (success, error_message)
+    """
+    try:
+        repo_root = _find_repo_root()
+    except RuntimeError as e:
+        return False, str(e)
+
+    sanitized_name = _sanitize_branch_name(session_name)
+    worktree_path = repo_root / ".worktrees" / "sessions" / user_id / sanitized_name
+    branch_name = f"session/{user_id}/{sanitized_name}"
+
+    # Remove worktree
+    success, stdout, stderr = _run_git_command(
+        ["worktree", "remove", str(worktree_path), "--force"],
+        repo_root
+    )
+
+    if not success:
+        return False, f"Failed to remove worktree: {stderr}"
+
+    # Optionally delete the branch (only if it was created for this session)
+    # For now, keep the branch for safety
+
+    return True, None
+
+
+def list_session_worktrees() -> list[dict]:
+    """List all session worktrees.
+
+    Returns:
+        List of worktree info dicts with 'path', 'branch', 'head' keys
+    """
+    try:
+        repo_root = _find_repo_root()
+    except RuntimeError:
+        return []
+
+    success, stdout, stderr = _run_git_command(
+        ["worktree", "list", "--porcelain"],
+        repo_root
+    )
+
+    if not success:
+        return []
+
+    worktrees = []
+    current_worktree = {}
+
+    for line in stdout.strip().split("\n"):
+        if not line:
+            if current_worktree:
+                # Only include session worktrees (in .worktrees/sessions/)
+                path = current_worktree.get("worktree", "")
+                if "/.worktrees/sessions/" in path:
+                    worktrees.append(current_worktree)
+                current_worktree = {}
+        elif line.startswith("worktree "):
+            current_worktree["worktree"] = line[9:]
+        elif line.startswith("HEAD "):
+            current_worktree["head"] = line[5:]
+        elif line.startswith("branch "):
+            current_worktree["branch"] = line[7:]
+
+    # Don't forget last worktree
+    if current_worktree:
+        path = current_worktree.get("worktree", "")
+        if "/.worktrees/sessions/" in path:
+            worktrees.append(current_worktree)
+
+    return worktrees
+
+
+def get_repo_root() -> str:
+    """Get the repository root path.
+
+    Returns:
+        Absolute path to the git repository root
+    """
+    return str(_find_repo_root())
