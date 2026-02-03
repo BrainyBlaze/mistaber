@@ -87,37 +87,37 @@ class Query:
         return get_predicate(name)
 
     @strawberry.field
-    def sessions(self) -> List[Session]:
+    async def sessions(self, info: Info) -> List[Session]:
         """
-        Get all encoding sessions.
+        Get all encoding sessions for the current user.
 
         Returns:
-            List of all sessions
+            List of all sessions (empty if not authenticated)
         """
-        return _get_sessions()
+        return await _get_sessions(info)
 
     @strawberry.field
-    def session(self, id: str) -> Optional[Session]:
+    async def session(self, info: Info, id: str) -> Optional[Session]:
         """
-        Get a session by ID.
+        Get a session by ID (only if owned by current user).
 
         Args:
             id: The session ID
 
         Returns:
-            The session if found, None otherwise
+            The session if found and owned, None otherwise
         """
-        return _get_session(id)
+        return await _get_session(info, id)
 
     @strawberry.field
-    def active_session(self) -> Optional[Session]:
+    async def active_session(self, info: Info) -> Optional[Session]:
         """
-        Get the most recent active (non-committed) session.
+        Get the most recent active (non-committed) session for current user.
 
         Returns:
             The active session if one exists, None otherwise
         """
-        return _get_active_session()
+        return await _get_active_session(info)
 
     @strawberry.field
     def sefaria_text(self, reference: str) -> Optional[SefariaText]:
@@ -229,7 +229,7 @@ class Mutation:
         return _execute_file(path)
 
     @strawberry.mutation
-    def create_session(self, seif: str) -> Session:
+    async def create_session(self, info: Info, seif: str) -> Optional[Session]:
         """
         Create a new encoding session.
 
@@ -237,22 +237,22 @@ class Mutation:
             seif: The seif reference (e.g., "YD_89_1")
 
         Returns:
-            The newly created session
+            The newly created session, or None if not authenticated
         """
-        return _create_session(seif)
+        return await _create_session(info, seif)
 
     @strawberry.mutation
-    def advance_phase(self, session_id: str) -> Optional[Session]:
+    async def advance_phase(self, info: Info, session_id: str) -> Optional[Session]:
         """
-        Advance a session to the next phase.
+        Advance a session to the next phase (only if owned by current user).
 
         Args:
             session_id: The session ID to advance
 
         Returns:
-            The updated session, or None if session not found
+            The updated session, or None if session not found/not owned
         """
-        return _advance_phase(session_id)
+        return await _advance_phase(info, session_id)
 
     # =========================================================================
     # Auth Mutations

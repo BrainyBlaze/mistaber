@@ -1,14 +1,17 @@
 # dashboard/backend/app/graphql/resolvers/session.py
 """Resolvers for session management queries and mutations."""
 
-import uuid
 from datetime import datetime
 from typing import List, Optional
 
-from app.graphql.types.session import Session, Phase, Checkpoint, Artifact
+from strawberry.types import Info
 
-# In-memory session store (will be replaced with SQLite later)
-_session_store: dict[str, Session] = {}
+from app.db.database import AsyncSessionLocal
+from app.db.models import Session as SessionModel
+from app.services.session_service import SessionService
+from app.services.git_service import create_session_worktree
+from app.services.auth_service import get_user_from_token
+from app.graphql.types.session import Session, Phase, Checkpoint, Artifact
 
 # Phase progression order
 PHASE_ORDER = [
@@ -28,126 +31,170 @@ def _create_initial_checkpoints() -> List[Checkpoint]:
     ]
 
 
-def get_sessions() -> List[Session]:
-    """
-    Get all sessions.
-
-    Returns:
-        List of all sessions
-    """
-    return list(_session_store.values())
-
-
-def get_session(session_id: str) -> Optional[Session]:
-    """
-    Get a session by ID.
-
-    Args:
-        session_id: The session ID to look up
-
-    Returns:
-        Session if found, None otherwise
-    """
-    return _session_store.get(session_id)
-
-
-def get_active_session() -> Optional[Session]:
-    """
-    Get the most recent active (non-committed) session.
-
-    Returns:
-        The active session if one exists, None otherwise
-    """
-    # Find sessions that are not in COMMIT phase
-    active_sessions = [
-        s for s in _session_store.values() if s.phase != Phase.COMMIT
-    ]
-
-    if not active_sessions:
-        return None
-
-    # Return the most recently created one
-    return max(active_sessions, key=lambda s: s.created_at)
-
-
-def create_session(seif: str) -> Session:
-    """
-    Create a new encoding session.
-
-    Args:
-        seif: The seif reference (e.g., "YD_89_1")
-
-    Returns:
-        The newly created session
-    """
-    session_id = str(uuid.uuid4())
-    now = datetime.now()
-
-    session = Session(
-        id=session_id,
-        seif=seif,
-        phase=Phase.CORPUS_PREP,
-        checkpoints=_create_initial_checkpoints(),
-        artifacts=[],
-        created_at=now,
-    )
-
-    _session_store[session_id] = session
-    return session
-
-
-def advance_phase(session_id: str) -> Optional[Session]:
-    """
-    Advance a session to the next phase.
-
-    Args:
-        session_id: The session ID to advance
-
-    Returns:
-        The updated session, or None if session not found or already at final phase
-    """
-    session = _session_store.get(session_id)
-    if session is None:
-        return None
-
-    # Find current phase index
+def _session_model_to_type(model: SessionModel) -> Session:
+    """Convert SQLAlchemy Session model to GraphQL Session type."""
+    # Parse phase from model's phase string
     try:
-        current_index = PHASE_ORDER.index(session.phase)
+        phase = Phase(model.phase)
     except ValueError:
-        return None
+        phase = Phase.CORPUS_PREP
 
-    # Check if already at final phase
-    if current_index >= len(PHASE_ORDER) - 1:
-        return session
+    # For now, create checkpoints based on current phase
+    checkpoints = []
+    phase_index = PHASE_ORDER.index(phase) if phase in PHASE_ORDER else 0
+    for i, p in enumerate(PHASE_ORDER):
+        completed = i < phase_index
+        completed_at = model.created_at if completed else None
+        checkpoints.append(Checkpoint(phase=p, completed=completed, completed_at=completed_at))
 
-    # Mark current phase checkpoint as completed
-    now = datetime.now()
-    updated_checkpoints = []
-    for cp in session.checkpoints:
-        if cp.phase == session.phase:
-            updated_checkpoints.append(
-                Checkpoint(phase=cp.phase, completed=True, completed_at=now)
-            )
-        else:
-            updated_checkpoints.append(cp)
-
-    # Advance to next phase
-    next_phase = PHASE_ORDER[current_index + 1]
-
-    # Create updated session
-    updated_session = Session(
-        id=session.id,
-        seif=session.seif,
-        phase=next_phase,
-        checkpoints=updated_checkpoints,
-        artifacts=session.artifacts,
-        created_at=session.created_at,
+    return Session(
+        id=model.id,
+        seif=model.seif,
+        phase=phase,
+        checkpoints=checkpoints,
+        artifacts=[],  # Artifacts not stored in DB yet
+        created_at=model.created_at,
     )
 
-    _session_store[session_id] = updated_session
-    return updated_session
+
+async def get_current_user_id(info: Info) -> Optional[str]:
+    """Extract current user ID from GraphQL context.
+
+    Returns None if not authenticated.
+    """
+    token = info.context.get("token")
+    if not token:
+        return None
+
+    async with AsyncSessionLocal() as db:
+        user = await get_user_from_token(db, token)
+        return user.id if user else None
 
 
-def clear_sessions() -> None:
-    """Clear all sessions (useful for testing)."""
-    _session_store.clear()
+async def get_sessions(info: Info) -> List[Session]:
+    """Get all sessions for the current user.
+
+    Returns empty list if not authenticated.
+    """
+    user_id = await get_current_user_id(info)
+    if not user_id:
+        return []
+
+    async with AsyncSessionLocal() as db:
+        service = SessionService(db)
+        sessions = await service.get_user_sessions(user_id)
+        return [_session_model_to_type(s) for s in sessions]
+
+
+async def get_session(info: Info, session_id: str) -> Optional[Session]:
+    """Get a session by ID (only if owned by current user).
+
+    Returns None if not authenticated or not owner.
+    """
+    user_id = await get_current_user_id(info)
+    if not user_id:
+        return None
+
+    async with AsyncSessionLocal() as db:
+        service = SessionService(db)
+        session = await service.get_session(session_id)
+        if session and session.user_id == user_id:
+            return _session_model_to_type(session)
+        return None
+
+
+async def get_active_session(info: Info) -> Optional[Session]:
+    """Get the most recent active (non-committed) session for current user.
+
+    Returns None if not authenticated or no active sessions.
+    """
+    user_id = await get_current_user_id(info)
+    if not user_id:
+        return None
+
+    async with AsyncSessionLocal() as db:
+        service = SessionService(db)
+        sessions = await service.get_user_sessions(user_id)
+
+        # Find sessions that are not committed
+        active_sessions = [
+            s for s in sessions if s.status not in ("committed", "error")
+        ]
+
+        if not active_sessions:
+            return None
+
+        # Return the most recently created one
+        latest = max(active_sessions, key=lambda s: s.created_at)
+        return _session_model_to_type(latest)
+
+
+async def create_session(info: Info, seif: str) -> Optional[Session]:
+    """Create a new encoding session.
+
+    Returns None if not authenticated.
+    """
+    user_id = await get_current_user_id(info)
+    if not user_id:
+        return None
+
+    # Create session name from seif
+    session_name = seif.replace("_", " ")
+
+    # Create git worktree for user isolation
+    worktree_info = create_session_worktree(session_name, user_id)
+
+    async with AsyncSessionLocal() as db:
+        service = SessionService(db)
+        session = await service.create_session(
+            user_id=user_id,
+            name=session_name,
+            seif=seif,
+            branch_name=worktree_info.branch_name if worktree_info.success else None,
+            worktree_path=worktree_info.worktree_path if worktree_info.success else None,
+        )
+
+        # Mark as ready if worktree created, otherwise error
+        if worktree_info.success:
+            await service.set_session_ready(session.id)
+        else:
+            await service.set_session_error(session.id, worktree_info.error or "Failed to create worktree")
+
+        # Refresh to get updated status
+        session = await service.get_session(session.id)
+        return _session_model_to_type(session) if session else None
+
+
+async def advance_phase(info: Info, session_id: str) -> Optional[Session]:
+    """Advance a session to the next phase (if owned by current user).
+
+    Returns None if not authenticated, not owner, or error.
+    """
+    user_id = await get_current_user_id(info)
+    if not user_id:
+        return None
+
+    async with AsyncSessionLocal() as db:
+        service = SessionService(db)
+        session = await service.get_session(session_id)
+
+        # Verify ownership
+        if not session or session.user_id != user_id:
+            return None
+
+        # Find current phase and next phase
+        try:
+            current_phase = Phase(session.phase)
+            current_index = PHASE_ORDER.index(current_phase)
+        except (ValueError, IndexError):
+            return None
+
+        # Check if already at final phase
+        if current_index >= len(PHASE_ORDER) - 1:
+            return _session_model_to_type(session)
+
+        # Advance to next phase
+        next_phase = PHASE_ORDER[current_index + 1]
+        session = await service.update_session(session_id, phase=next_phase.value)
+
+        return _session_model_to_type(session) if session else None
