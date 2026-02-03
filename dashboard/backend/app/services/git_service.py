@@ -117,7 +117,7 @@ def create_session_worktree(session_name: str, user_id: str) -> WorktreeInfo:
     worktree_path = sessions_dir / _sanitize_branch_name(session_name)
 
     # Create sessions directory if needed
-    sessions_dir.mkdir(exist_ok=True)
+    sessions_dir.mkdir(parents=True, exist_ok=True)
 
     # Check if worktree already exists
     if worktree_path.exists():
