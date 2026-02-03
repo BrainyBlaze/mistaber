@@ -4,7 +4,6 @@
  * Contains:
  * - Global search input (Cmd+K)
  * - File Explorer
- * - Worlds selection
  * - Sessions list
  * - Coverage summary
  */
@@ -22,13 +21,11 @@ import {
 import {
   Search,
   FolderOpen,
-  Globe,
   FileText,
   BarChart3,
   ChevronDown,
 } from "lucide-react"
 import { FileExplorer } from "./FileExplorer"
-import { WorldsPanel } from "./WorldsPanel"
 import { SessionsPanel } from "./SessionsPanel"
 import { CoverageSummary } from "./CoverageSummary"
 
@@ -74,7 +71,6 @@ export function Sidebar({
 }: SidebarProps) {
   const [searchQuery, setSearchQuery] = useState("")
   const [explorerOpen, setExplorerOpen] = useState(true)
-  const [worldsOpen, setWorldsOpen] = useState(true)
   const [sessionsOpen, setSessionsOpen] = useState(true)
   const [coverageOpen, setCoverageOpen] = useState(true)
 
@@ -128,24 +124,6 @@ export function Sidebar({
           </CollapsibleTrigger>
           <CollapsibleContent>
             <FileExplorer onFileSelect={onFileSelect} />
-          </CollapsibleContent>
-        </Collapsible>
-
-        <Separator />
-
-        {/* Worlds section */}
-        <Collapsible open={worldsOpen} onOpenChange={setWorldsOpen}>
-          <CollapsibleTrigger asChild>
-            <div>
-              <SectionHeader
-                icon={<Globe className="size-3.5" />}
-                title="Worlds"
-                isOpen={worldsOpen}
-              />
-            </div>
-          </CollapsibleTrigger>
-          <CollapsibleContent>
-            <WorldsPanel />
           </CollapsibleContent>
         </Collapsible>
 
