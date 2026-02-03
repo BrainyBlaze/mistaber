@@ -21,9 +21,10 @@ interface BottomPanelProps {
   onClose?: () => void
   onMaximize?: () => void
   isMaximized?: boolean
+  sessionId?: string | null  // Session ID for terminal auto-connect
 }
 
-export function BottomPanel({ onClose, onMaximize, isMaximized }: BottomPanelProps) {
+export function BottomPanel({ onClose, onMaximize, isMaximized, sessionId }: BottomPanelProps) {
   const [activeTab, setActiveTab] = useState<BottomTab>('terminal')
   const { problems } = useOutputStore()
 
@@ -102,7 +103,7 @@ export function BottomPanel({ onClose, onMaximize, isMaximized }: BottomPanelPro
       {/* Content - all panels stay mounted to preserve state */}
       <div className="flex-1 overflow-hidden relative">
         <div className={cn('absolute inset-0', activeTab !== 'terminal' && 'invisible')}>
-          <Terminal />
+          <Terminal sessionId={sessionId ?? undefined} />
         </div>
         <div className={cn('absolute inset-0', activeTab !== 'output' && 'hidden')}>
           <OutputPanel />

@@ -60,7 +60,7 @@ export function AppShell() {
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false)
   const [activePanel, setActivePanel] = useState<PanelId>('explorer')
-  const { currentWorld, setCurrentWorld, currentReference, terminalCollapsed, terminalMaximized, toggleTerminalMaximize } = useDashboardStore()
+  const { currentWorld, setCurrentWorld, currentReference, terminalCollapsed, terminalMaximized, toggleTerminalMaximize, activeSessionId, setActiveSessionId } = useDashboardStore()
   const { tabs, activeTabId, openFile, closeTab, setActiveTab } = useEditorStore()
 
   const handleFileSelect = useCallback(
@@ -102,12 +102,15 @@ export function AppShell() {
 
   // Open session detail view when a session is selected from sidebar
   const handleSessionSelect = useCallback((session: GqlSession) => {
+    // Open the session detail view
     openFile(
       `session-${session.id}`,
       session.seif,
       <SessionDetailView sessionId={session.id} />
     )
-  }, [openFile])
+    // Set active session for terminal connection
+    setActiveSessionId(session.id)
+  }, [openFile, setActiveSessionId])
 
   // Build the keyboard shortcuts array with handlers
   const shortcuts = useMemo<ShortcutAction[]>(() => {
@@ -221,7 +224,7 @@ export function AppShell() {
             onTabClose={closeTab}
           />
         }
-        terminal={<BottomPanel onMaximize={toggleTerminalMaximize} isMaximized={terminalMaximized} />}
+        terminal={<BottomPanel onMaximize={toggleTerminalMaximize} isMaximized={terminalMaximized} sessionId={activeSessionId} />}
         statusBar={<StatusBar />}
         terminalCollapsed={terminalCollapsed}
         terminalMaximized={terminalMaximized}
