@@ -2,6 +2,7 @@
 """Security utilities for password hashing and JWT tokens."""
 
 import os
+import warnings
 from datetime import datetime, timedelta
 from typing import Optional
 
@@ -9,7 +10,15 @@ import bcrypt
 import jwt
 
 # Secret key - in production, use environment variable
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "mistaber-dev-secret-change-in-production")
+_DEFAULT_SECRET = "mistaber-dev-secret-change-in-production"
+SECRET_KEY = os.getenv("JWT_SECRET_KEY", _DEFAULT_SECRET)
+
+if SECRET_KEY == _DEFAULT_SECRET:
+    warnings.warn(
+        "JWT_SECRET_KEY not set - using insecure default. Set JWT_SECRET_KEY in production!",
+        UserWarning,
+        stacklevel=2
+    )
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_DAYS = 7
 
@@ -22,10 +31,13 @@ def hash_password(password: str) -> str:
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """Verify a password against its hash."""
-    return bcrypt.checkpw(
-        plain_password.encode("utf-8"),
-        hashed_password.encode("utf-8")
-    )
+    try:
+        return bcrypt.checkpw(
+            plain_password.encode("utf-8"),
+            hashed_password.encode("utf-8")
+        )
+    except (ValueError, TypeError):
+        return False
 
 
 def create_access_token(user_id: str, username: str, expires_delta: Optional[timedelta] = None) -> str:
