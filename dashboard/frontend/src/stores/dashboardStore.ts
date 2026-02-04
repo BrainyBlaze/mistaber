@@ -11,7 +11,7 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
 
-export type BottomTab = 'terminal' | 'output' | 'problems'
+export type BottomTab = 'terminal' | 'output'
 
 export interface QueryHistoryItem {
   id: string
