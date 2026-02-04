@@ -17,7 +17,10 @@ Before invoking this skill:
    - Shared definitions in `mistaber/ontology/corpus/yd_{siman}/base.lp`
    - World-specific rules in `mistaber/ontology/worlds/*.lp`
 3. Encoding report and mapping artifacts exist
-4. Session state shows `hll-encode.status: approved`
+4. Verify via `mistaber_client.get_state()` that `hll-encode` status is `approved`
+
+> **Environment:** The API client is configured via environment variables:
+> `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
 
 ## Phase A: Compilation Validation
 
@@ -459,21 +462,23 @@ Before requesting human approval, verify:
 
 ## Session State Update
 
-After completing validation:
+After completing validation, update state via the API client:
 
-```yaml
-current_phase: validate
-checkpoints:
-  validate:
-    status: pending_review
-    artifacts:
-      - validation-report-YD-{siman}-{seif}.md
-      - validation-results-YD-{siman}-{seif}.yaml
-      - test-scenarios-YD-{siman}-{seif}.yaml
-    test_summary:
-      total: 25
-      passed: 25
-      failed: 0
+```python
+mistaber_client.update_phase("validate")
+mistaber_client.update_checkpoint("validate", {
+    "status": "pending_review",
+    "artifacts": [
+        "validation-report-YD-{siman}-{seif}.md",
+        "validation-results-YD-{siman}-{seif}.yaml",
+        "test-scenarios-YD-{siman}-{seif}.yaml",
+    ],
+    "test_summary": {
+        "total": 25,
+        "passed": 25,
+        "failed": 0,
+    },
+})
 ```
 
 ## Additional Resources
