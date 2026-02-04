@@ -24,6 +24,38 @@ export interface Artifact {
   size: number
 }
 
+export type CheckpointStatusEnum =
+  | 'NOT_STARTED' | 'IN_PROGRESS' | 'PENDING_REVIEW' | 'APPROVED'
+  | 'TESTS_FAILED' | 'COMPILE_FAILED' | 'TESTS_PASSED' | 'COMPLETE'
+
+export interface CheckpointDetail {
+  id: string
+  phase: string
+  status: CheckpointStatusEnum
+  approvedBy: string | null
+  completedAt: string | null
+  artifacts: unknown | null
+  testResults: unknown | null
+  compileResults: unknown | null
+  metadata: unknown | null
+}
+
+export interface SourceChainEntry {
+  id: string
+  tool: string
+  reference: string
+  category: string | null
+  fetched: boolean
+  timestamp: string
+}
+
+export interface SessionNote {
+  id: string
+  phase: string
+  note: string
+  timestamp: string
+}
+
 export interface GqlSession {
   id: string
   name: string
@@ -44,6 +76,20 @@ export interface GqlSession {
   agentActive: boolean
   // Error info
   errorMessage: string | null
+  // Workflow fields
+  targetSeif: string | null
+  complexityScore: number
+  complexityFactors: Record<string, number> | null
+  questionsPending: number
+  questionsResolved: number
+  dependenciesData: unknown | null
+  metrics: unknown | null
+  started: string | null
+  lastActivity: string | null
+  // Relationship fields
+  checkpointDetails: CheckpointDetail[]
+  sourceChain: SourceChainEntry[]
+  notes: SessionNote[]
 }
 
 export interface GqlPredicate {
@@ -227,6 +273,40 @@ export const SESSIONS_QUERY = `
       agentPid
       agentActive
       errorMessage
+      targetSeif
+      complexityScore
+      complexityFactors
+      questionsPending
+      questionsResolved
+      dependenciesData
+      metrics
+      started
+      lastActivity
+      checkpointDetails {
+        id
+        phase
+        status
+        approvedBy
+        completedAt
+        artifacts
+        testResults
+        compileResults
+        metadata
+      }
+      sourceChain {
+        id
+        tool
+        reference
+        category
+        fetched
+        timestamp
+      }
+      notes {
+        id
+        phase
+        note
+        timestamp
+      }
     }
   }
 `
@@ -257,6 +337,40 @@ export const SESSION_QUERY = `
       agentPid
       agentActive
       errorMessage
+      targetSeif
+      complexityScore
+      complexityFactors
+      questionsPending
+      questionsResolved
+      dependenciesData
+      metrics
+      started
+      lastActivity
+      checkpointDetails {
+        id
+        phase
+        status
+        approvedBy
+        completedAt
+        artifacts
+        testResults
+        compileResults
+        metadata
+      }
+      sourceChain {
+        id
+        tool
+        reference
+        category
+        fetched
+        timestamp
+      }
+      notes {
+        id
+        phase
+        note
+        timestamp
+      }
     }
   }
 `
@@ -287,6 +401,40 @@ export const ACTIVE_SESSION_QUERY = `
       agentPid
       agentActive
       errorMessage
+      targetSeif
+      complexityScore
+      complexityFactors
+      questionsPending
+      questionsResolved
+      dependenciesData
+      metrics
+      started
+      lastActivity
+      checkpointDetails {
+        id
+        phase
+        status
+        approvedBy
+        completedAt
+        artifacts
+        testResults
+        compileResults
+        metadata
+      }
+      sourceChain {
+        id
+        tool
+        reference
+        category
+        fetched
+        timestamp
+      }
+      notes {
+        id
+        phase
+        note
+        timestamp
+      }
     }
   }
 `
@@ -479,6 +627,40 @@ export const CREATE_SESSION_MUTATION = `
       agentPid
       agentActive
       errorMessage
+      targetSeif
+      complexityScore
+      complexityFactors
+      questionsPending
+      questionsResolved
+      dependenciesData
+      metrics
+      started
+      lastActivity
+      checkpointDetails {
+        id
+        phase
+        status
+        approvedBy
+        completedAt
+        artifacts
+        testResults
+        compileResults
+        metadata
+      }
+      sourceChain {
+        id
+        tool
+        reference
+        category
+        fetched
+        timestamp
+      }
+      notes {
+        id
+        phase
+        note
+        timestamp
+      }
     }
   }
 `
@@ -515,6 +697,40 @@ export const ADVANCE_PHASE_MUTATION = `
       agentPid
       agentActive
       errorMessage
+      targetSeif
+      complexityScore
+      complexityFactors
+      questionsPending
+      questionsResolved
+      dependenciesData
+      metrics
+      started
+      lastActivity
+      checkpointDetails {
+        id
+        phase
+        status
+        approvedBy
+        completedAt
+        artifacts
+        testResults
+        compileResults
+        metadata
+      }
+      sourceChain {
+        id
+        tool
+        reference
+        category
+        fetched
+        timestamp
+      }
+      notes {
+        id
+        phase
+        note
+        timestamp
+      }
     }
   }
 `
