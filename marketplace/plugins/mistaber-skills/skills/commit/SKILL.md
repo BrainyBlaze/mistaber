@@ -14,15 +14,18 @@ Finalize approved encoding by organizing files, updating indices, creating git c
 Before invoking this skill:
 1. Review checkpoint MUST be approved
 2. Human has verified both checklists
-3. Session state shows `review.status: approved`
+3. Verify via `mistaber_client.get_state()` that `review` status is `approved`
 4. All validation tests passing
+
+> **Environment:** The API client is configured via environment variables:
+> `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
 
 ## Phase A: Pre-Commit Verification
 
 ### Step 1: Verify All Checkpoints Cleared
 
 ```python
-session = load_session_state()
+session = mistaber_client.get_state()
 
 required_checkpoints = ['corpus-prep', 'hll-encode', 'validate', 'review']
 for checkpoint in required_checkpoints:
@@ -295,14 +298,20 @@ yoreh_deah:
 
 ### Step 2: Clean Up Session State
 
-Archive and reset session:
+Archive and reset session via the API client:
+
+```python
+# Archive session state
+mistaber_client.archive_session(
+    archive_path=f"docs/encoding-sessions/yd_{siman}_{seif}_{date}/"
+)
+
+# Reset for next encoding (clears API session state and local artifacts)
+mistaber_client.reset_session()
+```
 
 ```bash
-# Archive session state
-cp .mistaber-session.yaml docs/encoding-sessions/yd_{siman}_{seif}_{date}/
-
-# Reset for next encoding
-rm .mistaber-session.yaml
+# Clean up local artifacts
 rm -rf .mistaber-artifacts/
 ```
 
@@ -398,26 +407,33 @@ The commit skill completes the encoding cycle:
 
 ## Session State (Final)
 
-After commit:
+After commit, update state via the API client:
 
-```yaml
-current_phase: complete
-target_seif: "YD:{siman}:{seif}"
-completed_at: "{timestamp}"
-commit_hash: "{hash}"
-checkpoints:
-  corpus-prep:
-    status: approved
-  hll-encode:
-    status: approved
-  validate:
-    status: approved
-  review:
-    status: approved
-  commit:
-    status: complete
-    commit_hash: "{hash}"
-    files_committed: {N}
+```python
+mistaber_client.update_phase("complete")
+mistaber_client.update_checkpoint("commit", {
+    "status": "complete",
+    "commit_hash": "{hash}",
+    "files_committed": N,
+})
+```
+
+The final session state (as returned by `mistaber_client.get_state()`) will be:
+
+```python
+{
+    "current_phase": "complete",
+    "target_seif": "YD:{siman}:{seif}",
+    "completed_at": "{timestamp}",
+    "commit_hash": "{hash}",
+    "checkpoints": {
+        "corpus-prep":  {"status": "approved"},
+        "hll-encode":   {"status": "approved"},
+        "validate":     {"status": "approved"},
+        "review":       {"status": "approved"},
+        "commit":       {"status": "complete", "commit_hash": "{hash}", "files_committed": N},
+    },
+}
 ```
 
 ## Additional Resources

@@ -50,10 +50,13 @@ Document:
 
 ### Step 3: Check Prior Encoding State
 
-Read `.mistaber-session.yaml` if it exists to determine:
+Read session state via `mistaber_client.get_state()` to determine:
 - Previously encoded seifim
 - Pending dependencies
 - Active encoding session
+
+> **Environment:** The API client is configured via environment variables:
+> `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
 
 ### Step 4: Identify Dependencies
 
@@ -438,20 +441,20 @@ Before requesting human approval, verify:
 
 ## Session State Update
 
-After completing corpus preparation, update `.mistaber-session.yaml`:
+After completing corpus preparation, update state via the API client:
 
-```yaml
-current_phase: corpus-prep
-target_seif: "YD:88:1"
-checkpoints:
-  corpus-prep:
-    status: pending_review
-    artifacts:
-      - .mistaber-artifacts/corpus-report-YD-88-1.md
-      - .mistaber-artifacts/corpus-sources-YD-88-1.yaml
-      - .mistaber-artifacts/corpus-chain-YD-88-1.mermaid
-      - .mistaber-artifacts/corpus-questions-YD-88-1.yaml
-    complexity_score: 6
+```python
+mistaber_client.update_phase("corpus-prep")
+mistaber_client.update_checkpoint("corpus-prep", {
+    "status": "pending_review",
+    "artifacts": [
+        ".mistaber-artifacts/corpus-report-YD-88-1.md",
+        ".mistaber-artifacts/corpus-sources-YD-88-1.yaml",
+        ".mistaber-artifacts/corpus-chain-YD-88-1.mermaid",
+        ".mistaber-artifacts/corpus-questions-YD-88-1.yaml",
+    ],
+    "complexity_score": 6,
+})
 ```
 
 ## Additional Resources
