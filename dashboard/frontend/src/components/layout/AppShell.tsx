@@ -30,6 +30,7 @@ import { useEditorStore } from '@/stores/editorStore'
 import { useDashboardStore } from '@/stores/dashboardStore'
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog'
 import { CommandPalette } from '@/components/CommandPalette'
+import { useSessions } from '@/hooks/useGraphQL'
 import { useState, useCallback, useMemo } from 'react'
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts'
 import type { ShortcutAction } from '@/hooks/useKeyboardShortcuts'
@@ -67,6 +68,11 @@ const [activePanel, setActivePanel] = useState<PanelId>('session')
   const { currentWorld, setCurrentWorld, currentReference, terminalCollapsed, terminalMaximized, toggleTerminalMaximize, activeSessionId, setActiveSessionId } = useDashboardStore()
   const { tabs, activeTabId, openFile, closeTab, setActiveTab } = useEditorStore()
   const { signal: expandSignal, expandAll, collapseAll } = useExpandCollapse()
+  const { data: sessions } = useSessions()
+  const activeWorktreePath = useMemo(() => {
+    if (!activeSessionId || !sessions) return null
+    return sessions.find(s => s.id === activeSessionId)?.worktreePath ?? null
+  }, [activeSessionId, sessions])
 
   const handleFileSelect = useCallback(
     (path: string) => {
@@ -200,7 +206,7 @@ const [activePanel, setActivePanel] = useState<PanelId>('session')
     ),
     tests: (
       <SidebarSection title="Tests">
-        <TestsPanel sessionId={activeSessionId} onFileSelect={handleFileSelect} />
+        <TestsPanel sessionId={activeSessionId} worktreePath={activeWorktreePath} onFileSelect={handleFileSelect} />
       </SidebarSection>
     ),
     session: <SessionsPanel onSessionSelect={handleSessionSelect} />,

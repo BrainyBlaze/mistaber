@@ -25,32 +25,36 @@ STATIC_ROOTS = {
 }
 
 
-def _find_project_root() -> Path:
-    """Find the project root by traversing up to find mistaber/ directory."""
+def _find_main_repo_root() -> Path:
+    """Find the main (non-worktree) repo root.
+
+    Worktrees have a .git *file* pointing back to the main repo's
+    .git/worktrees/<name>.  We follow that pointer so that security
+    checks allow paths under any sibling worktree (e.g. session
+    worktrees under .worktrees/sessions/).
+    """
     current = Path(__file__).resolve().parent
-
     for _ in range(10):
-        if (current / "mistaber").is_dir():
-            return current
-
         git_path = current / ".git"
-        if git_path.exists() and git_path.is_file():
-            content = git_path.read_text().strip()
-            if content.startswith("gitdir:"):
-                main_git = Path(content.split(":", 1)[1].strip())
-                main_repo = main_git.parent.parent.parent
-                if (main_repo / "mistaber").is_dir():
-                    return main_repo
-
+        if git_path.exists():
+            if git_path.is_file():
+                # Worktree — follow pointer to main repo
+                content = git_path.read_text().strip()
+                if content.startswith("gitdir:"):
+                    main_git = Path(content.split(":", 1)[1].strip())
+                    main_repo = main_git.parent.parent.parent
+                    if main_repo.is_dir():
+                        return main_repo
+            elif git_path.is_dir():
+                return current
         parent = current.parent
         if parent == current:
             break
         current = parent
-
     return Path(__file__).resolve().parent.parent.parent.parent.parent
 
 
-PROJECT_ROOT = _find_project_root()
+REPO_ROOT = _find_main_repo_root()
 
 
 def _build_file_tree(
@@ -143,13 +147,13 @@ def get_ontology_files(subpath: Optional[str] = None) -> List[OntologyFile]:
     # Session artifacts: "artifacts:/path/to/worktree"
     if subpath and subpath.startswith("artifacts:"):
         worktree_rel = subpath[len("artifacts:"):]
-        artifacts_dir = PROJECT_ROOT / worktree_rel / ".mistaber-artifacts"
+        artifacts_dir = REPO_ROOT / worktree_rel / ".mistaber-artifacts"
         if not artifacts_dir.exists():
             return []
         # Security: verify path is under project root
         try:
             resolved = artifacts_dir.resolve()
-            if not str(resolved).startswith(str(PROJECT_ROOT.resolve())):
+            if not str(resolved).startswith(str(REPO_ROOT.resolve())):
                 return []
         except Exception:
             return []
@@ -157,13 +161,13 @@ def get_ontology_files(subpath: Optional[str] = None) -> List[OntologyFile]:
 
     # Single static root
     if subpath and subpath in STATIC_ROOTS:
-        root_path = PROJECT_ROOT / STATIC_ROOTS[subpath]
+        root_path = REPO_ROOT / STATIC_ROOTS[subpath]
         return _list_root(root_path, root_path)
 
     # Legacy: subpath within ontology (backwards compat)
     if subpath:
-        root_path = PROJECT_ROOT / "mistaber" / "ontology" / subpath
-        base_path = PROJECT_ROOT / "mistaber" / "ontology"
+        root_path = REPO_ROOT / "mistaber" / "ontology" / subpath
+        base_path = REPO_ROOT / "mistaber" / "ontology"
         if root_path.exists():
             return _list_root(root_path, base_path)
         return []
@@ -171,7 +175,7 @@ def get_ontology_files(subpath: Optional[str] = None) -> List[OntologyFile]:
     # No subpath: return all static roots as top-level entries
     result = []
     for root_id, rel_path in STATIC_ROOTS.items():
-        root_path = PROJECT_ROOT / rel_path
+        root_path = REPO_ROOT / rel_path
         if root_path.exists():
             children = _list_root(root_path, root_path)
             result.append(OntologyFile(
@@ -191,18 +195,18 @@ def get_file_content(path: str) -> Optional[str]:
 
     Args:
         path: Relative path within the project (e.g., "mistaber/ontology/base/sorts.lp")
-              or within a specific root
+              or an absolute path under the repo root (for session artifact files).
 
     Returns:
         File content as string, or None if not found
     """
-    # Try path relative to project root first
-    file_path = PROJECT_ROOT / path
+    p = Path(path)
+    file_path = p if p.is_absolute() else REPO_ROOT / path
 
-    # Security: ensure path doesn't escape project root
+    # Security: ensure path doesn't escape repo root
     try:
         file_path = file_path.resolve()
-        if not str(file_path).startswith(str(PROJECT_ROOT.resolve())):
+        if not str(file_path).startswith(str(REPO_ROOT.resolve())):
             return None
     except Exception:
         return None
