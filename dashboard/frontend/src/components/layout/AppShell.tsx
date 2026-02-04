@@ -200,7 +200,7 @@ const [activePanel, setActivePanel] = useState<PanelId>('session')
     ),
     tests: (
       <SidebarSection title="Tests">
-        <TestsPanel />
+        <TestsPanel sessionId={activeSessionId} />
       </SidebarSection>
     ),
     session: <SessionsPanel onSessionSelect={handleSessionSelect} />,
