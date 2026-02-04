@@ -110,8 +110,8 @@ export function SettingsView() {
         )}
       </div>
 
-      <ScrollArea className="flex-1 p-4">
-        <div className="max-w-2xl space-y-6">
+      <ScrollArea className="flex-1 min-h-0">
+        <div className="max-w-2xl space-y-6 p-4">
 
           {/* ── Editor ──────────────────────────────────────────────── */}
           <Card>
