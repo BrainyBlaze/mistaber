@@ -73,8 +73,6 @@ export function OutputPanel() {
   const fitAddonRef = useRef<FitAddon | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const wrapperRef = useRef<HTMLDivElement>(null)
-  const writtenCountRef = useRef(0)
-
   // Create terminal once
   useEffect(() => {
     if (!containerRef.current) return
@@ -117,7 +115,6 @@ export function OutputPanel() {
 
     termRef.current = term
     fitAddonRef.current = fitAddon
-    writtenCountRef.current = 0
 
     // Initial fit with staggered attempts
     const fitAttempts = [0, 50, 100, 200].map(delay =>
@@ -134,31 +131,20 @@ export function OutputPanel() {
     }
   }, [])
 
-  // Write new entries incrementally (entries are prepended, so newest is index 0)
+  // Rewrite terminal from scratch whenever entries change.
+  // This correctly handles clear-then-add (each test run clears first).
   useEffect(() => {
     const term = termRef.current
     if (!term) return
 
-    // entries are newest-first; we want to write newest entries that haven't been written
-    const total = entries.length
-    const alreadyWritten = writtenCountRef.current
+    term.reset()
 
-    if (total === 0 && alreadyWritten > 0) {
-      // Cleared
-      term.clear()
-      writtenCountRef.current = 0
-      return
-    }
+    if (entries.length === 0) return
 
-    // New entries are at indices 0..(total - alreadyWritten - 1)
-    const newCount = total - alreadyWritten
-    if (newCount <= 0) return
-
-    // Write from oldest new to newest new (reverse of array order)
-    for (let i = newCount - 1; i >= 0; i--) {
+    // entries are newest-first — write oldest to newest (chronological)
+    for (let i = entries.length - 1; i >= 0; i--) {
       term.write(formatEntry(entries[i]))
     }
-    writtenCountRef.current = total
   }, [entries])
 
   const doFit = useCallback(() => {
@@ -184,8 +170,6 @@ export function OutputPanel() {
 
   const handleClear = () => {
     clearEntries()
-    termRef.current?.clear()
-    writtenCountRef.current = 0
   }
 
   return (
