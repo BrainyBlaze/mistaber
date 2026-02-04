@@ -179,7 +179,15 @@ async def session_terminal_websocket(websocket: WebSocket, session_id: str, toke
     )
 
     if created:
-        # New session: start Claude CLI inside it
+        # Inject session API credentials for hooks/skills
+        from app.utils.security import create_access_token as _create_token
+        api_token = _create_token(user.id, user.username)
+        terminal_manager._send_tmux_keys(terminal_id, f"export MISTABER_SESSION_ID={session_id}")
+        terminal_manager._send_tmux_keys(terminal_id, f"export MISTABER_API_TOKEN={api_token}")
+        terminal_manager._send_tmux_keys(terminal_id, "export MISTABER_API_BASE=http://localhost:8001")
+        terminal_manager._send_tmux_keys(terminal_id, "clear")
+
+        # Start Claude CLI inside the tmux session
         if claude_session_id:
             cmd = f"claude --dangerously-skip-permissions --resume {claude_session_id}"
         else:
