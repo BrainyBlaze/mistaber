@@ -1,5 +1,4 @@
 export { SessionView } from './SessionView'
 export { SessionDetailView } from './SessionDetailView'
-export { CoverageView } from './CoverageView'
 export { OntologyView } from './OntologyView'
 export { SettingsView } from './SettingsView'
