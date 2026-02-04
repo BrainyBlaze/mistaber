@@ -5,19 +5,27 @@ Archive Session Script
 Archives encoding session artifacts to the docs/encoding-sessions directory.
 Preserves all artifacts for audit trail and future reference.
 
+Reads session state from the Mistaber dashboard API via mistaber_client.
+
 Usage:
-    python archive-session.py <session_file> [--output-dir DIR]
-    python archive-session.py .mistaber-session.yaml --output-dir docs/encoding-sessions
+    python archive-session.py [--output-dir DIR]
+    python archive-session.py --output-dir docs/encoding-sessions
 """
 
 import argparse
 import hashlib
+import os
 import re
 import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+# Add the shared lib directory to the import path
+_here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(_here, "..", "..", "..", "lib"))
+import mistaber_client
 
 try:
     import yaml
@@ -29,8 +37,7 @@ except ImportError:
 class SessionArchiver:
     """Archives encoding session artifacts."""
 
-    def __init__(self, session_file: Path, output_dir: Path):
-        self.session_file = session_file
+    def __init__(self, output_dir: Path):
         self.output_dir = output_dir
         self.session: dict[str, Any] = {}
         self.siman = ""
@@ -67,18 +74,21 @@ class SessionArchiver:
         return True
 
     def _load_session(self) -> bool:
-        """Load session state from file."""
-        print("\n[1] Loading session state...")
-
-        if not self.session_file.exists():
-            print(f"    ❌ Session file not found: {self.session_file}")
-            return False
+        """Load session state from the dashboard API."""
+        print("\n[1] Loading session state from API...")
 
         try:
-            self.session = yaml.safe_load(self.session_file.read_text())
-        except yaml.YAMLError as e:
-            print(f"    ❌ Invalid YAML: {e}")
+            state = mistaber_client.get_state()
+        except Exception as e:
+            print(f"    ❌ API request failed: {e}")
             return False
+
+        if state is None:
+            print("    ❌ Could not retrieve session state from API")
+            print("       Check MISTABER_SESSION_ID, MISTABER_API_TOKEN, and API availability")
+            return False
+
+        self.session = state
 
         # Extract siman/seif
         target = self.session.get("target_seif", "")
@@ -118,12 +128,14 @@ class SessionArchiver:
             return False
 
     def _archive_session_state(self) -> None:
-        """Archive the session state file."""
+        """Archive the session state retrieved from the API."""
         print("\n[3] Archiving session state...")
 
         dest = self.archive_dir / "session-state.yaml"
-        shutil.copy2(self.session_file, dest)
-        self._add_to_manifest(dest, "Session state tracking file")
+        dest.write_text(
+            yaml.dump(self.session, default_flow_style=False, allow_unicode=True)
+        )
+        self._add_to_manifest(dest, "Session state snapshot from API")
         print("    ✅ Archived: session-state.yaml")
 
     def _archive_artifacts(self) -> None:
@@ -224,16 +236,24 @@ class SessionArchiver:
         """Generate archive manifest file."""
         print("\n[6] Generating archive manifest...")
 
+        # Convert checkpoints list-of-dicts to a dict keyed by phase for the manifest
+        checkpoints_list = self.session.get("checkpoints", [])
+        checkpoints_dict = {
+            cp.get("phase", "unknown"): {
+                "status": cp.get("status"),
+                "approved_by": cp.get("approved_by"),
+                "completed_at": cp.get("completed_at"),
+            }
+            for cp in checkpoints_list
+        }
+
         # Add session metadata to manifest
         self.manifest["session"] = {
             "reference": f"YD:{self.siman}:{self.seif}",
-            "topic": self.session.get("topic", "Unknown"),
+            "topic": self.session.get("name", "Unknown"),
             "started": self.session.get("started"),
             "completed": datetime.now().isoformat(),
-            "checkpoints": {
-                name: {"status": cp.get("status"), "timestamp": cp.get("timestamp")}
-                for name, cp in self.session.get("checkpoints", {}).items()
-            },
+            "checkpoints": checkpoints_dict,
         }
 
         # Add metrics
@@ -245,27 +265,35 @@ class SessionArchiver:
         )
         print("    ✅ Created: MANIFEST.yaml")
 
+    def _checkpoints_by_phase(self) -> dict[str, dict]:
+        """Convert checkpoints list to a dict keyed by phase name for easy lookup."""
+        result: dict[str, dict] = {}
+        for cp in self.session.get("checkpoints", []):
+            phase = cp.get("phase", "unknown")
+            result[phase] = cp
+        return result
+
     def _generate_archive_readme(self) -> None:
         """Generate README for the archive."""
         print("\n[7] Generating archive README...")
 
-        checkpoints = self.session.get("checkpoints", {})
+        checkpoints = self._checkpoints_by_phase()
         metrics = self.session.get("metrics", {})
 
         readme = f"""# Encoding Session Archive: YD {self.siman}:{self.seif}
 
 **Archived:** {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
 **Reference:** Yoreh Deah {self.siman}:{self.seif}
-**Topic:** {self.session.get("topic", "Unknown")}
+**Topic:** {self.session.get("name", "Unknown")}
 
 ## Session Summary
 
-| Phase | Status | Timestamp |
-|-------|--------|-----------|
-| Corpus Preparation | {checkpoints.get("corpus-prep", {}).get("status", "N/A")} | {checkpoints.get("corpus-prep", {}).get("timestamp", "N/A")} |
-| HLL Encoding | {checkpoints.get("hll-encode", {}).get("status", "N/A")} | {checkpoints.get("hll-encode", {}).get("timestamp", "N/A")} |
-| Validation | {checkpoints.get("validate", {}).get("status", "N/A")} | {checkpoints.get("validate", {}).get("timestamp", "N/A")} |
-| Review | {checkpoints.get("review", {}).get("status", "N/A")} | {checkpoints.get("review", {}).get("timestamp", "N/A")} |
+| Phase | Status | Completed At |
+|-------|--------|--------------|
+| Corpus Preparation | {checkpoints.get("corpus-prep", {}).get("status", "N/A")} | {checkpoints.get("corpus-prep", {}).get("completed_at", "N/A")} |
+| HLL Encoding | {checkpoints.get("hll-encode", {}).get("status", "N/A")} | {checkpoints.get("hll-encode", {}).get("completed_at", "N/A")} |
+| Validation | {checkpoints.get("validate", {}).get("status", "N/A")} | {checkpoints.get("validate", {}).get("completed_at", "N/A")} |
+| Review | {checkpoints.get("review", {}).get("status", "N/A")} | {checkpoints.get("review", {}).get("completed_at", "N/A")} |
 
 ## Encoding Metrics
 
@@ -352,13 +380,6 @@ To reproduce this encoding session:
 def main():
     parser = argparse.ArgumentParser(description="Archive encoding session artifacts")
     parser.add_argument(
-        "session_file",
-        type=Path,
-        nargs="?",
-        default=Path(".mistaber-session.yaml"),
-        help="Session state file (default: .mistaber-session.yaml)",
-    )
-    parser.add_argument(
         "--output-dir",
         type=Path,
         default=Path("docs/encoding-sessions"),
@@ -367,7 +388,7 @@ def main():
 
     args = parser.parse_args()
 
-    archiver = SessionArchiver(args.session_file, args.output_dir)
+    archiver = SessionArchiver(args.output_dir)
     success = archiver.archive()
 
     sys.exit(0 if success else 1)

@@ -5,12 +5,15 @@ Finalize Commit Script
 Automates the commit process for approved encodings.
 Verifies checkpoints, organizes files, generates commit message, and creates commit.
 
+Session state is fetched from the Mistaber dashboard API via ``mistaber_client``.
+Requires ``MISTABER_SESSION_ID`` and ``MISTABER_API_TOKEN`` environment variables.
+
 Usage:
-    python finalize-commit.py <session_file> [--dry-run]
-    python finalize-commit.py .mistaber-session.yaml --dry-run
+    python finalize-commit.py [--dry-run]
 """
 
 import argparse
+import os
 import re
 import shutil
 import subprocess
@@ -18,6 +21,14 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+# ---------------------------------------------------------------------------
+# Add the shared lib directory to sys.path so we can import mistaber_client.
+# ---------------------------------------------------------------------------
+_here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(_here, "..", "..", "..", "lib"))
+
+import mistaber_client  # noqa: E402
 
 try:
     import yaml
@@ -29,8 +40,7 @@ except ImportError:
 class CommitFinalizer:
     """Handles the complete commit finalization process."""
 
-    def __init__(self, session_file: Path, dry_run: bool = False):
-        self.session_file = session_file
+    def __init__(self, dry_run: bool = False):
         self.dry_run = dry_run
         self.session: dict[str, Any] = {}
         self.siman = ""
@@ -83,16 +93,24 @@ class CommitFinalizer:
         return True
 
     def _load_session(self) -> bool:
-        """Load session state from file."""
-        if not self.session_file.exists():
-            self.errors.append(f"Session file not found: {self.session_file}")
-            return False
+        """Load session state from the Mistaber dashboard API."""
+        print("  Fetching session state from API...")
 
         try:
-            self.session = yaml.safe_load(self.session_file.read_text())
-        except yaml.YAMLError as e:
-            self.errors.append(f"Invalid session YAML: {e}")
+            state = mistaber_client.get_state()
+        except Exception as e:
+            self.errors.append(f"Failed to contact Mistaber API: {e}")
             return False
+
+        if state is None:
+            self.errors.append(
+                "Could not fetch session state from API. "
+                "Ensure MISTABER_SESSION_ID and MISTABER_API_TOKEN are set "
+                "and the dashboard backend is reachable."
+            )
+            return False
+
+        self.session = state
 
         # Extract siman/seif
         target = self.session.get("target_seif", "")
@@ -105,6 +123,7 @@ class CommitFinalizer:
             self.errors.append(f"Invalid target_seif format: {target}")
             return False
 
+        print(f"    Session loaded: {self.session.get('name', 'unnamed')} ({self.ref})")
         return True
 
     def _verify_checkpoints(self) -> bool:
@@ -113,26 +132,30 @@ class CommitFinalizer:
 
         if not self._load_session():
             for error in self.errors:
-                print(f"    ❌ {error}")
+                print(f"    FAIL {error}")
             return False
 
         required = ["corpus-prep", "hll-encode", "validate", "review"]
-        checkpoints = self.session.get("checkpoints", {})
+
+        # The API returns checkpoints as a list of dicts with a "phase" field.
+        # Convert to a dict keyed by phase for convenient lookup.
+        checkpoints_list = self.session.get("checkpoints", [])
+        checkpoints = {cp["phase"]: cp for cp in checkpoints_list if "phase" in cp}
 
         all_approved = True
         for checkpoint in required:
             status = checkpoints.get(checkpoint, {}).get("status", "not_started")
             if status == "approved":
-                print(f"    ✅ {checkpoint}: approved")
+                print(f"    OK {checkpoint}: approved")
             else:
-                print(f"    ❌ {checkpoint}: {status}")
+                print(f"    FAIL {checkpoint}: {status}")
                 all_approved = False
 
         if not all_approved:
             self.errors.append("Not all checkpoints approved")
             return False
 
-        print("  All checkpoints verified ✅")
+        print("  All checkpoints verified.")
         return True
 
     def _run_final_validation(self) -> bool:
@@ -152,16 +175,16 @@ class CommitFinalizer:
             )
 
             if result.returncode == 0:
-                print("    ✅ All tests pass")
+                print("    OK All tests pass")
                 return True
             else:
-                print(f"    ❌ Tests failed:\n{result.stdout}")
+                print(f"    FAIL Tests failed:\n{result.stdout}")
                 self.errors.append("Final validation failed")
                 return False
 
         except FileNotFoundError:
             self.warnings.append("pytest not found, skipping validation")
-            print("    ⚠️  pytest not found, skipping")
+            print("    WARN pytest not found, skipping")
             return True
         except subprocess.TimeoutExpired:
             self.errors.append("Validation timed out")
@@ -186,26 +209,30 @@ class CommitFinalizer:
         if not encoding_file.exists():
             self.errors.append(f"Encoding file not found: {encoding_file}")
             return False
-        print(f"    ✅ Encoding file: {encoding_file}")
+        print(f"    OK Encoding file: {encoding_file}")
 
         # Create test file if not exists
         test_file = corpus_dir / f"seif_{self.seif}_test.yaml"
         if not test_file.exists():
             self.warnings.append(f"Test file not found: {test_file}")
-            print(f"    ⚠️  Test file missing: {test_file}")
+            print(f"    WARN Test file missing: {test_file}")
 
         # Create metadata file
         metadata_file = corpus_dir / f"seif_{self.seif}_metadata.yaml"
         if not metadata_file.exists() and not self.dry_run:
             self._create_metadata_file(metadata_file)
-        print(f"    ✅ Metadata file: {metadata_file}")
+        print(f"    OK Metadata file: {metadata_file}")
 
         return True
 
     def _create_metadata_file(self, path: Path) -> None:
         """Create metadata file from session state."""
         metrics = self.session.get("metrics", {})
-        checkpoints = self.session.get("checkpoints", {})
+
+        # The API returns checkpoints as a list of dicts; convert to a dict
+        # keyed by phase for the metadata output.
+        checkpoints_list = self.session.get("checkpoints", [])
+        checkpoints = {cp["phase"]: cp for cp in checkpoints_list if "phase" in cp}
 
         metadata = {
             "reference": self.ref,
@@ -234,7 +261,7 @@ class CommitFinalizer:
                 "regression_passed": True,
             },
             "checkpoints": {
-                name: {"status": cp.get("status"), "timestamp": cp.get("timestamp")}
+                name: {"status": cp.get("status"), "timestamp": cp.get("completed_at")}
                 for name, cp in checkpoints.items()
             },
         }
@@ -297,7 +324,7 @@ class CommitFinalizer:
             manifest_path.write_text(
                 yaml.dump(manifest, default_flow_style=False, allow_unicode=True)
             )
-            print(f"    ✅ Updated: {manifest_path}")
+            print(f"    OK Updated: {manifest_path}")
 
         return True
 
@@ -322,12 +349,18 @@ class CommitFinalizer:
                     shutil.copy2(artifact, dest)
                     print(f"    Archived: {artifact.name}")
 
-        # Copy session state
-        if self.session_file.exists():
-            shutil.copy2(self.session_file, archive_dir / "session-state.yaml")
-            print("    Archived: session-state.yaml")
+        # Write API state as session-state.yaml in the archive directory
+        try:
+            state_yaml = yaml.dump(
+                self.session, default_flow_style=False, allow_unicode=True
+            )
+            (archive_dir / "session-state.yaml").write_text(state_yaml)
+            print("    Archived: session-state.yaml (from API state)")
+        except Exception as e:
+            self.warnings.append(f"Could not write session-state.yaml to archive: {e}")
+            print(f"    WARN Could not write session-state.yaml: {e}")
 
-        print(f"    ✅ Session archived to: {archive_dir}")
+        print(f"    OK Session archived to: {archive_dir}")
         return True
 
     def _stage_files(self) -> bool:
@@ -409,10 +442,10 @@ Corpus-artifact: corpus-sources-YD-{self.siman}-{self.seif}.yaml
                 )
                 commit_hash = hash_result.stdout.strip()
                 self.session["commit_hash"] = commit_hash
-                print(f"    ✅ Commit created: {commit_hash}")
+                print(f"    OK Commit created: {commit_hash}")
                 return True
             else:
-                print(f"    ❌ Commit failed: {result.stderr}")
+                print(f"    FAIL Commit failed: {result.stderr}")
                 self.errors.append("Git commit failed")
                 return False
 
@@ -471,20 +504,30 @@ Corpus-artifact: corpus-sources-YD-{self.siman}-{self.seif}.yaml
 
         progress_file.parent.mkdir(parents=True, exist_ok=True)
         progress_file.write_text(yaml.dump(progress, default_flow_style=False, allow_unicode=True))
-        print(f"    ✅ Updated: {progress_file}")
+        print(f"    OK Updated: {progress_file}")
 
     def _cleanup_session(self) -> None:
-        """Clean up session files."""
+        """Clean up session files and update API status."""
         print("  Cleaning up session...")
 
         if self.dry_run:
-            print("    [DRY RUN] Would remove session files")
+            print("    [DRY RUN] Would clean up artifacts and update API status")
             return
 
-        # Remove session file
-        if self.session_file.exists():
-            self.session_file.unlink()
-            print(f"    Removed: {self.session_file}")
+        # Update session status to "complete" via the API (best-effort).
+        # NOTE: mistaber_client does not yet expose a public update_status()
+        # function; we use the internal _put helper directly.  If this fails
+        # the commit is already done so we only emit a warning.
+        try:
+            result = mistaber_client._put("/status", {"status": "complete"})
+            if result is not None:
+                print("    OK Session status set to 'complete' via API")
+            else:
+                self.warnings.append("Could not update session status to 'complete' via API")
+                print("    WARN Could not update session status via API")
+        except Exception as e:
+            self.warnings.append(f"API status update failed: {e}")
+            print(f"    WARN API status update failed: {e}")
 
         # Remove artifacts directory
         artifacts_dir = Path(".mistaber-artifacts")
@@ -504,7 +547,7 @@ Corpus-artifact: corpus-sources-YD-{self.siman}-{self.seif}.yaml
         if self.warnings:
             print(f"\nWarnings ({len(self.warnings)}):")
             for w in self.warnings:
-                print(f"  ⚠️  {w}")
+                print(f"  WARN {w}")
 
         print("\nFiles Committed:")
         print(f"  - mistaber/ontology/corpus/yd_{self.siman}/seif_{self.seif}.lp")
@@ -512,25 +555,18 @@ Corpus-artifact: corpus-sources-YD-{self.siman}-{self.seif}.yaml
         print(f"  - mistaber/ontology/corpus/yd_{self.siman}/manifest.yaml")
         print(f"  - docs/encoding-sessions/yd_{self.siman}_{self.seif}_{self.date}/")
 
-        print("\n✅ Ready for next encoding cycle.")
+        print("\nReady for next encoding cycle.")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Finalize and commit encoding")
-    parser.add_argument(
-        "session_file",
-        type=Path,
-        nargs="?",
-        default=Path(".mistaber-session.yaml"),
-        help="Session state file (default: .mistaber-session.yaml)",
-    )
     parser.add_argument(
         "--dry-run", action="store_true", help="Show what would be done without making changes"
     )
 
     args = parser.parse_args()
 
-    finalizer = CommitFinalizer(args.session_file, args.dry_run)
+    finalizer = CommitFinalizer(args.dry_run)
     success = finalizer.run()
 
     sys.exit(0 if success else 1)

@@ -1364,85 +1364,76 @@ dependencies:
 
 ## Session State
 
-### .mistaber-session.yaml
+Session state is managed through the dashboard database API, not local YAML files.
 
-**Purpose:** Track active encoding session state.
+### Accessing Session State
 
-**Format:** YAML
+```python
+import mistaber_client
 
-**Location:** Project root
-
-**Schema:**
-
-```yaml
-schema_version: "1.0"
-session_id: "{uuid}"
-target_seif: "YD:{siman}:{seif}"
-started: "{ISO8601}"
-last_activity: "{ISO8601}"
-
-current_phase: "corpus-prep" | "hll-encode" | "validate" | "review" | "commit" | "complete"
-
-topic: "{short_topic}"
-topic_full: "{full_topic_description}"
-siman_title: "{siman_title}"
-total_seifim: {n}
-
-checkpoints:
-  corpus-prep:
-    status: "not_started" | "in_progress" | "pending_review" | "approved" | "needs_revision"
-    timestamp: null | "{ISO8601}"
-    approved_by: null | "{name}"
-    notes: null | "{notes}"
-
-  hll-encode:
-    status: "not_started"
-    # Same fields
-
-  validate:
-    status: "not_started"
-
-  review:
-    status: "not_started"
-
-metrics:
-  rules_count: {n}
-  base_rules: {n}
-  world_specific_rules: {n}
-  machloket_count: {n}
-  worlds: ["base", "mechaber", "rema"]
-  test_count: {n}
-  tests_passed: {n}
-  chain_depth: {n}
-  machloket_summary: "{brief_description}"
-
-commentaries:
-  - "Shach"
-  - "Taz"
-
-chain_terminus: "Torah"
-
-reviewer: "{human_name}"
-
-artifacts:
-  corpus_report: ".mistaber-artifacts/corpus-report-YD-{siman}-{seif}.md"
-  corpus_sources: ".mistaber-artifacts/corpus-sources-YD-{siman}-{seif}.yaml"
-  encoding_files:
-    base: "mistaber/ontology/corpus/yd_{siman}/base.lp"
-    mechaber: "mistaber/ontology/worlds/mechaber.lp"
-    rema: "mistaber/ontology/worlds/rema.lp"
-  validation_report: ".mistaber-artifacts/validation-report-YD-{siman}-{seif}.md"
-  review_package: ".mistaber-artifacts/review-package-YD-{siman}-{seif}.md"
-
-history:
-  - timestamp: "{ISO8601}"
-    event: "session_started"
-    details: "{details}"
-  - timestamp: "{ISO8601}"
-    event: "checkpoint_approved"
-    checkpoint: "corpus-prep"
-    approved_by: "{name}"
+state = mistaber_client.get_state()
 ```
+
+### State Structure
+
+The API returns a dict with these fields:
+
+```python
+{
+    "id": "{uuid}",
+    "name": "{session_name}",
+    "seif": "{seif_reference}",
+    "phase": "corpus_prep",           # current workflow phase
+    "status": "active",               # session lifecycle status
+    "target_seif": "YD:{siman}:{seif}",
+    "complexity_score": 5,
+    "complexity_factors": {...},
+    "questions_pending": 0,
+    "questions_resolved": 0,
+    "dependencies": {...},
+    "metrics": {...},
+    "checkpoints": [                  # list of checkpoint dicts
+        {
+            "phase": "corpus-prep",
+            "status": "approved",
+            "approved_by": "human",
+            "completed_at": "{ISO8601}",
+            "artifacts": {...},
+            "test_results": {...},
+            "compile_results": {...},
+        },
+        # ... one per phase
+    ],
+    "source_chain": [                 # fetch log
+        {
+            "id": "{uuid}",
+            "tool": "get_text",
+            "reference": "{ref}",
+            "category": "{category}",
+            "fetched": true,
+            "timestamp": "{ISO8601}",
+        },
+    ],
+    "notes": [                        # session notes
+        {
+            "id": "{uuid}",
+            "phase": "corpus-prep",
+            "note": "{text}",
+            "timestamp": "{ISO8601}",
+        },
+    ],
+}
+```
+
+### Environment Variables
+
+Hooks and skills receive these environment variables in the tmux session:
+
+| Variable | Description |
+|----------|-------------|
+| `MISTABER_SESSION_ID` | Active encoding session UUID |
+| `MISTABER_API_TOKEN` | JWT token for API authentication |
+| `MISTABER_API_BASE` | API base URL (default: `http://localhost:8001`) |
 
 ---
 
