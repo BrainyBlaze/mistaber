@@ -27,6 +27,10 @@ import {
   AlertCircle,
   RefreshCw,
   Package,
+  Brain,
+  BookOpen,
+  Code2,
+  Cog,
 } from "lucide-react"
 import { useOntologyFiles } from "@/hooks/useGraphQL"
 import { useDashboardStore } from "@/stores/dashboardStore"
@@ -161,7 +165,7 @@ interface RootSectionProps {
 }
 
 function RootSection({ id, label, icon, onFileSelect, filterQuery, subpath, expandSignal, rootPrefix: explicitRootPrefix }: RootSectionProps) {
-  const [isOpen, setIsOpen] = useState(true)
+  const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
     if (expandSignal && expandSignal.gen > 0) {
@@ -293,6 +297,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
       <RootSection
         id="ontology"
         label="Ontology"
+        icon={<Brain className="size-3.5 shrink-0 text-purple-500" />}
         subpath="ontology"
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
@@ -301,6 +306,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
       <RootSection
         id="corpus"
         label="Corpus"
+        icon={<BookOpen className="size-3.5 shrink-0 text-amber-500" />}
         subpath="corpus"
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
@@ -309,6 +315,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
       <RootSection
         id="dsl"
         label="DSL"
+        icon={<Code2 className="size-3.5 shrink-0 text-cyan-500" />}
         subpath="dsl"
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
@@ -317,6 +324,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
       <RootSection
         id="engine"
         label="Engine"
+        icon={<Cog className="size-3.5 shrink-0 text-emerald-500" />}
         subpath="engine"
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
