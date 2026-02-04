@@ -19,6 +19,7 @@ import { SessionsPanel } from '@/components/Sidebar/SessionsPanel'
 import { CoverageSummary } from '@/components/Sidebar/CoverageSummary'
 import { CoverageNavigation } from '@/components/Sidebar/CoverageNavigation'
 import { SidebarSection } from '@/components/Sidebar/SidebarSection'
+import { OntologySidebarPanel } from '@/components/Sidebar/OntologySidebarPanel'
 import { TestsPanel } from '@/components/Sidebar/TestsPanel'
 import { EditorTabs } from '@/components/Editor/EditorTabs'
 import { BottomPanel } from '@/components/BottomPanel/BottomPanel'
@@ -227,9 +228,7 @@ const [activePanel, setActivePanel] = useState<PanelId>('session')
     ),
     ontology: (
       <SidebarSection title="Ontology">
-        <div className="p-3 text-xs text-muted-foreground">
-          Select a predicate or world to explore
-        </div>
+        <OntologySidebarPanel />
       </SidebarSection>
     ),
   }
