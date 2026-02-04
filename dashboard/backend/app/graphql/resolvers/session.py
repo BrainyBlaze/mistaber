@@ -11,7 +11,10 @@ from app.db.models import Session as SessionModel, User
 from app.services.session_service import SessionService
 from app.services.git_service import create_session_worktree
 from app.services.auth_service import get_user_from_token
-from app.graphql.types.session import Session, Phase, Checkpoint, Artifact
+from app.graphql.types.session import (
+    Session, Phase, Checkpoint, Artifact, SessionStatus,
+    CheckpointDetail, CheckpointStatus, SourceChainEntryType, SessionNoteType,
+)
 
 # Phase progression order
 PHASE_ORDER = [
@@ -31,10 +34,12 @@ def _create_initial_checkpoints() -> List[Checkpoint]:
     ]
 
 
-def _session_model_to_type(model: SessionModel) -> Session:
-    """Convert SQLAlchemy Session model to GraphQL Session type."""
-    from app.graphql.types.session import SessionStatus
+def _session_model_to_type_basic(model: SessionModel) -> Session:
+    """Convert SQLAlchemy Session model to GraphQL Session type (basic, no DB lookups).
 
+    Legacy fallback that infers checkpoints from phase index.
+    Prefer _session_model_to_type_full for complete workflow state.
+    """
     # Parse phase from model's phase string
     try:
         phase = Phase(model.phase)
@@ -62,7 +67,7 @@ def _session_model_to_type(model: SessionModel) -> Session:
         phase=phase,
         status=status,
         checkpoints=checkpoints,
-        artifacts=[],  # Artifacts not stored in DB yet
+        artifacts=[],
         created_at=model.created_at,
         branch_name=model.branch_name,
         worktree_path=model.worktree_path,
@@ -71,6 +76,122 @@ def _session_model_to_type(model: SessionModel) -> Session:
         agent_pid=model.terminal_pid,
         agent_active=model.terminal_pid is not None,
         error_message=model.error_message,
+    )
+
+
+async def _session_model_to_type_full(model: SessionModel, db: AsyncSession) -> Session:
+    """Convert SQLAlchemy Session model to GraphQL Session type with full workflow state.
+
+    Loads checkpoints, source chain, and notes from the database and maps them
+    to the corresponding GraphQL types.
+    """
+    service = SessionService(db)
+
+    # Load related data from DB
+    db_checkpoints = await service.get_checkpoints(model.id)
+    db_source_chain = await service.get_source_chain(model.id)
+    db_notes = await service.get_notes(model.id)
+
+    # Parse phase and status enums
+    try:
+        phase = Phase(model.phase)
+    except ValueError:
+        phase = Phase.CORPUS_PREP
+
+    try:
+        status = SessionStatus(model.status)
+    except ValueError:
+        status = SessionStatus.INITIALIZING
+
+    # Map DB checkpoints to CheckpointDetail GraphQL types
+    checkpoint_details = []
+    for cp in db_checkpoints:
+        try:
+            cp_status = CheckpointStatus(cp.status)
+        except ValueError:
+            cp_status = CheckpointStatus.NOT_STARTED
+
+        checkpoint_details.append(CheckpointDetail(
+            id=cp.id,
+            phase=cp.phase,
+            status=cp_status,
+            approved_by=cp.approved_by,
+            completed_at=cp.completed_at,
+            artifacts=cp.artifacts,
+            test_results=cp.test_results,
+            compile_results=cp.compile_results,
+            metadata=cp.checkpoint_metadata,
+        ))
+
+    # Map source chain entries to GraphQL types
+    source_chain = [
+        SourceChainEntryType(
+            id=entry.id,
+            tool=entry.tool,
+            reference=entry.reference,
+            category=entry.category,
+            fetched=entry.fetched,
+            timestamp=entry.timestamp,
+        )
+        for entry in db_source_chain
+    ]
+
+    # Map notes to GraphQL types
+    notes = [
+        SessionNoteType(
+            id=n.id,
+            phase=n.phase,
+            note=n.note,
+            timestamp=n.timestamp,
+        )
+        for n in db_notes
+    ]
+
+    # Build legacy checkpoint list for backward compatibility
+    phase_index = PHASE_ORDER.index(phase) if phase in PHASE_ORDER else 0
+    checkpoints = []
+    for i, p in enumerate(PHASE_ORDER):
+        # Check if a real checkpoint exists for this phase and is complete/approved
+        matching = [cp for cp in db_checkpoints if cp.phase == p.value]
+        if matching:
+            cp = matching[0]
+            completed = cp.status in ("approved", "complete")
+            completed_at = cp.completed_at
+        else:
+            completed = i < phase_index
+            completed_at = model.created_at if completed else None
+        checkpoints.append(Checkpoint(phase=p, completed=completed, completed_at=completed_at))
+
+    return Session(
+        id=model.id,
+        name=model.name,
+        seif=model.seif,
+        phase=phase,
+        status=status,
+        checkpoints=checkpoints,
+        artifacts=[],
+        created_at=model.created_at,
+        branch_name=model.branch_name,
+        worktree_path=model.worktree_path,
+        terminal_id=f"session-{model.id}" if model.terminal_pid else None,
+        terminal_active=model.terminal_pid is not None,
+        agent_pid=model.terminal_pid,
+        agent_active=model.terminal_pid is not None,
+        error_message=model.error_message,
+        # New workflow fields
+        target_seif=model.target_seif,
+        complexity_score=model.complexity_score,
+        complexity_factors=model.complexity_factors,
+        questions_pending=model.questions_pending,
+        questions_resolved=model.questions_resolved,
+        dependencies_data=model.dependencies,
+        metrics=model.metrics,
+        started=model.started,
+        last_activity=model.last_activity,
+        # New relationship fields
+        checkpoint_details=checkpoint_details,
+        source_chain=source_chain,
+        notes=notes,
     )
 
 
@@ -98,7 +219,10 @@ async def get_sessions(info: Info) -> List[Session]:
 
         service = SessionService(db)
         sessions = await service.get_user_sessions(user.id)
-        return [_session_model_to_type(s) for s in sessions]
+        result = []
+        for s in sessions:
+            result.append(await _session_model_to_type_full(s, db))
+        return result
 
 
 async def get_session(info: Info, session_id: str) -> Optional[Session]:
@@ -116,7 +240,7 @@ async def get_session(info: Info, session_id: str) -> Optional[Session]:
         service = SessionService(db)
         session = await service.get_session(session_id)
         if session and session.user_id == user.id:
-            return _session_model_to_type(session)
+            return await _session_model_to_type_full(session, db)
         return None
 
 
@@ -145,7 +269,7 @@ async def get_active_session(info: Info) -> Optional[Session]:
 
         # Return the most recently created one
         latest = max(active_sessions, key=lambda s: s.created_at)
-        return _session_model_to_type(latest)
+        return await _session_model_to_type_full(latest, db)
 
 
 async def create_session(info: Info, name: str) -> Optional[Session]:
@@ -187,7 +311,7 @@ async def create_session(info: Info, name: str) -> Optional[Session]:
 
         # Refresh to get updated status
         session = await service.get_session(session.id)
-        return _session_model_to_type(session) if session else None
+        return (await _session_model_to_type_full(session, db)) if session else None
 
 
 async def advance_phase(info: Info, session_id: str) -> Optional[Session]:
@@ -218,10 +342,10 @@ async def advance_phase(info: Info, session_id: str) -> Optional[Session]:
 
         # Check if already at final phase
         if current_index >= len(PHASE_ORDER) - 1:
-            return _session_model_to_type(session)
+            return await _session_model_to_type_full(session, db)
 
         # Advance to next phase
         next_phase = PHASE_ORDER[current_index + 1]
         session = await service.update_session(session_id, phase=next_phase.value)
 
-        return _session_model_to_type(session) if session else None
+        return (await _session_model_to_type_full(session, db)) if session else None
