@@ -75,13 +75,19 @@ async def health_check():
 
 
 async def _handle_terminal_websocket(websocket: WebSocket, terminal_id: str):
-    """Common WebSocket read/write loop for terminal connections."""
+    """WebSocket read/write loop piping between browser and tmux attach handle."""
+    running = True
+
     async def read_output():
-        while True:
+        while running:
             data = await terminal_manager.read_async(terminal_id)
             if data:
-                await websocket.send_bytes(data)
-            await asyncio.sleep(0.01)
+                try:
+                    await websocket.send_bytes(data)
+                except Exception:
+                    break
+            else:
+                await asyncio.sleep(0.01)
 
     read_task = asyncio.create_task(read_output())
 
@@ -92,21 +98,30 @@ async def _handle_terminal_websocket(websocket: WebSocket, terminal_id: str):
                 break
 
             if "text" in message:
-                data = json.loads(message["text"])
-                if data.get("type") == "resize":
-                    terminal_manager.resize(terminal_id, data["rows"], data["cols"])
-                else:
-                    terminal_manager.write(terminal_id, message["text"].encode())
+                text = message["text"]
+                # Try to parse as JSON for control messages (resize)
+                try:
+                    data = json.loads(text)
+                    if isinstance(data, dict) and data.get("type") == "resize":
+                        terminal_manager.resize(terminal_id, data["rows"], data["cols"])
+                        continue
+                except (json.JSONDecodeError, TypeError):
+                    pass
+                # Raw terminal input
+                terminal_manager.write(terminal_id, text.encode())
             elif "bytes" in message:
                 terminal_manager.write(terminal_id, message["bytes"])
     except Exception as e:
         logger.exception(f"WebSocket error for terminal {terminal_id}: {e}")
     finally:
+        running = False
         read_task.cancel()
         try:
             await read_task
         except asyncio.CancelledError:
             pass
+        # Detach from tmux (session stays alive for reconnect)
+        terminal_manager.detach(terminal_id)
 
 
 @app.websocket("/ws/terminal")
@@ -116,29 +131,24 @@ async def terminal_websocket(websocket: WebSocket):
 
     terminal_id = "shared-terminal"
 
-    # Spawn shell if not exists
-    if not terminal_manager.is_alive(terminal_id):
-        terminal_manager.spawn_shell(
-            session_id=terminal_id,
-            command="bash",
-        )
+    # Ensure tmux session exists, create attach handle
+    terminal_manager.ensure_session(terminal_id)
+    terminal_manager.create_attach(terminal_id)
 
     await _handle_terminal_websocket(websocket, terminal_id)
 
 
 @app.websocket("/ws/terminal/{session_id}")
 async def session_terminal_websocket(websocket: WebSocket, session_id: str, token: str = None):
-    """WebSocket endpoint for a specific session's terminal."""
+    """WebSocket endpoint for a session's terminal (tmux-backed)."""
     # Verify auth
     if not token:
         await websocket.close(code=4001, reason="Token required")
         return
 
-    # Do auth and setup with db session
     terminal_id = f"session-{session_id}"
     worktree_path = None
     claude_session_id = None
-    needs_spawn = False
 
     async with AsyncSessionLocal() as db:
         user = await get_user_from_token(db, token)
@@ -146,47 +156,39 @@ async def session_terminal_websocket(websocket: WebSocket, session_id: str, toke
             await websocket.close(code=4001, reason="Invalid token")
             return
 
-        # Get session and verify ownership
         service = SessionService(db)
         session = await service.get_session(session_id)
         if not session or session.user_id != user.id:
             await websocket.close(code=4004, reason="Session not found")
             return
 
-        # Extract needed data before closing db
         worktree_path = session.worktree_path
         claude_session_id = session.claude_session_id
-        needs_spawn = not terminal_manager.is_alive(terminal_id)
-
-        if needs_spawn:
-            await service.log_terminal_event(session_id, "RESTARTED")
-    # db closes here
 
     await websocket.accept()
 
-    # Check if terminal is alive, respawn if needed
-    if needs_spawn:
-        # Respawn terminal
-        terminal_manager.spawn_shell(
-            session_id=terminal_id,
-            command="bash",
-            cwd=worktree_path,
-        )
+    # Ensure tmux session exists (survives page refreshes + backend restarts)
+    # If session already exists, this is a no-op - we just reattach
+    created = terminal_manager.ensure_session(
+        terminal_id,
+        cwd=worktree_path,
+    )
 
-        await asyncio.sleep(0.1)  # Give bash time to initialize
-
-        # Start Claude with --resume if we have session ID
+    if created:
+        # New session: start Claude CLI inside it
         if claude_session_id:
-            cmd = f"claude --dangerously-skip-permissions --resume {claude_session_id}\n"
+            cmd = f"claude --dangerously-skip-permissions --resume {claude_session_id}"
         else:
-            cmd = "claude --dangerously-skip-permissions\n"
+            cmd = "claude --dangerously-skip-permissions"
+        terminal_manager._send_tmux_keys(terminal_id, cmd)
 
-        terminal_manager.write(terminal_id, cmd.encode())
+    # Create attach handle for this WebSocket connection
+    terminal_manager.create_attach(terminal_id)
 
     await _handle_terminal_websocket(websocket, terminal_id)
 
 
 @app.on_event("shutdown")
 async def shutdown_event():
-    """Cleanup on shutdown."""
+    """Detach all handles on shutdown. tmux sessions stay alive."""
     await terminal_manager.cleanup()

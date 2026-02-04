@@ -33,11 +33,19 @@ def _create_initial_checkpoints() -> List[Checkpoint]:
 
 def _session_model_to_type(model: SessionModel) -> Session:
     """Convert SQLAlchemy Session model to GraphQL Session type."""
+    from app.graphql.types.session import SessionStatus
+
     # Parse phase from model's phase string
     try:
         phase = Phase(model.phase)
     except ValueError:
         phase = Phase.CORPUS_PREP
+
+    # Parse status from model's status string
+    try:
+        status = SessionStatus(model.status)
+    except ValueError:
+        status = SessionStatus.INITIALIZING
 
     # For now, create checkpoints based on current phase
     checkpoints = []
@@ -49,11 +57,20 @@ def _session_model_to_type(model: SessionModel) -> Session:
 
     return Session(
         id=model.id,
+        name=model.name,
         seif=model.seif,
         phase=phase,
+        status=status,
         checkpoints=checkpoints,
         artifacts=[],  # Artifacts not stored in DB yet
         created_at=model.created_at,
+        branch_name=model.branch_name,
+        worktree_path=model.worktree_path,
+        terminal_id=f"session-{model.id}" if model.terminal_pid else None,
+        terminal_active=model.terminal_pid is not None,
+        agent_pid=model.terminal_pid,
+        agent_active=model.terminal_pid is not None,
+        error_message=model.error_message,
     )
 
 
@@ -131,8 +148,11 @@ async def get_active_session(info: Info) -> Optional[Session]:
         return _session_model_to_type(latest)
 
 
-async def create_session(info: Info, seif: str) -> Optional[Session]:
+async def create_session(info: Info, name: str) -> Optional[Session]:
     """Create a new encoding session.
+
+    Args:
+        name: Session name (e.g., "YD 87:3" or any descriptive name)
 
     Returns None if not authenticated.
     """
@@ -143,8 +163,9 @@ async def create_session(info: Info, seif: str) -> Optional[Session]:
         if not user:
             return None
 
-        # Create session name from seif
-        session_name = seif.replace("_", " ")
+        # Use name as both name and seif for now
+        session_name = name
+        seif = name.replace(" ", "_").replace(":", "_")
 
         # Create git worktree for user isolation
         worktree_info = create_session_worktree(session_name, user.id)
