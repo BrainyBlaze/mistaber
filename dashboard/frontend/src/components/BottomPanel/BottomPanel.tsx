@@ -1,5 +1,4 @@
 // dashboard/frontend/src/components/BottomPanel/BottomPanel.tsx
-import { useState } from 'react'
 import { Terminal } from '@/components/Terminal/Terminal'
 import { OutputPanel } from './OutputPanel'
 import { ProblemsPanel } from './ProblemsPanel'
@@ -14,8 +13,7 @@ import {
   ChevronUp,
 } from 'lucide-react'
 import { useOutputStore } from '@/stores/outputStore'
-
-type BottomTab = 'terminal' | 'output' | 'problems'
+import { useDashboardStore, type BottomTab } from '@/stores/dashboardStore'
 
 interface BottomPanelProps {
   onClose?: () => void
@@ -25,7 +23,8 @@ interface BottomPanelProps {
 }
 
 export function BottomPanel({ onClose, onMaximize, isMaximized, sessionId }: BottomPanelProps) {
-  const [activeTab, setActiveTab] = useState<BottomTab>('terminal')
+  const activeTab = useDashboardStore((s) => s.activeBottomTab)
+  const setActiveTab = useDashboardStore((s) => s.setActiveBottomTab)
   const { problems } = useOutputStore()
 
   const errorCount = problems.filter((p) => p.severity === 'error').length
