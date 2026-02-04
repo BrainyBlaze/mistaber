@@ -11,6 +11,7 @@ from starlette.requests import Request
 from starlette.websockets import WebSocket
 from strawberry.fastapi import GraphQLRouter
 
+from app.api.session_state import router as session_state_router
 from app.db.database import AsyncSessionLocal
 from app.graphql.schema import schema
 from app.services.auth_service import get_user_from_token
@@ -62,6 +63,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Mount REST API router for agent hooks/skills
+app.include_router(session_state_router)
 
 # Mount GraphQL router
 graphql_app = GraphQLRouter(schema, context_getter=get_context)
