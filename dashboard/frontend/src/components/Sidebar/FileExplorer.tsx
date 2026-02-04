@@ -8,7 +8,7 @@
  * Data comes from the ontologyFiles GraphQL query with root parameter.
  */
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import { cn } from "@/lib/utils"
 import {
   Collapsible,
@@ -34,6 +34,22 @@ import { useSessions } from "@/hooks/useGraphQL"
 import type { OntologyFile } from "@/lib/graphql-operations"
 
 // =============================================================================
+// Expand/collapse signal: gen increments on each button click
+// =============================================================================
+
+export interface ExpandSignal {
+  expanded: boolean
+  gen: number
+}
+
+export function useExpandCollapse() {
+  const [signal, setSignal] = useState<ExpandSignal>({ expanded: true, gen: 0 })
+  const expandAll = () => setSignal(s => ({ expanded: true, gen: s.gen + 1 }))
+  const collapseAll = () => setSignal(s => ({ expanded: false, gen: s.gen + 1 }))
+  return { signal, expandAll, collapseAll }
+}
+
+// =============================================================================
 // File Node Component (recursive tree item)
 // =============================================================================
 
@@ -42,10 +58,17 @@ interface FileNodeProps {
   depth: number
   rootPrefix?: string
   onSelect?: (path: string) => void
+  expandSignal?: ExpandSignal
 }
 
-function FileNodeItem({ node, depth, rootPrefix, onSelect }: FileNodeProps) {
+function FileNodeItem({ node, depth, rootPrefix, onSelect, expandSignal }: FileNodeProps) {
   const [isOpen, setIsOpen] = useState(depth === 0)
+
+  useEffect(() => {
+    if (expandSignal && expandSignal.gen > 0) {
+      setIsOpen(expandSignal.expanded)
+    }
+  }, [expandSignal?.gen])
 
   const handleClick = () => {
     if (node.fileType === "FILE") {
@@ -114,6 +137,7 @@ function FileNodeItem({ node, depth, rootPrefix, onSelect }: FileNodeProps) {
             depth={depth + 1}
             rootPrefix={rootPrefix}
             onSelect={onSelect}
+            expandSignal={expandSignal}
           />
         ))}
       </CollapsibleContent>
@@ -132,10 +156,17 @@ interface RootSectionProps {
   onFileSelect?: (path: string) => void
   filterQuery?: string
   subpath: string
+  expandSignal?: ExpandSignal
 }
 
-function RootSection({ id, label, icon, onFileSelect, filterQuery, subpath }: RootSectionProps) {
+function RootSection({ id, label, icon, onFileSelect, filterQuery, subpath, expandSignal }: RootSectionProps) {
   const [isOpen, setIsOpen] = useState(true)
+
+  useEffect(() => {
+    if (expandSignal && expandSignal.gen > 0) {
+      setIsOpen(expandSignal.expanded)
+    }
+  }, [expandSignal?.gen])
   const { data, isLoading, isError, refetch } = useOntologyFiles(subpath)
 
   const fileTree = useMemo(() => {
@@ -191,6 +222,7 @@ function RootSection({ id, label, icon, onFileSelect, filterQuery, subpath }: Ro
             depth={1}
             rootPrefix={id === "artifacts" ? undefined : STATIC_ROOT_PATHS[id]}
             onSelect={onFileSelect}
+            expandSignal={expandSignal}
           />
         ))}
       </CollapsibleContent>
@@ -237,9 +269,10 @@ function filterTree(nodes: OntologyFile[], query: string): OntologyFile[] {
 interface FileExplorerProps {
   onFileSelect?: (path: string) => void
   filterQuery?: string
+  expandSignal?: ExpandSignal
 }
 
-export function FileExplorer({ onFileSelect, filterQuery = "" }: FileExplorerProps) {
+export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: FileExplorerProps) {
   const { activeSessionId } = useDashboardStore()
   const { data: sessions } = useSessions()
 
@@ -262,6 +295,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "" }: FileExplorerPro
         subpath="ontology"
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
+        expandSignal={expandSignal}
       />
       <RootSection
         id="corpus"
@@ -269,6 +303,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "" }: FileExplorerPro
         subpath="corpus"
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
+        expandSignal={expandSignal}
       />
       <RootSection
         id="dsl"
@@ -276,6 +311,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "" }: FileExplorerPro
         subpath="dsl"
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
+        expandSignal={expandSignal}
       />
       <RootSection
         id="engine"
@@ -283,6 +319,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "" }: FileExplorerPro
         subpath="engine"
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
+        expandSignal={expandSignal}
       />
       {artifactsSubpath && (
         <RootSection
@@ -292,6 +329,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "" }: FileExplorerPro
           subpath={artifactsSubpath}
           onFileSelect={onFileSelect}
           filterQuery={filterQuery}
+          expandSignal={expandSignal}
         />
       )}
     </div>
