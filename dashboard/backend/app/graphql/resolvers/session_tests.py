@@ -15,20 +15,31 @@ from app.graphql.types.session_tests import (
 )
 
 
-def _find_project_root() -> Path:
-    """Find the project root by traversing up to find mistaber/ directory."""
+def _find_main_repo_root() -> Path:
+    """Find the main (non-worktree) repo root.
+
+    Worktrees have a .git *file* pointing back to the main repo's
+    .git/worktrees/<name>.  We follow that pointer to locate the
+    actual repo root so that security checks allow paths under any
+    sibling worktree (e.g. session worktrees under .worktrees/sessions/).
+    """
     current = Path(__file__).resolve().parent
     for _ in range(10):
-        if (current / "mistaber").is_dir():
-            return current
         git_path = current / ".git"
-        if git_path.exists() and git_path.is_file():
-            content = git_path.read_text().strip()
-            if content.startswith("gitdir:"):
-                main_git = Path(content.split(":", 1)[1].strip())
-                main_repo = main_git.parent.parent.parent
-                if (main_repo / "mistaber").is_dir():
-                    return main_repo
+        if git_path.exists():
+            if git_path.is_file():
+                # Worktree — follow pointer to main repo
+                content = git_path.read_text().strip()
+                if content.startswith("gitdir:"):
+                    # e.g. gitdir: /home/.../mistaber/.git/worktrees/dashboard-finalization
+                    main_git = Path(content.split(":", 1)[1].strip())
+                    # .git/worktrees/<name> -> .git -> repo root
+                    main_repo = main_git.parent.parent.parent
+                    if main_repo.is_dir():
+                        return main_repo
+            elif git_path.is_dir():
+                # Real repo root
+                return current
         parent = current.parent
         if parent == current:
             break
@@ -36,20 +47,27 @@ def _find_project_root() -> Path:
     return Path(__file__).resolve().parent.parent.parent.parent.parent
 
 
-PROJECT_ROOT = _find_project_root()
+REPO_ROOT = _find_main_repo_root()
 
 # Extensions for test files
 TEST_EXTENSIONS = {'.lp', '.py'}
 
 
 def _get_tests_dir(worktree_path: str) -> Optional[Path]:
-    """Resolve the tests directory for a session worktree."""
-    tests_dir = PROJECT_ROOT / worktree_path / ".mistaber-artifacts" / "tests"
+    """Resolve the tests directory for a session worktree.
 
-    # Security: verify path is under project root
+    worktree_path may be absolute (stored that way in DB) or relative
+    to the repo root.
+    """
+    wt = Path(worktree_path)
+    if not wt.is_absolute():
+        wt = REPO_ROOT / wt
+    tests_dir = wt / ".mistaber-artifacts" / "tests"
+
+    # Security: verify path is under the main repo root
     try:
         resolved = tests_dir.resolve()
-        if not str(resolved).startswith(str(PROJECT_ROOT.resolve())):
+        if not str(resolved).startswith(str(REPO_ROOT.resolve())):
             return None
     except Exception:
         return None
@@ -208,11 +226,12 @@ async def run_session_test(session_id: str, filename: str) -> SessionTestResult:
             )
 
         # Determine worktree root (where mistaber/ lives)
-        worktree_root = PROJECT_ROOT / session.worktree_path
+        wt = Path(session.worktree_path)
+        worktree_root = wt if wt.is_absolute() else REPO_ROOT / wt
         ontology_path = worktree_root / "mistaber" / "ontology"
         if not ontology_path.exists():
-            # Fall back to main project ontology
-            ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
+            # Fall back to main repo ontology
+            ontology_path = REPO_ROOT / "mistaber" / "ontology"
 
         ran_at = datetime.now(timezone.utc).isoformat()
 
