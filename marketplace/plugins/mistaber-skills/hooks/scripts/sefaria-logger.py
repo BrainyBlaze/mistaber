@@ -3,60 +3,24 @@
 Sefaria Source Chain Logger Hook
 
 Event: PreToolUse (Sefaria MCP tools)
-Purpose: Log all Sefaria source fetches to corpus-sources.yaml.
+Purpose: Log all Sefaria source fetches via the dashboard API.
 
 This hook:
 1. Captures Sefaria MCP tool calls
-2. Logs the reference and timestamp
-3. Updates the source chain log
+2. Logs the reference, tool, and category via mistaber_client
+3. Never blocks - logging only
 """
 
 import json
+import os
 import sys
-from datetime import datetime
-from pathlib import Path
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "lib"))
 
 try:
-    import yaml
+    import mistaber_client
 except ImportError:
-    yaml = None
-
-
-def load_source_log() -> list:
-    """Load existing source chain log."""
-    log_path = Path(".mistaber-artifacts/source-chain-log.yaml")
-
-    if not log_path.exists():
-        return []
-
-    if yaml is None:
-        return []
-
-    try:
-        with open(log_path, "r") as f:
-            data = yaml.safe_load(f)
-            return data.get("source_chain", []) if data else []
-    except Exception:
-        return []
-
-
-def save_source_log(log: list) -> None:
-    """Save source chain log."""
-    if yaml is None:
-        return
-
-    log_dir = Path(".mistaber-artifacts")
-    log_dir.mkdir(exist_ok=True)
-
-    log_path = log_dir / "source-chain-log.yaml"
-
-    data = {"source_chain": log, "last_updated": datetime.now().isoformat()}
-
-    try:
-        with open(log_path, "w") as f:
-            yaml.dump(data, f, default_flow_style=False, allow_unicode=True)
-    except Exception:
-        pass
+    mistaber_client = None
 
 
 def extract_reference(tool_name: str, tool_input: str) -> str | None:
@@ -126,23 +90,21 @@ def main():
     reference = extract_reference(tool_name, tool_input)
 
     if reference:
-        # Load existing log
-        log = load_source_log()
+        short_tool = tool_name.replace("mcp__sefaria_texts__", "")
+        category = get_tool_category(tool_name)
 
-        # Add new entry
-        entry = {
-            "tool": tool_name.replace("mcp__sefaria_texts__", ""),
-            "reference": reference,
-            "category": get_tool_category(tool_name),
-            "timestamp": datetime.now().isoformat(),
-        }
+        # Log via API (silently skip if unavailable)
+        if mistaber_client is not None:
+            try:
+                mistaber_client.log_source_fetch(
+                    tool=short_tool,
+                    reference=reference,
+                    category=category,
+                )
+            except Exception:
+                pass  # Silently skip - don't block Sefaria calls
 
-        log.append(entry)
-
-        # Save updated log
-        save_source_log(log)
-
-        output["message"] = f"📚 Logged source fetch: {reference}"
+        output["message"] = f"Logged source fetch: {reference}"
 
     print(json.dumps(output))
     return 0
