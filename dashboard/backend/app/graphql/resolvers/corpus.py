@@ -59,7 +59,7 @@ CORPUS_MANIFEST_PATH = _find_corpus_manifest()
 # Yoreh De'ah sections definition
 YOREH_DEAH_SECTIONS = [
     {"id": "dam", "name": "Dam", "name_hebrew": "דם", "siman_start": 69, "siman_end": 78},
-    {"id": "melicha", "name": "Melicha", "name_hebrew": "מליחה", "siman_start": 69, "siman_end": 78},
+    {"id": "melicha", "name": "Melicha", "name_hebrew": "מליחה", "siman_start": 79, "siman_end": 86},
     {"id": "basar-bechalav", "name": "Basar Bechalav", "name_hebrew": "בשר בחלב", "siman_start": 87, "siman_end": 97},
     {"id": "taaruvot", "name": "Taaruvot", "name_hebrew": "תערובות", "siman_start": 98, "siman_end": 111},
 ]
@@ -169,8 +169,17 @@ def get_corpus_coverage() -> CorpusCoverage:
     progress_data = manifest.get("progress", {})
     total_seifim = progress_data.get("total_seifim_encoded", 0)
 
-    # Calculate overall percent (rough estimate based on YD having ~400 simanim)
-    estimated_total = 400 * 10  # ~4000 seifim total
+    # Parse encoded seifim
+    encoded_seifim = _parse_encoded_seifim(manifest)
+
+    # Calculate section coverage (needed for progress)
+    sections = [
+        _calculate_section_coverage(section, encoded_seifim)
+        for section in YOREH_DEAH_SECTIONS
+    ]
+
+    # Derive total from sections instead of hardcoding
+    estimated_total = sum(s.total_seifim for s in sections)
     percent_complete = (total_seifim / estimated_total * 100) if estimated_total > 0 else 0.0
 
     progress = CorpusProgress(
@@ -180,15 +189,6 @@ def get_corpus_coverage() -> CorpusCoverage:
         total_makor=progress_data.get("total_makor", 0),
         percent_complete=round(percent_complete, 2),
     )
-
-    # Parse encoded seifim
-    encoded_seifim = _parse_encoded_seifim(manifest)
-
-    # Calculate section coverage
-    sections = [
-        _calculate_section_coverage(section, encoded_seifim)
-        for section in YOREH_DEAH_SECTIONS
-    ]
 
     return CorpusCoverage(
         version=version,
