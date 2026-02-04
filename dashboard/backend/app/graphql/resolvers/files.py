@@ -1,47 +1,61 @@
 # dashboard/backend/app/graphql/resolvers/files.py
-"""Resolvers for file system queries - lists ontology files."""
+"""Resolvers for file system queries - lists project files from multiple roots."""
 
-import os
 from pathlib import Path
 from typing import List, Optional
 
 from app.graphql.types.files import OntologyFile, FileType
 
 
-def _find_ontology_root() -> Path:
-    """Find the ontology directory by traversing up to project root."""
+# File extensions to include (all source files)
+ALLOWED_EXTENSIONS = {
+    '.lp', '.yaml', '.yml', '.md',
+    '.py', '.lark',
+}
+
+# Directories to always skip
+SKIP_DIRS = {'__pycache__', '.git', '.pytest_cache', 'node_modules', '.mypy_cache'}
+
+# Static roots: id -> subdirectory under mistaber/
+STATIC_ROOTS = {
+    "ontology": "mistaber/ontology",
+    "corpus": "mistaber/corpus",
+    "dsl": "mistaber/dsl",
+    "engine": "mistaber/engine",
+}
+
+
+def _find_project_root() -> Path:
+    """Find the project root by traversing up to find mistaber/ directory."""
     current = Path(__file__).resolve().parent
 
     for _ in range(10):
-        # Check if we're in a worktree
-        ontology = current / "mistaber" / "ontology"
-        if ontology.exists():
-            return ontology
+        if (current / "mistaber").is_dir():
+            return current
 
-        # Check for .git file (worktree indicator)
         git_path = current / ".git"
         if git_path.exists() and git_path.is_file():
             content = git_path.read_text().strip()
             if content.startswith("gitdir:"):
                 main_git = Path(content.split(":", 1)[1].strip())
                 main_repo = main_git.parent.parent.parent
-                ontology = main_repo / "mistaber" / "ontology"
-                if ontology.exists():
-                    return ontology
+                if (main_repo / "mistaber").is_dir():
+                    return main_repo
 
         parent = current.parent
         if parent == current:
             break
         current = parent
 
-    # Fallback
-    return Path(__file__).parent.parent.parent.parent.parent / "mistaber" / "ontology"
+    return Path(__file__).resolve().parent.parent.parent.parent.parent
 
 
-ONTOLOGY_ROOT = _find_ontology_root()
+PROJECT_ROOT = _find_project_root()
 
 
-def _build_file_tree(path: Path, base_path: Path, max_depth: int = 5, current_depth: int = 0) -> Optional[OntologyFile]:
+def _build_file_tree(
+    path: Path, base_path: Path, max_depth: int = 5, current_depth: int = 0
+) -> Optional[OntologyFile]:
     """Recursively build file tree from directory."""
     if current_depth > max_depth:
         return None
@@ -50,16 +64,14 @@ def _build_file_tree(path: Path, base_path: Path, max_depth: int = 5, current_de
         return None
 
     name = path.name
-    relative_path = str(path.relative_to(base_path))
 
     if path.is_file():
-        # Only include relevant file types
-        if not name.endswith(('.lp', '.yaml', '.yml', '.md')):
+        if path.suffix not in ALLOWED_EXTENSIONS:
             return None
 
         return OntologyFile(
             name=name,
-            path=relative_path,
+            path=str(path.relative_to(base_path)),
             file_type=FileType.FILE,
             size=path.stat().st_size,
             extension=path.suffix[1:] if path.suffix else None,
@@ -67,23 +79,26 @@ def _build_file_tree(path: Path, base_path: Path, max_depth: int = 5, current_de
         )
 
     if path.is_dir():
-        # Skip hidden directories and __pycache__
-        if name.startswith('.') or name == '__pycache__':
+        if name in SKIP_DIRS or name.startswith('.'):
             return None
 
         children = []
-        for child in sorted(path.iterdir(), key=lambda p: (p.is_file(), p.name.lower())):
+        try:
+            entries = sorted(path.iterdir(), key=lambda p: (p.is_file(), p.name.lower()))
+        except PermissionError:
+            return None
+
+        for child in entries:
             child_node = _build_file_tree(child, base_path, max_depth, current_depth + 1)
             if child_node:
                 children.append(child_node)
 
-        # Skip empty directories
         if not children:
             return None
 
         return OntologyFile(
             name=name,
-            path=relative_path,
+            path=str(path.relative_to(base_path)),
             file_type=FileType.DIRECTORY,
             size=None,
             extension=None,
@@ -93,29 +108,80 @@ def _build_file_tree(path: Path, base_path: Path, max_depth: int = 5, current_de
     return None
 
 
+def _list_root(root_path: Path, base_path: Path) -> List[OntologyFile]:
+    """List files under a root directory."""
+    if not root_path.exists():
+        return []
+
+    result = []
+    try:
+        entries = sorted(root_path.iterdir(), key=lambda p: (p.is_file(), p.name.lower()))
+    except PermissionError:
+        return []
+
+    for child in entries:
+        node = _build_file_tree(child, base_path)
+        if node:
+            result.append(node)
+
+    return result
+
+
 def get_ontology_files(subpath: Optional[str] = None) -> List[OntologyFile]:
     """
-    Get ontology files as a tree structure.
+    Get project files as a tree structure.
 
     Args:
-        subpath: Optional subdirectory to list (e.g., "corpus", "base")
+        subpath: Which root to list. One of:
+            - "ontology", "corpus", "dsl", "engine" (static roots)
+            - "artifacts:<worktree_path>" (session artifacts, e.g. "artifacts:.worktrees/sessions/yd-89/")
+            - None (returns all 4 static roots as top-level entries)
 
     Returns:
         List of OntologyFile nodes representing the file tree
     """
-    root = ONTOLOGY_ROOT
-    if subpath:
-        root = root / subpath
+    # Session artifacts: "artifacts:/path/to/worktree"
+    if subpath and subpath.startswith("artifacts:"):
+        worktree_rel = subpath[len("artifacts:"):]
+        artifacts_dir = PROJECT_ROOT / worktree_rel / ".mistaber-artifacts"
+        if not artifacts_dir.exists():
+            return []
+        # Security: verify path is under project root
+        try:
+            resolved = artifacts_dir.resolve()
+            if not str(resolved).startswith(str(PROJECT_ROOT.resolve())):
+                return []
+        except Exception:
+            return []
+        return _list_root(artifacts_dir, artifacts_dir)
 
-    if not root.exists():
+    # Single static root
+    if subpath and subpath in STATIC_ROOTS:
+        root_path = PROJECT_ROOT / STATIC_ROOTS[subpath]
+        return _list_root(root_path, root_path)
+
+    # Legacy: subpath within ontology (backwards compat)
+    if subpath:
+        root_path = PROJECT_ROOT / "mistaber" / "ontology" / subpath
+        base_path = PROJECT_ROOT / "mistaber" / "ontology"
+        if root_path.exists():
+            return _list_root(root_path, base_path)
         return []
 
+    # No subpath: return all static roots as top-level entries
     result = []
-    for child in sorted(root.iterdir(), key=lambda p: (p.is_file(), p.name.lower())):
-        node = _build_file_tree(child, ONTOLOGY_ROOT)
-        if node:
-            result.append(node)
-
+    for root_id, rel_path in STATIC_ROOTS.items():
+        root_path = PROJECT_ROOT / rel_path
+        if root_path.exists():
+            children = _list_root(root_path, root_path)
+            result.append(OntologyFile(
+                name=root_id,
+                path=rel_path,
+                file_type=FileType.DIRECTORY,
+                size=None,
+                extension=None,
+                children=children if children else None,
+            ))
     return result
 
 
@@ -124,22 +190,28 @@ def get_file_content(path: str) -> Optional[str]:
     Get content of a file.
 
     Args:
-        path: Relative path within ontology directory
+        path: Relative path within the project (e.g., "mistaber/ontology/base/sorts.lp")
+              or within a specific root
 
     Returns:
         File content as string, or None if not found
     """
-    file_path = ONTOLOGY_ROOT / path
+    # Try path relative to project root first
+    file_path = PROJECT_ROOT / path
 
-    # Security: ensure path doesn't escape ontology root
+    # Security: ensure path doesn't escape project root
     try:
         file_path = file_path.resolve()
-        if not str(file_path).startswith(str(ONTOLOGY_ROOT.resolve())):
+        if not str(file_path).startswith(str(PROJECT_ROOT.resolve())):
             return None
     except Exception:
         return None
 
     if not file_path.exists() or not file_path.is_file():
+        return None
+
+    # Check extension
+    if file_path.suffix not in ALLOWED_EXTENSIONS:
         return None
 
     try:

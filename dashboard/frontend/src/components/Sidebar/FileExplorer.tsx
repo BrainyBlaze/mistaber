@@ -1,8 +1,11 @@
 /**
- * FileExplorer - Shows ontology file tree from GraphQL backend.
+ * FileExplorer - Multi-root project file browser.
  *
- * Displays .lp and .yaml files from the ontology directory structure.
- * Data comes from the ontologyFiles GraphQL query.
+ * Shows 5 collapsible root sections:
+ * - Ontology, Corpus, DSL, Engine (static, always visible)
+ * - Session Artifacts (dynamic, visible when a session is selected)
+ *
+ * Data comes from the ontologyFiles GraphQL query with root parameter.
  */
 
 import { useState, useMemo } from "react"
@@ -23,30 +26,39 @@ import {
   FileCode,
   AlertCircle,
   RefreshCw,
+  Package,
 } from "lucide-react"
 import { useOntologyFiles } from "@/hooks/useGraphQL"
+import { useDashboardStore } from "@/stores/dashboardStore"
+import { useSessions } from "@/hooks/useGraphQL"
 import type { OntologyFile } from "@/lib/graphql-operations"
+
+// =============================================================================
+// File Node Component (recursive tree item)
+// =============================================================================
 
 interface FileNodeProps {
   node: OntologyFile
   depth: number
+  rootPrefix?: string
   onSelect?: (path: string) => void
 }
 
-function FileNodeItem({ node, depth, onSelect }: FileNodeProps) {
-  // Default to open for root level (depth 0), closed for others
+function FileNodeItem({ node, depth, rootPrefix, onSelect }: FileNodeProps) {
   const [isOpen, setIsOpen] = useState(depth === 0)
 
   const handleClick = () => {
     if (node.fileType === "FILE") {
-      onSelect?.(node.path)
+      // Prepend root prefix so backend can resolve the full path
+      const fullPath = rootPrefix ? `${rootPrefix}/${node.path}` : node.path
+      onSelect?.(fullPath)
     }
   }
 
   if (node.fileType === "FILE") {
-    const isLp = node.extension === "lp"
-    const isYaml = node.extension === "yaml" || node.extension === "yml"
-    const Icon = isLp || isYaml ? FileCode : FileText
+    const ext = node.extension?.toLowerCase()
+    const isCode = ext === "lp" || ext === "py" || ext === "lark"
+    const Icon = isCode ? FileCode : FileText
 
     return (
       <button
@@ -64,11 +76,8 @@ function FileNodeItem({ node, depth, onSelect }: FileNodeProps) {
     )
   }
 
-  // Sort children: folders first, then files, alphabetically within each group
   const sortedChildren = [...(node.children ?? [])].sort((a, b) => {
-    if (a.fileType !== b.fileType) {
-      return a.fileType === "DIRECTORY" ? -1 : 1
-    }
+    if (a.fileType !== b.fileType) return a.fileType === "DIRECTORY" ? -1 : 1
     return a.name.localeCompare(b.name)
   })
 
@@ -103,6 +112,7 @@ function FileNodeItem({ node, depth, onSelect }: FileNodeProps) {
             key={child.path}
             node={child}
             depth={depth + 1}
+            rootPrefix={rootPrefix}
             onSelect={onSelect}
           />
         ))}
@@ -111,51 +121,118 @@ function FileNodeItem({ node, depth, onSelect }: FileNodeProps) {
   )
 }
 
-function LoadingSkeleton() {
+// =============================================================================
+// Root Section (collapsible section for one root)
+// =============================================================================
+
+interface RootSectionProps {
+  id: string
+  label: string
+  icon?: React.ReactNode
+  onFileSelect?: (path: string) => void
+  filterQuery?: string
+  subpath: string
+}
+
+function RootSection({ id, label, icon, onFileSelect, filterQuery, subpath }: RootSectionProps) {
+  const [isOpen, setIsOpen] = useState(true)
+  const { data, isLoading, isError, refetch } = useOntologyFiles(subpath)
+
+  const fileTree = useMemo(() => {
+    if (!data || data.length === 0) return []
+    if (!filterQuery?.trim()) return data
+    return filterTree(data, filterQuery)
+  }, [data, filterQuery])
+
   return (
-    <div className="py-1 px-2 space-y-1">
-      {[1, 2, 3, 4].map((i) => (
-        <div
-          key={i}
-          data-testid="file-skeleton"
-          className="flex items-center gap-1.5 px-2 py-1"
+    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+      <CollapsibleTrigger asChild>
+        <button
+          className={cn(
+            "flex items-center gap-1.5 w-full px-2 py-1.5 text-xs rounded-sm",
+            "hover:bg-accent hover:text-accent-foreground",
+            "text-left font-semibold uppercase tracking-wider text-muted-foreground"
+          )}
         >
-          <Skeleton className="size-3 shrink-0" />
-          <Skeleton className="size-3.5 shrink-0" />
-          <Skeleton className="h-4 flex-1" />
-        </div>
-      ))}
-    </div>
+          {isOpen ? <ChevronDown className="size-3 shrink-0" /> : <ChevronRight className="size-3 shrink-0" />}
+          {icon}
+          <span>{label}</span>
+        </button>
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        {isLoading && (
+          <div className="py-1 px-2 space-y-1">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="flex items-center gap-1.5 px-2 py-1">
+                <Skeleton className="size-3.5 shrink-0" />
+                <Skeleton className="h-4 flex-1" />
+              </div>
+            ))}
+          </div>
+        )}
+        {isError && (
+          <div className="py-1 px-4">
+            <div className="flex items-center gap-2 text-xs text-destructive">
+              <AlertCircle className="size-3" />
+              <span>Failed to load</span>
+              <Button variant="ghost" size="sm" onClick={() => refetch()} className="h-5 text-xs px-1">
+                <RefreshCw className="size-3" />
+              </Button>
+            </div>
+          </div>
+        )}
+        {!isLoading && !isError && fileTree.length === 0 && (
+          <p className="text-xs text-muted-foreground px-4 py-1">No files</p>
+        )}
+        {!isLoading && !isError && fileTree.map((node) => (
+          <FileNodeItem
+            key={node.path}
+            node={node}
+            depth={1}
+            rootPrefix={id === "artifacts" ? undefined : STATIC_ROOT_PATHS[id]}
+            onSelect={onFileSelect}
+          />
+        ))}
+      </CollapsibleContent>
+    </Collapsible>
   )
 }
 
-/**
- * Filter the file tree by a search query.
- * Includes a node if its name matches or any descendant matches.
- */
+// Path prefixes for each static root (prepended to file paths for content loading)
+const STATIC_ROOT_PATHS: Record<string, string> = {
+  ontology: "mistaber/ontology",
+  corpus: "mistaber/corpus",
+  dsl: "mistaber/dsl",
+  engine: "mistaber/engine",
+}
+
+// =============================================================================
+// Filter helper
+// =============================================================================
+
 function filterTree(nodes: OntologyFile[], query: string): OntologyFile[] {
   if (!query.trim()) return nodes
-
   const lowerQuery = query.toLowerCase()
 
   function filterNode(node: OntologyFile): OntologyFile | null {
     if (node.fileType === "FILE") {
       return node.name.toLowerCase().includes(lowerQuery) ? node : null
     }
-
     const filteredChildren = node.children
       ?.map(filterNode)
       .filter((n): n is OntologyFile => n !== null)
-
     if (node.name.toLowerCase().includes(lowerQuery) || (filteredChildren && filteredChildren.length > 0)) {
       return { ...node, children: filteredChildren }
     }
-
     return null
   }
 
   return nodes.map(filterNode).filter((n): n is OntologyFile => n !== null)
 }
+
+// =============================================================================
+// Main FileExplorer Component
+// =============================================================================
 
 interface FileExplorerProps {
   onFileSelect?: (path: string) => void
@@ -163,57 +240,60 @@ interface FileExplorerProps {
 }
 
 export function FileExplorer({ onFileSelect, filterQuery = "" }: FileExplorerProps) {
-  const { data, isLoading, isError, refetch } = useOntologyFiles()
+  const { activeSessionId } = useDashboardStore()
+  const { data: sessions } = useSessions()
 
-  const fileTree = useMemo(() => {
-    if (!data || data.length === 0) return []
-    return filterQuery ? filterTree(data, filterQuery) : data
-  }, [data, filterQuery])
+  // Find the active session's worktree path for artifacts root
+  const activeSession = useMemo(() => {
+    if (!activeSessionId || !sessions) return null
+    return sessions.find(s => s.id === activeSessionId) ?? null
+  }, [activeSessionId, sessions])
 
-  if (isLoading) {
-    return <LoadingSkeleton />
-  }
-
-  if (isError) {
-    return (
-      <div className="py-2 px-2">
-        <div className="flex flex-col items-center gap-2 text-center py-2">
-          <AlertCircle className="size-5 text-destructive" />
-          <p className="text-xs text-muted-foreground">Failed to load files</p>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => refetch()}
-            className="h-7 text-xs gap-1"
-          >
-            <RefreshCw className="size-3" />
-            Retry
-          </Button>
-        </div>
-      </div>
-    )
-  }
-
-  if (!data || data.length === 0) {
-    return (
-      <div className="py-2 px-2">
-        <p className="text-xs text-muted-foreground text-center py-2">
-          No files found
-        </p>
-      </div>
-    )
-  }
+  const artifactsSubpath = useMemo(() => {
+    if (!activeSession?.worktreePath) return null
+    return `artifacts:${activeSession.worktreePath}`
+  }, [activeSession?.worktreePath])
 
   return (
-    <div className="py-1">
-      {fileTree.map((node) => (
-        <FileNodeItem
-          key={node.path}
-          node={node}
-          depth={0}
-          onSelect={onFileSelect}
+    <div className="py-1 space-y-0.5">
+      <RootSection
+        id="ontology"
+        label="Ontology"
+        subpath="ontology"
+        onFileSelect={onFileSelect}
+        filterQuery={filterQuery}
+      />
+      <RootSection
+        id="corpus"
+        label="Corpus"
+        subpath="corpus"
+        onFileSelect={onFileSelect}
+        filterQuery={filterQuery}
+      />
+      <RootSection
+        id="dsl"
+        label="DSL"
+        subpath="dsl"
+        onFileSelect={onFileSelect}
+        filterQuery={filterQuery}
+      />
+      <RootSection
+        id="engine"
+        label="Engine"
+        subpath="engine"
+        onFileSelect={onFileSelect}
+        filterQuery={filterQuery}
+      />
+      {artifactsSubpath && (
+        <RootSection
+          id="artifacts"
+          label={`Artifacts: ${activeSession?.name ?? 'Session'}`}
+          icon={<Package className="size-3.5 shrink-0 text-blue-500" />}
+          subpath={artifactsSubpath}
+          onFileSelect={onFileSelect}
+          filterQuery={filterQuery}
         />
-      ))}
+      )}
     </div>
   )
 }

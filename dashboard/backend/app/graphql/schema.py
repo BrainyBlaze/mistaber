@@ -18,6 +18,7 @@ from app.graphql.types.session import Session
 from app.graphql.types.sefaria import SefariaText
 from app.graphql.types.coverage import CoverageReport
 from app.graphql.types.corpus import CorpusCoverage
+from app.graphql.types.files import OntologyFile
 from app.graphql.subscriptions import Subscription
 from app.graphql.resolvers.ontology import (
     get_ontology_graph,
@@ -29,6 +30,7 @@ from app.graphql.resolvers.ontology import (
 from app.graphql.resolvers.sefaria import get_sefaria_text as _get_sefaria_text
 from app.graphql.resolvers.coverage import get_coverage as _get_coverage
 from app.graphql.resolvers.corpus import get_corpus_coverage as _get_corpus_coverage
+from app.graphql.resolvers.files import get_ontology_files as _get_ontology_files, get_file_content as _get_file_content
 from app.graphql.resolvers.query import execute_query as _execute_query
 from app.graphql.resolvers.query import execute_file as _execute_file
 from app.graphql.resolvers.session import (
@@ -153,6 +155,36 @@ class Query:
             CorpusCoverage with sections, progress, and encoded seifim
         """
         return _get_corpus_coverage()
+
+    # =========================================================================
+    # File System Queries
+    # =========================================================================
+
+    @strawberry.field
+    def ontology_files(self, subpath: Optional[str] = None) -> List[OntologyFile]:
+        """
+        Get files as a tree structure from the project.
+
+        Args:
+            subpath: Optional root to list (e.g., "ontology", "dsl", "engine")
+
+        Returns:
+            List of OntologyFile nodes representing the file tree
+        """
+        return _get_ontology_files(subpath)
+
+    @strawberry.field
+    def file_content(self, path: str) -> Optional[str]:
+        """
+        Get content of a file by path.
+
+        Args:
+            path: Relative path within the project
+
+        Returns:
+            File content as string, or None if not found
+        """
+        return _get_file_content(path)
 
     # =========================================================================
     # Ontology Graph Queries (for Visualizer)
