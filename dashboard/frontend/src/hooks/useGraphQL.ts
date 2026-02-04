@@ -30,6 +30,7 @@ import {
   RUN_TEST_MODULE_MUTATION,
   SESSION_TESTS_QUERY,
   RUN_SESSION_TEST_MUTATION,
+  ONTOLOGY_GRAPH_QUERY,
   type HealthQueryResponse,
   type SessionsQueryResponse,
   type SessionQueryResponse,
@@ -52,6 +53,7 @@ import {
   type RunTestModuleMutationResponse,
   type SessionTestsQueryResponse,
   type RunSessionTestMutationResponse,
+  type OntologyGraphQueryResponse,
   type GqlSession,
   type GqlPredicate,
   type CoverageReport,
@@ -248,6 +250,19 @@ export function useTestModules() {
   })
 }
 
+/**
+ * Fetch the full ontology graph for visualization.
+ * Cached aggressively — ontology rarely changes.
+ */
+export function useOntologyGraph() {
+  return useQuery({
+    queryKey: ['ontologyGraph'],
+    queryFn: () => executeQuery<OntologyGraphQueryResponse>(ONTOLOGY_GRAPH_QUERY),
+    staleTime: Infinity,
+    select: (data) => data.ontologyGraph,
+  })
+}
+
 // =============================================================================
 // Mutation Hooks
 // =============================================================================
@@ -397,3 +412,15 @@ export type {
   TestResult,
   TestSuiteResult,
 }
+
+// Also re-export ontology graph types for the visualizer
+export type {
+  OntologyGraph,
+  OntologySortNode,
+  OntologyPredicateNode,
+  OntologyEnumNode,
+  OntologyConstraintNode,
+  OntologyGraphEdge,
+  OntologyStatistics,
+  OntologyDomainType,
+} from '@/lib/graphql-operations'

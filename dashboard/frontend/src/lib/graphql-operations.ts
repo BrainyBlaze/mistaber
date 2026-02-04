@@ -257,6 +257,76 @@ export interface SessionTestFile {
 }
 
 // =============================================================================
+// Ontology Graph Types (for Visualizer)
+// =============================================================================
+
+export type OntologyDomainType = 'physical' | 'normative' | 'classification'
+
+export interface OntologySortNode {
+  id: string
+  name: string
+  domain: string
+  iri: string | null
+  description: string | null
+  parent: string | null
+  cwa: boolean
+}
+
+export interface OntologyPredicateNode {
+  id: string
+  name: string
+  arity: number
+  signature: string[]
+  cwa: boolean
+  isFunctional: boolean
+  worldSensitive: boolean
+  description: string | null
+  domainSort: string
+  rangeSorts: string[]
+}
+
+export interface OntologyEnumNode {
+  id: string
+  name: string
+  values: string[]
+  parentSort: string | null
+}
+
+export interface OntologyConstraintNode {
+  id: string
+  name: string
+  constraintType: string
+  description: string | null
+}
+
+export interface OntologyGraphEdge {
+  source: string
+  target: string
+  edgeType: string
+  label: string | null
+}
+
+export interface OntologyStatistics {
+  sortCount: number
+  predicateCount: number
+  enumTypeCount: number
+  enumValueCount: number
+  constraintCount: number
+  edgeCount: number
+}
+
+export interface OntologyGraph {
+  sorts: OntologySortNode[]
+  predicates: OntologyPredicateNode[]
+  enums: OntologyEnumNode[]
+  constraints: OntologyConstraintNode[]
+  edges: OntologyGraphEdge[]
+  vizHints: Record<string, Record<string, string>>
+  statistics: OntologyStatistics
+  version: string
+}
+
+// =============================================================================
 // Queries
 // =============================================================================
 
@@ -850,6 +920,62 @@ export const RUN_SESSION_TEST_MUTATION = `
   }
 `
 
+export const ONTOLOGY_GRAPH_QUERY = `
+  query OntologyGraph {
+    ontologyGraph {
+      sorts {
+        id
+        name
+        domain
+        iri
+        description
+        parent
+        cwa
+      }
+      predicates {
+        id
+        name
+        arity
+        signature
+        cwa
+        isFunctional
+        worldSensitive
+        description
+        domainSort
+        rangeSorts
+      }
+      enums {
+        id
+        name
+        values
+        parentSort
+      }
+      constraints {
+        id
+        name
+        constraintType
+        description
+      }
+      edges {
+        source
+        target
+        edgeType
+        label
+      }
+      vizHints
+      statistics {
+        sortCount
+        predicateCount
+        enumTypeCount
+        enumValueCount
+        constraintCount
+        edgeCount
+      }
+      version
+    }
+  }
+`
+
 // =============================================================================
 // Response Types
 // =============================================================================
@@ -940,4 +1066,8 @@ export interface SessionTestsQueryResponse {
 
 export interface RunSessionTestMutationResponse {
   runSessionTest: SessionTestResult
+}
+
+export interface OntologyGraphQueryResponse {
+  ontologyGraph: OntologyGraph
 }
