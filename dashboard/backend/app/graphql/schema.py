@@ -17,6 +17,7 @@ from app.graphql.types.query import QueryResult
 from app.graphql.types.session import Session
 from app.graphql.types.sefaria import SefariaText
 from app.graphql.types.coverage import CoverageReport
+from app.graphql.types.corpus import CorpusCoverage
 from app.graphql.subscriptions import Subscription
 from app.graphql.resolvers.ontology import (
     get_ontology_graph,
@@ -27,6 +28,7 @@ from app.graphql.resolvers.ontology import (
 )
 from app.graphql.resolvers.sefaria import get_sefaria_text as _get_sefaria_text
 from app.graphql.resolvers.coverage import get_coverage as _get_coverage
+from app.graphql.resolvers.corpus import get_corpus_coverage as _get_corpus_coverage
 from app.graphql.resolvers.query import execute_query as _execute_query
 from app.graphql.resolvers.query import execute_file as _execute_file
 from app.graphql.resolvers.session import (
@@ -141,6 +143,16 @@ class Query:
             CoverageReport with aggregate coverage data
         """
         return _get_coverage()
+
+    @strawberry.field
+    def corpus_coverage(self) -> CorpusCoverage:
+        """
+        Get corpus encoding coverage from corpus-manifest.yaml.
+
+        Returns:
+            CorpusCoverage with sections, progress, and encoded seifim
+        """
+        return _get_corpus_coverage()
 
     # =========================================================================
     # Ontology Graph Queries (for Visualizer)
