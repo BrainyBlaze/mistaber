@@ -4,6 +4,7 @@ import { FitAddon } from '@xterm/addon-fit'
 import { WebLinksAddon } from '@xterm/addon-web-links'
 import '@xterm/xterm/css/xterm.css'
 import { useAuthStore } from '@/stores/authStore'
+import { useSettingsStore } from '@/stores/settingsStore'
 import { TerminalSquare } from 'lucide-react'
 
 interface TerminalProps {
@@ -42,16 +43,18 @@ function ActiveTerminal({ className, sessionId, isMaximized }: { className?: str
   const containerRef = useRef<HTMLDivElement>(null)
   const wsRef = useRef<WebSocket | null>(null)
   const fitAddonRef = useRef<FitAddon | null>(null)
+  const termRef = useRef<XTerm | null>(null)
   const reconnectAttempts = useRef(0)
   const maxReconnectAttempts = 5
   const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const terminalFontSize = useSettingsStore((s) => s.terminal.fontSize)
 
   useEffect(() => {
     if (!containerRef.current) return
 
     const term = new XTerm({
       cursorBlink: true,
-      fontSize: 14,
+      fontSize: terminalFontSize,
       fontFamily: 'JetBrains Mono, Menlo, Monaco, monospace',
       theme: {
         background: '#1a1a1a',
@@ -83,6 +86,7 @@ function ActiveTerminal({ className, sessionId, isMaximized }: { className?: str
     term.loadAddon(new WebLinksAddon())
 
     term.open(containerRef.current)
+    termRef.current = term
     fitAddonRef.current = fitAddon
 
     // Initial fit - use multiple attempts to handle CSS layout timing
@@ -164,8 +168,9 @@ function ActiveTerminal({ className, sessionId, isMaximized }: { className?: str
       }
       wsRef.current?.close()
       term.dispose()
+      termRef.current = null
     }
-  }, [sessionId])
+  }, [sessionId, terminalFontSize])
 
   // Simple fit function - onResize event handles backend sync
   const doFit = useCallback(() => {

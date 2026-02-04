@@ -163,7 +163,7 @@ async def get_session_tests(session_id: str) -> List[SessionTestFile]:
         return files
 
 
-async def run_session_test(session_id: str, filename: str) -> SessionTestResult:
+async def run_session_test(session_id: str, filename: str, *, timeout_seconds: Optional[int] = None) -> SessionTestResult:
     """
     Run a session test/query file.
 
@@ -236,9 +236,11 @@ async def run_session_test(session_id: str, filename: str) -> SessionTestResult:
         ran_at = datetime.now(timezone.utc).isoformat()
 
         if filename.endswith('.lp'):
-            test_result = _run_lp_file(file_path, ontology_path, ran_at)
+            lp_timeout = timeout_seconds if timeout_seconds else 30
+            test_result = _run_lp_file(file_path, ontology_path, ran_at, lp_timeout)
         elif filename.endswith('.py'):
-            test_result = _run_py_file(file_path, worktree_root, ran_at)
+            py_timeout = timeout_seconds if timeout_seconds else 60
+            test_result = _run_py_file(file_path, worktree_root, ran_at, py_timeout)
         else:
             test_result = SessionTestResult(
                 passed=False, output="", duration_ms=0,
@@ -252,7 +254,7 @@ async def run_session_test(session_id: str, filename: str) -> SessionTestResult:
         return test_result
 
 
-def _run_lp_file(file_path: Path, ontology_path: Path, ran_at: str) -> SessionTestResult:
+def _run_lp_file(file_path: Path, ontology_path: Path, ran_at: str, timeout: int = 30) -> SessionTestResult:
     """Run an .lp file via mistaber CLI analyze command."""
     try:
         start = time.time()
@@ -265,7 +267,7 @@ def _run_lp_file(file_path: Path, ontology_path: Path, ran_at: str) -> SessionTe
             ],
             capture_output=True,
             text=True,
-            timeout=30,
+            timeout=timeout,
             cwd=str(file_path.parent),
         )
         duration_ms = (time.time() - start) * 1000
@@ -298,8 +300,8 @@ def _run_lp_file(file_path: Path, ontology_path: Path, ran_at: str) -> SessionTe
 
     except subprocess.TimeoutExpired:
         return SessionTestResult(
-            passed=False, output="", duration_ms=30000,
-            error="Timed out after 30 seconds",
+            passed=False, output="", duration_ms=timeout * 1000,
+            error=f"Timed out after {timeout} seconds",
             ran_at=ran_at,
         )
     except Exception as e:
@@ -310,7 +312,7 @@ def _run_lp_file(file_path: Path, ontology_path: Path, ran_at: str) -> SessionTe
         )
 
 
-def _run_py_file(file_path: Path, worktree_root: Path, ran_at: str) -> SessionTestResult:
+def _run_py_file(file_path: Path, worktree_root: Path, ran_at: str, timeout: int = 60) -> SessionTestResult:
     """Run a .py test file via pytest."""
     try:
         start = time.time()
@@ -318,7 +320,7 @@ def _run_py_file(file_path: Path, worktree_root: Path, ran_at: str) -> SessionTe
             ["python", "-m", "pytest", str(file_path), "-v", "--tb=short"],
             capture_output=True,
             text=True,
-            timeout=60,
+            timeout=timeout,
             cwd=str(worktree_root),
         )
         duration_ms = (time.time() - start) * 1000
@@ -339,8 +341,8 @@ def _run_py_file(file_path: Path, worktree_root: Path, ran_at: str) -> SessionTe
 
     except subprocess.TimeoutExpired:
         return SessionTestResult(
-            passed=False, output="", duration_ms=60000,
-            error="Timed out after 60 seconds",
+            passed=False, output="", duration_ms=timeout * 1000,
+            error=f"Timed out after {timeout} seconds",
             ran_at=ran_at,
         )
     except Exception as e:

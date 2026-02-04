@@ -373,10 +373,11 @@ export function useSessionTests(sessionId?: string | null) {
  */
 export function useRunSessionTest() {
   return useMutation({
-    mutationFn: ({ sessionId, filename }: { sessionId: string; filename: string }) =>
+    mutationFn: ({ sessionId, filename, timeoutSeconds }: { sessionId: string; filename: string; timeoutSeconds?: number }) =>
       executeQuery<RunSessionTestMutationResponse>(RUN_SESSION_TEST_MUTATION, {
         sessionId,
         filename,
+        timeoutSeconds,
       }),
   })
 }
