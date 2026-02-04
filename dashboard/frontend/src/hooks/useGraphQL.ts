@@ -187,12 +187,12 @@ export function useCorpusCoverage() {
 }
 
 /**
- * Fetch ontology files as a tree structure.
- * Lists .lp, .yaml files from the ontology directory.
+ * Fetch project files for a specific root.
+ * Supports "ontology", "corpus", "dsl", "engine", or "artifacts:<path>".
  */
 export function useOntologyFiles(subpath?: string) {
   return useQuery({
-    queryKey: ['ontologyFiles', subpath],
+    queryKey: ['ontologyFiles', subpath ?? 'all'],
     queryFn: () =>
       executeQuery<OntologyFilesQueryResponse>(ONTOLOGY_FILES_QUERY, {
         subpath: subpath || null,
