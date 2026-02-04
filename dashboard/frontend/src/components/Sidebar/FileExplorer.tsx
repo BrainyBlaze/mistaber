@@ -157,9 +157,10 @@ interface RootSectionProps {
   filterQuery?: string
   subpath: string
   expandSignal?: ExpandSignal
+  rootPrefix?: string
 }
 
-function RootSection({ id, label, icon, onFileSelect, filterQuery, subpath, expandSignal }: RootSectionProps) {
+function RootSection({ id, label, icon, onFileSelect, filterQuery, subpath, expandSignal, rootPrefix: explicitRootPrefix }: RootSectionProps) {
   const [isOpen, setIsOpen] = useState(true)
 
   useEffect(() => {
@@ -220,7 +221,7 @@ function RootSection({ id, label, icon, onFileSelect, filterQuery, subpath, expa
             key={node.path}
             node={node}
             depth={1}
-            rootPrefix={id === "artifacts" ? undefined : STATIC_ROOT_PATHS[id]}
+            rootPrefix={explicitRootPrefix ?? STATIC_ROOT_PATHS[id]}
             onSelect={onFileSelect}
             expandSignal={expandSignal}
           />
@@ -321,12 +322,13 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
         filterQuery={filterQuery}
         expandSignal={expandSignal}
       />
-      {artifactsSubpath && (
+      {artifactsSubpath && activeSession?.worktreePath && (
         <RootSection
           id="artifacts"
           label={`Artifacts: ${activeSession?.name ?? 'Session'}`}
           icon={<Package className="size-3.5 shrink-0 text-blue-500" />}
           subpath={artifactsSubpath}
+          rootPrefix={`${activeSession.worktreePath}/.mistaber-artifacts`}
           onFileSelect={onFileSelect}
           filterQuery={filterQuery}
           expandSignal={expandSignal}
