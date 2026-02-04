@@ -143,7 +143,7 @@ export function ForceGraph({
     node.append('text')
       .text((d) => d.label)
       .attr('text-anchor', 'middle')
-      .attr('dy', (d) => d.nodeType === 'predicate' ? d.radius + 14 : d.radius + 14)
+      .attr('dy', (d) => d.radius + 14)
       .attr('font-size', (d) => d.nodeType === 'enum' ? '9px' : '11px')
       .attr('fill', 'currentColor')
       .attr('class', 'select-none pointer-events-none')

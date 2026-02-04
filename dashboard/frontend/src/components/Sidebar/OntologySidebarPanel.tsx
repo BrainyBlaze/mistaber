@@ -162,6 +162,20 @@ export function OntologySidebarPanel() {
                 </div>
               </div>
             </div>
+          ) : ontologySelection.type === 'edge' ? (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-sm font-medium">{ontologySelection.data.edgeType}</span>
+                <Badge variant="outline" className="text-[10px]">edge</Badge>
+              </div>
+              <div className="text-xs space-y-1">
+                <div><span className="text-muted-foreground">Source:</span> {ontologySelection.data.source}</div>
+                <div><span className="text-muted-foreground">Target:</span> {ontologySelection.data.target}</div>
+                {ontologySelection.data.label && (
+                  <div><span className="text-muted-foreground">Label:</span> {ontologySelection.data.label}</div>
+                )}
+              </div>
+            </div>
           ) : null}
         </div>
       </div>
