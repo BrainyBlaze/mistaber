@@ -6,52 +6,39 @@ Event: Stop
 Purpose: Ensure checkpoints are addressed before session ends.
 
 This hook:
-1. Checks for pending review checkpoints
-2. Checks for in-progress work
-3. WARNs (does not block) if work will be lost
+1. Queries the dashboard API for session state
+2. Checks for pending review checkpoints
+3. Checks for in-progress work
+4. WARNs (does not block) if work will be lost
 """
 
 import json
+import os
 import sys
-from datetime import datetime
 from pathlib import Path
 
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "lib"))
+
 try:
-    import yaml
+    import mistaber_client
 except ImportError:
-    yaml = None
+    mistaber_client = None
 
 
 def load_session_state() -> dict | None:
-    """Load existing session state."""
-    session_path = Path(".mistaber-session.yaml")
-    if not session_path.exists():
-        return None
-
-    if yaml is None:
+    """Load session state from the dashboard API."""
+    if mistaber_client is None:
         return None
 
     try:
-        with open(session_path, "r") as f:
-            return yaml.safe_load(f)
+        state = mistaber_client.get_state()
+        if state and "checkpoints" in state:
+            # Convert list to dict keyed by phase if needed
+            if isinstance(state["checkpoints"], list):
+                state["checkpoints"] = {cp["phase"]: cp for cp in state["checkpoints"]}
+        return state
     except Exception:
         return None
-
-
-def save_session_state(session: dict) -> None:
-    """Save session state with last activity timestamp."""
-    if yaml is None:
-        return
-
-    session["last_activity"] = datetime.now().isoformat()
-
-    session_path = Path(".mistaber-session.yaml")
-
-    try:
-        with open(session_path, "w") as f:
-            yaml.dump(session, f, default_flow_style=False, allow_unicode=True)
-    except Exception:
-        pass
 
 
 def get_pending_checkpoints(session: dict) -> list[str]:
@@ -82,7 +69,16 @@ def main():
     session = load_session_state()
 
     if session is None:
-        # No session - nothing to warn about
+        if mistaber_client is not None:
+            # API is configured but unreachable
+            output["message"] = (
+                "Warning: Could not reach Mistaber dashboard API.\n"
+                "Session state may not be up to date."
+            )
+            print(json.dumps(output))
+            return 0
+
+        # No client configured - nothing to warn about
         print(json.dumps(output))
         return 0
 
@@ -92,7 +88,7 @@ def main():
     pending = get_pending_checkpoints(session)
     if pending:
         messages.append(
-            f"⏳ **Pending Checkpoints:** {', '.join(pending)}\n"
+            f"Pending Checkpoints: {', '.join(pending)}\n"
             "   These require human review before proceeding."
         )
 
@@ -101,8 +97,8 @@ def main():
     if current_phase and current_phase not in ["complete", "not_started"]:
         target = session.get("target_seif", "unknown")
         messages.append(
-            f"📋 **In-Progress Work:** {target} ({current_phase})\n"
-            "   Session state saved - resume with 'Resume encoding {target}'"
+            f"In-Progress Work: {target} ({current_phase})\n"
+            f"   Session state saved - resume with 'Resume encoding {target}'"
         )
 
     # Generate artifacts reminder if needed
@@ -111,21 +107,18 @@ def main():
         artifact_count = len(list(artifacts_dir.glob("*")))
         if artifact_count > 0:
             messages.append(
-                f"📁 **Artifacts:** {artifact_count} files in .mistaber-artifacts/\n"
+                f"Artifacts: {artifact_count} files in .mistaber-artifacts/\n"
                 "   Review these before next session."
             )
 
     if messages:
         output["message"] = (
-            "═══════════════════════════════════════════\n"
-            "📋 **Mistaber Session Summary**\n"
-            "═══════════════════════════════════════════\n\n"
+            "===================================\n"
+            "Mistaber Session Summary\n"
+            "===================================\n\n"
             + "\n\n".join(messages)
-            + "\n\n═══════════════════════════════════════════"
+            + "\n\n==================================="
         )
-
-        # Update session with last activity
-        save_session_state(session)
 
     print(json.dumps(output))
     return 0
