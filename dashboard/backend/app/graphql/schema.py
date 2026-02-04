@@ -229,17 +229,17 @@ class Mutation:
         return _execute_file(path)
 
     @strawberry.mutation
-    async def create_session(self, info: Info, seif: str) -> Optional[Session]:
+    async def create_session(self, info: Info, name: str) -> Optional[Session]:
         """
         Create a new encoding session.
 
         Args:
-            seif: The seif reference (e.g., "YD_89_1")
+            name: Session name (e.g., "YD 87:3" or any descriptive name)
 
         Returns:
             The newly created session, or None if not authenticated
         """
-        return await _create_session(info, seif)
+        return await _create_session(info, name)
 
     @strawberry.mutation
     async def advance_phase(self, info: Info, session_id: str) -> Optional[Session]:
