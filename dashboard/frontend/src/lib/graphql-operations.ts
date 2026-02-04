@@ -838,8 +838,8 @@ export const RUN_TEST_MODULE_MUTATION = `
 `
 
 export const RUN_SESSION_TEST_MUTATION = `
-  mutation RunSessionTest($sessionId: String!, $filename: String!) {
-    runSessionTest(sessionId: $sessionId, filename: $filename) {
+  mutation RunSessionTest($sessionId: String!, $filename: String!, $timeoutSeconds: Int) {
+    runSessionTest(sessionId: $sessionId, filename: $filename, timeoutSeconds: $timeoutSeconds) {
       passed
       output
       durationMs
