@@ -214,35 +214,33 @@ Model disputes (machloket) using Kripke semantics:
 
 ### Starting a New Session
 
-```yaml
-# .mistaber-session.yaml
-current_phase: corpus-prep
-target_seif: "YD:87:3"
-started: 2026-01-25T10:00:00Z
-checkpoints:
-  corpus-prep:
-    status: in_progress
-  hll-encode:
-    status: not_started
-  validate:
-    status: not_started
-  review:
-    status: not_started
+Sessions are created through the dashboard UI, which provisions a git worktree and tmux terminal. The session API provides state management:
+
+```python
+# Hooks and skills use the mistaber_client library
+import mistaber_client
+
+state = mistaber_client.get_state()
+# Returns: {phase, status, checkpoints, source_chain, notes, metrics, ...}
 ```
 
 ### Resuming a Session
 
-Read `.mistaber-session.yaml` and continue from `current_phase`.
+```python
+state = mistaber_client.get_state()
+current_phase = state["phase"]
+# Resume from current_phase
+```
 
 ### Checkpoint Approval
 
-When human approves:
-```yaml
-checkpoints:
-  corpus-prep:
-    status: approved
-    approved_by: human
-    timestamp: 2026-01-25T10:30:00Z
+When human approves, update via API:
+
+```python
+mistaber_client.update_checkpoint("corpus-prep", {
+    "status": "approved",
+    "approved_by": "human",
+})
 ```
 
 ## Artifact Locations
