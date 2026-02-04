@@ -29,6 +29,7 @@ import {
 } from "lucide-react"
 import { useSessionTests, useRunSessionTest } from "@/hooks/useGraphQL"
 import { useOutputStore } from "@/stores/outputStore"
+import { useSettingsStore } from "@/stores/settingsStore"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { useQueryClient } from "@tanstack/react-query"
 import type { SessionTestFile } from "@/lib/graphql-operations"
@@ -199,8 +200,11 @@ export function TestsPanel({ sessionId, worktreePath, onFileSelect, className }:
     setRunningFiles(prev => new Set(prev).add(filename))
     setActiveBottomTab('output')
 
+    const { lpTimeout, pyTimeout } = useSettingsStore.getState().testRunner
+    const timeoutSeconds = filename.endsWith('.lp') ? lpTimeout : pyTimeout
+
     try {
-      const response = await runTest.mutateAsync({ sessionId, filename })
+      const response = await runTest.mutateAsync({ sessionId, filename, timeoutSeconds })
       const result = response.runSessionTest
 
       // Push to output store

@@ -13,6 +13,7 @@ import { FitAddon } from '@xterm/addon-fit'
 import { WebLinksAddon } from '@xterm/addon-web-links'
 import '@xterm/xterm/css/xterm.css'
 import { useOutputStore, type OutputEntry } from '@/stores/outputStore'
+import { useSettingsStore } from '@/stores/settingsStore'
 import { Button } from '@/components/ui/button'
 import { Trash2 } from 'lucide-react'
 
@@ -69,18 +70,19 @@ function formatEntry(entry: OutputEntry): string {
 
 export function OutputPanel() {
   const { entries, clearEntries } = useOutputStore()
+  const terminalFontSize = useSettingsStore((s) => s.terminal.fontSize)
   const termRef = useRef<XTerm | null>(null)
   const fitAddonRef = useRef<FitAddon | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const wrapperRef = useRef<HTMLDivElement>(null)
-  // Create terminal once
+  // Create terminal once (recreates when font size changes)
   useEffect(() => {
     if (!containerRef.current) return
 
     const term = new XTerm({
       cursorBlink: false,
       disableStdin: true,
-      fontSize: 13,
+      fontSize: terminalFontSize,
       fontFamily: 'JetBrains Mono, Menlo, Monaco, monospace',
       scrollback: 10000,
       theme: {
@@ -129,7 +131,7 @@ export function OutputPanel() {
       termRef.current = null
       fitAddonRef.current = null
     }
-  }, [])
+  }, [terminalFontSize])
 
   // Rewrite terminal from scratch whenever entries change.
   // This correctly handles clear-then-add (each test run clears first).

@@ -325,18 +325,24 @@ class Mutation:
     # =========================================================================
 
     @strawberry.mutation
-    async def run_session_test(self, session_id: str, filename: str) -> SessionTestResult:
+    async def run_session_test(
+        self,
+        session_id: str,
+        filename: str,
+        timeout_seconds: Optional[int] = None,
+    ) -> SessionTestResult:
         """
         Run a test/query file from a session's artifacts.
 
         Args:
             session_id: The session ID
             filename: The test file name (e.g., "scenario_pos_87_3.lp")
+            timeout_seconds: Optional override for execution timeout
 
         Returns:
             SessionTestResult with output, pass/fail, and duration
         """
-        return await _run_session_test(session_id, filename)
+        return await _run_session_test(session_id, filename, timeout_seconds=timeout_seconds)
 
     # =========================================================================
     # Auth Mutations

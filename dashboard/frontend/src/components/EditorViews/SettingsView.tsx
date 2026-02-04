@@ -1,4 +1,10 @@
-import { useState } from 'react'
+/**
+ * SettingsView — user preferences panel.
+ *
+ * Reads/writes from settingsStore (persisted to localStorage).
+ * Sections: Editor, Terminal, Test Runner, Keyboard Shortcuts, About.
+ */
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
@@ -15,237 +21,212 @@ import {
 } from '@/components/ui/select'
 import {
   Settings,
-  Palette,
   Terminal,
-  Server,
   Keyboard,
   Info,
-  ExternalLink
+  RotateCcw,
+  FileCode,
+  TestTube,
 } from 'lucide-react'
+import {
+  useSettingsStore,
+  DEFAULT_EDITOR,
+  DEFAULT_TERMINAL,
+  DEFAULT_TEST_RUNNER,
+} from '@/stores/settingsStore'
+
+// ---------------------------------------------------------------------------
+// Reusable setting row components
+// ---------------------------------------------------------------------------
+
+function SettingRow({ label, description, children }: {
+  label: string
+  description?: string
+  children: React.ReactNode
+}) {
+  return (
+    <div className="flex items-center justify-between">
+      <div className="space-y-0.5">
+        <Label>{label}</Label>
+        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+      </div>
+      {children}
+    </div>
+  )
+}
+
+function NumberInput({ value, onChange, min, max, className = "w-20" }: {
+  value: number
+  onChange: (v: number) => void
+  min: number
+  max: number
+  className?: string
+}) {
+  return (
+    <Input
+      type="number"
+      value={value}
+      onChange={(e) => {
+        const n = parseInt(e.target.value, 10)
+        if (!isNaN(n) && n >= min && n <= max) onChange(n)
+      }}
+      className={className}
+      min={min}
+      max={max}
+    />
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Main component
+// ---------------------------------------------------------------------------
 
 export function SettingsView() {
+  const { editor, terminal, testRunner, updateEditor, updateTerminal, updateTestRunner, resetAll } = useSettingsStore()
 
-  // Local settings state (would typically be persisted)
-  const [settings, setSettings] = useState({
-    theme: 'dark',
-    fontSize: '14',
-    autoSave: true,
-    showLineNumbers: true,
-    wordWrap: false,
-    apiEndpoint: 'http://localhost:8000',
-    terminalFontSize: '13',
-  })
-
-  const updateSetting = <K extends keyof typeof settings>(key: K, value: typeof settings[K]) => {
-    setSettings(prev => ({ ...prev, [key]: value }))
-  }
+  const hasChanges =
+    JSON.stringify(editor) !== JSON.stringify(DEFAULT_EDITOR) ||
+    JSON.stringify(terminal) !== JSON.stringify(DEFAULT_TERMINAL) ||
+    JSON.stringify(testRunner) !== JSON.stringify(DEFAULT_TEST_RUNNER)
 
   return (
     <div className="h-full flex flex-col">
-      <div className="p-4 border-b">
-        <div className="flex items-center gap-2">
-          <Settings className="size-5" />
-          <h2 className="text-lg font-semibold">Settings</h2>
+      {/* Header */}
+      <div className="p-4 border-b flex items-center justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <Settings className="size-5" />
+            <h2 className="text-lg font-semibold">Settings</h2>
+          </div>
+          <p className="text-sm text-muted-foreground mt-1">
+            Customize your Mistaber experience
+          </p>
         </div>
-        <p className="text-sm text-muted-foreground mt-1">
-          Customize your Mistaber experience
-        </p>
+        {hasChanges && (
+          <Button variant="outline" size="sm" className="gap-1.5" onClick={resetAll}>
+            <RotateCcw className="size-3" />
+            Reset All
+          </Button>
+        )}
       </div>
 
       <ScrollArea className="flex-1 p-4">
         <div className="max-w-2xl space-y-6">
-          {/* Appearance */}
+
+          {/* ── Editor ──────────────────────────────────────────────── */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <Palette className="size-4" />
-                Appearance
+                <FileCode className="size-4" />
+                Editor
               </CardTitle>
-              <CardDescription>
-                Customize the look and feel
-              </CardDescription>
+              <CardDescription>Code editor preferences</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <Label>Theme</Label>
-                  <p className="text-sm text-muted-foreground">Select color theme</p>
-                </div>
-                <Select value={settings.theme} onValueChange={(v) => updateSetting('theme', v)}>
-                  <SelectTrigger className="w-32">
+              <SettingRow label="Font Size" description="Editor font size in pixels (10–24)">
+                <NumberInput value={editor.fontSize} onChange={(v) => updateEditor({ fontSize: v })} min={10} max={24} />
+              </SettingRow>
+
+              <Separator />
+
+              <SettingRow label="Tab Size" description="Number of spaces per tab">
+                <Select value={String(editor.tabSize)} onValueChange={(v) => updateEditor({ tabSize: Number(v) })}>
+                  <SelectTrigger className="w-20">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="dark">Dark</SelectItem>
-                    <SelectItem value="light">Light</SelectItem>
-                    <SelectItem value="system">System</SelectItem>
+                    <SelectItem value="2">2</SelectItem>
+                    <SelectItem value="4">4</SelectItem>
+                    <SelectItem value="8">8</SelectItem>
                   </SelectContent>
                 </Select>
-              </div>
+              </SettingRow>
 
               <Separator />
 
-              <div className="flex items-center justify-between">
-                <div>
-                  <Label>Editor Font Size</Label>
-                  <p className="text-sm text-muted-foreground">Size in pixels</p>
-                </div>
-                <Input
-                  type="number"
-                  value={settings.fontSize}
-                  onChange={(e) => updateSetting('fontSize', e.target.value)}
-                  className="w-20"
-                  min="10"
-                  max="24"
-                />
-              </div>
+              <SettingRow label="Word Wrap" description="Wrap long lines in editor">
+                <Switch checked={editor.wordWrap} onCheckedChange={(v) => updateEditor({ wordWrap: v })} />
+              </SettingRow>
+
+              <Separator />
+
+              <SettingRow label="Minimap" description="Show code minimap on the right side">
+                <Switch checked={editor.minimap} onCheckedChange={(v) => updateEditor({ minimap: v })} />
+              </SettingRow>
+
+              <Separator />
+
+              <SettingRow label="Line Numbers" description="Show line numbers in gutter">
+                <Switch checked={editor.lineNumbers} onCheckedChange={(v) => updateEditor({ lineNumbers: v })} />
+              </SettingRow>
             </CardContent>
           </Card>
 
-          {/* Editor */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Settings className="size-4" />
-                Editor
-              </CardTitle>
-              <CardDescription>
-                Code editor preferences
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <Label>Auto Save</Label>
-                  <p className="text-sm text-muted-foreground">Automatically save changes</p>
-                </div>
-                <Switch
-                  checked={settings.autoSave}
-                  onCheckedChange={(v) => updateSetting('autoSave', v)}
-                />
-              </div>
-
-              <Separator />
-
-              <div className="flex items-center justify-between">
-                <div>
-                  <Label>Line Numbers</Label>
-                  <p className="text-sm text-muted-foreground">Show line numbers in editor</p>
-                </div>
-                <Switch
-                  checked={settings.showLineNumbers}
-                  onCheckedChange={(v) => updateSetting('showLineNumbers', v)}
-                />
-              </div>
-
-              <Separator />
-
-              <div className="flex items-center justify-between">
-                <div>
-                  <Label>Word Wrap</Label>
-                  <p className="text-sm text-muted-foreground">Wrap long lines</p>
-                </div>
-                <Switch
-                  checked={settings.wordWrap}
-                  onCheckedChange={(v) => updateSetting('wordWrap', v)}
-                />
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Terminal */}
+          {/* ── Terminal ────────────────────────────────────────────── */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <Terminal className="size-4" />
                 Terminal
               </CardTitle>
-              <CardDescription>
-                Terminal panel settings
-              </CardDescription>
+              <CardDescription>Terminal and output panel preferences</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <Label>Terminal Font Size</Label>
-                  <p className="text-sm text-muted-foreground">Size in pixels</p>
-                </div>
-                <Input
-                  type="number"
-                  value={settings.terminalFontSize}
-                  onChange={(e) => updateSetting('terminalFontSize', e.target.value)}
-                  className="w-20"
-                  min="10"
-                  max="20"
-                />
-              </div>
+              <SettingRow label="Font Size" description="Terminal font size in pixels (10–20)">
+                <NumberInput value={terminal.fontSize} onChange={(v) => updateTerminal({ fontSize: v })} min={10} max={20} />
+              </SettingRow>
             </CardContent>
           </Card>
 
-          {/* Connection */}
+          {/* ── Test Runner ─────────────────────────────────────────── */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <Server className="size-4" />
-                Connection
+                <TestTube className="size-4" />
+                Test Runner
               </CardTitle>
-              <CardDescription>
-                Backend server configuration
-              </CardDescription>
+              <CardDescription>Timeouts for running tests and queries</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label>API Endpoint</Label>
-                <Input
-                  value={settings.apiEndpoint}
-                  onChange={(e) => updateSetting('apiEndpoint', e.target.value)}
-                  placeholder="http://localhost:8000"
-                />
-                <p className="text-xs text-muted-foreground">
-                  The URL of the Mistaber backend server
-                </p>
-              </div>
+              <SettingRow label="Query Timeout" description="Max seconds for .lp file execution (5–120)">
+                <NumberInput value={testRunner.lpTimeout} onChange={(v) => updateTestRunner({ lpTimeout: v })} min={5} max={120} className="w-20" />
+              </SettingRow>
+
+              <Separator />
+
+              <SettingRow label="Test Timeout" description="Max seconds for pytest execution (5–300)">
+                <NumberInput value={testRunner.pyTimeout} onChange={(v) => updateTestRunner({ pyTimeout: v })} min={5} max={300} className="w-20" />
+              </SettingRow>
             </CardContent>
           </Card>
 
-          {/* Keyboard Shortcuts */}
+          {/* ── Keyboard Shortcuts ──────────────────────────────────── */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <Keyboard className="size-4" />
                 Keyboard Shortcuts
               </CardTitle>
-              <CardDescription>
-                View and customize shortcuts
-              </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Toggle Terminal</span>
-                  <kbd className="px-2 py-0.5 bg-muted rounded text-xs font-mono">Ctrl+`</kbd>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Toggle Sidebar</span>
-                  <kbd className="px-2 py-0.5 bg-muted rounded text-xs font-mono">Ctrl+B</kbd>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Command Palette</span>
-                  <kbd className="px-2 py-0.5 bg-muted rounded text-xs font-mono">Ctrl+K</kbd>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Run Query</span>
-                  <kbd className="px-2 py-0.5 bg-muted rounded text-xs font-mono">Ctrl+Enter</kbd>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Show Shortcuts</span>
-                  <kbd className="px-2 py-0.5 bg-muted rounded text-xs font-mono">Shift+?</kbd>
-                </div>
+                {[
+                  ['Toggle Terminal', 'Ctrl+`'],
+                  ['Toggle Sidebar', 'Ctrl+B'],
+                  ['Command Palette', 'Ctrl+K'],
+                  ['Run Query', 'Ctrl+Enter'],
+                  ['Show Shortcuts', 'Shift+?'],
+                ].map(([label, shortcut]) => (
+                  <div key={label} className="flex justify-between">
+                    <span className="text-muted-foreground">{label}</span>
+                    <kbd className="px-2 py-0.5 bg-muted rounded text-xs font-mono">{shortcut}</kbd>
+                  </div>
+                ))}
               </div>
             </CardContent>
           </Card>
 
-          {/* About */}
+          {/* ── About ───────────────────────────────────────────────── */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
@@ -253,21 +234,18 @@ export function SettingsView() {
                 About
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="text-sm">
+            <CardContent className="space-y-2 text-sm">
+              <div>
                 <span className="text-muted-foreground">Version: </span>
                 <span className="font-mono">0.1.0</span>
               </div>
-              <div className="text-sm">
-                <span className="text-muted-foreground">Build: </span>
-                <span className="font-mono">dashboard-finalization</span>
+              <div>
+                <span className="text-muted-foreground">API: </span>
+                <span className="font-mono text-xs">{import.meta.env.VITE_API_BASE || 'http://localhost:8001/api'}</span>
               </div>
-              <Button variant="outline" size="sm" className="gap-2">
-                <ExternalLink className="size-3" />
-                View Documentation
-              </Button>
             </CardContent>
           </Card>
+
         </div>
       </ScrollArea>
     </div>
