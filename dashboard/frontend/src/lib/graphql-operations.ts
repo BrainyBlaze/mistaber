@@ -235,6 +235,28 @@ export interface TestSuiteResult {
 }
 
 // =============================================================================
+// Session Test Types
+// =============================================================================
+
+export type SessionTestType = 'QUERY' | 'TEST'
+
+export interface SessionTestResult {
+  passed: boolean
+  output: string
+  durationMs: number
+  atoms: string[] | null
+  error: string | null
+  ranAt: string
+}
+
+export interface SessionTestFile {
+  name: string
+  filename: string
+  type: SessionTestType
+  lastResult: SessionTestResult | null
+}
+
+// =============================================================================
 // Queries
 // =============================================================================
 
@@ -597,6 +619,24 @@ export const TEST_MODULES_QUERY = `
   }
 `
 
+export const SESSION_TESTS_QUERY = `
+  query SessionTests($sessionId: String!) {
+    sessionTests(sessionId: $sessionId) {
+      name
+      filename
+      type
+      lastResult {
+        passed
+        output
+        durationMs
+        atoms
+        error
+        ranAt
+      }
+    }
+  }
+`
+
 // =============================================================================
 // Mutations
 // =============================================================================
@@ -797,6 +837,19 @@ export const RUN_TEST_MODULE_MUTATION = `
   }
 `
 
+export const RUN_SESSION_TEST_MUTATION = `
+  mutation RunSessionTest($sessionId: String!, $filename: String!) {
+    runSessionTest(sessionId: $sessionId, filename: $filename) {
+      passed
+      output
+      durationMs
+      atoms
+      error
+      ranAt
+    }
+  }
+`
+
 // =============================================================================
 // Response Types
 // =============================================================================
@@ -879,4 +932,12 @@ export interface RunTestMutationResponse {
 
 export interface RunTestModuleMutationResponse {
   runTestModule: TestSuiteResult
+}
+
+export interface SessionTestsQueryResponse {
+  sessionTests: SessionTestFile[]
+}
+
+export interface RunSessionTestMutationResponse {
+  runSessionTest: SessionTestResult
 }
