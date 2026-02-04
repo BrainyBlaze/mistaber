@@ -163,11 +163,12 @@ function TypeSection({ label, files, runningFiles, onRun, onFileSelect }: TypeSe
 
 interface TestsPanelProps {
   sessionId?: string | null
+  worktreePath?: string | null
   onFileSelect?: (path: string) => void
   className?: string
 }
 
-export function TestsPanel({ sessionId, onFileSelect, className }: TestsPanelProps) {
+export function TestsPanel({ sessionId, worktreePath, onFileSelect, className }: TestsPanelProps) {
   const { data: files, isLoading, isError, refetch } = useSessionTests(sessionId)
   const runTest = useRunSessionTest()
   const { addEntry, clearEntries } = useOutputStore()
@@ -185,9 +186,11 @@ export function TestsPanel({ sessionId, onFileSelect, className }: TestsPanelPro
 
   const handleFileSelect = (filename: string) => {
     if (!sessionId || !onFileSelect) return
-    // Construct the path the backend expects for file content loading
+    // Construct absolute path so get_file_content can resolve the file.
     // Session test files live in <worktree>/.mistaber-artifacts/tests/
-    onFileSelect(`.mistaber-artifacts/tests/${filename}`)
+    if (worktreePath) {
+      onFileSelect(`${worktreePath}/.mistaber-artifacts/tests/${filename}`)
+    }
   }
 
   const handleRun = async (filename: string) => {
