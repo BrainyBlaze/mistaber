@@ -1,9 +1,10 @@
-import { useRef, useEffect, useState, useCallback } from 'react'
+import { useRef, useEffect, useCallback } from 'react'
 import { Terminal as XTerm } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
 import { WebLinksAddon } from '@xterm/addon-web-links'
 import '@xterm/xterm/css/xterm.css'
 import { useAuthStore } from '@/stores/authStore'
+import { TerminalSquare } from 'lucide-react'
 
 interface TerminalProps {
   className?: string
@@ -11,12 +12,36 @@ interface TerminalProps {
   isMaximized?: boolean
 }
 
-export function Terminal({ className, sessionId, isMaximized }: TerminalProps) {
+/**
+ * Placeholder component shown when no session is selected.
+ * Uses absolute positioning to properly fill the parent container.
+ */
+function TerminalPlaceholder({ className }: { className?: string }) {
+  return (
+    <div
+      data-testid="terminal-placeholder"
+      className={`terminal-wrapper absolute inset-0 flex items-center justify-center ${className || ''}`}
+      style={{ backgroundColor: '#1a1a1a' }}
+    >
+      <div className="text-center text-muted-foreground">
+        <TerminalSquare className="w-12 h-12 mx-auto mb-3 opacity-40" />
+        <p className="text-sm">Select a session to connect to terminal</p>
+        <p className="text-xs mt-1 opacity-60">
+          Create or select a session from the sidebar
+        </p>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Active terminal component that connects to session's WebSocket.
+ */
+function ActiveTerminal({ className, sessionId, isMaximized }: { className?: string; sessionId: string; isMaximized?: boolean }) {
+  const wrapperRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
-  const terminalRef = useRef<XTerm | null>(null)
   const wsRef = useRef<WebSocket | null>(null)
   const fitAddonRef = useRef<FitAddon | null>(null)
-  const [isConnected, setIsConnected] = useState(false)
   const reconnectAttempts = useRef(0)
   const maxReconnectAttempts = 5
   const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -58,18 +83,26 @@ export function Terminal({ className, sessionId, isMaximized }: TerminalProps) {
     term.loadAddon(new WebLinksAddon())
 
     term.open(containerRef.current)
-    fitAddon.fit()
-
-    terminalRef.current = term
     fitAddonRef.current = fitAddon
+
+    // Initial fit - use multiple attempts to handle CSS layout timing
+    const fitAttempts = [0, 50, 100, 200].map(delay =>
+      setTimeout(() => {
+        try {
+          fitAddon.fit()
+        } catch {
+          // Ignore fit errors during initial layout
+        }
+      }, delay)
+    )
 
     // Connect WebSocket - use same port as API
     const apiBase = import.meta.env.VITE_API_BASE || 'http://localhost:8001/api'
     const apiUrl = new URL(apiBase)
     const token = useAuthStore.getState().token
 
-    // Connect to session-specific terminal if sessionId provided, otherwise default
-    const wsPath = sessionId ? `/ws/terminal/${sessionId}` : '/ws/terminal'
+    // Connect to session-specific terminal
+    const wsPath = `/ws/terminal/${sessionId}`
     const wsUrl = token
       ? `ws://${apiUrl.hostname}:${apiUrl.port}${wsPath}?token=${token}`
       : `ws://${apiUrl.hostname}:${apiUrl.port}${wsPath}`
@@ -84,9 +117,8 @@ export function Terminal({ className, sessionId, isMaximized }: TerminalProps) {
     })
 
     ws.onopen = () => {
-      setIsConnected(true)
       reconnectAttempts.current = 0
-      term.write('Connected to terminal\r\n')
+      term.write('Connected to session terminal\r\n')
       // Send initial size
       ws.send(JSON.stringify({ type: 'resize', rows: term.rows, cols: term.cols }))
     }
@@ -102,8 +134,6 @@ export function Terminal({ className, sessionId, isMaximized }: TerminalProps) {
     }
 
     ws.onclose = () => {
-      setIsConnected(false)
-
       if (reconnectAttempts.current < maxReconnectAttempts) {
         const delay = Math.min(1000 * Math.pow(2, reconnectAttempts.current), 30000)
         term.write(`\r\nDisconnected. Reconnecting in ${delay / 1000}s...\r\n`)
@@ -128,6 +158,7 @@ export function Terminal({ className, sessionId, isMaximized }: TerminalProps) {
     })
 
     return () => {
+      fitAttempts.forEach(clearTimeout)
       if (reconnectTimeoutRef.current) {
         clearTimeout(reconnectTimeoutRef.current)
       }
@@ -148,14 +179,18 @@ export function Terminal({ className, sessionId, isMaximized }: TerminalProps) {
   }, [])
 
   // Handle container resize from ResizeObserver
+  // Observe the wrapper element which has position:relative and will resize with the panel
   useEffect(() => {
-    const container = containerRef.current
-    if (!container) return
+    const wrapper = wrapperRef.current
+    if (!wrapper) return
 
     const resizeObserver = new ResizeObserver(() => {
-      doFit()
+      // Use requestAnimationFrame to ensure DOM has updated
+      requestAnimationFrame(() => {
+        doFit()
+      })
     })
-    resizeObserver.observe(container)
+    resizeObserver.observe(wrapper)
 
     window.addEventListener('resize', doFit)
 
@@ -175,11 +210,25 @@ export function Terminal({ className, sessionId, isMaximized }: TerminalProps) {
 
   return (
     <div
+      ref={wrapperRef}
       data-testid="terminal-container"
-      className={`terminal-wrapper h-full w-full ${className || ''}`}
+      className={`terminal-wrapper absolute inset-0 ${className || ''}`}
       style={{ backgroundColor: '#1a1a1a' }}
     >
-      <div ref={containerRef} className="h-full w-full" />
+      <div ref={containerRef} className="absolute inset-0" />
     </div>
   )
+}
+
+/**
+ * Terminal component - shows placeholder when no session, active terminal otherwise.
+ */
+export function Terminal({ className, sessionId, isMaximized }: TerminalProps) {
+  // Render placeholder when no session is selected
+  if (!sessionId) {
+    return <TerminalPlaceholder className={className} />
+  }
+
+  // Render active terminal for selected session
+  return <ActiveTerminal className={className} sessionId={sessionId} isMaximized={isMaximized} />
 }
