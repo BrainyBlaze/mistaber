@@ -11,6 +11,8 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
 
+export type BottomTab = 'terminal' | 'output' | 'problems'
+
 export interface QueryHistoryItem {
   id: string
   pattern: string
@@ -44,6 +46,8 @@ interface DashboardState {
   toggleTerminal: () => void
   terminalMaximized: boolean
   toggleTerminalMaximize: () => void
+  activeBottomTab: BottomTab
+  setActiveBottomTab: (tab: BottomTab) => void
 
   // Save tracking
   lastSavedAt: number | null
@@ -93,6 +97,8 @@ export const useDashboardStore = create<DashboardState>()(
       terminalMaximized: false,
       toggleTerminalMaximize: () =>
         set((state) => ({ terminalMaximized: !state.terminalMaximized })),
+      activeBottomTab: 'terminal' as BottomTab,
+      setActiveBottomTab: (tab) => set({ activeBottomTab: tab }),
 
       // Save tracking
       lastSavedAt: null,

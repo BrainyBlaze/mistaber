@@ -29,6 +29,7 @@ import {
 } from "lucide-react"
 import { useSessionTests, useRunSessionTest } from "@/hooks/useGraphQL"
 import { useOutputStore } from "@/stores/outputStore"
+import { useDashboardStore } from "@/stores/dashboardStore"
 import { useQueryClient } from "@tanstack/react-query"
 import type { SessionTestFile } from "@/lib/graphql-operations"
 
@@ -40,9 +41,10 @@ interface TestFileNodeProps {
   file: SessionTestFile
   isRunning: boolean
   onRun: () => void
+  onSelect: () => void
 }
 
-function TestFileNode({ file, isRunning, onRun }: TestFileNodeProps) {
+function TestFileNode({ file, isRunning, onRun, onSelect }: TestFileNodeProps) {
   const getStatusIcon = () => {
     if (isRunning) {
       return <Loader2 className="size-3.5 shrink-0 animate-spin text-blue-500" />
@@ -73,7 +75,13 @@ function TestFileNode({ file, isRunning, onRun }: TestFileNodeProps) {
       )}
     >
       {getStatusIcon()}
-      <span className="flex-1 truncate text-muted-foreground">{file.filename}</span>
+      <button
+        className="flex-1 truncate text-muted-foreground text-left hover:text-foreground hover:underline"
+        onClick={onSelect}
+        title={`Open ${file.filename}`}
+      >
+        {file.filename}
+      </button>
       {duration && (
         <span className="text-[10px] text-muted-foreground">{duration}</span>
       )}
@@ -100,9 +108,10 @@ interface TypeSectionProps {
   files: SessionTestFile[]
   runningFiles: Set<string>
   onRun: (filename: string) => void
+  onFileSelect: (filename: string) => void
 }
 
-function TypeSection({ label, files, runningFiles, onRun }: TypeSectionProps) {
+function TypeSection({ label, files, runningFiles, onRun, onFileSelect }: TypeSectionProps) {
   const [isOpen, setIsOpen] = useState(true)
 
   if (files.length === 0) return null
@@ -139,6 +148,7 @@ function TypeSection({ label, files, runningFiles, onRun }: TypeSectionProps) {
               file={file}
               isRunning={runningFiles.has(file.filename)}
               onRun={() => onRun(file.filename)}
+              onSelect={() => onFileSelect(file.filename)}
             />
           ))}
         </div>
@@ -153,13 +163,15 @@ function TypeSection({ label, files, runningFiles, onRun }: TypeSectionProps) {
 
 interface TestsPanelProps {
   sessionId?: string | null
+  onFileSelect?: (path: string) => void
   className?: string
 }
 
-export function TestsPanel({ sessionId, className }: TestsPanelProps) {
+export function TestsPanel({ sessionId, onFileSelect, className }: TestsPanelProps) {
   const { data: files, isLoading, isError, refetch } = useSessionTests(sessionId)
   const runTest = useRunSessionTest()
   const addEntry = useOutputStore((s) => s.addEntry)
+  const setActiveBottomTab = useDashboardStore((s) => s.setActiveBottomTab)
   const queryClient = useQueryClient()
   const [runningFiles, setRunningFiles] = useState<Set<string>>(new Set())
 
@@ -171,9 +183,17 @@ export function TestsPanel({ sessionId, className }: TestsPanelProps) {
     }
   }, [files])
 
+  const handleFileSelect = (filename: string) => {
+    if (!sessionId || !onFileSelect) return
+    // Construct the path the backend expects for file content loading
+    // Session test files live in <worktree>/.mistaber-artifacts/tests/
+    onFileSelect(`.mistaber-artifacts/tests/${filename}`)
+  }
+
   const handleRun = async (filename: string) => {
     if (!sessionId) return
     setRunningFiles(prev => new Set(prev).add(filename))
+    setActiveBottomTab('output')
 
     try {
       const response = await runTest.mutateAsync({ sessionId, filename })
@@ -265,12 +285,14 @@ export function TestsPanel({ sessionId, className }: TestsPanelProps) {
         files={queries}
         runningFiles={runningFiles}
         onRun={handleRun}
+        onFileSelect={handleFileSelect}
       />
       <TypeSection
         label="Tests"
         files={tests}
         runningFiles={runningFiles}
         onRun={handleRun}
+        onFileSelect={handleFileSelect}
       />
     </div>
   )
