@@ -19,6 +19,7 @@ from app.graphql.types.sefaria import SefariaText
 from app.graphql.types.coverage import CoverageReport
 from app.graphql.types.corpus import CorpusCoverage
 from app.graphql.types.files import OntologyFile
+from app.graphql.types.session_tests import SessionTestFile, SessionTestResult
 from app.graphql.subscriptions import Subscription
 from app.graphql.resolvers.ontology import (
     get_ontology_graph,
@@ -31,6 +32,10 @@ from app.graphql.resolvers.sefaria import get_sefaria_text as _get_sefaria_text
 from app.graphql.resolvers.coverage import get_coverage as _get_coverage
 from app.graphql.resolvers.corpus import get_corpus_coverage as _get_corpus_coverage
 from app.graphql.resolvers.files import get_ontology_files as _get_ontology_files, get_file_content as _get_file_content
+from app.graphql.resolvers.session_tests import (
+    get_session_tests as _get_session_tests,
+    run_session_test as _run_session_test,
+)
 from app.graphql.resolvers.query import execute_query as _execute_query
 from app.graphql.resolvers.query import execute_file as _execute_file
 from app.graphql.resolvers.session import (
@@ -187,6 +192,23 @@ class Query:
         return _get_file_content(path)
 
     # =========================================================================
+    # Session Test Queries
+    # =========================================================================
+
+    @strawberry.field
+    async def session_tests(self, session_id: str) -> List[SessionTestFile]:
+        """
+        Get test/query files from a session's artifacts.
+
+        Args:
+            session_id: The session ID
+
+        Returns:
+            List of test files with last run results
+        """
+        return await _get_session_tests(session_id)
+
+    # =========================================================================
     # Ontology Graph Queries (for Visualizer)
     # =========================================================================
 
@@ -297,6 +319,24 @@ class Mutation:
             The updated session, or None if session not found/not owned
         """
         return await _advance_phase(info, session_id)
+
+    # =========================================================================
+    # Session Test Mutations
+    # =========================================================================
+
+    @strawberry.mutation
+    async def run_session_test(self, session_id: str, filename: str) -> SessionTestResult:
+        """
+        Run a test/query file from a session's artifacts.
+
+        Args:
+            session_id: The session ID
+            filename: The test file name (e.g., "scenario_pos_87_3.lp")
+
+        Returns:
+            SessionTestResult with output, pass/fail, and duration
+        """
+        return await _run_session_test(session_id, filename)
 
     # =========================================================================
     # Auth Mutations

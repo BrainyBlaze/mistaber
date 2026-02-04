@@ -28,6 +28,8 @@ import {
   EXECUTE_FILE_MUTATION,
   RUN_TEST_MUTATION,
   RUN_TEST_MODULE_MUTATION,
+  SESSION_TESTS_QUERY,
+  RUN_SESSION_TEST_MUTATION,
   type HealthQueryResponse,
   type SessionsQueryResponse,
   type SessionQueryResponse,
@@ -48,6 +50,8 @@ import {
   type ExecuteFileMutationResponse,
   type RunTestMutationResponse,
   type RunTestModuleMutationResponse,
+  type SessionTestsQueryResponse,
+  type RunSessionTestMutationResponse,
   type GqlSession,
   type GqlPredicate,
   type CoverageReport,
@@ -345,6 +349,35 @@ export function useRunTestModule() {
   return useMutation({
     mutationFn: (module: string) =>
       executeQuery<RunTestModuleMutationResponse>(RUN_TEST_MODULE_MUTATION, { module }),
+  })
+}
+
+/**
+ * Fetch session test files from .mistaber-artifacts/tests/.
+ */
+export function useSessionTests(sessionId?: string | null) {
+  return useQuery({
+    queryKey: ['sessionTests', sessionId],
+    queryFn: () =>
+      executeQuery<SessionTestsQueryResponse>(SESSION_TESTS_QUERY, {
+        sessionId,
+      }),
+    enabled: !!sessionId,
+    staleTime: 30000,
+    select: (data) => data.sessionTests,
+  })
+}
+
+/**
+ * Run a session test file (.lp or .py).
+ */
+export function useRunSessionTest() {
+  return useMutation({
+    mutationFn: ({ sessionId, filename }: { sessionId: string; filename: string }) =>
+      executeQuery<RunSessionTestMutationResponse>(RUN_SESSION_TEST_MUTATION, {
+        sessionId,
+        filename,
+      }),
   })
 }
 
