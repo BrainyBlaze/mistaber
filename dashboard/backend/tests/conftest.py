@@ -88,7 +88,8 @@ def mock_async_session_local(test_engine):
 
     with patch("app.db.database.AsyncSessionLocal", TestSessionLocal):
         with patch("app.graphql.resolvers.session.AsyncSessionLocal", TestSessionLocal):
-            yield TestSessionLocal
+            with patch("app.api.session_state.AsyncSessionLocal", TestSessionLocal):
+                yield TestSessionLocal
 
 
 @pytest.fixture
