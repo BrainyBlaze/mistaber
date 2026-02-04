@@ -27,7 +27,7 @@ export function Header({ onShowShortcuts }: HeaderProps) {
       <div className="flex items-center gap-3">
         {/* Logo mark */}
         <div className="size-8 rounded-md bg-primary flex items-center justify-center">
-          <span className="text-primary-foreground text-base font-bold leading-none">
+          <span className="text-primary-foreground text-2xl font-bold leading-none">
             מ
           </span>
         </div>
