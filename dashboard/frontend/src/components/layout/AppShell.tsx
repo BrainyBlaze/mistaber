@@ -12,7 +12,9 @@ import { IDELayout } from './IDELayout'
 import { Header } from './Header'
 import { StatusBar } from './StatusBar'
 import { ConnectionBanner } from '@/components/ConnectionBanner'
-import { FileExplorer } from '@/components/Sidebar/FileExplorer'
+import { FileExplorer, useExpandCollapse } from '@/components/Sidebar/FileExplorer'
+import { ChevronsUpDown, ChevronsDownUp } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { SessionsPanel } from '@/components/Sidebar/SessionsPanel'
 import { CoverageSummary } from '@/components/Sidebar/CoverageSummary'
 import { CoverageNavigation } from '@/components/Sidebar/CoverageNavigation'
@@ -64,6 +66,7 @@ export function AppShell() {
 const [activePanel, setActivePanel] = useState<PanelId>('session')
   const { currentWorld, setCurrentWorld, currentReference, terminalCollapsed, terminalMaximized, toggleTerminalMaximize, activeSessionId, setActiveSessionId } = useDashboardStore()
   const { tabs, activeTabId, openFile, closeTab, setActiveTab } = useEditorStore()
+  const { signal: expandSignal, expandAll, collapseAll } = useExpandCollapse()
 
   const handleFileSelect = useCallback(
     (path: string) => {
@@ -179,8 +182,20 @@ const [activePanel, setActivePanel] = useState<PanelId>('session')
   // Sidebar content for each panel - all use consistent SidebarSection pattern
   const sidebarContent: Partial<Record<PanelId, React.ReactNode>> = {
     explorer: (
-      <SidebarSection title="Explorer">
-        <FileExplorer onFileSelect={handleFileSelect} />
+      <SidebarSection
+        title="Explorer"
+        action={
+          <div className="flex items-center gap-0.5">
+            <Button variant="ghost" size="sm" className="h-5 w-5 p-0" title="Expand all" onClick={expandAll}>
+              <ChevronsUpDown className="size-3.5" />
+            </Button>
+            <Button variant="ghost" size="sm" className="h-5 w-5 p-0" title="Collapse all" onClick={collapseAll}>
+              <ChevronsDownUp className="size-3.5" />
+            </Button>
+          </div>
+        }
+      >
+        <FileExplorer onFileSelect={handleFileSelect} expandSignal={expandSignal} />
       </SidebarSection>
     ),
     tests: (
