@@ -170,7 +170,7 @@ interface TestsPanelProps {
 export function TestsPanel({ sessionId, onFileSelect, className }: TestsPanelProps) {
   const { data: files, isLoading, isError, refetch } = useSessionTests(sessionId)
   const runTest = useRunSessionTest()
-  const addEntry = useOutputStore((s) => s.addEntry)
+  const { addEntry, clearEntries } = useOutputStore()
   const setActiveBottomTab = useDashboardStore((s) => s.setActiveBottomTab)
   const queryClient = useQueryClient()
   const [runningFiles, setRunningFiles] = useState<Set<string>>(new Set())
@@ -192,6 +192,7 @@ export function TestsPanel({ sessionId, onFileSelect, className }: TestsPanelPro
 
   const handleRun = async (filename: string) => {
     if (!sessionId) return
+    clearEntries()
     setRunningFiles(prev => new Set(prev).add(filename))
     setActiveBottomTab('output')
 
