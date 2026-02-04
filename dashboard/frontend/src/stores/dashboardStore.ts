@@ -10,6 +10,20 @@
 
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
+import type {
+  OntologySortNode,
+  OntologyPredicateNode,
+  OntologyEnumNode,
+  OntologyGraphEdge,
+} from '@/lib/graphql-operations'
+
+// Ontology visualizer selection — discriminated union for the currently selected element
+export type OntologySelection =
+  | { type: 'sort'; data: OntologySortNode }
+  | { type: 'predicate'; data: OntologyPredicateNode }
+  | { type: 'enum'; data: OntologyEnumNode }
+  | { type: 'edge'; data: OntologyGraphEdge }
+  | null
 
 export type BottomTab = 'terminal' | 'output'
 
@@ -56,6 +70,14 @@ interface DashboardState {
   // Coverage navigation
   selectedCoverageSection: string | null
   setSelectedCoverageSection: (sectionId: string | null) => void
+
+  // Ontology visualizer state (transient — not persisted)
+  ontologySelection: OntologySelection
+  setOntologySelection: (element: OntologySelection) => void
+  ontologyDomainFilter: Set<string>
+  setOntologyDomainFilter: (filter: Set<string>) => void
+  ontologySearchQuery: string
+  setOntologySearchQuery: (query: string) => void
 }
 
 export const useDashboardStore = create<DashboardState>()(
@@ -107,6 +129,14 @@ export const useDashboardStore = create<DashboardState>()(
       // Coverage navigation
       selectedCoverageSection: null,
       setSelectedCoverageSection: (sectionId) => set({ selectedCoverageSection: sectionId }),
+
+      // Ontology visualizer state (transient — not persisted)
+      ontologySelection: null,
+      setOntologySelection: (element) => set({ ontologySelection: element }),
+      ontologyDomainFilter: new Set(['physical', 'normative', 'classification']),
+      setOntologyDomainFilter: (filter) => set({ ontologyDomainFilter: filter }),
+      ontologySearchQuery: '',
+      setOntologySearchQuery: (query) => set({ ontologySearchQuery: query }),
     }),
     {
       name: "mistaber-dashboard",
