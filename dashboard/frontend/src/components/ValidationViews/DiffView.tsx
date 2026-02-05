@@ -6,8 +6,10 @@
  * matches, conflicts, and undefined values.
  */
 
-import { useState } from "react"
+import { useState, useEffect, useCallback } from "react"
+import { AlertCircle, RefreshCw } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   Select,
   SelectContent,
@@ -15,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
   TableBody,
@@ -24,72 +27,161 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
+import { useCompareMutation } from "@/hooks/useEngine"
+import type { CompareResponse } from "@/lib/api"
 
 export interface AtomComparison {
   predicate: string
   arguments: string[]
-  worlds: Record<string, boolean | string> // world -> value or true/false
+  worlds: Record<string, boolean | string>
   hasConflict: boolean
 }
 
 interface DiffViewProps {
   seif: string
-  comparisons?: AtomComparison[]
+  pattern: string | null
 }
 
-// Mock data for demonstration
-const mockComparisons: AtomComparison[] = [
-  {
-    predicate: "waiting_hours",
-    arguments: ["W", "H"],
-    worlds: {
-      w_mechaber: "H = 6",
-      w_rama: "H = 6",
-      w_consensus: "H = 6",
-    },
-    hasConflict: false,
-  },
-  {
-    predicate: "dutch_custom_allowed",
-    arguments: ["W"],
-    worlds: {
-      w_mechaber: false,
-      w_rama: true,
-      w_consensus: false,
-    },
-    hasConflict: true,
-  },
-  {
-    predicate: "waiting_required",
-    arguments: ["meat", "dairy", "W"],
-    worlds: {
-      w_mechaber: true,
-      w_rama: true,
-      w_consensus: true,
-    },
-    hasConflict: false,
-  },
-  {
-    predicate: "bentching_suffices",
-    arguments: ["W"],
-    worlds: {
-      w_mechaber: false,
-      w_rama: true,
-      w_consensus: false,
-    },
-    hasConflict: true,
-  },
-  {
-    predicate: "meat_type_matters",
-    arguments: ["W"],
-    worlds: {
-      w_mechaber: false,
-      w_rama: false,
-      w_consensus: false,
-    },
-    hasConflict: false,
-  },
-]
+function LoadingSkeleton() {
+  return (
+    <div className="flex flex-col h-full">
+      <div className="flex items-center justify-between gap-4 p-3 border-b">
+        <div className="flex items-center gap-3">
+          <Skeleton className="h-6 w-48" data-testid="diff-skeleton" />
+          <Skeleton className="h-5 w-20" data-testid="diff-skeleton" />
+          <Skeleton className="h-5 w-20" data-testid="diff-skeleton" />
+        </div>
+        <Skeleton className="h-9 w-[180px]" data-testid="diff-skeleton" />
+      </div>
+      <div className="flex-1 overflow-auto p-4">
+        <div className="space-y-2">
+          <Skeleton className="h-10 w-full" data-testid="diff-skeleton" />
+          <Skeleton className="h-12 w-full" data-testid="diff-skeleton" />
+          <Skeleton className="h-12 w-full" data-testid="diff-skeleton" />
+          <Skeleton className="h-12 w-full" data-testid="diff-skeleton" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+interface ErrorStateProps {
+  onRetry: () => void
+}
+
+function ErrorState({ onRetry }: ErrorStateProps) {
+  return (
+    <div className="flex flex-col items-center justify-center h-full gap-4 p-8 text-center">
+      <AlertCircle className="size-12 text-destructive" />
+      <div className="space-y-2">
+        <h3 className="font-semibold text-lg">Failed to load comparison</h3>
+        <p className="text-sm text-muted-foreground">
+          Unable to compare worlds. Please try again.
+        </p>
+      </div>
+      <Button variant="outline" onClick={onRetry}>
+        <RefreshCw className="size-4 mr-2" />
+        Retry
+      </Button>
+    </div>
+  )
+}
+
+function SelectPatternState() {
+  return (
+    <div className="flex flex-col items-center justify-center h-full gap-4 p-8 text-center">
+      <div className="text-muted-foreground">
+        <h3 className="font-semibold text-lg">Enter a Pattern</h3>
+        <p className="text-sm">
+          Enter a query pattern to compare results across different halakhic
+          authorities.
+        </p>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Transform CompareResponse into AtomComparison[] format.
+ * Groups atoms by predicate and determines conflicts.
+ */
+function transformCompareResponse(
+  response: CompareResponse
+): AtomComparison[] {
+  const { results } = response
+  const worlds = Object.keys(results)
+
+  if (worlds.length === 0) {
+    return []
+  }
+
+  // Collect all unique atoms across all worlds
+  const atomsMap = new Map<
+    string,
+    { worlds: Record<string, boolean | string>; hasConflict: boolean }
+  >()
+
+  for (const world of worlds) {
+    const worldResults = results[world] || []
+    const atomSet = new Set<string>()
+
+    for (const binding of worldResults) {
+      // Extract the atom value (typically in X variable)
+      const atomValue = binding.X as string | undefined
+      if (atomValue) {
+        atomSet.add(atomValue)
+      }
+    }
+
+    // Mark atoms present in this world
+    for (const atom of atomSet) {
+      if (!atomsMap.has(atom)) {
+        atomsMap.set(atom, { worlds: {}, hasConflict: false })
+      }
+      const entry = atomsMap.get(atom)!
+      entry.worlds[world] = true
+    }
+  }
+
+  // Mark atoms not present in each world as false
+  for (const entry of atomsMap.values()) {
+    for (const world of worlds) {
+      if (!(world in entry.worlds)) {
+        entry.worlds[world] = false
+      }
+    }
+
+    // Determine if there's a conflict (different values across worlds)
+    const values = Object.values(entry.worlds)
+    const firstValue = values[0]
+    entry.hasConflict = values.some((v) => v !== firstValue)
+  }
+
+  // Convert to AtomComparison array
+  const comparisons: AtomComparison[] = []
+  for (const [atom, entry] of atomsMap) {
+    // Parse predicate and arguments from atom
+    const match = atom.match(/^(\w+)\((.+)\)$/)
+    if (match) {
+      comparisons.push({
+        predicate: match[1],
+        arguments: match[2].split(",").map((a) => a.trim()),
+        worlds: entry.worlds,
+        hasConflict: entry.hasConflict,
+      })
+    } else {
+      // Simple atom without arguments
+      comparisons.push({
+        predicate: atom,
+        arguments: [],
+        worlds: entry.worlds,
+        hasConflict: entry.hasConflict,
+      })
+    }
+  }
+
+  return comparisons.sort((a, b) => a.predicate.localeCompare(b.predicate))
+}
 
 // Extract unique worlds from comparisons
 function getWorlds(comparisons: AtomComparison[]): string[] {
@@ -104,21 +196,13 @@ function getWorlds(comparisons: AtomComparison[]): string[] {
 
 // Format predicate with arguments for display
 function formatPredicate(predicate: string, args: string[]): string {
+  if (args.length === 0) return predicate
   return `${predicate}(${args.join(", ")})`
 }
 
 // Format world name for display (e.g., w_mechaber -> mechaber)
 function formatWorldName(world: string): string {
   return world.replace(/^w_/, "")
-}
-
-// Format seif for display (e.g., YD_89_1 -> YD 89:1)
-function formatSeif(s: string): string {
-  const parts = s.split("_")
-  if (parts.length >= 3) {
-    return `${parts[0]} ${parts[1]}:${parts[2]}`
-  }
-  return s
 }
 
 // Render a cell value with appropriate styling
@@ -130,9 +214,7 @@ function CellValue({
   hasConflict: boolean
 }) {
   if (value === undefined) {
-    return (
-      <span className="text-muted-foreground italic">not defined</span>
-    )
+    return <span className="text-muted-foreground italic">not defined</span>
   }
 
   if (typeof value === "boolean") {
@@ -155,26 +237,56 @@ function CellValue({
   return <span className="font-mono text-sm">{value}</span>
 }
 
-export function DiffView({ seif, comparisons }: DiffViewProps) {
+export function DiffView({ seif, pattern }: DiffViewProps) {
   const [filter, setFilter] = useState<"all" | "conflicts">("all")
-  const data = comparisons ?? mockComparisons
 
-  const worlds = getWorlds(data)
+  const { mutate, isPending, isError, data, reset } = useCompareMutation()
+
+  // Fetch data on mount and when pattern changes
+  useEffect(() => {
+    if (pattern) {
+      mutate({ pattern })
+    }
+  }, [pattern, mutate])
+
+  const handleRetry = useCallback(() => {
+    if (pattern) {
+      reset()
+      mutate({ pattern })
+    }
+  }, [pattern, mutate, reset])
+
+  // Show select pattern state when no pattern
+  if (!pattern) {
+    return <SelectPatternState />
+  }
+
+  // Show loading state
+  if (isPending) {
+    return <LoadingSkeleton />
+  }
+
+  // Show error state
+  if (isError) {
+    return <ErrorState onRetry={handleRetry} />
+  }
+
+  // Transform API response to display format
+  const comparisons = data ? transformCompareResponse(data) : []
+  const worlds = getWorlds(comparisons)
 
   const filteredData =
-    filter === "conflicts" ? data.filter((c) => c.hasConflict) : data
+    filter === "conflicts" ? comparisons.filter((c) => c.hasConflict) : comparisons
 
-  const conflictCount = data.filter((c) => c.hasConflict).length
-  const matchCount = data.length - conflictCount
+  const conflictCount = comparisons.filter((c) => c.hasConflict).length
+  const matchCount = comparisons.length - conflictCount
 
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
       <div className="flex items-center justify-between gap-4 p-3 border-b">
         <div className="flex items-center gap-3">
-          <h2 className="font-semibold">
-            Authority Differences: {formatSeif(seif)}
-          </h2>
+          <h2 className="font-semibold">Authority Differences: {seif}</h2>
           <div className="flex items-center gap-2">
             <Badge
               variant="outline"
@@ -248,8 +360,7 @@ export function DiffView({ seif, comparisons }: DiffViewProps) {
                       key={world}
                       className={cn(
                         "text-center",
-                        comparison.worlds[world] === undefined &&
-                          "bg-muted/50"
+                        comparison.worlds[world] === undefined && "bg-muted/50"
                       )}
                     >
                       <CellValue

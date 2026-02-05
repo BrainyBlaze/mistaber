@@ -1,79 +1,209 @@
 /**
- * SessionsPanel - Shows active sessions with phase badges.
+ * SessionsPanel - Sidebar panel showing session list with create button.
  *
- * Displays session list with encoding reference and current phase.
+ * Displays session list with name, phase, and status indicators.
+ * Sessions have their own git worktree, terminal, and Claude Code agent.
+ * Uses GraphQL via useSessions hook.
+ * Clicking a session opens it in the editor area.
  */
 
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
+import { ScrollArea } from "@/components/ui/scroll-area"
 import { cn } from "@/lib/utils"
-import { Play, Pause, CheckCircle } from "lucide-react"
+import { useSessions, useCreateSession } from "@/hooks/useGraphQL"
+import type { GqlSession, Phase, SessionStatus } from "@/lib/graphql-operations"
+import {
+  Play,
+  Pause,
+  CheckCircle,
+  Clock,
+  RefreshCw,
+  AlertCircle,
+  Plus,
+  FileText,
+  Terminal,
+  GitBranch,
+  Loader2,
+} from "lucide-react"
 
-type SessionPhase = "encoding" | "review" | "complete"
-
-interface Session {
-  id: string
-  reference: string
-  phase: SessionPhase
-  isActive?: boolean
+const PHASE_CONFIG: Record<Phase, { icon: typeof Play; color: string; label: string }> = {
+  CORPUS_PREP: { icon: Clock, color: 'text-slate-400', label: 'Prep' },
+  HLL_ENCODE: { icon: Play, color: 'text-yellow-500', label: 'Encode' },
+  VALIDATE: { icon: Play, color: 'text-blue-500', label: 'Validate' },
+  REVIEW: { icon: Pause, color: 'text-purple-500', label: 'Review' },
+  COMMIT: { icon: CheckCircle, color: 'text-green-500', label: 'Done' },
 }
 
-// Mock sessions data - will be replaced with API call
-const MOCK_SESSIONS: Session[] = [
-  { id: "1", reference: "YD 89:1", phase: "review", isActive: true },
-  { id: "2", reference: "YD 87:3", phase: "encoding", isActive: false },
-  { id: "3", reference: "YD 91:2", phase: "complete", isActive: false },
-]
-
-function getPhaseIcon(phase: SessionPhase) {
-  switch (phase) {
-    case "encoding":
-      return <Pause className="size-3" />
-    case "review":
-      return <Play className="size-3" />
-    case "complete":
-      return <CheckCircle className="size-3" />
-  }
+const STATUS_CONFIG: Record<SessionStatus, { color: string; label: string }> = {
+  INITIALIZING: { color: 'text-yellow-500', label: 'Starting...' },
+  READY: { color: 'text-green-500', label: 'Ready' },
+  ACTIVE: { color: 'text-blue-500', label: 'Active' },
+  PAUSED: { color: 'text-slate-400', label: 'Paused' },
+  COMPLETED: { color: 'text-green-500', label: 'Done' },
+  ERROR: { color: 'text-red-500', label: 'Error' },
 }
 
-function getPhaseVariant(phase: SessionPhase): "default" | "secondary" | "outline" {
+function getPhaseVariant(
+  phase: Phase
+): "default" | "secondary" | "outline" | "destructive" {
   switch (phase) {
-    case "review":
-      return "default"
-    case "encoding":
-      return "secondary"
-    case "complete":
+    case 'COMMIT':
       return "outline"
+    case 'REVIEW':
+      return "default"
+    case 'VALIDATE':
+      return "secondary"
+    default:
+      return "secondary"
   }
 }
 
 interface SessionsPanelProps {
-  onSessionSelect?: (sessionId: string) => void
+  activeSessionId?: string | null
+  onSessionSelect?: (session: GqlSession) => void
   className?: string
 }
 
-export function SessionsPanel({ onSessionSelect, className }: SessionsPanelProps) {
+export function SessionsPanel({ activeSessionId, onSessionSelect, className }: SessionsPanelProps) {
+  const { data: sessions, isLoading, isError, refetch } = useSessions()
+  const createSession = useCreateSession()
+
+  const handleCreateSession = () => {
+    const name = prompt('Enter session name:')
+    if (name && name.trim()) {
+      createSession.mutate(name.trim())
+    }
+  }
+
   return (
-    <div className={cn("py-1 px-2 space-y-1", className)}>
-      {MOCK_SESSIONS.map((session) => (
-        <button
-          key={session.id}
-          onClick={() => onSessionSelect?.(session.id)}
-          className={cn(
-            "flex items-center gap-2 w-full px-2 py-1.5 rounded-sm text-left",
-            "hover:bg-accent",
-            session.isActive && "bg-accent"
-          )}
+    <div className={cn("h-full flex flex-col", className)}>
+      {/* Header with title and create button */}
+      <div className="p-3 border-b flex items-center justify-between">
+        <h3 className="text-sm font-semibold">Sessions</h3>
+        <Button
+          variant="ghost"
+          size="icon-xs"
+          onClick={handleCreateSession}
+          disabled={createSession.isPending}
+          title="Create new session"
         >
-          {getPhaseIcon(session.phase)}
-          <span className="flex-1 text-xs truncate">{session.reference}</span>
-          <Badge
-            variant={getPhaseVariant(session.phase)}
-            className="text-[10px] px-1.5 py-0"
-          >
-            {session.phase}
-          </Badge>
-        </button>
-      ))}
+          <Plus className="size-4" />
+        </Button>
+      </div>
+
+      {/* Session list */}
+      <ScrollArea className="flex-1">
+        {isLoading ? (
+          <div className="py-2 px-3 space-y-1">
+            {[1, 2, 3].map((i) => (
+              <div
+                key={i}
+                data-testid="session-skeleton"
+                className="flex items-center gap-2 px-2 py-1.5"
+              >
+                <Skeleton className="size-3 rounded" />
+                <Skeleton className="h-4 flex-1" />
+                <Skeleton className="h-4 w-12 rounded-full" />
+              </div>
+            ))}
+          </div>
+        ) : isError ? (
+          <div className="py-4 px-3">
+            <div className="flex flex-col items-center gap-2 text-center">
+              <AlertCircle className="size-5 text-destructive" />
+              <p className="text-xs text-muted-foreground">Failed to load sessions</p>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => refetch()}
+                className="h-7 text-xs gap-1"
+              >
+                <RefreshCw className="size-3" />
+                Retry
+              </Button>
+            </div>
+          </div>
+        ) : !sessions || sessions.length === 0 ? (
+          <div className="py-8 px-3">
+            <div className="flex flex-col items-center gap-2 text-center text-muted-foreground">
+              <FileText className="size-8 opacity-50" />
+              <p className="text-xs">No sessions available</p>
+              <p className="text-xs">Click + to create one</p>
+            </div>
+          </div>
+        ) : (
+          <div className="py-1 px-2 space-y-0.5">
+            {sessions.map((session) => {
+              const phaseConfig = PHASE_CONFIG[session.phase]
+              const statusConfig = STATUS_CONFIG[session.status]
+              const PhaseIcon = phaseConfig.icon
+              const isActive = session.id === activeSessionId
+              const hasError = session.status === 'ERROR'
+              const isInitializing = session.status === 'INITIALIZING'
+
+              return (
+                <button
+                  key={session.id}
+                  onClick={() => onSessionSelect?.(session)}
+                  className={cn(
+                    "flex flex-col gap-1 w-full px-2 py-2 rounded-sm text-left",
+                    "hover:bg-accent transition-colors",
+                    isActive && "bg-accent",
+                    hasError && "border-l-2 border-red-500"
+                  )}
+                >
+                  {/* Top row: name and phase badge */}
+                  <div className="flex items-center gap-2 w-full">
+                    {isInitializing ? (
+                      <Loader2 className="size-3.5 shrink-0 text-yellow-500 animate-spin" />
+                    ) : (
+                      <PhaseIcon className={cn("size-3.5 shrink-0", phaseConfig.color)} />
+                    )}
+                    <span className="flex-1 text-xs truncate font-medium">{session.name}</span>
+                    <Badge
+                      variant={hasError ? "destructive" : getPhaseVariant(session.phase)}
+                      className="text-[10px] px-1.5 py-0"
+                    >
+                      {hasError ? 'Error' : phaseConfig.label}
+                    </Badge>
+                  </div>
+
+                  {/* Bottom row: status indicators */}
+                  <div className="flex items-center gap-2 pl-5 text-[10px] text-muted-foreground">
+                    {session.branchName && (
+                      <span className="flex items-center gap-0.5" title={session.branchName}>
+                        <GitBranch className="size-2.5" />
+                        <span className="truncate max-w-16">
+                          {session.branchName.replace('session/', '')}
+                        </span>
+                      </span>
+                    )}
+                    {session.terminalActive && (
+                      <span className="flex items-center gap-0.5 text-green-500" title="Terminal active">
+                        <Terminal className="size-2.5" />
+                      </span>
+                    )}
+                    {session.errorMessage && (
+                      <span className="flex items-center gap-0.5 text-red-500" title={session.errorMessage}>
+                        <AlertCircle className="size-2.5" />
+                      </span>
+                    )}
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+        )}
+      </ScrollArea>
+
+      {/* Footer stats */}
+      {sessions && sessions.length > 0 && (
+        <div className="p-2 border-t text-xs text-muted-foreground text-center">
+          {sessions.length} session{sessions.length !== 1 ? 's' : ''}
+        </div>
+      )}
     </div>
   )
 }

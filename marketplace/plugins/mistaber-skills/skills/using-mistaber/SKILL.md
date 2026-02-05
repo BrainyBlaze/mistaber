@@ -221,24 +221,32 @@ User: "Commit the encoding"      → commit skill
 
 ## Session State
 
-The workflow maintains state in `.mistaber-session.yaml`:
+The workflow maintains state via the API client (`mistaber_client`). The client is
+configured through environment variables: `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`,
+`MISTABER_API_BASE`.
 
-```yaml
-current_phase: hll-encode
-target_seif: "YD:88:1"
-started: 2026-01-25T10:00:00Z
-checkpoints:
-  corpus-prep:
-    status: approved
-    approved_by: human
-    timestamp: 2026-01-25T10:30:00Z
-  hll-encode:
-    status: pending_review
-  validate:
-    status: not_started
-  review:
-    status: not_started
+Read current state with `mistaber_client.get_state()`, which returns:
+
+```python
+{
+    "current_phase": "hll-encode",
+    "target_seif": "YD:88:1",
+    "started": "2026-01-25T10:00:00Z",
+    "checkpoints": {
+        "corpus-prep": {
+            "status": "approved",
+            "approved_by": "human",
+            "timestamp": "2026-01-25T10:30:00Z",
+        },
+        "hll-encode": {"status": "pending_review"},
+        "validate":   {"status": "not_started"},
+        "review":     {"status": "not_started"},
+    },
+}
 ```
+
+Update state with `mistaber_client.update_phase(phase_name)` and
+`mistaber_client.update_checkpoint(checkpoint_name, data)`.
 
 ### Session Resumption
 
@@ -248,7 +256,7 @@ If a session is interrupted:
 User: "Resume encoding YD 88:1"
 ```
 
-The system reads `.mistaber-session.yaml` and continues from the current phase.
+The system reads session state via `mistaber_client.get_state()` and continues from the current phase.
 
 ## Workflow Violations
 

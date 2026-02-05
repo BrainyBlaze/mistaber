@@ -342,7 +342,7 @@ Archived files:
 - encoding-report.md
 - validation-report.md
 - review-package.md
-- session-state.yaml
+- session-state.yaml (exported from API)
 
 Reviewed-by: {REVIEWER_NAME}
 ```

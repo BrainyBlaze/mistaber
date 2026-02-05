@@ -6,59 +6,137 @@
  * expand/collapse functionality and source text tooltips.
  */
 
-import { useState, useCallback } from "react"
-import { ChevronDown, ChevronRight, Target, ScrollText, Check, BookOpen } from "lucide-react"
+import { useState, useCallback, useEffect, useMemo } from "react"
+import {
+  ChevronDown,
+  ChevronRight,
+  Target,
+  ScrollText,
+  Check,
+  BookOpen,
+  AlertCircle,
+  RefreshCw,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
+import { useExplainMutation } from "@/hooks/useEngine"
 
 export interface ProofNode {
   type: "goal" | "rule" | "fact" | "source"
   text: string
   children?: ProofNode[]
-  source?: string // Hebrew text reference
+  source?: string
   proved?: boolean
 }
 
 interface ProofViewProps {
-  goal: string // The query to prove
-  proofTree?: ProofNode // Optional custom proof tree
+  atom: string | null
 }
 
-// Mock proof tree for demonstration
-const createMockProofTree = (goal: string): ProofNode => ({
-  type: "goal",
-  text: goal,
-  proved: true,
-  children: [
-    {
-      type: "rule",
-      text: "waiting_hours(W, 6) :- world(W, mechaber).",
-      children: [
-        {
-          type: "goal",
-          text: "world(w_mechaber, mechaber)",
-          proved: true,
-          children: [
-            {
-              type: "fact",
-              text: "world(w_mechaber, mechaber).",
-              proved: true,
-            },
-          ],
-        },
-      ],
-    },
-    {
-      type: "source",
-      text: "Shulchan Arukh YD 89:1",
-      source: '"שש שעות" (six hours)',
-    },
-  ],
-})
+function LoadingSkeleton() {
+  return (
+    <div className="flex flex-col h-full">
+      <div className="flex items-center gap-4 p-3 border-b">
+        <Skeleton className="h-6 w-64" data-testid="proof-skeleton" />
+      </div>
+      <div className="flex items-center gap-4 p-2 border-b bg-muted/30">
+        <Skeleton className="h-9 w-24" data-testid="proof-skeleton" />
+        <Skeleton className="h-9 w-24" data-testid="proof-skeleton" />
+        <Skeleton className="h-5 w-32" data-testid="proof-skeleton" />
+      </div>
+      <div className="flex-1 p-4">
+        <div className="space-y-3">
+          <Skeleton className="h-8 w-full" data-testid="proof-skeleton" />
+          <Skeleton className="h-8 w-11/12 ml-6" data-testid="proof-skeleton" />
+          <Skeleton className="h-8 w-10/12 ml-12" data-testid="proof-skeleton" />
+          <Skeleton className="h-8 w-9/12 ml-18" data-testid="proof-skeleton" />
+        </div>
+      </div>
+      <div className="flex items-center gap-6 p-2 border-t">
+        <Skeleton className="h-4 w-16" data-testid="proof-skeleton" />
+        <Skeleton className="h-4 w-16" data-testid="proof-skeleton" />
+        <Skeleton className="h-4 w-16" data-testid="proof-skeleton" />
+        <Skeleton className="h-4 w-16" data-testid="proof-skeleton" />
+      </div>
+    </div>
+  )
+}
+
+interface ErrorStateProps {
+  onRetry: () => void
+}
+
+function ErrorState({ onRetry }: ErrorStateProps) {
+  return (
+    <div className="flex flex-col items-center justify-center h-full gap-4 p-8 text-center">
+      <AlertCircle className="size-12 text-destructive" />
+      <div className="space-y-2">
+        <h3 className="font-semibold text-lg">Failed to load derivation</h3>
+        <p className="text-sm text-muted-foreground">
+          Unable to explain the atom. Please try again.
+        </p>
+      </div>
+      <Button variant="outline" onClick={onRetry}>
+        <RefreshCw className="size-4 mr-2" />
+        Retry
+      </Button>
+    </div>
+  )
+}
+
+function SelectAtomState() {
+  return (
+    <div className="flex flex-col items-center justify-center h-full gap-4 p-8 text-center">
+      <div className="text-muted-foreground">
+        <h3 className="font-semibold text-lg">Enter an Atom</h3>
+        <p className="text-sm">
+          Enter an atom to explore its derivation tree and see how it is proved.
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function NoDerivationState({ holds }: { holds: boolean }) {
+  return (
+    <div className="flex flex-col items-center justify-center h-full gap-4 p-8 text-center">
+      <div className="text-muted-foreground">
+        <h3 className="font-semibold text-lg">
+          {holds ? "No Derivation Available" : "Atom Does Not Hold"}
+        </h3>
+        <p className="text-sm">
+          {holds
+            ? "The atom holds but no derivation tree was returned."
+            : "The atom does not hold in the current world."}
+        </p>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Transform API tree response to ProofNode format.
+ */
+function transformApiTree(apiNode: Record<string, unknown>): ProofNode {
+  const type = (apiNode.type as ProofNode["type"]) || "goal"
+  const text = (apiNode.atom as string) || (apiNode.text as string) || ""
+  const source = apiNode.source as string | undefined
+  const proved = apiNode.proved as boolean | undefined
+  const children = apiNode.children as Record<string, unknown>[] | undefined
+
+  return {
+    type,
+    text,
+    source,
+    proved,
+    children: children?.map(transformApiTree),
+  }
+}
 
 // Icons for each node type
 const nodeIcons: Record<ProofNode["type"], React.ReactNode> = {
@@ -122,7 +200,9 @@ function TreeNode({
         className={cn(
           "flex items-center gap-2 py-1.5 px-2 rounded-md transition-colors",
           hasChildren && "cursor-pointer hover:bg-muted/50",
-          node.proved === true && node.type === "fact" && "bg-green-50 dark:bg-green-950/30"
+          node.proved === true &&
+            node.type === "fact" &&
+            "bg-green-50 dark:bg-green-950/30"
         )}
         onClick={handleToggle}
         role={hasChildren ? "button" : undefined}
@@ -146,8 +226,11 @@ function TreeNode({
         <span
           className={cn(
             "font-mono text-sm",
-            node.type === "source" && "font-sans italic text-purple-700 dark:text-purple-300",
-            node.type === "fact" && node.proved && "text-green-700 dark:text-green-300"
+            node.type === "source" &&
+              "font-sans italic text-purple-700 dark:text-purple-300",
+            node.type === "fact" &&
+              node.proved &&
+              "text-green-700 dark:text-green-300"
           )}
         >
           {node.text}
@@ -213,14 +296,80 @@ function TreeNode({
   )
 }
 
-export function ProofView({ goal, proofTree }: ProofViewProps) {
-  const tree = proofTree ?? createMockProofTree(goal)
-  const allNodeIds = collectNodeIds(tree)
+export function ProofView({ atom }: ProofViewProps) {
+  const { mutate, isPending, isError, data, reset } = useExplainMutation()
 
-  const [expandedNodes, setExpandedNodes] = useState<Set<string>>(
-    () => new Set(allNodeIds) // Start fully expanded
+  // Fetch data on mount and when atom changes
+  useEffect(() => {
+    if (atom) {
+      mutate({ atom })
+    }
+  }, [atom, mutate])
+
+  // Compute tree and all node IDs
+  const tree = useMemo(() => {
+    if (!data?.tree) return null
+    return transformApiTree(data.tree as Record<string, unknown>)
+  }, [data])
+
+  const allNodeIds = useMemo(() => {
+    if (!tree) return []
+    return collectNodeIds(tree)
+  }, [tree])
+
+  // Create stable key for the tree to reset state when data changes
+  const treeKey = useMemo(() => {
+    return data?.tree ? JSON.stringify(data.tree).slice(0, 100) : ""
+  }, [data])
+
+  return (
+    <ProofViewContent
+      key={treeKey}
+      atom={atom}
+      tree={tree}
+      allNodeIds={allNodeIds}
+      data={data}
+      isPending={isPending}
+      isError={isError}
+      reset={reset}
+      mutate={mutate}
+    />
   )
+}
+
+interface ProofViewContentProps {
+  atom: string | null
+  tree: ProofNode | null
+  allNodeIds: string[]
+  data: ReturnType<typeof useExplainMutation>["data"]
+  isPending: boolean
+  isError: boolean
+  reset: ReturnType<typeof useExplainMutation>["reset"]
+  mutate: ReturnType<typeof useExplainMutation>["mutate"]
+}
+
+function ProofViewContent({
+  atom,
+  tree,
+  allNodeIds,
+  data,
+  isPending,
+  isError,
+  reset,
+  mutate,
+}: ProofViewContentProps) {
   const [showSources, setShowSources] = useState(true)
+  // Initialize expanded with all nodes expanded
+  const [expandedNodes, setExpandedNodes] = useState<Set<string>>(
+    () => new Set(allNodeIds)
+  )
+
+  const handleRetry = useCallback(() => {
+    if (atom) {
+      reset()
+      mutate({ atom })
+    }
+  }, [atom, mutate, reset])
 
   const handleToggle = useCallback((path: string) => {
     setExpandedNodes((prev) => {
@@ -234,19 +383,39 @@ export function ProofView({ goal, proofTree }: ProofViewProps) {
     })
   }, [])
 
-  const handleExpandAll = useCallback(() => {
-    setExpandedNodes(new Set(allNodeIds))
-  }, [allNodeIds])
+  // Show select atom state when no atom
+  if (!atom) {
+    return <SelectAtomState />
+  }
 
-  const handleCollapseAll = useCallback(() => {
+  // Show loading state
+  if (isPending) {
+    return <LoadingSkeleton />
+  }
+
+  // Show error state
+  if (isError) {
+    return <ErrorState onRetry={handleRetry} />
+  }
+
+  // Show no derivation state when tree is null
+  if (!tree) {
+    return <NoDerivationState holds={data?.holds ?? false} />
+  }
+
+  const handleExpandAll = () => {
+    setExpandedNodes(new Set(allNodeIds))
+  }
+
+  const handleCollapseAll = () => {
     setExpandedNodes(new Set(["0"])) // Keep root expanded
-  }, [])
+  }
 
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
       <div className="flex items-center gap-4 p-3 border-b">
-        <h2 className="font-semibold">Proof Explorer: {goal}</h2>
+        <h2 className="font-semibold">Proof Explorer: {atom}</h2>
       </div>
 
       {/* Toolbar */}

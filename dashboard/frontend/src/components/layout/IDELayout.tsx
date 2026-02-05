@@ -10,23 +10,32 @@ import { ActivityBar, type PanelId } from './ActivityBar'
 import { cn } from '@/lib/utils'
 
 interface IDELayoutProps {
-  sidebar: ReactNode
+  sidebarContent: Partial<Record<PanelId, ReactNode>>
   editor: ReactNode
   terminal: ReactNode
   header?: ReactNode
   statusBar?: ReactNode
   terminalCollapsed?: boolean
+  terminalMaximized?: boolean
+  activePanel?: PanelId
+  onPanelChange?: (panel: PanelId) => void
+  onSettingsClick?: () => void
 }
 
 export function IDELayout({
-  sidebar,
+  sidebarContent,
   editor,
   terminal,
   header,
   statusBar,
   terminalCollapsed = false,
+  terminalMaximized = false,
+  activePanel: controlledActivePanel,
+  onPanelChange,
+  onSettingsClick,
 }: IDELayoutProps) {
-  const [activePanel, setActivePanel] = useState<PanelId | null>('explorer')
+  const [internalActivePanel, setInternalActivePanel] = useState<PanelId | null>('explorer')
+  const activePanel = controlledActivePanel ?? internalActivePanel
   const [sidebarVisible, setSidebarVisible] = useState(true)
   const terminalPanelRef = usePanelRef()
   const sidebarPanelRef = usePanelRef()
@@ -63,12 +72,17 @@ export function IDELayout({
     }
   }, [sidebarVisible])
 
+
   const handlePanelChange = (panel: PanelId) => {
     if (activePanel === panel) {
       // Toggle sidebar visibility if clicking same panel
       setSidebarVisible(!sidebarVisible)
     } else {
-      setActivePanel(panel)
+      if (onPanelChange) {
+        onPanelChange(panel)
+      } else {
+        setInternalActivePanel(panel)
+      }
       setSidebarVisible(true)
     }
   }
@@ -82,6 +96,7 @@ export function IDELayout({
         <ActivityBar
           activePanel={sidebarVisible ? activePanel : null}
           onPanelChange={handlePanelChange}
+          onSettingsClick={onSettingsClick}
         />
 
         {/* Main Content Area */}
@@ -90,14 +105,14 @@ export function IDELayout({
           <Panel
             panelRef={sidebarPanelRef}
             id="sidebar"
-            defaultSize="20%"
-            minSize="15%"
-            maxSize="40%"
+            defaultSize="15%"
+            minSize="12%"
+            maxSize="35%"
             collapsible
             collapsedSize="0%"
             className="bg-muted/20"
           >
-            {sidebar}
+            {activePanel && sidebarContent[activePanel]}
           </Panel>
           <Separator
             className={cn(
@@ -107,13 +122,14 @@ export function IDELayout({
           />
 
           {/* Editor + Terminal Area */}
-          <Panel id="main" defaultSize="80%">
+          <Panel id="main" defaultSize="85%" className="relative overflow-hidden">
             <Group id="editor-terminal" orientation="vertical">
-              {/* Editor Panel */}
+              {/* Editor Panel - hidden when terminal maximized */}
               <Panel
                 id="editor"
                 defaultSize="70%"
-                minSize="30%"
+                minSize="10%"
+                className={cn(terminalMaximized && 'invisible')}
               >
                 {editor}
               </Panel>
@@ -121,7 +137,8 @@ export function IDELayout({
               <Separator
                 className={cn(
                   'h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize',
-                  'data-[separator=active]:bg-primary'
+                  'data-[separator=active]:bg-primary',
+                  terminalMaximized && 'hidden'
                 )}
               />
 
@@ -131,10 +148,16 @@ export function IDELayout({
                 id="terminal"
                 defaultSize="30%"
                 minSize="10%"
-                maxSize="60%"
+                maxSize="90%"
                 collapsible
               >
-                {terminal}
+                {/* When maximized, terminal fills the main panel area only */}
+                <div className={cn(
+                  'h-full',
+                  terminalMaximized && 'absolute inset-0 z-50 bg-background'
+                )}>
+                  {terminal}
+                </div>
               </Panel>
             </Group>
           </Panel>

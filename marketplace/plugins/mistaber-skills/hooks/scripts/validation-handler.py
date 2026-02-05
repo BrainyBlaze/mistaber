@@ -3,54 +3,25 @@
 Validation Result Handler Hook
 
 Event: PostToolUse (Bash pytest/compile)
-Purpose: Parse test results, update session state.
+Purpose: Parse test results, update session state via the dashboard API.
 
 This hook:
 1. Detects pytest or compile output
 2. Parses pass/fail counts
-3. Updates session checkpoint status
+3. Updates the validate checkpoint via mistaber_client
 """
 
 import json
+import os
 import re
 import sys
-from datetime import datetime
-from pathlib import Path
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "lib"))
 
 try:
-    import yaml
+    import mistaber_client
 except ImportError:
-    yaml = None
-
-
-def load_session_state() -> dict | None:
-    """Load existing session state."""
-    session_path = Path(".mistaber-session.yaml")
-    if not session_path.exists():
-        return None
-
-    if yaml is None:
-        return None
-
-    try:
-        with open(session_path, "r") as f:
-            return yaml.safe_load(f)
-    except Exception:
-        return None
-
-
-def save_session_state(session: dict) -> None:
-    """Save session state."""
-    if yaml is None:
-        return
-
-    session_path = Path(".mistaber-session.yaml")
-
-    try:
-        with open(session_path, "w") as f:
-            yaml.dump(session, f, default_flow_style=False, allow_unicode=True)
-    except Exception:
-        pass
+    mistaber_client = None
 
 
 def parse_pytest_output(output: str) -> dict | None:
@@ -130,43 +101,33 @@ def main():
     # Try to parse as pytest
     pytest_results = parse_pytest_output(tool_output)
     if pytest_results:
-        session = load_session_state()
-
-        if session:
-            # Update validation checkpoint
-            if "checkpoints" not in session:
-                session["checkpoints"] = {}
-
-            if "validate" not in session["checkpoints"]:
-                session["checkpoints"]["validate"] = {}
-
-            validate_cp = session["checkpoints"]["validate"]
-            validate_cp["last_test_run"] = datetime.now().isoformat()
-            validate_cp["test_results"] = pytest_results
-
-            # Determine status based on results
-            if pytest_results["failed"] > 0 or pytest_results["errors"] > 0:
-                validate_cp["status"] = "tests_failed"
-                output["message"] = (
-                    f"❌ **Tests Failed**\n"
-                    f"   Passed: {pytest_results['passed']}\n"
-                    f"   Failed: {pytest_results['failed']}\n"
-                    f"   Errors: {pytest_results['errors']}"
-                )
-            else:
-                validate_cp["status"] = "tests_passed"
-                output["message"] = (
-                    f"✅ **Tests Passed**\n"
-                    f"   Passed: {pytest_results['passed']}\n"
-                    f"   Skipped: {pytest_results['skipped']}"
-                )
-
-            save_session_state(session)
-        else:
+        # Determine status based on results
+        if pytest_results["failed"] > 0 or pytest_results["errors"] > 0:
+            status = "tests_failed"
             output["message"] = (
-                f"📊 Test Results: {pytest_results['passed']} passed, "
-                f"{pytest_results['failed']} failed"
+                f"Tests Failed\n"
+                f"   Passed: {pytest_results['passed']}\n"
+                f"   Failed: {pytest_results['failed']}\n"
+                f"   Errors: {pytest_results['errors']}"
             )
+        else:
+            status = "tests_passed"
+            output["message"] = (
+                f"Tests Passed\n"
+                f"   Passed: {pytest_results['passed']}\n"
+                f"   Skipped: {pytest_results['skipped']}"
+            )
+
+        # Update checkpoint via API
+        if mistaber_client is not None:
+            try:
+                mistaber_client.update_checkpoint(
+                    "validate",
+                    test_results=pytest_results,
+                    status=status,
+                )
+            except Exception:
+                pass  # Output the message without updating state
 
         print(json.dumps(output))
         return 0
@@ -174,32 +135,21 @@ def main():
     # Try to parse as compile output
     compile_results = parse_compile_output(tool_output)
     if compile_results:
-        session = load_session_state()
-
-        if session:
-            if "checkpoints" not in session:
-                session["checkpoints"] = {}
-
-            if "validate" not in session["checkpoints"]:
-                session["checkpoints"]["validate"] = {}
-
-            validate_cp = session["checkpoints"]["validate"]
-            validate_cp["last_compile"] = datetime.now().isoformat()
-            validate_cp["compile_results"] = compile_results
-
-            if compile_results.get("success"):
-                output["message"] = "✅ Compilation successful (SAT)"
-            else:
-                error_type = compile_results.get("error_type", "unknown")
-                output["message"] = f"❌ Compilation failed: {error_type}"
-                validate_cp["status"] = "compile_failed"
-
-            save_session_state(session)
+        if compile_results.get("success"):
+            output["message"] = "Compilation successful (SAT)"
         else:
-            if compile_results.get("success"):
-                output["message"] = "✅ Compilation successful"
-            else:
-                output["message"] = "❌ Compilation failed"
+            error_type = compile_results.get("error_type", "unknown")
+            output["message"] = f"Compilation failed: {error_type}"
+
+        # Update checkpoint via API
+        if mistaber_client is not None:
+            try:
+                update_kwargs = {"compile_results": compile_results}
+                if not compile_results.get("success"):
+                    update_kwargs["status"] = "compile_failed"
+                mistaber_client.update_checkpoint("validate", **update_kwargs)
+            except Exception:
+                pass  # Output the message without updating state
 
     print(json.dumps(output))
     return 0

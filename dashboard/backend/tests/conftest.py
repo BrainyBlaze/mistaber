@@ -1,0 +1,124 @@
+# dashboard/backend/tests/conftest.py
+"""Pytest fixtures for dashboard backend tests."""
+
+import asyncio
+import pytest
+import pytest_asyncio
+from typing import AsyncGenerator, Tuple
+from unittest.mock import patch, MagicMock
+
+from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
+
+from app.db.database import Base
+from app.db.models import User
+from app.utils.security import hash_password, create_access_token
+
+
+# Use in-memory SQLite for tests
+TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
+
+
+@pytest.fixture(scope="session")
+def event_loop():
+    """Create event loop for async tests."""
+    loop = asyncio.get_event_loop_policy().new_event_loop()
+    yield loop
+    loop.close()
+
+
+@pytest_asyncio.fixture
+async def test_engine():
+    """Create a test database engine with in-memory SQLite."""
+    engine = create_async_engine(TEST_DATABASE_URL, echo=False)
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    yield engine
+    await engine.dispose()
+
+
+@pytest_asyncio.fixture
+async def test_session(test_engine) -> AsyncGenerator[AsyncSession, None]:
+    """Create a test database session."""
+    TestSessionLocal = async_sessionmaker(
+        test_engine,
+        class_=AsyncSession,
+        expire_on_commit=False,
+    )
+    async with TestSessionLocal() as session:
+        yield session
+
+
+@pytest_asyncio.fixture
+async def test_user(test_session: AsyncSession) -> User:
+    """Create a test user."""
+    user = User(
+        username="testuser",
+        email="test@example.com",
+        password_hash=hash_password("password123"),
+    )
+    test_session.add(user)
+    await test_session.commit()
+    await test_session.refresh(user)
+    return user
+
+
+@pytest.fixture
+def test_token(test_user: User) -> str:
+    """Create a JWT token for the test user."""
+    return create_access_token(test_user.id, test_user.username)
+
+
+@pytest_asyncio.fixture
+async def auth_context(test_token: str) -> dict:
+    """Create a GraphQL context with authentication."""
+    return {"token": test_token}
+
+
+@pytest.fixture
+def mock_async_session_local(test_engine):
+    """Mock AsyncSessionLocal to use test database.
+
+    This patches the database module to use our test engine.
+    """
+    TestSessionLocal = async_sessionmaker(
+        test_engine,
+        class_=AsyncSession,
+        expire_on_commit=False,
+    )
+
+    with patch("app.db.database.AsyncSessionLocal", TestSessionLocal):
+        with patch("app.graphql.resolvers.session.AsyncSessionLocal", TestSessionLocal):
+            with patch("app.api.session_state.AsyncSessionLocal", TestSessionLocal):
+                yield TestSessionLocal
+
+
+@pytest.fixture
+def mock_git_service():
+    """Mock git service to avoid actual git operations during tests."""
+    mock_result = MagicMock()
+    mock_result.success = True
+    mock_result.branch_name = "test-branch"
+    mock_result.worktree_path = "/tmp/test-worktree"
+    mock_result.error = None
+
+    with patch("app.graphql.resolvers.session.create_session_worktree", return_value=mock_result):
+        yield mock_result
+
+
+async def create_test_user_with_token(
+    session: AsyncSession,
+    username: str = "testuser",
+    email: str = "test@example.com",
+    password: str = "password123",
+) -> Tuple[User, str]:
+    """Helper to create a user and return (user, token)."""
+    user = User(
+        username=username,
+        email=email,
+        password_hash=hash_password(password),
+    )
+    session.add(user)
+    await session.commit()
+    await session.refresh(user)
+    token = create_access_token(user.id, user.username)
+    return user, token

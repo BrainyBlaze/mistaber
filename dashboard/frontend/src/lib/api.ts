@@ -4,7 +4,7 @@
  * Provides typed interfaces and methods matching the FastAPI backend.
  */
 
-const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8000/api"
+const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8001"
 
 // ============================================================================
 // Query Types

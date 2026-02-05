@@ -1,134 +1,280 @@
-import { render, screen, fireEvent } from "@testing-library/react"
-import { describe, it, expect } from "vitest"
-import { NarrativeView } from "./NarrativeView"
-import type { NarrativeStep } from "./NarrativeView"
+/**
+ * Tests for NarrativeView component.
+ *
+ * Verifies:
+ * - Loading state renders skeleton
+ * - Error state shows error message with retry button
+ * - Successful data renders narrative steps from encoding rules
+ * - Navigation and collapsible functionality works correctly
+ */
 
-const mockSteps: NarrativeStep[] = [
-  {
-    title: "Core Requirement",
-    source: "אחר שאכל בשר",
-    translation: "After eating meat",
-    rule: "waiting_required(meat, dairy, W).",
-    explanation: "This establishes the waiting requirement.",
-  },
-  {
-    title: "Waiting Duration",
-    source: "שש שעות",
-    translation: "Six hours",
-    rule: "waiting_hours(W, 6).",
-    explanation: "The duration is six hours.",
-  },
-]
+import { render, screen, fireEvent, waitFor } from "@testing-library/react"
+import { describe, it, expect, vi, beforeEach } from "vitest"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { NarrativeView } from "./NarrativeView"
+import * as useEngineModule from "@/hooks/useEngine"
+import type { EncodingResponse } from "@/lib/api"
+
+// Mock the hooks
+vi.mock("@/hooks/useEngine", () => ({
+  useEncoding: vi.fn(),
+}))
+
+const mockEncodingData: EncodingResponse = {
+  reference: "YD 89:1",
+  exists: true,
+  files: [
+    {
+      name: "yd_89_1.lp",
+      content: `% YD 89:1 - Waiting Period
+waiting_required(meat, dairy, W) :- ate(meat, W).
+waiting_hours(W, 6) :- world(W, mechaber).
+waiting_until_bentching(W) :- world(W, rama), follows_lenient_opinion(W).`,
+      path: "/corpus/yd/89/yd_89_1.lp",
+    },
+  ],
+  rules: [
+    {
+      text: "waiting_required(meat, dairy, W) :- ate(meat, W).",
+      head: "waiting_required(meat, dairy, W)",
+      body: "ate(meat, W)",
+      type: "rule",
+    },
+    {
+      text: "waiting_hours(W, 6) :- world(W, mechaber).",
+      head: "waiting_hours(W, 6)",
+      body: "world(W, mechaber)",
+      type: "rule",
+    },
+    {
+      text: "waiting_until_bentching(W) :- world(W, rama), follows_lenient_opinion(W).",
+      head: "waiting_until_bentching(W)",
+      body: "world(W, rama), follows_lenient_opinion(W)",
+      type: "rule",
+    },
+  ],
+  predicates_used: [
+    "waiting_required",
+    "waiting_hours",
+    "waiting_until_bentching",
+    "ate",
+    "world",
+    "follows_lenient_opinion",
+  ],
+}
+
+function createWrapper() {
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: false,
+      },
+    },
+  })
+  return ({ children }: { children: React.ReactNode }) => (
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+  )
+}
 
 describe("NarrativeView", () => {
-  it("renders narrative steps", () => {
-    const steps: NarrativeStep[] = [
-      {
-        title: "Test Title",
-        source: "text",
-        translation: "eng",
-        rule: "rule",
-        explanation: "exp",
-      },
-    ]
-    render(<NarrativeView seif="YD_89_1" steps={steps} />)
-    expect(screen.getByText(/Step 1: Test Title/)).toBeInTheDocument()
+  beforeEach(() => {
+    vi.clearAllMocks()
   })
 
-  it("shows progress indicator", () => {
-    const steps: NarrativeStep[] = [
-      { title: "Step 1", source: "", translation: "", rule: "", explanation: "" },
-      { title: "Step 2", source: "", translation: "", rule: "", explanation: "" },
-    ]
-    render(<NarrativeView seif="YD_89_1" steps={steps} />)
-    expect(screen.getByText(/1.*2/i)).toBeInTheDocument()
+  describe("loading state", () => {
+    it("renders loading skeletons when encoding is loading", () => {
+      vi.mocked(useEngineModule.useEncoding).mockReturnValue({
+        data: undefined,
+        isLoading: true,
+        isError: false,
+        error: null,
+        refetch: vi.fn(),
+      } as unknown as ReturnType<typeof useEngineModule.useEncoding>)
+
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
+
+      const skeletons = screen.getAllByTestId("narrative-skeleton")
+      expect(skeletons.length).toBeGreaterThan(0)
+    })
   })
 
-  it("displays formatted seif in header", () => {
-    render(<NarrativeView seif="YD_89_1" steps={mockSteps} />)
-    expect(screen.getByText(/Encoding Narrative: YD 89:1/i)).toBeInTheDocument()
+  describe("error state", () => {
+    it("shows error message when encoding API fails", () => {
+      vi.mocked(useEngineModule.useEncoding).mockReturnValue({
+        data: undefined,
+        isLoading: false,
+        isError: true,
+        error: new Error("Network error"),
+        refetch: vi.fn(),
+      } as unknown as ReturnType<typeof useEngineModule.useEncoding>)
+
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
+
+      expect(screen.getByText(/failed to load/i)).toBeInTheDocument()
+    })
+
+    it("shows retry button on error", () => {
+      vi.mocked(useEngineModule.useEncoding).mockReturnValue({
+        data: undefined,
+        isLoading: false,
+        isError: true,
+        error: new Error("Network error"),
+        refetch: vi.fn(),
+      } as unknown as ReturnType<typeof useEngineModule.useEncoding>)
+
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
+
+      expect(screen.getByRole("button", { name: /retry/i })).toBeInTheDocument()
+    })
+
+    it("calls refetch when retry button is clicked", async () => {
+      const mockRefetch = vi.fn()
+
+      vi.mocked(useEngineModule.useEncoding).mockReturnValue({
+        data: undefined,
+        isLoading: false,
+        isError: true,
+        error: new Error("Network error"),
+        refetch: mockRefetch,
+      } as unknown as ReturnType<typeof useEngineModule.useEncoding>)
+
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
+
+      const retryButton = screen.getByRole("button", { name: /retry/i })
+      fireEvent.click(retryButton)
+
+      await waitFor(() => {
+        expect(mockRefetch).toHaveBeenCalledTimes(1)
+      })
+    })
   })
 
-  it("shows Hebrew source text", () => {
-    render(<NarrativeView seif="YD_89_1" steps={mockSteps} />)
-    expect(screen.getByText(/אחר שאכל בשר/)).toBeInTheDocument()
+  describe("success state", () => {
+    beforeEach(() => {
+      vi.mocked(useEngineModule.useEncoding).mockReturnValue({
+        data: mockEncodingData,
+        isLoading: false,
+        isError: false,
+        error: null,
+        refetch: vi.fn(),
+      } as unknown as ReturnType<typeof useEngineModule.useEncoding>)
+    })
+
+    it("renders narrative steps from encoding rules", () => {
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
+
+      // Should show steps derived from rules (multiple matches expected for "Step 1")
+      expect(screen.getAllByText(/Step 1/).length).toBeGreaterThan(0)
+    })
+
+    it("displays reference in header", () => {
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
+
+      expect(screen.getByText(/Encoding Narrative: YD 89:1/i)).toBeInTheDocument()
+    })
+
+    it("shows progress indicator", () => {
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
+
+      // Should show step count
+      expect(screen.getByText(/of \d+/i)).toBeInTheDocument()
+    })
+
+    it("shows ASP rule code from API", () => {
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
+
+      // Multiple matches expected since rule text appears in explanation too
+      expect(screen.getAllByText(/waiting_required/).length).toBeGreaterThan(0)
+    })
+
+    it("has Previous and Next navigation buttons", () => {
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
+
+      expect(screen.getByRole("button", { name: /previous/i })).toBeInTheDocument()
+      expect(screen.getByRole("button", { name: /next/i })).toBeInTheDocument()
+    })
+
+    it("disables Previous button on first step", () => {
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
+
+      const prevButton = screen.getByRole("button", { name: /previous/i })
+      expect(prevButton).toBeDisabled()
+    })
+
+    it("navigates to next step when Next button is clicked", () => {
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
+
+      // Click Next
+      const nextButton = screen.getByRole("button", { name: /next/i })
+      fireEvent.click(nextButton)
+
+      // Should show step 2
+      expect(screen.getByText(/Step 2 of/)).toBeInTheDocument()
+    })
+
+    it("shows step dots for navigation", () => {
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
+
+      const dots = screen.getAllByRole("button", { name: /go to step/i })
+      expect(dots.length).toBeGreaterThan(0)
+    })
   })
 
-  it("shows English translation", () => {
-    render(<NarrativeView seif="YD_89_1" steps={mockSteps} />)
-    expect(screen.getByText(/"After eating meat"/)).toBeInTheDocument()
+  describe("empty data handling", () => {
+    it("handles empty rules array gracefully", () => {
+      vi.mocked(useEngineModule.useEncoding).mockReturnValue({
+        data: {
+          ...mockEncodingData,
+          rules: [],
+        },
+        isLoading: false,
+        isError: false,
+        error: null,
+        refetch: vi.fn(),
+      } as unknown as ReturnType<typeof useEngineModule.useEncoding>)
+
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
+
+      expect(screen.getByText(/no rules/i)).toBeInTheDocument()
+    })
   })
 
-  it("shows ASP rule code", () => {
-    render(<NarrativeView seif="YD_89_1" steps={mockSteps} />)
-    expect(screen.getByText(/waiting_required/)).toBeInTheDocument()
+  describe("null reference", () => {
+    it("shows select reference message when reference is null", () => {
+      vi.mocked(useEngineModule.useEncoding).mockReturnValue({
+        data: undefined,
+        isLoading: false,
+        isError: false,
+        error: null,
+        refetch: vi.fn(),
+      } as unknown as ReturnType<typeof useEngineModule.useEncoding>)
+
+      render(<NarrativeView reference={null} />, { wrapper: createWrapper() })
+
+      expect(screen.getByText(/select a reference/i)).toBeInTheDocument()
+    })
   })
 
-  it("shows explanation text", () => {
-    render(<NarrativeView seif="YD_89_1" steps={mockSteps} />)
-    expect(screen.getByText(/waiting requirement/)).toBeInTheDocument()
-  })
+  describe("step expansion", () => {
+    beforeEach(() => {
+      vi.mocked(useEngineModule.useEncoding).mockReturnValue({
+        data: mockEncodingData,
+        isLoading: false,
+        isError: false,
+        error: null,
+        refetch: vi.fn(),
+      } as unknown as ReturnType<typeof useEngineModule.useEncoding>)
+    })
 
-  it("has Previous and Next navigation buttons", () => {
-    render(<NarrativeView seif="YD_89_1" steps={mockSteps} />)
-    expect(screen.getByRole("button", { name: /previous/i })).toBeInTheDocument()
-    expect(screen.getByRole("button", { name: /next/i })).toBeInTheDocument()
-  })
+    it("expands step when clicked", () => {
+      render(<NarrativeView reference="YD 89:1" />, { wrapper: createWrapper() })
 
-  it("disables Previous button on first step", () => {
-    render(<NarrativeView seif="YD_89_1" steps={mockSteps} />)
-    const prevButton = screen.getByRole("button", { name: /previous/i })
-    expect(prevButton).toBeDisabled()
-  })
+      // Click on second step header to expand it (use getAllByText since multiple matches)
+      const secondStepHeaders = screen.getAllByText(/Step 2/)
+      fireEvent.click(secondStepHeaders[0])
 
-  it("navigates to next step when Next button is clicked", () => {
-    render(<NarrativeView seif="YD_89_1" steps={mockSteps} />)
-
-    // Initially on step 1
-    expect(screen.getByText("Step 1 of 2")).toBeInTheDocument()
-
-    // Click Next
-    const nextButton = screen.getByRole("button", { name: /next/i })
-    fireEvent.click(nextButton)
-
-    // Now on step 2
-    expect(screen.getByText("Step 2 of 2")).toBeInTheDocument()
-  })
-
-  it("disables Next button on last step", () => {
-    render(<NarrativeView seif="YD_89_1" steps={mockSteps} />)
-
-    // Click Next to go to last step
-    const nextButton = screen.getByRole("button", { name: /next/i })
-    fireEvent.click(nextButton)
-
-    // Next should now be disabled
-    expect(nextButton).toBeDisabled()
-  })
-
-  it("expands step when clicked", () => {
-    render(<NarrativeView seif="YD_89_1" steps={mockSteps} />)
-
-    // Second step content should not be visible initially
-    // (only first step is expanded by default)
-    expect(screen.queryByText(/duration is six hours/)).not.toBeInTheDocument()
-
-    // Click on second step header to expand it
-    const secondStepHeader = screen.getByText(/Step 2: Waiting Duration/)
-    fireEvent.click(secondStepHeader)
-
-    // Now the content should be visible
-    expect(screen.getByText(/duration is six hours/)).toBeInTheDocument()
-  })
-
-  it("shows step dots for navigation", () => {
-    render(<NarrativeView seif="YD_89_1" steps={mockSteps} />)
-    const dots = screen.getAllByRole("button", { name: /go to step/i })
-    expect(dots).toHaveLength(2)
-  })
-
-  it("renders with default mock data when no steps provided", () => {
-    render(<NarrativeView seif="YD_89_1" />)
-    expect(screen.getByText(/Core Requirement/)).toBeInTheDocument()
+      // Should now show content from step 2 (waiting_hours rule)
+      expect(screen.getAllByText(/waiting_hours/).length).toBeGreaterThan(0)
+    })
   })
 })

@@ -7,70 +7,125 @@
  */
 
 import { useEffect, useRef, useState, useCallback } from "react"
+import { AlertCircle, RefreshCw } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { Skeleton } from "@/components/ui/skeleton"
+import { useSourceText, useEncoding } from "@/hooks/useEngine"
 
 interface SideBySideViewProps {
-  seif: string // e.g., "YD_89_1"
+  reference: string | null
 }
 
-// Mock data for source text
-const mockSourceText = {
-  reference: "שולחן ערוך יורה דעה פט:א",
-  hebrew: `מי שאכל בשר אפילו של חיה ועוף לא יאכל גבינה אחריו עד שישהה שש שעות.
-הגה: ויש אומרים דאין צריך להמתין שש שעות רק מיד אחר ברכת המזון מותר לאכול גבינה.`,
-  english: `One who ate meat, even of a wild animal or bird, may not eat cheese afterward until waiting six hours.
-REMA: Some say one need not wait six hours, but immediately after the blessing after meals, one may eat cheese.`,
+function LoadingSkeleton() {
+  return (
+    <div className="flex flex-col h-full">
+      <div className="flex items-center gap-4 p-2 border-b">
+        <Skeleton className="h-6 w-48" data-testid="sidebyside-skeleton" />
+        <Skeleton className="h-5 w-24" data-testid="sidebyside-skeleton" />
+      </div>
+      <div className="flex-1 flex min-h-0">
+        <div className="flex-1 border-r flex flex-col min-w-0">
+          <div className="p-2 bg-muted">
+            <Skeleton className="h-5 w-24" data-testid="sidebyside-skeleton" />
+          </div>
+          <div className="p-4 space-y-4">
+            <Skeleton className="h-6 w-full" data-testid="sidebyside-skeleton" />
+            <Skeleton className="h-24 w-full" data-testid="sidebyside-skeleton" />
+            <Skeleton className="h-16 w-full" data-testid="sidebyside-skeleton" />
+          </div>
+        </div>
+        <div className="flex-1 flex flex-col min-w-0">
+          <div className="p-2 bg-muted">
+            <Skeleton className="h-5 w-28" data-testid="sidebyside-skeleton" />
+          </div>
+          <div className="p-4 space-y-2">
+            <Skeleton className="h-4 w-full" data-testid="sidebyside-skeleton" />
+            <Skeleton className="h-4 w-3/4" data-testid="sidebyside-skeleton" />
+            <Skeleton className="h-4 w-5/6" data-testid="sidebyside-skeleton" />
+            <Skeleton className="h-4 w-full" data-testid="sidebyside-skeleton" />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
 }
 
-// Mock data for encoded rules
-const mockEncodedRules = `% YD 89:1 - Waiting Period Between Meat and Dairy
-% Source: Shulchan Arukh Yoreh De'ah 89:1
+interface ErrorStateProps {
+  onRetry: () => void
+}
 
-% Core rule: waiting is required after eating meat
-waiting_required(meat, dairy, W) :-
-    ate(meat, W),
-    world(W, _).
+function ErrorState({ onRetry }: ErrorStateProps) {
+  return (
+    <div className="flex flex-col items-center justify-center h-full gap-4 p-8 text-center">
+      <AlertCircle className="size-12 text-destructive" />
+      <div className="space-y-2">
+        <h3 className="font-semibold text-lg">Failed to load data</h3>
+        <p className="text-sm text-muted-foreground">
+          Unable to fetch source text or encoding. Please try again.
+        </p>
+      </div>
+      <Button variant="outline" onClick={onRetry}>
+        <RefreshCw className="size-4 mr-2" />
+        Retry
+      </Button>
+    </div>
+  )
+}
 
-% Mechaber's ruling: 6 hours required
-waiting_hours(W, 6) :-
-    world(W, mechaber).
+function SelectReferenceState() {
+  return (
+    <div className="flex flex-col items-center justify-center h-full gap-4 p-8 text-center">
+      <div className="text-muted-foreground">
+        <h3 className="font-semibold text-lg">Select a Reference</h3>
+        <p className="text-sm">
+          Choose a reference from the file explorer to view the source text and
+          encoded rules side by side.
+        </p>
+      </div>
+    </div>
+  )
+}
 
-% Rama's alternative: only until after birkat hamazon
-waiting_until_bentching(W) :-
-    world(W, rama),
-    follows_lenient_opinion(W).
-
-% The waiting requirement is satisfied
-waiting_satisfied(meat, dairy, W) :-
-    waiting_required(meat, dairy, W),
-    waited_hours(W, H),
-    waiting_hours(W, Required),
-    H >= Required.
-
-% Alternative satisfaction via bentching
-waiting_satisfied(meat, dairy, W) :-
-    waiting_until_bentching(W),
-    said_birkat_hamazon(W).
-
-% Permitted to eat dairy after waiting
-permitted(eat, dairy, W) :-
-    waiting_satisfied(meat, dairy, W).`
-
-export function SideBySideView({ seif }: SideBySideViewProps) {
+export function SideBySideView({ reference }: SideBySideViewProps) {
   const [syncScroll, setSyncScroll] = useState(true)
   const sourceRef = useRef<HTMLDivElement>(null)
   const rulesRef = useRef<HTMLDivElement>(null)
   const isScrollingRef = useRef(false)
+
+  const {
+    data: sourceData,
+    isLoading: sourceLoading,
+    isError: sourceError,
+    refetch: refetchSource,
+  } = useSourceText(reference)
+
+  const {
+    data: encodingData,
+    isLoading: encodingLoading,
+    isError: encodingError,
+    refetch: refetchEncoding,
+  } = useEncoding(reference)
+
+  const isLoading = sourceLoading || encodingLoading
+  const isError = sourceError || encodingError
+
+  const handleRetry = useCallback(() => {
+    refetchSource()
+    refetchEncoding()
+  }, [refetchSource, refetchEncoding])
 
   // Handle synchronized scrolling
   const handleScroll = useCallback(
     (source: "left" | "right") => {
       if (!syncScroll || isScrollingRef.current) return
 
-      const sourcePanel = source === "left" ? sourceRef.current : rulesRef.current
-      const targetPanel = source === "left" ? rulesRef.current : sourceRef.current
+      const sourcePanel =
+        source === "left" ? sourceRef.current : rulesRef.current
+      const targetPanel =
+        source === "left" ? rulesRef.current : sourceRef.current
 
       if (!sourcePanel || !targetPanel) return
 
@@ -78,7 +133,8 @@ export function SideBySideView({ seif }: SideBySideViewProps) {
 
       // Calculate scroll percentage
       const scrollPercentage =
-        sourcePanel.scrollTop / (sourcePanel.scrollHeight - sourcePanel.clientHeight)
+        sourcePanel.scrollTop /
+        (sourcePanel.scrollHeight - sourcePanel.clientHeight)
 
       // Apply to target panel
       targetPanel.scrollTop =
@@ -111,20 +167,32 @@ export function SideBySideView({ seif }: SideBySideViewProps) {
     }
   }, [handleScroll])
 
-  // Format seif for display (e.g., YD_89_1 -> YD 89:1)
-  const formatSeif = (s: string) => {
-    const parts = s.split("_")
-    if (parts.length >= 3) {
-      return `${parts[0]} ${parts[1]}:${parts[2]}`
-    }
-    return s
+  // Show select reference state when no reference
+  if (!reference) {
+    return <SelectReferenceState />
   }
+
+  // Show loading state
+  if (isLoading) {
+    return <LoadingSkeleton />
+  }
+
+  // Show error state
+  if (isError) {
+    return <ErrorState onRetry={handleRetry} />
+  }
+
+  // Get combined encoding content from all files
+  const encodingContent =
+    encodingData?.files && encodingData.files.length > 0
+      ? encodingData.files.map((f) => f.content).join("\n\n")
+      : null
 
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
       <div className="flex items-center gap-4 p-2 border-b">
-        <h2 className="font-semibold">Side-by-Side View: {formatSeif(seif)}</h2>
+        <h2 className="font-semibold">Side-by-Side View: {reference}</h2>
         <div className="flex items-center gap-2">
           <Checkbox
             id="sync-scroll"
@@ -139,42 +207,87 @@ export function SideBySideView({ seif }: SideBySideViewProps) {
       <div className="flex-1 flex min-h-0">
         {/* Source panel */}
         <div className="flex-1 border-r flex flex-col min-w-0">
-          <div className="p-2 bg-muted text-sm font-medium border-b">Source Text</div>
+          <div className="p-2 bg-muted text-sm font-medium border-b">
+            Source Text
+          </div>
           <ScrollArea className="flex-1">
             <div ref={sourceRef} className="p-4 overflow-auto h-full">
-              {/* Hebrew reference */}
-              <div className="mb-4 text-lg font-semibold text-right" dir="rtl">
-                {mockSourceText.reference}
-              </div>
+              {sourceData ? (
+                <>
+                  {/* Hebrew reference */}
+                  <div className="mb-4 text-lg font-semibold text-right" dir="rtl">
+                    {sourceData.metadata?.he_title || sourceData.sefaria_reference}
+                  </div>
 
-              {/* Hebrew text */}
-              <div
-                className="mb-6 text-lg leading-relaxed text-right"
-                dir="rtl"
-                style={{ fontFamily: "serif" }}
-              >
-                {mockSourceText.hebrew}
-              </div>
+                  {/* Mechaber text */}
+                  {sourceData.mechaber?.hebrew && (
+                    <div
+                      className="mb-6 text-lg leading-relaxed text-right"
+                      dir="rtl"
+                      style={{ fontFamily: "serif" }}
+                    >
+                      {sourceData.mechaber.hebrew}
+                    </div>
+                  )}
 
-              {/* English translation */}
-              <div className="pt-4 border-t">
-                <div className="text-xs text-muted-foreground mb-2">English Translation</div>
-                <div className="text-sm leading-relaxed text-muted-foreground">
-                  {mockSourceText.english}
+                  {/* Rema (Hagah) text */}
+                  {sourceData.rema?.hebrew && (
+                    <div className="mb-6">
+                      <div className="text-xs text-muted-foreground mb-1">
+                        Hagah (Rema):
+                      </div>
+                      <div
+                        className="text-lg leading-relaxed text-right"
+                        dir="rtl"
+                        style={{ fontFamily: "serif" }}
+                      >
+                        {sourceData.rema.hebrew}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* English translation */}
+                  <div className="pt-4 border-t">
+                    <div className="text-xs text-muted-foreground mb-2">
+                      English Translation
+                    </div>
+                    {sourceData.mechaber?.english && (
+                      <div className="text-sm leading-relaxed text-muted-foreground mb-4">
+                        {sourceData.mechaber.english}
+                      </div>
+                    )}
+                    {sourceData.rema?.english && (
+                      <div className="text-sm leading-relaxed text-muted-foreground italic">
+                        REMA: {sourceData.rema.english}
+                      </div>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <div className="text-muted-foreground text-sm">
+                  No source text available
                 </div>
-              </div>
+              )}
             </div>
           </ScrollArea>
         </div>
 
         {/* Rules panel */}
         <div className="flex-1 flex flex-col min-w-0">
-          <div className="p-2 bg-muted text-sm font-medium border-b">Encoded Rules</div>
+          <div className="p-2 bg-muted text-sm font-medium border-b">
+            Encoded Rules
+          </div>
           <ScrollArea className="flex-1">
             <div ref={rulesRef} className="p-4 overflow-auto h-full">
-              <pre className="font-mono text-sm whitespace-pre-wrap break-words">
-                {mockEncodedRules}
-              </pre>
+              {encodingContent ? (
+                <pre className="font-mono text-sm whitespace-pre-wrap break-words">
+                  {encodingContent}
+                </pre>
+              ) : (
+                <div className="text-muted-foreground text-sm">
+                  No encoding available for this reference
+                </div>
+              )}
             </div>
           </ScrollArea>
         </div>

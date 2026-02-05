@@ -1,27 +1,24 @@
 /**
  * CoverageSummary - Mini progress bars for coverage metrics.
  *
- * Shows Code, Feature, and API coverage at a glance.
+ * Shows Encoding, Tests, and Approval coverage at a glance.
+ * Data comes from corpus-manifest.yaml via GraphQL.
  */
 
+import { useMemo } from "react"
 import { Progress } from "@/components/ui/progress"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { useCorpusCoverage } from "@/hooks/useGraphQL"
 
 interface CoverageMetric {
   label: string
   value: number
-  color?: string
 }
 
-// Mock coverage data - will be replaced with API call
-const MOCK_COVERAGE: CoverageMetric[] = [
-  { label: "Code", value: 98 },
-  { label: "Feature", value: 85 },
-  { label: "API", value: 100 },
-]
-
 function formatPercent(value: number): string {
-  return `${value}%`
+  return `${Math.round(value)}%`
 }
 
 interface CoverageSummaryProps {
@@ -29,9 +26,78 @@ interface CoverageSummaryProps {
 }
 
 export function CoverageSummary({ className }: CoverageSummaryProps) {
+  const { data: coverage, isLoading, isError, refetch } = useCorpusCoverage()
+
+  // Derive metrics from corpus coverage
+  const metrics = useMemo((): CoverageMetric[] => {
+    if (!coverage) {
+      return [
+        { label: "Encoding", value: 0 },
+        { label: "Tests", value: 0 },
+        { label: "Approval", value: 0 },
+      ]
+    }
+
+    // Encoding progress
+    const encodingPercent = coverage.progress.percentComplete
+
+    // Test pass rate from encoded seifim
+    let testsPassed = 0
+    let testsTotal = 0
+    let approved = 0
+    for (const seif of coverage.encodedSeifim) {
+      if (seif.testsPassed !== null && seif.testsTotal !== null) {
+        testsPassed += seif.testsPassed
+        testsTotal += seif.testsTotal
+      }
+      const status = seif.status.toLowerCase()
+      if (status === 'complete' || status === 'approved') {
+        approved++
+      }
+    }
+    const testPercent = testsTotal > 0 ? (testsPassed / testsTotal) * 100 : 0
+
+    // Approval rate
+    const totalEncoded = coverage.encodedSeifim.length
+    const approvalPercent = totalEncoded > 0 ? (approved / totalEncoded) * 100 : 0
+
+    return [
+      { label: "Encoding", value: encodingPercent },
+      { label: "Tests", value: testPercent },
+      { label: "Approval", value: approvalPercent },
+    ]
+  }, [coverage])
+
+  if (isLoading) {
+    return (
+      <div className={cn("py-2 px-3 space-y-2", className)}>
+        {[1, 2, 3].map((i) => (
+          <div key={i} className="space-y-1" data-testid="coverage-skeleton">
+            <div className="flex items-center justify-between">
+              <Skeleton className="h-3 w-16" />
+              <Skeleton className="h-3 w-8" />
+            </div>
+            <Skeleton className="h-1.5 w-full" />
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <div className={cn("py-2 px-3 space-y-2", className)}>
+        <p className="text-xs text-destructive">Failed to load coverage</p>
+        <Button variant="ghost" size="xs" onClick={() => refetch()}>
+          Retry
+        </Button>
+      </div>
+    )
+  }
+
   return (
     <div className={cn("py-2 px-3 space-y-2", className)}>
-      {MOCK_COVERAGE.map((metric) => (
+      {metrics.map((metric) => (
         <div key={metric.label} className="space-y-1">
           <div className="flex items-center justify-between text-xs">
             <span className="text-muted-foreground">{metric.label}:</span>
