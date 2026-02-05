@@ -11,6 +11,7 @@ const EDGE_LEGEND = [
   { label: 'Predicate', style: 'solid', color: '#69c' },
   { label: 'Enum', style: 'dotted', color: '#fc9' },
   { label: 'Ordering', style: 'dashed', color: '#888' },
+  { label: 'Constraint', style: 'dashed', color: '#e55' },
 ]
 
 export function OntologyLegend() {

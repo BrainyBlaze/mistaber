@@ -27,7 +27,7 @@ export function ForceGraph({
 
   // Filter nodes based on domain filter and search
   const filteredData = useCallback((): ForceGraphData => {
-    const search = searchQuery.toLowerCase()
+    const search = searchQuery.trim().toLowerCase()
     const filteredNodes = data.nodes.filter((n) => {
       // Domain filter: sorts and enums check domain, predicates always pass
       if (n.nodeType === 'sort' && n.domain && !domainFilter.has(n.domain)) return false
@@ -59,14 +59,23 @@ export function ForceGraph({
     const { nodes, links } = filteredData()
     if (nodes.length === 0) return
 
+    // Track whether user has interacted (drag/pan) to prevent auto-fit after interactions
+    let hasUserInteracted = false
+    let isPanning = false
+
     // Container group for zoom/pan
     const g = svg.append('g')
 
     // Zoom behavior
     const zoom = d3.zoom<SVGSVGElement, unknown>()
       .scaleExtent([0.1, 4])
+      .on('start', () => { isPanning = true })
       .on('zoom', (event) => {
         g.attr('transform', event.transform)
+      })
+      .on('end', () => {
+        // Defer clearing isPanning so click handler can check it
+        setTimeout(() => { isPanning = false }, 0)
       })
     svg.call(zoom)
 
@@ -179,12 +188,15 @@ export function ForceGraph({
       link.style('stroke-opacity', (d) => EDGE_STYLES[d.edgeType]?.opacity ?? 0.5)
     })
 
-    // Click background to deselect
-    svg.on('click', () => onSelect(null))
+    // Click background to deselect (but not during pan)
+    svg.on('click', () => {
+      if (!isPanning) onSelect(null)
+    })
 
     // Drag behavior
     const drag = d3.drag<SVGGElement, GraphNode>()
       .on('start', (event, d) => {
+        hasUserInteracted = true
         if (!event.active) simulation.alphaTarget(0.3).restart()
         d.fx = d.x
         d.fy = d.y
@@ -217,8 +229,9 @@ export function ForceGraph({
       node.attr('transform', (d) => `translate(${d.x ?? 0},${d.y ?? 0})`)
     })
 
-    // Fit to view after simulation settles
+    // Fit to view after initial layout only (not after drag interactions)
     simulation.on('end', () => {
+      if (hasUserInteracted) return
       const bounds = (g.node() as SVGGElement)?.getBBox()
       if (bounds) {
         const padding = 40
