@@ -7,7 +7,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run build
+# Skip tsc type-checking (run separately in CI); just build with vite
+RUN npx vite build
 
 # Stage 2: Serve
 FROM nginx:alpine
