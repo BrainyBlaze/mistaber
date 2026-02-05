@@ -23,7 +23,7 @@ RUN useradd -m -s /bin/bash app
 WORKDIR /app
 
 # Python dependencies: mistaber engine + dashboard backend
-COPY pyproject.toml ./
+COPY pyproject.toml README.md ./
 COPY mistaber/ ./mistaber/
 RUN pip install --no-cache-dir -e ".[dev,explain,dashboard]"
 

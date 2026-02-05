@@ -8,7 +8,8 @@ import { GraphQLClient } from 'graphql-request'
 
 import { useAuthStore } from '@/stores/authStore'
 
-const GRAPHQL_ENDPOINT = import.meta.env.VITE_GRAPHQL_ENDPOINT || 'http://localhost:8001/graphql'
+const raw = import.meta.env.VITE_GRAPHQL_ENDPOINT || '/graphql'
+const GRAPHQL_ENDPOINT = raw.startsWith('/') ? `${window.location.origin}${raw}` : raw
 
 export const graphqlClient = new GraphQLClient(GRAPHQL_ENDPOINT, {
   headers: {
