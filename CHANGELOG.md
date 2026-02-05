@@ -14,6 +14,29 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [0.3.2] - 2026-02-05
+
+### Added
+
+- **Mistaber Dashboard IDE** — browser-based encoding workbench at [ide.mistaber.ai](https://ide.mistaber.ai)
+  - VS Code-like layout with Activity Bar, resizable panels, and tabbed editor
+  - Session management with 5-phase workflow tracking and phase timeline
+  - Ontology visualizer — interactive force-directed graph (D3.js) with domain filtering, search, hover highlighting, and SVG export
+  - Coverage dashboard with seif-level heatmap, quality metrics, and 30-day activity timeline
+  - Integrated terminal backed by tmux — per-session worktrees, Claude Code agent, persistent across refreshes
+  - Query executor for running ASP queries with results display
+  - Four validation views: Proof (derivation tree), Narrative, Side-by-Side, and Diff
+  - Monaco code editor with Clingo/LP syntax highlighting
+  - Command palette (Ctrl+K) and keyboard shortcuts for fast navigation
+  - GraphQL API (Strawberry/FastAPI) with 20+ query fields and real-time subscriptions
+  - SQLAlchemy database for session state, checkpoints, source chains, and notes
+  - JWT authentication
+- Standalone dashboard user guide for encoders (16 documentation files at `docs/dashboard/`)
+  - Sessions, ontology, encoding, coverage, tools, and UI glossary walkthroughs
+  - Written for halachic scholars, not developers
+
+---
+
 ## [0.3.1] - 2026-01-25
 
 ### Added
@@ -227,6 +250,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 | Version | Date | Highlights |
 |---------|------|------------|
+| 0.3.2 | 2026-02-05 | Dashboard IDE, ontology visualizer, coverage heatmap, user guide |
 | 0.3.1 | 2026-01-25 | mistaber-skills Claude Code plugin, documentation site |
 | 0.3.0 | 2026-01-21 | OSS release, Apache 2.0, pyproject.toml, CI/CD |
 | 0.2.0 | 2026-01-19 | Kripke gaps, interpretation layer, CLI, 7 worlds |
