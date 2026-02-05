@@ -13,6 +13,7 @@ class User:
     id: str
     username: str
     email: str
+    status: str
     created_at: datetime
     last_login_at: Optional[datetime] = None
 

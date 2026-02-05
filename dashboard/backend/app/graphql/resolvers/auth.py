@@ -17,6 +17,7 @@ def _user_model_to_type(user: UserModel) -> User:
         id=user.id,
         username=user.username,
         email=user.email,
+        status=user.status,
         created_at=user.created_at,
         last_login_at=user.last_login_at,
     )
