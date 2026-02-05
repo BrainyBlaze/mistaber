@@ -1,10 +1,11 @@
 // dashboard/frontend/src/pages/AuthPage.tsx
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/stores/authStore'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { executeQuery } from '@/lib/graphql-client'
+import ReCAPTCHA from 'react-google-recaptcha'
 
 const LOGIN_MUTATION = `
   mutation Login($username: String!, $password: String!) {
@@ -31,6 +32,10 @@ export function AuthPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  const captchaRef = useRef<ReCAPTCHA>(null)
+
+  const RECAPTCHA_SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY
 
   const { setAuth } = useAuthStore()
   const navigate = useNavigate()
@@ -44,13 +49,13 @@ export function AuthPage() {
       if (isLogin) {
         const result = await executeQuery<{ login: { token: string; user: any } }>(
           LOGIN_MUTATION,
-          { username, password }
+          { username, password, captchaToken: captchaToken || "" }
         )
         setAuth(result.login.token, result.login.user)
       } else {
         const result = await executeQuery<{ register: { token: string; user: any } }>(
           REGISTER_MUTATION,
-          { username, email, password }
+          { username, email, password, captchaToken: captchaToken || "" }
         )
         setAuth(result.register.token, result.register.user)
       }
@@ -59,6 +64,8 @@ export function AuthPage() {
       setError(err.message || 'Authentication failed')
     } finally {
       setLoading(false)
+      captchaRef.current?.reset()
+      setCaptchaToken(null)
     }
   }
 
@@ -95,9 +102,18 @@ export function AuthPage() {
             required
           />
 
+          {RECAPTCHA_SITE_KEY && (
+            <ReCAPTCHA
+              ref={captchaRef}
+              sitekey={RECAPTCHA_SITE_KEY}
+              onChange={(token) => setCaptchaToken(token)}
+              onExpired={() => setCaptchaToken(null)}
+            />
+          )}
+
           {error && <p className="text-red-500 text-sm">{error}</p>}
 
-          <Button type="submit" className="w-full" disabled={loading}>
+          <Button type="submit" className="w-full" disabled={loading || (!!RECAPTCHA_SITE_KEY && !captchaToken)}>
             {loading ? 'Loading...' : isLogin ? 'Login' : 'Register'}
           </Button>
         </form>
