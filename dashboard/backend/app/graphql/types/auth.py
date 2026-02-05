@@ -26,6 +26,12 @@ class AuthPayload:
     user: User
 
 
+@strawberry.type
+class RegisterResult:
+    """Response from register mutation (no token — admin must activate)."""
+    message: str
+
+
 @strawberry.input
 class RegisterInput:
     """Input for user registration."""
