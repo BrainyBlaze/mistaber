@@ -11,6 +11,7 @@ from app.db.models import Session as SessionModel, User
 from app.services.session_service import SessionService
 from app.services.git_service import create_session_worktree
 from app.services.auth_service import get_user_from_token
+from app.services.email_service import send_admin_new_session, send_admin_session_finalized
 from app.graphql.types.session import (
     Session, Phase, Checkpoint, Artifact, SessionStatus,
     CheckpointDetail, CheckpointStatus, SourceChainEntryType, SessionNoteType,
@@ -311,6 +312,10 @@ async def create_session(info: Info, name: str) -> Optional[Session]:
 
         # Refresh to get updated status
         session = await service.get_session(session.id)
+
+        # Notify admin about new session
+        send_admin_new_session(user.username, session_name)
+
         return (await _session_model_to_type_full(session, db)) if session else None
 
 
@@ -347,5 +352,9 @@ async def advance_phase(info: Info, session_id: str) -> Optional[Session]:
         # Advance to next phase
         next_phase = PHASE_ORDER[current_index + 1]
         session = await service.update_session(session_id, phase=next_phase.value)
+
+        # Notify admin when session reaches final phase (commit)
+        if next_phase == Phase.COMMIT:
+            send_admin_session_finalized(user.username, session.name, next_phase.value)
 
         return (await _session_model_to_type_full(session, db)) if session else None
