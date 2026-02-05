@@ -86,9 +86,13 @@ class PredicateRegistry:
         with open(path, "r", encoding="utf-8") as f:
             data = yaml.safe_load(f)
 
-        # Load sorts
+        # Load sorts (supports both old flat list and new object format)
         if "sorts" in data:
-            for sort_name in data["sorts"]:
+            for sort_entry in data["sorts"]:
+                if isinstance(sort_entry, str):
+                    sort_name = sort_entry
+                else:
+                    sort_name = sort_entry["name"]
                 registry._sorts[sort_name] = Sort(name=sort_name)
 
         # Load predicates

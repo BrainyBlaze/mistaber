@@ -3,6 +3,13 @@ import '@testing-library/jest-dom'
 // Mock scrollIntoView for Radix UI components
 window.HTMLElement.prototype.scrollIntoView = function() {}
 
+// Mock ResizeObserver for Radix UI ScrollArea
+globalThis.ResizeObserver = class ResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
 // Mock WebSocket
 class MockWebSocket {
   static CONNECTING = 0

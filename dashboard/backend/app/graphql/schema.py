@@ -3,16 +3,39 @@
 
 import strawberry
 from typing import Optional, List
+from strawberry.types import Info
 
-from app.graphql.types.ontology import Predicate
+from app.graphql.types.auth import User as AuthUser, AuthPayload
+from app.graphql.resolvers.auth import resolve_register, resolve_login, resolve_me
+from app.graphql.types.ontology import (
+    OntologyGraph,
+    Predicate,
+    PredicateNodeGQL,
+    SortNode,
+)
 from app.graphql.types.query import QueryResult
 from app.graphql.types.session import Session
 from app.graphql.types.sefaria import SefariaText
 from app.graphql.types.coverage import CoverageReport
+from app.graphql.types.corpus import CorpusCoverage
+from app.graphql.types.files import OntologyFile
+from app.graphql.types.session_tests import SessionTestFile, SessionTestResult
 from app.graphql.subscriptions import Subscription
-from app.graphql.resolvers.ontology import get_predicates, get_predicate
+from app.graphql.resolvers.ontology import (
+    get_ontology_graph,
+    get_ontology_predicate_node,
+    get_ontology_sort,
+    get_predicate,
+    get_predicates,
+)
 from app.graphql.resolvers.sefaria import get_sefaria_text as _get_sefaria_text
 from app.graphql.resolvers.coverage import get_coverage as _get_coverage
+from app.graphql.resolvers.corpus import get_corpus_coverage as _get_corpus_coverage
+from app.graphql.resolvers.files import get_ontology_files as _get_ontology_files, get_file_content as _get_file_content
+from app.graphql.resolvers.session_tests import (
+    get_session_tests as _get_session_tests,
+    run_session_test as _run_session_test,
+)
 from app.graphql.resolvers.query import execute_query as _execute_query
 from app.graphql.resolvers.query import execute_file as _execute_file
 from app.graphql.resolvers.session import (
@@ -73,37 +96,37 @@ class Query:
         return get_predicate(name)
 
     @strawberry.field
-    def sessions(self) -> List[Session]:
+    async def sessions(self, info: Info) -> List[Session]:
         """
-        Get all encoding sessions.
+        Get all encoding sessions for the current user.
 
         Returns:
-            List of all sessions
+            List of all sessions (empty if not authenticated)
         """
-        return _get_sessions()
+        return await _get_sessions(info)
 
     @strawberry.field
-    def session(self, id: str) -> Optional[Session]:
+    async def session(self, info: Info, id: str) -> Optional[Session]:
         """
-        Get a session by ID.
+        Get a session by ID (only if owned by current user).
 
         Args:
             id: The session ID
 
         Returns:
-            The session if found, None otherwise
+            The session if found and owned, None otherwise
         """
-        return _get_session(id)
+        return await _get_session(info, id)
 
     @strawberry.field
-    def active_session(self) -> Optional[Session]:
+    async def active_session(self, info: Info) -> Optional[Session]:
         """
-        Get the most recent active (non-committed) session.
+        Get the most recent active (non-committed) session for current user.
 
         Returns:
             The active session if one exists, None otherwise
         """
-        return _get_active_session()
+        return await _get_active_session(info)
 
     @strawberry.field
     def sefaria_text(self, reference: str) -> Optional[SefariaText]:
@@ -127,6 +150,113 @@ class Query:
             CoverageReport with aggregate coverage data
         """
         return _get_coverage()
+
+    @strawberry.field
+    def corpus_coverage(self) -> CorpusCoverage:
+        """
+        Get corpus encoding coverage from corpus-manifest.yaml.
+
+        Returns:
+            CorpusCoverage with sections, progress, and encoded seifim
+        """
+        return _get_corpus_coverage()
+
+    # =========================================================================
+    # File System Queries
+    # =========================================================================
+
+    @strawberry.field
+    def ontology_files(self, subpath: Optional[str] = None) -> List[OntologyFile]:
+        """
+        Get files as a tree structure from the project.
+
+        Args:
+            subpath: Optional root to list (e.g., "ontology", "dsl", "engine")
+
+        Returns:
+            List of OntologyFile nodes representing the file tree
+        """
+        return _get_ontology_files(subpath)
+
+    @strawberry.field
+    def file_content(self, path: str) -> Optional[str]:
+        """
+        Get content of a file by path.
+
+        Args:
+            path: Relative path within the project
+
+        Returns:
+            File content as string, or None if not found
+        """
+        return _get_file_content(path)
+
+    # =========================================================================
+    # Session Test Queries
+    # =========================================================================
+
+    @strawberry.field
+    async def session_tests(self, session_id: str) -> List[SessionTestFile]:
+        """
+        Get test/query files from a session's artifacts.
+
+        Args:
+            session_id: The session ID
+
+        Returns:
+            List of test files with last run results
+        """
+        return await _get_session_tests(session_id)
+
+    # =========================================================================
+    # Ontology Graph Queries (for Visualizer)
+    # =========================================================================
+
+    @strawberry.field
+    def ontology_graph(self) -> OntologyGraph:
+        """
+        Get the complete ontology graph for visualization.
+
+        Returns:
+            OntologyGraph with sorts, predicates, enums, edges, and statistics.
+        """
+        return get_ontology_graph()
+
+    @strawberry.field
+    def ontology_sort(self, name: str) -> Optional[SortNode]:
+        """
+        Get a single sort by name.
+
+        Args:
+            name: The sort name (e.g., "food", "vessel")
+
+        Returns:
+            SortNode if found, None otherwise.
+        """
+        return get_ontology_sort(name)
+
+    @strawberry.field
+    def ontology_predicate_node(self, name: str) -> Optional[PredicateNodeGQL]:
+        """
+        Get a single predicate node for graph visualization.
+
+        Args:
+            name: The predicate name
+
+        Returns:
+            PredicateNodeGQL if found, None otherwise.
+        """
+        return get_ontology_predicate_node(name)
+
+    # =========================================================================
+    # Auth Queries
+    # =========================================================================
+
+    @strawberry.field
+    async def me(self, info: Info) -> Optional[AuthUser]:
+        """Get current authenticated user."""
+        token = info.context.get("token")
+        return await resolve_me(token)
 
 
 @strawberry.type
@@ -165,30 +295,75 @@ class Mutation:
         return _execute_file(path)
 
     @strawberry.mutation
-    def create_session(self, seif: str) -> Session:
+    async def create_session(self, info: Info, name: str) -> Optional[Session]:
         """
         Create a new encoding session.
 
         Args:
-            seif: The seif reference (e.g., "YD_89_1")
+            name: Session name (e.g., "YD 87:3" or any descriptive name)
 
         Returns:
-            The newly created session
+            The newly created session, or None if not authenticated
         """
-        return _create_session(seif)
+        return await _create_session(info, name)
 
     @strawberry.mutation
-    def advance_phase(self, session_id: str) -> Optional[Session]:
+    async def advance_phase(self, info: Info, session_id: str) -> Optional[Session]:
         """
-        Advance a session to the next phase.
+        Advance a session to the next phase (only if owned by current user).
 
         Args:
             session_id: The session ID to advance
 
         Returns:
-            The updated session, or None if session not found
+            The updated session, or None if session not found/not owned
         """
-        return _advance_phase(session_id)
+        return await _advance_phase(info, session_id)
+
+    # =========================================================================
+    # Session Test Mutations
+    # =========================================================================
+
+    @strawberry.mutation
+    async def run_session_test(
+        self,
+        session_id: str,
+        filename: str,
+        timeout_seconds: Optional[int] = None,
+    ) -> SessionTestResult:
+        """
+        Run a test/query file from a session's artifacts.
+
+        Args:
+            session_id: The session ID
+            filename: The test file name (e.g., "scenario_pos_87_3.lp")
+            timeout_seconds: Optional override for execution timeout
+
+        Returns:
+            SessionTestResult with output, pass/fail, and duration
+        """
+        return await _run_session_test(session_id, filename, timeout_seconds=timeout_seconds)
+
+    # =========================================================================
+    # Auth Mutations
+    # =========================================================================
+
+    @strawberry.mutation
+    async def register(self, username: str, email: str, password: str) -> AuthPayload:
+        """Register a new user account."""
+        return await resolve_register(username, email, password)
+
+    @strawberry.mutation
+    async def login(self, username: str, password: str) -> AuthPayload:
+        """Login and get access token."""
+        return await resolve_login(username, password)
+
+    @strawberry.mutation
+    async def logout(self, info: Info) -> bool:
+        """Logout current user (client should clear token)."""
+        # Server-side logout is a no-op for JWT (stateless)
+        # In the future, could implement token blacklisting
+        return True
 
 
 schema = strawberry.Schema(query=Query, mutation=Mutation, subscription=Subscription)

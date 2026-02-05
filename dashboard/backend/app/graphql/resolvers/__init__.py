@@ -9,7 +9,7 @@ from app.graphql.resolvers.session import (
     get_active_session,
     create_session,
     advance_phase,
-    clear_sessions,
+    get_current_user,
 )
 
 __all__ = [
@@ -22,5 +22,5 @@ __all__ = [
     "get_active_session",
     "create_session",
     "advance_phase",
-    "clear_sessions",
+    "get_current_user",
 ]

@@ -182,18 +182,15 @@ r_bb_beheima_achiila  % meat eating rule
 
 ### Session State
 
-The plugin maintains session state in `.mistaber-session.yaml`:
+The plugin manages session state through the dashboard API. Environment variables configure the API connection:
 
-```yaml
-session:
-  seif_reference: "YD 87:3"
-  current_phase: "hll-encode"
-  checkpoints:
-    corpus-prep: approved
-    hll-encode: pending
-  artifacts:
-    corpus_report: "artifacts/corpus-report.md"
 ```
+MISTABER_SESSION_ID   - Active encoding session ID
+MISTABER_API_TOKEN    - JWT token for API authentication
+MISTABER_API_BASE     - API base URL (default: http://localhost:8001)
+```
+
+Session state (phase, checkpoints, source chain, notes) is stored in the database and accessed via the `mistaber_client` library in hooks and skills.
 
 ### MCP Server
 

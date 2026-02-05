@@ -6,35 +6,36 @@ Event: SessionStart
 Purpose: Load workflow state, inject context about current phase and pending checkpoints.
 
 This hook runs at the start of every Claude Code session and:
-1. Checks for existing .mistaber-session.yaml
+1. Queries the dashboard API for session state
 2. Loads current workflow state
 3. Outputs reminder about workflow rules
 4. Injects context about pending work
 """
 
 import json
+import os
 import sys
-from pathlib import Path
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "lib"))
 
 try:
-    import yaml
+    import mistaber_client
 except ImportError:
-    yaml = None
+    mistaber_client = None
 
 
 def load_session_state() -> dict | None:
-    """Load existing session state if it exists."""
-    session_path = Path(".mistaber-session.yaml")
-    if not session_path.exists():
+    """Load session state from the dashboard API."""
+    if mistaber_client is None:
         return None
 
-    if yaml is None:
-        # Fallback: basic parsing
-        return {"exists": True, "parse_error": "PyYAML not installed"}
-
     try:
-        with open(session_path, "r") as f:
-            return yaml.safe_load(f)
+        state = mistaber_client.get_state()
+        if state and "checkpoints" in state:
+            # Convert list to dict keyed by phase for format_checkpoint_status
+            if isinstance(state["checkpoints"], list):
+                state["checkpoints"] = {cp["phase"]: cp for cp in state["checkpoints"]}
+        return state
     except Exception as e:
         return {"exists": True, "parse_error": str(e)}
 
@@ -81,7 +82,7 @@ def main():
     elif "parse_error" in session:
         messages.append(
             f"⚠️ **Session State Warning**\n"
-            f"Could not parse .mistaber-session.yaml: {session['parse_error']}"
+            f"Could not load session state: {session['parse_error']}"
         )
     else:
         # Active session found

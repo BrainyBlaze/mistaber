@@ -1,34 +1,60 @@
-import { useRef, useEffect, useState, useCallback } from 'react'
+import { useRef, useEffect, useCallback } from 'react'
 import { Terminal as XTerm } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
 import { WebLinksAddon } from '@xterm/addon-web-links'
 import '@xterm/xterm/css/xterm.css'
+import { useAuthStore } from '@/stores/authStore'
+import { useSettingsStore } from '@/stores/settingsStore'
+import { TerminalSquare } from 'lucide-react'
 
 interface TerminalProps {
   className?: string
+  sessionId?: string | null
+  isMaximized?: boolean
 }
 
-export function Terminal({ className }: TerminalProps) {
+/**
+ * Placeholder component shown when no session is selected.
+ * Uses absolute positioning to properly fill the parent container.
+ */
+function TerminalPlaceholder({ className }: { className?: string }) {
+  return (
+    <div
+      data-testid="terminal-placeholder"
+      className={`terminal-wrapper absolute inset-0 flex items-center justify-center ${className || ''}`}
+      style={{ backgroundColor: '#1a1a1a' }}
+    >
+      <div className="text-center text-muted-foreground">
+        <TerminalSquare className="w-12 h-12 mx-auto mb-3 opacity-40" />
+        <p className="text-sm">Select a session to connect to terminal</p>
+        <p className="text-xs mt-1 opacity-60">
+          Create or select a session from the sidebar
+        </p>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Active terminal component that connects to session's WebSocket.
+ */
+function ActiveTerminal({ className, sessionId, isMaximized }: { className?: string; sessionId: string; isMaximized?: boolean }) {
+  const wrapperRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
-  const terminalRef = useRef<XTerm | null>(null)
   const wsRef = useRef<WebSocket | null>(null)
   const fitAddonRef = useRef<FitAddon | null>(null)
-  const [_isConnected, setIsConnected] = useState(false)
-
-  // Send resize command to backend PTY
-  const sendResize = useCallback((rows: number, cols: number) => {
-    const ws = wsRef.current
-    if (ws?.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify({ type: 'resize', rows, cols }))
-    }
-  }, [])
+  const termRef = useRef<XTerm | null>(null)
+  const reconnectAttempts = useRef(0)
+  const maxReconnectAttempts = 5
+  const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const terminalFontSize = useSettingsStore((s) => s.terminal.fontSize)
 
   useEffect(() => {
     if (!containerRef.current) return
 
     const term = new XTerm({
       cursorBlink: true,
-      fontSize: 14,
+      fontSize: terminalFontSize,
       fontFamily: 'JetBrains Mono, Menlo, Monaco, monospace',
       theme: {
         background: '#1a1a1a',
@@ -60,21 +86,45 @@ export function Terminal({ className }: TerminalProps) {
     term.loadAddon(new WebLinksAddon())
 
     term.open(containerRef.current)
-    fitAddon.fit()
-
-    terminalRef.current = term
+    termRef.current = term
     fitAddonRef.current = fitAddon
 
-    // Connect WebSocket
-    const wsUrl = `ws://${window.location.hostname}:8000/ws/terminal`
+    // Initial fit - use multiple attempts to handle CSS layout timing
+    const fitAttempts = [0, 50, 100, 200].map(delay =>
+      setTimeout(() => {
+        try {
+          fitAddon.fit()
+        } catch {
+          // Ignore fit errors during initial layout
+        }
+      }, delay)
+    )
+
+    // Connect WebSocket - use same port as API
+    const apiBase = import.meta.env.VITE_API_BASE || 'http://localhost:8001/api'
+    const apiUrl = new URL(apiBase)
+    const token = useAuthStore.getState().token
+
+    // Connect to session-specific terminal
+    const wsPath = `/ws/terminal/${sessionId}`
+    const wsUrl = token
+      ? `ws://${apiUrl.hostname}:${apiUrl.port}${wsPath}?token=${token}`
+      : `ws://${apiUrl.hostname}:${apiUrl.port}${wsPath}`
     const ws = new WebSocket(wsUrl)
     wsRef.current = ws
 
+    // Use terminal.onResize to sync with backend - fires when fit() changes dimensions
+    term.onResize(({ cols, rows }) => {
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'resize', rows, cols }))
+      }
+    })
+
     ws.onopen = () => {
-      setIsConnected(true)
-      term.write('Connected to terminal\r\n')
+      reconnectAttempts.current = 0
+      term.write('Connected to session terminal\r\n')
       // Send initial size
-      sendResize(term.rows, term.cols)
+      ws.send(JSON.stringify({ type: 'resize', rows: term.rows, cols: term.cols }))
     }
 
     ws.onmessage = (event) => {
@@ -88,8 +138,17 @@ export function Terminal({ className }: TerminalProps) {
     }
 
     ws.onclose = () => {
-      setIsConnected(false)
-      term.write('\r\nDisconnected\r\n')
+      if (reconnectAttempts.current < maxReconnectAttempts) {
+        const delay = Math.min(1000 * Math.pow(2, reconnectAttempts.current), 30000)
+        term.write(`\r\nDisconnected. Reconnecting in ${delay / 1000}s...\r\n`)
+
+        reconnectTimeoutRef.current = setTimeout(() => {
+          reconnectAttempts.current++
+          // Note: reconnection would need to recreate WS - simplified for now
+        }, delay)
+      } else {
+        term.write('\r\nDisconnected. Max reconnection attempts reached.\r\n')
+      }
     }
 
     ws.onerror = () => {
@@ -103,45 +162,78 @@ export function Terminal({ className }: TerminalProps) {
     })
 
     return () => {
-      ws.close()
+      fitAttempts.forEach(clearTimeout)
+      if (reconnectTimeoutRef.current) {
+        clearTimeout(reconnectTimeoutRef.current)
+      }
+      wsRef.current?.close()
       term.dispose()
+      termRef.current = null
+    }
+  }, [sessionId, terminalFontSize])
+
+  // Simple fit function - onResize event handles backend sync
+  const doFit = useCallback(() => {
+    const fitAddon = fitAddonRef.current
+    if (!fitAddon) return
+    try {
+      fitAddon.fit()
+    } catch {
+      // Ignore fit errors (can happen during unmount)
     }
   }, [])
 
-  // Fit terminal to container and handle window resize
+  // Handle container resize from ResizeObserver
+  // Observe the wrapper element which has position:relative and will resize with the panel
   useEffect(() => {
-    const container = containerRef.current
-    const fitAddon = fitAddonRef.current
-    const term = terminalRef.current
-    if (!container || !fitAddon || !term) return
+    const wrapper = wrapperRef.current
+    if (!wrapper) return
 
-    const doFit = () => {
-      fitAddon.fit()
-      sendResize(term.rows, term.cols)
-    }
-
-    // Use ResizeObserver to detect container size changes
     const resizeObserver = new ResizeObserver(() => {
-      doFit()
+      // Use requestAnimationFrame to ensure DOM has updated
+      requestAnimationFrame(() => {
+        doFit()
+      })
     })
-    resizeObserver.observe(container)
+    resizeObserver.observe(wrapper)
 
-    // Also handle window resize
     window.addEventListener('resize', doFit)
 
     return () => {
       resizeObserver.disconnect()
       window.removeEventListener('resize', doFit)
     }
-  }, [sendResize])
+  }, [doFit])
+
+  // Refit when maximized state changes (multiple attempts for CSS transitions)
+  useEffect(() => {
+    const timeouts = [0, 50, 100, 200, 300].map(delay =>
+      setTimeout(() => requestAnimationFrame(doFit), delay)
+    )
+    return () => timeouts.forEach(clearTimeout)
+  }, [isMaximized, doFit])
 
   return (
     <div
+      ref={wrapperRef}
       data-testid="terminal-container"
-      className={`terminal-wrapper h-full w-full ${className || ''}`}
+      className={`terminal-wrapper absolute inset-0 ${className || ''}`}
       style={{ backgroundColor: '#1a1a1a' }}
     >
-      <div ref={containerRef} className="h-full w-full" />
+      <div ref={containerRef} className="absolute inset-0" />
     </div>
   )
+}
+
+/**
+ * Terminal component - shows placeholder when no session, active terminal otherwise.
+ */
+export function Terminal({ className, sessionId, isMaximized }: TerminalProps) {
+  // Render placeholder when no session is selected
+  if (!sessionId) {
+    return <TerminalPlaceholder className={className} />
+  }
+
+  // Render active terminal for selected session
+  return <ActiveTerminal className={className} sessionId={sessionId} isMaximized={isMaximized} />
 }

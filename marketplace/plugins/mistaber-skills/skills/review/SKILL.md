@@ -14,7 +14,10 @@ Assemble a comprehensive review package containing all artifacts, checklists, an
 Before invoking this skill:
 1. Validate checkpoint MUST be approved
 2. All validation tests passed
-3. Session state shows `validate.status: approved`
+3. Verify via `mistaber_client.get_state()` that `validate` status is `approved`
+
+> **Environment:** The API client is configured via environment variables:
+> `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
 
 ## Review Package Assembly
 
@@ -393,19 +396,20 @@ Before marking review complete, human must confirm:
 
 ## Session State Update
 
-After human approval:
+After human approval, update state via the API client:
 
-```yaml
-current_phase: review
-checkpoints:
-  review:
-    status: approved  # Set by human
-    approved_by: "{human_name}"
-    timestamp: "{timestamp}"
-    artifacts:
-      - review-package-YD-{siman}-{seif}.md
-    checklist_complete: true
-    interactive_testing: passed
+```python
+mistaber_client.update_phase("review")
+mistaber_client.update_checkpoint("review", {
+    "status": "approved",  # Set by human
+    "approved_by": "{human_name}",
+    "timestamp": "{timestamp}",
+    "artifacts": [
+        "review-package-YD-{siman}-{seif}.md",
+    ],
+    "checklist_complete": True,
+    "interactive_testing": "passed",
+})
 ```
 
 ## Additional Resources

@@ -1,0 +1,33 @@
+# dashboard/backend/app/graphql/types/session_tests.py
+"""GraphQL types for session test operations."""
+
+import strawberry
+from typing import List, Optional
+from enum import Enum
+
+
+@strawberry.enum
+class SessionTestType(Enum):
+    """Type of session test file."""
+    QUERY = "query"   # .lp files — ASP scenarios
+    TEST = "test"     # .py files — pytest tests
+
+
+@strawberry.type
+class SessionTestResult:
+    """Result of running a session test."""
+    passed: bool
+    output: str
+    duration_ms: float
+    atoms: Optional[List[str]] = None  # For .lp files — derived atoms
+    error: Optional[str] = None
+    ran_at: str = ""  # ISO timestamp
+
+
+@strawberry.type
+class SessionTestFile:
+    """A test or query file in a session's artifacts."""
+    name: str
+    filename: str
+    type: SessionTestType
+    last_result: Optional[SessionTestResult] = None
