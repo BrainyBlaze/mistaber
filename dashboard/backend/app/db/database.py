@@ -10,7 +10,11 @@ from app.services.git_service import get_repo_root
 
 
 def get_database_url() -> str:
-    """Get database URL, creating .mistaber directory if needed."""
+    """Get database URL from environment, falling back to local SQLite."""
+    url = os.environ.get("DATABASE_URL")
+    if url:
+        return url
+    # Local dev fallback: SQLite in .mistaber/
     repo_root = get_repo_root()
     db_dir = Path(repo_root) / ".mistaber"
     db_dir.mkdir(exist_ok=True)
