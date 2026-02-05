@@ -2,7 +2,7 @@
 """Authentication service for user management."""
 
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional, Tuple
 
 from sqlalchemy import select
@@ -99,7 +99,7 @@ async def login_user(
         raise AuthError("Your account is pending approval. An administrator will activate it shortly.")
 
     # Update last login
-    user.last_login_at = datetime.utcnow()
+    user.last_login_at = datetime.now(timezone.utc)
     await db.commit()
 
     # Generate token
@@ -111,7 +111,8 @@ async def login_user(
 async def get_user_from_token(db: AsyncSession, token: str) -> Optional[User]:
     """Get user from JWT token.
 
-    Returns: User if token is valid, None otherwise
+    Returns: User if token is valid and user is active, None otherwise.
+    Blocked or pending users are rejected even with a valid JWT.
     """
     payload = decode_access_token(token)
     if not payload:
@@ -122,7 +123,10 @@ async def get_user_from_token(db: AsyncSession, token: str) -> Optional[User]:
         return None
 
     result = await db.execute(select(User).where(User.id == user_id))
-    return result.scalar_one_or_none()
+    user = result.scalar_one_or_none()
+    if user and user.status != "active":
+        return None
+    return user
 
 
 async def get_user_by_id(db: AsyncSession, user_id: str) -> Optional[User]:
