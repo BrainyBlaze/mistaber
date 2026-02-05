@@ -59,81 +59,75 @@ export function OntologyView() {
     URL.revokeObjectURL(url)
   }, [])
 
-  if (isLoading) {
-    return (
-      <div className="h-full flex items-center justify-center">
-        <div className="space-y-4 text-center">
-          <Skeleton className="h-64 w-96 mx-auto" />
-          <p className="text-sm text-muted-foreground">Loading ontology graph...</p>
-        </div>
-      </div>
-    )
-  }
-
-  if (isError) {
-    return (
-      <div className="h-full flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <Network className="size-12 mx-auto text-muted-foreground/50" />
-          <p className="text-destructive">Failed to load ontology graph</p>
-          <Button variant="outline" onClick={() => refetch()}>
-            <RefreshCw className="size-4 mr-2" /> Retry
-          </Button>
-        </div>
-      </div>
-    )
-  }
-
-  if (!graphData || graphData.nodes.length === 0) {
-    return (
-      <div className="h-full flex items-center justify-center">
-        <div className="text-center">
-          <Network className="size-12 mx-auto text-muted-foreground/50 mb-2" />
-          <p className="text-muted-foreground">No ontology data available</p>
-        </div>
-      </div>
-    )
-  }
+  const ready = !isLoading && !isError && graphData && graphData.nodes.length > 0
 
   return (
     <div className="h-full flex flex-col">
-      {/* Toolbar */}
-      <div className="p-2 border-b flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Network className="size-4 text-muted-foreground" />
-          <span className="text-sm font-medium">Ontology Graph</span>
-          <span className="text-xs text-muted-foreground">
-            {graphData.nodes.length} nodes · {graphData.links.length} edges
-          </span>
+      {/* Toolbar — only when data is ready */}
+      {ready && (
+        <div className="p-2 border-b flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Network className="size-4 text-muted-foreground" />
+            <span className="text-sm font-medium">Ontology Graph</span>
+            <span className="text-xs text-muted-foreground">
+              {graphData.nodes.length} nodes · {graphData.links.length} edges
+            </span>
+          </div>
+          <OntologyToolbar
+            onFitView={handleFitView}
+            onResetLayout={handleResetLayout}
+            onZoomIn={handleZoomIn}
+            onZoomOut={handleZoomOut}
+            onExportSvg={handleExportSvg}
+          />
         </div>
-        <OntologyToolbar
-          onFitView={handleFitView}
-          onResetLayout={handleResetLayout}
-          onZoomIn={handleZoomIn}
-          onZoomOut={handleZoomOut}
-          onExportSvg={handleExportSvg}
-        />
-      </div>
+      )}
 
-      {/* Graph canvas */}
+      {/* Container always renders so ResizeObserver attaches on mount */}
       <div ref={containerRef} className="flex-1 min-h-0 relative">
-        <ForceGraph
-          key={forceKey}
-          data={graphData}
-          width={width}
-          height={height}
-          selectedId={ontologySelection?.data
-            ? ('id' in ontologySelection.data ? ontologySelection.data.id : null)
-            : null}
-          onSelect={handleSelect}
-          domainFilter={ontologyDomainFilter}
-          searchQuery={ontologySearchQuery}
-        />
-
-        {/* Legend overlay */}
-        <div className="absolute bottom-3 left-3">
-          <OntologyLegend />
-        </div>
+        {isLoading ? (
+          <div className="h-full flex items-center justify-center">
+            <div className="space-y-4 text-center">
+              <Skeleton className="h-64 w-96 mx-auto" />
+              <p className="text-sm text-muted-foreground">Loading ontology graph...</p>
+            </div>
+          </div>
+        ) : isError ? (
+          <div className="h-full flex items-center justify-center">
+            <div className="text-center space-y-4">
+              <Network className="size-12 mx-auto text-muted-foreground/50" />
+              <p className="text-destructive">Failed to load ontology graph</p>
+              <Button variant="outline" onClick={() => refetch()}>
+                <RefreshCw className="size-4 mr-2" /> Retry
+              </Button>
+            </div>
+          </div>
+        ) : !graphData || graphData.nodes.length === 0 ? (
+          <div className="h-full flex items-center justify-center">
+            <div className="text-center">
+              <Network className="size-12 mx-auto text-muted-foreground/50 mb-2" />
+              <p className="text-muted-foreground">No ontology data available</p>
+            </div>
+          </div>
+        ) : (
+          <>
+            <ForceGraph
+              key={forceKey}
+              data={graphData}
+              width={width}
+              height={height}
+              selectedId={ontologySelection?.data
+                ? ('id' in ontologySelection.data ? ontologySelection.data.id : null)
+                : null}
+              onSelect={handleSelect}
+              domainFilter={ontologyDomainFilter}
+              searchQuery={ontologySearchQuery}
+            />
+            <div className="absolute top-2 right-2">
+              <OntologyLegend />
+            </div>
+          </>
+        )}
       </div>
     </div>
   )
