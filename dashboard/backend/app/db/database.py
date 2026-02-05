@@ -13,6 +13,11 @@ def get_database_url() -> str:
     """Get database URL from environment, falling back to local SQLite."""
     url = os.environ.get("DATABASE_URL")
     if url:
+        # Normalize scheme: DigitalOcean provides postgresql:// but we need asyncpg
+        if url.startswith("postgresql://"):
+            url = url.replace("postgresql://", "postgresql+asyncpg://", 1)
+        # asyncpg uses ssl= instead of sslmode=
+        url = url.replace("sslmode=require", "ssl=require")
         return url
     # Local dev fallback: SQLite in .mistaber/
     try:

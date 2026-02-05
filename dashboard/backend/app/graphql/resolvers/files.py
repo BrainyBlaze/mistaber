@@ -1,6 +1,7 @@
 # dashboard/backend/app/graphql/resolvers/files.py
 """Resolvers for file system queries - lists project files from multiple roots."""
 
+import os
 from pathlib import Path
 from typing import List, Optional
 
@@ -54,7 +55,9 @@ def _find_main_repo_root() -> Path:
     return Path(__file__).resolve().parent.parent.parent.parent.parent
 
 
-REPO_ROOT = _find_main_repo_root()
+# In Docker, MISTABER_ONTOLOGY=/app/mistaber/ontology → repo root is /app
+_ont = os.environ.get("MISTABER_ONTOLOGY")
+REPO_ROOT = Path(_ont).parent.parent if _ont else _find_main_repo_root()
 
 
 def _build_file_tree(

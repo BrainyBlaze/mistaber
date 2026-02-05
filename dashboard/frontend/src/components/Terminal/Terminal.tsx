@@ -100,16 +100,16 @@ function ActiveTerminal({ className, sessionId, isMaximized }: { className?: str
       }, delay)
     )
 
-    // Connect WebSocket - use same port as API
-    const apiBase = import.meta.env.VITE_API_BASE || 'http://localhost:8001/api'
-    const apiUrl = new URL(apiBase)
+    // Connect WebSocket - derive from current page origin
+    const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
+    const wsHost = window.location.host
     const token = useAuthStore.getState().token
 
     // Connect to session-specific terminal
     const wsPath = `/ws/terminal/${sessionId}`
     const wsUrl = token
-      ? `ws://${apiUrl.hostname}:${apiUrl.port}${wsPath}?token=${token}`
-      : `ws://${apiUrl.hostname}:${apiUrl.port}${wsPath}`
+      ? `${wsProtocol}//${wsHost}${wsPath}?token=${token}`
+      : `${wsProtocol}//${wsHost}${wsPath}`
     const ws = new WebSocket(wsUrl)
     wsRef.current = ws
 
