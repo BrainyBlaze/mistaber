@@ -2,6 +2,8 @@ services:
   frontend:
     build:
       context: dashboard/frontend
+      args:
+        - VITE_RECAPTCHA_SITE_KEY=${VITE_RECAPTCHA_SITE_KEY:-}
     ports:
       - "80:80"
     depends_on:
@@ -17,6 +19,10 @@ services:
       - JWT_SECRET_KEY
       - CLAUDE_TOKEN
       - CORS_ORIGINS
+      - SENDGRID_API_KEY
+      - SENDGRID_SENDER
+      - ADMIN_EMAIL
+      - RECAPTCHA_SECRET_KEY
       - MISTABER_ONTOLOGY=/app/mistaber/ontology
     volumes:
       - worktrees:/home/app/worktrees

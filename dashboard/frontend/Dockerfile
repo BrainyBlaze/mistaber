@@ -10,6 +10,8 @@ COPY . .
 # In Docker, nginx proxies /graphql to backend — use relative URL
 ENV VITE_GRAPHQL_URL=/graphql
 ENV VITE_GRAPHQL_ENDPOINT=/graphql
+ARG VITE_RECAPTCHA_SITE_KEY
+ENV VITE_RECAPTCHA_SITE_KEY=${VITE_RECAPTCHA_SITE_KEY}
 # Skip tsc type-checking (run separately in CI); just build with vite
 RUN npx vite build
 
