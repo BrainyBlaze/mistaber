@@ -12,10 +12,10 @@ const PREDICATE_COLOR = '#69c'
 const ENUM_COLOR = '#fc9'
 const DEFAULT_COLOR = '#eee'
 
-// Node sizes
-const SORT_RADIUS = 28
-const PREDICATE_RADIUS = 20
-const ENUM_RADIUS = 14
+// Node sizes (kept small so 100+ node graphs fit in compact viewports)
+const SORT_RADIUS = 18
+const PREDICATE_RADIUS = 13
+const ENUM_RADIUS = 9
 
 export function getNodeColor(nodeType: string, domain?: string): string {
   if (nodeType === 'predicate') return PREDICATE_COLOR

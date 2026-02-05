@@ -25,6 +25,12 @@ export function ForceGraph({
   const svgRef = useRef<SVGSVGElement>(null)
   const simulationRef = useRef<d3.Simulation<GraphNode, GraphLink> | null>(null)
 
+  // Refs so D3 closures always read the latest values without triggering rebuilds
+  const onSelectRef = useRef(onSelect)
+  onSelectRef.current = onSelect
+  const selectedIdRef = useRef(selectedId)
+  selectedIdRef.current = selectedId
+
   // Filter nodes based on domain filter and search
   const filteredData = useCallback((): ForceGraphData => {
     const search = searchQuery.trim().toLowerCase()
@@ -50,6 +56,8 @@ export function ForceGraph({
     return { nodes: filteredNodes, links: filteredLinks }
   }, [data, domainFilter, searchQuery])
 
+  // Main effect: build simulation + SVG elements.
+  // Does NOT depend on selectedId or onSelect — those use refs.
   useEffect(() => {
     if (!svgRef.current || width === 0 || height === 0) return
 
@@ -68,7 +76,7 @@ export function ForceGraph({
 
     // Zoom behavior
     const zoom = d3.zoom<SVGSVGElement, unknown>()
-      .scaleExtent([0.1, 4])
+      .scaleExtent([0.05, 6])
       .on('start', () => { isPanning = true })
       .on('zoom', (event) => {
         g.attr('transform', event.transform)
@@ -84,7 +92,7 @@ export function ForceGraph({
       .append('marker')
       .attr('id', 'arrowhead')
       .attr('viewBox', '0 -5 10 10')
-      .attr('refX', 20)
+      .attr('refX', 15)
       .attr('refY', 0)
       .attr('markerWidth', 6)
       .attr('markerHeight', 6)
@@ -93,14 +101,23 @@ export function ForceGraph({
       .attr('d', 'M0,-5L10,0L0,5')
       .attr('fill', '#888')
 
+    // Scale forces relative to the smaller viewport dimension so the layout
+    // stays compact even with many nodes in a small panel.
+    const span = Math.min(width, height)
+    const charge = -span * 0.12                    // ~-26 for 219px height
+    const linkDist = Math.max(15, span * 0.12)     // ~26
+
     // Force simulation
     const simulation = d3.forceSimulation<GraphNode>(nodes)
       .force('link', d3.forceLink<GraphNode, GraphLink>(links)
         .id((d) => d.id)
-        .distance(100))
-      .force('charge', d3.forceManyBody().strength(-300))
+        .distance(linkDist))
+      .force('charge', d3.forceManyBody().strength(charge))
       .force('center', d3.forceCenter(width / 2, height / 2))
-      .force('collide', d3.forceCollide<GraphNode>().radius((d) => d.radius + 10))
+      .force('collide', d3.forceCollide<GraphNode>().radius((d) => d.radius + 2))
+      // Pull stray nodes toward center so disconnected sub-graphs don't fly away
+      .force('x', d3.forceX(width / 2).strength(0.05))
+      .force('y', d3.forceY(height / 2).strength(0.05))
 
     simulationRef.current = simulation
 
@@ -117,6 +134,7 @@ export function ForceGraph({
 
     // Draw nodes
     const node = g.append('g')
+      .attr('class', 'nodes')
       .selectAll<SVGGElement, GraphNode>('g')
       .data(nodes)
       .join('g')
@@ -152,17 +170,17 @@ export function ForceGraph({
     node.append('text')
       .text((d) => d.label)
       .attr('text-anchor', 'middle')
-      .attr('dy', (d) => d.radius + 14)
+      .attr('dy', (d) => d.radius + 10)
       .attr('font-size', (d) => d.nodeType === 'enum' ? '9px' : '11px')
       .attr('fill', 'currentColor')
       .attr('class', 'select-none pointer-events-none')
 
-    // Click handler
+    // Click handler — reads from ref so it always has the latest callback
     node.on('click', (event, d) => {
       event.stopPropagation()
-      if (d.sortData) onSelect({ type: 'sort', data: d.sortData })
-      else if (d.predicateData) onSelect({ type: 'predicate', data: d.predicateData })
-      else if (d.enumData) onSelect({ type: 'enum', data: d.enumData })
+      if (d.sortData) onSelectRef.current({ type: 'sort', data: d.sortData })
+      else if (d.predicateData) onSelectRef.current({ type: 'predicate', data: d.predicateData })
+      else if (d.enumData) onSelectRef.current({ type: 'enum', data: d.enumData })
     })
 
     // Hover: highlight neighbors
@@ -190,7 +208,7 @@ export function ForceGraph({
 
     // Click background to deselect (but not during pan)
     svg.on('click', () => {
-      if (!isPanning) onSelect(null)
+      if (!isPanning) onSelectRef.current(null)
     })
 
     // Drag behavior
@@ -213,11 +231,6 @@ export function ForceGraph({
 
     node.call(drag)
 
-    // Highlight selected node
-    node.select('circle, rect')
-      .attr('stroke', (d) => d.id === selectedId ? '#f59e0b' : '#fff')
-      .attr('stroke-width', (d) => d.id === selectedId ? 3 : 1.5)
-
     // Tick
     simulation.on('tick', () => {
       link
@@ -237,7 +250,7 @@ export function ForceGraph({
         const padding = 40
         const fullWidth = bounds.width + padding * 2
         const fullHeight = bounds.height + padding * 2
-        const scale = Math.min(width / fullWidth, height / fullHeight, 1)
+        const scale = Math.min(width / fullWidth, height / fullHeight, 1.5)
         const tx = (width - bounds.width * scale) / 2 - bounds.x * scale
         const ty = (height - bounds.height * scale) / 2 - bounds.y * scale
         svg.transition().duration(500).call(
@@ -250,7 +263,16 @@ export function ForceGraph({
     return () => {
       simulation.stop()
     }
-  }, [filteredData, width, height, selectedId, onSelect])
+  }, [filteredData, width, height])
+
+  // Lightweight effect: update selection highlight without rebuilding the graph
+  useEffect(() => {
+    if (!svgRef.current) return
+    const svg = d3.select(svgRef.current)
+    svg.selectAll<SVGGElement, GraphNode>('.nodes g').select('circle, rect')
+      .attr('stroke', (d) => d.id === selectedId ? '#f59e0b' : '#fff')
+      .attr('stroke-width', (d) => d.id === selectedId ? 3 : 1.5)
+  }, [selectedId])
 
   return (
     <svg
