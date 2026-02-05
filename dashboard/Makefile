@@ -1,5 +1,5 @@
 # dashboard/Makefile
-.PHONY: all test test-backend test-frontend test-e2e dev build clean install typecheck
+.PHONY: all test test-backend test-frontend test-e2e dev build clean install typecheck docker-up docker-down
 
 # Default target - run all tests
 all: test
@@ -26,9 +26,9 @@ test-e2e:
 # Development servers
 dev:
 	@echo "Starting development servers..."
-	@echo "Backend: http://localhost:8000"
+	@echo "Backend: http://localhost:8001"
 	@echo "Frontend: http://localhost:5173"
-	(cd api && uvicorn main:app --reload --port 8000) & \
+	(cd backend && uvicorn app.main:app --reload --port 8001) & \
 	(cd frontend && npm run dev) & \
 	wait
 
@@ -51,3 +51,10 @@ install:
 # TypeScript type checking
 typecheck:
 	cd frontend && npm run typecheck
+
+# Docker targets (run from repo root)
+docker-up:
+	cd .. && docker compose up --build -d
+
+docker-down:
+	cd .. && docker compose down
