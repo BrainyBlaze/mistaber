@@ -1,0 +1,65 @@
+# Mistaber Dashboard Backend
+# Full encoding toolchain: Clingo, asprin, xclingo, tmux, git, Claude Code CLI
+
+FROM python:3.11-slim-bookworm AS base
+
+# System dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tmux \
+    git \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Node.js (for Claude Code CLI)
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+    && apt-get install -y --no-install-recommends nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+# Claude Code CLI
+RUN npm install -g @anthropic-ai/claude-code
+
+# Create app user
+RUN useradd -m -s /bin/bash app
+WORKDIR /app
+
+# Python dependencies: mistaber engine + dashboard backend
+COPY pyproject.toml ./
+COPY mistaber/ ./mistaber/
+RUN pip install --no-cache-dir -e ".[dev,explain,dashboard]"
+
+# Dashboard backend dependencies
+COPY dashboard/backend/requirements.txt ./dashboard/backend/
+RUN pip install --no-cache-dir -r dashboard/backend/requirements.txt
+
+# Copy dashboard backend code
+COPY dashboard/backend/ ./dashboard/backend/
+
+# Copy ontology files
+COPY mistaber/ontology/ ./mistaber/ontology/
+
+# Copy mistaber-skills plugin for Claude Code
+COPY marketplace/plugins/mistaber-skills/ ./mistaber-skills/
+
+# Copy entrypoint
+COPY docker/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+# Alembic config
+COPY dashboard/backend/alembic.ini ./dashboard/backend/
+
+# Create directories for worktrees and Claude config
+RUN mkdir -p /home/app/worktrees /home/app/.claude \
+    && chown -R app:app /home/app /app
+
+USER app
+
+# Pre-install mistaber-skills plugin config
+# (actual auth happens at runtime via entrypoint)
+RUN mkdir -p /home/app/.claude/plugins
+
+ENV PYTHONPATH=/app:/app/dashboard/backend
+ENV MISTABER_ONTOLOGY=/app/mistaber/ontology
+
+EXPOSE 8001
+
+ENTRYPOINT ["/entrypoint.sh"]
