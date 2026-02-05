@@ -15,8 +15,12 @@ def get_database_url() -> str:
     if url:
         return url
     # Local dev fallback: SQLite in .mistaber/
-    repo_root = get_repo_root()
-    db_dir = Path(repo_root) / ".mistaber"
+    try:
+        repo_root = get_repo_root()
+        db_dir = Path(repo_root) / ".mistaber"
+    except RuntimeError:
+        # No git repo (e.g. Docker container) — use home dir
+        db_dir = Path.home() / ".mistaber"
     db_dir.mkdir(exist_ok=True)
     db_path = db_dir / "dashboard.db"
     return f"sqlite+aiosqlite:///{db_path}"
