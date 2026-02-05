@@ -7,6 +7,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# In Docker, nginx proxies /graphql to backend — use relative URL
+ENV VITE_GRAPHQL_URL=/graphql
+ENV VITE_GRAPHQL_ENDPOINT=/graphql
 # Skip tsc type-checking (run separately in CI); just build with vite
 RUN npx vite build
 
