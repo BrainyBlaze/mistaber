@@ -9,9 +9,6 @@ import sys
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from slowapi import Limiter, _rate_limit_exceeded_handler
-from slowapi.errors import RateLimitExceeded
-from slowapi.util import get_remote_address
 from starlette.requests import Request
 from starlette.websockets import WebSocket
 from strawberry.fastapi import GraphQLRouter
@@ -34,9 +31,6 @@ if "postgresql" in _db_url:
         print("FATAL: JWT_SECRET_KEY must be at least 32 characters in production. "
               "Generate one with: openssl rand -hex 32", file=sys.stderr)
         sys.exit(1)
-
-limiter = Limiter(key_func=get_remote_address)
-
 
 async def get_context(request: Request = None, websocket: WebSocket = None) -> dict:
     """Extract authentication token from request headers."""
@@ -62,9 +56,6 @@ app = FastAPI(
     description="GraphQL API for the Mistaber validation dashboard",
     version="1.0.0",
 )
-
-app.state.limiter = limiter
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 # Rate limiting middleware (added before CORS so it runs first)
 app.add_middleware(GraphQLRateLimitMiddleware)

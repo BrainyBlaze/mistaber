@@ -7,6 +7,8 @@ async def verify_recaptcha(token: str) -> bool:
     secret = os.environ.get("RECAPTCHA_SECRET_KEY")
     if not secret:
         return True  # Local dev: skip verification
+    if not token:
+        return False
     try:
         async with httpx.AsyncClient() as client:
             resp = await client.post(
