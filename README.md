@@ -124,6 +124,7 @@ print(explanation["tree"])
 | **Reference** | Developers | [Python API](https://brainyblaze.github.io/mistraber/reference/api/) |
 | **Formal Foundations** | Researchers | [Modal Logic](https://brainyblaze.github.io/mistraber/explanation/formal/modal-logic/) |
 | **Architecture** | Developers | [System Overview](https://brainyblaze.github.io/mistraber/explanation/architecture/system-overview/) |
+| **Dashboard** | Encoders | [Dashboard User Guide](https://brainyblaze.github.io/mistraber/dashboard/) |
 | **Encoding Guide** | Contributors | [Encoding Workflow](https://brainyblaze.github.io/mistraber/encoding/) |
 | **Plugin** | Contributors | [Plugin Documentation](https://brainyblaze.github.io/mistraber/plugin/) |
 
@@ -178,6 +179,26 @@ claude "Help me encode YD 87:3 (fish and dairy)"
 ```
 
 📚 **[Plugin Documentation](https://brainyblaze.github.io/mistraber/plugin/)**
+
+---
+
+## Dashboard IDE
+
+🖥️ **[ide.mistaber.ai](https://ide.mistaber.ai)**
+
+Mistaber includes a browser-based IDE for encoding halacha. The dashboard provides a complete encoding workbench with session management, ontology visualization, coverage tracking, and an integrated terminal — all in one interface.
+
+| Feature | Description |
+|---------|-------------|
+| **Session Management** | 5-phase workflow tracking with checkpoints and phase timeline |
+| **Ontology Graph** | Interactive force-directed visualization of sorts, predicates, and enums |
+| **Coverage Heatmap** | Seif-level encoding progress with quality metrics |
+| **Code Editor** | Monaco editor with Clingo/LP syntax highlighting |
+| **Terminal** | Per-session tmux terminal with Claude Code agent |
+| **Query Executor** | Run ASP queries and explore derivation proofs |
+| **Validation Views** | Proof trees, narrative explanations, side-by-side source comparison |
+
+📚 **[Dashboard User Guide](https://brainyblaze.github.io/mistraber/dashboard/)**
 
 ---
 
