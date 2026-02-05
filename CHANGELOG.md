@@ -14,6 +14,34 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [0.3.3] - 2026-02-05
+
+### Added
+
+- **Docker deployment** for DigitalOcean droplet with managed Postgres
+  - Multi-stage frontend Dockerfile (Node build → Nginx reverse proxy)
+  - Backend Dockerfile with full encoding toolchain (clingo, asprin, xclingo, tmux, Claude Code CLI)
+  - Docker Compose orchestration (frontend + backend, external managed DB)
+  - Nginx reverse proxy for GraphQL, WebSocket, REST API, and SPA fallback
+  - Entrypoint with Claude Code shared subscription auth (`claude setup-token`)
+  - Alembic migrations run automatically at container startup
+- Environment-driven configuration
+  - `DATABASE_URL` with automatic scheme normalization (postgresql → asyncpg)
+  - `CORS_ORIGINS` for configurable CORS policy
+  - `JWT_SECRET_KEY` for production token signing
+  - `CLAUDE_TOKEN` for shared Claude Code subscription
+- `.env.example` template for deployment configuration
+
+### Fixed
+
+- DateTime columns now use `timezone=True` for Postgres compatibility
+- Frontend URLs derive from `window.location.origin` instead of hardcoded localhost
+- WebSocket terminal connects through nginx proxy in containerized deployments
+- File explorer and tests panel resolve `REPO_ROOT` via `MISTABER_ONTOLOGY` env var in Docker
+- Makefile `dev` target points to correct `backend/` path and port 8001
+
+---
+
 ## [0.3.2] - 2026-02-05
 
 ### Added
