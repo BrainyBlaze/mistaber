@@ -15,7 +15,10 @@ Before invoking this skill:
 1. Corpus-prep checkpoint MUST be approved
 2. Load approved corpus artifacts (sources YAML)
 3. Load ontology context (predicates, sorts, worlds)
-4. Session state shows `corpus-prep.status: approved`
+4. Verify via `mistaber_client.get_state()` that `corpus-prep` status is `approved`
+
+> **Environment:** The API client is configured via environment variables:
+> `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
 
 ## Phase A: Encoding Context Initialization
 
@@ -582,27 +585,21 @@ Before requesting human approval, verify:
 
 ## Session State Update
 
-After completing encoding:
+After completing encoding, update state via the API client:
 
-```yaml
-current_phase: hll-encode
-checkpoints:
-  hll-encode:
-    status: pending_review
-    artifacts:
-      # Shared definitions
-      - path: mistaber/ontology/corpus/yd_87/base.lp
-        type: shared_definitions
-      # World-specific rules
-      - path: mistaber/ontology/worlds/mechaber.lp
-        rules_count: 4
-        world: mechaber
-      - path: mistaber/ontology/worlds/rema.lp
-        rules_count: 4
-        world: rema
-      - encoding-report-YD-87-3.md
-      - encoding-mapping-YD-87-3.yaml
-      - encoding-validation-YD-87-3.yaml
+```python
+mistaber_client.update_phase("hll-encode")
+mistaber_client.update_checkpoint("hll-encode", {
+    "status": "pending_review",
+    "artifacts": [
+        {"path": "mistaber/ontology/corpus/yd_87/base.lp", "type": "shared_definitions"},
+        {"path": "mistaber/ontology/worlds/mechaber.lp", "rules_count": 4, "world": "mechaber"},
+        {"path": "mistaber/ontology/worlds/rema.lp", "rules_count": 4, "world": "rema"},
+        "encoding-report-YD-87-3.md",
+        "encoding-mapping-YD-87-3.yaml",
+        "encoding-validation-YD-87-3.yaml",
+    ],
+})
 ```
 
 ## Additional Resources

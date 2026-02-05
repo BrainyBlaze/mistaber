@@ -10,6 +10,22 @@
 
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
+import type {
+  OntologySortNode,
+  OntologyPredicateNode,
+  OntologyEnumNode,
+  OntologyGraphEdge,
+} from '@/lib/graphql-operations'
+
+// Ontology visualizer selection — discriminated union for the currently selected element
+export type OntologySelection =
+  | { type: 'sort'; data: OntologySortNode }
+  | { type: 'predicate'; data: OntologyPredicateNode }
+  | { type: 'enum'; data: OntologyEnumNode }
+  | { type: 'edge'; data: OntologyGraphEdge }
+  | null
+
+export type BottomTab = 'terminal' | 'output'
 
 export interface QueryHistoryItem {
   id: string
@@ -28,6 +44,10 @@ interface DashboardState {
   currentReference: string
   setCurrentReference: (reference: string) => void
 
+  // Active session for terminal connection
+  activeSessionId: string | null
+  setActiveSessionId: (sessionId: string | null) => void
+
   // Query history (persisted)
   queryHistory: QueryHistoryItem[]
   addToHistory: (item: Omit<QueryHistoryItem, "id" | "timestamp">) => void
@@ -38,10 +58,26 @@ interface DashboardState {
   toggleSidebar: () => void
   terminalCollapsed: boolean
   toggleTerminal: () => void
+  terminalMaximized: boolean
+  toggleTerminalMaximize: () => void
+  activeBottomTab: BottomTab
+  setActiveBottomTab: (tab: BottomTab) => void
 
   // Save tracking
   lastSavedAt: number | null
   setLastSavedAt: (ts: number) => void
+
+  // Coverage navigation
+  selectedCoverageSection: string | null
+  setSelectedCoverageSection: (sectionId: string | null) => void
+
+  // Ontology visualizer state (transient — not persisted)
+  ontologySelection: OntologySelection
+  setOntologySelection: (element: OntologySelection) => void
+  ontologyDomainFilter: Set<string>
+  setOntologyDomainFilter: (filter: Set<string>) => void
+  ontologySearchQuery: string
+  setOntologySearchQuery: (query: string) => void
 }
 
 export const useDashboardStore = create<DashboardState>()(
@@ -54,6 +90,10 @@ export const useDashboardStore = create<DashboardState>()(
       // Encoding reference
       currentReference: "YD 87:3",
       setCurrentReference: (reference) => set({ currentReference: reference }),
+
+      // Active session for terminal connection
+      activeSessionId: null,
+      setActiveSessionId: (sessionId) => set({ activeSessionId: sessionId }),
 
       // Query history
       queryHistory: [],
@@ -76,10 +116,27 @@ export const useDashboardStore = create<DashboardState>()(
       terminalCollapsed: false,
       toggleTerminal: () =>
         set((state) => ({ terminalCollapsed: !state.terminalCollapsed })),
+      terminalMaximized: false,
+      toggleTerminalMaximize: () =>
+        set((state) => ({ terminalMaximized: !state.terminalMaximized })),
+      activeBottomTab: 'terminal' as BottomTab,
+      setActiveBottomTab: (tab) => set({ activeBottomTab: tab }),
 
       // Save tracking
       lastSavedAt: null,
       setLastSavedAt: (ts) => set({ lastSavedAt: ts }),
+
+      // Coverage navigation
+      selectedCoverageSection: null,
+      setSelectedCoverageSection: (sectionId) => set({ selectedCoverageSection: sectionId }),
+
+      // Ontology visualizer state (transient — not persisted)
+      ontologySelection: null,
+      setOntologySelection: (element) => set({ ontologySelection: element }),
+      ontologyDomainFilter: new Set(['physical', 'normative', 'classification']),
+      setOntologyDomainFilter: (filter) => set({ ontologyDomainFilter: filter }),
+      ontologySearchQuery: '',
+      setOntologySearchQuery: (query) => set({ ontologySearchQuery: query }),
     }),
     {
       name: "mistaber-dashboard",
@@ -89,6 +146,8 @@ export const useDashboardStore = create<DashboardState>()(
         sidebarCollapsed: state.sidebarCollapsed,
         terminalCollapsed: state.terminalCollapsed,
         lastSavedAt: state.lastSavedAt,
+        activeSessionId: state.activeSessionId,
+        selectedCoverageSection: state.selectedCoverageSection,
       }),
     }
   )

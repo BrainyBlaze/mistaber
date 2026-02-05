@@ -17,7 +17,10 @@ Before invoking this skill:
    - Shared definitions in `mistaber/ontology/corpus/yd_{siman}/base.lp`
    - World-specific rules in `mistaber/ontology/worlds/*.lp`
 3. Encoding report and mapping artifacts exist
-4. Session state shows `hll-encode.status: approved`
+4. Verify via `mistaber_client.get_state()` that `hll-encode` status is `approved`
+
+> **Environment:** The API client is configured via environment variables:
+> `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
 
 ## Phase A: Compilation Validation
 
@@ -285,7 +288,62 @@ context_tests:
     expected: "lenient ruling"
 ```
 
-## Phase D: Query Verification
+## Phase D: Generate Runnable Test Files
+
+After defining test scenarios in the YAML spec, generate runnable files in `.mistaber-artifacts/tests/` for dashboard integration:
+
+### .lp Scenario Files
+
+For each test group (positive, negative, machloket), generate a standalone `.lp` file:
+
+**Naming:** `scenario_<group>_<siman>_<seif>.lp`
+
+```prolog
+% scenario_pos_87_3.lp — Positive tests for YD 87:3
+% Auto-generated from test-scenarios-YD-87-3.yaml
+
+% Setup facts
+food(beef_steak).
+food_type(beef_steak, beheima).
+food(cow_milk).
+food_type(cow_milk, chalav).
+mixture(beef_milk_mix).
+contains(beef_milk_mix, beef_steak).
+contains(beef_milk_mix, cow_milk).
+
+% Expected: issur(achila, beef_milk_mix, d_oraita) should be derivable
+```
+
+### Pytest Files
+
+Generate a single pytest file per seif:
+
+**Naming:** `test_yd_<siman>_<seif>.py`
+
+```python
+"""Integration tests for YD {siman}:{seif} encoding."""
+from pathlib import Path
+from mistaber.engine import HsrsEngine
+
+ONTOLOGY = Path("mistaber/ontology")
+
+def test_positive_basar_bechalav():
+    engine = HsrsEngine(ONTOLOGY, default_world="base")
+    facts = "food(beef). food_type(beef, beheima). food(milk). food_type(milk, chalav). mixture(m). contains(m, beef). contains(m, milk)."
+    result = engine.analyze(facts)
+    atoms = [str(a) for a in result.get("atoms", [])]
+    assert any("issur" in a for a in atoms)
+```
+
+### Result Persistence
+
+After running tests (via dashboard or manually), results are saved as JSON sidecars:
+- `scenario_pos_87_3.json` — last run output, pass/fail, atoms
+- `test_yd_87_3.json` — last pytest output, pass/fail, duration
+
+The agent can read these `.json` files to check previous results without re-running.
+
+## Phase E: Query Verification
 
 ### Step 1: Engine API Testing
 
@@ -339,7 +397,7 @@ avg_query_time = elapsed / 100
 assert avg_query_time < 0.1, f"Query too slow: {avg_query_time}s"
 ```
 
-## Phase E: Validation Report
+## Phase F: Validation Report
 
 Generate comprehensive validation report.
 
@@ -459,21 +517,23 @@ Before requesting human approval, verify:
 
 ## Session State Update
 
-After completing validation:
+After completing validation, update state via the API client:
 
-```yaml
-current_phase: validate
-checkpoints:
-  validate:
-    status: pending_review
-    artifacts:
-      - validation-report-YD-{siman}-{seif}.md
-      - validation-results-YD-{siman}-{seif}.yaml
-      - test-scenarios-YD-{siman}-{seif}.yaml
-    test_summary:
-      total: 25
-      passed: 25
-      failed: 0
+```python
+mistaber_client.update_phase("validate")
+mistaber_client.update_checkpoint("validate", {
+    "status": "pending_review",
+    "artifacts": [
+        "validation-report-YD-{siman}-{seif}.md",
+        "validation-results-YD-{siman}-{seif}.yaml",
+        "test-scenarios-YD-{siman}-{seif}.yaml",
+    ],
+    "test_summary": {
+        "total": 25,
+        "passed": 25,
+        "failed": 0,
+    },
+})
 ```
 
 ## Additional Resources

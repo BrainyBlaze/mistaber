@@ -1,6 +1,7 @@
 import Editor, { type OnMount } from '@monaco-editor/react'
 import { useCallback, useRef } from 'react'
 import type { editor } from 'monaco-editor'
+import { useSettingsStore } from '@/stores/settingsStore'
 
 interface MonacoEditorProps {
   value: string
@@ -27,6 +28,7 @@ export function MonacoEditor({
   readOnly = false,
 }: MonacoEditorProps) {
   const editorRef = useRef<editor.IStandaloneCodeEditor | null>(null)
+  const settings = useSettingsStore((s) => s.editor)
 
   const handleMount: OnMount = useCallback((editor, monaco) => {
     editorRef.current = editor
@@ -63,13 +65,14 @@ export function MonacoEditor({
       theme="vs-dark"
       options={{
         readOnly,
-        minimap: { enabled: false },
-        fontSize: 14,
+        minimap: { enabled: settings.minimap },
+        fontSize: settings.fontSize,
         fontFamily: 'JetBrains Mono, Menlo, Monaco, monospace',
-        lineNumbers: 'on',
+        lineNumbers: settings.lineNumbers ? 'on' : 'off',
         scrollBeyondLastLine: false,
         automaticLayout: true,
-        tabSize: 2,
+        tabSize: settings.tabSize,
+        wordWrap: settings.wordWrap ? 'on' : 'off',
       }}
     />
   )

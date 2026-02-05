@@ -7,7 +7,7 @@ sys.path.insert(0, '/home/dev/prj/hsrs')
 
 def test_full_query_workflow():
     """Test complete workflow: health -> predicates -> query."""
-    from dashboard.api.main import app
+    from app.main import app
     client = TestClient(app)
 
     # 1. Check health via GraphQL
@@ -42,51 +42,93 @@ def test_full_query_workflow():
 
 
 def test_session_workflow():
-    """Test session creation and phase advancement."""
-    from dashboard.api.main import app
+    """Test session creation and phase advancement with authentication."""
+    from app.main import app
+    from unittest.mock import patch, MagicMock
+    import uuid
+
     client = TestClient(app)
 
-    # Clear any existing sessions
-    from app.graphql.resolvers.session import clear_sessions
-    clear_sessions()
+    # Use unique username/email to avoid conflicts
+    unique_suffix = uuid.uuid4().hex[:8]
+    username = f"sessiontest_{unique_suffix}"
+    email = f"session_{unique_suffix}@test.com"
 
-    # 1. Create session
-    response = client.post("/graphql", json={
-        "query": '''
-        mutation {
-            createSession(seif: "YD_89_1") {
-                id
-                seif
-                phase
-            }
-        }
-        '''
-    })
-    assert response.status_code == 200
-    session = response.json()["data"]["createSession"]
-    assert session["seif"] == "YD_89_1"
-    assert session["phase"] == "CORPUS_PREP"
-    session_id = session["id"]
-
-    # 2. Advance phase
+    # 1. Register a user
     response = client.post("/graphql", json={
         "query": f'''
         mutation {{
-            advancePhase(sessionId: "{session_id}") {{
-                id
-                phase
+            register(username: "{username}", email: "{email}", password: "password123") {{
+                token
+                user {{ id username }}
             }}
         }}
         '''
     })
     assert response.status_code == 200
-    session = response.json()["data"]["advancePhase"]
-    assert session["phase"] == "HLL_ENCODE"
+    auth_data = response.json()["data"]["register"]
+    assert auth_data["token"] is not None
+    token = auth_data["token"]
+
+    # Mock git service to avoid actual git operations
+    mock_result = MagicMock()
+    mock_result.success = True
+    mock_result.branch_name = "test-branch"
+    mock_result.worktree_path = "/tmp/test-worktree"
+    mock_result.error = None
+
+    with patch("app.graphql.resolvers.session.create_session_worktree", return_value=mock_result):
+        # 2. Create session (with auth header)
+        response = client.post(
+            "/graphql",
+            json={
+                "query": '''
+                mutation {
+                    createSession(seif: "YD_89_1") {
+                        id
+                        seif
+                        phase
+                    }
+                }
+                '''
+            },
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        assert response.status_code == 200
+        data = response.json()
+        assert data.get("errors") is None, f"GraphQL errors: {data.get('errors')}"
+        session = data["data"]["createSession"]
+        assert session is not None, "createSession returned None - auth may have failed"
+        assert session["seif"] == "YD_89_1"
+        assert session["phase"] == "CORPUS_PREP"
+        session_id = session["id"]
+
+        # 3. Advance phase
+        response = client.post(
+            "/graphql",
+            json={
+                "query": f'''
+                mutation {{
+                    advancePhase(sessionId: "{session_id}") {{
+                        id
+                        phase
+                    }}
+                }}
+                '''
+            },
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        assert response.status_code == 200
+        data = response.json()
+        assert data.get("errors") is None, f"GraphQL errors: {data.get('errors')}"
+        session = data["data"]["advancePhase"]
+        assert session is not None, "advancePhase returned None"
+        assert session["phase"] == "HLL_ENCODE"
 
 
 def test_coverage_query():
     """Test coverage report query."""
-    from dashboard.api.main import app
+    from app.main import app
     client = TestClient(app)
 
     response = client.post("/graphql", json={

@@ -8,35 +8,22 @@ Purpose: Require review approval before committing ontology changes.
 This hook:
 1. Detects git commit commands
 2. Checks if ontology files are staged
-3. BLOCKS commit if review checkpoint not approved
+3. BLOCKS commit if review checkpoint not approved (via dashboard API)
+4. Fail-safe: blocks if API is unreachable
 """
 
 import json
+import os
 import re
 import subprocess
 import sys
-from pathlib import Path
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "lib"))
 
 try:
-    import yaml
+    import mistaber_client
 except ImportError:
-    yaml = None
-
-
-def load_session_state() -> dict | None:
-    """Load existing session state."""
-    session_path = Path(".mistaber-session.yaml")
-    if not session_path.exists():
-        return None
-
-    if yaml is None:
-        return None
-
-    try:
-        with open(session_path, "r") as f:
-            return yaml.safe_load(f)
-    except Exception:
-        return None
+    mistaber_client = None
 
 
 def parse_bash_command(tool_input: str) -> str:
@@ -96,6 +83,59 @@ def get_staged_ontology_files() -> list[str]:
         return []
 
 
+def check_review_status() -> dict | None:
+    """Check review checkpoint status via the API.
+
+    Returns:
+        Dict with 'review' and 'validate' status, or None if API unreachable.
+    """
+    if mistaber_client is None:
+        return None
+
+    try:
+        review_cp = mistaber_client.get_checkpoint("review")
+        validate_cp = mistaber_client.get_checkpoint("validate")
+
+        if review_cp is None and validate_cp is None:
+            return None
+
+        return {
+            "review": review_cp.get("status", "not_started") if review_cp else "not_started",
+            "validate": validate_cp.get("status", "not_started") if validate_cp else "not_started",
+            "corpus-prep": "unknown",
+            "hll-encode": "unknown",
+        }
+    except Exception:
+        return None
+
+
+def check_full_status() -> dict | None:
+    """Check all checkpoint statuses via the API for display purposes.
+
+    Returns:
+        Dict with all checkpoint statuses, or None if API unreachable.
+    """
+    if mistaber_client is None:
+        return None
+
+    try:
+        state = mistaber_client.get_state()
+        if state is None:
+            return None
+
+        checkpoints = state.get("checkpoints", {})
+        # Handle list format from API
+        if isinstance(checkpoints, list):
+            checkpoints = {cp["phase"]: cp for cp in checkpoints}
+
+        return {
+            name: data.get("status", "not_started")
+            for name, data in checkpoints.items()
+        }
+    except Exception:
+        return None
+
+
 def main():
     """Main hook execution."""
     tool_input = sys.argv[1] if len(sys.argv) > 1 else "{}"
@@ -115,33 +155,27 @@ def main():
         print(json.dumps(output))
         return 0
 
-    # Ontology files are being committed - check review approval
-    session = load_session_state()
+    # Ontology files are being committed - check review approval via API
+    statuses = check_review_status()
 
-    if session is None:
-        # No session - block
+    if statuses is None:
+        # API unreachable - fail-safe: block the commit
         ontology_files = get_staged_ontology_files()
         output["continue"] = False
         output["message"] = (
-            "🚫 **BLOCKED: No Active Encoding Session**\n\n"
-            "Cannot commit ontology files without approved encoding session.\n\n"
+            "BLOCKED: Cannot Verify Review Status\n\n"
+            "Cannot commit ontology files: the Mistaber dashboard API is unreachable.\n"
+            "Review approval must be verified before committing.\n\n"
             f"**Staged ontology files:**\n"
-            f"{chr(10).join('  • ' + f for f in ontology_files)}\n\n"
-            "The encoding workflow requires:\n"
-            "1. Corpus preparation → approval\n"
-            "2. HLL encoding → approval\n"
-            "3. Validation → approval\n"
-            "4. Review → approval\n"
-            "5. Then commit\n\n"
-            'Start with: "Prepare corpus for YD {siman}:{seif}"'
+            f"{chr(10).join('  - ' + f for f in ontology_files)}\n\n"
+            "Ensure the dashboard is running and MISTABER_SESSION_ID is set,\n"
+            "then try again."
         )
         print(json.dumps(output))
         return 1
 
-    # Check checkpoint status
-    checkpoints = session.get("checkpoints", {})
-    review_status = checkpoints.get("review", {}).get("status", "not_started")
-    validate_status = checkpoints.get("validate", {}).get("status", "not_started")
+    review_status = statuses.get("review", "not_started")
+    validate_status = statuses.get("validate", "not_started")
 
     if review_status != "approved":
         ontology_files = get_staged_ontology_files()
@@ -152,17 +186,20 @@ def main():
         else:
             missing = "review"
 
+        # Get full status for display
+        full_statuses = check_full_status() or statuses
+
         output["continue"] = False
         output["message"] = (
-            f"🚫 **BLOCKED: {missing.title()} Not Approved**\n\n"
+            f"BLOCKED: {missing.title()} Not Approved\n\n"
             f"Cannot commit ontology files without approved {missing}.\n\n"
             f"**Staged ontology files:**\n"
-            f"{chr(10).join('  • ' + f for f in ontology_files)}\n\n"
+            f"{chr(10).join('  - ' + f for f in ontology_files)}\n\n"
             f"**Current checkpoint status:**\n"
-            f"  • corpus-prep: {checkpoints.get('corpus-prep', {}).get('status', 'not_started')}\n"
-            f"  • hll-encode: {checkpoints.get('hll-encode', {}).get('status', 'not_started')}\n"
-            f"  • validate: {validate_status}\n"
-            f"  • review: {review_status}\n\n"
+            f"  - corpus-prep: {full_statuses.get('corpus-prep', 'not_started')}\n"
+            f"  - hll-encode: {full_statuses.get('hll-encode', 'not_started')}\n"
+            f"  - validate: {full_statuses.get('validate', validate_status)}\n"
+            f"  - review: {review_status}\n\n"
             "Complete the remaining checkpoints before committing."
         )
         print(json.dumps(output))
@@ -171,7 +208,7 @@ def main():
     # All checkpoints approved - allow commit
     ontology_files = get_staged_ontology_files()
     output["message"] = (
-        f"✅ Git commit guard: Review approved\n"
+        f"Git commit guard: Review approved\n"
         f"   Committing {len(ontology_files)} ontology file(s)"
     )
     print(json.dumps(output))

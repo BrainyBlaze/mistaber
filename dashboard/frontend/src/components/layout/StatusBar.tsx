@@ -1,13 +1,12 @@
 /**
  * Persistent status bar displayed at the bottom of the application.
  *
- * Shows live engine status, atom count, current world context,
- * current reference, response time, and last save timestamp.
+ * Shows live engine status, atom count, response time, and last save timestamp.
  * Polls engine health every 30s via the useHealth hook.
  */
 
 import { useEffect, useState } from "react"
-import { useHealth } from "@/hooks/useEngine"
+import { useHealth } from "@/hooks/useGraphQL"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import {
   Tooltip,
@@ -122,36 +121,6 @@ function AtomCount({ count }: { count: number }) {
 }
 
 /**
- * Current world context indicator.
- */
-function WorldIndicator({ world }: { world: string }) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <span>{world}</span>
-      </TooltipTrigger>
-      <TooltipContent side="top">
-        Current world context for queries
-      </TooltipContent>
-    </Tooltip>
-  )
-}
-
-/**
- * Current encoding reference indicator.
- */
-function ReferenceIndicator({ reference }: { reference: string }) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <span>{reference}</span>
-      </TooltipTrigger>
-      <TooltipContent side="top">Current encoding reference</TooltipContent>
-    </Tooltip>
-  )
-}
-
-/**
  * Response time indicator showing time since last successful health poll.
  */
 function ResponseTime({ dataUpdatedAt }: { dataUpdatedAt: number }) {
@@ -212,8 +181,6 @@ function LastSaved({ timestamp }: { timestamp: number }) {
 
 export function StatusBar() {
   const { data: health, dataUpdatedAt, isError } = useHealth()
-  const currentWorld = useDashboardStore((state) => state.currentWorld)
-  const currentReference = useDashboardStore((state) => state.currentReference)
   const lastSavedAt = useDashboardStore((state) => state.lastSavedAt)
 
   // Determine engine status: if query errored or no data, treat as disconnected
@@ -257,12 +224,6 @@ export function StatusBar() {
             <AtomCount count={health.atom_count} />
           </>
         )}
-
-        <StatusSeparator />
-        <WorldIndicator world={currentWorld} />
-
-        <StatusSeparator />
-        <ReferenceIndicator reference={currentReference} />
       </div>
 
       {/* Spacer */}
