@@ -95,6 +95,10 @@ class TerminalManager:
             check=True,
         )
 
+    def _use_tmux(self) -> bool:
+        """Check if tmux mode is enabled (default) or direct shell mode."""
+        return os.environ.get("USE_TMUX", "1") != "0"
+
     def ensure_session(
         self,
         session_id: str,
@@ -103,10 +107,18 @@ class TerminalManager:
         rows: int = 24,
         cols: int = 80,
     ) -> bool:
-        """Ensure a tmux session exists, create if needed.
+        """Ensure a terminal session exists, create if needed.
+
+        In tmux mode: creates a tmux session.
+        In direct mode (USE_TMUX=0): no-op, session created in create_attach.
 
         Returns True if session was newly created.
         """
+        if not self._use_tmux():
+            # Direct shell mode - session is created in create_attach
+            logger.info(f"Direct shell mode - skipping tmux session for {session_id}")
+            return True  # Always "new" since we spawn fresh each time
+
         if self._tmux_session_exists(session_id):
             logger.info(f"tmux session {session_id} already exists, reattaching")
             return False
@@ -120,12 +132,15 @@ class TerminalManager:
         """Check if a tmux session is alive."""
         return self._tmux_session_exists(session_id)
 
-    def create_attach(self, session_id: str, rows: int = 24, cols: int = 80) -> AttachHandle:
-        """Create a PTY running `tmux attach` for a WebSocket connection.
+    def create_attach(self, session_id: str, rows: int = 24, cols: int = 80, cwd: str = None, command: str = None, extra_env: dict = None) -> AttachHandle:
+        """Create a PTY for a WebSocket connection.
 
-        Each WebSocket gets its own attach handle. When the WebSocket
-        disconnects, the handle is closed but the tmux session lives on.
+        In tmux mode: runs `tmux attach` to the session.
+        In direct mode: spawns the command directly (Claude CLI).
         """
+        if not self._use_tmux():
+            return self._spawn_direct_shell(session_id, cwd=cwd, rows=rows, cols=cols, command=command, extra_env=extra_env)
+
         # Close any existing handle for this session
         old_handle = self._handles.pop(session_id, None)
         if old_handle:
@@ -239,9 +254,66 @@ class TerminalManager:
             return False
 
     def spawn_shell(self, session_id: str, command: str = "bash", cwd: str = None, rows: int = 24, cols: int = 80):
-        """Backwards-compatible: ensure tmux session + create attach handle."""
-        self.ensure_session(session_id, cwd=cwd, rows=rows, cols=cols)
-        return self.create_attach(session_id, rows=rows, cols=cols)
+        """Backwards-compatible: ensure tmux session + create attach handle.
+
+        Set USE_TMUX=0 env var to bypass tmux and run shell directly (for testing).
+        """
+        use_tmux = os.environ.get("USE_TMUX", "1") != "0"
+
+        if use_tmux:
+            self.ensure_session(session_id, cwd=cwd, rows=rows, cols=cols)
+            return self.create_attach(session_id, rows=rows, cols=cols)
+        else:
+            # Direct shell mode (no tmux) - for testing xterm.js in isolation
+            return self._spawn_direct_shell(session_id, cwd=cwd, rows=rows, cols=cols)
+
+    def _spawn_direct_shell(self, session_id: str, cwd: str = None, rows: int = 24, cols: int = 80, command: str = None, extra_env: dict = None) -> AttachHandle:
+        """Spawn a process directly without tmux."""
+        old_handle = self._handles.pop(session_id, None)
+        if old_handle:
+            old_handle.close()
+
+        # Fallback to /app if cwd doesn't exist
+        if cwd and not os.path.isdir(cwd):
+            logger.warning(f"CWD {cwd} does not exist, falling back to /app")
+            cwd = "/app"
+
+        master_fd, slave_fd = pty.openpty()
+        winsize = struct.pack("HHHH", rows, cols, 0, 0)
+        fcntl.ioctl(slave_fd, termios.TIOCSWINSZ, winsize)
+
+        env = os.environ.copy()
+        env["TERM"] = "xterm-256color"
+        env["COLORTERM"] = "truecolor"
+        env["LANG"] = "en_US.UTF-8"
+        if extra_env:
+            env.update(extra_env)
+
+        # Use provided command or default to bash
+        if command:
+            cmd = ["bash", "-c", command]
+        else:
+            cmd = ["bash"]
+
+        proc = subprocess.Popen(
+            cmd,
+            stdin=slave_fd,
+            stdout=slave_fd,
+            stderr=slave_fd,
+            cwd=cwd,
+            env=env,
+            start_new_session=True,
+            close_fds=True,
+        )
+        os.close(slave_fd)
+
+        flags = fcntl.fcntl(master_fd, fcntl.F_GETFL)
+        fcntl.fcntl(master_fd, fcntl.F_SETFL, flags | os.O_NONBLOCK)
+
+        handle = AttachHandle(pid=proc.pid, master_fd=master_fd)
+        self._handles[session_id] = handle
+        logger.info(f"Created direct shell for {session_id} (pid={proc.pid}, no tmux)")
+        return handle
 
     async def cleanup(self):
         """Close all attach handles (tmux sessions stay alive)."""

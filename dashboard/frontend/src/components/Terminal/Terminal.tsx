@@ -54,6 +54,10 @@ function ActiveTerminal({ className, sessionId, isMaximized }: { className?: str
 
     const term = new XTerm({
       cursorBlink: true,
+      scrollback: 5000,
+      scrollOnUserInput: true,
+      scrollSensitivity: 1,
+      fastScrollSensitivity: 5,
       fontSize: terminalFontSize,
       fontFamily: 'JetBrains Mono, Menlo, Monaco, monospace',
       theme: {
@@ -88,6 +92,16 @@ function ActiveTerminal({ className, sessionId, isMaximized }: { className?: str
     term.open(containerRef.current)
     termRef.current = term
     fitAddonRef.current = fitAddon
+
+    // Prevent wheel events from escaping to parent/page scroll
+    const viewport = containerRef.current.querySelector('.xterm-viewport')
+    if (viewport) {
+      ;(viewport as HTMLElement).style.overscrollBehavior = 'contain'
+    }
+
+    // No custom mouse handling - let xterm.js handle everything natively.
+    // With tmux mouse mode ON: wheel → tmux scroll, click/drag → tmux selection
+    // Text selection in browser: hold Shift while dragging (standard terminal behavior)
 
     // Initial fit - use multiple attempts to handle CSS layout timing
     const fitAttempts = [0, 50, 100, 200].map(delay =>
@@ -218,9 +232,9 @@ function ActiveTerminal({ className, sessionId, isMaximized }: { className?: str
       ref={wrapperRef}
       data-testid="terminal-container"
       className={`terminal-wrapper absolute inset-0 ${className || ''}`}
-      style={{ backgroundColor: '#1a1a1a' }}
+      style={{ backgroundColor: '#1a1a1a', padding: '4px 0' }}
     >
-      <div ref={containerRef} className="absolute inset-0" />
+      <div ref={containerRef} className="absolute inset-0" style={{ top: '4px', bottom: '4px' }} />
     </div>
   )
 }

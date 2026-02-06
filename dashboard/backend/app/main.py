@@ -196,29 +196,65 @@ async def session_terminal_websocket(websocket: WebSocket, session_id: str, toke
         cwd=worktree_path,
     )
 
-    if created:
-        # Inject session API credentials for hooks/skills
-        from app.utils.security import create_access_token as _create_token
-        api_token = _create_token(user.id, user.username)
+    # Build Claude command
+    if claude_session_id:
+        claude_cmd = f"claude --dangerously-skip-permissions --continue {claude_session_id}"
+    else:
+        claude_cmd = "claude --dangerously-skip-permissions"
+
+    # Build environment variables for session
+    from app.utils.security import create_access_token as _create_token
+    api_token = _create_token(user.id, user.username)
+    session_env = {
+        "MISTABER_SESSION_ID": session_id,
+        "MISTABER_API_TOKEN": api_token,
+        "MISTABER_API_BASE": "http://localhost:8001",
+    }
+
+    if created and terminal_manager._use_tmux():
+        # Inject session API credentials for hooks/skills (tmux mode only)
         terminal_manager._send_tmux_keys(terminal_id, f"export MISTABER_SESSION_ID={session_id}")
         terminal_manager._send_tmux_keys(terminal_id, f"export MISTABER_API_TOKEN={api_token}")
         terminal_manager._send_tmux_keys(terminal_id, "export MISTABER_API_BASE=http://localhost:8001")
         terminal_manager._send_tmux_keys(terminal_id, "clear")
-
-        # Start Claude CLI inside the tmux session
-        if claude_session_id:
-            cmd = f"claude --dangerously-skip-permissions --resume {claude_session_id}"
-        else:
-            cmd = "claude --dangerously-skip-permissions"
-        terminal_manager._send_tmux_keys(terminal_id, cmd)
+        terminal_manager._send_tmux_keys(terminal_id, claude_cmd)
 
     # Create attach handle for this WebSocket connection
-    terminal_manager.create_attach(terminal_id)
+    terminal_manager.create_attach(terminal_id, cwd=worktree_path, command=claude_cmd, extra_env=session_env)
 
     await _handle_terminal_websocket(websocket, terminal_id)
+
+
+@app.on_event("startup")
+async def startup_event():
+    """Clean up orphaned sessions on startup."""
+    await cleanup_orphaned_sessions()
 
 
 @app.on_event("shutdown")
 async def shutdown_event():
     """Detach all handles on shutdown. tmux sessions stay alive."""
     await terminal_manager.cleanup()
+
+
+async def cleanup_orphaned_sessions():
+    """Delete sessions whose worktree_path no longer exists on disk."""
+    from app.db.models import Session
+    from sqlalchemy import select
+
+    async with AsyncSessionLocal() as db:
+        result = await db.execute(select(Session))
+        sessions = result.scalars().all()
+
+        orphaned_count = 0
+        for session in sessions:
+            if session.worktree_path and not os.path.isdir(session.worktree_path):
+                logger.warning(f"Deleting orphaned session {session.id} ({session.name}): worktree {session.worktree_path} not found")
+                await db.delete(session)
+                orphaned_count += 1
+
+        if orphaned_count > 0:
+            await db.commit()
+            logger.info(f"Cleaned up {orphaned_count} orphaned sessions")
+        else:
+            logger.info("No orphaned sessions found")

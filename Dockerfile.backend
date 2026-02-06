@@ -10,10 +10,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Node.js (for Claude Code CLI)
-RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
-    && apt-get install -y --no-install-recommends nodejs \
-    && rm -rf /var/lib/apt/lists/*
+# Node.js 20 LTS (for Claude Code CLI) — direct binary, no NodeSource
+RUN ARCH=$(dpkg --print-architecture) \
+    && case "$ARCH" in amd64) NARCH=x64;; arm64) NARCH=arm64;; *) NARCH=$ARCH;; esac \
+    && curl -fsSL "https://nodejs.org/dist/v20.18.1/node-v20.18.1-linux-${NARCH}.tar.gz" \
+       | tar -xz --strip-components=1 -C /usr/local
 
 # Claude Code CLI
 RUN npm install -g @anthropic-ai/claude-code
@@ -37,8 +38,8 @@ COPY dashboard/backend/ ./dashboard/backend/
 # Copy ontology files
 COPY mistaber/ontology/ ./mistaber/ontology/
 
-# Copy mistaber-skills plugin for Claude Code
-COPY marketplace/plugins/mistaber-skills/ ./mistaber-skills/
+# Copy local plugin marketplace (installed at runtime via entrypoint)
+COPY marketplace/ ./marketplace/
 
 # Copy entrypoint
 COPY docker/entrypoint.sh /entrypoint.sh
@@ -52,6 +53,10 @@ RUN mkdir -p /home/app/worktrees /home/app/.claude \
     && chown -R app:app /home/app /app
 
 USER app
+
+# tmux config: large scrollback, mouse mode OFF (xterm.js handles input)
+# Scroll in tmux: Ctrl-B [ to enter copy mode, then arrows/PgUp/PgDn
+RUN printf 'set -g history-limit 10000\n' > /home/app/.tmux.conf
 
 # Pre-install mistaber-skills plugin config
 # (actual auth happens at runtime via entrypoint)
