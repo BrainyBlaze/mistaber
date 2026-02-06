@@ -128,7 +128,7 @@ def ensure_xclingo_compat() -> bool:
             if var_name not in unsafe_vars:
                 yield Variable(shortcuts.loc, var_name)
 
-    shortcuts.collect_free_vars = collect_free_vars  # type: ignore[attr-defined]
+    shortcuts.collect_free_vars = collect_free_vars
 
     # xclingo imports helpers by value at module import time. Because importing `xclingo.*`
     # executes `xclingo/__init__.py`, these modules may already be imported before we patch
@@ -136,7 +136,7 @@ def ensure_xclingo_compat() -> bool:
     try:
         import xclingo.preprocessor.xclingo_ast._xclingo_ast as xast
 
-        xast.collect_free_vars = collect_free_vars  # type: ignore[attr-defined]
+        xast.collect_free_vars = collect_free_vars
     except Exception:
         # If the import fails for any reason, `_ast_shortcuts.collect_free_vars` is still patched.
         pass
@@ -145,7 +145,7 @@ def ensure_xclingo_compat() -> bool:
     # (clingo renders them as "#AnonN"). xclingo's translator may place anonymous variables
     # inside the "Cause" argument of `_xclingo_depends/2`, but the depends rules do not
     # mention that variable in the body, making the translated program unsafe.
-    orig_dep = shortcuts.xclingo_dependency_head_literal  # type: ignore[attr-defined]
+    orig_dep = shortcuts.xclingo_dependency_head_literal
 
     def _anonymize_term(term: AST) -> AST:
         if term.ast_type == ASTType.Variable:
@@ -174,15 +174,14 @@ def ensure_xclingo_compat() -> bool:
     ):
         return orig_dep(function_name, refernce_lit, [_anonymize_cause(c) for c in causes])
 
-    shortcuts.xclingo_dependency_head_literal = xclingo_dependency_head_literal  # type: ignore[attr-defined]
+    shortcuts.xclingo_dependency_head_literal = xclingo_dependency_head_literal
     try:
         import xclingo.preprocessor.xclingo_ast._xclingo_ast as xast2
 
-        xast2.xclingo_dependency_head_literal = xclingo_dependency_head_literal  # type: ignore[attr-defined]
+        xast2.xclingo_dependency_head_literal = xclingo_dependency_head_literal
     except Exception:
         pass
 
-    shortcuts._MISTABER_PATCHED_XCLINGO_COMPAT = True  # type: ignore[attr-defined]
-    shortcuts._MISTABER_PATCHED_COMPARISON = True  # type: ignore[attr-defined]
-
+    shortcuts._MISTABER_PATCHED_XCLINGO_COMPAT = True
+    shortcuts._MISTABER_PATCHED_COMPARISON = True
     return True

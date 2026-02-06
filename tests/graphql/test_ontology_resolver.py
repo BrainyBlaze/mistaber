@@ -39,18 +39,20 @@ def test_get_ontology_graph(temp_ontology_setup):
     with patch.object(
         OntologyExtractor,
         "__init__",
-        lambda self, base_path=None: setattr(self, "base_path", temp_ontology_setup)
-        or setattr(self, "_cache", None)
-        or setattr(self, "_cache_mtime", {})
-        or setattr(
-            self,
-            "_asp_files",
-            [
-                temp_ontology_setup / "meta.lp",
-                temp_ontology_setup / "schema" / "sorts.lp",
-                temp_ontology_setup / "schema" / "constraints.lp",
-                temp_ontology_setup / "schema" / "disjointness.lp",
-            ],
+        lambda self, base_path=None: (
+            setattr(self, "base_path", temp_ontology_setup)
+            or setattr(self, "_cache", None)
+            or setattr(self, "_cache_mtime", {})
+            or setattr(
+                self,
+                "_asp_files",
+                [
+                    temp_ontology_setup / "meta.lp",
+                    temp_ontology_setup / "schema" / "sorts.lp",
+                    temp_ontology_setup / "schema" / "constraints.lp",
+                    temp_ontology_setup / "schema" / "disjointness.lp",
+                ],
+            )
         ),
     ):
         # Import after patching
@@ -76,18 +78,20 @@ def test_get_ontology_sort(temp_ontology_setup):
     with patch.object(
         OntologyExtractor,
         "__init__",
-        lambda self, base_path=None: setattr(self, "base_path", temp_ontology_setup)
-        or setattr(self, "_cache", None)
-        or setattr(self, "_cache_mtime", {})
-        or setattr(
-            self,
-            "_asp_files",
-            [
-                temp_ontology_setup / "meta.lp",
-                temp_ontology_setup / "schema" / "sorts.lp",
-                temp_ontology_setup / "schema" / "constraints.lp",
-                temp_ontology_setup / "schema" / "disjointness.lp",
-            ],
+        lambda self, base_path=None: (
+            setattr(self, "base_path", temp_ontology_setup)
+            or setattr(self, "_cache", None)
+            or setattr(self, "_cache_mtime", {})
+            or setattr(
+                self,
+                "_asp_files",
+                [
+                    temp_ontology_setup / "meta.lp",
+                    temp_ontology_setup / "schema" / "sorts.lp",
+                    temp_ontology_setup / "schema" / "constraints.lp",
+                    temp_ontology_setup / "schema" / "disjointness.lp",
+                ],
+            )
         ),
     ):
         sys.path.insert(0, str(Path(__file__).parents[2] / "dashboard" / "backend"))
@@ -114,18 +118,20 @@ def test_get_ontology_predicate_node(temp_ontology_setup):
     with patch.object(
         OntologyExtractor,
         "__init__",
-        lambda self, base_path=None: setattr(self, "base_path", temp_ontology_setup)
-        or setattr(self, "_cache", None)
-        or setattr(self, "_cache_mtime", {})
-        or setattr(
-            self,
-            "_asp_files",
-            [
-                temp_ontology_setup / "meta.lp",
-                temp_ontology_setup / "schema" / "sorts.lp",
-                temp_ontology_setup / "schema" / "constraints.lp",
-                temp_ontology_setup / "schema" / "disjointness.lp",
-            ],
+        lambda self, base_path=None: (
+            setattr(self, "base_path", temp_ontology_setup)
+            or setattr(self, "_cache", None)
+            or setattr(self, "_cache_mtime", {})
+            or setattr(
+                self,
+                "_asp_files",
+                [
+                    temp_ontology_setup / "meta.lp",
+                    temp_ontology_setup / "schema" / "sorts.lp",
+                    temp_ontology_setup / "schema" / "constraints.lp",
+                    temp_ontology_setup / "schema" / "disjointness.lp",
+                ],
+            )
         ),
     ):
         sys.path.insert(0, str(Path(__file__).parents[2] / "dashboard" / "backend"))
