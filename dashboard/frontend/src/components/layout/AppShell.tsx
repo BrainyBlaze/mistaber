@@ -32,7 +32,7 @@ import { useDashboardStore } from '@/stores/dashboardStore'
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog'
 import { CommandPalette } from '@/components/CommandPalette'
 import { useSessions } from '@/hooks/useGraphQL'
-import { useState, useCallback, useMemo } from 'react'
+import { useState, useCallback, useMemo, useEffect } from 'react'
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts'
 import type { ShortcutAction } from '@/hooks/useKeyboardShortcuts'
 import type { PanelId } from './ActivityBar'
@@ -70,6 +70,17 @@ const [activePanel, setActivePanel] = useState<PanelId>('session')
   const { tabs, activeTabId, openFile, closeTab, setActiveTab } = useEditorStore()
   const { signal: expandSignal, expandAll, collapseAll } = useExpandCollapse()
   const { data: sessions } = useSessions()
+
+  // Clear activeSessionId if the session no longer exists (e.g., deleted on backend)
+  useEffect(() => {
+    if (activeSessionId && sessions) {
+      const sessionExists = sessions.some(s => s.id === activeSessionId)
+      if (!sessionExists) {
+        setActiveSessionId(null)
+      }
+    }
+  }, [activeSessionId, sessions, setActiveSessionId])
+
   const activeWorktreePath = useMemo(() => {
     if (!activeSessionId || !sessions) return null
     return sessions.find(s => s.id === activeSessionId)?.worktreePath ?? null

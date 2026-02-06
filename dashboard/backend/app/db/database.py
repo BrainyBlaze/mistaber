@@ -10,9 +10,22 @@ from app.services.git_service import get_repo_root
 
 
 def get_database_url() -> str:
-    """Get database URL, creating .mistaber directory if needed."""
-    repo_root = get_repo_root()
-    db_dir = Path(repo_root) / ".mistaber"
+    """Get database URL from environment, falling back to local SQLite."""
+    url = os.environ.get("DATABASE_URL")
+    if url:
+        # Normalize scheme: DigitalOcean provides postgresql:// but we need asyncpg
+        if url.startswith("postgresql://"):
+            url = url.replace("postgresql://", "postgresql+asyncpg://", 1)
+        # asyncpg uses ssl= instead of sslmode=
+        url = url.replace("sslmode=require", "ssl=require")
+        return url
+    # Local dev fallback: SQLite in .mistaber/
+    try:
+        repo_root = get_repo_root()
+        db_dir = Path(repo_root) / ".mistaber"
+    except RuntimeError:
+        # No git repo (e.g. Docker container) — use home dir
+        db_dir = Path.home() / ".mistaber"
     db_dir.mkdir(exist_ok=True)
     db_path = db_dir / "dashboard.db"
     return f"sqlite+aiosqlite:///{db_path}"

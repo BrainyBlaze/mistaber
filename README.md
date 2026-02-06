@@ -198,6 +198,23 @@ Mistaber includes a browser-based IDE for encoding halacha. The dashboard provid
 | **Query Executor** | Run ASP queries and explore derivation proofs |
 | **Validation Views** | Proof trees, narrative explanations, side-by-side source comparison |
 
+### Self-Hosted Deployment
+
+```bash
+# Clone and configure
+git clone https://github.com/BrainyBlaze/mistraber.git
+cd mistaber
+cp .env.example .env
+# Edit .env with your DATABASE_URL, JWT_SECRET_KEY, CLAUDE_TOKEN
+
+# Build and start
+docker compose up -d --build
+
+# Dashboard available at http://localhost:80
+```
+
+Deploys two containers: Nginx frontend (port 80) and backend with full encoding toolchain. Requires an external Postgres database (e.g., DigitalOcean Managed DB).
+
 📚 **[Dashboard User Guide](https://brainyblaze.github.io/mistraber/dashboard/)**
 
 ---

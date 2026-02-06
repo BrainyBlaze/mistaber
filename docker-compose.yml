@@ -1,0 +1,35 @@
+services:
+  frontend:
+    build:
+      context: dashboard/frontend
+      args:
+        - VITE_RECAPTCHA_SITE_KEY=${VITE_RECAPTCHA_SITE_KEY:-}
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    environment:
+      - DATABASE_URL
+      - JWT_SECRET_KEY
+      - CLAUDE_TOKEN
+      - CORS_ORIGINS
+      - SENDGRID_API_KEY
+      - SENDGRID_SENDER
+      - ADMIN_EMAIL
+      - RECAPTCHA_SECRET_KEY
+      - MISTABER_ONTOLOGY=/app/mistaber/ontology
+      - USE_TMUX=0
+    volumes:
+      - worktrees:/home/app/worktrees
+    expose:
+      - "8001"
+    restart: unless-stopped
+
+volumes:
+  worktrees:

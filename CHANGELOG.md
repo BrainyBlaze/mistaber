@@ -14,6 +14,71 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [0.3.4] - 2026-02-06
+
+### Added
+
+- **DigitalOcean droplet provisioning** (`mistaber-ide`, fra1, 4 vCPU / 8 GB)
+  - DNS A record: `ide.mistaber.ai` → droplet IP
+  - SSL/TLS via Let's Encrypt with automatic renewal (certbot)
+  - Host-level nginx reverse proxy with WebSocket support (24h timeout)
+  - UFW firewall (SSH + Nginx only)
+- **GitHub Actions CI/CD pipeline** (`.github/workflows/deploy.yml`)
+  - Automatic deployment on push to `main` (path-filtered)
+  - Manual deployment via `workflow_dispatch`
+  - SCP-based `.env` upload from GitHub Secrets
+  - SSH-based `docker compose up --build` with health check
+  - Concurrency control (single deploy at a time)
+- Startup cleanup of orphaned sessions (worktree path validation)
+- Frontend stale session state clearing on reload
+
+### Changed
+
+- Removed tmux from terminal architecture — direct shell mode (`USE_TMUX=0`)
+  - Fixes mouse/keyboard input conflicts between tmux and xterm.js
+  - Claude CLI sessions spawn directly via PTY
+- Docker Compose frontend port changed from `80:80` to `3000:80` (host nginx uses port 80)
+- MCP servers configured with `--scope user` for global availability across worktrees
+- Entrypoint installs mistaber-skills plugin from local marketplace
+
+### Fixed
+
+- Terminal scroll and input broken when tmux mouse mode enabled
+- Claude CLI not auto-launching in terminal sessions (direct shell mode)
+- Shell crashing when worktree path doesn't exist (fallback to `/app`)
+- MCP servers not available in worktree-based Claude sessions
+- Stale `activeSessionId` in localStorage causing phantom terminal connections
+
+---
+
+## [0.3.3] - 2026-02-05
+
+### Added
+
+- **Docker deployment** for DigitalOcean droplet with managed Postgres
+  - Multi-stage frontend Dockerfile (Node build → Nginx reverse proxy)
+  - Backend Dockerfile with full encoding toolchain (clingo, asprin, xclingo, tmux, Claude Code CLI)
+  - Docker Compose orchestration (frontend + backend, external managed DB)
+  - Nginx reverse proxy for GraphQL, WebSocket, REST API, and SPA fallback
+  - Entrypoint with Claude Code shared subscription auth (`claude setup-token`)
+  - Alembic migrations run automatically at container startup
+- Environment-driven configuration
+  - `DATABASE_URL` with automatic scheme normalization (postgresql → asyncpg)
+  - `CORS_ORIGINS` for configurable CORS policy
+  - `JWT_SECRET_KEY` for production token signing
+  - `CLAUDE_TOKEN` for shared Claude Code subscription
+- `.env.example` template for deployment configuration
+
+### Fixed
+
+- DateTime columns now use `timezone=True` for Postgres compatibility
+- Frontend URLs derive from `window.location.origin` instead of hardcoded localhost
+- WebSocket terminal connects through nginx proxy in containerized deployments
+- File explorer and tests panel resolve `REPO_ROOT` via `MISTABER_ONTOLOGY` env var in Docker
+- Makefile `dev` target points to correct `backend/` path and port 8001
+
+---
+
 ## [0.3.2] - 2026-02-05
 
 ### Added
@@ -250,6 +315,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 | Version | Date | Highlights |
 |---------|------|------------|
+| 0.3.4 | 2026-02-06 | DigitalOcean deployment, SSL, CI/CD pipeline, terminal fixes |
+| 0.3.3 | 2026-02-05 | Docker containerization, managed Postgres, environment config |
 | 0.3.2 | 2026-02-05 | Dashboard IDE, ontology visualizer, coverage heatmap, user guide |
 | 0.3.1 | 2026-01-25 | mistaber-skills Claude Code plugin, documentation site |
 | 0.3.0 | 2026-01-21 | OSS release, Apache 2.0, pyproject.toml, CI/CD |

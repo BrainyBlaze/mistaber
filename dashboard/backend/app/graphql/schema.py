@@ -5,7 +5,7 @@ import strawberry
 from typing import Optional, List
 from strawberry.types import Info
 
-from app.graphql.types.auth import User as AuthUser, AuthPayload
+from app.graphql.types.auth import User as AuthUser, AuthPayload, RegisterResult
 from app.graphql.resolvers.auth import resolve_register, resolve_login, resolve_me
 from app.graphql.types.ontology import (
     OntologyGraph,
@@ -349,14 +349,14 @@ class Mutation:
     # =========================================================================
 
     @strawberry.mutation
-    async def register(self, username: str, email: str, password: str) -> AuthPayload:
-        """Register a new user account."""
-        return await resolve_register(username, email, password)
+    async def register(self, username: str, email: str, password: str, captcha_token: str = "") -> RegisterResult:
+        """Register a new user account (admin must activate)."""
+        return await resolve_register(username, email, password, captcha_token)
 
     @strawberry.mutation
-    async def login(self, username: str, password: str) -> AuthPayload:
+    async def login(self, username: str, password: str, captcha_token: str = "") -> AuthPayload:
         """Login and get access token."""
-        return await resolve_login(username, password)
+        return await resolve_login(username, password, captcha_token)
 
     @strawberry.mutation
     async def logout(self, info: Info) -> bool:
