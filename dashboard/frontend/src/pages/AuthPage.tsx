@@ -1,6 +1,7 @@
 // dashboard/frontend/src/pages/AuthPage.tsx
 import { useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { toast } from 'sonner'
 import { useAuthStore } from '@/stores/authStore'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -61,7 +62,9 @@ export function AuthPage() {
         setRegisterSuccess(true)
       }
     } catch (err: any) {
-      setError(err.message || 'Authentication failed')
+      const msg = (err.message || 'Authentication failed').replace(/^GraphQL Error:\s*/i, '')
+      setError(msg)
+      toast.error(isLogin ? 'Login failed' : 'Registration failed', { description: msg })
     } finally {
       setLoading(false)
       captchaRef.current?.reset()
