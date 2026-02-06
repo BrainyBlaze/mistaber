@@ -1,26 +1,16 @@
 # dashboard/backend/app/graphql/schema.py
 """GraphQL schema definition."""
 
+from typing import List, Optional
+
 import strawberry
-from typing import Optional, List
 from strawberry.types import Info
 
-from app.graphql.types.auth import User as AuthUser, AuthPayload, RegisterResult
-from app.graphql.resolvers.auth import resolve_register, resolve_login, resolve_me
-from app.graphql.types.ontology import (
-    OntologyGraph,
-    Predicate,
-    PredicateNodeGQL,
-    SortNode,
-)
-from app.graphql.types.query import QueryResult
-from app.graphql.types.session import Session
-from app.graphql.types.sefaria import SefariaText
-from app.graphql.types.coverage import CoverageReport
-from app.graphql.types.corpus import CorpusCoverage
-from app.graphql.types.files import OntologyFile
-from app.graphql.types.session_tests import SessionTestFile, SessionTestResult
-from app.graphql.subscriptions import Subscription
+from app.graphql.resolvers.auth import resolve_login, resolve_me, resolve_register
+from app.graphql.resolvers.corpus import get_corpus_coverage as _get_corpus_coverage
+from app.graphql.resolvers.coverage import get_coverage as _get_coverage
+from app.graphql.resolvers.files import get_file_content as _get_file_content
+from app.graphql.resolvers.files import get_ontology_files as _get_ontology_files
 from app.graphql.resolvers.ontology import (
     get_ontology_graph,
     get_ontology_predicate_node,
@@ -28,23 +18,46 @@ from app.graphql.resolvers.ontology import (
     get_predicate,
     get_predicates,
 )
-from app.graphql.resolvers.sefaria import get_sefaria_text as _get_sefaria_text
-from app.graphql.resolvers.coverage import get_coverage as _get_coverage
-from app.graphql.resolvers.corpus import get_corpus_coverage as _get_corpus_coverage
-from app.graphql.resolvers.files import get_ontology_files as _get_ontology_files, get_file_content as _get_file_content
-from app.graphql.resolvers.session_tests import (
-    get_session_tests as _get_session_tests,
-    run_session_test as _run_session_test,
-)
-from app.graphql.resolvers.query import execute_query as _execute_query
 from app.graphql.resolvers.query import execute_file as _execute_file
+from app.graphql.resolvers.query import execute_query as _execute_query
+from app.graphql.resolvers.sefaria import get_sefaria_text as _get_sefaria_text
 from app.graphql.resolvers.session import (
-    get_sessions as _get_sessions,
-    get_session as _get_session,
-    get_active_session as _get_active_session,
-    create_session as _create_session,
     advance_phase as _advance_phase,
 )
+from app.graphql.resolvers.session import (
+    create_session as _create_session,
+)
+from app.graphql.resolvers.session import (
+    get_active_session as _get_active_session,
+)
+from app.graphql.resolvers.session import (
+    get_session as _get_session,
+)
+from app.graphql.resolvers.session import (
+    get_sessions as _get_sessions,
+)
+from app.graphql.resolvers.session_tests import (
+    get_session_tests as _get_session_tests,
+)
+from app.graphql.resolvers.session_tests import (
+    run_session_test as _run_session_test,
+)
+from app.graphql.subscriptions import Subscription
+from app.graphql.types.auth import AuthPayload, RegisterResult
+from app.graphql.types.auth import User as AuthUser
+from app.graphql.types.corpus import CorpusCoverage
+from app.graphql.types.coverage import CoverageReport
+from app.graphql.types.files import OntologyFile
+from app.graphql.types.ontology import (
+    OntologyGraph,
+    Predicate,
+    PredicateNodeGQL,
+    SortNode,
+)
+from app.graphql.types.query import QueryResult
+from app.graphql.types.sefaria import SefariaText
+from app.graphql.types.session import Session
+from app.graphql.types.session_tests import SessionTestFile, SessionTestResult
 
 
 @strawberry.type
@@ -349,7 +362,9 @@ class Mutation:
     # =========================================================================
 
     @strawberry.mutation
-    async def register(self, username: str, email: str, password: str, captcha_token: str = "") -> RegisterResult:
+    async def register(
+        self, username: str, email: str, password: str, captcha_token: str = ""
+    ) -> RegisterResult:
         """Register a new user account (admin must activate)."""
         return await resolve_register(username, email, password, captcha_token)
 

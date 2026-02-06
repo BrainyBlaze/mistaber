@@ -1,10 +1,10 @@
 # dashboard/backend/app/graphql/types/ontology.py
 """GraphQL types for ontology entities."""
 
-import strawberry
 from enum import Enum
-from typing import Optional, List
+from typing import List, Optional
 
+import strawberry
 
 # =============================================================================
 # Existing Types (Predicate Registry)

@@ -34,4 +34,3 @@ def test_compare_atoms_groups_by_world_for_non_holds_pattern() -> None:
     got = compare_atoms("issur(achiila,m1,sakana)", atoms, worlds=["mechaber", "rema"])
     assert got["mechaber"] == [{"_world": "mechaber"}]
     assert got["rema"] == []
-

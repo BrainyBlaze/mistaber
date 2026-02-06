@@ -42,4 +42,3 @@ def test_unify_supports_wildcard_underscore() -> None:
     env = unify_terms(pattern, candidate)
     assert env is not None
     assert env["W"] == "mechaber"
-

@@ -14,7 +14,8 @@ def load_vocabulary(path: Path | None = None) -> dict[str, Any]:
     if path is None:
         path = Path(__file__).parent.parent / "dsl" / "vocabulary" / "base.yaml"
     with open(path) as f:
-        return yaml.safe_load(f)
+        data: dict[str, Any] = yaml.safe_load(f)
+        return data
 
 
 def _parse_sort(sort_entry: str | dict[str, Any]) -> tuple[str, str]:

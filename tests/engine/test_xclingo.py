@@ -184,7 +184,9 @@ class TestXclingoIntegration:
         explainer = XclingoExplainer(ONTOLOGY_PATH)
         result = explainer.explain("world(base)", world="base")
         raw = (result.get("raw_output") or "").lower()
-        assert result.get("using_xclingo") is True, "Expected xclingo to be used for ontology explain()"
+        assert result.get("using_xclingo") is True, (
+            "Expected xclingo to be used for ontology explain()"
+        )
         assert "file could not be opened" not in raw
         assert "lexer error" not in raw
         assert "unsafe variables" not in raw

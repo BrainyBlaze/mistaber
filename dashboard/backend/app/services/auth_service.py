@@ -9,11 +9,17 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import User
-from app.utils.security import hash_password, verify_password, create_access_token, decode_access_token
+from app.utils.security import (
+    create_access_token,
+    decode_access_token,
+    hash_password,
+    verify_password,
+)
 
 
 class AuthError(Exception):
     """Authentication error."""
+
     pass
 
 
@@ -23,26 +29,23 @@ def _validate_registration(username: str, email: str, password: str) -> None:
         raise AuthError("Username must be at least 3 characters")
     if len(username) > 50:
         raise AuthError("Username must be 50 characters or less")
-    if not re.match(r'^[\w.-]+$', username):
-        raise AuthError("Username can only contain letters, numbers, underscores, dots, and hyphens")
-    if not email or '@' not in email:
+    if not re.match(r"^[\w.-]+$", username):
+        raise AuthError(
+            "Username can only contain letters, numbers, underscores, dots, and hyphens"
+        )
+    if not email or "@" not in email:
         raise AuthError("Invalid email address")
     if len(email) > 255:
         raise AuthError("Email must be 255 characters or less")
     if not password or len(password) < 8:
         raise AuthError("Password must be at least 8 characters")
-    if not re.search(r'[a-zA-Z]', password):
+    if not re.search(r"[a-zA-Z]", password):
         raise AuthError("Password must contain at least one letter")
-    if not re.search(r'[0-9]', password):
+    if not re.search(r"[0-9]", password):
         raise AuthError("Password must contain at least one digit")
 
 
-async def register_user(
-    db: AsyncSession,
-    username: str,
-    email: str,
-    password: str
-) -> User:
+async def register_user(db: AsyncSession, username: str, email: str, password: str) -> User:
     """Register a new user.
 
     Returns: User (status='new', admin must activate)
@@ -71,18 +74,15 @@ async def register_user(
     await db.refresh(user)
 
     # Send notification emails (fire-and-forget)
-    from app.services.email_service import send_welcome_email, send_admin_new_user
+    from app.services.email_service import send_admin_new_user, send_welcome_email
+
     send_welcome_email(user.username, user.email)
     send_admin_new_user(user.username, user.email)
 
     return user
 
 
-async def login_user(
-    db: AsyncSession,
-    username: str,
-    password: str
-) -> Tuple[User, str]:
+async def login_user(db: AsyncSession, username: str, password: str) -> Tuple[User, str]:
     """Authenticate a user.
 
     Returns: (user, token) tuple
@@ -96,7 +96,9 @@ async def login_user(
         raise AuthError("Invalid username or password")
 
     if user.status != "active":
-        raise AuthError("Your account is pending approval. An administrator will activate it shortly.")
+        raise AuthError(
+            "Your account is pending approval. An administrator will activate it shortly."
+        )
 
     # Update last login
     user.last_login_at = datetime.now(timezone.utc)

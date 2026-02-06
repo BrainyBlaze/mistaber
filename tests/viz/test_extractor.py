@@ -38,10 +38,7 @@ def test_extract_sorts(temp_ontology_dir):
     graph = extractor.extract()
 
     vocab = load_vocabulary()
-    expected_sort_names = {
-        s["name"] if isinstance(s, dict) else s
-        for s in vocab["sorts"]
-    }
+    expected_sort_names = {s["name"] if isinstance(s, dict) else s for s in vocab["sorts"]}
 
     actual_sort_names = {s.name for s in graph.sorts}
     assert actual_sort_names == expected_sort_names
@@ -105,16 +102,18 @@ def test_extract_edges(temp_ontology_dir):
 
     # Check food_cat edges: food -> pred_food_cat -> food_category
     food_to_pred = next(
-        (e for e in predicate_edges
-         if e.source == "sort_food" and e.target == "pred_food_cat"),
-        None
+        (e for e in predicate_edges if e.source == "sort_food" and e.target == "pred_food_cat"),
+        None,
     )
     assert food_to_pred is not None
 
     pred_to_category = next(
-        (e for e in predicate_edges
-         if e.source == "pred_food_cat" and e.target == "sort_food_category"),
-        None
+        (
+            e
+            for e in predicate_edges
+            if e.source == "pred_food_cat" and e.target == "sort_food_category"
+        ),
+        None,
     )
     assert pred_to_category is not None
 
@@ -127,10 +126,7 @@ def test_extract_ordering_edges(temp_ontology_dir):
     ordering_edges = [e for e in graph.edges if e.edge_type == "ordering"]
     assert len(ordering_edges) == 2  # madrega_type and stringency_level
 
-    madrega_edge = next(
-        (e for e in ordering_edges if "madrega" in e.label),
-        None
-    )
+    madrega_edge = next((e for e in ordering_edges if "madrega" in e.label), None)
     assert madrega_edge is not None
     assert madrega_edge.source == madrega_edge.target  # Self-loop
 

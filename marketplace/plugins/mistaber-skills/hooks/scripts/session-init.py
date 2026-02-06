@@ -81,8 +81,7 @@ def main():
         )
     elif "parse_error" in session:
         messages.append(
-            f"⚠️ **Session State Warning**\n"
-            f"Could not load session state: {session['parse_error']}"
+            f"⚠️ **Session State Warning**\nCould not load session state: {session['parse_error']}"
         )
     else:
         # Active session found

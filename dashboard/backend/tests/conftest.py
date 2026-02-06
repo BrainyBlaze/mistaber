@@ -2,17 +2,15 @@
 """Pytest fixtures for dashboard backend tests."""
 
 import asyncio
+from typing import AsyncGenerator, Tuple
+from unittest.mock import MagicMock, patch
+
 import pytest
 import pytest_asyncio
-from typing import AsyncGenerator, Tuple
-from unittest.mock import patch, MagicMock
-
-from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
-
 from app.db.database import Base
 from app.db.models import User
-from app.utils.security import hash_password, create_access_token
-
+from app.utils.security import create_access_token, hash_password
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 # Use in-memory SQLite for tests
 TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"

@@ -37,12 +37,14 @@ def test_get_ontology_graph(temp_ontology_setup):
 
     # Patch the extractor to use our temp directory
     with patch.object(
-        OntologyExtractor, "__init__",
+        OntologyExtractor,
+        "__init__",
         lambda self, base_path=None: setattr(self, "base_path", temp_ontology_setup)
         or setattr(self, "_cache", None)
         or setattr(self, "_cache_mtime", {})
         or setattr(
-            self, "_asp_files",
+            self,
+            "_asp_files",
             [
                 temp_ontology_setup / "meta.lp",
                 temp_ontology_setup / "schema" / "sorts.lp",
@@ -72,12 +74,14 @@ def test_get_ontology_sort(temp_ontology_setup):
     from mistaber.viz.extractor import OntologyExtractor
 
     with patch.object(
-        OntologyExtractor, "__init__",
+        OntologyExtractor,
+        "__init__",
         lambda self, base_path=None: setattr(self, "base_path", temp_ontology_setup)
         or setattr(self, "_cache", None)
         or setattr(self, "_cache_mtime", {})
         or setattr(
-            self, "_asp_files",
+            self,
+            "_asp_files",
             [
                 temp_ontology_setup / "meta.lp",
                 temp_ontology_setup / "schema" / "sorts.lp",
@@ -108,12 +112,14 @@ def test_get_ontology_predicate_node(temp_ontology_setup):
     from mistaber.viz.extractor import OntologyExtractor
 
     with patch.object(
-        OntologyExtractor, "__init__",
+        OntologyExtractor,
+        "__init__",
         lambda self, base_path=None: setattr(self, "base_path", temp_ontology_setup)
         or setattr(self, "_cache", None)
         or setattr(self, "_cache_mtime", {})
         or setattr(
-            self, "_asp_files",
+            self,
+            "_asp_files",
             [
                 temp_ontology_setup / "meta.lp",
                 temp_ontology_setup / "schema" / "sorts.lp",
@@ -144,10 +150,6 @@ def test_ontology_graph_types():
     sys.path.insert(0, str(Path(__file__).parents[2] / "dashboard" / "backend"))
     try:
         from app.graphql.types.ontology import (
-            ConstraintNode,
-            EnumNode,
-            GraphEdge,
-            OntologyGraph,
             OntologyStatistics,
             PredicateNodeGQL,
             SortNode,

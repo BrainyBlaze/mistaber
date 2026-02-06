@@ -7,15 +7,22 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from strawberry.types import Info
 
 from app.db.database import AsyncSessionLocal
-from app.db.models import Session as SessionModel, User
-from app.services.session_service import SessionService
-from app.services.git_service import create_session_worktree
+from app.db.models import Session as SessionModel
+from app.db.models import User
+from app.graphql.types.session import (
+    Checkpoint,
+    CheckpointDetail,
+    CheckpointStatus,
+    Phase,
+    Session,
+    SessionNoteType,
+    SessionStatus,
+    SourceChainEntryType,
+)
 from app.services.auth_service import get_user_from_token
 from app.services.email_service import send_admin_new_session, send_admin_session_finalized
-from app.graphql.types.session import (
-    Session, Phase, Checkpoint, Artifact, SessionStatus,
-    CheckpointDetail, CheckpointStatus, SourceChainEntryType, SessionNoteType,
-)
+from app.services.git_service import create_session_worktree
+from app.services.session_service import SessionService
 
 # Phase progression order
 PHASE_ORDER = [
@@ -29,10 +36,7 @@ PHASE_ORDER = [
 
 def _create_initial_checkpoints() -> List[Checkpoint]:
     """Create initial checkpoints for all phases, all uncompleted."""
-    return [
-        Checkpoint(phase=phase, completed=False, completed_at=None)
-        for phase in PHASE_ORDER
-    ]
+    return [Checkpoint(phase=phase, completed=False, completed_at=None) for phase in PHASE_ORDER]
 
 
 def _session_model_to_type_basic(model: SessionModel) -> Session:
@@ -112,17 +116,19 @@ async def _session_model_to_type_full(model: SessionModel, db: AsyncSession) -> 
         except ValueError:
             cp_status = CheckpointStatus.NOT_STARTED
 
-        checkpoint_details.append(CheckpointDetail(
-            id=cp.id,
-            phase=cp.phase,
-            status=cp_status,
-            approved_by=cp.approved_by,
-            completed_at=cp.completed_at,
-            artifacts=cp.artifacts,
-            test_results=cp.test_results,
-            compile_results=cp.compile_results,
-            metadata=cp.checkpoint_metadata,
-        ))
+        checkpoint_details.append(
+            CheckpointDetail(
+                id=cp.id,
+                phase=cp.phase,
+                status=cp_status,
+                approved_by=cp.approved_by,
+                completed_at=cp.completed_at,
+                artifacts=cp.artifacts,
+                test_results=cp.test_results,
+                compile_results=cp.compile_results,
+                metadata=cp.checkpoint_metadata,
+            )
+        )
 
     # Map source chain entries to GraphQL types
     source_chain = [
@@ -261,9 +267,7 @@ async def get_active_session(info: Info) -> Optional[Session]:
         sessions = await service.get_user_sessions(user.id)
 
         # Find sessions that are not committed
-        active_sessions = [
-            s for s in sessions if s.status not in ("committed", "error")
-        ]
+        active_sessions = [s for s in sessions if s.status not in ("committed", "error")]
 
         if not active_sessions:
             return None
@@ -308,7 +312,9 @@ async def create_session(info: Info, name: str) -> Optional[Session]:
         if worktree_info.success:
             await service.set_session_ready(session.id)
         else:
-            await service.set_session_error(session.id, worktree_info.error or "Failed to create worktree")
+            await service.set_session_error(
+                session.id, worktree_info.error or "Failed to create worktree"
+            )
 
         # Refresh to get updated status
         session = await service.get_session(session.id)

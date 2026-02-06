@@ -1,8 +1,8 @@
 # dashboard/backend/app/graphql/resolvers/coverage.py
 """Resolvers for coverage queries - derives metrics from corpus manifest."""
 
-from app.graphql.types.coverage import CoverageReport, CoverageMetric
 from app.graphql.resolvers.corpus import get_corpus_coverage
+from app.graphql.types.coverage import CoverageMetric, CoverageReport
 
 
 def get_coverage() -> CoverageReport:
@@ -63,8 +63,7 @@ def get_coverage() -> CoverageReport:
     makor_pct = (with_makor / total_encoded * 100) if total_encoded > 0 else 0.0
 
     without_makor = [
-        s.reference for s in corpus.encoded_seifim
-        if not s.makor_count or s.makor_count == 0
+        s.reference for s in corpus.encoded_seifim if not s.makor_count or s.makor_count == 0
     ]
 
     api = CoverageMetric(

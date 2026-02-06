@@ -128,10 +128,7 @@ def check_full_status() -> dict | None:
         if isinstance(checkpoints, list):
             checkpoints = {cp["phase"]: cp for cp in checkpoints}
 
-        return {
-            name: data.get("status", "not_started")
-            for name, data in checkpoints.items()
-        }
+        return {name: data.get("status", "not_started") for name, data in checkpoints.items()}
     except Exception:
         return None
 
@@ -208,8 +205,7 @@ def main():
     # All checkpoints approved - allow commit
     ontology_files = get_staged_ontology_files()
     output["message"] = (
-        f"Git commit guard: Review approved\n"
-        f"   Committing {len(ontology_files)} ontology file(s)"
+        f"Git commit guard: Review approved\n   Committing {len(ontology_files)} ontology file(s)"
     )
     print(json.dumps(output))
     return 0

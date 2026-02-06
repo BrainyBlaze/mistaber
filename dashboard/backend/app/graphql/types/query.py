@@ -1,8 +1,9 @@
 # dashboard/backend/app/graphql/types/query.py
 """GraphQL types for query execution results."""
 
-import strawberry
 from typing import List, Optional
+
+import strawberry
 
 
 @strawberry.type

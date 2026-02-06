@@ -1,15 +1,14 @@
 # dashboard/backend/tests/unit/test_sefaria_resolver.py
 """Tests for Sefaria text integration."""
 
-import pytest
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
 
 
 def test_sefaria_text_query():
     """Test the sefariaText GraphQL query returns without errors."""
     from app.graphql.schema import schema
 
-    query = '''
+    query = """
     query {
         sefariaText(reference: "Genesis 1:1") {
             reference
@@ -17,7 +16,7 @@ def test_sefaria_text_query():
             english
         }
     }
-    '''
+    """
     result = schema.execute_sync(query)
     assert result.errors is None
     # Result may be None if Sefaria API is unavailable, but should not error
@@ -27,7 +26,7 @@ def test_sefaria_text_query_with_links():
     """Test the sefariaText query includes links field."""
     from app.graphql.schema import schema
 
-    query = '''
+    query = """
     query {
         sefariaText(reference: "Genesis 1:1") {
             reference
@@ -40,7 +39,7 @@ def test_sefaria_text_query_with_links():
             }
         }
     }
-    '''
+    """
     result = schema.execute_sync(query)
     assert result.errors is None
 
@@ -51,14 +50,8 @@ def test_sefaria_text_resolver_success():
 
     mock_response = {
         "versions": [
-            {
-                "language": "he",
-                "text": ["בְּרֵאשִׁית", "בָּרָא", "אֱלֹהִים"]
-            },
-            {
-                "language": "en",
-                "text": ["In the beginning", "God created", "the heavens"]
-            }
+            {"language": "he", "text": ["בְּרֵאשִׁית", "בָּרָא", "אֱלֹהִים"]},
+            {"language": "en", "text": ["In the beginning", "God created", "the heavens"]},
         ]
     }
 
@@ -115,14 +108,8 @@ def test_sefaria_text_resolver_string_text():
 
     mock_response = {
         "versions": [
-            {
-                "language": "he",
-                "text": "בְּרֵאשִׁית בָּרָא אֱלֹהִים"
-            },
-            {
-                "language": "en",
-                "text": "In the beginning God created"
-            }
+            {"language": "he", "text": "בְּרֵאשִׁית בָּרָא אֱלֹהִים"},
+            {"language": "en", "text": "In the beginning God created"},
         ]
     }
 

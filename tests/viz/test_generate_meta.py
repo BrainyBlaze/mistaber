@@ -4,7 +4,6 @@ import tempfile
 from pathlib import Path
 
 import clingo
-import pytest
 
 from mistaber.viz.generate_meta import (
     _parse_sort,

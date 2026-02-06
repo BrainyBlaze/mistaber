@@ -8,8 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.db.models import Session, SessionEvent, User, Checkpoint, SourceChainEntry, SessionNote
-
+from app.db.models import Checkpoint, Session, SessionEvent, SessionNote, SourceChainEntry
 
 CHECKPOINT_PHASES = ["corpus-prep", "hll-encode", "validate", "review", "commit"]
 
@@ -62,17 +61,14 @@ class SessionService:
     async def get_checkpoints(self, session_id: str) -> List[Checkpoint]:
         """Get all checkpoints for a session, ordered by phase."""
         result = await self.db.execute(
-            select(Checkpoint)
-            .where(Checkpoint.session_id == session_id)
-            .order_by(Checkpoint.phase)
+            select(Checkpoint).where(Checkpoint.session_id == session_id).order_by(Checkpoint.phase)
         )
         return list(result.scalars().all())
 
     async def get_checkpoint(self, session_id: str, phase: str) -> Optional[Checkpoint]:
         """Get a single checkpoint by session_id and phase."""
         result = await self.db.execute(
-            select(Checkpoint)
-            .where(Checkpoint.session_id == session_id, Checkpoint.phase == phase)
+            select(Checkpoint).where(Checkpoint.session_id == session_id, Checkpoint.phase == phase)
         )
         return result.scalar_one_or_none()
 
@@ -250,26 +246,18 @@ class SessionService:
     async def get_session(self, session_id: str) -> Optional[Session]:
         """Get session by ID."""
         result = await self.db.execute(
-            select(Session)
-            .where(Session.id == session_id)
-            .options(selectinload(Session.events))
+            select(Session).where(Session.id == session_id).options(selectinload(Session.events))
         )
         return result.scalar_one_or_none()
 
     async def get_user_sessions(self, user_id: str) -> List[Session]:
         """Get all sessions for a user."""
         result = await self.db.execute(
-            select(Session)
-            .where(Session.user_id == user_id)
-            .order_by(Session.created_at.desc())
+            select(Session).where(Session.user_id == user_id).order_by(Session.created_at.desc())
         )
         return list(result.scalars().all())
 
-    async def update_session(
-        self,
-        session_id: str,
-        **kwargs
-    ) -> Optional[Session]:
+    async def update_session(self, session_id: str, **kwargs) -> Optional[Session]:
         """Update session fields."""
         session = await self.get_session(session_id)
         if not session:
@@ -293,7 +281,9 @@ class SessionService:
             event_type = "STATUS_CHANGED" if "status" in new_values else "UPDATED"
             if "phase" in new_values:
                 event_type = "PHASE_CHANGED"
-            await self._log_event(session_id, event_type, old_value=old_values, new_value=new_values)
+            await self._log_event(
+                session_id, event_type, old_value=old_values, new_value=new_values
+            )
 
         return session
 
@@ -355,4 +345,6 @@ class SessionService:
         event_metadata: Optional[dict] = None,
     ) -> SessionEvent:
         """Log terminal-related event (STARTED, CRASHED, RESTARTED, etc.)."""
-        return await self._log_event(session_id, f"TERMINAL_{event_type}", event_metadata=event_metadata)
+        return await self._log_event(
+            session_id, f"TERMINAL_{event_type}", event_metadata=event_metadata
+        )

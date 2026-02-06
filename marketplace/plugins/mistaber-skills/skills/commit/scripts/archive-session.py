@@ -25,7 +25,7 @@ from typing import Any
 # Add the shared lib directory to the import path
 _here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(_here, "..", "..", "..", "lib"))
-import mistaber_client
+import mistaber_client  # noqa: E402
 
 try:
     import yaml
@@ -132,9 +132,7 @@ class SessionArchiver:
         print("\n[3] Archiving session state...")
 
         dest = self.archive_dir / "session-state.yaml"
-        dest.write_text(
-            yaml.dump(self.session, default_flow_style=False, allow_unicode=True)
-        )
+        dest.write_text(yaml.dump(self.session, default_flow_style=False, allow_unicode=True))
         self._add_to_manifest(dest, "Session state snapshot from API")
         print("    ✅ Archived: session-state.yaml")
 

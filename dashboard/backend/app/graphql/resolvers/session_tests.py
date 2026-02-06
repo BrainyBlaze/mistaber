@@ -52,7 +52,7 @@ _ont = os.environ.get("MISTABER_ONTOLOGY")
 REPO_ROOT = Path(_ont).parent.parent if _ont else _find_main_repo_root()
 
 # Extensions for test files
-TEST_EXTENSIONS = {'.lp', '.py'}
+TEST_EXTENSIONS = {".lp", ".py"}
 
 
 def _get_tests_dir(worktree_path: str) -> Optional[Path]:
@@ -84,7 +84,7 @@ def _load_sidecar(tests_dir: Path, filename: str) -> Optional[SessionTestResult]
     if not sidecar.exists():
         return None
     try:
-        data = json.loads(sidecar.read_text(encoding='utf-8'))
+        data = json.loads(sidecar.read_text(encoding="utf-8"))
         return SessionTestResult(
             passed=data.get("passed", False),
             output=data.get("output", ""),
@@ -110,16 +110,16 @@ def _write_sidecar(tests_dir: Path, filename: str, result: SessionTestResult) ->
         "ran_at": result.ran_at,
     }
     try:
-        sidecar.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding='utf-8')
+        sidecar.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     except Exception:
         pass
 
 
 def _classify_file(filename: str) -> Optional[SessionTestType]:
     """Classify a file as QUERY (.lp) or TEST (.py)."""
-    if filename.endswith('.lp'):
+    if filename.endswith(".lp"):
         return SessionTestType.QUERY
-    if filename.endswith('.py') and filename.startswith('test_'):
+    if filename.endswith(".py") and filename.startswith("test_"):
         return SessionTestType.TEST
     return None
 
@@ -132,9 +132,10 @@ async def get_session_tests(session_id: str) -> List[SessionTestFile]:
     .lp and .py files with their last run results from JSON sidecars.
     """
     # Get session from database to find worktree path
+    from sqlalchemy import select
+
     from app.db.database import get_db
     from app.db.models import Session as SessionModel
-    from sqlalchemy import select
 
     async for db in get_db():
         stmt = select(SessionModel).where(SessionModel.id == session_id)
@@ -155,17 +156,21 @@ async def get_session_tests(session_id: str) -> List[SessionTestFile]:
             if file_type is None:
                 continue
 
-            files.append(SessionTestFile(
-                name=path.stem.replace('_', ' ').title(),
-                filename=path.name,
-                type=file_type,
-                last_result=_load_sidecar(tests_dir, path.name),
-            ))
+            files.append(
+                SessionTestFile(
+                    name=path.stem.replace("_", " ").title(),
+                    filename=path.name,
+                    type=file_type,
+                    last_result=_load_sidecar(tests_dir, path.name),
+                )
+            )
 
         return files
 
 
-async def run_session_test(session_id: str, filename: str, *, timeout_seconds: Optional[int] = None) -> SessionTestResult:
+async def run_session_test(
+    session_id: str, filename: str, *, timeout_seconds: Optional[int] = None
+) -> SessionTestResult:
     """
     Run a session test/query file.
 
@@ -175,9 +180,10 @@ async def run_session_test(session_id: str, filename: str, *, timeout_seconds: O
     Writes result to JSON sidecar for persistence.
     """
     # Get session from database
+    from sqlalchemy import select
+
     from app.db.database import get_db
     from app.db.models import Session as SessionModel
-    from sqlalchemy import select
 
     async for db in get_db():
         stmt = select(SessionModel).where(SessionModel.id == session_id)
@@ -209,20 +215,26 @@ async def run_session_test(session_id: str, filename: str, *, timeout_seconds: O
             resolved = file_path.resolve()
             if not str(resolved).startswith(str(tests_dir.resolve())):
                 return SessionTestResult(
-                    passed=False, output="", duration_ms=0,
+                    passed=False,
+                    output="",
+                    duration_ms=0,
                     error="Invalid file path",
                     ran_at=datetime.now(timezone.utc).isoformat(),
                 )
         except Exception:
             return SessionTestResult(
-                passed=False, output="", duration_ms=0,
+                passed=False,
+                output="",
+                duration_ms=0,
                 error="Path resolution failed",
                 ran_at=datetime.now(timezone.utc).isoformat(),
             )
 
         if not file_path.exists():
             return SessionTestResult(
-                passed=False, output="", duration_ms=0,
+                passed=False,
+                output="",
+                duration_ms=0,
                 error=f"File not found: {filename}",
                 ran_at=datetime.now(timezone.utc).isoformat(),
             )
@@ -237,15 +249,17 @@ async def run_session_test(session_id: str, filename: str, *, timeout_seconds: O
 
         ran_at = datetime.now(timezone.utc).isoformat()
 
-        if filename.endswith('.lp'):
+        if filename.endswith(".lp"):
             lp_timeout = timeout_seconds if timeout_seconds else 30
             test_result = _run_lp_file(file_path, ontology_path, ran_at, lp_timeout)
-        elif filename.endswith('.py'):
+        elif filename.endswith(".py"):
             py_timeout = timeout_seconds if timeout_seconds else 60
             test_result = _run_py_file(file_path, worktree_root, ran_at, py_timeout)
         else:
             test_result = SessionTestResult(
-                passed=False, output="", duration_ms=0,
+                passed=False,
+                output="",
+                duration_ms=0,
                 error=f"Unsupported file type: {filename}",
                 ran_at=ran_at,
             )
@@ -256,16 +270,23 @@ async def run_session_test(session_id: str, filename: str, *, timeout_seconds: O
         return test_result
 
 
-def _run_lp_file(file_path: Path, ontology_path: Path, ran_at: str, timeout: int = 30) -> SessionTestResult:
+def _run_lp_file(
+    file_path: Path, ontology_path: Path, ran_at: str, timeout: int = 30
+) -> SessionTestResult:
     """Run an .lp file via mistaber CLI analyze command."""
     try:
         start = time.time()
         proc = subprocess.run(
             [
-                "python", "-m", "mistaber.cli.main",
-                "--ontology", str(ontology_path),
-                "--format", "json",
-                "analyze", str(file_path),
+                "python",
+                "-m",
+                "mistaber.cli.main",
+                "--ontology",
+                str(ontology_path),
+                "--format",
+                "json",
+                "analyze",
+                str(file_path),
             ],
             capture_output=True,
             text=True,
@@ -302,19 +323,25 @@ def _run_lp_file(file_path: Path, ontology_path: Path, ran_at: str, timeout: int
 
     except subprocess.TimeoutExpired:
         return SessionTestResult(
-            passed=False, output="", duration_ms=timeout * 1000,
+            passed=False,
+            output="",
+            duration_ms=timeout * 1000,
             error=f"Timed out after {timeout} seconds",
             ran_at=ran_at,
         )
     except Exception as e:
         return SessionTestResult(
-            passed=False, output="", duration_ms=0,
+            passed=False,
+            output="",
+            duration_ms=0,
             error=str(e),
             ran_at=ran_at,
         )
 
 
-def _run_py_file(file_path: Path, worktree_root: Path, ran_at: str, timeout: int = 60) -> SessionTestResult:
+def _run_py_file(
+    file_path: Path, worktree_root: Path, ran_at: str, timeout: int = 60
+) -> SessionTestResult:
     """Run a .py test file via pytest."""
     try:
         start = time.time()
@@ -343,13 +370,17 @@ def _run_py_file(file_path: Path, worktree_root: Path, ran_at: str, timeout: int
 
     except subprocess.TimeoutExpired:
         return SessionTestResult(
-            passed=False, output="", duration_ms=timeout * 1000,
+            passed=False,
+            output="",
+            duration_ms=timeout * 1000,
             error=f"Timed out after {timeout} seconds",
             ran_at=ran_at,
         )
     except Exception as e:
         return SessionTestResult(
-            passed=False, output="", duration_ms=0,
+            passed=False,
+            output="",
+            duration_ms=0,
             error=str(e),
             ran_at=ran_at,
         )

@@ -42,4 +42,3 @@ def test_find_tool_falls_back_to_path(monkeypatch, tmp_path: Path) -> None:
     monkeypatch.setenv("PATH", str(tool_dir) + os.pathsep + os.environ.get("PATH", ""))
     found = find_tool("asprin", python_executable=str(tmp_path / "nope" / "python"))
     assert found == str(tool)
-

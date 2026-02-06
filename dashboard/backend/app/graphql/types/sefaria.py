@@ -1,8 +1,9 @@
 # dashboard/backend/app/graphql/types/sefaria.py
 """GraphQL types for Sefaria text integration."""
 
-import strawberry
 from typing import List, Optional
+
+import strawberry
 
 
 @strawberry.type

@@ -1,5 +1,4 @@
 # dashboard/backend/tests/unit/test_ontology_resolver.py
-import pytest
 
 
 def test_predicates_query_returns_list():

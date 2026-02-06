@@ -157,18 +157,22 @@ class OntologyExtractor:
                     pred.signature.append("")
                 pred.signature[arg_pos - 1] = sort_name
                 if arg_pos == 1:
-                    graph.edges.append(GraphEdge(
-                        source=f"sort_{sort_name}",
-                        target=f"pred_{pred_name}",
-                        edge_type="predicate",
-                    ))
+                    graph.edges.append(
+                        GraphEdge(
+                            source=f"sort_{sort_name}",
+                            target=f"pred_{pred_name}",
+                            edge_type="predicate",
+                        )
+                    )
                 else:
-                    graph.edges.append(GraphEdge(
-                        source=f"pred_{pred_name}",
-                        target=f"sort_{sort_name}",
-                        edge_type="predicate",
-                        label=pred_name if arg_pos == 2 else None,
-                    ))
+                    graph.edges.append(
+                        GraphEdge(
+                            source=f"pred_{pred_name}",
+                            target=f"sort_{sort_name}",
+                            edge_type="predicate",
+                            label=pred_name if arg_pos == 2 else None,
+                        )
+                    )
 
         elif name == "enum_type" and len(args) == 1:
             enum_name = str(args[0])
@@ -193,11 +197,13 @@ class OntologyExtractor:
             parent = str(args[1])
             if child in sorts_map:
                 sorts_map[child].parent = parent
-            graph.edges.append(GraphEdge(
-                source=f"sort_{child}",
-                target=f"sort_{parent}",
-                edge_type="subsort",
-            ))
+            graph.edges.append(
+                GraphEdge(
+                    source=f"sort_{child}",
+                    target=f"sort_{parent}",
+                    edge_type="subsort",
+                )
+            )
 
         elif name == "world_meta" and len(args) == 3:
             pred_name = str(args[0])
@@ -208,12 +214,14 @@ class OntologyExtractor:
         elif name == "ordering_def" and len(args) == 2:
             sort_name = str(args[0])
             ordering_label = str(args[1]).strip('"')
-            graph.edges.append(GraphEdge(
-                source=f"sort_{sort_name}",
-                target=f"sort_{sort_name}",
-                edge_type="ordering",
-                label=ordering_label,
-            ))
+            graph.edges.append(
+                GraphEdge(
+                    source=f"sort_{sort_name}",
+                    target=f"sort_{sort_name}",
+                    edge_type="ordering",
+                    label=ordering_label,
+                )
+            )
 
         elif name == "constraint_def" and len(args) == 3:
             constraint_name = str(args[0])
@@ -225,12 +233,14 @@ class OntologyExtractor:
                 constraint_type=constraint_type,
                 description=desc,
             )
-            graph.edges.append(GraphEdge(
-                source=f"constraint_{constraint_name}",
-                target="",
-                edge_type="constraint",
-                label=constraint_name,
-            ))
+            graph.edges.append(
+                GraphEdge(
+                    source=f"constraint_{constraint_name}",
+                    target="",
+                    edge_type="constraint",
+                    label=constraint_name,
+                )
+            )
 
         elif name == "viz_hint" and len(args) == 4:
             element_name = str(args[0])

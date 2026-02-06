@@ -7,9 +7,9 @@ from strawberry.exceptions import GraphQLError
 
 from app.db.database import AsyncSessionLocal
 from app.db.models import User as UserModel
-from app.services.auth_service import register_user, login_user, get_user_from_token, AuthError
+from app.graphql.types.auth import AuthPayload, RegisterResult, User
+from app.services.auth_service import AuthError, get_user_from_token, login_user, register_user
 from app.services.recaptcha_service import verify_recaptcha
-from app.graphql.types.auth import User, AuthPayload, RegisterResult
 
 
 def _user_model_to_type(user: UserModel) -> User:
@@ -24,7 +24,9 @@ def _user_model_to_type(user: UserModel) -> User:
     )
 
 
-async def resolve_register(username: str, email: str, password: str, captcha_token: str) -> RegisterResult:
+async def resolve_register(
+    username: str, email: str, password: str, captcha_token: str
+) -> RegisterResult:
     """Register a new user (admin must activate before login)."""
     if not await verify_recaptcha(captcha_token):
         raise GraphQLError("CAPTCHA verification failed. Please try again.")

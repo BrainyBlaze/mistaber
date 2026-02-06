@@ -2,9 +2,9 @@
 """REST API router exposing session workflow state for agent hooks/skills."""
 
 import logging
-from typing import Dict, List, Optional
+from typing import List, Optional
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
 from app.db.database import AsyncSessionLocal
@@ -20,12 +20,15 @@ router = APIRouter(prefix="/api/session/{session_id}", tags=["session-state"])
 # Request / response models
 # ---------------------------------------------------------------------------
 
+
 class PhaseUpdate(BaseModel):
     phase: str
+
 
 class StatusUpdate(BaseModel):
     status: str
     error_message: Optional[str] = None
+
 
 class CheckpointUpdate(BaseModel):
     status: Optional[str] = None
@@ -35,22 +38,27 @@ class CheckpointUpdate(BaseModel):
     compile_results: Optional[dict] = None
     metadata: Optional[dict] = None
 
+
 class SourceChainCreate(BaseModel):
     tool: str
     reference: str
     category: Optional[str] = None
 
+
 class NoteCreate(BaseModel):
     phase: str
     note: str
+
 
 class ComplexityUpdate(BaseModel):
     score: int
     factors: Optional[dict] = None
 
+
 class DependenciesUpdate(BaseModel):
     required: List[str] = []
     optional: List[str] = []
+
 
 class QuestionsUpdate(BaseModel):
     pending: int
@@ -60,6 +68,7 @@ class QuestionsUpdate(BaseModel):
 # ---------------------------------------------------------------------------
 # Auth helpers
 # ---------------------------------------------------------------------------
+
 
 def _extract_token(request: Request) -> str:
     """Extract bearer token from Authorization header. Raises 401 on failure."""
@@ -91,6 +100,7 @@ async def _verify_ownership(service: SessionService, session_id: str, user_id: s
 # ---------------------------------------------------------------------------
 # Endpoints
 # ---------------------------------------------------------------------------
+
 
 @router.get("/state")
 async def get_state(session_id: str, request: Request):

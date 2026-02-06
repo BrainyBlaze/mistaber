@@ -528,7 +528,7 @@ class XclingoExplainer:
                 ctl.load(path)
 
             ctl.add("query_ctx", [], f"query_world({world}).")
-            parts = [("base", []), ("query_ctx", [])]
+            parts: list[tuple[str, list[object]]] = [("base", []), ("query_ctx", [])]
 
             if additional_facts.strip():
                 ctl.add("scenario", [], additional_facts.strip())

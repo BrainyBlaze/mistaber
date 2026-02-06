@@ -1,8 +1,6 @@
 # dashboard/backend/tests/unit/test_coverage_resolver.py
 """Tests for coverage query resolver."""
 
-import pytest
-
 
 def test_coverage_query():
     """Test that coverage query returns expected structure."""
@@ -100,9 +98,9 @@ def test_coverage_aggregate_calculation():
 
     coverage = result.data["coverage"]
     expected_aggregate = (
-        coverage["code"]["percentage"] +
-        coverage["feature"]["percentage"] +
-        coverage["api"]["percentage"]
+        coverage["code"]["percentage"]
+        + coverage["feature"]["percentage"]
+        + coverage["api"]["percentage"]
     ) / 3
 
     # Allow small floating point tolerance

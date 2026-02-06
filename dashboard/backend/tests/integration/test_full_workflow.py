@@ -1,41 +1,42 @@
 # dashboard/backend/tests/integration/test_full_workflow.py
-import pytest
-from fastapi.testclient import TestClient
 import sys
-sys.path.insert(0, '/home/dev/prj/hsrs')
+
+from fastapi.testclient import TestClient
+
+sys.path.insert(0, "/home/dev/prj/hsrs")
 
 
 def test_full_query_workflow():
     """Test complete workflow: health -> predicates -> query."""
     from app.main import app
+
     client = TestClient(app)
 
     # 1. Check health via GraphQL
-    response = client.post("/graphql", json={
-        "query": "{ health { status } }"
-    })
+    response = client.post("/graphql", json={"query": "{ health { status } }"})
     assert response.status_code == 200
     assert response.json()["data"]["health"]["status"] == "ok"
 
     # 2. Get predicates
-    response = client.post("/graphql", json={
-        "query": "{ predicates { name arity } }"
-    })
+    response = client.post("/graphql", json={"query": "{ predicates { name arity } }"})
     assert response.status_code == 200
     predicates = response.json()["data"]["predicates"]
     assert isinstance(predicates, list)
 
     # 3. Execute query
-    response = client.post("/graphql", json={
-        "query": '''
+    response = client.post(
+        "/graphql",
+        json={
+            "query": """
         mutation {
             executeQuery(pattern: "world(W)") {
                 atoms { predicate arguments }
                 solveTime
             }
         }
-        '''
-    })
+        """
+        },
+    )
     assert response.status_code == 200
     result = response.json()["data"]["executeQuery"]
     assert "atoms" in result
@@ -43,9 +44,10 @@ def test_full_query_workflow():
 
 def test_session_workflow():
     """Test session creation and phase advancement with authentication."""
-    from app.main import app
-    from unittest.mock import patch, MagicMock
     import uuid
+    from unittest.mock import MagicMock, patch
+
+    from app.main import app
 
     client = TestClient(app)
 
@@ -55,8 +57,10 @@ def test_session_workflow():
     email = f"session_{unique_suffix}@test.com"
 
     # 1. Register a user
-    response = client.post("/graphql", json={
-        "query": f'''
+    response = client.post(
+        "/graphql",
+        json={
+            "query": f'''
         mutation {{
             register(username: "{username}", email: "{email}", password: "password123") {{
                 token
@@ -64,7 +68,8 @@ def test_session_workflow():
             }}
         }}
         '''
-    })
+        },
+    )
     assert response.status_code == 200
     auth_data = response.json()["data"]["register"]
     assert auth_data["token"] is not None
@@ -82,7 +87,7 @@ def test_session_workflow():
         response = client.post(
             "/graphql",
             json={
-                "query": '''
+                "query": """
                 mutation {
                     createSession(seif: "YD_89_1") {
                         id
@@ -90,9 +95,9 @@ def test_session_workflow():
                         phase
                     }
                 }
-                '''
+                """
             },
-            headers={"Authorization": f"Bearer {token}"}
+            headers={"Authorization": f"Bearer {token}"},
         )
         assert response.status_code == 200
         data = response.json()
@@ -116,7 +121,7 @@ def test_session_workflow():
                 }}
                 '''
             },
-            headers={"Authorization": f"Bearer {token}"}
+            headers={"Authorization": f"Bearer {token}"},
         )
         assert response.status_code == 200
         data = response.json()
@@ -129,10 +134,13 @@ def test_session_workflow():
 def test_coverage_query():
     """Test coverage report query."""
     from app.main import app
+
     client = TestClient(app)
 
-    response = client.post("/graphql", json={
-        "query": '''
+    response = client.post(
+        "/graphql",
+        json={
+            "query": """
         query {
             coverage {
                 code { percentage }
@@ -140,8 +148,9 @@ def test_coverage_query():
                 aggregate
             }
         }
-        '''
-    })
+        """
+        },
+    )
     assert response.status_code == 200
     coverage = response.json()["data"]["coverage"]
     assert "aggregate" in coverage

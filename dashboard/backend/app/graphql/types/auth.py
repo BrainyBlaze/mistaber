@@ -1,9 +1,10 @@
 # dashboard/backend/app/graphql/types/auth.py
 """GraphQL types for authentication."""
 
-import strawberry
 from datetime import datetime
 from typing import Optional
+
+import strawberry
 
 
 @strawberry.type
@@ -29,6 +30,7 @@ class AuthPayload:
 @strawberry.type
 class RegisterResult:
     """Response from register mutation (no token — admin must activate)."""
+
     message: str
 
 

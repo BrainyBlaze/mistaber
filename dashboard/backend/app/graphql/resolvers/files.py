@@ -5,17 +5,20 @@ import os
 from pathlib import Path
 from typing import List, Optional
 
-from app.graphql.types.files import OntologyFile, FileType
-
+from app.graphql.types.files import FileType, OntologyFile
 
 # File extensions to include (all source files)
 ALLOWED_EXTENSIONS = {
-    '.lp', '.yaml', '.yml', '.md',
-    '.py', '.lark',
+    ".lp",
+    ".yaml",
+    ".yml",
+    ".md",
+    ".py",
+    ".lark",
 }
 
 # Directories to always skip
-SKIP_DIRS = {'__pycache__', '.git', '.pytest_cache', 'node_modules', '.mypy_cache'}
+SKIP_DIRS = {"__pycache__", ".git", ".pytest_cache", "node_modules", ".mypy_cache"}
 
 # Static roots: id -> subdirectory under mistaber/
 STATIC_ROOTS = {
@@ -86,7 +89,7 @@ def _build_file_tree(
         )
 
     if path.is_dir():
-        if name in SKIP_DIRS or name.startswith('.'):
+        if name in SKIP_DIRS or name.startswith("."):
             return None
 
         children = []
@@ -149,7 +152,7 @@ def get_ontology_files(subpath: Optional[str] = None) -> List[OntologyFile]:
     """
     # Session artifacts: "artifacts:/path/to/worktree"
     if subpath and subpath.startswith("artifacts:"):
-        worktree_rel = subpath[len("artifacts:"):]
+        worktree_rel = subpath[len("artifacts:") :]
         artifacts_dir = REPO_ROOT / worktree_rel / ".mistaber-artifacts"
         if not artifacts_dir.exists():
             return []
@@ -181,14 +184,16 @@ def get_ontology_files(subpath: Optional[str] = None) -> List[OntologyFile]:
         root_path = REPO_ROOT / rel_path
         if root_path.exists():
             children = _list_root(root_path, root_path)
-            result.append(OntologyFile(
-                name=root_id,
-                path=rel_path,
-                file_type=FileType.DIRECTORY,
-                size=None,
-                extension=None,
-                children=children if children else None,
-            ))
+            result.append(
+                OntologyFile(
+                    name=root_id,
+                    path=rel_path,
+                    file_type=FileType.DIRECTORY,
+                    size=None,
+                    extension=None,
+                    children=children if children else None,
+                )
+            )
     return result
 
 
@@ -222,6 +227,6 @@ def get_file_content(path: str) -> Optional[str]:
         return None
 
     try:
-        return file_path.read_text(encoding='utf-8')
+        return file_path.read_text(encoding="utf-8")
     except Exception:
         return None

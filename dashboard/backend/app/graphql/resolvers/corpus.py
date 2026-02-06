@@ -1,9 +1,9 @@
 # dashboard/backend/app/graphql/resolvers/corpus.py
 """Resolvers for corpus coverage queries - reads from corpus-manifest.yaml."""
 
-import yaml
 from pathlib import Path
-from typing import Optional
+
+import yaml
 
 from app.graphql.types.corpus import (
     CorpusCoverage,
@@ -11,6 +11,7 @@ from app.graphql.types.corpus import (
     CorpusSection,
     EncodedSeif,
 )
+
 
 # Path to the corpus manifest file - find project root dynamically
 def _find_corpus_manifest() -> Path:
@@ -44,14 +45,22 @@ def _find_corpus_manifest() -> Path:
                     main_git = Path(content.split(":", 1)[1].strip())
                     # Go from .git/worktrees/name to main repo
                     main_repo = main_git.parent.parent.parent
-                    manifest = main_repo / "mistaber" / "ontology" / "corpus" / "corpus-manifest.yaml"
+                    manifest = (
+                        main_repo / "mistaber" / "ontology" / "corpus" / "corpus-manifest.yaml"
+                    )
                     if manifest.exists():
                         return manifest
             break
         git_file = git_file.parent
 
     # Return default path (may not exist)
-    return Path(__file__).parent.parent.parent.parent.parent / "mistaber" / "ontology" / "corpus" / "corpus-manifest.yaml"
+    return (
+        Path(__file__).parent.parent.parent.parent.parent
+        / "mistaber"
+        / "ontology"
+        / "corpus"
+        / "corpus-manifest.yaml"
+    )
 
 
 CORPUS_MANIFEST_PATH = _find_corpus_manifest()
@@ -59,9 +68,27 @@ CORPUS_MANIFEST_PATH = _find_corpus_manifest()
 # Yoreh De'ah sections definition
 YOREH_DEAH_SECTIONS = [
     {"id": "dam", "name": "Dam", "name_hebrew": "דם", "siman_start": 69, "siman_end": 78},
-    {"id": "melicha", "name": "Melicha", "name_hebrew": "מליחה", "siman_start": 79, "siman_end": 86},
-    {"id": "basar-bechalav", "name": "Basar Bechalav", "name_hebrew": "בשר בחלב", "siman_start": 87, "siman_end": 97},
-    {"id": "taaruvot", "name": "Taaruvot", "name_hebrew": "תערובות", "siman_start": 98, "siman_end": 111},
+    {
+        "id": "melicha",
+        "name": "Melicha",
+        "name_hebrew": "מליחה",
+        "siman_start": 79,
+        "siman_end": 86,
+    },
+    {
+        "id": "basar-bechalav",
+        "name": "Basar Bechalav",
+        "name_hebrew": "בשר בחלב",
+        "siman_start": 87,
+        "siman_end": 97,
+    },
+    {
+        "id": "taaruvot",
+        "name": "Taaruvot",
+        "name_hebrew": "תערובות",
+        "siman_start": 98,
+        "siman_end": 111,
+    },
 ]
 
 
@@ -94,27 +121,27 @@ def _parse_encoded_seifim(manifest: dict) -> list[EncodedSeif]:
 
             reference = f"YD {siman}" + (f":{seif_num}" if seif_num else "")
 
-            result.append(EncodedSeif(
-                reference=reference,
-                siman=siman,
-                seif=seif_num,
-                file=seif_data.get("file", ""),
-                description=seif_data.get("description", ""),
-                status=data.get("status", "unknown"),
-                rules_count=seif_data.get("rules_count"),
-                makor_count=seif_data.get("makor_count"),
-                tests_passed=seif_data.get("tests_passed"),
-                tests_total=seif_data.get("tests_total"),
-                encoded_date=seif_data.get("encoded_date"),
-                session_id=seif_data.get("session_id"),
-            ))
+            result.append(
+                EncodedSeif(
+                    reference=reference,
+                    siman=siman,
+                    seif=seif_num,
+                    file=seif_data.get("file", ""),
+                    description=seif_data.get("description", ""),
+                    status=data.get("status", "unknown"),
+                    rules_count=seif_data.get("rules_count"),
+                    makor_count=seif_data.get("makor_count"),
+                    tests_passed=seif_data.get("tests_passed"),
+                    tests_total=seif_data.get("tests_total"),
+                    encoded_date=seif_data.get("encoded_date"),
+                    session_id=seif_data.get("session_id"),
+                )
+            )
 
     return result
 
 
-def _calculate_section_coverage(
-    section: dict, encoded_seifim: list[EncodedSeif]
-) -> CorpusSection:
+def _calculate_section_coverage(section: dict, encoded_seifim: list[EncodedSeif]) -> CorpusSection:
     """Calculate coverage for a single section."""
     siman_start = section["siman_start"]
     siman_end = section["siman_end"]
@@ -174,8 +201,7 @@ def get_corpus_coverage() -> CorpusCoverage:
 
     # Calculate section coverage (needed for progress)
     sections = [
-        _calculate_section_coverage(section, encoded_seifim)
-        for section in YOREH_DEAH_SECTIONS
+        _calculate_section_coverage(section, encoded_seifim) for section in YOREH_DEAH_SECTIONS
     ]
 
     # Derive total from sections instead of hardcoding

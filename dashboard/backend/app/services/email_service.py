@@ -1,4 +1,5 @@
 """Email notification service using SendGrid."""
+
 import asyncio
 import html
 import logging
