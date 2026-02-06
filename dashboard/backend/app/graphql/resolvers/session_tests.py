@@ -2,6 +2,7 @@
 """Resolvers for session test operations — lists and runs tests from session artifacts."""
 
 import json
+import os
 import subprocess
 import time
 from datetime import datetime, timezone
@@ -47,7 +48,8 @@ def _find_main_repo_root() -> Path:
     return Path(__file__).resolve().parent.parent.parent.parent.parent
 
 
-REPO_ROOT = _find_main_repo_root()
+_ont = os.environ.get("MISTABER_ONTOLOGY")
+REPO_ROOT = Path(_ont).parent.parent if _ont else _find_main_repo_root()
 
 # Extensions for test files
 TEST_EXTENSIONS = {'.lp', '.py'}

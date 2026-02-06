@@ -8,7 +8,8 @@ from strawberry.exceptions import GraphQLError
 from app.db.database import AsyncSessionLocal
 from app.db.models import User as UserModel
 from app.services.auth_service import register_user, login_user, get_user_from_token, AuthError
-from app.graphql.types.auth import User, AuthPayload
+from app.services.recaptcha_service import verify_recaptcha
+from app.graphql.types.auth import User, AuthPayload, RegisterResult
 
 
 def _user_model_to_type(user: UserModel) -> User:
@@ -17,26 +18,32 @@ def _user_model_to_type(user: UserModel) -> User:
         id=user.id,
         username=user.username,
         email=user.email,
+        status=user.status,
         created_at=user.created_at,
         last_login_at=user.last_login_at,
     )
 
 
-async def resolve_register(username: str, email: str, password: str) -> AuthPayload:
-    """Register a new user."""
+async def resolve_register(username: str, email: str, password: str, captcha_token: str) -> RegisterResult:
+    """Register a new user (admin must activate before login)."""
+    if not await verify_recaptcha(captcha_token):
+        raise GraphQLError("CAPTCHA verification failed. Please try again.")
+
     async with AsyncSessionLocal() as db:
         try:
-            user, token = await register_user(db, username, email, password)
-            return AuthPayload(
-                token=token,
-                user=_user_model_to_type(user),
+            await register_user(db, username, email, password)
+            return RegisterResult(
+                message="Thank you for registering! An administrator will review your account and contact you.",
             )
         except AuthError as e:
             raise GraphQLError(str(e))
 
 
-async def resolve_login(username: str, password: str) -> AuthPayload:
+async def resolve_login(username: str, password: str, captcha_token: str) -> AuthPayload:
     """Login user and return token."""
+    if not await verify_recaptcha(captcha_token):
+        raise GraphQLError("CAPTCHA verification failed. Please try again.")
+
     async with AsyncSessionLocal() as db:
         try:
             user, token = await login_user(db, username, password)

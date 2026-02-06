@@ -2,7 +2,7 @@
 """Authentication service for user management."""
 
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional, Tuple
 
 from sqlalchemy import select
@@ -29,8 +29,12 @@ def _validate_registration(username: str, email: str, password: str) -> None:
         raise AuthError("Invalid email address")
     if len(email) > 255:
         raise AuthError("Email must be 255 characters or less")
-    if not password or len(password) < 6:
-        raise AuthError("Password must be at least 6 characters")
+    if not password or len(password) < 8:
+        raise AuthError("Password must be at least 8 characters")
+    if not re.search(r'[a-zA-Z]', password):
+        raise AuthError("Password must contain at least one letter")
+    if not re.search(r'[0-9]', password):
+        raise AuthError("Password must contain at least one digit")
 
 
 async def register_user(
@@ -38,10 +42,10 @@ async def register_user(
     username: str,
     email: str,
     password: str
-) -> Tuple[User, str]:
+) -> User:
     """Register a new user.
 
-    Returns: (user, token) tuple
+    Returns: User (status='new', admin must activate)
     Raises: AuthError if username or email already exists
     """
     _validate_registration(username, email, password)
@@ -66,10 +70,12 @@ async def register_user(
     await db.commit()
     await db.refresh(user)
 
-    # Generate token
-    token = create_access_token(user.id, user.username)
+    # Send notification emails (fire-and-forget)
+    from app.services.email_service import send_welcome_email, send_admin_new_user
+    send_welcome_email(user.username, user.email)
+    send_admin_new_user(user.username, user.email)
 
-    return user, token
+    return user
 
 
 async def login_user(
@@ -89,8 +95,11 @@ async def login_user(
     if not user or not verify_password(password, user.password_hash):
         raise AuthError("Invalid username or password")
 
+    if user.status != "active":
+        raise AuthError("Your account is pending approval. An administrator will activate it shortly.")
+
     # Update last login
-    user.last_login_at = datetime.utcnow()
+    user.last_login_at = datetime.now(timezone.utc)
     await db.commit()
 
     # Generate token
@@ -102,7 +111,8 @@ async def login_user(
 async def get_user_from_token(db: AsyncSession, token: str) -> Optional[User]:
     """Get user from JWT token.
 
-    Returns: User if token is valid, None otherwise
+    Returns: User if token is valid and user is active, None otherwise.
+    Blocked or pending users are rejected even with a valid JWT.
     """
     payload = decode_access_token(token)
     if not payload:
@@ -113,7 +123,10 @@ async def get_user_from_token(db: AsyncSession, token: str) -> Optional[User]:
         return None
 
     result = await db.execute(select(User).where(User.id == user_id))
-    return result.scalar_one_or_none()
+    user = result.scalar_one_or_none()
+    if user and user.status != "active":
+        return None
+    return user
 
 
 async def get_user_by_id(db: AsyncSession, user_id: str) -> Optional[User]:

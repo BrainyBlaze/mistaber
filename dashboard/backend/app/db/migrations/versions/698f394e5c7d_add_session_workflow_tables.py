@@ -27,7 +27,7 @@ def upgrade() -> None:
     sa.Column('phase', sa.String(length=50), nullable=False),
     sa.Column('status', sa.String(length=50), nullable=False),
     sa.Column('approved_by', sa.String(length=255), nullable=True),
-    sa.Column('completed_at', sa.DateTime(), nullable=True),
+    sa.Column('completed_at', sa.DateTime(timezone=True), nullable=True),
     sa.Column('artifacts', sa.JSON(), nullable=True),
     sa.Column('test_results', sa.JSON(), nullable=True),
     sa.Column('compile_results', sa.JSON(), nullable=True),
@@ -42,7 +42,7 @@ def upgrade() -> None:
     sa.Column('session_id', sa.String(length=36), nullable=False),
     sa.Column('phase', sa.String(length=50), nullable=False),
     sa.Column('note', sa.Text(), nullable=False),
-    sa.Column('timestamp', sa.DateTime(), nullable=False),
+    sa.Column('timestamp', sa.DateTime(timezone=True), nullable=False),
     sa.ForeignKeyConstraint(['session_id'], ['sessions.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
@@ -54,7 +54,7 @@ def upgrade() -> None:
     sa.Column('reference', sa.String(length=512), nullable=False),
     sa.Column('category', sa.String(length=100), nullable=True),
     sa.Column('fetched', sa.Boolean(), nullable=False),
-    sa.Column('timestamp', sa.DateTime(), nullable=False),
+    sa.Column('timestamp', sa.DateTime(timezone=True), nullable=False),
     sa.ForeignKeyConstraint(['session_id'], ['sessions.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
@@ -66,8 +66,8 @@ def upgrade() -> None:
     op.add_column('sessions', sa.Column('questions_resolved', sa.Integer(), server_default='0', nullable=False))
     op.add_column('sessions', sa.Column('dependencies', sa.JSON(), nullable=True))
     op.add_column('sessions', sa.Column('metrics', sa.JSON(), nullable=True))
-    op.add_column('sessions', sa.Column('started', sa.DateTime(), nullable=True))
-    op.add_column('sessions', sa.Column('last_activity', sa.DateTime(), nullable=True))
+    op.add_column('sessions', sa.Column('started', sa.DateTime(timezone=True), nullable=True))
+    op.add_column('sessions', sa.Column('last_activity', sa.DateTime(timezone=True), nullable=True))
     # ### end Alembic commands ###
 
 

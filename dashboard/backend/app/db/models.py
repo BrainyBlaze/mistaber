@@ -21,8 +21,9 @@ class User(Base):
     username: Mapped[str] = mapped_column(String(50), unique=True, nullable=False, index=True)
     email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False, index=True)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
-    last_login_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    status: Mapped[str] = mapped_column(String(20), default="new", server_default="new", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    last_login_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
     sessions: Mapped[List["Session"]] = relationship("Session", back_populates="user", cascade="all, delete-orphan")
 
@@ -43,8 +44,8 @@ class Session(Base):
     worktree_path: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
     terminal_pid: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     claude_session_id: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
-    updated_at: Mapped[Optional[datetime]] = mapped_column(DateTime, onupdate=lambda: datetime.now(timezone.utc), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    updated_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), onupdate=lambda: datetime.now(timezone.utc), nullable=True)
     error_message: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     target_seif: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     complexity_score: Mapped[int] = mapped_column(Integer, default=0)
@@ -53,8 +54,8 @@ class Session(Base):
     questions_resolved: Mapped[int] = mapped_column(Integer, default=0)
     dependencies: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
     metrics: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
-    started: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
-    last_activity: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    started: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_activity: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
     user: Mapped["User"] = relationship("User", back_populates="sessions")
     events: Mapped[List["SessionEvent"]] = relationship("SessionEvent", back_populates="session", cascade="all, delete-orphan")
@@ -74,7 +75,7 @@ class SessionEvent(Base):
     event_type: Mapped[str] = mapped_column(String(50), nullable=False, index=True)
     old_value: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
     new_value: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
-    timestamp: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc), index=True)
+    timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), index=True)
     event_metadata: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
 
     session: Mapped["Session"] = relationship("Session", back_populates="events")
@@ -92,7 +93,7 @@ class Checkpoint(Base):
     phase: Mapped[str] = mapped_column(String(50), nullable=False)
     status: Mapped[str] = mapped_column(String(50), default="not_started")
     approved_by: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
-    completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     artifacts: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
     test_results: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
     compile_results: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
@@ -113,7 +114,7 @@ class SourceChainEntry(Base):
     reference: Mapped[str] = mapped_column(String(512), nullable=False)
     category: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     fetched: Mapped[bool] = mapped_column(Boolean, default=True)
-    timestamp: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+    timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
     session: Mapped["Session"] = relationship("Session", back_populates="source_chain")
 
@@ -128,7 +129,7 @@ class SessionNote(Base):
     session_id: Mapped[str] = mapped_column(String(36), ForeignKey("sessions.id"), nullable=False, index=True)
     phase: Mapped[str] = mapped_column(String(50), nullable=False)
     note: Mapped[str] = mapped_column(Text, nullable=False)
-    timestamp: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+    timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
     session: Mapped["Session"] = relationship("Session", back_populates="notes")
 

@@ -13,6 +13,7 @@ class User:
     id: str
     username: str
     email: str
+    status: str
     created_at: datetime
     last_login_at: Optional[datetime] = None
 
@@ -23,6 +24,12 @@ class AuthPayload:
 
     token: str
     user: User
+
+
+@strawberry.type
+class RegisterResult:
+    """Response from register mutation (no token — admin must activate)."""
+    message: str
 
 
 @strawberry.input

@@ -5,6 +5,7 @@ Handles creating branches and worktrees for encoding sessions.
 Each session gets its own isolated worktree to work in.
 """
 
+import os
 import subprocess
 import re
 from pathlib import Path
@@ -25,7 +26,16 @@ def _find_repo_root() -> Path:
     """Find the main git repository root.
 
     Handles both regular repos and worktrees by finding the main .git directory.
+    Falls back to MISTABER_ONTOLOGY env var in Docker containers.
     """
+    # Docker fallback: derive from MISTABER_ONTOLOGY env var
+    # e.g. /app/mistaber/ontology -> /app
+    ont = os.environ.get("MISTABER_ONTOLOGY")
+    if ont:
+        candidate = Path(ont).parent.parent
+        if (candidate / ".git").exists():
+            return candidate
+
     current = Path(__file__).resolve().parent
 
     for _ in range(10):
