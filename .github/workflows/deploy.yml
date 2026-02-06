@@ -1,0 +1,93 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dashboard/**"
+      - "mistaber/**"
+      - "Dockerfile.backend"
+      - "docker-compose.yml"
+      - "docker/**"
+      - "marketplace/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy to ide.mistaber.ai
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    env:
+      SSH_KEY_PATH: /tmp/deploy_key
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_DIR: /opt/mistaber
+
+    steps:
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_KEY" > "$SSH_KEY_PATH"
+          chmod 600 "$SSH_KEY_PATH"
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Create and upload .env
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          JWT_SECRET_KEY: ${{ secrets.JWT_SECRET_KEY }}
+          CLAUDE_TOKEN: ${{ secrets.CLAUDE_TOKEN }}
+          CORS_ORIGINS: ${{ secrets.CORS_ORIGINS }}
+          SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+          SENDGRID_SENDER: ${{ secrets.SENDGRID_SENDER }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          RECAPTCHA_SECRET_KEY: ${{ secrets.RECAPTCHA_SECRET_KEY }}
+          VITE_RECAPTCHA_SITE_KEY: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
+        run: |
+          printenv | grep -E '^(DATABASE_URL|JWT_SECRET_KEY|CLAUDE_TOKEN|CORS_ORIGINS|SENDGRID_API_KEY|SENDGRID_SENDER|ADMIN_EMAIL|RECAPTCHA_SECRET_KEY|VITE_RECAPTCHA_SITE_KEY)=' > /tmp/deploy.env
+          scp -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no \
+            /tmp/deploy.env "root@${DEPLOY_HOST}:${DEPLOY_DIR}/.env"
+          rm -f /tmp/deploy.env
+
+      - name: Deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "root@${DEPLOY_HOST}" bash -s "$GH_TOKEN" << 'DEPLOY'
+          set -e
+          TOKEN="$1"
+
+          cd /opt/mistaber
+
+          # Pull latest code
+          git remote set-url origin "https://x-access-token:${TOKEN}@github.com/BrainyBlaze/mistaber.git"
+          git fetch origin main
+          git reset --hard origin/main
+          git remote set-url origin https://github.com/BrainyBlaze/mistaber.git
+
+          # Build and start containers
+          docker compose up -d --build --remove-orphans
+
+          # Wait for services to start
+          echo "Waiting for services to start..."
+          sleep 15
+
+          # Health check
+          if curl -sf http://localhost:3000/health > /dev/null; then
+            echo "Health check passed"
+          else
+            echo "Health check failed!"
+            docker compose logs --tail=50
+            exit 1
+          fi
+
+          echo "Deployment successful"
+          DEPLOY
