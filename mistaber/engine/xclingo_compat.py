@@ -22,13 +22,13 @@ def ensure_xclingo_compat() -> bool:
     xclingo is not installed.
     """
     try:
-        from clingo.ast import AST, ASTType, Function, Sign, Variable  # type: ignore
+        from clingo.ast import AST, ASTType, Function, Sign, Variable
     except Exception:
         # clingo is a hard dependency for the engine; if absent, no patching.
         return False
 
     try:
-        import xclingo.preprocessor.xclingo_ast._ast_shortcuts as shortcuts  # type: ignore
+        import xclingo.preprocessor.xclingo_ast._ast_shortcuts as shortcuts
     except Exception:
         return False
 
@@ -134,7 +134,7 @@ def ensure_xclingo_compat() -> bool:
     # executes `xclingo/__init__.py`, these modules may already be imported before we patch
     # `_ast_shortcuts.*`. Patch the references too.
     try:
-        import xclingo.preprocessor.xclingo_ast._xclingo_ast as xast  # type: ignore
+        import xclingo.preprocessor.xclingo_ast._xclingo_ast as xast
 
         xast.collect_free_vars = collect_free_vars  # type: ignore[attr-defined]
     except Exception:
@@ -169,12 +169,14 @@ def ensure_xclingo_compat() -> bool:
             return cause
         return cause.update(atom=cause.atom.update(symbol=_anonymize_term(cause.atom.symbol)))
 
-    def xclingo_dependency_head_literal(function_name: str, refernce_lit: AST, causes: Sequence[AST]):
+    def xclingo_dependency_head_literal(
+        function_name: str, refernce_lit: AST, causes: Sequence[AST]
+    ):
         return orig_dep(function_name, refernce_lit, [_anonymize_cause(c) for c in causes])
 
     shortcuts.xclingo_dependency_head_literal = xclingo_dependency_head_literal  # type: ignore[attr-defined]
     try:
-        import xclingo.preprocessor.xclingo_ast._xclingo_ast as xast2  # type: ignore
+        import xclingo.preprocessor.xclingo_ast._xclingo_ast as xast2
 
         xast2.xclingo_dependency_head_literal = xclingo_dependency_head_literal  # type: ignore[attr-defined]
     except Exception:

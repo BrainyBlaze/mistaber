@@ -351,9 +351,7 @@ class CommitFinalizer:
 
         # Write API state as session-state.yaml in the archive directory
         try:
-            state_yaml = yaml.dump(
-                self.session, default_flow_style=False, allow_unicode=True
-            )
+            state_yaml = yaml.dump(self.session, default_flow_style=False, allow_unicode=True)
             (archive_dir / "session-state.yaml").write_text(state_yaml)
             print("    Archived: session-state.yaml (from API state)")
         except Exception as e:

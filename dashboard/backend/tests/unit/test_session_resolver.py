@@ -4,13 +4,12 @@
 These tests verify the auth-based async session system.
 """
 
+from unittest.mock import MagicMock
+
 import pytest
-from unittest.mock import MagicMock, AsyncMock, patch
-
 from app.graphql.schema import schema
-from app.graphql.types.session import Phase
-from tests.conftest import create_test_user_with_token
 
+from tests.conftest import create_test_user_with_token
 
 pytestmark = pytest.mark.asyncio
 
@@ -66,9 +65,7 @@ class TestSessionsQuery:
 class TestCreateSessionMutation:
     """Tests for the createSession mutation."""
 
-    async def test_create_session_requires_auth(
-        self, test_engine, mock_async_session_local
-    ):
+    async def test_create_session_requires_auth(self, test_engine, mock_async_session_local):
         """Test that createSession returns None without authentication."""
         result = await schema.execute(
             'mutation { createSession(seif: "YD_89_1") { id seif } }',
@@ -153,9 +150,7 @@ class TestCreateSessionMutation:
 class TestSessionQuery:
     """Tests for the session query (by ID)."""
 
-    async def test_session_query_requires_auth(
-        self, test_engine, mock_async_session_local
-    ):
+    async def test_session_query_requires_auth(self, test_engine, mock_async_session_local):
         """Test that session query returns None without authentication."""
         result = await schema.execute(
             'query { session(id: "some-id") { id seif } }',
@@ -203,9 +198,7 @@ class TestSessionQuery:
         assert result.data["session"]["id"] == session_id
         assert result.data["session"]["seif"] == "YD_89_4"
 
-    async def test_session_query_not_found(
-        self, test_engine, mock_async_session_local
-    ):
+    async def test_session_query_not_found(self, test_engine, mock_async_session_local):
         """Test that session query returns None for non-existent ID."""
         from app.db.database import AsyncSessionLocal
 
@@ -255,9 +248,7 @@ class TestSessionQuery:
 class TestActiveSessionQuery:
     """Tests for the activeSession query."""
 
-    async def test_active_session_requires_auth(
-        self, test_engine, mock_async_session_local
-    ):
+    async def test_active_session_requires_auth(self, test_engine, mock_async_session_local):
         """Test that activeSession returns None without authentication."""
         result = await schema.execute(
             "query { activeSession { id seif } }",
@@ -293,9 +284,7 @@ class TestActiveSessionQuery:
 class TestAdvancePhaseMutation:
     """Tests for the advancePhase mutation."""
 
-    async def test_advance_phase_requires_auth(
-        self, test_engine, mock_async_session_local
-    ):
+    async def test_advance_phase_requires_auth(self, test_engine, mock_async_session_local):
         """Test that advancePhase returns None without authentication."""
         result = await schema.execute(
             'mutation { advancePhase(sessionId: "some-id") { id } }',
@@ -348,9 +337,7 @@ class TestAdvancePhaseMutation:
         assert corpus_prep_checkpoint is not None
         assert corpus_prep_checkpoint["completed"] is True
 
-    async def test_advance_phase_not_found(
-        self, test_engine, mock_async_session_local
-    ):
+    async def test_advance_phase_not_found(self, test_engine, mock_async_session_local):
         """Test that advancePhase returns None for non-existent session."""
         from app.db.database import AsyncSessionLocal
 

@@ -1,8 +1,9 @@
 # dashboard/backend/app/graphql/types/coverage.py
 """GraphQL types for coverage reporting."""
 
-import strawberry
 from typing import List
+
+import strawberry
 
 
 @strawberry.type

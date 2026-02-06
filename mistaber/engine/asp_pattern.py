@@ -8,7 +8,7 @@ when clingo isn't installed.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Tuple
 
 
 @dataclass(frozen=True)
@@ -216,4 +216,3 @@ def _unify(pattern: Term, candidate: Term, env: Dict[str, Term]) -> bool:
         return True
 
     return False
-

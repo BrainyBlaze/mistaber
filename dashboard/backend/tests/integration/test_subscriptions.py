@@ -7,16 +7,16 @@ import pytest
 def test_schema_has_subscription():
     """Verify schema includes subscription type."""
     from app.graphql.schema import schema
+
     assert schema.subscription is not None
 
 
 def test_subscription_has_query_progress():
     """Verify query_progress subscription exists."""
     from app.graphql.schema import schema
+
     # Use GraphQL introspection to check subscription fields
-    result = schema.execute_sync(
-        "{ __schema { subscriptionType { fields { name } } } }"
-    )
+    result = schema.execute_sync("{ __schema { subscriptionType { fields { name } } } }")
     assert result.errors is None
     fields = result.data["__schema"]["subscriptionType"]["fields"]
     field_names = [f["name"] for f in fields]
@@ -26,9 +26,8 @@ def test_subscription_has_query_progress():
 def test_subscription_has_terminal_output():
     """Verify terminal_output subscription exists."""
     from app.graphql.schema import schema
-    result = schema.execute_sync(
-        "{ __schema { subscriptionType { fields { name } } } }"
-    )
+
+    result = schema.execute_sync("{ __schema { subscriptionType { fields { name } } } }")
     assert result.errors is None
     fields = result.data["__schema"]["subscriptionType"]["fields"]
     field_names = [f["name"] for f in fields]
@@ -38,9 +37,8 @@ def test_subscription_has_terminal_output():
 def test_subscription_has_test_progress():
     """Verify test_progress subscription exists."""
     from app.graphql.schema import schema
-    result = schema.execute_sync(
-        "{ __schema { subscriptionType { fields { name } } } }"
-    )
+
+    result = schema.execute_sync("{ __schema { subscriptionType { fields { name } } } }")
     assert result.errors is None
     fields = result.data["__schema"]["subscriptionType"]["fields"]
     field_names = [f["name"] for f in fields]

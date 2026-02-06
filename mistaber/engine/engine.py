@@ -34,7 +34,9 @@ class HsrsEngine:
             default_world: Default world for queries
         """
         if clingo is None:
-            raise ImportError("clingo is required to use HsrsEngine. Install with: pip install clingo")
+            raise ImportError(
+                "clingo is required to use HsrsEngine. Install with: pip install clingo"
+            )
 
         self.ontology_path = Path(ontology_path)
         self.default_world = default_world
@@ -56,9 +58,7 @@ class HsrsEngine:
         self._ctl = self._build_control(config=self._config)
         self._is_loaded = True
 
-    def _build_control(
-        self, *, config: EngineConfig, extra_facts: str = ""
-    ) -> "clingo.Control":
+    def _build_control(self, *, config: EngineConfig, extra_facts: str = "") -> "clingo.Control":
         """Build a fresh clingo control with ontology + engine modules + runtime config.
 
         `extra_facts` are injected as an additional program part named "scenario".

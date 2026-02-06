@@ -7,12 +7,10 @@ running inside tmux.
 
 import pytest
 import pytest_asyncio
-from httpx import AsyncClient, ASGITransport
-
 from app.main import app
 from app.services.session_service import SessionService
 from app.utils.security import create_access_token
-
+from httpx import ASGITransport, AsyncClient
 
 pytestmark = pytest.mark.asyncio
 
@@ -74,7 +72,9 @@ class TestGetState:
             )
         assert resp.status_code == 401
 
-    async def test_wrong_user_returns_404(self, mock_async_session_local, seeded_session, test_session):
+    async def test_wrong_user_returns_404(
+        self, mock_async_session_local, seeded_session, test_session
+    ):
         """A valid token for a different user should yield 404."""
         session, _ = seeded_session
         other_token = create_access_token("other-user-id", "otheruser")

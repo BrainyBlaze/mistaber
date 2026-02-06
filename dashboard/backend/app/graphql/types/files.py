@@ -1,14 +1,16 @@
 # dashboard/backend/app/graphql/types/files.py
 """GraphQL types for file system operations."""
 
-import strawberry
-from typing import List, Optional
 from enum import Enum
+from typing import List, Optional
+
+import strawberry
 
 
 @strawberry.enum
 class FileType(Enum):
     """Type of file in the ontology."""
+
     FILE = "file"
     DIRECTORY = "directory"
 

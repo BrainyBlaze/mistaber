@@ -18,4 +18,3 @@ def test_engine_module_imports_without_clingo() -> None:
         importlib.import_module("mistaber.engine.engine")
     except ImportError as e:
         pytest.fail(f"mistaber.engine.engine should import without clingo installed: {e}")
-

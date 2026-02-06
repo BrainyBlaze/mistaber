@@ -52,8 +52,8 @@ try:
     _HAS_REQUESTS = True
 except ImportError:  # pragma: no cover
     _HAS_REQUESTS = False
-    import urllib.request
     import urllib.error
+    import urllib.request
 
 _TIMEOUT = 5  # seconds
 
@@ -61,6 +61,7 @@ _TIMEOUT = 5  # seconds
 # ---------------------------------------------------------------------------
 # Configuration helpers
 # ---------------------------------------------------------------------------
+
 
 def _session_id() -> Optional[str]:
     return os.environ.get("MISTABER_SESSION_ID")
@@ -77,6 +78,7 @@ def _api_token() -> Optional[str]:
 # ---------------------------------------------------------------------------
 # Internal HTTP helpers
 # ---------------------------------------------------------------------------
+
 
 def _headers() -> Dict[str, str]:
     """Build common request headers including Authorization."""
@@ -130,7 +132,10 @@ def _put(path: str, data: Any = None) -> Optional[Any]:
     try:
         if _HAS_REQUESTS:
             resp = _requests_lib.put(
-                url, headers=_headers(), data=body, timeout=_TIMEOUT,
+                url,
+                headers=_headers(),
+                data=body,
+                timeout=_TIMEOUT,
             )
             resp.raise_for_status()
             return resp.json()
@@ -154,7 +159,10 @@ def _post(path: str, data: Any = None) -> Optional[Any]:
     try:
         if _HAS_REQUESTS:
             resp = _requests_lib.post(
-                url, headers=_headers(), data=body, timeout=_TIMEOUT,
+                url,
+                headers=_headers(),
+                data=body,
+                timeout=_TIMEOUT,
             )
             resp.raise_for_status()
             return resp.json()
@@ -170,6 +178,7 @@ def _post(path: str, data: Any = None) -> Optional[Any]:
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
+
 
 def get_state() -> Optional[dict]:
     """Fetch the full session state.

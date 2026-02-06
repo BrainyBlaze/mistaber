@@ -1,9 +1,11 @@
 """Rate limiting middleware for GraphQL operations."""
+
 import json
+import logging
 import re
 import time
-import logging
 from collections import defaultdict
+
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
@@ -15,14 +17,14 @@ _requests: dict[str, list[float]] = defaultdict(list)
 
 # Rate limits: operation_name -> (max_requests, window_seconds)
 RATE_LIMITS = {
-    "Login": (5, 60),       # 5 per minute
-    "Register": (3, 60),    # 3 per minute
+    "Login": (5, 60),  # 5 per minute
+    "Register": (3, 60),  # 3 per minute
 }
-DEFAULT_LIMIT = (60, 60)    # 60 per minute for other operations
+DEFAULT_LIMIT = (60, 60)  # 60 per minute for other operations
 
 # Patterns to detect auth mutations in query text (fallback when operationName missing)
-_LOGIN_RE = re.compile(r'\blogin\s*\(', re.IGNORECASE)
-_REGISTER_RE = re.compile(r'\bregister\s*\(', re.IGNORECASE)
+_LOGIN_RE = re.compile(r"\blogin\s*\(", re.IGNORECASE)
+_REGISTER_RE = re.compile(r"\bregister\s*\(", re.IGNORECASE)
 
 
 def _detect_operation(data: dict) -> str:
@@ -45,7 +47,9 @@ class GraphQLRateLimitMiddleware(BaseHTTPMiddleware):
             return await call_next(request)
 
         # Get client IP
-        client_ip = request.headers.get("X-Real-IP", request.client.host if request.client else "unknown")
+        client_ip = request.headers.get(
+            "X-Real-IP", request.client.host if request.client else "unknown"
+        )
 
         # Parse operation from body
         try:

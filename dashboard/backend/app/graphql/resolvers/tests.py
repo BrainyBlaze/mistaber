@@ -1,8 +1,8 @@
 # dashboard/backend/app/graphql/resolvers/tests.py
 """Resolvers for test queries - lists and runs tests."""
 
-import subprocess
 import re
+import subprocess
 from pathlib import Path
 from typing import List, Optional
 
@@ -45,9 +45,9 @@ TESTS_ROOT = _find_tests_root()
 def _count_tests_in_file(path: Path) -> int:
     """Count test functions in a Python test file."""
     try:
-        content = path.read_text(encoding='utf-8')
+        content = path.read_text(encoding="utf-8")
         # Count functions starting with test_
-        return len(re.findall(r'^\s*def test_', content, re.MULTILINE))
+        return len(re.findall(r"^\s*def test_", content, re.MULTILINE))
     except Exception:
         return 0
 
@@ -78,13 +78,15 @@ def get_test_files(module: Optional[str] = None) -> List[TestFile]:
         # Determine module from path
         file_module = parts[0] if len(parts) > 1 else "root"
 
-        results.append(TestFile(
-            id=str(relative_path).replace("/", "_").replace(".py", ""),
-            name=test_file.name,
-            path=str(relative_path),
-            module=file_module,
-            test_count=_count_tests_in_file(test_file),
-        ))
+        results.append(
+            TestFile(
+                id=str(relative_path).replace("/", "_").replace(".py", ""),
+                name=test_file.name,
+                path=str(relative_path),
+                module=file_module,
+                test_count=_count_tests_in_file(test_file),
+            )
+        )
 
     return sorted(results, key=lambda f: (f.module, f.name))
 
@@ -101,7 +103,7 @@ def get_test_modules() -> List[str]:
 
     modules = set()
     for path in TESTS_ROOT.iterdir():
-        if path.is_dir() and not path.name.startswith('_') and not path.name.startswith('.'):
+        if path.is_dir() and not path.name.startswith("_") and not path.name.startswith("."):
             modules.add(path.name)
 
     return sorted(modules)
@@ -159,7 +161,7 @@ def run_test(test_path: str) -> TestResult:
         )
 
         # Parse duration from output (rough estimate)
-        duration_match = re.search(r'in ([\d.]+)s', result.stdout)
+        duration_match = re.search(r"in ([\d.]+)s", result.stdout)
         duration_ms = float(duration_match.group(1)) * 1000 if duration_match else 0
 
         passed = result.returncode == 0

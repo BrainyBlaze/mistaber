@@ -5,10 +5,7 @@ TDD tests for Task 1.3 - extending SessionService with new methods.
 """
 
 import pytest
-
-from app.services.session_service import SessionService, CHECKPOINT_PHASES
-from app.db.models import Checkpoint, SourceChainEntry, SessionNote
-
+from app.services.session_service import CHECKPOINT_PHASES, SessionService
 
 pytestmark = pytest.mark.asyncio
 
@@ -80,7 +77,8 @@ class TestUpdateCheckpoint:
 
         artifacts = {"file": "output.json", "lines": 42}
         cp = await svc.update_checkpoint(
-            session.id, "corpus-prep",
+            session.id,
+            "corpus-prep",
             status="in_progress",
             artifacts=artifacts,
         )
@@ -99,7 +97,8 @@ class TestUpdateCheckpoint:
         )
 
         cp = await svc.update_checkpoint(
-            session.id, "corpus-prep",
+            session.id,
+            "corpus-prep",
             status="approved",
         )
         assert cp is not None
@@ -116,7 +115,8 @@ class TestUpdateCheckpoint:
         )
 
         cp = await svc.update_checkpoint(
-            session.id, "validate",
+            session.id,
+            "validate",
             status="complete",
         )
         assert cp is not None
@@ -132,7 +132,8 @@ class TestUpdateCheckpoint:
         )
 
         await svc.update_checkpoint(
-            session.id, "hll-encode",
+            session.id,
+            "hll-encode",
             status="in_progress",
         )
 
@@ -151,7 +152,8 @@ class TestUpdateCheckpoint:
         )
 
         result = await svc.update_checkpoint(
-            session.id, "nonexistent-phase",
+            session.id,
+            "nonexistent-phase",
             status="in_progress",
         )
         assert result is None

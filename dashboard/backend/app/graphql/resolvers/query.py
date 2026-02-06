@@ -5,11 +5,12 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from app.graphql.types.query import QueryResult, Atom
-
+from app.graphql.types.query import Atom, QueryResult
 
 # Default ontology path for the engine
-DEFAULT_ONTOLOGY_PATH = Path(__file__).parent.parent.parent.parent.parent.parent / "mistaber" / "ontology"
+DEFAULT_ONTOLOGY_PATH = (
+    Path(__file__).parent.parent.parent.parent.parent.parent / "mistaber" / "ontology"
+)
 
 
 def execute_query(pattern: str, world: Optional[str] = None) -> QueryResult:
@@ -74,11 +75,13 @@ def execute_query(pattern: str, world: Optional[str] = None) -> QueryResult:
                     # It's a constant in the pattern
                     arguments.append(var)
 
-            atoms.append(Atom(
-                predicate=pred_name,
-                arguments=arguments,
-                world=world,
-            ))
+            atoms.append(
+                Atom(
+                    predicate=pred_name,
+                    arguments=arguments,
+                    world=world,
+                )
+            )
 
     except ImportError as e:
         warnings.append(f"Failed to import engine: {e}")
@@ -154,11 +157,13 @@ def execute_file(path: str) -> QueryResult:
                 pred_name = atom_str
                 arguments = []
 
-            atoms.append(Atom(
-                predicate=pred_name,
-                arguments=arguments,
-                world=result.get("world"),
-            ))
+            atoms.append(
+                Atom(
+                    predicate=pred_name,
+                    arguments=arguments,
+                    world=result.get("world"),
+                )
+            )
 
     except ImportError as e:
         warnings.append(f"Failed to import engine: {e}")

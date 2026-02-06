@@ -3,9 +3,19 @@
 
 import uuid
 from datetime import datetime, timezone
-from typing import Optional, List
-from sqlalchemy import Column, String, DateTime, Integer, Boolean, ForeignKey, Text, JSON, UniqueConstraint
-from sqlalchemy.orm import relationship, Mapped, mapped_column
+from typing import List, Optional
+
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
 
@@ -21,11 +31,19 @@ class User(Base):
     username: Mapped[str] = mapped_column(String(50), unique=True, nullable=False, index=True)
     email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False, index=True)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
-    status: Mapped[str] = mapped_column(String(20), default="new", server_default="new", nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
-    last_login_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    status: Mapped[str] = mapped_column(
+        String(20), default="new", server_default="new", nullable=False
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
+    )
+    last_login_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
-    sessions: Mapped[List["Session"]] = relationship("Session", back_populates="user", cascade="all, delete-orphan")
+    sessions: Mapped[List["Session"]] = relationship(
+        "Session", back_populates="user", cascade="all, delete-orphan"
+    )
 
     def __repr__(self) -> str:
         return f"<User {self.username}>"
@@ -35,7 +53,9 @@ class Session(Base):
     __tablename__ = "sessions"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
-    user_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), nullable=False, index=True)
+    user_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("users.id"), nullable=False, index=True
+    )
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     seif: Mapped[str] = mapped_column(String(255), nullable=False)
     phase: Mapped[str] = mapped_column(String(50), default="corpus_prep")
@@ -44,8 +64,12 @@ class Session(Base):
     worktree_path: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
     terminal_pid: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     claude_session_id: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
-    updated_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), onupdate=lambda: datetime.now(timezone.utc), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
+    )
+    updated_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), onupdate=lambda: datetime.now(timezone.utc), nullable=True
+    )
     error_message: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     target_seif: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     complexity_score: Mapped[int] = mapped_column(Integer, default=0)
@@ -55,13 +79,23 @@ class Session(Base):
     dependencies: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
     metrics: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
     started: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
-    last_activity: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_activity: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
     user: Mapped["User"] = relationship("User", back_populates="sessions")
-    events: Mapped[List["SessionEvent"]] = relationship("SessionEvent", back_populates="session", cascade="all, delete-orphan")
-    checkpoints: Mapped[List["Checkpoint"]] = relationship("Checkpoint", back_populates="session", cascade="all, delete-orphan")
-    source_chain: Mapped[List["SourceChainEntry"]] = relationship("SourceChainEntry", back_populates="session", cascade="all, delete-orphan")
-    notes: Mapped[List["SessionNote"]] = relationship("SessionNote", back_populates="session", cascade="all, delete-orphan")
+    events: Mapped[List["SessionEvent"]] = relationship(
+        "SessionEvent", back_populates="session", cascade="all, delete-orphan"
+    )
+    checkpoints: Mapped[List["Checkpoint"]] = relationship(
+        "Checkpoint", back_populates="session", cascade="all, delete-orphan"
+    )
+    source_chain: Mapped[List["SourceChainEntry"]] = relationship(
+        "SourceChainEntry", back_populates="session", cascade="all, delete-orphan"
+    )
+    notes: Mapped[List["SessionNote"]] = relationship(
+        "SessionNote", back_populates="session", cascade="all, delete-orphan"
+    )
 
     def __repr__(self) -> str:
         return f"<Session {self.name} ({self.status})>"
@@ -71,11 +105,15 @@ class SessionEvent(Base):
     __tablename__ = "session_events"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
-    session_id: Mapped[str] = mapped_column(String(36), ForeignKey("sessions.id"), nullable=False, index=True)
+    session_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("sessions.id"), nullable=False, index=True
+    )
     event_type: Mapped[str] = mapped_column(String(50), nullable=False, index=True)
     old_value: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
     new_value: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
-    timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), index=True)
+    timestamp: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), index=True
+    )
     event_metadata: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
 
     session: Mapped["Session"] = relationship("Session", back_populates="events")
@@ -89,7 +127,9 @@ class Checkpoint(Base):
     __table_args__ = (UniqueConstraint("session_id", "phase", name="uq_checkpoint_session_phase"),)
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
-    session_id: Mapped[str] = mapped_column(String(36), ForeignKey("sessions.id"), nullable=False, index=True)
+    session_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("sessions.id"), nullable=False, index=True
+    )
     phase: Mapped[str] = mapped_column(String(50), nullable=False)
     status: Mapped[str] = mapped_column(String(50), default="not_started")
     approved_by: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
@@ -109,12 +149,16 @@ class SourceChainEntry(Base):
     __tablename__ = "source_chain_entries"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
-    session_id: Mapped[str] = mapped_column(String(36), ForeignKey("sessions.id"), nullable=False, index=True)
+    session_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("sessions.id"), nullable=False, index=True
+    )
     tool: Mapped[str] = mapped_column(String(255), nullable=False)
     reference: Mapped[str] = mapped_column(String(512), nullable=False)
     category: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     fetched: Mapped[bool] = mapped_column(Boolean, default=True)
-    timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    timestamp: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
+    )
 
     session: Mapped["Session"] = relationship("Session", back_populates="source_chain")
 
@@ -126,10 +170,14 @@ class SessionNote(Base):
     __tablename__ = "session_notes"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
-    session_id: Mapped[str] = mapped_column(String(36), ForeignKey("sessions.id"), nullable=False, index=True)
+    session_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("sessions.id"), nullable=False, index=True
+    )
     phase: Mapped[str] = mapped_column(String(50), nullable=False)
     note: Mapped[str] = mapped_column(Text, nullable=False)
-    timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    timestamp: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
+    )
 
     session: Mapped["Session"] = relationship("Session", back_populates="notes")
 

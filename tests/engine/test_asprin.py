@@ -26,7 +26,9 @@ try:
     if ASPRIN_BIN is None:
         ASPRIN_AVAILABLE = False
     else:
-        result = subprocess.run([ASPRIN_BIN, "--version"], capture_output=True, text=True, timeout=5)
+        result = subprocess.run(
+            [ASPRIN_BIN, "--version"], capture_output=True, text=True, timeout=5
+        )
         ASPRIN_AVAILABLE = result.returncode == 0
 except (OSError, subprocess.TimeoutExpired):
     ASPRIN_AVAILABLE = False

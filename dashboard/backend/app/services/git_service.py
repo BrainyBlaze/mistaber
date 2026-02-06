@@ -6,16 +6,17 @@ Each session gets its own isolated worktree to work in.
 """
 
 import os
-import subprocess
 import re
+import subprocess
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Tuple
-from dataclasses import dataclass
 
 
 @dataclass
 class WorktreeInfo:
     """Information about a created worktree."""
+
     branch_name: str
     worktree_path: str
     success: bool
@@ -70,11 +71,11 @@ def _sanitize_branch_name(name: str) -> str:
     Replaces spaces and special characters with underscores.
     """
     # Replace spaces and common separators with underscores
-    name = re.sub(r'[\s:]+', '_', name)
+    name = re.sub(r"[\s:]+", "_", name)
     # Remove invalid git branch characters
-    name = re.sub(r'[^\w\-/.]', '', name)
+    name = re.sub(r"[^\w\-/.]", "", name)
     # Remove leading/trailing underscores
-    name = name.strip('_')
+    name = name.strip("_")
     return name
 
 
@@ -139,22 +140,17 @@ def create_session_worktree(session_name: str, user_id: str) -> WorktreeInfo:
         )
 
     # Check if branch already exists
-    success, stdout, stderr = _run_git_command(
-        ["rev-parse", "--verify", branch_name],
-        repo_root
-    )
+    success, stdout, stderr = _run_git_command(["rev-parse", "--verify", branch_name], repo_root)
 
     if success:
         # Branch exists - create worktree from existing branch
         success, stdout, stderr = _run_git_command(
-            ["worktree", "add", str(worktree_path), branch_name],
-            repo_root
+            ["worktree", "add", str(worktree_path), branch_name], repo_root
         )
     else:
         # Branch doesn't exist - create new branch and worktree from HEAD
         success, stdout, stderr = _run_git_command(
-            ["worktree", "add", "-b", branch_name, str(worktree_path), "HEAD"],
-            repo_root
+            ["worktree", "add", "-b", branch_name, str(worktree_path), "HEAD"], repo_root
         )
 
     if not success:
@@ -189,12 +185,10 @@ def remove_session_worktree(session_name: str, user_id: str) -> Tuple[bool, Opti
 
     sanitized_name = _sanitize_branch_name(session_name)
     worktree_path = repo_root / ".worktrees" / "sessions" / user_id / sanitized_name
-    branch_name = f"session/{user_id}/{sanitized_name}"
 
     # Remove worktree
     success, stdout, stderr = _run_git_command(
-        ["worktree", "remove", str(worktree_path), "--force"],
-        repo_root
+        ["worktree", "remove", str(worktree_path), "--force"], repo_root
     )
 
     if not success:
@@ -217,10 +211,7 @@ def list_session_worktrees() -> list[dict]:
     except RuntimeError:
         return []
 
-    success, stdout, stderr = _run_git_command(
-        ["worktree", "list", "--porcelain"],
-        repo_root
-    )
+    success, stdout, stderr = _run_git_command(["worktree", "list", "--porcelain"], repo_root)
 
     if not success:
         return []

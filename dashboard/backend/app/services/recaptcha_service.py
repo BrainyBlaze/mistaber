@@ -1,6 +1,9 @@
 """Google reCAPTCHA v2 verification."""
+
 import os
+
 import httpx
+
 
 async def verify_recaptcha(token: str) -> bool:
     """Verify reCAPTCHA token with Google. Skip if secret key not configured."""

@@ -17,7 +17,7 @@ if SECRET_KEY == _DEFAULT_SECRET:
     warnings.warn(
         "JWT_SECRET_KEY not set - using insecure default. Set JWT_SECRET_KEY in production!",
         UserWarning,
-        stacklevel=2
+        stacklevel=2,
     )
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_DAYS = 7
@@ -32,15 +32,14 @@ def hash_password(password: str) -> str:
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """Verify a password against its hash."""
     try:
-        return bcrypt.checkpw(
-            plain_password.encode("utf-8"),
-            hashed_password.encode("utf-8")
-        )
+        return bcrypt.checkpw(plain_password.encode("utf-8"), hashed_password.encode("utf-8"))
     except (ValueError, TypeError):
         return False
 
 
-def create_access_token(user_id: str, username: str, expires_delta: Optional[timedelta] = None) -> str:
+def create_access_token(
+    user_id: str, username: str, expires_delta: Optional[timedelta] = None
+) -> str:
     """Create a JWT access token."""
     if expires_delta is None:
         expires_delta = timedelta(days=ACCESS_TOKEN_EXPIRE_DAYS)

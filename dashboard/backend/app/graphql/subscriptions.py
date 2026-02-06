@@ -1,10 +1,11 @@
 # dashboard/backend/app/graphql/subscriptions.py
 """GraphQL subscription types for real-time updates."""
 
-import strawberry
-from typing import AsyncGenerator
 import asyncio
 import time
+from typing import AsyncGenerator
+
+import strawberry
 
 
 @strawberry.type
@@ -40,9 +41,7 @@ class Subscription:
     """Root subscription type for real-time updates."""
 
     @strawberry.subscription
-    async def query_progress(
-        self, query_id: str
-    ) -> AsyncGenerator[QueryProgress, None]:
+    async def query_progress(self, query_id: str) -> AsyncGenerator[QueryProgress, None]:
         """
         Subscribe to progress updates for a running query.
 
@@ -58,7 +57,7 @@ class Subscription:
                 query_id=query_id,
                 status="running",
                 progress=i * 10,
-                message=f"Processing step {i+1}/10",
+                message=f"Processing step {i + 1}/10",
             )
             await asyncio.sleep(0.1)
         yield QueryProgress(
@@ -80,9 +79,7 @@ class Subscription:
         yield TerminalLine(text="Terminal ready", timestamp=time.time())
 
     @strawberry.subscription
-    async def test_progress(
-        self, suite_id: str
-    ) -> AsyncGenerator[TestProgress, None]:
+    async def test_progress(self, suite_id: str) -> AsyncGenerator[TestProgress, None]:
         """
         Subscribe to progress updates for a test suite.
 

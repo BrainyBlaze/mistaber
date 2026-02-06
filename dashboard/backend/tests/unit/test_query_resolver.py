@@ -1,8 +1,6 @@
 # dashboard/backend/tests/unit/test_query_resolver.py
 """Tests for query execution mutations."""
 
-import pytest
-
 
 def test_execute_query_mutation():
     """Test that executeQuery mutation returns expected structure."""

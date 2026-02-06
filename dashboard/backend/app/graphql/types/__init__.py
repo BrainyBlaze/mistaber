@@ -1,10 +1,10 @@
 # dashboard/backend/app/graphql/types/__init__.py
 """GraphQL type definitions."""
 
-from app.graphql.types.auth import User, AuthPayload, RegisterInput, LoginInput
+from app.graphql.types.auth import AuthPayload, LoginInput, RegisterInput, User
 from app.graphql.types.ontology import Predicate, Rule
 from app.graphql.types.query import Atom, QueryResult, TestAssertion, TestResult
-from app.graphql.types.session import Session, Phase, Checkpoint, Artifact
+from app.graphql.types.session import Artifact, Checkpoint, Phase, Session
 
 __all__ = [
     "User",

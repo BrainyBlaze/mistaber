@@ -15,4 +15,3 @@ def test_get_atom_count_uses_engine_atoms() -> None:
     service._engine = DummyEngine()  # type: ignore[attr-defined]
 
     assert service.get_atom_count() == 3
-

@@ -1,11 +1,12 @@
 # dashboard/backend/app/graphql/types/session.py
 """GraphQL types for session management."""
 
+from datetime import datetime
+from enum import Enum
+from typing import List, Optional
+
 import strawberry
 import strawberry.scalars
-from typing import List, Optional
-from enum import Enum
-from datetime import datetime
 
 
 @strawberry.enum

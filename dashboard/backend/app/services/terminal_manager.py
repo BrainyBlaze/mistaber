@@ -7,18 +7,19 @@ Architecture:
 - On disconnect, the attach dies but tmux session lives on
 - On reconnect, new attach gets full screen content immediately
 """
+
+import asyncio
 import fcntl
 import logging
 import os
 import pty
 import select
+import signal
 import struct
 import subprocess
-import signal
 import termios
-import asyncio
+from dataclasses import dataclass
 from typing import Optional
-from dataclasses import dataclass, field
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +27,7 @@ logger = logging.getLogger(__name__)
 @dataclass
 class AttachHandle:
     """A PTY handle to a `tmux attach` process for one WebSocket connection."""
+
     pid: int
     master_fd: int
     active: bool = True
@@ -74,11 +76,15 @@ class TerminalManager:
     def _create_tmux_session(session_name: str, cwd: str = None, rows: int = 24, cols: int = 80):
         """Create a new detached tmux session."""
         cmd = [
-            "tmux", "new-session",
+            "tmux",
+            "new-session",
             "-d",  # detached
-            "-s", session_name,
-            "-x", str(cols),
-            "-y", str(rows),
+            "-s",
+            session_name,
+            "-x",
+            str(cols),
+            "-y",
+            str(rows),
         ]
         if cwd:
             cmd.extend(["-c", cwd])
@@ -132,14 +138,24 @@ class TerminalManager:
         """Check if a tmux session is alive."""
         return self._tmux_session_exists(session_id)
 
-    def create_attach(self, session_id: str, rows: int = 24, cols: int = 80, cwd: str = None, command: str = None, extra_env: dict = None) -> AttachHandle:
+    def create_attach(
+        self,
+        session_id: str,
+        rows: int = 24,
+        cols: int = 80,
+        cwd: str = None,
+        command: str = None,
+        extra_env: dict = None,
+    ) -> AttachHandle:
         """Create a PTY for a WebSocket connection.
 
         In tmux mode: runs `tmux attach` to the session.
         In direct mode: spawns the command directly (Claude CLI).
         """
         if not self._use_tmux():
-            return self._spawn_direct_shell(session_id, cwd=cwd, rows=rows, cols=cols, command=command, extra_env=extra_env)
+            return self._spawn_direct_shell(
+                session_id, cwd=cwd, rows=rows, cols=cols, command=command, extra_env=extra_env
+            )
 
         # Close any existing handle for this session
         old_handle = self._handles.pop(session_id, None)
@@ -253,7 +269,14 @@ class TerminalManager:
         except Exception:
             return False
 
-    def spawn_shell(self, session_id: str, command: str = "bash", cwd: str = None, rows: int = 24, cols: int = 80):
+    def spawn_shell(
+        self,
+        session_id: str,
+        command: str = "bash",
+        cwd: str = None,
+        rows: int = 24,
+        cols: int = 80,
+    ):
         """Backwards-compatible: ensure tmux session + create attach handle.
 
         Set USE_TMUX=0 env var to bypass tmux and run shell directly (for testing).
@@ -267,7 +290,15 @@ class TerminalManager:
             # Direct shell mode (no tmux) - for testing xterm.js in isolation
             return self._spawn_direct_shell(session_id, cwd=cwd, rows=rows, cols=cols)
 
-    def _spawn_direct_shell(self, session_id: str, cwd: str = None, rows: int = 24, cols: int = 80, command: str = None, extra_env: dict = None) -> AttachHandle:
+    def _spawn_direct_shell(
+        self,
+        session_id: str,
+        cwd: str = None,
+        rows: int = 24,
+        cols: int = 80,
+        command: str = None,
+        extra_env: dict = None,
+    ) -> AttachHandle:
         """Spawn a process directly without tmux."""
         old_handle = self._handles.pop(session_id, None)
         if old_handle:

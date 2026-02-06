@@ -1,8 +1,9 @@
 # dashboard/backend/app/graphql/types/corpus.py
 """GraphQL types for corpus coverage (Shulchan Aruch encoding progress)."""
 
-import strawberry
 from typing import List, Optional
+
+import strawberry
 
 
 @strawberry.type

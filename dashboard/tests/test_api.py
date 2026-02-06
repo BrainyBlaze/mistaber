@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 def client():
     """Create test client."""
     from dashboard.api.main import app
+
     return TestClient(app)
 
 
@@ -16,10 +17,7 @@ class TestEngineAPI:
 
     def test_query_endpoint(self, client):
         """POST /api/query should return results."""
-        response = client.post(
-            "/api/query",
-            json={"pattern": "world(X)"}
-        )
+        response = client.post("/api/query", json={"pattern": "world(X)"})
         assert response.status_code == 200
         data = response.json()
         assert "results" in data

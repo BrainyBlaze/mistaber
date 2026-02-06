@@ -98,4 +98,3 @@ def _has_vars(term: Term) -> bool:
         if _has_vars(a):
             return True
     return False
-
