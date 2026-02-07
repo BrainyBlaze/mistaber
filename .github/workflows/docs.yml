@@ -11,15 +11,19 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   deploy:
+    name: Deploy docs to docs.mistaber.ai
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SSH_KEY_PATH: /tmp/deploy_key
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DOCS_DIR: /var/www/docs.mistaber.ai
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -31,10 +35,20 @@ jobs:
           pip install -e .
           pip install -r docs-requirements.txt
 
-      - name: Configure git
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+      - name: Build docs
+        run: mkdocs build --strict
 
-      - name: Build and deploy
-        run: mkdocs gh-deploy --force
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_KEY" > "$SSH_KEY_PATH"
+          chmod 600 "$SSH_KEY_PATH"
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Deploy to droplet
+        run: |
+          rsync -avz --delete \
+            -e "ssh -i $SSH_KEY_PATH -o StrictHostKeyChecking=no" \
+            site/ "root@${DEPLOY_HOST}:${DOCS_DIR}/"
