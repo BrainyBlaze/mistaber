@@ -1,6 +1,6 @@
 # Mistaber Roadmap
 
-> **Living Document** — Last updated: 2026-02-01
+> **Living Document** — Last updated: 2026-02-07
 > This roadmap evolves with the project. Version milestones are targets, not commitments.
 
 ---
@@ -15,9 +15,9 @@ Mistaber aims to be the **definitive formal reasoning system for computational h
 
 ---
 
-## Current State: v0.3.x (Beta)
+## Current State: v0.4.0 (Dashboard MVP)
 
-### Completed (v0.3.1)
+### Completed
 - [x] HLL compiler pipeline (parser, normalizer, type checker, emitter)
 - [x] 7-world Kripke DAG with 3-tier inheritance
 - [x] Safek calculus with OWA handling
@@ -25,37 +25,48 @@ Mistaber aims to be the **definitive formal reasoning system for computational h
 - [x] XClingo-based explanation engine
 - [x] CLI with query, compare, analyze, explain commands
 - [x] mistaber-skills Claude Code plugin (5-phase encoding workflow)
-- [x] MkDocs documentation site
 - [x] Sefaria MCP integration
 - [x] Apache 2.0 open source release
-
-### In Progress (v0.3.2)
-- [ ] Dashboard IDE layout completion
-- [ ] Browser-based validation of all UI components
-- [ ] Monaco editor with full ASP syntax highlighting
-- [ ] Terminal integration with WebSocket backend
+- [x] **Dashboard IDE** at [ide.mistaber.ai](https://ide.mistaber.ai)
+  - VS Code-like layout with Activity Bar, resizable panels, tabbed editor
+  - Session management with 5-phase workflow tracking
+  - Ontology visualizer (D3.js force-directed graph)
+  - Coverage dashboard with seif-level heatmap
+  - Integrated terminal with Claude Code agent (direct PTY)
+  - Query executor with results display
+  - Four validation views (Proof, Narrative, Side-by-Side, Diff)
+  - Monaco editor with Clingo/LP syntax highlighting
+  - GraphQL API (Strawberry/FastAPI) with real-time subscriptions
+  - JWT authentication with reCAPTCHA v2
+- [x] **Docker deployment** on DigitalOcean
+  - Multi-stage Dockerfiles (frontend Nginx + backend Python)
+  - Docker Compose orchestration with managed Postgres
+  - Host nginx reverse proxy with SSL (Let's Encrypt)
+- [x] **CI/CD pipeline** (GitHub Actions)
+  - Lint, type-check, tests on push/PR
+  - Auto-deploy to droplet on push to main
+  - Docs auto-deploy to [docs.mistaber.ai](https://docs.mistaber.ai)
 
 ---
 
-## Short-Term: v0.4.x (Stability & Polish)
+## Short-Term: v0.5.x (Stability & Polish)
 
 **Target: Q1 2026**
 
-### v0.4.0 — Dashboard MVP
-- [ ] Complete IDE layout with resizable panels
+### v0.5.0 — Dashboard Polish
 - [ ] World selector with visual Kripke DAG
 - [ ] Query builder with autocomplete
-- [ ] Results viewer with explanation trees
-- [ ] Session management (save/load scenarios)
+- [ ] Multi-user encoding sessions
+- [ ] Review/approval workflows
 
-### v0.4.1 — Testing & Quality
+### v0.5.1 — Testing & Quality
 - [ ] 95%+ test coverage for engine core
 - [ ] Integration test suite for all CLI commands
 - [ ] End-to-end tests for encoding workflow
 - [ ] Performance benchmarks for query operations
 - [ ] Fuzz testing for HLL parser
 
-### v0.4.2 — Developer Experience
+### v0.5.2 — Developer Experience
 - [ ] LSP (Language Server Protocol) for HLL
 - [ ] VS Code extension with syntax highlighting
 - [ ] Improved error messages with source locations
@@ -63,11 +74,11 @@ Mistaber aims to be the **definitive formal reasoning system for computational h
 
 ---
 
-## Medium-Term: v0.5.x — v0.7.x (Formal Foundations)
+## Medium-Term: v0.6.x — v0.8.x (Formal Foundations)
 
 **Target: Q2-Q3 2026**
 
-### v0.5.0 — Formal Ontology Layer (OWL Integration)
+### v0.6.0 — Formal Ontology Layer (OWL Integration)
 
 #### TBox/ABox Formalization
 - [ ] OWL TBox for upper ontology (`hsrs-upper.owl`)
@@ -89,7 +100,7 @@ Mistaber aims to be the **definitive formal reasoning system for computational h
 - [ ] FoodOn integration for food taxonomy
 - [ ] LKIF-Core alignment for legal concepts
 
-### v0.5.1 — Monotonic/Non-Monotonic Separation
+### v0.6.1 — Monotonic/Non-Monotonic Separation
 - [ ] Dedicated monotonic reasoning layer
   - Taxonomic classification
   - Property inheritance
@@ -97,7 +108,7 @@ Mistaber aims to be the **definitive formal reasoning system for computational h
 - [ ] Clear interface between monotonic and non-monotonic layers
 - [ ] Materialized view caching for performance
 
-### v0.6.0 — Meta-Ontology Foundation
+### v0.7.0 — Meta-Ontology Foundation
 
 #### Meta-Level Predicates
 ```prolog
@@ -120,7 +131,7 @@ constraint(integrity, food_classification).
 - [ ] Dynamic rule activation/deactivation
 - [ ] Reasoning about reasoning (why did X derive?)
 
-### v0.6.1 — Datalog Optimization Layer
+### v0.7.1 — Datalog Optimization Layer
 
 #### Stratified Datalog Core
 - [ ] Identify Datalog-safe fragment of current rules
@@ -134,7 +145,7 @@ constraint(integrity, food_classification).
 - [ ] Negative constraints
 - [ ] Chase termination guarantees
 
-### v0.7.0 — Advanced Reasoning Features
+### v0.8.0 — Advanced Reasoning Features
 
 #### Defeasible Reasoning
 - [ ] Explicit defeasibility markers on rules
@@ -156,11 +167,11 @@ constraint(integrity, food_classification).
 
 ---
 
-## Long-Term: v0.8.x — v1.0 (Domain Expansion)
+## Long-Term: v0.9.x — v1.0 (Domain Expansion)
 
 **Target: Q4 2026 — Q1 2027**
 
-### v0.8.0 — Domain: Shabbat (OC 242-344)
+### v0.9.0 — Domain: Shabbat (OC 242-344)
 
 #### Melacha Ontology
 - [ ] 39 melachot taxonomy
@@ -174,7 +185,7 @@ constraint(integrity, food_classification).
 - [ ] Techum Shabbat (boundary) calculations
 - [ ] Eruv modeling
 
-### v0.8.1 — Domain: Monetary Law (CM)
+### v0.9.1 — Domain: Monetary Law (CM)
 
 #### Choshen Mishpat Ontology
 - [ ] Property ownership predicates
@@ -182,7 +193,7 @@ constraint(integrity, food_classification).
 - [ ] Damage categories (nezikin)
 - [ ] Evidence/witness rules
 
-### v0.9.0 — Domain: Family Law (EH)
+### v0.9.2 — Domain: Family Law (EH)
 
 #### Even HaEzer Ontology
 - [ ] Personal status categories
@@ -190,7 +201,7 @@ constraint(integrity, food_classification).
 - [ ] Gittin (divorce) procedures
 - [ ] Yibbum/chalitzah rules
 
-### v0.9.1 — Cross-Domain Integration
+### v0.9.3 — Cross-Domain Integration
 - [ ] Unified world hierarchy across domains
 - [ ] Cross-domain rule interactions
 - [ ] Shared entity resolution
@@ -210,10 +221,10 @@ constraint(integrity, food_classification).
 - [ ] Incremental reasoning for scenario updates
 
 #### Ecosystem
+- [x] Docker images for deployment *(done in v0.4.0)*
+- [x] Cloud-hosted instance at ide.mistaber.ai *(done in v0.4.0)*
 - [ ] PyPI package with stable API
 - [ ] npm package for dashboard
-- [ ] Docker images for deployment
-- [ ] Cloud-hosted demo instance
 
 ---
 
@@ -239,14 +250,15 @@ constraint(integrity, food_classification).
 
 ## Architecture Evolution
 
-### Current (v0.3.x)
+### Current (v0.4.x)
 ```
-User → CLI/API → HsrsEngine → Clingo ASP
-                     ↓
-              Ontology (ASP only)
+User → CLI / Dashboard IDE / API → HsrsEngine → Clingo ASP
+              ↓                         ↓
+    ide.mistaber.ai              Ontology (ASP only)
+    (React + GraphQL)
 ```
 
-### Target (v0.6.x)
+### Target (v0.7.x)
 ```
 User → CLI/API/Dashboard → HsrsEngine
                                ↓
@@ -321,13 +333,12 @@ See [CHANGELOG.md](CHANGELOG.md) for detailed release history.
 
 | Version | Target | Theme |
 |---------|--------|-------|
-| **0.3.x** | Current | Beta stability, Dashboard MVP |
-| **0.4.x** | Q1 2026 | Testing, DX, Polish |
-| **0.5.x** | Q2 2026 | OWL integration, Interoperability |
-| **0.6.x** | Q2-Q3 2026 | Meta-ontology, Datalog optimization |
-| **0.7.x** | Q3 2026 | Advanced reasoning (temporal, deontic) |
-| **0.8.x** | Q4 2026 | Domain expansion (Shabbat, CM) |
-| **0.9.x** | Q4 2026 | Domain expansion (EH), Integration |
+| **0.4.x** | **Current** | **Dashboard MVP, Docker deployment, CI/CD** |
+| **0.5.x** | Q1 2026 | Dashboard polish, testing, DX |
+| **0.6.x** | Q2 2026 | OWL integration, Interoperability |
+| **0.7.x** | Q2-Q3 2026 | Meta-ontology, Datalog optimization |
+| **0.8.x** | Q3 2026 | Advanced reasoning (temporal, deontic) |
+| **0.9.x** | Q4 2026 | Domain expansion (Shabbat, CM, EH) |
 | **1.0.0** | Q1 2027 | Production release |
 
 ---

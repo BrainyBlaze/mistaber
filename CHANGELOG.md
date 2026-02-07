@@ -14,6 +14,37 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [0.4.0] - 2026-02-07
+
+### Summary
+
+**Dashboard MVP milestone.** The browser-based IDE at [ide.mistaber.ai](https://ide.mistaber.ai) is live with full encoding workflow, ontology visualization, and Claude Code integration. Documentation moved to [docs.mistaber.ai](https://docs.mistaber.ai).
+
+This release consolidates the v0.3.2–v0.3.4 work into a minor version bump reflecting the scope of changes: a complete web IDE, Docker deployment pipeline, CI/CD automation, and self-hosted documentation.
+
+### Added
+
+- Documentation site deployed to `docs.mistaber.ai` (moved from GitHub Pages)
+  - MkDocs builds via GitHub Actions and rsyncs to droplet
+  - DNS, nginx, and Let's Encrypt SSL configured
+- All CI checks passing (lint, format, type-check, tests across Python 3.10–3.12)
+
+### Changed
+
+- `site_url` updated from `brainyblaze.github.io/mistraber/` to `docs.mistaber.ai`
+- Docs workflow deploys via SSH/rsync instead of `mkdocs gh-deploy`
+- Deleted `gh-pages` branch
+
+### Fixed
+
+- 84 ruff lint errors (unused imports, import sorting, trailing whitespace)
+- 62 files reformatted to pass ruff 0.15.0 format check
+- 13 mypy type-check errors (stale type ignores, missing annotations)
+- CI test job now installs dashboard backend dependencies
+- Broken link in contributing docs (`CODE_OF_CONDUCT.md` → `code-of-conduct.md`)
+
+---
+
 ## [0.3.4] - 2026-02-06
 
 ### Added
@@ -315,6 +346,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 | Version | Date | Highlights |
 |---------|------|------------|
+| **0.4.0** | **2026-02-07** | **Dashboard MVP milestone — IDE live, docs site, all CI green** |
 | 0.3.4 | 2026-02-06 | DigitalOcean deployment, SSL, CI/CD pipeline, terminal fixes |
 | 0.3.3 | 2026-02-05 | Docker containerization, managed Postgres, environment config |
 | 0.3.2 | 2026-02-05 | Dashboard IDE, ontology visualizer, coverage heatmap, user guide |
