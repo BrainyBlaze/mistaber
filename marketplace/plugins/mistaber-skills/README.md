@@ -3,7 +3,7 @@
 Claude Code plugin for systematic halacha encoding into the [Mistaber](https://github.com/BrainyBlaze/mistraber) formal reasoning system.
 
 [![CI](https://github.com/BrainyBlaze/mistraber/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BrainyBlaze/mistraber/actions/workflows/ci.yml)
-[![Documentation](https://img.shields.io/badge/docs-latest-blue.svg)](https://brainyblaze.github.io/mistraber/)
+[![Documentation](https://img.shields.io/badge/docs-latest-blue.svg)](https://docs.mistaber.ai/)
 
 ## Overview
 
@@ -124,16 +124,16 @@ Claude: Proceeding to HLL encoding...
 
 ## Documentation
 
-- **[Main Mistaber Docs](https://brainyblaze.github.io/mistraber/)** - Complete documentation
-- **[Encoding Workflow Guide](https://brainyblaze.github.io/mistraber/encoding/)** - Step-by-step encoding guide
-- **[Plugin Documentation](https://brainyblaze.github.io/mistraber/plugin/)** - Detailed plugin docs
-- **[Encoding Guidelines](https://brainyblaze.github.io/mistraber/guidelines/)** - Quality standards
+- **[Main Mistaber Docs](https://docs.mistaber.ai/)** - Complete documentation
+- **[Encoding Workflow Guide](https://docs.mistaber.ai/encoding/)** - Step-by-step encoding guide
+- **[Plugin Documentation](https://docs.mistaber.ai/plugin/)** - Detailed plugin docs
+- **[Encoding Guidelines](https://docs.mistaber.ai/guidelines/)** - Quality standards
 
 ### Tutorials
 
-- [Your First Encoding](https://brainyblaze.github.io/mistraber/tutorials/encoding/01-your-first-encoding/) - Complete walkthrough
-- [Handling Machloket](https://brainyblaze.github.io/mistraber/tutorials/encoding/02-handling-machloket/) - Encoding disputes
-- [Testing Strategies](https://brainyblaze.github.io/mistraber/tutorials/encoding/04-testing-strategies/) - Test coverage
+- [Your First Encoding](https://docs.mistaber.ai/tutorials/encoding/01-your-first-encoding/) - Complete walkthrough
+- [Handling Machloket](https://docs.mistaber.ai/tutorials/encoding/02-handling-machloket/) - Encoding disputes
+- [Testing Strategies](https://docs.mistaber.ai/tutorials/encoding/04-testing-strategies/) - Test coverage
 
 ## Technical Details
 
@@ -211,8 +211,8 @@ The plugin includes Sefaria MCP configuration in `.mcp.json`:
 
 Contributions are welcome! Please see:
 
-- [Contributing Guide](https://brainyblaze.github.io/mistraber/development/contributing/)
-- [Code of Conduct](https://brainyblaze.github.io/mistraber/development/code-of-conduct/)
+- [Contributing Guide](https://docs.mistaber.ai/development/contributing/)
+- [Code of Conduct](https://docs.mistaber.ai/development/code-of-conduct/)
 
 ### Development
 
@@ -238,6 +238,6 @@ MIT License - see [LICENSE](../LICENSE) for details.
 
 ## Support
 
-- **Documentation**: [brainyblaze.github.io/mistraber](https://brainyblaze.github.io/mistraber/)
+- **Documentation**: [docs.mistaber.ai](https://docs.mistaber.ai/)
 - **Issues**: [GitHub Issues](https://github.com/BrainyBlaze/mistraber/issues)
 - **Email**: [levi@brainyblaze.com](mailto:levi@brainyblaze.com)

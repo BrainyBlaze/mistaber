@@ -1,7 +1,7 @@
 # Mistaber (מסתבר)
 
 [![CI](https://github.com/BrainyBlaze/mistraber/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BrainyBlaze/mistraber/actions/workflows/ci.yml)
-[![Documentation](https://img.shields.io/badge/docs-online-blue.svg)](https://brainyblaze.github.io/mistraber/)
+[![Documentation](https://img.shields.io/badge/docs-online-blue.svg)](https://docs.mistaber.ai/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
@@ -115,18 +115,18 @@ print(explanation["tree"])
 
 ## Documentation
 
-📚 **[Full Documentation](https://brainyblaze.github.io/mistraber/)**
+📚 **[Full Documentation](https://docs.mistaber.ai/)**
 
 | Track | Audience | Start Here |
 |-------|----------|------------|
-| **Getting Started** | Everyone | [What is Mistaber?](https://brainyblaze.github.io/mistraber/getting-started/what-is-mistaber/) |
-| **Tutorials** | Users | [Your First Query](https://brainyblaze.github.io/mistraber/tutorials/01-first-query/) |
-| **Reference** | Developers | [Python API](https://brainyblaze.github.io/mistraber/reference/api/) |
-| **Formal Foundations** | Researchers | [Modal Logic](https://brainyblaze.github.io/mistraber/explanation/formal/modal-logic/) |
-| **Architecture** | Developers | [System Overview](https://brainyblaze.github.io/mistraber/explanation/architecture/system-overview/) |
-| **Dashboard** | Encoders | [Dashboard User Guide](https://brainyblaze.github.io/mistraber/dashboard/) |
-| **Encoding Guide** | Contributors | [Encoding Workflow](https://brainyblaze.github.io/mistraber/encoding/) |
-| **Plugin** | Contributors | [Plugin Documentation](https://brainyblaze.github.io/mistraber/plugin/) |
+| **Getting Started** | Everyone | [What is Mistaber?](https://docs.mistaber.ai/getting-started/what-is-mistaber/) |
+| **Tutorials** | Users | [Your First Query](https://docs.mistaber.ai/tutorials/01-first-query/) |
+| **Reference** | Developers | [Python API](https://docs.mistaber.ai/reference/api/) |
+| **Formal Foundations** | Researchers | [Modal Logic](https://docs.mistaber.ai/explanation/formal/modal-logic/) |
+| **Architecture** | Developers | [System Overview](https://docs.mistaber.ai/explanation/architecture/system-overview/) |
+| **Dashboard** | Encoders | [Dashboard User Guide](https://docs.mistaber.ai/dashboard/) |
+| **Encoding Guide** | Contributors | [Encoding Workflow](https://docs.mistaber.ai/encoding/) |
+| **Plugin** | Contributors | [Plugin Documentation](https://docs.mistaber.ai/plugin/) |
 
 ---
 
@@ -178,7 +178,7 @@ claude "Help me encode YD 87:3 (fish and dairy)"
 # 5. Presents for human review
 ```
 
-📚 **[Plugin Documentation](https://brainyblaze.github.io/mistraber/plugin/)**
+📚 **[Plugin Documentation](https://docs.mistaber.ai/plugin/)**
 
 ---
 
@@ -215,7 +215,7 @@ docker compose up -d --build
 
 Deploys two containers: Nginx frontend (port 80) and backend with full encoding toolchain. Requires an external Postgres database (e.g., DigitalOcean Managed DB).
 
-📚 **[Dashboard User Guide](https://brainyblaze.github.io/mistraber/dashboard/)**
+📚 **[Dashboard User Guide](https://docs.mistaber.ai/dashboard/)**
 
 ---
 
