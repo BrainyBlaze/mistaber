@@ -312,9 +312,41 @@
         0 0 80px rgba(218, 119, 86, 0.06);
       animation: fadeInUp 1s 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
+    .hero-media {
+      position: relative;
+      cursor: pointer;
+    }
     .hero-media video {
       width: 100%;
       display: block;
+    }
+    .hero-media-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 26, 26, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease;
+      border-radius: inherit;
+    }
+    .hero-media:hover .hero-media-overlay {
+      background: rgba(26, 26, 26, 0.4);
+    }
+    .hero-media-overlay svg {
+      width: 64px;
+      height: 64px;
+      fill: rgba(255, 255, 255, 0.85);
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+      transition: transform 0.2s ease;
+    }
+    .hero-media:hover .hero-media-overlay svg {
+      transform: scale(1.1);
+    }
+    .hero-media-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
     }
     .hero-media-caption {
       text-align: center;
@@ -762,10 +794,13 @@
       <a href="https://ide.mistaber.ai" class="btn btn-primary">Open the IDE</a>
       <a href="https://github.com/BrainyBlaze/mistraber/blob/main/paper/main.pdf" class="btn btn-secondary">Read the Paper</a>
     </div>
-    <div class="hero-media">
-      <video autoplay loop muted playsinline>
+    <div class="hero-media" id="videoContainer">
+      <video id="heroVideo" playsinline>
         <source src="assets/AI_For_Laws_With_No_Single_Answer.mp4" type="video/mp4">
       </video>
+      <div class="hero-media-overlay" id="videoOverlay">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
     </div>
     <p class="hero-media-caption">Mistaber &mdash; formal symbolic reasoning for Jewish law</p>
   </section>
@@ -1008,6 +1043,20 @@
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Video play on click
+    const videoContainer = document.getElementById('videoContainer');
+    const video = document.getElementById('heroVideo');
+    const overlay = document.getElementById('videoOverlay');
+    videoContainer.addEventListener('click', () => {
+      if (video.paused) {
+        video.play();
+        overlay.classList.add('hidden');
+      } else {
+        video.pause();
+        overlay.classList.remove('hidden');
+      }
+    });
   </script>
 
 </body>
