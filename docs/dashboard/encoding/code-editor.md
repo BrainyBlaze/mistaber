@@ -2,6 +2,8 @@
 
 The **Code Editor** opens when you click a file in the **File Explorer**. It provides syntax-highlighted editing for Clingo/LP (Logic Programming) files.
 
+![Code editor with LP file open and file explorer tree](../../assets/images/dashboard-editor.png)
+
 ### Editor Features
 
 **Syntax highlighting:** The editor recognizes Clingo/ASP syntax. Keywords, predicates, variables, comments, and constraints appear in distinct colors.

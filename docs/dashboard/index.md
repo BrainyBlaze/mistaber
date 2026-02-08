@@ -4,24 +4,7 @@ The Mistaber Dashboard is a browser-based IDE for encoding halachic knowledge. I
 
 ## IDE Layout
 
-```
-┌──────────────────────────────────────────────────┐
-│                    Header                         │
-├────┬─────────────┬───────────────────────────────┤
-│    │             │                               │
-│ A  │  Sidebar    │        Editor Area             │
-│ c  │  Panel      │   (Ontology / Session /        │
-│ t  │             │    Files / Settings)            │
-│ i  │             │                               │
-│ v  │             ├───────────────────────────────┤
-│ i  │             │      Bottom Panel              │
-│ t  │             │   (Terminal / Output)           │
-│ y  │             │                               │
-│    │             │                               │
-├────┴─────────────┴───────────────────────────────┤
-│                  Status Bar                       │
-└──────────────────────────────────────────────────┘
-```
+![Mistaber IDE — sessions panel with terminal and corpus preparation phase](../assets/images/dashboard-sessions.png)
 
 ## Guide Contents
 

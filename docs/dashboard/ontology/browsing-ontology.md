@@ -2,6 +2,8 @@
 
 The **Ontology** panel displays the Mistaber ontology as an interactive force-directed graph. Use it to explore sorts (types), predicates (relations), and enums (fixed value sets) that make up the formal vocabulary.
 
+![Ontology graph visualization showing sorts, predicates, and their relationships](../../assets/images/dashboard-ontology.png)
+
 ### Opening the Ontology Graph
 
 - Click the **Ontology** icon (network) in the **Activity Bar**.

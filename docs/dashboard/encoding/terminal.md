@@ -2,6 +2,8 @@
 
 The **Bottom Panel** sits below the **Editor Area** and contains three tabs: **Terminal**, **Output**, and **Problems**. Toggle it with **Ctrl+`**. Drag the horizontal divider to resize, or maximize it to fill the editor area.
 
+![Terminal running in a session with Claude Code assistance](../../assets/images/dashboard-sessions.png)
+
 ## Terminal
 
 The **Terminal** tab provides a command-line interface inside your encoding session. It runs in your session's dedicated git worktree, giving you isolated access to the Mistaber toolchain and the Claude Code agent.

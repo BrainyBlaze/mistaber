@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mistaber — Computational Halacha</title>
+  <meta name="description" content="The first formal symbolic reasoning system for computational halacha. Kripke semantics and Answer Set Programming applied to Jewish law.">
+  <meta name="theme-color" content="#1a1a1a">
+  <link rel="canonical" href="https://mistaber.ai/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mistaber — Computational Halacha">
+  <meta property="og:description" content="The first formal symbolic reasoning system for computational halacha. Kripke semantics and Answer Set Programming applied to Jewish law.">
+  <meta property="og:url" content="https://mistaber.ai/">
+  <meta property="og:site_name" content="Mistaber">
+  <meta property="og:image" content="https://mistaber.ai/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mistaber — Computational Halacha">
+  <meta name="twitter:description" content="Formal symbolic reasoning for Jewish law. Kripke semantics + ASP applied to the Shulchan Aruch.">
+  <meta name="twitter:image" content="https://mistaber.ai/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23da7756'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='bold' fill='white'%3E%D7%9E%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts: Cormorant Garamond for scholarly headlines, Outfit for body, JetBrains Mono for code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       IDE Color Palette
+       ═══════════════════════════════════════════════════════════ */
+    :root {
+      --bg:         #1a1a1a;
+      --surface:    #1f1f1f;
+      --elevated:   #242424;
+      --border:     #2d2d2d;
+      --primary:    #da7756;
+      --accent:     #6b9ded;
+      --text:       #d4d4d4;
+      --muted:      #6b7280;
+      --green:      #7dcc8a;
+      --amber:      #d4a656;
+      --magenta:    #c678dd;
+      --red:        #e06c75;
+
+      --font-display: 'Cormorant Garamond', 'Georgia', serif;
+      --font-body:    'Outfit', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       Reset & Base
+       ═══════════════════════════════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    /* Respect motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grain texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background: rgba(218, 119, 86, 0.3);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    a:hover { color: var(--text); }
+
+    /* Focus-visible for keyboard navigation */
+    a:focus-visible, .btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       Skip Link (a11y)
+       ═══════════════════════════════════════════════════════════ */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      z-index: 200;
+      padding: 0.5rem 1rem;
+      background: var(--primary);
+      color: var(--bg);
+      border-radius: 0 0 8px 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 0;
+      color: var(--bg);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       Scroll Animations
+       ═══════════════════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       Navbar
+       ═══════════════════════════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.3s, backdrop-filter 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(26, 26, 26, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo svg { width: 28px; height: 28px; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ═══════════════════════════════════════════════════════════
+       Hero
+       ═══════════════════════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+    }
+
+    /* Faint radial glow behind hero */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(218, 119, 86, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: rgba(218, 119, 86, 0.1);
+      border: 1px solid rgba(218, 119, 86, 0.2);
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1.1;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 1.2rem;
+      animation: fadeInUp 0.8s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeInUp 0.8s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--bg);
+    }
+    .btn-primary:hover {
+      background: #e08a6a;
+      color: var(--bg);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(218, 119, 86, 0.3);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--muted);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .hero-media {
+      margin-top: 3.5rem;
+      width: min(90%, 900px);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 0 0 1px rgba(218, 119, 86, 0.05),
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 80px rgba(218, 119, 86, 0.06);
+      animation: fadeInUp 1s 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .hero-media video {
+      width: 100%;
+      display: block;
+    }
+    .hero-media-caption {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      animation: fadeInUp 1s 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       Section Utility
+       ═══════════════════════════════════════════════════════════ */
+    section {
+      padding: 7rem 2rem;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       Vision
+       ═══════════════════════════════════════════════════════════ */
+    .vision {
+      border-top: 1px solid var(--border);
+    }
+    .vision-content {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .vision-text {
+      font-size: 1.2rem;
+      line-height: 1.85;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 400;
+    }
+    .vision-text strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .vision-note {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       Features Grid
+       ═══════════════════════════════════════════════════════════ */
+    .features {
+      border-top: 1px solid var(--border);
+    }
+    .features-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 1.75rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .feature-card:hover {
+      border-color: rgba(218, 119, 86, 0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.1rem;
+    }
+    .feature-icon.kripke   { background: rgba(107, 157, 237, 0.12); color: var(--accent); }
+    .feature-icon.asp      { background: rgba(125, 204, 138, 0.12); color: var(--green); }
+    .feature-icon.hll      { background: rgba(218, 119, 86, 0.12);  color: var(--primary); }
+    .feature-icon.agent    { background: rgba(198, 120, 221, 0.12); color: var(--magenta); }
+    .feature-icon.ontology { background: rgba(212, 166, 86, 0.12);  color: var(--amber); }
+    .feature-icon.explain  { background: rgba(107, 157, 237, 0.12); color: var(--accent); }
+
+    .feature-card h3 {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+    .feature-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       Query Example
+       ═══════════════════════════════════════════════════════════ */
+    .query-section {
+      border-top: 1px solid var(--border);
+    }
+    .query-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .query-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .query-code {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .query-code-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .query-code-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .query-code pre {
+      padding: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+    .query-code .kw  { color: var(--magenta); }
+    .query-code .fn  { color: var(--accent); }
+    .query-code .str { color: var(--green); }
+    .query-code .cm  { color: var(--muted); font-style: italic; }
+    .query-code .var { color: var(--text); }
+    .query-code .op  { color: var(--muted); }
+
+    .query-results {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .query-result-card {
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .query-result-card.mechaber {
+      border-left: 3px solid var(--primary);
+    }
+    .query-result-card.rema {
+      border-left: 3px solid var(--accent);
+    }
+    .result-world {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .result-world.mechaber { color: var(--primary); }
+    .result-world.rema     { color: var(--accent); }
+
+    .result-ruling {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .result-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-top: 0.75rem;
+    }
+    .result-tag.issur {
+      background: rgba(224, 108, 117, 0.12);
+      color: var(--red);
+    }
+    .result-tag.mutar {
+      background: rgba(125, 204, 138, 0.12);
+      color: var(--green);
+    }
+    .machloket-label {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0.5rem;
+      background: var(--elevated);
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      font-family: var(--font-mono);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       IDE Section
+       ═══════════════════════════════════════════════════════════ */
+    .ide-section {
+      border-top: 1px solid var(--border);
+    }
+    .ide-layout {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+    }
+    .ide-content { flex: 1; }
+    .ide-visual  { flex: 1; }
+
+    .ide-features {
+      list-style: none;
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .ide-features li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .ide-features li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+    .ide-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.5rem;
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .ide-link:hover { color: #e08a6a; }
+    .ide-link svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s;
+    }
+    .ide-link:hover svg { transform: translateX(3px); }
+
+    .ide-mockup {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .ide-mockup-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.75rem 1rem;
+      background: var(--elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .ide-mockup-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .ide-mockup-body {
+      padding: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .ide-mockup-body .prompt { color: var(--green); }
+    .ide-mockup-body .cmd    { color: var(--text); }
+    .ide-mockup-body .out    { color: var(--muted); }
+    .ide-mockup-body .hl     { color: var(--primary); }
+    .ide-mockup-body .ok     { color: var(--green); }
+
+    /* ═══════════════════════════════════════════════════════════
+       Worlds Diagram (inline)
+       ═══════════════════════════════════════════════════════════ */
+    .worlds-diagram {
+      margin-top: 3rem;
+      text-align: center;
+    }
+    .worlds-diagram svg {
+      max-width: 480px;
+      width: 100%;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       Footer
+       ═══════════════════════════════════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      list-style: none;
+    }
+    .footer-links a {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-tagline {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--border);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       Animations
+       ═══════════════════════════════════════════════════════════ */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       Responsive
+       ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .query-layout {
+        grid-template-columns: 1fr;
+      }
+      .ide-layout {
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .ide-features {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      section { padding: 4rem 1.25rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip to content (a11y) -->
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ════════════════ Navbar ════════════════ -->
+  <nav id="navbar" aria-label="Main navigation">
+    <div class="nav-logo">
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <rect width="32" height="32" rx="6" fill="#da7756"/>
+        <text x="16" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="white">מ</text>
+      </svg>
+      Mistaber
+    </div>
+    <ul class="nav-links">
+      <li><a href="https://docs.mistaber.ai">Docs</a></li>
+      <li><a href="https://ide.mistaber.ai">IDE</a></li>
+      <li><a href="https://github.com/BrainyBlaze/mistraber/blob/main/paper/main.pdf">Paper</a></li>
+      <li><a href="https://github.com/BrainyBlaze/mistraber">GitHub</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+
+  <!-- ════════════════ Hero ════════════════ -->
+  <section class="hero">
+    <span class="hero-badge">Introducing a new scientific domain</span>
+    <h1>Computational Halacha</h1>
+    <p class="hero-subtitle">
+      Formal symbolic reasoning for Jewish law &mdash; encoding centuries of
+      halachic logic into a verifiable, queryable knowledge system
+    </p>
+    <div class="hero-ctas">
+      <a href="https://ide.mistaber.ai" class="btn btn-primary">Open the IDE</a>
+      <a href="https://github.com/BrainyBlaze/mistraber/blob/main/paper/main.pdf" class="btn btn-secondary">Read the Paper</a>
+    </div>
+    <div class="hero-media">
+      <video autoplay loop muted playsinline>
+        <source src="https://github.com/user-attachments/assets/c35fcf69-3969-4e08-ad35-f6a663762c65" type="video/mp4">
+      </video>
+    </div>
+    <p class="hero-media-caption">Mistaber &mdash; formal symbolic reasoning for Jewish law</p>
+  </section>
+
+  <!-- ════════════════ Vision ════════════════ -->
+  <section class="vision">
+    <div class="container">
+      <div class="vision-content reveal">
+        <p class="section-label">What is Mistaber</p>
+        <p class="vision-text">
+          <em>Mistaber</em> (&#1502;&#1505;&#1514;&#1489;&#1512; &mdash; "it stands to reason") is the first
+          formal system that applies <strong>Kripke modal semantics</strong> and
+          <strong>Answer Set Programming</strong> to encode the Shulchan Aruch as
+          a computable knowledge base. Every ruling traces from code back to Torah
+          through a verified source chain. Disputes between authorities are modeled
+          as parallel worlds, not contradictions. The result: halachic reasoning
+          you can query, compare, and formally verify.
+        </p>
+        <p class="vision-note">
+          Mistaber is a research tool for analyzing the formal structure of halachic
+          reasoning &mdash; not a replacement for a human posek.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ Features ════════════════ -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="features-header reveal">
+        <p class="section-label">Core Foundations</p>
+        <h2 class="section-title">Eight scientific contributions in one system</h2>
+      </div>
+      <div class="features-grid">
+
+        <div class="feature-card reveal">
+          <div class="feature-icon kripke">
+            <svg width="22" height="22" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="4" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/><line x1="8.5" y1="6.5" x2="5.5" y2="13.5" stroke="currentColor" stroke-width="1.2"/><line x1="11.5" y1="6.5" x2="14.5" y2="13.5" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <h3>Kripke World Hierarchy</h3>
+          <p>Seven halachic authorities modeled as possible worlds in a 3-tier DAG. Mechaber, Rema, GRA, and their modern successors &mdash; each with inheritance and selective overrides.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon asp">
+            <svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-4-4-4M10 16h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Answer Set Programming</h3>
+          <p>Non-monotonic reasoning with Clingo. Rules with exceptions, negation-as-failure, and stable model computation &mdash; matching how halacha actually reasons about defaults and overrides.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon hll">
+            <svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M6 3v14M6 3l8 7-8 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Halachic Logic Language</h3>
+          <p>A domain-specific language for encoding rulings. HLL compiles to ASP with mandatory source citations, madrega levels, and world scoping built into the syntax.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon agent">
+            <svg width="22" height="22" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2" fill="currentColor"/><line x1="10" y1="3" x2="10" y2="5" stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="15" x2="10" y2="17" stroke="currentColor" stroke-width="1.5"/><line x1="3" y1="10" x2="5" y2="10" stroke="currentColor" stroke-width="1.5"/><line x1="15" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Agentic Encoding Pipeline</h3>
+          <p>AI-assisted encoding with human-in-the-loop supervision. A 5-phase workflow with mandatory checkpoints &mdash; Claude Code fetches sources from Sefaria, encodes rules, and validates while humans approve.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon ontology">
+            <svg width="22" height="22" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="7" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><line x1="6" y1="9" x2="8.5" y2="11" stroke="currentColor" stroke-width="1.2"/><line x1="14" y1="9" x2="11.5" y2="11" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <h3>Formal Ontology</h3>
+          <p>69 predicates, 29 sorts, disjointness constraints. Covers foods, vessels, mixtures, actions, normative statuses, safek calculus, and provenance chains across domains.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon explain">
+            <svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M10 3v8M10 11l-5 5M10 11l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="3" r="1.5" fill="currentColor"/><circle cx="5" cy="16" r="1.5" fill="currentColor"/><circle cx="15" cy="16" r="1.5" fill="currentColor"/></svg>
+          </div>
+          <h3>Derivation &amp; Explainability</h3>
+          <p>Every ruling comes with a complete proof tree. Trace any conclusion through its derivation back to Torah &mdash; full provenance and source chain for every answer the engine gives.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ Query Example ════════════════ -->
+  <section class="query-section">
+    <div class="container">
+      <div class="query-header reveal">
+        <p class="section-label">See it in action</p>
+        <h2 class="section-title">Compare rulings across authorities</h2>
+      </div>
+      <div class="query-layout">
+
+        <div class="query-code reveal">
+          <div class="query-code-bar">
+            <span class="query-code-dot" style="background:#e06c75"></span>
+            <span class="query-code-dot" style="background:#d4a656"></span>
+            <span class="query-code-dot" style="background:#7dcc8a"></span>
+            &nbsp; query.py
+          </div>
+          <pre><span class="cm"># Is fish with dairy forbidden?</span>
+<span class="cm"># Compare across authorities</span>
+
+<span class="kw">from</span> <span class="var">mistaber.engine</span> <span class="kw">import</span> <span class="var">HsrsEngine</span>
+
+<span class="var">engine</span> <span class="op">=</span> <span class="fn">HsrsEngine</span><span class="op">(</span><span class="str">"mistaber/ontology"</span><span class="op">)</span>
+
+<span class="var">result</span> <span class="op">=</span> <span class="var">engine</span><span class="op">.</span><span class="fn">compare</span><span class="op">(</span>
+    <span class="str">"holds(issur(achiila, M, L), W)"</span><span class="op">,</span>
+    <span class="var">worlds</span><span class="op">=[</span><span class="str">"mechaber"</span><span class="op">,</span> <span class="str">"rema"</span><span class="op">]</span>
+<span class="op">)</span></pre>
+        </div>
+
+        <div class="query-results reveal">
+          <div class="query-result-card mechaber">
+            <div class="result-world mechaber">mechaber</div>
+            <div class="result-ruling">
+              holds(<span style="color:var(--red)">issur</span>(achiila, dag_chalav, <span style="color:var(--amber)">sakana</span>), mechaber)<br>
+              <span style="color:var(--muted)">makor: Shulchan Aruch YD 87:3</span>
+            </div>
+            <span class="result-tag issur">issur &middot; sakana</span>
+          </div>
+
+          <div class="machloket-label">
+            machloket detected &mdash; fish &amp; dairy
+          </div>
+
+          <div class="query-result-card rema">
+            <div class="result-world rema">rema</div>
+            <div class="result-ruling">
+              holds(<span style="color:var(--green)">mutar</span>(achiila, dag_chalav), rema)<br>
+              <span style="color:var(--muted)">makor: Rema gloss on YD 87:3</span>
+            </div>
+            <span class="result-tag mutar">mutar &middot; no sakana</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ IDE Section ════════════════ -->
+  <section class="ide-section">
+    <div class="container">
+      <div class="ide-layout">
+
+        <div class="ide-content reveal">
+          <p class="section-label">The Workbench</p>
+          <h2 class="section-title">A browser-based IDE for encoding halacha</h2>
+          <p style="color: var(--muted); line-height: 1.7;">
+            The Mistaber IDE provides a complete environment for encoding, validating,
+            and reviewing halachic rules &mdash; with an integrated Claude Code terminal
+            for AI-assisted workflows.
+          </p>
+          <ul class="ide-features">
+            <li>Session &amp; phase management</li>
+            <li>Interactive ontology browser</li>
+            <li>ASP query executor</li>
+            <li>Integrated terminal</li>
+            <li>Derivation tree viewer</li>
+            <li>Coverage dashboard</li>
+            <li>Monaco code editor</li>
+            <li>Validation reports</li>
+          </ul>
+          <a href="https://ide.mistaber.ai" class="ide-link">
+            Open ide.mistaber.ai
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="ide-visual reveal">
+          <div class="ide-mockup">
+            <div class="ide-mockup-bar">
+              <span class="ide-mockup-dot"></span>
+              <span class="ide-mockup-dot"></span>
+              <span class="ide-mockup-dot"></span>
+            </div>
+            <div class="ide-mockup-body">
+              <div><span class="prompt">$</span> <span class="cmd">mistaber compare "holds(issur(A,M,L),W)" \</span></div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmd">--worlds mechaber rema ashk_mb</span></div>
+              <div>&nbsp;</div>
+              <div><span class="out">Comparing across 3 worlds...</span></div>
+              <div>&nbsp;</div>
+              <div><span class="hl">mechaber</span> <span class="out">&mdash;</span> <span class="out">issur(achiila, dag_chalav, sakana)</span></div>
+              <div><span class="hl">rema</span>     <span class="out">&mdash;</span> <span class="ok">mutar(achiila, dag_chalav)</span></div>
+              <div><span class="hl">ashk_mb</span>  <span class="out">&mdash;</span> <span class="ok">mutar(achiila, dag_chalav)</span></div>
+              <div>&nbsp;</div>
+              <div><span class="out">Machloket detected:</span> <span class="hl">fish &amp; dairy</span></div>
+              <div><span class="out">  mechaber vs rema on</span> <span class="cmd">sakana(dag_bechalav)</span></div>
+              <div>&nbsp;</div>
+              <div><span class="prompt">$</span> <span class="cmd">mistaber explain "holds(issur(...), mechaber)"</span></div>
+              <div><span class="out">Derivation tree (depth 4):</span></div>
+              <div><span class="out">  SA YD 87:3 &rarr; sakana(dag,chalav) &rarr; issur(achiila)</span></div>
+              <div><span class="ok">  Verified: chain reaches Torah source</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ════════════════ Footer ════════════════ -->
+  <footer>
+    <ul class="footer-links">
+      <li><a href="https://docs.mistaber.ai">Documentation</a></li>
+      <li><a href="https://ide.mistaber.ai">IDE</a></li>
+      <li><a href="https://github.com/BrainyBlaze/mistraber">GitHub</a></li>
+      <li><a href="https://github.com/BrainyBlaze/mistraber/blob/main/paper/main.pdf">Paper</a></li>
+    </ul>
+    <p class="footer-tagline">Mistaber &mdash; Formal Reasoning for Jewish Law</p>
+    <p class="footer-copy">&copy; 2026 Mistaber Project. Apache License 2.0.</p>
+  </footer>
+
+  <!-- ════════════════ Scripts ════════════════ -->
+  <script>
+    // Navbar scroll effect
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Scroll reveal with IntersectionObserver
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger siblings within the same parent
+          const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+          const index = Array.from(siblings).indexOf(entry.target);
+          entry.target.style.transitionDelay = `${index * 0.08}s`;
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 A session tracks your work encoding a specific halachic topic through the five-phase workflow.
 
+![Sessions panel showing encoding sessions with phase indicators and terminal](../../assets/images/dashboard-sessions.png)
+
 ## Opening the Sessions Panel
 
 Click the **Sessions** icon (clipboard) in the **Activity Bar**. The **Sessions Panel** lists all your sessions.

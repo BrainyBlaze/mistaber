@@ -2,6 +2,8 @@
 
 The dashboard provides four specialized views for analyzing and validating your encoding. Each view presents the same encoding from a different angle.
 
+![Tests panel showing test files and pytest output](../../assets/images/dashboard-tests.png)
+
 ### Proof View
 
 The **Proof View** shows the logical derivation tree for a specific atom (fact or conclusion).

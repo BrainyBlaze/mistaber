@@ -2,6 +2,8 @@
 
 The **File Explorer** lets you browse the ontology and encoding files in your project.
 
+![File explorer with project tree and code editor](../../assets/images/dashboard-editor.png)
+
 ### Opening the File Explorer
 - Click the **Files** icon (folder) in the **Activity Bar**
 - The **Explorer Panel** appears in the sidebar with a search bar and collapsible sections

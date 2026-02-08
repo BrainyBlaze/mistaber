@@ -16,6 +16,8 @@ Open `http://localhost:5173` in your browser.
 
 ## Logging In
 
+![Mistaber Dashboard login screen](../assets/images/dashboard-login.png)
+
 1. On your first visit, register with a username and password.
 2. On subsequent visits, log in with those credentials.
 3. Your session persists until you log out.

@@ -2,6 +2,8 @@
 
 The **Coverage** panel shows how much of the halachic corpus has been encoded. Use it to see which simanim and seifim are complete, in progress, or not yet started.
 
+![Coverage dashboard showing heatmap, quality metrics, and activity timeline](../../assets/images/dashboard-coverage.png)
+
 ## Opening Coverage
 
 Click the **Coverage** icon (bar chart) in the **Activity Bar**. The sidebar shows a **Coverage Summary** with high-level metrics. The main **Editor Area** displays the full coverage dashboard.

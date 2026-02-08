@@ -1,0 +1,39 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - '.github/workflows/website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to mistaber.ai
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SSH_KEY_PATH: /tmp/deploy_key
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      SITE_DIR: /var/www/mistaber.ai
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_KEY" > "$SSH_KEY_PATH"
+          chmod 600 "$SSH_KEY_PATH"
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Deploy to droplet
+        run: |
+          rsync -avz --delete \
+            -e "ssh -i $SSH_KEY_PATH -o StrictHostKeyChecking=no" \
+            website/ "root@${DEPLOY_HOST}:${SITE_DIR}/"
