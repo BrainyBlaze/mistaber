@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from mistaber.engine.engine import HsrsEngine
+from mistaber.engine.engine import MistaberEngine
 from mistaber.engine.machloket.detection import MachloketDetector
 
 try:
@@ -19,16 +19,16 @@ PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
 
 
-def create_engine_with_facts(ontology_path: Path, extra_facts: str) -> HsrsEngine:
+def create_engine_with_facts(ontology_path: Path, extra_facts: str) -> MistaberEngine:
     """
-    Create an HsrsEngine with additional facts grounded together.
+    Create an MistaberEngine with additional facts grounded together.
 
     This helper ensures facts are available when kripke rules are grounded,
     which is required for holds/2 derivation to work correctly.
     """
     from mistaber.engine.config import EngineConfig
 
-    engine = HsrsEngine.__new__(HsrsEngine)
+    engine = MistaberEngine.__new__(MistaberEngine)
     engine.ontology_path = Path(ontology_path)
     engine.default_world = "base"
     engine._is_loaded = False

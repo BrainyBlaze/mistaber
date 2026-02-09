@@ -32,7 +32,7 @@ import type {
   ActivityTimelineData,
   SeifDetailsData,
 } from "@/components/CoverageView"
-import { useCorpusCoverage } from "@/hooks/useGraphQL"
+import { useCorpusCoverage, useSessions } from "@/hooks/useGraphQL"
 import type { CorpusCoverage, CorpusSection, EncodedSeif } from "@/lib/graphql-operations"
 import { useDashboardStore } from "@/stores/dashboardStore"
 import { PanelSkeleton } from "@/components/skeletons/PanelSkeleton"
@@ -280,13 +280,17 @@ function deriveTimelineData(encodedSeifim: EncodedSeif[] | undefined): ActivityT
 // =============================================================================
 
 export function CoverageView() {
-  const { setCurrentReference, selectedCoverageSection, setSelectedCoverageSection } = useDashboardStore()
+  const { activeSessionId, setCurrentReference, selectedCoverageSection, setSelectedCoverageSection } = useDashboardStore()
   // Use store's section selection, synced with sidebar navigation
   const selectedSection = selectedCoverageSection
   const [selectedSeif, setSelectedSeif] = useState<Seif | null>(null)
 
+  // Resolve active session's worktree path
+  const { data: sessions } = useSessions()
+  const worktreePath = sessions?.find(s => s.id === activeSessionId)?.worktreePath ?? null
+
   // Fetch corpus coverage from GraphQL (reads corpus-manifest.yaml)
-  const { data: coverage, isLoading, isFetching, refetch } = useCorpusCoverage()
+  const { data: coverage, isLoading, isFetching, refetch } = useCorpusCoverage(worktreePath)
 
   // Check if any data is refreshing
   const isRefreshing = isFetching

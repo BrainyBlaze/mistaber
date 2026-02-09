@@ -99,56 +99,56 @@ class TestPythonModulesExist:
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
 class TestEngineHasAllMethods:
-    """Verify HsrsEngine has all required methods."""
+    """Verify MistaberEngine has all required methods."""
 
     def test_engine_has_query_method(self):
         """Engine should have query method."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        assert hasattr(HsrsEngine, "query")
-        assert callable(getattr(HsrsEngine, "query"))
+        assert hasattr(MistaberEngine, "query")
+        assert callable(getattr(MistaberEngine, "query"))
 
     def test_engine_has_compare_method(self):
         """Engine should have compare method."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        assert hasattr(HsrsEngine, "compare")
-        assert callable(getattr(HsrsEngine, "compare"))
+        assert hasattr(MistaberEngine, "compare")
+        assert callable(getattr(MistaberEngine, "compare"))
 
     def test_engine_has_analyze_method(self):
         """Engine should have analyze method."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        assert hasattr(HsrsEngine, "analyze")
-        assert callable(getattr(HsrsEngine, "analyze"))
+        assert hasattr(MistaberEngine, "analyze")
+        assert callable(getattr(MistaberEngine, "analyze"))
 
     def test_engine_has_explain_method(self):
         """Engine should have explain method."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        assert hasattr(HsrsEngine, "explain")
-        assert callable(getattr(HsrsEngine, "explain"))
+        assert hasattr(MistaberEngine, "explain")
+        assert callable(getattr(MistaberEngine, "explain"))
 
     def test_engine_has_check_completeness_method(self):
         """Engine should have check_completeness method."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        assert hasattr(HsrsEngine, "check_completeness")
-        assert callable(getattr(HsrsEngine, "check_completeness"))
+        assert hasattr(MistaberEngine, "check_completeness")
+        assert callable(getattr(MistaberEngine, "check_completeness"))
 
     def test_engine_has_query_with_completeness_method(self):
         """Engine should have query_with_completeness method."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        assert hasattr(HsrsEngine, "query_with_completeness")
-        assert callable(getattr(HsrsEngine, "query_with_completeness"))
+        assert hasattr(MistaberEngine, "query_with_completeness")
+        assert callable(getattr(MistaberEngine, "query_with_completeness"))
 
     def test_engine_has_query_preferred_method(self):
         """Engine should have query_preferred method."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        assert hasattr(HsrsEngine, "query_preferred")
-        assert callable(getattr(HsrsEngine, "query_preferred"))
+        assert hasattr(MistaberEngine, "query_preferred")
+        assert callable(getattr(MistaberEngine, "query_preferred"))
 
 
 class TestWorldFilesHaveRealContent:
@@ -221,16 +221,16 @@ class TestFullQueryWorkflow:
 
     def test_engine_initializes(self):
         """Engine should initialize successfully."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         assert engine.is_loaded
 
     def test_query_returns_worlds(self):
         """Query should return at least base, mechaber, and rema worlds."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         results = engine.query("world(X)")
         worlds = [r["X"] for r in results]
         # We should have at least these three worlds
@@ -241,9 +241,9 @@ class TestFullQueryWorkflow:
 
     def test_compare_returns_dict(self):
         """Compare should return a dict with world keys."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         comparison = engine.compare("world(X)")
         assert isinstance(comparison, dict), "Compare should return a dict"
         # Should have at least the base world
@@ -251,18 +251,18 @@ class TestFullQueryWorkflow:
 
     def test_analyze_returns_atoms(self):
         """Analyze should return atoms from scenario."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         analysis = engine.analyze("food(test_item).", world="base")
         assert "atoms" in analysis, "Analysis should include 'atoms' key"
         assert isinstance(analysis["atoms"], list), "atoms should be a list"
 
     def test_explain_returns_structured_result(self):
         """Explain should return structured result."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         result = engine.explain("world(base)", world="base")
         assert "atom" in result, "Result should include 'atom' key"
         assert "world" in result, "Result should include 'world' key"
@@ -275,9 +275,9 @@ class TestCompletenessCheckingWorks:
 
     def test_check_completeness_method_works(self):
         """check_completeness should work without errors."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         facts = {"is_food(chicken).", "food_cat(chicken, basar)."}
         is_complete, missing = engine.check_completeness("is_kosher(chicken)", facts)
         # Result should be a tuple of (bool, list)
@@ -286,9 +286,9 @@ class TestCompletenessCheckingWorks:
 
     def test_query_with_completeness_returns_structured_result(self):
         """query_with_completeness should return structured result."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         result = engine.query_with_completeness(
             pattern="world(X)", world="base", require_complete=False
         )
@@ -305,19 +305,19 @@ class TestMachloketDetectionWorks:
 
     def test_machloket_detector_initializes(self):
         """MachloketDetector should initialize."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
         from mistaber.engine.machloket import MachloketDetector
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         detector = MachloketDetector(engine)
         assert detector is not None
 
     def test_find_machloket_returns_list(self):
         """find_machloket should return a list."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
         from mistaber.engine.machloket import MachloketDetector
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         detector = MachloketDetector(engine)
         # Query for any disputes - may or may not find any depending on grounding
         disputes = detector.find_machloket("world(X)")
@@ -325,10 +325,10 @@ class TestMachloketDetectionWorks:
 
     def test_find_machloket_between_returns_list(self):
         """find_machloket_between should return a list."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
         from mistaber.engine.machloket import MachloketDetector
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         detector = MachloketDetector(engine)
         disputes = detector.find_machloket_between("world(X)", worlds=["base"])
         assert isinstance(disputes, list)

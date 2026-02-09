@@ -90,7 +90,8 @@ export function useSessions() {
   return useQuery({
     queryKey: ['sessions'],
     queryFn: () => executeQuery<SessionsQueryResponse>(SESSIONS_QUERY),
-    staleTime: 30000,
+    staleTime: 10000,
+    refetchInterval: 10000,
     select: (data) => data.sessions,
   })
 }
@@ -104,7 +105,14 @@ export function useSession(sessionId: string | null) {
     queryFn: () =>
       executeQuery<SessionQueryResponse>(SESSION_QUERY, { id: sessionId }),
     enabled: !!sessionId,
-    staleTime: 10000,
+    staleTime: 5000,
+    refetchInterval: (query) => {
+      const session = query.state.data?.session
+      if (session && session.phase !== 'complete' && session.status !== 'error') {
+        return 5000 // Poll every 5s for active sessions
+      }
+      return false // No polling for completed/errored sessions
+    },
     select: (data) => data.session,
   })
 }
@@ -117,6 +125,7 @@ export function useActiveSession() {
     queryKey: ['activeSession'],
     queryFn: () => executeQuery<ActiveSessionQueryResponse>(ACTIVE_SESSION_QUERY),
     staleTime: 10000,
+    refetchInterval: 10000,
     select: (data) => data.activeSession,
   })
 }
@@ -155,11 +164,12 @@ export function usePredicate(name: string | null) {
 /**
  * Fetch coverage report.
  * Refreshes every 60 seconds.
+ * Pass worktreePath to read from a session's worktree instead of main repo.
  */
-export function useCoverage() {
+export function useCoverage(worktreePath?: string | null) {
   return useQuery({
-    queryKey: ['coverage'],
-    queryFn: () => executeQuery<CoverageQueryResponse>(COVERAGE_QUERY),
+    queryKey: ['coverage', worktreePath],
+    queryFn: () => executeQuery<CoverageQueryResponse>(COVERAGE_QUERY, { worktreePath }),
     staleTime: 60000,
     select: (data) => data.coverage,
   })
@@ -182,11 +192,12 @@ export function useSefariaText(reference: string | null) {
 /**
  * Fetch corpus coverage from corpus-manifest.yaml.
  * This is the encoding progress for Shulchan Aruch.
+ * Pass worktreePath to read from a session's worktree instead of main repo.
  */
-export function useCorpusCoverage() {
+export function useCorpusCoverage(worktreePath?: string | null) {
   return useQuery({
-    queryKey: ['corpusCoverage'],
-    queryFn: () => executeQuery<CorpusCoverageQueryResponse>(CORPUS_COVERAGE_QUERY),
+    queryKey: ['corpusCoverage', worktreePath],
+    queryFn: () => executeQuery<CorpusCoverageQueryResponse>(CORPUS_COVERAGE_QUERY, { worktreePath }),
     staleTime: 60000, // Refresh every minute
     select: (data) => data.corpusCoverage,
   })
@@ -253,12 +264,13 @@ export function useTestModules() {
 /**
  * Fetch the full ontology graph for visualization.
  * Cached aggressively — ontology rarely changes.
+ * Pass worktreePath to read from a session's worktree instead of main repo.
  */
-export function useOntologyGraph() {
+export function useOntologyGraph(worktreePath?: string | null) {
   return useQuery({
-    queryKey: ['ontologyGraph'],
-    queryFn: () => executeQuery<OntologyGraphQueryResponse>(ONTOLOGY_GRAPH_QUERY),
-    staleTime: Infinity,
+    queryKey: ['ontologyGraph', worktreePath],
+    queryFn: () => executeQuery<OntologyGraphQueryResponse>(ONTOLOGY_GRAPH_QUERY, { worktreePath }),
+    staleTime: 300000, // 5 minutes — invalidated after mutations
     select: (data) => data.ontologyGraph,
   })
 }
@@ -320,6 +332,10 @@ export function useAdvancePhase() {
       queryClient.invalidateQueries({ queryKey: ['session', sessionId] })
       queryClient.invalidateQueries({ queryKey: ['sessions'] })
       queryClient.invalidateQueries({ queryKey: ['activeSession'] })
+      // Ontology may have changed after phase advance
+      queryClient.invalidateQueries({ queryKey: ['ontologyGraph'] })
+      queryClient.invalidateQueries({ queryKey: ['ontologyFiles'] })
+      queryClient.invalidateQueries({ queryKey: ['coverage'] })
     },
   })
 }

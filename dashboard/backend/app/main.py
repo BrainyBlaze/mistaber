@@ -101,7 +101,7 @@ async def health_check():
 
 
 async def _handle_terminal_websocket(websocket: WebSocket, terminal_id: str):
-    """WebSocket read/write loop piping between browser and tmux attach handle."""
+    """WebSocket read/write loop piping between browser and PTY handle."""
     running = True
 
     async def read_output():
@@ -146,7 +146,7 @@ async def _handle_terminal_websocket(websocket: WebSocket, terminal_id: str):
             await read_task
         except asyncio.CancelledError:
             pass
-        # Detach from tmux (session stays alive for reconnect)
+        # Detach (kills the process in direct shell mode)
         terminal_manager.detach(terminal_id)
 
 
@@ -157,16 +157,83 @@ async def terminal_websocket(websocket: WebSocket):
 
     terminal_id = "shared-terminal"
 
-    # Ensure tmux session exists, create attach handle
+    # Ensure session exists, create attach handle
     terminal_manager.ensure_session(terminal_id)
     terminal_manager.create_attach(terminal_id)
 
     await _handle_terminal_websocket(websocket, terminal_id)
 
 
+async def _capture_claude_session_id(session_id: str, worktree_path: str):
+    """Background task: find Claude's session ID from the worktree and persist it.
+
+    Claude Code can take 30-60s to fully initialize (loading plugins, MCP
+    servers, etc.) so we poll aggressively: 12 attempts x 10s = 2 minutes.
+    We also track the session start time to only capture NEW session files.
+    """
+    import pathlib
+    import time
+
+    start_time = time.time()
+    claude_projects = pathlib.Path("/home/app/.claude/projects")
+
+    # Claude Code slugifies the project path by replacing / and . with -
+    # e.g. /app/.worktrees/sessions/uuid/name → -app--worktrees-sessions-uuid-name
+    worktree_slug = worktree_path.replace("/", "-").replace(".", "-")
+    logger.info(f"Session capture started for {session_id}, slug={worktree_slug}")
+
+    for attempt in range(12):
+        await asyncio.sleep(10)
+
+        if not claude_projects.exists():
+            logger.info(f"Capture attempt {attempt + 1}/12: No .claude/projects dir yet")
+            continue
+
+        # Try exact match first
+        project_dir = claude_projects / worktree_slug
+        if not project_dir.exists():
+            # Fallback: search all project dirs for a suffix match
+            project_dir = None
+            try:
+                for d in claude_projects.iterdir():
+                    if d.is_dir() and d.name.endswith(worktree_slug[-40:]):
+                        project_dir = d
+                        break
+            except OSError:
+                pass
+            if not project_dir:
+                logger.info(f"Capture attempt {attempt + 1}/12: No project dir (slug={worktree_slug})")
+                continue
+
+        # Find .jsonl files created AFTER the session started
+        session_files = sorted(project_dir.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)
+        if not session_files:
+            logger.info(f"Capture attempt {attempt + 1}/12: Dir exists but no .jsonl files in {project_dir.name}")
+            continue
+
+        newest = session_files[0]
+        file_mtime = newest.stat().st_mtime
+
+        # Only capture files created after we started looking (new sessions)
+        if file_mtime < start_time - 5:
+            logger.info(f"Capture attempt {attempt + 1}/12: Only old session files (newest mtime={file_mtime:.0f}, start={start_time:.0f})")
+            continue
+
+        claude_sid = newest.stem
+        logger.info(f"Captured Claude session ID: {claude_sid} for session {session_id} (attempt {attempt + 1}/12)")
+
+        async with AsyncSessionLocal() as db:
+            service = SessionService(db)
+            await service.update_terminal_info(session_id, claude_session_id=claude_sid)
+            await db.commit()
+        return
+
+    logger.warning(f"Failed to capture Claude session ID for {session_id} after 12 attempts (2 minutes)")
+
+
 @app.websocket("/ws/terminal/{session_id}")
 async def session_terminal_websocket(websocket: WebSocket, session_id: str, token: str = None):
-    """WebSocket endpoint for a session's terminal (tmux-backed)."""
+    """WebSocket endpoint for a session's terminal."""
     # Verify auth
     if not token:
         await websocket.close(code=4001, reason="Token required")
@@ -193,16 +260,11 @@ async def session_terminal_websocket(websocket: WebSocket, session_id: str, toke
 
     await websocket.accept()
 
-    # Ensure tmux session exists (survives page refreshes + backend restarts)
-    # If session already exists, this is a no-op - we just reattach
-    created = terminal_manager.ensure_session(
-        terminal_id,
-        cwd=worktree_path,
-    )
-
     # Build Claude command
+    # --resume: reconnect to a known conversation (page reload / container restart)
+    # bare launch: first time — no prior conversation exists yet
     if claude_session_id:
-        claude_cmd = f"claude --dangerously-skip-permissions --continue {claude_session_id}"
+        claude_cmd = f"claude --dangerously-skip-permissions --resume {claude_session_id}"
     else:
         claude_cmd = "claude --dangerously-skip-permissions"
 
@@ -216,20 +278,14 @@ async def session_terminal_websocket(websocket: WebSocket, session_id: str, toke
         "MISTABER_API_BASE": "http://localhost:8001",
     }
 
-    if created and terminal_manager._use_tmux():
-        # Inject session API credentials for hooks/skills (tmux mode only)
-        terminal_manager._send_tmux_keys(terminal_id, f"export MISTABER_SESSION_ID={session_id}")
-        terminal_manager._send_tmux_keys(terminal_id, f"export MISTABER_API_TOKEN={api_token}")
-        terminal_manager._send_tmux_keys(
-            terminal_id, "export MISTABER_API_BASE=http://localhost:8001"
-        )
-        terminal_manager._send_tmux_keys(terminal_id, "clear")
-        terminal_manager._send_tmux_keys(terminal_id, claude_cmd)
-
-    # Create attach handle for this WebSocket connection
+    # Spawn Claude CLI directly via PTY
     terminal_manager.create_attach(
         terminal_id, cwd=worktree_path, command=claude_cmd, extra_env=session_env
     )
+
+    # Capture Claude's session ID in background (for --resume on reconnect)
+    if not claude_session_id and worktree_path:
+        asyncio.create_task(_capture_claude_session_id(session_id, worktree_path))
 
     await _handle_terminal_websocket(websocket, terminal_id)
 
@@ -242,7 +298,7 @@ async def startup_event():
 
 @app.on_event("shutdown")
 async def shutdown_event():
-    """Detach all handles on shutdown. tmux sessions stay alive."""
+    """Detach all handles on shutdown."""
     await terminal_manager.cleanup()
 
 

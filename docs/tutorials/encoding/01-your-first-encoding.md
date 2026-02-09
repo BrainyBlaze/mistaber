@@ -800,9 +800,9 @@ Test the encoding interactively:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Test 1: Person ate beef, no waiting
 scenario1 = """

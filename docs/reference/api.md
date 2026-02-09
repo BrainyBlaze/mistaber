@@ -4,9 +4,9 @@ This reference is auto-generated from source code docstrings.
 
 ## Core Engine
 
-### HsrsEngine
+### MistaberEngine
 
-::: mistaber.engine.engine.HsrsEngine
+::: mistaber.engine.engine.MistaberEngine
     options:
       members:
         - __init__

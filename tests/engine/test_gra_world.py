@@ -26,28 +26,28 @@ class TestGraWorld:
 
     def test_gra_world_declared(self):
         """world(gra) should be declared."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
-        engine = HsrsEngine(ontology_path)
+        engine = MistaberEngine(ontology_path)
         result = engine.ask("world(gra)")
         assert result is True
 
     def test_gra_accessible_from_base(self):
         """gra should be accessible from base."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
-        engine = HsrsEngine(ontology_path)
+        engine = MistaberEngine(ontology_path)
         result = engine.ask("accessible(gra,base)")
         assert result is True
 
     def test_gra_is_tier2(self):
         """gra should be Tier 2 (same level as mechaber, rema)."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
-        engine = HsrsEngine(ontology_path)
+        engine = MistaberEngine(ontology_path)
         # gra should NOT be accessible from mechaber or rema (peer relationship)
         result_from_mechaber = engine.ask("accessible(gra,mechaber)")
         result_from_rema = engine.ask("accessible(gra,rema)")

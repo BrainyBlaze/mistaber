@@ -171,12 +171,12 @@ import sys
 project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
 
 def main():
     # Load engine
-    engine = HsrsEngine(project_root / "core" / "ontology")
+    engine = MistaberEngine(project_root / "core" / "ontology")
 
     # Read your scenario
     scenario_file = Path(__file__).parent / "scenario.lp"

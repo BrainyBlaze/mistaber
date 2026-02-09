@@ -1,5 +1,5 @@
 # tests/engine/test_ask.py
-"""Tests for HsrsEngine.ask() method."""
+"""Tests for MistaberEngine.ask() method."""
 
 from pathlib import Path
 
@@ -10,10 +10,10 @@ class TestAskMethodExists:
     """Test ask() method exists."""
 
     def test_engine_has_ask_method(self):
-        """HsrsEngine should have ask method."""
-        from mistaber.engine.engine import HsrsEngine
+        """MistaberEngine should have ask method."""
+        from mistaber.engine.engine import MistaberEngine
 
-        assert hasattr(HsrsEngine, "ask")
+        assert hasattr(MistaberEngine, "ask")
 
 
 class TestAskReturnsBool:
@@ -21,20 +21,20 @@ class TestAskReturnsBool:
 
     def test_ask_returns_bool_true(self):
         """ask() should return True for existing atoms."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
-        engine = HsrsEngine(ontology_path)
+        engine = MistaberEngine(ontology_path)
         # world(base) should always exist
         result = engine.ask("world(base)")
         assert result is True
 
     def test_ask_returns_bool_false(self):
         """ask() should return False for non-existing atoms."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
-        engine = HsrsEngine(ontology_path)
+        engine = MistaberEngine(ontology_path)
         result = engine.ask("world(nonexistent_world_xyz)")
         assert result is False
 
@@ -44,10 +44,10 @@ class TestAskWithWorld:
 
     def test_ask_with_world_parameter(self):
         """ask() should accept world parameter."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
-        engine = HsrsEngine(ontology_path)
+        engine = MistaberEngine(ontology_path)
         # This should not raise
         result = engine.ask("world(base)", world="mechaber")
         assert isinstance(result, bool)

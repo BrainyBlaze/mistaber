@@ -21,7 +21,7 @@ project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 try:
-    from mistaber.engine import HsrsEngine
+    from mistaber.engine import MistaberEngine
 except ImportError as e:
     print(f"Error: Could not import required modules: {e}")
     print("Make sure you're running from the repository root directory.")
@@ -106,7 +106,7 @@ def main():
         sys.exit(1)
 
     print(f"\nLoading ontology from: {ontology_path}")
-    engine = HsrsEngine(ontology_path)
+    engine = MistaberEngine(ontology_path)
 
     # Create scenario
     scenario = create_fish_dairy_scenario()

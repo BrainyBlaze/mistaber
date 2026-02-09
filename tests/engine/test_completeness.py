@@ -102,9 +102,9 @@ class TestCompletenessCheckerWithAllFacts:
     def test_check_completeness_with_all_facts_returns_true(self):
         """When all OWA predicates have values, check_completeness returns True."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         # A scenario where we query about a food with all known facts
@@ -125,9 +125,9 @@ class TestCompletenessCheckerWithAllFacts:
     def test_check_completeness_with_derived_predicate_and_base_facts(self):
         """Derived predicates don't require direct assertion if base facts present."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         # Provide base facts that could derive permitted status
@@ -147,9 +147,9 @@ class TestCompletenessCheckerWithAllFacts:
     def test_check_completeness_empty_facts_with_cwa_query(self):
         """CWA predicates with no facts are complete (closed world = false)."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         # Query a CWA predicate with no facts
@@ -169,9 +169,9 @@ class TestCompletenessCheckerMissingOWA:
     def test_check_completeness_missing_owa_predicate(self):
         """Missing OWA predicate for queried entity returns incomplete."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         # We have a food but don't know if it's kosher
@@ -193,9 +193,9 @@ class TestCompletenessCheckerMissingOWA:
     def test_check_completeness_missing_multiple_owa_predicates(self):
         """Multiple missing OWA predicates are all reported."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         # Minimal facts - missing multiple OWA predicates
@@ -218,9 +218,9 @@ class TestCompletenessCheckerMissingOWA:
     def test_check_completeness_partial_owa_coverage(self):
         """Some OWA predicates present, others missing."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         # Some OWA predicates provided, others missing
@@ -246,9 +246,9 @@ class TestCompletenessCheckerQuestions:
     def test_check_returns_questions_with_predicate_info(self):
         """Missing facts include human-readable questions."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         facts = {
@@ -271,9 +271,9 @@ class TestCompletenessCheckerQuestions:
     def test_get_questions_returns_list_of_strings(self):
         """get_questions should return human-readable question strings."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         facts = {
@@ -291,9 +291,9 @@ class TestCompletenessCheckerQuestions:
     def test_get_questions_empty_when_complete(self):
         """get_questions returns empty list when all facts present."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         facts = {
@@ -309,21 +309,21 @@ class TestCompletenessCheckerQuestions:
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
 class TestEngineCheckCompleteness:
-    """Tests for HsrsEngine.check_completeness integration."""
+    """Tests for MistaberEngine.check_completeness integration."""
 
     def test_engine_has_check_completeness_method(self):
-        """HsrsEngine should have check_completeness method."""
-        from mistaber.engine.engine import HsrsEngine
+        """MistaberEngine should have check_completeness method."""
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         assert hasattr(engine, "check_completeness")
         assert callable(engine.check_completeness)
 
     def test_engine_check_completeness_signature(self):
         """check_completeness should accept query and facts, return tuple."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         facts = {"is_food(test_item).", "is_kosher(test_item)."}
         query = "is_kosher(test_item)"
@@ -339,9 +339,9 @@ class TestEngineCheckCompleteness:
     def test_engine_check_completeness_returns_missing_facts(self):
         """Engine check_completeness should return MissingFact objects."""
         from mistaber.engine.completeness import MissingFact
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         facts = {"is_food(incomplete_item)."}  # Missing kosher status
         query = "is_kosher(incomplete_item)"
@@ -356,21 +356,21 @@ class TestEngineCheckCompleteness:
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
 class TestEngineQueryWithCompleteness:
-    """Tests for HsrsEngine.query_with_completeness integration."""
+    """Tests for MistaberEngine.query_with_completeness integration."""
 
     def test_engine_has_query_with_completeness_method(self):
-        """HsrsEngine should have query_with_completeness method."""
-        from mistaber.engine.engine import HsrsEngine
+        """MistaberEngine should have query_with_completeness method."""
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         assert hasattr(engine, "query_with_completeness")
         assert callable(engine.query_with_completeness)
 
     def test_engine_query_with_completeness_returns_dict(self):
         """query_with_completeness should return dict with expected keys."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         result = engine.query_with_completeness(
             pattern="world(X)", world="base", require_complete=False
@@ -383,9 +383,9 @@ class TestEngineQueryWithCompleteness:
 
     def test_engine_query_with_completeness_complete_true_when_cwa(self):
         """CWA predicates should report as complete."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         # world/1 is a CWA predicate (closed world - things are declared)
         result = engine.query_with_completeness(
@@ -398,9 +398,9 @@ class TestEngineQueryWithCompleteness:
 
     def test_engine_query_with_completeness_require_complete_false(self):
         """When require_complete=False, query runs even with missing facts."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         # OWA predicate with no facts
         result = engine.query_with_completeness(
@@ -413,9 +413,9 @@ class TestEngineQueryWithCompleteness:
 
     def test_engine_query_with_completeness_require_complete_true_incomplete(self):
         """When require_complete=True and incomplete, results should be empty/marked."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         # Query OWA predicate without providing facts
         # This creates an incomplete scenario
@@ -433,9 +433,9 @@ class TestEngineQueryWithCompleteness:
 
     def test_engine_query_with_completeness_with_additional_facts(self):
         """query_with_completeness should accept and use additional_facts."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         additional = {
             "is_food(new_item).",
@@ -460,9 +460,9 @@ class TestCompletenessCheckerPredicateAnalysis:
     def test_analyze_required_predicates_extracts_from_query(self):
         """_analyze_required_predicates should identify predicates in query."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         query = "is_kosher(item)"
@@ -473,9 +473,9 @@ class TestCompletenessCheckerPredicateAnalysis:
     def test_analyze_required_predicates_handles_complex_queries(self):
         """Should handle queries with multiple predicates."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         # Complex pattern with nested terms
@@ -488,9 +488,9 @@ class TestCompletenessCheckerPredicateAnalysis:
     def test_fact_is_known_returns_true_when_present(self):
         """_fact_is_known should return True when fact exists."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         facts = {"is_kosher(item1)."}
@@ -501,9 +501,9 @@ class TestCompletenessCheckerPredicateAnalysis:
     def test_fact_is_known_returns_false_when_missing(self):
         """_fact_is_known should return False when fact is missing."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         facts = {"is_food(item1)."}  # Different predicate
@@ -514,9 +514,9 @@ class TestCompletenessCheckerPredicateAnalysis:
     def test_fact_is_known_handles_negation(self):
         """Should recognize negated facts as known."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         # Explicit negation is also a known value
@@ -533,9 +533,9 @@ class TestCompletenessCheckerPredicateRegistry:
     def test_load_predicate_registry_from_yaml(self):
         """_load_predicate_registry should load from dsl/vocabulary/base.yaml."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         # Verify registry was loaded
@@ -549,9 +549,9 @@ class TestCompletenessCheckerPredicateRegistry:
     def test_owa_predicates_match_registry(self):
         """OWA_PREDICATES should match cwa=false predicates from registry."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         _checker = CompletenessChecker(engine)  # noqa: F841
 
         # These are explicitly marked cwa: false in base.yaml
@@ -571,9 +571,9 @@ class TestCompletenessEdgeCases:
     def test_empty_query_string(self):
         """Empty query should be handled gracefully."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         facts = set()
@@ -586,9 +586,9 @@ class TestCompletenessEdgeCases:
     def test_malformed_query_handled(self):
         """Malformed query should be handled without crashing."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         facts = set()
@@ -606,9 +606,9 @@ class TestCompletenessEdgeCases:
     def test_facts_as_set_or_list(self):
         """Should accept facts as set or list."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         facts_set = {"is_food(item).", "is_kosher(item)."}
@@ -625,9 +625,9 @@ class TestCompletenessEdgeCases:
     def test_variable_in_query_entity(self):
         """Query with variable should check all entities."""
         from mistaber.engine.completeness import CompletenessChecker
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         checker = CompletenessChecker(engine)
 
         facts = {

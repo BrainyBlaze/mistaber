@@ -265,10 +265,10 @@ checkpoints:
 The plugin produces encodings compatible with the Mistaber engine:
 
 ```python
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 from pathlib import Path
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Query the encoded rules
 result = engine.analyze('''

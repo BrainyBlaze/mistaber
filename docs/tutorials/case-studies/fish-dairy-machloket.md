@@ -152,9 +152,9 @@ annotation(taz, r_bb_dag_sakana, original_text_said_meat).
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 scenario = """
 food(salmon).
@@ -206,7 +206,7 @@ REMA on lox + cream:
 ```python
 from mistaber.engine.machloket import MachloketDetector
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 detector = MachloketDetector(engine)
 
 # Find all fish+dairy disputes
@@ -362,7 +362,7 @@ A kosher certifier needs to know which position to follow:
 ```python
 def get_fish_dairy_ruling(community: str) -> str:
     """Get the appropriate ruling for a community."""
-    engine = HsrsEngine(Path("mistaber/ontology"))
+    engine = MistaberEngine(Path("mistaber/ontology"))
 
     community_to_world = {
         "sefardi": "sefardi_yo",

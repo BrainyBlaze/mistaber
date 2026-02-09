@@ -1,6 +1,9 @@
 # mistaber/engine/__init__.py
 """Mistaber Engine package."""
 
-from mistaber.engine.engine import HsrsEngine
+from mistaber.engine.engine import MistaberEngine
 
-__all__ = ["HsrsEngine"]
+# Backward-compat alias (deprecated — use MistaberEngine)
+HsrsEngine = MistaberEngine
+
+__all__ = ["MistaberEngine", "HsrsEngine"]

@@ -1,11 +1,13 @@
 # dashboard/backend/app/graphql/resolvers/coverage.py
 """Resolvers for coverage queries - derives metrics from corpus manifest."""
 
+from typing import Optional
+
 from app.graphql.resolvers.corpus import get_corpus_coverage
 from app.graphql.types.coverage import CoverageMetric, CoverageReport
 
 
-def get_coverage() -> CoverageReport:
+def get_coverage(worktree_path: Optional[str] = None) -> CoverageReport:
     """
     Get coverage report derived from corpus-manifest.yaml.
 
@@ -14,10 +16,13 @@ def get_coverage() -> CoverageReport:
     - feature: encoding coverage (seifim encoded / estimated total)
     - api: source attribution rate (seifim with makor / total encoded)
 
+    Args:
+        worktree_path: Optional worktree path for session-aware lookups
+
     Returns:
         CoverageReport with real metrics from the manifest
     """
-    corpus = get_corpus_coverage()
+    corpus = get_corpus_coverage(worktree_path)
 
     # --- Test pass rate (mapped to "code") ---
     tests_passed = 0

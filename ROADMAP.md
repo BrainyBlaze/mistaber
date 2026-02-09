@@ -252,7 +252,7 @@ constraint(integrity, food_classification).
 
 ### Current (v0.4.x)
 ```
-User → CLI / Dashboard IDE / API → HsrsEngine → Clingo ASP
+User → CLI / Dashboard IDE / API → MistaberEngine → Clingo ASP
               ↓                         ↓
     ide.mistaber.ai              Ontology (ASP only)
     (React + GraphQL)
@@ -260,7 +260,7 @@ User → CLI / Dashboard IDE / API → HsrsEngine → Clingo ASP
 
 ### Target (v0.7.x)
 ```
-User → CLI/API/Dashboard → HsrsEngine
+User → CLI/API/Dashboard → MistaberEngine
                                ↓
               ┌────────────────┴────────────────┐
               ↓                                 ↓

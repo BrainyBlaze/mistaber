@@ -19,13 +19,18 @@ from app.graphql.types.ontology import (
 VOCABULARY_PATH = Path(__file__).parents[5] / "mistaber" / "dsl" / "vocabulary" / "base.yaml"
 
 
-def get_predicates(domain: Optional[str] = None, search: Optional[str] = None) -> List[Predicate]:
+def get_predicates(
+    domain: Optional[str] = None,
+    search: Optional[str] = None,
+    worktree_path: Optional[str] = None,
+) -> List[Predicate]:
     """
     Resolve predicates from the vocabulary registry.
 
     Args:
         domain: Optional filter by domain (first sort in signature)
         search: Optional search term for predicate names
+        worktree_path: Optional worktree path for session-aware lookups
 
     Returns:
         List of Predicate objects matching the filters
@@ -33,7 +38,12 @@ def get_predicates(domain: Optional[str] = None, search: Optional[str] = None) -
     try:
         from mistaber.dsl.vocabulary.registry import PredicateRegistry
 
-        registry = PredicateRegistry.load(VOCABULARY_PATH)
+        vocab_path = (
+            Path(worktree_path) / "mistaber" / "dsl" / "vocabulary" / "base.yaml"
+            if worktree_path
+            else VOCABULARY_PATH
+        )
+        registry = PredicateRegistry.load(vocab_path)
         predicates = []
 
         for name, pred in registry._predicates.items():
@@ -68,12 +78,13 @@ def get_predicates(domain: Optional[str] = None, search: Optional[str] = None) -
         return []
 
 
-def get_predicate(name: str) -> Optional[Predicate]:
+def get_predicate(name: str, worktree_path: Optional[str] = None) -> Optional[Predicate]:
     """
     Resolve a single predicate by name.
 
     Args:
         name: The predicate name to look up
+        worktree_path: Optional worktree path for session-aware lookups
 
     Returns:
         Predicate object if found, None otherwise
@@ -81,7 +92,12 @@ def get_predicate(name: str) -> Optional[Predicate]:
     try:
         from mistaber.dsl.vocabulary.registry import PredicateRegistry
 
-        registry = PredicateRegistry.load(VOCABULARY_PATH)
+        vocab_path = (
+            Path(worktree_path) / "mistaber" / "dsl" / "vocabulary" / "base.yaml"
+            if worktree_path
+            else VOCABULARY_PATH
+        )
+        registry = PredicateRegistry.load(vocab_path)
         pred = registry.get_predicate(name)
 
         if pred is None:
@@ -107,9 +123,12 @@ def get_predicate(name: str) -> Optional[Predicate]:
 # =============================================================================
 
 
-def get_ontology_graph() -> OntologyGraph:
+def get_ontology_graph(worktree_path: Optional[str] = None) -> OntologyGraph:
     """
     Get the complete ontology graph for visualization.
+
+    Args:
+        worktree_path: Optional worktree path for session-aware lookups
 
     Returns:
         OntologyGraph with all sorts, predicates, enums, constraints, and edges.
@@ -117,7 +136,11 @@ def get_ontology_graph() -> OntologyGraph:
     try:
         from mistaber.viz.extractor import OntologyExtractor
 
-        extractor = OntologyExtractor()
+        extractor = (
+            OntologyExtractor(base_path=Path(worktree_path) / "mistaber" / "ontology")
+            if worktree_path
+            else OntologyExtractor()
+        )
         graph = extractor.extract()
 
         # Convert to GraphQL types
@@ -219,12 +242,13 @@ def get_ontology_graph() -> OntologyGraph:
         )
 
 
-def get_ontology_sort(name: str) -> Optional[SortNode]:
+def get_ontology_sort(name: str, worktree_path: Optional[str] = None) -> Optional[SortNode]:
     """
     Get a single sort by name.
 
     Args:
         name: The sort name to look up.
+        worktree_path: Optional worktree path for session-aware lookups
 
     Returns:
         SortNode if found, None otherwise.
@@ -232,7 +256,11 @@ def get_ontology_sort(name: str) -> Optional[SortNode]:
     try:
         from mistaber.viz.extractor import OntologyExtractor
 
-        extractor = OntologyExtractor()
+        extractor = (
+            OntologyExtractor(base_path=Path(worktree_path) / "mistaber" / "ontology")
+            if worktree_path
+            else OntologyExtractor()
+        )
         sort = extractor.get_sort(name)
 
         if sort is None:
@@ -252,12 +280,13 @@ def get_ontology_sort(name: str) -> Optional[SortNode]:
         return None
 
 
-def get_ontology_predicate_node(name: str) -> Optional[PredicateNodeGQL]:
+def get_ontology_predicate_node(name: str, worktree_path: Optional[str] = None) -> Optional[PredicateNodeGQL]:
     """
     Get a single predicate node by name (for graph visualization).
 
     Args:
         name: The predicate name to look up.
+        worktree_path: Optional worktree path for session-aware lookups
 
     Returns:
         PredicateNodeGQL if found, None otherwise.
@@ -265,7 +294,11 @@ def get_ontology_predicate_node(name: str) -> Optional[PredicateNodeGQL]:
     try:
         from mistaber.viz.extractor import OntologyExtractor
 
-        extractor = OntologyExtractor()
+        extractor = (
+            OntologyExtractor(base_path=Path(worktree_path) / "mistaber" / "ontology")
+            if worktree_path
+            else OntologyExtractor()
+        )
         pred = extractor.get_predicate(name)
 
         if pred is None:

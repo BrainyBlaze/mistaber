@@ -10,7 +10,7 @@ This module provides:
 - CompletenessChecker: Analyzes queries to determine if all required facts are present
 
 Usage:
-    engine = HsrsEngine(ontology_path)
+    engine = MistaberEngine(ontology_path)
     checker = CompletenessChecker(engine)
 
     facts = {"is_food(chicken).", "food_cat(chicken, basar)."}
@@ -331,7 +331,7 @@ class CompletenessChecker:
         """Initialize the completeness checker.
 
         Args:
-            engine: HsrsEngine instance for accessing ontology state
+            engine: MistaberEngine instance for accessing ontology state
         """
         self._engine = engine
         self._registry: Optional[Any] = None

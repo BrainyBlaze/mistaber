@@ -117,10 +117,10 @@ Use the MachloketDetector to find disputes:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 from mistaber.engine.machloket import MachloketDetector
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Add a fish+dairy mixture
 scenario = """
@@ -219,9 +219,9 @@ Use the compare command to see all positions:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Compare a ruling across all worlds
 comparison = engine.compare(
@@ -267,9 +267,9 @@ When there's a machloket, some authorities use different safek policies:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Compare safek policies
 ashk_mb_policy = engine.query("safek_policy(ashk_mb, d_rabanan, P)")
@@ -335,7 +335,7 @@ Use the engine to find all existing machloket markers:
 <summary>Solution</summary>
 
 ```python
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 machloket = engine.query("machloket(Topic, Auth1, Auth2, Item)")
 for m in machloket:
     print(f"Dispute on {m['Topic']} between {m['Auth1']} and {m['Auth2']}")

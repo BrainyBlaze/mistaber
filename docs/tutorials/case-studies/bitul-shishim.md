@@ -104,9 +104,9 @@ Let's model a common scenario: a small amount of milk accidentally falls into a 
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 scenario = """
 % Define the foods
@@ -255,7 +255,7 @@ makor(interpretation(taz, r_bitul_shishim), taz("yd:92")).
 ```python
 def check_bitul_with_policy(scenario, hefsed_merubeh=False):
     """Check bitul with optional hefsed_merubeh consideration."""
-    engine = HsrsEngine(Path("mistaber/ontology"))
+    engine = MistaberEngine(Path("mistaber/ontology"))
 
     if hefsed_merubeh:
         # Configure engine for hefsed_merubeh context
@@ -285,7 +285,7 @@ When there's doubt about the ratio, safek policies determine the outcome:
 ```python
 def check_doubtful_ratio(world):
     """Check how doubtful bitul is handled."""
-    engine = HsrsEngine(Path("mistaber/ontology"))
+    engine = MistaberEngine(Path("mistaber/ontology"))
 
     scenario = """
     food(heter).

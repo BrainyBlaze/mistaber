@@ -6,7 +6,7 @@
  * Results are displayed inline and pushed to the output store.
  */
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import { cn } from "@/lib/utils"
 import {
   Collapsible,
@@ -26,8 +26,10 @@ import {
   Loader2,
   FileCode,
   TestTube,
+  ChevronsUpDown,
+  ChevronsDownUp,
 } from "lucide-react"
-import { useSessionTests, useRunSessionTest } from "@/hooks/useGraphQL"
+import { useSessionTests, useRunSessionTest, useTestFiles, useRunTest } from "@/hooks/useGraphQL"
 import { useOutputStore } from "@/stores/outputStore"
 import { useSettingsStore } from "@/stores/settingsStore"
 import { useDashboardStore } from "@/stores/dashboardStore"
@@ -110,10 +112,18 @@ interface TypeSectionProps {
   runningFiles: Set<string>
   onRun: (filename: string) => void
   onFileSelect: (filename: string) => void
+  forceOpen?: boolean
+  forceGen?: number
 }
 
-function TypeSection({ label, files, runningFiles, onRun, onFileSelect }: TypeSectionProps) {
-  const [isOpen, setIsOpen] = useState(true)
+function TypeSection({ label, files, runningFiles, onRun, onFileSelect, forceOpen, forceGen }: TypeSectionProps) {
+  const [isOpen, setIsOpen] = useState(false)
+
+  useEffect(() => {
+    if (forceGen !== undefined && forceGen > 0) {
+      setIsOpen(!!forceOpen)
+    }
+  }, [forceGen])
 
   if (files.length === 0) return null
 
@@ -172,10 +182,14 @@ interface TestsPanelProps {
 export function TestsPanel({ sessionId, worktreePath, onFileSelect, className }: TestsPanelProps) {
   const { data: files, isLoading, isError, refetch } = useSessionTests(sessionId)
   const runTest = useRunSessionTest()
+  const runSystemTest = useRunTest()
+  const { data: systemTestFiles } = useTestFiles()
   const { addEntry, clearEntries } = useOutputStore()
   const setActiveBottomTab = useDashboardStore((s) => s.setActiveBottomTab)
   const queryClient = useQueryClient()
   const [runningFiles, setRunningFiles] = useState<Set<string>>(new Set())
+  const [expandAll, setExpandAll] = useState(false)
+  const [expandGen, setExpandGen] = useState(0)
 
   const { queries, tests } = useMemo(() => {
     if (!files) return { queries: [], tests: [] }
@@ -184,6 +198,17 @@ export function TestsPanel({ sessionId, worktreePath, onFileSelect, className }:
       tests: files.filter(f => f.type === 'TEST'),
     }
   }, [files])
+
+  // Map system TestFile items to SessionTestFile format
+  const systemTests: SessionTestFile[] = useMemo(() => {
+    if (!systemTestFiles) return []
+    return systemTestFiles.map(tf => ({
+      name: tf.name,
+      filename: tf.path,
+      type: 'TEST' as const,
+      lastResult: null,
+    }))
+  }, [systemTestFiles])
 
   const handleFileSelect = (filename: string) => {
     if (!sessionId || !onFileSelect) return
@@ -194,9 +219,15 @@ export function TestsPanel({ sessionId, worktreePath, onFileSelect, className }:
     }
   }
 
-  const handleRun = async (filename: string) => {
+  const handleSystemTestFileSelect = (filename: string) => {
+    if (!onFileSelect) return
+    // System test files are relative paths like mistaber/tests/foo.py
+    onFileSelect(filename)
+  }
+
+  const handleRun = async (filename: string, skipClear = false) => {
     if (!sessionId) return
-    clearEntries()
+    if (!skipClear) clearEntries()
     setRunningFiles(prev => new Set(prev).add(filename))
     setActiveBottomTab('output')
 
@@ -232,45 +263,127 @@ export function TestsPanel({ sessionId, worktreePath, onFileSelect, className }:
     }
   }
 
-  const handleRunAll = async () => {
-    if (!files || !sessionId) return
-    for (const file of files) {
-      await handleRun(file.filename)
+  const handleRunSystemTest = async (path: string) => {
+    clearEntries()
+    setRunningFiles(prev => new Set(prev).add(path))
+    setActiveBottomTab('output')
+
+    try {
+      const response = await runSystemTest.mutateAsync(path)
+      const result = response.runTest
+
+      addEntry({
+        type: result.passed ? 'test' : 'error',
+        title: path,
+        content: result.output || result.errorMessage || 'No output',
+        duration: result.durationMs,
+      })
+
+      queryClient.invalidateQueries({ queryKey: ['testFiles'] })
+    } catch (error) {
+      addEntry({
+        type: 'error',
+        title: path,
+        content: error instanceof Error ? error.message : 'Unknown error',
+      })
+    } finally {
+      setRunningFiles(prev => {
+        const next = new Set(prev)
+        next.delete(path)
+        return next
+      })
     }
   }
 
+  const handleRunAll = async () => {
+    if (!files || !sessionId) return
+    clearEntries()
+    setActiveBottomTab('output')
+    for (const file of files) {
+      await handleRun(file.filename, true)
+    }
+  }
+
+  const handleExpandAll = () => {
+    setExpandAll(true)
+    setExpandGen(g => g + 1)
+  }
+  const handleCollapseAll = () => {
+    setExpandAll(false)
+    setExpandGen(g => g + 1)
+  }
+
+  // Header matching SidebarSection style: title left, action buttons right
+  const header = (
+    <div className="p-3 border-b flex items-center justify-between shrink-0">
+      <h3 className="text-sm font-semibold">Tests</h3>
+      {sessionId && (
+        <div className="flex items-center gap-0.5">
+          <Button variant="ghost" size="sm" className="h-5 w-5 p-0" onClick={() => refetch()} title="Refresh tests">
+            <RefreshCw className="size-3.5" />
+          </Button>
+          <Button variant="ghost" size="sm" className="h-5 w-5 p-0" onClick={handleExpandAll} title="Expand all">
+            <ChevronsUpDown className="size-3.5" />
+          </Button>
+          <Button variant="ghost" size="sm" className="h-5 w-5 p-0" onClick={handleCollapseAll} title="Collapse all">
+            <ChevronsDownUp className="size-3.5" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-5 gap-1 px-1"
+            onClick={handleRunAll}
+            disabled={runningFiles.size > 0 || !files || files.length === 0}
+            title="Run all tests"
+          >
+            <Play className="size-3" />
+          </Button>
+        </div>
+      )}
+    </div>
+  )
+
   if (!sessionId) {
     return (
-      <div className={cn("py-4 px-2", className)}>
-        <p className="text-xs text-muted-foreground text-center">
-          Select a session to see tests
-        </p>
+      <div className={cn("flex flex-col h-full", className)}>
+        {header}
+        <div className="flex-1 min-h-0 overflow-y-auto">
+          <p className="text-xs text-muted-foreground text-center py-4 px-2">
+            Select a session to see tests
+          </p>
+        </div>
       </div>
     )
   }
 
   if (isLoading) {
     return (
-      <div className="py-1 px-2 space-y-1">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="flex items-center gap-1.5 px-2 py-1">
-            <Skeleton className="size-3.5 shrink-0" />
-            <Skeleton className="h-4 flex-1" />
-          </div>
-        ))}
+      <div className={cn("flex flex-col h-full", className)}>
+        {header}
+        <div className="flex-1 min-h-0 overflow-y-auto py-1 px-2 space-y-1">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="flex items-center gap-1.5 px-2 py-1">
+              <Skeleton className="size-3.5 shrink-0" />
+              <Skeleton className="h-4 flex-1" />
+            </div>
+          ))}
+        </div>
       </div>
     )
   }
 
   if (isError) {
     return (
-      <div className={cn("py-2 px-2", className)}>
-        <div className="flex flex-col items-center gap-2 text-center py-2">
-          <AlertCircle className="size-5 text-destructive" />
-          <p className="text-xs text-muted-foreground">Failed to load tests</p>
-          <Button variant="outline" size="sm" onClick={() => refetch()} className="h-7 text-xs gap-1">
-            <RefreshCw className="size-3" /> Retry
-          </Button>
+      <div className={cn("flex flex-col h-full", className)}>
+        {header}
+        <div className="flex-1 min-h-0 overflow-y-auto py-2 px-2">
+          <div className="flex flex-col items-center gap-2 text-center py-2">
+            <AlertCircle className="size-5 text-destructive" />
+            <p className="text-xs text-muted-foreground">Failed to load tests</p>
+            <Button variant="outline" size="sm" onClick={() => refetch()} className="h-7 text-xs gap-1">
+              <RefreshCw className="size-3" /> Retry
+            </Button>
+          </div>
         </div>
       </div>
     )
@@ -278,22 +391,42 @@ export function TestsPanel({ sessionId, worktreePath, onFileSelect, className }:
 
   if (!files || files.length === 0) {
     return (
-      <div className={cn("py-4 px-2", className)}>
-        <p className="text-xs text-muted-foreground text-center">
-          No tests in session artifacts
-        </p>
+      <div className={cn("flex flex-col h-full", className)}>
+        {header}
+        <div className="flex-1 min-h-0 overflow-y-auto">
+          <div className="py-4 px-2">
+            <p className="text-xs text-muted-foreground text-center">
+              No tests in session artifacts
+            </p>
+          </div>
+          {systemTests.length > 0 && (
+            <TypeSection
+              label="System Tests"
+              files={systemTests}
+              runningFiles={runningFiles}
+              onRun={handleRunSystemTest}
+              onFileSelect={handleSystemTestFileSelect}
+              forceOpen={expandAll}
+              forceGen={expandGen}
+            />
+          )}
+        </div>
       </div>
     )
   }
 
   return (
-    <div className={cn("py-1", className)}>
+    <div className={cn("flex flex-col h-full", className)}>
+      {header}
+      <div className="flex-1 min-h-0 overflow-y-auto py-1">
       <TypeSection
         label="Queries"
         files={queries}
         runningFiles={runningFiles}
         onRun={handleRun}
         onFileSelect={handleFileSelect}
+        forceOpen={expandAll}
+        forceGen={expandGen}
       />
       <TypeSection
         label="Tests"
@@ -301,7 +434,21 @@ export function TestsPanel({ sessionId, worktreePath, onFileSelect, className }:
         runningFiles={runningFiles}
         onRun={handleRun}
         onFileSelect={handleFileSelect}
+        forceOpen={expandAll}
+        forceGen={expandGen}
       />
+      {systemTests.length > 0 && (
+        <TypeSection
+          label="System Tests"
+          files={systemTests}
+          runningFiles={runningFiles}
+          onRun={handleRunSystemTest}
+          onFileSelect={handleSystemTestFileSelect}
+          forceOpen={expandAll}
+          forceGen={expandGen}
+        />
+      )}
+      </div>
     </div>
   )
 }

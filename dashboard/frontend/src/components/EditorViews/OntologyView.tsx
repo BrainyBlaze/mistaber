@@ -1,5 +1,5 @@
 import { useMemo, useCallback, useRef, useState } from 'react'
-import { useOntologyGraph } from '@/hooks/useGraphQL'
+import { useOntologyGraph, useSessions } from '@/hooks/useGraphQL'
 import { ForceGraph, OntologyToolbar, OntologyLegend, transformGraphData } from '@/components/ontology-visualizer'
 import type { SelectedElement } from '@/components/ontology-visualizer'
 import { useDashboardStore } from '@/stores/dashboardStore'
@@ -9,7 +9,10 @@ import { RefreshCw, Network } from 'lucide-react'
 import { useResizeObserver } from '@/hooks/useResizeObserver'
 
 export function OntologyView() {
-  const { data: graph, isLoading, isError, refetch } = useOntologyGraph()
+  const activeSessionId = useDashboardStore((s) => s.activeSessionId)
+  const { data: sessions } = useSessions()
+  const worktreePath = sessions?.find(s => s.id === activeSessionId)?.worktreePath ?? null
+  const { data: graph, isLoading, isError, refetch } = useOntologyGraph(worktreePath)
   const containerRef = useRef<HTMLDivElement>(null)
   const { width, height } = useResizeObserver(containerRef)
   const [forceKey, setForceKey] = useState(0)

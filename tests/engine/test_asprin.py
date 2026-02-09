@@ -340,46 +340,46 @@ class TestSpecificityPreference:
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
 class TestEngineQueryPreferred:
-    """Tests for HsrsEngine.query_preferred method."""
+    """Tests for MistaberEngine.query_preferred method."""
 
     def test_engine_has_query_preferred_method(self):
-        """HsrsEngine should have query_preferred method."""
-        from mistaber.engine.engine import HsrsEngine
+        """MistaberEngine should have query_preferred method."""
+        from mistaber.engine.engine import MistaberEngine
 
-        assert hasattr(HsrsEngine, "query_preferred"), (
-            "HsrsEngine should have query_preferred method"
+        assert hasattr(MistaberEngine, "query_preferred"), (
+            "MistaberEngine should have query_preferred method"
         )
 
     def test_query_preferred_callable(self):
         """query_preferred should be a callable method."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        if not hasattr(HsrsEngine, "query_preferred"):
+        if not hasattr(MistaberEngine, "query_preferred"):
             pytest.skip("query_preferred not yet implemented")
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         assert callable(getattr(engine, "query_preferred")), "query_preferred should be callable"
 
     def test_query_preferred_returns_list(self):
         """query_preferred should return a list."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        if not hasattr(HsrsEngine, "query_preferred"):
+        if not hasattr(MistaberEngine, "query_preferred"):
             pytest.skip("query_preferred not yet implemented")
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         result = engine.query_preferred("world(W)")
 
         assert isinstance(result, list), "query_preferred should return a list"
 
     def test_query_preferred_with_pattern(self):
         """query_preferred should handle atom patterns."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        if not hasattr(HsrsEngine, "query_preferred"):
+        if not hasattr(MistaberEngine, "query_preferred"):
             pytest.skip("query_preferred not yet implemented")
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         result = engine.query_preferred("world(W)")
 
         # Should return list of dicts with bindings
@@ -388,12 +388,12 @@ class TestEngineQueryPreferred:
 
     def test_query_preferred_fallback_without_asprin(self):
         """query_preferred should fallback to regular query without asprin."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        if not hasattr(HsrsEngine, "query_preferred"):
+        if not hasattr(MistaberEngine, "query_preferred"):
             pytest.skip("query_preferred not yet implemented")
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         # This should work even without asprin (fallback behavior)
         result = engine.query_preferred("world(W)")
@@ -403,39 +403,39 @@ class TestEngineQueryPreferred:
 
     def test_asprin_show_directive_for_wildcard(self):
         """Wildcard pattern should show all atoms for asprin parsing."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         assert engine._asprin_show_for_pattern("_") == "#show.\n"
 
     def test_asprin_show_directive_for_predicate(self):
         """Pattern should produce a predicate-specific #show directive for efficiency."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         assert engine._asprin_show_for_pattern("world(W)") == "#show world/1.\n"
 
     def test_asprin_show_directive_for_nested_pattern(self):
         """Nested patterns should show the top-level predicate only."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         assert engine._asprin_show_for_pattern("holds(issur(achiila,M,B),W)") == "#show holds/2.\n"
 
     @pytest.mark.skipif(not ASPRIN_AVAILABLE, reason="asprin not installed")
     def test_engine_detects_asprin_when_installed_in_venv(self):
         """Engine should detect asprin even when venv bin/ is not on PATH."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         assert engine._check_asprin_available() is True
 
     @pytest.mark.skipif(not ASPRIN_AVAILABLE, reason="asprin not installed")
     def test_query_preferred_uses_asprin_when_available(self, monkeypatch):
         """When asprin is available, query_preferred should not fall back to query()."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         def _boom(*_args, **_kwargs):
             raise AssertionError("query_preferred fell back to query() unexpectedly")
@@ -446,12 +446,12 @@ class TestEngineQueryPreferred:
 
     def test_query_preferred_with_nested_pattern(self):
         """query_preferred should handle patterns with nested terms."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        if not hasattr(HsrsEngine, "query_preferred"):
+        if not hasattr(MistaberEngine, "query_preferred"):
             pytest.skip("query_preferred not yet implemented")
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         # Should not crash on complex patterns with nested terms
         result = engine.query_preferred("derives(W, forbidden(A, F, C))")
         assert isinstance(result, list)

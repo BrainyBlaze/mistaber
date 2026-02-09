@@ -75,11 +75,11 @@ mistaber -o ./mistaber/ontology explain "holds(heter(achiila, M), rema)" --world
 ### Python API
 
 ```python
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 from pathlib import Path
 
 # Initialize engine
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Query for all worlds
 worlds = engine.query("world(W)")
@@ -270,7 +270,7 @@ flowchart TB
     end
 
     subgraph ENGINE["ENGINE LAYER"]
-        hsrs["HsrsEngine<br/>query() | compare()<br/>analyze() | explain()"]
+        hsrs["MistaberEngine<br/>query() | compare()<br/>analyze() | explain()"]
         kripke["Kripke WorldManager<br/>holds/2 | override/3"]
         interp["Interpretation Layer<br/>Shach/Taz"]
     end

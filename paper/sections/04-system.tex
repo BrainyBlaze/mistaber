@@ -14,7 +14,7 @@ Command-line interface and Python API for queries, world activation,
 and result explanation. Users specify which ``world'' (authority) they follow.
 
 \paragraph{Engine Layer}
-The \texttt{HsrsEngine} class coordinates reasoning: loading ontology files,
+The \texttt{MistaberEngine} class coordinates reasoning: loading ontology files,
 managing world state, dispatching queries to the solver, and formatting results.
 
 \paragraph{Compiler Pipeline}
@@ -52,7 +52,7 @@ are extracted from stable model atoms.
 ]
   % === Main Architecture Stack ===
   \node[layer=blue] (user) {\textcolor{blue!70}{$\triangleright$} User Layer: CLI / Python API};
-  \node[layer=teal, below=of user] (engine) {\textcolor{teal!70}{$\circledcirc$} Engine Layer: HsrsEngine};
+  \node[layer=teal, below=of user] (engine) {\textcolor{teal!70}{$\circledcirc$} Engine Layer: MistaberEngine};
   \node[layer=violet, below=of engine] (compiler) {\textcolor{violet!70}{$\rhd$} Compiler Pipeline};
   \node[layer=orange, below=of compiler] (ontology) {\textcolor{orange!70}{$\diamond$} Ontology Layer: Schema + Corpus};
   \node[layer=red, below=of ontology] (solver) {\textcolor{red!70}{$\bigstar$} Solver Layer: Clingo ASP};

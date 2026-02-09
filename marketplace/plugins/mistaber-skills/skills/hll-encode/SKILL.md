@@ -20,6 +20,56 @@ Before invoking this skill:
 > **Environment:** The API client is configured via environment variables:
 > `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
 
+## MANDATORY: Session State — Mark Phase Active
+
+**FIRST THING you must do before any other work in this skill:**
+
+```python
+mistaber_client.update_checkpoint("hll-encode", status="in_progress")
+```
+
+This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
+
+## MANDATORY: Dashboard State Updates
+
+Throughout this phase, you MUST call the following `mistaber_client` API functions to keep the session dashboard populated. **Failure to make these calls leaves the dashboard empty.**
+
+### Notes — Log Key Milestones
+```python
+# At start:
+mistaber_client.add_note("hll-encode", "Starting HLL encoding for {seif_reference}")
+
+# After context initialization:
+mistaber_client.add_note("hll-encode", "Loaded {N} predicates, {M} existing worlds from ontology")
+
+# After statement transformation:
+mistaber_client.add_note("hll-encode", "Transformed {N} halachic statements to rule candidates")
+
+# After base world rules:
+mistaber_client.add_note("hll-encode", "Generated {N} base rules in base.lp")
+
+# After world-specific rules:
+mistaber_client.add_note("hll-encode", "Generated rules for {N} worlds: {world_names}")
+
+# After machloket encoding:
+mistaber_client.add_note("hll-encode", "Encoded {N} machloket positions with override rules")
+
+# After makor chain:
+mistaber_client.add_note("hll-encode", "Attached makor chain: {N} source attributions")
+
+# After pre-compile validation:
+mistaber_client.add_note("hll-encode", "Pre-compile check: {status} — {N} rules, {M} warnings")
+
+# After output generation:
+mistaber_client.add_note("hll-encode", "Generated encoding artifacts: {artifact_count} files")
+```
+
+### Source Chain — Log Reference Lookups
+If you look up existing ontology files, predicate definitions, or examples during encoding:
+```python
+mistaber_client.log_source_fetch("get_text", "{reference_looked_up}", "ontology")
+```
+
 ## Phase A: Encoding Context Initialization
 
 ### Step 1: Load Approved Corpus
@@ -583,23 +633,57 @@ Before requesting human approval, verify:
 - [ ] Pre-compile validation passes
 - [ ] All four outputs generated
 
+## MANDATORY: Definition of Done — Self-Validation Checklist
+
+**You MUST verify ALL items below BEFORE calling `update_checkpoint` with `pending_review`.** Do NOT skip any item.
+
+### Protocol Compliance
+- [ ] Called `update_checkpoint("hll-encode", status="in_progress")` at the very start
+- [ ] Added notes at each milestone via `add_note()`
+- [ ] Did NOT skip any phase (A through H)
+- [ ] Did NOT use raw `import clingo` or `clingo.Control()` (blocked by hooks)
+- [ ] Used `mistaber` CLI or `MistaberEngine` API for all compilation
+
+### Artifacts
+- [ ] `base.lp` created in `mistaber/ontology/corpus/yd_{siman}/`
+- [ ] World-specific `.lp` files created in `mistaber/ontology/worlds/`
+- [ ] `encoding-report-YD-{siman}-{seif}.md` in `.mistaber-artifacts/`
+- [ ] `encoding-mapping-YD-{siman}-{seif}.yaml` in `.mistaber-artifacts/`
+- [ ] All files contain valid, non-empty HLL rules
+
+### Content Quality
+- [ ] Every rule has proper `makor()` attribution
+- [ ] World scoping is correct (base vs specific worlds)
+- [ ] Machloket properly encoded with both positions
+- [ ] Madrega levels correct (d_oraita/d_rabanan/etc.)
+- [ ] Pre-compile validation passes
+- [ ] No duplicate or conflicting rules
+
+### Dashboard Verification
+- [ ] Notes have entries (run `mistaber_client.get_state()` and check `notes` is non-empty)
+- [ ] At least 5 notes logged during this phase
+
 ## Session State Update
 
-After completing encoding, update state via the API client:
+After verifying ALL items above, update state. **Include metadata with rulesCount and worlds** so the dashboard CurrentPhaseCard renders correctly:
 
 ```python
+# Collect actual counts
+rules_count = <total number of HLL rules generated>
+worlds_list = <list of world names, e.g. ["mechaber", "rema", "shach"]>
+
 mistaber_client.update_phase("hll-encode")
-mistaber_client.update_checkpoint("hll-encode", {
-    "status": "pending_review",
-    "artifacts": [
-        {"path": "mistaber/ontology/corpus/yd_87/base.lp", "type": "shared_definitions"},
-        {"path": "mistaber/ontology/worlds/mechaber.lp", "rules_count": 4, "world": "mechaber"},
-        {"path": "mistaber/ontology/worlds/rema.lp", "rules_count": 4, "world": "rema"},
-        "encoding-report-YD-87-3.md",
-        "encoding-mapping-YD-87-3.yaml",
-        "encoding-validation-YD-87-3.yaml",
+mistaber_client.update_checkpoint("hll-encode",
+    status="pending_review",
+    artifacts=[
+        {"path": "mistaber/ontology/corpus/yd_{siman}/base.lp", "type": "lp", "size": 0},
+        {"path": "mistaber/ontology/worlds/mechaber.lp", "type": "lp", "size": 0},
+        {"path": "mistaber/ontology/worlds/rema.lp", "type": "lp", "size": 0},
+        {"path": ".mistaber-artifacts/encoding-report-YD-{siman}-{seif}.md", "type": "markdown", "size": 0},
+        {"path": ".mistaber-artifacts/encoding-mapping-YD-{siman}-{seif}.yaml", "type": "yaml", "size": 0},
     ],
-})
+    metadata={"rulesCount": rules_count, "worlds": worlds_list},
+)
 ```
 
 ## Additional Resources

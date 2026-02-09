@@ -556,8 +556,8 @@ export const PREDICATE_QUERY = `
 `
 
 export const COVERAGE_QUERY = `
-  query Coverage {
-    coverage {
+  query Coverage($worktreePath: String) {
+    coverage(worktreePath: $worktreePath) {
       code {
         percentage
         covered
@@ -597,8 +597,8 @@ export const SEFARIA_TEXT_QUERY = `
 `
 
 export const CORPUS_COVERAGE_QUERY = `
-  query CorpusCoverage {
-    corpusCoverage {
+  query CorpusCoverage($worktreePath: String) {
+    corpusCoverage(worktreePath: $worktreePath) {
       version
       lastUpdated
       progress {
@@ -921,8 +921,8 @@ export const RUN_SESSION_TEST_MUTATION = `
 `
 
 export const ONTOLOGY_GRAPH_QUERY = `
-  query OntologyGraph {
-    ontologyGraph {
+  query OntologyGraph($worktreePath: String) {
+    ontologyGraph(worktreePath: $worktreePath) {
       sorts {
         id
         name

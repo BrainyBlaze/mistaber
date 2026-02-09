@@ -41,7 +41,7 @@ echo ""
 
 # Mistaber installation
 echo "## Mistaber Installation"
-python3 -c "from mistaber.engine import HsrsEngine; print('  [OK] mistaber.engine imports successfully')" 2>/dev/null || echo "  [ERROR] Mistaber not installed or import error"
+python3 -c "from mistaber.engine import MistaberEngine; print('  [OK] mistaber.engine imports successfully')" 2>/dev/null || echo "  [ERROR] Mistaber not installed or import error"
 mistaber --version 2>/dev/null || echo "  [WARNING] mistaber CLI not in PATH"
 echo ""
 
@@ -557,7 +557,7 @@ forbidden(X) :- food(X), not permitted(X).
 
     ```python
     # Load only relevant worlds for the query
-    engine = HsrsEngine(
+    engine = MistaberEngine(
         ontology_path=Path("mistaber/ontology"),
         worlds_filter=["mechaber", "rema"]  # Only load needed worlds
     )
@@ -683,11 +683,11 @@ scope(r_specific_rule, mechaber).  % Only affects mechaber and children
     ```python
     # SLOW - recreates engine each time
     for item in items:
-        engine = HsrsEngine(ontology_path)
+        engine = MistaberEngine(ontology_path)
         engine.query(f"status({item}, X)")
 
     # FAST - reuse engine
-    engine = HsrsEngine(ontology_path)
+    engine = MistaberEngine(ontology_path)
     for item in items:
         engine.query(f"status({item}, X)")
     ```
@@ -1063,8 +1063,8 @@ clingo --verbose=2 mistaber/ontology/worlds/*.lp query.lp
 import logging
 logging.basicConfig(level=logging.DEBUG)
 
-from mistaber.engine import HsrsEngine
-engine = HsrsEngine(ontology_path)
+from mistaber.engine import MistaberEngine
+engine = MistaberEngine(ontology_path)
 # Debug output will show loading and solving steps
 ```
 

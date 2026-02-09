@@ -498,9 +498,9 @@ You'll complete:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Test your scenario
 result = engine.analyze("""

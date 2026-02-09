@@ -101,6 +101,24 @@ def main():
             f"   Session state saved - resume with 'Resume encoding {target}'"
         )
 
+    # Check for required test files in validate phase
+    artifacts_dir = Path(".mistaber-artifacts")
+    current_phase = get_in_progress_phase(session)
+    if current_phase == "validate":
+        tests_dir = artifacts_dir / "tests"
+        has_lp = any(tests_dir.glob("*.lp")) if tests_dir.exists() else False
+        has_py = any(tests_dir.glob("test_*.py")) if tests_dir.exists() else False
+        if not has_lp or not has_py:
+            missing = []
+            if not has_lp:
+                missing.append(".lp scenario file")
+            if not has_py:
+                missing.append("test_*.py pytest file")
+            messages.append(
+                f"Missing Test Files: {', '.join(missing)}\n"
+                "   MANDATORY: Create test files in .mistaber-artifacts/tests/ before checkpoint approval."
+            )
+
     # Generate artifacts reminder if needed
     artifacts_dir = Path(".mistaber-artifacts")
     if artifacts_dir.exists():

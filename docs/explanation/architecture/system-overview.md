@@ -36,7 +36,7 @@ flowchart TB
     end
 
     subgraph ENGINE["ENGINE LAYER"]
-        hsrs["HsrsEngine<br/>• query(pattern)<br/>• ask(atom)<br/>• compare(pattern, worlds)<br/>• analyze(scenario)<br/>• explain(atom)"]
+        hsrs["MistaberEngine<br/>• query(pattern)<br/>• ask(atom)<br/>• compare(pattern, worlds)<br/>• analyze(scenario)<br/>• explain(atom)"]
     end
 
     subgraph LOGIC["LOGIC LAYER"]
@@ -85,7 +85,7 @@ asserts(mechaber, issur(achiila, M, d_oraita)) :-
     is_beheima_chalav_mixture(M).
 ```
 
-### 2. HsrsEngine
+### 2. MistaberEngine
 
 **Location**: `mistaber/engine/engine.py`
 
@@ -234,11 +234,11 @@ Used for conflict resolution and safek handling.
 ## Usage Example
 
 ```python
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 from pathlib import Path
 
 # 1. Initialize engine
-engine = HsrsEngine(
+engine = MistaberEngine(
     ontology_path=Path("mistaber/ontology"),
     default_world="base"
 )

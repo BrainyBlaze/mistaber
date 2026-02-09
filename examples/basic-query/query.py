@@ -5,7 +5,7 @@ basic-query/query.py
 Demonstrates basic Mistaber query operations using a beef and milk scenario.
 
 This example shows:
-1. Loading the HsrsEngine with the ontology
+1. Loading the MistaberEngine with the ontology
 2. Analyzing a scenario file
 3. Querying for specific atoms
 4. Interpreting halachic rulings
@@ -22,9 +22,9 @@ project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 try:
-    from mistaber.engine import HsrsEngine
+    from mistaber.engine import MistaberEngine
 except ImportError:
-    print("Error: Could not import HsrsEngine.")
+    print("Error: Could not import MistaberEngine.")
     print("Make sure you're running from the repository root directory.")
     print("Usage: python examples/basic-query/query.py")
     sys.exit(1)
@@ -44,7 +44,7 @@ def main():
         sys.exit(1)
 
     print(f"\nLoading ontology from: {ontology_path}")
-    engine = HsrsEngine(ontology_path)
+    engine = MistaberEngine(ontology_path)
     print(f"Engine loaded: {engine.is_loaded}")
 
     # Read the scenario file

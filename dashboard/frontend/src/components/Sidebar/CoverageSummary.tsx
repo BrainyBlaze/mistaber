@@ -10,7 +10,8 @@ import { Progress } from "@/components/ui/progress"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { useCorpusCoverage } from "@/hooks/useGraphQL"
+import { useCorpusCoverage, useSessions } from "@/hooks/useGraphQL"
+import { useDashboardStore } from "@/stores/dashboardStore"
 
 interface CoverageMetric {
   label: string
@@ -26,7 +27,10 @@ interface CoverageSummaryProps {
 }
 
 export function CoverageSummary({ className }: CoverageSummaryProps) {
-  const { data: coverage, isLoading, isError, refetch } = useCorpusCoverage()
+  const { activeSessionId } = useDashboardStore()
+  const { data: sessions } = useSessions()
+  const worktreePath = sessions?.find(s => s.id === activeSessionId)?.worktreePath ?? null
+  const { data: coverage, isLoading, isError, refetch } = useCorpusCoverage(worktreePath)
 
   // Derive metrics from corpus coverage
   const metrics = useMemo((): CoverageMetric[] => {

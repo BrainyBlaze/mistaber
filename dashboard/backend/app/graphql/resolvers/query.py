@@ -30,7 +30,7 @@ def execute_query(pattern: str, world: Optional[str] = None) -> QueryResult:
     solve_time = 0.0
 
     try:
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
         ontology_path = DEFAULT_ONTOLOGY_PATH
         if not ontology_path.exists():
@@ -43,11 +43,11 @@ def execute_query(pattern: str, world: Optional[str] = None) -> QueryResult:
             )
 
         start_grounding = time.time()
-        engine = HsrsEngine(ontology_path=ontology_path, default_world=world or "base")
+        engine = MistaberEngine(ontology_path=ontology_path, default_world=world or "base")
         grounding_time = time.time() - start_grounding
 
         start_solve = time.time()
-        # HsrsEngine.query() returns List[Dict[str, Any]] with variable bindings
+        # MistaberEngine.query() returns List[Dict[str, Any]] with variable bindings
         raw_results = engine.query(pattern)
         solve_time = time.time() - start_solve
 
@@ -122,7 +122,7 @@ def execute_file(path: str) -> QueryResult:
                 warnings=warnings,
             )
 
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
         ontology_path = DEFAULT_ONTOLOGY_PATH
         if not ontology_path.exists():
@@ -138,7 +138,7 @@ def execute_file(path: str) -> QueryResult:
         file_content = file_path.read_text()
 
         start_grounding = time.time()
-        engine = HsrsEngine(ontology_path=ontology_path, default_world="base")
+        engine = MistaberEngine(ontology_path=ontology_path, default_world="base")
         grounding_time = time.time() - start_grounding
 
         start_solve = time.time()

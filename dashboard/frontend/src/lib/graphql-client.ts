@@ -1,5 +1,5 @@
 /**
- * GraphQL client configuration for HsrsEngine dashboard.
+ * GraphQL client configuration for MistaberEngine dashboard.
  *
  * Uses graphql-request for type-safe GraphQL operations.
  */

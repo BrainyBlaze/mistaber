@@ -11,10 +11,82 @@ Fetch and organize source texts from Sefaria, build complete derivation chains, 
 
 ## Prerequisites
 
+> **MANDATORY: You MUST use Sefaria MCP tools for ALL text fetching.** Never fall back to WebFetch or direct API calls. If ToolSearch doesn't find Sefaria tools, ask the user to check MCP configuration — do NOT proceed without MCP tools. Raw HTTP calls to sefaria.org are BLOCKED.
+
 Before invoking this skill:
-1. Verify Sefaria MCP tools are available
+1. **Load Sefaria tools** — run `ToolSearch` with query `"sefaria"` to make all Sefaria MCP tools available. **Verify** the tools are loaded by checking the ToolSearch result includes `mcp__sefaria_texts__get_text`. If tools are NOT available, STOP and tell the user.
 2. Confirm target seif reference is valid
 3. Check session state for prior encoding work
+
+## MANDATORY: Session State — Mark Phase Active
+
+**FIRST THING you must do before any other work in this skill:**
+
+```python
+mistaber_client.update_checkpoint("corpus-prep", status="in_progress")
+```
+
+This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
+
+## MANDATORY: Dashboard State Updates
+
+Throughout this phase, you MUST call the following `mistaber_client` API functions to keep the session dashboard populated in real-time. **Failure to make these calls leaves the dashboard empty and useless for monitoring.**
+
+### Source Chain — Log EVERY Sefaria Fetch
+After **every** Sefaria MCP tool call, immediately log it:
+```python
+# After get_text:
+mistaber_client.log_source_fetch("get_text", "Shulchan Arukh, Yoreh De'ah {siman}:{seif}", "primary")
+
+# After get_links_between_texts:
+mistaber_client.log_source_fetch("get_links", "{source_ref} → {target_ref}", "commentary")
+
+# After text_search or english_semantic_search:
+mistaber_client.log_source_fetch("search", "{search_query}", "search")
+```
+
+### Notes — Log Key Milestones
+```python
+# At start:
+mistaber_client.add_note("corpus-prep", "Starting corpus preparation for {seif_reference}")
+
+# After primary text fetched:
+mistaber_client.add_note("corpus-prep", "Fetched primary text: {ref} ({word_count} words)")
+
+# After commentaries complete:
+mistaber_client.add_note("corpus-prep", "Fetched {N} commentaries: {names}")
+
+# After derivation chain built:
+mistaber_client.add_note("corpus-prep", "Built derivation chain: {chain_depth} levels, {total_sources} sources")
+
+# After gap analysis:
+mistaber_client.add_note("corpus-prep", "Gap analysis: {gaps_found} gaps identified, {gaps_resolved} resolved")
+
+# After artifacts generated:
+mistaber_client.add_note("corpus-prep", "Generated artifacts: corpus-report, corpus-sources, corpus-chain")
+```
+
+### Complexity — After Analysis
+```python
+mistaber_client.update_complexity(
+    score=N,  # 1-10 overall complexity
+    factors={
+        "machloket": N,        # 0-10: Number and complexity of disputes
+        "depth": N,            # 0-10: Derivation chain depth
+        "chain": N,            # 0-10: Length of source chain
+        "crossRefs": N,        # 0-10: Cross-references to other simanim
+        "novelPredicates": N,  # 0-10: New predicates needed
+    }
+)
+```
+
+### Dependencies — After Identifying Cross-References
+```python
+mistaber_client.update_dependencies(
+    required=["YD:{siman}:{seif}", ...],   # Seifim this encoding depends on
+    optional=["YD:{other}:{seif}", ...],   # Related but not required
+)
+```
 
 ## Phase A: Reference Resolution & Validation
 
@@ -401,30 +473,49 @@ graph TD
     MISH --> TORAH["Shemot 23:19"]
 ```
 
-### Artifact 4: Questions for Human
+### Questions: Ask the User Directly
 
-`corpus-questions-YD-{siman}-{seif}.yaml`
+> **MANDATORY: Research BEFORE asking.** Before using `AskUserQuestion`, you MUST:
+> 1. Research the topic using Sefaria MCP tools and/or codebase search
+> 2. Form your own recommendation based on evidence
+> 3. Present the recommended option FIRST in the options list with "(Recommended)" suffix
+> 4. Include 1-2 alternative options with brief rationale
+>
+> Example of a GOOD question:
+> ```
+> AskUserQuestion: "The Shach (sk 5) suggests 'beheima' here means all domesticated animals based on Chullin 103b context. Should we encode it that way?"
+> Options: ["All domesticated kosher animals (cow, sheep, goat) (Recommended)", "Only cattle specifically", "Broader: all kosher land animals"]
+> ```
+>
+> Example of a BAD question:
+> ```
+> AskUserQuestion: "What does 'beheima' mean here?"
+> Options: ["All animals", "Only cattle"]
+> ```
 
+**Do NOT generate a YAML file with questions.** Instead, use `AskUserQuestion` to ask the user directly during the workflow. Ask questions as they arise during each phase — not all at the end.
+
+For example, during Phase B (semantic decomposition):
+```
+AskUserQuestion: "Does 'beheima' in statement s1 include all domesticated animals or only cattle?"
+Options: ["All domesticated kosher animals (cow, sheep, goat)", "Only cattle specifically"]
+```
+
+During Phase C (machloket detection):
+```
+AskUserQuestion: "Should we encode the Taz's lenient opinion on bedieved cases?"
+Options: ["Yes, encode as interpretation layer", "No, follow strict Mechaber"]
+```
+
+Document the user's answers in the corpus-sources YAML under a `decisions` key:
 ```yaml
-questions:
-  - id: q1
+decisions:
+  - question: "Does 'beheima' include all domesticated animals?"
+    answer: "All domesticated kosher animals"
     phase: B
-    type: CLARIFICATION
-    question: "Does 'beheima' include all domesticated animals or only cattle?"
-    context: "Statement s1 mentions 'beheima tehora'"
-    options:
-      - "All domesticated kosher animals (cow, sheep, goat)"
-      - "Only cattle specifically"
-    default: 0
-
-  - id: q2
+  - question: "Encode Taz lenient opinion?"
+    answer: "Yes, encode as interpretation layer"
     phase: C
-    type: MACHLOKET
-    question: "Should we encode the Taz's lenient opinion on bedieved cases?"
-    context: "Taz sk 3 permits bedieved"
-    options:
-      - "Yes, encode as interpretation layer"
-      - "No, follow strict Mechaber"
 ```
 
 ## Checkpoint Criteria
@@ -436,25 +527,54 @@ Before requesting human approval, verify:
 - [ ] Derivation chain reaches authoritative source (Torah or explicit rabbinic)
 - [ ] All machloket identified with both positions documented
 - [ ] No unresolved blocking dependencies on other seifim
-- [ ] Questions formulated for any ambiguities
-- [ ] All four artifacts generated
+- [ ] All ambiguities resolved by asking the user via `AskUserQuestion` tool (NEVER generate question YAML files)
+- [ ] All three artifacts generated (report, sources, chain)
+
+## MANDATORY: Definition of Done — Self-Validation Checklist
+
+**You MUST verify ALL items below BEFORE calling `update_checkpoint` with `pending_review`.** Do NOT skip any item. If any item fails, fix it before proceeding.
+
+### Protocol Compliance
+- [ ] Called `update_checkpoint("corpus-prep", status="in_progress")` at the very start
+- [ ] Logged EVERY Sefaria fetch via `log_source_fetch()` — check your source chain count matches your actual fetches
+- [ ] Added notes at each milestone via `add_note()`
+- [ ] Called `update_complexity()` with accurate scores
+- [ ] Called `update_dependencies()` if cross-references were identified
+- [ ] Did NOT skip any phase (A through G)
+- [ ] Did NOT bypass Sefaria MCP tools (no raw HTTP calls)
+
+### Artifacts
+- [ ] `corpus-report-YD-{siman}-{seif}.md` exists in `.mistaber-artifacts/`
+- [ ] `corpus-sources-YD-{siman}-{seif}.yaml` exists in `.mistaber-artifacts/`
+- [ ] `corpus-chain-YD-{siman}-{seif}.mermaid` exists in `.mistaber-artifacts/`
+- [ ] All three artifacts contain valid, non-empty content
+
+### Content Quality
+- [ ] Primary text is accurate (Hebrew + English)
+- [ ] At least 2 commentaries fetched
+- [ ] Derivation chain traces back to Torah/Gemara source
+- [ ] Machloket positions identified (if applicable)
+- [ ] All ambiguities resolved via `AskUserQuestion` (never generated question YAML files)
+
+### Dashboard Verification
+- [ ] Source chain has entries (run `mistaber_client.get_state()` and check `source_chain` is non-empty)
+- [ ] Notes have entries (check `notes` is non-empty)
+- [ ] Complexity score is set (check `complexity_score > 0`)
 
 ## Session State Update
 
-After completing corpus preparation, update state via the API client:
+After verifying ALL items above, update state:
 
 ```python
 mistaber_client.update_phase("corpus-prep")
-mistaber_client.update_checkpoint("corpus-prep", {
-    "status": "pending_review",
-    "artifacts": [
-        ".mistaber-artifacts/corpus-report-YD-88-1.md",
-        ".mistaber-artifacts/corpus-sources-YD-88-1.yaml",
-        ".mistaber-artifacts/corpus-chain-YD-88-1.mermaid",
-        ".mistaber-artifacts/corpus-questions-YD-88-1.yaml",
+mistaber_client.update_checkpoint("corpus-prep",
+    status="pending_review",
+    artifacts=[
+        {"path": ".mistaber-artifacts/corpus-report-YD-{siman}-{seif}.md", "type": "markdown", "size": 0},
+        {"path": ".mistaber-artifacts/corpus-sources-YD-{siman}-{seif}.yaml", "type": "yaml", "size": 0},
+        {"path": ".mistaber-artifacts/corpus-chain-YD-{siman}-{seif}.mermaid", "type": "mermaid", "size": 0},
     ],
-    "complexity_score": 6,
-})
+)
 ```
 
 ## Additional Resources

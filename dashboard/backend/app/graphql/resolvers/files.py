@@ -145,6 +145,7 @@ def get_ontology_files(subpath: Optional[str] = None) -> List[OntologyFile]:
         subpath: Which root to list. One of:
             - "ontology", "corpus", "dsl", "engine" (static roots)
             - "artifacts:<worktree_path>" (session artifacts, e.g. "artifacts:.worktrees/sessions/yd-89/")
+            - "worktree:<worktree_path>/<subdir>" (worktree project files, e.g. "worktree:.worktrees/sessions/yd-89/corpus")
             - None (returns all 4 static roots as top-level entries)
 
     Returns:
@@ -164,6 +165,31 @@ def get_ontology_files(subpath: Optional[str] = None) -> List[OntologyFile]:
         except Exception:
             return []
         return _list_root(artifacts_dir, artifacts_dir)
+
+    # Worktree files: "worktree:<worktree_path>/<subdir>"
+    # e.g. "worktree:.worktrees/sessions/yd-89/corpus"
+    #   -> worktree_rel=".worktrees/sessions/yd-89", sub_dir="corpus"
+    #   -> target = REPO_ROOT / .worktrees/sessions/yd-89 / mistaber / corpus
+    if subpath and subpath.startswith("worktree:"):
+        rest = subpath[len("worktree:"):]
+        # rsplit on last "/" to separate worktree path from subdirectory
+        if "/" in rest:
+            worktree_rel, sub_dir = rest.rsplit("/", 1)
+        else:
+            worktree_rel, sub_dir = rest, ""
+        target = REPO_ROOT / worktree_rel / "mistaber"
+        if sub_dir:
+            target = target / sub_dir
+        if not target.exists():
+            return []
+        # Security: verify path is under project root
+        try:
+            resolved = target.resolve()
+            if not str(resolved).startswith(str(REPO_ROOT.resolve())):
+                return []
+        except Exception:
+            return []
+        return _list_root(target, target)
 
     # Single static root
     if subpath and subpath in STATIC_ROOTS:

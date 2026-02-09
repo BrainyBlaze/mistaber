@@ -202,14 +202,14 @@ This shows that beef + cream is forbidden d'oraita for eating, cooking, and bene
 
 ## Python API Example
 
-For programmatic access, use the `HsrsEngine` class:
+For programmatic access, use the `MistaberEngine` class:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
 # Initialize the engine
-engine = HsrsEngine(
+engine = MistaberEngine(
     ontology_path=Path("./mistaber/ontology"),
     default_world="base"
 )

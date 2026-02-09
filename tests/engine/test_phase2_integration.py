@@ -12,7 +12,7 @@ try:
 except ImportError:
     CLINGO_AVAILABLE = False
 
-from mistaber.engine.engine import HsrsEngine
+from mistaber.engine.engine import MistaberEngine
 from mistaber.engine.explain.derivation import Derivation, DerivationBuilder
 from mistaber.engine.explain.formatter import ExplanationFormatter
 from mistaber.engine.machloket.detection import MachloketDetector
@@ -23,14 +23,14 @@ PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
 
 
-def create_engine_with_facts(ontology_path: Path, extra_facts: str) -> HsrsEngine:
+def create_engine_with_facts(ontology_path: Path, extra_facts: str) -> MistaberEngine:
     """
-    Create an HsrsEngine with additional facts grounded together.
+    Create an MistaberEngine with additional facts grounded together.
 
     This helper ensures facts are available when kripke rules are grounded,
     which is required for holds/2 derivation to work correctly.
     """
-    engine = HsrsEngine.__new__(HsrsEngine)
+    engine = MistaberEngine.__new__(MistaberEngine)
     engine.ontology_path = Path(ontology_path)
     engine.default_world = "base"
     engine._is_loaded = False
@@ -72,7 +72,7 @@ class TestPhase2Integration:
 
     def test_full_workflow_query_to_explanation(self):
         """Test complete workflow: query -> detect machloket -> explain."""
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         # Query for worlds
         worlds = engine.query("world(X)")
@@ -149,7 +149,7 @@ class TestPhase2Integration:
 
     def test_scenario_analysis_workflow(self):
         """Test analyzing a scenario with the engine."""
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         scenario = """
             asserts(base, scenario_test(works)).

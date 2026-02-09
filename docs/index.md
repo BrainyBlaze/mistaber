@@ -67,9 +67,9 @@ The Rema permits it, rejecting the health argument. Let's query both:
 === "Python"
 
     ```python
-    from mistaber.engine import HsrsEngine
+    from mistaber.engine import MistaberEngine
 
-    engine = HsrsEngine("./mistaber/ontology")
+    engine = MistaberEngine("./mistaber/ontology")
     dispute = engine.detect_machloket("status(fish_dairy, X)")
 
     for world, ruling in dispute.items():

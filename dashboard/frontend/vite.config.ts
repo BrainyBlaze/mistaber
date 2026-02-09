@@ -10,6 +10,28 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  server: {
+    proxy: {
+      '/graphql': 'http://localhost:8001',
+      '/health': 'http://localhost:8001',
+      '/ws': {
+        target: 'http://localhost:8001',
+        ws: true,
+      },
+      '/session': 'http://localhost:8001',
+      '/ontology': 'http://localhost:8001',
+      '/query': 'http://localhost:8001',
+      '/ask': 'http://localhost:8001',
+      '/compare': 'http://localhost:8001',
+      '/analyze': 'http://localhost:8001',
+      '/explain': 'http://localhost:8001',
+      '/artifacts': 'http://localhost:8001',
+      '/tests': 'http://localhost:8001',
+      '/coverage': 'http://localhost:8001',
+      '/regression': 'http://localhost:8001',
+      '/diff': 'http://localhost:8001',
+    },
+  },
   build: {
     rollupOptions: {
       output: {

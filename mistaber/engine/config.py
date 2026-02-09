@@ -1,5 +1,5 @@
 # mistaber/engine/config.py
-"""Runtime configuration for HsrsEngine."""
+"""Runtime configuration for MistaberEngine."""
 
 from dataclasses import dataclass, field
 from typing import Dict, List
@@ -29,7 +29,7 @@ def _require_asp_ident(value: str, *, field_name: str) -> str:
 @dataclass
 class EngineConfig:
     """
-    Runtime configuration for HsrsEngine.
+    Runtime configuration for MistaberEngine.
 
     Attributes:
         world: Default world for queries

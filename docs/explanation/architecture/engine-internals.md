@@ -8,7 +8,7 @@ last_updated: 2026-01-19
 
 # Engine Internals
 
-This document describes the internal structure of the `HsrsEngine` class (also referred to as MistaberEngine), the main interface for halachic reasoning in Mistaber.
+This document describes the internal structure of the `MistaberEngine` class (also referred to as MistaberEngine), the main interface for halachic reasoning in Mistaber.
 
 ## Engine Class Structure
 
@@ -17,7 +17,7 @@ This document describes the internal structure of the `HsrsEngine` class (also r
 ### Class Overview
 
 ```python
-class HsrsEngine:
+class MistaberEngine:
     """
     Main engine for halachic symbolic reasoning.
 
@@ -81,7 +81,7 @@ def configure(
     safek_resolution: Optional[str] = None,
     context: Optional[str] = None,
     policy: Optional[Dict[str, str]] = None
-) -> "HsrsEngine"
+) -> "MistaberEngine"
 ```
 
 Configure engine runtime settings. Returns `self` for method chaining.
@@ -419,7 +419,7 @@ Extract variable bindings from atoms matching a pattern.
 ```python
 @dataclass
 class EngineConfig:
-    """Runtime configuration for HsrsEngine."""
+    """Runtime configuration for MistaberEngine."""
 
     world: str = "base"
     interpretation_precedence: List[str] = field(
@@ -548,8 +548,8 @@ The engine is **not thread-safe**. Each thread should use its own engine instanc
 
 ```
 mistaber/engine/
-├── __init__.py           # Exports HsrsEngine
-├── engine.py             # Main HsrsEngine class (875 lines)
+├── __init__.py           # Exports MistaberEngine
+├── engine.py             # Main MistaberEngine class (875 lines)
 ├── config.py             # EngineConfig dataclass
 ├── completeness.py       # CompletenessChecker for OWA
 ├── xclingo_explain.py    # XclingoExplainer for derivations

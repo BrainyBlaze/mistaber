@@ -506,9 +506,9 @@ Test all engine methods work with new rules:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Test ask() - boolean query
 assert engine.ask(

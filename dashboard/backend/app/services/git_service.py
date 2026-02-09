@@ -161,6 +161,12 @@ def create_session_worktree(session_name: str, user_id: str) -> WorktreeInfo:
             error=f"Failed to create worktree: {stderr}",
         )
 
+    # Copy .mcp.json to worktree for MCP server access
+    mcp_source = Path("/app/.mcp.json")
+    if mcp_source.exists():
+        import shutil
+        shutil.copy2(str(mcp_source), str(worktree_path / ".mcp.json"))
+
     return WorktreeInfo(
         branch_name=branch_name,
         worktree_path=str(worktree_path),

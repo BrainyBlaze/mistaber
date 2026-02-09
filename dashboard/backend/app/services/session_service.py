@@ -104,6 +104,10 @@ class SessionService:
         await self.db.commit()
         await self.db.refresh(checkpoint)
 
+        # Auto-sync session phase and status based on checkpoint changes
+        if new_status:
+            await self._sync_session_from_checkpoint(session_id, phase, new_status)
+
         # Log checkpoint change event
         if new_values:
             await self._log_event(
@@ -114,6 +118,43 @@ class SessionService:
             )
 
         return checkpoint
+
+    async def _sync_session_from_checkpoint(
+        self, session_id: str, checkpoint_phase: str, new_status: str
+    ):
+        """Auto-sync Session.phase and status when a checkpoint changes.
+
+        - When a checkpoint moves to in_progress: set Session.phase to that phase
+          and activate the session if it was ready/initializing.
+        - When a checkpoint is approved/complete: advance Session.phase to the next
+          phase. If the final phase is completed, mark the session as completed.
+        """
+        session = await self.get_session(session_id)
+        if not session:
+            return
+
+        # Convert checkpoint phase (kebab-case) to Session.phase (underscore)
+        phase_enum_value = checkpoint_phase.replace("-", "_")
+        updates: dict = {}
+
+        if new_status == "in_progress":
+            updates["phase"] = phase_enum_value
+            if session.status in ("ready", "initializing"):
+                updates["status"] = "active"
+        elif new_status in ("approved", "complete", "tests_passed"):
+            try:
+                idx = CHECKPOINT_PHASES.index(checkpoint_phase)
+                if idx < len(CHECKPOINT_PHASES) - 1:
+                    next_phase = CHECKPOINT_PHASES[idx + 1].replace("-", "_")
+                    updates["phase"] = next_phase
+                else:
+                    # Final phase completed
+                    updates["status"] = "completed"
+            except ValueError:
+                pass
+
+        if updates:
+            await self.update_session(session_id, **updates)
 
     # -- Source chain methods ------------------------------------------------
 

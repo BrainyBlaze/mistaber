@@ -314,7 +314,7 @@ def _run_lp_file(
 
         return SessionTestResult(
             passed=passed,
-            output=output[-3000:] if output else "",
+            output=output or "",
             duration_ms=duration_ms,
             atoms=atoms if atoms else None,
             error=error,
@@ -362,7 +362,7 @@ def _run_py_file(
 
         return SessionTestResult(
             passed=passed,
-            output=output[-3000:] if output else "",
+            output=output or "",
             duration_ms=duration_ms,
             error=error,
             ran_at=ran_at,

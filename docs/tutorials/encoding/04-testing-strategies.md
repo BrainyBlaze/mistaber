@@ -70,13 +70,13 @@ Shared fixtures go in `conftest.py` for automatic discovery by pytest.
 """Shared fixtures for Yoreh Deah 87 (Basar Bechalav) tests."""
 import pytest
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
 
 @pytest.fixture(scope="module")
 def engine():
     """Shared engine instance for all tests in module."""
-    return HsrsEngine(Path("mistaber/ontology"))
+    return MistaberEngine(Path("mistaber/ontology"))
 
 
 @pytest.fixture

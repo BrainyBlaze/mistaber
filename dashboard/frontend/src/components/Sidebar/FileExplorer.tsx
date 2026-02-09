@@ -292,13 +292,20 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
     return `artifacts:${activeSession.worktreePath}`
   }, [activeSession?.worktreePath])
 
+  // When a session is active, read ALL sections from the worktree instead of main repo.
+  // The agent modifies files in the worktree; reading from main repo shows stale data.
+  const wt = activeSession?.worktreePath
+  const mkSubpath = (section: string) => wt ? `worktree:${wt}/${section}` : section
+  const mkPrefix = (section: string) => wt ? `${wt}/mistaber/${section}` : undefined
+
   return (
     <div className="py-1 space-y-0.5">
       <RootSection
         id="ontology"
         label="Ontology"
         icon={<Brain className="size-3.5 shrink-0 text-purple-500" />}
-        subpath="ontology"
+        subpath={mkSubpath("ontology")}
+        rootPrefix={mkPrefix("ontology")}
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
         expandSignal={expandSignal}
@@ -307,7 +314,8 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
         id="corpus"
         label="Corpus"
         icon={<BookOpen className="size-3.5 shrink-0 text-amber-500" />}
-        subpath="corpus"
+        subpath={mkSubpath("corpus")}
+        rootPrefix={mkPrefix("corpus")}
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
         expandSignal={expandSignal}
@@ -316,7 +324,8 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
         id="dsl"
         label="DSL"
         icon={<Code2 className="size-3.5 shrink-0 text-cyan-500" />}
-        subpath="dsl"
+        subpath={mkSubpath("dsl")}
+        rootPrefix={mkPrefix("dsl")}
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
         expandSignal={expandSignal}
@@ -325,7 +334,8 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
         id="engine"
         label="Engine"
         icon={<Cog className="size-3.5 shrink-0 text-emerald-500" />}
-        subpath="engine"
+        subpath={mkSubpath("engine")}
+        rootPrefix={mkPrefix("engine")}
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
         expandSignal={expandSignal}

@@ -5,6 +5,8 @@ description: This skill should be used when the user asks to "validate encoding"
 
 # Validation Skill
 
+> **IMPORTANT: Do NOT use raw clingo.** Always use the `mistaber` CLI or `MistaberEngine` Python API. Raw `import clingo` / `clingo.Control()` is blocked by hooks and will be rejected.
+
 ## Purpose
 
 Compile encoded HLL rules, run semantic validation checks, generate and execute test scenarios, and verify machloket encoding before human review.
@@ -21,6 +23,44 @@ Before invoking this skill:
 
 > **Environment:** The API client is configured via environment variables:
 > `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
+
+## MANDATORY: Session State — Mark Phase Active
+
+**FIRST THING you must do before any other work in this skill:**
+
+```python
+mistaber_client.update_checkpoint("validate", status="in_progress")
+```
+
+This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
+
+## MANDATORY: Dashboard State Updates
+
+Throughout this phase, you MUST call the following `mistaber_client` API functions to keep the session dashboard populated. **Failure to make these calls leaves the dashboard empty.**
+
+### Notes — Log Key Milestones
+```python
+# At start:
+mistaber_client.add_note("validate", "Starting validation for {seif_reference}")
+
+# After compilation:
+mistaber_client.add_note("validate", "Compilation: {SAT/UNSAT} — {N} rules loaded, {M} atoms grounded")
+
+# After semantic checks:
+mistaber_client.add_note("validate", "Semantic checks: {passed}/{total} passed")
+
+# After behavioral tests:
+mistaber_client.add_note("validate", "Behavioral tests: {passed}p {failed}f {skipped}s")
+
+# After test file generation:
+mistaber_client.add_note("validate", "Generated test files: {N} .lp scenarios, {M} .py tests")
+
+# After query verification:
+mistaber_client.add_note("validate", "Query verification: {N} queries tested, all consistent")
+
+# After report generation:
+mistaber_client.add_note("validate", "Validation report generated with {total_checks} total checks")
+```
 
 ## Phase A: Compilation Validation
 
@@ -47,19 +87,14 @@ except CompileError as e:
 Test that Clingo can ground the program:
 
 ```python
-import clingo
+from mistaber.engine import MistaberEngine
+from pathlib import Path
 
-ctl = clingo.Control(["--warn=none"])
-
-# Load all ontology
-for lp_file in Path("mistaber/ontology").rglob("*.lp"):
-    ctl.load(str(lp_file))
-
-# Ground
+# Use MistaberEngine API (NOT raw clingo)
 try:
-    ctl.ground([("base", [])])
+    engine = MistaberEngine(Path("mistaber/ontology"), default_world="base")
     grounding_status = "passed"
-except RuntimeError as e:
+except Exception as e:
     grounding_status = "failed"
     grounding_error = str(e)
 ```
@@ -69,17 +104,11 @@ except RuntimeError as e:
 Verify the program is satisfiable (has at least one answer set):
 
 ```python
-with ctl.solve(yield_=True) as handle:
-    model_count = 0
-    for model in handle:
-        model_count += 1
-        if model_count >= 1:
-            break
-
-if model_count == 0:
-    # UNSAT - contradictory rules
+# Test satisfiability via MistaberEngine
+atoms = engine.atoms()
+if len(atoms) == 0:
     satisfiability = "UNSAT"
-    # This is critical - rules are contradictory
+    # CRITICAL: rules are contradictory
 else:
     satisfiability = "SAT"
 ```
@@ -292,6 +321,8 @@ context_tests:
 
 After defining test scenarios in the YAML spec, generate runnable files in `.mistaber-artifacts/tests/` for dashboard integration:
 
+**MANDATORY:** You MUST create at least one `.lp` scenario file and one `test_*.py` pytest file in `.mistaber-artifacts/tests/` before requesting checkpoint approval. The checkpoint-enforcement hook will block if these files are missing.
+
 ### .lp Scenario Files
 
 For each test group (positive, negative, machloket), generate a standalone `.lp` file:
@@ -323,12 +354,12 @@ Generate a single pytest file per seif:
 ```python
 """Integration tests for YD {siman}:{seif} encoding."""
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
 ONTOLOGY = Path("mistaber/ontology")
 
 def test_positive_basar_bechalav():
-    engine = HsrsEngine(ONTOLOGY, default_world="base")
+    engine = MistaberEngine(ONTOLOGY, default_world="base")
     facts = "food(beef). food_type(beef, beheima). food(milk). food_type(milk, chalav). mixture(m). contains(m, beef). contains(m, milk)."
     result = engine.analyze(facts)
     atoms = [str(a) for a in result.get("atoms", [])]
@@ -515,25 +546,56 @@ Before requesting human approval, verify:
 - [ ] No regression failures
 - [ ] Performance acceptable (<100ms avg query)
 
+## MANDATORY: Definition of Done — Self-Validation Checklist
+
+**You MUST verify ALL items below BEFORE calling `update_checkpoint` with `pending_review`.** Do NOT skip any item.
+
+### Protocol Compliance
+- [ ] Called `update_checkpoint("validate", status="in_progress")` at the very start
+- [ ] Added notes at each milestone via `add_note()`
+- [ ] Did NOT skip any phase (A through F)
+- [ ] Did NOT use raw `import clingo` or `clingo.Control()` — used `mistaber` CLI or `MistaberEngine` only
+- [ ] Generated at least one `.lp` scenario file AND one `test_*.py` pytest file in `.mistaber-artifacts/tests/`
+
+### Artifacts
+- [ ] `validation-report-YD-{siman}-{seif}.md` in `.mistaber-artifacts/`
+- [ ] At least one `.lp` scenario file in `.mistaber-artifacts/tests/`
+- [ ] At least one `test_*.py` file in `.mistaber-artifacts/tests/`
+- [ ] All test files are syntactically valid and runnable
+
+### Test Results
+- [ ] Compilation succeeded (SAT on base ontology + new rules)
+- [ ] All semantic checks passed
+- [ ] All generated tests passed
+- [ ] Machloket properly verified (different worlds yield different results)
+- [ ] No regression failures
+
+### Dashboard Verification
+- [ ] Notes have entries covering each validation sub-phase
+- [ ] At least 4 notes logged during this phase
+
 ## Session State Update
 
-After completing validation, update state via the API client:
+After verifying ALL items above, update state. **Include test_results and compile_results** so the dashboard CurrentPhaseCard renders correctly:
 
 ```python
 mistaber_client.update_phase("validate")
-mistaber_client.update_checkpoint("validate", {
-    "status": "pending_review",
-    "artifacts": [
-        "validation-report-YD-{siman}-{seif}.md",
-        "validation-results-YD-{siman}-{seif}.yaml",
-        "test-scenarios-YD-{siman}-{seif}.yaml",
+mistaber_client.update_checkpoint("validate",
+    status="pending_review",
+    artifacts=[
+        {"path": ".mistaber-artifacts/validation-report-YD-{siman}-{seif}.md", "type": "markdown", "size": 0},
+        {"path": ".mistaber-artifacts/tests/scenario_pos_{siman}_{seif}.lp", "type": "lp", "size": 0},
+        {"path": ".mistaber-artifacts/tests/test_yd_{siman}_{seif}.py", "type": "python", "size": 0},
     ],
-    "test_summary": {
-        "total": 25,
-        "passed": 25,
-        "failed": 0,
+    test_results={
+        "passed": <actual_passed_count>,
+        "failed": <actual_failed_count>,
+        "skipped": <actual_skipped_count>,
     },
-})
+    compile_results={
+        "status": "<SAT or UNSAT>",
+    },
+)
 ```
 
 ## Additional Resources

@@ -328,10 +328,10 @@ mistaber explain "holds(sakana(m1), mechaber)" --world mechaber
 ### Python API
 
 ```python
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 from pathlib import Path
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Real-world scenario: Lox and cream cheese bagel
 result = engine.analyze('''

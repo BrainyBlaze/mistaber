@@ -880,7 +880,7 @@ def run_behavioral_tests(encoding_path: Path, test_scenarios: list) -> dict:
     }
 
     # Initialize engine
-    engine = HsrsEngine(Path("mistaber/ontology"))
+    engine = MistaberEngine(Path("mistaber/ontology"))
 
     for scenario in test_scenarios:
         try:
@@ -941,7 +941,7 @@ def verify_machloket(encoding_path: Path, disputes: list) -> dict:
         "missing": []
     }
 
-    engine = HsrsEngine(Path("mistaber/ontology"))
+    engine = MistaberEngine(Path("mistaber/ontology"))
 
     for dispute in disputes:
         topic = dispute["topic"]

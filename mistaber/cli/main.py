@@ -44,7 +44,7 @@ class CLIContext:
     Attributes:
         ontology_path: Path to the ontology directory
         format: Output format ("text" or "json")
-        engine: Lazily initialized HsrsEngine instance
+        engine: Lazily initialized MistaberEngine instance
     """
 
     def __init__(self, ontology_path: Path, output_format: OutputFormat):
@@ -54,10 +54,10 @@ class CLIContext:
 
     @property
     def engine(self) -> Any:
-        """Lazily initialize and return the HsrsEngine.
+        """Lazily initialize and return the MistaberEngine.
 
         Returns:
-            HsrsEngine instance
+            MistaberEngine instance
 
         Raises:
             click.ClickException: If engine cannot be initialized
@@ -67,10 +67,10 @@ class CLIContext:
         return self._engine
 
     def _create_engine(self) -> Any:
-        """Create and return an HsrsEngine instance.
+        """Create and return a MistaberEngine instance.
 
         Returns:
-            Initialized HsrsEngine
+            Initialized MistaberEngine
 
         Raises:
             click.ClickException: If ontology path doesn't exist or engine fails
@@ -79,12 +79,12 @@ class CLIContext:
             raise click.ClickException(f"Ontology path does not exist: {self.ontology_path}")
 
         try:
-            from mistaber.engine import HsrsEngine
+            from mistaber.engine import MistaberEngine
 
-            return HsrsEngine(self.ontology_path)
+            return MistaberEngine(self.ontology_path)
         except ImportError as e:
             raise click.ClickException(
-                f"Failed to import HsrsEngine: {e}. Ensure clingo is installed: pip install clingo"
+                f"Failed to import MistaberEngine: {e}. Ensure clingo is installed: pip install clingo"
             )
         except Exception as e:
             raise click.ClickException(f"Failed to initialize engine: {e}")

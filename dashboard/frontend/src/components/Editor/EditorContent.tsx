@@ -7,6 +7,7 @@
 import { useMemo } from 'react'
 import { useFileContent } from '@/hooks/useGraphQL'
 import { MonacoEditor } from './MonacoEditor'
+import { MarkdownPreview } from './MarkdownPreview'
 import { ErrorState } from '@/components/ErrorState'
 import { Skeleton } from '@/components/ui/skeleton'
 import { FileQuestion } from 'lucide-react'
@@ -70,7 +71,17 @@ export function EditorContent({ filePath }: EditorContentProps) {
     )
   }
 
-  // Render editor with file content
+  // Render markdown files as preview, everything else in code editor
+  const isMarkdown = filename.endsWith('.md')
+
+  if (isMarkdown) {
+    return (
+      <div className="h-full">
+        <MarkdownPreview content={content} />
+      </div>
+    )
+  }
+
   return (
     <div className="h-full">
       <MonacoEditor

@@ -121,10 +121,10 @@ Test that the HSRS engine loads correctly:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
 # Initialize the engine with the ontology
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Check that it loaded
 print(f"Engine loaded: {engine.is_loaded}")
@@ -147,9 +147,9 @@ Run your first halachic query to verify everything works:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Ask a simple yes/no question
 print("Is 'base' a world?", engine.ask("world(base)"))
@@ -210,7 +210,7 @@ Make sure you're running commands from the repository root directory:
 
 ```bash
 cd /path/to/mistaber
-python -c "from mistaber.engine import HsrsEngine; print('OK')"
+python -c "from mistaber.engine import MistaberEngine; print('OK')"
 ```
 
 ### Slow Performance
@@ -239,5 +239,5 @@ source venv/bin/activate
 pip install clingo click
 
 # Verification
-python -c "from mistaber.engine import HsrsEngine; print('OK')"
+python -c "from mistaber.engine import MistaberEngine; print('OK')"
 ```

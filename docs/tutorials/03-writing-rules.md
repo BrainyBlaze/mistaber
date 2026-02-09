@@ -279,7 +279,7 @@ After writing rules, test them:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 from mistaber.dsl.compiler.compiler import compile_hll
 
 # Compile the HLL
@@ -295,7 +295,7 @@ asserts(base, custom_issur(F)) :- food(F), is_suspect(F).
 asp_code = compile_hll(hll_source)
 
 # Create scenario to test
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 test_scenario = f"""
 {asp_code}

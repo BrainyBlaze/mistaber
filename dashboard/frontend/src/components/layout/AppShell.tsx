@@ -13,7 +13,7 @@ import { Header } from './Header'
 import { StatusBar } from './StatusBar'
 import { ConnectionBanner } from '@/components/ConnectionBanner'
 import { FileExplorer, useExpandCollapse } from '@/components/Sidebar/FileExplorer'
-import { ChevronsUpDown, ChevronsDownUp } from 'lucide-react'
+import { ChevronsUpDown, ChevronsDownUp, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SessionsPanel } from '@/components/Sidebar/SessionsPanel'
 import { CoverageSummary } from '@/components/Sidebar/CoverageSummary'
@@ -32,6 +32,7 @@ import { useDashboardStore } from '@/stores/dashboardStore'
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog'
 import { CommandPalette } from '@/components/CommandPalette'
 import { useSessions } from '@/hooks/useGraphQL'
+import { useQueryClient } from '@tanstack/react-query'
 import { useState, useCallback, useMemo, useEffect } from 'react'
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts'
 import type { ShortcutAction } from '@/hooks/useKeyboardShortcuts'
@@ -69,7 +70,14 @@ const [activePanel, setActivePanel] = useState<PanelId>('session')
   const { currentWorld, setCurrentWorld, currentReference, terminalCollapsed, terminalMaximized, toggleTerminalMaximize, activeSessionId, setActiveSessionId } = useDashboardStore()
   const { tabs, activeTabId, openFile, closeTab, setActiveTab } = useEditorStore()
   const { signal: expandSignal, expandAll, collapseAll } = useExpandCollapse()
+  const queryClient = useQueryClient()
   const { data: sessions } = useSessions()
+
+  const handleRefreshExplorer = useCallback(() => {
+    queryClient.invalidateQueries({ queryKey: ['ontologyFiles'] })
+    queryClient.invalidateQueries({ queryKey: ['ontologyGraph'] })
+    queryClient.invalidateQueries({ queryKey: ['coverage'] })
+  }, [queryClient])
 
   // Clear activeSessionId if the session no longer exists (e.g., deleted on backend)
   useEffect(() => {
@@ -204,6 +212,9 @@ const [activePanel, setActivePanel] = useState<PanelId>('session')
         title="Explorer"
         action={
           <div className="flex items-center gap-0.5">
+            <Button variant="ghost" size="sm" className="h-5 w-5 p-0" title="Refresh files" onClick={handleRefreshExplorer}>
+              <RefreshCw className="size-3.5" />
+            </Button>
             <Button variant="ghost" size="sm" className="h-5 w-5 p-0" title="Expand all" onClick={expandAll}>
               <ChevronsUpDown className="size-3.5" />
             </Button>
@@ -216,16 +227,23 @@ const [activePanel, setActivePanel] = useState<PanelId>('session')
         <FileExplorer onFileSelect={handleFileSelect} expandSignal={expandSignal} />
       </SidebarSection>
     ),
-    tests: (
-      <SidebarSection title="Tests">
-        <TestsPanel sessionId={activeSessionId} worktreePath={activeWorktreePath} onFileSelect={handleFileSelect} />
-      </SidebarSection>
-    ),
+    tests: <TestsPanel sessionId={activeSessionId} worktreePath={activeWorktreePath} onFileSelect={handleFileSelect} />,
     session: <SessionsPanel onSessionSelect={handleSessionSelect} />,
     coverage: (
       <div className="flex flex-col h-full">
         {/* Navigation section */}
-        <SidebarSection title="Coverage" className="flex-1 min-h-0">
+        <SidebarSection
+          title="Coverage"
+          className="flex-1 min-h-0"
+          action={
+            <Button variant="ghost" size="sm" className="h-5 w-5 p-0" title="Refresh coverage" onClick={() => {
+              queryClient.invalidateQueries({ queryKey: ['corpusCoverage'] })
+              queryClient.invalidateQueries({ queryKey: ['sessions'] })
+            }}>
+              <RefreshCw className="size-3.5" />
+            </Button>
+          }
+        >
           <CoverageNavigation />
         </SidebarSection>
         {/* Summary section */}

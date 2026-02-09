@@ -19,6 +19,47 @@ Before invoking this skill:
 > **Environment:** The API client is configured via environment variables:
 > `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
 
+## MANDATORY: Session State — Mark Phase Active
+
+**FIRST THING you must do before any other work in this skill:**
+
+```python
+mistaber_client.update_checkpoint("review", status="in_progress")
+```
+
+This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
+
+## MANDATORY: Dashboard State Updates
+
+Throughout this phase, you MUST call the following `mistaber_client` API functions to keep the session dashboard populated. **Failure to make these calls leaves the dashboard empty.**
+
+### Notes — Log Key Milestones
+```python
+# At start:
+mistaber_client.add_note("review", "Starting review package assembly for {seif_reference}")
+
+# After executive summary:
+mistaber_client.add_note("review", "Executive summary drafted")
+
+# After source verification:
+mistaber_client.add_note("review", "Source verification: {verified}/{total} sources checked")
+
+# After encoding review:
+mistaber_client.add_note("review", "Encoding review: {N} rules reviewed, {issues} issues found")
+
+# After validation evidence:
+mistaber_client.add_note("review", "Validation evidence compiled: {test_count} tests, all passing")
+
+# After halachic checklist:
+mistaber_client.add_note("review", "Halachic accuracy checklist: {completed}/{total} items verified")
+
+# After technical checklist:
+mistaber_client.add_note("review", "Technical accuracy checklist: {completed}/{total} items verified")
+
+# After review package complete:
+mistaber_client.add_note("review", "Review package assembled and ready for human approval")
+```
+
 ## Review Package Assembly
 
 ### Component 1: Executive Summary
@@ -308,6 +349,8 @@ Please verify each item:
    - [ ] Encoded as `override` + `heter` - CORRECT?
 ```
 
+**MANDATORY:** For each Halachic Accuracy checklist item, first review the relevant encoding/sources, then present to the user via `AskUserQuestion` with your assessment and recommendation as the first option marked "(Recommended)". Do NOT just output the checklist as text — make it interactive so the user can approve each item individually.
+
 ### Technical Accuracy Checklist
 
 ```markdown
@@ -322,6 +365,8 @@ Please verify each item:
 - [ ] **Comments:** Explain non-obvious logic
 - [ ] **Rule IDs:** Follow naming convention
 ```
+
+**MANDATORY:** For each technical checklist item, first review the relevant encoding/sources, then present to the user via `AskUserQuestion` with your assessment and recommendation as the first option marked "(Recommended)". Do NOT just output the checklist as text.
 
 ## Interactive Query Testing
 
@@ -350,10 +395,10 @@ mistaber -o ./mistaber/ontology explain "holds(sakana(m1), mechaber)" --world me
 
 ### Python API
 ```python
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 from pathlib import Path
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Test scenario
 result = engine.analyze('''
@@ -394,22 +439,51 @@ Before marking review complete, human must confirm:
 - [ ] All open questions documented or resolved
 - [ ] Ready for permanent inclusion in ontology
 
+## MANDATORY: Definition of Done — Self-Validation Checklist
+
+**You MUST verify ALL items below BEFORE calling `update_checkpoint` with `pending_review`.** Do NOT skip any item.
+
+### Protocol Compliance
+- [ ] Called `update_checkpoint("review", status="in_progress")` at the very start
+- [ ] Added notes at each milestone via `add_note()`
+- [ ] Did NOT skip any component (1 through 5)
+- [ ] Presented EACH checklist item to user via `AskUserQuestion` — did NOT just output the checklist
+- [ ] Used `AskUserQuestion` with options `["Verified correct", "Needs correction"]` for each item
+
+### Artifacts
+- [ ] `review-package-YD-{siman}-{seif}.md` in `.mistaber-artifacts/`
+- [ ] Review package contains ALL 5 components (summary, sources, encoding, validation, questions)
+- [ ] Both checklists completed (halachic + technical)
+
+### Content Quality
+- [ ] Source citations are traceable to Sefaria
+- [ ] All rules have complete makor chains
+- [ ] Machloket is correctly attributed
+- [ ] No unresolved questions remain
+- [ ] All open questions documented or resolved
+
+### Dashboard Verification
+- [ ] Notes have entries covering each review component
+- [ ] At least 5 notes logged during this phase
+
 ## Session State Update
 
-After human approval, update state via the API client:
+After verifying ALL items above, update state. **Include metadata with checklistProgress** so the dashboard CurrentPhaseCard renders correctly:
 
 ```python
 mistaber_client.update_phase("review")
-mistaber_client.update_checkpoint("review", {
-    "status": "approved",  # Set by human
-    "approved_by": "{human_name}",
-    "timestamp": "{timestamp}",
-    "artifacts": [
-        "review-package-YD-{siman}-{seif}.md",
+mistaber_client.update_checkpoint("review",
+    status="pending_review",
+    artifacts=[
+        {"path": ".mistaber-artifacts/review-package-YD-{siman}-{seif}.md", "type": "markdown", "size": 0},
     ],
-    "checklist_complete": True,
-    "interactive_testing": "passed",
-})
+    metadata={
+        "checklistProgress": {
+            "completed": <items_verified>,
+            "total": <total_items>,
+        },
+    },
+)
 ```
 
 ## Additional Resources

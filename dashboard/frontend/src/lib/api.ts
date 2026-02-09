@@ -1,5 +1,5 @@
 /**
- * API client for HsrsEngine dashboard.
+ * API client for MistaberEngine dashboard.
  *
  * Provides typed interfaces and methods matching the FastAPI backend.
  */

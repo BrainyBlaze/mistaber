@@ -34,7 +34,7 @@ The plugin requires a working Mistaber installation with the engine and ontology
 
 ```bash
 # Verify Mistaber is installed
-python -c "from mistaber.engine import HsrsEngine; print('Mistaber OK')"
+python -c "from mistaber.engine import MistaberEngine; print('Mistaber OK')"
 
 # Verify ontology exists
 ls mistaber/ontology/

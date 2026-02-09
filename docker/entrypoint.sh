@@ -29,8 +29,33 @@ fi
 
 # 4. Configure MCP servers (Sefaria) - user scope so they're available in all projects
 echo "Configuring MCP servers..."
-claude mcp add --scope user --transport http sefaria-texts https://mcp.sefaria.org/sse 2>/dev/null || true
-claude mcp add --scope user --transport http sefaria-developers https://developers.sefaria.org/mcp 2>/dev/null || true
+if claude mcp add --scope user --transport sse sefaria-texts https://mcp.sefaria.org/sse 2>/dev/null; then
+    echo "  sefaria-texts: OK"
+else
+    echo "  sefaria-texts: FAILED (will retry via .mcp.json)"
+fi
+if claude mcp add --scope user --transport http sefaria-developers https://developers.sefaria.org/mcp 2>/dev/null; then
+    echo "  sefaria-developers: OK"
+else
+    echo "  sefaria-developers: FAILED (will retry via .mcp.json)"
+fi
+
+# Ensure .mcp.json is available for worktrees (belt-and-suspenders)
+# Worktrees created by git worktree add don't inherit non-tracked files.
+# This creates a helper script that the session manager calls after worktree creation.
+mkdir -p /app/scripts
+cat > /app/scripts/copy-mcp-to-worktree.sh << 'MCPEOF'
+#!/bin/bash
+# Copy .mcp.json to a new worktree directory
+WORKTREE_DIR="$1"
+if [ -n "$WORKTREE_DIR" ] && [ -d "$WORKTREE_DIR" ]; then
+    if [ -f "/app/.mcp.json" ]; then
+        cp /app/.mcp.json "$WORKTREE_DIR/.mcp.json"
+        echo "Copied .mcp.json to $WORKTREE_DIR"
+    fi
+fi
+MCPEOF
+chmod +x /app/scripts/copy-mcp-to-worktree.sh
 
 # 5. Run database migrations
 echo "Running database migrations..."

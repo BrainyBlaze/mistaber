@@ -12,7 +12,7 @@ try:
 except ImportError:
     CLINGO_AVAILABLE = False
 
-from mistaber.engine.engine import HsrsEngine
+from mistaber.engine.engine import MistaberEngine
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
@@ -24,7 +24,7 @@ class TestCompareMode:
 
     def test_compare_returns_dict_per_world(self):
         """compare() should return dict with world keys."""
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         result = engine.compare("world(X)", worlds=["base", "mechaber", "rema"])
         assert "base" in result
         assert "mechaber" in result
@@ -32,7 +32,7 @@ class TestCompareMode:
 
     def test_compare_shows_differences(self):
         """compare() should highlight differences between worlds."""
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         # Add divergent facts and re-ground with kripke rules
         # to ensure holds/2 is derived from asserts/2
@@ -56,7 +56,7 @@ class TestCompareMode:
 
     def test_compare_default_all_worlds(self):
         """compare() with no worlds arg uses all defined worlds."""
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         result = engine.compare("world(X)")
         # Should have entries for base, mechaber, rema at minimum
         assert len(result) >= 3

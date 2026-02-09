@@ -7,7 +7,7 @@ Deep dives into how Mistaber works and why it's designed this way.
 Understanding the system's internal structure:
 
 - [**System Overview**](architecture/system-overview.md) - High-level architecture
-- [**Engine Internals**](architecture/engine-internals.md) - HsrsEngine implementation
+- [**Engine Internals**](architecture/engine-internals.md) - MistaberEngine implementation
 - [**Compiler Pipeline**](architecture/compiler-pipeline.md) - HLL to ASP compilation
 - [**Kripke Implementation**](architecture/kripke-implementation.md) - Multi-world semantics
 - [**Ontology Structure**](architecture/ontology-structure.md) - Knowledge organization

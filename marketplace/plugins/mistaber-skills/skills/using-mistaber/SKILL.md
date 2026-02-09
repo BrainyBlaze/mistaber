@@ -1,315 +1,277 @@
 ---
 name: using-mistaber
-description: You MUST use this skill when working with the Mistaber halachic encoding system. Use when the user asks "how does encoding work", "what is the workflow", "explain the pipeline", "encoding overview", "how to encode halacha", "what are the steps", "start encoding", or when starting any encoding project. Provides the complete Mistaber encoding pipeline with checkpoint requirements and skill invocation guidance.
+description: You MUST use this skill when working with the Mistaber halachic encoding system. Use when the user asks "how does encoding work", "what is the workflow", "explain the pipeline", "encoding overview", "how to encode halacha", "what are the steps", "start encoding", "encode seif", "prepare corpus", or when starting any encoding project. Provides the complete Mistaber encoding pipeline with checkpoint requirements.
 ---
 
-# Mistaber Encoding Workflow Guide
+# Mistaber Encoding Pipeline
 
-## Overview
+## Architecture
 
-The Mistaber encoding pipeline transforms halachic source texts into formal logical rules through a supervised, checkpoint-based workflow. This guide explains the complete process.
+**YOU (the main agent) drive the pipeline directly.** Do NOT spawn sub-agents for the encoding workflow. Execute each phase yourself, pausing for human approval at every checkpoint.
 
-## Pipeline Architecture
+Only spawn Task sub-agents for:
+- Heavy Sefaria research (fetching many commentaries, building derivation chains)
+- Codebase exploration (finding predicate definitions, existing encodings)
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    ENCODING PIPELINE                             │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐       │
-│  │   SKILL 1    │───▶│   SKILL 2    │───▶│   SKILL 3    │       │
-│  │ corpus-prep  │    │ hll-encode   │    │  validate    │       │
-│  └──────┬───────┘    └──────┬───────┘    └──────┬───────┘       │
-│         │                   │                   │                │
-│    [CHECKPOINT 1]      [CHECKPOINT 2]      [CHECKPOINT 3]        │
-│    Human reviews       Human reviews       Human reviews         │
-│    source chain        encoded rules       test results          │
-│                                                                  │
-│  ┌──────────────┐    ┌──────────────┐                           │
-│  │   SKILL 4    │───▶│   SKILL 5    │                           │
-│  │   review     │    │   commit     │                           │
-│  └──────┬───────┘    └──────────────┘                           │
-│         │                                                        │
-│    [CHECKPOINT 4]                                                │
-│    Final approval                                                │
-└─────────────────────────────────────────────────────────────────┘
-```
+## Sefaria MCP Tools
 
-## The Five Skills
-
-### Skill 1: Corpus Preparation (`mistaber:corpus-prep`)
-
-**Purpose:** Fetch and organize source texts from Sefaria, build complete derivation chain.
-
-**Key Activities:**
-- Validate seif reference
-- Fetch primary text (Hebrew + English)
-- Fetch commentaries (Shach, Taz, etc.)
-- Build derivation chain (SA → Tur → Rambam → Gemara → Torah)
-- Identify machloket (disputes)
-- Generate questions for human
-
-**Artifacts Produced:**
-- `corpus-report-YD-{siman}-{seif}.md`
-- `corpus-sources-YD-{siman}-{seif}.yaml`
-- `corpus-chain-YD-{siman}-{seif}.mermaid`
-- `corpus-questions-YD-{siman}-{seif}.yaml`
-
-**Checkpoint 1:** Human reviews source chain, answers questions, approves corpus.
-
----
-
-### Skill 2: HLL Encoding (`mistaber:hll-encode`)
-
-**Purpose:** Transform approved corpus into HLL/ASP rules with proper world scoping.
-
-**Key Activities:**
-- Map statements to predicates
-- Generate base world rules (universal)
-- Generate world-specific rules (Mechaber, Rema)
-- Encode machloket with override mechanism
-- Attach makor chains to all rules
-- Pre-compile validation
-
-**Artifacts Produced:**
-- Updates to `mistaber/ontology/corpus/yd_{siman}/base.lp` (shared definitions)
-- Updates to `mistaber/ontology/worlds/*.lp` (world-specific rules)
-- `encoding-report-YD-{siman}-{seif}.md`
-- `encoding-mapping-YD-{siman}-{seif}.yaml`
-- `encoding-validation-YD-{siman}-{seif}.yaml`
-
-**Checkpoint 2:** Human reviews encoded rules, verifies world scoping, approves encoding.
-
----
-
-### Skill 3: Validation (`mistaber:validate`)
-
-**Purpose:** Compile rules, run semantic checks, execute test scenarios.
-
-**Key Activities:**
-- HLL compilation
-- ASP grounding test
-- Satisfiability check (SAT/UNSAT)
-- Semantic validation (disjointness, inheritance)
-- Generated test execution
-- Machloket verification
-- Regression testing
-
-**Artifacts Produced:**
-- `validation-report-YD-{siman}-{seif}.md`
-- `validation-results-YD-{siman}-{seif}.yaml`
-- `test-scenarios-YD-{siman}-{seif}.yaml`
-- `performance-metrics-YD-{siman}-{seif}.yaml`
-
-**Checkpoint 3:** Human reviews test results, verifies all tests pass, approves validation.
-
----
-
-### Skill 4: Review (`mistaber:review`)
-
-**Purpose:** Assemble comprehensive review package for final human approval.
-
-**Key Activities:**
-- Assemble executive summary
-- Present source verification
-- Display encoded rules with highlighting
-- Show validation evidence
-- Present halachic accuracy checklist
-- Present technical accuracy checklist
-- Enable interactive query testing
-
-**Artifacts Produced:**
-- `review-package-YD-{siman}-{seif}.md`
-
-**Checkpoint 4:** Human completes both checklists, tests queries, gives final approval.
-
----
-
-### Skill 5: Commit (`mistaber:commit`)
-
-**Purpose:** Finalize and commit approved encoding to repository.
-
-**Key Activities:**
-- Verify all checkpoints cleared
-- Final validation run
-- Organize files
-- Update manifest
-- Archive session artifacts
-- Create git commit
-- Update progress tracking
-- Suggest next steps
-
-**Artifacts Produced:**
-- Git commit
-- Updated manifest
-- Archived session
-- Progress update
-
-**No checkpoint:** Commit is the final action after all approvals.
-
-## Checkpoint Requirements
-
-### What Checkpoints Enforce
-
-| Checkpoint | Blocks Until |
-|------------|--------------|
-| 1 (Corpus) | Human approves source chain and answers questions |
-| 2 (Encode) | Human approves rule encoding and world scoping |
-| 3 (Validate) | Human approves test results (all pass) |
-| 4 (Review) | Human completes both checklists |
-
-### Checkpoint Flow
+Before starting corpus preparation, load Sefaria tools:
 
 ```
-corpus-prep ─── CHECKPOINT 1 ──► hll-encode ─── CHECKPOINT 2 ──►
-                    │                                │
-                    ▼                                ▼
-           "Approve corpus?"              "Approve encoding?"
-                    │                                │
-                   YES                              YES
-                    │                                │
-                    ▼                                ▼
-              Continue                          Continue
-
-validate ─── CHECKPOINT 3 ──► review ─── CHECKPOINT 4 ──► commit
-                 │                            │
-                 ▼                            ▼
-        "Approve tests?"          "Final approval?"
-                 │                            │
-                YES                          YES
-                 │                            │
-                 ▼                            ▼
-            Continue                     COMMIT!
+ToolSearch query: "sefaria"
 ```
 
-## Starting an Encoding Session
+This makes all Sefaria MCP tools available: `get_text`, `get_links_between_texts`, `text_search`, `english_semantic_search`, `clarify_name_argument`, etc.
 
-### Step 1: Invoke Corpus Preparation
+## Protocol Enforcement — MANDATORY
 
-```
-User: "Prepare corpus for YD 88:1"
-```
+### Before Every Phase
+1. **Read the skill** for the upcoming phase — do NOT rely on memory
+2. **Read session state** via `mistaber_client.get_state()` to verify preconditions are met
+3. **Verify previous phase DoD** — if the previous phase's checkpoint is not `approved`, STOP
+4. **Mark phase active** immediately via `update_checkpoint(phase, status="in_progress")`
 
-This invokes the `corpus-prep` skill, which will:
-1. Validate the reference
-2. Fetch texts from Sefaria
-3. Build derivation chain
-4. Generate artifacts
-5. Request checkpoint approval
+### During Every Phase
+1. **Log every Sefaria fetch** via `mistaber_client.log_source_fetch(tool, reference, category)`
+2. **Log milestone notes** via `mistaber_client.add_note(phase, note)` — at least 3-5 notes per phase
+3. **Follow the skill exactly** — do not skip steps, reorder phases, or omit API calls
+4. **Do NOT bypass hooks** — if a hook blocks you, fix the root cause, don't work around it
 
-### Step 2: Review and Approve Corpus
+### Before Every Checkpoint
+1. **Run the DoD checklist** from the phase's skill — verify every item is checked
+2. **Include artifacts list** in `update_checkpoint()` — paths, types, sizes
+3. **Include phase-specific metadata** (test_results, compile_results, rulesCount, worlds, checklistProgress)
+4. **Verify dashboard data** — call `get_state()` and confirm source_chain/notes/complexity are populated
+5. **Present to user** via `AskUserQuestion` — never auto-approve
 
-Review the generated artifacts:
-- Check source accuracy
-- Answer questions
-- Verify derivation chain
+### Self-Validation Protocol
+Before ANY operation, ask yourself:
+- "Does this operation match what the skill specifies?"
+- "Am I calling all required `mistaber_client` functions?"
+- "Am I skipping any steps?"
 
-```
-User: "Approved - corpus looks correct"
-```
+If the answer to any of these is uncertain, RE-READ the skill and follow it literally.
 
-### Step 3: Continue Through Pipeline
+## The Five Phases
 
-Each subsequent skill is invoked after approval:
-
-```
-User: "Encode the rules"         → hll-encode skill
-User: "Run validation"           → validate skill
-User: "Prepare review"           → review skill
-User: "Commit the encoding"      → commit skill
-```
-
-## Session State
-
-The workflow maintains state via the API client (`mistaber_client`). The client is
-configured through environment variables: `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`,
-`MISTABER_API_BASE`.
-
-Read current state with `mistaber_client.get_state()`, which returns:
+### Phase 1: Corpus Preparation
 
 ```python
-{
-    "current_phase": "hll-encode",
-    "target_seif": "YD:88:1",
-    "started": "2026-01-25T10:00:00Z",
-    "checkpoints": {
-        "corpus-prep": {
-            "status": "approved",
-            "approved_by": "human",
-            "timestamp": "2026-01-25T10:30:00Z",
-        },
-        "hll-encode": {"status": "pending_review"},
-        "validate":   {"status": "not_started"},
-        "review":     {"status": "not_started"},
-    },
-}
+# MANDATORY: Mark phase as in_progress IMMEDIATELY
+mistaber_client.update_checkpoint("corpus-prep", status="in_progress")
 ```
 
-Update state with `mistaber_client.update_phase(phase_name)` and
-`mistaber_client.update_checkpoint(checkpoint_name, data)`.
+**Invoke skill:** `mistaber:corpus-prep`
 
-### Session Resumption
+You execute this skill directly. It guides you through:
+1. Validate seif reference with Sefaria
+2. Fetch primary text (Hebrew + English)
+3. Fetch commentaries (Shach, Taz, etc.)
+4. Build derivation chain
+5. Identify machloket
+6. Generate artifacts
 
-If a session is interrupted:
+> **At every checkpoint:** Research your artifacts, form a recommendation, and present it as the first option marked "(Recommended)". Never ask without context.
 
+**CHECKPOINT 1 — Update state, then STOP and ask the user:**
+
+```python
+# MANDATORY: Verify DoD before checkpoint
+# - Source chain has entries? Check.
+# - Notes logged at each milestone? Check.
+# - Complexity score set? Check.
+# - Dependencies identified? Check.
+# - All artifacts exist? Check.
+
+mistaber_client.update_phase("corpus-prep")
+mistaber_client.update_checkpoint("corpus-prep",
+    status="pending_review",
+    artifacts=[
+        {"path": ".mistaber-artifacts/corpus-report-YD-{siman}-{seif}.md", "type": "markdown", "size": 0},
+        {"path": ".mistaber-artifacts/corpus-sources-YD-{siman}-{seif}.yaml", "type": "yaml", "size": 0},
+        {"path": ".mistaber-artifacts/corpus-chain-YD-{siman}-{seif}.mermaid", "type": "mermaid", "size": 0},
+    ],
+)
 ```
-User: "Resume encoding YD 88:1"
+
+**Research first:** Before presenting the checkpoint question, review all artifacts generated in this phase and summarize key findings. Present recommended action as the first option.
+
+Use `AskUserQuestion` to ask:
+> "I've prepared the corpus for {seif}. Please review:
+> - Source accuracy
+> - Commentary completeness
+> - Derivation chain validity
+>
+> Do you approve this corpus for encoding?"
+
+**DO NOT proceed until the user explicitly approves.**
+
+```python
+# After user approves:
+mistaber_client.update_checkpoint("corpus-prep", status="approved")
 ```
 
-The system reads session state via `mistaber_client.get_state()` and continues from the current phase.
+---
 
-## Workflow Violations
+### Phase 2: HLL Encoding
 
-The hook system prevents workflow violations:
+```python
+# MANDATORY: Mark phase as in_progress IMMEDIATELY
+mistaber_client.update_checkpoint("hll-encode", status="in_progress")
+```
 
-| Violation | Prevention |
-|-----------|------------|
-| Writing .lp without corpus approval | phase-gate hook BLOCKS |
-| Missing @makor in rules | encoding-guard hook BLOCKS |
-| Unknown predicate | encoding-guard hook BLOCKS |
-| Commit without validation | git-commit-guard hook BLOCKS |
-| Commit without review | git-commit-guard hook BLOCKS |
-| Skip checkpoint | checkpoint-enforcement hook WARNS |
+**Invoke skill:** `mistaber:hll-encode`
 
-## Work Unit: Single Seif
+1. Map statements to predicates
+2. Generate base world rules
+3. Generate world-specific rules
+4. Encode machloket with overrides
+5. Attach makor chains
 
-The encoding pipeline works on **one seif at a time**:
+**CHECKPOINT 2 — Update state, then STOP and ask the user:**
 
-- Small enough for thorough review
-- Large enough to be meaningful
-- Natural halachic unit
-- Clear boundaries
+```python
+# MANDATORY: Verify DoD before checkpoint
+# - Notes logged? Check. Metadata includes rulesCount + worlds? Check.
 
-**Example Work Units:**
-- YD 87:1 (Beheima + Chalav)
-- YD 87:3 (Dag Bechalav)
-- YD 88:1 (Bitul Shishim)
+mistaber_client.update_phase("hll-encode")
+mistaber_client.update_checkpoint("hll-encode",
+    status="pending_review",
+    artifacts=[...],
+    metadata={"rulesCount": N, "worlds": [...]},
+)
+```
 
-## Handling Machloket
+**Research first:** Before presenting the checkpoint question, review all artifacts generated in this phase and summarize key findings. Present recommended action as the first option.
 
-When encoding disputes:
+Use `AskUserQuestion` to ask:
+> "I've encoded the rules for {seif}. Please review:
+> - Predicate correctness
+> - World scoping accuracy
+> - Machloket representation
+>
+> Do you approve this encoding for validation?"
 
-1. **Corpus-prep** identifies all positions
-2. **HLL-encode** creates:
-   - World-specific rules for each position
-   - Override mechanism for disagreements
-   - `machloket/4` marker predicate
-3. **Validate** verifies both positions are derivable
-4. **Review** presents side-by-side comparison
+**DO NOT proceed until the user explicitly approves.**
 
-## Artifacts Summary
+```python
+# After user approves:
+mistaber_client.update_checkpoint("hll-encode", status="approved")
+```
 
-| Phase | Human Review Artifacts | Machine Artifacts |
-|-------|----------------------|-------------------|
-| Corpus | corpus-report.md | corpus-sources.yaml |
-| Encode | encoding-report.md | seif_N.lp |
-| Validate | validation-report.md | test-scenarios.yaml |
-| Review | review-package.md | - |
-| Commit | - | git commit |
+---
 
-## Quick Reference
+### Phase 3: Validation
 
-### Skill Invocation Triggers
+```python
+# MANDATORY: Mark phase as in_progress IMMEDIATELY
+mistaber_client.update_checkpoint("validate", status="in_progress")
+```
+
+**Invoke skill:** `mistaber:validate`
+
+1. Compile HLL to ASP
+2. Run tests
+3. Check satisfiability
+4. Verify machloket
+
+**CHECKPOINT 3 — Update state, then STOP and ask the user:**
+
+```python
+# MANDATORY: Verify DoD before checkpoint
+# - test_results and compile_results included? Check.
+
+mistaber_client.update_phase("validate")
+mistaber_client.update_checkpoint("validate",
+    status="pending_review",
+    artifacts=[...],
+    test_results={"passed": N, "failed": M, "skipped": S},
+    compile_results={"status": "SAT"},
+)
+```
+
+**Research first:** Before presenting the checkpoint question, review all artifacts generated in this phase and summarize key findings. Present recommended action as the first option.
+
+Use `AskUserQuestion` to ask:
+> "Validation complete:
+> - Compilation: {status}
+> - Tests: {passed}/{total}
+>
+> Do you approve for review?"
+
+**DO NOT proceed until the user explicitly approves.**
+
+```python
+# After user approves:
+mistaber_client.update_checkpoint("validate", status="approved")
+```
+
+---
+
+### Phase 4: Review
+
+```python
+# MANDATORY: Mark phase as in_progress IMMEDIATELY
+mistaber_client.update_checkpoint("review", status="in_progress")
+```
+
+**Invoke skill:** `mistaber:review`
+
+1. Assemble review package
+2. Present checklists
+
+**CHECKPOINT 4 — Update state, then STOP and ask the user:**
+
+```python
+# MANDATORY: Verify DoD before checkpoint
+# - Checklist progress in metadata? Check.
+
+mistaber_client.update_phase("review")
+mistaber_client.update_checkpoint("review",
+    status="pending_review",
+    artifacts=[...],
+    metadata={"checklistProgress": {"completed": N, "total": M}},
+)
+```
+
+**Research first:** Before presenting the checkpoint question, review all artifacts generated in this phase and summarize key findings. Present recommended action as the first option.
+
+Use `AskUserQuestion` to ask:
+> "Final review ready. Do you give approval to commit?"
+
+**DO NOT proceed until the user explicitly approves.**
+
+```python
+# After user approves:
+mistaber_client.update_checkpoint("review", status="approved")
+```
+
+---
+
+### Phase 5: Commit
+
+```python
+# MANDATORY: Mark phase as in_progress IMMEDIATELY
+mistaber_client.update_checkpoint("commit", status="in_progress")
+```
+
+**Invoke skill:** `mistaber:commit`
+
+Only after all 4 checkpoints are approved.
+
+## Critical Rules
+
+1. **YOU drive the pipeline** — do not spawn an encoding agent or orchestrator
+2. **STOP at every checkpoint** — wait for explicit human "yes" / "approved"
+3. **One seif at a time** — small, reviewable units
+4. **Use ToolSearch for Sefaria** — load tools before corpus prep
+5. **Sub-agents for research only** — heavy Sefaria fetches, codebase searches
+6. **Populate the dashboard** — log source fetches, add notes, set complexity, update dependencies
+7. **Verify DoD before checkpoints** — run the self-validation checklist from the phase skill
+8. **Never auto-approve** — always use `AskUserQuestion` at checkpoints
+9. **Read the skill before each phase** — do not rely on memory or prior context
+
+## Skill Invocation Triggers
 
 | Phrase | Skill |
 |--------|-------|
@@ -319,39 +281,17 @@ When encoding disputes:
 | "review", "prepare review" | review |
 | "commit", "finalize" | commit |
 
-### Checkpoint Approval Phrases
+## Session State
 
-| Phrase | Effect |
-|--------|--------|
-| "approved", "looks good", "correct" | Approve checkpoint |
-| "needs changes", "incorrect" | Request revision |
-| "question about X" | Discussion before approval |
+The workflow maintains state via the API client (`mistaber_client`). Read state with `mistaber_client.get_state()`. Update with `mistaber_client.update_phase()` and `mistaber_client.update_checkpoint()`.
 
-## Additional Resources
-
-### Reference Files
-
-- **`references/pipeline-details.md`** - Detailed pipeline documentation
-- **`references/artifact-formats.md`** - Artifact format specifications
-
-### Related Skills
-
-- **corpus-prep** - Detailed corpus preparation
-- **hll-encode** - Detailed encoding guidance
-- **validate** - Detailed validation guidance
-- **review** - Detailed review guidance
-- **commit** - Detailed commit guidance
+Environment variables are pre-configured: `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`.
 
 ## Main Documentation Links
 
-For comprehensive documentation, see the main Mistaber documentation site:
-
 | Resource | Description |
 |----------|-------------|
-| [HLL Language Reference](https://docs.mistaber.ai/reference/hll-language/) | Complete HLL syntax and directives |
+| [HLL Language Reference](https://docs.mistaber.ai/reference/hll-language/) | Complete HLL syntax |
 | [Predicate Registry](https://docs.mistaber.ai/reference/predicates/) | All available predicates |
-| [World Hierarchy](https://docs.mistaber.ai/explanation/architecture/kripke-implementation/) | Kripke world implementation |
-| [Encoding Guidelines](https://docs.mistaber.ai/guidelines/) | Best practices for encoding |
+| [Encoding Guidelines](https://docs.mistaber.ai/guidelines/) | Best practices |
 | [Glossary](https://docs.mistaber.ai/explanation/glossary/) | Terms and definitions |
-| [Troubleshooting](https://docs.mistaber.ai/getting-started/troubleshooting/) | Common issues and solutions |
-| [Detailed Workflow Guide](https://docs.mistaber.ai/plugin/skills/workflow-guide/) | In-depth skill documentation |

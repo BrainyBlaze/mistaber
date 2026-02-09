@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { useDashboardStore } from '@/stores/dashboardStore'
-import { useOntologyGraph } from '@/hooks/useGraphQL'
+import { useOntologyGraph, useSessions } from '@/hooks/useGraphQL'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
@@ -14,7 +14,10 @@ const DOMAIN_OPTIONS = [
 ]
 
 export function OntologySidebarPanel() {
-  const { data: graph } = useOntologyGraph()
+  const activeSessionId = useDashboardStore((s) => s.activeSessionId)
+  const { data: sessions } = useSessions()
+  const worktreePath = sessions?.find(s => s.id === activeSessionId)?.worktreePath ?? null
+  const { data: graph } = useOntologyGraph(worktreePath)
   const ontologySelection = useDashboardStore((s) => s.ontologySelection)
   const domainFilter = useDashboardStore((s) => s.ontologyDomainFilter)
   const setDomainFilter = useDashboardStore((s) => s.setOntologyDomainFilter)

@@ -27,7 +27,7 @@ import {
 } from '@/components/ui/collapsible'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useCorpusCoverage } from '@/hooks/useGraphQL'
+import { useCorpusCoverage, useSessions } from '@/hooks/useGraphQL'
 import { useDashboardStore } from '@/stores/dashboardStore'
 
 // =============================================================================
@@ -203,8 +203,10 @@ interface CoverageNavigationProps {
 }
 
 export function CoverageNavigation({ className }: CoverageNavigationProps) {
-  const { data: corpusCoverage, isLoading, isError, refetch } = useCorpusCoverage()
-  const { selectedCoverageSection, setSelectedCoverageSection } = useDashboardStore()
+  const { activeSessionId, selectedCoverageSection, setSelectedCoverageSection } = useDashboardStore()
+  const { data: sessions } = useSessions()
+  const worktreePath = sessions?.find(s => s.id === activeSessionId)?.worktreePath ?? null
+  const { data: corpusCoverage, isLoading, isError, refetch } = useCorpusCoverage(worktreePath)
 
   // Build tree from corpus coverage data
   const tree = useMemo((): CoverageNode[] => {

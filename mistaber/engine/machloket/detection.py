@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Dict, List
 
 if TYPE_CHECKING:
-    from mistaber.engine.engine import HsrsEngine
+    from mistaber.engine.engine import MistaberEngine
 
 
 @dataclass
@@ -19,7 +19,7 @@ class Machloket:
 class MachloketDetector:
     """Detects disputes between halachic authorities (worlds)."""
 
-    def __init__(self, engine: "HsrsEngine"):
+    def __init__(self, engine: "MistaberEngine"):
         self.engine = engine
 
     def find_machloket(self, pattern: str) -> List[Machloket]:

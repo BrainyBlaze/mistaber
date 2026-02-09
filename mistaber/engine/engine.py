@@ -1,5 +1,5 @@
 # mistaber/engine/engine.py
-"""HsrsEngine - Main interface for halachic reasoning."""
+"""MistaberEngine - Main interface for halachic reasoning."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from mistaber.engine.kripke import WorldManager
 from mistaber.engine.query_eval import compare_atoms, query_atoms
 
 
-class HsrsEngine:
+class MistaberEngine:
     """
     Main engine for halachic symbolic reasoning.
 
@@ -35,7 +35,7 @@ class HsrsEngine:
         """
         if clingo is None:
             raise ImportError(
-                "clingo is required to use HsrsEngine. Install with: pip install clingo"
+                "clingo is required to use MistaberEngine. Install with: pip install clingo"
             )
 
         self.ontology_path = Path(ontology_path)
@@ -104,7 +104,7 @@ class HsrsEngine:
         safek_resolution: Optional[str] = None,
         context: Optional[str] = None,
         policy: Optional[Dict[str, str]] = None,
-    ) -> "HsrsEngine":
+    ) -> "MistaberEngine":
         """
         Configure engine runtime settings.
 
@@ -526,7 +526,7 @@ class HsrsEngine:
             - raw_output: Raw xclingo output (if xclingo was used)
 
         Example:
-            >>> engine = HsrsEngine(ontology_path)
+            >>> engine = MistaberEngine(ontology_path)
             >>> result = engine.explain("world(base)", world="base")
             >>> print(result["tree"])
         """
@@ -573,7 +573,7 @@ class HsrsEngine:
             - missing_facts: List of MissingFact objects for unknown predicates
 
         Example:
-            >>> engine = HsrsEngine(ontology_path)
+            >>> engine = MistaberEngine(ontology_path)
             >>> facts = {"is_food(chicken).", "food_cat(chicken, basar)."}
             >>> is_complete, missing = engine.check_completeness(
             ...     "is_kosher(chicken)", facts
@@ -618,7 +618,7 @@ class HsrsEngine:
             - missing: List of MissingFact objects for unknown predicates
 
         Example:
-            >>> engine = HsrsEngine(ontology_path)
+            >>> engine = MistaberEngine(ontology_path)
             >>> result = engine.query_with_completeness(
             ...     pattern="is_kosher(X)",
             ...     world="base",

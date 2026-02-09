@@ -82,6 +82,7 @@ class Query:
         self,
         domain: Optional[str] = None,
         search: Optional[str] = None,
+        worktree_path: Optional[str] = None,
     ) -> List[Predicate]:
         """
         Query predicates from the ontology.
@@ -89,24 +90,26 @@ class Query:
         Args:
             domain: Filter by domain (first sort in signature)
             search: Search term for predicate names
+            worktree_path: Optional worktree path for session-aware lookups
 
         Returns:
             List of predicates matching the filters
         """
-        return get_predicates(domain, search)
+        return get_predicates(domain, search, worktree_path)
 
     @strawberry.field
-    def predicate(self, name: str) -> Optional[Predicate]:
+    def predicate(self, name: str, worktree_path: Optional[str] = None) -> Optional[Predicate]:
         """
         Get a single predicate by name.
 
         Args:
             name: The predicate name
+            worktree_path: Optional worktree path for session-aware lookups
 
         Returns:
             The predicate if found, None otherwise
         """
-        return get_predicate(name)
+        return get_predicate(name, worktree_path)
 
     @strawberry.field
     async def sessions(self, info: Info) -> List[Session]:
@@ -155,24 +158,30 @@ class Query:
         return _get_sefaria_text(reference)
 
     @strawberry.field
-    def coverage(self) -> CoverageReport:
+    def coverage(self, worktree_path: Optional[str] = None) -> CoverageReport:
         """
         Get coverage report with code, feature, and API metrics.
+
+        Args:
+            worktree_path: Optional worktree path for session-aware lookups
 
         Returns:
             CoverageReport with aggregate coverage data
         """
-        return _get_coverage()
+        return _get_coverage(worktree_path)
 
     @strawberry.field
-    def corpus_coverage(self) -> CorpusCoverage:
+    def corpus_coverage(self, worktree_path: Optional[str] = None) -> CorpusCoverage:
         """
         Get corpus encoding coverage from corpus-manifest.yaml.
+
+        Args:
+            worktree_path: Optional worktree path for session-aware lookups
 
         Returns:
             CorpusCoverage with sections, progress, and encoded seifim
         """
-        return _get_corpus_coverage()
+        return _get_corpus_coverage(worktree_path)
 
     # =========================================================================
     # File System Queries
@@ -226,40 +235,45 @@ class Query:
     # =========================================================================
 
     @strawberry.field
-    def ontology_graph(self) -> OntologyGraph:
+    def ontology_graph(self, worktree_path: Optional[str] = None) -> OntologyGraph:
         """
         Get the complete ontology graph for visualization.
+
+        Args:
+            worktree_path: Optional worktree path for session-aware lookups
 
         Returns:
             OntologyGraph with sorts, predicates, enums, edges, and statistics.
         """
-        return get_ontology_graph()
+        return get_ontology_graph(worktree_path)
 
     @strawberry.field
-    def ontology_sort(self, name: str) -> Optional[SortNode]:
+    def ontology_sort(self, name: str, worktree_path: Optional[str] = None) -> Optional[SortNode]:
         """
         Get a single sort by name.
 
         Args:
             name: The sort name (e.g., "food", "vessel")
+            worktree_path: Optional worktree path for session-aware lookups
 
         Returns:
             SortNode if found, None otherwise.
         """
-        return get_ontology_sort(name)
+        return get_ontology_sort(name, worktree_path)
 
     @strawberry.field
-    def ontology_predicate_node(self, name: str) -> Optional[PredicateNodeGQL]:
+    def ontology_predicate_node(self, name: str, worktree_path: Optional[str] = None) -> Optional[PredicateNodeGQL]:
         """
         Get a single predicate node for graph visualization.
 
         Args:
             name: The predicate name
+            worktree_path: Optional worktree path for session-aware lookups
 
         Returns:
             PredicateNodeGQL if found, None otherwise.
         """
-        return get_ontology_predicate_node(name)
+        return get_ontology_predicate_node(name, worktree_path)
 
     # =========================================================================
     # Auth Queries

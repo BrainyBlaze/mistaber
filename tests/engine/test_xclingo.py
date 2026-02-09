@@ -36,15 +36,15 @@ class TestXclingoExplain:
 
     def test_engine_has_explain_method(self):
         """Engine should have explain() method."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        assert hasattr(HsrsEngine, "explain"), "Engine should have explain method"
+        assert hasattr(MistaberEngine, "explain"), "Engine should have explain method"
 
     def test_explain_returns_derivation_tree(self):
         """explain() should return derivation tree structure."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         result = engine.explain("world(base)", world="base")
         assert "derivation" in result or "tree" in result or isinstance(result, dict), (
             "Should return derivation structure"
@@ -61,9 +61,9 @@ class TestXclingoExplain:
     @pytest.mark.skipif(not XCLINGO_AVAILABLE, reason="xclingo not installed")
     def test_explain_includes_makor(self):
         """Explanation should include source citations (makor)."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
         result = engine.explain("world(base)", world="base")
         assert result is not None
 

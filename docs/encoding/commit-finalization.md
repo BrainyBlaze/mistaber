@@ -71,9 +71,9 @@ pytest tests/ontology/ -v --tb=short
 
 # Verify encoding still compiles
 python -c "
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 from pathlib import Path
-e = HsrsEngine(Path('mistaber/ontology'))
+e = MistaberEngine(Path('mistaber/ontology'))
 print('Engine loaded successfully')
 "
 ```

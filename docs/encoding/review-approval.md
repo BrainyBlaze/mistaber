@@ -472,10 +472,10 @@ mistaber -o ./mistaber/ontology explain \
 ### Python API
 
 ```python
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 from pathlib import Path
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Test scenario
 result = engine.analyze('''

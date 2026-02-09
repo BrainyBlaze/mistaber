@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Separator } from "@/components/ui/separator"
 import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
 import {
   Collapsible,
   CollapsibleContent,
@@ -24,8 +25,12 @@ import {
   FileText,
   BarChart3,
   ChevronDown,
+  RefreshCw,
+  ChevronsUpDown,
+  ChevronsDownUp,
 } from "lucide-react"
-import { FileExplorer } from "./FileExplorer"
+import { useQueryClient } from "@tanstack/react-query"
+import { FileExplorer, useExpandCollapse } from "./FileExplorer"
 import { SessionsPanel } from "./SessionsPanel"
 import { CoverageSummary } from "./CoverageSummary"
 
@@ -33,9 +38,10 @@ interface SectionHeaderProps {
   icon: React.ReactNode
   title: string
   isOpen: boolean
+  actions?: React.ReactNode
 }
 
-function SectionHeader({ icon, title, isOpen }: SectionHeaderProps) {
+function SectionHeader({ icon, title, isOpen, actions }: SectionHeaderProps) {
   return (
     <div
       className={cn(
@@ -46,6 +52,7 @@ function SectionHeader({ icon, title, isOpen }: SectionHeaderProps) {
     >
       {icon}
       <span className="flex-1">{title}</span>
+      {actions}
       <ChevronDown
         className={cn(
           "size-3.5 transition-transform",
@@ -73,6 +80,13 @@ export function Sidebar({
   const [explorerOpen, setExplorerOpen] = useState(true)
   const [sessionsOpen, setSessionsOpen] = useState(true)
   const [coverageOpen, setCoverageOpen] = useState(true)
+
+  const queryClient = useQueryClient()
+  const { signal: expandSignal, expandAll, collapseAll } = useExpandCollapse()
+
+  const handleRefreshAll = () => {
+    queryClient.invalidateQueries({ queryKey: ['ontologyFiles'] })
+  }
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value)
@@ -119,11 +133,39 @@ export function Sidebar({
                 icon={<FolderOpen className="size-3.5" />}
                 title="Explorer"
                 isOpen={explorerOpen}
+                actions={
+                  <div className="flex items-center gap-0.5" onClick={(e) => e.stopPropagation()}>
+                    <Button
+                      variant="ghost"
+                      size="icon-xs"
+                      onClick={handleRefreshAll}
+                      title="Refresh all file trees"
+                    >
+                      <RefreshCw className="size-3.5" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon-xs"
+                      onClick={expandAll}
+                      title="Expand all"
+                    >
+                      <ChevronsUpDown className="size-3.5" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon-xs"
+                      onClick={collapseAll}
+                      title="Collapse all"
+                    >
+                      <ChevronsDownUp className="size-3.5" />
+                    </Button>
+                  </div>
+                }
               />
             </div>
           </CollapsibleTrigger>
           <CollapsibleContent>
-            <FileExplorer onFileSelect={onFileSelect} />
+            <FileExplorer onFileSelect={onFileSelect} expandSignal={expandSignal} />
           </CollapsibleContent>
         </Collapsible>
 

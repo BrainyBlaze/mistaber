@@ -60,7 +60,7 @@ One final validation ensures nothing changed since approval:
 pytest tests/ontology/ -v --tb=short
 
 # Verify encoding compiles
-python -c "from mistaber.engine import HsrsEngine; e = HsrsEngine(Path('mistaber/ontology'))"
+python -c "from mistaber.engine import MistaberEngine; e = MistaberEngine(Path('mistaber/ontology'))"
 ```
 
 ### Step 3: Metadata Finalization

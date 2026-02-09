@@ -43,7 +43,7 @@ python3 -c "import yaml; print('[PyYAML] OK')" 2>/dev/null || echo "[PyYAML] NOT
 clingo --version 2>/dev/null | head -1 || echo "[Clingo] NOT FOUND"
 
 # Check Mistaber
-python3 -c "from mistaber.engine import HsrsEngine; print('[Mistaber] OK')" 2>/dev/null || echo "[Mistaber] NOT FOUND"
+python3 -c "from mistaber.engine import MistaberEngine; print('[Mistaber] OK')" 2>/dev/null || echo "[Mistaber] NOT FOUND"
 ```
 
 ## Hook-Related Issues
@@ -481,8 +481,8 @@ python3 -c "import yaml; yaml.safe_load(open('.mistaber-session.yaml'))"
 
 3. **Test individual queries:**
    ```python
-   from mistaber.engine import HsrsEngine
-   engine = HsrsEngine(Path("mistaber/ontology"))
+   from mistaber.engine import MistaberEngine
+   engine = MistaberEngine(Path("mistaber/ontology"))
    result = engine.query("holds(sakana(M), mechaber)")
    print(result)
    ```

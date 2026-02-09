@@ -37,19 +37,19 @@ class TestCommentatorDeclarations:
 
     def test_shach_declared(self):
         """commentator(shach) should exist."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
-        engine = HsrsEngine(ontology_path)
+        engine = MistaberEngine(ontology_path)
         result = engine.ask("commentator(shach)")
         assert result is True
 
     def test_taz_declared(self):
         """commentator(taz) should exist."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
-        engine = HsrsEngine(ontology_path)
+        engine = MistaberEngine(ontology_path)
         result = engine.ask("commentator(taz)")
         assert result is True
 
@@ -60,18 +60,18 @@ class TestInterpretationRelations:
 
     def test_shach_interprets_mechaber(self):
         """Shach interprets Mechaber."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
-        engine = HsrsEngine(ontology_path)
+        engine = MistaberEngine(ontology_path)
         result = engine.ask("interprets(shach,mechaber)")
         assert result is True
 
     def test_taz_interprets_mechaber(self):
         """Taz interprets Mechaber."""
-        from mistaber.engine.engine import HsrsEngine
+        from mistaber.engine.engine import MistaberEngine
 
         ontology_path = PROJECT_ROOT / "mistaber" / "ontology"
-        engine = HsrsEngine(ontology_path)
+        engine = MistaberEngine(ontology_path)
         result = engine.ask("interprets(taz,mechaber)")
         assert result is True

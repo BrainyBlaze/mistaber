@@ -2,6 +2,7 @@
 """Resolvers for corpus coverage queries - reads from corpus-manifest.yaml."""
 
 from pathlib import Path
+from typing import Optional
 
 import yaml
 
@@ -92,12 +93,13 @@ YOREH_DEAH_SECTIONS = [
 ]
 
 
-def _load_manifest() -> dict:
+def _load_manifest(manifest_path: Optional[Path] = None) -> dict:
     """Load and parse the corpus manifest YAML file."""
-    if not CORPUS_MANIFEST_PATH.exists():
+    path = manifest_path or CORPUS_MANIFEST_PATH
+    if not path.exists():
         return {}
 
-    with open(CORPUS_MANIFEST_PATH, "r", encoding="utf-8") as f:
+    with open(path, "r", encoding="utf-8") as f:
         return yaml.safe_load(f) or {}
 
 
@@ -179,14 +181,22 @@ def _calculate_section_coverage(section: dict, encoded_seifim: list[EncodedSeif]
     )
 
 
-def get_corpus_coverage() -> CorpusCoverage:
+def get_corpus_coverage(worktree_path: Optional[str] = None) -> CorpusCoverage:
     """
     Get corpus coverage data from the manifest file.
+
+    Args:
+        worktree_path: Optional worktree path for session-aware lookups
 
     Returns:
         CorpusCoverage with sections, progress, and encoded seifim
     """
-    manifest = _load_manifest()
+    manifest_path = (
+        Path(worktree_path) / "mistaber" / "ontology" / "corpus" / "corpus-manifest.yaml"
+        if worktree_path
+        else None
+    )
+    manifest = _load_manifest(manifest_path)
 
     # Parse basic info
     version = manifest.get("version", "unknown")

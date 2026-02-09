@@ -10,6 +10,7 @@ from app.db.database import AsyncSessionLocal
 from app.db.models import Session as SessionModel
 from app.db.models import User
 from app.graphql.types.session import (
+    Artifact,
     Checkpoint,
     CheckpointDetail,
     CheckpointStatus,
@@ -108,6 +109,37 @@ async def _session_model_to_type_full(model: SessionModel, db: AsyncSession) -> 
     except ValueError:
         status = SessionStatus.INITIALIZING
 
+    # Derive actual phase from checkpoint data (more reliable than Session.phase
+    # which may be stale if agent didn't call update_phase)
+    checkpoint_phase_map = {cp.phase: cp for cp in db_checkpoints}
+    phase_enum_values = ["corpus_prep", "hll_encode", "validate", "review", "commit"]
+    checkpoint_keys = ["corpus-prep", "hll-encode", "validate", "review", "commit"]
+    for i, cp_key in enumerate(checkpoint_keys):
+        cp = checkpoint_phase_map.get(cp_key)
+        if not cp:
+            break
+        if cp.status in ("approved", "complete", "tests_passed"):
+            # This phase is done — next one is current
+            if i + 1 < len(phase_enum_values):
+                try:
+                    phase = Phase(phase_enum_values[i + 1])
+                except ValueError:
+                    pass
+        elif cp.status != "not_started":
+            # Active phase (in_progress, pending_review, tests_failed, etc.)
+            try:
+                phase = Phase(phase_enum_values[i])
+            except ValueError:
+                pass
+            break
+        else:
+            # not_started — this is where we are
+            try:
+                phase = Phase(phase_enum_values[i])
+            except ValueError:
+                pass
+            break
+
     # Map DB checkpoints to CheckpointDetail GraphQL types
     checkpoint_details = []
     for cp in db_checkpoints:
@@ -169,6 +201,25 @@ async def _session_model_to_type_full(model: SessionModel, db: AsyncSession) -> 
             completed_at = model.created_at if completed else None
         checkpoints.append(Checkpoint(phase=p, completed=completed, completed_at=completed_at))
 
+    # Aggregate artifacts from checkpoint details
+    all_artifacts = []
+    for cp in db_checkpoints:
+        if cp.artifacts and isinstance(cp.artifacts, list):
+            for art in cp.artifacts:
+                if isinstance(art, dict) and 'path' in art:
+                    all_artifacts.append(Artifact(
+                        path=art['path'],
+                        type=art.get('type', 'unknown'),
+                        size=art.get('size', 0),
+                    ))
+                elif isinstance(art, str):
+                    # Simple string path format
+                    all_artifacts.append(Artifact(
+                        path=art,
+                        type=art.rsplit('.', 1)[-1] if '.' in art else 'unknown',
+                        size=0,
+                    ))
+
     return Session(
         id=model.id,
         name=model.name,
@@ -176,7 +227,7 @@ async def _session_model_to_type_full(model: SessionModel, db: AsyncSession) -> 
         phase=phase,
         status=status,
         checkpoints=checkpoints,
-        artifacts=[],
+        artifacts=all_artifacts,
         created_at=model.created_at,
         branch_name=model.branch_name,
         worktree_path=model.worktree_path,

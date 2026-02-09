@@ -496,11 +496,11 @@ def save_session_state(session: dict) -> None:
 ### Engine Initialization
 
 ```python
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 from pathlib import Path
 
 # Initialize engine with ontology path
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Engine loads:
 # - Schema definitions (sorts.lp)

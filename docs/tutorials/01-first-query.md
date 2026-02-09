@@ -105,10 +105,10 @@ Now let's do the same thing using the Python API:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
 # Initialize engine
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Define the scenario
 scenario = """
@@ -146,9 +146,9 @@ Use pattern queries to extract specific information:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Query: What types of issur exist for our mixture?
 scenario = """
@@ -176,9 +176,9 @@ See how different authorities rule on the same scenario:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Compare issur holdings across mechaber and rema
 comparison = engine.compare(
@@ -199,9 +199,9 @@ Use `ask()` for simple yes/no questions:
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Does the mechaber world exist?
 print(f"Mechaber world exists: {engine.ask('world(mechaber)')}")
@@ -325,9 +325,9 @@ Continue to [Tutorial 3: Understanding Worlds](02-understanding-worlds.md) to le
 
 ```python
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 # Boolean query
 engine.ask("world(base)")  # True/False

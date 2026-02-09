@@ -1,5 +1,5 @@
 /**
- * React Query hooks for HsrsEngine API operations.
+ * React Query hooks for MistaberEngine API operations.
  *
  * Provides typed hooks for all engine operations with automatic
  * caching, background refresh, and error handling.

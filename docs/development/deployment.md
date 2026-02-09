@@ -60,7 +60,7 @@ ENV MISTABER_ONTOLOGY=/app/mistaber/ontology
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD python -c "from mistaber.engine import HsrsEngine; print('healthy')" || exit 1
+    CMD python -c "from mistaber.engine import MistaberEngine; print('healthy')" || exit 1
 
 # Default command
 ENTRYPOINT ["mistaber"]
@@ -140,7 +140,7 @@ services:
     # Keep container running for interactive use
     command: ["tail", "-f", "/dev/null"]
     healthcheck:
-      test: ["CMD", "python", "-c", "from mistaber.engine import HsrsEngine; print('ok')"]
+      test: ["CMD", "python", "-c", "from mistaber.engine import MistaberEngine; print('ok')"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -296,7 +296,7 @@ For serverless query execution:
 import json
 import os
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
 # Initialize engine at module level for warm starts
 ONTOLOGY_PATH = os.environ.get('ONTOLOGY_PATH', '/opt/ontology')
@@ -305,7 +305,7 @@ engine = None
 def get_engine():
     global engine
     if engine is None:
-        engine = HsrsEngine(Path(ONTOLOGY_PATH))
+        engine = MistaberEngine(Path(ONTOLOGY_PATH))
     return engine
 
 def lambda_handler(event, context):
@@ -472,7 +472,7 @@ pip install -e .
 # main.py - GCP Cloud Function
 import json
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
 # Global engine instance for function warm starts
 _engine = None
@@ -480,7 +480,7 @@ _engine = None
 def get_engine():
     global _engine
     if _engine is None:
-        _engine = HsrsEngine(Path('/workspace/ontology'))
+        _engine = MistaberEngine(Path('/workspace/ontology'))
     return _engine
 
 def mistaber_query(request):
@@ -560,10 +560,10 @@ import json
 import logging
 import azure.functions as func
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
 # Initialize engine
-engine = HsrsEngine(Path('/home/site/wwwroot/ontology'))
+engine = MistaberEngine(Path('/home/site/wwwroot/ontology'))
 
 def main(req: func.HttpRequest) -> func.HttpResponse:
     logging.info('Mistaber query function triggered')
@@ -717,8 +717,8 @@ jobs:
         run: |
           python -c "
           from pathlib import Path
-          from mistaber.engine import HsrsEngine
-          engine = HsrsEngine(Path('mistaber/ontology'))
+          from mistaber.engine import MistaberEngine
+          engine = MistaberEngine(Path('mistaber/ontology'))
           assert engine.is_loaded, 'Ontology failed to load'
           worlds = engine.query('world(X)')
           assert len(worlds) >= 7, f'Expected 7+ worlds, got {len(worlds)}'
@@ -809,7 +809,7 @@ repos:
     hooks:
       - id: ontology-check
         name: Validate Ontology
-        entry: python -c "from pathlib import Path; from mistaber.engine import HsrsEngine; HsrsEngine(Path('mistaber/ontology'))"
+        entry: python -c "from pathlib import Path; from mistaber.engine import MistaberEngine; MistaberEngine(Path('mistaber/ontology'))"
         language: system
         pass_filenames: false
         files: \.lp$
@@ -901,15 +901,15 @@ The grounding phase can be the bottleneck for large ontologies:
 ```python
 # Reuse engine instances
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
 class MistaberService:
     _engine = None
 
     @classmethod
-    def get_engine(cls) -> HsrsEngine:
+    def get_engine(cls) -> MistaberEngine:
         if cls._engine is None:
-            cls._engine = HsrsEngine(Path("mistaber/ontology"))
+            cls._engine = MistaberEngine(Path("mistaber/ontology"))
         return cls._engine
 
     @classmethod
@@ -970,8 +970,8 @@ from pathlib import Path
 
 def query_worker(args):
     pattern, ontology_path = args
-    from mistaber.engine import HsrsEngine
-    engine = HsrsEngine(Path(ontology_path))
+    from mistaber.engine import MistaberEngine
+    engine = MistaberEngine(Path(ontology_path))
     return pattern, engine.query(pattern)
 
 def batch_query(patterns: list, ontology_path: str, max_workers: int = 4):
@@ -1075,10 +1075,10 @@ def timed_query(engine, pattern):
 ```python
 from flask import Flask, jsonify
 from pathlib import Path
-from mistaber.engine import HsrsEngine
+from mistaber.engine import MistaberEngine
 
 app = Flask(__name__)
-engine = HsrsEngine(Path("mistaber/ontology"))
+engine = MistaberEngine(Path("mistaber/ontology"))
 
 @app.route('/health')
 def health():

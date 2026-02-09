@@ -12,7 +12,7 @@ try:
 except ImportError:
     CLINGO_AVAILABLE = False
 
-from mistaber.engine.engine import HsrsEngine
+from mistaber.engine.engine import MistaberEngine
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
@@ -24,7 +24,7 @@ class TestAnalyzeMode:
 
     def test_analyze_with_scenario(self):
         """analyze() should evaluate a scenario."""
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         scenario = """
             mixture(cholent).
@@ -38,7 +38,7 @@ class TestAnalyzeMode:
 
     def test_analyze_returns_derived_facts(self):
         """analyze() should return derived facts from scenario."""
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         scenario = """
             asserts(base, test_scenario_fact(123)).
@@ -50,7 +50,7 @@ class TestAnalyzeMode:
 
     def test_analyze_respects_world(self):
         """analyze() should respect the specified world."""
-        engine = HsrsEngine(ONTOLOGY_PATH)
+        engine = MistaberEngine(ONTOLOGY_PATH)
 
         scenario = """
             asserts(mechaber, mechaber_specific(yes)).
