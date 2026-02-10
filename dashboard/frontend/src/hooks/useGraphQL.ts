@@ -214,7 +214,7 @@ export function useOntologyFiles(subpath?: string) {
       executeQuery<OntologyFilesQueryResponse>(ONTOLOGY_FILES_QUERY, {
         subpath: subpath || null,
       }),
-    staleTime: 60000,
+    staleTime: 15000, // 15 seconds — files may change during encoding
     select: (data) => data.ontologyFiles,
   })
 }
@@ -270,7 +270,7 @@ export function useOntologyGraph(worktreePath?: string | null) {
   return useQuery({
     queryKey: ['ontologyGraph', worktreePath],
     queryFn: () => executeQuery<OntologyGraphQueryResponse>(ONTOLOGY_GRAPH_QUERY, { worktreePath }),
-    staleTime: 300000, // 5 minutes — invalidated after mutations
+    staleTime: 30000, // 30 seconds — shorter for active sessions
     select: (data) => data.ontologyGraph,
   })
 }

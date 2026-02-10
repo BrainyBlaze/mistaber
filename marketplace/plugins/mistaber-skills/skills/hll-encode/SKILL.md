@@ -22,10 +22,16 @@ Before invoking this skill:
 
 ## MANDATORY: Session State — Mark Phase Active
 
+> **Agent execution note:** All `mistaber_client` calls below are shown as `python3 -c "..."` bash commands. Run these directly in your terminal — do NOT write standalone Python scripts.
+
 **FIRST THING you must do before any other work in this skill:**
 
-```python
-mistaber_client.update_checkpoint("hll-encode", status="in_progress")
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import update_checkpoint
+update_checkpoint('hll-encode', status='in_progress')
+"
 ```
 
 This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
@@ -35,39 +41,79 @@ This updates the dashboard to show this phase is active. Failure to call this wi
 Throughout this phase, you MUST call the following `mistaber_client` API functions to keep the session dashboard populated. **Failure to make these calls leaves the dashboard empty.**
 
 ### Notes — Log Key Milestones
-```python
+```bash
 # At start:
-mistaber_client.add_note("hll-encode", "Starting HLL encoding for {seif_reference}")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('hll-encode', 'Starting HLL encoding for {seif_reference}')
+"
 
 # After context initialization:
-mistaber_client.add_note("hll-encode", "Loaded {N} predicates, {M} existing worlds from ontology")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('hll-encode', 'Loaded {N} predicates, {M} existing worlds from ontology')
+"
 
 # After statement transformation:
-mistaber_client.add_note("hll-encode", "Transformed {N} halachic statements to rule candidates")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('hll-encode', 'Transformed {N} halachic statements to rule candidates')
+"
 
 # After base world rules:
-mistaber_client.add_note("hll-encode", "Generated {N} base rules in base.lp")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('hll-encode', 'Generated {N} base rules in base.lp')
+"
 
 # After world-specific rules:
-mistaber_client.add_note("hll-encode", "Generated rules for {N} worlds: {world_names}")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('hll-encode', 'Generated rules for {N} worlds: {world_names}')
+"
 
 # After machloket encoding:
-mistaber_client.add_note("hll-encode", "Encoded {N} machloket positions with override rules")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('hll-encode', 'Encoded {N} machloket positions with override rules')
+"
 
 # After makor chain:
-mistaber_client.add_note("hll-encode", "Attached makor chain: {N} source attributions")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('hll-encode', 'Attached makor chain: {N} source attributions')
+"
 
 # After pre-compile validation:
-mistaber_client.add_note("hll-encode", "Pre-compile check: {status} — {N} rules, {M} warnings")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('hll-encode', 'Pre-compile check: {status} — {N} rules, {M} warnings')
+"
 
 # After output generation:
-mistaber_client.add_note("hll-encode", "Generated encoding artifacts: {artifact_count} files")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('hll-encode', 'Generated encoding artifacts: {artifact_count} files')
+"
 ```
 
 ### Source Chain — Log Reference Lookups
 If you look up existing ontology files, predicate definitions, or examples during encoding:
-```python
-mistaber_client.log_source_fetch("get_text", "{reference_looked_up}", "ontology")
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import log_source_fetch
+log_source_fetch('get_text', '{reference_looked_up}', 'ontology')
+"
 ```
 
 ## Phase A: Encoding Context Initialization
@@ -667,23 +713,26 @@ Before requesting human approval, verify:
 
 After verifying ALL items above, update state. **Include metadata with rulesCount and worlds** so the dashboard CurrentPhaseCard renders correctly:
 
-```python
-# Collect actual counts
+```bash
+# Collect actual counts and substitute into the command
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import update_phase, update_checkpoint
 rules_count = <total number of HLL rules generated>
-worlds_list = <list of world names, e.g. ["mechaber", "rema", "shach"]>
-
-mistaber_client.update_phase("hll-encode")
-mistaber_client.update_checkpoint("hll-encode",
-    status="pending_review",
+worlds_list = ['mechaber', 'rema', 'shach']  # example — use actual world names
+update_phase('hll-encode')
+update_checkpoint('hll-encode',
+    status='pending_review',
     artifacts=[
-        {"path": "mistaber/ontology/corpus/yd_{siman}/base.lp", "type": "lp", "size": 0},
-        {"path": "mistaber/ontology/worlds/mechaber.lp", "type": "lp", "size": 0},
-        {"path": "mistaber/ontology/worlds/rema.lp", "type": "lp", "size": 0},
-        {"path": ".mistaber-artifacts/encoding-report-YD-{siman}-{seif}.md", "type": "markdown", "size": 0},
-        {"path": ".mistaber-artifacts/encoding-mapping-YD-{siman}-{seif}.yaml", "type": "yaml", "size": 0},
+        {'path': 'mistaber/ontology/corpus/yd_{siman}/base.lp', 'type': 'lp', 'size': 0},
+        {'path': 'mistaber/ontology/worlds/mechaber.lp', 'type': 'lp', 'size': 0},
+        {'path': 'mistaber/ontology/worlds/rema.lp', 'type': 'lp', 'size': 0},
+        {'path': '.mistaber-artifacts/encoding-report-YD-{siman}-{seif}.md', 'type': 'markdown', 'size': 0},
+        {'path': '.mistaber-artifacts/encoding-mapping-YD-{siman}-{seif}.yaml', 'type': 'yaml', 'size': 0},
     ],
-    metadata={"rulesCount": rules_count, "worlds": worlds_list},
+    metadata={'rulesCount': rules_count, 'worlds': worlds_list},
 )
+"
 ```
 
 ## Additional Resources

@@ -1,8 +1,11 @@
 # dashboard/backend/app/graphql/resolvers/ontology.py
 """Resolvers for ontology queries."""
 
+import logging
 from pathlib import Path
 from typing import List, Optional
+
+logger = logging.getLogger(__name__)
 
 from app.graphql.types.ontology import (
     ConstraintNode,
@@ -74,7 +77,7 @@ def get_predicates(
         return predicates
 
     except Exception:
-        # Gracefully handle cases where registry is unavailable
+        logger.exception("Failed to load predicates from vocabulary registry")
         return []
 
 
@@ -115,6 +118,7 @@ def get_predicate(name: str, worktree_path: Optional[str] = None) -> Optional[Pr
         )
 
     except Exception:
+        logger.exception("Failed to get predicate: %s", name)
         return None
 
 
@@ -222,7 +226,7 @@ def get_ontology_graph(worktree_path: Optional[str] = None) -> OntologyGraph:
         )
 
     except Exception:
-        # Return empty graph on error
+        logger.exception("Failed to extract ontology graph (worktree=%s)", worktree_path)
         return OntologyGraph(
             sorts=[],
             predicates=[],
@@ -277,6 +281,7 @@ def get_ontology_sort(name: str, worktree_path: Optional[str] = None) -> Optiona
         )
 
     except Exception:
+        logger.exception("Failed to get sort: %s", name)
         return None
 
 
@@ -316,4 +321,5 @@ def get_ontology_predicate_node(name: str, worktree_path: Optional[str] = None) 
         )
 
     except Exception:
+        logger.exception("Failed to get predicate node: %s", name)
         return None

@@ -22,10 +22,16 @@ Before invoking this skill:
 
 ## MANDATORY: Session State — Mark Phase Active
 
+> **Agent execution note:** All `mistaber_client` calls below are shown as `python3 -c "..."` bash commands. Run these directly in your terminal — do NOT write standalone Python scripts.
+
 **FIRST THING you must do before any other work in this skill:**
 
-```python
-mistaber_client.update_checkpoint("commit", status="in_progress")
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import update_checkpoint
+update_checkpoint('commit', status='in_progress')
+"
 ```
 
 This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
@@ -35,40 +41,72 @@ This updates the dashboard to show this phase is active. Failure to call this wi
 Throughout this phase, you MUST call the following `mistaber_client` API functions to keep the session dashboard populated. **Failure to make these calls leaves the dashboard empty.**
 
 ### Notes — Log Key Milestones
-```python
+```bash
 # At start:
-mistaber_client.add_note("commit", "Starting commit process for {seif_reference}")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('commit', 'Starting commit process for {seif_reference}')
+"
 
 # After pre-commit verification:
-mistaber_client.add_note("commit", "Pre-commit verification passed: all 4 checkpoints approved, final validation clean")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('commit', 'Pre-commit verification passed: all 4 checkpoints approved, final validation clean')
+"
 
 # After file organization:
-mistaber_client.add_note("commit", "Files organized: {N} files staged for commit")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('commit', 'Files organized: {N} files staged for commit')
+"
 
 # After artifact archival:
-mistaber_client.add_note("commit", "Artifacts archived to mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('commit', 'Artifacts archived to mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/')
+"
 
 # After manifest update:
-mistaber_client.add_note("commit", "Corpus manifest updated with new entry")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('commit', 'Corpus manifest updated with new entry')
+"
 
 # After git commit:
-mistaber_client.add_note("commit", "Git commit created: {commit_hash[:8]} — {N} files committed to {branch}")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('commit', 'Git commit created: {commit_hash[:8]} — {N} files committed to {branch}')
+"
 
 # After session finalization:
-mistaber_client.add_note("commit", "Session complete. Encoding permanently archived.")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('commit', 'Session complete. Encoding permanently archived.')
+"
 ```
 
 ## Phase A: Pre-Commit Verification
 
 ### Step 1: Verify All Checkpoints Cleared
 
-```python
-session = mistaber_client.get_state()
-
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import get_state
+session = get_state()
 required_checkpoints = ['corpus-prep', 'hll-encode', 'validate', 'review']
 for checkpoint in required_checkpoints:
     status = session['checkpoints'][checkpoint]['status']
-    assert status == 'approved', f"Checkpoint {checkpoint} not approved: {status}"
+    assert status == 'approved', f'Checkpoint {checkpoint} not approved: {status}'
+print('All checkpoints approved.')
+"
 ```
 
 ### Step 2: Final Validation Run
@@ -106,6 +144,21 @@ encoding_metadata:
 ```
 
 ## Phase B: File Organization
+
+> **CRITICAL:** All file operations in this phase MUST use the session worktree path, not the main repo root. The worktree path is where the agent's isolated copy of the codebase lives. Files written to the main repo root will NOT be visible in the session's file explorer.
+
+Resolve the worktree path **once** at the start of this phase and reuse it throughout:
+
+```bash
+# Get the worktree path from session state
+WORKTREE=$(python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import get_state
+state = get_state()
+print(state.get('worktree_path', '.') if state else '.')
+")
+echo "Worktree path: $WORKTREE"
+```
 
 ### Step 1: Ontology File Placement
 
@@ -202,10 +255,34 @@ validation:
 
 **MANDATORY:** You MUST copy ALL session artifacts from `.mistaber-artifacts/` to the permanent corpus archive location below. This is NOT optional — artifacts left only in `.mistaber-artifacts/` will be lost when the session is cleaned up.
 
-Move working artifacts to archive:
+**IMPORTANT:** Use the `$WORKTREE` variable resolved at the start of Phase B. Do NOT use bare relative paths — they resolve against the terminal's CWD, which may be the main repo root (`/app/`) instead of the session worktree.
+
+Archive artifacts to the worktree:
+
+```bash
+# Create the archive directory inside the worktree
+mkdir -p "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/tests/"
+
+# Copy all session artifacts to the permanent archive location
+cp .mistaber-artifacts/corpus-report*.md       "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
+cp .mistaber-artifacts/corpus-sources*.yaml    "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
+cp .mistaber-artifacts/corpus-chain*.mermaid   "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
+cp .mistaber-artifacts/encoding-report*.md     "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
+cp .mistaber-artifacts/encoding-mapping*.yaml  "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
+cp .mistaber-artifacts/validation-report*.md   "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
+cp .mistaber-artifacts/validation-results*.yaml "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
+cp .mistaber-artifacts/review-package*.md      "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
+cp .mistaber-artifacts/session-state*.yaml     "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
+
+# Copy test files
+cp .mistaber-artifacts/scenario_pos_*.lp       "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/tests/" 2>/dev/null || true
+cp .mistaber-artifacts/test_yd_*.py            "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/tests/" 2>/dev/null || true
+```
+
+Expected archive layout:
 
 ```
-mistaber/corpus/
+$WORKTREE/mistaber/corpus/
 └── yoreh_deah/
     └── siman_{siman}/
         └── seif_{seif}/
@@ -246,9 +323,12 @@ if index_path.exists():
 
 ### Step 1: Stage Files
 
-Stage only the relevant files:
+Stage only the relevant files. **You MUST `cd` into the worktree** so that `git add` operates on the correct repository:
 
 ```bash
+# Change into the worktree so git commands target the session's repo
+cd "$WORKTREE"
+
 # Stage ontology files (following actual codebase organization)
 git add mistaber/ontology/corpus/yd_{siman}/base.lp         # Shared definitions
 git add mistaber/ontology/corpus/yd_{siman}/manifest.yaml   # Siman manifest
@@ -347,14 +427,20 @@ yoreh_deah:
 
 Archive and reset session via the API client:
 
-```python
+```bash
 # Archive session state
-mistaber_client.archive_session(
-    archive_path=f"mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
-)
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import archive_session
+archive_session(archive_path='mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/')
+"
 
 # Reset for next encoding (clears API session state and local artifacts)
-mistaber_client.reset_session()
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import reset_session
+reset_session()
+"
 ```
 
 ```bash
@@ -482,21 +568,25 @@ The commit skill completes the encoding cycle:
 
 After verifying ALL items above, finalize the session:
 
-```python
-mistaber_client.update_phase("complete")
-mistaber_client.update_checkpoint("commit",
-    status="complete",
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import update_phase, update_checkpoint
+update_phase('complete')
+update_checkpoint('commit',
+    status='complete',
     artifacts=[
-        {"path": "mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/corpus-report.md", "type": "markdown", "size": 0},
-        {"path": "mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/encoding-report.md", "type": "markdown", "size": 0},
-        {"path": "mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/validation-report.md", "type": "markdown", "size": 0},
-        {"path": "mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/review-package.md", "type": "markdown", "size": 0},
+        {'path': 'mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/corpus-report.md', 'type': 'markdown', 'size': 0},
+        {'path': 'mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/encoding-report.md', 'type': 'markdown', 'size': 0},
+        {'path': 'mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/validation-report.md', 'type': 'markdown', 'size': 0},
+        {'path': 'mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/review-package.md', 'type': 'markdown', 'size': 0},
     ],
     metadata={
-        "commit_hash": "{hash}",
-        "files_committed": N,
+        'commit_hash': '{hash}',
+        'files_committed': N,
     },
 )
+"
 ```
 
 ## Additional Resources

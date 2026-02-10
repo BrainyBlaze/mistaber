@@ -393,7 +393,9 @@ export function SessionDetailView({ sessionId }: SessionDetailViewProps) {
               reference: sc.reference,
               tool: sc.tool,
             }))}
-            questions={session.questionsPending > 0 || session.questionsResolved > 0 ? [] : undefined}
+            questionCounts={session.questionsPending > 0 || session.questionsResolved > 0
+              ? { pending: session.questionsPending, resolved: session.questionsResolved }
+              : undefined}
           />
 
           {/* Bottom row: Dependencies + Notes */}

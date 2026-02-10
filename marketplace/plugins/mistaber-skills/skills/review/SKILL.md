@@ -21,10 +21,16 @@ Before invoking this skill:
 
 ## MANDATORY: Session State — Mark Phase Active
 
+> **Agent execution note:** All `mistaber_client` calls below are shown as `python3 -c "..."` bash commands. Run these directly in your terminal — do NOT write standalone Python scripts.
+
 **FIRST THING you must do before any other work in this skill:**
 
-```python
-mistaber_client.update_checkpoint("review", status="in_progress")
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import update_checkpoint
+update_checkpoint('review', status='in_progress')
+"
 ```
 
 This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
@@ -34,30 +40,62 @@ This updates the dashboard to show this phase is active. Failure to call this wi
 Throughout this phase, you MUST call the following `mistaber_client` API functions to keep the session dashboard populated. **Failure to make these calls leaves the dashboard empty.**
 
 ### Notes — Log Key Milestones
-```python
+```bash
 # At start:
-mistaber_client.add_note("review", "Starting review package assembly for {seif_reference}")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('review', 'Starting review package assembly for {seif_reference}')
+"
 
 # After executive summary:
-mistaber_client.add_note("review", "Executive summary drafted")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('review', 'Executive summary drafted')
+"
 
 # After source verification:
-mistaber_client.add_note("review", "Source verification: {verified}/{total} sources checked")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('review', 'Source verification: {verified}/{total} sources checked')
+"
 
 # After encoding review:
-mistaber_client.add_note("review", "Encoding review: {N} rules reviewed, {issues} issues found")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('review', 'Encoding review: {N} rules reviewed, {issues} issues found')
+"
 
 # After validation evidence:
-mistaber_client.add_note("review", "Validation evidence compiled: {test_count} tests, all passing")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('review', 'Validation evidence compiled: {test_count} tests, all passing')
+"
 
 # After halachic checklist:
-mistaber_client.add_note("review", "Halachic accuracy checklist: {completed}/{total} items verified")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('review', 'Halachic accuracy checklist: {completed}/{total} items verified')
+"
 
 # After technical checklist:
-mistaber_client.add_note("review", "Technical accuracy checklist: {completed}/{total} items verified")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('review', 'Technical accuracy checklist: {completed}/{total} items verified')
+"
 
 # After review package complete:
-mistaber_client.add_note("review", "Review package assembled and ready for human approval")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('review', 'Review package assembled and ready for human approval')
+"
 ```
 
 ## Review Package Assembly
@@ -470,20 +508,24 @@ Before marking review complete, human must confirm:
 
 After verifying ALL items above, update state. **Include metadata with checklistProgress** so the dashboard CurrentPhaseCard renders correctly:
 
-```python
-mistaber_client.update_phase("review")
-mistaber_client.update_checkpoint("review",
-    status="pending_review",
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import update_phase, update_checkpoint
+update_phase('review')
+update_checkpoint('review',
+    status='pending_review',
     artifacts=[
-        {"path": ".mistaber-artifacts/review-package-YD-{siman}-{seif}.md", "type": "markdown", "size": 0},
+        {'path': '.mistaber-artifacts/review-package-YD-{siman}-{seif}.md', 'type': 'markdown', 'size': 0},
     ],
     metadata={
-        "checklistProgress": {
-            "completed": <items_verified>,
-            "total": <total_items>,
+        'checklistProgress': {
+            'completed': <items_verified>,
+            'total': <total_items>,
         },
     },
 )
+"
 ```
 
 ## Additional Resources

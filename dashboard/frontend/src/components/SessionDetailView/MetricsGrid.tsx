@@ -61,10 +61,16 @@ export interface Question {
   resolvedAt?: string
 }
 
+export interface QuestionCounts {
+  pending: number
+  resolved: number
+}
+
 export interface MetricsGridProps {
   complexity?: ComplexityData
   sourceChain?: SourceFetch[]
   questions?: Question[]
+  questionCounts?: QuestionCounts
   onSefariaLinkClick?: (url: string) => void
   className?: string
 }
@@ -460,6 +466,7 @@ function SourceChainCard({
 
 interface QuestionsCardProps {
   data?: Question[]
+  counts?: QuestionCounts
   className?: string
 }
 
@@ -469,10 +476,11 @@ interface GroupedQuestions {
   resolved: Question[]
 }
 
-function QuestionsCard({ data, className }: QuestionsCardProps) {
+function QuestionsCard({ data, counts, className }: QuestionsCardProps) {
   const [expandedResolved, setExpandedResolved] = useState(false)
 
   const hasData = data && data.length > 0
+  const hasCounts = counts && (counts.pending > 0 || counts.resolved > 0)
 
   // Group questions by phase
   const groupedByPhase: GroupedQuestions[] = hasData
@@ -497,8 +505,12 @@ function QuestionsCard({ data, className }: QuestionsCardProps) {
       }))
     : []
 
-  const pendingCount = data?.filter((q) => q.status === 'pending').length ?? 0
-  const resolvedCount = data?.filter((q) => q.status === 'resolved').length ?? 0
+  const pendingCount = hasData
+    ? (data?.filter((q) => q.status === 'pending').length ?? 0)
+    : (counts?.pending ?? 0)
+  const resolvedCount = hasData
+    ? (data?.filter((q) => q.status === 'resolved').length ?? 0)
+    : (counts?.resolved ?? 0)
 
   return (
     <div className={cn('rounded-lg border bg-card p-3', className)}>
@@ -524,9 +536,28 @@ function QuestionsCard({ data, className }: QuestionsCardProps) {
         </div>
       </div>
 
-      {!hasData ? (
+      {!hasData && !hasCounts ? (
         <div className="mt-2 text-[13px] text-muted-foreground">
           No questions
+        </div>
+      ) : !hasData && hasCounts ? (
+        <div className="mt-2 space-y-2">
+          {pendingCount > 0 && (
+            <div className="flex items-center gap-2 rounded-md bg-amber-500/10 px-2 py-1.5">
+              <AlertCircle className="size-3.5 text-amber-500 shrink-0" />
+              <span className="text-[12px] text-amber-400">
+                {pendingCount} pending question{pendingCount !== 1 ? 's' : ''} awaiting review
+              </span>
+            </div>
+          )}
+          {resolvedCount > 0 && (
+            <div className="flex items-center gap-2 rounded-md bg-muted/50 px-2 py-1.5">
+              <CheckCircle2 className="size-3.5 text-green-500 shrink-0" />
+              <span className="text-[12px] text-muted-foreground">
+                {resolvedCount} question{resolvedCount !== 1 ? 's' : ''} resolved
+              </span>
+            </div>
+          )}
         </div>
       ) : (
         <ScrollArea className="mt-2 h-[140px]">
@@ -648,6 +679,7 @@ export function MetricsGrid({
   complexity,
   sourceChain,
   questions,
+  questionCounts,
   onSefariaLinkClick,
   className,
 }: MetricsGridProps) {
@@ -660,7 +692,7 @@ export function MetricsGrid({
     >
       <ComplexityCard data={complexity} />
       <SourceChainCard data={sourceChain} onLinkClick={onSefariaLinkClick} />
-      <QuestionsCard data={questions} />
+      <QuestionsCard data={questions} counts={questionCounts} />
     </div>
   )
 }

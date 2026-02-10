@@ -20,10 +20,16 @@ Before invoking this skill:
 
 ## MANDATORY: Session State — Mark Phase Active
 
+> **Agent execution note:** All `mistaber_client` calls below are shown as `python3 -c "..."` bash commands. Run these directly in your terminal — do NOT write standalone Python scripts.
+
 **FIRST THING you must do before any other work in this skill:**
 
-```python
-mistaber_client.update_checkpoint("corpus-prep", status="in_progress")
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import update_checkpoint
+update_checkpoint('corpus-prep', status='in_progress')
+"
 ```
 
 This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
@@ -34,58 +40,102 @@ Throughout this phase, you MUST call the following `mistaber_client` API functio
 
 ### Source Chain — Log EVERY Sefaria Fetch
 After **every** Sefaria MCP tool call, immediately log it:
-```python
+```bash
 # After get_text:
-mistaber_client.log_source_fetch("get_text", "Shulchan Arukh, Yoreh De'ah {siman}:{seif}", "primary")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import log_source_fetch
+log_source_fetch('get_text', 'Shulchan Arukh, Yoreh De\'ah {siman}:{seif}', 'primary')
+"
 
 # After get_links_between_texts:
-mistaber_client.log_source_fetch("get_links", "{source_ref} → {target_ref}", "commentary")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import log_source_fetch
+log_source_fetch('get_links', '{source_ref} → {target_ref}', 'commentary')
+"
 
 # After text_search or english_semantic_search:
-mistaber_client.log_source_fetch("search", "{search_query}", "search")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import log_source_fetch
+log_source_fetch('search', '{search_query}', 'search')
+"
 ```
 
 ### Notes — Log Key Milestones
-```python
+```bash
 # At start:
-mistaber_client.add_note("corpus-prep", "Starting corpus preparation for {seif_reference}")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('corpus-prep', 'Starting corpus preparation for {seif_reference}')
+"
 
 # After primary text fetched:
-mistaber_client.add_note("corpus-prep", "Fetched primary text: {ref} ({word_count} words)")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('corpus-prep', 'Fetched primary text: {ref} ({word_count} words)')
+"
 
 # After commentaries complete:
-mistaber_client.add_note("corpus-prep", "Fetched {N} commentaries: {names}")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('corpus-prep', 'Fetched {N} commentaries: {names}')
+"
 
 # After derivation chain built:
-mistaber_client.add_note("corpus-prep", "Built derivation chain: {chain_depth} levels, {total_sources} sources")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('corpus-prep', 'Built derivation chain: {chain_depth} levels, {total_sources} sources')
+"
 
 # After gap analysis:
-mistaber_client.add_note("corpus-prep", "Gap analysis: {gaps_found} gaps identified, {gaps_resolved} resolved")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('corpus-prep', 'Gap analysis: {gaps_found} gaps identified, {gaps_resolved} resolved')
+"
 
 # After artifacts generated:
-mistaber_client.add_note("corpus-prep", "Generated artifacts: corpus-report, corpus-sources, corpus-chain")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('corpus-prep', 'Generated artifacts: corpus-report, corpus-sources, corpus-chain')
+"
 ```
 
 ### Complexity — After Analysis
-```python
-mistaber_client.update_complexity(
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import update_complexity
+update_complexity(
     score=N,  # 1-10 overall complexity
     factors={
-        "machloket": N,        # 0-10: Number and complexity of disputes
-        "depth": N,            # 0-10: Derivation chain depth
-        "chain": N,            # 0-10: Length of source chain
-        "crossRefs": N,        # 0-10: Cross-references to other simanim
-        "novelPredicates": N,  # 0-10: New predicates needed
+        'machloket': N,        # 0-10: Number and complexity of disputes
+        'depth': N,            # 0-10: Derivation chain depth
+        'chain': N,            # 0-10: Length of source chain
+        'crossRefs': N,        # 0-10: Cross-references to other simanim
+        'novelPredicates': N,  # 0-10: New predicates needed
     }
 )
+"
 ```
 
 ### Dependencies — After Identifying Cross-References
-```python
-mistaber_client.update_dependencies(
-    required=["YD:{siman}:{seif}", ...],   # Seifim this encoding depends on
-    optional=["YD:{other}:{seif}", ...],   # Related but not required
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import update_dependencies
+update_dependencies(
+    required=['YD:{siman}:{seif}'],   # Seifim this encoding depends on
+    optional=['YD:{other}:{seif}'],   # Related but not required
 )
+"
 ```
 
 ## Phase A: Reference Resolution & Validation
@@ -565,16 +615,20 @@ Before requesting human approval, verify:
 
 After verifying ALL items above, update state:
 
-```python
-mistaber_client.update_phase("corpus-prep")
-mistaber_client.update_checkpoint("corpus-prep",
-    status="pending_review",
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import update_phase, update_checkpoint
+update_phase('corpus-prep')
+update_checkpoint('corpus-prep',
+    status='pending_review',
     artifacts=[
-        {"path": ".mistaber-artifacts/corpus-report-YD-{siman}-{seif}.md", "type": "markdown", "size": 0},
-        {"path": ".mistaber-artifacts/corpus-sources-YD-{siman}-{seif}.yaml", "type": "yaml", "size": 0},
-        {"path": ".mistaber-artifacts/corpus-chain-YD-{siman}-{seif}.mermaid", "type": "mermaid", "size": 0},
+        {'path': '.mistaber-artifacts/corpus-report-YD-{siman}-{seif}.md', 'type': 'markdown', 'size': 0},
+        {'path': '.mistaber-artifacts/corpus-sources-YD-{siman}-{seif}.yaml', 'type': 'yaml', 'size': 0},
+        {'path': '.mistaber-artifacts/corpus-chain-YD-{siman}-{seif}.mermaid', 'type': 'mermaid', 'size': 0},
     ],
 )
+"
 ```
 
 ## Additional Resources

@@ -33,7 +33,7 @@ class StatusUpdate(BaseModel):
 class CheckpointUpdate(BaseModel):
     status: Optional[str] = None
     approved_by: Optional[str] = None
-    artifacts: Optional[dict] = None
+    artifacts: Optional[list] = None
     test_results: Optional[dict] = None
     compile_results: Optional[dict] = None
     metadata: Optional[dict] = None

@@ -259,6 +259,8 @@ mistaber_client.update_checkpoint("commit", status="in_progress")
 
 Only after all 4 checkpoints are approved.
 
+> **CRITICAL — Worktree Paths:** The commit skill archives artifacts and stages files for git. All file operations (copying artifacts, `git add`, `git commit`) MUST target the session worktree, not the main repo root. The commit skill explains how to resolve the worktree path from session state. Read it carefully before proceeding.
+
 ## Critical Rules
 
 1. **YOU drive the pipeline** — do not spawn an encoding agent or orchestrator

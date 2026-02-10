@@ -26,10 +26,16 @@ Before invoking this skill:
 
 ## MANDATORY: Session State — Mark Phase Active
 
+> **Agent execution note:** All `mistaber_client` calls below are shown as `python3 -c "..."` bash commands. Run these directly in your terminal — do NOT write standalone Python scripts.
+
 **FIRST THING you must do before any other work in this skill:**
 
-```python
-mistaber_client.update_checkpoint("validate", status="in_progress")
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import update_checkpoint
+update_checkpoint('validate', status='in_progress')
+"
 ```
 
 This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
@@ -39,27 +45,55 @@ This updates the dashboard to show this phase is active. Failure to call this wi
 Throughout this phase, you MUST call the following `mistaber_client` API functions to keep the session dashboard populated. **Failure to make these calls leaves the dashboard empty.**
 
 ### Notes — Log Key Milestones
-```python
+```bash
 # At start:
-mistaber_client.add_note("validate", "Starting validation for {seif_reference}")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('validate', 'Starting validation for {seif_reference}')
+"
 
 # After compilation:
-mistaber_client.add_note("validate", "Compilation: {SAT/UNSAT} — {N} rules loaded, {M} atoms grounded")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('validate', 'Compilation: {SAT/UNSAT} — {N} rules loaded, {M} atoms grounded')
+"
 
 # After semantic checks:
-mistaber_client.add_note("validate", "Semantic checks: {passed}/{total} passed")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('validate', 'Semantic checks: {passed}/{total} passed')
+"
 
 # After behavioral tests:
-mistaber_client.add_note("validate", "Behavioral tests: {passed}p {failed}f {skipped}s")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('validate', 'Behavioral tests: {passed}p {failed}f {skipped}s')
+"
 
 # After test file generation:
-mistaber_client.add_note("validate", "Generated test files: {N} .lp scenarios, {M} .py tests")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('validate', 'Generated test files: {N} .lp scenarios, {M} .py tests')
+"
 
 # After query verification:
-mistaber_client.add_note("validate", "Query verification: {N} queries tested, all consistent")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('validate', 'Query verification: {N} queries tested, all consistent')
+"
 
 # After report generation:
-mistaber_client.add_note("validate", "Validation report generated with {total_checks} total checks")
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('validate', 'Validation report generated with {total_checks} total checks')
+"
 ```
 
 ## Phase A: Compilation Validation
@@ -578,24 +612,28 @@ Before requesting human approval, verify:
 
 After verifying ALL items above, update state. **Include test_results and compile_results** so the dashboard CurrentPhaseCard renders correctly:
 
-```python
-mistaber_client.update_phase("validate")
-mistaber_client.update_checkpoint("validate",
-    status="pending_review",
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import update_phase, update_checkpoint
+update_phase('validate')
+update_checkpoint('validate',
+    status='pending_review',
     artifacts=[
-        {"path": ".mistaber-artifacts/validation-report-YD-{siman}-{seif}.md", "type": "markdown", "size": 0},
-        {"path": ".mistaber-artifacts/tests/scenario_pos_{siman}_{seif}.lp", "type": "lp", "size": 0},
-        {"path": ".mistaber-artifacts/tests/test_yd_{siman}_{seif}.py", "type": "python", "size": 0},
+        {'path': '.mistaber-artifacts/validation-report-YD-{siman}-{seif}.md', 'type': 'markdown', 'size': 0},
+        {'path': '.mistaber-artifacts/tests/scenario_pos_{siman}_{seif}.lp', 'type': 'lp', 'size': 0},
+        {'path': '.mistaber-artifacts/tests/test_yd_{siman}_{seif}.py', 'type': 'python', 'size': 0},
     ],
     test_results={
-        "passed": <actual_passed_count>,
-        "failed": <actual_failed_count>,
-        "skipped": <actual_skipped_count>,
+        'passed': <actual_passed_count>,
+        'failed': <actual_failed_count>,
+        'skipped': <actual_skipped_count>,
     },
     compile_results={
-        "status": "<SAT or UNSAT>",
+        'status': '<SAT or UNSAT>',
     },
 )
+"
 ```
 
 ## Additional Resources
