@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 """
-Session Initialization Hook
+Worktree Environment Initialization Hook
 
 Event: SessionStart
-Purpose: Load workflow state, inject context about current phase and pending checkpoints.
+Purpose: Validate worktree environment and inject phase context.
 
 This hook runs at the start of every Claude Code session and:
-1. Queries the dashboard API for session state
-2. Loads current workflow state
-3. Outputs reminder about workflow rules
-4. Injects context about pending work
+1. Validates WORKTREE_PATH is set and the directory structure is correct
+2. Creates .mistaber-artifacts/tests/ if missing
+3. Queries the dashboard API for session state
+4. Injects comprehensive phase context as additionalContext
 """
 
 import json
 import os
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "lib"))
 
@@ -32,12 +33,39 @@ def load_session_state() -> dict | None:
     try:
         state = mistaber_client.get_state()
         if state and "checkpoints" in state:
-            # Convert list to dict keyed by phase for format_checkpoint_status
             if isinstance(state["checkpoints"], list):
                 state["checkpoints"] = {cp["phase"]: cp for cp in state["checkpoints"]}
         return state
-    except Exception as e:
-        return {"exists": True, "parse_error": str(e)}
+    except Exception:
+        return None
+
+
+def validate_worktree(worktree: str) -> list[str]:
+    """Validate the worktree directory structure. Returns list of issues."""
+    issues = []
+    wt = Path(worktree)
+
+    if not wt.exists():
+        issues.append(f"WORKTREE_PATH does not exist: {worktree}")
+        return issues
+
+    # Check required subdirectories
+    ontology_dir = wt / "mistaber" / "ontology"
+    if not ontology_dir.exists():
+        issues.append(f"Missing ontology directory: {ontology_dir}")
+
+    corpus_dir = wt / "mistaber" / "corpus"
+    if not corpus_dir.exists():
+        issues.append(f"Missing corpus directory: {corpus_dir}")
+
+    return issues
+
+
+def ensure_artifacts_dir(worktree: str) -> None:
+    """Create .mistaber-artifacts/tests/ if missing."""
+    wt = Path(worktree) if worktree else Path(".")
+    artifacts_tests = wt / ".mistaber-artifacts" / "tests"
+    artifacts_tests.mkdir(parents=True, exist_ok=True)
 
 
 def format_checkpoint_status(checkpoints: dict) -> str:
@@ -50,50 +78,110 @@ def format_checkpoint_status(checkpoints: dict) -> str:
         status = data.get("status", "not_started")
 
         if status == "approved":
-            icon = "✅"
+            icon = "[OK]"
         elif status == "pending_review":
-            icon = "⏳"
+            icon = "[PENDING]"
+        elif status == "in_progress":
+            icon = "[ACTIVE]"
         else:
-            icon = "◻️"
+            icon = "[  ]"
 
         lines.append(f"  {icon} {checkpoint}: {status}")
 
     return "\n".join(lines)
 
 
+def get_phase_guidance(phase: str) -> str:
+    """Get phase-specific guidance text."""
+    guidance = {
+        "corpus_prep": (
+            "CORPUS-PREP PHASE: Fetch Sefaria sources, build corpus-sources.yaml.\n"
+            "- Use MCP Sefaria tools for text retrieval\n"
+            "- Log every fetch via mistaber_client.log_source_fetch()\n"
+            "- Ask the user questions via AskUserQuestion tool (not YAML files)\n"
+            "- All artifacts go in .mistaber-artifacts/"
+        ),
+        "hll_encode": (
+            "HLL-ENCODE PHASE: Write .lp rules encoding the halakhic logic.\n"
+            "- Use predicates from the vocabulary registry\n"
+            "- Every rule needs @makor attribution\n"
+            "- Write .lp files to $WORKTREE/mistaber/ontology/\n"
+            "- Use mistaber CLI to validate: mistaber analyze <file>"
+        ),
+        "validate": (
+            "VALIDATE PHASE: Test the encoding with queries and unit tests.\n"
+            "- Use `mistaber query` and `mistaber analyze` (NOT raw clingo)\n"
+            "- Create .lp scenario files in .mistaber-artifacts/tests/\n"
+            "- Create test_*.py pytest files in .mistaber-artifacts/tests/\n"
+            "- MANDATORY: at least one .lp and one test_*.py before checkpoint"
+        ),
+        "review": (
+            "REVIEW PHASE: Present encoding for human review.\n"
+            "- Use AskUserQuestion for each review checklist item\n"
+            "- Generate review-package.md in .mistaber-artifacts/\n"
+            "- Wait for human approval before proceeding"
+        ),
+        "commit": (
+            "COMMIT PHASE: Archive artifacts and commit to worktree.\n"
+            "- Copy from .mistaber-artifacts/ to $WORKTREE/mistaber/corpus/\n"
+            "- Do NOT copy to the main repo — stay in your worktree\n"
+            "- Git add, commit, and push from the worktree"
+        ),
+    }
+    return guidance.get(phase, "")
+
+
 def main():
     """Main hook execution."""
-    session = load_session_state()
-
     output = {
-        "continue": True,  # Always continue - this is informational
+        "continue": True,
         "message": "",
     }
 
+    worktree = os.environ.get("WORKTREE_PATH", "")
     messages = []
 
-    if session is None:
-        # No active session
+    # ── WORKTREE VALIDATION ─────────────────────────────────────────
+
+    if worktree:
+        issues = validate_worktree(worktree)
+        if issues:
+            messages.append(
+                "WORKTREE VALIDATION WARNINGS:\n"
+                + "\n".join(f"  - {issue}" for issue in issues)
+            )
+
+        # Create artifacts directory
+        ensure_artifacts_dir(worktree)
+    else:
         messages.append(
-            "📋 **Mistaber Encoding Plugin Active**\n"
+            "NOTE: WORKTREE_PATH not set. Running outside a session worktree.\n"
+            "Path validation hooks will operate in permissive mode."
+        )
+
+    # ── SESSION STATE ───────────────────────────────────────────────
+
+    session = load_session_state()
+
+    if session is None:
+        messages.append(
+            "Mistaber Encoding Plugin Active\n"
             "No active encoding session found.\n"
             'To start encoding: "Prepare corpus for YD {siman}:{seif}"'
         )
-    elif "parse_error" in session:
-        messages.append(
-            f"⚠️ **Session State Warning**\nCould not load session state: {session['parse_error']}"
-        )
     else:
-        # Active session found
         current_phase = session.get("current_phase", "unknown")
         target_seif = session.get("target_seif", "unknown")
         checkpoints = session.get("checkpoints", {})
+        notes_count = len(session.get("notes", []))
+        chain_count = len(session.get("source_chain", []))
 
         messages.append(
-            f"📋 **Resuming Encoding Session**\n"
+            f"Resuming Encoding Session\n"
             f"Target: {target_seif}\n"
-            f"Current Phase: {current_phase}\n\n"
-            f"**Checkpoint Status:**\n"
+            f"Current Phase: {current_phase}\n"
+            f"Notes logged: {notes_count} | Source fetches: {chain_count}\n\n"
+            f"Checkpoint Status:\n"
             f"{format_checkpoint_status(checkpoints)}"
         )
 
@@ -101,21 +189,36 @@ def main():
         for checkpoint, data in checkpoints.items():
             if data.get("status") == "pending_review":
                 messages.append(
-                    f"\n⏳ **Action Required:** {checkpoint} checkpoint awaiting review"
+                    f"\nAction Required: {checkpoint} checkpoint awaiting human review"
                 )
                 break
 
-    # Add workflow rules reminder
+        # Phase-specific guidance
+        guidance = get_phase_guidance(current_phase)
+        if guidance:
+            messages.append(f"\n{guidance}")
+
+        # Worktree reminder
+        if worktree:
+            messages.append(
+                f"\nWorktree: {worktree}\n"
+                f"All file writes MUST stay within this worktree."
+            )
+
+    # ── WORKFLOW RULES ──────────────────────────────────────────────
+
     messages.append(
-        "\n**Workflow Rules:**\n"
-        "• Cannot write .lp files until corpus-prep approved\n"
-        "• Cannot commit until review approved\n"
-        "• All rules require @makor attribution"
+        "\nWorkflow Rules:\n"
+        "- Cannot write .lp files until corpus-prep approved\n"
+        "- Cannot commit until review approved\n"
+        "- All rules require @makor attribution\n"
+        "- Use mistaber CLI / MistaberEngine API (NOT raw clingo)\n"
+        "- Use mistaber_client for dashboard updates (NOT raw HTTP)\n"
+        "- Copy artifacts to $WORKTREE/mistaber/corpus/ (NOT main repo)"
     )
 
     output["message"] = "\n".join(messages)
 
-    # Output as JSON for hook system
     print(json.dumps(output))
     return 0
 

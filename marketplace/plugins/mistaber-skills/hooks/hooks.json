@@ -1,5 +1,5 @@
 {
-  "description": "Mistaber encoding workflow enforcement hooks",
+  "description": "Mistaber encoding workflow enforcement hooks — defense-in-depth agent control",
   "hooks": {
     "SessionStart": [
       {
@@ -13,6 +13,16 @@
       }
     ],
     "PreToolUse": [
+      {
+        "matcher": "Read|Write|Edit|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "TOOL_NAME=\"$TOOL_NAME\" python3 ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/path-validator.py \"$TOOL_INPUT\"",
+            "timeout": 5000
+          }
+        ]
+      },
       {
         "matcher": "Write|Edit",
         "hooks": [
@@ -48,7 +58,22 @@
         "hooks": [
           {
             "type": "command",
+            "command": "TOOL_NAME=\"$TOOL_NAME\" python3 ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/path-validator.py \"$TOOL_INPUT\"",
+            "timeout": 5000
+          },
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/command-sandbox.py \"$TOOL_INPUT\"",
+            "timeout": 5000
+          },
+          {
+            "type": "command",
             "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/clingo-guard.py \"$TOOL_INPUT\"",
+            "timeout": 5000
+          },
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/git-commit-guard.py \"$TOOL_INPUT\"",
             "timeout": 5000
           }
         ]
@@ -59,16 +84,6 @@
           {
             "type": "command",
             "command": "TOOL_NAME=\"$TOOL_NAME\" python3 ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/clingo-guard.py \"$TOOL_INPUT\"",
-            "timeout": 5000
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/git-commit-guard.py \"$TOOL_INPUT\"",
             "timeout": 5000
           }
         ]
@@ -92,6 +107,11 @@
             "type": "command",
             "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/validation-handler.py \"$TOOL_OUTPUT\"",
             "timeout": 5000
+          },
+          {
+            "type": "command",
+            "command": "TOOL_INPUT=\"$TOOL_INPUT\" python3 ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/dashboard-update-tracker.py \"$TOOL_OUTPUT\"",
+            "timeout": 5000
           }
         ]
       }
@@ -102,7 +122,7 @@
           {
             "type": "command",
             "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/checkpoint-enforcement.py",
-            "timeout": 5000
+            "timeout": 10000
           }
         ]
       }
