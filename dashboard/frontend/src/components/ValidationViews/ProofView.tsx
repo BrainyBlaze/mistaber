@@ -24,7 +24,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
-import { useExplainMutation } from "@/hooks/useEngine"
+import { useExplainAtom } from "@/hooks/useGraphQL"
 
 export interface ProofNode {
   type: "goal" | "rule" | "fact" | "source"
@@ -36,6 +36,8 @@ export interface ProofNode {
 
 interface ProofViewProps {
   atom: string | null
+  world?: string
+  worktreePath?: string
 }
 
 function LoadingSkeleton() {
@@ -296,21 +298,24 @@ function TreeNode({
   )
 }
 
-export function ProofView({ atom }: ProofViewProps) {
-  const { mutate, isPending, isError, data, reset } = useExplainMutation()
+export function ProofView({ atom, world, worktreePath }: ProofViewProps) {
+  const { mutate, isPending, isError, data, reset } = useExplainAtom()
 
   // Fetch data on mount and when atom changes
   useEffect(() => {
     if (atom) {
-      mutate({ atom })
+      mutate({ atom, world, worktreePath })
     }
-  }, [atom, mutate])
+  }, [atom, world, worktreePath, mutate])
+
+  // Unwrap the GraphQL response
+  const explainData = data?.explainAtom
 
   // Compute tree and all node IDs
   const tree = useMemo(() => {
-    if (!data?.tree) return null
-    return transformApiTree(data.tree as Record<string, unknown>)
-  }, [data])
+    if (!explainData?.tree) return null
+    return transformApiTree(explainData.tree as Record<string, unknown>)
+  }, [explainData])
 
   const allNodeIds = useMemo(() => {
     if (!tree) return []
@@ -319,16 +324,18 @@ export function ProofView({ atom }: ProofViewProps) {
 
   // Create stable key for the tree to reset state when data changes
   const treeKey = useMemo(() => {
-    return data?.tree ? JSON.stringify(data.tree).slice(0, 100) : ""
-  }, [data])
+    return explainData?.tree ? JSON.stringify(explainData.tree).slice(0, 100) : ""
+  }, [explainData])
 
   return (
     <ProofViewContent
       key={treeKey}
       atom={atom}
+      world={world}
+      worktreePath={worktreePath}
       tree={tree}
       allNodeIds={allNodeIds}
-      data={data}
+      explainData={explainData}
       isPending={isPending}
       isError={isError}
       reset={reset}
@@ -339,20 +346,24 @@ export function ProofView({ atom }: ProofViewProps) {
 
 interface ProofViewContentProps {
   atom: string | null
+  world?: string
+  worktreePath?: string
   tree: ProofNode | null
   allNodeIds: string[]
-  data: ReturnType<typeof useExplainMutation>["data"]
+  explainData: { holds: boolean; method: string; error: string | null } | undefined
   isPending: boolean
   isError: boolean
-  reset: ReturnType<typeof useExplainMutation>["reset"]
-  mutate: ReturnType<typeof useExplainMutation>["mutate"]
+  reset: ReturnType<typeof useExplainAtom>["reset"]
+  mutate: ReturnType<typeof useExplainAtom>["mutate"]
 }
 
 function ProofViewContent({
   atom,
+  world,
+  worktreePath,
   tree,
   allNodeIds,
-  data,
+  explainData,
   isPending,
   isError,
   reset,
@@ -367,9 +378,9 @@ function ProofViewContent({
   const handleRetry = useCallback(() => {
     if (atom) {
       reset()
-      mutate({ atom })
+      mutate({ atom, world, worktreePath })
     }
-  }, [atom, mutate, reset])
+  }, [atom, world, worktreePath, mutate, reset])
 
   const handleToggle = useCallback((path: string) => {
     setExpandedNodes((prev) => {
@@ -400,7 +411,7 @@ function ProofViewContent({
 
   // Show no derivation state when tree is null
   if (!tree) {
-    return <NoDerivationState holds={data?.holds ?? false} />
+    return <NoDerivationState holds={explainData?.holds ?? false} />
   }
 
   const handleExpandAll = () => {

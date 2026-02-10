@@ -920,6 +920,21 @@ export const RUN_SESSION_TEST_MUTATION = `
   }
 `
 
+export const EXPLAIN_ATOM_MUTATION = `
+  mutation ExplainAtom($atom: String!, $world: String, $worktreePath: String) {
+    explainAtom(atom: $atom, world: $world, worktreePath: $worktreePath) {
+      atom
+      world
+      holds
+      usingXclingo
+      tree
+      textTree
+      method
+      error
+    }
+  }
+`
+
 export const ONTOLOGY_GRAPH_QUERY = `
   query OntologyGraph($worktreePath: String) {
     ontologyGraph(worktreePath: $worktreePath) {
@@ -1066,6 +1081,22 @@ export interface SessionTestsQueryResponse {
 
 export interface RunSessionTestMutationResponse {
   runSessionTest: SessionTestResult
+}
+
+// Explain types
+export interface ExplainResult {
+  atom: string
+  world: string
+  holds: boolean
+  usingXclingo: boolean
+  tree: Record<string, unknown> | null
+  textTree: string | null
+  method: string
+  error: string | null
+}
+
+export interface ExplainAtomMutationResponse {
+  explainAtom: ExplainResult
 }
 
 export interface OntologyGraphQueryResponse {

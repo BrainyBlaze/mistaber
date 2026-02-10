@@ -30,6 +30,7 @@ import {
   RUN_TEST_MODULE_MUTATION,
   SESSION_TESTS_QUERY,
   RUN_SESSION_TEST_MUTATION,
+  EXPLAIN_ATOM_MUTATION,
   ONTOLOGY_GRAPH_QUERY,
   type HealthQueryResponse,
   type SessionsQueryResponse,
@@ -53,6 +54,8 @@ import {
   type RunTestModuleMutationResponse,
   type SessionTestsQueryResponse,
   type RunSessionTestMutationResponse,
+  type ExplainAtomMutationResponse,
+  type ExplainResult,
   type OntologyGraphQueryResponse,
   type GqlSession,
   type GqlPredicate,
@@ -413,6 +416,21 @@ export function useRunSessionTest() {
   })
 }
 
+/**
+ * Explain an atom using xclingo derivation traces.
+ * Supports session-aware ontology via worktreePath.
+ */
+export function useExplainAtom() {
+  return useMutation({
+    mutationFn: ({ atom, world, worktreePath }: { atom: string; world?: string; worktreePath?: string }) =>
+      executeQuery<ExplainAtomMutationResponse>(EXPLAIN_ATOM_MUTATION, {
+        atom,
+        world,
+        worktreePath,
+      }),
+  })
+}
+
 // =============================================================================
 // Convenience Types (re-exported for consumers)
 // =============================================================================
@@ -427,6 +445,7 @@ export type {
   TestFile,
   TestResult,
   TestSuiteResult,
+  ExplainResult,
 }
 
 // Also re-export ontology graph types for the visualizer

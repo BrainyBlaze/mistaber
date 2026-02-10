@@ -26,6 +26,32 @@ class QueryResult:
 
 
 @strawberry.type
+class DerivationNode:
+    """A node in an xclingo derivation tree."""
+
+    atom: str
+    rule: Optional[str] = None
+    label: Optional[str] = None
+    world: Optional[str] = None
+    makor: Optional[str] = None
+    children: Optional[List["DerivationNode"]] = None
+
+
+@strawberry.type
+class ExplainResult:
+    """Result of explaining an atom via xclingo."""
+
+    atom: str
+    world: str
+    holds: bool
+    using_xclingo: bool
+    tree: Optional[strawberry.scalars.JSON] = None
+    text_tree: Optional[str] = None
+    method: str = "unknown"
+    error: Optional[str] = None
+
+
+@strawberry.type
 class TestAssertion:
     """A single assertion in a test result."""
 

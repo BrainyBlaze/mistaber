@@ -5,7 +5,7 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from app.graphql.types.query import Atom, QueryResult
+from app.graphql.types.query import Atom, ExplainResult, QueryResult
 
 # Default ontology path for the engine
 DEFAULT_ONTOLOGY_PATH = (
@@ -94,6 +94,75 @@ def execute_query(pattern: str, world: Optional[str] = None) -> QueryResult:
         solve_time=solve_time,
         warnings=warnings,
     )
+
+
+def explain_atom(
+    atom: str,
+    world: Optional[str] = None,
+    worktree_path: Optional[str] = None,
+) -> ExplainResult:
+    """
+    Explain why an atom holds using xclingo derivation traces.
+
+    Args:
+        atom: The atom to explain (e.g., "holds(issur(achiila,X),mechaber)")
+        world: World context (defaults to "base")
+        worktree_path: Optional worktree path for session-aware ontology
+
+    Returns:
+        ExplainResult with derivation tree, text representation, and metadata
+    """
+    world = world or "base"
+
+    try:
+        from mistaber.engine.engine import MistaberEngine
+
+        ontology_path = (
+            Path(worktree_path) / "mistaber" / "ontology"
+            if worktree_path
+            else DEFAULT_ONTOLOGY_PATH
+        )
+        if not ontology_path.exists():
+            return ExplainResult(
+                atom=atom,
+                world=world,
+                holds=False,
+                using_xclingo=False,
+                method="error",
+                error=f"Ontology path not found: {ontology_path}",
+            )
+
+        engine = MistaberEngine(ontology_path=ontology_path, default_world=world)
+        result = engine.explain(atom, world=world)
+
+        return ExplainResult(
+            atom=atom,
+            world=result.get("world", world),
+            holds=result.get("holds", False) if "holds" in result else bool(result.get("derivation")),
+            using_xclingo=result.get("using_xclingo", False),
+            tree=result.get("derivation"),
+            text_tree=result.get("tree"),
+            method="xclingo" if result.get("using_xclingo") else "fallback",
+        )
+
+    except ImportError as e:
+        return ExplainResult(
+            atom=atom,
+            world=world,
+            holds=False,
+            using_xclingo=False,
+            method="error",
+            error=f"Failed to import engine: {e}",
+        )
+    except Exception as e:
+        return ExplainResult(
+            atom=atom,
+            world=world,
+            holds=False,
+            using_xclingo=False,
+            method="error",
+            error=str(e),
+        )
 
 
 def execute_file(path: str) -> QueryResult:

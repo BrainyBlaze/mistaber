@@ -20,6 +20,7 @@ from app.graphql.resolvers.ontology import (
 )
 from app.graphql.resolvers.query import execute_file as _execute_file
 from app.graphql.resolvers.query import execute_query as _execute_query
+from app.graphql.resolvers.query import explain_atom as _explain_atom
 from app.graphql.resolvers.sefaria import get_sefaria_text as _get_sefaria_text
 from app.graphql.resolvers.session import (
     advance_phase as _advance_phase,
@@ -54,7 +55,7 @@ from app.graphql.types.ontology import (
     PredicateNodeGQL,
     SortNode,
 )
-from app.graphql.types.query import QueryResult
+from app.graphql.types.query import ExplainResult, QueryResult
 from app.graphql.types.sefaria import SefariaText
 from app.graphql.types.session import Session
 from app.graphql.types.session_tests import SessionTestFile, SessionTestResult
@@ -346,6 +347,26 @@ class Mutation:
             The updated session, or None if session not found/not owned
         """
         return await _advance_phase(info, session_id)
+
+    @strawberry.mutation
+    def explain_atom(
+        self,
+        atom: str,
+        world: Optional[str] = None,
+        worktree_path: Optional[str] = None,
+    ) -> ExplainResult:
+        """
+        Explain why an atom holds using xclingo derivation traces.
+
+        Args:
+            atom: The atom to explain (e.g., "holds(issur(achiila,X),mechaber)")
+            world: Optional world context (defaults to "base")
+            worktree_path: Optional worktree path for session-aware ontology
+
+        Returns:
+            ExplainResult with derivation tree and metadata
+        """
+        return _explain_atom(atom, world, worktree_path)
 
     # =========================================================================
     # Session Test Mutations
