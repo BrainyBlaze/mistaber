@@ -5,8 +5,6 @@ import logging
 from pathlib import Path
 from typing import List, Optional
 
-logger = logging.getLogger(__name__)
-
 from app.graphql.types.ontology import (
     ConstraintNode,
     EnumNode,
@@ -17,6 +15,8 @@ from app.graphql.types.ontology import (
     PredicateNodeGQL,
     SortNode,
 )
+
+logger = logging.getLogger(__name__)
 
 # Path to the vocabulary registry
 VOCABULARY_PATH = Path(__file__).parents[5] / "mistaber" / "dsl" / "vocabulary" / "base.yaml"

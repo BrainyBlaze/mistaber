@@ -168,6 +168,8 @@ async def get_session_tests(session_id: str) -> List[SessionTestFile]:
 
         return files
 
+    return []
+
 
 async def run_session_test(
     session_id: str, filename: str, *, timeout_seconds: Optional[int] = None
@@ -269,6 +271,14 @@ async def run_session_test(
         _write_sidecar(tests_dir, filename, test_result)
 
         return test_result
+
+    return SessionTestResult(
+        passed=False,
+        output="",
+        duration_ms=0,
+        error="Database unavailable",
+        ran_at=datetime.now(timezone.utc).isoformat(),
+    )
 
 
 def _parse_show_directives(file_path: Path) -> List[Tuple[str, int]]:
