@@ -165,6 +165,7 @@ def create_session_worktree(session_name: str, user_id: str) -> WorktreeInfo:
     mcp_source = Path("/app/.mcp.json")
     if mcp_source.exists():
         import shutil
+
         shutil.copy2(str(mcp_source), str(worktree_path / ".mcp.json"))
 
     return WorktreeInfo(

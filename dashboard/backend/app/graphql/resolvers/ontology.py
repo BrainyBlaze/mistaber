@@ -285,7 +285,9 @@ def get_ontology_sort(name: str, worktree_path: Optional[str] = None) -> Optiona
         return None
 
 
-def get_ontology_predicate_node(name: str, worktree_path: Optional[str] = None) -> Optional[PredicateNodeGQL]:
+def get_ontology_predicate_node(
+    name: str, worktree_path: Optional[str] = None
+) -> Optional[PredicateNodeGQL]:
     """
     Get a single predicate node by name (for graph visualization).
 

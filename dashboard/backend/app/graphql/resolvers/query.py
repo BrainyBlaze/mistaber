@@ -138,7 +138,9 @@ def explain_atom(
         return ExplainResult(
             atom=atom,
             world=result.get("world", world),
-            holds=result.get("holds", False) if "holds" in result else bool(result.get("derivation")),
+            holds=result.get("holds", False)
+            if "holds" in result
+            else bool(result.get("derivation")),
             using_xclingo=result.get("using_xclingo", False),
             tree=result.get("derivation"),
             text_tree=result.get("tree"),

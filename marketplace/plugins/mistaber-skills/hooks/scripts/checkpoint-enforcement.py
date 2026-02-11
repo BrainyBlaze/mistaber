@@ -214,9 +214,7 @@ def main():
         )
         for i, blocker in enumerate(blockers, 1):
             messages.append(f"  {i}. {blocker}")
-        messages.append(
-            "\nResolve these issues, then try stopping again."
-        )
+        messages.append("\nResolve these issues, then try stopping again.")
 
     if warnings:
         if blockers:

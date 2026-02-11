@@ -290,8 +290,7 @@ def _parse_show_directives(file_path: Path) -> List[Tuple[str, int]]:
     try:
         content = file_path.read_text(encoding="utf-8")
         return [
-            (m.group(1), int(m.group(2)))
-            for m in re.finditer(r"#show\s+(\w+)/(\d+)\s*\.", content)
+            (m.group(1), int(m.group(2))) for m in re.finditer(r"#show\s+(\w+)/(\d+)\s*\.", content)
         ]
     except Exception:
         return []

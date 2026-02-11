@@ -263,7 +263,9 @@ class Query:
         return get_ontology_sort(name, worktree_path)
 
     @strawberry.field
-    def ontology_predicate_node(self, name: str, worktree_path: Optional[str] = None) -> Optional[PredicateNodeGQL]:
+    def ontology_predicate_node(
+        self, name: str, worktree_path: Optional[str] = None
+    ) -> Optional[PredicateNodeGQL]:
         """
         Get a single predicate node for graph visualization.
 

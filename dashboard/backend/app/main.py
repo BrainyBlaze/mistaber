@@ -202,13 +202,19 @@ async def _capture_claude_session_id(session_id: str, worktree_path: str):
             except OSError:
                 pass
             if not project_dir:
-                logger.info(f"Capture attempt {attempt + 1}/12: No project dir (slug={worktree_slug})")
+                logger.info(
+                    f"Capture attempt {attempt + 1}/12: No project dir (slug={worktree_slug})"
+                )
                 continue
 
         # Find .jsonl files created AFTER the session started
-        session_files = sorted(project_dir.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)
+        session_files = sorted(
+            project_dir.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True
+        )
         if not session_files:
-            logger.info(f"Capture attempt {attempt + 1}/12: Dir exists but no .jsonl files in {project_dir.name}")
+            logger.info(
+                f"Capture attempt {attempt + 1}/12: Dir exists but no .jsonl files in {project_dir.name}"
+            )
             continue
 
         newest = session_files[0]
@@ -216,11 +222,15 @@ async def _capture_claude_session_id(session_id: str, worktree_path: str):
 
         # Only capture files created after we started looking (new sessions)
         if file_mtime < start_time - 5:
-            logger.info(f"Capture attempt {attempt + 1}/12: Only old session files (newest mtime={file_mtime:.0f}, start={start_time:.0f})")
+            logger.info(
+                f"Capture attempt {attempt + 1}/12: Only old session files (newest mtime={file_mtime:.0f}, start={start_time:.0f})"
+            )
             continue
 
         claude_sid = newest.stem
-        logger.info(f"Captured Claude session ID: {claude_sid} for session {session_id} (attempt {attempt + 1}/12)")
+        logger.info(
+            f"Captured Claude session ID: {claude_sid} for session {session_id} (attempt {attempt + 1}/12)"
+        )
 
         async with AsyncSessionLocal() as db:
             service = SessionService(db)
@@ -228,7 +238,9 @@ async def _capture_claude_session_id(session_id: str, worktree_path: str):
             await db.commit()
         return
 
-    logger.warning(f"Failed to capture Claude session ID for {session_id} after 12 attempts (2 minutes)")
+    logger.warning(
+        f"Failed to capture Claude session ID for {session_id} after 12 attempts (2 minutes)"
+    )
 
 
 @app.websocket("/ws/terminal/{session_id}")

@@ -47,7 +47,10 @@ def check_broad_rm(command: str) -> str | None:
     - rm -rf .mistaber-artifacts/ (relative, targeted cleanup)
     - rm -rf /home/dev/projects/mistaber/build (deep absolute path)
     """
-    match = re.search(r"\brm\s+(-[a-zA-Z]*f[a-zA-Z]*\s+-[a-zA-Z]*r[a-zA-Z]*|-[a-zA-Z]*r[a-zA-Z]*\s+-[a-zA-Z]*f[a-zA-Z]*|-[a-zA-Z]*rf[a-zA-Z]*|-[a-zA-Z]*fr[a-zA-Z]*)\s+(\S+)", command)
+    match = re.search(
+        r"\brm\s+(-[a-zA-Z]*f[a-zA-Z]*\s+-[a-zA-Z]*r[a-zA-Z]*|-[a-zA-Z]*r[a-zA-Z]*\s+-[a-zA-Z]*f[a-zA-Z]*|-[a-zA-Z]*rf[a-zA-Z]*|-[a-zA-Z]*fr[a-zA-Z]*)\s+(\S+)",
+        command,
+    )
     if not match:
         return None
 
@@ -69,25 +72,51 @@ def check_broad_rm(command: str) -> str | None:
 # Each tuple: (compiled regex, reason string)
 BLOCKED_PATTERNS = [
     # Permission changes
-    (re.compile(r"\bchmod\s+(-R\s+)?777\b"), "BLOCKED: chmod 777 is overly permissive — use specific permissions"),
-
+    (
+        re.compile(r"\bchmod\s+(-R\s+)?777\b"),
+        "BLOCKED: chmod 777 is overly permissive — use specific permissions",
+    ),
     # Remote code execution (curl/wget piped to shell)
-    (re.compile(r"\b(curl|wget)\b.*\|\s*(sh|bash|python3?)\b"), "BLOCKED: Piping downloaded content to a shell interpreter is unsafe"),
-
+    (
+        re.compile(r"\b(curl|wget)\b.*\|\s*(sh|bash|python3?)\b"),
+        "BLOCKED: Piping downloaded content to a shell interpreter is unsafe",
+    ),
     # Destructive git
-    (re.compile(r"\bgit\s+push\s+[^|]*(-f|--force)\b"), "BLOCKED: Force push can destroy remote history — use --force-with-lease or push normally"),
-    (re.compile(r"\bgit\s+reset\s+--hard\b"), "BLOCKED: git reset --hard discards all uncommitted changes"),
-    (re.compile(r"\bgit\s+clean\s+-f"), "BLOCKED: git clean -f permanently deletes untracked files"),
-    (re.compile(r"\bgit\s+checkout\s+\.\s*$"), "BLOCKED: git checkout . discards all unstaged changes"),
-    (re.compile(r"\bgit\s+restore\s+\.\s*$"), "BLOCKED: git restore . discards all unstaged changes"),
-
+    (
+        re.compile(r"\bgit\s+push\s+[^|]*(-f|--force)\b"),
+        "BLOCKED: Force push can destroy remote history — use --force-with-lease or push normally",
+    ),
+    (
+        re.compile(r"\bgit\s+reset\s+--hard\b"),
+        "BLOCKED: git reset --hard discards all uncommitted changes",
+    ),
+    (
+        re.compile(r"\bgit\s+clean\s+-f"),
+        "BLOCKED: git clean -f permanently deletes untracked files",
+    ),
+    (
+        re.compile(r"\bgit\s+checkout\s+\.\s*$"),
+        "BLOCKED: git checkout . discards all unstaged changes",
+    ),
+    (
+        re.compile(r"\bgit\s+restore\s+\.\s*$"),
+        "BLOCKED: git restore . discards all unstaged changes",
+    ),
     # Process/system
-    (re.compile(r"\bkill\s+-9\b"), "BLOCKED: kill -9 does not allow graceful shutdown — use SIGTERM first"),
+    (
+        re.compile(r"\bkill\s+-9\b"),
+        "BLOCKED: kill -9 does not allow graceful shutdown — use SIGTERM first",
+    ),
     (re.compile(r"\bpkill\b"), "BLOCKED: pkill can terminate unrelated processes"),
     (re.compile(r"\bsudo\b"), "BLOCKED: sudo escalation is not permitted in sandbox"),
-    (re.compile(r"\bdocker\b"), "BLOCKED: Docker commands are not permitted (container escape vector)"),
-    (re.compile(r"\b(apt|yum|dnf)\s+(install|remove|update|upgrade)\b"), "BLOCKED: System package management is not permitted in sandbox"),
-
+    (
+        re.compile(r"\bdocker\b"),
+        "BLOCKED: Docker commands are not permitted (container escape vector)",
+    ),
+    (
+        re.compile(r"\b(apt|yum|dnf)\s+(install|remove|update|upgrade)\b"),
+        "BLOCKED: System package management is not permitted in sandbox",
+    ),
     # Network tools
     (re.compile(r"\b(nc|ncat|socat|netcat)\b"), "BLOCKED: Raw network tools are not permitted"),
     (re.compile(r"\bssh\b"), "BLOCKED: SSH to external hosts is not permitted"),

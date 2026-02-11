@@ -171,7 +171,7 @@ def get_ontology_files(subpath: Optional[str] = None) -> List[OntologyFile]:
     #   -> worktree_rel=".worktrees/sessions/yd-89", sub_dir="corpus"
     #   -> target = REPO_ROOT / .worktrees/sessions/yd-89 / mistaber / corpus
     if subpath and subpath.startswith("worktree:"):
-        rest = subpath[len("worktree:"):]
+        rest = subpath[len("worktree:") :]
         # rsplit on last "/" to separate worktree path from subdirectory
         if "/" in rest:
             worktree_rel, sub_dir = rest.rsplit("/", 1)

@@ -147,8 +147,7 @@ def main():
         issues = validate_worktree(worktree)
         if issues:
             messages.append(
-                "WORKTREE VALIDATION WARNINGS:\n"
-                + "\n".join(f"  - {issue}" for issue in issues)
+                "WORKTREE VALIDATION WARNINGS:\n" + "\n".join(f"  - {issue}" for issue in issues)
             )
 
         # Create artifacts directory
@@ -188,9 +187,7 @@ def main():
         # Check for pending review
         for checkpoint, data in checkpoints.items():
             if data.get("status") == "pending_review":
-                messages.append(
-                    f"\nAction Required: {checkpoint} checkpoint awaiting human review"
-                )
+                messages.append(f"\nAction Required: {checkpoint} checkpoint awaiting human review")
                 break
 
         # Phase-specific guidance
@@ -201,8 +198,7 @@ def main():
         # Worktree reminder
         if worktree:
             messages.append(
-                f"\nWorktree: {worktree}\n"
-                f"All file writes MUST stay within this worktree."
+                f"\nWorktree: {worktree}\nAll file writes MUST stay within this worktree."
             )
 
     # ── WORKFLOW RULES ──────────────────────────────────────────────

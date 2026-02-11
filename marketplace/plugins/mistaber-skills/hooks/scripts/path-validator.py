@@ -10,6 +10,7 @@ Each encoding session runs in an isolated git worktree, e.g.
   /app/.worktrees/sessions/yd-87-3/
 The path is provided via WORKTREE_PATH (set by session-init).
 """
+
 import json
 import os
 import re

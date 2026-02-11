@@ -39,7 +39,7 @@ def check_bash_command(tool_input: dict) -> dict:
                     f"BLOCKED: Raw clingo usage detected ('{pattern}').\n\n"
                     "Use the mistaber CLI or MistaberEngine API instead:\n"
                     "  CLI:    mistaber --ontology ./mistaber/ontology analyze <file.lp>\n"
-                    "  CLI:    mistaber --ontology ./mistaber/ontology query \"holds(X, W)\"\n"
+                    '  CLI:    mistaber --ontology ./mistaber/ontology query "holds(X, W)"\n'
                     "  Python: from mistaber.engine import MistaberEngine\n"
                     "          engine = MistaberEngine(Path('mistaber/ontology'))\n"
                     "          result = engine.analyze(facts_string)\n"

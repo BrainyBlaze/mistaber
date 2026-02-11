@@ -206,19 +206,23 @@ async def _session_model_to_type_full(model: SessionModel, db: AsyncSession) -> 
     for cp in db_checkpoints:
         if cp.artifacts and isinstance(cp.artifacts, list):
             for art in cp.artifacts:
-                if isinstance(art, dict) and 'path' in art:
-                    all_artifacts.append(Artifact(
-                        path=art['path'],
-                        type=art.get('type', 'unknown'),
-                        size=art.get('size', 0),
-                    ))
+                if isinstance(art, dict) and "path" in art:
+                    all_artifacts.append(
+                        Artifact(
+                            path=art["path"],
+                            type=art.get("type", "unknown"),
+                            size=art.get("size", 0),
+                        )
+                    )
                 elif isinstance(art, str):
                     # Simple string path format
-                    all_artifacts.append(Artifact(
-                        path=art,
-                        type=art.rsplit('.', 1)[-1] if '.' in art else 'unknown',
-                        size=0,
-                    ))
+                    all_artifacts.append(
+                        Artifact(
+                            path=art,
+                            type=art.rsplit(".", 1)[-1] if "." in art else "unknown",
+                            size=0,
+                        )
+                    )
 
     return Session(
         id=model.id,
