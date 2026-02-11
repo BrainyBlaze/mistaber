@@ -363,6 +363,17 @@ For each test group (positive, negative, machloket), generate a standalone `.lp`
 
 **Naming:** `scenario_<group>_<siman>_<seif>.lp`
 
+#### MANDATORY: `#show` Directives
+
+Every `.lp` scenario file **MUST** include `#show` directives to filter output to only the relevant derived atoms. Without `#show`, the solver dumps **all** 700+ atoms from the full ontology, making output unreadable.
+
+**Rules for `#show` directives:**
+1. Always include `#show holds/2.` — this is the primary conclusion predicate
+2. Add `#show` for any domain-specific derived predicates being tested (e.g., `is_beheima_chalav_mixture/1`, `sakana/1`)
+3. Add `#show machloket/4.` if testing machloket scenarios
+4. Do NOT show base facts like `food/1`, `food_type/2`, `mixture/1`, `contains/2` — these are inputs, not conclusions
+5. Place `#show` directives at the **end** of the file, after all facts and rules
+
 ```prolog
 % scenario_pos_87_3.lp — Positive tests for YD 87:3
 % Auto-generated from test-scenarios-YD-87-3.yaml
@@ -376,8 +387,22 @@ mixture(beef_milk_mix).
 contains(beef_milk_mix, beef_steak).
 contains(beef_milk_mix, cow_milk).
 
-% Expected: issur(achila, beef_milk_mix, d_oraita) should be derivable
+% Expected: holds(issur(achiila,beef_milk_mix,d_oraita),mechaber) should be derivable
+
+% === Output filter — show only derived conclusions ===
+#show holds/2.
+#show is_beheima_chalav_mixture/1.
+#show machloket/4.
 ```
+
+**Expected clean output (~20 atoms instead of 700+):**
+```
+holds(issur(achiila,beef_milk_mix,d_oraita),mechaber)
+holds(issur(achiila,beef_milk_mix,basar_bechalav),base)
+is_beheima_chalav_mixture(beef_milk_mix)
+```
+
+The dashboard test runner will also automatically append **derivation traces** for key `holds/2` atoms using xclingo, so test output includes both the conclusions and how they were derived.
 
 ### Pytest Files
 
@@ -595,6 +620,7 @@ Before requesting human approval, verify:
 - [ ] `validation-report-YD-{siman}-{seif}.md` in `.mistaber-artifacts/`
 - [ ] At least one `.lp` scenario file in `.mistaber-artifacts/tests/`
 - [ ] At least one `test_*.py` file in `.mistaber-artifacts/tests/`
+- [ ] All `.lp` test files include `#show` directives (at minimum `#show holds/2.`)
 - [ ] All test files are syntactically valid and runnable
 
 ### Test Results

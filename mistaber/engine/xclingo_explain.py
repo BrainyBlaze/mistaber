@@ -74,40 +74,42 @@ class DerivationNode:
             "depth": self.depth,
         }
 
-    def to_text(self, indent: str = "  ", current_depth: int = 0) -> str:
+    def to_text(self, prefix: str = "", is_last: bool = True, is_root: bool = True) -> str:
         """
-        Convert the derivation node to a human-readable text representation.
+        Convert the derivation node to a human-readable tree representation.
+
+        Uses box-drawing characters (├──, └──, │) for visual hierarchy.
 
         Args:
-            indent: String to use for each indentation level
-            current_depth: Current recursion depth for indentation
+            prefix: Accumulated prefix string for the current line
+            is_last: Whether this node is the last child of its parent
+            is_root: Whether this is the root node
 
         Returns:
             Multi-line string representation of the derivation tree
         """
-        prefix = indent * current_depth
         lines = []
 
-        # Build the node description
-        if self.label:
-            lines.append(f"{prefix}{self.label}")
-        else:
-            lines.append(f"{prefix}{self.atom}")
+        # Node text
+        node_text = self.label if self.label else self.atom
 
+        if is_root:
+            lines.append(node_text)
+        else:
+            connector = "└── " if is_last else "├── "
+            lines.append(f"{prefix}{connector}{node_text}")
+
+        # Metadata lines
+        child_prefix = prefix if is_root else (prefix + ("    " if is_last else "│   "))
         if self.rule_id:
-            lines.append(f"{prefix}  Rule: {self.rule_id}")
-        if self.world:
-            lines.append(f"{prefix}  World: {self.world}")
-        if self.madrega:
-            lines.append(f"{prefix}  Madrega: {self.madrega}")
+            lines.append(f"{child_prefix}    Rule: {self.rule_id}")
         if self.makor:
-            lines.append(f"{prefix}  Sources: {', '.join(self.makor)}")
-        if self.certainty != "vadai":
-            lines.append(f"{prefix}  Certainty: {self.certainty}")
+            lines.append(f"{child_prefix}    Sources: {', '.join(self.makor)}")
 
         # Recursively render children
-        for child in self.children:
-            lines.append(child.to_text(indent, current_depth + 1))
+        for i, child in enumerate(self.children):
+            is_child_last = i == len(self.children) - 1
+            lines.append(child.to_text(child_prefix, is_child_last, is_root=False))
 
         return "\n".join(lines)
 
@@ -203,6 +205,13 @@ class XclingoExplainer:
 
         for p in self._collect_program_files():
             parts.append(self._expand_includes(Path(p), seen))
+
+        # Inject engine runtime config facts — without these the ontology
+        # constraints are UNSATISFIABLE (no world/context/policy selected).
+        from mistaber.engine.config import EngineConfig
+
+        parts.append("% Engine runtime configuration")
+        parts.append(EngineConfig().to_asp_facts())
 
         if additional_facts.strip():
             parts.append("% Additional facts")
@@ -414,11 +423,15 @@ class XclingoExplainer:
             if not label:
                 continue
 
-            # Calculate depth based on indentation
-            # Each level is typically 3 characters (|__)
-            stripped = line.lstrip()
-            indent = len(line) - len(stripped)
-            depth = max(1, indent // 3)
+            # Calculate depth by counting '|' characters before '|__'
+            # xclingo format: "  |  |  |__atom" — each "|  " is one level
+            if "|__" in line:
+                before_marker = line.split("|__")[0]
+                depth = before_marker.count("|") + 1
+            else:
+                stripped = line.lstrip()
+                indent = len(line) - len(stripped)
+                depth = max(1, indent // 3)
 
             # Extract atom and metadata from label if possible
             atom, rule_id, makor = self._parse_label_metadata(label)
@@ -437,6 +450,13 @@ class XclingoExplainer:
                 parent_node.children.append(new_node)
 
             node_stack.append((depth, new_node))
+
+        # Collapse redundant wrapper: if root has exactly one child whose
+        # label matches the root, promote that child to avoid duplication.
+        if len(root.children) == 1 and root.children[0].label == root.label:
+            promoted = root.children[0]
+            promoted.depth = 0
+            return promoted
 
         return root
 

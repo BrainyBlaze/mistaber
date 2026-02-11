@@ -3,11 +3,12 @@
 
 import json
 import os
+import re
 import subprocess
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from app.graphql.types.session_tests import (
     SessionTestFile,
@@ -270,6 +271,109 @@ async def run_session_test(
         return test_result
 
 
+def _parse_show_directives(file_path: Path) -> List[Tuple[str, int]]:
+    """Parse ``#show pred/arity.`` directives from an .lp file.
+
+    Returns a list of (predicate_name, arity) tuples.  An empty list means
+    no ``#show`` directives were found (show everything).
+    """
+    try:
+        content = file_path.read_text(encoding="utf-8")
+        return [
+            (m.group(1), int(m.group(2)))
+            for m in re.finditer(r"#show\s+(\w+)/(\d+)\s*\.", content)
+        ]
+    except Exception:
+        return []
+
+
+def _atom_matches_show(atom: str, show_directives: List[Tuple[str, int]]) -> bool:
+    """Check whether *atom* matches any ``#show pred/arity`` directive."""
+    for pred, arity in show_directives:
+        if arity == 0 and atom == pred:
+            return True
+        if not atom.startswith(pred + "("):
+            continue
+        # Count top-level commas to determine arity
+        args_str = atom[len(pred) + 1 : -1]  # strip "pred(" and ")"
+        depth = 0
+        arg_count = 1
+        for ch in args_str:
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+            elif ch == "," and depth == 0:
+                arg_count += 1
+        if arg_count == arity:
+            return True
+    return False
+
+
+def _extract_scenario_facts(file_path: Path) -> str:
+    """Extract user-defined facts from an .lp file for use with explain().
+
+    Returns only lines that are plain ASP facts (ending with a period),
+    stripping comments, ``#show`` directives, and ``#include`` directives.
+    """
+    try:
+        lines: List[str] = []
+        for raw in file_path.read_text(encoding="utf-8").splitlines():
+            stripped = raw.split("%", 1)[0].strip()
+            if not stripped:
+                continue
+            if stripped.startswith("#"):
+                continue  # skip #show, #include, etc.
+            lines.append(stripped)
+        return "\n".join(lines)
+    except Exception:
+        return ""
+
+
+def _explain_key_atoms(
+    atoms: List[str], ontology_path: Path, file_path: Path, max_atoms: int = 3
+) -> str:
+    """Run xclingo explain for key atoms and return text trees.
+
+    Tries ``asserts/2`` atoms first (directly derived from encoded rules),
+    then falls back to ``holds/2``.  Skips results that contain
+    "No derivation" since those mean xclingo could not trace the atom.
+
+    The scenario facts from the .lp file are passed as ``additional_facts``
+    so xclingo can derive the atom in the same context as the analyze run.
+    """
+    try:
+        from mistaber.engine.engine import MistaberEngine
+
+        # Prefer asserts/2 (directly derived) over holds/2 (propagated)
+        candidate_atoms = [a for a in atoms if a.startswith("asserts(")]
+        if not candidate_atoms:
+            candidate_atoms = [a for a in atoms if a.startswith("holds(")]
+        if not candidate_atoms:
+            return ""
+
+        scenario_facts = _extract_scenario_facts(file_path)
+        engine = MistaberEngine(ontology_path=ontology_path, default_world="base")
+        snippets: List[str] = []
+
+        for atom in candidate_atoms:
+            if len(snippets) >= max_atoms:
+                break
+            try:
+                result = engine.explain(atom, additional_facts=scenario_facts)
+                tree_text = result.get("tree", "")
+                # Skip empty or "no derivation" results
+                if not tree_text or "no derivation" in tree_text.lower():
+                    continue
+                snippets.append(tree_text)
+            except Exception:
+                continue
+
+        return "\n\n".join(snippets)
+    except Exception:
+        return ""
+
+
 def _run_lp_file(
     file_path: Path, ontology_path: Path, ran_at: str, timeout: int = 30
 ) -> SessionTestResult:
@@ -296,7 +400,7 @@ def _run_lp_file(
         duration_ms = (time.time() - start) * 1000
 
         output = proc.stdout
-        atoms = []
+        atoms: List[str] = []
         passed = proc.returncode == 0
 
         # Try to parse JSON output for atoms
@@ -309,6 +413,26 @@ def _run_lp_file(
                     atoms = [str(a) for a in data]
             except json.JSONDecodeError:
                 pass
+
+        # Apply #show filtering — the engine API returns all atoms regardless
+        # of #show directives, so we filter client-side.
+        show_directives = _parse_show_directives(file_path)
+        if show_directives and atoms:
+            atoms = [a for a in atoms if _atom_matches_show(a, show_directives)]
+            # Rebuild the output JSON with only the filtered atoms
+            try:
+                out_data = json.loads(output)
+                if isinstance(out_data, dict):
+                    out_data["atoms"] = atoms
+                    output = json.dumps(out_data, indent=2, ensure_ascii=False)
+            except (json.JSONDecodeError, TypeError):
+                pass
+
+        # Append xclingo derivation traces for key derived atoms
+        if passed and atoms:
+            explain_text = _explain_key_atoms(atoms, ontology_path, file_path)
+            if explain_text:
+                output = (output or "") + "\n\n--- Derivation Traces ---\n\n" + explain_text
 
         error = proc.stderr.strip() if proc.stderr.strip() else None
 
