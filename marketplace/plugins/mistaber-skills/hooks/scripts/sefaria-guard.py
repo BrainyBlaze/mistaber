@@ -3,6 +3,7 @@
 import json
 import sys
 
+
 def main():
     input_data = json.load(sys.stdin)
     tool_input = input_data.get("tool_input", {})
