@@ -18,6 +18,6 @@ New to Mistaber? This section will help you understand what it is and get up and
 
 -   :material-flask: [**Scientific Contributions**](scientific-contributions.md)
 
-    Eight novel contributions to computational halacha
+    Ten contributions to computational halacha
 
 </div>

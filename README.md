@@ -34,7 +34,7 @@ Mistaber is a decision-support and scholarly research tool that:
 
 ## Scientific Contributions
 
-Mistaber makes eight primary contributions to the fields of computational halacha, formal ontology, and symbolic AI:
+Mistaber makes ten contributions to the fields of computational halacha, formal ontology, and symbolic AI:
 
 | # | Contribution | Domain | Novel Aspect |
 |---|--------------|--------|--------------|
@@ -46,6 +46,8 @@ Mistaber makes eight primary contributions to the fields of computational halach
 | 6 | Safek calculus with propagation and resolution | Uncertainty Reasoning | Formal treatment of halachic doubt with propagation and resolution policies |
 | 7 | Provenance-preserving inference chains | Explainable AI | Every conclusion traceable to sources (makor chain) |
 | 8 | Interpretation layer for commentary modeling | Formal Semantics | Formal model for how commentators (Shach/Taz) modify base rulings |
+| 9 | Jurisprudential self-awareness | Methodology | Encoding as interpretive act; formal methods as verification substrate, not replacement for judgment |
+| 10 | Elu v'elu formalization | Legal Philosophy | Kripke multi-world model as formal implementation of the tradition's principle of legitimate plurality |
 
 ---
 
