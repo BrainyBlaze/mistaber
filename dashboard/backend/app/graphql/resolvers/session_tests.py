@@ -53,7 +53,7 @@ _ont = os.environ.get("MISTABER_ONTOLOGY")
 REPO_ROOT = Path(_ont).parent.parent if _ont else _find_main_repo_root()
 
 # Extensions for test files
-TEST_EXTENSIONS = {".lp", ".py"}
+TEST_EXTENSIONS = {".lp", ".hll", ".py"}
 
 
 def _get_tests_dir(worktree_path: str) -> Optional[Path]:
@@ -117,9 +117,11 @@ def _write_sidecar(tests_dir: Path, filename: str, result: SessionTestResult) ->
 
 
 def _classify_file(filename: str) -> Optional[SessionTestType]:
-    """Classify a file as QUERY (.lp) or TEST (.py)."""
+    """Classify a file as QUERY (.lp), QUERY_HLL (.hll), or TEST (.py)."""
     if filename.endswith(".lp"):
         return SessionTestType.QUERY
+    if filename.endswith(".hll"):
+        return SessionTestType.QUERY_HLL
     if filename.endswith(".py") and filename.startswith("test_"):
         return SessionTestType.TEST
     return None
@@ -252,7 +254,10 @@ async def run_session_test(
 
         ran_at = datetime.now(timezone.utc).isoformat()
 
-        if filename.endswith(".lp"):
+        if filename.endswith(".hll"):
+            hll_timeout = timeout_seconds if timeout_seconds else 30
+            test_result = _run_hll_file(file_path, ontology_path, ran_at, hll_timeout)
+        elif filename.endswith(".lp"):
             lp_timeout = timeout_seconds if timeout_seconds else 30
             test_result = _run_lp_file(file_path, ontology_path, ran_at, lp_timeout)
         elif filename.endswith(".py"):
@@ -383,6 +388,49 @@ def _explain_key_atoms(
         return ""
 
 
+def _compile_hll_to_lp(hll_path: Path) -> str:
+    """Compile an .hll file to ASP string via the DSL compiler."""
+    from mistaber.dsl.compiler.compiler import compile_hll
+
+    source = hll_path.read_text(encoding="utf-8")
+    return compile_hll(source)
+
+
+def _parse_show_directives_hll(file_path: Path) -> List[Tuple[str, int]]:
+    """Parse @show pred/arity. directives from an .hll file."""
+    try:
+        content = file_path.read_text(encoding="utf-8")
+        return [
+            (m.group(1), int(m.group(2))) for m in re.finditer(r"@show\s+(\w+)/(\d+)\s*\.", content)
+        ]
+    except Exception:
+        return []
+
+
+def _extract_scenario_facts_hll(file_path: Path) -> str:
+    """Extract user-defined facts from an .hll file for use with explain().
+
+    Strips comments (%%), @show directives, and @-directives.
+    Returns only plain HLL/ASP facts.
+    """
+    try:
+        lines: List[str] = []
+        for raw in file_path.read_text(encoding="utf-8").splitlines():
+            stripped = raw.split("%%", 1)[0].strip()
+            if not stripped:
+                continue
+            if stripped.startswith("@"):
+                continue
+            if stripped.startswith("%"):
+                stripped = raw.split("%", 1)[0].strip()
+                if not stripped:
+                    continue
+            lines.append(stripped)
+        return "\n".join(lines)
+    except Exception:
+        return ""
+
+
 def _run_lp_file(
     file_path: Path, ontology_path: Path, ran_at: str, timeout: int = 30
 ) -> SessionTestResult:
@@ -462,6 +510,63 @@ def _run_lp_file(
             error=f"Timed out after {timeout} seconds",
             ran_at=ran_at,
         )
+    except Exception as e:
+        return SessionTestResult(
+            passed=False,
+            output="",
+            duration_ms=0,
+            error=str(e),
+            ran_at=ran_at,
+        )
+
+
+def _run_hll_file(
+    file_path: Path, ontology_path: Path, ran_at: str, timeout: int = 30
+) -> SessionTestResult:
+    """Run an .hll file by compiling to .lp then running via mistaber analyze."""
+    try:
+        # Step 1: Compile .hll → .lp ASP string
+        try:
+            compiled_lp = _compile_hll_to_lp(file_path)
+        except Exception as e:
+            return SessionTestResult(
+                passed=False,
+                output="",
+                duration_ms=0,
+                error=f"HLL compilation failed: {e}",
+                ran_at=ran_at,
+            )
+
+        # Step 2: Write compiled .lp to temp file alongside .hll
+        lp_path = file_path.with_suffix(".compiled.lp")
+        lp_path.write_text(compiled_lp, encoding="utf-8")
+
+        # Step 3: Run through existing .lp pipeline
+        result = _run_lp_file(lp_path, ontology_path, ran_at, timeout)
+
+        # Step 4: Apply @show filtering from the .hll source
+        show_directives = _parse_show_directives_hll(file_path)
+        if show_directives and result.atoms:
+            result.atoms = [a for a in result.atoms if _atom_matches_show(a, show_directives)]
+
+        # Step 5: Append explain traces with .hll-extracted facts if needed
+        if result.passed and result.atoms:
+            scenario_facts = _extract_scenario_facts_hll(file_path)
+            if scenario_facts:
+                explain_text = _explain_key_atoms(result.atoms, ontology_path, file_path)
+                if explain_text and "Derivation Traces" not in (result.output or ""):
+                    result.output = (
+                        (result.output or "") + "\n\n--- Derivation Traces ---\n\n" + explain_text
+                    )
+
+        # Clean up temp file
+        try:
+            lp_path.unlink()
+        except Exception:
+            pass
+
+        return result
+
     except Exception as e:
         return SessionTestResult(
             passed=False,

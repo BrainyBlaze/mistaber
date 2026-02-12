@@ -12,6 +12,7 @@ class SessionTestType(Enum):
     """Type of session test file."""
 
     QUERY = "query"  # .lp files — ASP scenarios
+    QUERY_HLL = "query_hll"  # .hll files — HLL scenarios (compiled to .lp)
     TEST = "test"  # .py files — pytest tests
 
 
