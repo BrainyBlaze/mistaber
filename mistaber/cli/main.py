@@ -704,23 +704,24 @@ def build(ctx: click.Context, dsl_root: Optional[Path], quiet: bool) -> None:
     result = pipeline.run()
 
     if cli_ctx.format == "json":
-        _output_results(ctx, {
-            "ok": result.ok,
-            "hll_files": len(result.hll_files),
-            "lp_files": len(result.lp_files),
-            "new_sorts": result.new_sorts,
-            "new_predicates": result.new_predicates,
-            "new_enum_values": result.new_enum_values,
-            "new_worlds": result.new_worlds,
-            "new_interpretations": result.new_interpretations,
-            "warnings": result.warnings,
-            "errors": result.errors,
-        })
+        _output_results(
+            ctx,
+            {
+                "ok": result.ok,
+                "hll_files": len(result.hll_files),
+                "lp_files": len(result.lp_files),
+                "new_sorts": result.new_sorts,
+                "new_predicates": result.new_predicates,
+                "new_enum_values": result.new_enum_values,
+                "new_worlds": result.new_worlds,
+                "new_interpretations": result.new_interpretations,
+                "warnings": result.warnings,
+                "errors": result.errors,
+            },
+        )
 
     if not result.ok:
-        raise click.ClickException(
-            f"Build failed with {len(result.errors)} error(s)"
-        )
+        raise click.ClickException(f"Build failed with {len(result.errors)} error(s)")
 
 
 # ============================================================================

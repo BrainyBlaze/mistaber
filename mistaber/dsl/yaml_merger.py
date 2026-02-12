@@ -7,7 +7,7 @@ result via PredicateRegistry.load() to ensure consistency.
 
 import tempfile
 from pathlib import Path
-from typing import Any, Dict, Set
+from typing import Any, Dict, List, Set
 
 import yaml
 
@@ -35,7 +35,8 @@ class YAMLMerger:
 
     def _load(self) -> Dict[str, Any]:
         with open(self.base_yaml_path, "r", encoding="utf-8") as f:
-            return yaml.safe_load(f)
+            result: Dict[str, Any] = yaml.safe_load(f)
+            return result
 
     def _get_existing_sort_names(self) -> Set[str]:
         """Get set of sort names already in base.yaml."""
@@ -67,15 +68,18 @@ class YAMLMerger:
             MergeError: On conflicts (arity mismatch, undefined sort, etc.)
         """
         # Deep-ish copy to avoid mutating self._data
-        data = {
-            "sorts": list(self._data.get("sorts", [])),
-            "predicates": list(self._data.get("predicates", [])),
-            "enumerations": dict(self._data.get("enumerations", {})),
-            "metadata": dict(self._data.get("metadata", {})),
+        sorts: List[Any] = list(self._data.get("sorts", []))
+        predicates: List[Any] = list(self._data.get("predicates", []))
+        enumerations: Dict[str, List[str]] = {
+            k: list(v) for k, v in self._data.get("enumerations", {}).items()
         }
-        # Deep copy enum lists
-        for key in data["enumerations"]:
-            data["enumerations"][key] = list(data["enumerations"][key])
+        metadata: Dict[str, Any] = dict(self._data.get("metadata", {}))
+        data: Dict[str, Any] = {
+            "sorts": sorts,
+            "predicates": predicates,
+            "enumerations": enumerations,
+            "metadata": metadata,
+        }
 
         existing_sort_names = self._get_existing_sort_names()
         existing_pred_map = self._get_existing_pred_names()
@@ -83,7 +87,7 @@ class YAMLMerger:
         # ── Merge sorts ──────────────────────────────────────────────
         for sort_name, sort_entry in manifest.sorts.items():
             if sort_name not in existing_sort_names:
-                data["sorts"].append(
+                sorts.append(
                     {
                         "name": sort_entry.name,
                         "domain": sort_entry.domain,
@@ -127,18 +131,18 @@ class YAMLMerger:
                 pred_dict["derived"] = True
             if pred_entry.note:
                 pred_dict["note"] = pred_entry.note
-            data["predicates"].append(pred_dict)
+            predicates.append(pred_dict)
             existing_pred_map[pred_name] = pred_entry.arity
 
         # ── Merge enumerations ───────────────────────────────────────
         for enum_name, enum_entry in manifest.enums.items():
-            if enum_name in data["enumerations"]:
-                existing_values = set(data["enumerations"][enum_name])
+            if enum_name in enumerations:
+                existing_values = set(enumerations[enum_name])
                 for val in enum_entry.values:
                     if val not in existing_values:
-                        data["enumerations"][enum_name].append(val)
+                        enumerations[enum_name].append(val)
             else:
-                data["enumerations"][enum_name] = list(enum_entry.values)
+                enumerations[enum_name] = list(enum_entry.values)
 
         # ── Merge worlds (new section) ───────────────────────────────
         worlds = list(data.get("worlds", []))

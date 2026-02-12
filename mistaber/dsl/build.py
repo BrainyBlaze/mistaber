@@ -91,9 +91,7 @@ class BuildPipeline:
         """
         self.dsl_root = dsl_root
         self.ontology_root = ontology_root
-        self.base_yaml_path = base_yaml_path or (
-            dsl_root / "vocabulary" / "base.yaml"
-        )
+        self.base_yaml_path = base_yaml_path or (dsl_root / "vocabulary" / "base.yaml")
         self.meta_lp_path = meta_lp_path or (ontology_root / "meta.lp")
         self.verbose = verbose
         self.skip_type_check = skip_type_check
@@ -256,7 +254,9 @@ class BuildPipeline:
 
             try:
                 asp, file_warnings = compile_hll(
-                    source, return_warnings=True, registry=updated_registry,
+                    source,
+                    return_warnings=True,
+                    registry=updated_registry,
                     skip_type_check=skip_tc,
                 )
                 for w in file_warnings:
@@ -297,14 +297,12 @@ class BuildPipeline:
 
         if result.warnings:
             self._log(f"  {len(result.warnings)} warning(s)")
-            for w in result.warnings:
-                self._log(f"  WARNING: {w}")
+            for warning_msg in result.warnings:
+                self._log(f"  WARNING: {warning_msg}")
 
         return result
 
-    def _validate_merged_registry(
-        self, merged_data: Dict
-    ) -> Tuple[PredicateRegistry, Dict]:
+    def _validate_merged_registry(self, merged_data: Dict) -> Tuple[PredicateRegistry, Dict]:
         """Write merged data to temp, validate, and load registry.
 
         Returns:
@@ -317,8 +315,11 @@ class BuildPipeline:
             mode="w", suffix=".yaml", delete=False, encoding="utf-8"
         ) as f:
             yaml.dump(
-                merged_data, f,
-                default_flow_style=False, allow_unicode=True, sort_keys=False,
+                merged_data,
+                f,
+                default_flow_style=False,
+                allow_unicode=True,
+                sort_keys=False,
             )
             temp_path = Path(f.name)
 
@@ -341,8 +342,11 @@ class BuildPipeline:
         temp_yaml = self.base_yaml_path.with_suffix(".yaml.tmp")
         with open(temp_yaml, "w", encoding="utf-8") as f:
             yaml.dump(
-                merged_data, f,
-                default_flow_style=False, allow_unicode=True, sort_keys=False,
+                merged_data,
+                f,
+                default_flow_style=False,
+                allow_unicode=True,
+                sort_keys=False,
             )
         temp_yaml.rename(self.base_yaml_path)
 
@@ -355,7 +359,7 @@ class BuildPipeline:
         # Copy .lp passthrough files verbatim
         import shutil
 
-        for src, dest in (lp_passthroughs or []):
+        for src, dest in lp_passthroughs or []:
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dest)
             result.lp_files.append(dest)
@@ -392,9 +396,7 @@ def main(args: Optional[List[str]] = None) -> int:
         default=None,
         help="Root directory for .lp output (default: auto-detect from project root)",
     )
-    parser.add_argument(
-        "--quiet", "-q", action="store_true", help="Suppress progress messages"
-    )
+    parser.add_argument("--quiet", "-q", action="store_true", help="Suppress progress messages")
     parser.add_argument(
         "--skip-type-check",
         action="store_true",

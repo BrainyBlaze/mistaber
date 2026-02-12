@@ -77,7 +77,9 @@ def generate_meta_lp(vocab: Dict[str, Any]) -> str:
     lines.append("")
 
     # ── Sort provenance (NEW) ──────────────────────────────────────────────
-    sort_sources = [(s["name"], s.get("source_file", "")) for s in parsed_sorts if s.get("source_file")]
+    sort_sources = [
+        (s["name"], s.get("source_file", "")) for s in parsed_sorts if s.get("source_file")
+    ]
     if sort_sources:
         lines.append("%% Sort provenance -- which HLL file introduced each sort")
         lines.append("%% sort_source(SortName, SourceFile)")
@@ -86,7 +88,9 @@ def generate_meta_lp(vocab: Dict[str, Any]) -> str:
         lines.append("")
 
     # ── Sort encoding notes (NEW) ──────────────────────────────────────────
-    sort_notes = [(s["name"], s.get("encoding_note", "")) for s in parsed_sorts if s.get("encoding_note")]
+    sort_notes = [
+        (s["name"], s.get("encoding_note", "")) for s in parsed_sorts if s.get("encoding_note")
+    ]
     if sort_notes:
         lines.append("%% Sort encoding notes -- queryable rationale")
         lines.append("%% sort_encoding_note(SortName, Note)")
@@ -158,7 +162,9 @@ def generate_meta_lp(vocab: Dict[str, Any]) -> str:
         lines.append("")
 
     # ── Predicate provenance (NEW) ─────────────────────────────────────────
-    pred_sources = [(p["name"], p["source_file"]) for p in vocab.get("predicates", []) if p.get("source_file")]
+    pred_sources = [
+        (p["name"], p["source_file"]) for p in vocab.get("predicates", []) if p.get("source_file")
+    ]
     if pred_sources:
         lines.append("%% Predicate provenance -- which HLL file introduced each predicate")
         lines.append("%% predicate_source(Name, SourceFile)")
@@ -197,7 +203,9 @@ def generate_meta_lp(vocab: Dict[str, Any]) -> str:
             for other in w.get("awareness", []):
                 lines.append(f"world_aware_of({wname}, {other}).")
             if w.get("encoding_note"):
-                lines.append(f'world_encoding_note({wname}, "{_escape_asp_string(w["encoding_note"])}").')
+                lines.append(
+                    f'world_encoding_note({wname}, "{_escape_asp_string(w["encoding_note"])}").'
+                )
         lines.append("")
 
     # ── Interpretation metadata (NEW) ──────────────────────────────────────
@@ -211,7 +219,9 @@ def generate_meta_lp(vocab: Dict[str, Any]) -> str:
                 rule_id = rule["rule"]
                 source = rule.get("source_file", "")
                 if source:
-                    lines.append(f'interpretation_source({commentator}, {rule_id}, "{_escape_asp_string(source)}").')
+                    lines.append(
+                        f'interpretation_source({commentator}, {rule_id}, "{_escape_asp_string(source)}").'
+                    )
         lines.append("")
 
     # ── Constraint definitions placeholder ─────────────────────────────────

@@ -94,9 +94,7 @@ class TestBuildManifest:
 
     def test_collect_from_multiple_files(self):
         ast1 = self._parse('@sort(person, physical, "People")')
-        ast2 = self._parse(
-            '@declare(ate_meat, [person, food], hebrew="t", english="t")'
-        )
+        ast2 = self._parse('@declare(ate_meat, [person, food], hebrew="t", english="t")')
         manifest = BuildManifest()
         manifest.add_from_parse_result(ast1, "file1.hll")
         manifest.add_from_parse_result(ast2, "file2.hll")
@@ -106,24 +104,16 @@ class TestBuildManifest:
         assert manifest.predicates["ate_meat"].source_file == "file2.hll"
 
     def test_predicate_arity_conflict_raises(self):
-        ast1 = self._parse(
-            '@declare(my_pred, [food], hebrew="t", english="t")'
-        )
-        ast2 = self._parse(
-            '@declare(my_pred, [food, food], hebrew="t", english="t")'
-        )
+        ast1 = self._parse('@declare(my_pred, [food], hebrew="t", english="t")')
+        ast2 = self._parse('@declare(my_pred, [food, food], hebrew="t", english="t")')
         manifest = BuildManifest()
         manifest.add_from_parse_result(ast1, "file1.hll")
         with pytest.raises(BuildManifestError, match="arity"):
             manifest.add_from_parse_result(ast2, "file2.hll")
 
     def test_predicate_idempotent_same_arity(self):
-        ast1 = self._parse(
-            '@declare(my_pred, [food], hebrew="t", english="t")'
-        )
-        ast2 = self._parse(
-            '@declare(my_pred, [food], hebrew="t2", english="t2")'
-        )
+        ast1 = self._parse('@declare(my_pred, [food], hebrew="t", english="t")')
+        ast2 = self._parse('@declare(my_pred, [food], hebrew="t2", english="t2")')
         manifest = BuildManifest()
         manifest.add_from_parse_result(ast1, "file1.hll")
         manifest.add_from_parse_result(ast2, "file2.hll")
@@ -176,9 +166,7 @@ class TestYAMLMerger:
 
     def _make_base_yaml(self, data: dict) -> Path:
         """Create a temporary base.yaml with given data."""
-        f = tempfile.NamedTemporaryFile(
-            mode="w", suffix=".yaml", delete=False, encoding="utf-8"
-        )
+        f = tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False, encoding="utf-8")
         yaml.dump(data, f, default_flow_style=False, allow_unicode=True)
         f.close()
         return Path(f.name)

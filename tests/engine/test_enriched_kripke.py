@@ -376,7 +376,6 @@ class TestWithRealWorldFiles:
         # mechaber's assertion should show as asserted mode
         normalized = [a.replace(" ", "") for a in atoms]
         has_asserted = any(
-            "holds_via(asserted,issur(achiila,test_mix,d_oraita),mechaber)" in a
-            for a in normalized
+            "holds_via(asserted,issur(achiila,test_mix,d_oraita),mechaber)" in a for a in normalized
         )
         assert has_asserted, f"Expected asserted mode for mechaber's issur rule. Got: {atoms}"

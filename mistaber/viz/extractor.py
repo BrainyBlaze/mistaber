@@ -75,8 +75,13 @@ class OntologyExtractor:
             for model in handle:
                 for atom in model.symbols(atoms=True):
                     self._process_atom(
-                        atom, graph, sorts_map, predicates_map, enums_map,
-                        worlds_map, constraints_map,
+                        atom,
+                        graph,
+                        sorts_map,
+                        predicates_map,
+                        enums_map,
+                        worlds_map,
+                        constraints_map,
                     )
 
         graph.sorts = list(sorts_map.values())
@@ -109,7 +114,6 @@ class OntologyExtractor:
         Args:
             extra_facts: Optional additional ASP facts to include.
         """
-        import glob as glob_mod
 
         ctl = clingo.Control()
 
@@ -133,8 +137,13 @@ class OntologyExtractor:
             for model in handle:
                 for atom in model.symbols(atoms=True):
                     self._process_atom(
-                        atom, graph, sorts_map, predicates_map, enums_map,
-                        worlds_map, constraints_map,
+                        atom,
+                        graph,
+                        sorts_map,
+                        predicates_map,
+                        enums_map,
+                        worlds_map,
+                        constraints_map,
                     )
 
         graph.sorts = list(sorts_map.values())

@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 from lark import Lark, Token, Transformer
 from lark.exceptions import LarkError
@@ -36,14 +36,14 @@ class Rule:
     """Represents a rule in the AST."""
 
     head: Atom
-    body: List[Atom] = field(default_factory=list)
+    body: List[Union["Atom", "Comparison"]] = field(default_factory=list)
 
 
 @dataclass
 class Constraint:
     """Represents an integrity constraint (headless rule) in the AST."""
 
-    body: List[Atom] = field(default_factory=list)
+    body: List[Union["Atom", "Comparison"]] = field(default_factory=list)
 
 
 @dataclass
@@ -331,7 +331,12 @@ class HLLTransformer(Transformer):
         description = str(items[2]).strip('"')
         kv_pairs = [item for item in items[3:] if isinstance(item, tuple)]
         self.sort_directives.append(
-            SortDirective(name=name, domain=domain, description=description, kwargs=_kv_pairs_to_dict(kv_pairs))
+            SortDirective(
+                name=name,
+                domain=domain,
+                description=description,
+                kwargs=_kv_pairs_to_dict(kv_pairs),
+            )
         )
         return None
 
@@ -365,7 +370,9 @@ class HLLTransformer(Transformer):
         proposition = items[1]  # Atom
         kv_pairs = [item for item in items[2:] if isinstance(item, tuple)]
         self.endorsements.append(
-            EndorsesDirective(world=world, proposition=proposition, kwargs=_kv_pairs_to_dict(kv_pairs))
+            EndorsesDirective(
+                world=world, proposition=proposition, kwargs=_kv_pairs_to_dict(kv_pairs)
+            )
         )
         return None
 

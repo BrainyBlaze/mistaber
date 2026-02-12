@@ -219,7 +219,9 @@ def test_generate_meta_lp_interpretation_source():
     }
     content = generate_meta_lp(vocab)
 
-    assert 'interpretation_source(shach, r_bb_dag_sakana, "dsl/interpretations/shach.hll").' in content
+    assert (
+        'interpretation_source(shach, r_bb_dag_sakana, "dsl/interpretations/shach.hll").' in content
+    )
 
 
 def test_generate_meta_lp_sort_provenance():

@@ -10,7 +10,9 @@ class TestParserNewDirectives:
     """Test parsing of new declaration directives."""
 
     def test_parse_declare_directive(self):
-        source = '@declare(ate_meat, [person, time_point], hebrew="אכל_בשר", english="Person ate meat")'
+        source = (
+            '@declare(ate_meat, [person, time_point], hebrew="אכל_בשר", english="Person ate meat")'
+        )
         parser = HLLParser()
         result = parser.parse(source)
         assert len(result.declares) == 1
@@ -21,7 +23,9 @@ class TestParserNewDirectives:
         assert decl.kwargs["english"] == "Person ate meat"
 
     def test_parse_declare_with_optional_kwargs(self):
-        source = '@declare(sakana, [food], hebrew="סכנה", english="Danger", cwa=false, derived=true)'
+        source = (
+            '@declare(sakana, [food], hebrew="סכנה", english="Danger", cwa=false, derived=true)'
+        )
         parser = HLLParser()
         result = parser.parse(source)
         decl = result.declares[0]
@@ -216,7 +220,7 @@ class TestEmitterNewDirectives:
         assert ":- status(F, assur), status(F, mutar)." in asp
 
     def test_emit_world_def_with_awareness(self):
-        source = '@world_def(sefardi_yo, mechaber, awareness=[mechaber, rema, shach])'
+        source = "@world_def(sefardi_yo, mechaber, awareness=[mechaber, rema, shach])"
         asp = compile_hll(source)
         assert "world(sefardi_yo)." in asp
         assert "world_aware_of(sefardi_yo, mechaber)." in asp

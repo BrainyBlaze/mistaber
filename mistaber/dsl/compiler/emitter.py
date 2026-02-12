@@ -123,23 +123,25 @@ class ASPEmitter:
             lines.append(f"interprets({interp.commentator}, {interp.target}).")
 
         # Emit interpretation directives
-        for interp in ast.interpretations:
-            self._validate_identifier(interp.commentator, "Commentator")
-            self._validate_identifier(interp.rule_id, "Rule ID")
-            self._validate_identifier(interp.action, "Interpretation action")
-            self._validate_identifier(interp.condition, "Interpretation condition")
-            lines.append(f"{interp.action}({interp.commentator}, {interp.rule_id}, {interp.condition}).")
+        for interpretation in ast.interpretations:
+            self._validate_identifier(interpretation.commentator, "Commentator")
+            self._validate_identifier(interpretation.rule_id, "Rule ID")
+            self._validate_identifier(interpretation.action, "Interpretation action")
+            self._validate_identifier(interpretation.condition, "Interpretation condition")
+            lines.append(
+                f"{interpretation.action}({interpretation.commentator}, {interpretation.rule_id}, {interpretation.condition})."
+            )
             # Emit makor for interpretation if provided
-            if interp.sources:
-                for source_type, source_ref in interp.sources:
+            if interpretation.sources:
+                for source_type, source_ref in interpretation.sources:
                     self._validate_identifier(source_type, "Source type")
                     self._sanitize_argument(source_ref)
                     lines.append(
-                        f'makor(interpretation({interp.commentator}, {interp.rule_id}), {source_type}("{source_ref}")).'
+                        f'makor(interpretation({interpretation.commentator}, {interpretation.rule_id}), {source_type}("{source_ref}")).'
                     )
             # Emit encoding note if provided
-            if interp.encoding_note:
-                lines.append(f"% Interpretation note: {interp.encoding_note}")
+            if interpretation.encoding_note:
+                lines.append(f"% Interpretation note: {interpretation.encoding_note}")
 
         # Emit endorsements
         for endorse in ast.endorsements:

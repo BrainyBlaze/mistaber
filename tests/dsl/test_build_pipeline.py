@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from mistaber.dsl.build import BuildPipeline, BuildResult, LAYER_ORDER, main
+from mistaber.dsl.build import LAYER_ORDER, BuildPipeline, BuildResult, main
 
 # Path to real base.yaml for integration tests
 PROJECT_ROOT = Path(__file__).parent.parent.parent
@@ -445,11 +445,15 @@ class TestBuildPipelineCLI:
         # Create a minimal project structure so _find_project_root works
         (build_env["tmp_path"] / ".git").mkdir()
 
-        exit_code = main([
-            "--dsl-root", str(build_env["dsl_root"]),
-            "--ontology-root", str(build_env["ontology_root"]),
-            "--quiet",
-        ])
+        exit_code = main(
+            [
+                "--dsl-root",
+                str(build_env["dsl_root"]),
+                "--ontology-root",
+                str(build_env["ontology_root"]),
+                "--quiet",
+            ]
+        )
         assert exit_code == 0
 
     def test_cli_nonexistent_dsl_root(self, tmp_path, monkeypatch):
@@ -457,11 +461,15 @@ class TestBuildPipelineCLI:
         monkeypatch.chdir(tmp_path)
         (tmp_path / ".git").mkdir()
 
-        exit_code = main([
-            "--dsl-root", str(tmp_path / "nonexistent"),
-            "--ontology-root", str(tmp_path / "ontology"),
-            "--quiet",
-        ])
+        exit_code = main(
+            [
+                "--dsl-root",
+                str(tmp_path / "nonexistent"),
+                "--ontology-root",
+                str(tmp_path / "ontology"),
+                "--quiet",
+            ]
+        )
         assert exit_code == 1
 
 

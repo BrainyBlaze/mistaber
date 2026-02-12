@@ -272,16 +272,20 @@ class TypeChecker:
                 )
         return errors
 
-    def _check_fact(self, fact: Fact, locally_declared: Set[str] = None) -> List[TypeCheckError]:
+    def _check_fact(
+        self, fact: Fact, locally_declared: Optional[Set[str]] = None
+    ) -> List[TypeCheckError]:
         """Check a single fact for type errors."""
         return self._check_atom(
             Atom(predicate=fact.predicate, args=fact.args),
             locally_declared,
         )
 
-    def _check_atom(self, atom: Atom, locally_declared: Set[str] = None) -> List[TypeCheckError]:
+    def _check_atom(
+        self, atom: Atom, locally_declared: Optional[Set[str]] = None
+    ) -> List[TypeCheckError]:
         """Check a single atom for type errors."""
-        errors = []
+        errors: List[TypeCheckError] = []
         locally_declared = locally_declared or set()
 
         # Check if predicate is declared (in registry or locally via @declare)

@@ -6,7 +6,7 @@ Performs conflict detection (arity mismatch, domain mismatch, etc.).
 """
 
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
+from typing import Dict, List, Optional
 
 from mistaber.dsl.compiler.parser import (
     DeclareDirective,
@@ -155,13 +155,13 @@ class BuildManifest:
                 )
             )
 
-        for interp in ast.interpretations:
+        for interpretation in ast.interpretations:
             self.interpretations.append(
                 ManifestInterpretation(
-                    commentator=interp.commentator,
-                    rule_id=interp.rule_id,
-                    action=interp.action,
-                    condition=interp.condition,
+                    commentator=interpretation.commentator,
+                    rule_id=interpretation.rule_id,
+                    action=interpretation.action,
+                    condition=interpretation.condition,
                     source_file=source_file,
                 )
             )

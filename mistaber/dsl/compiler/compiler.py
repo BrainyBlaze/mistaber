@@ -4,7 +4,7 @@ Provides a simple interface to compile HLL to ASP.
 """
 
 from pathlib import Path
-from typing import List, Optional, Union
+from typing import List, Literal, Optional, Union, overload
 
 from mistaber.dsl.compiler.emitter import ASPEmitter, EmitterError
 from mistaber.dsl.compiler.normalizer import NormalizationError, Normalizer
@@ -39,6 +39,24 @@ def parse_hll(source: str) -> ParseResult:
         return parser.parse(source)
     except ParseError as e:
         raise CompileError(f"Parse error: {e}")
+
+
+@overload
+def compile_hll(
+    source: str,
+    return_warnings: Literal[True],
+    registry: Optional[PredicateRegistry] = ...,
+    skip_type_check: bool = ...,
+) -> tuple[str, List[TypeCheckError]]: ...
+
+
+@overload
+def compile_hll(
+    source: str,
+    return_warnings: Literal[False] = ...,
+    registry: Optional[PredicateRegistry] = ...,
+    skip_type_check: bool = ...,
+) -> str: ...
 
 
 def compile_hll(
@@ -110,6 +128,22 @@ def compile_hll(
     return asp
 
 
+@overload
+def compile_hll_file(
+    path: Path,
+    return_warnings: Literal[True],
+    registry: Optional[PredicateRegistry] = ...,
+) -> tuple[str, List[TypeCheckError]]: ...
+
+
+@overload
+def compile_hll_file(
+    path: Path,
+    return_warnings: Literal[False] = ...,
+    registry: Optional[PredicateRegistry] = ...,
+) -> str: ...
+
+
 def compile_hll_file(
     path: Path,
     return_warnings: bool = False,
@@ -135,4 +169,6 @@ def compile_hll_file(
     """
     with open(path, encoding="utf-8") as f:
         source = f.read()
-    return compile_hll(source, return_warnings=return_warnings, registry=registry)
+    if return_warnings:
+        return compile_hll(source, return_warnings=True, registry=registry)
+    return compile_hll(source, return_warnings=False, registry=registry)

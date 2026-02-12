@@ -10,7 +10,7 @@ Surface forms (Hebrew-friendly):
   - parve(X) -> food_type(X, parve)
 """
 
-from typing import Optional
+from typing import List, Optional, Union
 
 from mistaber.dsl.compiler.parser import (
     Atom,
@@ -123,7 +123,7 @@ class Normalizer:
     def _normalize_rule(self, rule: Rule, world: Optional[str] = None) -> Rule:
         """Normalize a rule's head and body."""
         normalized_head = self._normalize_atom(rule.head, world)
-        normalized_body = []
+        normalized_body: List[Union[Atom, Comparison]] = []
         for lit in rule.body:
             if isinstance(lit, Comparison):
                 normalized_body.append(lit)  # Pass comparisons through unchanged
@@ -131,9 +131,11 @@ class Normalizer:
                 normalized_body.append(self._normalize_atom(lit, world))
         return Rule(head=normalized_head, body=normalized_body)
 
-    def _normalize_constraint(self, constraint: Constraint, world: Optional[str] = None) -> Constraint:
+    def _normalize_constraint(
+        self, constraint: Constraint, world: Optional[str] = None
+    ) -> Constraint:
         """Normalize a constraint's body."""
-        normalized_body = []
+        normalized_body: List[Union[Atom, Comparison]] = []
         for lit in constraint.body:
             if isinstance(lit, Comparison):
                 normalized_body.append(lit)  # Pass comparisons through unchanged
