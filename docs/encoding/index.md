@@ -93,17 +93,21 @@ The encoding workflow enforces **mandatory human approval** at four critical jun
 
 ## Why Human Supervision Matters
 
-Encoding halacha into formal logic requires expert judgment that AI cannot make alone:
+Encoding halacha into formal logic is not a mechanical translation — it is an interpretive act akin to what legal philosophers call "jurisprudence." The encoder must decide which features of a situation are legally decisive, how to map halachic concepts to formal predicates, and which distinctions matter. This creative, scholarly work cannot be automated.
 
-1. **Interpretation Decisions**: Many halachic texts have multiple valid interpretations. The human expert selects the authoritative reading.
+Mistaber provides a **verification substrate**: once encoding decisions are made, the formal engine guarantees deterministic derivation, complete provenance, and sound inference. But the encoding decisions themselves require expert judgment:
 
-2. **Machloket Boundaries**: Determining what constitutes a genuine dispute vs. different applications of the same principle requires halachic expertise.
+1. **Event Identification**: The encoder must decide what the legally salient "event" is — which features of a physical situation enter the formal representation and which are abstracted away.
 
-3. **Practical Psak**: The encoding must align with how the halacha is actually practiced, not just theoretical constructs.
+2. **Interpretive Plurality**: Many halachic texts support multiple valid readings. The human expert selects the authoritative interpretation and documents alternatives.
 
-4. **Source Validation**: While AI can fetch texts from Sefaria, only a human can verify the texts are correctly identified and complete.
+3. **Machloket Boundaries**: Determining what constitutes a genuine dispute vs. different applications of the same principle requires halachic expertise.
+
+4. **Source Validation**: While AI can fetch texts from Sefaria, only a human can verify correct identification and completeness.
 
 5. **Priority Decisions**: When multiple valid encoding approaches exist, the expert chooses based on project goals and halachic considerations.
+
+The five-phase pipeline with mandatory checkpoints treats formalization as a scholarly contribution subject to peer review — not an automated extraction.
 
 ## Work Unit: Single Seif
 

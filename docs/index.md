@@ -8,9 +8,12 @@ hide:
 
 <p class="subtitle"><strong>The first formal symbolic reasoning system for computational halacha</strong></p>
 
-> *"It stands to reason"* — A symbolic AI platform that models halachic authority
-> using Kripke semantics, enabling formal analysis of how rulings propagate and
-> diverge across different poskim.
+> *"It stands to reason"* — A symbolic AI platform that models **encoded** halachic
+> authority using Kripke semantics, providing a **verification substrate** for
+> analyzing how rulings propagate and diverge across different poskim. Mistaber
+> formalizes the *product* of halachic reasoning — the positions authorities hold —
+> while acknowledging that the *process* of reaching those positions remains an
+> irreducibly human, jurisprudential enterprise.
 
 <div class="video-container" style="margin: 2rem 0;">
 <video controls width="100%" style="display: block; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
@@ -97,7 +100,7 @@ The Rema permits it, rejecting the health argument. Let's query both:
 
 ## Scientific Contributions
 
-Mistaber introduces eight novel contributions to computational law and symbolic AI:
+Mistaber introduces ten contributions to computational law and symbolic AI:
 
 <div class="grid cards" markdown>
 
@@ -124,6 +127,14 @@ Mistaber introduces eight novel contributions to computational law and symbolic 
 -   :material-link-variant: **Provenance Chains**
 
     Every ruling traceable to Shulchan Aruch → Tur → Rambam → Gemara
+
+-   :material-gavel: **Jurisprudential Self-Awareness**
+
+    Explicit framework distinguishing formalized halacha from the living tradition, positioning formal methods as verification substrate
+
+-   :material-account-group: **Elu V'Elu Formalization**
+
+    Kripke multi-world model as formal implementation of the tradition's principle that multiple conflicting opinions are simultaneously valid
 
 </div>
 

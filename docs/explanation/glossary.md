@@ -197,6 +197,23 @@ A comprehensive glossary of Hebrew, English, and formal terms used in Mistaber.
 
 ---
 
+## Philosophical & Methodological Terms
+
+### Epistemological
+
+| Term | Definition |
+|------|------------|
+| **Elu V'Elu** | "These and those are the words of the Living God" (Eruvin 13b). The Talmudic principle that multiple conflicting halachic opinions can simultaneously possess legal validity. Formalized in Mistaber via Kripke multi-world semantics. |
+| **Reproducibility** | Given the same encoded knowledge base and the same query, the system produces the same answer every time. A property of the computational system, not a claim that halacha itself is deterministic. |
+| **Verification Substrate** | The role formal methods play in Mistaber: providing deterministic derivation, provenance chains, and formal properties that support — rather than replace — human halachic reasoning. |
+| **Encoding as Jurisprudence** | The recognition that encoding halachic rules into formal logic is an interpretive act, not a mechanical translation. Encoding decisions (which features matter, how to classify events, which readings to adopt) are scholarly contributions subject to review. |
+| **Formalized vs. Living Halacha** | Mistaber formalizes the *product* of halachic reasoning (determinate positions of authorities on encoded questions) but not the *process* (how authorities encounter novel events and produce new rulings). |
+| **Metastability** | From Simondon's theory of individuation: halachic categories are temporarily stable configurations that can undergo reorganization when novel events supply sufficient pressure to redraw boundaries. |
+| **Major Jurisprudence** | Applying existing rules within established categories — what the formal engine excels at (derivation, inheritance, conflict detection). |
+| **Minor Jurisprudence** | Creating new legal concepts through encounter with novel cases — which remains irreducibly human work (deciding what new events mean for existing categories). |
+
+---
+
 ## Technical Terms (Formal Logic)
 
 ### World Semantics

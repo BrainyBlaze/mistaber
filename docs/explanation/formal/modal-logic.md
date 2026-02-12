@@ -30,6 +30,18 @@ We provide:
 3. A satisfaction relation adapted for halachic propositions
 4. Formal definitions linking modal operators to halachic concepts
 
+### 1.3 The Elu V'Elu Foundation
+
+The multi-world structure is not merely a technical convenience — it formalizes a foundational principle of halachic reasoning. The Talmudic dictum *elu v'elu divrei Elokim chayim* ("these and those are the words of the Living God," Eruvin 13b) establishes that multiple conflicting opinions can simultaneously possess legal validity. Unlike secular legal systems where appellate courts eliminate lower-court disagreements, halacha preserves dissenting views as legitimate expressions of Torah truth.
+
+This principle has direct implications for our formal model:
+
+1. **No global resolution**: The system must not collapse multiple worlds into a single "correct" answer
+2. **Structural preservation**: Disagreement is a feature of the model, not a defect to be eliminated
+3. **Cross-world queries**: The machloket detection mechanism (Definition 5.4) formally captures where worlds diverge
+
+The Kripke frame ⟨𝑊, 𝑅⟩ thus serves as a mathematical realization of a principle the tradition has articulated for millennia: that truth in normative reasoning can be perspectival without being arbitrary, and that multiple valid positions can coexist within a structured space of authority and inheritance.
+
 ## 2. Preliminaries
 
 ### 2.1 Standard Kripke Semantics

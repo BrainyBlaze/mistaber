@@ -7,6 +7,24 @@ description: Core principles and step-by-step process for encoding halachic cont
 
 This document describes the core principles and systematic methodology for encoding halachic content into Mistaber's formal representation. Following these guidelines ensures consistent, accurate, and maintainable encodings across the corpus.
 
+## The Encoding Act
+
+Encoding halachic rules into formal logic is not a mechanical translation — it is an interpretive act. At every step, the encoder must make decisions that shape the formal representation:
+
+1. **Event identification**: Is the legally salient event "fish combined with dairy" (a mixture question) or "consumption of fish near dairy" (a practice question)? The choice determines which predicates are used.
+
+2. **Feature selection**: Does temperature matter? Is species relevant? Which physical features enter the formal representation and which are abstracted away?
+
+3. **Category assignment**: Is a prohibition classified as `issur_achiila` (eating) or `sakana` (danger)? Different authorities may disagree, and the encoder must represent this disagreement rather than resolve it.
+
+4. **Boundary cases**: Does "fish" include shellfish? Does "dairy" include plant-based substitutes? The ontology's sort hierarchy encodes these decisions.
+
+Different encoders, reading the same texts, might produce different but equally defensible formalizations. This is why the encoding pipeline includes mandatory human review checkpoints — encoding decisions are scholarly contributions subject to peer review, not automated extractions.
+
+The formal guarantees (soundness, completeness, termination) apply to derivations from the *encoded representation*. The provenance mechanism (`makor/2`) ensures scholars can audit both the logical inference *and* the encoding decisions that produced it.
+
+---
+
 ## Core Principles
 
 ### 1. Single Seif Granularity

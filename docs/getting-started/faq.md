@@ -62,6 +62,22 @@ LLMs are powerful for text processing but have limitations for halachic reasonin
 
 Mistaber and LLMs could complement each other - an LLM could help translate natural language queries into Mistaber's formal language.
 
+### Is Mistaber deterministic?
+
+Mistaber is **reproducible**: given the same encoded knowledge base and the same query, it produces the same answer every time. This is a property of the *computational system*, not a claim about halacha itself — halachic answers can and do change over time as circumstances evolve, new authorities weigh in, or exceptional situations (hora'at sha'ah) demand temporary rulings. The system must not introduce variance of its own; that's the guarantee.
+
+### What is "elu v'elu" and how does Mistaber implement it?
+
+*Elu v'elu divrei Elokim chayim* — "these and those are the words of the Living God" (Eruvin 13b) — is the Talmudic principle that multiple conflicting halachic opinions can be simultaneously valid. Unlike secular courts that eliminate disagreement through appeals, halacha preserves plurality as a structural feature.
+
+Mistaber's Kripke multi-world architecture directly formalizes this: each authority occupies its own world where its rulings hold. The system presents **all** authoritative positions and detects where they disagree (machloket) rather than selecting a single "correct" answer. This makes Mistaber a tool for exploring the full topology of halachic disagreement, not for collapsing it.
+
+### Does Mistaber's encoding faithfully represent the halachic tradition?
+
+Mistaber encodes *formalized halacha* — a particular scholarly interpretation of the sources. Every encoding involves interpretive decisions: which features of a situation are legally decisive, how ambiguities are resolved, which readings of contested texts are adopted. These decisions are documented via `makor/2` provenance chains and reviewed by domain experts at mandatory checkpoints.
+
+The formal guarantees (soundness, completeness, termination) apply to derivations from the *encoded* representation. The encoding itself is subject to scholarly review and may legitimately differ between encoders — just as the same Talmudic passage may support multiple valid readings.
+
 ### What are the system requirements?
 
 - **Python 3.10+**

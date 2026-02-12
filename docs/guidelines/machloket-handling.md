@@ -7,6 +7,32 @@ description: How to encode halachic disputes and disagreements in Mistaber's mul
 
 Halachic literature is replete with disputes (machloket) between authorities. Mistaber's multi-world architecture is specifically designed to represent these disputes accurately. This document explains how to identify, encode, and test machloket across the seven Kripke worlds.
 
+## The Elu V'Elu Principle
+
+Machloket handling in Mistaber is grounded in the Talmudic principle *elu v'elu divrei Elokim chayim* — "these and those are the words of the Living God" (Eruvin 13b). The system preserves both (or all) positions in a dispute rather than resolving them. Each authority's position exists in its own Kripke world, and the `machloket/4` predicate documents where worlds diverge.
+
+This is a design principle, not merely a technical choice: any system that collapses legitimate halachic disagreement into a single answer misrepresents the tradition.
+
+## Dimensions of Disagreement
+
+Not all machloket is alike. When encoding disputes, consider which *dimension* the authorities disagree on:
+
+### Feature-Based Disagreement
+
+Authorities agree on the general principle but disagree on which physical features trigger it.
+
+**Example:** Mechaber and Shach agree that fish-dairy combinations can pose danger, but disagree on whether cooking is a necessary condition. This is a disagreement about *event specification* — which features of the physical situation are legally decisive — not about the underlying principle.
+
+### Level-Based Disagreement
+
+Authorities agree on the ideal ruling (lechatchila) but disagree on post-facto application (bediavad) or under exigent circumstances (sha'at hadchak). The context parameter (`ctx_normal`, `ctx_hefsed`, `ctx_shaat_hadchak`) partially captures this.
+
+### Principle-Based Disagreement
+
+Authorities apply fundamentally different reasoning — one relies on textual analysis (drash), another on received tradition (kabbalah), another on logical inference (sevara). Tracking the reasoning modality behind each ruling enables structured comparison of not just conclusions but methodologies.
+
+---
+
 ## Types of Disputes
 
 ### Mechaber vs Rema (Primary Dispute Pattern)

@@ -33,6 +33,8 @@ graph TD
 
 *Note: ashk_ah inherits from both rema AND gra (diamond inheritance)*
 
+This structure formalizes the Talmudic principle *elu v'elu divrei Elokim chayim* ("these and those are the words of the Living God," Eruvin 13b) — that multiple conflicting halachic opinions can simultaneously possess legal validity. Rather than resolving disagreement, the DAG preserves it as a structural feature: each world is internally consistent, and cross-world queries reveal the full landscape of authoritative positions.
+
 When `ashk_mb` queries a ruling, it should inherit from `rema` (and transitively from `base`) unless explicitly overridden. The diamond structure where `ashk_ah` inherits from both `rema` and `gra` (and thus has two paths to `base`) requires careful handling.
 
 ### 1.2 Contribution
@@ -241,6 +243,14 @@ has_resolution(W, topic(Topic)) :-
     rule_concludes(R2, position(Topic, _)),
     priority(W1, W2, W).
 ```
+
+### 5.5 Categories as Metastable Configurations
+
+The sorts, predicates, and worlds defined in the ontology should not be understood as fixed essences. Following Simondon's theory of individuation, halachic categories are *metastable configurations* — temporarily stable structures that can undergo reorganization when genuinely novel events supply sufficient pressure to redraw category boundaries.
+
+For example, the passage from "fish combined with dairy" (Mechaber's broad framing) to "fish *cooked* with dairy" (Shach's narrowed framing) is a small-scale reorganization: new awareness that the danger may depend on the *relation* of cooking reorganizes the category boundary. Larger-scale reorganization occurs when entirely new sorts emerge — as when poskim debated whether electricity constitutes *eish* (fire), *boneh* (building), or a sui generis category.
+
+The override and interpretation mechanisms (§4, §7) provide formal tools for representing the *products* of such reorganization after human scholars have performed the creative work of reclassification.
 
 ## 6. Confluence Properties
 

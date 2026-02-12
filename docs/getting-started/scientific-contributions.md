@@ -8,7 +8,7 @@ last_updated: 2026-01-19
 
 # Scientific Contributions
 
-Mistaber introduces eight novel scientific contributions to the fields of computational law, knowledge representation, and Jewish studies.
+Mistaber introduces ten scientific contributions to the fields of computational law, knowledge representation, and Jewish studies.
 
 ---
 
@@ -534,6 +534,64 @@ superseded_interpretation(Authority, Rule, Comm1) :-
 
 ---
 
+## 9. Jurisprudential Self-Awareness
+
+### The Innovation
+
+Mistaber explicitly distinguishes between *formalized halacha* (the knowledge base it reasons over) and the living jurisprudential tradition from which it draws. Every encoding decision — which features of a situation are legally decisive, how ambiguities are resolved, which readings of contested texts are adopted — is recognized as an interpretive act, not a mechanical translation.
+
+### Why It Matters
+
+Computational legal systems typically treat formalization as epistemologically transparent — as though encoding a legal text into formal rules is neutral. Mistaber takes a different approach: formal methods provide a **verification substrate** (deterministic derivation, provenance chains, formal properties) while the **jurisprudential act** of encoding remains an irreducibly human, creative enterprise. The two are complementary, not competing.
+
+This follows Deleuze's distinction between "major jurisprudence" (applying existing rules within established categories — what the formal engine excels at) and "minor jurisprudence" (creating new legal concepts through encounter with novel cases — which remains human work).
+
+### Implementation
+
+The encoding pipeline is designed as a human-in-the-loop process with mandatory checkpoints precisely because encoding is not mechanical:
+
+- **Corpus preparation**: Human selects sources and identifies relevant positions
+- **HLL encoding**: Human decides which features enter the formal representation
+- **Review**: Domain expert validates encoding decisions against source texts
+- **Provenance**: Every derivation traces to cited sources via `makor/2`, enabling audit of both inference *and* encoding choices
+
+---
+
+## 10. Elu V'Elu: Formalizing Legitimate Plurality
+
+### The Innovation
+
+Mistaber's Kripke multi-world architecture is a formal implementation of the foundational Talmudic principle *elu v'elu divrei Elokim chayim* — "these and those are the words of the Living God" (Eruvin 13b). Unlike secular legal systems where appellate courts eliminate disagreement, halacha preserves dissenting views as simultaneously valid expressions of Torah truth.
+
+### Why It Matters
+
+Any computational system that resolves halachic disagreement by selecting a single "correct" answer misrepresents the tradition. Mistaber preserves plurality structurally: each authority occupies its own world where its rulings hold, and the system presents *all* positions rather than adjudicating between them.
+
+The tradition understands this plurality not as a defect but as reflecting the multi-dimensionality of the legal object itself. Future work on **enriched machloket analysis** aims to classify disagreements by dimension:
+
+- **Feature-based**: Authorities agree on the principle but disagree on which physical features trigger it (e.g., Mechaber vs Shach on whether cooking is necessary for fish-dairy sakana)
+- **Level-based**: Authorities agree on the ideal ruling (lechatchila) but disagree on post-facto application (bediavad)
+- **Principle-based**: Authorities apply fundamentally different reasoning modalities (textual analysis vs received tradition vs logical inference)
+
+### Implementation
+
+```prolog
+% Each authority occupies its own world
+world(mechaber). world(rema).
+
+% Both positions coexist — elu v'elu
+holds(issur(achiila, M, sakana), mechaber) :-
+    is_dag_chalav_mixture(M).
+holds(heter(achiila, M), rema) :-
+    is_dag_chalav_mixture(M).
+
+% Machloket is detected, not resolved
+machloket(dag_chalav, mechaber, rema, M) :-
+    is_dag_chalav_mixture(M).
+```
+
+---
+
 ## Summary
 
 | Contribution | Domain | Impact |
@@ -546,5 +604,7 @@ superseded_interpretation(Authority, Rule, Comm1) :-
 | Safek Calculus | Uncertainty | Formal doubt handling |
 | Provenance | Explainability | Traceable conclusions |
 | Interpretation Layer | Modularity | Commentator semantics |
+| Jurisprudential Self-Awareness | Methodology | Encoding as interpretive act |
+| Elu V'Elu Formalization | Legal Philosophy | Legitimate plurality via Kripke |
 
-These contributions together form a rigorous foundation for computational halacha, enabling verifiable, explainable, and tradition-aware reasoning.
+These contributions together form a rigorous foundation for computational halacha, enabling verifiable, explainable, and tradition-aware reasoning — while maintaining jurisprudential honesty about the interpretive nature of formalization itself.

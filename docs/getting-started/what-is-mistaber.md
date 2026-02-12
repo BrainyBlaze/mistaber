@@ -126,7 +126,17 @@ Mistaber uses symbolic AI, not statistical learning. It:
 - Does not learn from examples
 - Does not make probabilistic predictions
 - Uses explicit logical rules derived from halachic sources
-- Provides deterministic, explainable reasoning
+- Provides reproducible, explainable reasoning
+
+### Not a Transparent Formalization
+
+Mistaber encodes *formalized* halacha — a particular scholarly interpretation of the sources — not the living halachic tradition directly. Encoding decisions are themselves interpretive:
+
+- **Event identification**: Which features of a situation are legally decisive?
+- **Category assignment**: Is a prohibition classified as issur or sakana?
+- **Feature selection**: Does temperature matter? Is the species relevant?
+
+The system's outputs should be read as: *given this encoding of the sources, these conclusions follow with these proofs*. The formal guarantees (soundness, completeness, termination) apply to the encoded representation. The provenance mechanism (`makor/2`) enables scholars to audit both the logical inference *and* the encoding decisions.
 
 ### Not Complete
 

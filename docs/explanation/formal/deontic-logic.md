@@ -36,7 +36,13 @@ However, SDL treats all obligations as equivalent in normative force. This fails
 
 A food might be "forbidden" at one level but "permitted" at another, depending on circumstances.
 
-### 1.2 Contribution
+### 1.2 Monotonic and Non-Monotonic Coexistence
+
+Halachic reasoning exhibits *both* monotonic and non-monotonic dimensions simultaneously. Category memberships (beef *is* basar), the madrega hierarchy (d'oraita > d'rabanan), and certain universal principles behave monotonically — they cannot be defeated by new information. Override, interpretation, and safek resolution are non-monotonic — adding information can invalidate previous conclusions.
+
+ASP naturally accommodates both: ground facts provide the monotonic base while negation-as-failure and rule priority enable non-monotonic override. This dual character — stable axioms coexisting with defeasible rules — is not a limitation of the formalism but a faithful reflection of how halachic reasoning actually works.
+
+### 1.3 Contribution
 
 We extend SDL with:
 
