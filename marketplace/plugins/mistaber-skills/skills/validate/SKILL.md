@@ -79,7 +79,7 @@ add_note('validate', 'Behavioral tests: {passed}p {failed}f {skipped}s')
 python3 -c "
 import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
 from lib.mistaber_client import add_note
-add_note('validate', 'Generated test files: {N} .lp scenarios, {M} .py tests')
+add_note('validate', 'Generated test files: {N} .hll scenarios, {M} .py tests')
 "
 
 # After query verification:
@@ -211,6 +211,8 @@ for rule in normative_rules:
     if not makor:
         errors.append(f"Rule {rule['R']} missing makor")
 ```
+
+> **ENGINE LOADING SCOPE WARNING:** `MistaberEngine` loads `schema/`, `base/`, `worlds/`, `engine/`, `interpretations/` — but NOT `corpus/`. Corpus-level scenario facts must be injected via `engine.analyze(facts)` or `engine.explain(atom, additional_facts=facts)`. Do NOT use `engine.ask()` for scenarios — it has no `additional_facts` parameter and will return False for any corpus-level predicate.
 
 ## Phase C: Behavioral Testing
 
@@ -355,44 +357,44 @@ context_tests:
 
 After defining test scenarios in the YAML spec, generate runnable files in `.mistaber-artifacts/tests/` for dashboard integration:
 
-**MANDATORY:** You MUST create at least one `.lp` scenario file and one `test_*.py` pytest file in `.mistaber-artifacts/tests/` before requesting checkpoint approval. The checkpoint-enforcement hook will block if these files are missing.
+**MANDATORY:** You MUST create at least one `.hll` scenario file and one `test_*.py` pytest file in `.mistaber-artifacts/tests/` before requesting checkpoint approval. The checkpoint-enforcement hook will block if these files are missing.
 
-### .lp Scenario Files
+### .hll Scenario Files
 
-For each test group (positive, negative, machloket), generate a standalone `.lp` file:
+For each test group (positive, negative, machloket), generate a standalone `.hll` file:
 
-**Naming:** `scenario_<group>_<siman>_<seif>.lp`
+**Naming:** `scenario_<group>_<siman>_<seif>.hll`
 
-#### MANDATORY: `#show` Directives
+#### MANDATORY: `@show` Directives
 
-Every `.lp` scenario file **MUST** include `#show` directives to filter output to only the relevant derived atoms. Without `#show`, the solver dumps **all** 700+ atoms from the full ontology, making output unreadable.
+Every `.hll` scenario file **MUST** include `@show` directives to filter output to only the relevant derived atoms. Without `@show`, the solver dumps **all** 700+ atoms from the full ontology, making output unreadable.
 
-**Rules for `#show` directives:**
-1. Always include `#show holds/2.` — this is the primary conclusion predicate
-2. Add `#show` for any domain-specific derived predicates being tested (e.g., `is_beheima_chalav_mixture/1`, `sakana/1`)
-3. Add `#show machloket/4.` if testing machloket scenarios
+**Rules for `@show` directives:**
+1. Always include `@show holds/2.` — this is the primary conclusion predicate
+2. Add `@show` for any domain-specific derived predicates being tested (e.g., `is_beheima_chalav_mixture/1`, `sakana/1`)
+3. Add `@show machloket/4.` if testing machloket scenarios
 4. Do NOT show base facts like `food/1`, `food_type/2`, `mixture/1`, `contains/2` — these are inputs, not conclusions
-5. Place `#show` directives at the **end** of the file, after all facts and rules
+5. Place `@show` directives at the **end** of the file, after all facts and rules
 
-```prolog
-% scenario_pos_87_3.lp — Positive tests for YD 87:3
-% Auto-generated from test-scenarios-YD-87-3.yaml
+```hll
+%% scenario_pos_87_3.hll — Positive tests for YD 87:3
+%% Auto-generated from test-scenarios-YD-87-3.yaml
 
-% Setup facts
-food(beef_steak).
-food_type(beef_steak, beheima).
-food(cow_milk).
-food_type(cow_milk, chalav).
+%% Setup facts
+is_food(beef_steak).
+food_cat(beef_steak, beheima).
+is_food(cow_milk).
+food_cat(cow_milk, chalav).
 mixture(beef_milk_mix).
 contains(beef_milk_mix, beef_steak).
 contains(beef_milk_mix, cow_milk).
 
-% Expected: holds(issur(achiila,beef_milk_mix,d_oraita),mechaber) should be derivable
+%% Expected: holds(issur(achiila,beef_milk_mix,d_oraita),mechaber) should be derivable
 
-% === Output filter — show only derived conclusions ===
-#show holds/2.
-#show is_beheima_chalav_mixture/1.
-#show machloket/4.
+%% === Output filter — show only derived conclusions ===
+@show holds/2.
+@show is_beheima_chalav_mixture/1.
+@show machloket/4.
 ```
 
 **Expected clean output (~20 atoms instead of 700+):**
@@ -402,11 +404,24 @@ holds(issur(achiila,beef_milk_mix,basar_bechalav),base)
 is_beheima_chalav_mixture(beef_milk_mix)
 ```
 
-The dashboard test runner will also automatically append **derivation traces** for key `holds/2` atoms using xclingo, so test output includes both the conclusions and how they were derived.
+The dashboard test runner will:
+1. Compile `.hll` → `.lp` via the DSL compiler
+2. Run the compiled `.lp` via `mistaber analyze`
+3. Apply `@show` filtering to limit output
+4. Automatically append **xclingo derivation traces** for key `holds/2` and `asserts/2` atoms
+
+#### MANDATORY: xclingo Derivation Traces
+
+Every scenario file's output MUST include derivation traces showing HOW conclusions were derived. The dashboard test runner appends these automatically. When running manually, use:
+
+```bash
+mistaber --ontology mistaber/ontology explain "holds(issur(achiila,m1,d_oraita),mechaber)" \
+  --world mechaber --facts "is_food(beef). food_cat(beef, beheima). ..."
+```
 
 ### Pytest Files
 
-Generate a single pytest file per seif:
+Generate a single pytest file per seif. **Use `analyze()` for scenario testing, not `ask()`:**
 
 **Naming:** `test_yd_<siman>_<seif>.py`
 
@@ -419,10 +434,24 @@ ONTOLOGY = Path("mistaber/ontology")
 
 def test_positive_basar_bechalav():
     engine = MistaberEngine(ONTOLOGY, default_world="base")
-    facts = "food(beef). food_type(beef, beheima). food(milk). food_type(milk, chalav). mixture(m). contains(m, beef). contains(m, milk)."
-    result = engine.analyze(facts)
+    facts = (
+        "is_food(beef). food_cat(beef, beheima). "
+        "is_food(milk). food_cat(milk, chalav). "
+        "mixture(m). contains(m, beef). contains(m, milk)."
+    )
+    result = engine.analyze(facts, world="mechaber")
     atoms = [str(a) for a in result.get("atoms", [])]
-    assert any("issur" in a for a in atoms)
+    assert any("issur" in a for a in atoms), "Expected issur for basar bechalav"
+
+def test_derivation_trace():
+    engine = MistaberEngine(ONTOLOGY, default_world="base")
+    facts = "is_food(beef). food_cat(beef, beheima). is_food(milk). food_cat(milk, chalav). mixture(m). contains(m, beef). contains(m, milk)."
+    result = engine.explain(
+        "holds(issur(achiila, m, d_oraita), mechaber)",
+        world="mechaber",
+        additional_facts=facts,
+    )
+    assert result.get("tree"), "Derivation trace should not be empty"
 ```
 
 ### Result Persistence
@@ -614,13 +643,14 @@ Before requesting human approval, verify:
 - [ ] Added notes at each milestone via `add_note()`
 - [ ] Did NOT skip any phase (A through F)
 - [ ] Did NOT use raw `import clingo` or `clingo.Control()` — used `mistaber` CLI or `MistaberEngine` only
-- [ ] Generated at least one `.lp` scenario file AND one `test_*.py` pytest file in `.mistaber-artifacts/tests/`
+- [ ] Generated at least one `.hll` scenario file AND one `test_*.py` pytest file in `.mistaber-artifacts/tests/`
+- [ ] All `.hll` scenario outputs include xclingo derivation traces for key derived atoms
 
 ### Artifacts
 - [ ] `validation-report-YD-{siman}-{seif}.md` in `.mistaber-artifacts/`
-- [ ] At least one `.lp` scenario file in `.mistaber-artifacts/tests/`
+- [ ] At least one `.hll` scenario file in `.mistaber-artifacts/tests/`
 - [ ] At least one `test_*.py` file in `.mistaber-artifacts/tests/`
-- [ ] All `.lp` test files include `#show` directives (at minimum `#show holds/2.`)
+- [ ] All `.hll` test files include `@show` directives (at minimum `@show holds/2.`)
 - [ ] All test files are syntactically valid and runnable
 
 ### Test Results
@@ -647,7 +677,7 @@ update_checkpoint('validate',
     status='pending_review',
     artifacts=[
         {'path': '.mistaber-artifacts/validation-report-YD-{siman}-{seif}.md', 'type': 'markdown', 'size': 0},
-        {'path': '.mistaber-artifacts/tests/scenario_pos_{siman}_{seif}.lp', 'type': 'lp', 'size': 0},
+        {'path': '.mistaber-artifacts/tests/scenario_pos_{siman}_{seif}.hll', 'type': 'hll', 'size': 0},
         {'path': '.mistaber-artifacts/tests/test_yd_{siman}_{seif}.py', 'type': 'python', 'size': 0},
     ],
     test_results={
