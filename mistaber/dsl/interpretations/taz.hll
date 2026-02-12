@@ -1,0 +1,45 @@
+% Taz (Turei Zahav) - R' David HaLevi Segal
+% Commentary on Shulchan Aruch Yoreh Deah
+%
+% The Taz often engages in rigorous textual analysis of the Shulchan Aruch,
+% and frequently disagrees with the Shach's interpretations.
+
+@interprets(taz, mechaber)
+
+% ============================================================================
+% YOREH DEAH 87: TAZ'S INTERPRETATIONS
+% ============================================================================
+
+% YD 87:3 - FISH + DAIRY: Taz's critical analysis
+% The Taz argues this is a SCRIBAL ERROR (ta'ut soferim).
+% The original text said "fish cooked with MEAT is dangerous"
+% (referring to sakana - Pesachim 76b), not fish with DAIRY.
+% This is NOT just a lenient opinion - it's a textual correction.
+
+% Taz removes the sakana condition entirely - claims it was never meant
+@interpretation(taz, r_bb_dag_sakana, removes_condition, sakana)
+    @makor([taz("yd:87:3")])
+    @encoding_note("Taz argues this is a scribal error - original text said meat, not dairy")
+
+% Additional context: Taz claims original text referred to fish+MEAT
+annotation(taz, r_bb_dag_sakana, scribal_error_argument).
+annotation(taz, r_bb_dag_sakana, original_text_said_meat).
+
+% YD 87:1 - BITUL (Nullification)
+% Taz: In case of significant loss (hefsed merubeh), can rely on
+% additional lenient factors in bitul calculations
+@interpretation(taz, r_bitul_shishim, expands_scope, hefsed_merubeh)
+    @makor([taz("yd:92")])
+
+% ============================================================================
+% TAZ-SHACH DISPUTES
+% ============================================================================
+
+dispute(taz, shach, fish_dairy_sakana).
+dispute(taz, shach, bitul_calculation).
+
+@show(removes_condition/3)
+@show(expands_scope/3)
+@show(annotation/3)
+@show(dispute/3)
+@show(makor/2)

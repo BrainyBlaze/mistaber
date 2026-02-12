@@ -70,6 +70,8 @@ class SortNode:
     description: Optional[str] = None
     parent: Optional[str] = None
     cwa: bool = True
+    source_file: Optional[str] = None
+    encoding_note: Optional[str] = None
 
 
 @strawberry.type
@@ -84,6 +86,11 @@ class PredicateNodeGQL:
     is_functional: bool = False
     world_sensitive: bool = False
     description: Optional[str] = None
+    hebrew: Optional[str] = None
+    mandatory: bool = False
+    derived: bool = False
+    source_file: Optional[str] = None
+    encoding_note: Optional[str] = None
 
     @strawberry.field
     def domain_sort(self) -> str:
@@ -107,6 +114,18 @@ class EnumNode:
 
 
 @strawberry.type
+class WorldNodeGQL:
+    """A Kripke world in the ontology."""
+
+    id: str
+    name: str
+    era: Optional[str] = None
+    endorsement_mode: Optional[str] = None
+    aware_of: List[str] = strawberry.field(default_factory=list)
+    encoding_note: Optional[str] = None
+
+
+@strawberry.type
 class ConstraintNode:
     """A constraint in the ontology."""
 
@@ -114,6 +133,17 @@ class ConstraintNode:
     name: str
     constraint_type: str
     description: Optional[str] = None
+
+
+@strawberry.type
+class ProvenanceEntryGQL:
+    """A holding provenance record from enriched Kripke semantics."""
+
+    proposition: str
+    world: str
+    mode: str  # "asserted", "endorsed", "inherited"
+    source_world: Optional[str] = None
+    strength: Optional[str] = None
 
 
 @strawberry.type
@@ -135,6 +165,7 @@ class OntologyStatistics:
     enum_type_count: int
     enum_value_count: int
     constraint_count: int
+    world_count: int = 0
     edge_count: int
 
 
@@ -145,7 +176,9 @@ class OntologyGraph:
     sorts: List[SortNode]
     predicates: List[PredicateNodeGQL]
     enums: List[EnumNode]
+    worlds: List[WorldNodeGQL]
     constraints: List[ConstraintNode]
+    provenance: List[ProvenanceEntryGQL] = strawberry.field(default_factory=list)
     edges: List[GraphEdge]
     viz_hints: strawberry.scalars.JSON
     statistics: OntologyStatistics

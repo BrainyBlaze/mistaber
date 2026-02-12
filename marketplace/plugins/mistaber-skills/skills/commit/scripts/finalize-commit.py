@@ -192,9 +192,9 @@ class CommitFinalizer:
 
     def _organize_files(self) -> bool:
         """Ensure files are in correct locations."""
-        print("  Organizing ontology files...")
+        print("  Organizing DSL source files...")
 
-        corpus_dir = Path(f"mistaber/ontology/corpus/yd_{self.siman}")
+        corpus_dir = Path(f"mistaber/dsl/corpus/yd_{self.siman}")
 
         # Create directory if needed
         if not corpus_dir.exists():
@@ -205,7 +205,7 @@ class CommitFinalizer:
                 print(f"    Created: {corpus_dir}")
 
         # Check for required files
-        encoding_file = corpus_dir / f"seif_{self.seif}.lp"
+        encoding_file = corpus_dir / f"seif_{self.seif}.hll"
         if not encoding_file.exists():
             self.errors.append(f"Encoding file not found: {encoding_file}")
             return False
@@ -272,7 +272,7 @@ class CommitFinalizer:
         """Create or update siman manifest."""
         print("  Updating manifest...")
 
-        manifest_path = Path(f"mistaber/ontology/corpus/yd_{self.siman}/manifest.yaml")
+        manifest_path = Path(f"mistaber/dsl/corpus/yd_{self.siman}/manifest.yaml")
 
         if manifest_path.exists():
             manifest = yaml.safe_load(manifest_path.read_text())
@@ -366,14 +366,14 @@ class CommitFinalizer:
         print("  Staging files...")
 
         files_to_stage = [
-            f"mistaber/ontology/corpus/yd_{self.siman}/seif_{self.seif}.lp",
-            f"mistaber/ontology/corpus/yd_{self.siman}/seif_{self.seif}_metadata.yaml",
-            f"mistaber/ontology/corpus/yd_{self.siman}/manifest.yaml",
+            f"mistaber/dsl/corpus/yd_{self.siman}/seif_{self.seif}.hll",
+            f"mistaber/dsl/corpus/yd_{self.siman}/seif_{self.seif}_metadata.yaml",
+            f"mistaber/dsl/corpus/yd_{self.siman}/manifest.yaml",
             f"docs/encoding-sessions/yd_{self.siman}_{self.seif}_{self.date}/",
         ]
 
         # Add test file if exists
-        test_file = Path(f"mistaber/ontology/corpus/yd_{self.siman}/seif_{self.seif}_test.yaml")
+        test_file = Path(f"mistaber/dsl/corpus/yd_{self.siman}/seif_{self.seif}_test.yaml")
         if test_file.exists():
             files_to_stage.append(str(test_file))
 
@@ -548,9 +548,9 @@ Corpus-artifact: corpus-sources-YD-{self.siman}-{self.seif}.yaml
                 print(f"  WARN {w}")
 
         print("\nFiles Committed:")
-        print(f"  - mistaber/ontology/corpus/yd_{self.siman}/seif_{self.seif}.lp")
-        print(f"  - mistaber/ontology/corpus/yd_{self.siman}/seif_{self.seif}_metadata.yaml")
-        print(f"  - mistaber/ontology/corpus/yd_{self.siman}/manifest.yaml")
+        print(f"  - mistaber/dsl/corpus/yd_{self.siman}/seif_{self.seif}.hll")
+        print(f"  - mistaber/dsl/corpus/yd_{self.siman}/seif_{self.seif}_metadata.yaml")
+        print(f"  - mistaber/dsl/corpus/yd_{self.siman}/manifest.yaml")
         print(f"  - docs/encoding-sessions/yd_{self.siman}_{self.seif}_{self.date}/")
 
         print("\nReady for next encoding cycle.")

@@ -1,28 +1,24 @@
-% mistaber/ontology/worlds/mechaber.lp (mechaber-specific rules)
-% mistaber/ontology/worlds/rema.lp (rema-specific rules)
-% mistaber/ontology/corpus/yd_87/base.lp (shared definitions)
-%
 % Yoreh Deah Siman 87 Seif 3: Dag Bechalav (Fish and Dairy)
+%
+% This example shows how a machloket (dispute) is encoded across
+% multiple HLL files in the DSL-first architecture:
+%
+%   dsl/corpus/yd_87/base.hll       -- shared definitions (universal rules)
+%   dsl/worlds/mechaber.hll         -- mechaber-specific rules
+%   dsl/worlds/rema.hll             -- rema-specific rules
+%
+% No #include needed -- the build pipeline handles all dependencies.
+% After writing .hll files, run: python -m mistaber.dsl.build
 %
 % Encoded: 2026-01-25T14:00:00Z
 % Reviewer: Domain Expert
 % Corpus: corpus-sources-YD-87-3.yaml
-%
-% Topic: The permissibility of fish with dairy, with machloket on sakana.
-%
-% NOTE: In actual codebase, world-specific rules go in worlds/*.lp files,
-% which #include the shared definitions from corpus/yd_XX/base.lp.
-% This example shows the logical structure of rules by authority.
 %
 % Summary:
 %   - UNIVERSAL: Fish + dairy has no BB issur (permitted as base)
 %   - MECHABER: Forbidden due to sakana (health danger)
 %   - REMA: Permitted (no sakana concern for Ashkenazim)
 %   - MACHLOKET: dag_chalav between mechaber and rema
-
-% === Include dependencies ===
-% In worlds/mechaber.lp or worlds/rema.lp:
-#include "../corpus/yd_87/base.lp".
 
 % ============================================================================
 % RULE DECLARATIONS
@@ -33,16 +29,16 @@
 %   r_dag_no_bb (fish - no basar bechalav)
 %   r_rema_dag_chalav_mutar (rema's fish-dairy permission)
 
-% Base world rules (universal) - defined in corpus/yd_87/base.lp
+% Base world rules (universal) - in dsl/corpus/yd_87/base.hll
 rule(r_dag_no_bb).
 rule(r_dag_bishul_mutar).
 rule(r_dag_achiila_base).
 
-% Mechaber world rules (Sefardi) - defined in worlds/mechaber.lp
+% Mechaber world rules (Sefardi) - in dsl/worlds/mechaber.hll
 rule(r_bb_dag_sakana).
 rule(r_dag_issur_sakana).
 
-% Rema world rules (Ashkenazi) - defined in worlds/rema.lp
+% Rema world rules (Ashkenazi) - in dsl/worlds/rema.hll
 rule(r_rema_dag_chalav_mutar).
 rule(r_rema_dag_no_sakana).
 
@@ -144,6 +140,8 @@ sakana_applies(M) :-
 % ============================================================================
 % MECHABER WORLD RULES (Sefardi Tradition)
 % ============================================================================
+% In actual codebase: dsl/worlds/mechaber.hll
+% Uses @world_def(mechaber, base) at top of file
 
 % --- Mechaber: Fish + dairy has SAKANA (health danger) ---
 %
@@ -166,6 +164,8 @@ asserts(mechaber, issur(achiila, M, sakana)) :-
 % ============================================================================
 % REMA WORLD RULES (Ashkenazi Tradition)
 % ============================================================================
+% In actual codebase: dsl/worlds/rema.hll
+% Uses @world_def(rema, base) at top of file
 
 % --- Rema: Override - NO sakana concern ---
 %
@@ -211,12 +211,12 @@ machloket(dag_chalav, mechaber, rema, M) :-
 % WORLD INHERITANCE
 % ============================================================================
 
-% Note: World inheritance is defined in kripke_rules.lp:
+% Note: World inheritance is defined in dsl/worlds/kripke_rules.hll:
 %
-% accessible(base, mechaber).     % Mechaber inherits from base
-% accessible(base, rema).         % Rema inherits from base
+% accessible(base, mechaber).       % Mechaber inherits from base
+% accessible(base, rema).           % Rema inherits from base
 % accessible(mechaber, sefardi_yo). % Sefardi traditions inherit from mechaber
-% accessible(rema, ashk_mb).      % Ashkenazi traditions inherit from rema
+% accessible(rema, ashk_mb).        % Ashkenazi traditions inherit from rema
 % accessible(rema, ashk_ah).
 %
 % This means:
@@ -227,7 +227,7 @@ machloket(dag_chalav, mechaber, rema, M) :-
 % HELPER PREDICATES
 % ============================================================================
 
-% Should be defined in base.lp:
+% Should be defined in dsl/corpus/yd_87/base.hll:
 %
 % is_dag_chalav_mixture(M) :-
 %     mixture(M),
@@ -235,52 +235,39 @@ machloket(dag_chalav, mechaber, rema, M) :-
 %     contains(M, F2), food_type(F2, chalav).
 
 % ============================================================================
-% SAMPLE QUERIES
+% SAMPLE QUERIES (run via mistaber CLI, not raw clingo)
 % ============================================================================
 
 % To test this encoding:
 %
 % 1. Mechaber world (sakana):
-%    ?- holds(sakana(m1), mechaber).
-%    Expected: True
-%
-%    ?- holds(issur(achiila, m1, sakana), mechaber).
+%    mistaber query "holds(sakana(m1), mechaber)" --format json
 %    Expected: True
 %
 % 2. Rema world (mutar):
-%    ?- holds(sakana(m1), rema).
-%    Expected: False
-%
-%    ?- holds(heter(achiila, m1), rema).
+%    mistaber query "holds(heter(achiila, m1), rema)" --format json
 %    Expected: True
 %
 % 3. Machloket detection:
-%    ?- machloket(dag_chalav, A, B, _).
-%    Expected: A=mechaber, B=rema
+%    mistaber machloket "dag_chalav"
+%    Expected: mechaber vs rema
 %
 % 4. Inheritance test:
-%    ?- holds(sakana(m1), sefardi_yo).
+%    mistaber query "holds(sakana(m1), sefardi_yo)" --format json
 %    Expected: True (inherits from mechaber)
-%
-%    ?- holds(heter(achiila, m1), ashk_mb).
-%    Expected: True (inherits from rema)
 
 % ============================================================================
-% SHOW DIRECTIVES
+% SHOW DIRECTIVES (HLL @show syntax)
 % ============================================================================
 
-#show asserts/2.
-#show holds/2.
-#show override/3.
-#show machloket/4.
-#show rule/1.
-#show makor/2.
-#show madrega/2.
-#show scope/2.
-#show sakana/1.
-#show no_sakana/1.
-#show no_bb_issur/1.
-
-% ============================================================================
-% END OF FILE
-% ============================================================================
+@show(asserts/2)
+@show(holds/2)
+@show(override/3)
+@show(machloket/4)
+@show(rule/1)
+@show(makor/2)
+@show(madrega/2)
+@show(scope/2)
+@show(sakana/1)
+@show(no_sakana/1)
+@show(no_bb_issur/1)

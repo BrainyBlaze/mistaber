@@ -270,6 +270,8 @@ export interface OntologySortNode {
   description: string | null
   parent: string | null
   cwa: boolean
+  sourceFile: string | null
+  encodingNote: string | null
 }
 
 export interface OntologyPredicateNode {
@@ -281,6 +283,11 @@ export interface OntologyPredicateNode {
   isFunctional: boolean
   worldSensitive: boolean
   description: string | null
+  hebrew: string | null
+  mandatory: boolean
+  derived: boolean
+  sourceFile: string | null
+  encodingNote: string | null
   domainSort: string
   rangeSorts: string[]
 }
@@ -292,11 +299,28 @@ export interface OntologyEnumNode {
   parentSort: string | null
 }
 
+export interface OntologyWorldNode {
+  id: string
+  name: string
+  era: string | null
+  endorsementMode: string | null
+  awareOf: string[]
+  encodingNote: string | null
+}
+
 export interface OntologyConstraintNode {
   id: string
   name: string
   constraintType: string
   description: string | null
+}
+
+export interface ProvenanceEntry {
+  proposition: string
+  world: string
+  mode: string
+  sourceWorld: string | null
+  strength: string | null
 }
 
 export interface OntologyGraphEdge {
@@ -312,6 +336,7 @@ export interface OntologyStatistics {
   enumTypeCount: number
   enumValueCount: number
   constraintCount: number
+  worldCount: number
   edgeCount: number
 }
 
@@ -319,7 +344,9 @@ export interface OntologyGraph {
   sorts: OntologySortNode[]
   predicates: OntologyPredicateNode[]
   enums: OntologyEnumNode[]
+  worlds: OntologyWorldNode[]
   constraints: OntologyConstraintNode[]
+  provenance: ProvenanceEntry[]
   edges: OntologyGraphEdge[]
   vizHints: Record<string, Record<string, string>>
   statistics: OntologyStatistics
@@ -946,6 +973,8 @@ export const ONTOLOGY_GRAPH_QUERY = `
         description
         parent
         cwa
+        sourceFile
+        encodingNote
       }
       predicates {
         id
@@ -956,6 +985,11 @@ export const ONTOLOGY_GRAPH_QUERY = `
         isFunctional
         worldSensitive
         description
+        hebrew
+        mandatory
+        derived
+        sourceFile
+        encodingNote
         domainSort
         rangeSorts
       }
@@ -965,11 +999,26 @@ export const ONTOLOGY_GRAPH_QUERY = `
         values
         parentSort
       }
+      worlds {
+        id
+        name
+        era
+        endorsementMode
+        awareOf
+        encodingNote
+      }
       constraints {
         id
         name
         constraintType
         description
+      }
+      provenance {
+        proposition
+        world
+        mode
+        sourceWorld
+        strength
       }
       edges {
         source
@@ -984,6 +1033,7 @@ export const ONTOLOGY_GRAPH_QUERY = `
         enumTypeCount
         enumValueCount
         constraintCount
+        worldCount
         edgeCount
       }
       version

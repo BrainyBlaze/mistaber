@@ -1,5 +1,4 @@
-% mistaber/ontology/corpus/yd_87/base.lp (shared definitions)
-% mistaber/ontology/worlds/mechaber.lp (world-specific if needed)
+% mistaber/dsl/corpus/yd_87/base.hll (shared definitions)
 %
 % Yoreh Deah Siman 87 Seif 1: Beheima Bechalav
 %
@@ -11,18 +10,15 @@
 %        with milk.
 %
 % NOTE: In actual codebase:
-% - Shared definitions go in corpus/yd_87/base.lp
-% - World-specific rules go in worlds/*.lp with #include of base.lp
-% - Universal rules (no machloket) can go in base.lp directly
+% - Shared definitions go in dsl/corpus/yd_87/base.hll
+% - World-specific rules go in dsl/worlds/*.hll
+% - Universal rules (no machloket) can go in base.hll directly
+% - No #include needed -- the build pipeline handles dependencies
 %
 % Summary:
 %   - UNIVERSAL: Beheima + chalav is forbidden d'oraita
 %   - Applies to eating, cooking, and deriving benefit
 %   - No machloket on this core rule
-
-% === Include dependencies ===
-% From worlds/mechaber.lp:
-#include "../corpus/yd_87/base.lp".
 
 % ============================================================================
 % RULE DECLARATIONS
@@ -79,8 +75,8 @@ madrega(r_bb_of_bishul, d_rabanan).
 % ============================================================================
 
 % All rules are universal (base world) - no machloket on seif 1
-% Note: In actual codebase, base rules typically go in corpus/yd_XX/base.lp
-% World-specific rules go in worlds/mechaber.lp etc.
+% Note: In actual codebase, base rules go in dsl/corpus/yd_XX/base.hll
+% World-specific rules go in dsl/worlds/mechaber.hll etc.
 scope(r_bb_beheima_achiila, base).
 scope(r_bb_beheima_bishul, base).
 scope(r_bb_beheima_hanaah, base).
@@ -134,7 +130,7 @@ asserts(base, issur(bishul, M, d_rabanan)) :-
 % HELPER PREDICATES
 % ============================================================================
 
-% These should be defined in base.lp or schema files:
+% These should be defined in dsl/corpus/yd_87/base.hll:
 %
 % is_beheima_chalav_mixture(M) :-
 %     mixture(M),
@@ -147,16 +143,12 @@ asserts(base, issur(bishul, M, d_rabanan)) :-
 %     contains(M, F2), food_type(F2, chalav).
 
 % ============================================================================
-% SHOW DIRECTIVES
+% SHOW DIRECTIVES (HLL @show syntax)
 % ============================================================================
 
-#show asserts/2.
-#show holds/2.
-#show rule/1.
-#show makor/2.
-#show madrega/2.
-#show scope/2.
-
-% ============================================================================
-% END OF FILE
-% ============================================================================
+@show(asserts/2)
+@show(holds/2)
+@show(rule/1)
+@show(makor/2)
+@show(madrega/2)
+@show(scope/2)

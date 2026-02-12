@@ -4,12 +4,13 @@ Provides a simple interface to compile HLL to ASP.
 """
 
 from pathlib import Path
-from typing import List, Union
+from typing import List, Optional, Union
 
 from mistaber.dsl.compiler.emitter import ASPEmitter, EmitterError
 from mistaber.dsl.compiler.normalizer import NormalizationError, Normalizer
-from mistaber.dsl.compiler.parser import HLLParser, ParseError
+from mistaber.dsl.compiler.parser import HLLParser, ParseError, ParseResult
 from mistaber.dsl.compiler.type_checker import TypeChecker, TypeCheckError
+from mistaber.dsl.vocabulary.registry import PredicateRegistry
 
 
 class CompileError(Exception):
@@ -18,8 +19,33 @@ class CompileError(Exception):
     pass
 
 
+def parse_hll(source: str) -> ParseResult:
+    """Parse HLL source into AST (no type checking or emission).
+
+    Useful for the build pipeline's collect phase, where we need the AST
+    to extract declaration directives without compiling.
+
+    Args:
+        source: HLL source code
+
+    Returns:
+        ParseResult AST
+
+    Raises:
+        CompileError: If parsing fails
+    """
+    parser = HLLParser()
+    try:
+        return parser.parse(source)
+    except ParseError as e:
+        raise CompileError(f"Parse error: {e}")
+
+
 def compile_hll(
-    source: str, return_warnings: bool = False
+    source: str,
+    return_warnings: bool = False,
+    registry: Optional[PredicateRegistry] = None,
+    skip_type_check: bool = False,
 ) -> Union[str, tuple[str, List[TypeCheckError]]]:
     """
     Compile HLL source to ASP.
@@ -33,6 +59,9 @@ def compile_hll(
     Args:
         source: HLL source code
         return_warnings: If True, return (asp, warnings) tuple
+        registry: Optional PredicateRegistry. If None, loads from default base.yaml.
+        skip_type_check: If True, skip type checking. Useful for schema/base
+            layers where predicates may have arity conflicts with the registry.
 
     Returns:
         ASP source code, or (asp, warnings) if return_warnings=True
@@ -54,17 +83,20 @@ def compile_hll(
     except NormalizationError as e:
         raise CompileError(f"Normalization error: {e}")
 
-    # Type check (after normalization, on canonical predicates)
-    checker = TypeChecker()
-    errors = checker.check(normalized_ast)
+    warnings: List[TypeCheckError] = []
 
-    # Separate errors from warnings
-    hard_errors = [e for e in errors if e.severity == "error"]
-    warnings = [e for e in errors if e.severity == "warning"]
+    if not skip_type_check:
+        # Type check (after normalization, on canonical predicates)
+        checker = TypeChecker(registry=registry)
+        errors = checker.check(normalized_ast)
 
-    if hard_errors:
-        messages = [e.message for e in hard_errors]
-        raise CompileError(f"Type errors: {'; '.join(messages)}")
+        # Separate errors from warnings
+        hard_errors = [e for e in errors if e.severity == "error"]
+        warnings = [e for e in errors if e.severity == "warning"]
+
+        if hard_errors:
+            messages = [e.message for e in hard_errors]
+            raise CompileError(f"Type errors: {'; '.join(messages)}")
 
     # Emit ASP
     emitter = ASPEmitter()
@@ -79,7 +111,9 @@ def compile_hll(
 
 
 def compile_hll_file(
-    path: Path, return_warnings: bool = False
+    path: Path,
+    return_warnings: bool = False,
+    registry: Optional[PredicateRegistry] = None,
 ) -> Union[str, tuple[str, List[TypeCheckError]]]:
     """
     Compile an HLL file to ASP.
@@ -87,6 +121,7 @@ def compile_hll_file(
     Args:
         path: Path to HLL source file
         return_warnings: If True, return (asp, warnings) tuple
+        registry: Optional PredicateRegistry. If None, loads from default base.yaml.
 
     Returns:
         ASP source code, or (asp, warnings) if return_warnings=True
@@ -100,4 +135,4 @@ def compile_hll_file(
     """
     with open(path, encoding="utf-8") as f:
         source = f.read()
-    return compile_hll(source, return_warnings=return_warnings)
+    return compile_hll(source, return_warnings=return_warnings, registry=registry)

@@ -6,8 +6,8 @@ Analyzes HLL files for predicate usage and validates against the registry.
 Produces a report of all predicates used, their arities, and registration status.
 
 Usage:
-    python check-predicates.py <file.lp>
-    python check-predicates.py mistaber/ontology/worlds/mechaber.lp
+    python check-predicates.py <file.hll>
+    python check-predicates.py mistaber/dsl/worlds/mechaber.hll
 """
 
 import re
@@ -285,7 +285,7 @@ def format_report(report: dict) -> str:
 def main():
     """Main entry point."""
     if len(sys.argv) < 2:
-        print("Usage: python check-predicates.py <file.lp>")
+        print("Usage: python check-predicates.py <file.hll>")
         sys.exit(1)
 
     file_path = Path(sys.argv[1])

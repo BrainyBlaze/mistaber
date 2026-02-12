@@ -1,0 +1,185 @@
+% Schema: Sort declarations, enumerations, and sort-membership predicates
+%
+% This file is the canonical source of truth for the Mistaber vocabulary.
+% All sorts, enumerations, and sort-membership predicates are declared here.
+% The build pipeline extracts @sort, @enum, and @declare directives to
+% populate base.yaml automatically.
+
+% ============================================================================
+% SORT DECLARATIONS (29 sorts)
+% ============================================================================
+
+% Physical domain
+@sort(food, physical, "Physical food items")
+@sort(vessel, physical, "Cooking vessels (kelim)")
+@sort(mixture, physical, "Combined food substances")
+@sort(action, physical, "Physical actions performed")
+@sort(agent, physical, "Entities performing actions")
+@sort(time_point, physical, "Temporal instants")
+@sort(location, physical, "Physical places")
+@sort(quantity, physical, "Numeric measurements")
+
+% Normative domain
+@sort(issue, normative, "Halachic questions/scenarios")
+@sort(ruling, normative, "Halachic determinations (Reserved for Phase 2)")
+@sort(rule_id, normative, "Formal rule identifiers")
+@sort(source_ref, normative, "Citations to sources")
+@sort(posek, normative, "Halachic authorities")
+@sort(world, normative, "Possible worlds in modal logic")
+@sort(policy, normative, "Policy configurations (Reserved for Phase 2)")
+
+% Classification domain
+@sort(food_category, classification, "Types of food (basar, chalav, etc.)")
+@sort(action_type, classification, "Types of actions (achiila, bishul, etc.)")
+@sort(issur_type, classification, "Types of prohibitions")
+@sort(temp_status, classification, "Temperature states")
+@sort(kli_status, classification, "Vessel usage status")
+@sort(context, classification, "Situational contexts")
+@sort(madrega_type, classification, "Levels of obligation (d'oraita, etc.)")
+@sort(status_type, classification, "Normative statuses (assur, mutar, etc.)")
+@sort(stringency_level, classification, "Application levels (lechatchila, etc.)")
+@sort(shiur_type, classification, "Measurement types")
+@sort(condition, classification, "Boolean conditions (Reserved for Phase 2)")
+@sort(integer, classification, "Numeric values")
+@sort(policy_type, classification, "Policy setting categories")
+@sort(policy_value, classification, "Policy setting values")
+
+% ============================================================================
+% ENUMERATION DECLARATIONS (11 enums)
+% ============================================================================
+
+@enum(food_category, [maakhal, basar, chalav, parve, beheima, chaya, of, dag, mashkeh, tavlin, yayin, dagan, yerek, peri, ofeh])
+@enum(action_type, [achiila, bishul, hanaah, melicha, kavush, netila])
+@enum(issur_type, [achiila, hanaah, bishul, taarovet, kli])
+@enum(temp_status, [tzonen, cham, roteiach])
+@enum(kli_status, [kli_rishon, kli_sheni, kli_shlishi, iruy])
+@enum(madrega_type, [d_oraita, d_rabanan, minhag, chumra])
+@enum(status_type, [assur, mutar, chiyuv, reshut, mitzvah, sakanah])
+@enum(stringency_level, [lechatchila, bediavad])
+@enum(shiur_type, [k_zayit, k_beitza, shishim, mashehu, rov, noten_taam])
+@enum(context, [ctx_normal, ctx_hefsed, ctx_shaat_hadchak, ctx_choleh, ctx_pikuach_nefesh])
+@enum(policy_type, [minhag_region, chumra_level, safek_treatment, shiur_standard, bitul_threshold])
+@enum(policy_value, [ashkenaz, sefard, teiman, frankfurt, chazon_ish, meikil, beinoni, machmir, lechumra, lekula, chazon_ish_shiurim, gra_shiurim, shishim, shishim_lechol, miyut])
+
+% ============================================================================
+% SORT-MEMBERSHIP PREDICATE DECLARATIONS (13 predicates)
+% ============================================================================
+
+@declare(is_food, [food], hebrew="מאכל", english="Entity is a food item", cwa=true, note="Closed world - only explicitly declared foods exist")
+@declare(is_vessel, [vessel], hebrew="כלי", english="Entity is a vessel", cwa=true)
+@declare(is_mixture, [mixture], hebrew="תערובת", english="Entity is a mixture", cwa=true)
+@declare(is_agent, [agent], hebrew="סוכן", english="Entity is an agent", cwa=true)
+@declare(is_location, [location], hebrew="מקום", english="Entity is a location", cwa=true)
+@declare(food_cat, [food, food_category], hebrew="סוג_מאכל", english="Food has category (basar, chalav, parve, etc.)", cwa=true, note="Core taxonomic classification")
+@declare(food_type, [food, food_category], hebrew="סוג_מאכל", english="Synonym for food_cat - used by normalizer", cwa=true, note="Alias for food_cat, target of surface syntax expansion")
+@declare(min_beheima, [food], hebrew="מן_הבהמה", english="Food derives from domesticated land animal", cwa=true)
+@declare(min_chaya, [food], hebrew="מן_החיה", english="Food derives from wild land animal", cwa=true)
+@declare(min_of, [food], hebrew="מן_העוף", english="Food derives from bird", cwa=true)
+@declare(min_dag, [food], hebrew="מן_הדג", english="Food derives from fish", cwa=true)
+@declare(is_mashkeh, [food], hebrew="משקה", english="Food is a liquid", cwa=true)
+@declare(is_tavlin, [food], hebrew="תבלין", english="Food is a spice/seasoning", cwa=true)
+
+% ============================================================================
+% FOOD CATEGORY FACTS (ASP runtime data)
+% ============================================================================
+
+% === Food categories ===
+food_category(maakhal).
+food_category(basar).
+food_category(chalav).
+food_category(parve).
+food_category(beheima).
+food_category(chaya).
+food_category(of).
+food_category(dag).
+food_category(mashkeh).
+food_category(tavlin).
+
+% Hierarchy
+subcategory(basar, maakhal).
+subcategory(chalav, maakhal).
+subcategory(parve, maakhal).
+subcategory(beheima, basar).
+subcategory(chaya, basar).
+subcategory(of, basar).
+subcategory(dag, basar).
+
+% Transitive closure
+subcategory_of(X, Y) :- subcategory(X, Y).
+subcategory_of(X, Z) :- subcategory(X, Y), subcategory_of(Y, Z).
+
+% === Action types ===
+action_type(achiila).
+action_type(bishul).
+action_type(hanaah).
+
+% === Issur types ===
+issur_type(achiila).
+issur_type(hanaah).
+issur_type(bishul).
+issur_type(taarovet).
+issur_type(kli).
+
+% === Temperature statuses ===
+temp_status(tzonen).
+temp_status(cham).
+temp_status(roteiach).
+
+% === Kli statuses ===
+kli_status(kli_rishon).
+kli_status(kli_sheni).
+kli_status(kli_shlishi).
+
+% === Normative levels ===
+madrega_type(d_oraita).
+madrega_type(d_rabanan).
+madrega_type(minhag).
+madrega_type(chumra).
+
+% Strength ordering
+stronger(d_oraita, d_rabanan).
+stronger(d_rabanan, minhag).
+stronger(minhag, chumra).
+
+% === Status modalities ===
+status(assur).
+status(mutar).
+status(chiyuv).
+status(reshut).
+status(mitzvah).
+status(sakanah).
+
+% === Stringency levels ===
+stringency_level(lechatchila).
+stringency_level(bediavad).
+
+% === Shiur types ===
+shiur_type(k_zayit).
+shiur_type(k_beitza).
+shiur_type(shishim).
+shiur_type(noten_taam).
+
+% === Context types ===
+context_type(ctx_normal).
+context_type(ctx_hefsed).
+context_type(ctx_shaat_hadchak).
+
+% === Policy types ===
+policy_type(safek_issur).
+policy_type(shiur_system).
+policy_type(minhag_region).
+policy_type(shaat_hadchak).
+policy_type(hefsed_merubeh).
+
+% Policy values
+policy_value(safek_issur, strict).
+policy_value(safek_issur, lenient).
+policy_value(shiur_system, chazon_ish).
+policy_value(shiur_system, rav_chaim_naeh).
+policy_value(minhag_region, ashkenaz).
+policy_value(minhag_region, sepharad).
+policy_value(minhag_region, teiman).
+policy_value(shaat_hadchak, applies).
+policy_value(shaat_hadchak, not_applies).
+policy_value(hefsed_merubeh, applies).
+policy_value(hefsed_merubeh, not_applies).

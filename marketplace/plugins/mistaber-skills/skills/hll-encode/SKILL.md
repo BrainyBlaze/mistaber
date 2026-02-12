@@ -67,7 +67,7 @@ add_note('hll-encode', 'Transformed {N} halachic statements to rule candidates')
 python3 -c "
 import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
 from lib.mistaber_client import add_note
-add_note('hll-encode', 'Generated {N} base rules in base.lp')
+add_note('hll-encode', 'Generated {N} base rules in base.hll')
 "
 
 # After world-specific rules:
@@ -133,17 +133,17 @@ Extract:
 
 ### Step 2: Load Ontology Context
 
-Read current ontology state:
+Read current DSL source state (dsl/ is the source of truth, NOT ontology/):
 
 ```python
-# Read predicate registry
-predicates = read_file("mistaber/ontology/schema/sorts.lp")
+# Read predicate registry (auto-generated — defines all sorts, predicates, enums)
+predicates = read_file("mistaber/dsl/vocabulary/base.yaml")
 
-# Read existing worlds
-worlds = read_file("mistaber/ontology/worlds/kripke_rules.lp")
+# Read existing world definitions
+worlds = glob("mistaber/dsl/worlds/*.hll")
 
 # Read existing corpus rules for this siman
-existing = glob("mistaber/ontology/corpus/yd_{siman}/*.lp")
+existing = glob("mistaber/dsl/corpus/yd_{siman}/*.hll")
 ```
 
 ### Step 3: Initialize Rule ID Generator
@@ -169,6 +169,60 @@ Examples:
 Reference encoding patterns from:
 - `${CLAUDE_PLUGIN_ROOT}/references/hll-syntax.md`
 - `${CLAUDE_PLUGIN_ROOT}/references/encoding-patterns.md`
+
+### Step 5: Directive Selection Guide
+
+When encoding halachic content into HLL, use this decision tree to select the right directive:
+
+**Introducing new vocabulary?**
+- New food type, action, or entity? → `@sort` + `@declare`
+- New enumeration values? → `@enum`
+- Existing sort needs subtypes? → `@subsort`
+
+**Writing world-specific rules?**
+- Start each world file with → `@world_def(world, parent)`
+- World independently confirms parent's position? → `@endorses`
+- World has unique position? → Plain `asserts/2` rules
+- World disagrees with parent? → `override/3` pattern
+
+**Encoding commentator interpretations?**
+- Commentator modifies a rule? → `@interpretation` with `@makor`
+- Declare commentator relationship first → `@interprets`
+
+**Source attribution?**
+- Every rule needs sources → `@makor([...])`
+- Every rule needs level → `@madrega(level)`
+
+**Output control?**
+- Use `@show(pred/arity)` instead of `#show`
+
+**Documentation?**
+- Add rationale for non-obvious choices → `@encoding_note("...")`
+
+**Integrity constraints?**
+- Name and categorize constraints → `@constraint(name, category, "description")`
+
+**After writing all `.hll` files:**
+```bash
+python -m mistaber.dsl.build
+```
+This compiles `dsl/` → `ontology/` and updates `base.yaml`.
+
+**Quick Reference Table:**
+
+| Directive | Purpose | Example |
+|-----------|---------|---------|
+| `@sort` | Declare a type | `@sort(food, physical, "Physical food items")` |
+| `@subsort` | Type hierarchy | `@subsort(beheima, food)` |
+| `@declare` | Register predicate | `@declare(is_food, [food], cwa=true)` |
+| `@enum` | Fixed members | `@enum(madrega_type, [d_oraita, d_rabanan, minhag, chumra])` |
+| `@world_def` | Define world | `@world_def(mechaber, base)` |
+| `@endorses` | Affirm inherited position | `@endorses(gra, issur(...), when="...")` |
+| `@interprets` | Commentator relationship | `@interprets(shach, mechaber)` |
+| `@interpretation` | Rule modification | `@interpretation(shach, r_id, adds_condition, param)` |
+| `@show` | Output filter | `@show(asserts/2)` |
+| `@encoding_note` | Rationale note | `@encoding_note("explanation...")` |
+| `@constraint` | Named constraint | `@constraint(name, integrity, "description")` |
 
 ## Phase B: Statement-to-Rule Transformation
 
@@ -275,11 +329,11 @@ Statement
 
 ### Base World Rules
 
-For universally agreed rulings:
+For universally agreed rulings (write to `dsl/corpus/`, NOT `ontology/`):
 
 ```prolog
-% mistaber/ontology/corpus/yd_87/base.lp (shared definitions)
-% NOTE: Universal rules with no machloket go in corpus/yd_XX/base.lp
+% mistaber/dsl/corpus/yd_87/base.hll (shared definitions)
+% NOTE: Universal rules with no machloket go in dsl/corpus/yd_XX/base.hll
 
 % === SEIF 1: BEHEIMA + CHALAV ===
 % Universal: All agree beheima + chalav is forbidden d'oraita
@@ -298,11 +352,11 @@ asserts(base, issur(achiila, M, d_oraita)) :-
 
 ### Mechaber World Rules
 
-For Sefardi-specific rulings (in `worlds/mechaber.lp`):
+For Sefardi-specific rulings (in `dsl/worlds/mechaber.hll`):
 
 ```prolog
-% mistaber/ontology/worlds/mechaber.lp
-#include "../corpus/yd_87/base.lp".
+% mistaber/dsl/worlds/mechaber.hll
+% NOTE: #include is not needed in HLL — the build pipeline handles dependencies
 
 % === MECHABER-SPECIFIC: DAG + CHALAV SAKANA ===
 
@@ -320,11 +374,11 @@ asserts(mechaber, issur(achiila, M, sakana)) :-
 
 ### Rema World Rules
 
-For Ashkenazi-specific rulings with overrides (in `worlds/rema.lp`):
+For Ashkenazi-specific rulings with overrides (in `dsl/worlds/rema.hll`):
 
 ```prolog
-% mistaber/ontology/worlds/rema.lp
-#include "../corpus/yd_87/base.lp".
+% mistaber/dsl/worlds/rema.hll
+% NOTE: #include is not needed in HLL — the build pipeline handles dependencies
 
 % === REMA-SPECIFIC: DAG + CHALAV MUTAR ===
 
@@ -349,11 +403,11 @@ asserts(rema, no_sakana(M)) :-
 
 ### Tier 3 World Rules
 
-For modern authorities (in `worlds/sefardi_yo.lp`):
+For modern authorities (in `dsl/worlds/sefardi_yo.hll`):
 
 ```prolog
-% mistaber/ontology/worlds/sefardi_yo.lp
-#include "../corpus/yd_87/base.lp".
+% mistaber/dsl/worlds/sefardi_yo.hll
+% NOTE: #include is not needed in HLL — the build pipeline handles dependencies
 
 % === SEFARDI_YO (Yalkut Yosef) ===
 % Inherits from mechaber, follows dag sakana
@@ -519,6 +573,15 @@ Verify HLL directives:
 - `@makor` has valid source format
 - `@madrega` uses valid level
 - `@rule` has unique ID
+- `@sort` has valid domain (`physical`, `normative`, `classification`)
+- `@declare` references only declared sorts in its argument list
+- `@enum` references a sort declared with `@sort`
+- `@world_def` parent world(s) exist
+- `@endorses` has a `when=` condition
+- `@interprets` commentator and authority are valid
+- `@interpretation` action is one of: `adds_condition`, `removes_condition`, `expands_scope`, `narrows_scope`
+- `@show` uses valid `predicate/arity` format
+- `@constraint` has valid category (`integrity`, `disjointness`, `completeness`)
 
 ### Step 4: World Consistency
 
@@ -538,29 +601,29 @@ Verify referenced predicates match definitions:
 
 ## Phase H: Output Generation
 
-### Output 1: HLL Rules Files
+### Output 1: HLL Source Files
 
-**File Organization (CRITICAL - align with actual codebase):**
-- **Shared definitions**: `mistaber/ontology/corpus/yd_{siman}/base.lp`
-- **World-specific rules**: `mistaber/ontology/worlds/{world}.lp`
+**CRITICAL: Write .hll files to `dsl/`, NOT .lp files to `ontology/`.**
 
-World files use `#include` to include shared definitions:
+**File Organization (DSL-first architecture):**
+- **Shared definitions**: `mistaber/dsl/corpus/yd_{siman}/base.hll`
+- **World-specific rules**: Add to existing `mistaber/dsl/worlds/{world}.hll`
 
-```prolog
-% mistaber/ontology/worlds/mechaber.lp
-#include "../corpus/yd_87/base.lp".
+The build pipeline handles all dependencies — no `#include` needed. Use `@show` instead of `#show`.
+
+**After writing all .hll files, compile to ontology:**
+```bash
+python -m mistaber.dsl.build
 ```
 
 **Example structure for seif with machloket:**
 
-`corpus/yd_87/base.lp` (shared definitions):
+`dsl/corpus/yd_87/base.hll` (shared definitions):
 ```prolog
-% mistaber/ontology/corpus/yd_87/base.lp
+% mistaber/dsl/corpus/yd_87/base.hll
 % Yoreh Deah Siman 87: Basar Bechalav
 %
 % Shared definitions and UNIVERSAL rules (no machloket)
-
-#include "../../schema/sorts.lp".
 
 % Food type definitions
 basar_type(beheima).
@@ -581,17 +644,17 @@ rule(r_bb_beheima_achiila).
 % ... universal rules ...
 ```
 
-`worlds/mechaber.lp` and `worlds/rema.lp` (world-specific):
+`dsl/worlds/mechaber.hll` and `dsl/worlds/rema.hll` (world-specific):
 ```prolog
 % === MECHABER/REMA RULES ===
-% [Rules specific to each world, with #include of base.lp]
+% [Rules specific to each world]
 
 % === MACHLOKET MARKERS ===
 % [machloket/4 predicates]
 
 % === SHOW DIRECTIVES ===
-#show asserts/2.
-#show holds/2.
+@show(asserts, 2)
+@show(holds, 2)
 #show machloket/4.
 ```
 
@@ -691,8 +754,9 @@ Before requesting human approval, verify:
 - [ ] Used `mistaber` CLI or `MistaberEngine` API for all compilation
 
 ### Artifacts
-- [ ] `base.lp` created in `mistaber/ontology/corpus/yd_{siman}/`
-- [ ] World-specific `.lp` files created in `mistaber/ontology/worlds/`
+- [ ] `base.hll` created in `mistaber/dsl/corpus/yd_{siman}/`
+- [ ] World-specific rules added to `mistaber/dsl/worlds/{world}.hll`
+- [ ] `python -m mistaber.dsl.build` succeeds (compiles dsl/ → ontology/)
 - [ ] `encoding-report-YD-{siman}-{seif}.md` in `.mistaber-artifacts/`
 - [ ] `encoding-mapping-YD-{siman}-{seif}.yaml` in `.mistaber-artifacts/`
 - [ ] All files contain valid, non-empty HLL rules
@@ -724,9 +788,9 @@ update_phase('hll-encode')
 update_checkpoint('hll-encode',
     status='pending_review',
     artifacts=[
-        {'path': 'mistaber/ontology/corpus/yd_{siman}/base.lp', 'type': 'lp', 'size': 0},
-        {'path': 'mistaber/ontology/worlds/mechaber.lp', 'type': 'lp', 'size': 0},
-        {'path': 'mistaber/ontology/worlds/rema.lp', 'type': 'lp', 'size': 0},
+        {'path': 'mistaber/dsl/corpus/yd_{siman}/base.hll', 'type': 'hll', 'size': 0},
+        {'path': 'mistaber/dsl/worlds/mechaber.hll', 'type': 'hll', 'size': 0},
+        {'path': 'mistaber/dsl/worlds/rema.hll', 'type': 'hll', 'size': 0},
         {'path': '.mistaber-artifacts/encoding-report-YD-{siman}-{seif}.md', 'type': 'markdown', 'size': 0},
         {'path': '.mistaber-artifacts/encoding-mapping-YD-{siman}-{seif}.yaml', 'type': 'yaml', 'size': 0},
     ],
@@ -747,8 +811,8 @@ For detailed guidance, consult:
 ### Example Files
 
 Working examples in `examples/`:
-- **`examples/seif-encoding-simple.lp`** - Simple seif encoding
-- **`examples/seif-encoding-machloket.lp`** - Machloket encoding
+- **`examples/seif-encoding-simple.hll`** - Simple seif encoding (universal rules, no machloket)
+- **`examples/seif-encoding-machloket.hll`** - Machloket encoding (mechaber vs rema with world overrides)
 
 ### Utility Scripts
 

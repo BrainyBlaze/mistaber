@@ -61,11 +61,11 @@ Sefaria API ──────────────────────�
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
 │   CORPUS    │────▶│   HLL/ASP   │────▶│  VALIDATED  │────▶│  COMMITTED  │
 │   SOURCES   │     │    RULES    │     │   RULES     │     │   ONTOLOGY  │
-│   (YAML)    │     │    (.lp)    │     │   (tested)  │     │   (git)     │
+│   (YAML)    │     │   (.hll)    │     │   (tested)  │     │   (git)     │
 └─────────────┘     └─────────────┘     └─────────────┘     └─────────────┘
        │                   │                   │                   │
        ▼                   ▼                   ▼                   ▼
-  corpus-sources      seif_N.lp          test-scenarios      git commit
+  corpus-sources      seif_N.hll         test-scenarios      git commit
   corpus-report       encoding-report    validation-report   manifest
   corpus-chain        encoding-mapping   validation-results  metadata
 ```
@@ -428,7 +428,7 @@ Transform the approved corpus into formal HLL/ASP rules with proper world scopin
 | Approved Corpus | Phase 1 | corpus-sources.yaml |
 | Human Answers | Checkpoint 1 | corpus-questions.yaml (answered) |
 | Predicate Registry | System | predicate-registry.md |
-| World Definitions | System | ontology/worlds.lp |
+| World Definitions | System | dsl/worlds/*.hll (compiled to ontology/ by `python -m mistaber.dsl.build`) |
 
 ### Process Steps
 

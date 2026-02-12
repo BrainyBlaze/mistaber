@@ -1,0 +1,30 @@
+% Shach (Sifsei Kohen) - R' Shabsai HaKohen
+% Commentary on Shulchan Aruch Yoreh Deah
+%
+% The Shach is one of the primary commentaries on the Mechaber,
+% often providing more precise conditions and clarifications.
+
+@interprets(shach, mechaber)
+
+% ============================================================================
+% YOREH DEAH 87: SHACH'S INTERPRETATIONS
+% ============================================================================
+
+% YD 87:5 - FISH + DAIRY: Shach's clarification
+% Shach clarifies that the Mechaber's sakana ruling on fish+dairy
+% applies specifically when they are COOKED together, not merely mixed.
+@interpretation(shach, r_bb_dag_sakana, adds_condition, cooked_together)
+    @makor([shach("yd:87:5")])
+    @encoding_note("Shach clarifies sakana applies specifically when cooked together")
+
+% YD 87:1 - SHACH ON BITUL
+% Shach: Bitul doesn't apply if the issur gives noticeable taste
+@interpretation(shach, r_bitul_shishim, adds_condition, not_noten_taam_lifgam)
+    @makor([shach("yd:98:1")])
+
+% YD 87:3 - POULTRY + DAIRY
+% Shach affirms the d'rabanan nature of of+chalav
+% No modification to base rule - just clarification
+
+@show(adds_condition/3)
+@show(makor/2)

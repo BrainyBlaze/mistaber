@@ -1,0 +1,22 @@
+% Base: Issur (prohibition) type definitions and relationships
+
+% ============================================================================
+% PREDICATE DECLARATIONS
+% ============================================================================
+
+@declare(issur_type, [food, issur_type], hebrew="סוג_איסור", english="Food has prohibition type", cwa=true)
+@declare(issur_achiila, [food], hebrew="איסור_אכילה", english="Food has eating prohibition", cwa=false)
+@declare(issur_hanaah, [food], hebrew="איסור_הנאה", english="Food has benefit prohibition", cwa=false)
+
+% ============================================================================
+% RULES
+% ============================================================================
+
+% Issur type relationships
+% Certain issurim imply others
+implies_issur(achiila, hanaah).
+
+% Issur type to action type mapping
+issur_to_action(achiila, achiila).
+issur_to_action(hanaah, hanaah).
+issur_to_action(bishul, bishul).

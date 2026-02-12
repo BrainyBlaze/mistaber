@@ -26,16 +26,16 @@ def test_load_vocabulary():
 def test_parse_sort_object_format():
     """Parse sort entry with domain."""
     entry = {"name": "food", "domain": "physical"}
-    name, domain = _parse_sort(entry)
-    assert name == "food"
-    assert domain == "physical"
+    parsed = _parse_sort(entry)
+    assert parsed["name"] == "food"
+    assert parsed["domain"] == "physical"
 
 
 def test_parse_sort_legacy_format():
     """Parse legacy string format."""
-    name, domain = _parse_sort("food")
-    assert name == "food"
-    assert domain == "normative"  # Default
+    parsed = _parse_sort("food")
+    assert parsed["name"] == "food"
+    assert parsed["domain"] == "normative"  # Default
 
 
 def test_generate_meta_lp_sorts():
@@ -44,8 +44,8 @@ def test_generate_meta_lp_sorts():
     content = generate_meta_lp(vocab)
 
     for sort_entry in vocab["sorts"]:
-        name, domain = _parse_sort(sort_entry)
-        assert f"domain({name}, {domain})." in content
+        parsed = _parse_sort(sort_entry)
+        assert f"domain({parsed['name']}, {parsed['domain']})." in content
 
 
 def test_generate_meta_lp_enums():
@@ -112,6 +112,211 @@ def test_roundtrip():
             atom_count = len(model.symbols(atoms=True))
 
     assert atom_count > 0, "No atoms found in model"
+
+
+def test_generate_meta_lp_sort_info():
+    """All sorts get sort_info/3 facts with descriptions."""
+    vocab = load_vocabulary()
+    content = generate_meta_lp(vocab)
+
+    assert "sort_info(food, physical," in content
+    assert "sort_info(vessel, physical," in content
+
+
+def test_generate_meta_lp_predicate_hebrew():
+    """Predicates with hebrew labels get predicate_hebrew/2 facts."""
+    vocab = load_vocabulary()
+    content = generate_meta_lp(vocab)
+
+    # is_food has hebrew="מאכל"
+    assert 'predicate_hebrew(is_food, "' in content
+
+
+def test_generate_meta_lp_predicate_mandatory():
+    """Mandatory predicates get predicate_mandatory/1 facts."""
+    vocab = load_vocabulary()
+    content = generate_meta_lp(vocab)
+
+    # There should be at least one mandatory predicate
+    assert "predicate_mandatory(" in content
+
+
+def test_generate_meta_lp_predicate_derived():
+    """Derived predicates get predicate_derived/1 facts."""
+    vocab = load_vocabulary()
+    content = generate_meta_lp(vocab)
+
+    assert "predicate_derived(" in content
+
+
+def test_generate_meta_lp_predicate_notes():
+    """Predicates with note field get predicate_encoding_note/2."""
+    vocab = load_vocabulary()
+    content = generate_meta_lp(vocab)
+
+    # is_food has note="Closed world - only explicitly declared foods exist"
+    assert "predicate_encoding_note(is_food," in content
+
+
+def test_generate_meta_lp_world_metadata():
+    """World metadata atoms are generated from worlds section."""
+    vocab = {
+        "sorts": [],
+        "predicates": [],
+        "enumerations": {},
+        "worlds": [
+            {
+                "name": "test_world",
+                "parents": ["base"],
+                "era": "21st_century",
+                "endorsement": "active",
+                "awareness": ["mechaber", "rema"],
+                "encoding_note": "Test world for unit tests",
+            }
+        ],
+    }
+    content = generate_meta_lp(vocab)
+
+    assert 'world_era(test_world, "21st_century").' in content
+    assert "world_endorsement_mode(test_world, active)." in content
+    assert "world_aware_of(test_world, mechaber)." in content
+    assert "world_aware_of(test_world, rema)." in content
+    assert 'world_encoding_note(test_world, "Test world for unit tests").' in content
+
+
+def test_generate_meta_lp_world_default_endorsement_skipped():
+    """Default endorsement mode is not emitted."""
+    vocab = {
+        "sorts": [],
+        "predicates": [],
+        "enumerations": {},
+        "worlds": [{"name": "w", "parents": ["base"], "endorsement": "default"}],
+    }
+    content = generate_meta_lp(vocab)
+    assert "world_endorsement_mode" not in content
+
+
+def test_generate_meta_lp_interpretation_source():
+    """Interpretation rules with source_file get interpretation_source/3."""
+    vocab = {
+        "sorts": [],
+        "predicates": [],
+        "enumerations": {},
+        "interpretations": [
+            {
+                "commentator": "shach",
+                "interprets": "mechaber",
+                "rules": [
+                    {
+                        "rule": "r_bb_dag_sakana",
+                        "type": "respecify",
+                        "condition": "is_dag(X)",
+                        "source_file": "dsl/interpretations/shach.hll",
+                    }
+                ],
+            }
+        ],
+    }
+    content = generate_meta_lp(vocab)
+
+    assert 'interpretation_source(shach, r_bb_dag_sakana, "dsl/interpretations/shach.hll").' in content
+
+
+def test_generate_meta_lp_sort_provenance():
+    """Sorts with source_file get sort_source/2 facts."""
+    vocab = {
+        "sorts": [
+            {
+                "name": "test_sort",
+                "domain": "normative",
+                "description": "Test",
+                "source_file": "dsl/schema/test.hll",
+            }
+        ],
+        "predicates": [],
+        "enumerations": {},
+    }
+    content = generate_meta_lp(vocab)
+    assert 'sort_source(test_sort, "dsl/schema/test.hll").' in content
+
+
+def test_generate_meta_lp_predicate_provenance():
+    """Predicates with source_file get predicate_source/2 facts."""
+    vocab = {
+        "sorts": [],
+        "predicates": [
+            {
+                "name": "test_pred",
+                "arity": 1,
+                "signature": ["food"],
+                "hebrew": "t",
+                "english": "t",
+                "cwa": True,
+                "source_file": "dsl/base/test.hll",
+            }
+        ],
+        "enumerations": {},
+    }
+    content = generate_meta_lp(vocab)
+    assert 'predicate_source(test_pred, "dsl/base/test.hll").' in content
+
+
+def test_generate_meta_roundtrip_with_new_atoms():
+    """Generated meta.lp with all new atom types still loads in clingo."""
+    vocab = {
+        "sorts": [
+            {"name": "food", "domain": "physical", "description": "Food items"},
+        ],
+        "predicates": [
+            {
+                "name": "is_food",
+                "arity": 1,
+                "signature": ["food"],
+                "hebrew": "מאכל",
+                "english": "Is food",
+                "cwa": True,
+                "mandatory": True,
+                "derived": False,
+                "note": "Test note",
+            }
+        ],
+        "enumerations": {"food_category": ["basar", "chalav", "parve"]},
+        "worlds": [
+            {
+                "name": "test_w",
+                "parents": ["base"],
+                "era": "modern",
+                "endorsement": "active",
+                "awareness": ["mechaber"],
+            }
+        ],
+        "interpretations": [
+            {
+                "commentator": "shach",
+                "interprets": "mechaber",
+                "rules": [
+                    {
+                        "rule": "r1",
+                        "type": "respecify",
+                        "condition": "p(X)",
+                        "source_file": "test.hll",
+                    }
+                ],
+            }
+        ],
+    }
+    content = generate_meta_lp(vocab)
+
+    ctl = clingo.Control()
+    ctl.add("base", [], content)
+    ctl.ground([("base", [])])
+
+    atom_count = 0
+    with ctl.solve(yield_=True) as handle:
+        for model in handle:
+            atom_count = len(model.symbols(atoms=True))
+
+    assert atom_count > 0
 
 
 def test_write_meta_lp():

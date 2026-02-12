@@ -10,16 +10,19 @@ const DOMAIN_COLORS: Record<string, string> = {
 
 const PREDICATE_COLOR = '#69c'
 const ENUM_COLOR = '#fc9'
+const WORLD_COLOR = '#b8a9e8'
 const DEFAULT_COLOR = '#eee'
 
 // Node sizes (kept small so 100+ node graphs fit in compact viewports)
 const SORT_RADIUS = 18
 const PREDICATE_RADIUS = 13
+const WORLD_RADIUS = 16
 const ENUM_RADIUS = 9
 
 export function getNodeColor(nodeType: string, domain?: string): string {
   if (nodeType === 'predicate') return PREDICATE_COLOR
   if (nodeType === 'enum') return ENUM_COLOR
+  if (nodeType === 'world') return WORLD_COLOR
   if (domain) {
     return DOMAIN_COLORS[domain] ?? DEFAULT_COLOR
   }
@@ -29,6 +32,7 @@ export function getNodeColor(nodeType: string, domain?: string): string {
 export function getNodeRadius(nodeType: string): number {
   if (nodeType === 'sort') return SORT_RADIUS
   if (nodeType === 'predicate') return PREDICATE_RADIUS
+  if (nodeType === 'world') return WORLD_RADIUS
   return ENUM_RADIUS
 }
 
@@ -39,6 +43,7 @@ export const EDGE_STYLES: Record<string, { stroke: string; strokeWidth: number; 
   enum_membership: { stroke: '#fc9', strokeWidth: 1,   dasharray: '4 3',  opacity: 0.4 },
   ordering:        { stroke: '#888', strokeWidth: 1,   dasharray: '6 3',  opacity: 0.5 },
   constraint:      { stroke: '#e55', strokeWidth: 1,   dasharray: '3 3',  opacity: 0.5 },
+  accessible:      { stroke: '#b8a9e8', strokeWidth: 2, dasharray: '',     opacity: 0.7 },
 }
 
 /**
@@ -87,6 +92,36 @@ export function transformGraphData(graph: OntologyGraph): ForceGraphData {
       radius: ENUM_RADIUS,
       enumData: enumNode,
     })
+  }
+
+  // Add world nodes
+  if (graph.worlds) {
+    for (const world of graph.worlds) {
+      nodeIds.add(world.id)
+      nodes.push({
+        id: world.id,
+        label: world.name,
+        nodeType: 'world',
+        color: WORLD_COLOR,
+        radius: WORLD_RADIUS,
+        worldData: world,
+      })
+    }
+
+    // Generate accessible edges from awareOf relationships
+    for (const world of graph.worlds) {
+      for (const parentName of world.awareOf) {
+        const parentId = `world_${parentName}`
+        if (nodeIds.has(parentId)) {
+          links.push({
+            source: parentId,
+            target: world.id,
+            edgeType: 'accessible',
+            label: null,
+          })
+        }
+      }
+    }
   }
 
   // Add edges (only if both source and target exist)

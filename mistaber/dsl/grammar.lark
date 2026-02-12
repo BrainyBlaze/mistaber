@@ -1,34 +1,91 @@
 // HLL (Halachic Logic Language) Grammar
-// Lark parser specification for HSRS DSL
+// Lark parser specification for Mistaber DSL
 
-start: (directive | rule | fact)*
+start: (directive | rule | fact | constraint)*
 
 // Directives
 directive: world_directive | rule_directive | makor_directive | madrega_directive
+         | declare_directive | sort_directive | subsort_directive | enum_directive
+         | world_def_directive | endorses_directive | interprets_directive
+         | interpretation_directive | show_directive | encoding_note_directive
+         | constraint_directive
+
 world_directive: "@world" "(" IDENTIFIER ")"
 rule_directive: "@rule" "(" IDENTIFIER ")"
 makor_directive: "@makor" "(" source_list ")"
 madrega_directive: "@madrega" "(" IDENTIFIER ")"
 
+// Declaration directives (auto-register in base.yaml)
+declare_directive: "@declare" "(" IDENTIFIER "," "[" sort_list "]" ("," kv_pair)* ")"
+sort_directive: "@sort" "(" IDENTIFIER "," IDENTIFIER "," STRING ("," kv_pair)* ")"
+subsort_directive: "@subsort" "(" IDENTIFIER "," IDENTIFIER ")"
+enum_directive: "@enum" "(" IDENTIFIER "," "[" id_list "]" ")"
+
+// World definition directives
+world_def_directive: "@world_def" "(" IDENTIFIER "," parent_spec ("," kv_pair)* ")"
+endorses_directive: "@endorses" "(" IDENTIFIER "," atom ("," kv_pair)* ")"
+interprets_directive: "@interprets" "(" IDENTIFIER "," IDENTIFIER ")"
+interpretation_directive: "@interpretation" "(" IDENTIFIER "," IDENTIFIER "," IDENTIFIER "," IDENTIFIER ")" interp_makor? interp_encoding_note?
+interp_makor: "@makor" "(" source_list ")"
+interp_encoding_note: "@encoding_note" "(" STRING ")"
+
+// Output filter directive
+show_directive: "@show" "(" IDENTIFIER "/" NUMBER ")"
+
+// Encoding notes (standalone or attached to previous directive)
+encoding_note_directive: "@encoding_note" "(" STRING ")"
+
+// Constraint declarations
+constraint_directive: "@constraint" "(" IDENTIFIER "," IDENTIFIER "," STRING ")"
+constraint: ":-" body "."
+
+// Source citations
 source_list: "[" source ("," source)* "]"
 source: IDENTIFIER "(" STRING ")"
+
+// Helper rules for directive arguments
+sort_list: IDENTIFIER ("," IDENTIFIER)*
+id_list: IDENTIFIER ("," IDENTIFIER)*
+parent_spec: IDENTIFIER | "[" id_list "]"
+kv_pair: IDENTIFIER "=" kv_value
+kv_value: STRING | IDENTIFIER | NUMBER | TRUE | FALSE | "[" kv_list "]"
+TRUE: "true"
+FALSE: "false"
+kv_list: (kv_value ("," kv_value)*)?
 
 // Rules and facts
 rule: head ":-" body "."
 fact: head "."
 head: atom
 body: literal ("," literal)*
-literal: pos_literal | neg_literal
+literal: pos_literal | neg_literal | comparison
 pos_literal: atom
 neg_literal: "not" atom
+comparison: arith_expr CMP_OP arith_expr
+CMP_OP: ">=" | "<=" | "!=" | ">" | "<" | "="
+
+// Arithmetic expressions (left-associative, flat precedence)
+arith_expr: term (ARITH_OP term)*
+ARITH_OP: "+" | "-" | "*" | "/"
 
 atom: IDENTIFIER ("(" term_list? ")")?
 term_list: term ("," term)*
-term: IDENTIFIER "(" term_list ")"  // Compound term
+term: aggregate                      // Aggregate expression
+    | IDENTIFIER "(" term_list ")"   // Compound term
     | IDENTIFIER                     // Simple identifier
     | STRING                         // String literal
     | NUMBER                         // Number literal
     | variable                       // Variable
+
+// Aggregates: #max{...}, #min{...}, #count{...}, #sum{...}
+aggregate: AGG_FUNC "{" agg_elements "}"
+AGG_FUNC: "#max" | "#min" | "#count" | "#sum"
+agg_elements: agg_element (";" agg_element)*
+agg_element: agg_terms ":" agg_condition
+agg_terms: term ("," term)*
+agg_condition: agg_cond_literal ("," agg_cond_literal)*
+agg_cond_literal: atom | comparison
+
 variable: UPPER_IDENTIFIER
 
 // Comments

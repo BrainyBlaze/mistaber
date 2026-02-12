@@ -7,10 +7,15 @@ Complete syntax reference for Mistaber's domain-specific language.
 HLL extends Answer Set Programming (ASP) with halacha-specific directives.
 
 ```
-program     := (directive | rule | fact)*
+program     := (directive | rule | fact | constraint)*
 directive   := world_directive | rule_directive | makor_directive | madrega_directive
+             | declare_directive | sort_directive | subsort_directive | enum_directive
+             | world_def_directive | endorses_directive | interprets_directive
+             | interpretation_directive | show_directive | encoding_note_directive
+             | constraint_directive
 rule        := head ":-" body "."
 fact        := head "."
+constraint  := ":-" body "."
 ```
 
 ## Directives
@@ -123,6 +128,340 @@ chumra      % Stringency (optional)
 ```prolog
 @madrega(d_oraita)
 ```
+
+### @sort Directive
+
+Declares a sort (type) in the ontology vocabulary.
+
+**Syntax:**
+```
+@sort(name, domain, description)
+@sort(name, domain, description, key=value, ...)
+```
+
+**Arguments:**
+- `name` — Sort identifier (lowercase)
+- `domain` — Classification domain: `physical`, `normative`, `classification`
+- `description` — Human-readable description (quoted string)
+
+**Optional key-value pairs:**
+- `encoding_note="..."` — Rationale for this sort
+
+**Examples:**
+```prolog
+@sort(food, physical, "Physical food items")
+@sort(world, normative, "Possible worlds in modal logic")
+@sort(food_category, classification, "Types of food (basar, chalav, etc.)")
+@sort(integer, classification, "Numeric values")
+```
+
+**Build effect:** Registered in `base.yaml` under `sorts` section. Generates sort-membership atoms in `meta.lp`.
+
+### @subsort Directive
+
+Declares a subsort (type hierarchy) relationship.
+
+**Syntax:**
+```
+@subsort(child, parent)
+```
+
+**Arguments:**
+- `child` — The child sort (more specific)
+- `parent` — The parent sort (more general)
+
+**Example:**
+```prolog
+@subsort(beheima, food)
+@subsort(of, food)
+```
+
+**Build effect:** Generates `subsort(child, parent).` fact in compiled output. Enables type hierarchy reasoning in the engine.
+
+### @declare Directive
+
+Declares a predicate in the ontology vocabulary. This is the primary way to register predicates — they are auto-registered in `base.yaml` by the build pipeline.
+
+**Syntax:**
+```
+@declare(name, [sort1, sort2, ...], key=value, ...)
+```
+
+**Arguments:**
+- `name` — Predicate name (lowercase)
+- `[sort1, sort2, ...]` — List of argument sorts (defines arity)
+
+**Optional key-value pairs:**
+- `hebrew="..."` — Hebrew name
+- `english="..."` — English description
+- `cwa=true|false` — Closed World Assumption (default: true)
+- `derived=true|false` — Whether this predicate is derived from rules
+- `mandatory=true|false` — Whether instances must be declared
+- `note="..."` — Implementation note
+
+**Examples:**
+```prolog
+@declare(is_food, [food], hebrew="מאכל", english="Entity is a food item", cwa=true, note="Closed world - only explicitly declared foods exist")
+@declare(food_cat, [food, food_category], hebrew="סוג_מאכל", english="Food has category (basar, chalav, parve, etc.)", cwa=true, note="Core taxonomic classification")
+@declare(status, [food, status_type], hebrew="סטטוס", english="Normative status classification", cwa=false, derived=true, note="Derived from other predicates")
+@declare(is_kosher, [food], hebrew="כשר", english="Food is inherently kosher", cwa=false, note="Open world - absence doesn't imply non-kosher")
+@declare(accessible, [world, world], hebrew="נגיש", english="Modal accessibility relation", cwa=false, note="For deontic and counterfactual reasoning")
+```
+
+**Build effect:** Registered in `base.yaml` under `predicates` section with full metadata. Generates predicate declaration atoms in `meta.lp`.
+
+**When to use:** Use `@declare` for EVERY new predicate you introduce. This ensures it appears in the predicate registry and the dashboard ontology view. Never edit `base.yaml` manually — it is auto-generated from `@declare` directives.
+
+### @enum Directive
+
+Declares an enumeration type with fixed members.
+
+**Syntax:**
+```
+@enum(sort_name, [member1, member2, ...])
+```
+
+**Arguments:**
+- `sort_name` — The sort being enumerated (must be declared with `@sort` first)
+- `[member1, member2, ...]` — List of member constants
+
+**Examples:**
+```prolog
+@enum(food_category, [maakhal, basar, chalav, parve, beheima, chaya, of, dag, mashkeh, tavlin, yayin, dagan, yerek, peri, ofeh])
+@enum(action_type, [achiila, bishul, hanaah, melicha, kavush, netila])
+@enum(madrega_type, [d_oraita, d_rabanan, minhag, chumra])
+@enum(status_type, [assur, mutar, chiyuv, reshut, mitzvah, sakanah])
+@enum(context, [ctx_normal, ctx_hefsed, ctx_shaat_hadchak, ctx_choleh, ctx_pikuach_nefesh])
+```
+
+**Build effect:** Generates membership facts (`food_category(basar).`, `food_category(chalav).`, etc.) in compiled output. Registered in `base.yaml` under `enums` section.
+
+### @world_def Directive
+
+Defines a Kripke world and its parent(s). This replaces manual `world/1` and `accessible/2` facts.
+
+**Syntax:**
+```
+@world_def(world_name, parent)
+@world_def(world_name, [parent1, parent2], key=value, ...)
+```
+
+**Arguments:**
+- `world_name` — World identifier
+- `parent` — Single parent world, or `[list]` for multiple inheritance
+
+**Optional key-value pairs:**
+- `era="..."` — Historical era (e.g., `"rishonim"`, `"acharonim"`, `"contemporary"`)
+- `endorsement_mode="active"` — World actively endorses inherited positions
+- `encoding_note="..."` — Why this world exists
+
+**Examples:**
+```prolog
+% Single parent
+@world_def(mechaber, base)
+@world_def(rema, base)
+@world_def(gra, base)
+@world_def(sefardi_yo, mechaber)
+
+% Multiple parents (diamond inheritance)
+@world_def(ashk_ah, [rema, gra])
+
+% With metadata
+@world_def(ashk_mb, rema)
+```
+
+**Build effect:** Generates `world(name).`, `accessible(parent, name).`, and world metadata atoms. Must appear at the TOP of world-specific `.hll` files.
+
+### @endorses Directive
+
+Marks a world's independent affirmation of an inherited position. Use this instead of `asserts/2` when a world independently derives the same conclusion as its parent.
+
+**Syntax:**
+```
+@endorses(world, proposition, key=value, ...)
+```
+
+**Arguments:**
+- `world` — The world endorsing
+- `proposition` — The atom being endorsed (can include variables)
+
+**Required key-value:**
+- `when="body_condition"` — The rule body condition (as a quoted string)
+
+**Optional key-value:**
+- `encoding_note="..."` — Why this is an endorsement rather than inheritance
+
+**Examples:**
+```prolog
+@endorses(gra, issur(achiila, M, d_oraita),
+    when="is_beheima_chalav_mixture(M)",
+    encoding_note="Biur HaGra YD 87:1 cites Chullin 104b-115a directly")
+
+@endorses(gra, issur(bishul, M, d_oraita),
+    when="is_beheima_chalav_mixture(M)",
+    encoding_note="Biur HaGra YD 87:1 independent derivation from Torah sources")
+
+@endorses(gra, issur(hanaah, M, d_oraita),
+    when="is_beheima_chalav_mixture(M)",
+    encoding_note="Biur HaGra YD 87:1 independent derivation from Devarim 14:21")
+
+@endorses(gra, issur(achiila, M, d_rabanan),
+    when="is_of_chalav_mixture(M)",
+    encoding_note="Biur HaGra YD 87:3 affirms d'rabanan status from Chullin 104a")
+```
+
+**Build effect:** Generates `endorses(world, proposition).` fact AND the standard `asserts(world, proposition) :- body.` rule. The `holds_via/3` engine distinguishes endorsed from merely inherited holdings.
+
+**When to use vs `asserts/2`:**
+- **@endorses** — World independently reaches the same conclusion as parent (e.g., GRA derives beheima d'oraita from Talmud, same as base world)
+- **asserts/2** — World has a UNIQUE position not in parent (e.g., GRA permits of+chalav cooking, which base world does not explicitly address)
+
+### @interprets Directive
+
+Declares that a commentator interprets a particular authority. Must appear at the top of interpretation files, before any `@interpretation` directives.
+
+**Syntax:**
+```
+@interprets(commentator, authority)
+```
+
+**Arguments:**
+- `commentator` — The commentator's identifier (e.g., `shach`, `taz`)
+- `authority` — The authority being interpreted (e.g., `mechaber`)
+
+**Examples:**
+```prolog
+@interprets(shach, mechaber)
+@interprets(taz, mechaber)
+```
+
+**Build effect:** Generates `interprets(commentator, authority).` fact. Also registers the commentator in the engine's interpretation resolution system.
+
+### @interpretation Directive
+
+Encodes a specific commentator's modification to a rule. Supports nested `@makor` and `@encoding_note` sub-directives.
+
+**Syntax:**
+```
+@interpretation(commentator, rule_id, action, parameter)
+    @makor([source1, source2, ...])
+    @encoding_note("description")
+```
+
+**Arguments:**
+- `commentator` — Who is interpreting (e.g., `shach`, `taz`)
+- `rule_id` — The rule being interpreted (must be a declared `@rule`)
+- `action` — Type of modification: `adds_condition`, `removes_condition`, `expands_scope`, `narrows_scope`
+- `parameter` — The specific modification
+
+**Sub-directives (optional, indented):**
+- `@makor([...])` — Source citations for this interpretation
+- `@encoding_note("...")` — Explanation of the interpretation
+
+**Examples:**
+```prolog
+@interprets(shach, mechaber)
+
+@interpretation(shach, r_bb_dag_sakana, adds_condition, cooked_together)
+    @makor([shach("yd:87:5")])
+    @encoding_note("Shach clarifies sakana applies specifically when cooked together")
+
+@interpretation(shach, r_bitul_shishim, adds_condition, not_noten_taam_lifgam)
+    @makor([shach("yd:98:1")])
+
+@interprets(taz, mechaber)
+
+@interpretation(taz, r_bb_dag_sakana, removes_condition, sakana)
+    @makor([taz("yd:87:3")])
+    @encoding_note("Taz argues this is a scribal error - original text said meat, not dairy")
+
+@interpretation(taz, r_bitul_shishim, expands_scope, hefsed_merubeh)
+    @makor([taz("yd:92")])
+```
+
+**Build effect:** Generates `adds_condition(commentator, rule_id, parameter).` (or `removes_condition`, `expands_scope`, `narrows_scope`) fact, plus `makor(interpretation(...), source).` facts and encoding note comments.
+
+### @show Directive
+
+Controls ASP output visibility. Use this INSTEAD of `#show` in HLL files.
+
+**Syntax:**
+```
+@show(predicate/arity)
+```
+
+**Examples:**
+```prolog
+@show(asserts/2)
+@show(holds/2)
+@show(override/3)
+@show(machloket/4)
+@show(makor/2)
+@show(rule/1)
+@show(world/1)
+@show(accessible/2)
+```
+
+**Build effect:** Generates `#show predicate/arity.` in compiled `.lp` output.
+
+**Why use `@show` instead of `#show`:** The build pipeline processes all `@show` directives to ensure consistent output filtering across all compiled files. Always use `@show` in `.hll` source files.
+
+### @encoding_note Directive
+
+Attaches a rationale note to the preceding directive or rule. Used for documentation and displayed in the dashboard ontology view.
+
+**Syntax:**
+```
+@encoding_note("description")
+```
+
+**Usage contexts:**
+- As a standalone directive after any other directive
+- As a nested sub-directive inside `@interpretation`
+- As a key-value pair inside `@endorses` or `@sort` (via `encoding_note="..."`)
+
+**Examples:**
+```prolog
+% Standalone (attached to preceding @interpretation)
+@interpretation(shach, r_bb_dag_sakana, adds_condition, cooked_together)
+    @encoding_note("Shach clarifies sakana applies specifically when cooked together")
+
+% As kv-pair in @endorses
+@endorses(gra, issur(achiila, M, d_oraita),
+    when="is_beheima_chalav_mixture(M)",
+    encoding_note="Biur HaGra YD 87:1 cites Chullin 104b-115a directly")
+```
+
+**Build effect:** Generates `encoding_note(entity, "text").` atom in `meta.lp`. Displayed in the dashboard's ontology sidebar panel.
+
+### @constraint Directive
+
+Declares a named integrity constraint with an identifier, category, and description. The constraint body (`:- body.`) follows on the next line.
+
+**Syntax:**
+```
+@constraint(name, category, "description")
+:- body_literal1, body_literal2, ....
+```
+
+**Arguments:**
+- `name` — Constraint identifier (lowercase)
+- `category` — Category: `integrity`, `disjointness`, `completeness`
+- `description` — Human-readable description (quoted string)
+
+**Examples:**
+```prolog
+@constraint(no_dual_status, integrity, "Food cannot be both assur and mutar")
+:- asserts(W, assur(F)), asserts(W, mutar(F)), world(W), is_food(F).
+
+@constraint(food_classification_required, completeness, "Every food must have a top-level classification")
+:- food(F), not food_type(F, basar), not food_type(F, chalav), not food_type(F, parve), not classification_unknown(F).
+
+@constraint(exclusive_food_type, disjointness, "Food cannot be both basar and chalav")
+:- food_type(F, basar), food_type(F, chalav).
+```
+
+**Build effect:** Generates the named constraint with a comment in the compiled output. The constraint body (`:- ...`) is passed through directly as an ASP integrity constraint.
 
 ## Core ASP Syntax
 
@@ -299,10 +638,10 @@ interpretation(Commentator, BaseWorld, RuleId, Context, Modification)
 
 ### Standard File Header
 
-For world-specific rule files (`worlds/*.lp`):
+For world-specific rule files (`worlds/*.hll`):
 
 ```prolog
-% mistaber/ontology/worlds/mechaber.lp
+% mistaber/dsl/worlds/mechaber.hll
 % Mechaber (Sefardi) World - World-specific rules
 %
 % Encoded: YYYY-MM-DD
@@ -311,8 +650,8 @@ For world-specific rule files (`worlds/*.lp`):
 % Summary: World-specific rules for Mechaber tradition
 
 % === Include Dependencies ===
-#include "../corpus/yd_87/base.lp".
-#include "../schema/sorts.lp".
+#include "../corpus/yd_87/base.hll".
+#include "../schema/sorts.hll".
 
 % === Rule Declarations ===
 % [rule/makor/madrega facts using topic-based naming]
@@ -325,10 +664,10 @@ For world-specific rule files (`worlds/*.lp`):
 #show holds/2.
 ```
 
-For shared definition files (`corpus/yd_{siman}/base.lp`):
+For shared definition files (`corpus/yd_{siman}/base.hll`):
 
 ```prolog
-% mistaber/ontology/corpus/yd_87/base.lp
+% mistaber/dsl/corpus/yd_87/base.hll
 % Yoreh Deah Siman 87: Basar Bechalav - Shared Definitions
 %
 % Summary: Shared definitions and base world rules for YD 87
@@ -343,14 +682,14 @@ For shared definition files (`corpus/yd_{siman}/base.lp`):
 ### Include Directives
 
 ```prolog
-#include "relative/path/file.lp".
+#include "relative/path/file.hll".
 ```
 
 **Standard includes:**
 ```prolog
-#include "../../schema/sorts.lp".      % Sort definitions
-#include "../../base/madrega.lp".      % Madrega rules
-#include "base.lp".                    % Siman base file
+#include "../../schema/sorts.hll".      % Sort definitions
+#include "../../base/madrega.hll".      % Madrega rules
+#include "base.hll".                    % Siman base file
 ```
 
 ### Show Directives

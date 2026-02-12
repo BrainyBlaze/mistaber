@@ -7,7 +7,7 @@ This document defines the exact format specifications for all artifacts produced
 The pipeline produces artifacts at each phase, organized into:
 
 1. **Working Artifacts** - In `.mistaber-artifacts/` during encoding
-2. **Ontology Files** - In `mistaber/ontology/corpus/` for production
+2. **DSL Source Files** - In `mistaber/dsl/corpus/` (compiled to `mistaber/ontology/` by `python -m mistaber.dsl.build`)
 3. **Session Archives** - In `docs/encoding-sessions/` for audit trail
 
 ## Artifact Naming Conventions
@@ -462,16 +462,18 @@ reviewer: null
 
 **IMPORTANT:** HLL encodings follow this file organization pattern:
 
-- **Shared definitions** → `mistaber/ontology/corpus/yd_{siman}/base.lp`
-- **World-specific rules** → `mistaber/ontology/worlds/{world}.lp`
+- **Shared definitions** → `mistaber/dsl/corpus/yd_{siman}/base.hll`
+- **World-specific rules** → `mistaber/dsl/worlds/{world}.hll`
 
-### corpus/yd_{siman}/base.lp
+> **Note:** `ontology/` is 100% auto-generated from `dsl/` by `python -m mistaber.dsl.build`. Never edit `ontology/` directly.
+
+### corpus/yd_{siman}/base.hll
 
 **Purpose:** Shared definitions and base world rules.
 
-**Format:** ASP/Prolog
+**Format:** HLL (Halachic Logic Language)
 
-**Location:** `mistaber/ontology/corpus/yd_{siman}/base.lp`
+**Location:** `mistaber/dsl/corpus/yd_{siman}/base.hll`
 
 **Structure:**
 
@@ -507,11 +509,11 @@ asserts(base, issur(achiila, M, d_oraita)) :-
     is_{type}_chalav_mixture(M).
 ```
 
-### worlds/mechaber.lp
+### worlds/mechaber.hll
 
 **Purpose:** World-specific rules for Mechaber/Sefardi tradition.
 
-**Location:** `mistaber/ontology/worlds/mechaber.lp`
+**Location:** `mistaber/dsl/worlds/mechaber.hll`
 
 **Structure:**
 
@@ -535,11 +537,11 @@ asserts(mechaber, sakana(M)) :-
     is_dag_chalav_mixture(M).
 ```
 
-### worlds/rema.lp
+### worlds/rema.hll
 
 **Purpose:** World-specific rules for Rema/Ashkenazi tradition.
 
-**Location:** `mistaber/ontology/worlds/rema.lp`
+**Location:** `mistaber/dsl/worlds/rema.hll`
 
 **Structure:**
 
@@ -988,9 +990,9 @@ schema_version: "1.0"
 reference: "YD:{siman}:{seif}"
 generated_at: "{ISO8601}"
 encoding_files:
-  base: "mistaber/ontology/corpus/yd_{siman}/base.lp"
-  mechaber: "mistaber/ontology/worlds/mechaber.lp"
-  rema: "mistaber/ontology/worlds/rema.lp"
+  base: "mistaber/dsl/corpus/yd_{siman}/base.hll"
+  mechaber: "mistaber/dsl/worlds/mechaber.hll"
+  rema: "mistaber/dsl/worlds/rema.hll"
 
 # Summary
 summary:
@@ -1216,7 +1218,7 @@ inheritance_tests:
 regression_tests:
   - id: "reg_{siman}_{seif}_1"
     description: "{description}"
-    original_encoding: "yd_{other_siman}/seif_{other_seif}.lp"
+    original_encoding: "yd_{other_siman}/seif_{other_seif}.hll"
     setup:
       - "{facts}"
     baseline:
@@ -1269,7 +1271,7 @@ Key sections:
 
 **Format:** YAML
 
-**Location:** `mistaber/ontology/corpus/yd_{siman}/seif_{seif}_metadata.yaml`
+**Location:** `mistaber/dsl/corpus/yd_{siman}/seif_{seif}_metadata.yaml`
 
 **Schema:**
 
@@ -1328,7 +1330,7 @@ checkpoints:
 
 **Format:** YAML
 
-**Location:** `mistaber/ontology/corpus/yd_{siman}/manifest.yaml`
+**Location:** `mistaber/dsl/corpus/yd_{siman}/manifest.yaml`
 
 **Schema:**
 
@@ -1356,8 +1358,8 @@ coverage:
   percentage: {float}
 
 dependencies:
-  - "yd_{other_siman}/base.lp"
-  - "core/worlds.lp"
+  - "yd_{other_siman}/base.hll"
+  - "worlds/*.hll"
 ```
 
 ---

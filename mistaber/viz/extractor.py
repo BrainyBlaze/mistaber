@@ -15,7 +15,9 @@ from mistaber.viz.types import (
     GraphEdge,
     OntologyStatistics,
     PredicateNode,
+    ProvenanceEntry,
     SortNode,
+    WorldNode,
 )
 
 
@@ -66,18 +68,21 @@ class OntologyExtractor:
         sorts_map: dict[str, SortNode] = {}
         predicates_map: dict[str, PredicateNode] = {}
         enums_map: dict[str, EnumNode] = {}
+        worlds_map: dict[str, WorldNode] = {}
         constraints_map: dict[str, ConstraintNode] = {}
 
         with ctl.solve(yield_=True) as handle:
             for model in handle:
                 for atom in model.symbols(atoms=True):
                     self._process_atom(
-                        atom, graph, sorts_map, predicates_map, enums_map, constraints_map
+                        atom, graph, sorts_map, predicates_map, enums_map,
+                        worlds_map, constraints_map,
                     )
 
         graph.sorts = list(sorts_map.values())
         graph.predicates = list(predicates_map.values())
         graph.enums = list(enums_map.values())
+        graph.worlds = list(worlds_map.values())
         graph.constraints = list(constraints_map.values())
 
         graph.statistics = OntologyStatistics(
@@ -86,11 +91,68 @@ class OntologyExtractor:
             enum_type_count=len(graph.enums),
             enum_value_count=sum(len(e.values) for e in graph.enums),
             constraint_count=len(graph.constraints),
+            world_count=len(graph.worlds),
             edge_count=len(graph.edges),
         )
 
         self._cache = graph
         self._update_mtimes()
+        return graph
+
+    def extract_with_provenance(self, extra_facts: str = "") -> ASPOntologyGraph:
+        """Extract ontology graph with full provenance from all files.
+
+        Unlike extract() which only loads meta.lp + schema files,
+        this loads all ontology files to produce holds_via/3 and
+        holding_strength/3 atoms.
+
+        Args:
+            extra_facts: Optional additional ASP facts to include.
+        """
+        import glob as glob_mod
+
+        ctl = clingo.Control()
+
+        # Load all .lp files from ontology
+        for lp_file in sorted(self.base_path.rglob("*.lp")):
+            ctl.load(str(lp_file))
+
+        if extra_facts:
+            ctl.add("base", [], extra_facts)
+
+        ctl.ground([("base", [])])
+
+        graph = ASPOntologyGraph()
+        sorts_map: dict[str, SortNode] = {}
+        predicates_map: dict[str, PredicateNode] = {}
+        enums_map: dict[str, EnumNode] = {}
+        worlds_map: dict[str, WorldNode] = {}
+        constraints_map: dict[str, ConstraintNode] = {}
+
+        with ctl.solve(yield_=True) as handle:
+            for model in handle:
+                for atom in model.symbols(atoms=True):
+                    self._process_atom(
+                        atom, graph, sorts_map, predicates_map, enums_map,
+                        worlds_map, constraints_map,
+                    )
+
+        graph.sorts = list(sorts_map.values())
+        graph.predicates = list(predicates_map.values())
+        graph.enums = list(enums_map.values())
+        graph.worlds = list(worlds_map.values())
+        graph.constraints = list(constraints_map.values())
+
+        graph.statistics = OntologyStatistics(
+            sort_count=len(graph.sorts),
+            predicate_count=len(graph.predicates),
+            enum_type_count=len(graph.enums),
+            enum_value_count=sum(len(e.values) for e in graph.enums),
+            constraint_count=len(graph.constraints),
+            world_count=len(graph.worlds),
+            edge_count=len(graph.edges),
+        )
+
         return graph
 
     def _process_atom(
@@ -100,6 +162,7 @@ class OntologyExtractor:
         sorts_map: dict[str, SortNode],
         predicates_map: dict[str, PredicateNode],
         enums_map: dict[str, EnumNode],
+        worlds_map: dict[str, WorldNode],
         constraints_map: dict[str, ConstraintNode],
     ) -> None:
         name = atom.name
@@ -251,6 +314,112 @@ class OntologyExtractor:
             if key not in graph.viz_hints:
                 graph.viz_hints[key] = {}
             graph.viz_hints[key][prop] = value
+
+        # ── Predicate provenance atoms ────────────────────────────────
+
+        elif name == "predicate_hebrew" and len(args) == 2:
+            pred_name = str(args[0])
+            hebrew = str(args[1]).strip('"')
+            if pred_name in predicates_map:
+                predicates_map[pred_name].hebrew = hebrew
+
+        elif name == "predicate_mandatory" and len(args) == 1:
+            pred_name = str(args[0])
+            if pred_name in predicates_map:
+                predicates_map[pred_name].mandatory = True
+
+        elif name == "predicate_derived" and len(args) == 1:
+            pred_name = str(args[0])
+            if pred_name in predicates_map:
+                predicates_map[pred_name].derived = True
+
+        elif name == "predicate_source" and len(args) == 2:
+            pred_name = str(args[0])
+            source = str(args[1]).strip('"')
+            if pred_name in predicates_map:
+                predicates_map[pred_name].source_file = source
+
+        elif name == "predicate_encoding_note" and len(args) == 2:
+            pred_name = str(args[0])
+            note = str(args[1]).strip('"')
+            if pred_name in predicates_map:
+                predicates_map[pred_name].encoding_note = note
+
+        # ── Sort provenance atoms ─────────────────────────────────────
+
+        elif name == "sort_source" and len(args) == 2:
+            sort_name = str(args[0])
+            source = str(args[1]).strip('"')
+            if sort_name in sorts_map:
+                sorts_map[sort_name].source_file = source
+
+        elif name == "sort_encoding_note" and len(args) == 2:
+            sort_name = str(args[0])
+            note = str(args[1]).strip('"')
+            if sort_name in sorts_map:
+                sorts_map[sort_name].encoding_note = note
+
+        # ── World metadata atoms ──────────────────────────────────────
+
+        elif name == "world_era" and len(args) == 2:
+            wname = str(args[0])
+            era = str(args[1]).strip('"')
+            if wname not in worlds_map:
+                worlds_map[wname] = WorldNode(id=f"world_{wname}", name=wname)
+            worlds_map[wname].era = era
+
+        elif name == "world_endorsement_mode" and len(args) == 2:
+            wname = str(args[0])
+            mode = str(args[1])
+            if wname not in worlds_map:
+                worlds_map[wname] = WorldNode(id=f"world_{wname}", name=wname)
+            worlds_map[wname].endorsement_mode = mode
+
+        elif name == "world_aware_of" and len(args) == 2:
+            wname = str(args[0])
+            other = str(args[1])
+            if wname not in worlds_map:
+                worlds_map[wname] = WorldNode(id=f"world_{wname}", name=wname)
+            worlds_map[wname].aware_of.append(other)
+
+        elif name == "world_encoding_note" and len(args) == 2:
+            wname = str(args[0])
+            note = str(args[1]).strip('"')
+            if wname not in worlds_map:
+                worlds_map[wname] = WorldNode(id=f"world_{wname}", name=wname)
+            worlds_map[wname].encoding_note = note
+
+        # ── Provenance atoms (from enriched Kripke semantics) ──────
+
+        elif name == "holds_via" and len(args) == 3:
+            mode_arg = args[0]
+            prop = str(args[1])
+            world = str(args[2])
+            # Mode can be: asserted, endorsed, or inherited(parent_world)
+            mode_str = str(mode_arg)
+            source_world = None
+            if mode_arg.type == clingo.SymbolType.Function and mode_arg.name == "inherited":
+                mode_str = "inherited"
+                if mode_arg.arguments:
+                    source_world = str(mode_arg.arguments[0])
+            graph.provenance.append(
+                ProvenanceEntry(
+                    proposition=prop,
+                    world=world,
+                    mode=mode_str,
+                    source_world=source_world,
+                )
+            )
+
+        elif name == "holding_strength" and len(args) == 3:
+            strength = str(args[0])
+            prop = str(args[1])
+            world = str(args[2])
+            # Find matching provenance entry and update strength
+            for entry in graph.provenance:
+                if entry.proposition == prop and entry.world == world:
+                    entry.strength = strength
+                    break
 
     def get_sort(self, name: str) -> Optional[SortNode]:
         graph = self.extract()

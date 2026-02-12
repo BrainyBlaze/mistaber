@@ -186,21 +186,21 @@ class SessionArchiver:
         print(f"\n    Total archived: {archived} files")
 
     def _archive_encoding_file(self) -> None:
-        """Archive the encoding file (copy, original stays in ontology)."""
+        """Archive the encoding file (copy, original stays in dsl)."""
         print("\n[5] Archiving encoding file...")
 
-        encoding_src = Path(f"mistaber/ontology/corpus/yd_{self.siman}/seif_{self.seif}.lp")
+        encoding_src = Path(f"mistaber/dsl/corpus/yd_{self.siman}/seif_{self.seif}.hll")
 
         if encoding_src.exists():
-            dest = self.archive_dir / f"seif_{self.seif}.lp"
+            dest = self.archive_dir / f"seif_{self.seif}.hll"
             shutil.copy2(encoding_src, dest)
             self._add_to_manifest(dest, "HLL encoding file (copy)")
-            print(f"    ✅ Archived copy: seif_{self.seif}.lp")
+            print(f"    ✅ Archived copy: seif_{self.seif}.hll")
         else:
             print(f"    ⚠️  Encoding file not found: {encoding_src}")
 
         # Also archive test file if exists
-        test_src = Path(f"mistaber/ontology/corpus/yd_{self.siman}/seif_{self.seif}_test.yaml")
+        test_src = Path(f"mistaber/dsl/corpus/yd_{self.siman}/seif_{self.seif}_test.yaml")
         if test_src.exists():
             dest = self.archive_dir / f"seif_{self.seif}_test.yaml"
             shutil.copy2(test_src, dest)

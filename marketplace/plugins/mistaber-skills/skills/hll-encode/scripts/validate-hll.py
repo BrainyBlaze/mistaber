@@ -6,8 +6,8 @@ Validates HLL (Halachic Logic Language) files for syntax correctness,
 directive completeness, and predicate registration.
 
 Usage:
-    python validate-hll.py <file.lp>
-    python validate-hll.py mistaber/ontology/worlds/mechaber.lp
+    python validate-hll.py <file.hll>
+    python validate-hll.py mistaber/dsl/worlds/mechaber.hll
 """
 
 import re
@@ -427,7 +427,7 @@ def format_result(result: ValidationResult) -> str:
 def main():
     """Main entry point."""
     if len(sys.argv) < 2:
-        print("Usage: python validate-hll.py <file.lp>")
+        print("Usage: python validate-hll.py <file.hll>")
         sys.exit(1)
 
     file_path = Path(sys.argv[1])

@@ -13,7 +13,9 @@ from app.graphql.types.ontology import (
     OntologyStatistics,
     Predicate,
     PredicateNodeGQL,
+    ProvenanceEntryGQL,
     SortNode,
+    WorldNodeGQL,
 )
 
 logger = logging.getLogger(__name__)
@@ -157,6 +159,8 @@ def get_ontology_graph(worktree_path: Optional[str] = None) -> OntologyGraph:
                 description=s.description,
                 parent=s.parent,
                 cwa=s.cwa,
+                source_file=s.source_file,
+                encoding_note=s.encoding_note,
             )
             for s in graph.sorts
         ]
@@ -171,6 +175,11 @@ def get_ontology_graph(worktree_path: Optional[str] = None) -> OntologyGraph:
                 is_functional=p.is_functional,
                 world_sensitive=p.world_sensitive,
                 description=p.description,
+                hebrew=p.hebrew,
+                mandatory=p.mandatory,
+                derived=p.derived,
+                source_file=p.source_file,
+                encoding_note=p.encoding_note,
             )
             for p in graph.predicates
         ]
@@ -185,6 +194,18 @@ def get_ontology_graph(worktree_path: Optional[str] = None) -> OntologyGraph:
             for e in graph.enums
         ]
 
+        worlds = [
+            WorldNodeGQL(
+                id=w.id,
+                name=w.name,
+                era=w.era,
+                endorsement_mode=w.endorsement_mode,
+                aware_of=w.aware_of,
+                encoding_note=w.encoding_note,
+            )
+            for w in graph.worlds
+        ]
+
         constraints = [
             ConstraintNode(
                 id=c.id,
@@ -193,6 +214,17 @@ def get_ontology_graph(worktree_path: Optional[str] = None) -> OntologyGraph:
                 description=c.description,
             )
             for c in graph.constraints
+        ]
+
+        provenance = [
+            ProvenanceEntryGQL(
+                proposition=p.proposition,
+                world=p.world,
+                mode=p.mode,
+                source_world=p.source_world,
+                strength=p.strength,
+            )
+            for p in graph.provenance
         ]
 
         edges = [
@@ -211,6 +243,7 @@ def get_ontology_graph(worktree_path: Optional[str] = None) -> OntologyGraph:
             enum_type_count=graph.statistics.enum_type_count,
             enum_value_count=graph.statistics.enum_value_count,
             constraint_count=graph.statistics.constraint_count,
+            world_count=graph.statistics.world_count,
             edge_count=graph.statistics.edge_count,
         )
 
@@ -218,7 +251,9 @@ def get_ontology_graph(worktree_path: Optional[str] = None) -> OntologyGraph:
             sorts=sorts,
             predicates=predicates,
             enums=enums,
+            worlds=worlds,
             constraints=constraints,
+            provenance=provenance,
             edges=edges,
             viz_hints=graph.viz_hints,
             statistics=statistics,
@@ -231,7 +266,9 @@ def get_ontology_graph(worktree_path: Optional[str] = None) -> OntologyGraph:
             sorts=[],
             predicates=[],
             enums=[],
+            worlds=[],
             constraints=[],
+            provenance=[],
             edges=[],
             viz_hints={},
             statistics=OntologyStatistics(
@@ -240,6 +277,7 @@ def get_ontology_graph(worktree_path: Optional[str] = None) -> OntologyGraph:
                 enum_type_count=0,
                 enum_value_count=0,
                 constraint_count=0,
+                world_count=0,
                 edge_count=0,
             ),
             version="1.0.0",
@@ -278,6 +316,8 @@ def get_ontology_sort(name: str, worktree_path: Optional[str] = None) -> Optiona
             description=sort.description,
             parent=sort.parent,
             cwa=sort.cwa,
+            source_file=sort.source_file,
+            encoding_note=sort.encoding_note,
         )
 
     except Exception:
@@ -320,6 +360,11 @@ def get_ontology_predicate_node(
             is_functional=pred.is_functional,
             world_sensitive=pred.world_sensitive,
             description=pred.description,
+            hebrew=pred.hebrew,
+            mandatory=pred.mandatory,
+            derived=pred.derived,
+            source_file=pred.source_file,
+            encoding_note=pred.encoding_note,
         )
 
     except Exception:

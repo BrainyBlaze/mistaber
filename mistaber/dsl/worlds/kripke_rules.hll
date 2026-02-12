@@ -1,0 +1,119 @@
+% Enriched Kripke semantics with holding provenance
+
+% ============================================================================
+% PREDICATE DECLARATIONS
+% ============================================================================
+
+@declare(accessible, [world, world], hebrew="נגיש", english="Modal accessibility relation", cwa=false, note="For deontic and counterfactual reasoning")
+@declare(actual_world, [world], hebrew="עולם_ממשי", english="Designated actual world", cwa=true, mandatory=true)
+@declare(holds_in, [food, world], hebrew="תקף_ב", english="Predicate holds in specific world", cwa=false)
+@declare(policy_setting, [policy_type, policy_value], hebrew="הגדרת_מדיניות", english="System policy configuration", cwa=true, mandatory=true, note="Must be specified for each policy_type")
+@declare(follows_shitah, [posek], hebrew="לפי_שיטת", english="System follows opinion of posek", cwa=true)
+
+% ============================================================================
+% RULES
+% ============================================================================
+
+%
+% Replaces identity propagation with three holding modes:
+%   asserted  -- the authority explicitly states this position
+%   endorsed  -- the authority explicitly re-affirms an inherited position
+%   inherited -- propagated from parent, authority never explicitly addressed it
+%
+% holds/2 is the backward-compatible union of all modes.
+
+% =============================================================================
+% HOLDING MODES -- HOW does a proposition hold in a world?
+% =============================================================================
+
+% Mode 1: ASSERTED -- the authority explicitly states this position
+holds_via(asserted, Prop, W) :-
+    asserts(W, Prop),
+    world(W).
+
+% Mode 2: ENDORSED -- the authority explicitly re-affirms an inherited position
+% (analyzed independently from different sources, reaching same conclusion)
+holds_via(endorsed, Prop, W) :-
+    endorses(W, Prop),
+    world(W).
+
+% Mode 3: INHERITED -- propagated from parent, authority never explicitly addressed it
+holds_via(inherited(W_parent), Prop, W_child) :-
+    accessible(W_child, W_parent),
+    holds(Prop, W_parent),
+    not overridden(Prop, W_child),
+    not asserts(W_child, Prop),
+    not endorses(W_child, Prop).
+
+% =============================================================================
+% MAIN holds/2 -- union of all modes (backward-compatible)
+% =============================================================================
+
+holds(Prop, W) :- holds_via(asserted, Prop, W).
+holds(Prop, W) :- holds_via(endorsed, Prop, W).
+holds(Prop, W) :- holds_via(inherited(_), Prop, W).
+
+% =============================================================================
+% HOLDING STRENGTH -- how authoritative is this holding?
+% =============================================================================
+
+% Strong: authority explicitly addressed the question
+holding_strength(strong, Prop, W) :- holds_via(asserted, Prop, W).
+holding_strength(strong, Prop, W) :- holds_via(endorsed, Prop, W).
+
+% Moderate: inherited from direct parent who explicitly addressed it
+holding_strength(moderate, Prop, W) :-
+    holds_via(inherited(W_parent), Prop, W),
+    accessible(W, W_parent),
+    holds_via(asserted, Prop, W_parent).
+
+holding_strength(moderate, Prop, W) :-
+    holds_via(inherited(W_parent), Prop, W),
+    accessible(W, W_parent),
+    holds_via(endorsed, Prop, W_parent).
+
+% Weak: inherited through chain, no direct parent explicitly addressed it
+holding_strength(weak, Prop, W) :-
+    holds_via(inherited(_), Prop, W),
+    not holding_strength(strong, Prop, W),
+    not holding_strength(moderate, Prop, W).
+
+% =============================================================================
+% INHERITANCE CHAIN -- full provenance path
+% =============================================================================
+
+% Direct assertion terminates the chain
+inheritance_source(Prop, W, W) :- holds_via(asserted, Prop, W).
+inheritance_source(Prop, W, W) :- holds_via(endorsed, Prop, W).
+
+% Inherited: trace back to the originating world
+inheritance_source(Prop, W_child, W_origin) :-
+    holds_via(inherited(W_parent), Prop, W_child),
+    inheritance_source(Prop, W_parent, W_origin).
+
+% =============================================================================
+% OVERRIDE MECHANISM (unchanged from original)
+% =============================================================================
+
+overridden(Prop, W) :-
+    override(W, Prop, _).
+
+% =============================================================================
+% TRANSITIVE ACCESSIBILITY (unchanged from original)
+% =============================================================================
+
+accessible_transitive(W1, W2) :- accessible(W1, W2).
+accessible_transitive(W1, W3) :-
+    accessible(W1, W2),
+    accessible_transitive(W2, W3).
+
+% =============================================================================
+% SHOW DIRECTIVES
+% =============================================================================
+
+@show(holds/2)
+@show(holds_via/3)
+@show(holding_strength/3)
+@show(inheritance_source/3)
+@show(overridden/2)
+@show(accessible_transitive/2)

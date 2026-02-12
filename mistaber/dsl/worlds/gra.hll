@@ -1,0 +1,110 @@
+% World: GRA (Vilna Gaon) - R' Eliyahu ben Shlomo Zalman
+
+@world_def(gra, base)
+
+% === YD 87:1 - BEHEIMA + CHALAV: D'ORAITA ===
+% GRA independently derives same conclusion as base from Talmudic sources.
+% These are ENDORSEMENTS — GRA actively re-affirms inherited positions.
+
+@endorses(gra, issur(achiila, M, d_oraita),
+    when="is_beheima_chalav_mixture(M)",
+    encoding_note="Biur HaGra YD 87:1 cites Chullin 104b-115a directly")
+
+@endorses(gra, issur(bishul, M, d_oraita),
+    when="is_beheima_chalav_mixture(M)",
+    encoding_note="Biur HaGra YD 87:1 independent derivation from Torah sources")
+
+@endorses(gra, issur(hanaah, M, d_oraita),
+    when="is_beheima_chalav_mixture(M)",
+    encoding_note="Biur HaGra YD 87:1 independent derivation from Devarim 14:21")
+
+% === YD 87:3 - OF + CHALAV: D'RABANAN ===
+% GRA endorses base world's rabbinic prohibition on fowl+dairy.
+
+@endorses(gra, issur(achiila, M, d_rabanan),
+    when="is_of_chalav_mixture(M)",
+    encoding_note="Biur HaGra YD 87:3 affirms d'rabanan status from Chullin 104a")
+
+% GRA explicitly permits cooking and benefit for of+chalav
+% These ARE unique assertions (base only has issur, not explicit heter)
+rule(r_gra_bb_of_bishul_mutar).
+makor(r_gra_bb_of_bishul_mutar, biur_hagra("yd:87:3")).
+scope(r_gra_bb_of_bishul_mutar, gra).
+
+asserts(gra, heter(bishul, M)) :-
+    is_of_chalav_mixture(M).
+
+rule(r_gra_bb_of_hanaah_mutar).
+makor(r_gra_bb_of_hanaah_mutar, biur_hagra("yd:87:3")).
+scope(r_gra_bb_of_hanaah_mutar, gra).
+
+asserts(gra, heter(hanaah, M)) :-
+    is_of_chalav_mixture(M).
+
+% === YD 87:3 - CHAYA + CHALAV: D'RABANAN (AGREED) ===
+
+rule(r_gra_bb_chaya_achiila).
+makor(r_gra_bb_chaya_achiila, biur_hagra("yd:87:3")).
+madrega(r_gra_bb_chaya_achiila, d_rabanan).
+scope(r_gra_bb_chaya_achiila, gra).
+
+asserts(gra, issur(achiila, M, d_rabanan)) :-
+    is_chaya_chalav_mixture(M).
+
+rule(r_gra_bb_chaya_bishul_mutar).
+makor(r_gra_bb_chaya_bishul_mutar, biur_hagra("yd:87:3")).
+scope(r_gra_bb_chaya_bishul_mutar, gra).
+
+asserts(gra, heter(bishul, M)) :-
+    is_chaya_chalav_mixture(M).
+
+rule(r_gra_bb_chaya_hanaah_mutar).
+makor(r_gra_bb_chaya_hanaah_mutar, biur_hagra("yd:87:3")).
+scope(r_gra_bb_chaya_hanaah_mutar, gra).
+
+asserts(gra, heter(hanaah, M)) :-
+    is_chaya_chalav_mixture(M).
+
+% === YD 87:3 - DAG + CHALAV: PERMITTED ===
+
+rule(r_gra_dag_chalav_achiila).
+makor(r_gra_dag_chalav_achiila, biur_hagra("yd:87:3")).
+scope(r_gra_dag_chalav_achiila, gra).
+
+asserts(gra, heter(achiila, M)) :-
+    is_dag_chalav_mixture(M).
+
+rule(r_gra_dag_chalav_bishul).
+makor(r_gra_dag_chalav_bishul, biur_hagra("yd:87:3")).
+scope(r_gra_dag_chalav_bishul, gra).
+
+asserts(gra, heter(bishul, M)) :-
+    is_dag_chalav_mixture(M).
+
+rule(r_gra_dag_chalav_hanaah).
+makor(r_gra_dag_chalav_hanaah, biur_hagra("yd:87:3")).
+scope(r_gra_dag_chalav_hanaah, gra).
+
+asserts(gra, heter(hanaah, M)) :-
+    is_dag_chalav_mixture(M).
+
+rule(r_gra_dag_chalav_no_sakana).
+makor(r_gra_dag_chalav_no_sakana, biur_hagra("yd:87:3")).
+scope(r_gra_dag_chalav_no_sakana, gra).
+
+asserts(gra, no_sakana(M)) :-
+    is_dag_chalav_mixture(M).
+
+% === Safek Policy ===
+safek_policy(gra, d_oraita, l_chumra).
+safek_policy(gra, d_rabanan, l_chumra).
+
+% === Minhag Region ===
+minhag_region(gra, ashkenaz_litvish).
+
+@show(world/1)
+@show(accessible/2)
+@show(asserts/2)
+@show(endorses/2)
+@show(safek_policy/3)
+@show(minhag_region/2)

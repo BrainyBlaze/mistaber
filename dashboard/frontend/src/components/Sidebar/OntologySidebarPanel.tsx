@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { Search, Network, GitBranch, Hash, Link2 } from 'lucide-react'
+import { Search, Network, GitBranch, Hash, Link2, Globe } from 'lucide-react'
 
 const DOMAIN_OPTIONS = [
   { id: 'physical', label: 'Physical', color: '#aaccff' },
@@ -87,6 +87,7 @@ export function OntologySidebarPanel() {
                 { icon: Network, label: 'Sorts', value: graph.statistics.sortCount },
                 { icon: GitBranch, label: 'Predicates', value: graph.statistics.predicateCount },
                 { icon: Hash, label: 'Enums', value: graph.statistics.enumTypeCount },
+                { icon: Globe, label: 'Worlds', value: graph.statistics.worldCount },
                 { icon: Link2, label: 'Edges', value: graph.statistics.edgeCount },
               ].map(({ icon: Icon, label, value }) => (
                 <div key={label} className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -126,6 +127,14 @@ export function OntologySidebarPanel() {
                 {ontologySelection.data.iri && (
                   <div><span className="text-muted-foreground">IRI:</span> <span className="font-mono break-all">{ontologySelection.data.iri}</span></div>
                 )}
+                {ontologySelection.data.sourceFile && (
+                  <div><span className="text-muted-foreground">Source:</span> <span className="font-mono text-[11px]">{ontologySelection.data.sourceFile}</span></div>
+                )}
+                {ontologySelection.data.encodingNote && (
+                  <div className="mt-1.5 text-[11px] italic text-amber-500/80 border-l-2 border-amber-500/40 pl-2">
+                    {ontologySelection.data.encodingNote}
+                  </div>
+                )}
               </div>
             </div>
           ) : ontologySelection.type === 'predicate' ? (
@@ -147,6 +156,23 @@ export function OntologySidebarPanel() {
                 <div><span className="text-muted-foreground">CWA:</span> {ontologySelection.data.cwa ? 'yes' : 'no'}</div>
                 {ontologySelection.data.worldSensitive && (
                   <div className="text-amber-500">World-sensitive</div>
+                )}
+                {ontologySelection.data.hebrew && (
+                  <div><span className="text-muted-foreground">Hebrew:</span> <span className="font-mono">{ontologySelection.data.hebrew}</span></div>
+                )}
+                {ontologySelection.data.mandatory && (
+                  <div><Badge variant="secondary" className="text-[10px]">mandatory</Badge></div>
+                )}
+                {ontologySelection.data.derived && (
+                  <div><Badge variant="secondary" className="text-[10px]">derived</Badge></div>
+                )}
+                {ontologySelection.data.sourceFile && (
+                  <div><span className="text-muted-foreground">Source:</span> <span className="font-mono text-[11px]">{ontologySelection.data.sourceFile}</span></div>
+                )}
+                {ontologySelection.data.encodingNote && (
+                  <div className="mt-1.5 text-[11px] italic text-amber-500/80 border-l-2 border-amber-500/40 pl-2">
+                    {ontologySelection.data.encodingNote}
+                  </div>
                 )}
               </div>
             </div>
@@ -176,6 +202,36 @@ export function OntologySidebarPanel() {
                 <div><span className="text-muted-foreground">Target:</span> {ontologySelection.data.target}</div>
                 {ontologySelection.data.label && (
                   <div><span className="text-muted-foreground">Label:</span> {ontologySelection.data.label}</div>
+                )}
+              </div>
+            </div>
+          ) : ontologySelection.type === 'world' ? (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-sm font-medium">{ontologySelection.data.name}</span>
+                <Badge variant="outline" className="text-[10px]">world</Badge>
+              </div>
+              <div className="text-xs space-y-1">
+                {ontologySelection.data.era && (
+                  <div><span className="text-muted-foreground">Era:</span> {ontologySelection.data.era}</div>
+                )}
+                {ontologySelection.data.endorsementMode && (
+                  <div><span className="text-muted-foreground">Endorsement:</span> {ontologySelection.data.endorsementMode}</div>
+                )}
+                {ontologySelection.data.awareOf?.length > 0 && (
+                  <div>
+                    <span className="text-muted-foreground">Aware of:</span>
+                    <div className="flex flex-wrap gap-1 mt-0.5">
+                      {ontologySelection.data.awareOf.map((w: string) => (
+                        <Badge key={w} variant="secondary" className="text-[10px] font-mono">{w}</Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {ontologySelection.data.encodingNote && (
+                  <div className="mt-1.5 text-[11px] italic text-amber-500/80 border-l-2 border-amber-500/40 pl-2">
+                    {ontologySelection.data.encodingNote}
+                  </div>
                 )}
               </div>
             </div>

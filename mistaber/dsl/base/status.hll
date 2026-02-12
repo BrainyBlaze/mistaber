@@ -1,0 +1,42 @@
+% Base: Status modality definitions and relationships
+
+% ============================================================================
+% PREDICATE DECLARATIONS
+% ============================================================================
+
+@declare(is_kosher, [food], hebrew="כשר", english="Food is inherently kosher", cwa=false, note="Open world - absence doesn't imply non-kosher")
+@declare(is_treif, [food], hebrew="טריף", english="Food is inherently non-kosher", cwa=false)
+@declare(status, [food, status_type], hebrew="סטטוס", english="Normative status classification", cwa=false, derived=true, note="Derived from other predicates")
+@declare(assur, [food], hebrew="אסור", english="Prohibited", cwa=false)
+@declare(mutar, [food], hebrew="מותר", english="Permitted", cwa=false)
+@declare(chiyuv, [food], hebrew="חיוב", english="Obligatory", cwa=false)
+@declare(reshut, [food], hebrew="רשות", english="Optional", cwa=false)
+@declare(mitzvah, [food], hebrew="מצוה", english="Meritorious action", cwa=false)
+@declare(sakanah, [food], hebrew="סכנה", english="Dangerous (medical/safety)", cwa=false)
+@declare(stringency, [food, stringency_level], hebrew="רמת_חומרה", english="Application stringency level", cwa=true)
+@declare(lechatchila, [food], hebrew="לכתחילה", english="Initially/ab initio permissible", cwa=false)
+@declare(bediavad, [food], hebrew="בדיעבד", english="Post facto permissible", cwa=false)
+@declare(permitted, [food], hebrew="מותר_לאכול", english="Food is permitted for consumption", cwa=false, derived=true, note="Derived from absence of issur and other conditions")
+@declare(forbidden, [food], hebrew="אסור_לאכול", english="Food is forbidden for consumption", cwa=false, derived=true)
+@declare(requires_bedika, [food], hebrew="טעון_בדיקה", english="Requires inspection", cwa=false, derived=true)
+@declare(requires_sheilah, [issue], hebrew="טעון_שאלה", english="Requires consultation with authority", cwa=false, derived=true)
+% NOTE: safek/5 and sfek_sfeika/4 are declared in engine/safek.hll with
+% their full canonical signatures. Simplified arity-1 forms removed to
+% avoid BuildManifest arity conflicts.
+
+% ============================================================================
+% RULES
+% ============================================================================
+
+% Something forbidden lechatchila may be permitted bediavad
+permitted_bediavad(W, A, F, C) :-
+    forbidden(W, A, F, C),
+    has_bediavad_heter(W, A, F, C).
+
+% Sakanah is distinct from issur but may overlap
+status_conflict(F, assur, sakanah) :-
+    forbidden(_, _, F, _),
+    sakanah(F).
+
+% Sakanah predicate
+sakanah(F) :- food(F), has_sakanah_status(F).

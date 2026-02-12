@@ -12,7 +12,14 @@ Surface forms (Hebrew-friendly):
 
 from typing import Optional
 
-from mistaber.dsl.compiler.parser import Atom, Fact, ParseResult, Rule
+from mistaber.dsl.compiler.parser import (
+    Atom,
+    Comparison,
+    Constraint,
+    Fact,
+    ParseResult,
+    Rule,
+)
 
 
 class NormalizationError(Exception):
@@ -49,6 +56,18 @@ class Normalizer:
             rule_id=ast.rule_id,
             sources=list(ast.sources) if ast.sources else None,
             madrega=ast.madrega,
+            # Pass through all declaration directives unchanged
+            declares=list(ast.declares),
+            sorts=list(ast.sorts),
+            subsorts=list(ast.subsorts),
+            enums=list(ast.enums),
+            world_defs=list(ast.world_defs),
+            endorsements=list(ast.endorsements),
+            interprets_list=list(ast.interprets_list),
+            interpretations=list(ast.interpretations),
+            shows=list(ast.shows),
+            encoding_notes=list(ast.encoding_notes),
+            constraint_defs=list(ast.constraint_defs),
         )
 
         # Normalize facts
@@ -60,6 +79,11 @@ class Normalizer:
         for rule in ast.rules:
             normalized_rule = self._normalize_rule(rule, ast.world)
             result.rules.append(normalized_rule)
+
+        # Normalize constraints
+        for constraint in ast.constraints:
+            normalized_constraint = self._normalize_constraint(constraint, ast.world)
+            result.constraints.append(normalized_constraint)
 
         return result
 
@@ -98,15 +122,24 @@ class Normalizer:
 
     def _normalize_rule(self, rule: Rule, world: Optional[str] = None) -> Rule:
         """Normalize a rule's head and body."""
-        # Normalize head
         normalized_head = self._normalize_atom(rule.head, world)
-
-        # Normalize body
         normalized_body = []
         for lit in rule.body:
-            normalized_body.append(self._normalize_atom(lit, world))
-
+            if isinstance(lit, Comparison):
+                normalized_body.append(lit)  # Pass comparisons through unchanged
+            else:
+                normalized_body.append(self._normalize_atom(lit, world))
         return Rule(head=normalized_head, body=normalized_body)
+
+    def _normalize_constraint(self, constraint: Constraint, world: Optional[str] = None) -> Constraint:
+        """Normalize a constraint's body."""
+        normalized_body = []
+        for lit in constraint.body:
+            if isinstance(lit, Comparison):
+                normalized_body.append(lit)  # Pass comparisons through unchanged
+            else:
+                normalized_body.append(self._normalize_atom(lit, world))
+        return Constraint(body=normalized_body)
 
     def _normalize_atom(self, atom: Atom, world: Optional[str] = None) -> Atom:
         """Normalize a single atom."""

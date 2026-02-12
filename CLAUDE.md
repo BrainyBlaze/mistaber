@@ -17,6 +17,8 @@ You run inside a Docker container with:
 ## Critical Rules
 
 ### NEVER do these:
+- **NEVER write directly to `ontology/`** — it is 100% generated; write `.hll` to `dsl/` and run `python -m mistaber.dsl.build`
+- **NEVER edit `base.yaml` manually** — it is auto-generated from `@declare`/`@sort`/`@enum` directives in `.hll` files
 - **NEVER use `import clingo` or `clingo.Control()` directly** — use `mistaber` CLI or `MistaberEngine` API
 - **NEVER write questions to YAML files** — use `AskUserQuestion` tool interactively
 - **NEVER proceed past a checkpoint without explicit human approval**
@@ -100,16 +102,23 @@ Phase names (kebab-case): `corpus-prep`, `hll-encode`, `validate`, `review`, `co
 mistaber/
 ├── engine/               # MistaberEngine — ASP reasoning core
 │   └── engine.py         # Main class: query(), analyze(), compare(), explain()
-├── ontology/             # Halachic knowledge base
-│   ├── schema/           # sorts.lp, constraints.lp, disjointness.lp
+├── ontology/             # GENERATED OUTPUT — do NOT edit directly
+│   ├── schema/           # Compiled from dsl/schema/*.hll
+│   ├── base/             # Compiled from dsl/base/*.hll
+│   ├── worlds/           # Compiled from dsl/worlds/*.hll
+│   ├── engine/           # Compiled from dsl/engine/*.hll + preferences.lp passthrough
+│   ├── corpus/           # Compiled from dsl/corpus/*.hll
+│   ├── interpretations/  # Compiled from dsl/interpretations/*.hll
+│   └── meta.lp           # Generated from base.yaml by build pipeline
+├── dsl/                  # SOURCE OF TRUTH — all .hll source files
+│   ├── schema/           # Sort definitions, constraints, disjointness
 │   ├── base/             # Core facts: status, substance, issur_types, madrega, shiur
 │   ├── worlds/           # Kripke worlds: base, mechaber, rema, gra, ashk_ah, sefardi_yo
-│   ├── corpus/           # Encoded seifim (yd_87/, yd_89/, etc.)
-│   ├── interpretations/  # Shach, Taz commentator rules
-│   └── meta.lp           # Meta-predicates & axioms
-├── dsl/                  # HLL (Halachic Logic Language)
+│   ├── engine/           # Reasoning engine: safek, priorities, interpretations, policy
+│   ├── interpretations/  # Commentator rules: Shach, Taz
+│   ├── corpus/           # Encoded seifim: yd_87/, yd_89/
 │   ├── vocabulary/
-│   │   └── base.yaml     # Predicate registry — ALL predicates defined here
+│   │   └── base.yaml     # Predicate registry — auto-generated from @declare directives
 │   ├── grammar.lark      # Lark parser grammar
 │   └── compiler/         # parser → normalizer → type_checker → emitter
 ├── cli/                  # `mistaber` CLI commands
@@ -265,23 +274,51 @@ holds(status(fish_dairy, mutar), mechaber).
 holds(status(fish_dairy, assur_sakana), rema).
 ```
 
+## DSL-First Architecture
+
+**`dsl/` is the sole source of truth. `ontology/` is 100% generated output.**
+
+- **NEVER write directly to `ontology/`** — the `ontology-guard` hook will block it
+- **ALWAYS write `.hll` files to `dsl/`** — the build pipeline compiles them to `ontology/`
+- **ALWAYS run the build after editing `.hll` files:**
+  ```bash
+  python -m mistaber.dsl.build
+  ```
+- **base.yaml is auto-generated** — never edit it manually; it's rebuilt from `@declare`/`@sort`/`@enum` directives
+
 ## File Organization
 
 ### Where to Put Encoding Files
 
+Write `.hll` source files in `dsl/`, then build to generate `ontology/`:
+
 ```
-mistaber/ontology/
+mistaber/dsl/                          # SOURCE — edit these
 ├── corpus/yd_{siman}/
-│   ├── base.lp              # Shared definitions for this siman
-│   └── manifest.yaml         # Siman metadata
-├── worlds/
-│   ├── mechaber.lp           # Add world-specific rules here
-│   ├── rema.lp               # Add world-specific rules here
+│   ├── base.hll                       # Shared definitions for this siman
+│   └── seif_{seif}.hll                # Seif-specific rules
+├── worlds/                            # World-specific rules (already exist)
+│   ├── mechaber.hll                   # Add holds() rules for Mechaber
+│   ├── rema.hll                       # Add holds() rules for Rema
 │   └── ...
-└── tests/yd_{siman}/
-    ├── seif_{seif}_test.yaml  # Test scenarios
-    └── seif_{seif}_metadata.yaml  # Encoding metadata
+└── engine/                            # Engine logic (already migrated)
+    ├── safek.hll, priorities.hll, ... # Compiled to .lp
+    └── preferences.lp                 # asprin passthrough (copied verbatim)
+
+mistaber/ontology/                     # GENERATED — do NOT edit
+├── corpus/yd_{siman}/base.lp          # Compiled from dsl/corpus/
+├── worlds/mechaber.lp                 # Compiled from dsl/worlds/
+├── engine/safek.lp                    # Compiled from dsl/engine/
+└── meta.lp                            # Generated from base.yaml
 ```
+
+### Build Pipeline
+
+After writing or editing any `.hll` file, run:
+```bash
+python -m mistaber.dsl.build
+```
+This compiles all `.hll` → `.lp`, regenerates `base.yaml` and `meta.lp`.
 
 ### Session Artifacts (Transient)
 ```
@@ -335,6 +372,7 @@ Key tools:
 | `session-init.py` | Initializes workflow on session start |
 | `phase-gate.py` | Blocks Write/Edit if checkpoint not ready |
 | `encoding-guard.py` | Validates HLL encoding syntax on Write |
+| `ontology-guard.py` | Blocks direct writes to `ontology/` (generated output) |
 | `clingo-guard.py` | Blocks `import clingo` / raw clingo usage |
 | `sefaria-guard.py` | Blocks direct HTTP to sefaria.org |
 | `sefaria-logger.py` | Logs Sefaria MCP tool calls to source chain |

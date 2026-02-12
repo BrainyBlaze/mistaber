@@ -49,7 +49,7 @@ Is this adding new halachic content?
 
 | Scope | Usage |
 |-------|-------|
-| `ontology` | Changes to mistaber/ontology/ |
+| `ontology` | Changes to mistaber/dsl/ (source) and mistaber/ontology/ (generated) |
 | `corpus` | Changes to corpus files specifically |
 | `engine` | Changes to the Mistaber engine |
 | `tests` | Test file changes |

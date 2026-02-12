@@ -7,7 +7,7 @@ Produces YAML test file for behavioral testing.
 
 Usage:
     python generate-tests.py <corpus_file.yaml> <encoding_file.lp> [--output FILE]
-    python generate-tests.py corpus-sources-YD-87-3.yaml mistaber/ontology/worlds/mechaber.lp
+    python generate-tests.py corpus-sources-YD-87-3.yaml mistaber/dsl/worlds/mechaber.hll
 """
 
 import argparse

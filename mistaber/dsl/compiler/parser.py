@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from lark import Lark, Token, Transformer
 from lark.exceptions import LarkError
@@ -40,15 +40,197 @@ class Rule:
 
 
 @dataclass
+class Constraint:
+    """Represents an integrity constraint (headless rule) in the AST."""
+
+    body: List[Atom] = field(default_factory=list)
+
+
+@dataclass
+class Comparison:
+    """Represents a comparison in a rule/constraint body (e.g., X != Y, R >= T).
+
+    left and right can be simple strings or ArithExpr for arithmetic.
+    """
+
+    left: Any  # str or ArithExpr
+    op: str
+    right: Any  # str or ArithExpr
+
+
+@dataclass
+class ArithExpr:
+    """Represents an arithmetic expression (e.g., T_now - T_meat, X + 1)."""
+
+    terms: List[str]
+    ops: List[str]
+
+    def __str__(self):
+        parts = [str(self.terms[0])]
+        for op, term in zip(self.ops, self.terms[1:]):
+            parts.append(f" {op} {term}")
+        return "".join(parts)
+
+
+@dataclass
+class Aggregate:
+    """Represents an ASP aggregate expression (e.g., #max{T : p(T)})."""
+
+    func: str  # max, min, count, sum
+    elements: List[Tuple[List[str], List[Any]]]  # [(terms, conditions), ...]
+
+    def __str__(self):
+        parts = []
+        for terms, conditions in self.elements:
+            terms_str = ", ".join(str(t) for t in terms)
+            conds = []
+            for c in conditions:
+                if isinstance(c, Comparison):
+                    left = str(c.left)
+                    right = str(c.right)
+                    conds.append(f"{left} {c.op} {right}")
+                elif isinstance(c, Atom):
+                    prefix = "not " if c.negated else ""
+                    if c.args:
+                        conds.append(f"{prefix}{c.predicate}({', '.join(c.args)})")
+                    else:
+                        conds.append(f"{prefix}{c.predicate}")
+                else:
+                    conds.append(str(c))
+            conds_str = ", ".join(conds)
+            parts.append(f"{terms_str} : {conds_str}")
+        return f"#{self.func}{{{'; '.join(parts)}}}"
+
+
+@dataclass
+class DeclareDirective:
+    """@declare(predicate_name, [sort1, sort2, ...], key=value, ...)."""
+
+    name: str
+    signature: List[str]
+    kwargs: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class SortDirective:
+    """@sort(name, domain, "description", key=value, ...)."""
+
+    name: str
+    domain: str
+    description: str
+    kwargs: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class SubsortDirective:
+    """@subsort(child, parent)."""
+
+    child: str
+    parent: str
+
+
+@dataclass
+class EnumDirective:
+    """@enum(type_name, [value1, value2, ...])."""
+
+    name: str
+    values: List[str]
+
+
+@dataclass
+class WorldDefDirective:
+    """@world_def(name, parent_or_parents, key=value, ...)."""
+
+    name: str
+    parents: List[str]
+    kwargs: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class EndorsesDirective:
+    """@endorses(world, proposition, key=value, ...)."""
+
+    world: str
+    proposition: Atom
+    kwargs: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class InterpretsDirective:
+    """@interprets(commentator, target_world)."""
+
+    commentator: str
+    target: str
+
+
+@dataclass
+class InterpretationDirective:
+    """@interpretation(commentator, rule_id, action_type, condition)."""
+
+    commentator: str
+    rule_id: str
+    action: str
+    condition: str
+    sources: Optional[List[Tuple[str, str]]] = None
+    encoding_note: Optional[str] = None
+
+
+@dataclass
+class ShowDirective:
+    """@show(predicate/arity)."""
+
+    predicate: str
+    arity: int
+
+
+@dataclass
+class EncodingNoteDirective:
+    """@encoding_note("text")."""
+
+    text: str
+
+
+@dataclass
+class ConstraintDirective:
+    """@constraint(name, category, "description")."""
+
+    name: str
+    category: str
+    description: str
+
+
+@dataclass
 class ParseResult:
     """Result of parsing HLL source code."""
 
     facts: List[Fact] = field(default_factory=list)
     rules: List[Rule] = field(default_factory=list)
+    constraints: List[Constraint] = field(default_factory=list)
     world: Optional[str] = None
     rule_id: Optional[str] = None
     sources: Optional[List[Tuple[str, str]]] = None
     madrega: Optional[str] = None
+    # New declaration directives
+    declares: List[DeclareDirective] = field(default_factory=list)
+    sorts: List[SortDirective] = field(default_factory=list)
+    subsorts: List[SubsortDirective] = field(default_factory=list)
+    enums: List[EnumDirective] = field(default_factory=list)
+    world_defs: List[WorldDefDirective] = field(default_factory=list)
+    endorsements: List[EndorsesDirective] = field(default_factory=list)
+    interprets_list: List[InterpretsDirective] = field(default_factory=list)
+    interpretations: List[InterpretationDirective] = field(default_factory=list)
+    shows: List[ShowDirective] = field(default_factory=list)
+    encoding_notes: List[EncodingNoteDirective] = field(default_factory=list)
+    constraint_defs: List[ConstraintDirective] = field(default_factory=list)
+
+
+def _kv_pairs_to_dict(kv_pairs: list) -> Dict[str, Any]:
+    """Convert a list of (key, value) tuples from kv_pair parsing into a dict."""
+    result = {}
+    for pair in kv_pairs:
+        if isinstance(pair, tuple) and len(pair) == 2:
+            result[pair[0]] = pair[1]
+    return result
 
 
 class HLLTransformer(Transformer):
@@ -58,22 +240,47 @@ class HLLTransformer(Transformer):
         super().__init__()
         self.facts = []
         self.rules = []
+        self.constraints = []
         self.world = None
         self.rule_id = None
         self.sources = []
         self.madrega = None
+        self.declares = []
+        self.sort_directives = []
+        self.subsorts = []
+        self.enums = []
+        self.world_defs = []
+        self.endorsements = []
+        self.interprets_list = []
+        self.interpretations = []
+        self.shows = []
+        self.encoding_notes = []
+        self.constraint_defs = []
 
     def start(self, items):
         """Process the top-level start rule."""
-        # Items are already processed by their respective rules
         return ParseResult(
             facts=self.facts,
             rules=self.rules,
+            constraints=self.constraints,
             world=self.world,
             rule_id=self.rule_id,
             sources=self.sources if self.sources else None,
             madrega=self.madrega,
+            declares=self.declares,
+            sorts=self.sort_directives,
+            subsorts=self.subsorts,
+            enums=self.enums,
+            world_defs=self.world_defs,
+            endorsements=self.endorsements,
+            interprets_list=self.interprets_list,
+            interpretations=self.interpretations,
+            shows=self.shows,
+            encoding_notes=self.encoding_notes,
+            constraint_defs=self.constraint_defs,
         )
+
+    # ── Original directives ───────────────────────────────────────
 
     def world_directive(self, items):
         """Process world directive: @world(identifier)."""
@@ -87,7 +294,6 @@ class HLLTransformer(Transformer):
 
     def makor_directive(self, items):
         """Process makor directive: @makor([source_list])."""
-        # items[0] is the source_list
         self.sources = items[0]
         return None
 
@@ -98,7 +304,7 @@ class HLLTransformer(Transformer):
 
     def source_list(self, items):
         """Process list of sources."""
-        return items  # Return list of (type, ref) tuples
+        return items
 
     def source(self, items):
         """Process a single source: identifier(string)."""
@@ -106,9 +312,196 @@ class HLLTransformer(Transformer):
         source_ref = str(items[1]).strip('"')
         return (source_type, source_ref)
 
+    # ── New declaration directives ────────────────────────────────
+
+    def declare_directive(self, items):
+        """Process @declare(name, [sorts], key=value, ...)."""
+        name = str(items[0])
+        signature = items[1]  # sort_list
+        kv_pairs = [item for item in items[2:] if isinstance(item, tuple)]
+        self.declares.append(
+            DeclareDirective(name=name, signature=signature, kwargs=_kv_pairs_to_dict(kv_pairs))
+        )
+        return None
+
+    def sort_directive(self, items):
+        """Process @sort(name, domain, "description", key=value, ...)."""
+        name = str(items[0])
+        domain = str(items[1])
+        description = str(items[2]).strip('"')
+        kv_pairs = [item for item in items[3:] if isinstance(item, tuple)]
+        self.sort_directives.append(
+            SortDirective(name=name, domain=domain, description=description, kwargs=_kv_pairs_to_dict(kv_pairs))
+        )
+        return None
+
+    def subsort_directive(self, items):
+        """Process @subsort(child, parent)."""
+        self.subsorts.append(SubsortDirective(child=str(items[0]), parent=str(items[1])))
+        return None
+
+    def enum_directive(self, items):
+        """Process @enum(type_name, [value1, value2, ...])."""
+        name = str(items[0])
+        values = items[1]  # id_list
+        self.enums.append(EnumDirective(name=name, values=values))
+        return None
+
+    def world_def_directive(self, items):
+        """Process @world_def(name, parent_or_parents, key=value, ...)."""
+        name = str(items[0])
+        parents = items[1]  # parent_spec returns str or list
+        if isinstance(parents, str):
+            parents = [parents]
+        kv_pairs = [item for item in items[2:] if isinstance(item, tuple)]
+        self.world_defs.append(
+            WorldDefDirective(name=name, parents=parents, kwargs=_kv_pairs_to_dict(kv_pairs))
+        )
+        return None
+
+    def endorses_directive(self, items):
+        """Process @endorses(world, proposition, key=value, ...)."""
+        world = str(items[0])
+        proposition = items[1]  # Atom
+        kv_pairs = [item for item in items[2:] if isinstance(item, tuple)]
+        self.endorsements.append(
+            EndorsesDirective(world=world, proposition=proposition, kwargs=_kv_pairs_to_dict(kv_pairs))
+        )
+        return None
+
+    def interprets_directive(self, items):
+        """Process @interprets(commentator, target)."""
+        self.interprets_list.append(
+            InterpretsDirective(commentator=str(items[0]), target=str(items[1]))
+        )
+        return None
+
+    def interpretation_directive(self, items):
+        """Process @interpretation(commentator, rule_id, action, condition) with optional sub-directives."""
+        commentator = str(items[0])
+        rule_id = str(items[1])
+        action = str(items[2])
+        condition = str(items[3])
+        sources = None
+        encoding_note = None
+        for item in items[4:]:
+            if isinstance(item, list):  # source_list from interp_makor
+                sources = item
+            elif isinstance(item, str):  # text from interp_encoding_note
+                encoding_note = item
+        self.interpretations.append(
+            InterpretationDirective(
+                commentator=commentator,
+                rule_id=rule_id,
+                action=action,
+                condition=condition,
+                sources=sources,
+                encoding_note=encoding_note,
+            )
+        )
+        return None
+
+    def interp_makor(self, items):
+        """Process @makor sub-directive within @interpretation."""
+        return items[0]  # source_list already parsed
+
+    def interp_encoding_note(self, items):
+        """Process @encoding_note sub-directive within @interpretation."""
+        return str(items[0]).strip('"')
+
+    def show_directive(self, items):
+        """Process @show(predicate/arity)."""
+        self.shows.append(ShowDirective(predicate=str(items[0]), arity=int(str(items[1]))))
+        return None
+
+    def encoding_note_directive(self, items):
+        """Process @encoding_note("text")."""
+        self.encoding_notes.append(EncodingNoteDirective(text=str(items[0]).strip('"')))
+        return None
+
+    def constraint_directive(self, items):
+        """Process @constraint(name, category, "description")."""
+        self.constraint_defs.append(
+            ConstraintDirective(
+                name=str(items[0]),
+                category=str(items[1]),
+                description=str(items[2]).strip('"'),
+            )
+        )
+        return None
+
+    # ── Helper transformers for new grammar rules ─────────────────
+
+    def sort_list(self, items):
+        """Process a list of sort identifiers."""
+        return [str(item) for item in items]
+
+    def id_list(self, items):
+        """Process a list of identifiers."""
+        return [str(item) for item in items]
+
+    def parent_spec(self, items):
+        """Process parent specification (single or list)."""
+        if len(items) == 1:
+            item = items[0]
+            if isinstance(item, list):
+                return item  # id_list
+            return str(item)  # single IDENTIFIER
+        return items
+
+    def kv_pair(self, items):
+        """Process key=value pair."""
+        key = str(items[0])
+        value = items[1]
+        return (key, value)
+
+    def kv_value(self, items):
+        """Process a keyword argument value."""
+        if not items:
+            return None
+        val = items[0]
+        if isinstance(val, Token):
+            s = str(val)
+            if val.type == "TRUE":
+                return True
+            if val.type == "FALSE":
+                return False
+            if s.startswith('"') and s.endswith('"'):
+                return s.strip('"')
+            # Try int
+            try:
+                return int(s)
+            except ValueError:
+                return s
+        if isinstance(val, list):
+            return val
+        if isinstance(val, bool):
+            return val
+        return val
+
+    def TRUE(self, token):
+        """Process TRUE token."""
+        return token
+
+    def FALSE(self, token):
+        """Process FALSE token."""
+        return token
+
+    def kv_list(self, items):
+        """Process a list of keyword values."""
+        return list(items)
+
+    def constraint(self, items):
+        """Process an integrity constraint: :- body."""
+        body = items[0]  # body returns list of atoms
+        c = Constraint(body=body)
+        self.constraints.append(c)
+        return c
+
+    # ── Original rules/facts transformers ─────────────────────────
+
     def fact(self, items):
         """Process a fact."""
-        # items[0] is the head (atom)
         atom = items[0]
         fact = Fact(predicate=atom.predicate, args=atom.args)
         self.facts.append(fact)
@@ -116,7 +509,6 @@ class HLLTransformer(Transformer):
 
     def rule(self, items):
         """Process a rule."""
-        # items[0] is head, items[1] is body (list of atoms)
         head = items[0]
         body = items[1]
         rule = Rule(head=head, body=body)
@@ -125,20 +517,19 @@ class HLLTransformer(Transformer):
 
     def head(self, items):
         """Process rule/fact head."""
-        return items[0]  # Return the atom
+        return items[0]
 
     def body(self, items):
         """Process rule body."""
-        return items  # Return list of literals (atoms)
+        return items
 
     def literal(self, items):
         """Process a literal (pos_literal or neg_literal)."""
-        # Items[0] is either pos_literal or neg_literal result
         return items[0]
 
     def pos_literal(self, items):
         """Process positive literal (non-negated atom)."""
-        return items[0]  # Return the atom as-is
+        return items[0]
 
     def neg_literal(self, items):
         """Process negative literal (negated atom)."""
@@ -146,13 +537,76 @@ class HLLTransformer(Transformer):
         atom.negated = True
         return atom
 
+    def comparison(self, items):
+        """Process comparison: arith_expr CMP_OP arith_expr."""
+        left = items[0]
+        op = str(items[1])
+        right = items[2]
+        return Comparison(left=left, op=op, right=right)
+
+    def arith_expr(self, items):
+        """Process arithmetic expression: term (ARITH_OP term)*.
+
+        If single term, return it as a string. Otherwise return ArithExpr.
+        """
+        if len(items) == 1:
+            return self._term_to_string(items[0])
+        # items alternate: term, op, term, op, term, ...
+        terms = []
+        ops = []
+        for i, item in enumerate(items):
+            if i % 2 == 0:
+                terms.append(self._term_to_string(item))
+            else:
+                ops.append(str(item))
+        return ArithExpr(terms=terms, ops=ops)
+
+    def ARITH_OP(self, token):
+        """Process arithmetic operator token."""
+        return token
+
+    def aggregate(self, items):
+        """Process aggregate: AGG_FUNC { agg_elements }."""
+        func = str(items[0]).lstrip("#")
+        elements = items[1]  # list of (terms, conditions)
+        return Aggregate(func=func, elements=elements)
+
+    def AGG_FUNC(self, token):
+        """Process aggregate function token."""
+        return token
+
+    def agg_elements(self, items):
+        """Process aggregate elements separated by ;."""
+        return list(items)
+
+    def agg_element(self, items):
+        """Process single aggregate element: terms : conditions."""
+        terms = items[0]  # agg_terms
+        conditions = items[1]  # agg_condition
+        return (terms, conditions)
+
+    def agg_terms(self, items):
+        """Process aggregate term list."""
+        return [self._term_to_string(item) for item in items]
+
+    def agg_condition(self, items):
+        """Process aggregate condition list."""
+        return list(items)
+
+    def agg_cond_literal(self, items):
+        """Process a single aggregate condition literal."""
+        return items[0]
+
+    def CMP_OP(self, token):
+        """Process comparison operator token."""
+        return token
+
     def atom(self, items):
         """Process an atom."""
         predicate = str(items[0])
         args = []
 
         if len(items) > 1:
-            # Has arguments
             args = items[1]  # term_list returns list of terms
 
         return Atom(predicate=predicate, args=args, negated=False)
@@ -164,14 +618,11 @@ class HLLTransformer(Transformer):
     def term(self, items):
         """Process a term."""
         if len(items) == 1:
-            # Simple identifier, string, number, or variable
             return items[0]
         else:
-            # Compound term: identifier(term_list)
             name = str(items[0])
             args = items[1]
-            # Represent compound term as string for now
-            args_str = ",".join(self._term_to_string(arg) for arg in args)
+            args_str = ", ".join(self._term_to_string(arg) for arg in args)
             return f"{name}({args_str})"
 
     def variable(self, items):
@@ -179,13 +630,16 @@ class HLLTransformer(Transformer):
         return items[0]
 
     def _term_to_string(self, term):
-        """Convert a term to string representation."""
+        """Convert a term to string representation.
+
+        STRING tokens preserve their quotes so that compound terms like
+        sa("yd:87:1") round-trip correctly through parser → emitter.
+        Aggregate and ArithExpr objects return their own __str__.
+        """
+        if isinstance(term, (Aggregate, ArithExpr)):
+            return term  # Keep as typed object, emit handles it
         if isinstance(term, Token):
-            value = str(term)
-            # Remove quotes from strings
-            if value.startswith('"') and value.endswith('"'):
-                return value.strip('"')
-            return value
+            return str(term)
         elif isinstance(term, str):
             return term
         else:
@@ -214,12 +668,10 @@ class HLLParser:
 
     def __init__(self):
         """Initialize parser with grammar."""
-        # Load grammar from file
         grammar_path = Path(__file__).parent.parent / "grammar.lark"
         with open(grammar_path, "r") as f:
             grammar = f.read()
 
-        # Create Lark parser
         self.parser = Lark(
             grammar,
             parser="lalr",
@@ -239,13 +691,9 @@ class HLLParser:
             ParseError: If parsing fails
         """
         try:
-            # Parse source code
             tree = self.parser.parse(source)
-
-            # Transform parse tree to AST
             transformer = HLLTransformer()
             result: ParseResult = transformer.transform(tree)
-
             return result
 
         except LarkError as e:

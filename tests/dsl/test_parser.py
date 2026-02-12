@@ -128,6 +128,54 @@ def test_parse_negation(parser):
     assert rule.body[1].predicate == "negated"
 
 
+def test_parse_comparison_in_constraint(parser):
+    """Parse comparison operator in constraint body."""
+    source = '@world(base)\n:- madrega(R, M1), madrega(R, M2), M1 != M2.\n'
+
+    result = parser.parse(source)
+    assert len(result.constraints) == 1
+    body = result.constraints[0].body
+    assert len(body) == 3
+    # First two are atoms
+    assert body[0].predicate == "madrega"
+    assert body[1].predicate == "madrega"
+    # Third is a comparison
+    from mistaber.dsl.compiler.parser import Comparison
+    assert isinstance(body[2], Comparison)
+    assert body[2].left == "M1"
+    assert body[2].op == "!="
+    assert body[2].right == "M2"
+
+
+def test_parse_comparison_in_rule(parser):
+    """Parse comparison operators in rule body."""
+    source = '@world(base)\nnullified(M) :- mixture(M), ratio(M, R), bitul_threshold(T), R >= T.\n'
+
+    result = parser.parse(source)
+    assert len(result.rules) == 1
+    body = result.rules[0].body
+    assert len(body) == 4
+    from mistaber.dsl.compiler.parser import Comparison
+    assert isinstance(body[3], Comparison)
+    assert body[3].left == "R"
+    assert body[3].op == ">="
+    assert body[3].right == "T"
+
+
+def test_parse_comparison_less_than(parser):
+    """Parse < comparison in rule body."""
+    source = '@world(base)\nben_yomo(V) :- vessel(V), hours_since_use(V, H), H < 24.\n'
+
+    result = parser.parse(source)
+    assert len(result.rules) == 1
+    from mistaber.dsl.compiler.parser import Comparison
+    cmp = result.rules[0].body[2]
+    assert isinstance(cmp, Comparison)
+    assert cmp.left == "H"
+    assert cmp.op == "<"
+    assert cmp.right == "24"
+
+
 def test_parse_invalid_syntax(parser):
     """Parse invalid syntax raises ParseError."""
     # Missing period at end

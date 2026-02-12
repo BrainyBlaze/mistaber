@@ -2,10 +2,11 @@ import type {
   OntologySortNode,
   OntologyPredicateNode,
   OntologyEnumNode,
+  OntologyWorldNode,
   OntologyGraphEdge,
 } from '@/lib/graphql-operations'
 
-export type GraphNodeType = 'sort' | 'predicate' | 'enum'
+export type GraphNodeType = 'sort' | 'predicate' | 'enum' | 'world'
 
 export interface GraphNode {
   id: string
@@ -18,6 +19,7 @@ export interface GraphNode {
   sortData?: OntologySortNode
   predicateData?: OntologyPredicateNode
   enumData?: OntologyEnumNode
+  worldData?: OntologyWorldNode
   // D3 simulation fields (mutated by d3-force)
   x?: number
   y?: number
@@ -44,5 +46,6 @@ export type SelectedElement =
   | { type: 'sort'; data: OntologySortNode }
   | { type: 'predicate'; data: OntologyPredicateNode }
   | { type: 'enum'; data: OntologyEnumNode }
+  | { type: 'world'; data: OntologyWorldNode }
   | { type: 'edge'; data: OntologyGraphEdge }
   | null

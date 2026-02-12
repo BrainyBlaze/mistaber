@@ -15,6 +15,8 @@ class SortNode:
     description: Optional[str] = None
     parent: Optional[str] = None
     cwa: bool = True
+    source_file: Optional[str] = None
+    encoding_note: Optional[str] = None
 
 
 @dataclass
@@ -29,6 +31,11 @@ class PredicateNode:
     is_functional: bool = False
     world_sensitive: bool = False
     description: Optional[str] = None
+    hebrew: Optional[str] = None
+    mandatory: bool = False
+    derived: bool = False
+    source_file: Optional[str] = None
+    encoding_note: Optional[str] = None
 
     @property
     def domain_sort(self) -> str:
@@ -49,6 +56,29 @@ class EnumNode:
     name: str
     values: list[str] = field(default_factory=list)
     parent_sort: Optional[str] = None
+
+
+@dataclass
+class WorldNode:
+    """A Kripke world in the ontology."""
+
+    id: str
+    name: str
+    era: Optional[str] = None
+    endorsement_mode: Optional[str] = None
+    aware_of: list[str] = field(default_factory=list)
+    encoding_note: Optional[str] = None
+
+
+@dataclass
+class ProvenanceEntry:
+    """A holding provenance record from enriched Kripke semantics."""
+
+    proposition: str
+    world: str
+    mode: str  # "asserted", "endorsed", "inherited"
+    source_world: Optional[str] = None  # For inherited: which parent
+    strength: Optional[str] = None  # "strong", "moderate", "weak"
 
 
 @dataclass
@@ -80,6 +110,7 @@ class OntologyStatistics:
     enum_type_count: int = 0
     enum_value_count: int = 0
     constraint_count: int = 0
+    world_count: int = 0
     edge_count: int = 0
 
 
@@ -90,7 +121,9 @@ class ASPOntologyGraph:
     sorts: list[SortNode] = field(default_factory=list)
     predicates: list[PredicateNode] = field(default_factory=list)
     enums: list[EnumNode] = field(default_factory=list)
+    worlds: list[WorldNode] = field(default_factory=list)
     constraints: list[ConstraintNode] = field(default_factory=list)
+    provenance: list[ProvenanceEntry] = field(default_factory=list)
     edges: list[GraphEdge] = field(default_factory=list)
     viz_hints: dict[str, dict[str, str]] = field(default_factory=dict)
     statistics: OntologyStatistics = field(default_factory=OntologyStatistics)

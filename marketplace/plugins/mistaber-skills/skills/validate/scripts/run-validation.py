@@ -11,7 +11,7 @@ Runs the complete validation pipeline for an HLL encoding:
 
 Usage:
     python run-validation.py <world_file.lp> [--ontology-path PATH]
-    python run-validation.py mistaber/ontology/worlds/mechaber.lp
+    python run-validation.py mistaber/dsl/worlds/mechaber.hll
 """
 
 import argparse

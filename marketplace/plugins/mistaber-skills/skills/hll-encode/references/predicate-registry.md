@@ -546,10 +546,10 @@ For testing and validation:
 
 To add a new predicate:
 
-1. Define in `mistaber/ontology/schema/sorts.lp`:
+1. Define in `mistaber/dsl/schema/sorts.hll`:
    ```prolog
    % New predicate: taam/2 (taste absorption)
-   #sort taam_level = {kalush, dak, bari}.
+   @sort taam_level = {kalush, dak, bari}.
    ```
 
 2. Document in this registry with:

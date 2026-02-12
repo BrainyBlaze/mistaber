@@ -18,32 +18,32 @@ def test_compile_valid_source():
     assert "rule(r_test)." in asp
 
 
-def test_compile_rejects_undeclared_predicate():
-    """Test that undeclared predicates raise CompileError."""
+def test_compile_warns_undeclared_predicate():
+    """Test that undeclared predicates produce warnings (not errors)."""
     source = "undefined_pred(x)."
-    with pytest.raises(CompileError) as exc:
-        compile_hll(source)
-    assert "undeclared" in str(exc.value).lower()
+    asp, warnings = compile_hll(source, return_warnings=True)
+    assert asp is not None
+    assert any("undeclared" in w.message.lower() for w in warnings)
 
 
-def test_compile_rejects_arity_mismatch():
-    """Test that arity mismatches raise CompileError."""
+def test_compile_warns_arity_mismatch():
+    """Test that arity mismatches produce warnings (not errors)."""
     source = "food_type(x)."  # Should be arity 2
-    with pytest.raises(CompileError) as exc:
-        compile_hll(source)
-    assert "arity" in str(exc.value).lower()
+    asp, warnings = compile_hll(source, return_warnings=True)
+    assert asp is not None
+    assert any("arity" in w.message.lower() for w in warnings)
 
 
-def test_compile_rejects_missing_makor():
-    """Test that normative rules without @makor raise CompileError."""
+def test_compile_warns_missing_makor():
+    """Test that normative rules without @makor produce warnings."""
     source = """
     @world(base)
     @rule(r_test)
     forbidden(F) :- is_food(F).
     """
-    with pytest.raises(CompileError) as exc:
-        compile_hll(source)
-    assert "makor" in str(exc.value).lower()
+    asp, warnings = compile_hll(source, return_warnings=True)
+    assert asp is not None
+    assert any("makor" in w.message.lower() for w in warnings)
 
 
 def test_compile_with_warnings_succeeds():
@@ -133,18 +133,18 @@ def test_compile_does_not_return_warnings_by_default():
     assert isinstance(result, str)
 
 
-def test_compile_multiple_errors():
-    """Test that multiple type errors are reported."""
+def test_compile_multiple_warnings():
+    """Test that multiple type issues produce warnings."""
     source = """
     @world(base)
     @rule(r_test)
     undefined_pred1(x).
     undefined_pred2(y).
     """
-    with pytest.raises(CompileError) as exc:
-        compile_hll(source)
-    # Should mention both errors
-    assert "undeclared" in str(exc.value).lower()
+    asp, warnings = compile_hll(source, return_warnings=True)
+    assert asp is not None
+    undeclared_warnings = [w for w in warnings if "undeclared" in w.message.lower()]
+    assert len(undeclared_warnings) >= 2
 
 
 def test_compile_file_nonexistent():
@@ -225,3 +225,47 @@ def test_compile_rejects_invalid_mutar_arity():
         "normalization" in str(exc.value).lower()
         or "expects exactly 2 arguments" in str(exc.value).lower()
     )
+
+
+def test_compile_comparison_inequality():
+    """Comparison operators compile to valid ASP."""
+    source = """
+    @world(base)
+    :- madrega(R, M1), madrega(R, M2), M1 != M2.
+    """
+    asp = compile_hll(source)
+    assert "M1 != M2" in asp
+    assert ":- madrega(R, M1), madrega(R, M2), M1 != M2." in asp
+
+
+def test_compile_comparison_in_rule():
+    """Comparison operators work inside rules via parse_hll + compile roundtrip."""
+    from mistaber.dsl.compiler.compiler import parse_hll
+    from mistaber.dsl.compiler.emitter import ASPEmitter
+    from mistaber.dsl.compiler.normalizer import Normalizer
+
+    source = """
+    @world(base)
+    above_shiur(F, S) :- food(F), shiur(F, S, Amount), shiur_value(S, Threshold, System), Amount >= Threshold.
+    """
+    ast = parse_hll(source)
+    normalized = Normalizer().normalize(ast)
+    asp = ASPEmitter().emit(normalized)
+    assert "Amount >= Threshold" in asp
+    assert "above_shiur(F, S)" in asp
+
+
+def test_compile_comparison_numeric():
+    """Numeric less-than comparison compiles correctly."""
+    from mistaber.dsl.compiler.compiler import parse_hll
+    from mistaber.dsl.compiler.emitter import ASPEmitter
+    from mistaber.dsl.compiler.normalizer import Normalizer
+
+    source = """
+    @world(base)
+    ben_yomo(V) :- vessel(V), hours_since_use(V, H), H < 24.
+    """
+    ast = parse_hll(source)
+    normalized = Normalizer().normalize(ast)
+    asp = ASPEmitter().emit(normalized)
+    assert "H < 24" in asp

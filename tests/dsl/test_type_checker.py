@@ -137,7 +137,7 @@ def test_valid_madrega_value(checker, parser):
 
 
 def test_invalid_action_type(checker, parser):
-    """Invalid action_type value generates error."""
+    """Invalid action_type value generates warning."""
     source = """
     @world(base)
     @rule(r_test)
@@ -146,12 +146,12 @@ def test_invalid_action_type(checker, parser):
     """
     result = parser.parse(source)
     errors = checker.check(result)
-    errors_only = [e for e in errors if e.severity == "error"]
-    assert any("action_type" in e.message.lower() for e in errors_only)
+    warnings = [e for e in errors if e.severity == "warning"]
+    assert any("action_type" in e.message.lower() for e in warnings)
 
 
 def test_invalid_context_value(checker, parser):
-    """Invalid context value generates error."""
+    """Invalid context value generates warning."""
     source = """
     @world(base)
     @rule(r_test)
@@ -160,8 +160,8 @@ def test_invalid_context_value(checker, parser):
     """
     result = parser.parse(source)
     errors = checker.check(result)
-    errors_only = [e for e in errors if e.severity == "error"]
-    assert any("context" in e.message.lower() for e in errors_only)
+    warnings = [e for e in errors if e.severity == "warning"]
+    assert any("context" in e.message.lower() for e in warnings)
 
 
 def test_variables_not_checked_as_enums(checker, parser):
@@ -178,8 +178,8 @@ def test_variables_not_checked_as_enums(checker, parser):
     assert len(errors_only) == 0
 
 
-def test_multiple_errors(checker, parser):
-    """Multiple errors are collected and reported."""
+def test_multiple_warnings(checker, parser):
+    """Multiple warnings are collected and reported."""
     source = """
     @world(base)
     @rule(r_test)
@@ -187,9 +187,9 @@ def test_multiple_errors(checker, parser):
     """
     result = parser.parse(source)
     errors = checker.check(result)
-    errors_only = [e for e in errors if e.severity == "error"]
+    warnings = [e for e in errors if e.severity == "warning"]
     # Should have: missing makor, invalid action_type, invalid context, undeclared predicate
-    assert len(errors_only) >= 3
+    assert len(warnings) >= 3
 
 
 def test_valid_food_category_in_fact(checker, parser):
@@ -201,12 +201,12 @@ def test_valid_food_category_in_fact(checker, parser):
 
 
 def test_invalid_food_category_in_fact(checker, parser):
-    """Invalid food_category in fact generates error."""
+    """Invalid food_category in fact generates warning."""
     result = parser.parse("food_cat(chicken, invalid_category).")
     errors = checker.check(result)
-    errors_only = [e for e in errors if e.severity == "error"]
-    assert len(errors_only) == 1
-    assert "food_category" in errors_only[0].message.lower()
+    warnings = [e for e in errors if e.severity == "warning"]
+    assert len(warnings) == 1
+    assert "food_category" in warnings[0].message.lower()
 
 
 def test_rule_with_valid_body(checker, parser):
@@ -224,7 +224,7 @@ def test_rule_with_valid_body(checker, parser):
 
 
 def test_rule_with_invalid_body_predicate(checker, parser):
-    """Rule with invalid body predicate generates error."""
+    """Rule with undeclared body predicate generates warning."""
     source = """
     @world(base)
     @rule(r_test)
@@ -233,12 +233,12 @@ def test_rule_with_invalid_body_predicate(checker, parser):
     """
     result = parser.parse(source)
     errors = checker.check(result)
-    errors_only = [e for e in errors if e.severity == "error"]
-    assert any("undeclared predicate" in e.message.lower() for e in errors_only)
+    warnings = [e for e in errors if e.severity == "warning"]
+    assert any("undeclared predicate" in e.message.lower() for e in warnings)
 
 
 def test_permitted_predicate_is_normative(checker, parser):
-    """The 'permitted' predicate is treated as normative and requires @makor."""
+    """The 'permitted' predicate is treated as normative and warns about @makor."""
     source = """
     @world(base)
     @rule(r_test)
@@ -246,12 +246,12 @@ def test_permitted_predicate_is_normative(checker, parser):
     """
     result = parser.parse(source)
     errors = checker.check(result)
-    errors_only = [e for e in errors if e.severity == "error"]
-    assert any("makor" in e.message.lower() for e in errors_only)
+    warnings = [e for e in errors if e.severity == "warning"]
+    assert any("makor" in e.message.lower() for e in warnings)
 
 
 def test_safek_predicate_is_normative(checker, parser):
-    """The 'safek' predicate is treated as normative and requires @makor."""
+    """The 'safek' predicate is treated as normative and warns about @makor."""
     source = """
     @world(base)
     @rule(r_test)
@@ -259,8 +259,8 @@ def test_safek_predicate_is_normative(checker, parser):
     """
     result = parser.parse(source)
     errors = checker.check(result)
-    errors_only = [e for e in errors if e.severity == "error"]
-    assert any("makor" in e.message.lower() for e in errors_only)
+    warnings = [e for e in errors if e.severity == "warning"]
+    assert any("makor" in e.message.lower() for e in warnings)
 
 
 def test_non_normative_rule_without_makor(checker, parser):

@@ -1,845 +1,978 @@
-# Canonical Predicate Registry for HSRS
-#
-# This file defines all valid predicates, sorts, and enumeration values
-# for the Halachic Symbolic Reasoning System.
-#
-# Organization:
-# - sorts: All domain types (physical, normative, classification)
-# - predicates: Organized by functional category
-# - enumerations: Valid values for classification sorts
-
-# =============================================================================
-# SORTS DEFINITION
-# =============================================================================
-
 sorts:
-  # Physical Domain Sorts
-  - name: food
-    domain: physical
-    description: Physical food items
-  - name: vessel
-    domain: physical
-    description: Cooking vessels (kelim)
-  - name: mixture
-    domain: physical
-    description: Combined food substances
-  - name: action
-    domain: physical
-    description: Physical actions performed
-  - name: agent
-    domain: physical
-    description: Entities performing actions
-  - name: time_point
-    domain: physical
-    description: Temporal instants
-  - name: location
-    domain: physical
-    description: Physical places
-  - name: quantity
-    domain: physical
-    description: Numeric measurements
-
-  # Normative Domain Sorts
-  - name: issue
-    domain: normative
-    description: Halachic questions/scenarios
-  - name: ruling
-    domain: normative
-    description: Halachic determinations (Reserved for Phase 2)
-  - name: rule_id
-    domain: normative
-    description: Formal rule identifiers
-  - name: source_ref
-    domain: normative
-    description: Citations to sources
-  - name: posek
-    domain: normative
-    description: Halachic authorities
-  - name: world
-    domain: normative
-    description: Possible worlds in modal logic
-  - name: policy
-    domain: normative
-    description: Policy configurations (Reserved for Phase 2)
-
-  # Classification Domain Sorts (Enumerated)
-  - name: food_category
-    domain: classification
-    description: Types of food (basar, chalav, etc.)
-  - name: action_type
-    domain: classification
-    description: Types of actions (achiila, bishul, etc.)
-  - name: issur_type
-    domain: classification
-    description: Types of prohibitions
-  - name: temp_status
-    domain: classification
-    description: Temperature states
-  - name: kli_status
-    domain: classification
-    description: Vessel usage status
-  - name: context
-    domain: classification
-    description: Situational contexts
-  - name: madrega_type
-    domain: classification
-    description: Levels of obligation (d'oraita, etc.)
-  - name: status_type
-    domain: classification
-    description: Normative statuses (assur, mutar, etc.)
-  - name: stringency_level
-    domain: classification
-    description: Application levels (lechatchila, etc.)
-  - name: shiur_type
-    domain: classification
-    description: Measurement types
-  - name: condition
-    domain: classification
-    description: Boolean conditions (Reserved for Phase 2)
-  - name: integer
-    domain: classification
-    description: Numeric values
-  - name: policy_type
-    domain: classification
-    description: Policy setting categories
-  - name: policy_value
-    domain: classification
-    description: Policy setting values
-
-# =============================================================================
-# PREDICATES DEFINITION
-# =============================================================================
-
+- name: food
+  domain: physical
+  description: Physical food items
+- name: vessel
+  domain: physical
+  description: Cooking vessels (kelim)
+- name: mixture
+  domain: physical
+  description: Combined food substances
+- name: action
+  domain: physical
+  description: Physical actions performed
+- name: agent
+  domain: physical
+  description: Entities performing actions
+- name: time_point
+  domain: physical
+  description: Temporal instants
+- name: location
+  domain: physical
+  description: Physical places
+- name: quantity
+  domain: physical
+  description: Numeric measurements
+- name: issue
+  domain: normative
+  description: Halachic questions/scenarios
+- name: ruling
+  domain: normative
+  description: Halachic determinations (Reserved for Phase 2)
+- name: rule_id
+  domain: normative
+  description: Formal rule identifiers
+- name: source_ref
+  domain: normative
+  description: Citations to sources
+- name: posek
+  domain: normative
+  description: Halachic authorities
+- name: world
+  domain: normative
+  description: Possible worlds in modal logic
+- name: policy
+  domain: normative
+  description: Policy configurations (Reserved for Phase 2)
+- name: food_category
+  domain: classification
+  description: Types of food (basar, chalav, etc.)
+- name: action_type
+  domain: classification
+  description: Types of actions (achiila, bishul, etc.)
+- name: issur_type
+  domain: classification
+  description: Types of prohibitions
+- name: temp_status
+  domain: classification
+  description: Temperature states
+- name: kli_status
+  domain: classification
+  description: Vessel usage status
+- name: context
+  domain: classification
+  description: Situational contexts
+- name: madrega_type
+  domain: classification
+  description: Levels of obligation (d'oraita, etc.)
+- name: status_type
+  domain: classification
+  description: Normative statuses (assur, mutar, etc.)
+- name: stringency_level
+  domain: classification
+  description: Application levels (lechatchila, etc.)
+- name: shiur_type
+  domain: classification
+  description: Measurement types
+- name: condition
+  domain: classification
+  description: Boolean conditions (Reserved for Phase 2)
+- name: integer
+  domain: classification
+  description: Numeric values
+- name: policy_type
+  domain: classification
+  description: Policy setting categories
+- name: policy_value
+  domain: classification
+  description: Policy setting values
 predicates:
-  # ---------------------------------------------------------------------------
-  # Sort Membership Predicates (Closed World Assumption)
-  # ---------------------------------------------------------------------------
-
-  - name: is_food
-    arity: 1
-    signature: [food]
-    hebrew: "מאכל"
-    english: "Entity is a food item"
-    cwa: true
-    note: "Closed world - only explicitly declared foods exist"
-
-  - name: is_vessel
-    arity: 1
-    signature: [vessel]
-    hebrew: "כלי"
-    english: "Entity is a vessel"
-    cwa: true
-
-  - name: is_mixture
-    arity: 1
-    signature: [mixture]
-    hebrew: "תערובת"
-    english: "Entity is a mixture"
-    cwa: true
-
-  - name: is_agent
-    arity: 1
-    signature: [agent]
-    hebrew: "סוכן"
-    english: "Entity is an agent"
-    cwa: true
-
-  - name: is_location
-    arity: 1
-    signature: [location]
-    hebrew: "מקום"
-    english: "Entity is a location"
-    cwa: true
-
-  # ---------------------------------------------------------------------------
-  # Food Classification Predicates
-  # ---------------------------------------------------------------------------
-
-  - name: food_cat
-    arity: 2
-    signature: [food, food_category]
-    hebrew: "סוג_מאכל"
-    english: "Food has category (basar, chalav, parve, etc.)"
-    cwa: true
-    note: "Core taxonomic classification"
-
-  - name: food_type
-    arity: 2
-    signature: [food, food_category]
-    hebrew: "סוג_מאכל"
-    english: "Synonym for food_cat - used by normalizer"
-    cwa: true
-    note: "Alias for food_cat, target of surface syntax expansion"
-
-  - name: min_beheima
-    arity: 1
-    signature: [food]
-    hebrew: "מן_הבהמה"
-    english: "Food derives from domesticated land animal"
-    cwa: true
-
-  - name: min_chaya
-    arity: 1
-    signature: [food]
-    hebrew: "מן_החיה"
-    english: "Food derives from wild land animal"
-    cwa: true
-
-  - name: min_of
-    arity: 1
-    signature: [food]
-    hebrew: "מן_העוף"
-    english: "Food derives from bird"
-    cwa: true
-
-  - name: min_dag
-    arity: 1
-    signature: [food]
-    hebrew: "מן_הדג"
-    english: "Food derives from fish"
-    cwa: true
-
-  - name: is_mashkeh
-    arity: 1
-    signature: [food]
-    hebrew: "משקה"
-    english: "Food is a liquid"
-    cwa: true
-
-  - name: is_tavlin
-    arity: 1
-    signature: [food]
-    hebrew: "תבלין"
-    english: "Food is a spice/seasoning"
-    cwa: true
-
-  - name: is_kosher
-    arity: 1
-    signature: [food]
-    hebrew: "כשר"
-    english: "Food is inherently kosher"
-    cwa: false
-    note: "Open world - absence doesn't imply non-kosher"
-
-  - name: is_treif
-    arity: 1
-    signature: [food]
-    hebrew: "טריף"
-    english: "Food is inherently non-kosher"
-    cwa: false
-
-  # ---------------------------------------------------------------------------
-  # Issur Type Classification
-  # ---------------------------------------------------------------------------
-
-  - name: issur_type
-    arity: 2
-    signature: [food, issur_type]
-    hebrew: "סוג_איסור"
-    english: "Food has prohibition type"
-    cwa: true
-
-  - name: issur_achiila
-    arity: 1
-    signature: [food]
-    hebrew: "איסור_אכילה"
-    english: "Food has eating prohibition"
-    cwa: false
-
-  - name: issur_hanaah
-    arity: 1
-    signature: [food]
-    hebrew: "איסור_הנאה"
-    english: "Food has benefit prohibition"
-    cwa: false
-
-  # ---------------------------------------------------------------------------
-  # Madrega (Level of Obligation)
-  # ---------------------------------------------------------------------------
-
-  - name: madrega
-    arity: 2
-    signature: [food, madrega_type]
-    hebrew: "מדרגה"
-    english: "Prohibition level (d'oraita, d'rabanan, etc.)"
-    cwa: true
-    note: "Every issur must have a madrega"
-
-  - name: is_d_oraita
-    arity: 1
-    signature: [food]
-    hebrew: "דאורייתא"
-    english: "Biblical-level prohibition"
-    cwa: false
-
-  - name: is_d_rabanan
-    arity: 1
-    signature: [food]
-    hebrew: "דרבנן"
-    english: "Rabbinic-level prohibition"
-    cwa: false
-
-  - name: is_minhag
-    arity: 1
-    signature: [food]
-    hebrew: "מנהג"
-    english: "Customary practice"
-    cwa: false
-
-  - name: is_chumra
-    arity: 1
-    signature: [food]
-    hebrew: "חומרה"
-    english: "Stringency beyond requirement"
-    cwa: false
-
-  # ---------------------------------------------------------------------------
-  # Status Modalities
-  # ---------------------------------------------------------------------------
-
-  - name: status
-    arity: 2
-    signature: [food, status_type]
-    hebrew: "סטטוס"
-    english: "Normative status classification"
-    cwa: false
-    derived: true
-    note: "Derived from other predicates"
-
-  - name: assur
-    arity: 1
-    signature: [food]
-    hebrew: "אסור"
-    english: "Prohibited"
-    cwa: false
-
-  - name: mutar
-    arity: 1
-    signature: [food]
-    hebrew: "מותר"
-    english: "Permitted"
-    cwa: false
-
-  - name: chiyuv
-    arity: 1
-    signature: [food]
-    hebrew: "חיוב"
-    english: "Obligatory"
-    cwa: false
-
-  - name: reshut
-    arity: 1
-    signature: [food]
-    hebrew: "רשות"
-    english: "Optional"
-    cwa: false
-
-  - name: mitzvah
-    arity: 1
-    signature: [food]
-    hebrew: "מצוה"
-    english: "Meritorious action"
-    cwa: false
-
-  - name: sakanah
-    arity: 1
-    signature: [food]
-    hebrew: "סכנה"
-    english: "Dangerous (medical/safety)"
-    cwa: false
-
-  # ---------------------------------------------------------------------------
-  # Stringency Level
-  # ---------------------------------------------------------------------------
-
-  - name: stringency
-    arity: 2
-    signature: [food, stringency_level]
-    hebrew: "רמת_חומרה"
-    english: "Application stringency level"
-    cwa: true
-
-  - name: lechatchila
-    arity: 1
-    signature: [food]
-    hebrew: "לכתחילה"
-    english: "Initially/ab initio permissible"
-    cwa: false
-
-  - name: bediavad
-    arity: 1
-    signature: [food]
-    hebrew: "בדיעבד"
-    english: "Post facto permissible"
-    cwa: false
-
-  # ---------------------------------------------------------------------------
-  # Context Predicates
-  # ---------------------------------------------------------------------------
-
-  - name: context_type
-    arity: 2
-    signature: [issue, context]
-    hebrew: "סוג_הקשר"
-    english: "Situational context classification"
-    cwa: true
-    note: "Use context_type(I, ctx_normal), context_type(I, ctx_hefsed), etc."
-
-  # ---------------------------------------------------------------------------
-  # Temporal Predicates
-  # ---------------------------------------------------------------------------
-
-  - name: before
-    arity: 2
-    signature: [time_point, time_point]
-    hebrew: "לפני"
-    english: "Temporal ordering relation"
-    cwa: false
-
-  - name: during
-    arity: 2
-    signature: [action, time_point]
-    hebrew: "במהלך"
-    english: "Action occurs at time"
-    cwa: true
-
-  - name: at_time
-    arity: 2
-    signature: [food, time_point]
-    hebrew: "בזמן"
-    english: "Food state at specific time"
-    cwa: false
-
-  # ---------------------------------------------------------------------------
-  # Vessel (Kli) Predicates
-  # ---------------------------------------------------------------------------
-
-  - name: kli_status
-    arity: 2
-    signature: [vessel, kli_status]
-    hebrew: "מעמד_כלי"
-    english: "Vessel status (rishon, sheni, shlishi)"
-    cwa: true
-
-  - name: kli_rishon
-    arity: 1
-    signature: [vessel]
-    hebrew: "כלי_ראשון"
-    english: "Primary cooking vessel"
-    cwa: false
-
-  - name: kli_sheni
-    arity: 1
-    signature: [vessel]
-    hebrew: "כלי_שני"
-    english: "Secondary vessel (poured into)"
-    cwa: false
-
-  - name: kli_shlishi
-    arity: 1
-    signature: [vessel]
-    hebrew: "כלי_שלישי"
-    english: "Tertiary vessel"
-    cwa: false
-
-  - name: in_vessel
-    arity: 2
-    signature: [food, vessel]
-    hebrew: "בכלי"
-    english: "Food is contained in vessel"
-    cwa: true
-
-  - name: absorbed_in_vessel
-    arity: 2
-    signature: [food, vessel]
-    hebrew: "נבלע_בכלי"
-    english: "Food absorbed into vessel walls"
-    cwa: false
-
-  # ---------------------------------------------------------------------------
-  # Temperature Status
-  # ---------------------------------------------------------------------------
-
-  - name: temp_status
-    arity: 2
-    signature: [food, temp_status]
-    hebrew: "מעמד_חום"
-    english: "Temperature status classification"
-    cwa: true
-
-  - name: is_tzonen
-    arity: 1
-    signature: [food]
-    hebrew: "צונן"
-    english: "Cold/room temperature"
-    cwa: false
-
-  - name: is_cham
-    arity: 1
-    signature: [food]
-    hebrew: "חם"
-    english: "Hot (yad soledet bo)"
-    cwa: false
-
-  - name: is_roteiach
-    arity: 1
-    signature: [food]
-    hebrew: "רותח"
-    english: "Boiling/actively cooking"
-    cwa: false
-
-  # ---------------------------------------------------------------------------
-  # Shiur (Measurement) Predicates
-  # ---------------------------------------------------------------------------
-
-  - name: shiur_type
-    arity: 2
-    signature: [food, shiur_type]
-    hebrew: "סוג_שיעור"
-    english: "Measurement type classification"
-    cwa: true
-    note: "Use shiur_type(F, k_zayit), shiur_type(F, k_beitza), etc."
-
-  - name: has_shiur
-    arity: 3
-    signature: [food, shiur_type, quantity]
-    hebrew: "יש_שיעור"
-    english: "Food has specific measurement amount"
-    cwa: true
-
-  - name: ratio
-    arity: 3
-    signature: [mixture, food, integer]
-    hebrew: "יחס"
-    english: "Ratio of component to mixture"
-    cwa: true
-
-  - name: noten_taam
-    arity: 2
-    signature: [food, food]
-    hebrew: "נותן_טעם"
-    english: "First food imparts taste to second"
-    cwa: false
-
-  # ---------------------------------------------------------------------------
-  # Action Predicates
-  # ---------------------------------------------------------------------------
-
-  - name: action_type
-    arity: 2
-    signature: [action, action_type]
-    hebrew: "סוג_פעולה"
-    english: "Action type classification"
-    cwa: true
-
-  - name: performed
-    arity: 3
-    signature: [agent, action, food]
-    hebrew: "ביצע"
-    english: "Agent performed action on food"
-    cwa: true
-
-  - name: achiila
-    arity: 2
-    signature: [agent, food]
-    hebrew: "אכילה"
-    english: "Eating action"
-    cwa: true
-
-  - name: bishul
-    arity: 3
-    signature: [agent, food, food]
-    hebrew: "בישול"
-    english: "Cooking one food with another"
-    cwa: true
-
-  - name: hanaah
-    arity: 2
-    signature: [agent, food]
-    hebrew: "הנאה"
-    english: "Deriving benefit"
-    cwa: true
-
-  - name: mixed_with
-    arity: 3
-    signature: [food, food, mixture]
-    hebrew: "מעורב_עם"
-    english: "Two foods mixed to form mixture"
-    cwa: true
-
-  # ---------------------------------------------------------------------------
-  # World Structure (Modal Logic)
-  # ---------------------------------------------------------------------------
-
-  - name: accessible
-    arity: 2
-    signature: [world, world]
-    hebrew: "נגיש"
-    english: "Modal accessibility relation"
-    cwa: false
-    note: "For deontic and counterfactual reasoning"
-
-  - name: actual_world
-    arity: 1
-    signature: [world]
-    hebrew: "עולם_ממשי"
-    english: "Designated actual world"
-    cwa: true
-    mandatory: true
-
-  - name: holds_in
-    arity: 2
-    signature: [food, world]
-    hebrew: "תקף_ב"
-    english: "Predicate holds in specific world"
-    cwa: false
-
-  # ---------------------------------------------------------------------------
-  # Policy Configuration
-  # ---------------------------------------------------------------------------
-
-  - name: policy_setting
-    arity: 2
-    signature: [policy_type, policy_value]
-    hebrew: "הגדרת_מדיניות"
-    english: "System policy configuration"
-    cwa: true
-    mandatory: true
-    note: "Must be specified for each policy_type"
-
-  - name: follows_shitah
-    arity: 1
-    signature: [posek]
-    hebrew: "לפי_שיטת"
-    english: "System follows opinion of posek"
-    cwa: true
-
-  # ---------------------------------------------------------------------------
-  # Source Attribution (Makor) - MANDATORY
-  # ---------------------------------------------------------------------------
-
-  - name: makor
-    arity: 2
-    signature: [food, source_ref]
-    hebrew: "מקור"
-    english: "Source citation for assertion"
-    cwa: true
-    mandatory: true
-    note: "Every factual claim requires source attribution"
-
-  - name: cites
-    arity: 2
-    signature: [rule_id, source_ref]
-    hebrew: "מצטט"
-    english: "Rule cites source"
-    cwa: true
-    mandatory: true
-
-  # ---------------------------------------------------------------------------
-  # Normative Conclusions (Open World, Derived)
-  # ---------------------------------------------------------------------------
-
-  - name: permitted
-    arity: 1
-    signature: [food]
-    hebrew: "מותר_לאכול"
-    english: "Food is permitted for consumption"
-    cwa: false
-    derived: true
-    note: "Derived from absence of issur and other conditions"
-
-  - name: forbidden
-    arity: 1
-    signature: [food]
-    hebrew: "אסור_לאכול"
-    english: "Food is forbidden for consumption"
-    cwa: false
-    derived: true
-
-  - name: requires_bedika
-    arity: 1
-    signature: [food]
-    hebrew: "טעון_בדיקה"
-    english: "Requires inspection"
-    cwa: false
-    derived: true
-
-  - name: requires_sheilah
-    arity: 1
-    signature: [issue]
-    hebrew: "טעון_שאלה"
-    english: "Requires consultation with authority"
-    cwa: false
-    derived: true
-
-  # ---------------------------------------------------------------------------
-  # Safek (Doubt) Handling
-  # ---------------------------------------------------------------------------
-
-  - name: safek
-    arity: 1
-    signature: [food]
-    hebrew: "ספק"
-    english: "Doubtful status"
-    cwa: false
-
-  - name: safek_d_oraita
-    arity: 1
-    signature: [food]
-    hebrew: "ספק_דאורייתא"
-    english: "Biblical doubt (stringent)"
-    cwa: false
-
-  - name: safek_d_rabanan
-    arity: 1
-    signature: [food]
-    hebrew: "ספק_דרבנן"
-    english: "Rabbinic doubt (lenient)"
-    cwa: false
-
-  - name: sfek_sfeika
-    arity: 1
-    signature: [food]
-    hebrew: "ספק_ספיקא"
-    english: "Double doubt (compound uncertainty)"
-    cwa: false
-
-# =============================================================================
-# ENUMERATION VALUES
-# =============================================================================
-
+- name: is_food
+  arity: 1
+  signature:
+  - food
+  hebrew: מאכל
+  english: Entity is a food item
+  cwa: true
+  note: Closed world - only explicitly declared foods exist
+- name: is_vessel
+  arity: 1
+  signature:
+  - vessel
+  hebrew: כלי
+  english: Entity is a vessel
+  cwa: true
+- name: is_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת
+  english: Entity is a mixture
+  cwa: true
+- name: is_agent
+  arity: 1
+  signature:
+  - agent
+  hebrew: סוכן
+  english: Entity is an agent
+  cwa: true
+- name: is_location
+  arity: 1
+  signature:
+  - location
+  hebrew: מקום
+  english: Entity is a location
+  cwa: true
+- name: food_cat
+  arity: 2
+  signature:
+  - food
+  - food_category
+  hebrew: סוג_מאכל
+  english: Food has category (basar, chalav, parve, etc.)
+  cwa: true
+  note: Core taxonomic classification
+- name: food_type
+  arity: 2
+  signature:
+  - food
+  - food_category
+  hebrew: סוג_מאכל
+  english: Synonym for food_cat - used by normalizer
+  cwa: true
+  note: Alias for food_cat, target of surface syntax expansion
+- name: min_beheima
+  arity: 1
+  signature:
+  - food
+  hebrew: מן_הבהמה
+  english: Food derives from domesticated land animal
+  cwa: true
+- name: min_chaya
+  arity: 1
+  signature:
+  - food
+  hebrew: מן_החיה
+  english: Food derives from wild land animal
+  cwa: true
+- name: min_of
+  arity: 1
+  signature:
+  - food
+  hebrew: מן_העוף
+  english: Food derives from bird
+  cwa: true
+- name: min_dag
+  arity: 1
+  signature:
+  - food
+  hebrew: מן_הדג
+  english: Food derives from fish
+  cwa: true
+- name: is_mashkeh
+  arity: 1
+  signature:
+  - food
+  hebrew: משקה
+  english: Food is a liquid
+  cwa: true
+- name: is_tavlin
+  arity: 1
+  signature:
+  - food
+  hebrew: תבלין
+  english: Food is a spice/seasoning
+  cwa: true
+- name: context_type
+  arity: 2
+  signature:
+  - issue
+  - context
+  hebrew: סוג_הקשר
+  english: Situational context classification
+  cwa: true
+  note: Use context_type(I, ctx_normal), context_type(I, ctx_hefsed), etc.
+- name: makor
+  arity: 2
+  signature:
+  - food
+  - source_ref
+  hebrew: מקור
+  english: Source citation for assertion
+  cwa: true
+  mandatory: true
+  note: Every factual claim requires source attribution
+- name: cites
+  arity: 2
+  signature:
+  - rule_id
+  - source_ref
+  hebrew: מצטט
+  english: Rule cites source
+  cwa: true
+  mandatory: true
+- name: issur_type
+  arity: 2
+  signature:
+  - food
+  - issur_type
+  hebrew: סוג_איסור
+  english: Food has prohibition type
+  cwa: true
+- name: issur_achiila
+  arity: 1
+  signature:
+  - food
+  hebrew: איסור_אכילה
+  english: Food has eating prohibition
+  cwa: false
+- name: issur_hanaah
+  arity: 1
+  signature:
+  - food
+  hebrew: איסור_הנאה
+  english: Food has benefit prohibition
+  cwa: false
+- name: madrega
+  arity: 2
+  signature:
+  - food
+  - madrega_type
+  hebrew: מדרגה
+  english: Prohibition level (d'oraita, d'rabanan, etc.)
+  cwa: true
+  note: Every issur must have a madrega
+- name: is_d_oraita
+  arity: 1
+  signature:
+  - food
+  hebrew: דאורייתא
+  english: Biblical-level prohibition
+  cwa: false
+- name: is_d_rabanan
+  arity: 1
+  signature:
+  - food
+  hebrew: דרבנן
+  english: Rabbinic-level prohibition
+  cwa: false
+- name: is_minhag
+  arity: 1
+  signature:
+  - food
+  hebrew: מנהג
+  english: Customary practice
+  cwa: false
+- name: is_chumra
+  arity: 1
+  signature:
+  - food
+  hebrew: חומרה
+  english: Stringency beyond requirement
+  cwa: false
+- name: shiur_type
+  arity: 2
+  signature:
+  - food
+  - shiur_type
+  hebrew: סוג_שיעור
+  english: Measurement type classification
+  cwa: true
+  note: Use shiur_type(F, k_zayit), shiur_type(F, k_beitza), etc.
+- name: has_shiur
+  arity: 3
+  signature:
+  - food
+  - shiur_type
+  - quantity
+  hebrew: יש_שיעור
+  english: Food has specific measurement amount
+  cwa: true
+- name: ratio
+  arity: 3
+  signature:
+  - mixture
+  - food
+  - integer
+  hebrew: יחס
+  english: Ratio of component to mixture
+  cwa: true
+- name: is_kosher
+  arity: 1
+  signature:
+  - food
+  hebrew: כשר
+  english: Food is inherently kosher
+  cwa: false
+  note: Open world - absence doesn't imply non-kosher
+- name: is_treif
+  arity: 1
+  signature:
+  - food
+  hebrew: טריף
+  english: Food is inherently non-kosher
+  cwa: false
+- name: status
+  arity: 2
+  signature:
+  - food
+  - status_type
+  hebrew: סטטוס
+  english: Normative status classification
+  cwa: false
+  derived: true
+  note: Derived from other predicates
+- name: assur
+  arity: 1
+  signature:
+  - food
+  hebrew: אסור
+  english: Prohibited
+  cwa: false
+- name: mutar
+  arity: 1
+  signature:
+  - food
+  hebrew: מותר
+  english: Permitted
+  cwa: false
+- name: chiyuv
+  arity: 1
+  signature:
+  - food
+  hebrew: חיוב
+  english: Obligatory
+  cwa: false
+- name: reshut
+  arity: 1
+  signature:
+  - food
+  hebrew: רשות
+  english: Optional
+  cwa: false
+- name: mitzvah
+  arity: 1
+  signature:
+  - food
+  hebrew: מצוה
+  english: Meritorious action
+  cwa: false
+- name: sakanah
+  arity: 1
+  signature:
+  - food
+  hebrew: סכנה
+  english: Dangerous (medical/safety)
+  cwa: false
+- name: stringency
+  arity: 2
+  signature:
+  - food
+  - stringency_level
+  hebrew: רמת_חומרה
+  english: Application stringency level
+  cwa: true
+- name: lechatchila
+  arity: 1
+  signature:
+  - food
+  hebrew: לכתחילה
+  english: Initially/ab initio permissible
+  cwa: false
+- name: bediavad
+  arity: 1
+  signature:
+  - food
+  hebrew: בדיעבד
+  english: Post facto permissible
+  cwa: false
+- name: permitted
+  arity: 1
+  signature:
+  - food
+  hebrew: מותר_לאכול
+  english: Food is permitted for consumption
+  cwa: false
+  derived: true
+  note: Derived from absence of issur and other conditions
+- name: forbidden
+  arity: 1
+  signature:
+  - food
+  hebrew: אסור_לאכול
+  english: Food is forbidden for consumption
+  cwa: false
+  derived: true
+- name: requires_bedika
+  arity: 1
+  signature:
+  - food
+  hebrew: טעון_בדיקה
+  english: Requires inspection
+  cwa: false
+  derived: true
+- name: requires_sheilah
+  arity: 1
+  signature:
+  - issue
+  hebrew: טעון_שאלה
+  english: Requires consultation with authority
+  cwa: false
+  derived: true
+- name: kli_status
+  arity: 2
+  signature:
+  - vessel
+  - kli_status
+  hebrew: מעמד_כלי
+  english: Vessel status (rishon, sheni, shlishi)
+  cwa: true
+- name: kli_rishon
+  arity: 1
+  signature:
+  - vessel
+  hebrew: כלי_ראשון
+  english: Primary cooking vessel
+  cwa: false
+- name: kli_sheni
+  arity: 1
+  signature:
+  - vessel
+  hebrew: כלי_שני
+  english: Secondary vessel (poured into)
+  cwa: false
+- name: kli_shlishi
+  arity: 1
+  signature:
+  - vessel
+  hebrew: כלי_שלישי
+  english: Tertiary vessel
+  cwa: false
+- name: in_vessel
+  arity: 2
+  signature:
+  - food
+  - vessel
+  hebrew: בכלי
+  english: Food is contained in vessel
+  cwa: true
+- name: absorbed_in_vessel
+  arity: 2
+  signature:
+  - food
+  - vessel
+  hebrew: נבלע_בכלי
+  english: Food absorbed into vessel walls
+  cwa: false
+- name: temp_status
+  arity: 2
+  signature:
+  - food
+  - temp_status
+  hebrew: מעמד_חום
+  english: Temperature status classification
+  cwa: true
+- name: is_tzonen
+  arity: 1
+  signature:
+  - food
+  hebrew: צונן
+  english: Cold/room temperature
+  cwa: false
+- name: is_cham
+  arity: 1
+  signature:
+  - food
+  hebrew: חם
+  english: Hot (yad soledet bo)
+  cwa: false
+- name: is_roteiach
+  arity: 1
+  signature:
+  - food
+  hebrew: רותח
+  english: Boiling/actively cooking
+  cwa: false
+- name: mixed_with
+  arity: 3
+  signature:
+  - food
+  - food
+  - mixture
+  hebrew: מעורב_עם
+  english: Two foods mixed to form mixture
+  cwa: true
+- name: noten_taam
+  arity: 2
+  signature:
+  - food
+  - food
+  hebrew: נותן_טעם
+  english: First food imparts taste to second
+  cwa: false
+- name: action_type
+  arity: 2
+  signature:
+  - action
+  - action_type
+  hebrew: סוג_פעולה
+  english: Action type classification
+  cwa: true
+- name: performed
+  arity: 3
+  signature:
+  - agent
+  - action
+  - food
+  hebrew: ביצע
+  english: Agent performed action on food
+  cwa: true
+- name: achiila
+  arity: 2
+  signature:
+  - agent
+  - food
+  hebrew: אכילה
+  english: Eating action
+  cwa: true
+- name: bishul
+  arity: 3
+  signature:
+  - agent
+  - food
+  - food
+  hebrew: בישול
+  english: Cooking one food with another
+  cwa: true
+- name: hanaah
+  arity: 2
+  signature:
+  - agent
+  - food
+  hebrew: הנאה
+  english: Deriving benefit
+  cwa: true
+- name: before
+  arity: 2
+  signature:
+  - time_point
+  - time_point
+  hebrew: לפני
+  english: Temporal ordering relation
+  cwa: false
+- name: during
+  arity: 2
+  signature:
+  - action
+  - time_point
+  hebrew: במהלך
+  english: Action occurs at time
+  cwa: true
+- name: at_time
+  arity: 2
+  signature:
+  - food
+  - time_point
+  hebrew: בזמן
+  english: Food state at specific time
+  cwa: false
+- name: accessible
+  arity: 2
+  signature:
+  - world
+  - world
+  hebrew: נגיש
+  english: Modal accessibility relation
+  cwa: false
+  note: For deontic and counterfactual reasoning
+- name: actual_world
+  arity: 1
+  signature:
+  - world
+  hebrew: עולם_ממשי
+  english: Designated actual world
+  cwa: true
+  mandatory: true
+- name: holds_in
+  arity: 2
+  signature:
+  - food
+  - world
+  hebrew: תקף_ב
+  english: Predicate holds in specific world
+  cwa: false
+- name: policy_setting
+  arity: 2
+  signature:
+  - policy_type
+  - policy_value
+  hebrew: הגדרת_מדיניות
+  english: System policy configuration
+  cwa: true
+  mandatory: true
+  note: Must be specified for each policy_type
+- name: follows_shitah
+  arity: 1
+  signature:
+  - posek
+  hebrew: לפי_שיטת
+  english: System follows opinion of posek
+  cwa: true
+- name: commentator
+  arity: 1
+  signature:
+  - posek
+  hebrew: פרשן
+  english: Named commentator on the Shulchan Aruch
+  cwa: true
+- name: interprets
+  arity: 2
+  signature:
+  - posek
+  - world
+  hebrew: מפרש
+  english: Commentator interprets an authority's rulings
+  cwa: true
+- name: interpretation
+  arity: 3
+  signature:
+  - posek
+  - rule_id
+  - food
+  hebrew: פירוש
+  english: Commentator's interpretation of a rule
+  cwa: false
+  note: Third arg is compound term (action type)
+- name: effective_interpretation
+  arity: 3
+  signature:
+  - world
+  - rule_id
+  - food
+  hebrew: פירוש_אפקטיבי
+  english: Effective interpretation after conflict resolution
+  cwa: false
+  note: Third arg is compound term
+- name: interpretation_precedence
+  arity: 3
+  signature:
+  - world
+  - posek
+  - integer
+  hebrew: קדימות_פירוש
+  english: Precedence rank of commentator for an authority
+  cwa: true
+- name: policy
+  arity: 3
+  signature:
+  - world
+  - policy_type
+  - policy_value
+  hebrew: מדיניות
+  english: Effective policy for world+type
+  cwa: false
+  note: Derived only - never assert directly
+- name: policy_global_type
+  arity: 1
+  signature:
+  - policy_type
+  hebrew: מדיניות_גלובלית
+  english: Policy type that must be uniform across all worlds
+  cwa: true
+- name: bitul_threshold
+  arity: 1
+  signature:
+  - integer
+  hebrew: סף_ביטול
+  english: Bitul ratio threshold from shiur system
+  cwa: false
+- name: ancestor
+  arity: 2
+  signature:
+  - world
+  - world
+  hebrew: קדם
+  english: Transitive closure of world accessibility
+  cwa: false
+- name: active_in_world
+  arity: 2
+  signature:
+  - rule_id
+  - world
+  hebrew: פעיל_בעולם
+  english: Rule is active (not overridden) in world
+  cwa: false
+- name: overridden_in
+  arity: 2
+  signature:
+  - rule_id
+  - world
+  hebrew: נדחה_ב
+  english: Rule is overridden in world
+  cwa: false
+- name: conflict
+  arity: 2
+  signature:
+  - world
+  - food
+  hebrew: סתירה
+  english: Diamond inheritance conflict detected
+  cwa: false
+  note: Second arg is topic compound term
+- name: has_resolution
+  arity: 2
+  signature:
+  - world
+  - food
+  hebrew: יש_פתרון
+  english: Diamond conflict has priority resolution
+  cwa: false
+  note: Second arg is topic compound term
+- name: derives_in_world
+  arity: 2
+  signature:
+  - world
+  - food
+  hebrew: נגזר_בעולם
+  english: Conclusion derived in specific world
+  cwa: false
+  note: Second arg is conclusion compound term
+- name: priority_winner
+  arity: 2
+  signature:
+  - rule_id
+  - world
+  hebrew: מנצח_עדיפות
+  english: Rule wins priority resolution in world
+  cwa: false
+- name: unknown
+  arity: 2
+  signature:
+  - food
+  - food
+  hebrew: לא_ידוע
+  english: Explicit unknown marker for OWA attribute
+  cwa: false
+  note: First arg is attribute name, second is entity
+- name: safek
+  arity: 5
+  signature:
+  - status_type
+  - world
+  - action_type
+  - food
+  - context
+  hebrew: ספק
+  english: Doubt about forbidden status
+  cwa: false
+- name: safek_resolved
+  arity: 4
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  hebrew: ספק_נפתר
+  english: Safek resolved via policy or sfek sfeika
+  cwa: false
+- name: sfek_sfeika
+  arity: 4
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  hebrew: ספק_ספיקא
+  english: Double doubt from two independent reasons
+  cwa: false
+- name: unresolved_safek
+  arity: 4
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  hebrew: ספק_לא_נפתר
+  english: Safek not yet resolved
+  cwa: false
+- name: independent_doubt_count
+  arity: 5
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  - integer
+  hebrew: מניית_ספקות
+  english: Count of independent doubt reasons
+  cwa: false
+- name: madrega_of_safek
+  arity: 5
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  - madrega_type
+  hebrew: מדרגת_ספק
+  english: Normative level of a safek
+  cwa: false
+- name: effective_madrega_of_safek
+  arity: 5
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  - madrega_type
+  hebrew: מדרגה_אפקטיבית
+  english: Effective normative level considering hierarchy
+  cwa: false
+- name: derives
+  arity: 2
+  signature:
+  - world
+  - food
+  hebrew: נגזר
+  english: Derived conclusion in a world
+  cwa: false
+  note: Second arg is compound term (conclusion)
 enumerations:
-  action_type:
-    - achiila      # Eating
-    - bishul       # Cooking
-    - hanaah       # Benefit/use
-    - melicha      # Salting
-    - kavush       # Pickling
-    - netila       # Washing/handling
-
-  issur_type:
-    - achiila      # Eating prohibition
-    - hanaah       # Benefit prohibition
-    - bishul       # Cooking prohibition
-    - taarovet     # Mixture prohibition
-    - kli          # Vessel absorption prohibition
-
   food_category:
-    - maakhal      # Generic food
-    - basar        # Meat
-    - chalav       # Milk/dairy
-    - parve        # Neutral (neither meat nor dairy)
-    - beheima      # Domesticated land animal
-    - chaya        # Wild land animal
-    - of           # Poultry
-    - dag          # Fish
-    - mashkeh      # Liquid
-    - tavlin       # Spice/seasoning
-    - yayin        # Wine
-    - dagan        # Grain
-    - yerek        # Vegetable
-    - peri         # Fruit
-    - ofeh         # Baked goods
-
+  - maakhal
+  - basar
+  - chalav
+  - parve
+  - beheima
+  - chaya
+  - of
+  - dag
+  - mashkeh
+  - tavlin
+  - yayin
+  - dagan
+  - yerek
+  - peri
+  - ofeh
+  action_type:
+  - achiila
+  - bishul
+  - hanaah
+  - melicha
+  - kavush
+  - netila
+  issur_type:
+  - achiila
+  - hanaah
+  - bishul
+  - taarovet
+  - kli
   temp_status:
-    - tzonen       # Cold/room temperature
-    - cham         # Hot (yad soledet bo - ~43°C/110°F)
-    - roteiach     # Boiling/actively cooking
-
+  - tzonen
+  - cham
+  - roteiach
   kli_status:
-    - kli_rishon   # Primary cooking vessel
-    - kli_sheni    # Secondary vessel (poured into)
-    - kli_shlishi  # Tertiary vessel
-    - iruy         # Pouring stream
-
+  - kli_rishon
+  - kli_sheni
+  - kli_shlishi
+  - iruy
   madrega_type:
-    - d_oraita     # Biblical level (Torah law)
-    - d_rabanan    # Rabbinic level (Rabbinic decree)
-    - minhag       # Custom/practice
-    - chumra       # Stringency beyond requirement
-
+  - d_oraita
+  - d_rabanan
+  - minhag
+  - chumra
   status_type:
-    - assur        # Prohibited
-    - mutar        # Permitted
-    - chiyuv       # Obligatory
-    - reshut       # Optional/permissible
-    - mitzvah      # Meritorious
-    - sakanah      # Dangerous
-
+  - assur
+  - mutar
+  - chiyuv
+  - reshut
+  - mitzvah
+  - sakanah
   stringency_level:
-    - lechatchila  # Ab initio (initially/ideally)
-    - bediavad     # Post facto (after the fact)
-
+  - lechatchila
+  - bediavad
   shiur_type:
-    - k_zayit      # Olive volume (~30ml)
-    - k_beitza     # Egg volume (~55ml)
-    - shishim      # 60:1 ratio
-    - mashehu      # Any amount
-    - rov          # Majority
-    - noten_taam   # Taste-imparting amount
-
+  - k_zayit
+  - k_beitza
+  - shishim
+  - mashehu
+  - rov
+  - noten_taam
   context:
-    - ctx_normal         # Normal circumstances
-    - ctx_hefsed         # Significant loss
-    - ctx_shaat_hadchak  # Emergency/pressing need
-    - ctx_choleh         # Sick person
-    - ctx_pikuach_nefesh # Life-threatening situation
-
+  - ctx_normal
+  - ctx_hefsed
+  - ctx_shaat_hadchak
+  - ctx_choleh
+  - ctx_pikuach_nefesh
   policy_type:
-    - minhag_region      # Regional custom (ashkenaz, sefard, teiman, etc.)
-    - chumra_level       # How strictly to apply chumrot
-    - safek_treatment    # How to handle doubts
-    - shiur_standard     # Which measurement standard to use
-    - bitul_threshold    # Nullification ratio requirement
-
+  - minhag_region
+  - chumra_level
+  - safek_treatment
+  - shiur_standard
+  - bitul_threshold
   policy_value:
-    # NOTE: This is a simplified structure that contains all possible policy values.
-    # Validation of which policy_value is valid for which policy_type happens at
-    # the Python layer, not in the YAML schema.
-
-    # For minhag_region
-    - ashkenaz
-    - sefard
-    - teiman
-    - frankfurt
-    - chazon_ish
-
-    # For chumra_level
-    - meikil         # Lenient
-    - beinoni        # Moderate
-    - machmir        # Stringent
-
-    # For safek_treatment
-    - lechumra       # Stringently
-    - lekula         # Leniently
-
-    # For shiur_standard
-    - chazon_ish_shiurim
-    - gra_shiurim
-
-    # For bitul_threshold
-    - shishim        # 60:1
-    - shishim_lechol # 60:1 for everything
-    - miyut          # Minority nullified
-
-# =============================================================================
-# METADATA
-# =============================================================================
-
+  - ashkenaz
+  - sefard
+  - teiman
+  - frankfurt
+  - chazon_ish
+  - meikil
+  - beinoni
+  - machmir
+  - lechumra
+  - lekula
+  - chazon_ish_shiurim
+  - gra_shiurim
+  - shishim
+  - shishim_lechol
+  - miyut
 metadata:
-  version: "1.0.0"
+  version: 1.0.0
   phase: 1
-  last_updated: "2026-01-15"
-  description: "Canonical predicate registry for HSRS Phase 1"
-  note: |
-    This registry defines the complete vocabulary for the Halachic Symbolic
-    Reasoning System. All predicates, sorts, and enumerations must be
-    registered here before use in the system.
-
-    Key principles:
-    - CWA (Closed World Assumption) for facts and classifications
-    - OWA (Open World Assumption) for derived conclusions
-    - Mandatory source attribution (makor) for all factual claims
-    - Explicit madrega classification for all issurim
-    - Support for modal reasoning through world structure
-    - Policy-driven system behavior
+  last_updated: '2026-02-11'
+  description: Canonical predicate registry for Mistaber
+  note: This registry is auto-generated by the DSL build pipeline from @sort, @enum,
+    and @declare directives in .hll source files. Do not edit manually.
+worlds:
+- name: ashk_ah
+  parents:
+  - rema
+  - gra
+- name: ashk_mb
+  parents:
+  - rema
+- name: gra
+  parents:
+  - base
+- name: mechaber
+  parents:
+  - base
+- name: rema
+  parents:
+  - base
+- name: sefardi_yo
+  parents:
+  - mechaber
+interpretations:
+- commentator: shach
+  interprets: mechaber
+  rules:
+  - rule: r_bb_dag_sakana
+    type: adds_condition
+    condition: cooked_together
+    source_file: /home/dev/projects/mistaber/.worktrees/dsl-first-architecture/mistaber/dsl/interpretations/shach.hll
+  - rule: r_bitul_shishim
+    type: adds_condition
+    condition: not_noten_taam_lifgam
+    source_file: /home/dev/projects/mistaber/.worktrees/dsl-first-architecture/mistaber/dsl/interpretations/shach.hll
+- commentator: taz
+  interprets: mechaber
+  rules:
+  - rule: r_bb_dag_sakana
+    type: removes_condition
+    condition: sakana
+    source_file: /home/dev/projects/mistaber/.worktrees/dsl-first-architecture/mistaber/dsl/interpretations/taz.hll
+  - rule: r_bitul_shishim
+    type: expands_scope
+    condition: hefsed_merubeh
+    source_file: /home/dev/projects/mistaber/.worktrees/dsl-first-architecture/mistaber/dsl/interpretations/taz.hll

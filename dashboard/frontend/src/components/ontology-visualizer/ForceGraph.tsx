@@ -41,6 +41,10 @@ export function ForceGraph({
         // Enum nodes pass if classification is enabled
         if (!domainFilter.has('classification')) return false
       }
+      if (n.nodeType === 'world') {
+        // World nodes pass if normative domain is enabled
+        if (!domainFilter.has('normative')) return false
+      }
       // Search filter
       if (search && !n.label.toLowerCase().includes(search)) return false
       return true
@@ -130,7 +134,7 @@ export function ForceGraph({
       .attr('stroke-width', (d) => EDGE_STYLES[d.edgeType]?.strokeWidth ?? 1)
       .attr('stroke-dasharray', (d) => EDGE_STYLES[d.edgeType]?.dasharray ?? '')
       .attr('stroke-opacity', (d) => EDGE_STYLES[d.edgeType]?.opacity ?? 0.5)
-      .attr('marker-end', (d) => d.edgeType === 'predicate' ? 'url(#arrowhead)' : '')
+      .attr('marker-end', (d) => d.edgeType === 'predicate' || d.edgeType === 'accessible' ? 'url(#arrowhead)' : '')
 
     // Draw nodes
     const node = g.append('g')
@@ -156,6 +160,18 @@ export function ForceGraph({
           .attr('stroke', '#fff')
           .attr('stroke-width', 1.5)
           .attr('rx', 2)
+      } else if (d.nodeType === 'world') {
+        // Hexagon for worlds
+        const r = d.radius
+        const hexPoints = Array.from({ length: 6 }, (_, i) => {
+          const angle = (Math.PI / 3) * i - Math.PI / 6
+          return `${r * Math.cos(angle)},${r * Math.sin(angle)}`
+        }).join(' ')
+        el.append('polygon')
+          .attr('points', hexPoints)
+          .attr('fill', d.color)
+          .attr('stroke', '#fff')
+          .attr('stroke-width', 1.5)
       } else {
         // Circle for sorts and enums
         el.append('circle')
@@ -175,16 +191,48 @@ export function ForceGraph({
       .attr('fill', 'currentColor')
       .attr('class', 'select-none pointer-events-none')
 
+    // Tooltip element (positioned absolute via CSS)
+    const tooltip = d3.select(svgRef.current!.parentElement!)
+      .selectAll<HTMLDivElement, unknown>('.graph-tooltip')
+      .data([null])
+      .join('div')
+      .attr('class', 'graph-tooltip')
+      .style('position', 'absolute')
+      .style('pointer-events', 'none')
+      .style('background', 'hsl(var(--popover))')
+      .style('color', 'hsl(var(--popover-foreground))')
+      .style('border', '1px solid hsl(var(--border))')
+      .style('border-radius', '6px')
+      .style('padding', '6px 10px')
+      .style('font-size', '12px')
+      .style('max-width', '240px')
+      .style('z-index', '50')
+      .style('opacity', '0')
+      .style('transition', 'opacity 0.15s')
+
     // Click handler — reads from ref so it always has the latest callback
     node.on('click', (event, d) => {
       event.stopPropagation()
       if (d.sortData) onSelectRef.current({ type: 'sort', data: d.sortData })
       else if (d.predicateData) onSelectRef.current({ type: 'predicate', data: d.predicateData })
       else if (d.enumData) onSelectRef.current({ type: 'enum', data: d.enumData })
+      else if (d.worldData) onSelectRef.current({ type: 'world', data: d.worldData })
     })
 
-    // Hover: highlight neighbors
-    node.on('mouseenter', (_, d) => {
+    // Hover: highlight neighbors + show tooltip
+    node.on('mouseenter', (event, d) => {
+      // Show tooltip with encoding note if available
+      const note = d.sortData?.encodingNote ?? d.predicateData?.encodingNote ?? d.worldData?.encodingNote
+      const hebrew = d.predicateData?.hebrew
+      if (note || hebrew) {
+        let html = `<strong>${d.label}</strong>`
+        if (hebrew) html += ` <span style="opacity:0.7">(${hebrew})</span>`
+        if (note) html += `<br/><span style="opacity:0.8;font-style:italic">${note}</span>`
+        tooltip.html(html)
+          .style('left', `${event.offsetX + 12}px`)
+          .style('top', `${event.offsetY - 10}px`)
+          .style('opacity', '1')
+      }
       const connectedIds = new Set<string>()
       connectedIds.add(d.id)
       links.forEach((l) => {
@@ -204,6 +252,7 @@ export function ForceGraph({
     node.on('mouseleave', () => {
       node.style('opacity', 1)
       link.style('stroke-opacity', (d) => EDGE_STYLES[d.edgeType]?.opacity ?? 0.5)
+      tooltip.style('opacity', '0')
     })
 
     // Click background to deselect (but not during pan)
@@ -262,6 +311,7 @@ export function ForceGraph({
 
     return () => {
       simulation.stop()
+      tooltip.remove()
     }
   }, [filteredData, width, height])
 
@@ -269,7 +319,7 @@ export function ForceGraph({
   useEffect(() => {
     if (!svgRef.current) return
     const svg = d3.select(svgRef.current)
-    svg.selectAll<SVGGElement, GraphNode>('.nodes g').select('circle, rect')
+    svg.selectAll<SVGGElement, GraphNode>('.nodes g').select('circle, rect, polygon')
       .attr('stroke', (d) => d.id === selectedId ? '#f59e0b' : '#fff')
       .attr('stroke-width', (d) => d.id === selectedId ? 3 : 1.5)
   }, [selectedId])

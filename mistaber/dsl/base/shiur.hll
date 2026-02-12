@@ -1,0 +1,41 @@
+% Base: Measurement (shiur) definitions and rules
+
+% ============================================================================
+% PREDICATE DECLARATIONS
+% ============================================================================
+
+@declare(shiur_type, [food, shiur_type], hebrew="סוג_שיעור", english="Measurement type classification", cwa=true, note="Use shiur_type(F, k_zayit), shiur_type(F, k_beitza), etc.")
+@declare(has_shiur, [food, shiur_type, quantity], hebrew="יש_שיעור", english="Food has specific measurement amount", cwa=true)
+@declare(ratio, [mixture, food, integer], hebrew="יחס", english="Ratio of component to mixture", cwa=true)
+
+% ============================================================================
+% RULES
+% ============================================================================
+
+% Shiur system values (in appropriate units)
+shiur_value(k_zayit, 27, chazon_ish).
+shiur_value(k_zayit, 29, rav_chaim_naeh).
+shiur_value(k_beitza, 54, chazon_ish).
+shiur_value(k_beitza, 58, rav_chaim_naeh).
+
+% Bitul rules
+nullified(M) :-
+    mixture(M),
+    ratio(M, R),
+    bitul_threshold(T),
+    R >= T.
+
+% Amount comparison with shiur
+above_shiur(F, S) :-
+    food(F),
+    shiur(F, S, Amount),
+    shiur_value(S, Threshold, System),
+    policy(_, shiur_system, System),
+    Amount >= Threshold.
+
+below_shiur(F, S) :-
+    food(F),
+    shiur(F, S, Amount),
+    shiur_value(S, Threshold, System),
+    policy(_, shiur_system, System),
+    Amount < Threshold.

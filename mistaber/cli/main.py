@@ -650,6 +650,80 @@ def machloket(ctx: click.Context, pattern: str, worlds: Optional[str]) -> None:
 
 
 # ============================================================================
+# Build Command
+# ============================================================================
+
+
+@cli.command()
+@click.option(
+    "--dsl-root",
+    type=click.Path(exists=False, path_type=Path),
+    default=None,
+    help="Root directory for .hll sources (default: auto-detect).",
+)
+@click.option(
+    "--quiet",
+    "-q",
+    is_flag=True,
+    default=False,
+    help="Suppress progress messages.",
+)
+@click.pass_context
+def build(ctx: click.Context, dsl_root: Optional[Path], quiet: bool) -> None:
+    """Build the ontology from HLL source files.
+
+    Runs the 4-phase build pipeline:
+    1. Collect & parse .hll files in dependency order
+    2. Merge new declarations into base.yaml
+    3. Compile each .hll to .lp
+    4. Regenerate meta.lp
+
+    \b
+    Examples:
+        mistaber build
+        mistaber build --dsl-root ./mistaber/dsl
+        mistaber build -q
+    """
+    cli_ctx: CLIContext = ctx.obj
+
+    from mistaber.dsl.build import BuildPipeline, _find_project_root
+
+    project_root = _find_project_root()
+    resolved_dsl_root = dsl_root or (project_root / "mistaber" / "dsl")
+    ontology_root = cli_ctx.ontology_path
+
+    if not resolved_dsl_root.exists():
+        raise click.ClickException(f"DSL root not found: {resolved_dsl_root}")
+
+    pipeline = BuildPipeline(
+        dsl_root=resolved_dsl_root,
+        ontology_root=ontology_root,
+        verbose=not quiet,
+    )
+
+    result = pipeline.run()
+
+    if cli_ctx.format == "json":
+        _output_results(ctx, {
+            "ok": result.ok,
+            "hll_files": len(result.hll_files),
+            "lp_files": len(result.lp_files),
+            "new_sorts": result.new_sorts,
+            "new_predicates": result.new_predicates,
+            "new_enum_values": result.new_enum_values,
+            "new_worlds": result.new_worlds,
+            "new_interpretations": result.new_interpretations,
+            "warnings": result.warnings,
+            "errors": result.errors,
+        })
+
+    if not result.ok:
+        raise click.ClickException(
+            f"Build failed with {len(result.errors)} error(s)"
+        )
+
+
+# ============================================================================
 # Entry Point
 # ============================================================================
 

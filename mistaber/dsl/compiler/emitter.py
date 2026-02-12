@@ -5,7 +5,16 @@ Transforms HLL AST to normalized ASP code.
 
 from typing import List
 
-from mistaber.dsl.compiler.parser import Atom, Fact, ParseResult, Rule
+from mistaber.dsl.compiler.parser import (
+    Aggregate,
+    ArithExpr,
+    Atom,
+    Comparison,
+    Constraint,
+    Fact,
+    ParseResult,
+    Rule,
+)
 
 
 class EmitterError(Exception):
@@ -17,7 +26,8 @@ class EmitterError(Exception):
 class ASPEmitter:
     """
     Emits ASP code from HLL AST.
-    Handles world scoping, makor metadata, and xclingo2 annotations.
+    Handles world scoping, makor metadata, xclingo2 annotations,
+    and new declaration directives.
     """
 
     # Characters that could be used for ASP code injection
@@ -25,21 +35,10 @@ class ASPEmitter:
 
     @staticmethod
     def _sanitize_argument(arg: str) -> str:
-        """Sanitize an argument to prevent ASP code injection.
-
-        Args:
-            arg: Argument string to sanitize
-
-        Returns:
-            Sanitized argument string
-
-        Raises:
-            EmitterError: If argument contains dangerous characters
-        """
+        """Sanitize an argument to prevent ASP code injection."""
         if not arg:
             return arg
 
-        # Check for dangerous characters
         for char in [";", "\n", "\r", "%", "#"]:
             if char in arg:
                 raise EmitterError(
@@ -47,9 +46,7 @@ class ASPEmitter:
                     f"Arguments cannot contain: ; \\n \\r % # or :-"
                 )
 
-        # Check for ASP operators that could inject code
         if ":-" in arg or "." in arg:
-            # Allow dots in numbers and compound terms, but not standalone
             if not (arg.replace(".", "").replace("-", "").isdigit() or "(" in arg):
                 raise EmitterError(
                     f"Invalid sequence in argument '{arg}'. "
@@ -60,48 +57,23 @@ class ASPEmitter:
 
     @staticmethod
     def _validate_identifier(identifier: str, context: str) -> None:
-        """Validate an identifier (predicate name, world, rule_id, etc.).
-
-        Args:
-            identifier: Identifier to validate
-            context: Context description for error messages
-
-        Raises:
-            EmitterError: If identifier is invalid
-        """
+        """Validate an identifier (predicate name, world, rule_id, etc.)."""
         if not identifier:
             raise EmitterError(f"{context} cannot be empty")
 
-        # Check for dangerous characters
         for char in [";", "\n", "\r", "%", "#", ".", ":", "(", ")"]:
             if char in identifier:
                 raise EmitterError(f"Invalid character '{char}' in {context} '{identifier}'")
 
-        # Identifier should start with lowercase letter or underscore
         if not (identifier[0].islower() or identifier[0] == "_"):
             raise EmitterError(
                 f"{context} '{identifier}' must start with lowercase letter or underscore"
             )
 
     def emit(self, ast: ParseResult) -> str:
-        """Emit ASP code from HLL AST.
-
-        Args:
-            ast: Parsed HLL program
-
-        Returns:
-            String containing ASP code
-
-        Raises:
-            EmitterError: If input validation fails or AST is invalid
-        """
-        # Input validation
+        """Emit ASP code from HLL AST."""
         if ast is None:
             raise EmitterError("ParseResult cannot be None")
-
-        if not ast.facts and not ast.rules:
-            # Empty programs are allowed, just return empty string
-            pass
 
         lines: List[str] = []
 
@@ -115,6 +87,81 @@ class ASPEmitter:
         if ast.world or ast.rule_id:
             lines.append("")
 
+        # Emit encoding notes as comments
+        for note in ast.encoding_notes:
+            for note_line in note.text.split("\n"):
+                lines.append(f"% Encoding note: {note_line.strip()}")
+            lines.append("")
+
+        # Emit world definitions
+        for wd in ast.world_defs:
+            self._validate_identifier(wd.name, "World name")
+            lines.append(f"% World definition: {wd.name}")
+            lines.append(f"world({wd.name}).")
+            for parent in wd.parents:
+                self._validate_identifier(parent, "Parent world")
+                lines.append(f"accessible({wd.name}, {parent}).")
+            # Emit optional metadata
+            era = wd.kwargs.get("era")
+            if era:
+                lines.append(f'world_era({wd.name}, "{era}").')
+            endorsement = wd.kwargs.get("endorsement")
+            if endorsement:
+                lines.append(f"world_endorsement_mode({wd.name}, {endorsement}).")
+            awareness = wd.kwargs.get("awareness", [])
+            for other in awareness:
+                lines.append(f"world_aware_of({wd.name}, {other}).")
+            enc_note = wd.kwargs.get("encoding_note")
+            if enc_note:
+                lines.append(f"% Encoding note: {enc_note}")
+            lines.append("")
+
+        # Emit interprets directives
+        for interp in ast.interprets_list:
+            self._validate_identifier(interp.commentator, "Commentator")
+            self._validate_identifier(interp.target, "Interpretation target")
+            lines.append(f"interprets({interp.commentator}, {interp.target}).")
+
+        # Emit interpretation directives
+        for interp in ast.interpretations:
+            self._validate_identifier(interp.commentator, "Commentator")
+            self._validate_identifier(interp.rule_id, "Rule ID")
+            self._validate_identifier(interp.action, "Interpretation action")
+            self._validate_identifier(interp.condition, "Interpretation condition")
+            lines.append(f"{interp.action}({interp.commentator}, {interp.rule_id}, {interp.condition}).")
+            # Emit makor for interpretation if provided
+            if interp.sources:
+                for source_type, source_ref in interp.sources:
+                    self._validate_identifier(source_type, "Source type")
+                    self._sanitize_argument(source_ref)
+                    lines.append(
+                        f'makor(interpretation({interp.commentator}, {interp.rule_id}), {source_type}("{source_ref}")).'
+                    )
+            # Emit encoding note if provided
+            if interp.encoding_note:
+                lines.append(f"% Interpretation note: {interp.encoding_note}")
+
+        # Emit endorsements
+        for endorse in ast.endorsements:
+            self._validate_identifier(endorse.world, "World")
+            prop_str = self._emit_atom(endorse.proposition)
+            when = endorse.kwargs.get("when")
+            if when:
+                lines.append(f"endorses({endorse.world}, {prop_str}) :- {when}.")
+            else:
+                lines.append(f"endorses({endorse.world}, {prop_str}).")
+            enc_note = endorse.kwargs.get("encoding_note")
+            if enc_note:
+                lines.append(f"% Endorsement note: {enc_note}")
+
+        # Emit constraint definitions (just the comment/metadata)
+        for cdef in ast.constraint_defs:
+            lines.append(f"% Constraint: {cdef.name} ({cdef.category}) — {cdef.description}")
+
+        # Separator if we had directives
+        if ast.world_defs or ast.interprets_list or ast.interpretations or ast.endorsements:
+            lines.append("")
+
         # Emit rule metadata if present
         if ast.rule_id:
             lines.append(f"rule({ast.rule_id}).")
@@ -125,7 +172,6 @@ class ASPEmitter:
             if ast.sources:
                 for source_type, source_ref in ast.sources:
                     self._validate_identifier(source_type, "Source type")
-                    # Source refs are strings, validate them as arguments
                     self._sanitize_argument(source_ref)
                     lines.append(f'makor({ast.rule_id}, {source_type}("{source_ref}")).')
 
@@ -141,87 +187,84 @@ class ASPEmitter:
 
         # Emit rules
         for rule in ast.rules:
-            # Add trace annotation for xclingo2
             if ast.rule_id:
                 trace_msg = self._generate_trace_message(rule, ast.rule_id)
                 lines.append(f'%!trace_rule {{"{trace_msg}"}}')
             lines.append(self._emit_rule(rule))
 
+        # Emit constraints
+        for constraint in ast.constraints:
+            lines.append(self._emit_constraint(constraint))
+
+        # Emit #show directives
+        for show in ast.shows:
+            self._validate_identifier(show.predicate, "Show predicate")
+            lines.append(f"#show {show.predicate}/{show.arity}.")
+
+        # NOTE: We intentionally do NOT auto-generate #show directives.
+        # When multiple .lp files are loaded together, auto-generated #show
+        # directives restrict clingo output to only declared predicates,
+        # hiding atoms from other sources (test programs, external rules).
+        # Use explicit @show directives in .hll files when needed.
+
         return "\n".join(lines)
 
     def _emit_fact(self, fact: Fact) -> str:
-        """Emit a single fact.
-
-        Args:
-            fact: Fact to emit
-
-        Returns:
-            String representation of the fact in ASP syntax
-
-        Raises:
-            EmitterError: If fact contains invalid characters
-        """
+        """Emit a single fact."""
         self._validate_identifier(fact.predicate, "Fact predicate")
 
         if fact.args:
-            # Sanitize all arguments
             sanitized_args = [self._sanitize_argument(arg) for arg in fact.args]
             args_str = ", ".join(sanitized_args)
             return f"{fact.predicate}({args_str})."
         return f"{fact.predicate}."
 
     def _emit_rule(self, rule: Rule) -> str:
-        """Emit a single rule.
-
-        Args:
-            rule: Rule to emit
-
-        Returns:
-            String representation of the rule in ASP syntax
-
-        Raises:
-            EmitterError: If rule contains invalid characters
-        """
+        """Emit a single rule."""
         head = self._emit_atom(rule.head)
         if not rule.body:
             return f"{head}."
 
-        body_parts = [self._emit_atom(lit) for lit in rule.body]
+        body_parts = [self._emit_body_literal(lit) for lit in rule.body]
         body = ", ".join(body_parts)
         return f"{head} :- {body}."
 
+    def _emit_constraint(self, constraint: Constraint) -> str:
+        """Emit an integrity constraint."""
+        body_parts = [self._emit_body_literal(lit) for lit in constraint.body]
+        body = ", ".join(body_parts)
+        return f":- {body}."
+
+    def _emit_body_literal(self, lit) -> str:
+        """Emit a body literal (atom, comparison, or arithmetic)."""
+        if isinstance(lit, Comparison):
+            left = self._emit_arith(lit.left)
+            right = self._emit_arith(lit.right)
+            return f"{left} {lit.op} {right}"
+        return self._emit_atom(lit)
+
+    @staticmethod
+    def _emit_arith(expr) -> str:
+        """Emit an arithmetic expression or plain term."""
+        if isinstance(expr, ArithExpr):
+            return str(expr)
+        if isinstance(expr, Aggregate):
+            return str(expr)
+        return str(expr)
+
     def _emit_atom(self, atom: Atom) -> str:
-        """Emit a single atom.
-
-        Args:
-            atom: Atom to emit
-
-        Returns:
-            String representation of the atom in ASP syntax
-
-        Raises:
-            EmitterError: If atom contains invalid characters
-        """
+        """Emit a single atom."""
         self._validate_identifier(atom.predicate, "Atom predicate")
 
         prefix = "not " if atom.negated else ""
         if atom.args:
-            # Sanitize all arguments
             sanitized_args = [self._sanitize_argument(arg) for arg in atom.args]
             args_str = ", ".join(sanitized_args)
             return f"{prefix}{atom.predicate}({args_str})"
         return f"{prefix}{atom.predicate}"
 
     def _generate_trace_message(self, rule: Rule, rule_id: str) -> str:
-        """Generate a trace message for xclingo2.
-
-        Args:
-            rule: Rule to generate trace message for
-            rule_id: ID of the rule
-
-        Returns:
-            String containing trace message for xclingo2
-        """
+        """Generate a trace message for xclingo2."""
         head = rule.head
         if head.predicate == "forbidden":
             return f"{rule_id}: action on food is forbidden"

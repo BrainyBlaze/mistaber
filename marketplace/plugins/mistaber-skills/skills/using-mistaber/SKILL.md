@@ -13,6 +13,38 @@ Only spawn Task sub-agents for:
 - Heavy Sefaria research (fetching many commentaries, building derivation chains)
 - Codebase exploration (finding predicate definitions, existing encodings)
 
+## DSL-First Architecture
+
+**`dsl/` is the sole source of truth. `ontology/` is 100% generated output.**
+
+- Write `.hll` (Halachic Logic Language) source files in `mistaber/dsl/`
+- Run `python -m mistaber.dsl.build` to compile `.hll` → `.lp` in `ontology/`
+- NEVER write directly to `ontology/` — the `ontology-guard` hook will block it
+- NEVER edit `base.yaml` manually — it is auto-generated from `@declare`/`@sort`/`@enum` directives
+
+### File Organization
+
+| What | Where to Write | Compiles To |
+|------|---------------|-------------|
+| Sort definitions | `dsl/schema/sorts.hll` | `ontology/schema/sorts.lp` |
+| Predicate declarations | `dsl/base/*.hll` or `dsl/schema/*.hll` | `ontology/base/*.lp` |
+| World-specific rules | `dsl/worlds/{world}.hll` | `ontology/worlds/{world}.lp` |
+| Corpus encodings | `dsl/corpus/yd_{siman}/base.hll` | `ontology/corpus/yd_{siman}/base.lp` |
+| Interpretations | `dsl/interpretations/{commentator}.hll` | `ontology/interpretations/{commentator}.lp` |
+| Engine rules | `dsl/engine/*.hll` | `ontology/engine/*.lp` |
+
+### HLL Directives
+
+HLL extends ASP with halacha-specific directives. Key directives include:
+- `@sort`, `@subsort`, `@declare`, `@enum` — Define vocabulary (auto-registered in base.yaml)
+- `@world_def` — Define a world and its parent(s)
+- `@endorses` — Mark a world's independent affirmation of an inherited position
+- `@interpretation` — Encode commentator modifications to rules
+- `@show` — Control ASP output visibility (replaces `#show`)
+- `@encoding_note` — Attach rationale notes for documentation
+
+See `hll-encode` skill for the complete directive reference.
+
 ## Sefaria MCP Tools
 
 Before starting corpus preparation, load Sefaria tools:
@@ -123,10 +155,11 @@ mistaber_client.update_checkpoint("hll-encode", status="in_progress")
 **Invoke skill:** `mistaber:hll-encode`
 
 1. Map statements to predicates
-2. Generate base world rules
-3. Generate world-specific rules
+2. Write `.hll` source files in `dsl/corpus/` and `dsl/worlds/`
+3. Use HLL directives (`@sort`, `@declare`, `@world_def`, etc.) for vocabulary
 4. Encode machloket with overrides
 5. Attach makor chains
+6. Run `python -m mistaber.dsl.build` to compile to `ontology/`
 
 **CHECKPOINT 2 — Update state, then STOP and ask the user:**
 
@@ -170,10 +203,11 @@ mistaber_client.update_checkpoint("validate", status="in_progress")
 
 **Invoke skill:** `mistaber:validate`
 
-1. Compile HLL to ASP
-2. Run tests
-3. Check satisfiability
-4. Verify machloket
+1. Run `python -m mistaber.dsl.build` (if not already done in Phase 2)
+2. Verify compilation succeeds (dsl/ → ontology/)
+3. Run `mistaber analyze` tests
+4. Check satisfiability
+5. Verify machloket detection
 
 **CHECKPOINT 3 — Update state, then STOP and ask the user:**
 
@@ -272,6 +306,7 @@ Only after all 4 checkpoints are approved.
 7. **Verify DoD before checkpoints** — run the self-validation checklist from the phase skill
 8. **Never auto-approve** — always use `AskUserQuestion` at checkpoints
 9. **Read the skill before each phase** — do not rely on memory or prior context
+10. **Write `.hll` to `dsl/`, never `.lp` to `ontology/`** — the build pipeline compiles HLL source to ASP output
 
 ## Skill Invocation Triggers
 
@@ -282,6 +317,7 @@ Only after all 4 checkpoints are approved.
 | "validate", "run tests" | validate |
 | "review", "prepare review" | review |
 | "commit", "finalize" | commit |
+| "build", "compile HLL" | (run `python -m mistaber.dsl.build`) |
 
 ## Session State
 

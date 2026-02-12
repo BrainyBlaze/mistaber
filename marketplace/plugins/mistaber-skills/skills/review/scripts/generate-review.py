@@ -37,7 +37,7 @@ class ReviewPackageGenerator:
         self.encoding_mapping = artifacts_dir / f"encoding-mapping-{self.ref}.yaml"
         self.validation_report = artifacts_dir / f"validation-report-{self.ref}.md"
         self.validation_results = artifacts_dir / f"validation-results-{self.ref}.yaml"
-        self.encoding_file = Path(f"mistaber/ontology/corpus/yd_{siman}/seif_{seif}.lp")
+        self.encoding_file = Path(f"mistaber/dsl/corpus/yd_{siman}/seif_{seif}.hll")
 
     def generate(self) -> str:
         """Generate complete review package."""

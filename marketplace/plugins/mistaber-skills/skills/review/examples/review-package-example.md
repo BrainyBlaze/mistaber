@@ -403,12 +403,12 @@ Before approving, confirm:
 
 | File | Status |
 |------|--------|
-| `mistaber/ontology/corpus/yd_87/base.lp` | Ready (shared definitions) |
-| `mistaber/ontology/worlds/mechaber.lp` | Ready (world-specific rules) |
-| `mistaber/ontology/worlds/rema.lp` | Ready (world-specific rules) |
+| `mistaber/dsl/corpus/yd_87/base.hll` | Ready (shared definitions) |
+| `mistaber/dsl/worlds/mechaber.hll` | Ready (world-specific rules) |
+| `mistaber/dsl/worlds/rema.hll` | Ready (world-specific rules) |
 | `mistaber/ontology/tests/yd_87/seif_3_test.yaml` | Ready |
 | `mistaber/ontology/tests/yd_87/seif_3_metadata.yaml` | Ready |
-| `mistaber/ontology/corpus/yd_87/manifest.yaml` | Update |
+| `mistaber/dsl/corpus/yd_87/manifest.yaml` | Update |
 
 ### Approval Actions
 
@@ -418,7 +418,7 @@ Before approving, confirm:
 This will:
 1. Mark review checkpoint as approved
 2. Proceed to commit phase
-3. Write files to ontology
+3. Write files to dsl, build to ontology
 4. Create git commit with message: `feat(ontology): encode YD 87:3 - Dag Bechalav machloket`
 5. Archive session artifacts
 
