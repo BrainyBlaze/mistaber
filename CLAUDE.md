@@ -28,7 +28,7 @@ You run inside a Docker container with:
 ### ALWAYS do these:
 - **ALWAYS call `mistaber_client.update_checkpoint(phase, status="in_progress")` as the FIRST thing when starting any phase**
 - **ALWAYS use Sefaria MCP tools for text fetching** (load via `ToolSearch query: "sefaria"`)
-- **ALWAYS create runnable `.lp` and `test_*.py` files in `.mistaber-artifacts/tests/`**
+- **ALWAYS create runnable `.hll` scenario files and `test_*.py` files in `.mistaber-artifacts/tests/`**
 - **ALWAYS present recommendations with `AskUserQuestion` using "(Recommended)" on your best option**
 - **ALWAYS archive ALL artifacts to `mistaber/corpus/yoreh_deah/siman_{N}/seif_{N}/` on commit**
 
@@ -193,6 +193,58 @@ comparison = engine.compare("status(X, Y)", worlds=["mechaber", "rema"])
 analysis = engine.analyze("is_food(chicken). food_cat(chicken, basar).", world="base")
 ```
 
+### Engine Loading Scope
+
+**CRITICAL: The engine does NOT load `corpus/`.** When you instantiate `MistaberEngine`, it loads ONLY these directories from `ontology/`:
+
+| Directory | Contents |
+|-----------|----------|
+| `schema/` | sorts.lp, constraints.lp, disjointness.lp |
+| `base/` | Core facts: status, substance, issur_types, madrega, shiur |
+| `worlds/` | Kripke worlds: base, mechaber, rema, gra, ashk_ah, sefardi_yo |
+| `engine/` | safek.lp, priorities.lp, interpretations.lp, policy.lp |
+| `interpretations/` | Commentator interpretation rules (shach.lp, taz.lp, etc.) |
+
+**NOT loaded:** `corpus/` — This means corpus-level scenario facts are NOT available via `ask()` or `query()`. You MUST inject them as scenario facts via `analyze()` or `explain(additional_facts=...)`.
+
+### Full API Method Signatures
+
+```python
+# ask() — Boolean existence check. NO additional_facts parameter.
+engine.ask(atom: str, world: Optional[str] = None) -> bool
+
+# analyze() — Scenario testing. Injects extra_facts into a fresh solver.
+engine.analyze(scenario: str, world: Optional[str] = None,
+               policy: Optional[Dict] = None) -> Dict[str, Any]
+# Returns: {"world": str, "atoms": List[str], "scenario": str}
+
+# explain() — xclingo derivation traces. HAS additional_facts.
+engine.explain(atom: str, world: Optional[str] = None,
+               additional_facts: str = "") -> Dict[str, Any]
+# Returns: {"atom", "world", "using_xclingo", "derivation", "tree", "raw_output"}
+
+# query() — Pattern matching against loaded ontology atoms.
+engine.query(pattern: str) -> List[Dict[str, Any]]
+
+# compare() — Cross-world comparison.
+engine.compare(pattern: str, worlds: List[str]) -> Dict[str, List[Dict]]
+```
+
+### Testing with Scenarios — The Correct Pattern
+
+**WRONG** (will always return False — corpus facts not loaded):
+```python
+engine.ask("holds(issur(achiila, m1, d_oraita), mechaber)")
+```
+
+**RIGHT** (inject scenario facts, check atoms list):
+```python
+facts = "is_food(beef). food_cat(beef, beheima). is_food(milk). food_cat(milk, chalav). mixture(m1). contains(m1, beef). contains(m1, milk)."
+result = engine.analyze(facts, world="mechaber")
+atoms = result["atoms"]
+assert any("issur" in a for a in atoms)
+```
+
 ## The `mistaber_client` API
 
 The client library communicates with the dashboard backend. It's pre-configured via env vars.
@@ -330,8 +382,8 @@ This compiles all `.hll` → `.lp`, regenerates `base.yaml` and `meta.lp`.
 ├── validation-report-YD-{siman}-{seif}.md
 ├── review-package-YD-{siman}-{seif}.md
 └── tests/
-    ├── scenario_pos_{siman}_{seif}.lp
-    ├── scenario_neg_{siman}_{seif}.lp
+    ├── scenario_pos_{siman}_{seif}.hll
+    ├── scenario_neg_{siman}_{seif}.hll
     └── test_yd_{siman}_{seif}.py
 ```
 
@@ -345,7 +397,7 @@ mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/
 ├── validation-report.md
 ├── review-package.md
 └── tests/
-    ├── scenario_pos_{siman}_{seif}.lp
+    ├── scenario_pos_{siman}_{seif}.hll
     └── test_yd_{siman}_{seif}.py
 ```
 
@@ -399,24 +451,42 @@ pytest tests/integration/test_basar_bechalav.py -v
 
 ### Writing Tests for Encodings
 
-**`.lp` scenario files** (run via dashboard or `mistaber analyze`):
-```prolog
-% scenario_pos_87_3.lp — Positive test: fish with dairy is mutar in mechaber
-#include "../../mistaber/ontology/meta.lp".
-is_food(fish_item). food_cat(fish_item, parve). min_dag(fish_item).
-is_food(dairy_item). food_cat(dairy_item, chalav).
-#show status/2. #show holds/2.
+**`.hll` scenario files** (run via dashboard or `mistaber analyze`):
+
+Scenario files MUST be `.hll` (DSL-first), not raw `.lp`. They are compiled to `.lp` before execution.
+
+```hll
+%% scenario_pos_87_3.hll — Positive test: beef+milk is issur in mechaber
+%% Facts injected as scenario (not part of ontology)
+is_food(beef_steak).
+food_cat(beef_steak, beheima).
+is_food(cow_milk).
+food_cat(cow_milk, chalav).
+mixture(m1).
+contains(m1, beef_steak).
+contains(m1, cow_milk).
+
+@show holds/2.
+@show machloket/4.
 ```
 
-**`test_*.py` pytest files:**
+The dashboard test runner compiles `.hll` → `.lp`, runs via `mistaber analyze`, applies `@show` filtering, and appends xclingo derivation traces automatically.
+
+**`test_*.py` pytest files** — use `analyze()` for scenario testing, not `ask()`:
 ```python
 from pathlib import Path
 from mistaber.engine import MistaberEngine
 
-def test_yd_87_3_mechaber_permits():
-    engine = MistaberEngine(Path("mistaber/ontology"), default_world="mechaber")
-    result = engine.ask("status(fish_dairy, mutar)", world="mechaber")
-    assert result, "Mechaber should permit fish with dairy"
+def test_yd_87_3_mechaber_basar_bechalav():
+    engine = MistaberEngine(Path("mistaber/ontology"), default_world="base")
+    facts = (
+        "is_food(beef). food_cat(beef, beheima). "
+        "is_food(milk). food_cat(milk, chalav). "
+        "mixture(m1). contains(m1, beef). contains(m1, milk)."
+    )
+    result = engine.analyze(facts, world="mechaber")
+    atoms = [str(a) for a in result.get("atoms", [])]
+    assert any("issur" in a for a in atoms), "Mechaber should forbid basar bechalav"
 ```
 
 ## Git Conventions
@@ -457,10 +527,10 @@ Sessions auto-create branches: `session/{user_id}/{sanitized_name}`
 ├─────────────────────────────────────────────────────────┤
 │  Phase 2: hll-encode                                    │
 │  Same pattern: in_progress → work → pending_review → approved │
-│  Map statements to predicates, generate .lp rules       │
+│  Map statements to predicates, generate .hll rules       │
 ├─────────────────────────────────────────────────────────┤
 │  Phase 3: validate                                      │
-│  Same pattern. MUST create test files in .mistaber-artifacts/tests/ │
+│  Same pattern. MUST create .hll + test_*.py in .mistaber-artifacts/tests/ │
 │  Run: mistaber analyze, pytest tests/                   │
 ├─────────────────────────────────────────────────────────┤
 │  Phase 4: review                                        │
