@@ -1,6 +1,6 @@
 # Mistaber Roadmap
 
-> **Living Document** — Last updated: 2026-02-07
+> **Living Document** — Last updated: 2026-02-12
 > This roadmap evolves with the project. Version milestones are targets, not commitments.
 
 ---
@@ -15,7 +15,7 @@ Mistaber aims to be the **definitive formal reasoning system for computational h
 
 ---
 
-## Current State: v0.4.0 (Dashboard MVP)
+## Current State: v0.5.0-dev (DSL-First Architecture)
 
 ### Completed
 - [x] HLL compiler pipeline (parser, normalizer, type checker, emitter)
@@ -35,7 +35,7 @@ Mistaber aims to be the **definitive formal reasoning system for computational h
   - Integrated terminal with Claude Code agent (direct PTY)
   - Query executor with results display
   - Four validation views (Proof, Narrative, Side-by-Side, Diff)
-  - Monaco editor with Clingo/LP syntax highlighting
+  - Monaco editor with Clingo/LP + HLL syntax highlighting
   - GraphQL API (Strawberry/FastAPI) with real-time subscriptions
   - JWT authentication with reCAPTCHA v2
 - [x] **Docker deployment** on DigitalOcean
@@ -46,6 +46,24 @@ Mistaber aims to be the **definitive formal reasoning system for computational h
   - Lint, type-check, tests on push/PR
   - Auto-deploy to droplet on push to main
   - Docs auto-deploy to [docs.mistaber.ai](https://docs.mistaber.ai)
+- [x] **DSL-first architecture** (`dsl/` is sole source of truth)
+  - 4-stage HLL compiler: parse → normalize → type-check → emit
+  - 15 halacha-specific directives (`@sort`, `@declare`, `@enum`, `@world_def`, `@endorses`, etc.)
+  - Build pipeline compiles `.hll` → `.lp`, regenerates `base.yaml` and `meta.lp`
+  - Full ontology migration: 27 `.hll` files + 1 `.lp` passthrough
+  - `ontology/` is 100% generated output (enforced by `ontology-guard` hook)
+- [x] **Enriched Kripke semantics**
+  - `holds_via/3` provenance tracking (asserted/endorsed/inherited)
+  - `@endorses` directive for independent affirmation vs inheritance
+  - World metadata: era, endorsement mode, epistemic accessibility
+- [x] **World visualization in dashboard**
+  - Purple hexagon world nodes in force graph
+  - Directed accessible edges between worlds
+  - Tooltips with encoding notes and Hebrew labels
+  - World detail sidebar panel
+- [x] **HLL syntax highlighting** in Monaco editor
+  - Custom Monarch tokenizer with `@directive` annotation tokens
+  - `vs-dark-hll` theme with bold magenta directives
 
 ---
 
@@ -53,8 +71,11 @@ Mistaber aims to be the **definitive formal reasoning system for computational h
 
 **Target: Q1 2026**
 
-### v0.5.0 — Dashboard Polish
-- [ ] World selector with visual Kripke DAG
+### v0.5.0 — DSL-First Architecture & Dashboard Polish
+- [x] DSL-first architecture (`dsl/` sole source of truth, build pipeline)
+- [x] World visualization (hexagon nodes, accessible edges, tooltips)
+- [x] HLL syntax highlighting in Monaco editor
+- [ ] World selector with visual Kripke DAG (standalone interaction mode)
 - [ ] Query builder with autocomplete
 - [ ] Multi-user encoding sessions
 - [ ] Review/approval workflows
@@ -65,12 +86,15 @@ Mistaber aims to be the **definitive formal reasoning system for computational h
 - [ ] End-to-end tests for encoding workflow
 - [ ] Performance benchmarks for query operations
 - [ ] Fuzz testing for HLL parser
+- [ ] Build pipeline regression tests (`.hll` → `.lp` round-trip)
 
 ### v0.5.2 — Developer Experience
 - [ ] LSP (Language Server Protocol) for HLL
-- [ ] VS Code extension with syntax highlighting
+- [x] HLL syntax highlighting in Monaco editor (dashboard)
+- [ ] VS Code extension with HLL syntax highlighting (standalone)
 - [ ] Improved error messages with source locations
 - [ ] Debug mode with step-through reasoning
+- [ ] HLL auto-completion in Monaco (directive arguments, predicate names)
 
 ---
 
@@ -250,12 +274,13 @@ constraint(integrity, food_classification).
 
 ## Architecture Evolution
 
-### Current (v0.4.x)
+### Current (v0.5.x)
 ```
 User → CLI / Dashboard IDE / API → MistaberEngine → Clingo ASP
               ↓                         ↓
-    ide.mistaber.ai              Ontology (ASP only)
-    (React + GraphQL)
+    ide.mistaber.ai              dsl/*.hll (source of truth)
+    (React + GraphQL)                  ↓  build pipeline
+                                 ontology/*.lp (generated)
 ```
 
 ### Target (v0.7.x)
@@ -333,8 +358,8 @@ See [CHANGELOG.md](CHANGELOG.md) for detailed release history.
 
 | Version | Target | Theme |
 |---------|--------|-------|
-| **0.4.x** | **Current** | **Dashboard MVP, Docker deployment, CI/CD** |
-| **0.5.x** | Q1 2026 | Dashboard polish, testing, DX |
+| **0.4.x** | Complete | Dashboard MVP, Docker deployment, CI/CD |
+| **0.5.x** | **Current** | **DSL-first architecture, world viz, HLL highlighting** |
 | **0.6.x** | Q2 2026 | OWL integration, Interoperability |
 | **0.7.x** | Q2-Q3 2026 | Meta-ontology, Datalog optimization |
 | **0.8.x** | Q3 2026 | Advanced reasoning (temporal, deontic) |

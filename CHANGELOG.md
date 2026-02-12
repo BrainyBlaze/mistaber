@@ -12,6 +12,75 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Summary
+
+**DSL-first architecture milestone.** `dsl/` is now the sole source of truth for all ontology content. A 4-stage HLL compiler (`parse → normalize → type-check → emit`) compiles `.hll` source files into `.lp` output in `ontology/`. The predicate registry (`base.yaml`) is auto-generated from `@declare`, `@sort`, and `@enum` directives — never edited manually. Enriched Kripke semantics add provenance tracking (`holds_via/3`), endorsement modes, and world metadata. The dashboard now visualizes worlds as hexagon nodes with accessible edges and encoding notes.
+
+### Added
+
+- **HLL compiler pipeline rewrite** — 4-stage compilation with 15+ directives
+  - `grammar.lark` extended with `@sort`, `@subsort`, `@declare`, `@enum`, `@world_def`, `@endorses`, `@interprets`, `@interpretation`, `@show`, `@encoding_note`, `@constraint`, `@makor`, `@madrega`, `@rule`, `@world`
+  - Arithmetic expressions and `#count`/`#max`/`#min`/`#sum` aggregates
+  - Compiler stages: `parser.py`, `normalizer.py`, `type_checker.py`, `emitter.py`
+  - Warnings-first type checker (undeclared predicates, arity mismatches, invalid enums, missing `@makor` → warnings; structural errors → hard errors)
+- **Build pipeline** (`dsl/build.py`)
+  - `BuildManifest`: collects directives across `.hll` files with provenance
+  - `YAMLMerger`: merges manifest into `base.yaml` atomically
+  - `.lp` passthrough for asprin syntax (`preferences.lp`) with naming conflict detection
+  - `LAYER_ORDER`: schema → base → worlds → engine → interpretations → corpus
+- **Enriched Kripke semantics**
+  - `holds_via/3` (asserted/endorsed/inherited modes)
+  - `holding_strength/3`, `inheritance_source/3`
+  - `@endorses` directive for independent affirmation vs mere inheritance
+  - `@world_def` with era, endorsement_mode metadata
+- **Full ontology migration to `.hll`** (27 `.hll` + 1 `.lp` passthrough)
+  - `schema/` (3): sorts, constraints, disjointness
+  - `base/` (7): context, issur_types, madrega, shiur, status, substance, temporal
+  - `worlds/` (9): base, mechaber, rema, gra, ashk_ah, ashk_mb, sefardi_yo, kripke_rules
+  - `engine/` (4+1): safek, priorities, interpretations, policy + preferences.lp
+  - `interpretations/` (2): shach, taz
+  - `corpus/` (3): yd_87/base, yd_89/base, yd_89/seif_1
+- **Dashboard: world node visualization**
+  - GraphQL types: `WorldNodeGQL`, `ProvenanceEntryGQL`, encoding notes, `sourceFile`
+  - Force graph: purple hexagon world nodes, directed accessible edges, tooltips with encoding notes and Hebrew labels
+  - Sidebar: world detail panel (era, endorsement mode, awareOf)
+  - Legend: world hexagon + accessible edge entries
+- **Monaco editor: HLL syntax highlighting**
+  - Custom `hll` language with Monarch tokenizer extending clingo/ASP
+  - 15 `@directive` keywords highlighted as bold magenta annotations
+  - Custom `vs-dark-hll` theme with token-level color rules
+  - Bracket highlighting for `[enum, values]` in gold
+- **Skills & documentation updates**
+  - `using-mistaber`: DSL-first workflow section, directive reference, "never write to ontology/" rule
+  - `hll-encode`: 8-phase encoding guide, directive selection decision tree
+  - `hll-syntax.md`: complete 361-line directive reference for all 15 directives
+  - `validate`/`commit`: updated for `dsl/` → `ontology/` pipeline
+  - `CLAUDE.md`: DSL-first rules, `ontology-guard` hook documentation
+
+### Changed
+
+- `ontology/` is now 100% generated output — never edited directly
+- `base.yaml` predicate registry is auto-generated from `@declare`/`@sort`/`@enum` directives
+- `ontology-guard` hook blocks direct writes to `ontology/`
+- Build pipeline regenerates `meta.lp` from `base.yaml` on every build
+
+### Formal Specification Changes
+
+- **Enriched Provenance Tracking**:
+  - `holds_via(Prop, World, Mode)` where Mode ∈ {asserted, endorsed, inherited}
+  - `holding_strength(Prop, World, Strength)` for graduated belief
+  - `inheritance_source(Prop, World, SourceWorld)` for provenance chains
+
+- **Endorsement Semantics**:
+  - `@endorses(World, Atom)` → `asserts(World, Atom)` with `holds_via(Atom, World, endorsed)`
+  - Distinguished from inheritance: endorsed propositions are independently affirmed
+  - Enables tracking whether an authority actively holds a position vs passively inherits it
+
+- **World Metadata**:
+  - `world_era(World, Era)` — temporal period (e.g., rishonim, acharonim)
+  - `world_endorsement_mode(World, Mode)` — how the authority typically adopts positions
+  - `world_aware_of(World, OtherWorld)` — epistemic accessibility (who knows of whom)
+
 ---
 
 ## [0.4.0] - 2026-02-07
