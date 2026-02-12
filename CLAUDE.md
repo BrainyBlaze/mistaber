@@ -466,8 +466,8 @@ mixture(m1).
 contains(m1, beef_steak).
 contains(m1, cow_milk).
 
-@show holds/2.
-@show machloket/4.
+@show(holds/2)
+@show(machloket/4)
 ```
 
 The dashboard test runner compiles `.hll` → `.lp`, runs via `mistaber analyze`, applies `@show` filtering, and appends xclingo derivation traces automatically.

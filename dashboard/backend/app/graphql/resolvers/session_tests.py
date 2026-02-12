@@ -397,11 +397,11 @@ def _compile_hll_to_lp(hll_path: Path) -> str:
 
 
 def _parse_show_directives_hll(file_path: Path) -> List[Tuple[str, int]]:
-    """Parse @show pred/arity. directives from an .hll file."""
+    """Parse @show(pred/arity) directives from an .hll file."""
     try:
         content = file_path.read_text(encoding="utf-8")
         return [
-            (m.group(1), int(m.group(2))) for m in re.finditer(r"@show\s+(\w+)/(\d+)\s*\.", content)
+            (m.group(1), int(m.group(2))) for m in re.finditer(r"@show\((\w+)/(\d+)\)", content)
         ]
     except Exception:
         return []

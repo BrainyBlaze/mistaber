@@ -370,9 +370,9 @@ For each test group (positive, negative, machloket), generate a standalone `.hll
 Every `.hll` scenario file **MUST** include `@show` directives to filter output to only the relevant derived atoms. Without `@show`, the solver dumps **all** 700+ atoms from the full ontology, making output unreadable.
 
 **Rules for `@show` directives:**
-1. Always include `@show holds/2.` — this is the primary conclusion predicate
-2. Add `@show` for any domain-specific derived predicates being tested (e.g., `is_beheima_chalav_mixture/1`, `sakana/1`)
-3. Add `@show machloket/4.` if testing machloket scenarios
+1. Always include `@show(holds/2)` — this is the primary conclusion predicate
+2. Add `@show` for any domain-specific derived predicates being tested (e.g., `@show(is_beheima_chalav_mixture/1)`, `@show(sakana/1)`)
+3. Add `@show(machloket/4)` if testing machloket scenarios
 4. Do NOT show base facts like `food/1`, `food_type/2`, `mixture/1`, `contains/2` — these are inputs, not conclusions
 5. Place `@show` directives at the **end** of the file, after all facts and rules
 
@@ -392,9 +392,9 @@ contains(beef_milk_mix, cow_milk).
 %% Expected: holds(issur(achiila,beef_milk_mix,d_oraita),mechaber) should be derivable
 
 %% === Output filter — show only derived conclusions ===
-@show holds/2.
-@show is_beheima_chalav_mixture/1.
-@show machloket/4.
+@show(holds/2)
+@show(is_beheima_chalav_mixture/1)
+@show(machloket/4)
 ```
 
 **Expected clean output (~20 atoms instead of 700+):**
@@ -650,7 +650,7 @@ Before requesting human approval, verify:
 - [ ] `validation-report-YD-{siman}-{seif}.md` in `.mistaber-artifacts/`
 - [ ] At least one `.hll` scenario file in `.mistaber-artifacts/tests/`
 - [ ] At least one `test_*.py` file in `.mistaber-artifacts/tests/`
-- [ ] All `.hll` test files include `@show` directives (at minimum `@show holds/2.`)
+- [ ] All `.hll` test files include `@show` directives (at minimum `@show(holds/2)`)
 - [ ] All test files are syntactically valid and runnable
 
 ### Test Results
