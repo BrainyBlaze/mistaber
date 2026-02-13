@@ -1,8 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 
-% === Packages ===
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,shadows,backgrounds}
@@ -10,20 +10,18 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{xcolor}
-\usepackage{hyperref}
+\usepackage[hypertexnames=false]{hyperref}
 \usepackage{cleveref}
 \usepackage{enumitem}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
-\usepackage{placeins}  % \FloatBarrier to prevent floats drifting across sections
+\usepackage{placeins}
 
-% === Custom Commands ===
-\newcommand{\mistaber}{\textsc{Mistaber}}
-\newcommand{\hll}{\textsc{HLL}}
-\newcommand{\asp}{\textsc{ASP}}
-\newcommand{\clingo}{\textsc{Clingo}}
+\newcommand{\mistaber}{\textup{\textsc{Mistaber}}}
+\newcommand{\hll}{\textup{\textsc{HLL}}}
+\newcommand{\asp}{\textup{\textsc{ASP}}}
+\newcommand{\clingo}{\textup{\textsc{Clingo}}}
 
-% === Theorem Environments ===
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}[section]
 \newtheorem{example}{Example}[section]
@@ -33,7 +31,6 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 
-% === Listings Style for ASP ===
 \lstdefinelanguage{ASP}{
   keywords={not},
   morekeywords={[2]show,defined,const},
@@ -52,8 +49,6 @@
   numbers=left,
   numberstyle=\tiny\color{gray}
 }
-
-% === Document Info ===
 \title{\mistaber: It Stands to Reason\\[0.5em]
 \large Kripke Semantics and Answer Set Programming for\\
 Multi-Authority Normative Reasoning in Computational Halacha}
@@ -68,18 +63,16 @@ Multi-Authority Normative Reasoning in Computational Halacha}
   \texttt{asher@brainyblaze.com}
 }
 
-\date{\today}
+\date{February 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-% Abstract goes here (~200 words)
 \input{sections/00-abstract}
 \end{abstract}
 
-% === Main Sections ===
 \input{sections/01-introduction}
 \input{sections/02-background}
 \input{sections/03-symbolic-ai}
@@ -90,15 +83,14 @@ Multi-Authority Normative Reasoning in Computational Halacha}
 \input{sections/08-future-work}
 \input{sections/09-conclusion}
 
-% === Bibliography ===
 \bibliographystyle{plain}
 \bibliography{references}
 
-% === Appendices ===
 \appendix
 \input{appendices/A-glossary}
 \input{appendices/B-predicates}
 \input{appendices/C-proofs}
 \input{appendices/D-grammar}
 
+\typeout{get arXiv to do 4 passes: Label(s) may have changed. Rerun}
 \end{document}
