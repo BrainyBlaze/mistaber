@@ -30,10 +30,17 @@ LLMs fail on every requirement for rigorous normative reasoning.
 We elaborate on the most critical limitations (summarized in \Cref{tab:llm-limitations}):
 
 \paragraph{Non-Determinism}
-Normative systems require that identical queries yield identical answers.
-LLMs are inherently stochastic; even with temperature=0, implementation
-details cause variance. A user asking the same question twice should not
-receive contradictory rulings.
+A computational system for normative reasoning must be \emph{reproducible}:
+given the same encoded knowledge base and the same query, it must produce the
+same answer every time. This is a property of the \emph{system}, not a claim
+about the underlying legal tradition---halachic answers can and do change over
+time as circumstances evolve, new authorities weigh in, or exceptional
+situations (\emph{hora'at sha'ah}) demand temporary rulings. But the
+\emph{computational tool} must not introduce variance of its own: a user
+querying the same encoded world with the same question must receive a
+consistent answer. LLMs are inherently stochastic; even with temperature=0,
+implementation details cause variance, making reproducibility unattainable
+in principle.
 
 \paragraph{Lack of World Models}
 \mistaber{} maintains explicit world states---which authorities the user follows,
@@ -76,7 +83,7 @@ about the \emph{absence} of information.
 \toprule
 \textbf{Requirement} & \textbf{LLM+RAG Failure Mode} \\
 \midrule
-Determinism & Temperature variance, prompt sensitivity---same question yields different answers \\
+Reproducibility & Temperature variance, prompt sensitivity---same encoded query yields different answers \\
 \addlinespace
 Context capacity & Full reasoning chain (sources $\to$ principles $\to$ application) exceeds any context window \\
 \addlinespace
@@ -101,7 +108,7 @@ Combinatorial retrieval & Multi-factor queries (substance + temperature + vessel
 Symbolic AI offers what LLMs cannot:
 
 \begin{itemize}
-  \item \textbf{Determinism}: Same query, same answer, every time
+  \item \textbf{Reproducibility}: Same encoded knowledge base and query, same answer, every time
   \item \textbf{Auditability}: Every conclusion traces to explicit rules and sources
   \item \textbf{Formal verification}: Provable soundness, completeness, termination
   \item \textbf{Explicit world models}: Multi-authority states maintained precisely
@@ -113,8 +120,17 @@ We argue this is a \emph{feature}, not a bug. The encoding process forces
 careful analysis of sources, reveals ambiguities, and produces a verifiable
 artifact. The human effort invested creates a knowledge base that can be
 formally reasoned about, extended, and critiqued---unlike an opaque neural
-network.
+network. Indeed, the encoding process is itself a form of jurisprudence:
+the encoder must decide what the relevant ``event'' is (which features of
+a situation are legally decisive), how to map halachic concepts to formal
+predicates, and which distinctions matter~\cite{deleuze1994difference}.
+This creative, interpretive work cannot be eliminated---it \emph{is} the
+scholarly contribution that formal verification then checks.
 
 \mistaber{} does not preclude LLM assistance in the encoding process or in
-explaining results to users. Our argument is narrower: the \emph{reasoning
-engine} must be symbolic to provide the guarantees normative systems require.
+explaining results to users. Our argument is narrower and more precise: the
+\emph{reasoning engine} must be symbolic to provide the guarantees normative
+systems require. Symbolic methods provide the \emph{verification substrate}---
+determinism, provenance, formal properties---while the \emph{jurisprudential
+act} of encoding remains an irreducibly human, creative enterprise. The two
+are complementary, not competing.

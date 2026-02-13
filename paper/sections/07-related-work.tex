@@ -279,12 +279,85 @@ interpretive tradition---while preserving the essential plurality of
 valid positions.
 
 %==============================================================================
+\subsection{Legal Philosophy and the Jurisprudential Turn}
+\label{sec:related-juris}
+%==============================================================================
+
+A distinct tradition in legal philosophy challenges the assumptions shared by
+the computational systems discussed above---not their technical mechanisms,
+but their picture of what law \emph{is}.
+
+\paragraph{Deleuze: Difference, Repetition, and Legal Creativity.}
+Deleuze's \emph{Difference and Repetition}~\cite{deleuze1994difference}
+argues that legal application is never mere subsumption of facts under
+categories---what Deleuze calls the ``representational image of thought.''
+Every ``repetition'' of a rule in a new case happens under new conditions,
+producing difference: new meanings, new precedents, new implications.
+In interviews, Deleuze explicitly privileges jurisprudence over ``the law,''
+arguing that ``it's jurisprudence, ultimately, that creates law'' by working
+through singularities---particular cases that resist reduction to general
+categories~\cite{deleuze1995negotiations}.
+
+Applied to computational law, this critique targets all rule-based systems
+equally: they formalize the \emph{products} of legal reasoning (determinate
+rules and categories) but not the \emph{generative process} by which those
+products emerge from encounter with new cases. This is not a defect unique
+to any system but a structural limitation of formalization itself.
+
+\paragraph{The Event and Legal Category Formation.}
+Deleuze's theory of the event~\cite{deleuze1990logic} has been applied to
+legal theory by Mussawir~\cite{mussawir2011jurisdiction}, who argues that
+jurisdiction is constituted through events rather than pre-existing as a
+container for them. Lefebvre~\cite{lefebvre2008image} extends this analysis,
+showing how Deleuze's concept of the ``image of thought'' applies to legal
+reasoning: the categories through which law apprehends reality are not
+neutral descriptions but active constructions that determine what counts
+as legally relevant.
+
+For halacha, this resonates powerfully: when the poskim debated whether
+electricity constitutes ``fire'' (\emph{eish}), ``building'' (\emph{boneh}),
+or a sui generis category, they were not discovering a pre-existing
+classification but \emph{constituting} the event in legal terms. Each
+classification produces different normative consequences, and the debate
+itself generates new halachic knowledge.
+
+\paragraph{Implications for Computational Halacha.}
+Drawing on Deleuze's broader philosophy of
+difference~\cite{deleuze1994difference}, scholars of law have distinguished
+between ``major jurisprudence'' (application of existing rules within
+established categories) and ``minor jurisprudence'' (creation of new legal
+concepts through encounter with singular
+cases)~\cite{lefebvre2008image,desutter2012deleuze}. Computational systems
+excel at major jurisprudence: given encoded rules, they derive conclusions
+with formal guarantees. Minor jurisprudence---the creative work of deciding
+what new events mean for existing categories---remains irreducibly human.
+
+\mistaber{} is designed with this distinction in mind. The formal engine
+handles major jurisprudence (derivation, inheritance, conflict detection),
+while the human-in-the-loop encoding pipeline (\Cref{sec:system-encoding-act})
+acknowledges that minor jurisprudence---deciding what the event is, which
+features matter, which predicates to use---cannot be automated. The
+interpretation layer (\Cref{sec:system-interp}), with its rule-level
+\texttt{adds\_condition} and \texttt{expands\_scope} predicates, provides
+a formal vocabulary for representing the products of minor jurisprudence
+after human scholars have performed the creative work.
+
+\paragraph{Gap Addressed by Mistaber.}
+No existing computational legal system explicitly addresses the
+jurisprudential critique. Systems either ignore it (treating formalization
+as transparent) or are paralyzed by it (concluding that formal methods
+are inappropriate for law). Mistaber takes a third path:
+\emph{jurisprudential self-awareness}---formal methods with explicit
+acknowledgment of their epistemological scope, designed to support rather
+than replace the living tradition of halachic reasoning.
+
+%==============================================================================
 \subsection{Synthesis: Mistaber's Unique Position}
 \label{sec:related-synthesis}
 %==============================================================================
 
 Table~\ref{tab:related-comparison} situates Mistaber relative to representative
-systems from each research tradition across five dimensions critical for
+systems from each research tradition across six dimensions critical for
 modeling halakhic reasoning. Mistaber uniquely combines capabilities that
 exist separately in prior work:
 
@@ -312,6 +385,13 @@ valid positions, not a selection from them.
 reflect the epistemological commitments of halacha: interpretive continuity,
 multiple valid positions, and authority derived from learning rather than
 legislation.
+
+\item \textbf{Jurisprudential self-awareness}: Mistaber explicitly
+distinguishes between its formal outputs (derivations from encoded rules)
+and the living tradition those rules represent, acknowledging that
+encoding is itself an interpretive act subject to scholarly review.
+This distinguishes Mistaber from systems that treat formalization as
+epistemologically transparent.
 \end{enumerate}
 
 \begin{table}[htbp]
@@ -319,30 +399,30 @@ legislation.
 \caption{Comparison of Mistaber with related systems across key dimensions}
 \label{tab:related-comparison}
 \small
-\begin{tabular}{lccccc}
+\begin{tabular}{lcccccc}
 \toprule
-\textbf{System/Approach} & \textbf{Multi-Auth.} & \textbf{Inherit.} & \textbf{Prov.} & \textbf{Plur.} & \textbf{Relig.} \\
+\textbf{System/Approach} & \textbf{Multi-Auth.} & \textbf{Inherit.} & \textbf{Prov.} & \textbf{Plur.} & \textbf{Relig.} & \textbf{Juris.} \\
 \midrule
-\multicolumn{6}{l}{\textit{Computational Law}} \\
-LegalRuleML~\cite{athan2013} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
-LKIF-Core~\cite{hoekstra2007} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
-ASPIC+~\cite{modgil2014aspic} & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+\multicolumn{7}{l}{\textit{Computational Law}} \\
+LegalRuleML~\cite{athan2013} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+LKIF-Core~\cite{hoekstra2007} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+ASPIC+~\cite{modgil2014aspic} & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} \\
 \midrule
-\multicolumn{6}{l}{\textit{Deontic Logic}} \\
-I/O Logic~\cite{makinson2000} & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} \\
-DDL + ASP~\cite{governatori2024asp} & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+\multicolumn{7}{l}{\textit{Deontic Logic}} \\
+I/O Logic~\cite{makinson2000} & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+DDL + ASP~\cite{governatori2024asp} & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} \\
 \midrule
-\multicolumn{6}{l}{\textit{ASP Legal Systems}} \\
-s(LAW)~\cite{arias2024slaw} & \textcolor{gray}{--} & \checkmark & \checkmark & $\sim$ & \textcolor{gray}{--} \\
-PROLEG~\cite{satoh2010proleg} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
-Deontic ASP~\cite{hatschka2023deontic} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+\multicolumn{7}{l}{\textit{ASP Legal Systems}} \\
+s(LAW)~\cite{arias2024slaw} & \textcolor{gray}{--} & \checkmark & \checkmark & $\sim$ & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+PROLEG~\cite{satoh2010proleg} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} \\
+Deontic ASP~\cite{hatschka2023deontic} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} \\
 \midrule
-\multicolumn{6}{l}{\textit{Computational Judaica}} \\
-Bar-Ilan Responsa~\cite{responsa2020} & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \checkmark \\
-Sefaria~\cite{sefaria2017} & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \checkmark \\
-Talmudic Logic~\cite{gabbay2019talmudic} & $\sim$ & \textcolor{gray}{--} & \textcolor{gray}{--} & $\sim$ & \checkmark \\
+\multicolumn{7}{l}{\textit{Computational Judaica}} \\
+Bar-Ilan Responsa~\cite{responsa2020} & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} \\
+Sefaria~\cite{sefaria2017} & \textcolor{gray}{--} & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} & \checkmark & \textcolor{gray}{--} \\
+Talmudic Logic~\cite{gabbay2019talmudic} & $\sim$ & \textcolor{gray}{--} & \textcolor{gray}{--} & $\sim$ & \checkmark & \textcolor{gray}{--} \\
 \midrule
-\textbf{Mistaber} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\textbf{Mistaber} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
 \bottomrule
 \end{tabular}
 \vspace{1ex}
@@ -352,11 +432,14 @@ Talmudic Logic~\cite{gabbay2019talmudic} & $\sim$ & \textcolor{gray}{--} & \text
 Inherit.~= Ontological inheritance;
 Prov.~= Provenance tracking;
 Plur.~= Preserves pluralism (no forced resolution);
-Relig.~= Religious law support.
+Relig.~= Religious law support;
+Juris.~= Jurisprudential self-awareness (distinguishes encoded from living law).
 \checkmark~= supported; $\sim$~= partial; \textcolor{gray}{--}~= not supported.
 \end{table}
 
 This combination enables Mistaber to model halakhic reasoning with a
 fidelity not achievable by adapting systems designed for statutory law,
 general argumentation, or text retrieval.
+
+\FloatBarrier
 

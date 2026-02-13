@@ -403,7 +403,12 @@ parent block inheritance uniformly.
 \end{proof}
 
 \paragraph{Machloket (Disagreement)}
-When authorities disagree, both positions coexist:
+When authorities disagree, both positions coexist---a direct
+formalization of the \emph{elu v'elu} principle
+(\Cref{sec:background-halacha}). Rather than resolving disagreement,
+the Kripke semantics preserves it as a structural feature: each world
+is internally consistent, and cross-world queries reveal the full
+landscape of authoritative positions:
 
 \begin{lstlisting}[language=ASP, caption={Machloket representation}]
 % Mechaber prohibits fish with dairy (sakana - health danger)
@@ -420,6 +425,15 @@ asserts(rema, heter(achiila, M)) :-
 ?- holds(issur(achiila, fish_milk, sakana), mechaber).  % true
 ?- holds(heter(achiila, fish_milk), rema).              % true
 \end{lstlisting}
+
+The Kripke model thus captures what the tradition has long articulated:
+disagreement among authorities is not a failure of the system but a
+reflection of the multi-dimensionality of halachic reasoning. Different
+poskim may emphasize different features of the same situation, reason
+from different principles, or address different practical contexts. The
+formal system preserves all of these positions and their provenance,
+enabling users to explore the \emph{full topology of disagreement}
+rather than being presented with a single flattened answer.
 
 \subsection{Interpretation Layer}
 \label{sec:system-interp}
@@ -477,6 +491,24 @@ This interpretation layer provides finer-grained control than world inheritance:
 a user can query a world with or without specific interpretive overlays, enabling
 exploration of ``What if we follow Mechaber but accept Shach's reading?'' without
 constructing entirely new worlds.
+
+\paragraph{Interpretation as Event Re-specification}
+The interpretation layer captures a phenomenon that Deleuze identifies as
+central to jurisprudence~\cite{deleuze1994difference}: when the Shach adds
+the condition \texttt{cooked\_together} to the Mechaber's fish-dairy
+prohibition, he is not merely restricting a rule---he is \emph{re-specifying
+the event}. The Mechaber's ruling treats ``fish combined with dairy'' as the
+legally salient event; the Shach argues that the salient event is narrower:
+``fish \emph{cooked} with dairy.'' Each interpretation selects different
+features of the physical situation as legally decisive, producing different
+normative conclusions from the same source material.
+
+This is precisely the pattern Deleuze describes: disagreements among
+authorities often reflect not ``who reasons better'' but \emph{which features
+of the event are treated as essential}---different ways the event gets legally
+expressed. Our three interpretation predicates (\texttt{adds\_condition},
+\texttt{removes\_condition}, \texttt{expands\_scope}) formalize the three
+fundamental moves by which commentators re-specify events at rule granularity.
 
 \subsection{Safek Calculus}
 \label{sec:system-safek}
@@ -600,3 +632,72 @@ authority-specific stringencies.
 \caption{Safek resolution flowchart. Double-doubt (sfek sfeika) immediately permits; single doubt resolution depends on normative level (d'oraita always strict) and world-specific policy for rabbinic matters.}
 \label{fig:safek-flow}
 \end{figure}
+
+\FloatBarrier
+
+\subsection{The Encoding Act: Formalization as Jurisprudence}
+\label{sec:system-encoding-act}
+
+We have so far described \mistaber{} as though the ontology simply \emph{is}
+the halacha it encodes. But the relationship between source texts and formal
+predicates is not transparent: encoding halachic rules requires interpretive
+decisions at every step. We make this explicit because it bears on the
+epistemological status of the system's outputs.
+
+\paragraph{What Encoding Decides}
+When formalizing Yoreh De'ah 87:3 (fish with dairy), the encoder must decide:
+
+\begin{enumerate}
+  \item \textbf{Event identification}: Is the legally salient event ``fish
+    combined with dairy'' (a mixture question) or ``consumption of fish in
+    proximity to dairy'' (a practice question)? The choice determines which
+    predicates are used (\texttt{is\_mixture/1} vs.\ \texttt{achiila/2}).
+
+  \item \textbf{Feature selection}: Does the temperature of the dairy matter?
+    Is the species of fish relevant? Which physical features enter the formal
+    representation?
+
+  \item \textbf{Category assignment}: Is the prohibition classified as
+    \texttt{issur\_achiila} (eating) or \texttt{sakana} (danger)?
+    Different authorities disagree, and the encoder must represent this
+    disagreement rather than resolve it.
+
+  \item \textbf{Boundary cases}: Does ``fish'' include shellfish (already
+    prohibited independently)? Does ``dairy'' include non-animal milk
+    substitutes? The ontology's sort hierarchy encodes these decisions.
+\end{enumerate}
+
+Each decision is an instance of what Deleuze calls ``specifying the
+problem''~\cite{deleuze1994difference}: the encoder does not merely
+\emph{apply} categories but \emph{constitutes} the legally legible event
+from the source material. Different encoders, reading the same texts, might
+produce different but equally defensible formalizations.
+
+Some halachic topics illustrate this at a structural level. The problem of
+\emph{agunot} (women unable to obtain a religious divorce) has driven poskim
+to develop not just case-by-case remedies but structural innovations---prenuptial
+agreements, communal sanctions, expanded evidentiary rules---treating the
+situation as what Deleuze would call a ``problem-field'' requiring new legal
+concepts rather than mere application of existing ones. Encoding such a domain
+would require not just new predicates but a rethinking of the ontology's
+architecture.
+
+\paragraph{Implications for System Outputs}
+This means that \mistaber{}'s outputs---``holds(issur(achiila, M, sakana),
+mechaber)''---should be read as: \emph{given our encoding of the Mechaber's
+position, this prohibition is derivable with these sources}. The formal
+guarantees (soundness, completeness, termination) apply to the
+\emph{encoded representation}, not to the halachic tradition directly.
+The provenance mechanism (\texttt{makor/2}) ensures that every derivation
+traces to cited sources, enabling scholars to audit both the logical
+inference \emph{and} the encoding decisions that produced the formal
+representation.
+
+\paragraph{Encoding as Collaborative Scholarship}
+We design the encoding workflow (\Cref{sec:evaluation}) as a human-in-the-loop
+process with mandatory checkpoints precisely because encoding is not a
+mechanical translation. The five-phase pipeline (corpus preparation, HLL
+encoding, validation, review, commit) ensures that encoding decisions are
+documented, reviewed by domain experts, and versioned---treating
+formalization as a scholarly contribution subject to peer review, not an
+automated extraction.

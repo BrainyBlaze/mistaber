@@ -44,6 +44,49 @@ Technical enhancements would significantly expand Mistaber's utility:
     \item \textbf{Visual explanations:} Generating derivation trees showing inference chains, Venn diagrams for category relationships, and interactive visualizations of machlokot structures.
 \end{itemize}
 
+\subsection{Enriched Machloket Analysis}
+\label{sec:future-machloket}
+
+The current machloket detection identifies \emph{that} authorities disagree
+but not \emph{on what dimension} they disagree. Halachic tradition has its
+own rich framework for understanding the structure of disagreement: different
+authorities may be emphasizing different features of a situation (analogous
+to different projections of the same higher-dimensional object), addressing
+different levels of practical application (ideal vs.\ post-facto, normative
+vs.\ exceptional), or reasoning from different foundational principles.
+
+Future work could enrich the machloket representation with \emph{dimensional
+analysis}:
+
+\begin{itemize}
+    \item \textbf{Feature-based disagreement:} Authorities agree on the
+    general rule but disagree on which physical features trigger it.
+    The Mechaber and Shach agree that fish-dairy combinations can pose
+    danger, but disagree on whether cooking is a necessary condition.
+    This is a disagreement about \emph{event specification}, not about
+    the underlying principle.
+
+    \item \textbf{Level-based disagreement:} Authorities agree on the
+    ideal ruling (\emph{lechatchila}) but disagree on post-facto
+    application (\emph{bediavad}) or under exigent circumstances
+    (\emph{sha'at hadchak}). The system's existing context parameter
+    (\texttt{ctx\_normal}, \texttt{ctx\_hefsed}, \texttt{ctx\_shaat\_hadchak})
+    partially captures this, but a richer model could classify
+    disagreements by which \emph{level} of application they address.
+
+    \item \textbf{Principle-based disagreement:} Authorities apply
+    different foundational reasoning---one relies on textual analysis
+    (\emph{drash}), another on received tradition (\emph{kabbalah}),
+    another on logical inference (\emph{sevara}). Tracking the
+    \emph{reasoning modality} behind each ruling would enable a
+    structured comparison of not just conclusions but methodologies.
+\end{itemize}
+
+Such analysis would move machloket detection from binary
+(``these worlds disagree'') to structured (``these worlds disagree on
+feature X at level Y using methodology Z'')---better reflecting how
+the tradition itself understands the topology of legitimate disagreement.
+
 \subsection{Integration Opportunities}
 \label{sec:future-integration}
 
@@ -59,6 +102,64 @@ Connecting Mistaber with existing scholarly infrastructure amplifies its value:
     \item \textbf{Comparative legal studies:} Cross-system analysis with Islamic fiqh (which shares casuistic methodology), constitutional interpretation, and other legal traditions employing precedent-based reasoning.
 \end{itemize}
 
+\subsection{Event-Driven Ontology Evolution}
+\label{sec:future-event}
+
+The Deleuzian analysis of \Cref{sec:background-juris,sec:related-juris}
+points toward a research program for modeling how halachic categories
+evolve in response to novel events.
+
+\paragraph{Ontology Extension Protocols}
+The current ontology defines 29 sorts and 69 predicates as a fixed
+vocabulary. When genuinely novel events arrive---laboratory-grown meat,
+brain-computer interfaces, algorithmic financial instruments---they may
+require \emph{new sorts} that do not map to existing categories. A future
+version of \mistaber{} could support formal protocols for ontology
+extension: proposing new predicates, validating their consistency with
+existing axioms, and tracking the provenance of the extension itself
+(which authority motivated it, which source texts justify it).
+
+\paragraph{Repetition with Difference: Enriched Inheritance}
+Our current inheritance semantics treats world inheritance as identity
+propagation: $\mathit{holds}(P, W_{\mathit{child}})$ carries the same
+atom from parent to child. A richer model could treat inheritance as
+\emph{affirmation}---recording that an authority \emph{re-affirms} a
+position in a new context, with metadata capturing the era, the
+awareness of competing positions, and the practical implications. This
+would distinguish between ``inherits by default (never considered the
+question)'' and ``actively endorses after deliberation''---a distinction
+that matters in practice when assessing the weight of a ruling.
+
+\paragraph{Event Detection and Category Pressure}
+A long-term goal is modeling the \emph{pressure} that novel events exert
+on existing categories. When a new food technology appears, the system
+could identify which existing sort boundaries are stressed (e.g., ``is
+lab-grown meat \texttt{beheima}?''), flag the category as under-determined,
+and present the available analogical arguments to human scholars for
+resolution. This would formalize the process Deleuze describes as the
+event ``forcing'' new distinctions~\cite{deleuze1994difference}, providing
+computational support for---not replacement of---jurisprudential creativity.
+
+This program resonates with Simondon's theory of
+individuation~\cite{simondon2020individuation}: halachic categories are
+not fixed essences but \emph{metastable} configurations---temporarily
+stable structures that can undergo ``phase transitions'' when genuinely
+novel events supply sufficient energy to reorganize category boundaries.
+For Simondon, relations are ontologically prior to the individuals they
+relate: a food item's halachic identity is not an intrinsic essence but
+emerges from its \emph{relations}---to cooking processes, to other foods,
+to the vessels that contain it, to the community that consumes it.
+The passage from ``fish combined with dairy'' (Mechaber's broad framing)
+to ``fish \emph{cooked} with dairy'' (Shach's narrowed framing) is a
+small-scale individuation: new awareness (that the danger may depend on
+the \emph{relation} of cooking) reorganizes the category boundary.
+Larger-scale individuation occurs when entirely new sorts emerge---as
+when the poskim debated whether electricity constitutes \emph{eish},
+\emph{boneh}, or a sui generis category. A system designed for
+metastability would treat its ontology as a living structure that flags
+its own pressure points, rather than a fixed schema that must be
+manually revised.
+
 \subsection{Limitations and Ethical Considerations}
 \label{sec:future-limitations}
 
@@ -67,7 +168,15 @@ We emphasize several important limitations and ethical considerations:
 \begin{itemize}
     \item \textbf{Not a substitute for rabbinic authority:} \mistaber{} is a research tool for analyzing the \emph{structure} of halachic reasoning, not a replacement for consultation with qualified poskim. The system encodes our interpretation of sources, which may differ from authoritative readings. Users seeking practical halachic guidance should consult their rabbi.
 
-    \item \textbf{Encoding bias:} All formalizations reflect choices by the encoders---which sources to include, how to resolve ambiguities, which interpretations to prioritize. We have attempted to document these choices, but users should be aware that alternative encodings are possible and legitimate.
+    \item \textbf{Encoding is interpretation:} Every formalization reflects
+    interpretive choices by the encoders---which features of a situation are
+    treated as legally decisive, how ambiguities are resolved, which readings
+    of contested texts are adopted (\Cref{sec:system-encoding-act}). We have
+    designed the system with explicit provenance tracking and human review
+    checkpoints to make these choices transparent and auditable, but users
+    should understand that \mistaber{}'s outputs represent derivations from
+    a \emph{particular encoding} of halachic sources, not from the sources
+    themselves. Alternative encodings are possible and legitimate.
 
     \item \textbf{Domain limitations:} The current implementation covers only a small fraction of halacha (Yoreh De'ah 87). Results in this domain should not be extrapolated to other areas without careful analysis of whether the formal model transfers.
 
