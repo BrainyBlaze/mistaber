@@ -288,6 +288,7 @@ async def session_terminal_websocket(websocket: WebSocket, session_id: str, toke
         "MISTABER_SESSION_ID": session_id,
         "MISTABER_API_TOKEN": api_token,
         "MISTABER_API_BASE": "http://localhost:8001",
+        "WORKTREE_PATH": worktree_path or "",
     }
 
     # Spawn Claude CLI directly via PTY
