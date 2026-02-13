@@ -1,9 +1,12 @@
 /**
  * FileExplorer - Multi-root project file browser.
  *
- * Shows 5 collapsible root sections:
- * - Ontology, Corpus, DSL, Engine (static, always visible)
- * - Session Artifacts (dynamic, visible when a session is selected)
+ * When a session is active, shows 2 sections:
+ * - Session Files (full worktree mistaber/ tree via worktree:<wt>/)
+ * - Artifacts (.mistaber-artifacts/ directory)
+ *
+ * When no session is active, shows 4 static sections:
+ * - Ontology, Corpus, DSL, Engine (from main repo)
  *
  * Data comes from the ontologyFiles GraphQL query with root parameter.
  */
@@ -20,17 +23,6 @@ import { Skeleton } from "@/components/ui/skeleton"
 import {
   ChevronRight,
   ChevronDown,
-  Folder,
-  FolderOpen,
-  FileText,
-  FileCode,
-  AlertCircle,
-  RefreshCw,
-  Package,
-  Brain,
-  BookOpen,
-  Code2,
-  Cog,
 } from "lucide-react"
 import { useOntologyFiles } from "@/hooks/useGraphQL"
 import { useDashboardStore } from "@/stores/dashboardStore"
@@ -83,21 +75,16 @@ function FileNodeItem({ node, depth, rootPrefix, onSelect, expandSignal }: FileN
   }
 
   if (node.fileType === "FILE") {
-    const ext = node.extension?.toLowerCase()
-    const isCode = ext === "lp" || ext === "py" || ext === "lark"
-    const Icon = isCode ? FileCode : FileText
-
     return (
       <button
         onClick={handleClick}
         className={cn(
-          "flex items-center gap-1.5 w-full px-2 py-1 text-xs rounded-sm",
+          "flex items-center w-full px-2 py-1 text-xs rounded-sm",
           "hover:bg-accent hover:text-accent-foreground",
           "text-left text-muted-foreground"
         )}
         style={{ paddingLeft: `${depth * 12 + 8}px` }}
       >
-        <Icon className="size-3.5 shrink-0" />
         <span className="truncate">{node.name}</span>
       </button>
     )
@@ -120,15 +107,9 @@ function FileNodeItem({ node, depth, rootPrefix, onSelect, expandSignal }: FileN
           style={{ paddingLeft: `${depth * 12 + 8}px` }}
         >
           {isOpen ? (
-            <>
-              <ChevronDown className="size-3 shrink-0" />
-              <FolderOpen className="size-3.5 shrink-0 text-amber-500" />
-            </>
+            <ChevronDown className="size-3 shrink-0" />
           ) : (
-            <>
-              <ChevronRight className="size-3 shrink-0" />
-              <Folder className="size-3.5 shrink-0 text-amber-500" />
-            </>
+            <ChevronRight className="size-3 shrink-0" />
           )}
           <span className="truncate">{node.name}</span>
         </button>
@@ -156,7 +137,6 @@ function FileNodeItem({ node, depth, rootPrefix, onSelect, expandSignal }: FileN
 interface RootSectionProps {
   id: string
   label: string
-  icon?: React.ReactNode
   onFileSelect?: (path: string) => void
   filterQuery?: string
   subpath: string
@@ -164,7 +144,7 @@ interface RootSectionProps {
   rootPrefix?: string
 }
 
-function RootSection({ id, label, icon, onFileSelect, filterQuery, subpath, expandSignal, rootPrefix: explicitRootPrefix }: RootSectionProps) {
+function RootSection({ id, label, onFileSelect, filterQuery, subpath, expandSignal, rootPrefix: explicitRootPrefix }: RootSectionProps) {
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
@@ -191,7 +171,6 @@ function RootSection({ id, label, icon, onFileSelect, filterQuery, subpath, expa
           )}
         >
           {isOpen ? <ChevronDown className="size-3 shrink-0" /> : <ChevronRight className="size-3 shrink-0" />}
-          {icon}
           <span>{label}</span>
         </button>
       </CollapsibleTrigger>
@@ -199,8 +178,7 @@ function RootSection({ id, label, icon, onFileSelect, filterQuery, subpath, expa
         {isLoading && (
           <div className="py-1 px-2 space-y-1">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="flex items-center gap-1.5 px-2 py-1">
-                <Skeleton className="size-3.5 shrink-0" />
+              <div key={i} className="flex items-center px-2 py-1">
                 <Skeleton className="h-4 flex-1" />
               </div>
             ))}
@@ -209,10 +187,9 @@ function RootSection({ id, label, icon, onFileSelect, filterQuery, subpath, expa
         {isError && (
           <div className="py-1 px-4">
             <div className="flex items-center gap-2 text-xs text-destructive">
-              <AlertCircle className="size-3" />
               <span>Failed to load</span>
               <Button variant="ghost" size="sm" onClick={() => refetch()} className="h-5 text-xs px-1">
-                <RefreshCw className="size-3" />
+                Retry
               </Button>
             </div>
           </div>
@@ -281,31 +258,46 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
   const { activeSessionId } = useDashboardStore()
   const { data: sessions } = useSessions()
 
-  // Find the active session's worktree path for artifacts root
   const activeSession = useMemo(() => {
     if (!activeSessionId || !sessions) return null
     return sessions.find(s => s.id === activeSessionId) ?? null
   }, [activeSessionId, sessions])
 
-  const artifactsSubpath = useMemo(() => {
-    if (!activeSession?.worktreePath) return null
-    return `artifacts:${activeSession.worktreePath}`
-  }, [activeSession?.worktreePath])
-
-  // When a session is active, read ALL sections from the worktree instead of main repo.
-  // The agent modifies files in the worktree; reading from main repo shows stale data.
   const wt = activeSession?.worktreePath
-  const mkSubpath = (section: string) => wt ? `worktree:${wt}/${section}` : section
-  const mkPrefix = (section: string) => wt ? `${wt}/mistaber/${section}` : undefined
 
+  if (wt) {
+    // Session active → show full worktree mistaber/ tree + artifacts
+    return (
+      <div className="py-1 space-y-0.5">
+        <RootSection
+          id="session-files"
+          label={`Session: ${activeSession?.name ?? 'Files'}`}
+          subpath={`worktree:${wt}/`}
+          rootPrefix={`${wt}/mistaber`}
+          onFileSelect={onFileSelect}
+          filterQuery={filterQuery}
+          expandSignal={expandSignal}
+        />
+        <RootSection
+          id="artifacts"
+          label="Artifacts"
+          subpath={`artifacts:${wt}`}
+          rootPrefix={`${wt}/.mistaber-artifacts`}
+          onFileSelect={onFileSelect}
+          filterQuery={filterQuery}
+          expandSignal={expandSignal}
+        />
+      </div>
+    )
+  }
+
+  // No session → static roots from main repo
   return (
     <div className="py-1 space-y-0.5">
       <RootSection
         id="ontology"
         label="Ontology"
-        icon={<Brain className="size-3.5 shrink-0 text-purple-500" />}
-        subpath={mkSubpath("ontology")}
-        rootPrefix={mkPrefix("ontology")}
+        subpath="ontology"
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
         expandSignal={expandSignal}
@@ -313,9 +305,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
       <RootSection
         id="corpus"
         label="Corpus"
-        icon={<BookOpen className="size-3.5 shrink-0 text-amber-500" />}
-        subpath={mkSubpath("corpus")}
-        rootPrefix={mkPrefix("corpus")}
+        subpath="corpus"
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
         expandSignal={expandSignal}
@@ -323,9 +313,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
       <RootSection
         id="dsl"
         label="DSL"
-        icon={<Code2 className="size-3.5 shrink-0 text-cyan-500" />}
-        subpath={mkSubpath("dsl")}
-        rootPrefix={mkPrefix("dsl")}
+        subpath="dsl"
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
         expandSignal={expandSignal}
@@ -333,25 +321,11 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
       <RootSection
         id="engine"
         label="Engine"
-        icon={<Cog className="size-3.5 shrink-0 text-emerald-500" />}
-        subpath={mkSubpath("engine")}
-        rootPrefix={mkPrefix("engine")}
+        subpath="engine"
         onFileSelect={onFileSelect}
         filterQuery={filterQuery}
         expandSignal={expandSignal}
       />
-      {artifactsSubpath && activeSession?.worktreePath && (
-        <RootSection
-          id="artifacts"
-          label={`Artifacts: ${activeSession?.name ?? 'Session'}`}
-          icon={<Package className="size-3.5 shrink-0 text-blue-500" />}
-          subpath={artifactsSubpath}
-          rootPrefix={`${activeSession.worktreePath}/.mistaber-artifacts`}
-          onFileSelect={onFileSelect}
-          filterQuery={filterQuery}
-          expandSignal={expandSignal}
-        />
-      )}
     </div>
   )
 }

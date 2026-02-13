@@ -10,6 +10,7 @@ from app.graphql.types.files import FileType, OntologyFile
 # File extensions to include (all source files)
 ALLOWED_EXTENSIONS = {
     ".lp",
+    ".hll",
     ".yaml",
     ".yml",
     ".md",
