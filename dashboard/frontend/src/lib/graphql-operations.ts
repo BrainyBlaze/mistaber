@@ -666,26 +666,28 @@ export const CORPUS_COVERAGE_QUERY = `
   }
 `
 
+const FILE_FIELDS = `
+  name
+  path
+  fileType
+  size
+  extension
+`
+
 export const ONTOLOGY_FILES_QUERY = `
   query OntologyFiles($subpath: String) {
     ontologyFiles(subpath: $subpath) {
-      name
-      path
-      fileType
-      size
-      extension
+      ${FILE_FIELDS}
       children {
-        name
-        path
-        fileType
-        size
-        extension
+        ${FILE_FIELDS}
         children {
-          name
-          path
-          fileType
-          size
-          extension
+          ${FILE_FIELDS}
+          children {
+            ${FILE_FIELDS}
+            children {
+              ${FILE_FIELDS}
+            }
+          }
         }
       }
     }
