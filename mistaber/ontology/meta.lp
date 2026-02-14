@@ -259,6 +259,22 @@ predicate_def(independent_doubt_count, 5, false, "Count of independent doubt rea
 predicate_def(madrega_of_safek, 5, false, "Normative level of a safek").
 predicate_def(effective_madrega_of_safek, 5, false, "Effective normative level considering hierarchy").
 predicate_def(derives, 2, false, "Derived conclusion in a world").
+predicate_def(basar_type, 1, true, "Meat type classification").
+predicate_def(issur_type_bb, 1, true, "Basar bechalav prohibition type").
+predicate_def(makor_type, 1, true, "Source citation type").
+predicate_def(bishul_manner, 1, true, "Cooking method (hot/cold)").
+predicate_def(is_basar_type, 1, true, "Validates meat type").
+predicate_def(mixture_has_basar, 2, true, "Mixture contains meat of type").
+predicate_def(mixture_has_chalav, 1, true, "Mixture contains dairy").
+predicate_def(mixture_has_any_basar, 1, true, "Mixture contains any meat").
+predicate_def(is_beheima_chalav_mixture, 1, true, "Beheima-dairy mixture (d'oraita)").
+predicate_def(is_chaya_chalav_mixture, 1, true, "Chaya-dairy mixture (d'rabanan)").
+predicate_def(is_of_chalav_mixture, 1, true, "Poultry-dairy mixture (d'rabanan)").
+predicate_def(is_dag_chalav_mixture, 1, true, "Fish-dairy mixture (machloket)").
+predicate_def(basar_chalav_madrega, 2, true, "Obligation level for basar bechalav").
+predicate_def(basar_chalav_is_dag, 1, true, "Identifies fish-dairy mixtures").
+predicate_def(requires_bb_evaluation, 1, true, "Mixture needs basar bechalav evaluation").
+predicate_def(requires_bishul_manner, 2, true, "Mixture requires cooking method check").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -431,6 +447,25 @@ predicate_arg(effective_madrega_of_safek, 4, context).
 predicate_arg(effective_madrega_of_safek, 5, madrega_type).
 predicate_arg(derives, 1, world).
 predicate_arg(derives, 2, food).
+predicate_arg(basar_type, 1, food_category).
+predicate_arg(issur_type_bb, 1, action_type).
+predicate_arg(makor_type, 1, source_ref).
+predicate_arg(bishul_manner, 1, temp_status).
+predicate_arg(is_basar_type, 1, food_category).
+predicate_arg(mixture_has_basar, 1, mixture).
+predicate_arg(mixture_has_basar, 2, food_category).
+predicate_arg(mixture_has_chalav, 1, mixture).
+predicate_arg(mixture_has_any_basar, 1, mixture).
+predicate_arg(is_beheima_chalav_mixture, 1, mixture).
+predicate_arg(is_chaya_chalav_mixture, 1, mixture).
+predicate_arg(is_of_chalav_mixture, 1, mixture).
+predicate_arg(is_dag_chalav_mixture, 1, mixture).
+predicate_arg(basar_chalav_madrega, 1, mixture).
+predicate_arg(basar_chalav_madrega, 2, madrega_type).
+predicate_arg(basar_chalav_is_dag, 1, mixture).
+predicate_arg(requires_bb_evaluation, 1, mixture).
+predicate_arg(requires_bishul_manner, 1, mixture).
+predicate_arg(requires_bishul_manner, 2, temp_status).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -526,6 +561,22 @@ predicate_hebrew(independent_doubt_count, "מניית_ספקות").
 predicate_hebrew(madrega_of_safek, "מדרגת_ספק").
 predicate_hebrew(effective_madrega_of_safek, "מדרגה_אפקטיבית").
 predicate_hebrew(derives, "נגזר").
+predicate_hebrew(basar_type, "סוג_בשר").
+predicate_hebrew(issur_type_bb, "סוג_איסור_בב").
+predicate_hebrew(makor_type, "סוג_מקור").
+predicate_hebrew(bishul_manner, "אופן_בישול").
+predicate_hebrew(is_basar_type, "האם_סוג_בשר").
+predicate_hebrew(mixture_has_basar, "תערובת_בשר").
+predicate_hebrew(mixture_has_chalav, "תערובת_חלב").
+predicate_hebrew(mixture_has_any_basar, "תערובת_כל_בשר").
+predicate_hebrew(is_beheima_chalav_mixture, "תערובת_בהמה_חלב").
+predicate_hebrew(is_chaya_chalav_mixture, "תערובת_חיה_חלב").
+predicate_hebrew(is_of_chalav_mixture, "תערובת_עוף_חלב").
+predicate_hebrew(is_dag_chalav_mixture, "תערובת_דג_חלב").
+predicate_hebrew(basar_chalav_madrega, "מדרגת_בב").
+predicate_hebrew(basar_chalav_is_dag, "בב_דג").
+predicate_hebrew(requires_bb_evaluation, "טעון_בדיקת_בב").
+predicate_hebrew(requires_bishul_manner, "טעון_אופן_בישול").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -541,6 +592,18 @@ predicate_derived(permitted).
 predicate_derived(forbidden).
 predicate_derived(requires_bedika).
 predicate_derived(requires_sheilah).
+predicate_derived(is_basar_type).
+predicate_derived(mixture_has_basar).
+predicate_derived(mixture_has_chalav).
+predicate_derived(mixture_has_any_basar).
+predicate_derived(is_beheima_chalav_mixture).
+predicate_derived(is_chaya_chalav_mixture).
+predicate_derived(is_of_chalav_mixture).
+predicate_derived(is_dag_chalav_mixture).
+predicate_derived(basar_chalav_madrega).
+predicate_derived(basar_chalav_is_dag).
+predicate_derived(requires_bb_evaluation).
+predicate_derived(requires_bishul_manner).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)
@@ -589,10 +652,10 @@ world_parent(sefardi_yo, mechaber).
 
 %% Interpretation metadata
 %% interpretation_source(Commentator, RuleId, SourceFile)
-interpretation_source(shach, r_bb_dag_sakana, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll").
-interpretation_source(shach, r_bitul_shishim, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll").
-interpretation_source(taz, r_bb_dag_sakana, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll").
-interpretation_source(taz, r_bitul_shishim, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll").
+interpretation_source(shach, r_bb_dag_sakana, "/home/dev/projects/mistaber/.worktrees/directive-enforcement/mistaber/dsl/interpretations/shach.hll").
+interpretation_source(shach, r_bitul_shishim, "/home/dev/projects/mistaber/.worktrees/directive-enforcement/mistaber/dsl/interpretations/shach.hll").
+interpretation_source(taz, r_bb_dag_sakana, "/home/dev/projects/mistaber/.worktrees/directive-enforcement/mistaber/dsl/interpretations/taz.hll").
+interpretation_source(taz, r_bitul_shishim, "/home/dev/projects/mistaber/.worktrees/directive-enforcement/mistaber/dsl/interpretations/taz.hll").
 
 %% Constraint definitions (manual -- see ontology/schema/)
 %% constraint_def/3 facts should be added to ontology/schema/constraints.lp

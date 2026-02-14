@@ -224,6 +224,16 @@ This compiles `dsl/` → `ontology/` and updates `base.yaml`.
 | `@encoding_note` | Rationale note | `@encoding_note("explanation...")` |
 | `@constraint` | Named constraint | `@constraint(name, integrity, "description")` |
 
+#### Mandatory Directives Per File Type
+
+| File Type | Mandatory Directives |
+|-----------|---------------------|
+| `corpus/*.hll` | `@declare` for all new predicates, `@encoding_note` for rationale |
+| `worlds/*.hll` | `@world_def`, `@declare` for new predicates |
+| `interpretations/*.hll` | `@interprets`, `@interpretation`, `@makor` |
+| `schema/*.hll` | `@sort`, `@enum`, `@declare`, `@constraint` |
+| Test `.hll` files | `@show` for output filtering |
+
 ## Phase B: Statement-to-Rule Transformation
 
 For each atomic statement from the corpus:
@@ -261,6 +271,19 @@ Validate predicate exists:
 ```python
 assert predicate_exists("issur", 3), f"Predicate issur/3 not in registry"
 ```
+
+#### Introducing New Predicates
+
+If a halachic statement requires a predicate not in the registry:
+
+1. **New type needed?** → Add `@sort(name, domain, "description")`
+2. **New enumeration?** → Add `@enum(sort_name, [value1, value2, ...])`
+3. **New predicate?** → Add `@declare(name, [arg_sorts], hebrew="...", english="...", cwa=true)`
+   - Set `derived=true` for predicates computed from other predicates
+   - Set `cwa=false` for open-world predicates (rare)
+
+**Every predicate you define MUST have a `@declare` directive.** Without it, the predicate
+won't appear in `base.yaml`, `meta.lp`, or the dashboard ontology graph.
 
 ### Step 3: Argument Mapping
 
@@ -768,6 +791,12 @@ Before requesting human approval, verify:
 - [ ] Madrega levels correct (d_oraita/d_rabanan/etc.)
 - [ ] Pre-compile validation passes
 - [ ] No duplicate or conflicting rules
+- [ ] All new predicates have `@declare` directives with `hebrew` and `english`
+- [ ] All new types have `@sort` directives with valid domain
+- [ ] All new enumerations have `@enum` directives
+- [ ] At least one `@encoding_note` documents encoding rationale
+- [ ] `@constraint` used for any integrity constraints
+- [ ] No undeclared predicates in type checker warnings (build output clean)
 
 ### Dashboard Verification
 - [ ] Notes have entries (run `mistaber_client.get_state()` and check `notes` is non-empty)

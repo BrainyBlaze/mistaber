@@ -212,7 +212,28 @@ for rule in normative_rules:
         errors.append(f"Rule {rule['R']} missing makor")
 ```
 
-> **ENGINE LOADING SCOPE WARNING:** `MistaberEngine` loads `schema/`, `base/`, `worlds/`, `engine/`, `interpretations/` — but NOT `corpus/`. Corpus-level scenario facts must be injected via `engine.analyze(facts)` or `engine.explain(atom, additional_facts=facts)`. Do NOT use `engine.ask()` for scenarios — it has no `additional_facts` parameter and will return False for any corpus-level predicate.
+> **ENGINE LOADING SCOPE NOTE:** `MistaberEngine` loads `schema/`, `base/`, `worlds/`, `engine/`, `interpretations/`, and `corpus/`. Corpus structural rules (mixture detection helpers, classification rules, metadata) are available via all engine methods. However, scenario-specific facts (e.g., `is_food(beef)`, `mixture(m1)`) are NOT part of the ontology and must be injected via `engine.analyze(facts)` or `engine.explain(atom, additional_facts=facts)`. Do NOT use `engine.ask()` for scenarios — it has no `additional_facts` parameter.
+
+### Step 5: Vocabulary Completeness
+
+Verify that ALL new predicates, sorts, and enums introduced in `.hll` files
+have corresponding registration directives:
+
+1. **Run build and check for type checker warnings:**
+   ```bash
+   python -m mistaber.dsl.build 2>&1 | grep -i "warning\|undeclared"
+   ```
+   Zero warnings = all predicates declared.
+
+2. **Cross-reference:** For each predicate in the encoding `.hll` files that is NOT
+   in the existing registry (`base.yaml`), verify a `@declare` directive exists.
+
+3. **Verify `base.yaml` was updated:** After build, confirm new predicates appear:
+   ```bash
+   grep "predicate_name" mistaber/dsl/vocabulary/base.yaml
+   ```
+
+4. **Check `@encoding_note` presence:** At least one `@encoding_note` per corpus `.hll` file.
 
 ## Phase C: Behavioral Testing
 
@@ -659,6 +680,10 @@ Before requesting human approval, verify:
 - [ ] All generated tests passed
 - [ ] Machloket properly verified (different worlds yield different results)
 - [ ] No regression failures
+- [ ] Build produces zero type checker warnings about undeclared predicates
+- [ ] All `@declare` directives have valid `hebrew` and `english` fields
+- [ ] `base.yaml` contains entries for all new predicates after build
+- [ ] `@encoding_note` present in each corpus `.hll` file
 
 ### Dashboard Verification
 - [ ] Notes have entries covering each validation sub-phase

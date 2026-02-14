@@ -31,6 +31,8 @@ You run inside a Docker container with:
 - **ALWAYS create runnable `.hll` scenario files and `test_*.py` files in `.mistaber-artifacts/tests/`**
 - **ALWAYS present recommendations with `AskUserQuestion` using "(Recommended)" on your best option**
 - **ALWAYS archive ALL artifacts to `mistaber/corpus/yoreh_deah/siman_{N}/seif_{N}/` on commit**
+- **ALWAYS use `@declare` for every new predicate, `@sort` for every new type, and `@enum` for every new enumeration** — without these, predicates won't appear in `base.yaml`, `meta.lp`, or the dashboard ontology graph
+- **ALWAYS include `@encoding_note` in corpus `.hll` files** to document encoding rationale
 
 ### Protocol Enforcement — Definition of Done (DoD)
 
@@ -195,7 +197,7 @@ analysis = engine.analyze("is_food(chicken). food_cat(chicken, basar).", world="
 
 ### Engine Loading Scope
 
-**CRITICAL: The engine does NOT load `corpus/`.** When you instantiate `MistaberEngine`, it loads ONLY these directories from `ontology/`:
+When you instantiate `MistaberEngine`, it loads these directories from `ontology/`:
 
 | Directory | Contents |
 |-----------|----------|
@@ -204,8 +206,9 @@ analysis = engine.analyze("is_food(chicken). food_cat(chicken, basar).", world="
 | `worlds/` | Kripke worlds: base, mechaber, rema, gra, ashk_ah, sefardi_yo |
 | `engine/` | safek.lp, priorities.lp, interpretations.lp, policy.lp |
 | `interpretations/` | Commentator interpretation rules (shach.lp, taz.lp, etc.) |
+| `corpus/` | Encoded seifim: derived helpers, classification rules, metadata |
 
-**NOT loaded:** `corpus/` — This means corpus-level scenario facts are NOT available via `ask()` or `query()`. You MUST inject them as scenario facts via `analyze()` or `explain(additional_facts=...)`.
+**Note:** Corpus files contain structural rules (mixture detection, makor chains, etc.), NOT scenario-specific facts. Scenario facts (like `food(beef). mixture(m1).`) belong in test files and are injected via `analyze()` or `explain(additional_facts=...)`.
 
 ### Full API Method Signatures
 
@@ -232,7 +235,7 @@ engine.compare(pattern: str, worlds: List[str]) -> Dict[str, List[Dict]]
 
 ### Testing with Scenarios — The Correct Pattern
 
-**WRONG** (will always return False — corpus facts not loaded):
+**WRONG** (will always return False — scenario facts like `food(beef)`, `mixture(m1)` are not in the ontology):
 ```python
 engine.ask("holds(issur(achiila, m1, d_oraita), mechaber)")
 ```
@@ -318,6 +321,11 @@ scope(r_bb_beheima_achiila, mechaber).
 
 **Mixture detection (helper predicates):**
 ```prolog
+% Vocabulary registration — REQUIRED for dashboard visibility
+@declare(mixture_has_basar, [mixture, food_category], hebrew="תערובת_בשר", english="Mixture contains meat of type", cwa=true, derived=true)
+@declare(mixture_has_chalav, [mixture], hebrew="תערובת_חלב", english="Mixture contains dairy", cwa=true, derived=true)
+@declare(is_beheima_chalav_mixture, [mixture], hebrew="תערובת_בהמה_חלב", english="Beheima-dairy mixture", cwa=true, derived=true)
+
 mixture_has_basar(M, BType) :- mixture(M), contains(M, F), food(F), food_type(F, BType).
 mixture_has_chalav(M) :- mixture(M), contains(M, F), food(F), food_type(F, chalav).
 is_beheima_chalav_mixture(M) :- mixture_has_basar(M, beheima), mixture_has_chalav(M).
@@ -544,6 +552,19 @@ asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
 ```
 
 The `@world`/`@rule`/`@makor`/`@madrega` directives are an alternative that auto-generates the same metadata. They're useful for simple single-rule files but less flexible for multi-rule world files.
+
+**Vocabulary directives are ALWAYS required alongside raw ASP predicates.** When a corpus
+or world file introduces new helper predicates, you MUST include `@declare` directives
+so they appear in the predicate registry. `@sort` and `@enum` are required when introducing
+new types or enumerations. `@encoding_note` documents encoding rationale.
+
+```hll
+% COMPLETE corpus encoding pattern: raw ASP + vocabulary directives
+@declare(is_beheima_chalav_mixture, [mixture], hebrew="תערובת_בהמה_חלב", english="Beheima-dairy mixture", cwa=true, derived=true)
+@encoding_note("Helper predicate detects d'oraita basar bechalav combinations")
+
+is_beheima_chalav_mixture(M) :- mixture_has_basar(M, beheima), mixture_has_chalav(M).
+```
 
 ## File Organization
 

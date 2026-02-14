@@ -402,6 +402,9 @@ Please verify each item:
 - [ ] **Style:** Follows project conventions
 - [ ] **Comments:** Explain non-obvious logic
 - [ ] **Rule IDs:** Follow naming convention
+- [ ] **Vocabulary Directives:** All new predicates have `@declare`, new types have `@sort`, new enums have `@enum`
+- [ ] **Documentation Directives:** `@encoding_note` explains encoding rationale; `@constraint` used for integrity rules
+- [ ] **Build Clean:** `python -m mistaber.dsl.build` produces zero warnings
 ```
 
 **MANDATORY:** For each technical checklist item, first review the relevant encoding/sources, then present to the user via `AskUserQuestion` with your assessment and recommendation as the first option marked "(Recommended)". Do NOT just output the checklist as text.

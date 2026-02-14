@@ -837,6 +837,133 @@ predicates:
   english: Derived conclusion in a world
   cwa: false
   note: Second arg is compound term (conclusion)
+- name: basar_type
+  arity: 1
+  signature:
+  - food_category
+  hebrew: סוג_בשר
+  english: Meat type classification
+  cwa: true
+- name: issur_type_bb
+  arity: 1
+  signature:
+  - action_type
+  hebrew: סוג_איסור_בב
+  english: Basar bechalav prohibition type
+  cwa: true
+- name: makor_type
+  arity: 1
+  signature:
+  - source_ref
+  hebrew: סוג_מקור
+  english: Source citation type
+  cwa: true
+- name: bishul_manner
+  arity: 1
+  signature:
+  - temp_status
+  hebrew: אופן_בישול
+  english: Cooking method (hot/cold)
+  cwa: true
+- name: is_basar_type
+  arity: 1
+  signature:
+  - food_category
+  hebrew: האם_סוג_בשר
+  english: Validates meat type
+  cwa: true
+  derived: true
+- name: mixture_has_basar
+  arity: 2
+  signature:
+  - mixture
+  - food_category
+  hebrew: תערובת_בשר
+  english: Mixture contains meat of type
+  cwa: true
+  derived: true
+- name: mixture_has_chalav
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_חלב
+  english: Mixture contains dairy
+  cwa: true
+  derived: true
+- name: mixture_has_any_basar
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_כל_בשר
+  english: Mixture contains any meat
+  cwa: true
+  derived: true
+- name: is_beheima_chalav_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_בהמה_חלב
+  english: Beheima-dairy mixture (d'oraita)
+  cwa: true
+  derived: true
+- name: is_chaya_chalav_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_חיה_חלב
+  english: Chaya-dairy mixture (d'rabanan)
+  cwa: true
+  derived: true
+- name: is_of_chalav_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_עוף_חלב
+  english: Poultry-dairy mixture (d'rabanan)
+  cwa: true
+  derived: true
+- name: is_dag_chalav_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_דג_חלב
+  english: Fish-dairy mixture (machloket)
+  cwa: true
+  derived: true
+- name: basar_chalav_madrega
+  arity: 2
+  signature:
+  - mixture
+  - madrega_type
+  hebrew: מדרגת_בב
+  english: Obligation level for basar bechalav
+  cwa: true
+  derived: true
+- name: basar_chalav_is_dag
+  arity: 1
+  signature:
+  - mixture
+  hebrew: בב_דג
+  english: Identifies fish-dairy mixtures
+  cwa: true
+  derived: true
+- name: requires_bb_evaluation
+  arity: 1
+  signature:
+  - mixture
+  hebrew: טעון_בדיקת_בב
+  english: Mixture needs basar bechalav evaluation
+  cwa: true
+  derived: true
+- name: requires_bishul_manner
+  arity: 2
+  signature:
+  - mixture
+  - temp_status
+  hebrew: טעון_אופן_בישול
+  english: Mixture requires cooking method check
+  cwa: true
+  derived: true
 enumerations:
   food_category:
   - maakhal
@@ -960,19 +1087,19 @@ interpretations:
   - rule: r_bb_dag_sakana
     type: adds_condition
     condition: cooked_together
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll
+    source_file: /home/dev/projects/mistaber/.worktrees/directive-enforcement/mistaber/dsl/interpretations/shach.hll
   - rule: r_bitul_shishim
     type: adds_condition
     condition: not_noten_taam_lifgam
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll
+    source_file: /home/dev/projects/mistaber/.worktrees/directive-enforcement/mistaber/dsl/interpretations/shach.hll
 - commentator: taz
   interprets: mechaber
   rules:
   - rule: r_bb_dag_sakana
     type: removes_condition
     condition: sakana
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll
+    source_file: /home/dev/projects/mistaber/.worktrees/directive-enforcement/mistaber/dsl/interpretations/taz.hll
   - rule: r_bitul_shishim
     type: expands_scope
     condition: hefsed_merubeh
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll
+    source_file: /home/dev/projects/mistaber/.worktrees/directive-enforcement/mistaber/dsl/interpretations/taz.hll

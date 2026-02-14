@@ -2,6 +2,8 @@
 % Source: dsl/corpus/yd_87/base.hll
 % Regenerate: python -m mistaber.dsl.build
 
+% Encoding note: YD 87 base: foundational predicates for basar bechalav classification and mixture detection
+
 basar_type(beheima).
 basar_type(chaya).
 basar_type(of).

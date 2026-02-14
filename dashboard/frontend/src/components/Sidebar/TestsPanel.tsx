@@ -59,7 +59,7 @@ function TestFileNode({ file, isRunning, onRun, onSelect }: TestFileNodeProps) {
         <XCircle className="size-3.5 shrink-0 text-red-500" />
       )
     }
-    return file.type === 'QUERY' ? (
+    return file.type === 'QUERY' || file.type === 'QUERY_HLL' ? (
       <FileCode className="size-3.5 shrink-0 text-muted-foreground" />
     ) : (
       <TestTube className="size-3.5 shrink-0 text-muted-foreground" />
@@ -194,7 +194,7 @@ export function TestsPanel({ sessionId, worktreePath, onFileSelect, className }:
   const { queries, tests } = useMemo(() => {
     if (!files) return { queries: [], tests: [] }
     return {
-      queries: files.filter(f => f.type === 'QUERY'),
+      queries: files.filter(f => f.type === 'QUERY' || f.type === 'QUERY_HLL'),
       tests: files.filter(f => f.type === 'TEST'),
     }
   }, [files])
@@ -232,7 +232,7 @@ export function TestsPanel({ sessionId, worktreePath, onFileSelect, className }:
     setActiveBottomTab('output')
 
     const { lpTimeout, pyTimeout } = useSettingsStore.getState().testRunner
-    const timeoutSeconds = filename.endsWith('.lp') ? lpTimeout : pyTimeout
+    const timeoutSeconds = (filename.endsWith('.lp') || filename.endsWith('.hll')) ? lpTimeout : pyTimeout
 
     try {
       const response = await runTest.mutateAsync({ sessionId, filename, timeoutSeconds })

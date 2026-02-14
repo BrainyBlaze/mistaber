@@ -86,6 +86,12 @@ class MistaberEngine:
             for lp_file in sorted(interpretations_dir.glob("*.lp")):
                 ctl.load(str(lp_file))
 
+        # Load corpus rules (derived helpers, classification rules, metadata)
+        corpus_dir = self.ontology_path / "corpus"
+        if corpus_dir.exists():
+            for lp_file in sorted(corpus_dir.rglob("*.lp")):
+                ctl.load(str(lp_file))
+
         # Inject runtime configuration facts into the base program.
         ctl.add("base", [], config.to_asp_facts())
 
@@ -343,6 +349,9 @@ class MistaberEngine:
         interp_dir = self.ontology_path / "interpretations"
         interp_files = sorted(interp_dir.glob("*.lp")) if interp_dir.exists() else []
 
+        corpus_dir = self.ontology_path / "corpus"
+        corpus_files = sorted(corpus_dir.rglob("*.lp")) if corpus_dir.exists() else []
+
         # Inject runtime config and force showing all atoms so pattern matching
         # does not depend on existing #show directives in the ontology.
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lp", delete=False) as f:
@@ -363,6 +372,7 @@ class MistaberEngine:
                     *map(str, schema_files + base_files + world_files),
                     *[str(p) for p in engine_files if p.exists()],
                     *map(str, interp_files),
+                    *map(str, corpus_files),
                     temp_path,
                 ],
                 capture_output=True,

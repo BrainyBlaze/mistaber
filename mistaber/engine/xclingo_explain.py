@@ -167,6 +167,11 @@ class XclingoExplainer:
         if interpretations_dir.exists():
             files.extend(str(p) for p in sorted(interpretations_dir.glob("*.lp")))
 
+        # Load corpus rules (derived helpers, classification rules, metadata)
+        corpus_dir = self.ontology_path / "corpus"
+        if corpus_dir.exists():
+            files.extend(str(p) for p in sorted(corpus_dir.rglob("*.lp")))
+
         return files
 
     def _expand_includes(self, path: Path, seen: set[Path]) -> str:
