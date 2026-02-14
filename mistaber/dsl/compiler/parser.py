@@ -713,8 +713,7 @@ class HLLParser:
         ),
         "@endorses": (
             '@endorses(world, predicate(args), when="...")',
-            "2nd argument is an atom (predicate with args), "
-            "followed by optional key=value pairs",
+            "2nd argument is an atom (predicate with args), followed by optional key=value pairs",
         ),
         "@interprets": (
             "@interprets(commentator, authority)",
@@ -729,7 +728,7 @@ class HLLParser:
         "@rule": ("@rule(rule_id)", "Single identifier: the rule ID"),
         "@makor": (
             '@makor([source_type("reference"), ...])',
-            "Bracketed list of source citations, each as type(\"ref\")",
+            'Bracketed list of source citations, each as type("ref")',
         ),
         "@madrega": (
             "@madrega(level)",
@@ -772,9 +771,7 @@ class HLLParser:
         except Exception as e:
             raise ParseError(f"Unexpected error during parsing: {e}") from e
 
-    def _format_parse_error(
-        self, e: "UnexpectedToken | UnexpectedCharacters", source: str
-    ) -> str:
+    def _format_parse_error(self, e: "UnexpectedToken | UnexpectedCharacters", source: str) -> str:
         """Format a Lark parse error into an actionable message.
 
         Detects which directive the user was writing and shows

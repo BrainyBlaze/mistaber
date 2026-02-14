@@ -193,8 +193,12 @@ def generate_meta_lp(vocab: Dict[str, Any]) -> str:
     worlds = vocab.get("worlds", [])
     if worlds:
         lines.append("%% World metadata")
-        lines.append("%% world_def(Name) -- unconditional: ensures every world appears in the graph")
-        lines.append("%% world_parent(Child, Parent) -- Kripke accessibility (child inherits parent)")
+        lines.append(
+            "%% world_def(Name) -- unconditional: ensures every world appears in the graph"
+        )
+        lines.append(
+            "%% world_parent(Child, Parent) -- Kripke accessibility (child inherits parent)"
+        )
         for w in worlds:
             wname = w["name"]
             # Always emit world_def so the extractor creates a WorldNode
