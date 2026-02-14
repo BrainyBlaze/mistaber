@@ -10,6 +10,30 @@
 %   2. Issur achiila (eating prohibition)
 %   3. Issur hanaah (benefit prohibition)
 
+@encoding_note("YD 87 base: foundational predicates for basar bechalav classification and mixture detection")
+
+% === Vocabulary Registration ===
+
+% Fact predicates
+@declare(basar_type, [food_category], hebrew="סוג_בשר", english="Meat type classification", cwa=true)
+@declare(issur_type_bb, [action_type], hebrew="סוג_איסור_בב", english="Basar bechalav prohibition type", cwa=true)
+@declare(makor_type, [source_ref], hebrew="סוג_מקור", english="Source citation type", cwa=true)
+@declare(bishul_manner, [temp_status], hebrew="אופן_בישול", english="Cooking method (hot/cold)", cwa=true)
+
+% Derived helper predicates
+@declare(is_basar_type, [food_category], hebrew="האם_סוג_בשר", english="Validates meat type", cwa=true, derived=true)
+@declare(mixture_has_basar, [mixture, food_category], hebrew="תערובת_בשר", english="Mixture contains meat of type", cwa=true, derived=true)
+@declare(mixture_has_chalav, [mixture], hebrew="תערובת_חלב", english="Mixture contains dairy", cwa=true, derived=true)
+@declare(mixture_has_any_basar, [mixture], hebrew="תערובת_כל_בשר", english="Mixture contains any meat", cwa=true, derived=true)
+@declare(is_beheima_chalav_mixture, [mixture], hebrew="תערובת_בהמה_חלב", english="Beheima-dairy mixture (d'oraita)", cwa=true, derived=true)
+@declare(is_chaya_chalav_mixture, [mixture], hebrew="תערובת_חיה_חלב", english="Chaya-dairy mixture (d'rabanan)", cwa=true, derived=true)
+@declare(is_of_chalav_mixture, [mixture], hebrew="תערובת_עוף_חלב", english="Poultry-dairy mixture (d'rabanan)", cwa=true, derived=true)
+@declare(is_dag_chalav_mixture, [mixture], hebrew="תערובת_דג_חלב", english="Fish-dairy mixture (machloket)", cwa=true, derived=true)
+@declare(basar_chalav_madrega, [mixture, madrega_type], hebrew="מדרגת_בב", english="Obligation level for basar bechalav", cwa=true, derived=true)
+@declare(basar_chalav_is_dag, [mixture], hebrew="בב_דג", english="Identifies fish-dairy mixtures", cwa=true, derived=true)
+@declare(requires_bb_evaluation, [mixture], hebrew="טעון_בדיקת_בב", english="Mixture needs basar bechalav evaluation", cwa=true, derived=true)
+@declare(requires_bishul_manner, [mixture, temp_status], hebrew="טעון_אופן_בישול", english="Mixture requires cooking method check", cwa=true, derived=true)
+
 % === Basar Bechalav Specific Categories ===
 
 % Basar types relevant to YD 87
