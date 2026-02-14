@@ -128,6 +128,7 @@ class HLLValidator:
         self._validate_parentheses()
         self._validate_variables()
         self._validate_predicates()
+        self._validate_directive_completeness()
         self._validate_rules()
         self._validate_makor()
         self._validate_madrega()
@@ -246,6 +247,38 @@ class HLLValidator:
                         self.result.add_warning(
                             f"Line {i}: Predicate '{pred_name}' not in registry"
                         )
+
+    def _validate_directive_completeness(self) -> None:
+        """Warn if user-defined predicates lack @declare directives."""
+        # Extract @declare'd predicates
+        declared = set(re.findall(r"@declare\(([a-z_][a-z0-9_]*),", self.content))
+
+        # Extract all predicate heads (in rule heads or facts)
+        heads = set(re.findall(r"^([a-z_][a-z0-9_]*)\s*\(", self.content, re.MULTILINE))
+
+        # System predicates that don't need @declare
+        system = {
+            "rule", "makor", "madrega", "scope", "world", "asserts",
+            "holds", "override", "accessible", "machloket", "interpretation",
+        }
+
+        undeclared = heads - declared - system - set(self.KNOWN_PREDICATES.keys())
+        for pred in sorted(undeclared):
+            self.result.add_warning(
+                f"Predicate '{pred}' defined but has no @declare directive. "
+                f"Add @declare({pred}, [...], hebrew=\"...\", english=\"...\") "
+                f"to register it in the predicate registry."
+            )
+
+        self.result.stats["declared_count"] = len(declared)
+        self.result.stats["undeclared_count"] = len(undeclared)
+
+        # Check for @encoding_note presence
+        if "@encoding_note" not in self.content:
+            self.result.add_warning(
+                "No @encoding_note found. Add at least one @encoding_note "
+                "to document encoding rationale."
+            )
 
     def _validate_rules(self) -> None:
         """Check rule declarations and IDs."""
