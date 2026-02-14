@@ -307,6 +307,7 @@ Only after all 4 checkpoints are approved.
 8. **Never auto-approve** — always use `AskUserQuestion` at checkpoints
 9. **Read the skill before each phase** — do not rely on memory or prior context
 10. **Write `.hll` to `dsl/`, never `.lp` to `ontology/`** — the build pipeline compiles HLL source to ASP output
+11. **Use ALL applicable HLL directives** — `@declare` for new predicates, `@sort`/`@enum` for new types, `@encoding_note` for rationale, `@constraint` for integrity rules, `@show` in test files. See the Directive Selection Guide in hll-encode skill.
 
 ## Skill Invocation Triggers
 
