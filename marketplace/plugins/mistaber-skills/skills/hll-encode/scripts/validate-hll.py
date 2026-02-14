@@ -258,15 +258,24 @@ class HLLValidator:
 
         # System predicates that don't need @declare
         system = {
-            "rule", "makor", "madrega", "scope", "world", "asserts",
-            "holds", "override", "accessible", "machloket", "interpretation",
+            "rule",
+            "makor",
+            "madrega",
+            "scope",
+            "world",
+            "asserts",
+            "holds",
+            "override",
+            "accessible",
+            "machloket",
+            "interpretation",
         }
 
         undeclared = heads - declared - system - set(self.KNOWN_PREDICATES.keys())
         for pred in sorted(undeclared):
             self.result.add_warning(
                 f"Predicate '{pred}' defined but has no @declare directive. "
-                f"Add @declare({pred}, [...], hebrew=\"...\", english=\"...\") "
+                f'Add @declare({pred}, [...], hebrew="...", english="...") '
                 f"to register it in the predicate registry."
             )
 
