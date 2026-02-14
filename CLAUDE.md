@@ -294,36 +294,42 @@ Each world represents a halachic authority's view:
 
 ### Key Predicate Patterns
 
-**Sorts (CWA — closed world):**
+**Sort membership (CWA — closed world):**
 ```prolog
 is_food(chicken).  food_cat(chicken, basar).  min_of(chicken).
 is_food(milk).     food_cat(milk, chalav).    is_mashkeh(milk).
 ```
 
-**Status (OWA — open world, unknown ≠ false):**
+**Normative assertions (the core encoding pattern):**
 ```prolog
-is_kosher(chicken).   % Known to be kosher
-% is_kosher(mystery) is UNKNOWN, not false
+% Each world asserts its own normative claims
+asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+asserts(mechaber, heter(hanaah, M)) :- is_of_chalav_mixture(M).
+asserts(rema, sakana(M)) :- is_dag_chalav_mixture(M).
 ```
 
-**Prohibitions:**
+**Rule metadata (provenance tracking):**
 ```prolog
-issur_achiila(treif_meat).   % Eating prohibition
-issur_hanaah(idol_wine).     % Benefit prohibition
-issur_type(basar_bechalav, mixed). % Prohibition category
+rule(r_bb_beheima_achiila).
+makor(r_bb_beheima_achiila, sa("yd:87:1")).
+madrega(r_bb_beheima_achiila, d_oraita).
+scope(r_bb_beheima_achiila, mechaber).
 ```
 
-**Normative status:**
+**Mixture detection (helper predicates):**
 ```prolog
-status(fish_dairy, mutar) :- holds(status(fish_dairy, mutar), mechaber).
+mixture_has_basar(M, BType) :- mixture(M), contains(M, F), food(F), food_type(F, BType).
+mixture_has_chalav(M) :- mixture(M), contains(M, F), food(F), food_type(F, chalav).
+is_beheima_chalav_mixture(M) :- mixture_has_basar(M, beheima), mixture_has_chalav(M).
 ```
 
 ### Machloket (Dispute) Pattern
 ```prolog
-% Mechaber permits fish with dairy
-holds(status(fish_dairy, mutar), mechaber).
-% Rema has concern (sakana)
-holds(status(fish_dairy, assur_sakana), rema).
+% Mechaber: fish+dairy is sakana (danger)
+asserts(mechaber, sakana(M)) :- is_dag_chalav_mixture(M).
+asserts(mechaber, issur(achiila, M, sakana)) :- is_dag_chalav_mixture(M).
+% Rema: fish+dairy is mutar (permitted)
+asserts(rema, heter(achiila, M)) :- is_dag_chalav_mixture(M).
 ```
 
 ## DSL-First Architecture
@@ -338,6 +344,207 @@ holds(status(fish_dairy, assur_sakana), rema).
   ```
 - **base.yaml is auto-generated** — never edit it manually; it's rebuilt from `@declare`/`@sort`/`@enum` directives
 
+## HLL Language Reference
+
+HLL (Halachic Logic Language) is a superset of ASP with directives for vocabulary registration, world definitions, and source provenance. Files use the `.hll` extension and are compiled to `.lp` via the build pipeline.
+
+### Compiler Pipeline
+
+Each `.hll` file goes through 4 phases:
+
+1. **Parse** — Lark grammar (`grammar.lark`) → AST (`ParseResult`)
+2. **Normalize** — Surface syntax expansion (issur→forbidden, basar→food_type, etc.)
+3. **Type Check** — Validate predicates against registry (warnings, not errors)
+4. **Emit** — Generate ASP code with xclingo annotations and security sanitization
+
+### Core Syntax
+
+HLL supports standard ASP constructs:
+
+```hll
+% Comments start with %
+
+% Facts
+is_food(chicken).
+food_cat(chicken, basar).
+
+% Rules (head :- body)
+mixture_has_basar(M, BType) :- mixture(M), contains(M, F), food_type(F, BType).
+
+% Integrity constraints (headless rules)
+:- asserts(W, issur(A, M, L)), asserts(W, heter(A, M)), not exception(W, A, M).
+
+% Negation-as-failure
+permitted(W, A, M) :- not forbidden(W, A, M).
+
+% Comparisons: >=, <=, !=, >, <, =
+valid(X) :- count(X, N), N >= 60.
+
+% Arithmetic: +, -, *, /
+elapsed(T_now - T_start) :- time(T_now), started(T_start).
+
+% Aggregates: #max, #min, #count, #sum
+latest(T) :- T = #max{T2 : event(T2)}.
+
+% Variables are uppercase, constants are lowercase
+holds(Atom, World) :- asserts(World, Atom).
+```
+
+### Directive Reference
+
+#### Vocabulary Registration (auto-populate base.yaml)
+
+```hll
+% Declare a new sort (type)
+@sort(food, physical, "Physical food items")
+@sort(vessel, physical, "Cooking vessels")
+% Valid domains: physical, normative, classification, temporal, meta
+
+% Declare a subsort relationship
+@subsort(beheima, food)
+
+% Declare an enumeration
+@enum(food_category, [basar, chalav, parve, beheima, chaya, of, dag])
+
+% Declare a predicate (registers in base.yaml)
+@declare(is_food, [food], hebrew="מאכל", english="Entity is a food item", cwa=true)
+@declare(food_cat, [food, food_category], hebrew="סוג_מאכל", english="Food category", cwa=true)
+```
+
+**`@declare` keyword arguments:**
+
+| Kwarg | Type | Default | Purpose |
+|-------|------|---------|---------|
+| `hebrew` | string | **required** | Hebrew term |
+| `english` | string | **required** | English description |
+| `cwa` | bool | `true` | Closed World Assumption (false = OWA) |
+| `mandatory` | bool | `false` | Must be specified for every entity |
+| `derived` | bool | `false` | Computed from other predicates |
+| `note` | string | none | Documentation note |
+
+#### World Definitions
+
+```hll
+% Define a world with parent(s)
+@world_def(mechaber, base)
+@world_def(rema, base)
+@world_def(shach, mechaber, era="acharonim")
+
+% Multi-parent world
+@world_def(ashk_ah, [mechaber, rema], endorsement=machmir)
+
+% Declare interpretation relationship
+@interprets(shach, mechaber)
+
+% Define a specific interpretation rule
+@interpretation(shach, r_bb_dag_sakana, adds_condition, cooked_together)
+    @makor([shach("yd:87:5")])
+    @encoding_note("Shach clarifies sakana applies when cooked together")
+```
+
+**Valid interpretation actions:** `adds_condition`, `removes_condition`, `restricts_scope`, `expands_scope`
+
+**`@world_def` keyword arguments:** `era`, `endorsement`, `awareness=[list]`, `encoding_note`
+
+#### Endorsements
+
+```hll
+% World endorses a proposition (unconditional)
+@endorses(mechaber, issur(achiila, M, d_oraita))
+
+% Conditional endorsement
+@endorses(rema, heter(achiila, M), when="not cooked_together(M)")
+```
+
+#### Rule Metadata (file-level)
+
+```hll
+% Set world scope for all rules in this file
+@world(mechaber)
+
+% Set rule identifier
+@rule(r_bb_beheima_achiila)
+
+% Source citations
+@makor([sa("yd:87:1"), rema("yd:87:1")])
+
+% Obligation level
+@madrega(d_oraita)
+```
+
+When `@world` and `@rule` are set, the emitter auto-generates: `rule(id).`, `scope(id, world).`, `makor(id, ...)`, `madrega(id, level).` and adds xclingo trace annotations to rules.
+
+#### Output and Documentation
+
+```hll
+% Filter solver output to specific predicates
+@show(holds/2)
+@show(asserts/2)
+
+% Add encoding documentation (emitted as ASP comments)
+@encoding_note("The three repetitions of lo tevashel teach three prohibitions")
+
+% Declare a named constraint
+@constraint(no_double_issur, consistency, "Cannot have both issur and heter for same action")
+```
+
+### Normalizer Surface Syntax
+
+The normalizer expands Hebrew-friendly shorthand to canonical predicates before type checking. Use these in `.hll` files for readability:
+
+| Surface Form | Expands To | Notes |
+|-------------|-----------|-------|
+| `issur(action, food)` | `forbidden(W, action, food, ctx_normal)` | W = file's `@world` or variable |
+| `mutar(action, food)` | `permitted(W, action, food, ctx_normal)` | W = file's `@world` or variable |
+| `basar(X)` | `food_type(X, basar)` | |
+| `chalav(X)` | `food_type(X, chalav)` | |
+| `parve(X)` | `food_type(X, parve)` | |
+| `beheima(X)` | `food_type(X, beheima)` | |
+| `chaya(X)` | `food_type(X, chaya)` | |
+| `of(X)` | `food_type(X, of)` | |
+| `dag(X)` | `food_type(X, dag)` | |
+| `mashkeh(X)` | `food_type(X, mashkeh)` | |
+| `tavlin(X)` | `food_type(X, tavlin)` | |
+
+### Type Checker Behavior
+
+The type checker validates against the predicate registry. Most issues are **warnings** (not errors) because ASP supports multi-arity predicates and local helpers:
+
+| Check | Severity | Description |
+|-------|----------|-------------|
+| Undeclared predicate | warning | Predicate not in registry or local `@declare` |
+| Arity mismatch | warning | Argument count differs from declaration |
+| Invalid enum value | warning | Constant not in enumeration |
+| Missing `hebrew`/`english` in `@declare` | error | Required fields |
+| Undefined sort in `@declare` signature | error | Sort must exist in registry or local `@sort` |
+| Arity conflict with existing predicate | error | Same name, different arity |
+| Invalid `@sort` domain | error | Must be: physical, normative, classification, temporal, meta |
+| Invalid `@interpretation` action | error | Must be: adds_condition, removes_condition, restricts_scope, expands_scope |
+| Self-referential `@world_def` parent | error | World cannot be its own parent |
+| OWA predicate with negation | warning | May cause unsafe permissiveness |
+| Normative rule without `@makor` | warning | Source citations expected |
+| Invalid `@madrega` value | error | Must match registry's madrega_type enum |
+
+### Encoding Style Guide
+
+**Two approaches exist — use raw ASP predicates for corpus encoding:**
+
+The existing world files (`worlds/mechaber.hll`, `worlds/rema.hll`) use raw ASP predicates for rule metadata:
+
+```hll
+% PREFERRED for corpus/world encoding: explicit ASP predicates
+@world_def(mechaber, base)
+
+rule(r_bb_beheima_achiila).
+makor(r_bb_beheima_achiila, sa("yd:87:1")).
+madrega(r_bb_beheima_achiila, d_oraita).
+scope(r_bb_beheima_achiila, mechaber).
+
+asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+```
+
+The `@world`/`@rule`/`@makor`/`@madrega` directives are an alternative that auto-generates the same metadata. They're useful for simple single-rule files but less flexible for multi-rule world files.
+
 ## File Organization
 
 ### Where to Put Encoding Files
@@ -346,21 +553,34 @@ Write `.hll` source files in `dsl/`, then build to generate `ontology/`:
 
 ```
 mistaber/dsl/                          # SOURCE — edit these
-├── corpus/yd_{siman}/
+├── schema/                            # Sort/enum/predicate declarations
+│   ├── sorts.hll                      # @sort, @enum, @declare directives
+│   ├── constraints.hll                # Integrity constraints
+│   └── disjointness.hll               # Mutual exclusion rules
+├── base/                              # Core facts (status, substance, etc.)
+├── worlds/                            # World-specific normative rules
+│   ├── base.hll                       # Kripke accessibility rules
+│   ├── mechaber.hll                   # @world_def + asserts() rules
+│   ├── rema.hll                       # @world_def + asserts() rules
+│   └── ...
+├── engine/                            # Reasoning engine logic
+│   ├── safek.hll, priorities.hll, ... # Compiled to .lp
+│   └── preferences.lp                 # asprin passthrough (copied verbatim)
+├── interpretations/                   # Commentator interpretation rules
+│   ├── shach.hll                      # @interprets + @interpretation directives
+│   └── taz.hll
+├── corpus/yd_{siman}/                 # Encoded seifim
 │   ├── base.hll                       # Shared definitions for this siman
 │   └── seif_{seif}.hll                # Seif-specific rules
-├── worlds/                            # World-specific rules (already exist)
-│   ├── mechaber.hll                   # Add holds() rules for Mechaber
-│   ├── rema.hll                       # Add holds() rules for Rema
-│   └── ...
-└── engine/                            # Engine logic (already migrated)
-    ├── safek.hll, priorities.hll, ... # Compiled to .lp
-    └── preferences.lp                 # asprin passthrough (copied verbatim)
+└── vocabulary/
+    └── base.yaml                      # AUTO-GENERATED predicate registry
 
 mistaber/ontology/                     # GENERATED — do NOT edit
+├── schema/sorts.lp                    # Compiled from dsl/schema/
 ├── corpus/yd_{siman}/base.lp          # Compiled from dsl/corpus/
 ├── worlds/mechaber.lp                 # Compiled from dsl/worlds/
 ├── engine/safek.lp                    # Compiled from dsl/engine/
+├── engine/preferences.lp              # Copied verbatim from dsl/engine/
 └── meta.lp                            # Generated from base.yaml
 ```
 
@@ -370,7 +590,20 @@ After writing or editing any `.hll` file, run:
 ```bash
 python -m mistaber.dsl.build
 ```
-This compiles all `.hll` → `.lp`, regenerates `base.yaml` and `meta.lp`.
+
+The build pipeline has 4 phases:
+
+1. **Collect & Parse** — Find `.hll` files in layer order, parse ASTs, extract directives into `BuildManifest`
+2. **Registry Merge** — Merge `@declare`/`@sort`/`@enum`/`@world_def`/`@interprets`/`@interpretation` into `base.yaml` via `YAMLMerger`
+3. **Compile** — Run each `.hll` through normalize → type_check → emit, producing `.lp` files
+4. **Generate Meta** — Rebuild `meta.lp` from updated `base.yaml`
+
+**Layer order** (each layer may reference sorts/predicates from earlier layers):
+`schema` → `base` → `worlds` → `engine` → `interpretations` → `corpus`
+
+**Passthrough files:** `.lp` files in `dsl/` (e.g., `engine/preferences.lp` for asprin directives) are copied verbatim to `ontology/`. A naming conflict (both `foo.hll` and `foo.lp` in the same directory) is an error.
+
+**Atomic writes:** All outputs are written to disk only after all 4 phases succeed. If any phase fails, no files are modified.
 
 ### Session Artifacts (Transient)
 ```
@@ -456,8 +689,8 @@ pytest tests/integration/test_basar_bechalav.py -v
 Scenario files MUST be `.hll` (DSL-first), not raw `.lp`. They are compiled to `.lp` before execution.
 
 ```hll
-%% scenario_pos_87_3.hll — Positive test: beef+milk is issur in mechaber
-%% Facts injected as scenario (not part of ontology)
+% scenario_pos_87_3.hll -- Positive test: beef+milk is issur in mechaber
+% Facts injected as scenario (not part of ontology)
 is_food(beef_steak).
 food_cat(beef_steak, beheima).
 is_food(cow_milk).
@@ -467,7 +700,7 @@ contains(m1, beef_steak).
 contains(m1, cow_milk).
 
 @show(holds/2)
-@show(machloket/4)
+@show(asserts/2)
 ```
 
 The dashboard test runner compiles `.hll` → `.lp`, runs via `mistaber analyze`, applies `@show` filtering, and appends xclingo derivation traces automatically.
