@@ -37,6 +37,9 @@ COPY mistaber/ontology/ ./mistaber/ontology/
 # Copy local plugin marketplace (installed at runtime via entrypoint)
 COPY marketplace/ ./marketplace/
 
+# Project instructions for Claude Code agent (inherited by worktrees)
+COPY CLAUDE.md ./
+
 # MCP server config (inherited by worktrees via git init in entrypoint)
 COPY .mcp.json ./
 
