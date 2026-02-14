@@ -307,6 +307,13 @@ Defining what belongs to a category.
 
 **Encoding:**
 ```prolog
+% Vocabulary registration — REQUIRED for all new types and predicates
+@sort(basar_category, classification, "Types of basar for halachic classification")
+@enum(basar_category, [beheima, chaya, of, dag])
+@declare(basar_type, [basar_category], hebrew="סוג_בשר", english="Meat type classification", cwa=true)
+@declare(is_basar_type, [basar_category], hebrew="האם_סוג_בשר", english="Validates meat type", cwa=true, derived=true)
+@declare(food_is_basar, [food, basar_category], hebrew="מאכל_בשר", english="Food has basar type", cwa=true, derived=true)
+
 % Basar types
 basar_type(beheima).
 basar_type(chaya).
@@ -329,6 +336,11 @@ Detecting when a mixture contains relevant components.
 
 **Encoding:**
 ```prolog
+% Vocabulary registration — REQUIRED for derived helper predicates
+@declare(mixture_has_basar, [mixture, basar_category], hebrew="תערובת_בשר", english="Mixture contains meat of type", cwa=true, derived=true)
+@declare(mixture_has_chalav, [mixture], hebrew="תערובת_חלב", english="Mixture contains dairy", cwa=true, derived=true)
+@declare(mixture_has_any_basar, [mixture], hebrew="תערובת_כל_בשר", english="Mixture contains any meat", cwa=true, derived=true)
+
 % Mixture contains basar
 mixture_has_basar(M, BType) :-
     mixture(M),
@@ -356,6 +368,11 @@ Identifying specific mixture categories.
 
 **Encoding:**
 ```prolog
+% Vocabulary registration — REQUIRED for specific mixture type predicates
+@declare(is_beheima_chalav_mixture, [mixture], hebrew="תערובת_בהמה_חלב", english="Beheima-dairy mixture (d'oraita)", cwa=true, derived=true)
+@declare(is_of_chalav_mixture, [mixture], hebrew="תערובת_עוף_חלב", english="Poultry-dairy mixture (d'rabanan)", cwa=true, derived=true)
+@declare(is_dag_chalav_mixture, [mixture], hebrew="תערובת_דג_חלב", english="Fish-dairy mixture (machloket)", cwa=true, derived=true)
+
 % Beheima + chalav (d'oraita)
 is_beheima_chalav_mixture(M) :-
     mixture_has_basar(M, beheima),
@@ -549,3 +566,20 @@ asserts(rema, issur(achiila, M, d_oraita)) :-
 asserts(base, issur(achiila, M, d_oraita)) :-
     is_beheima_chalav_mixture(M).
 ```
+
+## Directive Usage Summary
+
+Every encoding pattern should include the appropriate HLL directives. Use this table to determine which directives are required for each pattern category:
+
+| Pattern Category | Required Directives |
+|-----------------|-------------------|
+| Normative assertions (1-6) | `@rule`, `@makor`, `@madrega`, `@world` |
+| World-specific (7-10) | `@world_def`, `@endorses`/`@interprets`/`@interpretation` |
+| Override/machloket (11-13) | `@rule`, `@makor`, `@encoding_note` |
+| Definitional (14) | `@sort`, `@enum`, `@declare` |
+| Derived helpers (15-16) | `@declare` with `derived=true` |
+| Constraints (17-18) | `@constraint` |
+| All corpus files | `@encoding_note` (at least one per file) |
+| All test scenarios | `@show` |
+
+**Key principle:** If you define a new predicate, it MUST have a `@declare` directive. Without it, the predicate won't appear in `base.yaml`, `meta.lp`, or the dashboard ontology graph.
