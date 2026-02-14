@@ -238,7 +238,7 @@ export interface TestSuiteResult {
 // Session Test Types
 // =============================================================================
 
-export type SessionTestType = 'QUERY' | 'TEST'
+export type SessionTestType = 'QUERY' | 'QUERY_HLL' | 'TEST'
 
 export interface SessionTestResult {
   passed: boolean
