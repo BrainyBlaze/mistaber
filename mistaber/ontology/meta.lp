@@ -571,6 +571,21 @@ ordering_def(madrega_type, "madrega_type_order").
 ordering_def(stringency_level, "stringency_level_order").
 
 %% World metadata
+%% world_def(Name) -- unconditional: ensures every world appears in the graph
+%% world_parent(Child, Parent) -- Kripke accessibility (child inherits parent)
+world_def(ashk_ah).
+world_parent(ashk_ah, rema).
+world_parent(ashk_ah, gra).
+world_def(ashk_mb).
+world_parent(ashk_mb, rema).
+world_def(gra).
+world_parent(gra, base).
+world_def(mechaber).
+world_parent(mechaber, base).
+world_def(rema).
+world_parent(rema, base).
+world_def(sefardi_yo).
+world_parent(sefardi_yo, mechaber).
 
 %% Interpretation metadata
 %% interpretation_source(Commentator, RuleId, SourceFile)

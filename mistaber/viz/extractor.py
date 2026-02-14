@@ -370,6 +370,31 @@ class OntologyExtractor:
 
         # ── World metadata atoms ──────────────────────────────────────
 
+        elif name == "world_def" and len(args) == 1:
+            wname = str(args[0])
+            if wname not in worlds_map:
+                worlds_map[wname] = WorldNode(id=f"world_{wname}", name=wname)
+
+        elif name == "world_parent" and len(args) == 2:
+            child = str(args[0])
+            parent = str(args[1])
+            if child not in worlds_map:
+                worlds_map[child] = WorldNode(id=f"world_{child}", name=child)
+            # Ensure parent node exists (e.g. "base" has no world_def atom)
+            if parent not in worlds_map:
+                worlds_map[parent] = WorldNode(id=f"world_{parent}", name=parent)
+            # Parent relationship = Kripke accessibility (child sees parent)
+            worlds_map[child].aware_of.append(parent)
+            # Create an accessible edge for the graph
+            graph.edges.append(
+                GraphEdge(
+                    source=f"world_{parent}",
+                    target=f"world_{child}",
+                    edge_type="accessible",
+                    label="inherits",
+                )
+            )
+
         elif name == "world_era" and len(args) == 2:
             wname = str(args[0])
             era = str(args[1]).strip('"')

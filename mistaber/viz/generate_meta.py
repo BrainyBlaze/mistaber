@@ -189,12 +189,19 @@ def generate_meta_lp(vocab: Dict[str, Any]) -> str:
             lines.append(f'ordering_def({s["name"]}, "{s["name"]}_order").')
     lines.append("")
 
-    # ── World metadata (NEW) ───────────────────────────────────────────────
+    # ── World metadata ───────────────────────────────────────────────
     worlds = vocab.get("worlds", [])
     if worlds:
         lines.append("%% World metadata")
+        lines.append("%% world_def(Name) -- unconditional: ensures every world appears in the graph")
+        lines.append("%% world_parent(Child, Parent) -- Kripke accessibility (child inherits parent)")
         for w in worlds:
             wname = w["name"]
+            # Always emit world_def so the extractor creates a WorldNode
+            lines.append(f"world_def({wname}).")
+            # Emit parent relationships as accessibility edges
+            for parent in w.get("parents", []):
+                lines.append(f"world_parent({wname}, {parent}).")
             if w.get("era"):
                 lines.append(f'world_era({wname}, "{_escape_asp_string(w["era"])}").')
             endorsement = w.get("endorsement", "default")
