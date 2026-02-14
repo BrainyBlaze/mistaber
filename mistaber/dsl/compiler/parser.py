@@ -813,7 +813,7 @@ class HLLParser:
             token = e.token
             expected = e.expected
             if token.type == "$END":
-                parts.append(f"Unexpected end of input.")
+                parts.append("Unexpected end of input.")
             else:
                 parts.append(f"Unexpected {token.type.lower()} '{token}' here.")
             if expected:
