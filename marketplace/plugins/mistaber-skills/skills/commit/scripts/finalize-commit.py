@@ -75,8 +75,14 @@ class CommitFinalizer:
         if not self._archive_session():
             return False
 
+        if not self._update_corpus_manifest():
+            return False
+
         # Phase C: Git Operations
         print("\n[Phase C] Git Operations")
+        if not self._run_dsl_build():
+            return False
+
         if not self._stage_files():
             return False
 
@@ -329,10 +335,11 @@ class CommitFinalizer:
         return True
 
     def _archive_session(self) -> bool:
-        """Archive session artifacts."""
+        """Archive session artifacts to permanent corpus location."""
         print("  Archiving session artifacts...")
 
-        archive_dir = Path(f"docs/encoding-sessions/yd_{self.siman}_{self.seif}_{self.date}")
+        archive_dir = Path(f"mistaber/corpus/yoreh_deah/siman_{self.siman}/seif_{self.seif}")
+        tests_dir = archive_dir / "tests"
         artifacts_dir = Path(".mistaber-artifacts")
 
         if self.dry_run:
@@ -340,14 +347,24 @@ class CommitFinalizer:
             return True
 
         archive_dir.mkdir(parents=True, exist_ok=True)
+        tests_dir.mkdir(parents=True, exist_ok=True)
 
         # Copy artifacts
         if artifacts_dir.exists():
             for artifact in artifacts_dir.glob("*"):
+                if artifact.is_dir():
+                    continue
                 dest = archive_dir / artifact.name
-                if artifact.is_file():
-                    shutil.copy2(artifact, dest)
-                    print(f"    Archived: {artifact.name}")
+                shutil.copy2(artifact, dest)
+                print(f"    Archived: {artifact.name}")
+
+            # Copy test files to tests/ subdirectory
+            artifacts_tests = artifacts_dir / "tests"
+            if artifacts_tests.exists():
+                for test_file in artifacts_tests.glob("*"):
+                    if test_file.is_file():
+                        shutil.copy2(test_file, tests_dir / test_file.name)
+                        print(f"    Archived: tests/{test_file.name}")
 
         # Write API state as session-state.yaml in the archive directory
         try:
@@ -361,15 +378,120 @@ class CommitFinalizer:
         print(f"    OK Session archived to: {archive_dir}")
         return True
 
+    def _run_dsl_build(self) -> bool:
+        """Run DSL build pipeline to compile .hll -> .lp."""
+        print("  Running DSL build pipeline...")
+
+        if self.dry_run:
+            print("    [DRY RUN] Would run: python -m mistaber.dsl.build")
+            return True
+
+        try:
+            result = subprocess.run(
+                ["python", "-m", "mistaber.dsl.build"],
+                capture_output=True,
+                text=True,
+                timeout=120,
+            )
+
+            if result.returncode == 0:
+                print("    OK Build succeeded")
+                return True
+            else:
+                print(f"    FAIL Build failed:\n{result.stderr}")
+                self.errors.append("DSL build failed")
+                return False
+
+        except FileNotFoundError:
+            self.warnings.append("python not found for DSL build")
+            print("    WARN python not found, skipping DSL build")
+            return True
+        except subprocess.TimeoutExpired:
+            self.errors.append("DSL build timed out")
+            return False
+
+    def _update_corpus_manifest(self) -> bool:
+        """Update mistaber/corpus/corpus-manifest.yaml with the new seif entry."""
+        print("  Updating corpus manifest...")
+
+        manifest_path = Path("mistaber/corpus/corpus-manifest.yaml")
+        metrics = self.session.get("metrics", {})
+
+        if manifest_path.exists():
+            manifest = yaml.safe_load(manifest_path.read_text()) or {}
+        else:
+            manifest = {}
+
+        manifest.setdefault("version", "1.0")
+        manifest.setdefault("encoded_seifim", {})
+        manifest.setdefault("progress", {})
+
+        siman_key = f"yd_{self.siman}"
+
+        if siman_key not in manifest["encoded_seifim"]:
+            manifest["encoded_seifim"][siman_key] = {
+                "siman": int(self.siman),
+                "topic": self.session.get("topic", f"YD {self.siman}"),
+                "status": "partial",
+                "seifim": {},
+            }
+
+        manifest["encoded_seifim"][siman_key]["seifim"][f"seif_{self.seif}"] = {
+            "file": f"yd_{self.siman}/seif_{self.seif}.lp",
+            "base_file": f"yd_{self.siman}/base.lp",
+            "description": self.session.get("topic", f"Seif {self.seif}"),
+            "rules_count": metrics.get("rules_count", 0),
+            "makor_count": metrics.get("makor_count", 0),
+            "worlds": metrics.get("worlds", ["base"]),
+            "validation_status": "passed",
+            "tests_passed": metrics.get("tests_passed", 0),
+            "tests_total": metrics.get("test_count", 0),
+            "encoded_date": self.date,
+            "session_id": self.session.get("session_id", ""),
+        }
+
+        # Update progress
+        all_seifim = []
+        for entry in manifest["encoded_seifim"].values():
+            all_seifim.extend(entry.get("seifim", {}).values())
+
+        manifest["progress"] = {
+            "total_simanim_started": len(manifest["encoded_seifim"]),
+            "total_seifim_encoded": len(all_seifim),
+            "total_rules": sum(s.get("rules_count", 0) for s in all_seifim),
+            "total_makor": sum(s.get("makor_count", 0) for s in all_seifim),
+        }
+        manifest["last_updated"] = self.date
+
+        if self.dry_run:
+            print(f"    [DRY RUN] Would update: {manifest_path}")
+        else:
+            manifest_path.parent.mkdir(parents=True, exist_ok=True)
+            manifest_path.write_text(
+                yaml.dump(manifest, default_flow_style=False, allow_unicode=True, sort_keys=False)
+            )
+            print(f"    OK Updated: {manifest_path} ({len(all_seifim)} seifim)")
+
+        return True
+
     def _stage_files(self) -> bool:
         """Stage files for commit."""
         print("  Staging files...")
 
         files_to_stage = [
+            # DSL source files (source of truth)
             f"mistaber/dsl/corpus/yd_{self.siman}/seif_{self.seif}.hll",
             f"mistaber/dsl/corpus/yd_{self.siman}/seif_{self.seif}_metadata.yaml",
             f"mistaber/dsl/corpus/yd_{self.siman}/manifest.yaml",
-            f"docs/encoding-sessions/yd_{self.siman}_{self.seif}_{self.date}/",
+            # Generated ontology files (compiled output)
+            f"mistaber/ontology/corpus/yd_{self.siman}/",
+            "mistaber/ontology/worlds/",
+            "mistaber/dsl/vocabulary/base.yaml",
+            "mistaber/ontology/meta.lp",
+            # Archived session artifacts
+            f"mistaber/corpus/yoreh_deah/siman_{self.siman}/seif_{self.seif}/",
+            # Corpus manifest (coverage view)
+            "mistaber/corpus/corpus-manifest.yaml",
         ]
 
         # Add test file if exists
@@ -551,7 +673,9 @@ Corpus-artifact: corpus-sources-YD-{self.siman}-{self.seif}.yaml
         print(f"  - mistaber/dsl/corpus/yd_{self.siman}/seif_{self.seif}.hll")
         print(f"  - mistaber/dsl/corpus/yd_{self.siman}/seif_{self.seif}_metadata.yaml")
         print(f"  - mistaber/dsl/corpus/yd_{self.siman}/manifest.yaml")
-        print(f"  - docs/encoding-sessions/yd_{self.siman}_{self.seif}_{self.date}/")
+        print(f"  - mistaber/ontology/corpus/yd_{self.siman}/ (compiled)")
+        print(f"  - mistaber/corpus/yoreh_deah/siman_{self.siman}/seif_{self.seif}/ (archive)")
+        print("  - mistaber/corpus/corpus-manifest.yaml")
 
         print("\nReady for next encoding cycle.")
 

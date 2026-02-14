@@ -12,11 +12,13 @@ This hook:
    - Any phase: 0 notes logged (agent skipped dashboard updates)
    - Corpus-prep: 0 source chain entries (no Sefaria fetches logged)
    - Commit phase: artifacts in .mistaber-artifacts/ but not archived to worktree
+   - Commit phase: corpus-manifest.yaml not updated with current siman entry
 3. Warns (does not block) for non-critical items
 """
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -172,6 +174,35 @@ def main():
                         f"   Your worktree: {worktree}\n"
                         "   Archive all artifacts before stopping."
                     )
+
+    # 5. Commit phase: corpus-manifest.yaml not updated with current siman
+    if current_phase == "commit":
+        cp_status = get_checkpoint_status(session, "commit")
+        if cp_status == "in_progress":
+            worktree = os.environ.get("WORKTREE_PATH", "")
+            manifest_path = (
+                Path(worktree) / "mistaber" / "corpus" / "corpus-manifest.yaml"
+                if worktree
+                else Path("mistaber/corpus/corpus-manifest.yaml")
+            )
+            if manifest_path.exists():
+                try:
+                    import yaml
+
+                    manifest = yaml.safe_load(manifest_path.read_text()) or {}
+                    target = session.get("target_seif", "")
+                    match = re.match(r"YD:?(\d+)", target)
+                    if match:
+                        siman_key = f"yd_{match.group(1)}"
+                        encoded = manifest.get("encoded_seifim", {})
+                        if siman_key not in encoded:
+                            blockers.append(
+                                f"CORPUS MANIFEST NOT UPDATED: No entry for {siman_key}\n"
+                                "   Must update mistaber/corpus/corpus-manifest.yaml before stopping.\n"
+                                "   The Coverage View dashboard depends on this file."
+                            )
+                except ImportError:
+                    pass  # yaml not available, skip check
 
     # ── WARNING CHECKS (non-blocking) ────────────────────────────────
 

@@ -23,7 +23,7 @@ def _find_corpus_manifest() -> Path:
     # Traverse up looking for the manifest
     for _ in range(10):  # Max 10 levels up
         # Check if we're in a worktree (look for main repo)
-        manifest = current / "mistaber" / "ontology" / "corpus" / "corpus-manifest.yaml"
+        manifest = current / "mistaber" / "corpus" / "corpus-manifest.yaml"
         if manifest.exists():
             return manifest
 
@@ -46,9 +46,7 @@ def _find_corpus_manifest() -> Path:
                     main_git = Path(content.split(":", 1)[1].strip())
                     # Go from .git/worktrees/name to main repo
                     main_repo = main_git.parent.parent.parent
-                    manifest = (
-                        main_repo / "mistaber" / "ontology" / "corpus" / "corpus-manifest.yaml"
-                    )
+                    manifest = main_repo / "mistaber" / "corpus" / "corpus-manifest.yaml"
                     if manifest.exists():
                         return manifest
             break
@@ -58,7 +56,6 @@ def _find_corpus_manifest() -> Path:
     return (
         Path(__file__).parent.parent.parent.parent.parent
         / "mistaber"
-        / "ontology"
         / "corpus"
         / "corpus-manifest.yaml"
     )
@@ -192,7 +189,7 @@ def get_corpus_coverage(worktree_path: Optional[str] = None) -> CorpusCoverage:
         CorpusCoverage with sections, progress, and encoded seifim
     """
     manifest_path = (
-        Path(worktree_path) / "mistaber" / "ontology" / "corpus" / "corpus-manifest.yaml"
+        Path(worktree_path) / "mistaber" / "corpus" / "corpus-manifest.yaml"
         if worktree_path
         else None
     )

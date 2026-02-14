@@ -326,6 +326,76 @@ if index_path.exists():
     index_path.write_text(yaml.dump(index))
 ```
 
+### Step 6: Update Corpus Manifest
+
+**MANDATORY:** Update `mistaber/corpus/corpus-manifest.yaml` with the new encoding entry. This file drives the Coverage View dashboard — without this update, the encoding will not appear in the coverage heatmap.
+
+```bash
+python3 -c "
+import sys, yaml
+from pathlib import Path
+from datetime import datetime
+
+sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import get_state
+
+state = get_state()
+metrics = state.get('metrics', {})
+siman = state.get('siman', '')
+seif = state.get('seif', '')
+topic = state.get('topic', f'YD {siman}:{seif}')
+session_id = state.get('session_id', '')
+worlds = metrics.get('worlds', ['base'])
+
+WORKTREE = '$WORKTREE'
+manifest_path = Path(WORKTREE) / 'mistaber' / 'corpus' / 'corpus-manifest.yaml'
+
+manifest = yaml.safe_load(manifest_path.read_text()) if manifest_path.exists() else {
+    'version': '1.0', 'last_updated': '', 'encoded_seifim': {}, 'progress': {}
+}
+
+siman_key = f'yd_{siman}'
+
+if siman_key not in manifest['encoded_seifim']:
+    manifest['encoded_seifim'][siman_key] = {
+        'siman': int(siman),
+        'topic': topic,
+        'status': 'partial',
+        'seifim': {},
+    }
+
+manifest['encoded_seifim'][siman_key]['seifim'][f'seif_{seif}'] = {
+    'file': f'yd_{siman}/seif_{seif}.lp',
+    'base_file': f'yd_{siman}/base.lp',
+    'description': topic,
+    'rules_count': metrics.get('rules_count', 0),
+    'makor_count': metrics.get('makor_count', 0),
+    'worlds': worlds,
+    'validation_status': 'passed',
+    'tests_passed': metrics.get('tests_passed', 0),
+    'tests_total': metrics.get('test_count', 0),
+    'encoded_date': datetime.now().strftime('%Y-%m-%d'),
+    'session_id': session_id,
+}
+
+# Update progress
+all_seifim = []
+for entry in manifest['encoded_seifim'].values():
+    all_seifim.extend(entry.get('seifim', {}).values())
+
+manifest['progress'] = {
+    'total_simanim_started': len(manifest['encoded_seifim']),
+    'total_seifim_encoded': len(all_seifim),
+    'total_rules': sum(s.get('rules_count', 0) for s in all_seifim),
+    'total_makor': sum(s.get('makor_count', 0) for s in all_seifim),
+}
+manifest['last_updated'] = datetime.now().strftime('%Y-%m-%d')
+
+manifest_path.write_text(yaml.dump(manifest, default_flow_style=False, allow_unicode=True, sort_keys=False))
+print(f'Updated corpus manifest: {len(all_seifim)} seifim')
+"
+```
+
 ## Phase C: Git Operations
 
 ### Step 1: Build Before Staging
@@ -361,8 +431,9 @@ git add mistaber/ontology/corpus/yd_{siman}/base.lp          # Compiled from dsl
 git add mistaber/ontology/worlds/mechaber.lp                 # Compiled from dsl/
 git add mistaber/ontology/worlds/rema.lp                     # Compiled from dsl/
 
-# Stage archived session artifacts
+# Stage archived session artifacts and corpus manifest
 git add mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/
+git add mistaber/corpus/corpus-manifest.yaml
 ```
 
 ### Step 3: Generate Commit Message

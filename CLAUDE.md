@@ -622,16 +622,18 @@ The build pipeline has 4 phases:
 
 ### Permanent Archive (After Commit)
 ```
-mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/
-├── corpus-report.md
-├── corpus-sources.yaml
-├── corpus-chain.mermaid
-├── encoding-report.md
-├── validation-report.md
-├── review-package.md
-└── tests/
-    ├── scenario_pos_{siman}_{seif}.hll
-    └── test_yd_{siman}_{seif}.py
+mistaber/corpus/
+├── corpus-manifest.yaml              # Encoding progress tracker (Coverage View reads this)
+└── yoreh_deah/siman_{siman}/seif_{seif}/
+    ├── corpus-report.md
+    ├── corpus-sources.yaml
+    ├── corpus-chain.mermaid
+    ├── encoding-report.md
+    ├── validation-report.md
+    ├── review-package.md
+    └── tests/
+        ├── scenario_pos_{siman}_{seif}.hll
+        └── test_yd_{siman}_{seif}.py
 ```
 
 ## Sefaria MCP Tools
