@@ -69,18 +69,20 @@ It extracts:
 
 ### Step 2: Load Ontology Context
 
-The skill reads the current ontology state:
+The skill reads the current DSL source and compiled ontology state:
 
 ```python
-# Read predicate registry
-predicates = read_file("mistaber/ontology/schema/sorts.lp")
+# Read predicate registry (auto-generated from @declare directives)
+predicates = read_file("mistaber/dsl/vocabulary/base.yaml")
 
-# Read existing worlds
-worlds = read_file("mistaber/ontology/worlds/kripke_rules.lp")
+# Read existing world definitions
+worlds = glob("mistaber/dsl/worlds/*.hll")
 
 # Read existing corpus rules for context
-existing = glob("mistaber/ontology/corpus/yd_87/*.lp")
+existing = glob("mistaber/dsl/corpus/yd_87/*.hll")
 ```
+
+> **Note:** All `.hll` source files live in `mistaber/dsl/`. The `ontology/` directory is 100% generated output — never edit it directly. After editing `.hll` files, run `python -m mistaber.dsl.build` to compile.
 
 This ensures:
 
@@ -157,6 +159,11 @@ The skill validates predicate existence:
 ```python
 assert predicate_exists("issur", 3), f"Predicate issur/3 not in registry"
 ```
+
+> **Tip:** When introducing new predicates, use `@declare` in your `.hll` file to auto-register them in `base.yaml`:
+> ```hll
+> @declare(my_new_pred, [food, action_type], hebrew="...", english="...")
+> ```
 
 Refer to [Predicate Registry](../reference/predicates.md) for all available predicates.
 
@@ -240,10 +247,10 @@ flowchart TD
 For universally agreed rulings, place in the base world:
 
 ```prolog
-% mistaber/ontology/corpus/yd_87/base.lp
+% mistaber/dsl/corpus/yd_87/base.hll
 % Shared definitions for YD 87 - Basar Bechalav
 
-#include "../../schema/sorts.lp".
+#include "../../schema/sorts.hll".
 
 % === FOOD TYPE DEFINITIONS ===
 basar_type(beheima).
@@ -279,8 +286,8 @@ asserts(base, issur(achiila, M, d_oraita)) :-
 For Sefardi-specific rulings:
 
 ```prolog
-% mistaber/ontology/worlds/mechaber.lp
-#include "../corpus/yd_87/base.lp".
+% mistaber/dsl/worlds/mechaber.hll
+#include "../corpus/yd_87/base.hll".
 
 % === MECHABER-SPECIFIC: DAG + CHALAV SAKANA ===
 % Mechaber holds: Fish + dairy has SAKANA (health danger)
@@ -304,8 +311,8 @@ asserts(mechaber, issur(achiila, M, sakana)) :-
 For Ashkenazi-specific rulings with overrides:
 
 ```prolog
-% mistaber/ontology/worlds/rema.lp
-#include "../corpus/yd_87/base.lp".
+% mistaber/dsl/worlds/rema.hll
+#include "../corpus/yd_87/base.hll".
 
 % === REMA-SPECIFIC: DAG + CHALAV MUTAR ===
 % Rema DISAGREES with Mechaber - no sakana for fish + dairy
@@ -335,8 +342,8 @@ asserts(rema, no_sakana(M)) :-
 For modern authorities that follow earlier positions:
 
 ```prolog
-% mistaber/ontology/worlds/sefardi_yo.lp
-#include "../corpus/yd_87/base.lp".
+% mistaber/dsl/worlds/sefardi_yo.hll
+#include "../corpus/yd_87/base.hll".
 
 % === SEFARDI_YO (Yalkut Yosef) ===
 % Follows Mechaber - maintains dag sakana
@@ -542,9 +549,18 @@ Verify HLL directives:
 | Directive | Validation |
 |-----------|------------|
 | `@world` | Must be valid world name |
-| `@makor` | Must have valid source format |
-| `@madrega` | Must use valid level |
 | `@rule` | Must have unique ID |
+| `@makor` | Must have valid source format |
+| `@madrega` | Must use valid level (`d_oraita`, `d_rabanan`, `minhag`, `chumra`) |
+| `@sort` | Domain must be `physical`, `normative`, `classification`, `temporal`, or `meta` |
+| `@declare` | Must include `hebrew` and `english`; sort args must exist in registry |
+| `@enum` | Sort must be declared; members must be lowercase constants |
+| `@world_def` | Parent must exist; cannot be self-referential |
+| `@interprets` | Both commentator and authority must be valid world names |
+| `@interpretation` | Action must be `adds_condition`, `removes_condition`, `expands_scope`, or `narrows_scope` |
+| `@show` | Predicate/arity format required |
+| `@encoding_note` | Must be a quoted string |
+| `@constraint` | Category must be `integrity`, `disjointness`, or `completeness` |
 
 ### Step 4: World Consistency
 
@@ -571,33 +587,37 @@ Verify referenced predicates are defined:
 
 ### Output 1: HLL Rules Files
 
-**File Organization (CRITICAL):**
+**File Organization (CRITICAL — DSL-First):**
 
-- **Shared definitions**: `mistaber/ontology/corpus/yd_{siman}/base.lp`
-- **World-specific rules**: `mistaber/ontology/worlds/{world}.lp`
+Write `.hll` source files to `mistaber/dsl/`, not directly to `ontology/`:
+
+- **Shared definitions**: `mistaber/dsl/corpus/yd_{siman}/base.hll`
+- **World-specific rules**: `mistaber/dsl/worlds/{world}.hll`
 
 World files use `#include` to incorporate shared definitions:
 
 ```prolog
-% mistaber/ontology/worlds/mechaber.lp
-#include "../corpus/yd_87/base.lp".
+% mistaber/dsl/worlds/mechaber.hll
+#include "../corpus/yd_87/base.hll".
 ```
 
 **Example File Structure After Encoding:**
 
 ```
-mistaber/ontology/
+mistaber/dsl/                    # SOURCE — edit these
 ├── corpus/
 │   └── yd_87/
-│       ├── base.lp           # Shared definitions (new/updated)
-│       └── manifest.yaml     # Siman metadata
+│       ├── base.hll             # Shared definitions (new/updated)
+│       └── seif_1.hll           # Seif-specific rules
 ├── worlds/
-│   ├── mechaber.lp           # Mechaber rules (updated)
-│   ├── rema.lp               # Rema rules (updated)
+│   ├── mechaber.hll             # Mechaber rules (updated)
+│   ├── rema.hll                 # Rema rules (updated)
 │   └── ...
 └── schema/
-    └── sorts.lp              # Predicate definitions
+    └── sorts.hll                # Sort/predicate definitions
 ```
+
+Run `python -m mistaber.dsl.build` to compile all `.hll` files to `ontology/`.
 
 ### Output 2: Encoding Report
 
@@ -742,15 +762,15 @@ checkpoints:
   hll-encode:
     status: pending_review
     artifacts:
-      # Shared definitions
-      - path: mistaber/ontology/corpus/yd_87/base.lp
+      # Shared definitions (source in dsl/, compiled to ontology/)
+      - path: mistaber/dsl/corpus/yd_87/base.hll
         type: shared_definitions
         new_content: true
       # World-specific rules
-      - path: mistaber/ontology/worlds/mechaber.lp
+      - path: mistaber/dsl/worlds/mechaber.hll
         rules_added: 3
         world: mechaber
-      - path: mistaber/ontology/worlds/rema.lp
+      - path: mistaber/dsl/worlds/rema.hll
         rules_added: 3
         world: rema
       # Reports
@@ -817,7 +837,7 @@ is_basar(F) :- food(F), food_type(F, of).
 
 1. Check [Predicate Registry](../reference/predicates.md)
 2. If predicate should exist, check spelling
-3. If new predicate needed, document and add to `sorts.lp`
+3. If new predicate needed, use `@declare` in your `.hll` file to register it
 
 ### "Rule ID already exists"
 
@@ -828,7 +848,7 @@ is_basar(F) :- food(F), food_type(F, of).
 ### "World inheritance not working"
 
 1. Verify `#include` statements
-2. Check `accessible/2` rules in `kripke_rules.lp`
+2. Check `@world_def` directives and `accessible/2` rules in world `.hll` files
 3. Ensure base rules use `asserts(base, ...)` not `asserts(mechaber, ...)`
 
 ### "Override not taking effect"
