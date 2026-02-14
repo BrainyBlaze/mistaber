@@ -32,7 +32,9 @@ This tutorial teaches you how to write halachic rules using HLL (Halachic Logic 
 
 HLL (Halachic Logic Language) is a domain-specific language that compiles to Answer Set Programming (ASP). It provides:
 
-- **Directives** for metadata (`@world`, `@rule`, `@makor`, `@madrega`)
+- **Rule metadata directives** (`@world`, `@rule`, `@makor`, `@madrega`)
+- **Vocabulary registration directives** (`@sort`, `@declare`, `@enum`) for defining new types and predicates
+- **World definition directives** (`@world_def`, `@endorses`, `@interprets`, `@interpretation`)
 - **Surface syntax** for common patterns (`basar(X)` -> `food_type(X, basar)`)
 - **Type checking** to catch errors early
 - **Normative requirements** enforcing source citations
@@ -116,6 +118,12 @@ Notice how:
 - Metadata becomes facts (`rule/1`, `makor/2`, `madrega/2`, `scope/2`)
 - `basar(F)` was normalized to `food_type(F, basar)`
 
+> **Build Pipeline Note:** In practice, you write `.hll` files to `mistaber/dsl/` and run the build pipeline:
+> ```bash
+> python -m mistaber.dsl.build
+> ```
+> The `compile_hll()` function shown above is the per-file compilation API; the build command orchestrates the full pipeline across all `.hll` files, merges vocabulary into `base.yaml`, and generates `meta.lp`. See [Compiler Pipeline](../explanation/architecture/compiler-pipeline.md) for details.
+
 ### Step 5: HLL Directives
 
 #### @world - Scope Declaration
@@ -191,6 +199,33 @@ forbidden(F) :- of(F), chalav(F).
 % Compiles to ASP:
 forbidden(F) :- food_type(F, of), food_type(F, chalav).
 ```
+
+### Step 6B: Vocabulary Registration
+
+When you need to introduce new types or predicates, HLL provides vocabulary registration directives that auto-populate the predicate registry (`base.yaml`):
+
+**Declaring sorts (types):**
+```hll
+@sort(food, physical, "Physical food items")
+@sort(vessel, physical, "Cooking vessels")
+```
+
+**Declaring enumerations:**
+```hll
+@enum(food_category, [basar, chalav, parve, beheima, chaya, of, dag])
+```
+
+**Declaring predicates:**
+```hll
+@declare(is_food, [food], hebrew="מאכל", english="Entity is a food item", cwa=true)
+@declare(food_cat, [food, food_category], hebrew="סוג_מאכל", english="Food category", cwa=true)
+```
+
+The `@declare` directive requires `hebrew` and `english` descriptions. The `cwa` flag controls whether the Closed World Assumption applies (default: `true`).
+
+These directives are processed by the build pipeline — when you run `python -m mistaber.dsl.build`, new sorts, enums, and predicates are automatically merged into `base.yaml` and appear in the dashboard ontology view.
+
+See [HLL Language Reference](../reference/hll-language.md) for the full list of 15 directives.
 
 ### Step 7: Writing Mixture Rules
 
@@ -419,9 +454,10 @@ asserts(rema, heter(achiila, item_x)) :- condition(item_x).
 
 ## What You've Learned
 
-- HLL syntax with directives (@world, @rule, @makor, @madrega)
+- HLL syntax with rule metadata directives (@world, @rule, @makor, @madrega)
+- Vocabulary registration with @sort, @declare, and @enum
 - How to write rules using surface syntax shortcuts
-- How to compile HLL to ASP
+- How to compile HLL to ASP (per-file and via the build pipeline)
 - Type checking and validation
 - Best practices for rule authoring
 
@@ -440,6 +476,9 @@ Continue to [Tutorial 5: Encoding Machloket](04-encoding-machloket.md) to learn 
 
 ```
 % HLL Template
+@sort(my_type, physical, "Description")
+@declare(my_pred, [my_type], hebrew="...", english="...")
+
 @world(world_name)
 @rule(r_unique_id)
 @makor([sa("siman:seif"), ...])
@@ -449,8 +488,13 @@ conclusion(Args) :- body(Args).
 ```
 
 ```python
-# Compile HLL
+# Per-file compilation API
 from mistaber.dsl.compiler.compiler import compile_hll
 asp = compile_hll(hll_source)
 asp, warnings = compile_hll(hll_source, return_warnings=True)
+```
+
+```bash
+# Build pipeline (compiles all .hll files in dsl/ to ontology/)
+python -m mistaber.dsl.build
 ```
