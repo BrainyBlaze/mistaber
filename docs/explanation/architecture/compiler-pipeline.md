@@ -2,15 +2,18 @@
 title: HLL Compiler Pipeline
 project: Mistaber
 category: architecture
-version: 0.2.0
-last_updated: 2026-01-19
+version: 1.0.0
+last_updated: 2026-02-14
 ---
 
 # HLL Compiler Pipeline
 
 ## Overview
 
-The HLL compiler transforms human-readable Halachic Logic Language into Answer Set Programming (ASP) code for the Clingo solver. This is the compilation layer of the Mistaber system, following a classic four-stage architecture.
+The HLL compiler transforms human-readable Halachic Logic Language into Answer Set Programming (ASP) code for the Clingo solver. The system operates at two levels:
+
+1. **Per-file compilation** — The `compile_hll()` function processes a single `.hll` file through four stages (parse → normalize → type check → emit)
+2. **Build pipeline** — The `python -m mistaber.dsl.build` command orchestrates compilation of all `.hll` files across the project, merges vocabulary into `base.yaml`, and generates `meta.lp`
 
 ```mermaid
 flowchart TB
@@ -82,10 +85,25 @@ class ParseResult:
     """Complete parse output."""
     facts: List[Fact]
     rules: List[Rule]
-    world: Optional[str]        # @world directive
-    rule_id: Optional[str]      # @rule directive
-    sources: Optional[List[Tuple[str, str]]]  # @makor citations
-    madrega: Optional[str]      # @madrega level
+    # Rule metadata directives
+    world: Optional[str]                          # @world directive
+    rule_id: Optional[str]                        # @rule directive
+    sources: Optional[List[Tuple[str, str]]]      # @makor citations
+    madrega: Optional[str]                        # @madrega level
+    # Vocabulary registration directives
+    sorts: List[SortDecl]                         # @sort directives
+    subsorts: List[SubsortDecl]                   # @subsort directives
+    enums: List[EnumDecl]                         # @enum directives
+    declarations: List[PredicateDecl]             # @declare directives
+    # World definition directives
+    world_defs: List[WorldDef]                    # @world_def directives
+    endorsements: List[Endorsement]               # @endorses directives
+    interprets: List[InterpretDecl]               # @interprets directives
+    interpretations: List[InterpretationDecl]     # @interpretation directives
+    # Output and documentation directives
+    shows: List[ShowDirective]                    # @show directives
+    encoding_notes: List[str]                     # @encoding_note directives
+    constraints: List[ConstraintDecl]             # @constraint directives
 ```
 
 ### Directive Processing
@@ -96,6 +114,17 @@ class ParseResult:
 | `@rule(id)` | `@rule(r_basar_bechalav)` | `ParseResult.rule_id` |
 | `@makor([...])` | `@makor([sa("YD:87:1")])` | `ParseResult.sources` |
 | `@madrega(level)` | `@madrega(d_oraita)` | `ParseResult.madrega` |
+| `@sort(name, domain, desc)` | `@sort(food, physical, "...")` | `ParseResult.sorts` |
+| `@subsort(child, parent)` | `@subsort(beheima, food)` | `ParseResult.subsorts` |
+| `@enum(sort, [members])` | `@enum(food_category, [...])` | `ParseResult.enums` |
+| `@declare(name, [sorts], ...)` | `@declare(is_food, [food], ...)` | `ParseResult.declarations` |
+| `@world_def(name, parent)` | `@world_def(mechaber, base)` | `ParseResult.world_defs` |
+| `@endorses(world, prop, ...)` | `@endorses(gra, issur(...), ...)` | `ParseResult.endorsements` |
+| `@interprets(comm, auth)` | `@interprets(shach, mechaber)` | `ParseResult.interprets` |
+| `@interpretation(comm, rule, ...)` | `@interpretation(shach, r_id, ...)` | `ParseResult.interpretations` |
+| `@show(pred/arity)` | `@show(holds/2)` | `ParseResult.shows` |
+| `@encoding_note("text")` | `@encoding_note("...")` | `ParseResult.encoding_notes` |
+| `@constraint(name, cat, desc)` | `@constraint(no_dual, ...)` | `ParseResult.constraints` |
 
 ### Error Handling
 
@@ -174,12 +203,27 @@ The type checker validates the normalized AST against the predicate registry (`m
 
 ### Validation Checks
 
-1. **Predicate Existence**: Is the predicate declared in the registry?
-2. **Arity Matching**: Does argument count match signature?
-3. **Sort Enforcement**: Are enum values valid for their position?
-4. **Madrega Validation**: Is `@madrega` value valid (`d_oraita`, `d_rabanan`, etc.)?
-5. **Makor Requirement**: Do normative rules have `@makor` citations?
-6. **OWA Negation Warning**: Is negation used on open-world predicates?
+#### Errors (stop compilation)
+
+| Check | Description |
+|-------|-------------|
+| Missing `hebrew`/`english` in `@declare` | Required fields for predicate registration |
+| Undefined sort in `@declare` signature | Sort must exist in registry or local `@sort` |
+| Arity conflict with existing predicate | Same predicate name, different arity already registered |
+| Invalid `@sort` domain | Must be: `physical`, `normative`, `classification`, `temporal`, `meta` |
+| Invalid `@interpretation` action | Must be: `adds_condition`, `removes_condition`, `restricts_scope`, `expands_scope` |
+| Self-referential `@world_def` parent | World cannot be its own parent |
+| Invalid `@madrega` value | Must match registry's `madrega_type` enum |
+
+#### Warnings (compilation continues)
+
+| Check | Description |
+|-------|-------------|
+| Undeclared predicate | Predicate not in registry or local `@declare` |
+| Arity mismatch | Argument count differs from declaration |
+| Invalid enum value | Constant not in enumeration |
+| OWA predicate with negation | May cause unsafe permissiveness |
+| Normative rule without `@makor` | Source citations expected |
 
 ### Normative Predicates
 
@@ -187,13 +231,6 @@ These predicates **require** `@makor` citation:
 - `forbidden`
 - `permitted`
 - `safek`
-
-### Error vs. Warning
-
-| Severity | Stops Compilation | Example |
-|----------|-------------------|---------|
-| Error | Yes | Undeclared predicate, arity mismatch |
-| Warning | No | OWA predicate negation |
 
 ### Type Check Result
 
@@ -272,7 +309,7 @@ def _sanitize_argument(arg: str) -> str:
 This prevents attacks like:
 ```hll
 % Attempted injection
-is_food("evil). secret(leak").  % Would inject malicious code
+is_food("evil). secret(leak".  % Would inject malicious code
 ```
 
 ### Identifier Validation
@@ -285,7 +322,7 @@ Identifiers (predicates, worlds, rule IDs) must:
 
 **Location**: `mistaber/dsl/compiler/compiler.py`
 
-The `compile_hll()` function orchestrates the entire pipeline:
+The `compile_hll()` function orchestrates the per-file pipeline:
 
 ```python
 def compile_hll(source: str, return_warnings: bool = False) -> str:
@@ -352,6 +389,90 @@ for w in warnings:
     print(f"Warning: {w.message}")
 ```
 
+## Build Pipeline
+
+The build pipeline (`python -m mistaber.dsl.build`) orchestrates compilation of all `.hll` files across the project. It is the standard way to compile HLL source — `compile_hll()` is the per-file API it uses internally.
+
+```mermaid
+flowchart TB
+    subgraph COLLECT["PHASE 1: COLLECT & PARSE"]
+        collect["• Find .hll files by layer order<br/>• Parse each to AST (ParseResult)<br/>• Extract directives into BuildManifest"]
+    end
+
+    subgraph MERGE["PHASE 2: REGISTRY MERGE"]
+        merge["• YAMLMerger merges directives into base.yaml<br/>• @declare → predicates section<br/>• @sort → sorts section<br/>• @enum → enums section<br/>• @world_def, @interprets, @interpretation → worlds/interpretations"]
+    end
+
+    subgraph COMPILE["PHASE 3: COMPILE"]
+        comp["• For each .hll: normalize → type_check → emit<br/>• Produces .lp files in ontology/<br/>• .lp passthrough files copied verbatim"]
+    end
+
+    subgraph META["PHASE 4: GENERATE META"]
+        meta["• Rebuild meta.lp from updated base.yaml<br/>• Sort/predicate/enum membership atoms"]
+    end
+
+    subgraph DSL["dsl/"]
+        schema["schema/*.hll"]
+        base["base/*.hll"]
+        worlds["worlds/*.hll"]
+        engine["engine/*.hll + *.lp"]
+        interp["interpretations/*.hll"]
+        corpus["corpus/*.hll"]
+    end
+
+    subgraph OUT["ontology/"]
+        out_schema["schema/*.lp"]
+        out_base["base/*.lp"]
+        out_worlds["worlds/*.lp"]
+        out_engine["engine/*.lp"]
+        out_interp["interpretations/*.lp"]
+        out_corpus["corpus/*.lp"]
+        out_meta["meta.lp"]
+        out_yaml["(base.yaml updated)"]
+    end
+
+    DSL --> COLLECT
+    COLLECT --> MERGE
+    MERGE --> COMPILE
+    COMPILE --> META
+    META --> OUT
+```
+
+### Layer Order
+
+Files are processed in dependency order — each layer may reference sorts and predicates from earlier layers:
+
+1. `schema` — Sort definitions, constraints, disjointness
+2. `base` — Core facts (status, substance, issur_types, madrega, shiur)
+3. `worlds` — Kripke worlds (base, mechaber, rema, gra, ashk_ah, sefardi_yo)
+4. `engine` — Reasoning engine (safek, priorities, interpretations, policy)
+5. `interpretations` — Commentator rules (Shach, Taz)
+6. `corpus` — Encoded seifim (yd_87/, yd_89/)
+
+### Passthrough Files
+
+`.lp` files in `dsl/` (e.g., `engine/preferences.lp` for asprin directives) are copied verbatim to `ontology/`. A naming conflict (both `foo.hll` and `foo.lp` in the same directory) is a build error.
+
+### Atomic Writes
+
+All outputs are written to disk only after all 4 phases succeed. If any phase fails, no files are modified. This prevents partial/inconsistent state in `ontology/`.
+
+### BuildManifest
+
+The `BuildManifest` aggregates directives from all parsed `.hll` files:
+
+| Directive | Aggregated Into |
+|-----------|----------------|
+| `@sort` | `BuildManifest.sorts` |
+| `@subsort` | `BuildManifest.subsorts` |
+| `@enum` | `BuildManifest.enums` |
+| `@declare` | `BuildManifest.declarations` |
+| `@world_def` | `BuildManifest.world_defs` |
+| `@interprets` | `BuildManifest.interprets` |
+| `@interpretation` | `BuildManifest.interpretations` |
+
+The `YAMLMerger` then merges these into `base.yaml`, which `generate_meta.py` uses to rebuild `meta.lp`.
+
 ## Error Handling Summary
 
 | Stage | Exception | Example |
@@ -361,6 +482,7 @@ for w in warnings:
 | Type Checker | `TypeCheckError` | Undeclared predicate |
 | Emitter | `EmitterError` | Invalid character in argument |
 | Facade | `CompileError` | Wraps all above errors |
+| Build Pipeline | `BuildError` | Layer ordering violation, naming conflict |
 
 ## Testing
 
