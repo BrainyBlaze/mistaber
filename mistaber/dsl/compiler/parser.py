@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 
 from lark import Lark, Token, Transformer
-from lark.exceptions import LarkError
+from lark.exceptions import LarkError, UnexpectedCharacters, UnexpectedToken
 
 
 class ParseError(Exception):
@@ -685,6 +685,68 @@ class HLLParser:
             start="start",
         )
 
+    # Directive syntax reference for contextual error messages.
+    # Maps directive name → (syntax_template, positional_args_description)
+    _DIRECTIVE_SYNTAX = {
+        "@sort": (
+            '@sort(name, domain, "description", hebrew="...", english="...")',
+            "3rd argument must be a quoted string (description), "
+            "followed by optional key=value pairs. "
+            "Domains: physical, normative, classification, temporal, meta",
+        ),
+        "@declare": (
+            '@declare(name, [sort1, sort2, ...], hebrew="...", english="...")',
+            "2nd argument must be a bracketed sort list [sort1, sort2], "
+            "followed by required hebrew= and english= keyword pairs",
+        ),
+        "@enum": (
+            "@enum(sort_name, [value1, value2, ...])",
+            "2nd argument must be a bracketed value list [val1, val2, ...]",
+        ),
+        "@subsort": (
+            "@subsort(child_sort, parent_sort)",
+            "Exactly 2 identifiers: child sort and parent sort",
+        ),
+        "@world_def": (
+            "@world_def(world_name, parent) or @world_def(world_name, [parent1, parent2])",
+            "2nd argument is a parent world name or bracketed list of parents",
+        ),
+        "@endorses": (
+            '@endorses(world, predicate(args), when="...")',
+            "2nd argument is an atom (predicate with args), "
+            "followed by optional key=value pairs",
+        ),
+        "@interprets": (
+            "@interprets(commentator, authority)",
+            "Exactly 2 identifiers: commentator and authority names",
+        ),
+        "@interpretation": (
+            "@interpretation(commentator, rule_id, action, parameter)",
+            "Exactly 4 identifiers. "
+            "Actions: adds_condition, removes_condition, restricts_scope, expands_scope",
+        ),
+        "@world": ("@world(world_name)", "Single identifier: the world name"),
+        "@rule": ("@rule(rule_id)", "Single identifier: the rule ID"),
+        "@makor": (
+            '@makor([source_type("reference"), ...])',
+            "Bracketed list of source citations, each as type(\"ref\")",
+        ),
+        "@madrega": (
+            "@madrega(level)",
+            "Single identifier. Levels: d_oraita, d_rabanan, minhag, chumra",
+        ),
+        "@show": ("@show(predicate/arity)", "Predicate name, slash, integer arity"),
+        "@encoding_note": (
+            '@encoding_note("explanation text")',
+            "Single quoted string with the rationale",
+        ),
+        "@constraint": (
+            '@constraint(name, category, "description")',
+            "3 arguments: name, category (integrity/disjointness/completeness), "
+            "and a quoted description string",
+        ),
+    }
+
     def parse(self, source: str) -> ParseResult:
         """Parse HLL source code into AST.
 
@@ -695,7 +757,7 @@ class HLLParser:
             ParseResult containing facts, rules, and directives
 
         Raises:
-            ParseError: If parsing fails
+            ParseError: If parsing fails with a detailed, actionable message
         """
         try:
             tree = self.parser.parse(source)
@@ -703,7 +765,91 @@ class HLLParser:
             result: ParseResult = transformer.transform(tree)
             return result
 
+        except (UnexpectedToken, UnexpectedCharacters) as e:
+            raise ParseError(self._format_parse_error(e, source)) from e
         except LarkError as e:
             raise ParseError(f"Parse error: {e}") from e
         except Exception as e:
             raise ParseError(f"Unexpected error during parsing: {e}") from e
+
+    def _format_parse_error(
+        self, e: "UnexpectedToken | UnexpectedCharacters", source: str
+    ) -> str:
+        """Format a Lark parse error into an actionable message.
+
+        Detects which directive the user was writing and shows
+        the correct syntax so the agent can fix the error directly.
+        """
+        line_num = getattr(e, "line", None)
+        col = getattr(e, "column", None)
+
+        # Get the source line
+        lines = source.splitlines()
+        error_line = lines[line_num - 1].rstrip() if line_num and line_num <= len(lines) else ""
+
+        # Build location string
+        loc = f"line {line_num}" if line_num else "unknown location"
+        if col:
+            loc += f", column {col}"
+
+        # Detect which directive is being parsed
+        directive_name = None
+        for d in self._DIRECTIVE_SYNTAX:
+            if error_line.lstrip().startswith(d):
+                directive_name = d
+                break
+
+        # Build the error message
+        parts = [f"Parse error at {loc}:"]
+
+        # Show the offending line with a pointer
+        if error_line:
+            parts.append(f"  {error_line}")
+            if col:
+                parts.append(f"  {' ' * (col - 1)}^")
+
+        # Token-specific message
+        if isinstance(e, UnexpectedToken):
+            token = e.token
+            expected = e.expected
+            if token.type == "$END":
+                parts.append(f"Unexpected end of input.")
+            else:
+                parts.append(f"Unexpected {token.type.lower()} '{token}' here.")
+            if expected:
+                human = [self._terminal_name(t) for t in sorted(expected)]
+                parts.append(f"Expected: {', '.join(human)}")
+        else:
+            parts.append(str(e).split("\n")[0])
+
+        # Directive-specific help
+        if directive_name:
+            syntax, help_text = self._DIRECTIVE_SYNTAX[directive_name]
+            parts.append("")
+            parts.append(f"Correct syntax for {directive_name}:")
+            parts.append(f"  {syntax}")
+            parts.append(f"  ({help_text})")
+
+        return "\n".join(parts)
+
+    @staticmethod
+    def _terminal_name(terminal: str) -> str:
+        """Convert Lark terminal names to human-readable descriptions."""
+        names = {
+            "STRING": 'a quoted string ("...")',
+            "IDENTIFIER": "an identifier (lowercase name)",
+            "NUMBER": "a number",
+            "COMMA": "a comma (,)",
+            "RPAR": "a closing parenthesis ())",
+            "LPAR": "an opening parenthesis (()",
+            "LSQB": "an opening bracket ([)",
+            "RSQB": "a closing bracket (])",
+            "DOT": "a period (.)",
+            "CMP_OP": "a comparison operator (=, !=, <, >, <=, >=)",
+            "ARITH_OP": "an arithmetic operator (+, -, *, /)",
+            "COLON": "a colon (:)",
+            "SEMICOLON": "a semicolon (;)",
+            "RBRACE": "a closing brace (})",
+            "SLASH": "a slash (/)",
+        }
+        return names.get(terminal, terminal)
