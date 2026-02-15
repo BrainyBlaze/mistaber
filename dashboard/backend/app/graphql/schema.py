@@ -4,9 +4,8 @@
 from typing import List, Optional
 
 import strawberry
-from strawberry.types import Info
-
 from graphql import GraphQLError
+from strawberry.types import Info
 
 from app.graphql.resolvers.auth import resolve_login, resolve_me, resolve_register
 from app.graphql.resolvers.corpus import get_corpus_coverage as _get_corpus_coverage
@@ -104,7 +103,9 @@ class Query:
         return get_predicates(domain, search, worktree_path)
 
     @strawberry.field
-    def predicate(self, info: Info, name: str, worktree_path: Optional[str] = None) -> Optional[Predicate]:
+    def predicate(
+        self, info: Info, name: str, worktree_path: Optional[str] = None
+    ) -> Optional[Predicate]:
         """
         Get a single predicate by name.
 
@@ -183,7 +184,9 @@ class Query:
         return _get_coverage(worktree_path)
 
     @strawberry.field
-    def corpus_coverage(self, info: Info, worktree_path: Optional[str] = None) -> Optional[CorpusCoverage]:
+    def corpus_coverage(
+        self, info: Info, worktree_path: Optional[str] = None
+    ) -> Optional[CorpusCoverage]:
         """
         Get corpus encoding coverage from corpus-manifest.yaml.
 
@@ -255,7 +258,9 @@ class Query:
     # =========================================================================
 
     @strawberry.field
-    def ontology_graph(self, info: Info, worktree_path: Optional[str] = None) -> Optional[OntologyGraph]:
+    def ontology_graph(
+        self, info: Info, worktree_path: Optional[str] = None
+    ) -> Optional[OntologyGraph]:
         """
         Get the complete ontology graph for visualization.
 
@@ -271,7 +276,9 @@ class Query:
         return get_ontology_graph(worktree_path)
 
     @strawberry.field
-    def ontology_sort(self, info: Info, name: str, worktree_path: Optional[str] = None) -> Optional[SortNode]:
+    def ontology_sort(
+        self, info: Info, name: str, worktree_path: Optional[str] = None
+    ) -> Optional[SortNode]:
         """
         Get a single sort by name.
 

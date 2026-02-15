@@ -12,8 +12,7 @@ import jwt
 SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "")
 if len(SECRET_KEY) < 32:
     raise RuntimeError(
-        "JWT_SECRET_KEY must be set and >= 32 characters. "
-        "Generate one with: openssl rand -hex 32"
+        "JWT_SECRET_KEY must be set and >= 32 characters. Generate one with: openssl rand -hex 32"
     )
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_DAYS = 1  # Reduced from 7 days

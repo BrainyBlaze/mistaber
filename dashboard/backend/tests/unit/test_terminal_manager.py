@@ -3,7 +3,6 @@
 from unittest.mock import MagicMock, patch
 
 import pytest
-
 from app.services.terminal_manager import TerminalManager
 
 
@@ -14,10 +13,12 @@ def terminal_mgr():
 
 @pytest.fixture
 def mock_pty():
-    with patch("app.services.terminal_manager.pty") as mock_pty_mod, \
-         patch("app.services.terminal_manager.fcntl") as mock_fcntl, \
-         patch("app.services.terminal_manager.termios") as mock_termios, \
-         patch("app.services.terminal_manager.os") as mock_os:
+    with (
+        patch("app.services.terminal_manager.pty") as mock_pty_mod,
+        patch("app.services.terminal_manager.fcntl") as mock_fcntl,
+        patch("app.services.terminal_manager.termios"),
+        patch("app.services.terminal_manager.os") as mock_os,
+    ):
         mock_pty_mod.openpty.return_value = (10, 11)
         mock_fcntl.fcntl.return_value = 0
         mock_os.environ.copy.return_value = {}

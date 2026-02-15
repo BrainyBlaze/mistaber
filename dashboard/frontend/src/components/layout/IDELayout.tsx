@@ -50,7 +50,7 @@ export function IDELayout({
         terminalPanelRef.current.expand();
       }
     }
-  }, [terminalCollapsed]);
+  }, [terminalCollapsed, terminalPanelRef]);
 
   // Sync sidebar visibility with panel (skip initial mount)
   const sidebarInitialized = useRef(false);
@@ -66,7 +66,7 @@ export function IDELayout({
         sidebarPanelRef.current.collapse();
       }
     }
-  }, [sidebarVisible]);
+  }, [sidebarVisible, sidebarPanelRef]);
 
   const handlePanelChange = (panel: PanelId) => {
     if (activePanel === panel) {

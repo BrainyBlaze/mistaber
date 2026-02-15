@@ -3,8 +3,6 @@
 import os
 from unittest.mock import MagicMock, patch
 
-import pytest
-
 
 def test_ip_detection_ignores_spoofed_header_without_proxy():
     """Without TRUSTED_PROXY, X-Real-IP should be ignored."""
@@ -36,6 +34,7 @@ def test_ip_detection_trusts_header_with_proxy():
 def test_login_rate_limit_values():
     """Login rate limit should be 3 per 5 minutes."""
     from app.middleware.rate_limit import RATE_LIMITS
+
     max_req, window = RATE_LIMITS["Login"]
     assert max_req == 3
     assert window == 300
@@ -44,6 +43,7 @@ def test_login_rate_limit_values():
 def test_register_rate_limit_values():
     """Register rate limit should be 2 per 10 minutes."""
     from app.middleware.rate_limit import RATE_LIMITS
+
     max_req, window = RATE_LIMITS["Register"]
     assert max_req == 2
     assert window == 600
