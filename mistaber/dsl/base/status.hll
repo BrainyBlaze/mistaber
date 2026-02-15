@@ -23,6 +23,10 @@
 % NOTE: safek/5 and sfek_sfeika/4 are declared in engine/safek.hll with
 % their full canonical signatures. Simplified arity-1 forms removed to
 % avoid BuildManifest arity conflicts.
+@declare(has_bediavad_heter, [world, action, food, context], hebrew="יש_היתר_בדיעבד", english="Bediavad leniency exists for the combination", cwa=false, derived=true)
+@declare(has_sakanah_status, [food], hebrew="סטטוס_סכנה", english="Food has a sakanah (danger) status", cwa=false, derived=true)
+@declare(permitted_bediavad, [world, action, food, context], hebrew="מותר_בדיעבד", english="Permitted post facto despite initial prohibition", cwa=false, derived=true)
+@declare(status_conflict, [food, status_type, status_type], hebrew="התנגשות_סטטוס", english="Food has conflicting status classifications", cwa=false, derived=true)
 
 % ============================================================================
 % RULES

@@ -6,6 +6,12 @@
 
 @interprets(taz, mechaber)
 
+@sort(annotation_tag, meta, "Tag describing an annotation or textual note on a rule")
+@sort(dispute_topic, meta, "Topic identifier for a dispute between commentators")
+
+@declare(annotation, [posek, rule_id, annotation_tag], hebrew="הערה", english="Textual annotation on a rule by a commentator", cwa=true)
+@declare(dispute, [posek, posek, dispute_topic], hebrew="מחלוקת_פרשנים", english="Dispute between two commentators on a topic", cwa=true)
+
 % ============================================================================
 % YOREH DEAH 87: TAZ'S INTERPRETATIONS
 % ============================================================================

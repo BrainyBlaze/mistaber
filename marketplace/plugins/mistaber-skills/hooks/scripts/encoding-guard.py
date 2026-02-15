@@ -21,33 +21,71 @@ import sys
 from pathlib import Path
 
 # System predicates that never need @declare
-SYSTEM_PREDICATES = frozenset({
-    "rule", "makor", "madrega", "scope",
-    "world", "accessible", "asserts", "holds", "override",
-    "machloket", "interpretation", "interprets",
-    "endorses", "holds_via", "encoding_note",
-    "adds_condition", "removes_condition", "expands_scope", "narrows_scope",
-    "subsort",
-    # Common infrastructure predicates used across all files
-    "contains", "food", "mixture", "vessel",
-})
+SYSTEM_PREDICATES = frozenset(
+    {
+        "rule",
+        "makor",
+        "madrega",
+        "scope",
+        "world",
+        "accessible",
+        "asserts",
+        "holds",
+        "override",
+        "machloket",
+        "interpretation",
+        "interprets",
+        "endorses",
+        "holds_via",
+        "encoding_note",
+        "adds_condition",
+        "removes_condition",
+        "expands_scope",
+        "narrows_scope",
+        "subsort",
+        # Common infrastructure predicates used across all files
+        "contains",
+        "food",
+        "mixture",
+        "vessel",
+    }
+)
 
 # Normative predicates whose presence triggers rule metadata requirements
-NORMATIVE_HEADS = frozenset({
-    "issur", "heter", "chiyuv", "sakana", "no_sakana",
-    "forbidden", "permitted", "safek",
-})
+NORMATIVE_HEADS = frozenset(
+    {
+        "issur",
+        "heter",
+        "chiyuv",
+        "sakana",
+        "no_sakana",
+        "forbidden",
+        "permitted",
+        "safek",
+    }
+)
 
 # Subset of normative predicates that require @madrega (they have a level parameter)
-MADREGA_REQUIRED_HEADS = frozenset({
-    "issur", "chiyuv", "forbidden",
-})
+MADREGA_REQUIRED_HEADS = frozenset(
+    {
+        "issur",
+        "chiyuv",
+        "forbidden",
+    }
+)
 
 # Valid worlds
-VALID_WORLDS = frozenset({
-    "base", "mechaber", "rema", "gra",
-    "sefardi_yo", "ashk_mb", "ashk_ah",
-})
+VALID_WORLDS = frozenset(
+    {
+        "base",
+        "mechaber",
+        "rema",
+        "gra",
+        "sefardi_yo",
+        "ashk_mb",
+        "ashk_ah",
+    }
+)
 
 # Valid madrega levels
 VALID_MADREGA = frozenset({"d_oraita", "d_rabanan", "minhag", "chumra"})
@@ -202,9 +240,7 @@ def has_madrega_requiring_assertion(code: str) -> bool:
     return False
 
 
-def check_declare_completeness(
-    content: str, code: str, registry: set[str]
-) -> list[str]:
+def check_declare_completeness(content: str, code: str, registry: set[str]) -> list[str]:
     """Check that all predicate heads have @declare or are in registry."""
     issues = []
     heads = extract_predicate_heads(code)
@@ -274,7 +310,7 @@ def check_rule_metadata(content: str, code: str) -> list[str]:
     for rule_id in sorted(rules_without_makor):
         issues.append(
             f"Rule '{rule_id}' has no @makor source citation. "
-            f"Add @makor([sa(\"yd:...\")]) or makor({rule_id}, sa(\"...\"))."
+            f'Add @makor([sa("yd:...")]) or makor({rule_id}, sa("...")).'
         )
 
     # Check madrega: only required if file has issur/chiyuv assertions
@@ -305,9 +341,7 @@ def check_world_def(content: str, file_path: str) -> list[str]:
     if "@world_def(" in content:
         return []
     # Also accept raw world() + accessible() facts as equivalent
-    if re.search(r"world\(\s*[a-z_]+\s*\)\.", content) and re.search(
-        r"accessible\(", content
-    ):
+    if re.search(r"world\(\s*[a-z_]+\s*\)\.", content) and re.search(r"accessible\(", content):
         return []
     return [
         "World files require @world_def(world_name, parent) directive "
@@ -331,8 +365,7 @@ def validate_madrega_values(content: str) -> list[str]:
         level = m.group(1)
         if level not in VALID_MADREGA:
             issues.append(
-                f"Invalid madrega level '{level}'. "
-                f"Valid values: {', '.join(sorted(VALID_MADREGA))}"
+                f"Invalid madrega level '{level}'. Valid values: {', '.join(sorted(VALID_MADREGA))}"
             )
     return issues
 

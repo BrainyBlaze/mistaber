@@ -2,88 +2,70 @@
 % Represents Sefardi tradition
 
 @world_def(mechaber, base)
+@world(mechaber)
+
+@declare(requires_shishim_bitul, [mixture], hebrew="טעון_ביטול_בשישים", english="Mixture requires sixty-fold bitul for nullification", cwa=true, derived=true)
 
 % === YD 87:1 - BEHEIMA + CHALAV: D'ORAITA ===
 
-rule(r_bb_beheima_achiila).
-makor(r_bb_beheima_achiila, sa("yd:87:1")).
-madrega(r_bb_beheima_achiila, d_oraita).
-scope(r_bb_beheima_achiila, mechaber).
-
+@rule(r_bb_beheima_achiila)
+@makor([sa("yd:87:1")])
+@madrega(d_oraita)
 asserts(mechaber, issur(achiila, M, d_oraita)) :-
     is_beheima_chalav_mixture(M).
 
-rule(r_bb_beheima_bishul).
-makor(r_bb_beheima_bishul, sa("yd:87:1")).
-madrega(r_bb_beheima_bishul, d_oraita).
-scope(r_bb_beheima_bishul, mechaber).
-
+@rule(r_bb_beheima_bishul)
+@makor([sa("yd:87:1")])
+@madrega(d_oraita)
 asserts(mechaber, issur(bishul, M, d_oraita)) :-
     is_beheima_chalav_mixture(M).
 
-rule(r_bb_beheima_hanaah).
-makor(r_bb_beheima_hanaah, sa("yd:87:1")).
-madrega(r_bb_beheima_hanaah, d_oraita).
-scope(r_bb_beheima_hanaah, mechaber).
-
+@rule(r_bb_beheima_hanaah)
+@makor([sa("yd:87:1")])
+@madrega(d_oraita)
 asserts(mechaber, issur(hanaah, M, d_oraita)) :-
     is_beheima_chalav_mixture(M).
 
 % === YD 87:3 - OF (POULTRY) + CHALAV: D'RABANAN ===
 
-rule(r_bb_of_achiila).
-makor(r_bb_of_achiila, sa("yd:87:3")).
-madrega(r_bb_of_achiila, d_rabanan).
-scope(r_bb_of_achiila, mechaber).
-
+@rule(r_bb_of_achiila)
+@makor([sa("yd:87:3")])
+@madrega(d_rabanan)
 asserts(mechaber, issur(achiila, M, d_rabanan)) :-
     is_of_chalav_mixture(M).
 
-rule(r_bb_of_bishul_mutar).
-makor(r_bb_of_bishul_mutar, sa("yd:87:3")).
-scope(r_bb_of_bishul_mutar, mechaber).
-
+@rule(r_bb_of_bishul_mutar)
+@makor([sa("yd:87:3")])
 asserts(mechaber, heter(bishul, M)) :-
     is_of_chalav_mixture(M).
 
-rule(r_bb_of_hanaah_mutar).
-makor(r_bb_of_hanaah_mutar, sa("yd:87:3")).
-scope(r_bb_of_hanaah_mutar, mechaber).
-
+@rule(r_bb_of_hanaah_mutar)
+@makor([sa("yd:87:3")])
 asserts(mechaber, heter(hanaah, M)) :-
     is_of_chalav_mixture(M).
 
 % === YD 87:3 - CHAYA (WILD ANIMAL) + CHALAV: D'RABANAN ===
 
-rule(r_bb_chaya_achiila).
-makor(r_bb_chaya_achiila, sa("yd:87:3")).
-madrega(r_bb_chaya_achiila, d_rabanan).
-scope(r_bb_chaya_achiila, mechaber).
-
+@rule(r_bb_chaya_achiila)
+@makor([sa("yd:87:3")])
+@madrega(d_rabanan)
 asserts(mechaber, issur(achiila, M, d_rabanan)) :-
     is_chaya_chalav_mixture(M).
 
-rule(r_bb_chaya_bishul_mutar).
-makor(r_bb_chaya_bishul_mutar, sa("yd:87:3")).
-scope(r_bb_chaya_bishul_mutar, mechaber).
-
+@rule(r_bb_chaya_bishul_mutar)
+@makor([sa("yd:87:3")])
 asserts(mechaber, heter(bishul, M)) :-
     is_chaya_chalav_mixture(M).
 
-rule(r_bb_chaya_hanaah_mutar).
-makor(r_bb_chaya_hanaah_mutar, sa("yd:87:3")).
-scope(r_bb_chaya_hanaah_mutar, mechaber).
-
+@rule(r_bb_chaya_hanaah_mutar)
+@makor([sa("yd:87:3")])
 asserts(mechaber, heter(hanaah, M)) :-
     is_chaya_chalav_mixture(M).
 
 % === YD 87:3 - DAG (FISH) + CHALAV: SAKANA ===
 
-rule(r_bb_dag_sakana).
-makor(r_bb_dag_sakana, sa("yd:87:3")).
-makor(r_bb_dag_sakana, beit_yosef("yd:87")).
-scope(r_bb_dag_sakana, mechaber).
-
+@rule(r_bb_dag_sakana)
+@makor([sa("yd:87:3"), beit_yosef("yd:87")])
 asserts(mechaber, sakana(M)) :-
     is_dag_chalav_mixture(M).
 

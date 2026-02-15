@@ -2,58 +2,83 @@
 % Source: dsl/worlds/mechaber.hll
 % Regenerate: python -m mistaber.dsl.build
 
+% World: mechaber
+% Rule IDs: r_bb_beheima_achiila, r_bb_beheima_bishul, r_bb_beheima_hanaah, r_bb_of_achiila, r_bb_of_bishul_mutar, r_bb_of_hanaah_mutar, r_bb_chaya_achiila, r_bb_chaya_bishul_mutar, r_bb_chaya_hanaah_mutar, r_bb_dag_sakana
+
 % World definition: mechaber
 world(mechaber).
 accessible(mechaber, base).
 
 
 rule(r_bb_beheima_achiila).
+scope(r_bb_beheima_achiila, mechaber).
 makor(r_bb_beheima_achiila, sa("yd:87:1")).
 madrega(r_bb_beheima_achiila, d_oraita).
-scope(r_bb_beheima_achiila, mechaber).
+
 rule(r_bb_beheima_bishul).
+scope(r_bb_beheima_bishul, mechaber).
 makor(r_bb_beheima_bishul, sa("yd:87:1")).
 madrega(r_bb_beheima_bishul, d_oraita).
-scope(r_bb_beheima_bishul, mechaber).
+
 rule(r_bb_beheima_hanaah).
+scope(r_bb_beheima_hanaah, mechaber).
 makor(r_bb_beheima_hanaah, sa("yd:87:1")).
 madrega(r_bb_beheima_hanaah, d_oraita).
-scope(r_bb_beheima_hanaah, mechaber).
+
 rule(r_bb_of_achiila).
+scope(r_bb_of_achiila, mechaber).
 makor(r_bb_of_achiila, sa("yd:87:3")).
 madrega(r_bb_of_achiila, d_rabanan).
-scope(r_bb_of_achiila, mechaber).
+
 rule(r_bb_of_bishul_mutar).
-makor(r_bb_of_bishul_mutar, sa("yd:87:3")).
 scope(r_bb_of_bishul_mutar, mechaber).
+makor(r_bb_of_bishul_mutar, sa("yd:87:3")).
+
 rule(r_bb_of_hanaah_mutar).
-makor(r_bb_of_hanaah_mutar, sa("yd:87:3")).
 scope(r_bb_of_hanaah_mutar, mechaber).
+makor(r_bb_of_hanaah_mutar, sa("yd:87:3")).
+
 rule(r_bb_chaya_achiila).
+scope(r_bb_chaya_achiila, mechaber).
 makor(r_bb_chaya_achiila, sa("yd:87:3")).
 madrega(r_bb_chaya_achiila, d_rabanan).
-scope(r_bb_chaya_achiila, mechaber).
+
 rule(r_bb_chaya_bishul_mutar).
-makor(r_bb_chaya_bishul_mutar, sa("yd:87:3")).
 scope(r_bb_chaya_bishul_mutar, mechaber).
+makor(r_bb_chaya_bishul_mutar, sa("yd:87:3")).
+
 rule(r_bb_chaya_hanaah_mutar).
-makor(r_bb_chaya_hanaah_mutar, sa("yd:87:3")).
 scope(r_bb_chaya_hanaah_mutar, mechaber).
+makor(r_bb_chaya_hanaah_mutar, sa("yd:87:3")).
+
 rule(r_bb_dag_sakana).
+scope(r_bb_dag_sakana, mechaber).
 makor(r_bb_dag_sakana, sa("yd:87:3")).
 makor(r_bb_dag_sakana, beit_yosef("yd:87")).
-scope(r_bb_dag_sakana, mechaber).
+
+%!trace_rule {"r_bb_beheima_achiila: asserts derived"}
 asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+%!trace_rule {"r_bb_beheima_bishul: asserts derived"}
 asserts(mechaber, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+%!trace_rule {"r_bb_beheima_hanaah: asserts derived"}
 asserts(mechaber, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+%!trace_rule {"r_bb_of_achiila: asserts derived"}
 asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_of_chalav_mixture(M).
+%!trace_rule {"r_bb_of_bishul_mutar: asserts derived"}
 asserts(mechaber, heter(bishul, M)) :- is_of_chalav_mixture(M).
+%!trace_rule {"r_bb_of_hanaah_mutar: asserts derived"}
 asserts(mechaber, heter(hanaah, M)) :- is_of_chalav_mixture(M).
+%!trace_rule {"r_bb_chaya_achiila: asserts derived"}
 asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_chaya_chalav_mixture(M).
+%!trace_rule {"r_bb_chaya_bishul_mutar: asserts derived"}
 asserts(mechaber, heter(bishul, M)) :- is_chaya_chalav_mixture(M).
+%!trace_rule {"r_bb_chaya_hanaah_mutar: asserts derived"}
 asserts(mechaber, heter(hanaah, M)) :- is_chaya_chalav_mixture(M).
+%!trace_rule {"r_bb_dag_sakana: asserts derived"}
 asserts(mechaber, sakana(M)) :- is_dag_chalav_mixture(M).
+%!trace_rule {"r_bb_dag_sakana: asserts derived"}
 asserts(mechaber, issur(achiila, M, sakana)) :- is_dag_chalav_mixture(M).
+%!trace_rule {"r_bb_dag_sakana: requires_shishim_bitul derived"}
 requires_shishim_bitul(M) :- is_beheima_chalav_mixture(M).
 #show world/1.
 #show accessible/2.

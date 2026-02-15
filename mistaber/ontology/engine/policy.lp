@@ -13,9 +13,9 @@ bitul_threshold(60) :- policy(_, shiur_system, rav_chaim_naeh).
 :- config_policy(P, V), not policy_value(P, V).
 :- config_policy(P, V1), config_policy(P, V2), V1 != V2.
 :- policy_override(W, _, _), not world(W).
-:- policy_override(_, P, _), not policy_type(P).
-:- policy_override(_, P, V), not policy_value(P, V).
-:- policy_override(_, P, _), policy_global_type(P).
+:- policy_override(_W, P, _), not policy_type(P).
+:- policy_override(_W, P, V), not policy_value(P, V).
+:- policy_override(_W, P, _), policy_global_type(P).
 :- policy(W, P, V), not policy_derived(W, P, V).
 :- policy(W, P, V1), policy(W, P, V2), V1 != V2.
 :- policy_global_type(P), world(W), not policy(W, P, _).

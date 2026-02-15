@@ -226,7 +226,13 @@ class XclingoExplainer:
         parts.append(f"query_world({world}).")
         parts.append(f"%!show_trace{{{atom}}}.")
 
-        return "\n".join(parts) + "\n"
+        combined = "\n".join(parts) + "\n"
+        # Strip %!trace_rule annotations from compiled .lp files — they
+        # conflict with --auto-tracing=all which we always pass to xclingo.
+        import re
+
+        combined = re.sub(r"^%!trace_rule\b.*\n?", "", combined, flags=re.MULTILINE)
+        return combined
 
     def _check_xclingo_available(self) -> bool:
         """

@@ -17,6 +17,14 @@
 @declare(derives_in_world, [world, food], hebrew="נגזר_בעולם", english="Conclusion derived in specific world", cwa=false, note="Second arg is conclusion compound term")
 @declare(priority_winner, [rule_id, world], hebrew="מנצח_עדיפות", english="Rule wins priority resolution in world", cwa=false)
 
+@declare(active_override, [rule_id, rule_id, world, condition], hebrew="דחייה_פעילה", english="Override relationship is active between child and parent rule in world", cwa=false, derived=true)
+@declare(override_applies, [rule_id, rule_id, world, condition], hebrew="דחייה_חלה", english="Override condition is satisfied for rule pair in world", cwa=false, derived=true)
+@declare(overrides, [rule_id, rule_id, world, condition], hebrew="דחייה", english="Child rule overrides parent rule in world with condition", cwa=false)
+@declare(condition_holds, [condition], hebrew="תנאי_מתקיים", english="Override condition is satisfied", cwa=false, derived=true)
+@declare(priority, [world, world, world], hebrew="עדיפות", english="First world has priority over second in context of third", cwa=false)
+@declare(rule_concludes, [rule_id, food], hebrew="מסקנת_כלל", english="Rule reaches a conclusion on a topic", cwa=false, note="Second arg is compound term position(topic, value)")
+@declare(rule_conditions_met, [rule_id], hebrew="תנאי_כלל_מתקיימים", english="All conditions of a rule are met", cwa=false, derived=true)
+
 % ============================================================================
 % ANCESTOR RELATION (Transitive Closure of Accessibility)
 % ============================================================================

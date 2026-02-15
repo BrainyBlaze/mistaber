@@ -13,16 +13,45 @@
 %   -> Tur YD 89:1
 %   -> Shulchan Aruch YD 89:1
 
+@encoding_note("YD 89:1 encodes the Mechaber and Rema waiting period rulings, including the Rema's three opinions and the six-hour recommendation")
+
+% === Vocabulary Registration ===
+
+% New sorts for YD 89:1 domain
+@sort(opinion_status_type, classification, "Status of a halachic opinion (minority, recommended, etc.)")
+@sort(rationale_id, meta, "Identifier for a halachic rationale or reasoning")
+@sort(machloket_option_id, meta, "Identifier for a specific position within a machloket")
+@sort(implication_type, meta, "Implication derived from a rationale")
+@sort(resolution_type, meta, "How a practical ruling resolves between rationales")
+
+% Fact predicates
+@declare(meat_type_requires_waiting, [food_category], hebrew="סוג_בשר_מחייב_המתנה", english="Meat type that requires waiting before dairy", cwa=true)
+@declare(opinion_status, [rule_id, opinion_status_type], hebrew="מעמד_דעה", english="Status classification of a halachic opinion", cwa=true)
+@declare(requires_hadacha_after_removal, [world], hebrew="מחייב_הדחה_אחרי_הסרה", english="World requires hadacha after removing meat from teeth", cwa=true)
+@declare(machloket_internal_option, [world, issue, machloket_option_id], hebrew="אפשרות_פנימית_במחלוקת", english="Specific position within a world's internal machloket", cwa=true)
+@declare(rationale, [rule_id, rationale_id], hebrew="טעם", english="Rationale underlying a halachic rule", cwa=true)
+@declare(rationale_source, [rationale_id, source_ref], hebrew="מקור_טעם", english="Source text supporting a rationale", cwa=true)
+@declare(rationale_implication, [rationale_id, implication_type], hebrew="השלכת_טעם", english="Practical implication of a rationale", cwa=true)
+@declare(practical_ruling_follows, [rule_id, resolution_type], hebrew="פסק_נוהג_לפי", english="Practical ruling follows from resolution of rationales", cwa=true)
+@declare(derivation_step, [rule_id, integer, source_ref], hebrew="שלב_בשרשרת", english="Step in the derivation chain of a rule", cwa=true)
+@declare(commentary_support, [rule_id, source_ref], hebrew="תמיכת_פרשנות", english="Commentary source supporting a rule", cwa=true)
+@declare(may_eat_dairy, [person, time_point], hebrew="מותר_לאכול_חלבי", english="Permission to eat dairy (asserted in world)", cwa=true, derived=true)
+
+% Derived predicates
+@declare(rema_teeth_resolved, [person, time_point], hebrew="שיניים_נפתרו_רמא", english="Rema's meat-between-teeth requirement resolved", cwa=true, derived=true)
+
+% Note: This file contains rules scoped to multiple worlds (mechaber, rema, base).
+% The HLL compiler's @world directive is file-level, so per-rule scope() facts
+% are used for world assignment. scope() is a system predicate.
+
 % ============================================================================
 % MECHABER'S RULING: SIX HOURS
 % ============================================================================
 % SA YD 89:1: "Achal basar... lo yochal gevina acharav ad she'yisheh shesh shaot"
 
-rule(r_yd89_1_mechaber_wait_6).
-makor(r_yd89_1_mechaber_wait_6, sa("yd:89:1")).
-makor(r_yd89_1_mechaber_wait_6, rambam("ma:9:28")).
-makor(r_yd89_1_mechaber_wait_6, gemara("chullin:105a")).
-madrega(r_yd89_1_mechaber_wait_6, d_rabanan).
+@rule(r_yd89_1_mechaber_wait_6)
+@makor([sa("yd:89:1"), rambam("ma:9:28"), gemara("chullin:105a")])
+@madrega(d_rabanan)
 scope(r_yd89_1_mechaber_wait_6, mechaber).
 
 % --- Mechaber Configuration ---
@@ -34,9 +63,9 @@ asserts(mechaber, may_eat_dairy(P, T)) :-
     base_may_eat_dairy(mechaber, P, T).
 
 % --- Prohibition Before Waiting ---
-rule(r_yd89_1_mechaber_issur_before_wait).
-makor(r_yd89_1_mechaber_issur_before_wait, sa("yd:89:1")).
-madrega(r_yd89_1_mechaber_issur_before_wait, d_rabanan).
+@rule(r_yd89_1_mechaber_issur_before_wait)
+@makor([sa("yd:89:1")])
+@madrega(d_rabanan)
 scope(r_yd89_1_mechaber_issur_before_wait, mechaber).
 
 asserts(mechaber, issur(achiila_dairy, P, d_rabanan)) :-
@@ -51,8 +80,8 @@ asserts(mechaber, issur(achiila_dairy, P, d_rabanan)) :-
 % ============================================================================
 % SA YD 89:1: "afilu basar chaya v'of" - "even meat of wild animal and poultry"
 
-rule(r_yd89_1_all_meat_types).
-makor(r_yd89_1_all_meat_types, sa("yd:89:1")).
+@rule(r_yd89_1_all_meat_types)
+@makor([sa("yd:89:1")])
 scope(r_yd89_1_all_meat_types, base).
 
 meat_type_requires_waiting(beheima).
@@ -63,28 +92,23 @@ meat_type_requires_waiting(of).
 % MEAT BETWEEN TEETH REQUIREMENT
 % ============================================================================
 
-rule(r_yd89_1_teeth_removal).
-makor(r_yd89_1_teeth_removal, sa("yd:89:1")).
-makor(r_yd89_1_teeth_removal, shach("yd:89:3")).
-makor(r_yd89_1_teeth_removal, ran("chullin:105a")).
-madrega(r_yd89_1_teeth_removal, d_rabanan).
+@rule(r_yd89_1_teeth_removal)
+@makor([sa("yd:89:1"), shach("yd:89:3"), ran("chullin:105a")])
+@madrega(d_rabanan)
 scope(r_yd89_1_teeth_removal, base).
 
 % --- Shach 89:3: Waiting count is from eating, not from removal ---
-rule(r_yd89_1_no_restart_shach).
-makor(r_yd89_1_no_restart_shach, shach("yd:89:3")).
-makor(r_yd89_1_no_restart_shach, ran("chullin:105a")).
+@rule(r_yd89_1_no_restart_shach)
+@makor([shach("yd:89:3"), ran("chullin:105a")])
 scope(r_yd89_1_no_restart_shach, base).
 
 % ============================================================================
 % CHEWING FOR A CHILD
 % ============================================================================
 
-rule(r_yd89_1_chewing_wait).
-makor(r_yd89_1_chewing_wait, sa("yd:89:1")).
-makor(r_yd89_1_chewing_wait, tur("yd:89:1")).
-makor(r_yd89_1_chewing_wait, rambam("ma:9:28")).
-madrega(r_yd89_1_chewing_wait, d_rabanan).
+@rule(r_yd89_1_chewing_wait)
+@makor([sa("yd:89:1"), tur("yd:89:1"), rambam("ma:9:28")])
+@madrega(d_rabanan)
 scope(r_yd89_1_chewing_wait, base).
 
 % ============================================================================
@@ -92,27 +116,23 @@ scope(r_yd89_1_chewing_wait, base).
 % ============================================================================
 
 % --- Position 1: Yesh Omrim - Immediate (with conditions) ---
-rule(r_yd89_1_rema_yesh_omrim_lenient).
-makor(r_yd89_1_rema_yesh_omrim_lenient, rema("yd:89:1")).
-makor(r_yd89_1_rema_yesh_omrim_lenient, tosafot("chullin:105a")).
-makor(r_yd89_1_rema_yesh_omrim_lenient, mordechai("chullin:105a")).
-madrega(r_yd89_1_rema_yesh_omrim_lenient, d_rabanan).
+@rule(r_yd89_1_rema_yesh_omrim_lenient)
+@makor([rema("yd:89:1"), tosafot("chullin:105a"), mordechai("chullin:105a")])
+@madrega(d_rabanan)
 scope(r_yd89_1_rema_yesh_omrim_lenient, rema).
 opinion_status(r_yd89_1_rema_yesh_omrim_lenient, minority).
 
 % --- Position 2: Minhag HaMedinot - One Hour ---
-rule(r_yd89_1_rema_minhag_1hr).
-makor(r_yd89_1_rema_minhag_1hr, rema("yd:89:1")).
-madrega(r_yd89_1_rema_minhag_1hr, minhag).
+@rule(r_yd89_1_rema_minhag_1hr)
+@makor([rema("yd:89:1")])
+@madrega(minhag)
 scope(r_yd89_1_rema_minhag_1hr, rema).
 opinion_status(r_yd89_1_rema_minhag_1hr, historical_minhag).
 
 % --- Position 3: Nachon La'asos - Six Hours (Recommended) ---
-rule(r_yd89_1_rema_nachon_6hr).
-makor(r_yd89_1_rema_nachon_6hr, rema("yd:89:1")).
-makor(r_yd89_1_rema_nachon_6hr, shach("yd:89:8")).
-makor(r_yd89_1_rema_nachon_6hr, maharshal("yd:89")).
-madrega(r_yd89_1_rema_nachon_6hr, d_rabanan).
+@rule(r_yd89_1_rema_nachon_6hr)
+@makor([rema("yd:89:1"), shach("yd:89:8"), maharshal("yd:89")])
+@madrega(d_rabanan)
 scope(r_yd89_1_rema_nachon_6hr, rema).
 opinion_status(r_yd89_1_rema_nachon_6hr, recommended).
 
@@ -125,9 +145,9 @@ asserts(rema, may_eat_dairy(P, T)) :-
     base_may_eat_dairy(rema, P, T).
 
 % --- Prohibition Before Waiting ---
-rule(r_yd89_1_rema_issur_before_wait).
-makor(r_yd89_1_rema_issur_before_wait, rema("yd:89:1")).
-madrega(r_yd89_1_rema_issur_before_wait, d_rabanan).
+@rule(r_yd89_1_rema_issur_before_wait)
+@makor([rema("yd:89:1")])
+@madrega(d_rabanan)
 scope(r_yd89_1_rema_issur_before_wait, rema).
 
 asserts(rema, issur(achiila_dairy, P, d_rabanan)) :-
@@ -141,9 +161,8 @@ asserts(rema, issur(achiila_dairy, P, d_rabanan)) :-
 % REMA: ADDITIONAL REQUIREMENTS FOR FOUND MEAT
 % ============================================================================
 
-rule(r_yd89_1_rema_teeth_rinse).
-makor(r_yd89_1_rema_teeth_rinse, rema("yd:89:1")).
-makor(r_yd89_1_rema_teeth_rinse, ran("chullin:105a")).
+@rule(r_yd89_1_rema_teeth_rinse)
+@makor([rema("yd:89:1"), ran("chullin:105a")])
 scope(r_yd89_1_rema_teeth_rinse, rema).
 
 requires_hadacha_after_removal(rema).
@@ -172,9 +191,8 @@ override(rema, meat_teeth_issue_resolved(P, T), rema_teeth_resolved(P, T)) :-
 % BIRKAT HAMAZON REQUIREMENT FOR 1-HOUR MINHAG
 % ============================================================================
 
-rule(r_yd89_1_rema_birkat_requirement).
-makor(r_yd89_1_rema_birkat_requirement, rema("yd:89:1")).
-makor(r_yd89_1_rema_birkat_requirement, shach("yd:89:6")).
+@rule(r_yd89_1_rema_birkat_requirement)
+@makor([rema("yd:89:1"), shach("yd:89:6")])
 scope(r_yd89_1_rema_birkat_requirement, rema).
 
 % ============================================================================

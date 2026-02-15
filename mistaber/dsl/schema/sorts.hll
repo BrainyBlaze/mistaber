@@ -6,7 +6,7 @@
 % populate base.yaml automatically.
 
 % ============================================================================
-% SORT DECLARATIONS (29 sorts)
+% SORT DECLARATIONS (27 sorts)
 % ============================================================================
 
 % Physical domain
@@ -21,12 +21,10 @@
 
 % Normative domain
 @sort(issue, normative, "Halachic questions/scenarios")
-@sort(ruling, normative, "Halachic determinations (Reserved for Phase 2)")
 @sort(rule_id, normative, "Formal rule identifiers")
 @sort(source_ref, normative, "Citations to sources")
 @sort(posek, normative, "Halachic authorities")
 @sort(world, normative, "Possible worlds in modal logic")
-@sort(policy, normative, "Policy configurations (Reserved for Phase 2)")
 
 % Classification domain
 @sort(food_category, classification, "Types of food (basar, chalav, etc.)")
@@ -78,6 +76,19 @@
 @declare(min_dag, [food], hebrew="מן_הדג", english="Food derives from fish", cwa=true)
 @declare(is_mashkeh, [food], hebrew="משקה", english="Food is a liquid", cwa=true)
 @declare(is_tavlin, [food], hebrew="תבלין", english="Food is a spice/seasoning", cwa=true)
+
+% ============================================================================
+% SORT-MEMBERSHIP AND HIERARCHY PREDICATES (additional declarations)
+% ============================================================================
+
+@declare(food_category, [food_category], hebrew="קטגוריית_מאכל", english="Value is a food category", cwa=true)
+@declare(subcategory, [food_category, food_category], hebrew="תת_קטגוריה", english="First category is a subcategory of second", cwa=true)
+@declare(subcategory_of, [food_category, food_category], hebrew="תת_קטגוריה_של", english="Transitive subcategory relationship", cwa=true, derived=true)
+@declare(madrega_type, [madrega_type], hebrew="סוג_מדרגה", english="Value is a madrega (obligation level) type", cwa=true)
+@declare(stronger, [madrega_type, madrega_type], hebrew="חמור_מ", english="First madrega level is stronger than second", cwa=true)
+@declare(stringency_level, [stringency_level], hebrew="רמת_חומרה", english="Value is a stringency level", cwa=true)
+@declare(policy_type, [policy_type], hebrew="סוג_מדיניות", english="Value is a policy type", cwa=true)
+@declare(policy_value, [policy_type, policy_value], hebrew="ערך_מדיניות", english="Valid policy value for a given policy type", cwa=true)
 
 % ============================================================================
 % FOOD CATEGORY FACTS (ASP runtime data)

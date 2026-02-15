@@ -90,6 +90,9 @@ class OntologyExtractor:
         graph.worlds = list(worlds_map.values())
         graph.constraints = list(constraints_map.values())
 
+        # Link enum nodes to their corresponding sort nodes
+        self._link_enums_to_sorts(graph, enums_map, sorts_map)
+
         graph.statistics = OntologyStatistics(
             sort_count=len(graph.sorts),
             predicate_count=len(graph.predicates),
@@ -152,6 +155,9 @@ class OntologyExtractor:
         graph.worlds = list(worlds_map.values())
         graph.constraints = list(constraints_map.values())
 
+        # Link enum nodes to their corresponding sort nodes
+        self._link_enums_to_sorts(graph, enums_map, sorts_map)
+
         graph.statistics = OntologyStatistics(
             sort_count=len(graph.sorts),
             predicate_count=len(graph.predicates),
@@ -163,6 +169,30 @@ class OntologyExtractor:
         )
 
         return graph
+
+    def _link_enums_to_sorts(
+        self,
+        graph: ASPOntologyGraph,
+        enums_map: dict[str, EnumNode],
+        sorts_map: dict[str, SortNode],
+    ) -> None:
+        """Create edges between enum nodes and their corresponding sort nodes.
+
+        Each enum type name (e.g., 'food_category') matches a sort with the
+        same name. This method sets parent_sort on EnumNode and creates
+        enum_membership edges so enums are connected in the graph.
+        """
+        for enum_name, enum_node in enums_map.items():
+            if enum_name in sorts_map:
+                enum_node.parent_sort = enum_name
+                graph.edges.append(
+                    GraphEdge(
+                        source=f"sort_{enum_name}",
+                        target=f"enum_{enum_name}",
+                        edge_type="enum_membership",
+                        label="values",
+                    )
+                )
 
     def _process_atom(
         self,

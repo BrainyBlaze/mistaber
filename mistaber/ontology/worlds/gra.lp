@@ -2,6 +2,9 @@
 % Source: dsl/worlds/gra.hll
 % Regenerate: python -m mistaber.dsl.build
 
+% World: gra
+% Rule IDs: r_gra_bb_of_bishul_mutar, r_gra_bb_of_hanaah_mutar, r_gra_bb_chaya_achiila, r_gra_bb_chaya_bishul_mutar, r_gra_bb_chaya_hanaah_mutar, r_gra_dag_chalav_achiila, r_gra_dag_chalav_bishul, r_gra_dag_chalav_hanaah, r_gra_dag_chalav_no_sakana
+
 % World definition: gra
 world(gra).
 accessible(gra, base).
@@ -16,44 +19,62 @@ endorses(gra, issur(achiila, M, d_rabanan)) :- is_of_chalav_mixture(M).
 % Endorsement note: Biur HaGra YD 87:3 affirms d'rabanan status from Chullin 104a
 
 rule(r_gra_bb_of_bishul_mutar).
-makor(r_gra_bb_of_bishul_mutar, biur_hagra("yd:87:3")).
 scope(r_gra_bb_of_bishul_mutar, gra).
+makor(r_gra_bb_of_bishul_mutar, biur_hagra("yd:87:3")).
+
 rule(r_gra_bb_of_hanaah_mutar).
-makor(r_gra_bb_of_hanaah_mutar, biur_hagra("yd:87:3")).
 scope(r_gra_bb_of_hanaah_mutar, gra).
+makor(r_gra_bb_of_hanaah_mutar, biur_hagra("yd:87:3")).
+
 rule(r_gra_bb_chaya_achiila).
+scope(r_gra_bb_chaya_achiila, gra).
 makor(r_gra_bb_chaya_achiila, biur_hagra("yd:87:3")).
 madrega(r_gra_bb_chaya_achiila, d_rabanan).
-scope(r_gra_bb_chaya_achiila, gra).
+
 rule(r_gra_bb_chaya_bishul_mutar).
-makor(r_gra_bb_chaya_bishul_mutar, biur_hagra("yd:87:3")).
 scope(r_gra_bb_chaya_bishul_mutar, gra).
+makor(r_gra_bb_chaya_bishul_mutar, biur_hagra("yd:87:3")).
+
 rule(r_gra_bb_chaya_hanaah_mutar).
-makor(r_gra_bb_chaya_hanaah_mutar, biur_hagra("yd:87:3")).
 scope(r_gra_bb_chaya_hanaah_mutar, gra).
+makor(r_gra_bb_chaya_hanaah_mutar, biur_hagra("yd:87:3")).
+
 rule(r_gra_dag_chalav_achiila).
-makor(r_gra_dag_chalav_achiila, biur_hagra("yd:87:3")).
 scope(r_gra_dag_chalav_achiila, gra).
+makor(r_gra_dag_chalav_achiila, biur_hagra("yd:87:3")).
+
 rule(r_gra_dag_chalav_bishul).
-makor(r_gra_dag_chalav_bishul, biur_hagra("yd:87:3")).
 scope(r_gra_dag_chalav_bishul, gra).
+makor(r_gra_dag_chalav_bishul, biur_hagra("yd:87:3")).
+
 rule(r_gra_dag_chalav_hanaah).
-makor(r_gra_dag_chalav_hanaah, biur_hagra("yd:87:3")).
 scope(r_gra_dag_chalav_hanaah, gra).
+makor(r_gra_dag_chalav_hanaah, biur_hagra("yd:87:3")).
+
 rule(r_gra_dag_chalav_no_sakana).
-makor(r_gra_dag_chalav_no_sakana, biur_hagra("yd:87:3")).
 scope(r_gra_dag_chalav_no_sakana, gra).
+makor(r_gra_dag_chalav_no_sakana, biur_hagra("yd:87:3")).
+
 safek_policy(gra, d_oraita, l_chumra).
 safek_policy(gra, d_rabanan, l_chumra).
 minhag_region(gra, ashkenaz_litvish).
+%!trace_rule {"r_gra_bb_of_bishul_mutar: asserts derived"}
 asserts(gra, heter(bishul, M)) :- is_of_chalav_mixture(M).
+%!trace_rule {"r_gra_bb_of_hanaah_mutar: asserts derived"}
 asserts(gra, heter(hanaah, M)) :- is_of_chalav_mixture(M).
+%!trace_rule {"r_gra_bb_chaya_achiila: asserts derived"}
 asserts(gra, issur(achiila, M, d_rabanan)) :- is_chaya_chalav_mixture(M).
+%!trace_rule {"r_gra_bb_chaya_bishul_mutar: asserts derived"}
 asserts(gra, heter(bishul, M)) :- is_chaya_chalav_mixture(M).
+%!trace_rule {"r_gra_bb_chaya_hanaah_mutar: asserts derived"}
 asserts(gra, heter(hanaah, M)) :- is_chaya_chalav_mixture(M).
+%!trace_rule {"r_gra_dag_chalav_achiila: asserts derived"}
 asserts(gra, heter(achiila, M)) :- is_dag_chalav_mixture(M).
+%!trace_rule {"r_gra_dag_chalav_bishul: asserts derived"}
 asserts(gra, heter(bishul, M)) :- is_dag_chalav_mixture(M).
+%!trace_rule {"r_gra_dag_chalav_hanaah: asserts derived"}
 asserts(gra, heter(hanaah, M)) :- is_dag_chalav_mixture(M).
+%!trace_rule {"r_gra_dag_chalav_no_sakana: asserts derived"}
 asserts(gra, no_sakana(M)) :- is_dag_chalav_mixture(M).
 #show world/1.
 #show accessible/2.

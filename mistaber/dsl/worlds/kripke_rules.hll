@@ -1,4 +1,5 @@
 % Enriched Kripke semantics with holding provenance
+% Infrastructure file — not a specific @world_def(world) definition
 
 % ============================================================================
 % PREDICATE DECLARATIONS
@@ -9,6 +10,14 @@
 @declare(holds_in, [food, world], hebrew="תקף_ב", english="Predicate holds in specific world", cwa=false)
 @declare(policy_setting, [policy_type, policy_value], hebrew="הגדרת_מדיניות", english="System policy configuration", cwa=true, mandatory=true, note="Must be specified for each policy_type")
 @declare(follows_shitah, [posek], hebrew="לפי_שיטת", english="System follows opinion of posek", cwa=true)
+
+@sort(holding_strength_level, classification, "Strength levels for holdings (strong, moderate, weak)")
+@enum(holding_strength_level, [strong, moderate, weak])
+
+@declare(holding_strength, [holding_strength_level, food, world], hebrew="חוזק_החזקה", english="Strength level of a holding in a world", cwa=false, derived=true, note="First arg is strength level; second arg is proposition compound term")
+@declare(inheritance_source, [food, world, world], hebrew="מקור_ירושה", english="Traces a proposition back to the world that originated it", cwa=false, derived=true, note="First arg is proposition compound term")
+@declare(overridden, [food, world], hebrew="נדחה", english="Proposition is overridden in a world", cwa=false, derived=true, note="First arg is proposition compound term")
+@declare(accessible_transitive, [world, world], hebrew="נגיש_טרנזיטיבי", english="Transitive closure of world accessibility", cwa=false, derived=true)
 
 % ============================================================================
 % RULES

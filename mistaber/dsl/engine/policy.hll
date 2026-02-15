@@ -21,6 +21,11 @@
 @declare(policy_global_type, [policy_type], hebrew="מדיניות_גלובלית", english="Policy type that must be uniform across all worlds", cwa=true)
 @declare(bitul_threshold, [integer], hebrew="סף_ביטול", english="Bitul ratio threshold from shiur system", cwa=false)
 
+@declare(has_policy_override, [world, policy_type], hebrew="יש_דריסת_מדיניות", english="World has an explicit policy override for a given type", cwa=true, derived=true)
+@declare(policy_derived, [world, policy_type, policy_value], hebrew="מדיניות_נגזרת", english="Intermediate derived policy before validation", cwa=false, derived=true)
+@declare(config_policy, [policy_type, policy_value], hebrew="מדיניות_תצורה", english="Runtime-global policy defaults injected from Python", cwa=true)
+@declare(policy_override, [world, policy_type, policy_value], hebrew="דריסת_מדיניות", english="Per-world policy override for scenarios", cwa=true)
+
 % ============================================================================
 % GLOBAL-IN-SOLVE POLICY TYPES
 % ============================================================================
@@ -44,9 +49,9 @@ policy_global_type(shiur_system).
 % policy_override/3 is the only per-world input layer; validate shape and reject
 % overrides for global-in-solve policy types.
 :- policy_override(W, _, _), not world(W).
-:- policy_override(_, P, _), not policy_type(P).
-:- policy_override(_, P, V), not policy_value(P, V).
-:- policy_override(_, P, _), policy_global_type(P).
+:- policy_override(_W, P, _), not policy_type(P).
+:- policy_override(_W, P, V), not policy_value(P, V).
+:- policy_override(_W, P, _), policy_global_type(P).
 
 % ============================================================================
 % EFFECTIVE POLICY DERIVATION (override-first, then default-fill)

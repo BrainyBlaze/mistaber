@@ -2,6 +2,8 @@
 % Source: dsl/corpus/yd_89/base.hll
 % Regenerate: python -m mistaber.dsl.build
 
+% Encoding note: YD 89 base: foundational predicates for waiting period between meat and dairy, per Chullin 105a -> SA YD 89
+
 waiting_mode(time_based).
 waiting_mode(meal_based).
 makor_type(gemara).

@@ -1,5 +1,10 @@
 % Schema: Integrity constraints for HSRS ontology
 
+% Helper predicate declarations for constraint checks
+@declare(has_contents, [mixture], hebrew="יש_תוכן", english="Mixture contains at least one food item", cwa=true, derived=true)
+@declare(has_makor, [rule_id], hebrew="יש_מקור", english="Rule has at least one source citation", cwa=true, derived=true)
+@declare(has_scope, [rule_id], hebrew="יש_תחום", english="Rule is scoped to at least one world", cwa=true, derived=true)
+
 % Every food must have exactly one top-level classification
 :- food(F), not food_type(F, basar), not food_type(F, chalav), not food_type(F, parve), not classification_unknown(F).
 

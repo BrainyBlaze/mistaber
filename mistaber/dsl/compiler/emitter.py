@@ -191,9 +191,9 @@ class ASPEmitter:
 
         # Emit rules with per-block trace annotations
         for i, rule in enumerate(ast.rules):
-            block = self._get_block_for_rule(i, ast.rule_blocks)
-            if block:
-                trace_msg = self._generate_trace_message(rule, block.rule_id)
+            owner = self._get_block_for_rule(i, ast.rule_blocks)
+            if owner:
+                trace_msg = self._generate_trace_message(rule, owner.rule_id)
                 lines.append(f'%!trace_rule {{"{trace_msg}"}}')
             lines.append(self._emit_rule(rule))
 

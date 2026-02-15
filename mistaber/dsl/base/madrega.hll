@@ -9,6 +9,9 @@
 @declare(is_d_rabanan, [food], hebrew="דרבנן", english="Rabbinic-level prohibition", cwa=false)
 @declare(is_minhag, [food], hebrew="מנהג", english="Customary practice", cwa=false)
 @declare(is_chumra, [food], hebrew="חומרה", english="Stringency beyond requirement", cwa=false)
+@declare(stronger_transitive, [madrega_type, madrega_type], hebrew="חזק_יותר_טרנזיטיבי", english="Transitive closure of madrega strength ordering", cwa=true, derived=true)
+@declare(rule_madrega_stronger, [rule_id, rule_id], hebrew="כלל_מדרגה_חזקה", english="First rule has a stronger madrega than second", cwa=true, derived=true)
+@declare(default_madrega, [rule_id, madrega_type], hebrew="מדרגת_ברירת_מחדל", english="Default madrega assigned when none is explicit", cwa=true, derived=true)
 
 % ============================================================================
 % RULES
