@@ -7,6 +7,7 @@ def test_full_query_workflow():
     from app.main import app
 
     client = TestClient(app)
+    auth_headers = {"Authorization": "Bearer fake-token-for-test"}
 
     # 1. Check health via GraphQL
     response = client.post("/graphql", json={"query": "{ health { status } }"})
@@ -14,7 +15,11 @@ def test_full_query_workflow():
     assert response.json()["data"]["health"]["status"] == "ok"
 
     # 2. Get predicates
-    response = client.post("/graphql", json={"query": "{ predicates { name arity } }"})
+    response = client.post(
+        "/graphql",
+        json={"query": "{ predicates { name arity } }"},
+        headers=auth_headers,
+    )
     assert response.status_code == 200
     predicates = response.json()["data"]["predicates"]
     assert isinstance(predicates, list)
@@ -32,6 +37,7 @@ def test_full_query_workflow():
         }
         """
         },
+        headers=auth_headers,
     )
     assert response.status_code == 200
     result = response.json()["data"]["executeQuery"]
@@ -155,6 +161,7 @@ def test_coverage_query():
     from app.main import app
 
     client = TestClient(app)
+    auth_headers = {"Authorization": "Bearer fake-token-for-test"}
 
     response = client.post(
         "/graphql",
@@ -169,6 +176,7 @@ def test_coverage_query():
         }
         """
         },
+        headers=auth_headers,
     )
     assert response.status_code == 200
     coverage = response.json()["data"]["coverage"]

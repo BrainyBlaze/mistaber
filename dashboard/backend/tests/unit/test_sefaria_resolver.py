@@ -17,7 +17,7 @@ def test_sefaria_text_query():
         }
     }
     """
-    result = schema.execute_sync(query)
+    result = schema.execute_sync(query, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
     # Result may be None if Sefaria API is unavailable, but should not error
 
@@ -40,7 +40,7 @@ def test_sefaria_text_query_with_links():
         }
     }
     """
-    result = schema.execute_sync(query)
+    result = schema.execute_sync(query, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
 
 

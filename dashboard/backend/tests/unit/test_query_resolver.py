@@ -18,7 +18,7 @@ def test_execute_query_mutation():
         }
     }
     """
-    result = schema.execute_sync(mutation)
+    result = schema.execute_sync(mutation, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
     assert "atoms" in result.data["executeQuery"]
     assert isinstance(result.data["executeQuery"]["atoms"], list)
@@ -42,7 +42,7 @@ def test_execute_query_with_world():
         }
     }
     """
-    result = schema.execute_sync(mutation)
+    result = schema.execute_sync(mutation, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
     assert "atoms" in result.data["executeQuery"]
     assert isinstance(result.data["executeQuery"]["warnings"], list)
@@ -60,7 +60,7 @@ def test_execute_query_returns_timing():
         }
     }
     """
-    result = schema.execute_sync(mutation)
+    result = schema.execute_sync(mutation, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
     assert "groundingTime" in result.data["executeQuery"]
     assert "solveTime" in result.data["executeQuery"]
@@ -83,7 +83,7 @@ def test_execute_query_invalid_pattern_returns_warning():
         }
     }
     """
-    result = schema.execute_sync(mutation)
+    result = schema.execute_sync(mutation, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
     # Should not crash, may return empty atoms or warnings
     assert "atoms" in result.data["executeQuery"]
@@ -104,7 +104,7 @@ def test_execute_file_mutation():
         }
     }
     """
-    result = schema.execute_sync(mutation)
+    result = schema.execute_sync(mutation, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
     # Should handle missing file gracefully with warning
     assert "atoms" in result.data["executeFile"]

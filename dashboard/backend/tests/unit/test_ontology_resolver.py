@@ -14,7 +14,7 @@ def test_predicates_query_returns_list():
         }
     }
     """
-    result = schema.execute_sync(query)
+    result = schema.execute_sync(query, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
     assert isinstance(result.data["predicates"], list)
 
@@ -30,7 +30,7 @@ def test_predicate_query_by_name():
         }
     }
     """
-    result = schema.execute_sync(query)
+    result = schema.execute_sync(query, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
     # May be None if predicate doesn't exist, but should not error
 
@@ -46,7 +46,7 @@ def test_predicates_query_with_domain_filter():
         }
     }
     """
-    result = schema.execute_sync(query)
+    result = schema.execute_sync(query, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
     assert isinstance(result.data["predicates"], list)
     # If we have results, all should have matching domain
@@ -64,7 +64,7 @@ def test_predicates_query_with_search_filter():
         }
     }
     """
-    result = schema.execute_sync(query)
+    result = schema.execute_sync(query, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
     assert isinstance(result.data["predicates"], list)
     # If we have results, all names should contain "food"
@@ -87,7 +87,7 @@ def test_predicate_query_existing():
         }
     }
     """
-    result = schema.execute_sync(query)
+    result = schema.execute_sync(query, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
     if result.data["predicate"]:
         assert result.data["predicate"]["name"] == "is_food"

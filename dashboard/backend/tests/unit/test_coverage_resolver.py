@@ -24,7 +24,7 @@ def test_coverage_query():
         }
     }
     """
-    result = schema.execute_sync(query)
+    result = schema.execute_sync(query, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
     assert "aggregate" in result.data["coverage"]
 
@@ -58,7 +58,7 @@ def test_coverage_query_full_fields():
         }
     }
     """
-    result = schema.execute_sync(query)
+    result = schema.execute_sync(query, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
 
     coverage = result.data["coverage"]
@@ -93,7 +93,7 @@ def test_coverage_aggregate_calculation():
         }
     }
     """
-    result = schema.execute_sync(query)
+    result = schema.execute_sync(query, context_value={"token": "fake", "current_user": None})
     assert result.errors is None
 
     coverage = result.data["coverage"]

@@ -6,6 +6,8 @@ from typing import List, Optional
 import strawberry
 from strawberry.types import Info
 
+from graphql import GraphQLError
+
 from app.graphql.resolvers.auth import resolve_login, resolve_me, resolve_register
 from app.graphql.resolvers.corpus import get_corpus_coverage as _get_corpus_coverage
 from app.graphql.resolvers.coverage import get_coverage as _get_coverage
@@ -81,6 +83,7 @@ class Query:
     @strawberry.field
     def predicates(
         self,
+        info: Info,
         domain: Optional[str] = None,
         search: Optional[str] = None,
         worktree_path: Optional[str] = None,
@@ -96,10 +99,12 @@ class Query:
         Returns:
             List of predicates matching the filters
         """
+        if not info.context.get("token"):
+            return []
         return get_predicates(domain, search, worktree_path)
 
     @strawberry.field
-    def predicate(self, name: str, worktree_path: Optional[str] = None) -> Optional[Predicate]:
+    def predicate(self, info: Info, name: str, worktree_path: Optional[str] = None) -> Optional[Predicate]:
         """
         Get a single predicate by name.
 
@@ -110,6 +115,8 @@ class Query:
         Returns:
             The predicate if found, None otherwise
         """
+        if not info.context.get("token"):
+            return None
         return get_predicate(name, worktree_path)
 
     @strawberry.field
@@ -146,7 +153,7 @@ class Query:
         return await _get_active_session(info)
 
     @strawberry.field
-    def sefaria_text(self, reference: str) -> Optional[SefariaText]:
+    def sefaria_text(self, info: Info, reference: str) -> Optional[SefariaText]:
         """
         Fetch text from Sefaria API.
 
@@ -156,10 +163,12 @@ class Query:
         Returns:
             SefariaText if successful, None if API unavailable or error
         """
+        if not info.context.get("token"):
+            return None
         return _get_sefaria_text(reference)
 
     @strawberry.field
-    def coverage(self, worktree_path: Optional[str] = None) -> CoverageReport:
+    def coverage(self, info: Info, worktree_path: Optional[str] = None) -> Optional[CoverageReport]:
         """
         Get coverage report with code, feature, and API metrics.
 
@@ -167,12 +176,14 @@ class Query:
             worktree_path: Optional worktree path for session-aware lookups
 
         Returns:
-            CoverageReport with aggregate coverage data
+            CoverageReport with aggregate coverage data, or None if not authenticated
         """
+        if not info.context.get("token"):
+            return None
         return _get_coverage(worktree_path)
 
     @strawberry.field
-    def corpus_coverage(self, worktree_path: Optional[str] = None) -> CorpusCoverage:
+    def corpus_coverage(self, info: Info, worktree_path: Optional[str] = None) -> Optional[CorpusCoverage]:
         """
         Get corpus encoding coverage from corpus-manifest.yaml.
 
@@ -180,8 +191,10 @@ class Query:
             worktree_path: Optional worktree path for session-aware lookups
 
         Returns:
-            CorpusCoverage with sections, progress, and encoded seifim
+            CorpusCoverage with sections, progress, and encoded seifim, or None if not authenticated
         """
+        if not info.context.get("token"):
+            return None
         return _get_corpus_coverage(worktree_path)
 
     # =========================================================================
@@ -189,7 +202,7 @@ class Query:
     # =========================================================================
 
     @strawberry.field
-    def ontology_files(self, subpath: Optional[str] = None) -> List[OntologyFile]:
+    def ontology_files(self, info: Info, subpath: Optional[str] = None) -> List[OntologyFile]:
         """
         Get files as a tree structure from the project.
 
@@ -199,10 +212,12 @@ class Query:
         Returns:
             List of OntologyFile nodes representing the file tree
         """
+        if not info.context.get("token"):
+            return []
         return _get_ontology_files(subpath)
 
     @strawberry.field
-    def file_content(self, path: str) -> Optional[str]:
+    def file_content(self, info: Info, path: str) -> Optional[str]:
         """
         Get content of a file by path.
 
@@ -212,6 +227,8 @@ class Query:
         Returns:
             File content as string, or None if not found
         """
+        if not info.context.get("token"):
+            return None
         return _get_file_content(path)
 
     # =========================================================================
@@ -219,7 +236,7 @@ class Query:
     # =========================================================================
 
     @strawberry.field
-    async def session_tests(self, session_id: str) -> List[SessionTestFile]:
+    async def session_tests(self, info: Info, session_id: str) -> List[SessionTestFile]:
         """
         Get test/query files from a session's artifacts.
 
@@ -229,6 +246,8 @@ class Query:
         Returns:
             List of test files with last run results
         """
+        if not info.context.get("token"):
+            return []
         return await _get_session_tests(session_id)
 
     # =========================================================================
@@ -236,7 +255,7 @@ class Query:
     # =========================================================================
 
     @strawberry.field
-    def ontology_graph(self, worktree_path: Optional[str] = None) -> OntologyGraph:
+    def ontology_graph(self, info: Info, worktree_path: Optional[str] = None) -> Optional[OntologyGraph]:
         """
         Get the complete ontology graph for visualization.
 
@@ -244,12 +263,15 @@ class Query:
             worktree_path: Optional worktree path for session-aware lookups
 
         Returns:
-            OntologyGraph with sorts, predicates, enums, edges, and statistics.
+            OntologyGraph with sorts, predicates, enums, edges, and statistics,
+            or None if not authenticated.
         """
+        if not info.context.get("token"):
+            return None
         return get_ontology_graph(worktree_path)
 
     @strawberry.field
-    def ontology_sort(self, name: str, worktree_path: Optional[str] = None) -> Optional[SortNode]:
+    def ontology_sort(self, info: Info, name: str, worktree_path: Optional[str] = None) -> Optional[SortNode]:
         """
         Get a single sort by name.
 
@@ -260,11 +282,13 @@ class Query:
         Returns:
             SortNode if found, None otherwise.
         """
+        if not info.context.get("token"):
+            return None
         return get_ontology_sort(name, worktree_path)
 
     @strawberry.field
     def ontology_predicate_node(
-        self, name: str, worktree_path: Optional[str] = None
+        self, info: Info, name: str, worktree_path: Optional[str] = None
     ) -> Optional[PredicateNodeGQL]:
         """
         Get a single predicate node for graph visualization.
@@ -276,6 +300,8 @@ class Query:
         Returns:
             PredicateNodeGQL if found, None otherwise.
         """
+        if not info.context.get("token"):
+            return None
         return get_ontology_predicate_node(name, worktree_path)
 
     # =========================================================================
@@ -296,6 +322,7 @@ class Mutation:
     @strawberry.mutation
     def execute_query(
         self,
+        info: Info,
         pattern: str,
         world: Optional[str] = None,
     ) -> QueryResult:
@@ -309,10 +336,12 @@ class Mutation:
         Returns:
             QueryResult with atoms, timing, and any warnings
         """
+        if not info.context.get("token"):
+            raise GraphQLError("Authentication required")
         return _execute_query(pattern, world)
 
     @strawberry.mutation
-    def execute_file(self, path: str) -> QueryResult:
+    def execute_file(self, info: Info, path: str) -> QueryResult:
         """
         Execute queries from a .lp file.
 
@@ -322,6 +351,8 @@ class Mutation:
         Returns:
             QueryResult with atoms from file execution
         """
+        if not info.context.get("token"):
+            raise GraphQLError("Authentication required")
         return _execute_file(path)
 
     @strawberry.mutation
@@ -353,6 +384,7 @@ class Mutation:
     @strawberry.mutation
     def explain_atom(
         self,
+        info: Info,
         atom: str,
         world: Optional[str] = None,
         worktree_path: Optional[str] = None,
@@ -368,6 +400,8 @@ class Mutation:
         Returns:
             ExplainResult with derivation tree and metadata
         """
+        if not info.context.get("token"):
+            raise GraphQLError("Authentication required")
         return _explain_atom(atom, world, worktree_path)
 
     # =========================================================================
@@ -377,6 +411,7 @@ class Mutation:
     @strawberry.mutation
     async def run_session_test(
         self,
+        info: Info,
         session_id: str,
         filename: str,
         timeout_seconds: Optional[int] = None,
@@ -392,6 +427,8 @@ class Mutation:
         Returns:
             SessionTestResult with output, pass/fail, and duration
         """
+        if not info.context.get("token"):
+            raise GraphQLError("Authentication required")
         return await _run_session_test(session_id, filename, timeout_seconds=timeout_seconds)
 
     # =========================================================================
