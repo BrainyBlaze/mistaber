@@ -1,11 +1,15 @@
 """Tests for ontology graph resolvers."""
 
+import os
 import sys
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+
+# Set a dummy JWT secret before any dashboard imports trigger security.py
+os.environ.setdefault("JWT_SECRET_KEY", "test-only-key-" + "x" * 32)
 
 
 @pytest.fixture
