@@ -35,9 +35,15 @@ def get_database_url() -> str:
 
 DATABASE_URL = get_database_url()
 
+db_echo = os.getenv("DB_ECHO", "").lower() == "true"
+if db_echo and "postgresql" in DATABASE_URL:
+    import logging as _logging
+    _logging.getLogger(__name__).warning("DB_ECHO disabled for PostgreSQL (production safety)")
+    db_echo = False
+
 engine = create_async_engine(
     DATABASE_URL,
-    echo=os.getenv("DB_ECHO", "").lower() == "true",
+    echo=db_echo,
 )
 
 AsyncSessionLocal = async_sessionmaker(
