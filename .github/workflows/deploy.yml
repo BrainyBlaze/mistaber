@@ -59,7 +59,7 @@ jobs:
 
       - name: Deploy
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_DEPLOY_TOKEN }}
         run: |
           ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "root@${DEPLOY_HOST}" bash -s "$GH_TOKEN" << 'DEPLOY'
           set -e
