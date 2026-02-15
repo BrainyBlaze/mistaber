@@ -70,7 +70,7 @@ def _get_tests_dir(worktree_path: str) -> Optional[Path]:
     # Security: verify path is under the main repo root
     try:
         resolved = tests_dir.resolve()
-        if not str(resolved).startswith(str(REPO_ROOT.resolve())):
+        if not resolved.is_relative_to(REPO_ROOT.resolve()):
             return None
     except Exception:
         return None
@@ -228,7 +228,7 @@ async def run_session_test(
         # Security: verify file is within tests dir
         try:
             resolved = file_path.resolve()
-            if not str(resolved).startswith(str(tests_dir.resolve())):
+            if not resolved.is_relative_to(tests_dir.resolve()):
                 return SessionTestResult(
                     passed=False,
                     output="",

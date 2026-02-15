@@ -5,9 +5,11 @@ from fastapi.testclient import TestClient
 def test_full_query_workflow():
     """Test complete workflow: health -> predicates -> query."""
     from app.main import app
+    from app.utils.security import create_access_token
 
     client = TestClient(app)
-    auth_headers = {"Authorization": "Bearer fake-token-for-test"}
+    token = create_access_token("test-user-id", "testuser")
+    auth_headers = {"Authorization": f"Bearer {token}"}
 
     # 1. Check health via GraphQL
     response = client.post("/graphql", json={"query": "{ health { status } }"})
@@ -159,9 +161,11 @@ def test_session_workflow():
 def test_coverage_query():
     """Test coverage report query."""
     from app.main import app
+    from app.utils.security import create_access_token
 
     client = TestClient(app)
-    auth_headers = {"Authorization": "Bearer fake-token-for-test"}
+    token = create_access_token("test-user-id", "testuser")
+    auth_headers = {"Authorization": f"Bearer {token}"}
 
     response = client.post(
         "/graphql",

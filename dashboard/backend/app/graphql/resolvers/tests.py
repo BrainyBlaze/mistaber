@@ -124,7 +124,7 @@ def run_test(test_path: str) -> TestResult:
     # Security: ensure path doesn't escape tests root
     try:
         full_path = full_path.resolve()
-        if not str(full_path).startswith(str(TESTS_ROOT.resolve())):
+        if not full_path.is_relative_to(TESTS_ROOT.resolve()):
             return TestResult(
                 test_id=test_path.replace("/", "_").replace(".py", ""),
                 name=test_path,

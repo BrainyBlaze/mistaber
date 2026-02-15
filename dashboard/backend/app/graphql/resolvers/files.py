@@ -161,7 +161,7 @@ def get_ontology_files(subpath: Optional[str] = None) -> List[OntologyFile]:
         # Security: verify path is under project root
         try:
             resolved = artifacts_dir.resolve()
-            if not str(resolved).startswith(str(REPO_ROOT.resolve())):
+            if not resolved.is_relative_to(REPO_ROOT.resolve()):
                 return []
         except Exception:
             return []
@@ -186,7 +186,7 @@ def get_ontology_files(subpath: Optional[str] = None) -> List[OntologyFile]:
         # Security: verify path is under project root
         try:
             resolved = target.resolve()
-            if not str(resolved).startswith(str(REPO_ROOT.resolve())):
+            if not resolved.is_relative_to(REPO_ROOT.resolve()):
                 return []
         except Exception:
             return []
@@ -241,7 +241,7 @@ def get_file_content(path: str) -> Optional[str]:
     # Security: ensure path doesn't escape repo root
     try:
         file_path = file_path.resolve()
-        if not str(file_path).startswith(str(REPO_ROOT.resolve())):
+        if not file_path.is_relative_to(REPO_ROOT.resolve()):
             return None
     except Exception:
         return None

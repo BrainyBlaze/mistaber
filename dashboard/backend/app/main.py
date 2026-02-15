@@ -42,20 +42,33 @@ async def get_context(
     request: Request = None,  # type: ignore[assignment]
     websocket: WebSocket = None,  # type: ignore[assignment]
 ) -> dict:
-    """Extract authentication token from request headers."""
+    """Extract and validate authentication token from request headers.
+
+    Only sets context["token"] if the JWT signature and expiry are valid.
+    """
+    from app.utils.security import decode_access_token
+
     context: dict[str, object] = {"token": None, "current_user": None}
+    raw_token: Optional[str] = None
 
     # Get token from HTTP request
     if request:
         auth_header = request.headers.get("Authorization", "")
         if auth_header.startswith("Bearer "):
-            context["token"] = auth_header[7:]
+            raw_token = auth_header[7:]
 
     # Get token from WebSocket query params
     if websocket:
         token = websocket.query_params.get("token")
         if token:
-            context["token"] = token
+            raw_token = token
+
+    # Validate JWT before exposing to resolvers
+    if raw_token:
+        payload = decode_access_token(raw_token)
+        if payload:
+            context["token"] = raw_token
+            context["current_user"] = payload
 
     return context
 
