@@ -72,11 +72,13 @@ def _sanitize_branch_name(name: str) -> str:
     """
     # Replace spaces and common separators with underscores
     name = re.sub(r"[\s:]+", "_", name)
-    # Remove invalid git branch characters
-    name = re.sub(r"[^\w\-/.]", "", name)
+    # Remove invalid git branch characters — no / allowed
+    name = re.sub(r"[^\w\-.]", "", name)
+    # Remove leading dots (prevents hidden-file-style branch names)
+    name = name.lstrip(".")
     # Remove leading/trailing underscores
     name = name.strip("_")
-    return name
+    return name or "session"
 
 
 def _run_git_command(args: list[str], cwd: Path) -> Tuple[bool, str, str]:
