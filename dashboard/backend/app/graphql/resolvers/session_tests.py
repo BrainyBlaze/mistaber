@@ -184,6 +184,16 @@ async def run_session_test(
 
     Writes result to JSON sidecar for persistence.
     """
+    # Reject filenames with path separators or traversal patterns
+    if "/" in filename or "\\" in filename or ".." in filename or filename.startswith("."):
+        return SessionTestResult(
+            passed=False,
+            output="",
+            duration_ms=0,
+            error="Invalid filename",
+            ran_at=datetime.now(timezone.utc).isoformat(),
+        )
+
     # Get session from database
     from sqlalchemy import select
 
