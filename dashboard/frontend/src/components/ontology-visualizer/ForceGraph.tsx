@@ -262,10 +262,7 @@ export function ForceGraph({
         tooltip.text("");
         tooltip.append("strong").text(d.label);
         if (hebrew)
-          tooltip
-            .append("span")
-            .style("opacity", "0.7")
-            .text(` (${hebrew})`);
+          tooltip.append("span").style("opacity", "0.7").text(` (${hebrew})`);
         if (note) {
           tooltip.append("br");
           tooltip
