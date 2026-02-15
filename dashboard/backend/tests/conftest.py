@@ -1,6 +1,10 @@
 # dashboard/backend/tests/conftest.py
 """Pytest fixtures for dashboard backend tests."""
 
+import os
+
+os.environ.setdefault("JWT_SECRET_KEY", "test-secret-key-minimum-32-characters-long")
+
 import asyncio
 from typing import AsyncGenerator, Tuple
 from unittest.mock import MagicMock, patch

@@ -2,25 +2,21 @@
 """Security utilities for password hashing and JWT tokens."""
 
 import os
-import warnings
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 import bcrypt
 import jwt
 
-# Secret key - in production, use environment variable
-_DEFAULT_SECRET = "mistaber-dev-secret-change-in-production"
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", _DEFAULT_SECRET)
-
-if SECRET_KEY == _DEFAULT_SECRET:
-    warnings.warn(
-        "JWT_SECRET_KEY not set - using insecure default. Set JWT_SECRET_KEY in production!",
-        UserWarning,
-        stacklevel=2,
+# Secret key - MUST be set via environment variable
+SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "")
+if len(SECRET_KEY) < 32:
+    raise RuntimeError(
+        "JWT_SECRET_KEY must be set and >= 32 characters. "
+        "Generate one with: openssl rand -hex 32"
     )
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_DAYS = 7
+ACCESS_TOKEN_EXPIRE_DAYS = 1  # Reduced from 7 days
 
 
 def hash_password(password: str) -> str:
