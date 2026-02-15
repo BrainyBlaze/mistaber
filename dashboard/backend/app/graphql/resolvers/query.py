@@ -1,11 +1,16 @@
 # dashboard/backend/app/graphql/resolvers/query.py
 """Resolvers for query execution mutations."""
 
+import re
 import time
 from pathlib import Path
 from typing import Optional
 
 from app.graphql.types.query import Atom, ExplainResult, QueryResult
+
+_MAX_PATTERN_LEN = 500
+_MAX_VARIABLES = 10
+_BLOCKED_DIRECTIVES = re.compile(r"#(include|script|program)\b", re.IGNORECASE)
 
 # Default ontology path for the engine
 DEFAULT_ONTOLOGY_PATH = (
@@ -25,6 +30,22 @@ def execute_query(pattern: str, world: Optional[str] = None) -> QueryResult:
         QueryResult with atoms, timing, and any warnings
     """
     warnings = []
+
+    # Input validation
+    if len(pattern) > _MAX_PATTERN_LEN:
+        warnings.append(f"Pattern too long ({len(pattern)} chars, max {_MAX_PATTERN_LEN})")
+        return QueryResult(atoms=[], grounding_time=0.0, solve_time=0.0, warnings=warnings)
+
+    if _BLOCKED_DIRECTIVES.search(pattern):
+        warnings.append("Meta-directives (#include, #script, #program) are not allowed")
+        return QueryResult(atoms=[], grounding_time=0.0, solve_time=0.0, warnings=warnings)
+
+    # Count variables (uppercase words)
+    variables = set(re.findall(r"\b[A-Z][A-Za-z0-9_]*\b", pattern))
+    if len(variables) > _MAX_VARIABLES:
+        warnings.append(f"Too many variables ({len(variables)}, max {_MAX_VARIABLES})")
+        return QueryResult(atoms=[], grounding_time=0.0, solve_time=0.0, warnings=warnings)
+
     atoms = []
     grounding_time = 0.0
     solve_time = 0.0
