@@ -9,8 +9,6 @@ from unittest.mock import MagicMock
 import pytest
 from app.graphql.schema import schema
 
-from tests.conftest import create_test_user_with_token
-
 pytestmark = pytest.mark.asyncio
 
 
@@ -37,17 +35,17 @@ class TestSessionsQuery:
         assert result.data["sessions"] == []
 
     async def test_sessions_query_returns_user_sessions(
-        self, test_engine, mock_async_session_local, mock_git_service
+        self, test_engine, mock_async_session_local, mock_git_service, user_token_factory
     ):
         """Test that sessions query returns sessions for authenticated user."""
         from app.db.database import AsyncSessionLocal
 
         async with AsyncSessionLocal() as db:
-            user, token = await create_test_user_with_token(db)
+            user, token = await user_token_factory(db)
 
             # Create a session via GraphQL
             create_result = await schema.execute(
-                'mutation { createSession(seif: "YD_89_1") { id seif phase } }',
+                'mutation { createSession(name: "YD_89_1") { id seif phase } }',
                 context_value={"token": token},
             )
             assert create_result.errors is None
@@ -68,23 +66,23 @@ class TestCreateSessionMutation:
     async def test_create_session_requires_auth(self, test_engine, mock_async_session_local):
         """Test that createSession returns None without authentication."""
         result = await schema.execute(
-            'mutation { createSession(seif: "YD_89_1") { id seif } }',
+            'mutation { createSession(name: "YD_89_1") { id seif } }',
             context_value={},
         )
         assert result.errors is None
         assert result.data["createSession"] is None
 
     async def test_create_session_with_auth(
-        self, test_engine, mock_async_session_local, mock_git_service
+        self, test_engine, mock_async_session_local, mock_git_service, user_token_factory
     ):
         """Test that createSession creates a session for authenticated user."""
         from app.db.database import AsyncSessionLocal
 
         async with AsyncSessionLocal() as db:
-            user, token = await create_test_user_with_token(db)
+            user, token = await user_token_factory(db)
 
         result = await schema.execute(
-            'mutation { createSession(seif: "YD_89_1") { id seif phase } }',
+            'mutation { createSession(name: "YD_89_1") { id seif phase } }',
             context_value={"token": token},
         )
         assert result.errors is None
@@ -93,34 +91,34 @@ class TestCreateSessionMutation:
         assert result.data["createSession"]["phase"] == "CORPUS_PREP"
 
     async def test_create_session_has_created_at(
-        self, test_engine, mock_async_session_local, mock_git_service
+        self, test_engine, mock_async_session_local, mock_git_service, user_token_factory
     ):
         """Test that created session has a createdAt timestamp."""
         from app.db.database import AsyncSessionLocal
 
         async with AsyncSessionLocal() as db:
-            user, token = await create_test_user_with_token(db)
+            user, token = await user_token_factory(db)
 
         result = await schema.execute(
-            'mutation { createSession(seif: "YD_89_2") { id createdAt } }',
+            'mutation { createSession(name: "YD_89_2") { id createdAt } }',
             context_value={"token": token},
         )
         assert result.errors is None
         assert result.data["createSession"]["createdAt"] is not None
 
     async def test_create_session_initializes_with_checkpoints(
-        self, test_engine, mock_async_session_local, mock_git_service
+        self, test_engine, mock_async_session_local, mock_git_service, user_token_factory
     ):
         """Test that new session has all phase checkpoints initialized."""
         from app.db.database import AsyncSessionLocal
 
         async with AsyncSessionLocal() as db:
-            user, token = await create_test_user_with_token(db)
+            user, token = await user_token_factory(db)
 
         result = await schema.execute(
             """
             mutation {
-                createSession(seif: "YD_89_3") {
+                createSession(name: "YD_89_3") {
                     id
                     checkpoints {
                         phase
@@ -160,17 +158,17 @@ class TestSessionQuery:
         assert result.data["session"] is None
 
     async def test_session_query_by_id(
-        self, test_engine, mock_async_session_local, mock_git_service
+        self, test_engine, mock_async_session_local, mock_git_service, user_token_factory
     ):
         """Test that session query returns a session by ID."""
         from app.db.database import AsyncSessionLocal
 
         async with AsyncSessionLocal() as db:
-            user, token = await create_test_user_with_token(db)
+            user, token = await user_token_factory(db)
 
         # First create a session
         create_result = await schema.execute(
-            'mutation { createSession(seif: "YD_89_4") { id } }',
+            'mutation { createSession(name: "YD_89_4") { id } }',
             context_value={"token": token},
         )
         assert create_result.errors is None
@@ -198,12 +196,14 @@ class TestSessionQuery:
         assert result.data["session"]["id"] == session_id
         assert result.data["session"]["seif"] == "YD_89_4"
 
-    async def test_session_query_not_found(self, test_engine, mock_async_session_local):
+    async def test_session_query_not_found(
+        self, test_engine, mock_async_session_local, user_token_factory
+    ):
         """Test that session query returns None for non-existent ID."""
         from app.db.database import AsyncSessionLocal
 
         async with AsyncSessionLocal() as db:
-            user, token = await create_test_user_with_token(db)
+            user, token = await user_token_factory(db)
 
         result = await schema.execute(
             'query { session(id: "nonexistent-id") { id seif } }',
@@ -213,26 +213,26 @@ class TestSessionQuery:
         assert result.data["session"] is None
 
     async def test_session_query_wrong_owner(
-        self, test_engine, mock_async_session_local, mock_git_service
+        self, test_engine, mock_async_session_local, mock_git_service, user_token_factory
     ):
         """Test that session query returns None if user doesn't own the session."""
         from app.db.database import AsyncSessionLocal
 
         async with AsyncSessionLocal() as db:
             # Create first user and session
-            user1, token1 = await create_test_user_with_token(
+            user1, token1 = await user_token_factory(
                 db, username="user1", email="user1@example.com"
             )
 
         create_result = await schema.execute(
-            'mutation { createSession(seif: "YD_89_5") { id } }',
+            'mutation { createSession(name: "YD_89_5") { id } }',
             context_value={"token": token1},
         )
         session_id = create_result.data["createSession"]["id"]
 
         async with AsyncSessionLocal() as db:
             # Create second user
-            user2, token2 = await create_test_user_with_token(
+            user2, token2 = await user_token_factory(
                 db, username="user2", email="user2@example.com"
             )
 
@@ -258,17 +258,17 @@ class TestActiveSessionQuery:
         assert result.data["activeSession"] is None
 
     async def test_active_session_returns_latest(
-        self, test_engine, mock_async_session_local, mock_git_service
+        self, test_engine, mock_async_session_local, mock_git_service, user_token_factory
     ):
         """Test that activeSession returns the most recent active session."""
         from app.db.database import AsyncSessionLocal
 
         async with AsyncSessionLocal() as db:
-            user, token = await create_test_user_with_token(db)
+            user, token = await user_token_factory(db)
 
         # Create a session
         await schema.execute(
-            'mutation { createSession(seif: "YD_89_6") { id } }',
+            'mutation { createSession(name: "YD_89_6") { id } }',
             context_value={"token": token},
         )
 
@@ -294,17 +294,17 @@ class TestAdvancePhaseMutation:
         assert result.data["advancePhase"] is None
 
     async def test_advance_phase_moves_to_next_phase(
-        self, test_engine, mock_async_session_local, mock_git_service
+        self, test_engine, mock_async_session_local, mock_git_service, user_token_factory
     ):
         """Test that advancePhase moves session to next phase."""
         from app.db.database import AsyncSessionLocal
 
         async with AsyncSessionLocal() as db:
-            user, token = await create_test_user_with_token(db)
+            user, token = await user_token_factory(db)
 
         # Create a session
         create_result = await schema.execute(
-            'mutation { createSession(seif: "YD_89_7") { id phase } }',
+            'mutation { createSession(name: "YD_89_7") { id phase } }',
             context_value={"token": token},
         )
         assert create_result.data["createSession"]["phase"] == "CORPUS_PREP"
@@ -337,12 +337,14 @@ class TestAdvancePhaseMutation:
         assert corpus_prep_checkpoint is not None
         assert corpus_prep_checkpoint["completed"] is True
 
-    async def test_advance_phase_not_found(self, test_engine, mock_async_session_local):
+    async def test_advance_phase_not_found(
+        self, test_engine, mock_async_session_local, user_token_factory
+    ):
         """Test that advancePhase returns None for non-existent session."""
         from app.db.database import AsyncSessionLocal
 
         async with AsyncSessionLocal() as db:
-            user, token = await create_test_user_with_token(db)
+            user, token = await user_token_factory(db)
 
         result = await schema.execute(
             'mutation { advancePhase(sessionId: "nonexistent-id") { id } }',
@@ -352,24 +354,24 @@ class TestAdvancePhaseMutation:
         assert result.data["advancePhase"] is None
 
     async def test_advance_phase_wrong_owner(
-        self, test_engine, mock_async_session_local, mock_git_service
+        self, test_engine, mock_async_session_local, mock_git_service, user_token_factory
     ):
         """Test that advancePhase returns None if user doesn't own the session."""
         from app.db.database import AsyncSessionLocal
 
         async with AsyncSessionLocal() as db:
-            user1, token1 = await create_test_user_with_token(
+            user1, token1 = await user_token_factory(
                 db, username="user3", email="user3@example.com"
             )
 
         create_result = await schema.execute(
-            'mutation { createSession(seif: "YD_89_8") { id } }',
+            'mutation { createSession(name: "YD_89_8") { id } }',
             context_value={"token": token1},
         )
         session_id = create_result.data["createSession"]["id"]
 
         async with AsyncSessionLocal() as db:
-            user2, token2 = await create_test_user_with_token(
+            user2, token2 = await user_token_factory(
                 db, username="user4", email="user4@example.com"
             )
 

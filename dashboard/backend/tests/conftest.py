@@ -11,8 +11,10 @@ from app.db.database import Base
 from app.db.models import User
 from app.utils.security import create_access_token, hash_password
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.pool import StaticPool
 
-# Use in-memory SQLite for tests
+# Use in-memory SQLite for tests with StaticPool to share the same
+# connection across all async sessions (in-memory SQLite is per-connection).
 TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
 
 
@@ -27,7 +29,12 @@ def event_loop():
 @pytest_asyncio.fixture
 async def test_engine():
     """Create a test database engine with in-memory SQLite."""
-    engine = create_async_engine(TEST_DATABASE_URL, echo=False)
+    engine = create_async_engine(
+        TEST_DATABASE_URL,
+        echo=False,
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     yield engine
@@ -53,6 +60,7 @@ async def test_user(test_session: AsyncSession) -> User:
         username="testuser",
         email="test@example.com",
         password_hash=hash_password("password123"),
+        status="active",
     )
     test_session.add(user)
     await test_session.commit()
@@ -114,9 +122,19 @@ async def create_test_user_with_token(
         username=username,
         email=email,
         password_hash=hash_password(password),
+        status="active",
     )
     session.add(user)
     await session.commit()
     await session.refresh(user)
     token = create_access_token(user.id, user.username)
     return user, token
+
+
+@pytest.fixture
+def user_token_factory():
+    """Expose create_test_user_with_token as a fixture for test files.
+
+    Usage: user, token = await user_token_factory(db_session)
+    """
+    return create_test_user_with_token

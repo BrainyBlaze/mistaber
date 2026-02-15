@@ -103,5 +103,5 @@ def test_coverage_aggregate_calculation():
         + coverage["api"]["percentage"]
     ) / 3
 
-    # Allow small floating point tolerance
-    assert abs(coverage["aggregate"] - expected_aggregate) < 0.01
+    # Resolver rounds aggregate to 1 decimal place
+    assert abs(coverage["aggregate"] - round(expected_aggregate, 1)) < 0.01

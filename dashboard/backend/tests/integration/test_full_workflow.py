@@ -1,9 +1,5 @@
 # dashboard/backend/tests/integration/test_full_workflow.py
-import sys
-
 from fastapi.testclient import TestClient
-
-sys.path.insert(0, "/home/dev/prj/hsrs")
 
 
 def test_full_query_workflow():
@@ -44,36 +40,55 @@ def test_full_query_workflow():
 
 def test_session_workflow():
     """Test session creation and phase advancement with authentication."""
+    import asyncio
     import uuid
     from unittest.mock import MagicMock, patch
 
-    from app.main import app
+    from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+    from sqlalchemy.pool import StaticPool
 
-    client = TestClient(app)
+    from app.db.database import Base
+    from app.db.models import User
+    from app.main import app
+    from app.utils.security import create_access_token, hash_password
+
+    # Use a fresh in-memory DB with StaticPool to share connections
+    test_engine = create_async_engine(
+        "sqlite+aiosqlite:///:memory:",
+        echo=False,
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    TestSessionLocal = async_sessionmaker(
+        test_engine, class_=AsyncSession, expire_on_commit=False
+    )
+
+    async def _setup():
+        async with test_engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+
+    asyncio.get_event_loop().run_until_complete(_setup())
 
     # Use unique username/email to avoid conflicts
     unique_suffix = uuid.uuid4().hex[:8]
     username = f"sessiontest_{unique_suffix}"
     email = f"session_{unique_suffix}@test.com"
 
-    # 1. Register a user
-    response = client.post(
-        "/graphql",
-        json={
-            "query": f'''
-        mutation {{
-            register(username: "{username}", email: "{email}", password: "password123") {{
-                token
-                user {{ id username }}
-            }}
-        }}
-        '''
-        },
-    )
-    assert response.status_code == 200
-    auth_data = response.json()["data"]["register"]
-    assert auth_data["token"] is not None
-    token = auth_data["token"]
+    # 1. Create an active user directly in DB and generate a token
+    async def _create_active_user():
+        async with TestSessionLocal() as db:
+            user = User(
+                username=username,
+                email=email,
+                password_hash=hash_password("password123"),
+                status="active",
+            )
+            db.add(user)
+            await db.commit()
+            await db.refresh(user)
+            return create_access_token(user.id, user.username)
+
+    token = asyncio.get_event_loop().run_until_complete(_create_active_user())
 
     # Mock git service to avoid actual git operations
     mock_result = MagicMock()
@@ -82,14 +97,20 @@ def test_session_workflow():
     mock_result.worktree_path = "/tmp/test-worktree"
     mock_result.error = None
 
-    with patch("app.graphql.resolvers.session.create_session_worktree", return_value=mock_result):
+    with patch("app.graphql.resolvers.session.create_session_worktree", return_value=mock_result), \
+         patch("app.db.database.AsyncSessionLocal", TestSessionLocal), \
+         patch("app.graphql.resolvers.session.AsyncSessionLocal", TestSessionLocal), \
+         patch("app.api.session_state.AsyncSessionLocal", TestSessionLocal):
+
+        client = TestClient(app)
+
         # 2. Create session (with auth header)
         response = client.post(
             "/graphql",
             json={
                 "query": """
                 mutation {
-                    createSession(seif: "YD_89_1") {
+                    createSession(name: "YD_89_1") {
                         id
                         seif
                         phase

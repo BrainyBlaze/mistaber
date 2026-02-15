@@ -12,8 +12,8 @@ def test_terminal_manager_has_spawn_method():
     from app.services.terminal_manager import TerminalManager
 
     tm = TerminalManager()
-    assert hasattr(tm, "spawn_shell")
-    assert callable(tm.spawn_shell)
+    assert hasattr(tm, "create_attach")
+    assert callable(tm.create_attach)
 
 
 def test_terminal_manager_has_read_write_methods():
@@ -36,4 +36,4 @@ def test_terminal_manager_has_kill_method():
     from app.services.terminal_manager import TerminalManager
 
     tm = TerminalManager()
-    assert hasattr(tm, "kill")
+    assert hasattr(tm, "detach")

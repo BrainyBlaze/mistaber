@@ -410,6 +410,12 @@ async def advance_phase(info: Info, session_id: str) -> Optional[Session]:
         if current_index >= len(PHASE_ORDER) - 1:
             return await _session_model_to_type_full(session, db)
 
+        # Mark the current phase's checkpoint as approved
+        current_checkpoint_key = current_phase.value.replace("_", "-")
+        await service.update_checkpoint(
+            session_id, current_checkpoint_key, status="approved"
+        )
+
         # Advance to next phase
         next_phase = PHASE_ORDER[current_index + 1]
         session = await service.update_session(session_id, phase=next_phase.value)

@@ -65,7 +65,7 @@ REPO_ROOT = Path(_ont).parent.parent if _ont else _find_main_repo_root()
 
 
 def _build_file_tree(
-    path: Path, base_path: Path, max_depth: int = 5, current_depth: int = 0
+    path: Path, base_path: Path, max_depth: int = 20, current_depth: int = 0
 ) -> Optional[OntologyFile]:
     """Recursively build file tree from directory."""
     if current_depth > max_depth:

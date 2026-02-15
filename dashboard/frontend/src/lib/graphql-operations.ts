@@ -674,22 +674,15 @@ const FILE_FIELDS = `
   extension
 `
 
+function nestChildren(depth: number): string {
+  if (depth <= 0) return FILE_FIELDS
+  return `${FILE_FIELDS}\nchildren {\n${nestChildren(depth - 1)}\n}`
+}
+
 export const ONTOLOGY_FILES_QUERY = `
   query OntologyFiles($subpath: String) {
     ontologyFiles(subpath: $subpath) {
-      ${FILE_FIELDS}
-      children {
-        ${FILE_FIELDS}
-        children {
-          ${FILE_FIELDS}
-          children {
-            ${FILE_FIELDS}
-            children {
-              ${FILE_FIELDS}
-            }
-          }
-        }
-      }
+      ${nestChildren(10)}
     }
   }
 `
