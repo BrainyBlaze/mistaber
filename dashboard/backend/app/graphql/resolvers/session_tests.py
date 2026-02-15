@@ -393,7 +393,7 @@ def _compile_hll_to_lp(hll_path: Path) -> str:
     from mistaber.dsl.compiler.compiler import compile_hll
 
     source = hll_path.read_text(encoding="utf-8")
-    return compile_hll(source)
+    return str(compile_hll(source))
 
 
 def _parse_show_directives_hll(file_path: Path) -> List[Tuple[str, int]]:

@@ -86,7 +86,7 @@ def _get_user_id(token: str) -> str:
     user_id = payload.get("sub")
     if not user_id:
         raise HTTPException(status_code=401, detail="Token missing subject")
-    return user_id
+    return str(user_id)
 
 
 async def _verify_ownership(service: SessionService, session_id: str, user_id: str):
@@ -193,7 +193,7 @@ async def update_checkpoint(session_id: str, phase: str, body: CheckpointUpdate,
         service = SessionService(db)
         await _verify_ownership(service, session_id, user_id)
 
-        kwargs = {}
+        kwargs: dict[str, object] = {}
         if body.status is not None:
             kwargs["status"] = body.status
         if body.approved_by is not None:
@@ -333,7 +333,7 @@ async def update_complexity(session_id: str, body: ComplexityUpdate, request: Re
     try:
         service = SessionService(db)
         await _verify_ownership(service, session_id, user_id)
-        kwargs = {"complexity_score": body.score}
+        kwargs: dict[str, object] = {"complexity_score": body.score}
         if body.factors is not None:
             kwargs["complexity_factors"] = body.factors
         await service.update_session(session_id, **kwargs)

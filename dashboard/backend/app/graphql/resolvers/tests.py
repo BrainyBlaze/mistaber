@@ -205,7 +205,7 @@ def run_test_module(module: str) -> TestSuiteResult:
     """
     test_files = get_test_files(module)
     results = []
-    total_duration = 0
+    total_duration: float = 0
 
     for test_file in test_files:
         result = run_test(test_file.path)

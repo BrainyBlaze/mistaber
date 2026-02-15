@@ -224,7 +224,7 @@ def list_session_worktrees() -> list[dict]:
         return []
 
     worktrees = []
-    current_worktree = {}
+    current_worktree: dict[str, str] = {}
 
     for line in stdout.strip().split("\n"):
         if not line:

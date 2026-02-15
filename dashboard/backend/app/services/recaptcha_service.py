@@ -19,6 +19,6 @@ async def verify_recaptcha(token: str) -> bool:
                 data={"secret": secret, "response": token},
             )
             result = resp.json()
-            return result.get("success", False)
+            return bool(result.get("success", False))
     except Exception:
         return False

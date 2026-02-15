@@ -1,7 +1,7 @@
 # dashboard/backend/app/graphql/resolvers/session.py
 """Resolvers for session management queries and mutations."""
 
-from typing import List, Optional
+from typing import Any, List, Optional, cast
 
 from sqlalchemy.ext.asyncio import AsyncSession
 from strawberry.types import Info
@@ -155,10 +155,10 @@ async def _session_model_to_type_full(model: SessionModel, db: AsyncSession) -> 
                 status=cp_status,
                 approved_by=cp.approved_by,
                 completed_at=cp.completed_at,
-                artifacts=cp.artifacts,
-                test_results=cp.test_results,
-                compile_results=cp.compile_results,
-                metadata=cp.checkpoint_metadata,
+                artifacts=cast(Any, cp.artifacts),
+                test_results=cast(Any, cp.test_results),
+                compile_results=cast(Any, cp.compile_results),
+                metadata=cast(Any, cp.checkpoint_metadata),
             )
         )
 
@@ -202,7 +202,7 @@ async def _session_model_to_type_full(model: SessionModel, db: AsyncSession) -> 
         checkpoints.append(Checkpoint(phase=p, completed=completed, completed_at=completed_at))
 
     # Aggregate artifacts from checkpoint details
-    all_artifacts = []
+    all_artifacts: list[Artifact] = []
     for cp in db_checkpoints:
         if cp.artifacts and isinstance(cp.artifacts, list):
             for art in cp.artifacts:
@@ -243,11 +243,11 @@ async def _session_model_to_type_full(model: SessionModel, db: AsyncSession) -> 
         # New workflow fields
         target_seif=model.target_seif,
         complexity_score=model.complexity_score,
-        complexity_factors=model.complexity_factors,
+        complexity_factors=cast(Any, model.complexity_factors),
         questions_pending=model.questions_pending,
         questions_resolved=model.questions_resolved,
-        dependencies_data=model.dependencies,
-        metrics=model.metrics,
+        dependencies_data=cast(Any, model.dependencies),
+        metrics=cast(Any, model.metrics),
         started=model.started,
         last_activity=model.last_activity,
         # New relationship fields
@@ -372,12 +372,12 @@ async def create_session(info: Info, name: str) -> Optional[Session]:
             )
 
         # Refresh to get updated status
-        session = await service.get_session(session.id)
+        updated_session = await service.get_session(session.id)
 
         # Notify admin about new session
         send_admin_new_session(user.username, session_name)
 
-        return (await _session_model_to_type_full(session, db)) if session else None
+        return (await _session_model_to_type_full(updated_session, db)) if updated_session else None
 
 
 async def advance_phase(info: Info, session_id: str) -> Optional[Session]:
@@ -419,7 +419,7 @@ async def advance_phase(info: Info, session_id: str) -> Optional[Session]:
         session = await service.update_session(session_id, phase=next_phase.value)
 
         # Notify admin when session reaches final phase (commit)
-        if next_phase == Phase.COMMIT:
+        if next_phase == Phase.COMMIT and session:
             send_admin_session_finalized(user.username, session.name, next_phase.value)
 
         return (await _session_model_to_type_full(session, db)) if session else None

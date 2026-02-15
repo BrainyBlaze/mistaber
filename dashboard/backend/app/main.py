@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import sys
+from typing import Optional
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -36,9 +37,12 @@ if "postgresql" in _db_url:
         sys.exit(1)
 
 
-async def get_context(request: Request = None, websocket: WebSocket = None) -> dict:
+async def get_context(
+    request: Request = None,  # type: ignore[assignment]
+    websocket: WebSocket = None,  # type: ignore[assignment]
+) -> dict:
     """Extract authentication token from request headers."""
-    context = {"token": None, "current_user": None}
+    context: dict[str, object] = {"token": None, "current_user": None}
 
     # Get token from HTTP request
     if request:
@@ -90,7 +94,7 @@ app.add_middleware(
 app.include_router(session_state_router)
 
 # Mount GraphQL router
-graphql_app = GraphQLRouter(schema, context_getter=get_context)
+graphql_app = GraphQLRouter(schema, context_getter=get_context)  # type: ignore[arg-type]
 app.include_router(graphql_app, prefix="/graphql")
 
 
@@ -193,19 +197,20 @@ async def _capture_claude_session_id(session_id: str, worktree_path: str):
         project_dir = claude_projects / worktree_slug
         if not project_dir.exists():
             # Fallback: search all project dirs for a suffix match
-            project_dir = None
+            found_dir: Optional[pathlib.Path] = None
             try:
                 for d in claude_projects.iterdir():
                     if d.is_dir() and d.name.endswith(worktree_slug[-40:]):
-                        project_dir = d
+                        found_dir = d
                         break
             except OSError:
                 pass
-            if not project_dir:
+            if not found_dir:
                 logger.info(
                     f"Capture attempt {attempt + 1}/12: No project dir (slug={worktree_slug})"
                 )
                 continue
+            project_dir = found_dir
 
         # Find .jsonl files created AFTER the session started
         session_files = sorted(
@@ -244,7 +249,9 @@ async def _capture_claude_session_id(session_id: str, worktree_path: str):
 
 
 @app.websocket("/ws/terminal/{session_id}")
-async def session_terminal_websocket(websocket: WebSocket, session_id: str, token: str = None):
+async def session_terminal_websocket(
+    websocket: WebSocket, session_id: str, token: Optional[str] = None
+):
     """WebSocket endpoint for a session's terminal."""
     # Verify auth
     if not token:

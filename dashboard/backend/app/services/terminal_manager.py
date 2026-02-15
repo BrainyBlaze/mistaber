@@ -59,8 +59,8 @@ class TerminalManager:
     def ensure_session(
         self,
         session_id: str,
-        cwd: str = None,
-        command: str = None,
+        cwd: Optional[str] = None,
+        command: Optional[str] = None,
         rows: int = 24,
         cols: int = 80,
     ) -> bool:
@@ -75,9 +75,9 @@ class TerminalManager:
         session_id: str,
         rows: int = 24,
         cols: int = 80,
-        cwd: str = None,
-        command: str = None,
-        extra_env: dict = None,
+        cwd: Optional[str] = None,
+        command: Optional[str] = None,
+        extra_env: Optional[dict] = None,
     ) -> AttachHandle:
         """Spawn a process directly via PTY."""
         old_handle = self._handles.pop(session_id, None)
