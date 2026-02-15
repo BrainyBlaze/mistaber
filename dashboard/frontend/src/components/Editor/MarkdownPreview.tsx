@@ -9,6 +9,7 @@ import { useEffect, useRef, useCallback } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
+import DOMPurify from "dompurify";
 
 interface MarkdownPreviewProps {
   content: string;
@@ -29,7 +30,11 @@ function MermaidBlock({ code }: { code: string }) {
       const id = `mermaid-${Math.random().toString(36).slice(2, 9)}`;
       const { svg } = await mermaid.render(id, code);
       if (containerRef.current) {
-        containerRef.current.innerHTML = svg;
+        const cleanSvg = DOMPurify.sanitize(svg, {
+          USE_PROFILES: { svg: true, svgFilters: true },
+          ADD_TAGS: ["foreignObject"],
+        });
+        containerRef.current.innerHTML = cleanSvg;
       }
     } catch {
       if (containerRef.current) {
