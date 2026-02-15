@@ -14,6 +14,14 @@
 | Low/Info | 2 | Pagination, WebSocket token in query params |
 | **Total** | **28** | |
 
+## Post-Audit v1.2 Fixes
+
+Two additional issues found during validation review (commit `6fe969f`):
+
+1. **[Medium] JWT validation in GraphQL context** — `get_context()` now decodes and validates JWT signature/expiry before exposing the token to resolvers. Previously any non-empty Bearer value passed `info.context.get("token")` checks.
+
+2. **[Medium] Path containment checks** — Replaced all `str().startswith()` path containment checks with `Path.is_relative_to()` across 3 files (6 locations). Prevents sibling-directory bypass (e.g., `/repo` vs `/repo-backup`).
+
 ## Round 1: Critical Fixes (Must-Fix Before Public)
 
 ### 1.1 JWT Secret Enforcement
