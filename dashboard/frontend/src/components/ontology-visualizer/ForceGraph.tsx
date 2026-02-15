@@ -258,12 +258,23 @@ export function ForceGraph({
         d.worldData?.encodingNote;
       const hebrew = d.predicateData?.hebrew;
       if (note || hebrew) {
-        let html = `<strong>${d.label}</strong>`;
-        if (hebrew) html += ` <span style="opacity:0.7">(${hebrew})</span>`;
-        if (note)
-          html += `<br/><span style="opacity:0.8;font-style:italic">${note}</span>`;
+        tooltip.selectAll("*").remove();
+        tooltip.text("");
+        tooltip.append("strong").text(d.label);
+        if (hebrew)
+          tooltip
+            .append("span")
+            .style("opacity", "0.7")
+            .text(` (${hebrew})`);
+        if (note) {
+          tooltip.append("br");
+          tooltip
+            .append("span")
+            .style("opacity", "0.8")
+            .style("font-style", "italic")
+            .text(note);
+        }
         tooltip
-          .html(html)
           .style("left", `${event.offsetX + 12}px`)
           .style("top", `${event.offsetY - 10}px`)
           .style("opacity", "1");
