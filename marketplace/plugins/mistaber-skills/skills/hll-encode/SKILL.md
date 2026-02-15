@@ -131,6 +131,10 @@ Extract:
 - Derivation chains
 - Resolved questions
 
+**Load encoding decisions:**
+- Read `encoding-decisions-YD-{siman}-{seif}.yaml` from approved corpus-prep artifacts
+- Each decision ID will be cross-referenced in `@encoding_note` directives
+
 ### Step 2: Load Ontology Context
 
 Read current DSL source state (dsl/ is the source of truth, NOT ontology/):
@@ -199,6 +203,17 @@ When encoding halachic content into HLL, use this decision tree to select the ri
 
 **Documentation?**
 - Add rationale for non-obvious choices → `@encoding_note("...")`
+
+**@encoding_note Cross-Referencing (MANDATORY for new encodings):**
+
+Every `@encoding_note` in corpus `.hll` files created during the current encoding session MUST reference a decision ID from `encoding-decisions.yaml`. Pre-existing corpus files (e.g., yd_87, yd_89) that predate this framework are exempt — their `@encoding_note` directives remain valid without decision IDs.
+
+```hll
+@encoding_note("ED-87-3-001: Modeled as mixture based on SA 'im' language")
+@encoding_note("ED-87-3-002: Mechaber classifies as sakana per Beit Yosef")
+```
+
+As you write rules, update the `hll_refs` field in `encoding-decisions.yaml` with the file path and line number of each referencing `@encoding_note`.
 
 **Integrity constraints?**
 - Name and categorize constraints → `@constraint(name, category, "description")`
@@ -688,6 +703,13 @@ rule(r_bb_beheima_achiila).
 
 See `${CLAUDE_PLUGIN_ROOT}/templates/encoding-report.md`
 
+**Decision Traceability Matrix** (in encoding-report):
+
+| Decision ID | Type | Choice | HLL Rules Affected |
+|-------------|------|--------|--------------------|
+| ED-87-3-001 | event_identification | Mixture model | is_dag_chalav_mixture/1, mixture_has_dag/1 |
+| ED-87-3-002 | category_assignment | Mechaber: sakana | asserts(mechaber, sakana(M)) |
+
 ### Output 3: Statement-Rule Mapping
 
 `encoding-mapping-YD-{siman}-{seif}.yaml`
@@ -796,6 +818,8 @@ Before requesting human approval, verify:
 - [ ] All new types have `@sort` directives with valid domain
 - [ ] All new enumerations have `@enum` directives
 - [ ] At least one `@encoding_note` documents encoding rationale
+- [ ] Every decision in `encoding-decisions.yaml` has at least one `@encoding_note` referencing it
+- [ ] Every `@encoding_note` in the current session's corpus files references a valid decision ID from the YAML (pre-existing files exempt)
 - [ ] `@constraint` used for any integrity constraints
 - [ ] No undeclared predicates in type checker warnings (build output clean)
 

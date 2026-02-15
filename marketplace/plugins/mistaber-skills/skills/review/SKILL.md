@@ -90,6 +90,13 @@ from lib.mistaber_client import add_note
 add_note('review', 'Technical accuracy checklist: {completed}/{total} items verified')
 "
 
+# After encoding decisions checklist:
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('review', 'Encoding decisions review: {approved}/{total} decisions approved, {debatable} marked debatable')
+"
+
 # After review package complete:
 python3 -c "
 import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
@@ -409,6 +416,42 @@ Please verify each item:
 
 **MANDATORY:** For each technical checklist item, first review the relevant encoding/sources, then present to the user via `AskUserQuestion` with your assessment and recommendation as the first option marked "(Recommended)". Do NOT just output the checklist as text.
 
+### Encoding Decisions Checklist (MANDATORY — Section 4.7)
+
+**Hard gate: ALL 4 decision types must have at least one approved decision.**
+
+For EACH decision in `encoding-decisions.yaml`, present to the reviewer:
+
+1. Show the decision text: type, question, choice, rationale
+2. Show alternatives with rationale for not choosing them
+3. Show confidence level and practical impact
+4. Show which HLL rules implement this decision (hll_refs)
+5. Ask via `AskUserQuestion`:
+   - "Is encoding decision {id} ({type}) sound?"
+   - Options: "Verified correct (Recommended)" / "Needs revision" / "Acceptable but debatable"
+
+**If "Needs revision":** Decision must be reworked — return to Phase 2.
+
+**If "Acceptable but debatable" AND confidence is `debatable`:** Reviewer MUST provide a justification note. Append to the decision record:
+```yaml
+reviewer_note: "Accepted because..."
+```
+
+**Completion criteria:**
+- All `event_identification` decisions: approved
+- All `feature_selection` decisions: approved
+- All `category_assignment` decisions: approved
+- All `boundary_case` decisions: approved
+
+**MANDATORY:** After presenting all encoding decisions, log the result:
+```bash
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('review', 'Encoding decisions review: {approved}/{total} decisions approved, {debatable} marked debatable')
+"
+```
+
 ## Interactive Query Testing
 
 Provide interface for human to test queries:
@@ -470,12 +513,40 @@ Generate complete review package:
 
 Combine all components into single document.
 
+### Encoding Decisions Review Section
+
+The review package MUST include an "Encoding Decisions Review" section listing each decision from `encoding-decisions.yaml` with its approval status:
+
+```markdown
+## Encoding Decisions Review
+
+| ID | Type | Question | Choice | Confidence | Status |
+|----|------|----------|--------|------------|--------|
+| {id} | {type} | {question} | {choice} | {confidence} | Approved / Debatable / Needs revision |
+
+### Decision Details
+
+#### {id}: {question}
+- **Type:** {type}
+- **Choice:** {choice}
+- **Rationale:** {rationale}
+- **Alternatives considered:**
+  - {alt_1}: {why_not}
+  - {alt_2}: {why_not}
+- **Confidence:** {confidence}
+- **Practical impact:** {practical_impact}
+- **HLL references:** {hll_refs}
+- **Reviewer status:** {approved|debatable|needs_revision}
+- **Reviewer note:** {note, if debatable}
+```
+
 ## Checkpoint Criteria
 
 Before marking review complete, human must confirm:
 
 - [ ] Halachic accuracy checklist - ALL items verified
 - [ ] Technical accuracy checklist - ALL items verified
+- [ ] Encoding decisions checklist - ALL 4 decision types have at least one approved decision
 - [ ] Interactive queries behave as expected
 - [ ] All open questions documented or resolved
 - [ ] Ready for permanent inclusion in ontology
@@ -490,11 +561,14 @@ Before marking review complete, human must confirm:
 - [ ] Did NOT skip any component (1 through 5)
 - [ ] Presented EACH checklist item to user via `AskUserQuestion` — did NOT just output the checklist
 - [ ] Used `AskUserQuestion` with options `["Verified correct", "Needs correction"]` for each item
+- [ ] Presented EACH encoding decision from `encoding-decisions.yaml` via `AskUserQuestion`
+- [ ] All 4 decision types (`event_identification`, `feature_selection`, `category_assignment`, `boundary_case`) have at least one approved decision
 
 ### Artifacts
 - [ ] `review-package-YD-{siman}-{seif}.md` in `.mistaber-artifacts/`
 - [ ] Review package contains ALL 5 components (summary, sources, encoding, validation, questions)
-- [ ] Both checklists completed (halachic + technical)
+- [ ] Review package contains "Encoding Decisions Review" section with approval status for each decision
+- [ ] All three checklists completed (halachic + technical + encoding decisions)
 
 ### Content Quality
 - [ ] Source citations are traceable to Sefaria

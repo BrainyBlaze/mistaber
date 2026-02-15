@@ -68,6 +68,13 @@ from lib.mistaber_client import add_note
 add_note('validate', 'Semantic checks: {passed}/{total} passed')
 "
 
+# After decision completeness validation:
+python3 -c "
+import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
+from lib.mistaber_client import add_note
+add_note('validate', 'Decision completeness: {N} decisions ({X} definitive, {Y} probable, {Z} debatable), {M} cross-refs valid')
+"
+
 # After behavioral tests:
 python3 -c "
 import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
@@ -234,6 +241,33 @@ have corresponding registration directives:
    ```
 
 4. **Check `@encoding_note` presence:** At least one `@encoding_note` per corpus `.hll` file.
+
+### Step 6: Decision Completeness Validation
+
+1. Parse `encoding-decisions-YD-{siman}-{seif}.yaml`:
+   - Verify all 4 decision types present (`event_identification`, `feature_selection`, `category_assignment`, `boundary_case`)
+   - Verify each decision has `confidence`, `practical_impact`, and at least one `alternative`
+   - Count decisions by confidence level
+
+2. Cross-reference with current session's HLL files (pre-existing corpus files exempt):
+   - Grep the session's corpus `.hll` files for `@encoding_note("ED-` patterns
+   - Verify each `@encoding_note` with an `ED-` prefix references a decision ID that exists in the YAML
+   - Verify every decision ID in the YAML has at least one `hll_ref` entry
+
+3. Flag `debatable` decisions for extra review attention
+
+4. Report:
+   ```
+   Decision Coverage: 4/4 types
+   Decisions: N total (X definitive, Y probable, Z debatable)
+   Cross-references: M @encoding_note directives, all valid
+   ```
+
+**FAIL conditions:**
+- Missing any of the 4 decision types → FAIL
+- Decision without alternatives → FAIL
+- @encoding_note with `ED-` prefix referencing non-existent decision ID → FAIL (current session files only)
+- Decision ID with zero hll_refs → FAIL
 
 ## Phase C: Behavioral Testing
 
@@ -564,6 +598,12 @@ Generate comprehensive validation report.
 - World Inheritance: {passed/failed}
 - Makor Integrity: {passed/failed}
 
+## Decision Completeness
+- Decision Types: {N}/4 present
+- Total Decisions: {N} ({X} definitive, {Y} probable, {Z} debatable)
+- Cross-references: {M} @encoding_note directives, {all valid / N invalid}
+- Debatable Decisions Flagged: {list or "none"}
+
 ## Behavioral Tests
 - Positive Tests: {N} passed
 - Negative Tests: {N} passed
@@ -604,6 +644,19 @@ semantic:
   madrega_consistency: passed
   world_inheritance: passed
   makor_integrity: passed
+  decision_completeness:
+    types_present: 4
+    total_decisions: 8
+    confidenceBreakdown:
+      definitive: 3
+      probable: 3
+      debatable: 2
+    cross_references:
+      encoding_notes: 8
+      all_valid: true
+    debatable_flagged:
+      - "ED-87-3-003: description"
+      - "ED-87-3-007: description"
 
 behavioral:
   positive_tests:
@@ -654,6 +707,7 @@ Before requesting human approval, verify:
 - [ ] Machloket properly verified
 - [ ] No regression failures
 - [ ] Performance acceptable (<100ms avg query)
+- [ ] Decision completeness validation passed (all 4 types, cross-refs valid)
 
 ## MANDATORY: Definition of Done — Self-Validation Checklist
 
@@ -684,6 +738,10 @@ Before requesting human approval, verify:
 - [ ] All `@declare` directives have valid `hebrew` and `english` fields
 - [ ] `base.yaml` contains entries for all new predicates after build
 - [ ] `@encoding_note` present in each corpus `.hll` file
+- [ ] Decision completeness: all 4 decision types present in `encoding-decisions-YD-{siman}-{seif}.yaml`
+- [ ] Decision completeness: every decision has `confidence`, `practical_impact`, and at least one `alternative`
+- [ ] Decision completeness: all `@encoding_note("ED-...` references in session HLL files map to valid decision IDs
+- [ ] Decision completeness: every decision ID has at least one `hll_ref` entry
 
 ### Dashboard Verification
 - [ ] Notes have entries covering each validation sub-phase

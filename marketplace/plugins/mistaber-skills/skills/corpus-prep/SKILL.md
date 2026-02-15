@@ -104,7 +104,7 @@ add_note('corpus-prep', 'Gap analysis: {gaps_found} gaps identified, {gaps_resol
 python3 -c "
 import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
 from lib.mistaber_client import add_note
-add_note('corpus-prep', 'Generated artifacts: corpus-report, corpus-sources, corpus-chain')
+add_note('corpus-prep', 'Generated artifacts: corpus-report, corpus-sources, corpus-chain, encoding-decisions')
 "
 ```
 
@@ -464,7 +464,7 @@ complexity:
 
 ## Phase G: Report Generation
 
-Generate four artifacts in `.mistaber-artifacts/`:
+Generate three artifacts in `.mistaber-artifacts/` (a fourth, `encoding-decisions-YD-{siman}-{seif}.yaml`, is generated in Phase H):
 
 ### Artifact 1: Human Review Report
 
@@ -508,6 +508,7 @@ derivation_chain:
 machloket:
   - id: m1
     ...
+encoding_decisions_file: "encoding-decisions-YD-{siman}-{seif}.yaml"
 ```
 
 ### Artifact 3: Visual Derivation Chain
@@ -557,16 +558,82 @@ AskUserQuestion: "Should we encode the Taz's lenient opinion on bedieved cases?"
 Options: ["Yes, encode as interpretation layer", "No, follow strict Mechaber"]
 ```
 
-Document the user's answers in the corpus-sources YAML under a `decisions` key:
+Document the user's answers in the structured encoding decisions file (see Phase H below). In the corpus-sources YAML, include a cross-reference:
 ```yaml
-decisions:
-  - question: "Does 'beheima' include all domesticated animals?"
-    answer: "All domesticated kosher animals"
-    phase: B
-  - question: "Encode Taz lenient opinion?"
-    answer: "Yes, encode as interpretation layer"
-    phase: C
+# In corpus-sources-YD-{siman}-{seif}.yaml:
+encoding_decisions_file: "encoding-decisions-YD-{siman}-{seif}.yaml"
 ```
+
+> **Note:** The `decisions` key previously documented here is superseded by the dedicated `encoding-decisions-YD-{siman}-{seif}.yaml` artifact generated in Phase H. All encoding decisions are now recorded in that structured file with full provenance, rationale, and alternative tracking.
+
+## Phase H: Encoding Decision Elicitation
+
+**Purpose:** Systematically surface and document the four interpretive decisions required for every encoding (per Paper Section 4.7).
+
+Before submitting for checkpoint review, you MUST walk through all four decision types using `AskUserQuestion`. Record each answer in `encoding-decisions-YD-{siman}-{seif}.yaml`.
+
+**Decision Types (ALL FOUR MANDATORY):**
+
+### H.1 Event Identification
+Ask: "What is the legally salient event in this seif?"
+- Present candidate events extracted from the semantic decomposition (Phase B)
+- Options should reflect different ways to model the event (e.g., mixture vs. consumption, status vs. action)
+- Record: choice, rationale, at least one alternative with rationale for not choosing
+
+### H.2 Feature Selection
+Ask: "Which physical features are relevant to the formal representation?"
+- Present all candidate features from the text (temperature, species, quantity, vessel type, time)
+- Ask which enter the formal model and which are excluded
+- Record: included features, excluded features with rationale
+
+### H.3 Category Assignment
+Ask: "How should this be classified normatively?"
+- Present classification options from commentary analysis (issur vs. sakana, d_oraita vs. d_rabanan)
+- If authorities disagree, document BOTH positions as separate decisions
+- Record: classification per authority, rationale, alternatives
+
+### H.4 Boundary Cases
+Ask: "What boundary cases exist for the sorts involved?"
+- Present edge cases from commentary analysis (e.g., does "fish" include shellfish? does "dairy" include plant milk?)
+- Record: inclusion/exclusion decisions for each boundary case
+
+**For each decision, record:**
+- `id`: Format `ED-{siman}-{seif}-{NNN}` (e.g., `ED-87-3-001`)
+- `type`: One of `event_identification`, `feature_selection`, `category_assignment`, `boundary_case`
+- `confidence`: `definitive` | `probable` | `debatable`
+- `practical_impact`: What practical halachic difference this decision makes
+- `question`: The question asked
+- `choice`: The chosen approach
+- `rationale`: Why this choice was made
+- `alternatives`: At least one alternative approach with `not_chosen_because`
+- `sources`: Sefaria references supporting the choice
+
+**YAML Schema:**
+```yaml
+reference: "YD {siman}:{seif}"
+session_id: "{from env}"
+encoder: "agent"
+reviewer: "pending"
+date: "{today}"
+
+decisions:
+  - id: "ED-{siman}-{seif}-001"
+    type: event_identification
+    confidence: probable
+    practical_impact: "..."
+    question: "..."
+    choice: "..."
+    rationale: "..."
+    alternatives:
+      - approach: "..."
+        not_chosen_because: "..."
+    sources: ["sa:yd:{siman}:{seif}"]
+    hll_refs: []  # Populated in Phase 2
+```
+
+**Dashboard calls:**
+- `add_note("corpus-prep", "Encoding decision ED-{id}: {type} — {choice}")` for each decision
+- `update_checkpoint()` metadata must include `decisionsCount`
 
 ## Checkpoint Criteria
 
@@ -578,7 +645,9 @@ Before requesting human approval, verify:
 - [ ] All machloket identified with both positions documented
 - [ ] No unresolved blocking dependencies on other seifim
 - [ ] All ambiguities resolved by asking the user via `AskUserQuestion` tool (NEVER generate question YAML files)
-- [ ] All three artifacts generated (report, sources, chain)
+- [ ] All four encoding decision types elicited via Phase H (event identification, feature selection, category assignment, boundary cases)
+- [ ] `encoding-decisions-YD-{siman}-{seif}.yaml` generated with at least 4 decisions covering all 4 types
+- [ ] All four artifacts generated (report, sources, chain, encoding-decisions)
 
 ## MANDATORY: Definition of Done — Self-Validation Checklist
 
@@ -590,14 +659,16 @@ Before requesting human approval, verify:
 - [ ] Added notes at each milestone via `add_note()`
 - [ ] Called `update_complexity()` with accurate scores
 - [ ] Called `update_dependencies()` if cross-references were identified
-- [ ] Did NOT skip any phase (A through G)
+- [ ] Did NOT skip any phase (A through H)
 - [ ] Did NOT bypass Sefaria MCP tools (no raw HTTP calls)
 
 ### Artifacts
 - [ ] `corpus-report-YD-{siman}-{seif}.md` exists in `.mistaber-artifacts/`
 - [ ] `corpus-sources-YD-{siman}-{seif}.yaml` exists in `.mistaber-artifacts/`
 - [ ] `corpus-chain-YD-{siman}-{seif}.mermaid` exists in `.mistaber-artifacts/`
-- [ ] All three artifacts contain valid, non-empty content
+- [ ] `encoding-decisions-YD-{siman}-{seif}.yaml` exists in `.mistaber-artifacts/`
+- [ ] Encoding decisions file contains at least 4 decisions covering all 4 types (`event_identification`, `feature_selection`, `category_assignment`, `boundary_case`)
+- [ ] All four artifacts contain valid, non-empty content
 
 ### Content Quality
 - [ ] Primary text is accurate (Hebrew + English)
@@ -605,6 +676,7 @@ Before requesting human approval, verify:
 - [ ] Derivation chain traces back to Torah/Gemara source
 - [ ] Machloket positions identified (if applicable)
 - [ ] All ambiguities resolved via `AskUserQuestion` (never generated question YAML files)
+- [ ] All four encoding decision types completed in Phase H (event_identification, feature_selection, category_assignment, boundary_case)
 
 ### Dashboard Verification
 - [ ] Source chain has entries (run `mistaber_client.get_state()` and check `source_chain` is non-empty)
@@ -626,7 +698,9 @@ update_checkpoint('corpus-prep',
         {'path': '.mistaber-artifacts/corpus-report-YD-{siman}-{seif}.md', 'type': 'markdown', 'size': 0},
         {'path': '.mistaber-artifacts/corpus-sources-YD-{siman}-{seif}.yaml', 'type': 'yaml', 'size': 0},
         {'path': '.mistaber-artifacts/corpus-chain-YD-{siman}-{seif}.mermaid', 'type': 'mermaid', 'size': 0},
+        {'path': '.mistaber-artifacts/encoding-decisions-YD-{siman}-{seif}.yaml', 'type': 'yaml', 'size': 0},
     ],
+    metadata={'decisionsCount': N},  # N = number of encoding decisions recorded
 )
 "
 ```

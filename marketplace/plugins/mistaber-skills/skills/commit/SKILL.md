@@ -280,6 +280,7 @@ cp .mistaber-artifacts/validation-report*.md   "$WORKTREE/mistaber/corpus/yoreh_
 cp .mistaber-artifacts/validation-results*.yaml "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
 cp .mistaber-artifacts/review-package*.md      "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
 cp .mistaber-artifacts/session-state*.yaml     "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
+cp .mistaber-artifacts/encoding-decisions*.yaml "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/"
 
 # Copy test files
 cp .mistaber-artifacts/scenario_pos_*.lp       "$WORKTREE/mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/tests/" 2>/dev/null || true
@@ -302,6 +303,7 @@ $WORKTREE/mistaber/corpus/
             ├── validation-results.yaml
             ├── review-package.md
             ├── session-state.yaml
+            ├── encoding-decisions.yaml
             └── tests/
                 ├── scenario_pos_{siman}_{seif}.lp
                 └── test_yd_{siman}_{seif}.py
@@ -450,6 +452,7 @@ Encoding Summary:
 - Worlds: {world_list}
 - Machloket: {machloket_summary}
 - Tests: {N} scenarios
+- Encoding Decisions: {N} total ({definitive}/{probable}/{debatable})
 
 Sources:
 - Primary: SA YD {siman}:{seif}
@@ -472,6 +475,7 @@ Encoding Summary:
 - Worlds: base, mechaber, rema
 - Machloket: Mechaber (sakana) vs Rema (mutar)
 - Tests: 18 scenarios
+- Encoding Decisions: 5 total (3/1/1)
 
 Sources:
 - Primary: SA YD 87:3
@@ -654,7 +658,7 @@ The commit skill completes the encoding cycle:
 
 ### Artifacts & Archival
 - [ ] ALL artifacts from `.mistaber-artifacts/` copied to `mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/`
-- [ ] Archive directory contains: corpus-report, corpus-sources, corpus-chain, encoding-report, validation-report, review-package, and tests/
+- [ ] Archive directory contains: corpus-report, corpus-sources, corpus-chain, encoding-report, validation-report, review-package, encoding-decisions, and tests/
 - [ ] `.mistaber-artifacts` added to `.gitignore`
 - [ ] Corpus manifest updated
 
@@ -688,6 +692,8 @@ update_checkpoint('commit',
     metadata={
         'commit_hash': '{hash}',
         'files_committed': N,
+        'decisionsCount': N,
+        'confidenceBreakdown': {'definitive': X, 'probable': Y, 'debatable': Z},
     },
 )
 "

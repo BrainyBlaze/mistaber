@@ -55,6 +55,20 @@ ToolSearch query: "sefaria"
 
 This makes all Sefaria MCP tools available: `get_text`, `get_links_between_texts`, `text_search`, `english_semantic_search`, `clarify_name_argument`, etc.
 
+## Encoding Decision Framework (Paper Section 4.7)
+
+Encoding halachic rules requires interpretive decisions at every step. The system treats these decisions as scholarly contributions: documented, reviewed, and versioned.
+
+**Four mandatory decision types per seif:**
+1. Event identification — What is the legally salient event?
+2. Feature selection — Which physical features enter the formal representation?
+3. Category assignment — How is the prohibition classified normatively?
+4. Boundary cases — What does each sort include/exclude?
+
+**Each decision records:** choice, rationale, alternatives considered, confidence level, practical impact, and cross-references to HLL rules.
+
+**Enforcement:** corpus-prep elicits decisions → hll-encode cross-references them → validate checks completeness → review audits each one → commit archives everything.
+
 ## Protocol Enforcement — MANDATORY
 
 ### Before Every Phase
@@ -122,7 +136,9 @@ mistaber_client.update_checkpoint("corpus-prep",
         {"path": ".mistaber-artifacts/corpus-report-YD-{siman}-{seif}.md", "type": "markdown", "size": 0},
         {"path": ".mistaber-artifacts/corpus-sources-YD-{siman}-{seif}.yaml", "type": "yaml", "size": 0},
         {"path": ".mistaber-artifacts/corpus-chain-YD-{siman}-{seif}.mermaid", "type": "mermaid", "size": 0},
+        {"path": ".mistaber-artifacts/encoding-decisions-YD-{siman}-{seif}.yaml", "type": "yaml", "size": 0},
     ],
+    metadata={"decisionsCount": N},
 )
 ```
 

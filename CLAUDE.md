@@ -33,6 +33,8 @@ You run inside a Docker container with:
 - **ALWAYS archive ALL artifacts to `mistaber/corpus/yoreh_deah/siman_{N}/seif_{N}/` on commit**
 - **ALWAYS use `@declare` for every new predicate, `@sort` for every new type, and `@enum` for every new enumeration** — without these, predicates won't appear in `base.yaml`, `meta.lp`, or the dashboard ontology graph
 - **ALWAYS include `@encoding_note` in corpus `.hll` files** to document encoding rationale
+- **ALWAYS produce `encoding-decisions-YD-{siman}-{seif}.yaml`** with at least 4 decisions covering all 4 types (event_identification, feature_selection, category_assignment, boundary_case)
+- **ALWAYS cross-reference `@encoding_note` with decision IDs** in new corpus files (format: `ED-{siman}-{seif}-{NNN}`)
 
 ### Protocol Enforcement — Definition of Done (DoD)
 
@@ -47,7 +49,7 @@ You MUST validate your own behavior against the skill instructions at every step
 
 | Phase | Must Call |
 |-------|----------|
-| corpus-prep | `log_source_fetch()` for every fetch, `add_note()` x5+, `update_complexity()`, `update_dependencies()` |
+| corpus-prep | `log_source_fetch()` for every fetch, `add_note()` x5+ (incl. `add_note("corpus-prep", "...")` for each encoding decision), `update_complexity()`, `update_dependencies()`, encoding decisions (4 types), `metadata.decisionsCount` in checkpoint |
 | hll-encode | `add_note()` x5+, include `metadata.rulesCount` + `metadata.worlds` in checkpoint |
 | validate | `add_note()` x4+, include `test_results` + `compile_results` in checkpoint |
 | review | `add_note()` x5+, include `metadata.checklistProgress` in checkpoint |
@@ -602,6 +604,38 @@ new types or enumerations. `@encoding_note` documents encoding rationale.
 is_beheima_chalav_mixture(M) :- mixture_has_basar(M, beheima), mixture_has_chalav(M).
 ```
 
+**Decision Cross-Referencing (new encodings):**
+Every `@encoding_note` in newly created corpus `.hll` files should reference a decision ID:
+```hll
+@encoding_note("ED-87-3-001: Modeled as mixture based on SA 'im' language")
+```
+Pre-existing corpus files (yd_87, yd_89) that predate the framework are exempt.
+
+## Encoding Decision Framework (Paper Section 4.7)
+
+Every seif encoding requires four types of interpretive decisions, documented as structured artifacts.
+
+**Four mandatory decision types:**
+1. **Event identification** — What is the legally salient event?
+2. **Feature selection** — Which physical features enter the formal representation?
+3. **Category assignment** — How is the prohibition classified normatively?
+4. **Boundary cases** — What does each sort include/exclude?
+
+**Each decision records:** id (`ED-{siman}-{seif}-{NNN}`), type, confidence (`definitive` | `probable` | `debatable`), practical impact, choice, rationale, at least one alternative with `not_chosen_because`, and Sefaria source references.
+
+**Dual-location records:**
+1. **Structured YAML** (`encoding-decisions-YD-{siman}-{seif}.yaml`) — full decision record with alternatives, confidence, practical impact, and HLL cross-references
+2. **Inline HLL** (`@encoding_note("ED-{siman}-{seif}-{NNN}: ...")`) — point-of-use rationale referencing the YAML decision ID
+
+**Phase enforcement:**
+- Phase 1 (corpus-prep): Elicits all 4 decision types via `AskUserQuestion`
+- Phase 2 (hll-encode): Cross-references each decision in `@encoding_note` directives
+- Phase 3 (validate): Verifies completeness — all 4 types present, all cross-references valid
+- Phase 4 (review): Audits each decision individually — hard gate blocks incomplete reviews
+- Phase 5 (commit): Archives `encoding-decisions.yaml` to permanent corpus
+
+**Backward compatibility:** Pre-existing corpus files (yd_87, yd_89) that predate this framework are exempt from decision ID cross-referencing in `@encoding_note`. The framework applies to all new encoding sessions.
+
 ## File Organization
 
 ### Where to Put Encoding Files
@@ -668,6 +702,7 @@ The build pipeline has 4 phases:
 ├── corpus-report-YD-{siman}-{seif}.md
 ├── corpus-sources-YD-{siman}-{seif}.yaml
 ├── corpus-chain-YD-{siman}-{seif}.mermaid
+├── encoding-decisions-YD-{siman}-{seif}.yaml
 ├── encoding-report-YD-{siman}-{seif}.md
 ├── validation-report-YD-{siman}-{seif}.md
 ├── review-package-YD-{siman}-{seif}.md
@@ -685,6 +720,7 @@ mistaber/corpus/
     ├── corpus-report.md
     ├── corpus-sources.yaml
     ├── corpus-chain.mermaid
+    ├── encoding-decisions.yaml
     ├── encoding-report.md
     ├── validation-report.md
     ├── review-package.md
@@ -798,6 +834,8 @@ Sources:
 - Primary: SA YD {siman}:{seif}
 - Commentaries: Shach, Taz
 
+Encoding Decisions: {N} total ({definitive}/{probable}/{debatable})
+
 Reviewed-by: {human_name}
 ```
 
@@ -812,10 +850,11 @@ Sessions auto-create branches: `session/{user_id}/{sanitized_name}`
 │  1. update_checkpoint("corpus-prep", status="in_progress") │
 │  2. Load Sefaria tools (ToolSearch "sefaria")           │
 │  3. Fetch texts, commentaries, build chain              │
-│  4. Generate artifacts in .mistaber-artifacts/          │
-│  5. update_checkpoint("corpus-prep", status="pending_review") │
-│  6. AskUserQuestion → wait for approval                 │
-│  7. update_checkpoint("corpus-prep", status="approved") │
+│  4. Walk through 4 decision types with AskUserQuestion    │
+│  5. Generate encoding-decisions YAML + artifacts           │
+│  6. update_checkpoint("corpus-prep", status="pending_review") │
+│  7. AskUserQuestion → wait for approval                 │
+│  8. update_checkpoint("corpus-prep", status="approved") │
 ├─────────────────────────────────────────────────────────┤
 │  Phase 2: hll-encode                                    │
 │  Same pattern: in_progress → work → pending_review → approved │
