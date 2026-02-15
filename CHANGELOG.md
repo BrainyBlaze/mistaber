@@ -14,7 +14,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Summary
 
-**DSL-first architecture milestone.** `dsl/` is now the sole source of truth for all ontology content. A 4-stage HLL compiler (`parse → normalize → type-check → emit`) compiles `.hll` source files into `.lp` output in `ontology/`. The predicate registry (`base.yaml`) is auto-generated from `@declare`, `@sort`, and `@enum` directives — never edited manually. Enriched Kripke semantics add provenance tracking (`holds_via/3`), endorsement modes, and world metadata. The dashboard now visualizes worlds as hexagon nodes with accessible edges and encoding notes.
+**DSL-first architecture, security hardening, and open-source publication readiness.** `dsl/` is now the sole source of truth for all ontology content. A 4-stage HLL compiler (`parse → normalize → type-check → emit`) compiles `.hll` source files into `.lp` output in `ontology/`. The predicate registry (`base.yaml`) is auto-generated from `@declare`, `@sort`, and `@enum` directives — never edited manually. Enriched Kripke semantics add provenance tracking (`holds_via/3`), endorsement modes, and world metadata. A comprehensive security audit addressed 26 findings across the dashboard backend and frontend. Directive enforcement, encoding decision framework, and dashboard improvements round out the release.
 
 ### Added
 
@@ -23,11 +23,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   - Arithmetic expressions and `#count`/`#max`/`#min`/`#sum` aggregates
   - Compiler stages: `parser.py`, `normalizer.py`, `type_checker.py`, `emitter.py`
   - Warnings-first type checker (undeclared predicates, arity mismatches, invalid enums, missing `@makor` → warnings; structural errors → hard errors)
+  - Contextual error messages in HLL parser with line/column info
+  - Auto-generated headers in compiled `.lp` files with source provenance
 - **Build pipeline** (`dsl/build.py`)
   - `BuildManifest`: collects directives across `.hll` files with provenance
   - `YAMLMerger`: merges manifest into `base.yaml` atomically
   - `.lp` passthrough for asprin syntax (`preferences.lp`) with naming conflict detection
   - `LAYER_ORDER`: schema → base → worlds → engine → interpretations → corpus
+  - Normalized `source_file` paths in `base.yaml` to repo root
 - **Enriched Kripke semantics**
   - `holds_via/3` (asserted/endorsed/inherited modes)
   - `holding_strength/3`, `inheritance_source/3`
@@ -40,22 +43,58 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   - `engine/` (4+1): safek, priorities, interpretations, policy + preferences.lp
   - `interpretations/` (2): shach, taz
   - `corpus/` (3): yd_87/base, yd_89/base, yd_89/seif_1
-- **Dashboard: world node visualization**
-  - GraphQL types: `WorldNodeGQL`, `ProvenanceEntryGQL`, encoding notes, `sourceFile`
-  - Force graph: purple hexagon world nodes, directed accessible edges, tooltips with encoding notes and Hebrew labels
-  - Sidebar: world detail panel (era, endorsement mode, awareOf)
-  - Legend: world hexagon + accessible edge entries
+- **Dashboard improvements**
+  - World node visualization: purple hexagon world nodes, directed accessible edges, tooltips, sidebar detail panel
+  - Predicate/World/Enum filter toggles in ontology sidebar
+  - `.hll` scenario file support in test runner with `@show` filtering and xclingo derivation traces
+  - Full worktree tree in file explorer with `.hll` support
+  - GraphQL file tree query deepened to 5 levels
+  - HLL test files visible in tests sidebar panel
+  - xclingo explain wired to GraphQL and ProofView
 - **Monaco editor: HLL syntax highlighting**
   - Custom `hll` language with Monarch tokenizer extending clingo/ASP
   - 15 `@directive` keywords highlighted as bold magenta annotations
   - Custom `vs-dark-hll` theme with token-level color rules
   - Bracket highlighting for `[enum, values]` in gold
+- **Encoding decision framework** (paper Section 4.7)
+  - Four mandatory decision types: event identification, feature selection, category assignment, boundary cases
+  - Structured YAML artifact (`encoding-decisions-YD-{siman}-{seif}.yaml`) with alternatives, confidence, practical impact
+  - Inline HLL cross-references via `@encoding_note("ED-{siman}-{seif}-{NNN}: ...")`
+  - Phase enforcement: decisions elicited in corpus-prep, cross-referenced in hll-encode, verified in validate, audited in review
+- **Directive enforcement across skills**
+  - Vocabulary completeness check in validate skill (`validate-hll.py`)
+  - Directive enforcement in hll-encode, review, and orchestrator skills
+  - Directive usage added to all encoding patterns in CLAUDE.md
+  - `@declare`/`@encoding_note` added to yd_87/base.hll corpus
+- **`safe_negation` mechanism** for OWA predicates
+  - New `safe_negation` field in `@declare` and `Predicate` dataclass
+  - `is_unsafe_owa_negation()` registry method — suppresses type checker warning for OWA predicates where negation-as-failure is architecturally intentional
+  - Applied to `asserts`, `endorses`, `priority`, `madrega_of_safek`, `sfek_sfeika_strict`, `used_with_davar_charif`
+- **Security hardening** (26 findings across 3 audit rounds):
+  - Enforce `JWT_SECRET_KEY` env var with minimum length, remove hardcoded default
+  - Require authentication on all GraphQL endpoints and shared terminal WebSocket
+  - Prevent command injection in terminal manager via shell metacharacter rejection
+  - Prevent path traversal via symlink rejection and `is_relative_to()` checks
+  - Validate filenames, branch names, and checkpoint status transitions
+  - Add input validation for ASP query patterns (reject shell metacharacters)
+  - Harden rate limiting with proper IP detection, tighter limits, and full API coverage
+  - Add security headers middleware (X-Content-Type-Options, X-Frame-Options, CSP) and lock down CORS
+  - Disable unauthenticated GraphQL introspection in production
+  - Escape D3 tooltip content and sanitize mermaid SVG output with DOMPurify to prevent XSS
+  - Prevent `DB_ECHO` in production PostgreSQL
+  - Pin all backend dependencies to exact versions
+- **`SECURITY.md`** — responsible disclosure policy with scope and reporting process
+- **Paper updates**
+  - Rev2 (Deleuzian lens) and Rev3 (Asher commentary) patches applied
+  - arXiv submission preparation
 - **Skills & documentation updates**
   - `using-mistaber`: DSL-first workflow section, directive reference, "never write to ontology/" rule
   - `hll-encode`: 8-phase encoding guide, directive selection decision tree
   - `hll-syntax.md`: complete 361-line directive reference for all 15 directives
   - `validate`/`commit`: updated for `dsl/` → `ontology/` pipeline
-  - `CLAUDE.md`: DSL-first rules, `ontology-guard` hook documentation
+  - `CLAUDE.md`: DSL-first rules, `ontology-guard` hook documentation, engine loading scope, API method signatures, `.hll` test file patterns
+  - Coverage pipeline aligned with commit skill spec
+  - Full build pipeline documented in compiler-pipeline architecture
 
 ### Changed
 
@@ -63,6 +102,44 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - `base.yaml` predicate registry is auto-generated from `@declare`/`@sort`/`@enum` directives
 - `ontology-guard` hook blocks direct writes to `ontology/`
 - Build pipeline regenerates `meta.lp` from `base.yaml` on every build
+- `README.md` simplified and professionalized for open-source audiences
+- Plugin README license corrected from MIT to Apache-2.0
+- `@rule`/`@makor`/`@madrega` changed to block-scoped semantics with encoding guard enforcement
+- `@show` directive syntax corrected to `@show(pred/arity)` per HLL grammar
+- Stub/TODO scanner (`test_production_gaps.py`) expanded to cover `marketplace/plugins/`
+- Validation runner (`run-validation.py`) replaced fabricated placeholder results with real test execution
+- `WORKTREE_PATH` env var exported to session agent
+- `CLAUDE.md` copied into backend Docker container
+
+### Fixed
+
+- **DSL build warnings** — eliminated all 407 type checker warnings across 25 HLL files
+  - Fixed predicate arity declarations (`forbidden`/`permitted` 1→4, `ratio` 3→2, enum predicates 2→1)
+  - Fixed enum values (`policy_type`, `policy_value`, `status_type`, `safek_resolution`, `bishul_manner`)
+  - Added missing infrastructure declarations (`world`, `asserts`, `holds`, `rule`, `scope`, etc.)
+  - Removed idempotent `@sort` re-declaration warnings from type checker
+  - Fixed `safek_policy` signature across 5 world files
+  - Fixed `makor` and `madrega` sort references
+- **DSL compiler fixes**
+  - Added missing `@declare` directives and linked enums in ontology graph
+  - Removed stale sorts from registry
+  - Used ASCII dashes in auto-generated `.lp` headers (Unicode compatibility)
+  - Removed extraneous f-string prefix in parser error message
+- **Dashboard fixes**
+  - Removed file tree depth limits and fixed all test failures
+  - World nodes emitted correctly in ontology graph visualization
+  - All mypy type errors resolved across backend
+  - All ESLint errors and prettier formatting fixed across frontend
+  - Prettier formatting fixed in ForceGraph.tsx
+- **Engine fixes**
+  - `corpus/` directory loaded in `MistaberEngine` (was previously skipped)
+- **Dependency security**
+  - Resolved all Dependabot security alerts
+  - Removed dead subscriptions module and placeholder subscription stubs
+- **CI/CD fixes**
+  - Deploy workflow uses `GH_DEPLOY_TOKEN` PAT instead of runner-scoped `GITHUB_TOKEN`
+  - GraphQL resolver tests set dummy `JWT_SECRET_KEY` to prevent import-time crash
+  - All ruff lint/format and mypy type errors resolved
 
 ### Formal Specification Changes
 
@@ -80,6 +157,16 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   - `world_era(World, Era)` — temporal period (e.g., rishonim, acharonim)
   - `world_endorsement_mode(World, Mode)` — how the authority typically adopts positions
   - `world_aware_of(World, OtherWorld)` — epistemic accessibility (who knows of whom)
+
+- **Safe Negation Waiver**:
+  - `safe_negation=true` on `@declare` marks OWA predicates where `not pred(...)` is architecturally safe
+  - Does not change CWA/OWA semantics — only suppresses the type checker warning
+  - Requires documented justification per predicate
+
+- **Block-Scoped Rule Metadata**:
+  - `@rule`/`@makor`/`@madrega` are now block-scoped — each `@rule` opens a new metadata context
+  - Multiple rule blocks per file supported
+  - Orphan `@makor`/`@madrega` without preceding `@rule` generates warning
 
 ---
 

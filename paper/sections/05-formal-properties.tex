@@ -43,10 +43,10 @@ If $\mathit{asserts}(W, P)$ is a fact in the program, then by construction of $V
 we have $P \in V(W)$, hence $\mathcal{M}, W \models P$.
 
 \textbf{Inductive case:} The derivation uses the inheritance rule:
-\[
-\mathit{holds}(P, W_{\mathit{child}}) \leftarrow \mathit{accessible}(W_{\mathit{child}}, W_{\mathit{parent}}),
+\begin{multline*}
+\mathit{holds}(P, W_{\mathit{child}}) \leftarrow \mathit{accessible}(W_{\mathit{child}}, W_{\mathit{parent}}), \\
 \mathit{holds}(P, W_{\mathit{parent}}), \mathit{not\ overridden}(P, W_{\mathit{child}})
-\]
+\end{multline*}
 By the induction hypothesis, $\mathcal{M}, W_{\mathit{parent}} \models P$. The
 \texttt{accessible/2} fact encodes $W_{\mathit{child}} R W_{\mathit{parent}}$.
 The condition $\mathit{not\ overridden}(P, W_{\mathit{child}})$ ensures no
