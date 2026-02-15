@@ -246,6 +246,17 @@ def get_file_content(path: str) -> Optional[str]:
     except Exception:
         return None
 
+    # Security: reject symlinks in the path chain
+    check_path = file_path
+    repo_resolved = REPO_ROOT.resolve()
+    while check_path != repo_resolved:
+        if check_path.is_symlink():
+            return None
+        parent = check_path.parent
+        if parent == check_path:
+            break
+        check_path = parent
+
     if not file_path.exists() or not file_path.is_file():
         return None
 
