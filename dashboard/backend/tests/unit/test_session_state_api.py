@@ -179,6 +179,19 @@ class TestCheckpoint:
     ):
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
+            # Walk through valid transitions: not_started -> in_progress -> pending_review -> approved
+            resp = await client.put(
+                f"/api/session/{session.id}/checkpoint/validate",
+                headers=_auth(token),
+                json={"status": "in_progress"},
+            )
+            assert resp.status_code == 200
+            resp = await client.put(
+                f"/api/session/{session.id}/checkpoint/validate",
+                headers=_auth(token),
+                json={"status": "pending_review"},
+            )
+            assert resp.status_code == 200
             resp = await client.put(
                 f"/api/session/{session.id}/checkpoint/validate",
                 headers=_auth(token),
@@ -189,6 +202,20 @@ class TestCheckpoint:
         assert data["status"] == "approved"
         assert data["approved_by"] == "reviewer1"
         assert data["completed_at"] is not None
+
+    async def test_invalid_transition_returns_400(
+        self, mock_async_session_local, seeded_session
+    ):
+        """Jumping from not_started directly to approved should fail."""
+        session, token = seeded_session
+        async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
+            resp = await client.put(
+                f"/api/session/{session.id}/checkpoint/corpus-prep",
+                headers=_auth(token),
+                json={"status": "approved"},
+            )
+        assert resp.status_code == 400
+        assert "Invalid transition" in resp.json()["detail"]
 
 
 # ---------------------------------------------------------------------------

@@ -13,6 +13,17 @@ from app.utils.security import decode_access_token
 
 logger = logging.getLogger(__name__)
 
+# Valid checkpoint status transitions
+VALID_TRANSITIONS: dict[str, set[str]] = {
+    "not_started": {"in_progress"},
+    "in_progress": {"pending_review", "tests_failed", "compile_failed", "tests_passed"},
+    "pending_review": {"approved", "in_progress"},
+    "tests_failed": {"in_progress"},
+    "compile_failed": {"in_progress"},
+    "tests_passed": {"pending_review", "in_progress"},
+    "approved": set(),
+}
+
 router = APIRouter(prefix="/api/session/{session_id}", tags=["session-state"])
 
 
@@ -192,6 +203,18 @@ async def update_checkpoint(session_id: str, phase: str, body: CheckpointUpdate,
     try:
         service = SessionService(db)
         await _verify_ownership(service, session_id, user_id)
+
+        # Validate status transition before building kwargs
+        if body.status is not None:
+            cp_current = await service.get_checkpoint(session_id, phase)
+            current_status = cp_current.status if cp_current else "not_started"
+            allowed = VALID_TRANSITIONS.get(current_status, set())
+            if body.status not in allowed:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Invalid transition: {current_status} -> {body.status}. "
+                    f"Allowed: {allowed or 'none (terminal state)'}",
+                )
 
         kwargs: dict[str, object] = {}
         if body.status is not None:
