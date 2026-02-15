@@ -279,13 +279,14 @@ async def session_terminal_websocket(
 
     await websocket.accept()
 
-    # Build Claude command
-    # --resume: reconnect to a known conversation (page reload / container restart)
-    # bare launch: first time — no prior conversation exists yet
+    # Build Claude command as list to prevent shell injection.
+    # SECURITY NOTE: --dangerously-skip-permissions is intentional.
+    # Claude agents require unrestricted filesystem access within their
+    # isolated git worktree. Security boundary: Docker container +
+    # worktree isolation + per-user auth on WebSocket endpoint.
+    claude_cmd = ["claude", "--dangerously-skip-permissions"]
     if claude_session_id:
-        claude_cmd = f"claude --dangerously-skip-permissions --resume {claude_session_id}"
-    else:
-        claude_cmd = "claude --dangerously-skip-permissions"
+        claude_cmd.extend(["--resume", claude_session_id])
 
     # Build environment variables for session
     from app.utils.security import create_access_token as _create_token

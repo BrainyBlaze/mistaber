@@ -18,7 +18,7 @@ import struct
 import subprocess
 import termios
 from dataclasses import dataclass
-from typing import Optional
+from typing import Optional, Union
 
 logger = logging.getLogger(__name__)
 
@@ -60,7 +60,7 @@ class TerminalManager:
         self,
         session_id: str,
         cwd: Optional[str] = None,
-        command: Optional[str] = None,
+        command: Optional[Union[str, list]] = None,
         rows: int = 24,
         cols: int = 80,
     ) -> bool:
@@ -76,7 +76,7 @@ class TerminalManager:
         rows: int = 24,
         cols: int = 80,
         cwd: Optional[str] = None,
-        command: Optional[str] = None,
+        command: Optional[Union[str, list]] = None,
         extra_env: Optional[dict] = None,
     ) -> AttachHandle:
         """Spawn a process directly via PTY."""
@@ -101,7 +101,7 @@ class TerminalManager:
             env.update(extra_env)
 
         if command:
-            cmd = ["bash", "-c", command]
+            cmd = command if isinstance(command, list) else ["bash", "-c", command]
         else:
             cmd = ["bash"]
 
