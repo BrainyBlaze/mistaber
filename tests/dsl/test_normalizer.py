@@ -81,7 +81,7 @@ def test_normalize_rule_body(normalizer, parser):
 
 
 def test_normalize_preserves_world_metadata(normalizer, parser):
-    """World and other metadata should be preserved"""
+    """World and rule block metadata should be preserved"""
     source = """
     @world(rema)
     @rule(r_test)
@@ -91,8 +91,9 @@ def test_normalize_preserves_world_metadata(normalizer, parser):
     result = parser.parse(source)
     normalized = normalizer.normalize(result)
     assert normalized.world == "rema"
-    assert normalized.rule_id == "r_test"
-    assert normalized.sources == [("sa", "yd:87:1")]
+    assert len(normalized.rule_blocks) == 1
+    assert normalized.rule_blocks[0].rule_id == "r_test"
+    assert normalized.rule_blocks[0].sources == [("sa", "yd:87:1")]
 
 
 def test_normalize_rule_with_issur(normalizer, parser):
@@ -213,7 +214,7 @@ def test_normalize_empty_parse_result(normalizer, parser):
 
 
 def test_normalize_preserves_madrega(normalizer, parser):
-    """Madrega metadata should be preserved"""
+    """Madrega metadata should be preserved in rule block"""
     source = """
     @world(base)
     @rule(r_test)
@@ -223,7 +224,23 @@ def test_normalize_preserves_madrega(normalizer, parser):
     """
     result = parser.parse(source)
     normalized = normalizer.normalize(result)
-    assert normalized.madrega == "d_oraita"
+    assert normalized.rule_blocks[0].madrega == "d_oraita"
+
+
+def test_normalize_preserves_rule_blocks(normalizer, parser):
+    """Normalizer passes rule_blocks through unchanged."""
+    source = """
+    @rule(r_one)
+    @makor([sa("yd:87:1")])
+    @madrega(d_oraita)
+    @rule(r_two)
+    @makor([rema("yd:87:2")])
+    """
+    result = parser.parse(source)
+    normalized = normalizer.normalize(result)
+    assert len(normalized.rule_blocks) == 2
+    assert normalized.rule_blocks[0].rule_id == "r_one"
+    assert normalized.rule_blocks[1].rule_id == "r_two"
 
 
 def test_normalize_issur_wrong_arity_fact(normalizer, parser):

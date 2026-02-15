@@ -14,6 +14,7 @@ from mistaber.dsl.compiler.parser import (
     Fact,
     ParseResult,
     Rule,
+    RuleBlock,
 )
 
 
@@ -81,10 +82,10 @@ class ASPEmitter:
         if ast.world:
             self._validate_identifier(ast.world, "World identifier")
             lines.append(f"% World: {ast.world}")
-        if ast.rule_id:
-            self._validate_identifier(ast.rule_id, "Rule ID")
-            lines.append(f"% Rule ID: {ast.rule_id}")
-        if ast.world or ast.rule_id:
+        if ast.rule_blocks:
+            block_ids = ", ".join(b.rule_id for b in ast.rule_blocks)
+            lines.append(f"% Rule IDs: {block_ids}")
+        if ast.world or ast.rule_blocks:
             lines.append("")
 
         # Emit encoding notes as comments
@@ -164,22 +165,23 @@ class ASPEmitter:
         if ast.world_defs or ast.interprets_list or ast.interpretations or ast.endorsements:
             lines.append("")
 
-        # Emit rule metadata if present
-        if ast.rule_id:
-            lines.append(f"rule({ast.rule_id}).")
+        # Emit rule metadata for each block
+        for block in ast.rule_blocks:
+            self._validate_identifier(block.rule_id, "Rule ID")
+            lines.append(f"rule({block.rule_id}).")
 
             if ast.world:
-                lines.append(f"scope({ast.rule_id}, {ast.world}).")
+                lines.append(f"scope({block.rule_id}, {ast.world}).")
 
-            if ast.sources:
-                for source_type, source_ref in ast.sources:
+            if block.sources:
+                for source_type, source_ref in block.sources:
                     self._validate_identifier(source_type, "Source type")
                     self._sanitize_argument(source_ref)
-                    lines.append(f'makor({ast.rule_id}, {source_type}("{source_ref}")).')
+                    lines.append(f'makor({block.rule_id}, {source_type}("{source_ref}")).')
 
-            if ast.madrega:
-                self._validate_identifier(ast.madrega, "Madrega value")
-                lines.append(f"madrega({ast.rule_id}, {ast.madrega}).")
+            if block.madrega:
+                self._validate_identifier(block.madrega, "Madrega value")
+                lines.append(f"madrega({block.rule_id}, {block.madrega}).")
 
             lines.append("")
 
@@ -187,10 +189,11 @@ class ASPEmitter:
         for fact in ast.facts:
             lines.append(self._emit_fact(fact))
 
-        # Emit rules
-        for rule in ast.rules:
-            if ast.rule_id:
-                trace_msg = self._generate_trace_message(rule, ast.rule_id)
+        # Emit rules with per-block trace annotations
+        for i, rule in enumerate(ast.rules):
+            block = self._get_block_for_rule(i, ast.rule_blocks)
+            if block:
+                trace_msg = self._generate_trace_message(rule, block.rule_id)
                 lines.append(f'%!trace_rule {{"{trace_msg}"}}')
             lines.append(self._emit_rule(rule))
 
@@ -210,6 +213,21 @@ class ASPEmitter:
         # Use explicit @show directives in .hll files when needed.
 
         return "\n".join(lines)
+
+    @staticmethod
+    def _get_block_for_rule(rule_idx: int, blocks: List[RuleBlock]) -> "RuleBlock | None":
+        """Find the RuleBlock that owns the ASP rule at the given index.
+
+        Each block owns rules from its first_rule_idx up to (but not including)
+        the next block's first_rule_idx.
+        """
+        owner = None
+        for block in blocks:
+            if block.first_rule_idx <= rule_idx:
+                owner = block
+            else:
+                break
+        return owner
 
     def _emit_fact(self, fact: Fact) -> str:
         """Emit a single fact."""

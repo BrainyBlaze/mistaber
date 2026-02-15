@@ -53,10 +53,7 @@ class Normalizer:
         """
         result = ParseResult(
             world=ast.world,
-            rule_id=ast.rule_id,
-            sources=list(ast.sources) if ast.sources else None,
-            madrega=ast.madrega,
-            # Pass through all declaration directives unchanged
+            rule_blocks=list(ast.rule_blocks),
             declares=list(ast.declares),
             sorts=list(ast.sorts),
             subsorts=list(ast.subsorts),
@@ -68,6 +65,7 @@ class Normalizer:
             shows=list(ast.shows),
             encoding_notes=list(ast.encoding_notes),
             constraint_defs=list(ast.constraint_defs),
+            warnings=list(ast.warnings),
         )
 
         # Normalize facts

@@ -86,18 +86,23 @@ class TypeChecker:
         """
         errors = []
 
+        # Surface parser-level warnings
+        for w in ast.warnings:
+            errors.append(TypeCheckError(message=w, severity="warning"))
+
         # Collect predicate names that are declared in this file via @declare
         # so they don't trigger "undeclared predicate" errors
         locally_declared: Set[str] = set()
         for decl in ast.declares:
             locally_declared.add(decl.name)
 
-        # Check madrega directive if present
-        if ast.madrega:
-            if ast.madrega not in self.registry.madrega_types:
+        # Validate madrega in each rule block
+        for block in ast.rule_blocks:
+            if block.madrega and block.madrega not in self.registry.madrega_types:
                 errors.append(
                     TypeCheckError(
-                        message=f"Invalid madrega value: '{ast.madrega}'. Valid values: {self.registry.madrega_types}",
+                        message=f"Invalid madrega value: '{block.madrega}' in @rule({block.rule_id}). "
+                        f"Valid values: {self.registry.madrega_types}",
                         severity="error",
                     )
                 )
@@ -107,6 +112,7 @@ class TypeChecker:
         errors.extend(self._check_sort_directives(ast))
         errors.extend(self._check_world_defs(ast))
         errors.extend(self._check_interpretations(ast))
+        errors.extend(self._check_duplicates(ast))
 
         # Check all facts
         for fact in ast.facts:
@@ -143,13 +149,98 @@ class TypeChecker:
         # Warn rather than error: engine framework files define normative
         # predicates without making halachic claims, and corpus files may
         # add @makor later during the encoding pipeline.
-        if has_normative_rule and (ast.sources is None or len(ast.sources) == 0):
-            errors.append(
-                TypeCheckError(
-                    message="Normative rules require @makor directive with source citations",
-                    severity="warning",
+        if has_normative_rule:
+            if ast.rule_blocks:
+                for block in ast.rule_blocks:
+                    if not block.sources:
+                        errors.append(
+                            TypeCheckError(
+                                message=f"@rule({block.rule_id}): normative rules require "
+                                f"@makor directive with source citations",
+                                severity="warning",
+                            )
+                        )
+            else:
+                errors.append(
+                    TypeCheckError(
+                        message="Normative rules require @makor directive with source citations",
+                        severity="warning",
+                    )
                 )
-            )
+
+        return errors
+
+    def _check_duplicates(self, ast: ParseResult) -> List[TypeCheckError]:
+        """Check for duplicate directive names within a single file."""
+        errors = []
+
+        seen = set()
+        for decl in ast.declares:
+            if decl.name in seen:
+                errors.append(
+                    TypeCheckError(
+                        message=f"Duplicate @declare('{decl.name}'): predicate declared multiple times in same file",
+                        severity="warning",
+                        predicate=decl.name,
+                    )
+                )
+            seen.add(decl.name)
+
+        seen = set()
+        for s in ast.sorts:
+            if s.name in seen:
+                errors.append(
+                    TypeCheckError(
+                        message=f"Duplicate @sort('{s.name}'): sort defined multiple times in same file",
+                        severity="warning",
+                    )
+                )
+            seen.add(s.name)
+
+        seen = set()
+        for e in ast.enums:
+            if e.name in seen:
+                errors.append(
+                    TypeCheckError(
+                        message=f"Duplicate @enum('{e.name}'): enum defined multiple times in same file",
+                        severity="warning",
+                    )
+                )
+            seen.add(e.name)
+
+        seen = set()
+        for wd in ast.world_defs:
+            if wd.name in seen:
+                errors.append(
+                    TypeCheckError(
+                        message=f"Duplicate @world_def('{wd.name}'): world defined multiple times in same file",
+                        severity="error",
+                    )
+                )
+            seen.add(wd.name)
+
+        seen = set()
+        for c in ast.constraint_defs:
+            if c.name in seen:
+                errors.append(
+                    TypeCheckError(
+                        message=f"Duplicate @constraint('{c.name}'): constraint defined multiple times in same file",
+                        severity="warning",
+                    )
+                )
+            seen.add(c.name)
+
+        seen_shows = set()
+        for show in ast.shows:
+            key = (show.predicate, show.arity)
+            if key in seen_shows:
+                errors.append(
+                    TypeCheckError(
+                        message=f"Duplicate @show({show.predicate}/{show.arity})",
+                        severity="warning",
+                    )
+                )
+            seen_shows.add(key)
 
         return errors
 

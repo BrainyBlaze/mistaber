@@ -165,7 +165,7 @@ def test_emit_empty_parse_result(emitter):
 
 
 def test_emit_comments_for_world_and_rule(parser, normalizer, emitter):
-    """Test that header comments are generated for world and rule."""
+    """Test that header comments are generated for world and rule blocks."""
     source = """
     @world(base)
     @rule(r_test)
@@ -175,7 +175,7 @@ def test_emit_comments_for_world_and_rule(parser, normalizer, emitter):
     normalized = normalizer.normalize(result)
     asp = emitter.emit(normalized)
     assert "% World: base" in asp
-    assert "% Rule ID: r_test" in asp
+    assert "% Rule IDs: r_test" in asp
 
 
 def test_emit_normalized_food_type(parser, normalizer, emitter):
@@ -351,3 +351,50 @@ def test_sanitize_argument_with_carriage_return(emitter):
     ast = ParseResult(facts=[malicious_fact])
     with pytest.raises(EmitterError, match="Invalid character"):
         emitter.emit(ast)
+
+
+def test_emit_multiple_rule_blocks(parser, normalizer, emitter):
+    """Multiple @rule blocks each emit their own metadata."""
+    source = """
+    @world(mechaber)
+
+    @rule(r_beheima_achiila)
+    @makor([sa("yd:87:1"), torah("shemot:23:19")])
+    @madrega(d_oraita)
+
+    asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+
+    @rule(r_beheima_bishul)
+    @makor([sa("yd:87:1"), torah("shemot:34:26")])
+    @madrega(d_oraita)
+
+    asserts(mechaber, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+    """
+    result = parser.parse(source)
+    normalized = normalizer.normalize(result)
+    asp = emitter.emit(normalized)
+    # Both rules emit metadata
+    assert "rule(r_beheima_achiila)." in asp
+    assert "rule(r_beheima_bishul)." in asp
+    assert 'makor(r_beheima_achiila, torah("shemot:23:19")).' in asp
+    assert 'makor(r_beheima_bishul, torah("shemot:34:26")).' in asp
+    assert "madrega(r_beheima_achiila, d_oraita)." in asp
+    assert "madrega(r_beheima_bishul, d_oraita)." in asp
+    assert "scope(r_beheima_achiila, mechaber)." in asp
+    assert "scope(r_beheima_bishul, mechaber)." in asp
+    # Trace annotations reference correct rule_id per block
+    assert "r_beheima_achiila:" in asp
+    assert "r_beheima_bishul:" in asp
+
+
+def test_emit_header_multiple_blocks(parser, normalizer, emitter):
+    """Header comment lists all rule IDs."""
+    source = """
+    @world(base)
+    @rule(r_one)
+    @rule(r_two)
+    """
+    result = parser.parse(source)
+    normalized = normalizer.normalize(result)
+    asp = emitter.emit(normalized)
+    assert "% Rule IDs: r_one, r_two" in asp

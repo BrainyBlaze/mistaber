@@ -48,18 +48,22 @@ Specifies the modal world/context for subsequent rules.
 @world(mechaber)          % Mechaber's opinion
 ```
 
-**Usage**: Enables multi-world semantics for representing machloket (disputes). When `@world` and `@rule` are both set, the emitter auto-generates `rule(id).`, `scope(id, world).`, `makor(id, ...)`, `madrega(id, level).` facts and adds xclingo trace annotations.
+**Usage**: Enables multi-world semantics for representing machloket (disputes). File-level (one per file). When `@world` and `@rule` are both set, the emitter auto-generates `rule(id).`, `scope(id, world).`, `makor(id, ...)`, `madrega(id, level).` facts and adds xclingo trace annotations.
 
 **Valid Worlds**: `base`, `mechaber`, `rema`, `gra`, `sefardi_yo`, `ashk_mb`, `ashk_ah`
 
+**Warning**: Multiple `@world` in one file produces a parser warning; last one wins.
+
 #### @rule(identifier)
 
-Assigns a unique identifier to a rule for traceability and debugging.
+Opens a new **block-scoped** metadata context. Subsequent `@makor` and `@madrega` attach to this block. Multiple `@rule` blocks per file are fully supported.
 
 ```hll
 @rule(r_basar_bechalav_issur)
 @rule(r_gevinas_akum)
 ```
+
+**Block scoping**: Each `@rule` opens a new block that extends until the next `@rule` or end of file.
 
 **Best Practice**: Use descriptive names with `r_` prefix, following topic-based naming: `r_{topic}_{specific}`.
 
@@ -68,9 +72,11 @@ Common prefixes:
 - `r_dag_*` — fish-related
 - `r_rema_*` — Rema-specific (authority prefix for disputes)
 
+**Warnings**: Duplicate `@rule` IDs produce a parser warning. `@makor`/`@madrega` without a preceding `@rule` produce orphan warnings.
+
 #### @makor([source_list])
 
-**MANDATORY for normative rules**. Cites halachic sources.
+**MANDATORY for normative rules**. Cites halachic sources. Must appear after a `@rule` directive (attaches to the current block).
 
 ```hll
 @makor([sa("Yoreh Deah 87:1")])
@@ -96,7 +102,7 @@ Common prefixes:
 
 #### @madrega(level)
 
-Specifies the obligation level of the rule.
+Specifies the obligation level of the current `@rule` block. Must appear after a `@rule` directive.
 
 ```hll
 @madrega(d_oraita)    % Biblical
@@ -565,7 +571,7 @@ is_food(chicken).  % Inline comment
 
 ### Example 1: Classic Directives
 
-Using `@world`/`@rule`/`@makor`/`@madrega` for a single-rule file:
+Using `@world`/`@rule`/`@makor`/`@madrega` directives (block-scoped — multiple `@rule` blocks per file supported):
 
 ```hll
 % =============================================================

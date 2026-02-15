@@ -74,9 +74,31 @@ When a single source creates multiple prohibitions.
 **Halachic Statement:**
 > "Forbidden to cook, eat, and derive benefit"
 
-**Encoding:**
+**Encoding using directives (recommended):**
 ```prolog
-% Three separate rules with shared makor
+@world(base)
+
+@rule(r_bb_bishul)
+@makor([sa("yd:87:1")])
+@madrega(d_oraita)
+asserts(base, issur(bishul, M, d_oraita)) :-
+    is_beheima_chalav_mixture(M).
+
+@rule(r_bb_achiila)
+@makor([sa("yd:87:1")])
+@madrega(d_oraita)
+asserts(base, issur(achiila, M, d_oraita)) :-
+    is_beheima_chalav_mixture(M).
+
+@rule(r_bb_hanaah)
+@makor([sa("yd:87:1")])
+@madrega(d_oraita)
+asserts(base, issur(hanaah, M, d_oraita)) :-
+    is_beheima_chalav_mixture(M).
+```
+
+**Equivalent using raw ASP predicates:**
+```prolog
 rule(r_bb_bishul).
 rule(r_bb_achiila).
 rule(r_bb_hanaah).
@@ -573,13 +595,15 @@ Every encoding pattern should include the appropriate HLL directives. Use this t
 
 | Pattern Category | Required Directives |
 |-----------------|-------------------|
-| Normative assertions (1-6) | `@rule`, `@makor`, `@madrega`, `@world` |
+| Normative assertions (1-6) | `@rule` + `@makor` + `@madrega` (block-scoped), `@world` (file-level) |
 | World-specific (7-10) | `@world_def`, `@endorses`/`@interprets`/`@interpretation` |
-| Override/machloket (11-13) | `@rule`, `@makor`, `@encoding_note` |
+| Override/machloket (11-13) | `@rule` + `@makor`, `@encoding_note` |
 | Definitional (14) | `@sort`, `@enum`, `@declare` |
 | Derived helpers (15-16) | `@declare` with `derived=true` |
 | Constraints (17-18) | `@constraint` |
 | All corpus files | `@encoding_note` (at least one per file) |
 | All test scenarios | `@show` |
+
+**Note:** `@rule`, `@makor`, and `@madrega` are block-scoped — each `@rule` opens a new block. Multiple blocks per file are supported. Alternatively, raw ASP predicates (`rule()`, `makor()`, `madrega()`, `scope()`) can be used directly.
 
 **Key principle:** If you define a new predicate, it MUST have a `@declare` directive. Without it, the predicate won't appear in `base.yaml`, `meta.lp`, or the dashboard ontology graph.

@@ -190,8 +190,9 @@ When encoding halachic content into HLL, use this decision tree to select the ri
 - Declare commentator relationship first → `@interprets`
 
 **Source attribution?**
-- Every rule needs sources → `@makor([...])`
-- Every rule needs level → `@madrega(level)`
+- Every rule block needs sources → `@makor([...])` (must follow a `@rule`)
+- Every rule block needs level → `@madrega(level)` (must follow a `@rule`)
+- Multiple `@rule` blocks per file are supported (block-scoped)
 
 **Output control?**
 - Use `@show(pred/arity)` instead of `#show`
@@ -592,10 +593,10 @@ for pred, arity in used_predicates:
 ### Step 3: Directive Validation
 
 Verify HLL directives:
-- `@world` specifies valid world
-- `@makor` has valid source format
-- `@madrega` uses valid level
-- `@rule` has unique ID
+- `@world` specifies valid world (file-level, one per file; duplicates produce a warning)
+- `@rule` has unique ID (block-scoped; each opens a new metadata block)
+- `@makor` follows a `@rule` (orphan `@makor` without preceding `@rule` produces a warning)
+- `@madrega` follows a `@rule` and uses valid level (orphan produces a warning)
 - `@sort` has valid domain (`physical`, `normative`, `classification`)
 - `@declare` references only declared sorts in its argument list
 - `@enum` references a sort declared with `@sort`

@@ -2,13 +2,17 @@
 """
 HLL Encoding Guard Hook
 
-Event: PreToolUse (Write *.lp)
-Purpose: Validate HLL content before writing to ontology files.
+Event: PreToolUse (Write)
+Purpose: Enforce directive completeness in .hll files written to dsl/.
 
-This hook:
-1. Checks if content is being written to an .lp file
-2. Validates HLL directives and content
-3. BLOCKS if validation fails
+Enforces:
+1. @declare for every new predicate head not in base.yaml registry
+2. @encoding_note required in corpus files
+3. @madrega required alongside @makor for normative rule blocks
+4. @rule blocks required for normative assertions (asserts/override with makor)
+5. @world_def required in world files
+
+BLOCKS write if any enforcement check fails.
 """
 
 import json
@@ -16,121 +20,334 @@ import re
 import sys
 from pathlib import Path
 
-# Known predicates that require makor attribution
-NORMATIVE_PREDICATES = {
-    "issur": 3,
-    "heter": 2,
-    "chiyuv": 3,
-    "sakana": 1,
-}
+# System predicates that never need @declare
+SYSTEM_PREDICATES = frozenset({
+    "rule", "makor", "madrega", "scope",
+    "world", "accessible", "asserts", "holds", "override",
+    "machloket", "interpretation", "interprets",
+    "endorses", "holds_via", "encoding_note",
+    "adds_condition", "removes_condition", "expands_scope", "narrows_scope",
+    "subsort",
+    # Common infrastructure predicates used across all files
+    "contains", "food", "mixture", "vessel",
+})
 
-# Known worlds
-VALID_WORLDS = {"base", "mechaber", "rema", "gra", "sefardi_yo", "ashk_mb", "ashk_ah"}
+# Normative predicates whose presence triggers rule metadata requirements
+NORMATIVE_HEADS = frozenset({
+    "issur", "heter", "chiyuv", "sakana", "no_sakana",
+    "forbidden", "permitted", "safek",
+})
 
-# Known madrega levels
-VALID_MADREGA = {"d_oraita", "d_rabanan", "minhag", "chumra"}
+# Subset of normative predicates that require @madrega (they have a level parameter)
+MADREGA_REQUIRED_HEADS = frozenset({
+    "issur", "chiyuv", "forbidden",
+})
 
+# Valid worlds
+VALID_WORLDS = frozenset({
+    "base", "mechaber", "rema", "gra",
+    "sefardi_yo", "ashk_mb", "ashk_ah",
+})
 
-def parse_tool_input(tool_input: str) -> dict:
-    """Parse tool input to extract file path and content."""
-    try:
-        data = json.loads(tool_input)
-        return data
-    except json.JSONDecodeError:
-        return {}
+# Valid madrega levels
+VALID_MADREGA = frozenset({"d_oraita", "d_rabanan", "minhag", "chumra"})
 
-
-def is_ontology_lp_file(file_path: str) -> bool:
-    """Check if file is an ontology .lp file."""
-    path = Path(file_path)
-    return path.suffix == ".lp" and "ontology" in str(path)
-
-
-def extract_rules_from_content(content: str) -> list[str]:
-    """Extract rule IDs declared in content."""
-    # Match rule(r_xxx) declarations
-    pattern = r"rule\(([a-z_0-9]+)\)"
-    return re.findall(pattern, content)
-
-
-def extract_makor_rules(content: str) -> set[str]:
-    """Extract rule IDs that have makor declarations."""
-    pattern = r"makor\(([a-z_0-9]+),"
-    return set(re.findall(pattern, content))
-
-
-def extract_madrega_rules(content: str) -> set[str]:
-    """Extract rule IDs that have madrega declarations."""
-    pattern = r"madrega\(([a-z_0-9]+),"
-    return set(re.findall(pattern, content))
+# Locate base.yaml relative to this script
+_SCRIPT_DIR = Path(__file__).resolve().parent
+_PROJECT_ROOT = _SCRIPT_DIR.parents[2]  # hooks/scripts/ → marketplace/plugins/mistaber-skills
+# Try multiple paths to find base.yaml
+_BASE_YAML_CANDIDATES = [
+    Path("/home/dev/projects/mistaber/mistaber/dsl/vocabulary/base.yaml"),
+    _PROJECT_ROOT.parents[2] / "mistaber" / "dsl" / "vocabulary" / "base.yaml",
+]
 
 
-def extract_used_worlds(content: str) -> set[str]:
-    """Extract worlds referenced in asserts/override predicates."""
-    # Match asserts(world, ...) and override(world, ...)
-    pattern = r"(?:asserts|override)\(([a-z_]+),"
-    return set(re.findall(pattern, content))
+def load_registry_predicates() -> set[str]:
+    """Load registered predicate and sort names from base.yaml.
+
+    Returns both predicate names and sort names, since sort names
+    are used as predicates for sort membership (e.g., food(X)., mixture(M).).
+    """
+    for candidate in _BASE_YAML_CANDIDATES:
+        if candidate.exists():
+            content = candidate.read_text()
+            names = set()
+            # Extract names from all top-level list sections (sorts, predicates, enums)
+            # Each entry starts with "- name: <value>" at column 0
+            current_section = None
+            for line in content.split("\n"):
+                # Detect top-level section headers (must be at column 0, no indentation)
+                # Using raw `line` not `stripped` to avoid matching sub-fields
+                # like "  signature:" inside predicate entries
+                if re.match(r"^[a-z_]+:\s*$", line):
+                    current_section = line.strip().rstrip(":")
+                    continue
+                # Extract names from list entries
+                if current_section in ("sorts", "predicates"):
+                    m = re.match(r"^- name: (.+)$", line)
+                    if m:
+                        names.add(m.group(1).strip())
+                # Also extract enum sort names and member names
+                if current_section == "enums":
+                    m = re.match(r"^- sort: (.+)$", line)
+                    if m:
+                        names.add(m.group(1).strip())
+                    # Enum members (e.g., "  - basar") are constants, not predicates
+            return names
+    return set()
 
 
-def check_normative_predicates(content: str) -> list[str]:
-    """Check that normative predicates have associated makor."""
+def strip_comments(content: str) -> str:
+    """Remove % comments from content (preserving strings)."""
+    lines = []
+    for line in content.split("\n"):
+        # Naive: strip everything after first % not inside quotes
+        in_str = False
+        result = []
+        for ch in line:
+            if ch == '"':
+                in_str = not in_str
+            if ch == "%" and not in_str:
+                break
+            result.append(ch)
+        lines.append("".join(result))
+    return "\n".join(lines)
+
+
+def is_hll_in_dsl(file_path: str) -> bool:
+    """Check if file is an .hll file in the dsl/ directory."""
+    p = Path(file_path)
+    return p.suffix == ".hll" and "dsl/" in str(p)
+
+
+def is_corpus_file(file_path: str) -> bool:
+    """Check if file is in dsl/corpus/."""
+    return "dsl/corpus/" in file_path
+
+
+def is_world_file(file_path: str) -> bool:
+    """Check if file is in dsl/worlds/."""
+    return "dsl/worlds/" in file_path
+
+
+def extract_predicate_heads(code: str) -> set[str]:
+    """Extract predicate names used as rule/fact heads (defined predicates).
+
+    A head is the predicate at the start of a line, either as a fact (pred(...).)
+    or rule head (pred(...) :- ...).
+    """
+    heads = set()
+    for line in code.split("\n"):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        # Skip directives
+        if stripped.startswith("@"):
+            continue
+        # Match predicate head: lowercase identifier followed by (
+        m = re.match(r"([a-z_][a-z0-9_]*)\s*\(", stripped)
+        if m:
+            heads.add(m.group(1))
+        # Also match headless constraints — no head predicate
+    return heads
+
+
+def extract_declared_predicates(content: str) -> set[str]:
+    """Extract predicates declared via @declare directives."""
+    return set(re.findall(r"@declare\(\s*([a-z_][a-z0-9_]*)\s*,", content))
+
+
+def extract_rule_directives(content: str) -> list[str]:
+    """Extract @rule IDs from directives."""
+    return re.findall(r"@rule\(\s*([a-z_][a-z0-9_]*)\s*\)", content)
+
+
+def extract_raw_rule_facts(code: str) -> set[str]:
+    """Extract rule IDs from raw ASP rule() facts."""
+    return set(re.findall(r"(?:^|\n)\s*rule\(\s*([a-z_][a-z0-9_]*)\s*\)\.", code))
+
+
+def extract_raw_makor_rules(code: str) -> set[str]:
+    """Extract rule IDs that have makor() facts."""
+    return set(re.findall(r"makor\(\s*([a-z_][a-z0-9_]*)\s*,", code))
+
+
+def extract_raw_madrega_rules(code: str) -> set[str]:
+    """Extract rule IDs that have madrega() facts."""
+    return set(re.findall(r"madrega\(\s*([a-z_][a-z0-9_]*)\s*,", code))
+
+
+def extract_raw_scope_rules(code: str) -> set[str]:
+    """Extract rule IDs that have scope() facts."""
+    return set(re.findall(r"scope\(\s*([a-z_][a-z0-9_]*)\s*,", code))
+
+
+def has_normative_assertion(code: str) -> bool:
+    """Check if file contains normative assertions (asserts with normative predicates)."""
+    for pred in NORMATIVE_HEADS:
+        if re.search(rf"asserts\([^,]+,\s*{pred}\s*\(", code):
+            return True
+    return False
+
+
+def has_madrega_requiring_assertion(code: str) -> bool:
+    """Check if file has assertions that require @madrega (issur/chiyuv only).
+
+    Heter and sakana don't have a madrega level parameter, so
+    rules asserting only those don't need @madrega.
+    """
+    for pred in MADREGA_REQUIRED_HEADS:
+        if re.search(rf"asserts\([^,]+,\s*{pred}\s*\(", code):
+            return True
+    return False
+
+
+def check_declare_completeness(
+    content: str, code: str, registry: set[str]
+) -> list[str]:
+    """Check that all predicate heads have @declare or are in registry."""
+    issues = []
+    heads = extract_predicate_heads(code)
+    declared = extract_declared_predicates(content)
+
+    for pred in sorted(heads):
+        if pred in SYSTEM_PREDICATES:
+            continue
+        if pred in registry:
+            continue
+        if pred in declared:
+            continue
+        issues.append(
+            f"Predicate '{pred}' is defined but has no @declare directive and "
+            f"is not in base.yaml. Add: @declare({pred}, [...], "
+            f'hebrew="...", english="...")'
+        )
+    return issues
+
+
+def check_encoding_note(content: str, file_path: str) -> list[str]:
+    """Check that corpus files have at least one @encoding_note."""
+    if not is_corpus_file(file_path):
+        return []
+    if "@encoding_note" in content:
+        return []
+    return [
+        "@encoding_note is required in corpus files. Add at least one "
+        '@encoding_note("...") to document encoding rationale.'
+    ]
+
+
+def check_rule_metadata(content: str, code: str) -> list[str]:
+    """Check that normative assertions have proper rule metadata.
+
+    Accepts EITHER directive-based (@rule/@makor/@madrega) OR
+    raw ASP facts (rule()/makor()/madrega()/scope()).
+    """
     issues = []
 
-    # Find all rules that assert normative predicates
-    for pred, arity in NORMATIVE_PREDICATES.items():
-        pattern = rf"asserts\([^,]+,\s*{pred}\([^)]+\)\)"
-        matches = re.findall(pattern, content)
+    if not has_normative_assertion(code):
+        return []
 
-        if matches:
-            # Check if there are corresponding makor declarations
-            rules = extract_rules_from_content(content)
-            makor_rules = extract_makor_rules(content)
+    # Collect all rule IDs from both directives and raw facts
+    directive_rules = set(extract_rule_directives(content))
+    raw_rules = extract_raw_rule_facts(code)
+    all_rules = directive_rules | raw_rules
 
-            for rule in rules:
-                if rule not in makor_rules:
-                    issues.append(f"Rule '{rule}' uses normative predicate but has no makor")
+    if not all_rules:
+        issues.append(
+            "File contains normative assertions (asserts with issur/heter/etc.) "
+            "but no rule metadata. Add @rule(r_id) directives or rule(r_id). facts."
+        )
+        return issues
+
+    # Check makor: from @makor directives or raw makor() facts
+    has_makor_directive = "@makor(" in content
+    raw_makor_rules = extract_raw_makor_rules(code)
+    rules_with_makor = raw_makor_rules  # raw facts
+    # For directive-based: if @makor appears, we trust the parser to attach it
+    # to the correct block — just check that SOME makor exists
+    rules_without_makor = set()
+    for rule_id in all_rules:
+        if rule_id not in rules_with_makor and not has_makor_directive:
+            rules_without_makor.add(rule_id)
+
+    for rule_id in sorted(rules_without_makor):
+        issues.append(
+            f"Rule '{rule_id}' has no @makor source citation. "
+            f"Add @makor([sa(\"yd:...\")]) or makor({rule_id}, sa(\"...\"))."
+        )
+
+    # Check madrega: only required if file has issur/chiyuv assertions
+    # (heter and sakana don't have a madrega level parameter)
+    # We can't map individual rule IDs to their specific assertions from
+    # raw text, so we just require that SOME madrega exists in the file
+    # when it has madrega-requiring assertions.
+    if has_madrega_requiring_assertion(code):
+        has_madrega_directive = "@madrega(" in content
+        raw_madrega_rules = extract_raw_madrega_rules(code)
+        if not has_madrega_directive and not raw_madrega_rules:
+            issues.append(
+                "File contains issur/chiyuv assertions but no @madrega metadata. "
+                "Add @madrega(level) directives or madrega(rule_id, level). facts "
+                "for rules that assert issur/chiyuv."
+            )
 
     return issues
 
 
-def validate_worlds(content: str) -> list[str]:
-    """Validate that all referenced worlds exist."""
-    issues = []
-    used_worlds = extract_used_worlds(content)
+def check_world_def(content: str, file_path: str) -> list[str]:
+    """Check that world files have @world_def."""
+    if not is_world_file(file_path):
+        return []
+    # Skip base.hll — it defines the accessibility rules, not a specific world
+    if Path(file_path).name == "base.hll":
+        return []
+    if "@world_def(" in content:
+        return []
+    # Also accept raw world() + accessible() facts as equivalent
+    if re.search(r"world\(\s*[a-z_]+\s*\)\.", content) and re.search(
+        r"accessible\(", content
+    ):
+        return []
+    return [
+        "World files require @world_def(world_name, parent) directive "
+        "to register the world in the ontology."
+    ]
 
-    for world in used_worlds:
+
+def validate_madrega_values(content: str) -> list[str]:
+    """Validate that @madrega values are valid."""
+    issues = []
+    # Check directive form
+    for m in re.finditer(r"@madrega\(\s*([a-z_][a-z0-9_]*)\s*\)", content):
+        level = m.group(1)
+        if level not in VALID_MADREGA:
+            issues.append(
+                f"Invalid @madrega value '{level}'. "
+                f"Valid values: {', '.join(sorted(VALID_MADREGA))}"
+            )
+    # Check raw fact form
+    for m in re.finditer(r"madrega\(\s*[a-z_]+\s*,\s*([a-z_]+)\s*\)\.", content):
+        level = m.group(1)
+        if level not in VALID_MADREGA:
+            issues.append(
+                f"Invalid madrega level '{level}'. "
+                f"Valid values: {', '.join(sorted(VALID_MADREGA))}"
+            )
+    return issues
+
+
+def validate_worlds(code: str) -> list[str]:
+    """Validate that all referenced worlds are known."""
+    issues = []
+    for m in re.finditer(r"(?:asserts|override)\(\s*([a-z_]+)\s*,", code):
+        world = m.group(1)
         if world not in VALID_WORLDS:
-            issues.append(f"Unknown world referenced: '{world}'")
-
-    return issues
-
-
-def validate_syntax(content: str) -> list[str]:
-    """Basic syntax validation."""
-    issues = []
-
-    lines = content.split("\n")
-    for i, line in enumerate(lines, 1):
-        line = line.strip()
-
-        # Skip comments and empty lines
-        if not line or line.startswith("%"):
-            continue
-
-        # Skip includes and show directives
-        if line.startswith("#"):
-            continue
-
-        # Check for missing period (common error)
-        if (
-            line.endswith(")")
-            and not line.endswith(").")
-            and ":-" not in line
-            and not any(line.startswith(kw) for kw in ["rule", "makor", "madrega", "scope"])
-        ):
-            # This might be a multi-line rule body, check next lines
-            pass
-
+            issues.append(f"Unknown world '{world}' in assertion/override.")
+    for m in re.finditer(r"scope\(\s*[a-z_]+\s*,\s*([a-z_]+)\s*\)\.", code):
+        world = m.group(1)
+        if world not in VALID_WORLDS:
+            issues.append(f"Unknown world '{world}' in scope() fact.")
     return issues
 
 
@@ -138,55 +355,77 @@ def main():
     """Main hook execution."""
     tool_input = sys.argv[1] if len(sys.argv) > 1 else "{}"
 
-    data = parse_tool_input(tool_input)
+    try:
+        data = json.loads(tool_input)
+    except json.JSONDecodeError:
+        data = {}
+
     file_path = data.get("file_path", "")
     content = data.get("content", "")
 
     output = {"continue": True, "message": ""}
 
-    # Only check .lp files in ontology
-    if not is_ontology_lp_file(file_path):
+    # Only check .hll files in dsl/
+    if not is_hll_in_dsl(file_path):
         print(json.dumps(output))
         return 0
 
-    # Skip if no content (shouldn't happen)
     if not content:
         print(json.dumps(output))
         return 0
 
-    # Run validations
+    # Strip comments for code analysis
+    code = strip_comments(content)
+
+    # Load predicate registry
+    registry = load_registry_predicates()
+
+    # Run all enforcement checks
     all_issues = []
 
-    # Check normative predicates have makor
-    all_issues.extend(check_normative_predicates(content))
+    # 1. @declare for undeclared predicate heads
+    all_issues.extend(check_declare_completeness(content, code, registry))
 
-    # Check worlds are valid
-    all_issues.extend(validate_worlds(content))
+    # 2. @encoding_note in corpus files
+    all_issues.extend(check_encoding_note(content, file_path))
 
-    # Check syntax
-    all_issues.extend(validate_syntax(content))
+    # 3. Rule metadata (makor + madrega) for normative assertions
+    all_issues.extend(check_rule_metadata(content, code))
+
+    # 4. @world_def in world files
+    all_issues.extend(check_world_def(content, file_path))
+
+    # 5. Valid madrega values
+    all_issues.extend(validate_madrega_values(content))
+
+    # 6. Valid world references
+    all_issues.extend(validate_worlds(code))
 
     if all_issues:
         output["continue"] = False
-        issues_text = "\n".join(f"  • {issue}" for issue in all_issues)
+        issues_text = "\n".join(f"  - {issue}" for issue in all_issues)
         output["message"] = (
-            f"🚫 **BLOCKED: HLL Encoding Validation Failed**\n\n"
+            f"BLOCKED: HLL Encoding Validation Failed\n\n"
             f"File: {file_path}\n\n"
-            f"**Issues Found:**\n{issues_text}\n\n"
-            "Please fix these issues before writing the file.\n\n"
-            "**Encoding Requirements:**\n"
-            "• All normative rules must have @makor attribution\n"
-            "• All worlds must be valid (base, mechaber, rema, etc.)\n"
-            "• All predicates must exist in the registry"
+            f"Issues ({len(all_issues)}):\n{issues_text}\n\n"
+            "Requirements:\n"
+            "- Every predicate head needs @declare or must exist in base.yaml\n"
+            "- Corpus files need at least one @encoding_note\n"
+            "- Normative rules need @rule + @makor + @madrega (directive or raw ASP)\n"
+            "- World files need @world_def\n"
+            "- Madrega values must be: d_oraita, d_rabanan, minhag, chumra\n"
+            "- All worlds must be valid: base, mechaber, rema, gra, etc."
         )
         print(json.dumps(output))
         return 1
 
-    # Validation passed
-    rules = extract_rules_from_content(content)
+    # Passed — report summary
+    heads = extract_predicate_heads(code)
+    declared = extract_declared_predicates(content)
+    rules = set(extract_rule_directives(content)) | extract_raw_rule_facts(code)
     output["message"] = (
-        f"✅ Encoding guard: Validation passed\n"
-        f"   Rules: {len(rules)}, Worlds: {len(extract_used_worlds(content))}"
+        f"Encoding guard passed: "
+        f"{len(heads)} predicates, {len(declared)} @declare, {len(rules)} rules"
     )
     print(json.dumps(output))
     return 0

@@ -464,23 +464,34 @@ holds(Atom, World) :- asserts(World, Atom).
 @endorses(rema, heter(achiila, M), when="not cooked_together(M)")
 ```
 
-#### Rule Metadata (file-level)
+#### Rule Metadata (block-scoped)
+
+`@world` is file-level (one per file). `@rule`, `@makor`, and `@madrega` are **block-scoped**: each `@rule` opens a new metadata block, and subsequent `@makor`/`@madrega` attach to that block. Multiple `@rule` blocks per file are fully supported.
 
 ```hll
 % Set world scope for all rules in this file
 @world(mechaber)
 
-% Set rule identifier
+% First rule block
 @rule(r_bb_beheima_achiila)
-
-% Source citations
-@makor([sa("yd:87:1"), rema("yd:87:1")])
-
-% Obligation level
+@makor([sa("yd:87:1"), torah("shemot:23:19")])
 @madrega(d_oraita)
+asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+
+% Second rule block — new @rule opens a new metadata context
+@rule(r_bb_beheima_bishul)
+@makor([sa("yd:87:1"), torah("shemot:34:26")])
+@madrega(d_oraita)
+asserts(mechaber, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M).
 ```
 
-When `@world` and `@rule` are set, the emitter auto-generates: `rule(id).`, `scope(id, world).`, `makor(id, ...)`, `madrega(id, level).` and adds xclingo trace annotations to rules.
+The emitter auto-generates for **each block**: `rule(id).`, `scope(id, world).`, `makor(id, ...)`, `madrega(id, level).` and adds xclingo trace annotations to the block's rules.
+
+**Warnings:**
+- `@makor`/`@madrega` without a preceding `@rule` → orphan warning (data dropped)
+- Duplicate `@rule` IDs → parser warning
+- Duplicate `@makor`/`@madrega` within a block → parser warning (last wins)
+- Multiple `@world` directives → parser warning (last wins)
 
 #### Output and Documentation
 
@@ -530,17 +541,42 @@ The type checker validates against the predicate registry. Most issues are **war
 | Invalid `@interpretation` action | error | Must be: adds_condition, removes_condition, restricts_scope, expands_scope |
 | Self-referential `@world_def` parent | error | World cannot be its own parent |
 | OWA predicate with negation | warning | May cause unsafe permissiveness |
-| Normative rule without `@makor` | warning | Source citations expected |
-| Invalid `@madrega` value | error | Must match registry's madrega_type enum |
+| Normative rule without `@makor` | warning | Per-block: each `@rule` block checked individually |
+| Invalid `@madrega` value | error | Per-block: checked in each `@rule` block |
+| Orphan `@makor`/`@madrega` | warning | No preceding `@rule` to attach to |
+| Duplicate `@world` | warning | Multiple `@world` in one file; last wins |
+| Duplicate `@rule` ID | warning | Same rule ID used in multiple blocks |
+| Duplicate `@declare` name | warning | Same predicate declared twice in one file |
+| Duplicate `@world_def` name | error | Conflicting world definitions |
 
 ### Encoding Style Guide
 
-**Two approaches exist — use raw ASP predicates for corpus encoding:**
+**Two equivalent approaches exist for rule metadata:**
+
+**Approach 1: Directives (recommended for new files)**
+
+`@rule`/`@makor`/`@madrega` are block-scoped — each `@rule` opens a new metadata block. Multiple blocks per file are fully supported:
+
+```hll
+@world(mechaber)
+@world_def(mechaber, base)
+
+@rule(r_bb_beheima_achiila)
+@makor([sa("yd:87:1"), torah("shemot:23:19")])
+@madrega(d_oraita)
+asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+
+@rule(r_bb_beheima_bishul)
+@makor([sa("yd:87:1"), torah("shemot:34:26")])
+@madrega(d_oraita)
+asserts(mechaber, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+```
+
+**Approach 2: Raw ASP predicates (used in existing world files)**
 
 The existing world files (`worlds/mechaber.hll`, `worlds/rema.hll`) use raw ASP predicates for rule metadata:
 
 ```hll
-% PREFERRED for corpus/world encoding: explicit ASP predicates
 @world_def(mechaber, base)
 
 rule(r_bb_beheima_achiila).
@@ -551,7 +587,7 @@ scope(r_bb_beheima_achiila, mechaber).
 asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
 ```
 
-The `@world`/`@rule`/`@makor`/`@madrega` directives are an alternative that auto-generates the same metadata. They're useful for simple single-rule files but less flexible for multi-rule world files.
+Both approaches produce identical compiled output. Directives are more concise and provide automatic xclingo trace annotations. Raw ASP predicates are explicit and self-contained.
 
 **Vocabulary directives are ALWAYS required alongside raw ASP predicates.** When a corpus
 or world file introduces new helper predicates, you MUST include `@declare` directives

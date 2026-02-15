@@ -54,7 +54,7 @@ def test_arity_mismatch(checker, parser):
 
 
 def test_missing_makor_for_normative_rule(checker, parser):
-    """Normative rules without @makor generate error."""
+    """Normative rules without @makor generate warning."""
     source = """
     @world(base)
     @rule(r_test)
@@ -62,8 +62,9 @@ def test_missing_makor_for_normative_rule(checker, parser):
     """
     result = parser.parse(source)
     errors = checker.check(result)
-    assert len(errors) == 1
-    assert "makor" in errors[0].message.lower()
+    makor_warnings = [e for e in errors if "makor" in e.message.lower()]
+    assert len(makor_warnings) == 1
+    assert "r_test" in makor_warnings[0].message
 
 
 def test_valid_normative_rule_with_makor(checker, parser):
@@ -107,7 +108,7 @@ def test_valid_enumeration_value(checker, parser):
 
 
 def test_invalid_madrega_value(checker, parser):
-    """Invalid madrega value generates error."""
+    """Invalid madrega value in a rule block generates error."""
     source = """
     @world(base)
     @rule(r_test)
@@ -119,6 +120,7 @@ def test_invalid_madrega_value(checker, parser):
     errors = checker.check(result)
     errors_only = [e for e in errors if e.severity == "error"]
     assert any("madrega" in e.message.lower() for e in errors_only)
+    assert any("r_test" in e.message for e in errors_only)
 
 
 def test_valid_madrega_value(checker, parser):

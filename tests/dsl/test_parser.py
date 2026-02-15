@@ -77,35 +77,143 @@ def test_parse_world_directive(parser):
 
 
 def test_parse_rule_directive(parser):
-    """Parse rule directive: @rule(r_test)."""
+    """Parse rule directive: @rule(r_test) creates a RuleBlock."""
     source = "@rule(r_test)"
     result = parser.parse(source)
 
     assert result is not None
-    assert result.rule_id == "r_test"
+    assert len(result.rule_blocks) == 1
+    assert result.rule_blocks[0].rule_id == "r_test"
 
 
 def test_parse_makor_directive(parser):
-    """Parse makor directive with multiple sources."""
-    source = '@makor([sa("yd:87:1"), gemara("chulin:115b")])'
+    """Parse makor directive attaches sources to rule block."""
+    source = """
+    @rule(r_test)
+    @makor([sa("yd:87:1"), gemara("chulin:115b")])
+    """
     result = parser.parse(source)
 
     assert result is not None
-    assert result.sources is not None
-    assert len(result.sources) == 2
-
-    # Sources should be tuples of (type, ref)
-    assert result.sources[0] == ("sa", "yd:87:1")
-    assert result.sources[1] == ("gemara", "chulin:115b")
+    assert len(result.rule_blocks) == 1
+    block = result.rule_blocks[0]
+    assert block.sources is not None
+    assert len(block.sources) == 2
+    assert block.sources[0] == ("sa", "yd:87:1")
+    assert block.sources[1] == ("gemara", "chulin:115b")
 
 
 def test_parse_madrega_directive(parser):
-    """Parse madrega directive: @madrega(d_oraita)."""
-    source = "@madrega(d_oraita)"
+    """Parse madrega directive attaches to rule block."""
+    source = """
+    @rule(r_test)
+    @madrega(d_oraita)
+    """
     result = parser.parse(source)
 
     assert result is not None
-    assert result.madrega == "d_oraita"
+    assert len(result.rule_blocks) == 1
+    assert result.rule_blocks[0].madrega == "d_oraita"
+
+
+def test_parse_orphan_makor_warns(parser):
+    """@makor without preceding @rule produces a warning."""
+    source = '@makor([sa("yd:87:1")])'
+    result = parser.parse(source)
+    assert any("Orphan @makor" in w for w in result.warnings)
+    assert len(result.rule_blocks) == 0
+
+
+def test_parse_orphan_madrega_warns(parser):
+    """@madrega without preceding @rule produces a warning."""
+    source = "@madrega(d_oraita)"
+    result = parser.parse(source)
+    assert any("Orphan @madrega" in w for w in result.warnings)
+    assert len(result.rule_blocks) == 0
+
+
+def test_parse_multiple_rule_blocks(parser):
+    """Multiple @rule directives create multiple RuleBlock entries."""
+    source = """
+    @rule(r_one)
+    @makor([sa("yd:87:1")])
+    @madrega(d_oraita)
+
+    @rule(r_two)
+    @makor([sa("yd:87:1"), torah("shemot:34:26")])
+    @madrega(d_rabanan)
+    """
+    result = parser.parse(source)
+    assert len(result.rule_blocks) == 2
+    assert result.rule_blocks[0].rule_id == "r_one"
+    assert result.rule_blocks[0].madrega == "d_oraita"
+    assert len(result.rule_blocks[0].sources) == 1
+    assert result.rule_blocks[1].rule_id == "r_two"
+    assert result.rule_blocks[1].madrega == "d_rabanan"
+    assert len(result.rule_blocks[1].sources) == 2
+
+
+def test_parse_duplicate_world_warning(parser):
+    """Multiple @world directives produce a warning."""
+    source = """
+    @world(mechaber)
+    @world(rema)
+    """
+    result = parser.parse(source)
+    assert result.world == "rema"
+    assert any("Multiple @world" in w for w in result.warnings)
+
+
+def test_parse_duplicate_rule_id_warning(parser):
+    """Duplicate @rule IDs produce a warning."""
+    source = """
+    @rule(r_same)
+    @makor([sa("yd:87:1")])
+    @rule(r_same)
+    @makor([sa("yd:87:2")])
+    """
+    result = parser.parse(source)
+    assert len(result.rule_blocks) == 2
+    assert any("Duplicate @rule ID" in w for w in result.warnings)
+
+
+def test_parse_duplicate_makor_in_block_warning(parser):
+    """Duplicate @makor within a @rule block produces a warning."""
+    source = """
+    @rule(r_one)
+    @makor([sa("yd:87:1")])
+    @makor([rema("yd:87:2")])
+    """
+    result = parser.parse(source)
+    assert any("Duplicate @makor" in w for w in result.warnings)
+    # Last one wins
+    assert result.rule_blocks[0].sources[0] == ("rema", "yd:87:2")
+
+
+def test_parse_duplicate_madrega_in_block_warning(parser):
+    """Duplicate @madrega within a @rule block produces a warning."""
+    source = """
+    @rule(r_one)
+    @madrega(d_oraita)
+    @madrega(d_rabanan)
+    """
+    result = parser.parse(source)
+    assert any("Duplicate @madrega" in w for w in result.warnings)
+    assert result.rule_blocks[0].madrega == "d_rabanan"
+
+
+def test_parse_rule_block_first_rule_idx(parser):
+    """first_rule_idx tracks where each block's ASP rules start."""
+    source = """
+    @rule(r_one)
+    foo(x) :- bar(x).
+
+    @rule(r_two)
+    baz(x) :- qux(x).
+    """
+    result = parser.parse(source)
+    assert result.rule_blocks[0].first_rule_idx == 0
+    assert result.rule_blocks[1].first_rule_idx == 1
 
 
 def test_parse_negation(parser):

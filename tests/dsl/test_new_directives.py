@@ -161,8 +161,9 @@ class TestParserNewDirectives:
         parser = HLLParser()
         result = parser.parse(source)
         assert result.world == "mechaber"
-        assert result.rule_id == "r_fish_dairy"
-        assert len(result.sources) == 1
+        assert len(result.rule_blocks) == 1
+        assert result.rule_blocks[0].rule_id == "r_fish_dairy"
+        assert len(result.rule_blocks[0].sources) == 1
         assert len(result.encoding_notes) == 1
         assert len(result.shows) == 1
         assert len(result.facts) == 1

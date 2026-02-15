@@ -22,12 +22,14 @@ constraint  := ":-" body "."
 
 ### @world Directive
 
-Specifies the target world for subsequent rules.
+Specifies the target world for all rules in this file. File-level (one per file).
 
 **Syntax:**
 ```
 @world(world_name)
 ```
+
+**Warning:** Multiple `@world` directives in one file produce a parser warning; only the last one takes effect.
 
 **Valid Worlds:**
 - `base` - Universal Shulchan Aruch
@@ -48,12 +50,14 @@ asserts(mechaber, issur(achiila, M, d_oraita)) :-
 
 ### @rule Directive
 
-Declares a unique rule identifier for source tracking.
+Opens a new **block-scoped** metadata context. Subsequent `@makor` and `@madrega` directives attach to this block. Multiple `@rule` blocks per file are fully supported.
 
 **Syntax:**
 ```
 @rule(rule_id)
 ```
+
+**Block Scoping:** Each `@rule` opens a new block that extends until the next `@rule` or end of file. All `@makor` and `@madrega` directives between two `@rule` directives belong to the first block.
 
 **Rule ID Convention (Topic-based naming):**
 ```
@@ -67,19 +71,33 @@ Common prefixes:
 
 **Examples:**
 ```prolog
+% Single rule block
 @rule(r_bb_beheima_achiila)
-@rule(r_bb_dag_sakana)
-@rule(r_bitul_shishim)
+@makor([sa("yd:87:1")])
+@madrega(d_oraita)
+asserts(base, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+
+% Multiple rule blocks in one file
+@rule(r_bb_beheima_bishul)
+@makor([sa("yd:87:1"), torah("shemot:34:26")])
+@madrega(d_oraita)
+asserts(base, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M).
 ```
+
+**Warnings:**
+- Duplicate `@rule` IDs → parser warning (both blocks kept, but trace IDs become ambiguous)
+- `@makor`/`@madrega` without preceding `@rule` → orphan warning (data is dropped)
 
 ### @makor Directive
 
-Attaches source citations to a rule.
+Attaches source citations to the current `@rule` block. Must appear after a `@rule` directive.
 
 **Syntax:**
 ```
 @makor([source1, source2, ...])
 ```
+
+**Warning:** Duplicate `@makor` within the same `@rule` block produces a parser warning; only the last one takes effect.
 
 **Source Types:**
 ```prolog
@@ -109,7 +127,7 @@ yalkut_yosef("...")     % Yalkut Yosef
 
 ### @madrega Directive
 
-Specifies the normative level of a rule.
+Specifies the normative level of the current `@rule` block. Must appear after a `@rule` directive.
 
 **Syntax:**
 ```
@@ -126,8 +144,11 @@ chumra      % Stringency (optional)
 
 **Example:**
 ```prolog
+@rule(r_bb_beheima_achiila)
 @madrega(d_oraita)
 ```
+
+**Warning:** Duplicate `@madrega` within the same `@rule` block produces a parser warning; only the last one takes effect.
 
 ### @sort Directive
 
@@ -718,14 +739,26 @@ Control output visibility:
 
 ### Pattern 1: Universal Rule (Base World)
 
+Using directives (recommended):
 ```prolog
-% Rule metadata (topic-based naming: r_bb_* for basar bechalav)
+@world(base)
+
+@rule(r_bb_beheima_achiila)
+@makor([sa("yd:87:1")])
+@madrega(d_oraita)
+
+% Rule - applies to all worlds via inheritance
+asserts(base, issur(achiila, M, d_oraita)) :-
+    is_beheima_chalav_mixture(M).
+```
+
+Equivalent using raw ASP predicates:
+```prolog
 rule(r_bb_beheima_achiila).
 makor(r_bb_beheima_achiila, sa("yd:87:1")).
 madrega(r_bb_beheima_achiila, d_oraita).
 scope(r_bb_beheima_achiila, base).
 
-% Rule - applies to all worlds via inheritance
 asserts(base, issur(achiila, M, d_oraita)) :-
     is_beheima_chalav_mixture(M).
 ```
@@ -796,10 +829,10 @@ machloket(dag_chalav, mechaber, rema, M) :-
 
 Every rule encoding a normative statement MUST have:
 
-1. `rule(r_id)` declaration
-2. At least one `makor(r_id, source)` fact
-3. `madrega(r_id, level)` for issur/heter/chiyuv rules
-4. `scope(r_id, world)` for world-specific rules
+1. `rule(r_id)` declaration — via `@rule(r_id)` directive or raw `rule(r_id).` fact
+2. At least one source citation — via `@makor([...])` directive or raw `makor(r_id, source).` fact
+3. Normative level — via `@madrega(level)` directive or raw `madrega(r_id, level).` fact
+4. `scope(r_id, world)` for world-specific rules — auto-generated from `@world` + `@rule`, or raw `scope(r_id, world).` fact
 
 ### Predicate Arity Requirements
 

@@ -269,3 +269,31 @@ def test_compile_comparison_numeric():
     normalized = Normalizer().normalize(ast)
     asp = ASPEmitter().emit(normalized)
     assert "H < 24" in asp
+
+
+def test_compile_multi_rule_file():
+    """End-to-end: multi-rule file compiles with all metadata preserved."""
+    source = """
+    @world(mechaber)
+
+    @rule(r_bb_achiila)
+    @makor([sa("yd:87:1")])
+    @madrega(d_oraita)
+    asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+
+    @rule(r_bb_bishul)
+    @makor([sa("yd:87:1")])
+    @madrega(d_oraita)
+    asserts(mechaber, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+
+    @rule(r_bb_hanaah)
+    @makor([sa("yd:87:1")])
+    @madrega(d_oraita)
+    asserts(mechaber, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+    """
+    result = compile_hll(source, skip_type_check=True)
+    for rule_id in ["r_bb_achiila", "r_bb_bishul", "r_bb_hanaah"]:
+        assert f"rule({rule_id})." in result
+        assert f"scope({rule_id}, mechaber)." in result
+        assert f'makor({rule_id}, sa("yd:87:1")).' in result
+        assert f"madrega({rule_id}, d_oraita)." in result

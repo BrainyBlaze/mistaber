@@ -200,6 +200,21 @@ class ConstraintDirective:
 
 
 @dataclass
+class RuleBlock:
+    """A @rule metadata block with associated @makor and @madrega.
+
+    Each @rule directive in a file opens a new block. Subsequent
+    @makor and @madrega attach to that block. first_rule_idx marks
+    the index into ParseResult.rules where this block's ASP rules start.
+    """
+
+    rule_id: str
+    sources: Optional[List[Tuple[str, str]]] = None
+    madrega: Optional[str] = None
+    first_rule_idx: int = 0
+
+
+@dataclass
 class ParseResult:
     """Result of parsing HLL source code."""
 
@@ -207,10 +222,7 @@ class ParseResult:
     rules: List[Rule] = field(default_factory=list)
     constraints: List[Constraint] = field(default_factory=list)
     world: Optional[str] = None
-    rule_id: Optional[str] = None
-    sources: Optional[List[Tuple[str, str]]] = None
-    madrega: Optional[str] = None
-    # New declaration directives
+    rule_blocks: List["RuleBlock"] = field(default_factory=list)
     declares: List[DeclareDirective] = field(default_factory=list)
     sorts: List[SortDirective] = field(default_factory=list)
     subsorts: List[SubsortDirective] = field(default_factory=list)
@@ -222,6 +234,7 @@ class ParseResult:
     shows: List[ShowDirective] = field(default_factory=list)
     encoding_notes: List[EncodingNoteDirective] = field(default_factory=list)
     constraint_defs: List[ConstraintDirective] = field(default_factory=list)
+    warnings: List[str] = field(default_factory=list)
 
 
 def _kv_pairs_to_dict(kv_pairs: list) -> Dict[str, Any]:
@@ -242,9 +255,6 @@ class HLLTransformer(Transformer):
         self.rules = []
         self.constraints = []
         self.world = None
-        self.rule_id = None
-        self.sources = []
-        self.madrega = None
         self.declares = []
         self.sort_directives = []
         self.subsorts = []
@@ -256,17 +266,33 @@ class HLLTransformer(Transformer):
         self.shows = []
         self.encoding_notes = []
         self.constraint_defs = []
+        self.rule_blocks: List[RuleBlock] = []
+        self._current_block: Optional[RuleBlock] = None
+        self._warnings: List[str] = []
+        self._world_count = 0
 
     def start(self, items):
         """Process the top-level start rule."""
+        warnings = list(self._warnings)
+        if self._world_count > 1:
+            warnings.append(
+                "Multiple @world directives found; only the last one takes effect. "
+                "Use a single @world per file."
+            )
+        seen_ids: set = set()
+        for block in self.rule_blocks:
+            if block.rule_id in seen_ids:
+                warnings.append(
+                    f"Duplicate @rule ID '{block.rule_id}' — each rule block must have a unique ID."
+                )
+            seen_ids.add(block.rule_id)
+
         return ParseResult(
             facts=self.facts,
             rules=self.rules,
             constraints=self.constraints,
             world=self.world,
-            rule_id=self.rule_id,
-            sources=self.sources if self.sources else None,
-            madrega=self.madrega,
+            rule_blocks=self.rule_blocks,
             declares=self.declares,
             sorts=self.sort_directives,
             subsorts=self.subsorts,
@@ -278,28 +304,51 @@ class HLLTransformer(Transformer):
             shows=self.shows,
             encoding_notes=self.encoding_notes,
             constraint_defs=self.constraint_defs,
+            warnings=warnings,
         )
 
     # ── Original directives ───────────────────────────────────────
 
     def world_directive(self, items):
         """Process world directive: @world(identifier)."""
+        self._world_count += 1
         self.world = str(items[0])
         return None
 
     def rule_directive(self, items):
-        """Process rule directive: @rule(identifier)."""
-        self.rule_id = str(items[0])
+        """Process @rule(identifier). Opens a new metadata block."""
+        block = RuleBlock(
+            rule_id=str(items[0]),
+            first_rule_idx=len(self.rules),
+        )
+        self.rule_blocks.append(block)
+        self._current_block = block
         return None
 
     def makor_directive(self, items):
-        """Process makor directive: @makor([source_list])."""
-        self.sources = items[0]
+        """Process @makor([source_list]). Attaches to current rule block."""
+        if self._current_block is None:
+            self._warnings.append("Orphan @makor directive: no preceding @rule to attach to.")
+            return None
+        if self._current_block.sources is not None:
+            self._warnings.append(
+                f"Duplicate @makor in @rule({self._current_block.rule_id}); "
+                f"only the last one takes effect."
+            )
+        self._current_block.sources = items[0]
         return None
 
     def madrega_directive(self, items):
-        """Process madrega directive: @madrega(identifier)."""
-        self.madrega = str(items[0])
+        """Process @madrega(identifier). Attaches to current rule block."""
+        if self._current_block is None:
+            self._warnings.append("Orphan @madrega directive: no preceding @rule to attach to.")
+            return None
+        if self._current_block.madrega is not None:
+            self._warnings.append(
+                f"Duplicate @madrega in @rule({self._current_block.rule_id}); "
+                f"only the last one takes effect."
+            )
+        self._current_block.madrega = str(items[0])
         return None
 
     def source_list(self, items):

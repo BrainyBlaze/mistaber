@@ -652,10 +652,10 @@ world_parent(sefardi_yo, mechaber).
 
 %% Interpretation metadata
 %% interpretation_source(Commentator, RuleId, SourceFile)
-interpretation_source(shach, r_bb_dag_sakana, "/home/dev/projects/mistaber/.worktrees/directive-enforcement/mistaber/dsl/interpretations/shach.hll").
-interpretation_source(shach, r_bitul_shishim, "/home/dev/projects/mistaber/.worktrees/directive-enforcement/mistaber/dsl/interpretations/shach.hll").
-interpretation_source(taz, r_bb_dag_sakana, "/home/dev/projects/mistaber/.worktrees/directive-enforcement/mistaber/dsl/interpretations/taz.hll").
-interpretation_source(taz, r_bitul_shishim, "/home/dev/projects/mistaber/.worktrees/directive-enforcement/mistaber/dsl/interpretations/taz.hll").
+interpretation_source(shach, r_bb_dag_sakana, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll").
+interpretation_source(shach, r_bitul_shishim, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll").
+interpretation_source(taz, r_bb_dag_sakana, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll").
+interpretation_source(taz, r_bitul_shishim, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll").
 
 %% Constraint definitions (manual -- see ontology/schema/)
 %% constraint_def/3 facts should be added to ontology/schema/constraints.lp
