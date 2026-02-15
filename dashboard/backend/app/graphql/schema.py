@@ -5,6 +5,7 @@ from typing import List, Optional
 
 import strawberry
 from graphql import GraphQLError
+from strawberry.extensions import SchemaExtension
 from strawberry.types import Info
 
 from app.graphql.resolvers.auth import resolve_login, resolve_me, resolve_register
@@ -44,7 +45,6 @@ from app.graphql.resolvers.session_tests import (
 from app.graphql.resolvers.session_tests import (
     run_session_test as _run_session_test,
 )
-from app.graphql.subscriptions import Subscription
 from app.graphql.types.auth import AuthPayload, RegisterResult
 from app.graphql.types.auth import User as AuthUser
 from app.graphql.types.corpus import CorpusCoverage
@@ -462,4 +462,20 @@ class Mutation:
         return True
 
 
-schema = strawberry.Schema(query=Query, mutation=Mutation, subscription=Subscription)
+class IntrospectionControl(SchemaExtension):
+    """Block GraphQL introspection for unauthenticated requests."""
+
+    def on_operation(self):
+        query = self.execution_context.query or ""
+        if "__schema" in query or "__type" in query:
+            context = self.execution_context.context or {}
+            if not context.get("token"):
+                raise GraphQLError("Authentication required for introspection")
+        yield
+
+
+schema = strawberry.Schema(
+    query=Query,
+    mutation=Mutation,
+    extensions=[IntrospectionControl],
+)

@@ -4,27 +4,21 @@ import {
   TooltipTrigger,
   TooltipContent,
 } from "@/components/ui/tooltip";
-import { Maximize2, ZoomIn, ZoomOut, RotateCcw, Download } from "lucide-react";
+import { Maximize2, RotateCcw, Download } from "lucide-react";
 
 interface OntologyToolbarProps {
   onFitView: () => void;
   onResetLayout: () => void;
-  onZoomIn: () => void;
-  onZoomOut: () => void;
   onExportSvg: () => void;
 }
 
 export function OntologyToolbar({
   onFitView,
   onResetLayout,
-  onZoomIn,
-  onZoomOut,
   onExportSvg,
 }: OntologyToolbarProps) {
   const buttons = [
     { icon: Maximize2, label: "Fit to view", onClick: onFitView },
-    { icon: ZoomIn, label: "Zoom in", onClick: onZoomIn },
-    { icon: ZoomOut, label: "Zoom out", onClick: onZoomOut },
     { icon: RotateCcw, label: "Reset layout", onClick: onResetLayout },
     { icon: Download, label: "Export SVG", onClick: onExportSvg },
   ];

@@ -50,3 +50,24 @@ def test_execute_query_requires_auth():
     )
     assert result.errors is not None
     assert "Authentication required" in str(result.errors[0])
+
+
+def test_introspection_blocked_without_auth():
+    """Unauthenticated introspection queries are rejected."""
+    from app.graphql.schema import schema
+
+    result = schema.execute_sync("{ __schema { queryType { name } } }")
+    assert result.errors is not None
+    assert "Authentication required" in str(result.errors[0])
+
+
+def test_introspection_allowed_with_auth():
+    """Authenticated introspection queries succeed."""
+    from app.graphql.schema import schema
+
+    result = schema.execute_sync(
+        "{ __schema { queryType { name } } }",
+        context_value={"token": "valid", "current_user": None},
+    )
+    assert result.errors is None
+    assert result.data["__schema"]["queryType"]["name"] == "Query"

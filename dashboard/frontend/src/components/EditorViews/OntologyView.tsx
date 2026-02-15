@@ -53,14 +53,6 @@ export function OntologyView() {
     setForceKey((k) => k + 1);
   }, []);
 
-  const handleZoomIn = useCallback(() => {
-    // TODO: expose zoom API from ForceGraph
-  }, []);
-
-  const handleZoomOut = useCallback(() => {
-    // TODO: expose zoom API from ForceGraph
-  }, []);
-
   const handleExportSvg = useCallback(() => {
     if (!containerRef.current) return;
     const svg = containerRef.current.querySelector("svg");
@@ -94,8 +86,6 @@ export function OntologyView() {
           <OntologyToolbar
             onFitView={handleFitView}
             onResetLayout={handleResetLayout}
-            onZoomIn={handleZoomIn}
-            onZoomOut={handleZoomOut}
             onExportSvg={handleExportSvg}
           />
         </div>
