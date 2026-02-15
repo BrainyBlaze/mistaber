@@ -44,13 +44,12 @@ def test_session_workflow():
     import uuid
     from unittest.mock import MagicMock, patch
 
-    from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-    from sqlalchemy.pool import StaticPool
-
     from app.db.database import Base
     from app.db.models import User
     from app.main import app
     from app.utils.security import create_access_token, hash_password
+    from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+    from sqlalchemy.pool import StaticPool
 
     # Use a fresh in-memory DB with StaticPool to share connections
     test_engine = create_async_engine(
@@ -59,9 +58,7 @@ def test_session_workflow():
         connect_args={"check_same_thread": False},
         poolclass=StaticPool,
     )
-    TestSessionLocal = async_sessionmaker(
-        test_engine, class_=AsyncSession, expire_on_commit=False
-    )
+    TestSessionLocal = async_sessionmaker(test_engine, class_=AsyncSession, expire_on_commit=False)
 
     async def _setup():
         async with test_engine.begin() as conn:
@@ -97,11 +94,12 @@ def test_session_workflow():
     mock_result.worktree_path = "/tmp/test-worktree"
     mock_result.error = None
 
-    with patch("app.graphql.resolvers.session.create_session_worktree", return_value=mock_result), \
-         patch("app.db.database.AsyncSessionLocal", TestSessionLocal), \
-         patch("app.graphql.resolvers.session.AsyncSessionLocal", TestSessionLocal), \
-         patch("app.api.session_state.AsyncSessionLocal", TestSessionLocal):
-
+    with (
+        patch("app.graphql.resolvers.session.create_session_worktree", return_value=mock_result),
+        patch("app.db.database.AsyncSessionLocal", TestSessionLocal),
+        patch("app.graphql.resolvers.session.AsyncSessionLocal", TestSessionLocal),
+        patch("app.api.session_state.AsyncSessionLocal", TestSessionLocal),
+    ):
         client = TestClient(app)
 
         # 2. Create session (with auth header)
