@@ -351,11 +351,24 @@ class ValidationRunner:
                 world = case.get("world", "base")
                 try:
                     cmd = [
-                        "python", "-m", "mistaber", "--ontology", str(self.ontology_path),
-                        "analyze", "-", "--world", world, "--format", "json",
+                        "python",
+                        "-m",
+                        "mistaber",
+                        "--ontology",
+                        str(self.ontology_path),
+                        "analyze",
+                        "-",
+                        "--world",
+                        world,
+                        "--format",
+                        "json",
                     ]
                     proc = subprocess.run(
-                        cmd, input=facts, capture_output=True, text=True, timeout=30,
+                        cmd,
+                        input=facts,
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
                     )
                     if proc.returncode != 0:
                         failed += 1
@@ -363,9 +376,7 @@ class ValidationRunner:
                     output = json.loads(proc.stdout) if proc.stdout.strip() else {}
                     atoms = output.get("atoms", [])
                     # Check all expected atoms are present
-                    all_found = all(
-                        any(exp in a for a in atoms) for exp in expected
-                    )
+                    all_found = all(any(exp in a for a in atoms) for exp in expected)
                     if all_found:
                         passed += 1
                     else:
@@ -375,7 +386,9 @@ class ValidationRunner:
 
             behavioral[category] = {"passed": passed, "failed": failed, "skipped": 0}
             status = "✅" if failed == 0 else "❌"
-            print(f"  {category.replace('_', ' ').title()}: {status} {passed} passed, {failed} failed")
+            print(
+                f"  {category.replace('_', ' ').title()}: {status} {passed} passed, {failed} failed"
+            )
 
         # Machloket verification (check if disputes are declared)
         machloket_cases = scenarios.get("machloket", [])
@@ -393,7 +406,9 @@ class ValidationRunner:
             try:
                 proc = subprocess.run(
                     ["python", "-m", "pytest", str(pytest_file), "-v", "--tb=short"],
-                    capture_output=True, text=True, timeout=60,
+                    capture_output=True,
+                    text=True,
+                    timeout=60,
                 )
                 # Parse pytest output for pass/fail counts
                 reg_passed = proc.stdout.count(" PASSED")
