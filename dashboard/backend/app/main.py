@@ -155,8 +155,18 @@ async def _handle_terminal_websocket(websocket: WebSocket, terminal_id: str):
 
 
 @app.websocket("/ws/terminal")
-async def terminal_websocket(websocket: WebSocket):
-    """WebSocket endpoint for shared terminal."""
+async def terminal_websocket(websocket: WebSocket, token: Optional[str] = None):
+    """WebSocket endpoint for shared terminal (requires authentication)."""
+    if not token:
+        await websocket.close(code=4001, reason="Token required")
+        return
+
+    async with AsyncSessionLocal() as db:
+        user = await get_user_from_token(db, token)
+        if not user:
+            await websocket.close(code=4001, reason="Invalid token")
+            return
+
     await websocket.accept()
 
     terminal_id = "shared-terminal"
