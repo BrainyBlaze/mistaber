@@ -1,25 +1,20 @@
 // dashboard/frontend/src/components/layout/IDELayout.tsx
-import { useState, useEffect, useRef, type ReactNode } from 'react'
-import {
-  Panel,
-  Group,
-  Separator,
-  usePanelRef,
-} from 'react-resizable-panels'
-import { ActivityBar, type PanelId } from './ActivityBar'
-import { cn } from '@/lib/utils'
+import { useState, useEffect, useRef, type ReactNode } from "react";
+import { Panel, Group, Separator, usePanelRef } from "react-resizable-panels";
+import { ActivityBar, type PanelId } from "./ActivityBar";
+import { cn } from "@/lib/utils";
 
 interface IDELayoutProps {
-  sidebarContent: Partial<Record<PanelId, ReactNode>>
-  editor: ReactNode
-  terminal: ReactNode
-  header?: ReactNode
-  statusBar?: ReactNode
-  terminalCollapsed?: boolean
-  terminalMaximized?: boolean
-  activePanel?: PanelId
-  onPanelChange?: (panel: PanelId) => void
-  onSettingsClick?: () => void
+  sidebarContent: Partial<Record<PanelId, ReactNode>>;
+  editor: ReactNode;
+  terminal: ReactNode;
+  header?: ReactNode;
+  statusBar?: ReactNode;
+  terminalCollapsed?: boolean;
+  terminalMaximized?: boolean;
+  activePanel?: PanelId;
+  onPanelChange?: (panel: PanelId) => void;
+  onSettingsClick?: () => void;
 }
 
 export function IDELayout({
@@ -34,58 +29,58 @@ export function IDELayout({
   onPanelChange,
   onSettingsClick,
 }: IDELayoutProps) {
-  const [internalActivePanel, setInternalActivePanel] = useState<PanelId | null>('explorer')
-  const activePanel = controlledActivePanel ?? internalActivePanel
-  const [sidebarVisible, setSidebarVisible] = useState(true)
-  const terminalPanelRef = usePanelRef()
-  const sidebarPanelRef = usePanelRef()
+  const [internalActivePanel, setInternalActivePanel] =
+    useState<PanelId | null>("explorer");
+  const activePanel = controlledActivePanel ?? internalActivePanel;
+  const [sidebarVisible, setSidebarVisible] = useState(true);
+  const terminalPanelRef = usePanelRef();
+  const sidebarPanelRef = usePanelRef();
 
   // Sync terminal collapsed state with panel (skip initial mount)
-  const terminalInitialized = useRef(false)
+  const terminalInitialized = useRef(false);
   useEffect(() => {
     if (!terminalInitialized.current) {
-      terminalInitialized.current = true
-      return
+      terminalInitialized.current = true;
+      return;
     }
     if (terminalPanelRef.current) {
       if (terminalCollapsed) {
-        terminalPanelRef.current.collapse()
+        terminalPanelRef.current.collapse();
       } else {
-        terminalPanelRef.current.expand()
+        terminalPanelRef.current.expand();
       }
     }
-  }, [terminalCollapsed])
+  }, [terminalCollapsed]);
 
   // Sync sidebar visibility with panel (skip initial mount)
-  const sidebarInitialized = useRef(false)
+  const sidebarInitialized = useRef(false);
   useEffect(() => {
     if (!sidebarInitialized.current) {
-      sidebarInitialized.current = true
-      return
+      sidebarInitialized.current = true;
+      return;
     }
     if (sidebarPanelRef.current) {
       if (sidebarVisible) {
-        sidebarPanelRef.current.expand()
+        sidebarPanelRef.current.expand();
       } else {
-        sidebarPanelRef.current.collapse()
+        sidebarPanelRef.current.collapse();
       }
     }
-  }, [sidebarVisible])
-
+  }, [sidebarVisible]);
 
   const handlePanelChange = (panel: PanelId) => {
     if (activePanel === panel) {
       // Toggle sidebar visibility if clicking same panel
-      setSidebarVisible(!sidebarVisible)
+      setSidebarVisible(!sidebarVisible);
     } else {
       if (onPanelChange) {
-        onPanelChange(panel)
+        onPanelChange(panel);
       } else {
-        setInternalActivePanel(panel)
+        setInternalActivePanel(panel);
       }
-      setSidebarVisible(true)
+      setSidebarVisible(true);
     }
-  }
+  };
 
   return (
     <div className="h-screen flex flex-col bg-background">
@@ -116,29 +111,33 @@ export function IDELayout({
           </Panel>
           <Separator
             className={cn(
-              'w-1 bg-border hover:bg-primary/50 transition-colors cursor-col-resize',
-              'data-[separator=active]:bg-primary'
+              "w-1 bg-border hover:bg-primary/50 transition-colors cursor-col-resize",
+              "data-[separator=active]:bg-primary",
             )}
           />
 
           {/* Editor + Terminal Area */}
-          <Panel id="main" defaultSize="85%" className="relative overflow-hidden">
+          <Panel
+            id="main"
+            defaultSize="85%"
+            className="relative overflow-hidden"
+          >
             <Group id="editor-terminal" orientation="vertical">
               {/* Editor Panel - hidden when terminal maximized */}
               <Panel
                 id="editor"
                 defaultSize="70%"
                 minSize="10%"
-                className={cn(terminalMaximized && 'invisible')}
+                className={cn(terminalMaximized && "invisible")}
               >
                 {editor}
               </Panel>
 
               <Separator
                 className={cn(
-                  'h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize',
-                  'data-[separator=active]:bg-primary',
-                  terminalMaximized && 'hidden'
+                  "h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize",
+                  "data-[separator=active]:bg-primary",
+                  terminalMaximized && "hidden",
                 )}
               />
 
@@ -152,10 +151,12 @@ export function IDELayout({
                 collapsible
               >
                 {/* When maximized, terminal fills the main panel area only */}
-                <div className={cn(
-                  'h-full',
-                  terminalMaximized && 'absolute inset-0 z-50 bg-background'
-                )}>
+                <div
+                  className={cn(
+                    "h-full",
+                    terminalMaximized && "absolute inset-0 z-50 bg-background",
+                  )}
+                >
                   {terminal}
                 </div>
               </Panel>
@@ -166,5 +167,5 @@ export function IDELayout({
 
       {statusBar}
     </div>
-  )
+  );
 }

@@ -5,8 +5,8 @@
  * Useful for machine-readable exports that are also human-readable.
  */
 
-import yaml from "js-yaml"
-import { downloadFile } from "./download"
+import yaml from "js-yaml";
+import { downloadFile } from "./download";
 
 export function exportAsYAML(data: unknown, filename: string): void {
   const yamlString = yaml.dump(data, {
@@ -14,7 +14,10 @@ export function exportAsYAML(data: unknown, filename: string): void {
     lineWidth: 120,
     noRefs: true,
     sortKeys: true,
-  })
-  const blob = new Blob([yamlString], { type: "text/yaml;charset=utf-8" })
-  downloadFile(blob, filename.endsWith(".yaml") ? filename : `${filename}.yaml`)
+  });
+  const blob = new Blob([yamlString], { type: "text/yaml;charset=utf-8" });
+  downloadFile(
+    blob,
+    filename.endsWith(".yaml") ? filename : `${filename}.yaml`,
+  );
 }

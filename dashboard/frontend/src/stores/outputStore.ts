@@ -1,31 +1,31 @@
 // dashboard/frontend/src/stores/outputStore.ts
-import { create } from 'zustand'
+import { create } from "zustand";
 
 export interface OutputEntry {
-  id: string
-  timestamp: Date
-  type: 'query' | 'test' | 'build' | 'info' | 'error'
-  title: string
-  content: string
-  duration?: number
+  id: string;
+  timestamp: Date;
+  type: "query" | "test" | "build" | "info" | "error";
+  title: string;
+  content: string;
+  duration?: number;
 }
 
 export interface Problem {
-  id: string
-  severity: 'error' | 'warning' | 'info'
-  message: string
-  file?: string
-  line?: number
-  column?: number
+  id: string;
+  severity: "error" | "warning" | "info";
+  message: string;
+  file?: string;
+  line?: number;
+  column?: number;
 }
 
 interface OutputState {
-  entries: OutputEntry[]
-  problems: Problem[]
-  addEntry: (entry: Omit<OutputEntry, 'id' | 'timestamp'>) => void
-  addProblem: (problem: Omit<Problem, 'id'>) => void
-  clearEntries: () => void
-  clearProblems: () => void
+  entries: OutputEntry[];
+  problems: Problem[];
+  addEntry: (entry: Omit<OutputEntry, "id" | "timestamp">) => void;
+  addProblem: (problem: Omit<Problem, "id">) => void;
+  clearEntries: () => void;
+  clearProblems: () => void;
 }
 
 export const useOutputStore = create<OutputState>((set) => ({
@@ -47,4 +47,4 @@ export const useOutputStore = create<OutputState>((set) => ({
 
   clearEntries: () => set({ entries: [] }),
   clearProblems: () => set({ problems: [] }),
-}))
+}));

@@ -8,26 +8,26 @@
  * - World selection updates store state
  */
 
-import { render, screen, fireEvent, waitFor } from "@testing-library/react"
-import { describe, it, expect, vi, beforeEach } from "vitest"
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { WorldsPanel } from "./WorldsPanel"
-import * as useEngineModule from "@/hooks/useEngine"
-import type { WorldsResponse } from "@/lib/api"
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { WorldsPanel } from "./WorldsPanel";
+import * as useEngineModule from "@/hooks/useEngine";
+import type { WorldsResponse } from "@/lib/api";
 
 // Mock the useWorlds hook
 vi.mock("@/hooks/useEngine", () => ({
   useWorlds: vi.fn(),
-}))
+}));
 
 // Mock the dashboard store
-const mockSetCurrentWorld = vi.fn()
+const mockSetCurrentWorld = vi.fn();
 vi.mock("@/stores/dashboardStore", () => ({
   useDashboardStore: () => ({
     currentWorld: "mechaber",
     setCurrentWorld: mockSetCurrentWorld,
   }),
-}))
+}));
 
 const mockWorldsData: WorldsResponse = {
   worlds: [
@@ -56,7 +56,7 @@ const mockWorldsData: WorldsResponse = {
       override_count: 8,
     },
   ],
-}
+};
 
 function createWrapper() {
   const queryClient = new QueryClient({
@@ -65,16 +65,16 @@ function createWrapper() {
         retry: false,
       },
     },
-  })
+  });
   return ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  )
+  );
 }
 
 describe("WorldsPanel", () => {
   beforeEach(() => {
-    vi.clearAllMocks()
-  })
+    vi.clearAllMocks();
+  });
 
   describe("loading state", () => {
     it("renders loading skeletons when data is loading", () => {
@@ -84,14 +84,14 @@ describe("WorldsPanel", () => {
         isError: false,
         error: null,
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useWorlds>)
+      } as unknown as ReturnType<typeof useEngineModule.useWorlds>);
 
-      render(<WorldsPanel />, { wrapper: createWrapper() })
+      render(<WorldsPanel />, { wrapper: createWrapper() });
 
-      const skeletons = screen.getAllByTestId("world-skeleton")
-      expect(skeletons.length).toBeGreaterThan(0)
-    })
-  })
+      const skeletons = screen.getAllByTestId("world-skeleton");
+      expect(skeletons.length).toBeGreaterThan(0);
+    });
+  });
 
   describe("error state", () => {
     it("shows error message when API fails", () => {
@@ -101,12 +101,12 @@ describe("WorldsPanel", () => {
         isError: true,
         error: new Error("Network error"),
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useWorlds>)
+      } as unknown as ReturnType<typeof useEngineModule.useWorlds>);
 
-      render(<WorldsPanel />, { wrapper: createWrapper() })
+      render(<WorldsPanel />, { wrapper: createWrapper() });
 
-      expect(screen.getByText(/failed to load worlds/i)).toBeInTheDocument()
-    })
+      expect(screen.getByText(/failed to load worlds/i)).toBeInTheDocument();
+    });
 
     it("shows retry button on error", () => {
       vi.mocked(useEngineModule.useWorlds).mockReturnValue({
@@ -115,31 +115,33 @@ describe("WorldsPanel", () => {
         isError: true,
         error: new Error("Network error"),
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useWorlds>)
+      } as unknown as ReturnType<typeof useEngineModule.useWorlds>);
 
-      render(<WorldsPanel />, { wrapper: createWrapper() })
+      render(<WorldsPanel />, { wrapper: createWrapper() });
 
-      expect(screen.getByRole("button", { name: /retry/i })).toBeInTheDocument()
-    })
+      expect(
+        screen.getByRole("button", { name: /retry/i }),
+      ).toBeInTheDocument();
+    });
 
     it("calls refetch when retry button is clicked", async () => {
-      const mockRefetch = vi.fn()
+      const mockRefetch = vi.fn();
       vi.mocked(useEngineModule.useWorlds).mockReturnValue({
         data: undefined,
         isLoading: false,
         isError: true,
         error: new Error("Network error"),
         refetch: mockRefetch,
-      } as unknown as ReturnType<typeof useEngineModule.useWorlds>)
+      } as unknown as ReturnType<typeof useEngineModule.useWorlds>);
 
-      render(<WorldsPanel />, { wrapper: createWrapper() })
+      render(<WorldsPanel />, { wrapper: createWrapper() });
 
-      const retryButton = screen.getByRole("button", { name: /retry/i })
-      fireEvent.click(retryButton)
+      const retryButton = screen.getByRole("button", { name: /retry/i });
+      fireEvent.click(retryButton);
 
-      expect(mockRefetch).toHaveBeenCalledTimes(1)
-    })
-  })
+      expect(mockRefetch).toHaveBeenCalledTimes(1);
+    });
+  });
 
   describe("success state", () => {
     beforeEach(() => {
@@ -149,44 +151,44 @@ describe("WorldsPanel", () => {
         isError: false,
         error: null,
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useWorlds>)
-    })
+      } as unknown as ReturnType<typeof useEngineModule.useWorlds>);
+    });
 
     it("renders all worlds from API response", () => {
-      render(<WorldsPanel />, { wrapper: createWrapper() })
+      render(<WorldsPanel />, { wrapper: createWrapper() });
 
-      expect(screen.getByText("w_mechaber")).toBeInTheDocument()
-      expect(screen.getByText("w_rama")).toBeInTheDocument()
-      expect(screen.getByText("w_shach")).toBeInTheDocument()
-    })
+      expect(screen.getByText("w_mechaber")).toBeInTheDocument();
+      expect(screen.getByText("w_rama")).toBeInTheDocument();
+      expect(screen.getByText("w_shach")).toBeInTheDocument();
+    });
 
     it("displays assertion counts for each world", () => {
-      render(<WorldsPanel />, { wrapper: createWrapper() })
+      render(<WorldsPanel />, { wrapper: createWrapper() });
 
-      expect(screen.getByText("(47)")).toBeInTheDocument()
-      expect(screen.getByText("(52)")).toBeInTheDocument()
-      expect(screen.getByText("(38)")).toBeInTheDocument()
-    })
+      expect(screen.getByText("(47)")).toBeInTheDocument();
+      expect(screen.getByText("(52)")).toBeInTheDocument();
+      expect(screen.getByText("(38)")).toBeInTheDocument();
+    });
 
     it("renders radio buttons for world selection", () => {
-      render(<WorldsPanel />, { wrapper: createWrapper() })
+      render(<WorldsPanel />, { wrapper: createWrapper() });
 
-      const radioButtons = screen.getAllByRole("radio")
-      expect(radioButtons).toHaveLength(3)
-    })
+      const radioButtons = screen.getAllByRole("radio");
+      expect(radioButtons).toHaveLength(3);
+    });
 
     it("calls setCurrentWorld when a world is selected", async () => {
-      render(<WorldsPanel />, { wrapper: createWrapper() })
+      render(<WorldsPanel />, { wrapper: createWrapper() });
 
-      const ramaOption = screen.getByText("w_rama")
-      fireEvent.click(ramaOption)
+      const ramaOption = screen.getByText("w_rama");
+      fireEvent.click(ramaOption);
 
       await waitFor(() => {
-        expect(mockSetCurrentWorld).toHaveBeenCalledWith("rama")
-        expect(mockSetCurrentWorld).toHaveBeenCalledTimes(1)
-      })
-    })
-  })
+        expect(mockSetCurrentWorld).toHaveBeenCalledWith("rama");
+        expect(mockSetCurrentWorld).toHaveBeenCalledTimes(1);
+      });
+    });
+  });
 
   describe("empty state", () => {
     it("handles empty worlds array gracefully", () => {
@@ -196,11 +198,11 @@ describe("WorldsPanel", () => {
         isError: false,
         error: null,
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useWorlds>)
+      } as unknown as ReturnType<typeof useEngineModule.useWorlds>);
 
-      render(<WorldsPanel />, { wrapper: createWrapper() })
+      render(<WorldsPanel />, { wrapper: createWrapper() });
 
-      expect(screen.getByText(/no worlds available/i)).toBeInTheDocument()
-    })
-  })
-})
+      expect(screen.getByText(/no worlds available/i)).toBeInTheDocument();
+    });
+  });
+});

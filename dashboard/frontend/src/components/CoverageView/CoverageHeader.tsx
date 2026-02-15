@@ -1,27 +1,39 @@
-import { BarChart3, RefreshCw, FileJson, FileText, Download, Circle, AlertCircle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
-import { cn } from '@/lib/utils'
+import {
+  BarChart3,
+  RefreshCw,
+  FileJson,
+  FileText,
+  Download,
+  Circle,
+  AlertCircle,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 
 // =============================================================================
 // Types
 // =============================================================================
 
 export interface CoverageStats {
-  total: number
-  encoded: number
-  approved: number
-  inReview: number
-  inProgress: number
-  notStarted: number
+  total: number;
+  encoded: number;
+  approved: number;
+  inReview: number;
+  inProgress: number;
+  notStarted: number;
 }
 
 export interface CoverageHeaderProps {
-  stats: CoverageStats
-  lastUpdated?: Date
-  onRefresh?: () => void
-  onExport?: (format: 'json' | 'pdf' | 'yaml') => void
-  isRefreshing?: boolean
+  stats: CoverageStats;
+  lastUpdated?: Date;
+  onRefresh?: () => void;
+  onExport?: (format: "json" | "pdf" | "yaml") => void;
+  isRefreshing?: boolean;
 }
 
 // =============================================================================
@@ -32,12 +44,12 @@ export interface CoverageHeaderProps {
  * Status colors as defined in the design spec.
  */
 const STATUS_COLORS = {
-  approved: '#22c55e',     // green-500
-  inReview: '#a855f7',     // purple-500
-  inProgress: '#f59e0b',   // amber-500
-  queued: '#3b82f6',       // blue-500 (outline)
-  notStarted: '#374151',   // gray-700
-} as const
+  approved: "#22c55e", // green-500
+  inReview: "#a855f7", // purple-500
+  inProgress: "#f59e0b", // amber-500
+  queued: "#3b82f6", // blue-500 (outline)
+  notStarted: "#374151", // gray-700
+} as const;
 
 // =============================================================================
 // Helpers
@@ -47,31 +59,31 @@ const STATUS_COLORS = {
  * Calculate the encoded percentage from stats.
  */
 function calculatePercentage(stats: CoverageStats): number {
-  if (stats.total === 0) return 0
-  return (stats.encoded / stats.total) * 100
+  if (stats.total === 0) return 0;
+  return (stats.encoded / stats.total) * 100;
 }
 
 /**
  * Format a date as relative time (e.g., "2h ago", "3d ago").
  */
 function formatRelativeTime(date: Date): string {
-  const now = new Date()
-  const diffMs = now.getTime() - date.getTime()
-  const diffSeconds = Math.floor(diffMs / 1000)
-  const diffMinutes = Math.floor(diffSeconds / 60)
-  const diffHours = Math.floor(diffMinutes / 60)
-  const diffDays = Math.floor(diffHours / 24)
+  const now = new Date();
+  const diffMs = now.getTime() - date.getTime();
+  const diffSeconds = Math.floor(diffMs / 1000);
+  const diffMinutes = Math.floor(diffSeconds / 60);
+  const diffHours = Math.floor(diffMinutes / 60);
+  const diffDays = Math.floor(diffHours / 24);
 
   if (diffDays > 0) {
-    return `${diffDays}d ago`
+    return `${diffDays}d ago`;
   }
   if (diffHours > 0) {
-    return `${diffHours}h ago`
+    return `${diffHours}h ago`;
   }
   if (diffMinutes > 0) {
-    return `${diffMinutes}m ago`
+    return `${diffMinutes}m ago`;
   }
-  return 'just now'
+  return "just now";
 }
 
 /**
@@ -79,7 +91,7 @@ function formatRelativeTime(date: Date): string {
  * Gradient: red (0%) -> amber (50%) -> green (100%)
  */
 function getProgressGradient(): string {
-  return 'linear-gradient(to right, #ef4444, #f59e0b 50%, #22c55e)'
+  return "linear-gradient(to right, #ef4444, #f59e0b 50%, #22c55e)";
 }
 
 // =============================================================================
@@ -87,22 +99,22 @@ function getProgressGradient(): string {
 // =============================================================================
 
 interface StatBadgeProps {
-  label: string
-  count: number
-  color: string
-  outline?: boolean
+  label: string;
+  count: number;
+  color: string;
+  outline?: boolean;
 }
 
 function StatBadge({ label, count, color, outline = false }: StatBadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium',
-        outline ? 'border' : ''
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium",
+        outline ? "border" : "",
       )}
       style={{
-        backgroundColor: outline ? 'transparent' : `${color}20`,
-        borderColor: outline ? color : 'transparent',
+        backgroundColor: outline ? "transparent" : `${color}20`,
+        borderColor: outline ? color : "transparent",
         color: color,
       }}
     >
@@ -112,40 +124,47 @@ function StatBadge({ label, count, color, outline = false }: StatBadgeProps) {
       />
       {count} {label}
     </span>
-  )
+  );
 }
 
 interface SyncIndicatorProps {
-  status: 'synced' | 'syncing' | 'error'
-  lastUpdated?: Date
-  onRefresh?: () => void
-  isRefreshing?: boolean
+  status: "synced" | "syncing" | "error";
+  lastUpdated?: Date;
+  onRefresh?: () => void;
+  isRefreshing?: boolean;
 }
 
-function SyncIndicator({ status, lastUpdated, onRefresh, isRefreshing }: SyncIndicatorProps) {
+function SyncIndicator({
+  status,
+  lastUpdated,
+  onRefresh,
+  isRefreshing,
+}: SyncIndicatorProps) {
   const getStatusDisplay = () => {
     switch (status) {
-      case 'synced': {
-        const timeText = lastUpdated ? formatRelativeTime(lastUpdated) : ''
+      case "synced": {
+        const timeText = lastUpdated ? formatRelativeTime(lastUpdated) : "";
         return {
           icon: <Circle className="size-2 fill-green-500 text-green-500" />,
-          text: timeText ? `Updated ${timeText}` : 'Synced',
-        }
+          text: timeText ? `Updated ${timeText}` : "Synced",
+        };
       }
-      case 'syncing':
+      case "syncing":
         return {
-          icon: <Circle className="size-2 fill-amber-500 text-amber-500 animate-pulse" />,
-          text: 'Syncing...',
-        }
-      case 'error':
+          icon: (
+            <Circle className="size-2 fill-amber-500 text-amber-500 animate-pulse" />
+          ),
+          text: "Syncing...",
+        };
+      case "error":
         return {
           icon: <AlertCircle className="size-3 text-red-500" />,
-          text: 'Unable to sync',
-        }
+          text: "Unable to sync",
+        };
     }
-  }
+  };
 
-  const { icon, text } = getStatusDisplay()
+  const { icon, text } = getStatusDisplay();
 
   return (
     <div className="flex items-center gap-2">
@@ -163,18 +182,18 @@ function SyncIndicator({ status, lastUpdated, onRefresh, isRefreshing }: SyncInd
             aria-label="Refresh data"
           >
             <RefreshCw
-              className={cn('size-3.5', isRefreshing && 'animate-spin')}
+              className={cn("size-3.5", isRefreshing && "animate-spin")}
             />
           </Button>
         </TooltipTrigger>
         <TooltipContent>Sync</TooltipContent>
       </Tooltip>
     </div>
-  )
+  );
 }
 
 interface ProgressBarProps {
-  percentage: number
+  percentage: number;
 }
 
 function ProgressBar({ percentage }: ProgressBarProps) {
@@ -188,17 +207,17 @@ function ProgressBar({ percentage }: ProgressBarProps) {
         }}
       />
     </div>
-  )
+  );
 }
 
 interface ExportButtonsProps {
-  onExport?: (format: 'json' | 'pdf' | 'yaml') => void
+  onExport?: (format: "json" | "pdf" | "yaml") => void;
 }
 
 function ExportButtons({ onExport }: ExportButtonsProps) {
-  const handleExport = (format: 'json' | 'pdf' | 'yaml') => {
-    onExport?.(format)
-  }
+  const handleExport = (format: "json" | "pdf" | "yaml") => {
+    onExport?.(format);
+  };
 
   return (
     <div className="flex items-center gap-1">
@@ -207,7 +226,7 @@ function ExportButtons({ onExport }: ExportButtonsProps) {
           <Button
             variant="ghost"
             size="xs"
-            onClick={() => handleExport('json')}
+            onClick={() => handleExport("json")}
             aria-label="Export as JSON"
           >
             <FileJson className="size-3.5 mr-1" />
@@ -221,7 +240,7 @@ function ExportButtons({ onExport }: ExportButtonsProps) {
           <Button
             variant="ghost"
             size="xs"
-            onClick={() => handleExport('pdf')}
+            onClick={() => handleExport("pdf")}
             aria-label="Export as PDF"
           >
             <FileText className="size-3.5 mr-1" />
@@ -235,7 +254,7 @@ function ExportButtons({ onExport }: ExportButtonsProps) {
           <Button
             variant="ghost"
             size="xs"
-            onClick={() => handleExport('yaml')}
+            onClick={() => handleExport("yaml")}
             aria-label="Export as YAML"
           >
             <Download className="size-3.5 mr-1" />
@@ -245,7 +264,7 @@ function ExportButtons({ onExport }: ExportButtonsProps) {
         <TooltipContent>Export as YAML</TooltipContent>
       </Tooltip>
     </div>
-  )
+  );
 }
 
 // =============================================================================
@@ -259,8 +278,8 @@ export function CoverageHeader({
   onExport,
   isRefreshing = false,
 }: CoverageHeaderProps) {
-  const percentage = calculatePercentage(stats)
-  const syncStatus = isRefreshing ? 'syncing' : 'synced'
+  const percentage = calculatePercentage(stats);
+  const syncStatus = isRefreshing ? "syncing" : "synced";
 
   return (
     <div className="border-b p-4 space-y-3">
@@ -320,5 +339,5 @@ export function CoverageHeader({
         </div>
       </div>
     </div>
-  )
+  );
 }

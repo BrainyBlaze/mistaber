@@ -1,30 +1,30 @@
-import { Fragment } from "react"
+import { Fragment } from "react";
 import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from "@/components/ui/context-menu"
-import type { ReactNode } from "react"
-import type { LucideIcon } from "lucide-react"
+} from "@/components/ui/context-menu";
+import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
 
 interface ContextAction {
-  label: string
-  icon?: LucideIcon
-  onClick: () => void
-  variant?: "default" | "destructive"
-  disabled?: boolean
-  separator?: boolean  // show separator before this item
+  label: string;
+  icon?: LucideIcon;
+  onClick: () => void;
+  variant?: "default" | "destructive";
+  disabled?: boolean;
+  separator?: boolean; // show separator before this item
 }
 
 interface ViewContextMenuProps {
-  children: ReactNode
-  actions: ContextAction[]
+  children: ReactNode;
+  actions: ContextAction[];
 }
 
 export function ViewContextMenu({ children, actions }: ViewContextMenuProps) {
-  if (actions.length === 0) return <>{children}</>
+  if (actions.length === 0) return <>{children}</>;
 
   return (
     <ContextMenu>
@@ -45,7 +45,7 @@ export function ViewContextMenu({ children, actions }: ViewContextMenuProps) {
         ))}
       </ContextMenuContent>
     </ContextMenu>
-  )
+  );
 }
 
-export type { ContextAction }
+export type { ContextAction };

@@ -5,25 +5,25 @@
  * the corresponding element in the other panel highlights.
  */
 
-import { create } from "zustand"
+import { create } from "zustand";
 
 interface HighlightState {
   /** Currently highlighted rule ID (e.g., "rule-0", "rule-5") */
-  highlightedRuleId: string | null
+  highlightedRuleId: string | null;
   /** Currently highlighted source segment index */
-  highlightedSourceSegment: number | null
+  highlightedSourceSegment: number | null;
   /** Map from rule IDs to source segment indices */
-  ruleToSourceMap: Record<string, number[]>
+  ruleToSourceMap: Record<string, number[]>;
   /** Map from source segment indices to rule IDs */
-  sourceToRuleMap: Record<number, string[]>
+  sourceToRuleMap: Record<number, string[]>;
 
-  setHighlightedRule: (ruleId: string | null) => void
-  setHighlightedSource: (segmentIndex: number | null) => void
+  setHighlightedRule: (ruleId: string | null) => void;
+  setHighlightedSource: (segmentIndex: number | null) => void;
   setMappings: (
     ruleToSource: Record<string, number[]>,
     sourceToRule: Record<number, string[]>,
-  ) => void
-  clearHighlight: () => void
+  ) => void;
+  clearHighlight: () => void;
 }
 
 export const useHighlightStore = create<HighlightState>()((set) => ({
@@ -43,9 +43,10 @@ export const useHighlightStore = create<HighlightState>()((set) => ({
   setHighlightedSource: (segmentIndex) =>
     set((state) => ({
       highlightedSourceSegment: segmentIndex,
-      highlightedRuleId: segmentIndex !== null
-        ? (state.sourceToRuleMap[segmentIndex]?.[0] ?? null)
-        : null,
+      highlightedRuleId:
+        segmentIndex !== null
+          ? (state.sourceToRuleMap[segmentIndex]?.[0] ?? null)
+          : null,
     })),
 
   setMappings: (ruleToSource, sourceToRule) =>
@@ -53,4 +54,4 @@ export const useHighlightStore = create<HighlightState>()((set) => ({
 
   clearHighlight: () =>
     set({ highlightedRuleId: null, highlightedSourceSegment: null }),
-}))
+}));

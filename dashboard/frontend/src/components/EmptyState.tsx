@@ -1,19 +1,25 @@
-import type { LucideIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import type { LucideIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface EmptyStateProps {
-  icon: LucideIcon
-  title: string
-  description: string
+  icon: LucideIcon;
+  title: string;
+  description: string;
   action?: {
-    label: string
-    onClick: () => void
-  }
+    label: string;
+    onClick: () => void;
+  };
   /** Contextual hint shown as a monospace code block (e.g. CLI command) */
-  hint?: string
+  hint?: string;
 }
 
-export function EmptyState({ icon: Icon, title, description, action, hint }: EmptyStateProps) {
+export function EmptyState({
+  icon: Icon,
+  title,
+  description,
+  action,
+  hint,
+}: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center py-12 px-4">
       <div className="size-12 rounded-xl bg-muted flex items-center justify-center mb-4">
@@ -39,5 +45,5 @@ export function EmptyState({ icon: Icon, title, description, action, hint }: Emp
         </Button>
       )}
     </div>
-  )
+  );
 }

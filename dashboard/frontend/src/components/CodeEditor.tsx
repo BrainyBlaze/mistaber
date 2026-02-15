@@ -6,21 +6,20 @@
  * directives, strings, negation-as-failure).
  */
 
-import type { ReactElement } from "react"
-import { cn } from "@/lib/utils"
+import type { ReactElement } from "react";
+import { cn } from "@/lib/utils";
 
 interface CodeEditorProps {
-  value: string
-  language?: "asp" | "hll" | "yaml" | "text"
-  readOnly?: boolean
-  onChange?: (value: string) => void
-  height?: string
-  className?: string
-  showLineNumbers?: boolean
-  highlightedLines?: number[]
-  onLineClick?: (lineIndex: number) => void
+  value: string;
+  language?: "asp" | "hll" | "yaml" | "text";
+  readOnly?: boolean;
+  onChange?: (value: string) => void;
+  height?: string;
+  className?: string;
+  showLineNumbers?: boolean;
+  highlightedLines?: number[];
+  onLineClick?: (lineIndex: number) => void;
 }
-
 
 export function CodeEditor({
   value,
@@ -33,7 +32,7 @@ export function CodeEditor({
   highlightedLines,
   onLineClick,
 }: CodeEditorProps) {
-  const lines = value.split("\n")
+  const lines = value.split("\n");
 
   // Language-specific styling hints
   const languageLabel = {
@@ -41,11 +40,14 @@ export function CodeEditor({
     hll: "HLL Encoding",
     yaml: "YAML",
     text: "Text",
-  }[language]
+  }[language];
 
   return (
     <div
-      className={cn("border rounded-lg overflow-hidden bg-slate-950", className)}
+      className={cn(
+        "border rounded-lg overflow-hidden bg-slate-950",
+        className,
+      )}
       style={{ height }}
     >
       {/* Header bar */}
@@ -72,7 +74,8 @@ export function CodeEditor({
                 className={cn(
                   "leading-5",
                   onLineClick && "cursor-pointer hover:text-slate-300",
-                  highlightedLines?.includes(i) && "bg-yellow-400/20 text-yellow-300",
+                  highlightedLines?.includes(i) &&
+                    "bg-yellow-400/20 text-yellow-300",
                 )}
                 onClick={() => onLineClick?.(i)}
               >
@@ -90,7 +93,8 @@ export function CodeEditor({
                 key={i}
                 className={cn(
                   "hover:bg-slate-800/30 transition-colors",
-                  highlightedLines?.includes(i) && "bg-yellow-400/10 border-l-2 border-yellow-400",
+                  highlightedLines?.includes(i) &&
+                    "bg-yellow-400/10 border-l-2 border-yellow-400",
                 )}
                 onClick={() => onLineClick?.(i)}
                 style={onLineClick ? { cursor: "pointer" } : undefined}
@@ -110,7 +114,7 @@ export function CodeEditor({
         )}
       </div>
     </div>
-  )
+  );
 }
 
 /**
@@ -118,93 +122,93 @@ export function CodeEditor({
  */
 function CodeLine({ line, language }: { line: string; language: string }) {
   if (language !== "asp" && language !== "hll") {
-    return <span>{line || "\u00A0"}</span>
+    return <span>{line || "\u00A0"}</span>;
   }
 
   // Empty line
   if (!line.trim()) {
-    return <span>{"\u00A0"}</span>
+    return <span>{"\u00A0"}</span>;
   }
 
   // Comment line
   if (line.trim().startsWith("%")) {
-    return <span className="text-slate-500 italic">{line}</span>
+    return <span className="text-slate-500 italic">{line}</span>;
   }
 
   // Directive line
   if (line.trim().startsWith("#")) {
-    return <span className="text-purple-400">{line}</span>
+    return <span className="text-purple-400">{line}</span>;
   }
 
   // Basic ASP syntax coloring
-  const tokens: ReactElement[] = []
-  const remaining = line
-  let key = 0
+  const tokens: ReactElement[] = [];
+  const remaining = line;
+  let key = 0;
 
   // Highlight predicates (word followed by parenthesis)
   // Highlight :- and .
   // Highlight strings in quotes
 
   const regex =
-    /([a-z_][a-z0-9_]*)\s*\(|:-|\.(?:\s*$)|"[^"]*"|'[^']*'|\bnot\b/gi
+    /([a-z_][a-z0-9_]*)\s*\(|:-|\.(?:\s*$)|"[^"]*"|'[^']*'|\bnot\b/gi;
 
-  let lastIndex = 0
-  let match
+  let lastIndex = 0;
+  let match;
 
-  const tempRegex = new RegExp(regex)
+  const tempRegex = new RegExp(regex);
   while ((match = tempRegex.exec(remaining)) !== null) {
     // Text before match
     if (match.index > lastIndex) {
       tokens.push(
-        <span key={key++}>{remaining.substring(lastIndex, match.index)}</span>
-      )
+        <span key={key++}>{remaining.substring(lastIndex, match.index)}</span>,
+      );
     }
 
-    const matched = match[0]
+    const matched = match[0];
 
     if (matched === ":-") {
       tokens.push(
         <span key={key++} className="text-yellow-400 font-bold">
           {matched}
-        </span>
-      )
+        </span>,
+      );
     } else if (matched === "." || matched.match(/^\.\s*$/)) {
       tokens.push(
         <span key={key++} className="text-yellow-400">
           {matched}
-        </span>
-      )
+        </span>,
+      );
     } else if (matched.toLowerCase() === "not") {
       tokens.push(
         <span key={key++} className="text-red-400 font-bold">
           {matched}
-        </span>
-      )
+        </span>,
+      );
     } else if (matched.startsWith('"') || matched.startsWith("'")) {
       tokens.push(
         <span key={key++} className="text-green-400">
           {matched}
-        </span>
-      )
+        </span>,
+      );
     } else if (match[1]) {
       // Predicate name
       tokens.push(
         <span key={key++} className="text-blue-400">
           {match[1]}
-        </span>
-      )
-      tokens.push(<span key={key++}>(</span>)
+        </span>,
+      );
+      tokens.push(<span key={key++}>(</span>);
     }
 
-    lastIndex = match.index + matched.length
+    lastIndex = match.index + matched.length;
   }
 
   // Remaining text
   if (lastIndex < remaining.length) {
-    tokens.push(<span key={key++}>{remaining.substring(lastIndex)}</span>)
+    tokens.push(<span key={key++}>{remaining.substring(lastIndex)}</span>);
   }
 
-  return <>{tokens.length > 0 ? tokens : line}</>
+  return <>{tokens.length > 0 ? tokens : line}</>;
 }
 
-export default CodeEditor
+export default CodeEditor;

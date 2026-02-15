@@ -8,18 +8,18 @@
  * - Search filtering works on FileExplorer
  */
 
-import { render, screen } from "@testing-library/react"
-import userEvent from "@testing-library/user-event"
-import { describe, it, expect, vi, beforeEach } from "vitest"
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { ExplorerPanel } from "./ExplorerPanel"
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ExplorerPanel } from "./ExplorerPanel";
 import type {
   WorldsResponse,
   Session,
   QualityMetrics,
   OverallProgress,
   CorpusReference,
-} from "@/lib/api"
+} from "@/lib/api";
 
 // Mock the hooks used by child components
 vi.mock("@/hooks/useEngine", () => ({
@@ -129,7 +129,7 @@ vi.mock("@/hooks/useEngine", () => ({
     error: null,
     refetch: vi.fn(),
   })),
-}))
+}));
 
 // Mock the dashboard store
 vi.mock("@/stores/dashboardStore", () => ({
@@ -137,7 +137,7 @@ vi.mock("@/stores/dashboardStore", () => ({
     currentWorld: "mechaber",
     setCurrentWorld: vi.fn(),
   }),
-}))
+}));
 
 function createWrapper() {
   const queryClient = new QueryClient({
@@ -146,156 +146,156 @@ function createWrapper() {
         retry: false,
       },
     },
-  })
+  });
   return ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  )
+  );
 }
 
 describe("ExplorerPanel", () => {
   beforeEach(() => {
-    vi.clearAllMocks()
-  })
+    vi.clearAllMocks();
+  });
 
   describe("section headers", () => {
     it("renders all four section headers", () => {
-      render(<ExplorerPanel />, { wrapper: createWrapper() })
+      render(<ExplorerPanel />, { wrapper: createWrapper() });
 
-      expect(screen.getByText("Explorer")).toBeInTheDocument()
-      expect(screen.getByText("Worlds")).toBeInTheDocument()
-      expect(screen.getByText("Sessions")).toBeInTheDocument()
-      expect(screen.getByText("Coverage")).toBeInTheDocument()
-    })
-  })
+      expect(screen.getByText("Explorer")).toBeInTheDocument();
+      expect(screen.getByText("Worlds")).toBeInTheDocument();
+      expect(screen.getByText("Sessions")).toBeInTheDocument();
+      expect(screen.getByText("Coverage")).toBeInTheDocument();
+    });
+  });
 
   describe("real component integration", () => {
     it("renders FileExplorer content (corpus folder)", () => {
-      render(<ExplorerPanel />, { wrapper: createWrapper() })
+      render(<ExplorerPanel />, { wrapper: createWrapper() });
 
       // FileExplorer should render the corpus folder from mock data
-      expect(screen.getByText("corpus")).toBeInTheDocument()
-    })
+      expect(screen.getByText("corpus")).toBeInTheDocument();
+    });
 
     it("renders WorldsPanel content (world names)", () => {
-      render(<ExplorerPanel />, { wrapper: createWrapper() })
+      render(<ExplorerPanel />, { wrapper: createWrapper() });
 
-      expect(screen.getByText("w_mechaber")).toBeInTheDocument()
-      expect(screen.getByText("w_rama")).toBeInTheDocument()
-    })
+      expect(screen.getByText("w_mechaber")).toBeInTheDocument();
+      expect(screen.getByText("w_rama")).toBeInTheDocument();
+    });
 
     it("renders SessionsPanel content (session references)", () => {
-      render(<ExplorerPanel />, { wrapper: createWrapper() })
+      render(<ExplorerPanel />, { wrapper: createWrapper() });
 
-      expect(screen.getByText("YD 89:1")).toBeInTheDocument()
-      expect(screen.getByText("YD 87:3")).toBeInTheDocument()
-    })
+      expect(screen.getByText("YD 89:1")).toBeInTheDocument();
+      expect(screen.getByText("YD 87:3")).toBeInTheDocument();
+    });
 
     it("renders CoverageSummary content (metric labels) when section is expanded", async () => {
-      const user = userEvent.setup()
-      render(<ExplorerPanel />, { wrapper: createWrapper() })
+      const user = userEvent.setup();
+      render(<ExplorerPanel />, { wrapper: createWrapper() });
 
       // Coverage section is closed by default, expand it
-      const coverageHeader = screen.getByText("Coverage")
-      await user.click(coverageHeader)
+      const coverageHeader = screen.getByText("Coverage");
+      await user.click(coverageHeader);
 
-      expect(screen.getByText("Encoding:")).toBeInTheDocument()
-      expect(screen.getByText("Tests:")).toBeInTheDocument()
-      expect(screen.getByText("Approval:")).toBeInTheDocument()
-    })
+      expect(screen.getByText("Encoding:")).toBeInTheDocument();
+      expect(screen.getByText("Tests:")).toBeInTheDocument();
+      expect(screen.getByText("Approval:")).toBeInTheDocument();
+    });
 
     it("does not render placeholder text", () => {
-      render(<ExplorerPanel />, { wrapper: createWrapper() })
+      render(<ExplorerPanel />, { wrapper: createWrapper() });
 
       expect(
-        screen.queryByText("File tree will be shown here")
-      ).not.toBeInTheDocument()
+        screen.queryByText("File tree will be shown here"),
+      ).not.toBeInTheDocument();
       expect(
-        screen.queryByText("World selector will be shown here")
-      ).not.toBeInTheDocument()
+        screen.queryByText("World selector will be shown here"),
+      ).not.toBeInTheDocument();
       expect(
-        screen.queryByText("Encoding sessions will be shown here")
-      ).not.toBeInTheDocument()
+        screen.queryByText("Encoding sessions will be shown here"),
+      ).not.toBeInTheDocument();
       expect(
-        screen.queryByText("Coverage summary will be shown here")
-      ).not.toBeInTheDocument()
-    })
-  })
+        screen.queryByText("Coverage summary will be shown here"),
+      ).not.toBeInTheDocument();
+    });
+  });
 
   describe("search input", () => {
     it("renders search input", () => {
-      render(<ExplorerPanel />, { wrapper: createWrapper() })
+      render(<ExplorerPanel />, { wrapper: createWrapper() });
 
-      expect(screen.getByPlaceholderText(/search files/i)).toBeInTheDocument()
-    })
+      expect(screen.getByPlaceholderText(/search files/i)).toBeInTheDocument();
+    });
 
     it("filters file explorer when typing in search", async () => {
-      const user = userEvent.setup()
-      render(<ExplorerPanel />, { wrapper: createWrapper() })
+      const user = userEvent.setup();
+      render(<ExplorerPanel />, { wrapper: createWrapper() });
 
-      const searchInput = screen.getByPlaceholderText(/search files/i)
-      await user.type(searchInput, "nonexistent")
+      const searchInput = screen.getByPlaceholderText(/search files/i);
+      await user.type(searchInput, "nonexistent");
 
       // Corpus folder should be filtered out since no match
-      expect(screen.queryByText("corpus")).not.toBeInTheDocument()
-    })
+      expect(screen.queryByText("corpus")).not.toBeInTheDocument();
+    });
 
     it("shows matching content when search matches", async () => {
-      const user = userEvent.setup()
-      render(<ExplorerPanel />, { wrapper: createWrapper() })
+      const user = userEvent.setup();
+      render(<ExplorerPanel />, { wrapper: createWrapper() });
 
-      const searchInput = screen.getByPlaceholderText(/search files/i)
-      await user.type(searchInput, "corpus")
+      const searchInput = screen.getByPlaceholderText(/search files/i);
+      await user.type(searchInput, "corpus");
 
       // Corpus folder should still be visible
-      expect(screen.getByText("corpus")).toBeInTheDocument()
-    })
-  })
+      expect(screen.getByText("corpus")).toBeInTheDocument();
+    });
+  });
 
   describe("callbacks", () => {
     it("passes onFileSelect to FileExplorer", async () => {
-      const onFileSelect = vi.fn()
+      const onFileSelect = vi.fn();
       render(<ExplorerPanel onFileSelect={onFileSelect} />, {
         wrapper: createWrapper(),
-      })
+      });
 
       // The FileExplorer is rendered, so the prop should be passed
       // We verify this by checking the component renders without error
-      expect(screen.getByText("corpus")).toBeInTheDocument()
-    })
+      expect(screen.getByText("corpus")).toBeInTheDocument();
+    });
 
     it("passes onSessionSelect to SessionsPanel", async () => {
-      const user = userEvent.setup()
-      const onSessionSelect = vi.fn()
+      const user = userEvent.setup();
+      const onSessionSelect = vi.fn();
       render(<ExplorerPanel onSessionSelect={onSessionSelect} />, {
         wrapper: createWrapper(),
-      })
+      });
 
       // Click on a session
-      const sessionButton = screen.getByText("YD 89:1").closest("button")
-      expect(sessionButton).toBeInTheDocument()
+      const sessionButton = screen.getByText("YD 89:1").closest("button");
+      expect(sessionButton).toBeInTheDocument();
 
-      await user.click(sessionButton!)
-      expect(onSessionSelect).toHaveBeenCalledWith("session-1")
-    })
-  })
+      await user.click(sessionButton!);
+      expect(onSessionSelect).toHaveBeenCalledWith("session-1");
+    });
+  });
 
   describe("collapsible sections", () => {
     it("sections are collapsible", async () => {
-      const user = userEvent.setup()
-      render(<ExplorerPanel />, { wrapper: createWrapper() })
+      const user = userEvent.setup();
+      render(<ExplorerPanel />, { wrapper: createWrapper() });
 
       // Explorer section should be open by default
-      expect(screen.getByText("corpus")).toBeInTheDocument()
+      expect(screen.getByText("corpus")).toBeInTheDocument();
 
       // Click the Explorer header to collapse it
-      const explorerHeader = screen.getByText("Explorer")
-      await user.click(explorerHeader)
+      const explorerHeader = screen.getByText("Explorer");
+      await user.click(explorerHeader);
 
       // Content should be hidden (collapsible closed)
-      const explorerContent = screen.queryByText("corpus")
+      screen.queryByText("corpus");
       // After collapse, the content might still be in DOM but hidden
       // We verify the collapsible behavior works
-      expect(explorerHeader).toBeInTheDocument()
-    })
-  })
-})
+      expect(explorerHeader).toBeInTheDocument();
+    });
+  });
+});

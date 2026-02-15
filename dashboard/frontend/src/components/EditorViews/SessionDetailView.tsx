@@ -10,11 +10,15 @@
  * - NotesLog: Timestamped activity notes
  */
 
-import { useSession } from '@/hooks/useGraphQL'
-import { Button } from '@/components/ui/button'
-import { Skeleton } from '@/components/ui/skeleton'
-import { RefreshCw } from 'lucide-react'
-import type { Phase, CheckpointDetail, CheckpointStatusEnum } from '@/lib/graphql-operations'
+import { useSession } from "@/hooks/useGraphQL";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { RefreshCw } from "lucide-react";
+import type {
+  Phase,
+  CheckpointDetail,
+  CheckpointStatusEnum,
+} from "@/lib/graphql-operations";
 
 import {
   SessionHeader,
@@ -29,14 +33,14 @@ import {
   type PhaseStatus,
   type PhaseMetrics,
   type Artifact,
-} from '@/components/SessionDetailView'
+} from "@/components/SessionDetailView";
 
 // =============================================================================
 // Types
 // =============================================================================
 
 interface SessionDetailViewProps {
-  sessionId: string
+  sessionId: string;
 }
 
 // =============================================================================
@@ -47,12 +51,12 @@ interface SessionDetailViewProps {
  * Map Phase enum to the lowercase phase string used in CheckpointDetail.
  */
 const PHASE_TO_STRING: Record<Phase, string> = {
-  CORPUS_PREP: 'corpus-prep',
-  HLL_ENCODE: 'hll-encode',
-  VALIDATE: 'validate',
-  REVIEW: 'review',
-  COMMIT: 'commit',
-}
+  CORPUS_PREP: "corpus-prep",
+  HLL_ENCODE: "hll-encode",
+  VALIDATE: "validate",
+  REVIEW: "review",
+  COMMIT: "commit",
+};
 
 /**
  * Map CheckpointStatusEnum (uppercase from GraphQL) to CheckpointStatus (lowercase for timeline).
@@ -60,16 +64,16 @@ const PHASE_TO_STRING: Record<Phase, string> = {
  */
 function mapStatusEnum(status: CheckpointStatusEnum): CheckpointStatus {
   const mapping: Record<CheckpointStatusEnum, CheckpointStatus> = {
-    NOT_STARTED: 'not_started',
-    IN_PROGRESS: 'in_progress',
-    PENDING_REVIEW: 'pending_review',
-    APPROVED: 'approved',
-    TESTS_FAILED: 'tests_failed',
-    COMPILE_FAILED: 'compile_failed',
-    TESTS_PASSED: 'approved',
-    COMPLETE: 'approved',
-  }
-  return mapping[status] ?? 'not_started'
+    NOT_STARTED: "not_started",
+    IN_PROGRESS: "in_progress",
+    PENDING_REVIEW: "pending_review",
+    APPROVED: "approved",
+    TESTS_FAILED: "tests_failed",
+    COMPILE_FAILED: "compile_failed",
+    TESTS_PASSED: "approved",
+    COMPLETE: "approved",
+  };
+  return mapping[status] ?? "not_started";
 }
 
 /**
@@ -77,10 +81,10 @@ function mapStatusEnum(status: CheckpointStatusEnum): CheckpointStatus {
  */
 function findCheckpointDetail(
   details: CheckpointDetail[],
-  phase: Phase
+  phase: Phase,
 ): CheckpointDetail | undefined {
-  const phaseStr = PHASE_TO_STRING[phase]
-  return details.find((d) => d.phase === phaseStr)
+  const phaseStr = PHASE_TO_STRING[phase];
+  return details.find((d) => d.phase === phaseStr);
 }
 
 /**
@@ -90,41 +94,51 @@ function findCheckpointDetail(
 function mapCheckpointToTimeline(
   phase: Phase,
   details: CheckpointDetail[],
-  fallbackCheckpoints: { phase: Phase; completed: boolean; completedAt: string | null }[],
-  currentPhase: Phase
+  fallbackCheckpoints: {
+    phase: Phase;
+    completed: boolean;
+    completedAt: string | null;
+  }[],
+  currentPhase: Phase,
 ): TimelineCheckpoint {
-  const detail = findCheckpointDetail(details, phase)
+  const detail = findCheckpointDetail(details, phase);
 
   if (detail) {
     return {
       phase,
       status: mapStatusEnum(detail.status),
       completedAt: detail.completedAt ?? undefined,
-    }
+    };
   }
 
   // Fallback: infer status from old checkpoint data
-  const fallback = fallbackCheckpoints.find((c) => c.phase === phase)
-  const phaseOrder: Phase[] = ['CORPUS_PREP', 'HLL_ENCODE', 'VALIDATE', 'REVIEW', 'COMMIT']
-  const currentIndex = phaseOrder.indexOf(currentPhase)
-  const phaseIndex = phaseOrder.indexOf(phase)
+  const fallback = fallbackCheckpoints.find((c) => c.phase === phase);
+  const phaseOrder: Phase[] = [
+    "CORPUS_PREP",
+    "HLL_ENCODE",
+    "VALIDATE",
+    "REVIEW",
+    "COMMIT",
+  ];
+  const currentIndex = phaseOrder.indexOf(currentPhase);
+  const phaseIndex = phaseOrder.indexOf(phase);
 
-  let status: CheckpointStatus
+  let status: CheckpointStatus;
   if (fallback?.completed) {
-    status = 'approved'
+    status = "approved";
   } else if (phase === currentPhase) {
-    status = 'in_progress'
+    status = "in_progress";
   } else if (phaseIndex < currentIndex) {
-    status = 'approved'
+    status = "approved";
   } else {
-    status = 'not_started'
+    status = "not_started";
   }
 
   return {
     phase,
     status,
     completedAt: fallback?.completedAt ?? undefined,
-  }
+  };
 }
 
 /**
@@ -133,70 +147,76 @@ function mapCheckpointToTimeline(
 function getCurrentPhaseStatus(
   phase: Phase,
   details: CheckpointDetail[],
-  fallbackCheckpoints: { phase: Phase; completed: boolean }[]
+  fallbackCheckpoints: { phase: Phase; completed: boolean }[],
 ): PhaseStatus {
-  const detail = findCheckpointDetail(details, phase)
+  const detail = findCheckpointDetail(details, phase);
   if (detail) {
-    const mapped = mapStatusEnum(detail.status)
+    const mapped = mapStatusEnum(detail.status);
     // PhaseStatus is a subset of CheckpointStatus (same values in this case)
-    return mapped as PhaseStatus
+    return mapped as PhaseStatus;
   }
 
   // Fallback
-  const checkpoint = fallbackCheckpoints.find((c) => c.phase === phase)
+  const checkpoint = fallbackCheckpoints.find((c) => c.phase === phase);
   if (checkpoint?.completed) {
-    return 'approved'
+    return "approved";
   }
-  return 'in_progress'
+  return "in_progress";
 }
 
 /**
  * Extract PhaseMetrics from a CheckpointDetail for the CurrentPhaseCard.
  */
-function extractPhaseMetrics(detail: CheckpointDetail | undefined): PhaseMetrics | undefined {
-  if (!detail) return undefined
+function extractPhaseMetrics(
+  detail: CheckpointDetail | undefined,
+): PhaseMetrics | undefined {
+  if (!detail) return undefined;
 
-  const metrics: PhaseMetrics = {}
-  let hasData = false
+  const metrics: PhaseMetrics = {};
+  let hasData = false;
 
   // Extract test results
-  if (detail.testResults && typeof detail.testResults === 'object') {
-    const tr = detail.testResults as Record<string, unknown>
-    if (typeof tr.passed === 'number' || typeof tr.failed === 'number') {
+  if (detail.testResults && typeof detail.testResults === "object") {
+    const tr = detail.testResults as Record<string, unknown>;
+    if (typeof tr.passed === "number" || typeof tr.failed === "number") {
       metrics.testResults = {
         passed: (tr.passed as number) ?? 0,
         failed: (tr.failed as number) ?? 0,
         skipped: (tr.skipped as number) ?? 0,
-      }
-      hasData = true
+      };
+      hasData = true;
     }
   }
 
   // Extract compile results
-  if (detail.compileResults && typeof detail.compileResults === 'object') {
-    const cr = detail.compileResults as Record<string, unknown>
-    if (cr.status === 'SAT' || cr.status === 'UNSAT') {
-      metrics.compileStatus = cr.status as 'SAT' | 'UNSAT'
-      hasData = true
+  if (detail.compileResults && typeof detail.compileResults === "object") {
+    const cr = detail.compileResults as Record<string, unknown>;
+    if (cr.status === "SAT" || cr.status === "UNSAT") {
+      metrics.compileStatus = cr.status as "SAT" | "UNSAT";
+      hasData = true;
     }
   }
 
-  return hasData ? metrics : undefined
+  return hasData ? metrics : undefined;
 }
 
 /**
  * Map GraphQL artifact to ArtifactsList format.
  */
-function mapArtifact(artifact: { path: string; type: string; size: number }): Artifact {
-  const pathParts = artifact.path.split('/')
-  const name = pathParts[pathParts.length - 1] || artifact.path
+function mapArtifact(artifact: {
+  path: string;
+  type: string;
+  size: number;
+}): Artifact {
+  const pathParts = artifact.path.split("/");
+  const name = pathParts[pathParts.length - 1] || artifact.path;
 
   return {
     path: artifact.path,
     name,
     size: artifact.size,
     exists: true, // Assume exists since returned from API
-  }
+  };
 }
 
 // =============================================================================
@@ -257,7 +277,7 @@ function SessionDetailSkeleton() {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 // =============================================================================
@@ -265,7 +285,7 @@ function SessionDetailSkeleton() {
 // =============================================================================
 
 interface ErrorStateProps {
-  onRetry: () => void
+  onRetry: () => void;
 }
 
 function ErrorState({ onRetry }: ErrorStateProps) {
@@ -279,7 +299,7 @@ function ErrorState({ onRetry }: ErrorStateProps) {
         </Button>
       </div>
     </div>
-  )
+  );
 }
 
 // =============================================================================
@@ -294,42 +314,56 @@ export function SessionDetailView({ sessionId }: SessionDetailViewProps) {
     refetch,
     isFetching,
     dataUpdatedAt,
-  } = useSession(sessionId)
+  } = useSession(sessionId);
 
   if (isLoading) {
-    return <SessionDetailSkeleton />
+    return <SessionDetailSkeleton />;
   }
 
   if (isError || !session) {
-    return <ErrorState onRetry={() => refetch()} />
+    return <ErrorState onRetry={() => refetch()} />;
   }
 
   // Map data for components - prefer checkpointDetails, fall back to old checkpoints
-  const phaseOrder: Phase[] = ['CORPUS_PREP', 'HLL_ENCODE', 'VALIDATE', 'REVIEW', 'COMMIT']
+  const phaseOrder: Phase[] = [
+    "CORPUS_PREP",
+    "HLL_ENCODE",
+    "VALIDATE",
+    "REVIEW",
+    "COMMIT",
+  ];
   const timelineCheckpoints: TimelineCheckpoint[] = phaseOrder.map((phase) =>
-    mapCheckpointToTimeline(phase, session.checkpointDetails, session.checkpoints, session.phase)
-  )
+    mapCheckpointToTimeline(
+      phase,
+      session.checkpointDetails,
+      session.checkpoints,
+      session.phase,
+    ),
+  );
 
   const currentPhaseStatus = getCurrentPhaseStatus(
     session.phase,
     session.checkpointDetails,
-    session.checkpoints
-  )
+    session.checkpoints,
+  );
 
   // Extract phase metrics from the current phase's checkpoint detail
-  const currentPhaseDetail = findCheckpointDetail(session.checkpointDetails, session.phase)
-  const currentPhaseMetrics = extractPhaseMetrics(currentPhaseDetail)
+  const currentPhaseDetail = findCheckpointDetail(
+    session.checkpointDetails,
+    session.phase,
+  );
+  const currentPhaseMetrics = extractPhaseMetrics(currentPhaseDetail);
 
-  const mappedArtifacts: Artifact[] = session.artifacts.map(mapArtifact)
+  const mappedArtifacts: Artifact[] = session.artifacts.map(mapArtifact);
 
   // Derive sync status from fetching state
-  const syncStatus: 'synced' | 'syncing' | 'error' = isFetching
-    ? 'syncing'
+  const syncStatus: "synced" | "syncing" | "error" = isFetching
+    ? "syncing"
     : isError
-      ? 'error'
-      : 'synced'
+      ? "error"
+      : "synced";
 
-  const lastUpdated = dataUpdatedAt ? new Date(dataUpdatedAt) : undefined
+  const lastUpdated = dataUpdatedAt ? new Date(dataUpdatedAt) : undefined;
 
   return (
     <div className="h-full flex flex-col overflow-hidden">
@@ -378,43 +412,68 @@ export function SessionDetailView({ sessionId }: SessionDetailViewProps) {
 
           {/* Metrics Grid */}
           <MetricsGrid
-            complexity={session.complexityScore > 0 ? {
-              score: session.complexityScore,
-              factors: (session.complexityFactors as { machloket: number; depth: number; chain: number; crossRefs: number; novelPredicates: number } | null) ?? {
-                machloket: 0,
-                depth: 0,
-                chain: 0,
-                crossRefs: 0,
-                novelPredicates: 0,
-              },
-            } : undefined}
+            complexity={
+              session.complexityScore > 0
+                ? {
+                    score: session.complexityScore,
+                    factors: (session.complexityFactors as {
+                      machloket: number;
+                      depth: number;
+                      chain: number;
+                      crossRefs: number;
+                      novelPredicates: number;
+                    } | null) ?? {
+                      machloket: 0,
+                      depth: 0,
+                      chain: 0,
+                      crossRefs: 0,
+                      novelPredicates: 0,
+                    },
+                  }
+                : undefined
+            }
             sourceChain={session.sourceChain?.map((sc) => ({
               timestamp: sc.timestamp,
               reference: sc.reference,
               tool: sc.tool,
             }))}
-            questionCounts={session.questionsPending > 0 || session.questionsResolved > 0
-              ? { pending: session.questionsPending, resolved: session.questionsResolved }
-              : undefined}
+            questionCounts={
+              session.questionsPending > 0 || session.questionsResolved > 0
+                ? {
+                    pending: session.questionsPending,
+                    resolved: session.questionsResolved,
+                  }
+                : undefined
+            }
           />
 
           {/* Bottom row: Dependencies + Notes */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Dependencies */}
             <DependenciesCard
-              dependencies={session.dependenciesData
-                ? (((session.dependenciesData as Record<string, unknown>)?.required as string[]) ?? []).map((ref: string) => ({
-                    reference: ref,
-                    status: 'missing' as const,
-                    required: true,
-                  })).concat(
-                    (((session.dependenciesData as Record<string, unknown>)?.optional as string[]) ?? []).map((ref: string) => ({
-                      reference: ref,
-                      status: 'missing' as const,
-                      required: false,
-                    }))
-                  )
-                : undefined}
+              dependencies={
+                session.dependenciesData
+                  ? (
+                      ((session.dependenciesData as Record<string, unknown>)
+                        ?.required as string[]) ?? []
+                    )
+                      .map((ref: string) => ({
+                        reference: ref,
+                        status: "missing" as const,
+                        required: true,
+                      }))
+                      .concat(
+                        (
+                          ((session.dependenciesData as Record<string, unknown>)
+                            ?.optional as string[]) ?? []
+                        ).map((ref: string) => ({
+                          reference: ref,
+                          status: "missing" as const,
+                          required: false,
+                        })),
+                      )
+                  : undefined
+              }
             />
 
             {/* Notes Log */}
@@ -425,11 +484,17 @@ export function SessionDetailView({ sessionId }: SessionDetailViewProps) {
                 text: n.note,
                 phase: n.phase,
               }))}
-              phases={['corpus-prep', 'hll-encode', 'validate', 'review', 'commit']}
+              phases={[
+                "corpus-prep",
+                "hll-encode",
+                "validate",
+                "review",
+                "commit",
+              ]}
             />
           </div>
         </main>
       </div>
     </div>
-  )
+  );
 }

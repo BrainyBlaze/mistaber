@@ -32,7 +32,10 @@ function CardSkeleton({
                 key={lineIndex}
                 className="h-3"
                 style={{
-                  width: LINE_WIDTHS[(cardIndex * lines + lineIndex) % LINE_WIDTHS.length],
+                  width:
+                    LINE_WIDTHS[
+                      (cardIndex * lines + lineIndex) % LINE_WIDTHS.length
+                    ],
                 }}
               />
             ))}

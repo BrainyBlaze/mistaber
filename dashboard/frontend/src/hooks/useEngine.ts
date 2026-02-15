@@ -5,8 +5,8 @@
  * caching, background refresh, and error handling.
  */
 
-import { useQuery, useMutation } from "@tanstack/react-query"
-import { api } from "@/lib/api"
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { api } from "@/lib/api";
 import type {
   QueryRequest,
   QueryResponse,
@@ -28,8 +28,8 @@ import type {
   EncodingResponse,
   SourceTextResponse,
   Session,
-} from "@/lib/api"
-import { useDashboardStore } from "@/stores/dashboardStore"
+} from "@/lib/api";
+import { useDashboardStore } from "@/stores/dashboardStore";
 
 // =============================================================================
 // Query Hooks (GET requests with caching)
@@ -44,7 +44,7 @@ export function useWorlds() {
     queryKey: ["worlds"],
     queryFn: () => api.getWorlds(),
     staleTime: 60000,
-  })
+  });
 }
 
 /**
@@ -56,7 +56,7 @@ export function usePredicates() {
     queryKey: ["predicates"],
     queryFn: () => api.getPredicates(),
     staleTime: Infinity,
-  })
+  });
 }
 
 /**
@@ -68,7 +68,7 @@ export function useHealth() {
     queryKey: ["health"],
     queryFn: () => api.health(),
     refetchInterval: 30000,
-  })
+  });
 }
 
 // =============================================================================
@@ -80,7 +80,7 @@ export function useHealth() {
  * Adds successful queries to history.
  */
 export function useQueryMutation() {
-  const addToHistory = useDashboardStore((state) => state.addToHistory)
+  const addToHistory = useDashboardStore((state) => state.addToHistory);
 
   return useMutation<QueryResponse, Error, QueryRequest>({
     mutationFn: (request) => api.query(request),
@@ -89,9 +89,9 @@ export function useQueryMutation() {
         pattern: variables.pattern,
         world: variables.world ?? null,
         resultCount: data.count,
-      })
+      });
     },
-  })
+  });
 }
 
 /**
@@ -100,7 +100,7 @@ export function useQueryMutation() {
 export function useAskMutation() {
   return useMutation<AskResponse, Error, AskRequest>({
     mutationFn: (request) => api.ask(request),
-  })
+  });
 }
 
 /**
@@ -109,7 +109,7 @@ export function useAskMutation() {
 export function useCompareMutation() {
   return useMutation<CompareResponse, Error, CompareRequest>({
     mutationFn: (request) => api.compare(request),
-  })
+  });
 }
 
 /**
@@ -118,7 +118,7 @@ export function useCompareMutation() {
 export function useAnalyzeMutation() {
   return useMutation<AnalyzeResponse, Error, AnalyzeRequest>({
     mutationFn: (request) => api.analyze(request),
-  })
+  });
 }
 
 /**
@@ -127,7 +127,7 @@ export function useAnalyzeMutation() {
 export function useExplainMutation() {
   return useMutation<ExplainResponse, Error, ExplainRequest>({
     mutationFn: (request) => api.explain(request),
-  })
+  });
 }
 
 // =============================================================================
@@ -138,13 +138,13 @@ export function useExplainMutation() {
  * Hook providing all query-related mutations with shared state.
  */
 export function useQueryOperations() {
-  const currentWorld = useDashboardStore((state) => state.currentWorld)
+  const currentWorld = useDashboardStore((state) => state.currentWorld);
 
-  const queryMutation = useQueryMutation()
-  const askMutation = useAskMutation()
-  const compareMutation = useCompareMutation()
-  const analyzeMutation = useAnalyzeMutation()
-  const explainMutation = useExplainMutation()
+  const queryMutation = useQueryMutation();
+  const askMutation = useAskMutation();
+  const compareMutation = useCompareMutation();
+  const analyzeMutation = useAnalyzeMutation();
+  const explainMutation = useExplainMutation();
 
   return {
     currentWorld,
@@ -159,7 +159,7 @@ export function useQueryOperations() {
         pattern,
         world: currentWorld,
         ...options,
-      })
+      });
     },
     // Check if any operation is pending
     isPending:
@@ -168,7 +168,7 @@ export function useQueryOperations() {
       compareMutation.isPending ||
       analyzeMutation.isPending ||
       explainMutation.isPending,
-  }
+  };
 }
 
 // =============================================================================
@@ -183,7 +183,7 @@ export function useArtifacts() {
     queryKey: ["artifacts"],
     queryFn: () => api.listArtifacts(),
     staleTime: 60000,
-  })
+  });
 }
 
 /**
@@ -195,7 +195,7 @@ export function useEncoding(reference: string | null) {
     queryFn: () => api.getEncoding(reference!),
     enabled: !!reference,
     staleTime: Infinity,
-  })
+  });
 }
 
 /**
@@ -207,7 +207,7 @@ export function useSourceText(reference: string | null) {
     queryFn: () => api.getSourceText(reference!),
     enabled: !!reference,
     staleTime: 60000,
-  })
+  });
 }
 
 // =============================================================================
@@ -222,7 +222,7 @@ export function useTests(reference?: string) {
     queryKey: ["tests", reference],
     queryFn: () => api.listTests(reference),
     staleTime: 30000,
-  })
+  });
 }
 
 /**
@@ -231,7 +231,7 @@ export function useTests(reference?: string) {
 export function useRunTestsMutation() {
   return useMutation<TestSuiteResponse, Error, string | undefined>({
     mutationFn: (reference) => api.runTests(reference),
-  })
+  });
 }
 
 /**
@@ -240,7 +240,7 @@ export function useRunTestsMutation() {
 export function useRunSingleTestMutation() {
   return useMutation<TestResult, Error, string>({
     mutationFn: (testId) => api.runSingleTest(testId),
-  })
+  });
 }
 
 // =============================================================================
@@ -255,7 +255,7 @@ export function useSessions(reference?: string) {
     queryKey: ["sessions", reference],
     queryFn: () => api.listSessions(reference),
     staleTime: 30000,
-  })
+  });
 }
 
 /**
@@ -267,7 +267,7 @@ export function useSession(sessionId: string | null) {
     queryFn: () => api.getSession(sessionId!),
     enabled: !!sessionId,
     staleTime: 10000,
-  })
+  });
 }
 
 /**
@@ -275,14 +275,14 @@ export function useSession(sessionId: string | null) {
  * Updates lastSavedAt on success since creating a session is a save action.
  */
 export function useCreateSessionMutation() {
-  const setLastSavedAt = useDashboardStore((state) => state.setLastSavedAt)
+  const setLastSavedAt = useDashboardStore((state) => state.setLastSavedAt);
 
   return useMutation<Session, Error, string>({
     mutationFn: (reference) => api.createSession(reference),
     onSuccess: () => {
-      setLastSavedAt(Date.now())
+      setLastSavedAt(Date.now());
     },
-  })
+  });
 }
 
 /**
@@ -290,7 +290,7 @@ export function useCreateSessionMutation() {
  * Updates lastSavedAt on success.
  */
 export function useUpdateChecklistMutation() {
-  const setLastSavedAt = useDashboardStore((state) => state.setLastSavedAt)
+  const setLastSavedAt = useDashboardStore((state) => state.setLastSavedAt);
 
   return useMutation<
     Session,
@@ -300,9 +300,9 @@ export function useUpdateChecklistMutation() {
     mutationFn: ({ sessionId, itemId, signed, evidence }) =>
       api.updateChecklist(sessionId, itemId, signed, evidence),
     onSuccess: () => {
-      setLastSavedAt(Date.now())
+      setLastSavedAt(Date.now());
     },
-  })
+  });
 }
 
 /**
@@ -310,14 +310,14 @@ export function useUpdateChecklistMutation() {
  * Updates lastSavedAt on success.
  */
 export function useApproveSessionMutation() {
-  const setLastSavedAt = useDashboardStore((state) => state.setLastSavedAt)
+  const setLastSavedAt = useDashboardStore((state) => state.setLastSavedAt);
 
   return useMutation<Session, Error, { sessionId: string; notes?: string }>({
     mutationFn: ({ sessionId, notes }) => api.approveSession(sessionId, notes),
     onSuccess: () => {
-      setLastSavedAt(Date.now())
+      setLastSavedAt(Date.now());
     },
-  })
+  });
 }
 
 /**
@@ -325,14 +325,14 @@ export function useApproveSessionMutation() {
  * Updates lastSavedAt on success.
  */
 export function useRejectSessionMutation() {
-  const setLastSavedAt = useDashboardStore((state) => state.setLastSavedAt)
+  const setLastSavedAt = useDashboardStore((state) => state.setLastSavedAt);
 
   return useMutation<Session, Error, { sessionId: string; notes?: string }>({
     mutationFn: ({ sessionId, notes }) => api.rejectSession(sessionId, notes),
     onSuccess: () => {
-      setLastSavedAt(Date.now())
+      setLastSavedAt(Date.now());
     },
-  })
+  });
 }
 
 // =============================================================================
@@ -346,7 +346,7 @@ import type {
   HeatmapSiman,
   QualityMetrics,
   TimelineEntry,
-} from "@/lib/api"
+} from "@/lib/api";
 
 /**
  * Fetch overall coverage progress.
@@ -356,7 +356,7 @@ export function useCoverageProgress() {
     queryKey: ["coverage", "progress"],
     queryFn: () => api.getCoverageProgress(),
     staleTime: 60000,
-  })
+  });
 }
 
 /**
@@ -367,7 +367,7 @@ export function useCoverageSections() {
     queryKey: ["coverage", "sections"],
     queryFn: () => api.getCoverageSections(),
     staleTime: 60000,
-  })
+  });
 }
 
 /**
@@ -379,7 +379,7 @@ export function useSimanDetails(siman: number | null) {
     queryFn: () => api.getSimanDetails(siman!),
     enabled: siman !== null,
     staleTime: 30000,
-  })
+  });
 }
 
 /**
@@ -390,7 +390,7 @@ export function useHeatmapData(section?: string) {
     queryKey: ["coverage", "heatmap", section],
     queryFn: () => api.getHeatmapData(section),
     staleTime: 60000,
-  })
+  });
 }
 
 /**
@@ -401,7 +401,7 @@ export function useQualityMetrics() {
     queryKey: ["coverage", "metrics"],
     queryFn: () => api.getQualityMetrics(),
     staleTime: 60000,
-  })
+  });
 }
 
 /**
@@ -412,5 +412,5 @@ export function useActivityTimeline(days?: number) {
     queryKey: ["coverage", "timeline", days],
     queryFn: () => api.getActivityTimeline(days),
     staleTime: 60000,
-  })
+  });
 }

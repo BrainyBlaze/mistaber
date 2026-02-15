@@ -7,9 +7,8 @@
  * - QuestionsCard: Pending/resolved questions grouped by phase
  */
 
-import { useState } from 'react'
+import { useState } from "react";
 import {
-  MessageCircle,
   Clock,
   ExternalLink,
   ChevronDown,
@@ -20,59 +19,59 @@ import {
   Search,
   Link2,
   FileText,
-} from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { Badge } from '@/components/ui/badge'
-import { ScrollArea } from '@/components/ui/scroll-area'
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from '@/components/ui/collapsible'
+} from "@/components/ui/collapsible";
 
 // =============================================================================
 // Types
 // =============================================================================
 
 export interface ComplexityData {
-  score: number // 1-10
+  score: number; // 1-10
   factors: {
-    machloket: number // 0-10
-    depth: number
-    chain: number
-    crossRefs: number
-    novelPredicates: number
-  }
+    machloket: number; // 0-10
+    depth: number;
+    chain: number;
+    crossRefs: number;
+    novelPredicates: number;
+  };
 }
 
 export interface SourceFetch {
-  timestamp: string
-  reference: string
-  tool: string // 'get_text', 'search', 'get_links', etc.
-  url?: string // Sefaria URL
+  timestamp: string;
+  reference: string;
+  tool: string; // 'get_text', 'search', 'get_links', etc.
+  url?: string; // Sefaria URL
 }
 
 export interface Question {
-  id: string
-  text: string
-  context?: string // snippet of context
-  phase: string
-  status: 'pending' | 'resolved'
-  resolvedAt?: string
+  id: string;
+  text: string;
+  context?: string; // snippet of context
+  phase: string;
+  status: "pending" | "resolved";
+  resolvedAt?: string;
 }
 
 export interface QuestionCounts {
-  pending: number
-  resolved: number
+  pending: number;
+  resolved: number;
 }
 
 export interface MetricsGridProps {
-  complexity?: ComplexityData
-  sourceChain?: SourceFetch[]
-  questions?: Question[]
-  questionCounts?: QuestionCounts
-  onSefariaLinkClick?: (url: string) => void
-  className?: string
+  complexity?: ComplexityData;
+  sourceChain?: SourceFetch[];
+  questions?: Question[];
+  questionCounts?: QuestionCounts;
+  onSefariaLinkClick?: (url: string) => void;
+  className?: string;
 }
 
 // =============================================================================
@@ -81,10 +80,10 @@ export interface MetricsGridProps {
 
 // Complexity score color thresholds
 const COMPLEXITY_COLORS = {
-  low: '#22c55e', // green-500 (1-4)
-  medium: '#eab308', // yellow-500 (5-7)
-  high: '#f97316', // orange-500 (8-10)
-} as const
+  low: "#22c55e", // green-500 (1-4)
+  medium: "#eab308", // yellow-500 (5-7)
+  high: "#f97316", // orange-500 (8-10)
+} as const;
 
 // Tool icons for source chain
 const TOOL_ICONS: Record<string, typeof FileText> = {
@@ -92,10 +91,10 @@ const TOOL_ICONS: Record<string, typeof FileText> = {
   search: Search,
   get_links: Link2,
   default: FileText,
-}
+};
 
 // Sefaria link color
-const SEFARIA_LINK_COLOR = '#60a5fa' // blue-400
+const SEFARIA_LINK_COLOR = "#60a5fa"; // blue-400
 
 // =============================================================================
 // Helpers
@@ -105,9 +104,9 @@ const SEFARIA_LINK_COLOR = '#60a5fa' // blue-400
  * Get color for complexity score.
  */
 function getComplexityColor(score: number): string {
-  if (score <= 4) return COMPLEXITY_COLORS.low
-  if (score <= 7) return COMPLEXITY_COLORS.medium
-  return COMPLEXITY_COLORS.high
+  if (score <= 4) return COMPLEXITY_COLORS.low;
+  if (score <= 7) return COMPLEXITY_COLORS.medium;
+  return COMPLEXITY_COLORS.high;
 }
 
 /**
@@ -115,14 +114,14 @@ function getComplexityColor(score: number): string {
  */
 function formatTimestamp(timestamp: string): string {
   try {
-    const date = new Date(timestamp)
-    return date.toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
+    const date = new Date(timestamp);
+    return date.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
       hour12: false,
-    })
+    });
   } catch {
-    return timestamp
+    return timestamp;
   }
 }
 
@@ -130,7 +129,7 @@ function formatTimestamp(timestamp: string): string {
  * Get tool icon component.
  */
 function getToolIcon(tool: string) {
-  return TOOL_ICONS[tool] ?? TOOL_ICONS.default
+  return TOOL_ICONS[tool] ?? TOOL_ICONS.default;
 }
 
 // =============================================================================
@@ -138,41 +137,41 @@ function getToolIcon(tool: string) {
 // =============================================================================
 
 interface SectionHeaderProps {
-  children: React.ReactNode
-  className?: string
+  children: React.ReactNode;
+  className?: string;
 }
 
 function SectionHeader({ children, className }: SectionHeaderProps) {
   return (
     <h3
       className={cn(
-        'text-[11px] uppercase tracking-wide text-muted-foreground font-medium',
-        className
+        "text-[11px] uppercase tracking-wide text-muted-foreground font-medium",
+        className,
       )}
     >
       {children}
     </h3>
-  )
+  );
 }
 
 interface MetricValueProps {
-  children: React.ReactNode
-  className?: string
-  style?: React.CSSProperties
+  children: React.ReactNode;
+  className?: string;
+  style?: React.CSSProperties;
 }
 
 function MetricValue({ children, className, style }: MetricValueProps) {
   return (
     <span
       className={cn(
-        'text-[24px] font-medium tabular-nums leading-none',
-        className
+        "text-[24px] font-medium tabular-nums leading-none",
+        className,
       )}
       style={style}
     >
       {children}
     </span>
-  )
+  );
 }
 
 // =============================================================================
@@ -180,55 +179,55 @@ function MetricValue({ children, className, style }: MetricValueProps) {
 // =============================================================================
 
 interface RadarChartProps {
-  factors: ComplexityData['factors']
-  size?: number
-  className?: string
+  factors: ComplexityData["factors"];
+  size?: number;
+  className?: string;
 }
 
 /**
  * Simple 5-axis radar chart using SVG.
  */
 function RadarChart({ factors, size = 80, className }: RadarChartProps) {
-  const center = size / 2
-  const maxRadius = (size - 16) / 2 // Leave padding
+  const center = size / 2;
+  const maxRadius = (size - 16) / 2; // Leave padding
   const factorKeys = [
-    'machloket',
-    'depth',
-    'chain',
-    'crossRefs',
-    'novelPredicates',
-  ] as const
-  const factorLabels = ['M', 'D', 'C', 'X', 'N'] // Short labels
+    "machloket",
+    "depth",
+    "chain",
+    "crossRefs",
+    "novelPredicates",
+  ] as const;
+  const factorLabels = ["M", "D", "C", "X", "N"]; // Short labels
 
   // Calculate points for each axis (5 axes, 72 degrees apart)
-  const angleStep = (2 * Math.PI) / 5
-  const startAngle = -Math.PI / 2 // Start from top
+  const angleStep = (2 * Math.PI) / 5;
+  const startAngle = -Math.PI / 2; // Start from top
 
   // Generate axis lines
   const axisLines = factorKeys.map((_, i) => {
-    const angle = startAngle + i * angleStep
-    const x = center + maxRadius * Math.cos(angle)
-    const y = center + maxRadius * Math.sin(angle)
-    return { x, y, angle }
-  })
+    const angle = startAngle + i * angleStep;
+    const x = center + maxRadius * Math.cos(angle);
+    const y = center + maxRadius * Math.sin(angle);
+    return { x, y, angle };
+  });
 
   // Generate grid rings (3 rings at 33%, 66%, 100%)
-  const ringRadii = [0.33, 0.66, 1].map((r) => r * maxRadius)
+  const ringRadii = [0.33, 0.66, 1].map((r) => r * maxRadius);
 
   // Generate data polygon
   const dataPoints = factorKeys.map((key, i) => {
-    const value = Math.max(0, Math.min(10, factors[key])) / 10 // Clamp to 0-10 and normalize to 0-1
-    const angle = startAngle + i * angleStep
-    const radius = value * maxRadius
+    const value = Math.max(0, Math.min(10, factors[key])) / 10; // Clamp to 0-10 and normalize to 0-1
+    const angle = startAngle + i * angleStep;
+    const radius = value * maxRadius;
     return {
       x: center + radius * Math.cos(angle),
       y: center + radius * Math.sin(angle),
-    }
-  })
+    };
+  });
 
   const dataPath =
-    dataPoints.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ') +
-    ' Z'
+    dataPoints.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ") +
+    " Z";
 
   return (
     <svg
@@ -289,9 +288,9 @@ function RadarChart({ factors, size = 80, className }: RadarChartProps) {
 
       {/* Axis labels */}
       {axisLines.map((axis, i) => {
-        const labelRadius = maxRadius + 8
-        const x = center + labelRadius * Math.cos(axis.angle)
-        const y = center + labelRadius * Math.sin(axis.angle)
+        const labelRadius = maxRadius + 8;
+        const x = center + labelRadius * Math.cos(axis.angle);
+        const y = center + labelRadius * Math.sin(axis.angle);
         return (
           <text
             key={i}
@@ -303,10 +302,10 @@ function RadarChart({ factors, size = 80, className }: RadarChartProps) {
           >
             {factorLabels[i]}
           </text>
-        )
+        );
       })}
     </svg>
-  )
+  );
 }
 
 // =============================================================================
@@ -314,33 +313,33 @@ function RadarChart({ factors, size = 80, className }: RadarChartProps) {
 // =============================================================================
 
 interface ComplexityCardProps {
-  data?: ComplexityData
-  className?: string
+  data?: ComplexityData;
+  className?: string;
 }
 
 function ComplexityCard({ data, className }: ComplexityCardProps) {
   if (!data) {
     return (
-      <div className={cn('rounded-lg border bg-card p-3', className)}>
+      <div className={cn("rounded-lg border bg-card p-3", className)}>
         <SectionHeader>Complexity</SectionHeader>
         <div className="mt-2 text-[13px] text-muted-foreground">
           No complexity data
         </div>
       </div>
-    )
+    );
   }
 
-  const scoreColor = getComplexityColor(data.score)
-  const factorLabels: Record<keyof ComplexityData['factors'], string> = {
-    machloket: 'Machloket',
-    depth: 'Depth',
-    chain: 'Chain',
-    crossRefs: 'Cross-refs',
-    novelPredicates: 'Novel pred.',
-  }
+  const scoreColor = getComplexityColor(data.score);
+  const factorLabels: Record<keyof ComplexityData["factors"], string> = {
+    machloket: "Machloket",
+    depth: "Depth",
+    chain: "Chain",
+    crossRefs: "Cross-refs",
+    novelPredicates: "Novel pred.",
+  };
 
   return (
-    <div className={cn('rounded-lg border bg-card p-3', className)}>
+    <div className={cn("rounded-lg border bg-card p-3", className)}>
       <SectionHeader>Complexity</SectionHeader>
 
       <div className="mt-2 flex items-start gap-3">
@@ -360,7 +359,7 @@ function ComplexityCard({ data, className }: ComplexityCardProps) {
 
       {/* Factor breakdown */}
       <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-0.5">
-        {(Object.keys(data.factors) as (keyof ComplexityData['factors'])[]).map(
+        {(Object.keys(data.factors) as (keyof ComplexityData["factors"])[]).map(
           (key) => (
             <div key={key} className="flex items-center justify-between">
               <span className="text-[11px] text-muted-foreground truncate">
@@ -370,11 +369,11 @@ function ComplexityCard({ data, className }: ComplexityCardProps) {
                 {data.factors[key]}
               </span>
             </div>
-          )
+          ),
         )}
       </div>
     </div>
-  )
+  );
 }
 
 // =============================================================================
@@ -382,9 +381,9 @@ function ComplexityCard({ data, className }: ComplexityCardProps) {
 // =============================================================================
 
 interface SourceChainCardProps {
-  data?: SourceFetch[]
-  onLinkClick?: (url: string) => void
-  className?: string
+  data?: SourceFetch[];
+  onLinkClick?: (url: string) => void;
+  className?: string;
 }
 
 function SourceChainCard({
@@ -392,10 +391,10 @@ function SourceChainCard({
   onLinkClick,
   className,
 }: SourceChainCardProps) {
-  const hasData = data && data.length > 0
+  const hasData = data && data.length > 0;
 
   return (
-    <div className={cn('rounded-lg border bg-card p-3', className)}>
+    <div className={cn("rounded-lg border bg-card p-3", className)}>
       <SectionHeader>Source Chain</SectionHeader>
 
       {!hasData ? (
@@ -411,7 +410,7 @@ function SourceChainCard({
             {/* Timeline items */}
             <div className="space-y-2">
               {data.map((fetch, index) => {
-                const Icon = getToolIcon(fetch.tool)
+                const Icon = getToolIcon(fetch.tool);
 
                 return (
                   <div key={index} className="relative flex gap-2">
@@ -450,14 +449,14 @@ function SourceChainCard({
                       )}
                     </div>
                   </div>
-                )
+                );
               })}
             </div>
           </div>
         </ScrollArea>
       )}
     </div>
-  )
+  );
 }
 
 // =============================================================================
@@ -465,22 +464,22 @@ function SourceChainCard({
 // =============================================================================
 
 interface QuestionsCardProps {
-  data?: Question[]
-  counts?: QuestionCounts
-  className?: string
+  data?: Question[];
+  counts?: QuestionCounts;
+  className?: string;
 }
 
 interface GroupedQuestions {
-  phase: string
-  pending: Question[]
-  resolved: Question[]
+  phase: string;
+  pending: Question[];
+  resolved: Question[];
 }
 
 function QuestionsCard({ data, counts, className }: QuestionsCardProps) {
-  const [expandedResolved, setExpandedResolved] = useState(false)
+  const [expandedResolved, setExpandedResolved] = useState(false);
 
-  const hasData = data && data.length > 0
-  const hasCounts = counts && (counts.pending > 0 || counts.resolved > 0)
+  const hasData = data && data.length > 0;
+  const hasCounts = counts && (counts.pending > 0 || counts.resolved > 0);
 
   // Group questions by phase
   const groupedByPhase: GroupedQuestions[] = hasData
@@ -488,32 +487,32 @@ function QuestionsCard({ data, counts, className }: QuestionsCardProps) {
         data.reduce(
           (acc, q) => {
             if (!acc[q.phase]) {
-              acc[q.phase] = { pending: [], resolved: [] }
+              acc[q.phase] = { pending: [], resolved: [] };
             }
-            if (q.status === 'pending') {
-              acc[q.phase].pending.push(q)
+            if (q.status === "pending") {
+              acc[q.phase].pending.push(q);
             } else {
-              acc[q.phase].resolved.push(q)
+              acc[q.phase].resolved.push(q);
             }
-            return acc
+            return acc;
           },
-          {} as Record<string, { pending: Question[]; resolved: Question[] }>
-        )
+          {} as Record<string, { pending: Question[]; resolved: Question[] }>,
+        ),
       ).map(([phase, questions]) => ({
         phase,
         ...questions,
       }))
-    : []
+    : [];
 
   const pendingCount = hasData
-    ? (data?.filter((q) => q.status === 'pending').length ?? 0)
-    : (counts?.pending ?? 0)
+    ? (data?.filter((q) => q.status === "pending").length ?? 0)
+    : (counts?.pending ?? 0);
   const resolvedCount = hasData
-    ? (data?.filter((q) => q.status === 'resolved').length ?? 0)
-    : (counts?.resolved ?? 0)
+    ? (data?.filter((q) => q.status === "resolved").length ?? 0)
+    : (counts?.resolved ?? 0);
 
   return (
-    <div className={cn('rounded-lg border bg-card p-3', className)}>
+    <div className={cn("rounded-lg border bg-card p-3", className)}>
       <div className="flex items-center justify-between">
         <SectionHeader>Questions</SectionHeader>
         <div className="flex items-center gap-2">
@@ -521,7 +520,7 @@ function QuestionsCard({ data, counts, className }: QuestionsCardProps) {
             <Badge
               variant="outline"
               className="gap-1 text-[10px]"
-              style={{ borderColor: '#f59e0b', color: '#f59e0b' }}
+              style={{ borderColor: "#f59e0b", color: "#f59e0b" }}
             >
               <AlertCircle className="size-2.5" />
               {pendingCount}
@@ -546,7 +545,8 @@ function QuestionsCard({ data, counts, className }: QuestionsCardProps) {
             <div className="flex items-center gap-2 rounded-md bg-amber-500/10 px-2 py-1.5">
               <AlertCircle className="size-3.5 text-amber-500 shrink-0" />
               <span className="text-[12px] text-amber-400">
-                {pendingCount} pending question{pendingCount !== 1 ? 's' : ''} awaiting review
+                {pendingCount} pending question{pendingCount !== 1 ? "s" : ""}{" "}
+                awaiting review
               </span>
             </div>
           )}
@@ -554,7 +554,8 @@ function QuestionsCard({ data, counts, className }: QuestionsCardProps) {
             <div className="flex items-center gap-2 rounded-md bg-muted/50 px-2 py-1.5">
               <CheckCircle2 className="size-3.5 text-green-500 shrink-0" />
               <span className="text-[12px] text-muted-foreground">
-                {resolvedCount} question{resolvedCount !== 1 ? 's' : ''} resolved
+                {resolvedCount} question{resolvedCount !== 1 ? "s" : ""}{" "}
+                resolved
               </span>
             </div>
           )}
@@ -577,12 +578,12 @@ function QuestionsCard({ data, counts, className }: QuestionsCardProps) {
                         <div
                           key={q.id}
                           className="rounded-md p-2"
-                          style={{ backgroundColor: 'rgba(245, 158, 11, 0.1)' }}
+                          style={{ backgroundColor: "rgba(245, 158, 11, 0.1)" }}
                         >
                           <div className="flex items-start gap-1.5">
                             <HelpCircle
                               className="size-3.5 shrink-0 mt-0.5"
-                              style={{ color: '#f59e0b' }}
+                              style={{ color: "#f59e0b" }}
                             />
                             <div className="flex-1 min-w-0">
                               <div className="text-[13px]">{q.text}</div>
@@ -597,7 +598,7 @@ function QuestionsCard({ data, counts, className }: QuestionsCardProps) {
                       ))}
                     </div>
                   </div>
-                )
+                ),
             )}
 
             {/* Resolved questions - collapsible */}
@@ -613,8 +614,8 @@ function QuestionsCard({ data, counts, className }: QuestionsCardProps) {
                     <ChevronRight className="size-3" />
                   )}
                   <span>
-                    {resolvedCount} resolved{' '}
-                    {resolvedCount === 1 ? 'question' : 'questions'}
+                    {resolvedCount} resolved{" "}
+                    {resolvedCount === 1 ? "question" : "questions"}
                   </span>
                 </CollapsibleTrigger>
                 <CollapsibleContent>
@@ -640,7 +641,9 @@ function QuestionsCard({ data, counts, className }: QuestionsCardProps) {
                                   <div className="flex items-start gap-1.5">
                                     <CheckCircle2 className="size-3.5 shrink-0 mt-0.5 text-green-500" />
                                     <div className="flex-1 min-w-0">
-                                      <div className="text-[13px]">{q.text}</div>
+                                      <div className="text-[13px]">
+                                        {q.text}
+                                      </div>
                                       {q.context && (
                                         <div className="text-[11px] font-mono text-muted-foreground mt-0.5 truncate">
                                           {q.context}
@@ -658,7 +661,7 @@ function QuestionsCard({ data, counts, className }: QuestionsCardProps) {
                               ))}
                             </div>
                           </div>
-                        )
+                        ),
                     )}
                   </div>
                 </CollapsibleContent>
@@ -668,7 +671,7 @@ function QuestionsCard({ data, counts, className }: QuestionsCardProps) {
         </ScrollArea>
       )}
     </div>
-  )
+  );
 }
 
 // =============================================================================
@@ -684,18 +687,13 @@ export function MetricsGrid({
   className,
 }: MetricsGridProps) {
   return (
-    <div
-      className={cn(
-        'grid grid-cols-1 md:grid-cols-3 gap-2',
-        className
-      )}
-    >
+    <div className={cn("grid grid-cols-1 md:grid-cols-3 gap-2", className)}>
       <ComplexityCard data={complexity} />
       <SourceChainCard data={sourceChain} onLinkClick={onSefariaLinkClick} />
       <QuestionsCard data={questions} counts={questionCounts} />
     </div>
-  )
+  );
 }
 
 // Export individual cards for potential standalone use
-export { ComplexityCard, SourceChainCard, QuestionsCard }
+export { ComplexityCard, SourceChainCard, QuestionsCard };

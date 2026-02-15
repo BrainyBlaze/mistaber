@@ -5,10 +5,10 @@
  * Shows predicate, arguments, and world columns with timing stats.
  */
 
-import { useMemo } from "react"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { useMemo } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Table,
   TableBody,
@@ -16,20 +16,20 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { downloadJson } from "@/lib/download"
-import { Download } from "lucide-react"
-import type { QueryResponse } from "@/lib/api"
+} from "@/components/ui/table";
+import { downloadJson } from "@/lib/download";
+import { Download } from "lucide-react";
+import type { QueryResponse } from "@/lib/api";
 
 export interface ResultsDisplayProps {
   /** Query results from the API */
-  results: QueryResponse | null
+  results: QueryResponse | null;
   /** The pattern that was executed */
-  pattern: string
+  pattern: string;
   /** Execution time in milliseconds */
-  executionTime?: number
+  executionTime?: number;
   /** Whether results are currently loading */
-  isLoading?: boolean
+  isLoading?: boolean;
 }
 
 /**
@@ -37,9 +37,9 @@ export interface ResultsDisplayProps {
  * Uses the keys from the first result, or common defaults.
  */
 function extractColumns(results: Record<string, unknown>[]): string[] {
-  if (results.length === 0) return []
-  const firstResult = results[0]
-  return Object.keys(firstResult)
+  if (results.length === 0) return [];
+  const firstResult = results[0];
+  return Object.keys(firstResult);
 }
 
 export function ResultsDisplay({
@@ -50,13 +50,13 @@ export function ResultsDisplay({
 }: ResultsDisplayProps) {
   // Extract column headers from first result
   const columns = useMemo(() => {
-    if (!results?.results) return []
-    return extractColumns(results.results)
-  }, [results])
+    if (!results?.results) return [];
+    return extractColumns(results.results);
+  }, [results]);
 
   // Handle JSON export
   const handleExport = () => {
-    if (!results) return
+    if (!results) return;
 
     const exportData = {
       export_type: "query_results",
@@ -69,18 +69,18 @@ export function ResultsDisplay({
       results: results.results,
       count: results.count,
       execution_time_ms: executionTime ?? null,
-    }
+    };
 
-    const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, "-")
-    downloadJson(exportData, `query_results_${timestamp}.json`)
-  }
+    const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, "-");
+    downloadJson(exportData, `query_results_${timestamp}.json`);
+  };
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-8 text-muted-foreground">
         Executing query...
       </div>
-    )
+    );
   }
 
   if (!results) {
@@ -88,7 +88,7 @@ export function ResultsDisplay({
       <div className="flex items-center justify-center py-8 text-muted-foreground">
         Execute a query to see results
       </div>
-    )
+    );
   }
 
   if (results.count === 0) {
@@ -108,7 +108,7 @@ export function ResultsDisplay({
           No matching atoms found
         </div>
       </div>
-    )
+    );
   }
 
   return (
@@ -117,9 +117,7 @@ export function ResultsDisplay({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Badge variant="secondary">{results.count} results</Badge>
-          {results.world && (
-            <Badge variant="outline">@ {results.world}</Badge>
-          )}
+          {results.world && <Badge variant="outline">@ {results.world}</Badge>}
           {executionTime !== undefined && (
             <span className="text-xs text-muted-foreground">
               {executionTime.toFixed(0)}ms
@@ -162,7 +160,7 @@ export function ResultsDisplay({
         </Table>
       </ScrollArea>
     </div>
-  )
+  );
 }
 
-export default ResultsDisplay
+export default ResultsDisplay;

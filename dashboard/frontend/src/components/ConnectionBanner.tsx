@@ -6,32 +6,32 @@
  * can dismiss the banner via an X button or retry the health check.
  */
 
-import { useState } from "react"
-import { WifiOff, AlertTriangle, RefreshCw, X } from "lucide-react"
-import { useHealth } from "@/hooks/useGraphQL"
-import { Button } from "@/components/ui/button"
+import { useState } from "react";
+import { WifiOff, AlertTriangle, RefreshCw, X } from "lucide-react";
+import { useHealth } from "@/hooks/useGraphQL";
+import { Button } from "@/components/ui/button";
 
 export function ConnectionBanner() {
-  const { data: health, isError, isRefetching, refetch } = useHealth()
-  const [dismissed, setDismissed] = useState(false)
+  const { data: health, isError, isRefetching, refetch } = useHealth();
+  const [dismissed, setDismissed] = useState(false);
 
-  const isDisconnected = isError
-  const isDegraded = !isError && health?.status === "degraded"
+  const isDisconnected = isError;
+  const isDegraded = !isError && health?.status === "degraded";
 
   // Nothing to show when healthy or dismissed
   if ((!isDisconnected && !isDegraded) || dismissed) {
-    return null
+    return null;
   }
 
   const colorClasses = isDisconnected
     ? "bg-status-error-soft border-status-error/20 text-status-error"
-    : "bg-status-warning-soft border-status-warning/20 text-status-warning"
+    : "bg-status-warning-soft border-status-warning/20 text-status-warning";
 
-  const Icon = isDisconnected ? WifiOff : AlertTriangle
+  const Icon = isDisconnected ? WifiOff : AlertTriangle;
 
   const message = isDisconnected
     ? "Engine disconnected \u2014 start the backend to enable validation features."
-    : `Engine degraded: ${health?.error || "Some services unavailable"}`
+    : `Engine degraded: ${health?.error || "Some services unavailable"}`;
 
   return (
     <div
@@ -48,9 +48,7 @@ export function ConnectionBanner() {
         disabled={isRefetching}
         className="gap-1"
       >
-        <RefreshCw
-          className={`size-3 ${isRefetching ? "animate-spin" : ""}`}
-        />
+        <RefreshCw className={`size-3 ${isRefetching ? "animate-spin" : ""}`} />
         Retry
       </Button>
 
@@ -63,5 +61,5 @@ export function ConnectionBanner() {
         <X className="size-3" />
       </Button>
     </div>
-  )
+  );
 }

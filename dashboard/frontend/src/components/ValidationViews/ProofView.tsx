@@ -6,7 +6,7 @@
  * expand/collapse functionality and source text tooltips.
  */
 
-import { useState, useCallback, useEffect, useMemo } from "react"
+import { useState, useCallback, useEffect, useMemo } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -16,28 +16,32 @@ import {
   BookOpen,
   AlertCircle,
   RefreshCw,
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Label } from "@/components/ui/label"
-import { Skeleton } from "@/components/ui/skeleton"
-import { cn } from "@/lib/utils"
-import { useExplainAtom } from "@/hooks/useGraphQL"
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
+import { useExplainAtom } from "@/hooks/useGraphQL";
 
 export interface ProofNode {
-  type: "goal" | "rule" | "fact" | "source"
-  text: string
-  children?: ProofNode[]
-  source?: string
-  proved?: boolean
+  type: "goal" | "rule" | "fact" | "source";
+  text: string;
+  children?: ProofNode[];
+  source?: string;
+  proved?: boolean;
 }
 
 interface ProofViewProps {
-  atom: string | null
-  world?: string
-  worktreePath?: string
+  atom: string | null;
+  world?: string;
+  worktreePath?: string;
 }
 
 function LoadingSkeleton() {
@@ -55,7 +59,10 @@ function LoadingSkeleton() {
         <div className="space-y-3">
           <Skeleton className="h-8 w-full" data-testid="proof-skeleton" />
           <Skeleton className="h-8 w-11/12 ml-6" data-testid="proof-skeleton" />
-          <Skeleton className="h-8 w-10/12 ml-12" data-testid="proof-skeleton" />
+          <Skeleton
+            className="h-8 w-10/12 ml-12"
+            data-testid="proof-skeleton"
+          />
           <Skeleton className="h-8 w-9/12 ml-18" data-testid="proof-skeleton" />
         </div>
       </div>
@@ -66,11 +73,11 @@ function LoadingSkeleton() {
         <Skeleton className="h-4 w-16" data-testid="proof-skeleton" />
       </div>
     </div>
-  )
+  );
 }
 
 interface ErrorStateProps {
-  onRetry: () => void
+  onRetry: () => void;
 }
 
 function ErrorState({ onRetry }: ErrorStateProps) {
@@ -88,7 +95,7 @@ function ErrorState({ onRetry }: ErrorStateProps) {
         Retry
       </Button>
     </div>
-  )
+  );
 }
 
 function SelectAtomState() {
@@ -101,7 +108,7 @@ function SelectAtomState() {
         </p>
       </div>
     </div>
-  )
+  );
 }
 
 function NoDerivationState({ holds }: { holds: boolean }) {
@@ -118,18 +125,18 @@ function NoDerivationState({ holds }: { holds: boolean }) {
         </p>
       </div>
     </div>
-  )
+  );
 }
 
 /**
  * Transform API tree response to ProofNode format.
  */
 function transformApiTree(apiNode: Record<string, unknown>): ProofNode {
-  const type = (apiNode.type as ProofNode["type"]) || "goal"
-  const text = (apiNode.atom as string) || (apiNode.text as string) || ""
-  const source = apiNode.source as string | undefined
-  const proved = apiNode.proved as boolean | undefined
-  const children = apiNode.children as Record<string, unknown>[] | undefined
+  const type = (apiNode.type as ProofNode["type"]) || "goal";
+  const text = (apiNode.atom as string) || (apiNode.text as string) || "";
+  const source = apiNode.source as string | undefined;
+  const proved = apiNode.proved as boolean | undefined;
+  const children = apiNode.children as Record<string, unknown>[] | undefined;
 
   return {
     type,
@@ -137,7 +144,7 @@ function transformApiTree(apiNode: Record<string, unknown>): ProofNode {
     source,
     proved,
     children: children?.map(transformApiTree),
-  }
+  };
 }
 
 // Icons for each node type
@@ -146,27 +153,27 @@ const nodeIcons: Record<ProofNode["type"], React.ReactNode> = {
   rule: <ScrollText className="h-4 w-4 text-amber-500" />,
   fact: <Check className="h-4 w-4 text-green-500" />,
   source: <BookOpen className="h-4 w-4 text-purple-500" />,
-}
+};
 
 // Collect all node IDs recursively for expand/collapse all
 function collectNodeIds(node: ProofNode, path: string = "0"): string[] {
-  const ids = [path]
+  const ids = [path];
   if (node.children) {
     node.children.forEach((child, index) => {
-      ids.push(...collectNodeIds(child, `${path}-${index}`))
-    })
+      ids.push(...collectNodeIds(child, `${path}-${index}`));
+    });
   }
-  return ids
+  return ids;
 }
 
 // Recursive tree node component
 interface TreeNodeProps {
-  node: ProofNode
-  path: string
-  depth: number
-  expandedNodes: Set<string>
-  showSources: boolean
-  onToggle: (path: string) => void
+  node: ProofNode;
+  path: string;
+  depth: number;
+  expandedNodes: Set<string>;
+  showSources: boolean;
+  onToggle: (path: string) => void;
 }
 
 function TreeNode({
@@ -177,24 +184,24 @@ function TreeNode({
   showSources,
   onToggle,
 }: TreeNodeProps) {
-  const isExpanded = expandedNodes.has(path)
-  const hasChildren = node.children && node.children.length > 0
+  const isExpanded = expandedNodes.has(path);
+  const hasChildren = node.children && node.children.length > 0;
 
   // Filter out source nodes if showSources is false
   const visibleChildren = showSources
     ? node.children
-    : node.children?.filter((child) => child.type !== "source")
+    : node.children?.filter((child) => child.type !== "source");
 
   // Don't render source nodes when showSources is false
   if (node.type === "source" && !showSources) {
-    return null
+    return null;
   }
 
   const handleToggle = () => {
     if (hasChildren) {
-      onToggle(path)
+      onToggle(path);
     }
-  }
+  };
 
   const renderNodeContent = () => {
     const content = (
@@ -204,7 +211,7 @@ function TreeNode({
           hasChildren && "cursor-pointer hover:bg-muted/50",
           node.proved === true &&
             node.type === "fact" &&
-            "bg-green-50 dark:bg-green-950/30"
+            "bg-green-50 dark:bg-green-950/30",
         )}
         onClick={handleToggle}
         role={hasChildren ? "button" : undefined}
@@ -232,7 +239,7 @@ function TreeNode({
               "font-sans italic text-purple-700 dark:text-purple-300",
             node.type === "fact" &&
               node.proved &&
-              "text-green-700 dark:text-green-300"
+              "text-green-700 dark:text-green-300",
           )}
         >
           {node.text}
@@ -243,7 +250,7 @@ function TreeNode({
           <Check className="h-4 w-4 text-green-500 ml-1" />
         )}
       </div>
-    )
+    );
 
     // Wrap source nodes with tooltip showing Hebrew text
     if (node.type === "source" && node.source) {
@@ -256,11 +263,11 @@ function TreeNode({
             </div>
           </TooltipContent>
         </Tooltip>
-      )
+      );
     }
 
-    return content
-  }
+    return content;
+  };
 
   return (
     <div className="select-none">
@@ -295,37 +302,39 @@ function TreeNode({
         </div>
       )}
     </div>
-  )
+  );
 }
 
 export function ProofView({ atom, world, worktreePath }: ProofViewProps) {
-  const { mutate, isPending, isError, data, reset } = useExplainAtom()
+  const { mutate, isPending, isError, data, reset } = useExplainAtom();
 
   // Fetch data on mount and when atom changes
   useEffect(() => {
     if (atom) {
-      mutate({ atom, world, worktreePath })
+      mutate({ atom, world, worktreePath });
     }
-  }, [atom, world, worktreePath, mutate])
+  }, [atom, world, worktreePath, mutate]);
 
   // Unwrap the GraphQL response
-  const explainData = data?.explainAtom
+  const explainData = data?.explainAtom;
 
   // Compute tree and all node IDs
   const tree = useMemo(() => {
-    if (!explainData?.tree) return null
-    return transformApiTree(explainData.tree as Record<string, unknown>)
-  }, [explainData])
+    if (!explainData?.tree) return null;
+    return transformApiTree(explainData.tree as Record<string, unknown>);
+  }, [explainData]);
 
   const allNodeIds = useMemo(() => {
-    if (!tree) return []
-    return collectNodeIds(tree)
-  }, [tree])
+    if (!tree) return [];
+    return collectNodeIds(tree);
+  }, [tree]);
 
   // Create stable key for the tree to reset state when data changes
   const treeKey = useMemo(() => {
-    return explainData?.tree ? JSON.stringify(explainData.tree).slice(0, 100) : ""
-  }, [explainData])
+    return explainData?.tree
+      ? JSON.stringify(explainData.tree).slice(0, 100)
+      : "";
+  }, [explainData]);
 
   return (
     <ProofViewContent
@@ -341,20 +350,22 @@ export function ProofView({ atom, world, worktreePath }: ProofViewProps) {
       reset={reset}
       mutate={mutate}
     />
-  )
+  );
 }
 
 interface ProofViewContentProps {
-  atom: string | null
-  world?: string
-  worktreePath?: string
-  tree: ProofNode | null
-  allNodeIds: string[]
-  explainData: { holds: boolean; method: string; error: string | null } | undefined
-  isPending: boolean
-  isError: boolean
-  reset: ReturnType<typeof useExplainAtom>["reset"]
-  mutate: ReturnType<typeof useExplainAtom>["mutate"]
+  atom: string | null;
+  world?: string;
+  worktreePath?: string;
+  tree: ProofNode | null;
+  allNodeIds: string[];
+  explainData:
+    | { holds: boolean; method: string; error: string | null }
+    | undefined;
+  isPending: boolean;
+  isError: boolean;
+  reset: ReturnType<typeof useExplainAtom>["reset"];
+  mutate: ReturnType<typeof useExplainAtom>["mutate"];
 }
 
 function ProofViewContent({
@@ -369,58 +380,58 @@ function ProofViewContent({
   reset,
   mutate,
 }: ProofViewContentProps) {
-  const [showSources, setShowSources] = useState(true)
+  const [showSources, setShowSources] = useState(true);
   // Initialize expanded with all nodes expanded
   const [expandedNodes, setExpandedNodes] = useState<Set<string>>(
-    () => new Set(allNodeIds)
-  )
+    () => new Set(allNodeIds),
+  );
 
   const handleRetry = useCallback(() => {
     if (atom) {
-      reset()
-      mutate({ atom, world, worktreePath })
+      reset();
+      mutate({ atom, world, worktreePath });
     }
-  }, [atom, world, worktreePath, mutate, reset])
+  }, [atom, world, worktreePath, mutate, reset]);
 
   const handleToggle = useCallback((path: string) => {
     setExpandedNodes((prev) => {
-      const next = new Set(prev)
+      const next = new Set(prev);
       if (next.has(path)) {
-        next.delete(path)
+        next.delete(path);
       } else {
-        next.add(path)
+        next.add(path);
       }
-      return next
-    })
-  }, [])
+      return next;
+    });
+  }, []);
 
   // Show select atom state when no atom
   if (!atom) {
-    return <SelectAtomState />
+    return <SelectAtomState />;
   }
 
   // Show loading state
   if (isPending) {
-    return <LoadingSkeleton />
+    return <LoadingSkeleton />;
   }
 
   // Show error state
   if (isError) {
-    return <ErrorState onRetry={handleRetry} />
+    return <ErrorState onRetry={handleRetry} />;
   }
 
   // Show no derivation state when tree is null
   if (!tree) {
-    return <NoDerivationState holds={explainData?.holds ?? false} />
+    return <NoDerivationState holds={explainData?.holds ?? false} />;
   }
 
   const handleExpandAll = () => {
-    setExpandedNodes(new Set(allNodeIds))
-  }
+    setExpandedNodes(new Set(allNodeIds));
+  };
 
   const handleCollapseAll = () => {
-    setExpandedNodes(new Set(["0"])) // Keep root expanded
-  }
+    setExpandedNodes(new Set(["0"])); // Keep root expanded
+  };
 
   return (
     <div className="flex flex-col h-full">
@@ -491,5 +502,5 @@ function ProofViewContent({
         </div>
       </div>
     </div>
-  )
+  );
 }

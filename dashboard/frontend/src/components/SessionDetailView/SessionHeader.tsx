@@ -1,7 +1,7 @@
-import { RefreshCw, Circle, AlertCircle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
-import type { Phase } from '@/lib/graphql-operations'
+import { RefreshCw, Circle, AlertCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import type { Phase } from "@/lib/graphql-operations";
 
 // =============================================================================
 // Types
@@ -9,14 +9,14 @@ import type { Phase } from '@/lib/graphql-operations'
 
 export interface SessionHeaderProps {
   session: {
-    seif: string
-    phase: Phase
-    createdAt: string
-  }
-  syncStatus: 'synced' | 'syncing' | 'error'
-  lastUpdated?: Date
-  onRefresh: () => void
-  isRefreshing?: boolean
+    seif: string;
+    phase: Phase;
+    createdAt: string;
+  };
+  syncStatus: "synced" | "syncing" | "error";
+  lastUpdated?: Date;
+  onRefresh: () => void;
+  isRefreshing?: boolean;
 }
 
 // =============================================================================
@@ -27,34 +27,34 @@ export interface SessionHeaderProps {
  * Convert Phase enum to human-readable label.
  */
 const PHASE_LABELS: Record<Phase, string> = {
-  CORPUS_PREP: 'Corpus Prep',
-  HLL_ENCODE: 'HLL Encode',
-  VALIDATE: 'Validate',
-  REVIEW: 'Review',
-  COMMIT: 'Commit',
-}
+  CORPUS_PREP: "Corpus Prep",
+  HLL_ENCODE: "HLL Encode",
+  VALIDATE: "Validate",
+  REVIEW: "Review",
+  COMMIT: "Commit",
+};
 
 /**
  * Format a date as relative time (e.g., "2h ago", "3d ago").
  */
 function formatRelativeTime(date: Date): string {
-  const now = new Date()
-  const diffMs = now.getTime() - date.getTime()
-  const diffSeconds = Math.floor(diffMs / 1000)
-  const diffMinutes = Math.floor(diffSeconds / 60)
-  const diffHours = Math.floor(diffMinutes / 60)
-  const diffDays = Math.floor(diffHours / 24)
+  const now = new Date();
+  const diffMs = now.getTime() - date.getTime();
+  const diffSeconds = Math.floor(diffMs / 1000);
+  const diffMinutes = Math.floor(diffSeconds / 60);
+  const diffHours = Math.floor(diffMinutes / 60);
+  const diffDays = Math.floor(diffHours / 24);
 
   if (diffDays > 0) {
-    return `${diffDays}d ago`
+    return `${diffDays}d ago`;
   }
   if (diffHours > 0) {
-    return `${diffHours}h ago`
+    return `${diffHours}h ago`;
   }
   if (diffMinutes > 0) {
-    return `${diffMinutes}m ago`
+    return `${diffMinutes}m ago`;
   }
-  return 'just now'
+  return "just now";
 }
 
 /**
@@ -62,14 +62,14 @@ function formatRelativeTime(date: Date): string {
  */
 function formatSecondsAgo(seconds: number): string {
   if (seconds < 60) {
-    return `${seconds}s ago`
+    return `${seconds}s ago`;
   }
-  const minutes = Math.floor(seconds / 60)
+  const minutes = Math.floor(seconds / 60);
   if (minutes < 60) {
-    return `${minutes}m ago`
+    return `${minutes}m ago`;
   }
-  const hours = Math.floor(minutes / 60)
-  return `${hours}h ago`
+  const hours = Math.floor(minutes / 60);
+  return `${hours}h ago`;
 }
 
 // =============================================================================
@@ -77,43 +77,46 @@ function formatSecondsAgo(seconds: number): string {
 // =============================================================================
 
 interface SyncIndicatorProps {
-  status: 'synced' | 'syncing' | 'error'
-  lastUpdated?: Date
+  status: "synced" | "syncing" | "error";
+  lastUpdated?: Date;
 }
 
 function SyncIndicator({ status, lastUpdated }: SyncIndicatorProps) {
   const getStatusDisplay = () => {
     switch (status) {
-      case 'synced': {
+      case "synced": {
         const secondsAgo = lastUpdated
-          ? Math.floor((Date.now() - lastUpdated.getTime()) / 1000)
-          : 0
+          ? // eslint-disable-next-line react-hooks/purity -- Date.now() for display is harmless
+            Math.floor((Date.now() - lastUpdated.getTime()) / 1000)
+          : 0;
         return {
           icon: <Circle className="size-2 fill-green-500 text-green-500" />,
           text: `Updated ${formatSecondsAgo(secondsAgo)}`,
-        }
+        };
       }
-      case 'syncing':
+      case "syncing":
         return {
-          icon: <Circle className="size-2 fill-amber-500 text-amber-500 animate-pulse" />,
-          text: 'Syncing...',
-        }
-      case 'error':
+          icon: (
+            <Circle className="size-2 fill-amber-500 text-amber-500 animate-pulse" />
+          ),
+          text: "Syncing...",
+        };
+      case "error":
         return {
           icon: <AlertCircle className="size-3 text-red-500" />,
-          text: 'Unable to sync',
-        }
+          text: "Unable to sync",
+        };
     }
-  }
+  };
 
-  const { icon, text } = getStatusDisplay()
+  const { icon, text } = getStatusDisplay();
 
   return (
     <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
       {icon}
       <span>{text}</span>
     </div>
-  )
+  );
 }
 
 // =============================================================================
@@ -127,9 +130,9 @@ export function SessionHeader({
   onRefresh,
   isRefreshing = false,
 }: SessionHeaderProps) {
-  const createdAt = new Date(session.createdAt)
-  const phaseLabel = PHASE_LABELS[session.phase]
-  const duration = formatRelativeTime(createdAt)
+  const createdAt = new Date(session.createdAt);
+  const phaseLabel = PHASE_LABELS[session.phase];
+  const duration = formatRelativeTime(createdAt);
 
   return (
     <div className="flex justify-between items-center border-b p-4">
@@ -138,9 +141,7 @@ export function SessionHeader({
         <h1 className="text-[20px] font-mono font-semibold leading-tight">
           {session.seif}
         </h1>
-        <span className="text-sm text-muted-foreground">
-          {phaseLabel}
-        </span>
+        <span className="text-sm text-muted-foreground">{phaseLabel}</span>
       </div>
 
       {/* Right side: Duration + Sync indicator + Refresh button */}
@@ -161,11 +162,9 @@ export function SessionHeader({
           disabled={isRefreshing}
           aria-label="Refresh session"
         >
-          <RefreshCw
-            className={cn('size-4', isRefreshing && 'animate-spin')}
-          />
+          <RefreshCw className={cn("size-4", isRefreshing && "animate-spin")} />
         </Button>
       </div>
     </div>
-  )
+  );
 }

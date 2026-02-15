@@ -1,21 +1,25 @@
-import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
-import { cn } from '@/lib/utils'
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 
 // =============================================================================
 // Types
 // =============================================================================
 
 export interface Section {
-  id: string
-  name: string
-  hebrewName: string
-  simanRange: [number, number]
+  id: string;
+  name: string;
+  hebrewName: string;
+  simanRange: [number, number];
 }
 
 export interface SectionChipsProps {
-  sections: Section[]
-  selectedSection: string | null // null = "All"
-  onSectionChange: (sectionId: string | null) => void
+  sections: Section[];
+  selectedSection: string | null; // null = "All"
+  onSectionChange: (sectionId: string | null) => void;
 }
 
 // =============================================================================
@@ -26,7 +30,7 @@ export interface SectionChipsProps {
  * Format siman range as "start-end" string.
  */
 function formatSimanRange(range: [number, number]): string {
-  return `${range[0]}-${range[1]}`
+  return `${range[0]}-${range[1]}`;
 }
 
 // =============================================================================
@@ -34,10 +38,10 @@ function formatSimanRange(range: [number, number]): string {
 // =============================================================================
 
 interface ChipProps {
-  label: string
-  tooltip?: string
-  isSelected: boolean
-  onClick: () => void
+  label: string;
+  tooltip?: string;
+  isSelected: boolean;
+  onClick: () => void;
 }
 
 function Chip({ label, tooltip, isSelected, onClick }: ChipProps) {
@@ -46,17 +50,17 @@ function Chip({ label, tooltip, isSelected, onClick }: ChipProps) {
       type="button"
       onClick={onClick}
       className={cn(
-        'rounded-full px-3 py-1 text-sm font-medium transition-colors',
-        'focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+        "rounded-full px-3 py-1 text-sm font-medium transition-colors",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         isSelected
-          ? 'bg-primary text-primary-foreground'
-          : 'bg-transparent border border-input text-muted-foreground hover:bg-accent'
+          ? "bg-primary text-primary-foreground"
+          : "bg-transparent border border-input text-muted-foreground hover:bg-accent",
       )}
       aria-pressed={isSelected}
     >
       {label}
     </button>
-  )
+  );
 
   if (tooltip) {
     return (
@@ -64,10 +68,10 @@ function Chip({ label, tooltip, isSelected, onClick }: ChipProps) {
         <TooltipTrigger asChild>{chipButton}</TooltipTrigger>
         <TooltipContent>{tooltip}</TooltipContent>
       </Tooltip>
-    )
+    );
   }
 
-  return chipButton
+  return chipButton;
 }
 
 // =============================================================================
@@ -80,7 +84,11 @@ export function SectionChips({
   onSectionChange,
 }: SectionChipsProps) {
   return (
-    <div className="flex items-center gap-2 flex-wrap" role="radiogroup" aria-label="Section filter">
+    <div
+      className="flex items-center gap-2 flex-wrap"
+      role="radiogroup"
+      aria-label="Section filter"
+    >
       {/* "All" chip */}
       <Chip
         label="All"
@@ -99,5 +107,5 @@ export function SectionChips({
         />
       ))}
     </div>
-  )
+  );
 }

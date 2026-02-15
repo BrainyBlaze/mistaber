@@ -8,56 +8,57 @@
  * - Read-only by default
  */
 
-import { useState } from "react"
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { useState } from "react";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible"
-import { CodeEditor } from "@/components/CodeEditor"
-import { FolderOpen } from "lucide-react"
-import { EmptyState } from "@/components/EmptyState"
-import { ListSkeleton } from "@/components/skeletons/ListSkeleton"
-import { TextBlockSkeleton } from "@/components/skeletons/TextBlockSkeleton"
-import { useArtifacts, useEncoding } from "@/hooks/useEngine"
-import { useDashboardStore } from "@/stores/dashboardStore"
-import type { CorpusReference } from "@/lib/api"
+} from "@/components/ui/collapsible";
+import { CodeEditor } from "@/components/CodeEditor";
+import { FolderOpen } from "lucide-react";
+import { EmptyState } from "@/components/EmptyState";
+import { ListSkeleton } from "@/components/skeletons/ListSkeleton";
+import { TextBlockSkeleton } from "@/components/skeletons/TextBlockSkeleton";
+import { useArtifacts, useEncoding } from "@/hooks/useEngine";
+import { useDashboardStore } from "@/stores/dashboardStore";
+import type { CorpusReference } from "@/lib/api";
 
 export function FilesView() {
-  const { setCurrentReference } = useDashboardStore()
-  const { data: artifacts, isLoading: artifactsLoading } = useArtifacts()
-  const [selectedRef, setSelectedRef] = useState<string | null>(null)
-  const [selectedFile, setSelectedFile] = useState<string | null>(null)
-  const { data: encoding, isLoading: encodingLoading } = useEncoding(selectedRef)
+  const { setCurrentReference } = useDashboardStore();
+  const { data: artifacts, isLoading: artifactsLoading } = useArtifacts();
+  const [selectedRef, setSelectedRef] = useState<string | null>(null);
+  const [selectedFile, setSelectedFile] = useState<string | null>(null);
+  const { data: encoding, isLoading: encodingLoading } =
+    useEncoding(selectedRef);
 
   // Group artifacts by siman
   const groupedArtifacts = (artifacts ?? []).reduce<
     Record<string, CorpusReference[]>
   >((groups, ref) => {
     // Extract siman number from reference like "YD 87"
-    const match = ref.reference.match(/^(YD)\s+(\d+)/)
-    const key = match ? `Siman ${match[2]}` : "Other"
-    if (!groups[key]) groups[key] = []
-    groups[key].push(ref)
-    return groups
-  }, {})
+    const match = ref.reference.match(/^(YD)\s+(\d+)/);
+    const key = match ? `Siman ${match[2]}` : "Other";
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(ref);
+    return groups;
+  }, {});
 
   const handleSelectRef = (ref: CorpusReference) => {
-    setSelectedRef(ref.reference)
-    setSelectedFile(null)
-  }
+    setSelectedRef(ref.reference);
+    setSelectedFile(null);
+  };
 
   const handleNavigateToRef = (reference: string) => {
-    setCurrentReference(reference)
-  }
+    setCurrentReference(reference);
+  };
 
   // Find the currently selected file content
   const selectedFileContent =
-    encoding?.files.find((f) => f.name === selectedFile)?.content ?? null
+    encoding?.files.find((f) => f.name === selectedFile)?.content ?? null;
 
   return (
     <div className="flex gap-4 h-full">
@@ -74,9 +75,9 @@ export function FilesView() {
               <div className="space-y-1">
                 {Object.entries(groupedArtifacts)
                   .sort(([a], [b]) => {
-                    const numA = parseInt(a.replace("Siman ", ""))
-                    const numB = parseInt(b.replace("Siman ", ""))
-                    return numA - numB
+                    const numA = parseInt(a.replace("Siman ", ""));
+                    const numB = parseInt(b.replace("Siman ", ""));
+                    return numA - numB;
                   })
                   .map(([group, refs]) => (
                     <Collapsible key={group} defaultOpen={refs.length <= 5}>
@@ -215,9 +216,7 @@ export function FilesView() {
                             >
                               <Badge
                                 variant={
-                                  rule.type === "fact"
-                                    ? "default"
-                                    : "secondary"
+                                  rule.type === "fact" ? "default" : "secondary"
                                 }
                                 className="text-[10px] mt-0.5 flex-shrink-0"
                               >
@@ -272,7 +271,7 @@ export function FilesView() {
         )}
       </div>
     </div>
-  )
+  );
 }
 
-export default FilesView
+export default FilesView;

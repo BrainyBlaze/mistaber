@@ -1,8 +1,14 @@
-import { render, screen } from "@testing-library/react"
-import { describe, it, expect, vi } from "vitest"
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { Sidebar } from "./Sidebar"
-import type { WorldsResponse, Session, QualityMetrics, OverallProgress, CorpusReference } from "@/lib/api"
+import { render, screen } from "@testing-library/react";
+import { describe, it, expect, vi } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Sidebar } from "./Sidebar";
+import type {
+  WorldsResponse,
+  Session,
+  QualityMetrics,
+  OverallProgress,
+  CorpusReference,
+} from "@/lib/api";
 
 // Mock the useWorlds, useSessions, useQualityMetrics, useCoverageProgress, and useArtifacts hooks
 vi.mock("@/hooks/useEngine", () => ({
@@ -55,7 +61,15 @@ vi.mock("@/hooks/useEngine", () => ({
         updated_at: "2024-01-15T12:00:00Z",
         status: "in_progress",
         checklist: [
-          { id: "item-1", category: "syntax", label: "Test", description: "", signed: true, signed_at: null, evidence: null },
+          {
+            id: "item-1",
+            category: "syntax",
+            label: "Test",
+            description: "",
+            signed: true,
+            signed_at: null,
+            evidence: null,
+          },
         ],
         notes: null,
       },
@@ -113,7 +127,7 @@ vi.mock("@/hooks/useEngine", () => ({
     error: null,
     refetch: vi.fn(),
   })),
-}))
+}));
 
 // Mock the dashboard store
 vi.mock("@/stores/dashboardStore", () => ({
@@ -121,7 +135,7 @@ vi.mock("@/stores/dashboardStore", () => ({
     currentWorld: "mechaber",
     setCurrentWorld: vi.fn(),
   }),
-}))
+}));
 
 function createWrapper() {
   const queryClient = new QueryClient({
@@ -130,47 +144,47 @@ function createWrapper() {
         retry: false,
       },
     },
-  })
+  });
   return ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  )
+  );
 }
 
 describe("Sidebar", () => {
   it("renders all panels", () => {
-    render(<Sidebar />, { wrapper: createWrapper() })
-    expect(screen.getByText(/explorer/i)).toBeInTheDocument()
-    expect(screen.getByText(/worlds/i)).toBeInTheDocument()
-    expect(screen.getByText(/sessions/i)).toBeInTheDocument()
-    expect(screen.getByText(/coverage/i)).toBeInTheDocument()
-  })
+    render(<Sidebar />, { wrapper: createWrapper() });
+    expect(screen.getByText(/explorer/i)).toBeInTheDocument();
+    expect(screen.getByText(/worlds/i)).toBeInTheDocument();
+    expect(screen.getByText(/sessions/i)).toBeInTheDocument();
+    expect(screen.getByText(/coverage/i)).toBeInTheDocument();
+  });
 
   it("renders search input", () => {
-    render(<Sidebar />, { wrapper: createWrapper() })
-    expect(screen.getByPlaceholderText(/search/i)).toBeInTheDocument()
-  })
+    render(<Sidebar />, { wrapper: createWrapper() });
+    expect(screen.getByPlaceholderText(/search/i)).toBeInTheDocument();
+  });
 
   it("renders file explorer items", () => {
-    render(<Sidebar />, { wrapper: createWrapper() })
+    render(<Sidebar />, { wrapper: createWrapper() });
     // FileExplorer now uses live API data, should render corpus folder from mock data
-    expect(screen.getByText("corpus")).toBeInTheDocument()
-  })
+    expect(screen.getByText("corpus")).toBeInTheDocument();
+  });
 
   it("renders world options", () => {
-    render(<Sidebar />, { wrapper: createWrapper() })
-    expect(screen.getByText("w_mechaber")).toBeInTheDocument()
-    expect(screen.getByText("w_rama")).toBeInTheDocument()
-  })
+    render(<Sidebar />, { wrapper: createWrapper() });
+    expect(screen.getByText("w_mechaber")).toBeInTheDocument();
+    expect(screen.getByText("w_rama")).toBeInTheDocument();
+  });
 
   it("renders sessions", () => {
-    render(<Sidebar />, { wrapper: createWrapper() })
-    expect(screen.getByText("YD 89:1")).toBeInTheDocument()
-  })
+    render(<Sidebar />, { wrapper: createWrapper() });
+    expect(screen.getByText("YD 89:1")).toBeInTheDocument();
+  });
 
   it("renders coverage metrics", () => {
-    render(<Sidebar />, { wrapper: createWrapper() })
-    expect(screen.getByText("Encoding:")).toBeInTheDocument()
-    expect(screen.getByText("Tests:")).toBeInTheDocument()
-    expect(screen.getByText("Approval:")).toBeInTheDocument()
-  })
-})
+    render(<Sidebar />, { wrapper: createWrapper() });
+    expect(screen.getByText("Encoding:")).toBeInTheDocument();
+    expect(screen.getByText("Tests:")).toBeInTheDocument();
+    expect(screen.getByText("Approval:")).toBeInTheDocument();
+  });
+});

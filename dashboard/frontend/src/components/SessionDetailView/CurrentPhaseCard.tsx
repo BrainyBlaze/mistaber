@@ -10,53 +10,53 @@
  *   - HLL_ENCODE: rules count, worlds list
  */
 
-import { cn } from '@/lib/utils'
-import { Badge } from '@/components/ui/badge'
-import type { Phase } from '@/lib/graphql-operations'
+import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import type { Phase } from "@/lib/graphql-operations";
 
 // =============================================================================
 // Types
 // =============================================================================
 
 export type PhaseStatus =
-  | 'not_started'
-  | 'in_progress'
-  | 'pending_review'
-  | 'approved'
-  | 'tests_failed'
-  | 'compile_failed'
+  | "not_started"
+  | "in_progress"
+  | "pending_review"
+  | "approved"
+  | "tests_failed"
+  | "compile_failed";
 
 export interface TestResults {
-  passed: number
-  failed: number
-  skipped: number
+  passed: number;
+  failed: number;
+  skipped: number;
 }
 
 export interface ChecklistProgress {
-  completed: number
-  total: number
+  completed: number;
+  total: number;
 }
 
 export interface PhaseMetrics {
   // VALIDATE phase
-  testResults?: TestResults
-  compileStatus?: 'SAT' | 'UNSAT' | null
+  testResults?: TestResults;
+  compileStatus?: "SAT" | "UNSAT" | null;
 
   // HLL_ENCODE phase
-  rulesCount?: number
-  worlds?: string[]
+  rulesCount?: number;
+  worlds?: string[];
 
   // REVIEW phase
-  checklistProgress?: ChecklistProgress
+  checklistProgress?: ChecklistProgress;
 }
 
 export interface CurrentPhaseCardProps {
-  phase: Phase
-  status: PhaseStatus
-  artifacts?: string[]
-  metrics?: PhaseMetrics
-  onArtifactsClick?: () => void
-  className?: string
+  phase: Phase;
+  status: PhaseStatus;
+  artifacts?: string[];
+  metrics?: PhaseMetrics;
+  onArtifactsClick?: () => void;
+  className?: string;
 }
 
 // =============================================================================
@@ -64,79 +64,79 @@ export interface CurrentPhaseCardProps {
 // =============================================================================
 
 const PHASE_LABELS: Record<Phase, string> = {
-  CORPUS_PREP: 'Corpus Prep',
-  HLL_ENCODE: 'HLL Encode',
-  VALIDATE: 'Validate',
-  REVIEW: 'Review',
-  COMMIT: 'Commit',
-}
+  CORPUS_PREP: "Corpus Prep",
+  HLL_ENCODE: "HLL Encode",
+  VALIDATE: "Validate",
+  REVIEW: "Review",
+  COMMIT: "Commit",
+};
 
 // Status colors matching the design spec
 const STATUS_COLORS: Record<PhaseStatus, string> = {
-  approved: '#22c55e',       // green-500
-  in_progress: '#f59e0b',    // amber-500
-  pending_review: '#a855f7', // purple-500
-  not_started: '#6b7280',    // gray-500
-  tests_failed: '#ef4444',   // red-500
-  compile_failed: '#ef4444', // red-500
-}
+  approved: "#22c55e", // green-500
+  in_progress: "#f59e0b", // amber-500
+  pending_review: "#a855f7", // purple-500
+  not_started: "#6b7280", // gray-500
+  tests_failed: "#ef4444", // red-500
+  compile_failed: "#ef4444", // red-500
+};
 
 const STATUS_LABELS: Record<PhaseStatus, string> = {
-  approved: 'Approved',
-  in_progress: 'In Progress',
-  pending_review: 'Pending Review',
-  not_started: 'Not Started',
-  tests_failed: 'Tests Failed',
-  compile_failed: 'Compile Failed',
-}
+  approved: "Approved",
+  in_progress: "In Progress",
+  pending_review: "Pending Review",
+  not_started: "Not Started",
+  tests_failed: "Tests Failed",
+  compile_failed: "Compile Failed",
+};
 
 // =============================================================================
 // Subcomponents
 // =============================================================================
 
 interface SectionHeaderProps {
-  children: React.ReactNode
-  className?: string
+  children: React.ReactNode;
+  className?: string;
 }
 
 function SectionHeader({ children, className }: SectionHeaderProps) {
   return (
     <h3
       className={cn(
-        'text-[11px] uppercase tracking-wide text-muted-foreground font-medium',
-        className
+        "text-[11px] uppercase tracking-wide text-muted-foreground font-medium",
+        className,
       )}
     >
       {children}
     </h3>
-  )
+  );
 }
 
 interface MetricValueProps {
-  children: React.ReactNode
-  className?: string
+  children: React.ReactNode;
+  className?: string;
 }
 
 function MetricValue({ children, className }: MetricValueProps) {
   return (
     <span
       className={cn(
-        'text-[24px] font-medium tabular-nums leading-none',
-        className
+        "text-[24px] font-medium tabular-nums leading-none",
+        className,
       )}
     >
       {children}
     </span>
-  )
+  );
 }
 
 interface StatusBadgeProps {
-  status: PhaseStatus
+  status: PhaseStatus;
 }
 
 function StatusBadge({ status }: StatusBadgeProps) {
-  const color = STATUS_COLORS[status]
-  const label = STATUS_LABELS[status]
+  const color = STATUS_COLORS[status];
+  const label = STATUS_LABELS[status];
 
   return (
     <Badge
@@ -149,14 +149,14 @@ function StatusBadge({ status }: StatusBadgeProps) {
     >
       <span
         className={cn(
-          'size-2 rounded-full',
-          status === 'in_progress' && 'animate-pulse'
+          "size-2 rounded-full",
+          status === "in_progress" && "animate-pulse",
         )}
         style={{ backgroundColor: color }}
       />
       {label}
     </Badge>
-  )
+  );
 }
 
 // =============================================================================
@@ -164,8 +164,8 @@ function StatusBadge({ status }: StatusBadgeProps) {
 // =============================================================================
 
 interface ValidateMetricsProps {
-  testResults?: TestResults
-  compileStatus?: 'SAT' | 'UNSAT' | null
+  testResults?: TestResults;
+  compileStatus?: "SAT" | "UNSAT" | null;
 }
 
 function ValidateMetrics({ testResults, compileStatus }: ValidateMetricsProps) {
@@ -192,7 +192,9 @@ function ValidateMetrics({ testResults, compileStatus }: ValidateMetricsProps) {
                 <MetricValue className="text-gray-500">
                   {testResults.skipped}
                 </MetricValue>
-                <span className="text-[13px] text-muted-foreground">skipped</span>
+                <span className="text-[13px] text-muted-foreground">
+                  skipped
+                </span>
               </div>
             )}
           </div>
@@ -209,7 +211,7 @@ function ValidateMetrics({ testResults, compileStatus }: ValidateMetricsProps) {
               </span>
             ) : (
               <Badge
-                variant={compileStatus === 'SAT' ? 'default' : 'destructive'}
+                variant={compileStatus === "SAT" ? "default" : "destructive"}
                 className="text-[13px]"
               >
                 {compileStatus}
@@ -219,15 +221,15 @@ function ValidateMetrics({ testResults, compileStatus }: ValidateMetricsProps) {
         </div>
       )}
     </div>
-  )
+  );
 }
 
 interface ReviewMetricsProps {
-  checklistProgress?: ChecklistProgress
+  checklistProgress?: ChecklistProgress;
 }
 
 function ReviewMetrics({ checklistProgress }: ReviewMetricsProps) {
-  if (!checklistProgress) return null
+  if (!checklistProgress) return null;
 
   return (
     <div>
@@ -239,12 +241,12 @@ function ReviewMetrics({ checklistProgress }: ReviewMetricsProps) {
         </span>
       </div>
     </div>
-  )
+  );
 }
 
 interface EncodeMetricsProps {
-  rulesCount?: number
-  worlds?: string[]
+  rulesCount?: number;
+  worlds?: string[];
 }
 
 function EncodeMetrics({ rulesCount, worlds }: EncodeMetricsProps) {
@@ -255,7 +257,9 @@ function EncodeMetrics({ rulesCount, worlds }: EncodeMetricsProps) {
           <SectionHeader>Rules</SectionHeader>
           <div className="flex items-baseline gap-1 mt-1">
             <MetricValue>{rulesCount}</MetricValue>
-            <span className="text-[13px] text-muted-foreground">rules encoded</span>
+            <span className="text-[13px] text-muted-foreground">
+              rules encoded
+            </span>
           </div>
         </div>
       )}
@@ -273,7 +277,7 @@ function EncodeMetrics({ rulesCount, worlds }: EncodeMetricsProps) {
         </div>
       )}
     </div>
-  )
+  );
 }
 
 // =============================================================================
@@ -288,39 +292,42 @@ export function CurrentPhaseCard({
   onArtifactsClick,
   className,
 }: CurrentPhaseCardProps) {
-  const phaseLabel = PHASE_LABELS[phase]
-  const artifactsCount = artifacts.length
+  const phaseLabel = PHASE_LABELS[phase];
+  const artifactsCount = artifacts.length;
 
   const renderPhaseMetrics = () => {
-    if (!metrics) return null
+    if (!metrics) return null;
 
     switch (phase) {
-      case 'VALIDATE':
+      case "VALIDATE":
         return (
           <ValidateMetrics
             testResults={metrics.testResults}
             compileStatus={metrics.compileStatus}
           />
-        )
-      case 'REVIEW':
-        return <ReviewMetrics checklistProgress={metrics.checklistProgress} />
-      case 'HLL_ENCODE':
+        );
+      case "REVIEW":
+        return <ReviewMetrics checklistProgress={metrics.checklistProgress} />;
+      case "HLL_ENCODE":
         return (
-          <EncodeMetrics rulesCount={metrics.rulesCount} worlds={metrics.worlds} />
-        )
-      case 'CORPUS_PREP':
-      case 'COMMIT':
-        return null
+          <EncodeMetrics
+            rulesCount={metrics.rulesCount}
+            worlds={metrics.worlds}
+          />
+        );
+      case "CORPUS_PREP":
+      case "COMMIT":
+        return null;
       default:
-        return null
+        return null;
     }
-  }
+  };
 
   return (
     <article
       className={cn(
-        'rounded-lg border bg-card text-card-foreground p-3',
-        className
+        "rounded-lg border bg-card text-card-foreground p-3",
+        className,
       )}
     >
       {/* Header: Phase name and status badge */}
@@ -338,17 +345,19 @@ export function CurrentPhaseCard({
             type="button"
             onClick={onArtifactsClick}
             disabled={!onArtifactsClick || artifactsCount === 0}
-            aria-label={artifactsCount === 0 ? 'No artifacts available' : 'View artifacts'}
+            aria-label={
+              artifactsCount === 0 ? "No artifacts available" : "View artifacts"
+            }
             className={cn(
-              'flex items-baseline gap-1 mt-1',
+              "flex items-baseline gap-1 mt-1",
               onArtifactsClick && artifactsCount > 0
-                ? 'hover:text-primary cursor-pointer transition-colors'
-                : 'cursor-default opacity-60'
+                ? "hover:text-primary cursor-pointer transition-colors"
+                : "cursor-default opacity-60",
             )}
           >
             <MetricValue>{artifactsCount}</MetricValue>
             <span className="text-[13px] text-muted-foreground">
-              {artifactsCount === 1 ? 'file' : 'files'}
+              {artifactsCount === 1 ? "file" : "files"}
             </span>
           </button>
         </div>
@@ -357,5 +366,5 @@ export function CurrentPhaseCard({
         {renderPhaseMetrics()}
       </div>
     </article>
-  )
+  );
 }

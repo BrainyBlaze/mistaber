@@ -1,7 +1,7 @@
-import { render, screen } from "@testing-library/react"
-import { describe, it, expect, vi, beforeEach } from "vitest"
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { QueryExecutor } from "./QueryExecutor"
+import { render, screen } from "@testing-library/react";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryExecutor } from "./QueryExecutor";
 
 // Mock the hooks
 vi.mock("@/hooks/useEngine", () => ({
@@ -32,7 +32,7 @@ vi.mock("@/hooks/useEngine", () => ({
     isLoading: false,
     error: null,
   }),
-}))
+}));
 
 // Mock the store
 vi.mock("@/stores/dashboardStore", () => ({
@@ -41,7 +41,7 @@ vi.mock("@/stores/dashboardStore", () => ({
     setCurrentWorld: vi.fn(),
     addToHistory: vi.fn(),
   }),
-}))
+}));
 
 // Mock sonner toast
 vi.mock("sonner", () => ({
@@ -49,10 +49,10 @@ vi.mock("sonner", () => ({
     success: vi.fn(),
     error: vi.fn(),
   },
-}))
+}));
 
 describe("QueryExecutor", () => {
-  let queryClient: QueryClient
+  let queryClient: QueryClient;
 
   beforeEach(() => {
     queryClient = new QueryClient({
@@ -61,76 +61,80 @@ describe("QueryExecutor", () => {
           retry: false,
         },
       },
-    })
-  })
+    });
+  });
 
   it("renders query input", () => {
     render(
       <QueryClientProvider client={queryClient}>
         <QueryExecutor />
-      </QueryClientProvider>
-    )
+      </QueryClientProvider>,
+    );
     expect(
-      screen.getByPlaceholderText(/enter query pattern/i)
-    ).toBeInTheDocument()
-  })
+      screen.getByPlaceholderText(/enter query pattern/i),
+    ).toBeInTheDocument();
+  });
 
   it("has execute button", () => {
     render(
       <QueryClientProvider client={queryClient}>
         <QueryExecutor />
-      </QueryClientProvider>
-    )
-    expect(screen.getByRole("button", { name: /execute/i })).toBeInTheDocument()
-  })
+      </QueryClientProvider>,
+    );
+    expect(
+      screen.getByRole("button", { name: /execute/i }),
+    ).toBeInTheDocument();
+  });
 
   it("has file picker button", () => {
     render(
       <QueryClientProvider client={queryClient}>
         <QueryExecutor />
-      </QueryClientProvider>
-    )
+      </QueryClientProvider>,
+    );
     // The File tab provides access to the file picker functionality
-    expect(screen.getByRole("tab", { name: /file/i })).toBeInTheDocument()
-  })
+    expect(screen.getByRole("tab", { name: /file/i })).toBeInTheDocument();
+  });
 
   it("renders interactive and file tabs", () => {
     render(
       <QueryClientProvider client={queryClient}>
         <QueryExecutor />
-      </QueryClientProvider>
-    )
-    expect(screen.getByRole("tab", { name: /interactive/i })).toBeInTheDocument()
-    expect(screen.getByRole("tab", { name: /file/i })).toBeInTheDocument()
-  })
+      </QueryClientProvider>,
+    );
+    expect(
+      screen.getByRole("tab", { name: /interactive/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /file/i })).toBeInTheDocument();
+  });
 
   it("renders world selector", () => {
     render(
       <QueryClientProvider client={queryClient}>
         <QueryExecutor />
-      </QueryClientProvider>
-    )
-    expect(screen.getByText(/world:/i)).toBeInTheDocument()
-  })
+      </QueryClientProvider>,
+    );
+    expect(screen.getByText(/world:/i)).toBeInTheDocument();
+  });
 
   it("renders results section", () => {
     render(
       <QueryClientProvider client={queryClient}>
         <QueryExecutor />
-      </QueryClientProvider>
-    )
+      </QueryClientProvider>,
+    );
     // Look for the Results card title specifically
-    expect(screen.getByText("Results")).toBeInTheDocument()
-  })
+    expect(screen.getByText("Results")).toBeInTheDocument();
+  });
 
   it("shows empty state when no query executed", () => {
     render(
       <QueryClientProvider client={queryClient}>
         <QueryExecutor />
-      </QueryClientProvider>
-    )
+      </QueryClientProvider>,
+    );
     expect(
-      screen.getByText(/execute a query to see results/i)
-    ).toBeInTheDocument()
-  })
-})
+      screen.getByText(/execute a query to see results/i),
+    ).toBeInTheDocument();
+  });
+});

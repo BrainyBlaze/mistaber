@@ -9,16 +9,21 @@
  * └─────────────────────────┘
  */
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 interface SidebarSectionProps {
-  title: string
-  action?: React.ReactNode
-  children: React.ReactNode
-  className?: string
+  title: string;
+  action?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
 }
 
-export function SidebarSection({ title, action, children, className }: SidebarSectionProps) {
+export function SidebarSection({
+  title,
+  action,
+  children,
+  className,
+}: SidebarSectionProps) {
   return (
     <div className={cn("flex flex-col h-full", className)}>
       {/* Header with title and optional action */}
@@ -27,9 +32,7 @@ export function SidebarSection({ title, action, children, className }: SidebarSe
         {action}
       </div>
       {/* Content area */}
-      <div className="flex-1 min-h-0 overflow-y-auto">
-        {children}
-      </div>
+      <div className="flex-1 min-h-0 overflow-y-auto">{children}</div>
     </div>
-  )
+  );
 }

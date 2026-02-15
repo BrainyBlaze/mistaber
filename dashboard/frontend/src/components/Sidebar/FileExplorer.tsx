@@ -11,38 +11,41 @@
  * Data comes from the ontologyFiles GraphQL query with root parameter.
  */
 
-import { useState, useMemo, useEffect } from "react"
-import { cn } from "@/lib/utils"
+import { useState, useMemo, useEffect } from "react";
+import { cn } from "@/lib/utils";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible"
-import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
-import {
-  ChevronRight,
-  ChevronDown,
-} from "lucide-react"
-import { useOntologyFiles } from "@/hooks/useGraphQL"
-import { useDashboardStore } from "@/stores/dashboardStore"
-import { useSessions } from "@/hooks/useGraphQL"
-import type { OntologyFile } from "@/lib/graphql-operations"
+} from "@/components/ui/collapsible";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ChevronRight, ChevronDown } from "lucide-react";
+import { useOntologyFiles } from "@/hooks/useGraphQL";
+import { useDashboardStore } from "@/stores/dashboardStore";
+import { useSessions } from "@/hooks/useGraphQL";
+import type { OntologyFile } from "@/lib/graphql-operations";
 
 // =============================================================================
 // Expand/collapse signal: gen increments on each button click
 // =============================================================================
 
 export interface ExpandSignal {
-  expanded: boolean
-  gen: number
+  expanded: boolean;
+  gen: number;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useExpandCollapse() {
-  const [signal, setSignal] = useState<ExpandSignal>({ expanded: true, gen: 0 })
-  const expandAll = () => setSignal(s => ({ expanded: true, gen: s.gen + 1 }))
-  const collapseAll = () => setSignal(s => ({ expanded: false, gen: s.gen + 1 }))
-  return { signal, expandAll, collapseAll }
+  const [signal, setSignal] = useState<ExpandSignal>({
+    expanded: true,
+    gen: 0,
+  });
+  const expandAll = () =>
+    setSignal((s) => ({ expanded: true, gen: s.gen + 1 }));
+  const collapseAll = () =>
+    setSignal((s) => ({ expanded: false, gen: s.gen + 1 }));
+  return { signal, expandAll, collapseAll };
 }
 
 // =============================================================================
@@ -50,29 +53,36 @@ export function useExpandCollapse() {
 // =============================================================================
 
 interface FileNodeProps {
-  node: OntologyFile
-  depth: number
-  rootPrefix?: string
-  onSelect?: (path: string) => void
-  expandSignal?: ExpandSignal
+  node: OntologyFile;
+  depth: number;
+  rootPrefix?: string;
+  onSelect?: (path: string) => void;
+  expandSignal?: ExpandSignal;
 }
 
-function FileNodeItem({ node, depth, rootPrefix, onSelect, expandSignal }: FileNodeProps) {
-  const [isOpen, setIsOpen] = useState(depth === 0)
+function FileNodeItem({
+  node,
+  depth,
+  rootPrefix,
+  onSelect,
+  expandSignal,
+}: FileNodeProps) {
+  const [isOpen, setIsOpen] = useState(depth === 0);
 
   useEffect(() => {
     if (expandSignal && expandSignal.gen > 0) {
-      setIsOpen(expandSignal.expanded)
+      setIsOpen(expandSignal.expanded);
     }
-  }, [expandSignal?.gen])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [expandSignal?.gen]);
 
   const handleClick = () => {
     if (node.fileType === "FILE") {
       // Prepend root prefix so backend can resolve the full path
-      const fullPath = rootPrefix ? `${rootPrefix}/${node.path}` : node.path
-      onSelect?.(fullPath)
+      const fullPath = rootPrefix ? `${rootPrefix}/${node.path}` : node.path;
+      onSelect?.(fullPath);
     }
-  }
+  };
 
   if (node.fileType === "FILE") {
     return (
@@ -81,19 +91,19 @@ function FileNodeItem({ node, depth, rootPrefix, onSelect, expandSignal }: FileN
         className={cn(
           "flex items-center w-full px-2 py-1 text-xs rounded-sm",
           "hover:bg-accent hover:text-accent-foreground",
-          "text-left text-muted-foreground"
+          "text-left text-muted-foreground",
         )}
         style={{ paddingLeft: `${depth * 12 + 8}px` }}
       >
         <span className="truncate">{node.name}</span>
       </button>
-    )
+    );
   }
 
   const sortedChildren = [...(node.children ?? [])].sort((a, b) => {
-    if (a.fileType !== b.fileType) return a.fileType === "DIRECTORY" ? -1 : 1
-    return a.name.localeCompare(b.name)
-  })
+    if (a.fileType !== b.fileType) return a.fileType === "DIRECTORY" ? -1 : 1;
+    return a.name.localeCompare(b.name);
+  });
 
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -102,7 +112,7 @@ function FileNodeItem({ node, depth, rootPrefix, onSelect, expandSignal }: FileN
           className={cn(
             "flex items-center gap-1.5 w-full px-2 py-1 text-xs rounded-sm",
             "hover:bg-accent hover:text-accent-foreground",
-            "text-left font-medium"
+            "text-left font-medium",
           )}
           style={{ paddingLeft: `${depth * 12 + 8}px` }}
         >
@@ -127,7 +137,7 @@ function FileNodeItem({ node, depth, rootPrefix, onSelect, expandSignal }: FileN
         ))}
       </CollapsibleContent>
     </Collapsible>
-  )
+  );
 }
 
 // =============================================================================
@@ -135,30 +145,39 @@ function FileNodeItem({ node, depth, rootPrefix, onSelect, expandSignal }: FileN
 // =============================================================================
 
 interface RootSectionProps {
-  id: string
-  label: string
-  onFileSelect?: (path: string) => void
-  filterQuery?: string
-  subpath: string
-  expandSignal?: ExpandSignal
-  rootPrefix?: string
+  id: string;
+  label: string;
+  onFileSelect?: (path: string) => void;
+  filterQuery?: string;
+  subpath: string;
+  expandSignal?: ExpandSignal;
+  rootPrefix?: string;
 }
 
-function RootSection({ id, label, onFileSelect, filterQuery, subpath, expandSignal, rootPrefix: explicitRootPrefix }: RootSectionProps) {
-  const [isOpen, setIsOpen] = useState(false)
+function RootSection({
+  id,
+  label,
+  onFileSelect,
+  filterQuery,
+  subpath,
+  expandSignal,
+  rootPrefix: explicitRootPrefix,
+}: RootSectionProps) {
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     if (expandSignal && expandSignal.gen > 0) {
-      setIsOpen(expandSignal.expanded)
+      setIsOpen(expandSignal.expanded);
     }
-  }, [expandSignal?.gen])
-  const { data, isLoading, isError, refetch } = useOntologyFiles(subpath)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [expandSignal?.gen]);
+  const { data, isLoading, isError, refetch } = useOntologyFiles(subpath);
 
   const fileTree = useMemo(() => {
-    if (!data || data.length === 0) return []
-    if (!filterQuery?.trim()) return data
-    return filterTree(data, filterQuery)
-  }, [data, filterQuery])
+    if (!data || data.length === 0) return [];
+    if (!filterQuery?.trim()) return data;
+    return filterTree(data, filterQuery);
+  }, [data, filterQuery]);
 
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -167,10 +186,14 @@ function RootSection({ id, label, onFileSelect, filterQuery, subpath, expandSign
           className={cn(
             "flex items-center gap-1.5 w-full px-2 py-1.5 text-xs rounded-sm",
             "hover:bg-accent hover:text-accent-foreground",
-            "text-left font-semibold uppercase tracking-wider text-muted-foreground"
+            "text-left font-semibold uppercase tracking-wider text-muted-foreground",
           )}
         >
-          {isOpen ? <ChevronDown className="size-3 shrink-0" /> : <ChevronRight className="size-3 shrink-0" />}
+          {isOpen ? (
+            <ChevronDown className="size-3 shrink-0" />
+          ) : (
+            <ChevronRight className="size-3 shrink-0" />
+          )}
           <span>{label}</span>
         </button>
       </CollapsibleTrigger>
@@ -188,7 +211,12 @@ function RootSection({ id, label, onFileSelect, filterQuery, subpath, expandSign
           <div className="py-1 px-4">
             <div className="flex items-center gap-2 text-xs text-destructive">
               <span>Failed to load</span>
-              <Button variant="ghost" size="sm" onClick={() => refetch()} className="h-5 text-xs px-1">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => refetch()}
+                className="h-5 text-xs px-1"
+              >
                 Retry
               </Button>
             </div>
@@ -197,19 +225,21 @@ function RootSection({ id, label, onFileSelect, filterQuery, subpath, expandSign
         {!isLoading && !isError && fileTree.length === 0 && (
           <p className="text-xs text-muted-foreground px-4 py-1">No files</p>
         )}
-        {!isLoading && !isError && fileTree.map((node) => (
-          <FileNodeItem
-            key={node.path}
-            node={node}
-            depth={1}
-            rootPrefix={explicitRootPrefix ?? STATIC_ROOT_PATHS[id]}
-            onSelect={onFileSelect}
-            expandSignal={expandSignal}
-          />
-        ))}
+        {!isLoading &&
+          !isError &&
+          fileTree.map((node) => (
+            <FileNodeItem
+              key={node.path}
+              node={node}
+              depth={1}
+              rootPrefix={explicitRootPrefix ?? STATIC_ROOT_PATHS[id]}
+              onSelect={onFileSelect}
+              expandSignal={expandSignal}
+            />
+          ))}
       </CollapsibleContent>
     </Collapsible>
-  )
+  );
 }
 
 // Path prefixes for each static root (prepended to file paths for content loading)
@@ -218,30 +248,33 @@ const STATIC_ROOT_PATHS: Record<string, string> = {
   corpus: "mistaber/corpus",
   dsl: "mistaber/dsl",
   engine: "mistaber/engine",
-}
+};
 
 // =============================================================================
 // Filter helper
 // =============================================================================
 
 function filterTree(nodes: OntologyFile[], query: string): OntologyFile[] {
-  if (!query.trim()) return nodes
-  const lowerQuery = query.toLowerCase()
+  if (!query.trim()) return nodes;
+  const lowerQuery = query.toLowerCase();
 
   function filterNode(node: OntologyFile): OntologyFile | null {
     if (node.fileType === "FILE") {
-      return node.name.toLowerCase().includes(lowerQuery) ? node : null
+      return node.name.toLowerCase().includes(lowerQuery) ? node : null;
     }
     const filteredChildren = node.children
       ?.map(filterNode)
-      .filter((n): n is OntologyFile => n !== null)
-    if (node.name.toLowerCase().includes(lowerQuery) || (filteredChildren && filteredChildren.length > 0)) {
-      return { ...node, children: filteredChildren }
+      .filter((n): n is OntologyFile => n !== null);
+    if (
+      node.name.toLowerCase().includes(lowerQuery) ||
+      (filteredChildren && filteredChildren.length > 0)
+    ) {
+      return { ...node, children: filteredChildren };
     }
-    return null
+    return null;
   }
 
-  return nodes.map(filterNode).filter((n): n is OntologyFile => n !== null)
+  return nodes.map(filterNode).filter((n): n is OntologyFile => n !== null);
 }
 
 // =============================================================================
@@ -249,21 +282,25 @@ function filterTree(nodes: OntologyFile[], query: string): OntologyFile[] {
 // =============================================================================
 
 interface FileExplorerProps {
-  onFileSelect?: (path: string) => void
-  filterQuery?: string
-  expandSignal?: ExpandSignal
+  onFileSelect?: (path: string) => void;
+  filterQuery?: string;
+  expandSignal?: ExpandSignal;
 }
 
-export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: FileExplorerProps) {
-  const { activeSessionId } = useDashboardStore()
-  const { data: sessions } = useSessions()
+export function FileExplorer({
+  onFileSelect,
+  filterQuery = "",
+  expandSignal,
+}: FileExplorerProps) {
+  const { activeSessionId } = useDashboardStore();
+  const { data: sessions } = useSessions();
 
   const activeSession = useMemo(() => {
-    if (!activeSessionId || !sessions) return null
-    return sessions.find(s => s.id === activeSessionId) ?? null
-  }, [activeSessionId, sessions])
+    if (!activeSessionId || !sessions) return null;
+    return sessions.find((s) => s.id === activeSessionId) ?? null;
+  }, [activeSessionId, sessions]);
 
-  const wt = activeSession?.worktreePath
+  const wt = activeSession?.worktreePath;
 
   if (wt) {
     // Session active → show full worktree mistaber/ tree + artifacts
@@ -271,7 +308,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
       <div className="py-1 space-y-0.5">
         <RootSection
           id="session-files"
-          label={`Session: ${activeSession?.name ?? 'Files'}`}
+          label={`Session: ${activeSession?.name ?? "Files"}`}
           subpath={`worktree:${wt}/`}
           rootPrefix={`${wt}/mistaber`}
           onFileSelect={onFileSelect}
@@ -288,7 +325,7 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
           expandSignal={expandSignal}
         />
       </div>
-    )
+    );
   }
 
   // No session → static roots from main repo
@@ -327,5 +364,5 @@ export function FileExplorer({ onFileSelect, filterQuery = "", expandSignal }: F
         expandSignal={expandSignal}
       />
     </div>
-  )
+  );
 }

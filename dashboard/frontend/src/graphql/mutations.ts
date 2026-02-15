@@ -1,4 +1,4 @@
-import { gql } from 'graphql-request'
+import { gql } from "graphql-request";
 
 export const EXECUTE_QUERY_MUTATION = gql`
   mutation ExecuteQuery($pattern: String!, $world: String) {
@@ -13,7 +13,7 @@ export const EXECUTE_QUERY_MUTATION = gql`
       warnings
     }
   }
-`
+`;
 
 export const CREATE_SESSION_MUTATION = gql`
   mutation CreateSession($seif: String!) {
@@ -23,7 +23,7 @@ export const CREATE_SESSION_MUTATION = gql`
       phase
     }
   }
-`
+`;
 
 export const ADVANCE_PHASE_MUTATION = gql`
   mutation AdvancePhase($sessionId: String!) {
@@ -33,4 +33,4 @@ export const ADVANCE_PHASE_MUTATION = gql`
       phase
     }
   }
-`
+`;

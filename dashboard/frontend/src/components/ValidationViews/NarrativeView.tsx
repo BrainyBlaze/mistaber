@@ -6,7 +6,7 @@
  * Features collapsible cards, progress indicators, and navigation.
  */
 
-import { useState, useCallback } from "react"
+import { useState, useCallback } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -15,29 +15,29 @@ import {
   ChevronRightIcon,
   AlertCircle,
   RefreshCw,
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible"
-import { Skeleton } from "@/components/ui/skeleton"
-import { cn } from "@/lib/utils"
-import { useEncoding } from "@/hooks/useEngine"
-import type { ExtractedRule } from "@/lib/api"
+} from "@/components/ui/collapsible";
+import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
+import { useEncoding } from "@/hooks/useEngine";
+import type { ExtractedRule } from "@/lib/api";
 
 export interface NarrativeStep {
-  title: string
-  source: string
-  translation: string
-  rule: string
-  explanation: string
+  title: string;
+  source: string;
+  translation: string;
+  rule: string;
+  explanation: string;
 }
 
 interface NarrativeViewProps {
-  reference: string | null
+  reference: string | null;
 }
 
 function LoadingSkeleton() {
@@ -50,9 +50,15 @@ function LoadingSkeleton() {
       <div className="flex-1 overflow-auto p-4">
         <div className="space-y-4 max-w-3xl mx-auto">
           <Skeleton className="h-32 w-full" data-testid="narrative-skeleton" />
-          <Skeleton className="h-8 w-8 mx-auto" data-testid="narrative-skeleton" />
+          <Skeleton
+            className="h-8 w-8 mx-auto"
+            data-testid="narrative-skeleton"
+          />
           <Skeleton className="h-32 w-full" data-testid="narrative-skeleton" />
-          <Skeleton className="h-8 w-8 mx-auto" data-testid="narrative-skeleton" />
+          <Skeleton
+            className="h-8 w-8 mx-auto"
+            data-testid="narrative-skeleton"
+          />
           <Skeleton className="h-32 w-full" data-testid="narrative-skeleton" />
         </div>
       </div>
@@ -62,11 +68,11 @@ function LoadingSkeleton() {
         <Skeleton className="h-9 w-24" data-testid="narrative-skeleton" />
       </div>
     </div>
-  )
+  );
 }
 
 interface ErrorStateProps {
-  onRetry: () => void
+  onRetry: () => void;
 }
 
 function ErrorState({ onRetry }: ErrorStateProps) {
@@ -84,7 +90,7 @@ function ErrorState({ onRetry }: ErrorStateProps) {
         Retry
       </Button>
     </div>
-  )
+  );
 }
 
 function SelectReferenceState() {
@@ -98,7 +104,7 @@ function SelectReferenceState() {
         </p>
       </div>
     </div>
-  )
+  );
 }
 
 function EmptyRulesState() {
@@ -111,7 +117,7 @@ function EmptyRulesState() {
         </p>
       </div>
     </div>
-  )
+  );
 }
 
 /**
@@ -121,14 +127,14 @@ function EmptyRulesState() {
 function transformRulesToSteps(rules: ExtractedRule[]): NarrativeStep[] {
   return rules.map((rule, index) => {
     // Extract predicate name from head for title
-    const headMatch = rule.head.match(/^(\w+)/)
-    const predicateName = headMatch ? headMatch[1] : `Rule ${index + 1}`
+    const headMatch = rule.head.match(/^(\w+)/);
+    const predicateName = headMatch ? headMatch[1] : `Rule ${index + 1}`;
 
     // Generate human-readable title
-    const title = generateTitle(predicateName, index)
+    const title = generateTitle(predicateName, index);
 
     // Generate explanation based on rule structure
-    const explanation = generateExplanation(rule)
+    const explanation = generateExplanation(rule);
 
     return {
       title,
@@ -136,8 +142,8 @@ function transformRulesToSteps(rules: ExtractedRule[]): NarrativeStep[] {
       translation: "", // Translation would come from source API if needed
       rule: rule.text,
       explanation,
-    }
-  })
+    };
+  });
 }
 
 /**
@@ -145,8 +151,10 @@ function transformRulesToSteps(rules: ExtractedRule[]): NarrativeStep[] {
  */
 function generateTitle(predicateName: string, index: number): string {
   // Convert snake_case to Title Case and add context
-  const words = predicateName.split("_")
-  const titleCased = words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")
+  const words = predicateName.split("_");
+  const titleCased = words
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
 
   // Common predicate patterns get descriptive names
   const patterns: Record<string, string> = {
@@ -159,15 +167,15 @@ function generateTitle(predicateName: string, index: number): string {
     applies: "Application Rule",
     exception: "Exception Case",
     world: "World Definition",
-  }
+  };
 
   for (const [pattern, name] of Object.entries(patterns)) {
     if (predicateName.startsWith(pattern)) {
-      return name
+      return name;
     }
   }
 
-  return titleCased || `Step ${index + 1}`
+  return titleCased || `Step ${index + 1}`;
 }
 
 /**
@@ -175,85 +183,85 @@ function generateTitle(predicateName: string, index: number): string {
  */
 function generateExplanation(rule: ExtractedRule): string {
   if (rule.type === "fact") {
-    return `This is a base fact that establishes: ${rule.head}`
+    return `This is a base fact that establishes: ${rule.head}`;
   }
 
   if (!rule.body) {
-    return `This rule defines ${rule.head} as an unconditional fact.`
+    return `This rule defines ${rule.head} as an unconditional fact.`;
   }
 
   // Parse the body to describe conditions
-  const conditions = rule.body.split(",").map((c) => c.trim())
-  const conditionCount = conditions.length
+  const conditions = rule.body.split(",").map((c) => c.trim());
+  const conditionCount = conditions.length;
 
   if (conditionCount === 1) {
-    return `This rule derives ${rule.head} when ${conditions[0]} holds.`
+    return `This rule derives ${rule.head} when ${conditions[0]} holds.`;
   }
 
-  return `This rule derives ${rule.head} when ${conditionCount} conditions are met: ${conditions.join(", ")}.`
+  return `This rule derives ${rule.head} when ${conditionCount} conditions are met: ${conditions.join(", ")}.`;
 }
 
 export function NarrativeView({ reference }: NarrativeViewProps) {
-  const [currentStep, setCurrentStep] = useState(0)
-  const [expandedSteps, setExpandedSteps] = useState<Set<number>>(new Set([0]))
+  const [currentStep, setCurrentStep] = useState(0);
+  const [expandedSteps, setExpandedSteps] = useState<Set<number>>(new Set([0]));
 
-  const { data, isLoading, isError, refetch } = useEncoding(reference)
+  const { data, isLoading, isError, refetch } = useEncoding(reference);
 
   const handleRetry = useCallback(() => {
-    refetch()
-  }, [refetch])
+    refetch();
+  }, [refetch]);
 
   // Show select reference state when no reference
   if (!reference) {
-    return <SelectReferenceState />
+    return <SelectReferenceState />;
   }
 
   // Show loading state
   if (isLoading) {
-    return <LoadingSkeleton />
+    return <LoadingSkeleton />;
   }
 
   // Show error state
   if (isError) {
-    return <ErrorState onRetry={handleRetry} />
+    return <ErrorState onRetry={handleRetry} />;
   }
 
   // Transform rules to narrative steps
-  const narrativeSteps = data?.rules ? transformRulesToSteps(data.rules) : []
+  const narrativeSteps = data?.rules ? transformRulesToSteps(data.rules) : [];
 
   // Show empty state when no rules
   if (narrativeSteps.length === 0) {
-    return <EmptyRulesState />
+    return <EmptyRulesState />;
   }
 
   const toggleStep = (index: number) => {
     setExpandedSteps((prev) => {
-      const next = new Set(prev)
+      const next = new Set(prev);
       if (next.has(index)) {
-        next.delete(index)
+        next.delete(index);
       } else {
-        next.add(index)
+        next.add(index);
       }
-      return next
-    })
-    setCurrentStep(index)
-  }
+      return next;
+    });
+    setCurrentStep(index);
+  };
 
   const goToPrevious = () => {
     if (currentStep > 0) {
-      const newStep = currentStep - 1
-      setCurrentStep(newStep)
-      setExpandedSteps((prev) => new Set([...prev, newStep]))
+      const newStep = currentStep - 1;
+      setCurrentStep(newStep);
+      setExpandedSteps((prev) => new Set([...prev, newStep]));
     }
-  }
+  };
 
   const goToNext = () => {
     if (currentStep < narrativeSteps.length - 1) {
-      const newStep = currentStep + 1
-      setCurrentStep(newStep)
-      setExpandedSteps((prev) => new Set([...prev, newStep]))
+      const newStep = currentStep + 1;
+      setCurrentStep(newStep);
+      setExpandedSteps((prev) => new Set([...prev, newStep]));
     }
-  }
+  };
 
   return (
     <div className="flex flex-col h-full">
@@ -269,8 +277,8 @@ export function NarrativeView({ reference }: NarrativeViewProps) {
       <div className="flex-1 overflow-auto p-4">
         <div className="space-y-2 max-w-3xl mx-auto">
           {narrativeSteps.map((step, index) => {
-            const isExpanded = expandedSteps.has(index)
-            const isCurrent = index === currentStep
+            const isExpanded = expandedSteps.has(index);
+            const isCurrent = index === currentStep;
 
             return (
               <div key={index}>
@@ -281,7 +289,7 @@ export function NarrativeView({ reference }: NarrativeViewProps) {
                   <Card
                     className={cn(
                       "transition-all",
-                      isCurrent && "ring-2 ring-primary"
+                      isCurrent && "ring-2 ring-primary",
                     )}
                   >
                     <CollapsibleTrigger asChild>
@@ -346,7 +354,7 @@ export function NarrativeView({ reference }: NarrativeViewProps) {
                   </div>
                 )}
               </div>
-            )
+            );
           })}
         </div>
       </div>
@@ -370,11 +378,11 @@ export function NarrativeView({ reference }: NarrativeViewProps) {
                 "w-2 h-2 rounded-full mx-1 transition-colors",
                 index === currentStep
                   ? "bg-primary"
-                  : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
+                  : "bg-muted-foreground/30 hover:bg-muted-foreground/50",
               )}
               onClick={() => {
-                setCurrentStep(index)
-                setExpandedSteps((prev) => new Set([...prev, index]))
+                setCurrentStep(index);
+                setExpandedSteps((prev) => new Set([...prev, index]));
               }}
               aria-label={`Go to step ${index + 1}`}
             />
@@ -391,5 +399,5 @@ export function NarrativeView({ reference }: NarrativeViewProps) {
         </Button>
       </div>
     </div>
-  )
+  );
 }

@@ -6,29 +6,29 @@
  * (except for Ctrl+Enter which always fires).
  */
 
-import { useEffect } from "react"
+import { useEffect } from "react";
 
 /**
  * A single shortcut action with its key combo, display metadata, and handler.
  */
 export interface ShortcutAction {
   /** Key combo string, e.g. "ctrl+enter", "alt+1", "shift+?" */
-  key: string
+  key: string;
   /** Human-readable label describing what this shortcut does */
-  label: string
+  label: string;
   /** Category for grouping in the help dialog */
-  category: "navigation" | "query" | "session" | "global"
+  category: "navigation" | "query" | "session" | "global";
   /** Callback invoked when the shortcut is triggered */
-  handler: () => void
+  handler: () => void;
 }
 
 /**
  * A shortcut definition without a handler, used for the help dialog.
  */
 export interface ShortcutDefinition {
-  key: string
-  label: string
-  category: "navigation" | "query" | "session" | "global"
+  key: string;
+  label: string;
+  category: "navigation" | "query" | "session" | "global";
 }
 
 /**
@@ -49,17 +49,17 @@ export const SHORTCUT_DEFINITIONS: ShortcutDefinition[] = [
   { key: "ctrl+b", label: "Toggle sidebar", category: "global" },
   { key: "ctrl+`", label: "Toggle terminal", category: "global" },
   { key: "shift+?", label: "Show keyboard shortcuts", category: "global" },
-]
+];
 
 /**
  * Parsed representation of a key combo for matching against keyboard events.
  */
 interface ParsedCombo {
-  ctrl: boolean
-  alt: boolean
-  shift: boolean
-  meta: boolean
-  key: string
+  ctrl: boolean;
+  alt: boolean;
+  shift: boolean;
+  meta: boolean;
+  key: string;
 }
 
 /**
@@ -67,9 +67,9 @@ interface ParsedCombo {
  * Modifier tokens: ctrl, alt, shift, meta. The final token is the key.
  */
 function parseCombo(combo: string): ParsedCombo {
-  const parts = combo.toLowerCase().split("+")
-  const modifiers = new Set(parts.slice(0, -1))
-  const key = parts[parts.length - 1]
+  const parts = combo.toLowerCase().split("+");
+  const modifiers = new Set(parts.slice(0, -1));
+  const key = parts[parts.length - 1];
 
   return {
     ctrl: modifiers.has("ctrl"),
@@ -77,7 +77,7 @@ function parseCombo(combo: string): ParsedCombo {
     shift: modifiers.has("shift"),
     meta: modifiers.has("meta"),
     key,
-  }
+  };
 }
 
 /**
@@ -90,22 +90,22 @@ function parseCombo(combo: string): ParsedCombo {
  */
 function matchesShortcut(event: KeyboardEvent, combo: ParsedCombo): boolean {
   // Check modifier keys
-  if (combo.ctrl !== (event.ctrlKey || event.metaKey)) return false
-  if (combo.alt !== event.altKey) return false
-  if (combo.meta !== event.metaKey) return false
+  if (combo.ctrl !== (event.ctrlKey || event.metaKey)) return false;
+  if (combo.alt !== event.altKey) return false;
+  if (combo.meta !== event.metaKey) return false;
 
   // For shift: when the combo explicitly requires shift, check it.
   // When the combo does NOT require shift but the key itself is produced by shift
   // (like "?"), we still need shiftKey to be false for non-shift combos.
-  if (combo.shift !== event.shiftKey) return false
+  if (combo.shift !== event.shiftKey) return false;
 
   // Compare the key (case-insensitive)
-  const eventKey = event.key.toLowerCase()
+  const eventKey = event.key.toLowerCase();
 
   // "enter" matches both "Enter" and "enter"
-  if (combo.key === "enter") return eventKey === "enter"
+  if (combo.key === "enter") return eventKey === "enter";
 
-  return eventKey === combo.key
+  return eventKey === combo.key;
 }
 
 /**
@@ -113,11 +113,11 @@ function matchesShortcut(event: KeyboardEvent, combo: ParsedCombo): boolean {
  * keyboard shortcuts should be suppressed.
  */
 function isTextInput(target: EventTarget | null): boolean {
-  if (!target || !(target instanceof HTMLElement)) return false
+  if (!target || !(target instanceof HTMLElement)) return false;
 
-  const tagName = target.tagName.toLowerCase()
+  const tagName = target.tagName.toLowerCase();
   if (tagName === "input") {
-    const inputType = (target as HTMLInputElement).type.toLowerCase()
+    const inputType = (target as HTMLInputElement).type.toLowerCase();
     // Only suppress for text-like input types
     const textTypes = new Set([
       "text",
@@ -132,14 +132,14 @@ function isTextInput(target: EventTarget | null): boolean {
       "month",
       "time",
       "week",
-    ])
-    return textTypes.has(inputType)
+    ]);
+    return textTypes.has(inputType);
   }
 
-  if (tagName === "textarea") return true
-  if (target.isContentEditable) return true
+  if (tagName === "textarea") return true;
+  if (target.isContentEditable) return true;
 
-  return false
+  return false;
 }
 
 /**
@@ -158,30 +158,30 @@ export function useKeyboardShortcuts(shortcuts: ShortcutAction[]): void {
     const parsed = shortcuts.map((shortcut) => ({
       combo: parseCombo(shortcut.key),
       action: shortcut,
-    }))
+    }));
 
     function handleKeyDown(event: KeyboardEvent) {
-      const inTextInput = isTextInput(event.target)
+      const inTextInput = isTextInput(event.target);
 
       for (const { combo, action } of parsed) {
         if (matchesShortcut(event, combo)) {
           // Suppress shortcuts in text inputs, except Ctrl+Enter
           if (inTextInput && action.key.toLowerCase() !== "ctrl+enter") {
-            return
+            return;
           }
 
-          event.preventDefault()
-          event.stopPropagation()
-          action.handler()
-          return
+          event.preventDefault();
+          event.stopPropagation();
+          action.handler();
+          return;
         }
       }
     }
 
-    document.addEventListener("keydown", handleKeyDown, { capture: true })
+    document.addEventListener("keydown", handleKeyDown, { capture: true });
 
     return () => {
-      document.removeEventListener("keydown", handleKeyDown, { capture: true })
-    }
-  }, [shortcuts])
+      document.removeEventListener("keydown", handleKeyDown, { capture: true });
+    };
+  }, [shortcuts]);
 }

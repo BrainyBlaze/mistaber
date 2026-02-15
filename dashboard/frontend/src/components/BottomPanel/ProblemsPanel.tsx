@@ -1,25 +1,31 @@
 // dashboard/frontend/src/components/BottomPanel/ProblemsPanel.tsx
-import { useOutputStore, type Problem } from '@/stores/outputStore'
-import { ScrollArea } from '@/components/ui/scroll-area'
-import { Button } from '@/components/ui/button'
-import { Trash2, AlertCircle, AlertTriangle, Info, FileCode } from 'lucide-react'
+import { useOutputStore, type Problem } from "@/stores/outputStore";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Button } from "@/components/ui/button";
+import {
+  Trash2,
+  AlertCircle,
+  AlertTriangle,
+  Info,
+  FileCode,
+} from "lucide-react";
 
-function SeverityIcon({ severity }: { severity: Problem['severity'] }) {
+function SeverityIcon({ severity }: { severity: Problem["severity"] }) {
   switch (severity) {
-    case 'error':
-      return <AlertCircle className="size-4 text-red-500" />
-    case 'warning':
-      return <AlertTriangle className="size-4 text-yellow-500" />
+    case "error":
+      return <AlertCircle className="size-4 text-red-500" />;
+    case "warning":
+      return <AlertTriangle className="size-4 text-yellow-500" />;
     default:
-      return <Info className="size-4 text-blue-500" />
+      return <Info className="size-4 text-blue-500" />;
   }
 }
 
 export function ProblemsPanel() {
-  const { problems, clearProblems } = useOutputStore()
+  const { problems, clearProblems } = useOutputStore();
 
-  const errorCount = problems.filter((p) => p.severity === 'error').length
-  const warningCount = problems.filter((p) => p.severity === 'warning').length
+  const errorCount = problems.filter((p) => p.severity === "error").length;
+  const warningCount = problems.filter((p) => p.severity === "warning").length;
 
   return (
     <div className="h-full flex flex-col">
@@ -74,5 +80,5 @@ export function ProblemsPanel() {
         </div>
       </ScrollArea>
     </div>
-  )
+  );
 }

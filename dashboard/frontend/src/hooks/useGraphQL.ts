@@ -5,8 +5,8 @@
  * caching, background refresh, and error handling.
  */
 
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { executeQuery } from '@/lib/graphql-client'
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { executeQuery } from "@/lib/graphql-client";
 import {
   HEALTH_QUERY,
   SESSIONS_QUERY,
@@ -66,7 +66,7 @@ import {
   type TestFile,
   type TestResult,
   type TestSuiteResult,
-} from '@/lib/graphql-operations'
+} from "@/lib/graphql-operations";
 
 // =============================================================================
 // Query Hooks
@@ -78,11 +78,11 @@ import {
  */
 export function useHealth() {
   return useQuery({
-    queryKey: ['health'],
+    queryKey: ["health"],
     queryFn: () => executeQuery<HealthQueryResponse>(HEALTH_QUERY),
     refetchInterval: 30000,
     select: (data) => data.health,
-  })
+  });
 }
 
 /**
@@ -91,12 +91,12 @@ export function useHealth() {
  */
 export function useSessions() {
   return useQuery({
-    queryKey: ['sessions'],
+    queryKey: ["sessions"],
     queryFn: () => executeQuery<SessionsQueryResponse>(SESSIONS_QUERY),
     staleTime: 10000,
     refetchInterval: 10000,
     select: (data) => data.sessions,
-  })
+  });
 }
 
 /**
@@ -104,20 +104,24 @@ export function useSessions() {
  */
 export function useSession(sessionId: string | null) {
   return useQuery({
-    queryKey: ['session', sessionId],
+    queryKey: ["session", sessionId],
     queryFn: () =>
       executeQuery<SessionQueryResponse>(SESSION_QUERY, { id: sessionId }),
     enabled: !!sessionId,
     staleTime: 5000,
     refetchInterval: (query) => {
-      const session = query.state.data?.session
-      if (session && session.phase !== 'complete' && session.status !== 'error') {
-        return 5000 // Poll every 5s for active sessions
+      const session = query.state.data?.session;
+      if (
+        session &&
+        session.phase !== "complete" &&
+        session.status !== "error"
+      ) {
+        return 5000; // Poll every 5s for active sessions
       }
-      return false // No polling for completed/errored sessions
+      return false; // No polling for completed/errored sessions
     },
     select: (data) => data.session,
-  })
+  });
 }
 
 /**
@@ -125,12 +129,13 @@ export function useSession(sessionId: string | null) {
  */
 export function useActiveSession() {
   return useQuery({
-    queryKey: ['activeSession'],
-    queryFn: () => executeQuery<ActiveSessionQueryResponse>(ACTIVE_SESSION_QUERY),
+    queryKey: ["activeSession"],
+    queryFn: () =>
+      executeQuery<ActiveSessionQueryResponse>(ACTIVE_SESSION_QUERY),
     staleTime: 10000,
     refetchInterval: 10000,
     select: (data) => data.activeSession,
-  })
+  });
 }
 
 /**
@@ -139,7 +144,7 @@ export function useActiveSession() {
  */
 export function usePredicates(domain?: string, search?: string) {
   return useQuery({
-    queryKey: ['predicates', domain, search],
+    queryKey: ["predicates", domain, search],
     queryFn: () =>
       executeQuery<PredicatesQueryResponse>(PREDICATES_QUERY, {
         domain: domain || null,
@@ -147,7 +152,7 @@ export function usePredicates(domain?: string, search?: string) {
       }),
     staleTime: Infinity, // Predicates rarely change
     select: (data) => data.predicates,
-  })
+  });
 }
 
 /**
@@ -155,13 +160,13 @@ export function usePredicates(domain?: string, search?: string) {
  */
 export function usePredicate(name: string | null) {
   return useQuery({
-    queryKey: ['predicate', name],
+    queryKey: ["predicate", name],
     queryFn: () =>
       executeQuery<PredicateQueryResponse>(PREDICATE_QUERY, { name }),
     enabled: !!name,
     staleTime: Infinity,
     select: (data) => data.predicate,
-  })
+  });
 }
 
 /**
@@ -171,11 +176,12 @@ export function usePredicate(name: string | null) {
  */
 export function useCoverage(worktreePath?: string | null) {
   return useQuery({
-    queryKey: ['coverage', worktreePath],
-    queryFn: () => executeQuery<CoverageQueryResponse>(COVERAGE_QUERY, { worktreePath }),
+    queryKey: ["coverage", worktreePath],
+    queryFn: () =>
+      executeQuery<CoverageQueryResponse>(COVERAGE_QUERY, { worktreePath }),
     staleTime: 60000,
     select: (data) => data.coverage,
-  })
+  });
 }
 
 /**
@@ -183,13 +189,13 @@ export function useCoverage(worktreePath?: string | null) {
  */
 export function useSefariaText(reference: string | null) {
   return useQuery({
-    queryKey: ['sefariaText', reference],
+    queryKey: ["sefariaText", reference],
     queryFn: () =>
       executeQuery<SefariaTextQueryResponse>(SEFARIA_TEXT_QUERY, { reference }),
     enabled: !!reference,
     staleTime: Infinity, // Sefaria texts don't change
     select: (data) => data.sefariaText,
-  })
+  });
 }
 
 /**
@@ -199,11 +205,14 @@ export function useSefariaText(reference: string | null) {
  */
 export function useCorpusCoverage(worktreePath?: string | null) {
   return useQuery({
-    queryKey: ['corpusCoverage', worktreePath],
-    queryFn: () => executeQuery<CorpusCoverageQueryResponse>(CORPUS_COVERAGE_QUERY, { worktreePath }),
+    queryKey: ["corpusCoverage", worktreePath],
+    queryFn: () =>
+      executeQuery<CorpusCoverageQueryResponse>(CORPUS_COVERAGE_QUERY, {
+        worktreePath,
+      }),
     staleTime: 60000, // Refresh every minute
     select: (data) => data.corpusCoverage,
-  })
+  });
 }
 
 /**
@@ -212,14 +221,14 @@ export function useCorpusCoverage(worktreePath?: string | null) {
  */
 export function useOntologyFiles(subpath?: string) {
   return useQuery({
-    queryKey: ['ontologyFiles', subpath ?? 'all'],
+    queryKey: ["ontologyFiles", subpath ?? "all"],
     queryFn: () =>
       executeQuery<OntologyFilesQueryResponse>(ONTOLOGY_FILES_QUERY, {
         subpath: subpath || null,
       }),
     staleTime: 15000, // 15 seconds — files may change during encoding
     select: (data) => data.ontologyFiles,
-  })
+  });
 }
 
 /**
@@ -227,13 +236,13 @@ export function useOntologyFiles(subpath?: string) {
  */
 export function useFileContent(path: string | null) {
   return useQuery({
-    queryKey: ['fileContent', path],
+    queryKey: ["fileContent", path],
     queryFn: () =>
       executeQuery<FileContentQueryResponse>(FILE_CONTENT_QUERY, { path }),
     enabled: !!path,
     staleTime: 30000,
     select: (data) => data.fileContent,
-  })
+  });
 }
 
 /**
@@ -242,14 +251,14 @@ export function useFileContent(path: string | null) {
  */
 export function useTestFiles(module?: string) {
   return useQuery({
-    queryKey: ['testFiles', module],
+    queryKey: ["testFiles", module],
     queryFn: () =>
       executeQuery<TestFilesQueryResponse>(TEST_FILES_QUERY, {
         module: module || null,
       }),
     staleTime: 60000,
     select: (data) => data.testFiles,
-  })
+  });
 }
 
 /**
@@ -257,11 +266,11 @@ export function useTestFiles(module?: string) {
  */
 export function useTestModules() {
   return useQuery({
-    queryKey: ['testModules'],
+    queryKey: ["testModules"],
     queryFn: () => executeQuery<TestModulesQueryResponse>(TEST_MODULES_QUERY),
     staleTime: Infinity, // Module list rarely changes
     select: (data) => data.testModules,
-  })
+  });
 }
 
 /**
@@ -271,11 +280,14 @@ export function useTestModules() {
  */
 export function useOntologyGraph(worktreePath?: string | null) {
   return useQuery({
-    queryKey: ['ontologyGraph', worktreePath],
-    queryFn: () => executeQuery<OntologyGraphQueryResponse>(ONTOLOGY_GRAPH_QUERY, { worktreePath }),
+    queryKey: ["ontologyGraph", worktreePath],
+    queryFn: () =>
+      executeQuery<OntologyGraphQueryResponse>(ONTOLOGY_GRAPH_QUERY, {
+        worktreePath,
+      }),
     staleTime: 30000, // 30 seconds — shorter for active sessions
     select: (data) => data.ontologyGraph,
-  })
+  });
 }
 
 // =============================================================================
@@ -292,55 +304,61 @@ export function useOntologyGraph(worktreePath?: string | null) {
  * - Claude Code agent in the terminal
  */
 export function useCreateSession() {
-  const queryClient = useQueryClient()
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (name: string) =>
-      executeQuery<CreateSessionMutationResponse>(CREATE_SESSION_MUTATION, { name }),
+      executeQuery<CreateSessionMutationResponse>(CREATE_SESSION_MUTATION, {
+        name,
+      }),
     onSuccess: () => {
       // Invalidate sessions cache to refetch
-      queryClient.invalidateQueries({ queryKey: ['sessions'] })
-      queryClient.invalidateQueries({ queryKey: ['activeSession'] })
+      queryClient.invalidateQueries({ queryKey: ["sessions"] });
+      queryClient.invalidateQueries({ queryKey: ["activeSession"] });
     },
-  })
+  });
 }
 
 /**
  * Delete a session, cleaning up worktree and terminal.
  */
 export function useDeleteSession() {
-  const queryClient = useQueryClient()
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (sessionId: string) =>
-      executeQuery<DeleteSessionMutationResponse>(DELETE_SESSION_MUTATION, { sessionId }),
+      executeQuery<DeleteSessionMutationResponse>(DELETE_SESSION_MUTATION, {
+        sessionId,
+      }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['sessions'] })
-      queryClient.invalidateQueries({ queryKey: ['activeSession'] })
+      queryClient.invalidateQueries({ queryKey: ["sessions"] });
+      queryClient.invalidateQueries({ queryKey: ["activeSession"] });
     },
-  })
+  });
 }
 
 /**
  * Advance session to next phase.
  */
 export function useAdvancePhase() {
-  const queryClient = useQueryClient()
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (sessionId: string) =>
-      executeQuery<AdvancePhaseMutationResponse>(ADVANCE_PHASE_MUTATION, { sessionId }),
+      executeQuery<AdvancePhaseMutationResponse>(ADVANCE_PHASE_MUTATION, {
+        sessionId,
+      }),
     onSuccess: (_, sessionId) => {
       // Invalidate specific session and lists
-      queryClient.invalidateQueries({ queryKey: ['session', sessionId] })
-      queryClient.invalidateQueries({ queryKey: ['sessions'] })
-      queryClient.invalidateQueries({ queryKey: ['activeSession'] })
+      queryClient.invalidateQueries({ queryKey: ["session", sessionId] });
+      queryClient.invalidateQueries({ queryKey: ["sessions"] });
+      queryClient.invalidateQueries({ queryKey: ["activeSession"] });
       // Ontology may have changed after phase advance
-      queryClient.invalidateQueries({ queryKey: ['ontologyGraph'] })
-      queryClient.invalidateQueries({ queryKey: ['ontologyFiles'] })
-      queryClient.invalidateQueries({ queryKey: ['coverage'] })
+      queryClient.invalidateQueries({ queryKey: ["ontologyGraph"] });
+      queryClient.invalidateQueries({ queryKey: ["ontologyFiles"] });
+      queryClient.invalidateQueries({ queryKey: ["coverage"] });
     },
-  })
+  });
 }
 
 /**
@@ -353,7 +371,7 @@ export function useExecuteQuery() {
         pattern,
         world: world || null,
       }),
-  })
+  });
 }
 
 /**
@@ -362,8 +380,10 @@ export function useExecuteQuery() {
 export function useExecuteFile() {
   return useMutation({
     mutationFn: (path: string) =>
-      executeQuery<ExecuteFileMutationResponse>(EXECUTE_FILE_MUTATION, { path }),
-  })
+      executeQuery<ExecuteFileMutationResponse>(EXECUTE_FILE_MUTATION, {
+        path,
+      }),
+  });
 }
 
 /**
@@ -373,7 +393,7 @@ export function useRunTest() {
   return useMutation({
     mutationFn: (path: string) =>
       executeQuery<RunTestMutationResponse>(RUN_TEST_MUTATION, { path }),
-  })
+  });
 }
 
 /**
@@ -382,8 +402,10 @@ export function useRunTest() {
 export function useRunTestModule() {
   return useMutation({
     mutationFn: (module: string) =>
-      executeQuery<RunTestModuleMutationResponse>(RUN_TEST_MODULE_MUTATION, { module }),
-  })
+      executeQuery<RunTestModuleMutationResponse>(RUN_TEST_MODULE_MUTATION, {
+        module,
+      }),
+  });
 }
 
 /**
@@ -391,7 +413,7 @@ export function useRunTestModule() {
  */
 export function useSessionTests(sessionId?: string | null) {
   return useQuery({
-    queryKey: ['sessionTests', sessionId],
+    queryKey: ["sessionTests", sessionId],
     queryFn: () =>
       executeQuery<SessionTestsQueryResponse>(SESSION_TESTS_QUERY, {
         sessionId,
@@ -399,7 +421,7 @@ export function useSessionTests(sessionId?: string | null) {
     enabled: !!sessionId,
     staleTime: 30000,
     select: (data) => data.sessionTests,
-  })
+  });
 }
 
 /**
@@ -407,13 +429,21 @@ export function useSessionTests(sessionId?: string | null) {
  */
 export function useRunSessionTest() {
   return useMutation({
-    mutationFn: ({ sessionId, filename, timeoutSeconds }: { sessionId: string; filename: string; timeoutSeconds?: number }) =>
+    mutationFn: ({
+      sessionId,
+      filename,
+      timeoutSeconds,
+    }: {
+      sessionId: string;
+      filename: string;
+      timeoutSeconds?: number;
+    }) =>
       executeQuery<RunSessionTestMutationResponse>(RUN_SESSION_TEST_MUTATION, {
         sessionId,
         filename,
         timeoutSeconds,
       }),
-  })
+  });
 }
 
 /**
@@ -422,13 +452,21 @@ export function useRunSessionTest() {
  */
 export function useExplainAtom() {
   return useMutation({
-    mutationFn: ({ atom, world, worktreePath }: { atom: string; world?: string; worktreePath?: string }) =>
+    mutationFn: ({
+      atom,
+      world,
+      worktreePath,
+    }: {
+      atom: string;
+      world?: string;
+      worktreePath?: string;
+    }) =>
       executeQuery<ExplainAtomMutationResponse>(EXPLAIN_ATOM_MUTATION, {
         atom,
         world,
         worktreePath,
       }),
-  })
+  });
 }
 
 // =============================================================================
@@ -446,7 +484,7 @@ export type {
   TestResult,
   TestSuiteResult,
   ExplainResult,
-}
+};
 
 // Also re-export ontology graph types for the visualizer
 export type {
@@ -458,4 +496,4 @@ export type {
   OntologyGraphEdge,
   OntologyStatistics,
   OntologyDomainType,
-} from '@/lib/graphql-operations'
+} from "@/lib/graphql-operations";

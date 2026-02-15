@@ -5,14 +5,14 @@
  * Polls engine health every 30s via the useHealth hook.
  */
 
-import { useEffect, useState } from "react"
-import { useHealth } from "@/hooks/useGraphQL"
-import { useDashboardStore } from "@/stores/dashboardStore"
+import { useEffect, useState } from "react";
+import { useHealth } from "@/hooks/useGraphQL";
+import { useDashboardStore } from "@/stores/dashboardStore";
 import {
   Tooltip,
   TooltipTrigger,
   TooltipContent,
-} from "@/components/ui/tooltip"
+} from "@/components/ui/tooltip";
 
 // =============================================================================
 // Helpers
@@ -25,17 +25,17 @@ import {
  * @returns Relative time string (e.g., "just now", "5s ago", "3m ago", "2h ago")
  */
 function formatTimeAgo(timestamp: number): string {
-  const diffMs = Date.now() - timestamp
-  const diffS = Math.floor(diffMs / 1000)
+  const diffMs = Date.now() - timestamp;
+  const diffS = Math.floor(diffMs / 1000);
 
-  if (diffS < 5) return "just now"
-  if (diffS < 60) return `${diffS}s ago`
+  if (diffS < 5) return "just now";
+  if (diffS < 60) return `${diffS}s ago`;
 
-  const diffM = Math.floor(diffS / 60)
-  if (diffM < 60) return `${diffM}m ago`
+  const diffM = Math.floor(diffS / 60);
+  if (diffM < 60) return `${diffM}m ago`;
 
-  const diffH = Math.floor(diffM / 60)
-  return `${diffH}h ago`
+  const diffH = Math.floor(diffM / 60);
+  return `${diffH}h ago`;
 }
 
 /**
@@ -45,7 +45,7 @@ function formatTimeAgo(timestamp: number): string {
  * @returns Locale-formatted date/time string
  */
 function formatAbsoluteTime(timestamp: number): string {
-  return new Date(timestamp).toLocaleString()
+  return new Date(timestamp).toLocaleString();
 }
 
 /**
@@ -53,9 +53,7 @@ function formatAbsoluteTime(timestamp: number): string {
  * Uses a thin pipe character with muted styling.
  */
 function StatusSeparator() {
-  return (
-    <span className="mx-2 text-muted-foreground/30 select-none">│</span>
-  )
+  return <span className="mx-2 text-muted-foreground/30 select-none">│</span>;
 }
 
 // =============================================================================
@@ -69,22 +67,22 @@ function EngineStatusIndicator({
   status,
   tooltipContent,
 }: {
-  status: "ok" | "degraded" | "error" | "disconnected"
-  tooltipContent: string
+  status: "ok" | "degraded" | "error" | "disconnected";
+  tooltipContent: string;
 }) {
   const dotColor =
     status === "ok"
       ? "bg-status-success"
       : status === "degraded"
         ? "bg-status-warning"
-        : "bg-status-error"
+        : "bg-status-error";
 
   const label =
     status === "ok"
       ? "Connected"
       : status === "degraded"
         ? "Degraded"
-        : "Disconnected"
+        : "Disconnected";
 
   return (
     <Tooltip>
@@ -94,14 +92,16 @@ function EngineStatusIndicator({
             {status === "ok" && (
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-status-success opacity-40" />
             )}
-            <span className={`relative inline-flex size-2 rounded-full ${dotColor}`} />
+            <span
+              className={`relative inline-flex size-2 rounded-full ${dotColor}`}
+            />
           </span>
           <span className="font-medium">Engine: {label}</span>
         </span>
       </TooltipTrigger>
       <TooltipContent side="top">{tooltipContent}</TooltipContent>
     </Tooltip>
-  )
+  );
 }
 
 /**
@@ -117,51 +117,48 @@ function AtomCount({ count }: { count: number }) {
         Total atoms loaded in the ASP model
       </TooltipContent>
     </Tooltip>
-  )
+  );
 }
 
 /**
  * Response time indicator showing time since last successful health poll.
  */
 function ResponseTime({ dataUpdatedAt }: { dataUpdatedAt: number }) {
-  const [elapsed, setElapsed] = useState<number>(0)
+  const [elapsed, setElapsed] = useState<number>(() =>
+    dataUpdatedAt ? Date.now() - dataUpdatedAt : 0,
+  );
 
   useEffect(() => {
-    if (!dataUpdatedAt) return
-
-    // Compute immediately
-    setElapsed(Date.now() - dataUpdatedAt)
+    if (!dataUpdatedAt) return;
 
     // Update every second for live display
     const interval = setInterval(() => {
-      setElapsed(Date.now() - dataUpdatedAt)
-    }, 1000)
+      setElapsed(Date.now() - dataUpdatedAt);
+    }, 1000);
 
-    return () => clearInterval(interval)
-  }, [dataUpdatedAt])
+    return () => clearInterval(interval);
+  }, [dataUpdatedAt]);
 
   const formatted =
-    elapsed < 1000
-      ? `${elapsed}ms`
-      : `${(elapsed / 1000).toFixed(1)}s`
+    elapsed < 1000 ? `${elapsed}ms` : `${(elapsed / 1000).toFixed(1)}s`;
 
-  return <span>{formatted}</span>
+  return <span>{formatted}</span>;
 }
 
 /**
  * Last saved indicator showing relative and absolute timestamps.
  */
 function LastSaved({ timestamp }: { timestamp: number }) {
-  const [, setTick] = useState(0)
+  const [, setTick] = useState(0);
 
   // Re-render every 5 seconds to keep relative time fresh
   useEffect(() => {
     const interval = setInterval(() => {
-      setTick((t) => t + 1)
-    }, 5000)
+      setTick((t) => t + 1);
+    }, 5000);
 
-    return () => clearInterval(interval)
-  }, [])
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <Tooltip>
@@ -172,7 +169,7 @@ function LastSaved({ timestamp }: { timestamp: number }) {
         {formatAbsoluteTime(timestamp)}
       </TooltipContent>
     </Tooltip>
-  )
+  );
 }
 
 // =============================================================================
@@ -180,8 +177,8 @@ function LastSaved({ timestamp }: { timestamp: number }) {
 // =============================================================================
 
 export function StatusBar() {
-  const { data: health, dataUpdatedAt, isError } = useHealth()
-  const lastSavedAt = useDashboardStore((state) => state.lastSavedAt)
+  const { data: health, dataUpdatedAt, isError } = useHealth();
+  const lastSavedAt = useDashboardStore((state) => state.lastSavedAt);
 
   // Determine engine status: if query errored or no data, treat as disconnected
   const engineStatus: "ok" | "degraded" | "error" | "disconnected" = isError
@@ -192,7 +189,7 @@ export function StatusBar() {
         : health.status === "degraded"
           ? "degraded"
           : "error"
-      : "disconnected"
+      : "disconnected";
 
   // Tooltip content for engine status
   const engineTooltip = isError
@@ -203,7 +200,7 @@ export function StatusBar() {
         : health.ontology_path
           ? `Ontology: ${health.ontology_path}`
           : `Service: ${health.service}`
-      : "Connecting..."
+      : "Connecting...";
 
   return (
     <div
@@ -231,9 +228,7 @@ export function StatusBar() {
 
       {/* Right-aligned group */}
       <div className="flex items-center">
-        {dataUpdatedAt > 0 && (
-          <ResponseTime dataUpdatedAt={dataUpdatedAt} />
-        )}
+        {dataUpdatedAt > 0 && <ResponseTime dataUpdatedAt={dataUpdatedAt} />}
 
         {lastSavedAt != null && (
           <>
@@ -243,5 +238,5 @@ export function StatusBar() {
         )}
       </div>
     </div>
-  )
+  );
 }

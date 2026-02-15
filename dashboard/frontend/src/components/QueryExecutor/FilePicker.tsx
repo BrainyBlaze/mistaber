@@ -5,8 +5,8 @@
  * Shows available files organized by reference.
  */
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -14,37 +14,37 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Badge } from "@/components/ui/badge"
-import { useArtifacts } from "@/hooks/useEngine"
-import { FileCode, FolderOpen, Loader2 } from "lucide-react"
+} from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Badge } from "@/components/ui/badge";
+import { useArtifacts } from "@/hooks/useEngine";
+import { FileCode, FolderOpen, Loader2 } from "lucide-react";
 
 export interface FilePickerProps {
   /** Callback when a file is selected */
-  onSelect: (filePath: string, reference: string) => void
+  onSelect: (filePath: string, reference: string) => void;
   /** Optional trigger button - defaults to "Select File" */
-  trigger?: React.ReactNode
+  trigger?: React.ReactNode;
 }
 
 export function FilePicker({ onSelect, trigger }: FilePickerProps) {
-  const [open, setOpen] = useState(false)
-  const { data: artifacts, isLoading, error } = useArtifacts()
+  const [open, setOpen] = useState(false);
+  const { data: artifacts, isLoading, error } = useArtifacts();
 
   // Filter to only show .lp files
   const lpArtifacts = artifacts?.filter((artifact) =>
-    artifact.files.some((f) => f.endsWith(".lp"))
-  )
+    artifact.files.some((f) => f.endsWith(".lp")),
+  );
 
   const handleSelect = (reference: string, file: string) => {
     // Construct full path from artifact directory and file
-    const artifact = artifacts?.find((a) => a.reference === reference)
+    const artifact = artifacts?.find((a) => a.reference === reference);
     if (artifact) {
-      const filePath = `${artifact.directory}/${file}`
-      onSelect(filePath, reference)
-      setOpen(false)
+      const filePath = `${artifact.directory}/${file}`;
+      onSelect(filePath, reference);
+      setOpen(false);
     }
-  }
+  };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -86,7 +86,7 @@ export function FilePicker({ onSelect, trigger }: FilePickerProps) {
           <ScrollArea className="h-[400px] pr-4">
             <div className="space-y-4">
               {lpArtifacts.map((artifact) => {
-                const lpFiles = artifact.files.filter((f) => f.endsWith(".lp"))
+                const lpFiles = artifact.files.filter((f) => f.endsWith(".lp"));
                 return (
                   <div key={artifact.reference} className="space-y-2">
                     <div className="flex items-center gap-2">
@@ -109,14 +109,14 @@ export function FilePicker({ onSelect, trigger }: FilePickerProps) {
                       ))}
                     </div>
                   </div>
-                )
+                );
               })}
             </div>
           </ScrollArea>
         )}
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
-export default FilePicker
+export default FilePicker;

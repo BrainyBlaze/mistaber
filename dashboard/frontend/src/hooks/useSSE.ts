@@ -5,25 +5,25 @@
  * to callback handlers. Automatically handles reconnection and cleanup.
  */
 
-import { useCallback, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface SSEOptions<TEvents extends Record<string, unknown>> {
   /** URL to connect to */
-  url: string
+  url: string;
   /** Event handlers keyed by event name */
   handlers: {
-    [K in keyof TEvents]?: (data: TEvents[K]) => void
-  }
+    [K in keyof TEvents]?: (data: TEvents[K]) => void;
+  };
   /** Called when connection opens */
-  onOpen?: () => void
+  onOpen?: () => void;
   /** Called on error */
-  onError?: (error: Event) => void
+  onError?: (error: Event) => void;
 }
 
 interface SSEState {
-  isConnected: boolean
-  isStreaming: boolean
-  error: string | null
+  isConnected: boolean;
+  isStreaming: boolean;
+  error: string | null;
 }
 
 /**
@@ -38,35 +38,39 @@ export function useSSE<TEvents extends Record<string, unknown>>(
     isConnected: false,
     isStreaming: false,
     error: null,
-  })
-  const sourceRef = useRef<EventSource | null>(null)
-  const optionsRef = useRef(options)
-  optionsRef.current = options
+  });
+  const sourceRef = useRef<EventSource | null>(null);
+  const optionsRef = useRef(options);
+
+  // Update ref in effect to avoid updates during render
+  useEffect(() => {
+    optionsRef.current = options;
+  }, [options]);
 
   const stop = useCallback(() => {
     if (sourceRef.current) {
-      sourceRef.current.close()
-      sourceRef.current = null
+      sourceRef.current.close();
+      sourceRef.current = null;
     }
-    setState({ isConnected: false, isStreaming: false, error: null })
-  }, [])
+    setState({ isConnected: false, isStreaming: false, error: null });
+  }, []);
 
   const start = useCallback(() => {
     // Close any existing connection
     if (sourceRef.current) {
-      sourceRef.current.close()
+      sourceRef.current.close();
     }
 
-    setState({ isConnected: false, isStreaming: true, error: null })
+    setState({ isConnected: false, isStreaming: true, error: null });
 
-    const currentOptions = optionsRef.current
-    const source = new EventSource(currentOptions.url)
-    sourceRef.current = source
+    const currentOptions = optionsRef.current;
+    const source = new EventSource(currentOptions.url);
+    sourceRef.current = source;
 
     source.onopen = () => {
-      setState((s) => ({ ...s, isConnected: true }))
-      currentOptions.onOpen?.()
-    }
+      setState((s) => ({ ...s, isConnected: true }));
+      currentOptions.onOpen?.();
+    };
 
     source.onerror = (event) => {
       // EventSource automatically reconnects on errors, but if
@@ -76,27 +80,29 @@ export function useSSE<TEvents extends Record<string, unknown>>(
           isConnected: false,
           isStreaming: false,
           error: "Connection closed",
-        })
+        });
       }
-      currentOptions.onError?.(event)
-    }
+      currentOptions.onError?.(event);
+    };
 
     // Register typed event handlers
-    for (const [eventName, handler] of Object.entries(currentOptions.handlers)) {
+    for (const [eventName, handler] of Object.entries(
+      currentOptions.handlers,
+    )) {
       if (handler) {
         source.addEventListener(eventName, (event: MessageEvent) => {
           try {
-            const data = JSON.parse(event.data)
-            ;(handler as (data: unknown) => void)(data)
+            const data = JSON.parse(event.data);
+            (handler as (data: unknown) => void)(data);
           } catch (e) {
-            console.error(`Failed to parse SSE event ${eventName}:`, e)
+            console.error(`Failed to parse SSE event ${eventName}:`, e);
           }
-        })
+        });
       }
     }
 
-    return source
-  }, [])
+    return source;
+  }, []);
 
-  return { ...state, start, stop }
+  return { ...state, start, stop };
 }

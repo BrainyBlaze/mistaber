@@ -6,17 +6,17 @@
  * halakhic texts with their logical encodings.
  */
 
-import { useEffect, useRef, useState, useCallback } from "react"
-import { AlertCircle, RefreshCw } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Label } from "@/components/ui/label"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Skeleton } from "@/components/ui/skeleton"
-import { useSourceText, useEncoding } from "@/hooks/useEngine"
+import { useEffect, useRef, useState, useCallback } from "react";
+import { AlertCircle, RefreshCw } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useSourceText, useEncoding } from "@/hooks/useEngine";
 
 interface SideBySideViewProps {
-  reference: string | null
+  reference: string | null;
 }
 
 function LoadingSkeleton() {
@@ -32,9 +32,18 @@ function LoadingSkeleton() {
             <Skeleton className="h-5 w-24" data-testid="sidebyside-skeleton" />
           </div>
           <div className="p-4 space-y-4">
-            <Skeleton className="h-6 w-full" data-testid="sidebyside-skeleton" />
-            <Skeleton className="h-24 w-full" data-testid="sidebyside-skeleton" />
-            <Skeleton className="h-16 w-full" data-testid="sidebyside-skeleton" />
+            <Skeleton
+              className="h-6 w-full"
+              data-testid="sidebyside-skeleton"
+            />
+            <Skeleton
+              className="h-24 w-full"
+              data-testid="sidebyside-skeleton"
+            />
+            <Skeleton
+              className="h-16 w-full"
+              data-testid="sidebyside-skeleton"
+            />
           </div>
         </div>
         <div className="flex-1 flex flex-col min-w-0">
@@ -42,19 +51,25 @@ function LoadingSkeleton() {
             <Skeleton className="h-5 w-28" data-testid="sidebyside-skeleton" />
           </div>
           <div className="p-4 space-y-2">
-            <Skeleton className="h-4 w-full" data-testid="sidebyside-skeleton" />
+            <Skeleton
+              className="h-4 w-full"
+              data-testid="sidebyside-skeleton"
+            />
             <Skeleton className="h-4 w-3/4" data-testid="sidebyside-skeleton" />
             <Skeleton className="h-4 w-5/6" data-testid="sidebyside-skeleton" />
-            <Skeleton className="h-4 w-full" data-testid="sidebyside-skeleton" />
+            <Skeleton
+              className="h-4 w-full"
+              data-testid="sidebyside-skeleton"
+            />
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 interface ErrorStateProps {
-  onRetry: () => void
+  onRetry: () => void;
 }
 
 function ErrorState({ onRetry }: ErrorStateProps) {
@@ -72,7 +87,7 @@ function ErrorState({ onRetry }: ErrorStateProps) {
         Retry
       </Button>
     </div>
-  )
+  );
 }
 
 function SelectReferenceState() {
@@ -86,107 +101,108 @@ function SelectReferenceState() {
         </p>
       </div>
     </div>
-  )
+  );
 }
 
 export function SideBySideView({ reference }: SideBySideViewProps) {
-  const [syncScroll, setSyncScroll] = useState(true)
-  const sourceRef = useRef<HTMLDivElement>(null)
-  const rulesRef = useRef<HTMLDivElement>(null)
-  const isScrollingRef = useRef(false)
+  const [syncScroll, setSyncScroll] = useState(true);
+  const sourceRef = useRef<HTMLDivElement>(null);
+  const rulesRef = useRef<HTMLDivElement>(null);
+  const isScrollingRef = useRef(false);
 
   const {
     data: sourceData,
     isLoading: sourceLoading,
     isError: sourceError,
     refetch: refetchSource,
-  } = useSourceText(reference)
+  } = useSourceText(reference);
 
   const {
     data: encodingData,
     isLoading: encodingLoading,
     isError: encodingError,
     refetch: refetchEncoding,
-  } = useEncoding(reference)
+  } = useEncoding(reference);
 
-  const isLoading = sourceLoading || encodingLoading
-  const isError = sourceError || encodingError
+  const isLoading = sourceLoading || encodingLoading;
+  const isError = sourceError || encodingError;
 
   const handleRetry = useCallback(() => {
-    refetchSource()
-    refetchEncoding()
-  }, [refetchSource, refetchEncoding])
+    refetchSource();
+    refetchEncoding();
+  }, [refetchSource, refetchEncoding]);
 
   // Handle synchronized scrolling
   const handleScroll = useCallback(
     (source: "left" | "right") => {
-      if (!syncScroll || isScrollingRef.current) return
+      if (!syncScroll || isScrollingRef.current) return;
 
       const sourcePanel =
-        source === "left" ? sourceRef.current : rulesRef.current
+        source === "left" ? sourceRef.current : rulesRef.current;
       const targetPanel =
-        source === "left" ? rulesRef.current : sourceRef.current
+        source === "left" ? rulesRef.current : sourceRef.current;
 
-      if (!sourcePanel || !targetPanel) return
+      if (!sourcePanel || !targetPanel) return;
 
-      isScrollingRef.current = true
+      isScrollingRef.current = true;
 
       // Calculate scroll percentage
       const scrollPercentage =
         sourcePanel.scrollTop /
-        (sourcePanel.scrollHeight - sourcePanel.clientHeight)
+        (sourcePanel.scrollHeight - sourcePanel.clientHeight);
 
       // Apply to target panel
       targetPanel.scrollTop =
-        scrollPercentage * (targetPanel.scrollHeight - targetPanel.clientHeight)
+        scrollPercentage *
+        (targetPanel.scrollHeight - targetPanel.clientHeight);
 
       // Reset the flag after a short delay
       requestAnimationFrame(() => {
-        isScrollingRef.current = false
-      })
+        isScrollingRef.current = false;
+      });
     },
-    [syncScroll]
-  )
+    [syncScroll],
+  );
 
   // Set up scroll listeners
   useEffect(() => {
-    const sourcePanel = sourceRef.current
-    const rulesPanel = rulesRef.current
+    const sourcePanel = sourceRef.current;
+    const rulesPanel = rulesRef.current;
 
-    if (!sourcePanel || !rulesPanel) return
+    if (!sourcePanel || !rulesPanel) return;
 
-    const handleSourceScroll = () => handleScroll("left")
-    const handleRulesScroll = () => handleScroll("right")
+    const handleSourceScroll = () => handleScroll("left");
+    const handleRulesScroll = () => handleScroll("right");
 
-    sourcePanel.addEventListener("scroll", handleSourceScroll)
-    rulesPanel.addEventListener("scroll", handleRulesScroll)
+    sourcePanel.addEventListener("scroll", handleSourceScroll);
+    rulesPanel.addEventListener("scroll", handleRulesScroll);
 
     return () => {
-      sourcePanel.removeEventListener("scroll", handleSourceScroll)
-      rulesPanel.removeEventListener("scroll", handleRulesScroll)
-    }
-  }, [handleScroll])
+      sourcePanel.removeEventListener("scroll", handleSourceScroll);
+      rulesPanel.removeEventListener("scroll", handleRulesScroll);
+    };
+  }, [handleScroll]);
 
   // Show select reference state when no reference
   if (!reference) {
-    return <SelectReferenceState />
+    return <SelectReferenceState />;
   }
 
   // Show loading state
   if (isLoading) {
-    return <LoadingSkeleton />
+    return <LoadingSkeleton />;
   }
 
   // Show error state
   if (isError) {
-    return <ErrorState onRetry={handleRetry} />
+    return <ErrorState onRetry={handleRetry} />;
   }
 
   // Get combined encoding content from all files
   const encodingContent =
     encodingData?.files && encodingData.files.length > 0
       ? encodingData.files.map((f) => f.content).join("\n\n")
-      : null
+      : null;
 
   return (
     <div className="flex flex-col h-full">
@@ -215,8 +231,12 @@ export function SideBySideView({ reference }: SideBySideViewProps) {
               {sourceData ? (
                 <>
                   {/* Hebrew reference */}
-                  <div className="mb-4 text-lg font-semibold text-right" dir="rtl">
-                    {sourceData.metadata?.he_title || sourceData.sefaria_reference}
+                  <div
+                    className="mb-4 text-lg font-semibold text-right"
+                    dir="rtl"
+                  >
+                    {sourceData.metadata?.he_title ||
+                      sourceData.sefaria_reference}
                   </div>
 
                   {/* Mechaber text */}
@@ -293,5 +313,5 @@ export function SideBySideView({ reference }: SideBySideViewProps) {
         </div>
       </div>
     </div>
-  )
+  );
 }

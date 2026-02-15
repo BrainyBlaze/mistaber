@@ -11,55 +11,55 @@
  * - Empty state when no seif is selected
  */
 
+import * as React from "react";
 import {
   FileText,
   FileCode,
   File,
-  ExternalLink,
   Play,
   FolderOpen,
   BookOpen,
   Circle,
-} from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Separator } from '@/components/ui/separator'
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from '@/components/ui/tooltip'
+} from "@/components/ui/tooltip";
 
 // =============================================================================
 // Types
 // =============================================================================
 
 export type SeifStatus =
-  | 'approved'
-  | 'in_review'
-  | 'in_progress'
-  | 'queued'
-  | 'not_started'
+  | "approved"
+  | "in_review"
+  | "in_progress"
+  | "queued"
+  | "not_started";
 
 export interface SeifDetailsData {
-  siman: number
-  seif: number
-  status: SeifStatus
-  approvedAt?: string
-  reviewer?: string
-  sessionId?: string
-  artifacts?: { name: string; size: number; path: string }[]
-  sefariaUrl?: string
+  siman: number;
+  seif: number;
+  status: SeifStatus;
+  approvedAt?: string;
+  reviewer?: string;
+  sessionId?: string;
+  artifacts?: { name: string; size: number; path: string }[];
+  sefariaUrl?: string;
 }
 
 export interface SeifDetailsProps {
-  seif?: SeifDetailsData | null
-  onOpenSession?: (sessionId: string) => void
-  onViewArtifacts?: () => void
-  onOpenSource?: (url: string) => void
-  onArtifactClick?: (path: string) => void
-  className?: string
+  seif?: SeifDetailsData | null;
+  onOpenSession?: (sessionId: string) => void;
+  onViewArtifacts?: () => void;
+  onOpenSource?: (url: string) => void;
+  onArtifactClick?: (path: string) => void;
+  className?: string;
 }
 
 // =============================================================================
@@ -70,23 +70,23 @@ export interface SeifDetailsProps {
  * Status colors matching the design spec.
  */
 const STATUS_COLORS: Record<SeifStatus, string> = {
-  approved: '#22c55e', // green-500
-  in_review: '#a855f7', // purple-500
-  in_progress: '#f59e0b', // amber-500
-  queued: '#3b82f6', // blue-500
-  not_started: '#374151', // gray-700
-}
+  approved: "#22c55e", // green-500
+  in_review: "#a855f7", // purple-500
+  in_progress: "#f59e0b", // amber-500
+  queued: "#3b82f6", // blue-500
+  not_started: "#374151", // gray-700
+};
 
 /**
  * Status labels for display.
  */
 const STATUS_LABELS: Record<SeifStatus, string> = {
-  approved: 'Approved',
-  in_review: 'In Review',
-  in_progress: 'In Progress',
-  queued: 'Queued',
-  not_started: 'Not Started',
-}
+  approved: "Approved",
+  in_review: "In Review",
+  in_progress: "In Progress",
+  queued: "Queued",
+  not_started: "Not Started",
+};
 
 // =============================================================================
 // Helpers
@@ -96,26 +96,25 @@ const STATUS_LABELS: Record<SeifStatus, string> = {
  * Get the file extension from a file name.
  */
 function getExtension(fileName: string): string {
-  const parts = fileName.split('.')
-  return parts.length > 1 ? parts[parts.length - 1].toLowerCase() : ''
+  const parts = fileName.split(".");
+  return parts.length > 1 ? parts[parts.length - 1].toLowerCase() : "";
 }
 
 /**
- * Get the appropriate icon for a file type.
+ * Render the appropriate icon for a file type.
  */
-function getFileIcon(fileName: string) {
-  const ext = getExtension(fileName)
+function renderFileIcon(fileName: string, className?: string) {
+  const ext = getExtension(fileName);
 
   switch (ext) {
-    case 'md':
-      return FileText
-    case 'yaml':
-    case 'yml':
-      return FileCode
-    case 'lp':
-      return FileCode
+    case "md":
+      return <FileText className={className} />;
+    case "yaml":
+    case "yml":
+    case "lp":
+      return <FileCode className={className} />;
     default:
-      return File
+      return <File className={className} />;
   }
 }
 
@@ -124,39 +123,39 @@ function getFileIcon(fileName: string) {
  */
 function formatFileSize(bytes: number): string {
   if (bytes === 0) {
-    return '0B'
+    return "0B";
   }
 
-  const units = ['B', 'KB', 'MB', 'GB']
-  const k = 1024
-  const i = Math.floor(Math.log(bytes) / Math.log(k))
-  const size = bytes / Math.pow(k, i)
+  const units = ["B", "KB", "MB", "GB"];
+  const k = 1024;
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  const size = bytes / Math.pow(k, i);
 
   // Show decimal for KB and above if not a whole number
   if (i >= 1 && size % 1 !== 0) {
-    return `${size.toFixed(1)}${units[i]}`
+    return `${size.toFixed(1)}${units[i]}`;
   }
 
-  return `${Math.round(size)}${units[i]}`
+  return `${Math.round(size)}${units[i]}`;
 }
 
 /**
  * Format a date string for display (e.g., "Jan 28, 2026").
  */
 function formatDate(dateString: string): string {
-  const date = new Date(dateString)
-  return date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  })
+  const date = new Date(dateString);
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 }
 
 /**
  * Truncate session ID for display (first 8 chars).
  */
 function formatSessionId(sessionId: string): string {
-  return sessionId.slice(0, 8)
+  return sessionId.slice(0, 8);
 }
 
 // =============================================================================
@@ -164,7 +163,7 @@ function formatSessionId(sessionId: string): string {
 // =============================================================================
 
 interface SectionHeaderProps {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 function SectionHeader({ children }: SectionHeaderProps) {
@@ -172,16 +171,16 @@ function SectionHeader({ children }: SectionHeaderProps) {
     <h3 className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
       {children}
     </h3>
-  )
+  );
 }
 
 interface StatusBadgeProps {
-  status: SeifStatus
+  status: SeifStatus;
 }
 
 function StatusBadge({ status }: StatusBadgeProps) {
-  const color = STATUS_COLORS[status]
-  const label = STATUS_LABELS[status]
+  const color = STATUS_COLORS[status];
+  const label = STATUS_LABELS[status];
 
   return (
     <div className="flex items-center gap-2">
@@ -195,12 +194,12 @@ function StatusBadge({ status }: StatusBadgeProps) {
         <span>{label}</span>
       </Badge>
     </div>
-  )
+  );
 }
 
 interface MetadataRowProps {
-  label: string
-  value: string
+  label: string;
+  value: string;
 }
 
 function MetadataRow({ label, value }: MetadataRowProps) {
@@ -209,43 +208,41 @@ function MetadataRow({ label, value }: MetadataRowProps) {
       <span className="text-muted-foreground">{label}:</span>
       <span className="font-mono">{value}</span>
     </div>
-  )
+  );
 }
 
 interface ArtifactRowProps {
-  artifact: { name: string; size: number; path: string }
-  onClick?: (path: string) => void
+  artifact: { name: string; size: number; path: string };
+  onClick?: (path: string) => void;
 }
 
 function ArtifactRow({ artifact, onClick }: ArtifactRowProps) {
-  const { name, size, path } = artifact
-  const Icon = getFileIcon(name)
-
+  const { name, size, path } = artifact;
   const handleClick = () => {
-    onClick?.(path)
-  }
+    onClick?.(path);
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (onClick && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault()
-      onClick(path)
+    if (onClick && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      onClick(path);
     }
-  }
+  };
 
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <div
-          role={onClick ? 'button' : undefined}
+          role={onClick ? "button" : undefined}
           tabIndex={onClick ? 0 : undefined}
           onClick={handleClick}
           onKeyDown={handleKeyDown}
           className={cn(
-            'flex items-center gap-2 py-1 px-2 rounded-md transition-colors',
-            onClick && 'cursor-pointer hover:bg-accent/50'
+            "flex items-center gap-2 py-1 px-2 rounded-md transition-colors",
+            onClick && "cursor-pointer hover:bg-accent/50",
           )}
         >
-          <Icon className="size-4 shrink-0 text-muted-foreground" />
+          {renderFileIcon(name, "size-4 shrink-0 text-muted-foreground")}
           <span className="text-[13px] truncate flex-1">{name}</span>
           <span className="text-[11px] font-mono text-muted-foreground shrink-0">
             {formatFileSize(size)}
@@ -256,7 +253,7 @@ function ArtifactRow({ artifact, onClick }: ArtifactRowProps) {
         {path}
       </TooltipContent>
     </Tooltip>
-  )
+  );
 }
 
 function EmptyState() {
@@ -268,7 +265,7 @@ function EmptyState() {
       <p className="text-sm text-muted-foreground">Click a cell to see</p>
       <p className="text-sm text-muted-foreground">seif details</p>
     </div>
-  )
+  );
 }
 
 // =============================================================================
@@ -285,20 +282,20 @@ export function SeifDetails({
 }: SeifDetailsProps) {
   if (!seif) {
     return (
-      <div className={cn('p-3', className)}>
+      <div className={cn("p-3", className)}>
         <SectionHeader>Selected</SectionHeader>
         <EmptyState />
       </div>
-    )
+    );
   }
 
-  const reference = `YD ${seif.siman}:${seif.seif}`
-  const hasSession = !!seif.sessionId
-  const hasArtifacts = seif.artifacts && seif.artifacts.length > 0
-  const hasSource = !!seif.sefariaUrl
+  const reference = `YD ${seif.siman}:${seif.seif}`;
+  const hasSession = !!seif.sessionId;
+  const hasArtifacts = seif.artifacts && seif.artifacts.length > 0;
+  const hasSource = !!seif.sefariaUrl;
 
   return (
-    <div className={cn('p-3 space-y-3', className)}>
+    <div className={cn("p-3 space-y-3", className)}>
       {/* Section header */}
       <SectionHeader>Selected</SectionHeader>
 
@@ -313,9 +310,14 @@ export function SeifDetails({
         {seif.approvedAt && (
           <MetadataRow label="Approved" value={formatDate(seif.approvedAt)} />
         )}
-        {seif.reviewer && <MetadataRow label="Reviewer" value={seif.reviewer} />}
+        {seif.reviewer && (
+          <MetadataRow label="Reviewer" value={seif.reviewer} />
+        )}
         {seif.sessionId && (
-          <MetadataRow label="Session" value={formatSessionId(seif.sessionId)} />
+          <MetadataRow
+            label="Session"
+            value={formatSessionId(seif.sessionId)}
+          />
         )}
       </div>
 
@@ -377,5 +379,5 @@ export function SeifDetails({
         </div>
       )}
     </div>
-  )
+  );
 }

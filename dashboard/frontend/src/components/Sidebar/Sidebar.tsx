@@ -8,17 +8,17 @@
  * - Coverage summary
  */
 
-import { useState } from "react"
-import { cn } from "@/lib/utils"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Separator } from "@/components/ui/separator"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+} from "@/components/ui/collapsible";
 import {
   Search,
   FolderOpen,
@@ -28,17 +28,17 @@ import {
   RefreshCw,
   ChevronsUpDown,
   ChevronsDownUp,
-} from "lucide-react"
-import { useQueryClient } from "@tanstack/react-query"
-import { FileExplorer, useExpandCollapse } from "./FileExplorer"
-import { SessionsPanel } from "./SessionsPanel"
-import { CoverageSummary } from "./CoverageSummary"
+} from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { FileExplorer, useExpandCollapse } from "./FileExplorer";
+import { SessionsPanel } from "./SessionsPanel";
+import { CoverageSummary } from "./CoverageSummary";
 
 interface SectionHeaderProps {
-  icon: React.ReactNode
-  title: string
-  isOpen: boolean
-  actions?: React.ReactNode
+  icon: React.ReactNode;
+  title: string;
+  isOpen: boolean;
+  actions?: React.ReactNode;
 }
 
 function SectionHeader({ icon, title, isOpen, actions }: SectionHeaderProps) {
@@ -47,27 +47,24 @@ function SectionHeader({ icon, title, isOpen, actions }: SectionHeaderProps) {
       className={cn(
         "flex items-center gap-2 px-3 py-2 text-xs font-medium uppercase tracking-wider",
         "text-muted-foreground hover:text-foreground cursor-pointer",
-        "select-none"
+        "select-none",
       )}
     >
       {icon}
       <span className="flex-1">{title}</span>
       {actions}
       <ChevronDown
-        className={cn(
-          "size-3.5 transition-transform",
-          !isOpen && "-rotate-90"
-        )}
+        className={cn("size-3.5 transition-transform", !isOpen && "-rotate-90")}
       />
     </div>
-  )
+  );
 }
 
 interface SidebarProps {
-  className?: string
-  onSearch?: (query: string) => void
-  onFileSelect?: (path: string) => void
-  onSessionSelect?: (sessionId: string) => void
+  className?: string;
+  onSearch?: (query: string) => void;
+  onFileSelect?: (path: string) => void;
+  onSessionSelect?: (sessionId: string) => void;
 }
 
 export function Sidebar({
@@ -76,34 +73,34 @@ export function Sidebar({
   onFileSelect,
   onSessionSelect,
 }: SidebarProps) {
-  const [searchQuery, setSearchQuery] = useState("")
-  const [explorerOpen, setExplorerOpen] = useState(true)
-  const [sessionsOpen, setSessionsOpen] = useState(true)
-  const [coverageOpen, setCoverageOpen] = useState(true)
+  const [searchQuery, setSearchQuery] = useState("");
+  const [explorerOpen, setExplorerOpen] = useState(true);
+  const [sessionsOpen, setSessionsOpen] = useState(true);
+  const [coverageOpen, setCoverageOpen] = useState(true);
 
-  const queryClient = useQueryClient()
-  const { signal: expandSignal, expandAll, collapseAll } = useExpandCollapse()
+  const queryClient = useQueryClient();
+  const { signal: expandSignal, expandAll, collapseAll } = useExpandCollapse();
 
   const handleRefreshAll = () => {
-    queryClient.invalidateQueries({ queryKey: ['ontologyFiles'] })
-  }
+    queryClient.invalidateQueries({ queryKey: ["ontologyFiles"] });
+  };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(e.target.value)
-    onSearch?.(e.target.value)
-  }
+    setSearchQuery(e.target.value);
+    onSearch?.(e.target.value);
+  };
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && searchQuery) {
-      onSearch?.(searchQuery)
+      onSearch?.(searchQuery);
     }
-  }
+  };
 
   return (
     <aside
       className={cn(
         "flex flex-col h-full w-64 border-r bg-muted/20",
-        className
+        className,
       )}
     >
       {/* Search bar */}
@@ -134,7 +131,10 @@ export function Sidebar({
                 title="Explorer"
                 isOpen={explorerOpen}
                 actions={
-                  <div className="flex items-center gap-0.5" onClick={(e) => e.stopPropagation()}>
+                  <div
+                    className="flex items-center gap-0.5"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <Button
                       variant="ghost"
                       size="icon-xs"
@@ -165,7 +165,10 @@ export function Sidebar({
             </div>
           </CollapsibleTrigger>
           <CollapsibleContent>
-            <FileExplorer onFileSelect={onFileSelect} expandSignal={expandSignal} />
+            <FileExplorer
+              onFileSelect={onFileSelect}
+              expandSignal={expandSignal}
+            />
           </CollapsibleContent>
         </Collapsible>
 
@@ -206,5 +209,5 @@ export function Sidebar({
         </Collapsible>
       </ScrollArea>
     </aside>
-  )
+  );
 }

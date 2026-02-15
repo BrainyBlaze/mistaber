@@ -1,4 +1,4 @@
-import { gql } from 'graphql-request'
+import { gql } from "graphql-request";
 
 export const HEALTH_QUERY = gql`
   query Health {
@@ -7,7 +7,7 @@ export const HEALTH_QUERY = gql`
       version
     }
   }
-`
+`;
 
 export const PREDICATES_QUERY = gql`
   query Predicates($domain: String, $search: String) {
@@ -19,7 +19,7 @@ export const PREDICATES_QUERY = gql`
       description
     }
   }
-`
+`;
 
 export const SESSIONS_QUERY = gql`
   query Sessions {
@@ -30,18 +30,26 @@ export const SESSIONS_QUERY = gql`
       createdAt
     }
   }
-`
+`;
 
 export const COVERAGE_QUERY = gql`
   query Coverage {
     coverage {
-      code { percentage covered total }
-      feature { percentage }
-      api { percentage }
+      code {
+        percentage
+        covered
+        total
+      }
+      feature {
+        percentage
+      }
+      api {
+        percentage
+      }
       aggregate
     }
   }
-`
+`;
 
 export const SEFARIA_TEXT_QUERY = gql`
   query SefariaText($reference: String!) {
@@ -51,4 +59,4 @@ export const SEFARIA_TEXT_QUERY = gql`
       english
     }
   }
-`
+`;

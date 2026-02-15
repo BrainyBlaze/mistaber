@@ -9,28 +9,28 @@
  * - Final approval gate
  */
 
-import { useState, useMemo, useCallback } from "react"
-import { useQueryClient } from "@tanstack/react-query"
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Progress } from "@/components/ui/progress"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { useState, useMemo, useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Progress } from "@/components/ui/progress";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
+} from "@/components/ui/select";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+} from "@/components/ui/collapsible";
 import {
   Dialog,
   DialogContent,
@@ -38,11 +38,11 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { toast } from "sonner"
-import { ClipboardCheck } from "lucide-react"
-import { EmptyState } from "@/components/EmptyState"
-import { CardSkeleton } from "@/components/skeletons/CardSkeleton"
+} from "@/components/ui/dialog";
+import { toast } from "sonner";
+import { ClipboardCheck } from "lucide-react";
+import { EmptyState } from "@/components/EmptyState";
+import { CardSkeleton } from "@/components/skeletons/CardSkeleton";
 import {
   useSessions,
   useSession,
@@ -51,9 +51,9 @@ import {
   useApproveSessionMutation,
   useRejectSessionMutation,
   useArtifacts,
-} from "@/hooks/useEngine"
-import { useDashboardStore } from "@/stores/dashboardStore"
-import type { ChecklistItem } from "@/lib/api"
+} from "@/hooks/useEngine";
+import { useDashboardStore } from "@/stores/dashboardStore";
+import type { ChecklistItem } from "@/lib/api";
 
 // Category configuration with icons and colors
 const CATEGORIES = {
@@ -81,172 +81,183 @@ const CATEGORIES = {
     color: "amber",
     description: "Verify documentation and regressions",
   },
-}
+};
 
 export function ChecklistView() {
-  const queryClient = useQueryClient()
-  const { currentReference, setCurrentReference } = useDashboardStore()
+  const queryClient = useQueryClient();
+  const { currentReference, setCurrentReference } = useDashboardStore();
 
   // State
-  const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null)
+  const [selectedSessionId, setSelectedSessionId] = useState<string | null>(
+    null,
+  );
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(
-    new Set(Object.keys(CATEGORIES))
-  )
-  const [editingEvidence, setEditingEvidence] = useState<string | null>(null)
-  const [evidenceText, setEvidenceText] = useState("")
-  const [approvalDialog, setApprovalDialog] = useState<"approve" | "reject" | null>(
-    null
-  )
-  const [approvalNotes, setApprovalNotes] = useState("")
+    new Set(Object.keys(CATEGORIES)),
+  );
+  const [editingEvidence, setEditingEvidence] = useState<string | null>(null);
+  const [evidenceText, setEvidenceText] = useState("");
+  const [approvalDialog, setApprovalDialog] = useState<
+    "approve" | "reject" | null
+  >(null);
+  const [approvalNotes, setApprovalNotes] = useState("");
 
   // Data fetching
-  const { data: artifacts } = useArtifacts()
-  const { data: sessions } = useSessions(currentReference || undefined)
-  const { data: currentSession, isLoading: sessionLoading } = useSession(
-    selectedSessionId
-  )
+  const { data: artifacts } = useArtifacts();
+  const { data: sessions } = useSessions(currentReference || undefined);
+  const { data: currentSession, isLoading: sessionLoading } =
+    useSession(selectedSessionId);
 
   // Mutations
-  const createSessionMutation = useCreateSessionMutation()
-  const updateChecklistMutation = useUpdateChecklistMutation()
-  const approveSessionMutation = useApproveSessionMutation()
-  const rejectSessionMutation = useRejectSessionMutation()
+  const createSessionMutation = useCreateSessionMutation();
+  const updateChecklistMutation = useUpdateChecklistMutation();
+  const approveSessionMutation = useApproveSessionMutation();
+  const rejectSessionMutation = useRejectSessionMutation();
 
   // Group checklist items by category
   const itemsByCategory = useMemo(() => {
-    if (!currentSession?.checklist) return {}
-    const grouped: Record<string, ChecklistItem[]> = {}
+    if (!currentSession?.checklist) return {};
+    const grouped: Record<string, ChecklistItem[]> = {};
     for (const item of currentSession.checklist) {
-      if (!grouped[item.category]) grouped[item.category] = []
-      grouped[item.category].push(item)
+      if (!grouped[item.category]) grouped[item.category] = [];
+      grouped[item.category].push(item);
     }
-    return grouped
-  }, [currentSession])
+    return grouped;
+  }, [currentSession]);
 
   // Calculate progress
   const progress = useMemo(() => {
-    if (!currentSession?.checklist) return null
-    const total = currentSession.checklist.length
-    const signed = currentSession.checklist.filter((i) => i.signed).length
+    if (!currentSession?.checklist) return null;
+    const total = currentSession.checklist.length;
+    const signed = currentSession.checklist.filter((i) => i.signed).length;
     return {
       total,
       signed,
       percent: total > 0 ? Math.round((signed / total) * 100) : 0,
-    }
-  }, [currentSession])
+    };
+  }, [currentSession]);
 
   // Calculate progress by category
   const categoryProgress = useMemo(() => {
-    const result: Record<string, { total: number; signed: number }> = {}
+    const result: Record<string, { total: number; signed: number }> = {};
     for (const [cat, items] of Object.entries(itemsByCategory)) {
-      const total = items.length
-      const signed = items.filter((i) => i.signed).length
-      result[cat] = { total, signed }
+      const total = items.length;
+      const signed = items.filter((i) => i.signed).length;
+      result[cat] = { total, signed };
     }
-    return result
-  }, [itemsByCategory])
+    return result;
+  }, [itemsByCategory]);
 
   // Toggle category expansion
   const toggleCategory = (cat: string) => {
     setExpandedCategories((prev) => {
-      const next = new Set(prev)
+      const next = new Set(prev);
       if (next.has(cat)) {
-        next.delete(cat)
+        next.delete(cat);
       } else {
-        next.add(cat)
+        next.add(cat);
       }
-      return next
-    })
-  }
+      return next;
+    });
+  };
 
   // Create new session
   const handleCreateSession = () => {
-    if (!currentReference) return
+    if (!currentReference) return;
     createSessionMutation.mutate(currentReference, {
       onSuccess: (session) => {
-        setSelectedSessionId(session.id)
-        queryClient.invalidateQueries({ queryKey: ["sessions"] })
-        toast.success(`Session created for ${currentReference}`)
+        setSelectedSessionId(session.id);
+        queryClient.invalidateQueries({ queryKey: ["sessions"] });
+        toast.success(`Session created for ${currentReference}`);
       },
       onError: (error) => {
-        toast.error("Failed to create session", { description: error.message })
+        toast.error("Failed to create session", { description: error.message });
       },
-    })
-  }
+    });
+  };
 
   // Update checklist item
   const handleUpdateItem = useCallback(
     (itemId: string, signed: boolean, evidence?: string) => {
-      if (!selectedSessionId) return
+      if (!selectedSessionId) return;
       updateChecklistMutation.mutate(
         { sessionId: selectedSessionId, itemId, signed, evidence },
         {
           onSuccess: () => {
             queryClient.invalidateQueries({
               queryKey: ["session", selectedSessionId],
-            })
-            toast.success("Checklist updated")
+            });
+            toast.success("Checklist updated");
           },
           onError: (error) => {
-            toast.error("Failed to update checklist", { description: error.message })
+            toast.error("Failed to update checklist", {
+              description: error.message,
+            });
           },
-        }
-      )
+        },
+      );
     },
-    [selectedSessionId, updateChecklistMutation, queryClient]
-  )
+    [selectedSessionId, updateChecklistMutation, queryClient],
+  );
 
   // Save evidence
   const handleSaveEvidence = (itemId: string) => {
-    handleUpdateItem(itemId, true, evidenceText)
-    setEditingEvidence(null)
-    setEvidenceText("")
-  }
+    handleUpdateItem(itemId, true, evidenceText);
+    setEditingEvidence(null);
+    setEvidenceText("");
+  };
 
   // Approve session
   const handleApprove = () => {
-    if (!selectedSessionId) return
+    if (!selectedSessionId) return;
     approveSessionMutation.mutate(
       { sessionId: selectedSessionId, notes: approvalNotes || undefined },
       {
         onSuccess: () => {
-          setApprovalDialog(null)
-          setApprovalNotes("")
-          queryClient.invalidateQueries({ queryKey: ["session", selectedSessionId] })
-          queryClient.invalidateQueries({ queryKey: ["sessions"] })
-          toast.success("Session approved")
+          setApprovalDialog(null);
+          setApprovalNotes("");
+          queryClient.invalidateQueries({
+            queryKey: ["session", selectedSessionId],
+          });
+          queryClient.invalidateQueries({ queryKey: ["sessions"] });
+          toast.success("Session approved");
         },
         onError: (error) => {
-          toast.error("Failed to approve session", { description: error.message })
+          toast.error("Failed to approve session", {
+            description: error.message,
+          });
         },
-      }
-    )
-  }
+      },
+    );
+  };
 
   // Reject session
   const handleReject = () => {
-    if (!selectedSessionId) return
+    if (!selectedSessionId) return;
     rejectSessionMutation.mutate(
       { sessionId: selectedSessionId, notes: approvalNotes || undefined },
       {
         onSuccess: () => {
-          setApprovalDialog(null)
-          setApprovalNotes("")
-          queryClient.invalidateQueries({ queryKey: ["session", selectedSessionId] })
-          queryClient.invalidateQueries({ queryKey: ["sessions"] })
-          toast.success("Session rejected")
+          setApprovalDialog(null);
+          setApprovalNotes("");
+          queryClient.invalidateQueries({
+            queryKey: ["session", selectedSessionId],
+          });
+          queryClient.invalidateQueries({ queryKey: ["sessions"] });
+          toast.success("Session rejected");
         },
         onError: (error) => {
-          toast.error("Failed to reject session", { description: error.message })
+          toast.error("Failed to reject session", {
+            description: error.message,
+          });
         },
-      }
-    )
-  }
+      },
+    );
+  };
 
   const isPending =
     updateChecklistMutation.isPending ||
     approveSessionMutation.isPending ||
-    rejectSessionMutation.isPending
+    rejectSessionMutation.isPending;
 
   return (
     <div className="flex gap-4 h-full min-h-0">
@@ -264,8 +275,8 @@ export function ChecklistView() {
               <Select
                 value={currentReference || ""}
                 onValueChange={(v) => {
-                  setCurrentReference(v)
-                  setSelectedSessionId(null)
+                  setCurrentReference(v);
+                  setSelectedSessionId(null);
                 }}
               >
                 <SelectTrigger className="mt-1">
@@ -368,13 +379,13 @@ export function ChecklistView() {
               {/* Category breakdown */}
               <div className="space-y-3 pt-2 border-t">
                 {Object.entries(CATEGORIES).map(([cat, config]) => {
-                  const catProg = categoryProgress[cat]
-                  if (!catProg) return null
+                  const catProg = categoryProgress[cat];
+                  if (!catProg) return null;
                   const percent =
                     catProg.total > 0
                       ? Math.round((catProg.signed / catProg.total) * 100)
-                      : 0
-                  const isComplete = catProg.signed === catProg.total
+                      : 0;
+                  const isComplete = catProg.signed === catProg.total;
 
                   return (
                     <div key={cat}>
@@ -395,7 +406,7 @@ export function ChecklistView() {
                       </div>
                       <Progress value={percent} className="h-1.5 mt-1" />
                     </div>
-                  )
+                  );
                 })}
               </div>
 
@@ -441,10 +452,10 @@ export function ChecklistView() {
             <ScrollArea className="h-full pr-4">
               <div className="space-y-4">
                 {Object.entries(CATEGORIES).map(([cat, config]) => {
-                  const items = itemsByCategory[cat] || []
-                  if (items.length === 0) return null
+                  const items = itemsByCategory[cat] || [];
+                  if (items.length === 0) return null;
 
-                  const allSigned = items.every((i) => i.signed)
+                  const allSigned = items.every((i) => i.signed);
 
                   return (
                     <Collapsible
@@ -463,7 +474,9 @@ export function ChecklistView() {
                           <div className="flex items-center gap-2">
                             <span className="text-lg">{config.icon}</span>
                             <div>
-                              <span className="font-medium">{config.label}</span>
+                              <span className="font-medium">
+                                {config.label}
+                              </span>
                               <div className="text-xs text-muted-foreground">
                                 {config.description}
                               </div>
@@ -471,7 +484,9 @@ export function ChecklistView() {
                           </div>
                           <div className="flex items-center gap-2">
                             {allSigned && (
-                              <Badge className="bg-status-success">Complete</Badge>
+                              <Badge className="bg-status-success">
+                                Complete
+                              </Badge>
                             )}
                             <span className="text-muted-foreground">
                               {expandedCategories.has(cat) ? "▼" : "▶"}
@@ -520,19 +535,22 @@ export function ChecklistView() {
                                   {item.signed && item.signed_at && (
                                     <div className="text-xs text-muted-foreground mt-2">
                                       Signed:{" "}
-                                      {new Date(item.signed_at).toLocaleString()}
+                                      {new Date(
+                                        item.signed_at,
+                                      ).toLocaleString()}
                                     </div>
                                   )}
 
                                   {/* Evidence display/edit */}
-                                  {item.evidence && editingEvidence !== item.id && (
-                                    <div className="mt-2 p-2 bg-muted/50 rounded text-sm">
-                                      <span className="text-xs text-muted-foreground">
-                                        Evidence:
-                                      </span>
-                                      <p>{item.evidence}</p>
-                                    </div>
-                                  )}
+                                  {item.evidence &&
+                                    editingEvidence !== item.id && (
+                                      <div className="mt-2 p-2 bg-muted/50 rounded text-sm">
+                                        <span className="text-xs text-muted-foreground">
+                                          Evidence:
+                                        </span>
+                                        <p>{item.evidence}</p>
+                                      </div>
+                                    )}
 
                                   {/* Evidence editing */}
                                   {editingEvidence === item.id ? (
@@ -559,8 +577,8 @@ export function ChecklistView() {
                                           size="sm"
                                           variant="outline"
                                           onClick={() => {
-                                            setEditingEvidence(null)
-                                            setEvidenceText("")
+                                            setEditingEvidence(null);
+                                            setEvidenceText("");
                                           }}
                                         >
                                           Cancel
@@ -574,8 +592,8 @@ export function ChecklistView() {
                                         size="sm"
                                         className="mt-2 h-7 text-xs"
                                         onClick={() => {
-                                          setEditingEvidence(item.id)
-                                          setEvidenceText(item.evidence || "")
+                                          setEditingEvidence(item.id);
+                                          setEvidenceText(item.evidence || "");
                                         }}
                                       >
                                         {item.evidence
@@ -591,7 +609,7 @@ export function ChecklistView() {
                         </div>
                       </CollapsibleContent>
                     </Collapsible>
-                  )
+                  );
                 })}
               </div>
             </ScrollArea>
@@ -607,7 +625,9 @@ export function ChecklistView() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              {approvalDialog === "approve" ? "Approve Session" : "Reject Session"}
+              {approvalDialog === "approve"
+                ? "Approve Session"
+                : "Reject Session"}
             </DialogTitle>
             <DialogDescription>
               {approvalDialog === "approve"
@@ -631,9 +651,12 @@ export function ChecklistView() {
             </Button>
             <Button
               variant={approvalDialog === "reject" ? "destructive" : "default"}
-              onClick={approvalDialog === "approve" ? handleApprove : handleReject}
+              onClick={
+                approvalDialog === "approve" ? handleApprove : handleReject
+              }
               disabled={
-                approveSessionMutation.isPending || rejectSessionMutation.isPending
+                approveSessionMutation.isPending ||
+                rejectSessionMutation.isPending
               }
             >
               {approvalDialog === "approve"
@@ -648,7 +671,7 @@ export function ChecklistView() {
         </DialogContent>
       </Dialog>
     </div>
-  )
+  );
 }
 
-export default ChecklistView
+export default ChecklistView;

@@ -1,30 +1,30 @@
-import { cn } from '@/lib/utils'
+import { cn } from "@/lib/utils";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from '@/components/ui/tooltip'
+} from "@/components/ui/tooltip";
 
 // =============================================================================
 // Types
 // =============================================================================
 
 export interface DailyActivity {
-  date: string // ISO date
-  created: number
-  approved: number
+  date: string; // ISO date
+  created: number;
+  approved: number;
 }
 
 export interface ActivityTimelineData {
-  daily: DailyActivity[] // 30 days
-  avgPerDay: number
-  peak: { count: number; date: string }
-  currentStreak: number
+  daily: DailyActivity[]; // 30 days
+  avgPerDay: number;
+  peak: { count: number; date: string };
+  currentStreak: number;
 }
 
 export interface ActivityTimelineProps {
-  data?: ActivityTimelineData
-  className?: string
+  data?: ActivityTimelineData;
+  className?: string;
 }
 
 // =============================================================================
@@ -35,9 +35,9 @@ export interface ActivityTimelineProps {
  * Colors for the stacked bar chart.
  */
 const COLORS = {
-  created: '#3b82f6', // blue-500
-  approved: '#22c55e', // green-500
-} as const
+  created: "#3b82f6", // blue-500
+  approved: "#22c55e", // green-500
+} as const;
 
 /**
  * Chart dimensions.
@@ -46,7 +46,7 @@ const CHART_CONFIG = {
   height: 100,
   barGap: 2,
   minBarHeight: 2,
-} as const
+} as const;
 
 /**
  * Default/placeholder data when no data is provided.
@@ -54,9 +54,9 @@ const CHART_CONFIG = {
 const DEFAULT_DATA: ActivityTimelineData = {
   daily: [],
   avgPerDay: 0,
-  peak: { count: 0, date: '' },
+  peak: { count: 0, date: "" },
   currentStreak: 0,
-}
+};
 
 // =============================================================================
 // Helpers
@@ -66,29 +66,29 @@ const DEFAULT_DATA: ActivityTimelineData = {
  * Format an ISO date string for display.
  */
 function formatDate(isoDate: string): string {
-  const date = new Date(isoDate)
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  const date = new Date(isoDate);
+  return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 
 /**
  * Format a date for the tooltip (more detailed).
  */
 function formatDateFull(isoDate: string): string {
-  const date = new Date(isoDate)
-  return date.toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  })
+  const date = new Date(isoDate);
+  return date.toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
 }
 
 /**
  * Calculate the maximum total activity for scaling bars.
  */
 function getMaxActivity(daily: DailyActivity[]): number {
-  if (daily.length === 0) return 1
-  const max = Math.max(...daily.map((d) => d.created + d.approved))
-  return max || 1 // Avoid division by zero
+  if (daily.length === 0) return 1;
+  const max = Math.max(...daily.map((d) => d.created + d.approved));
+  return max || 1; // Avoid division by zero
 }
 
 // =============================================================================
@@ -96,7 +96,7 @@ function getMaxActivity(daily: DailyActivity[]): number {
 // =============================================================================
 
 interface SectionHeaderProps {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 function SectionHeader({ children }: SectionHeaderProps) {
@@ -104,29 +104,34 @@ function SectionHeader({ children }: SectionHeaderProps) {
     <h3 className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
       {children}
     </h3>
-  )
+  );
 }
 
 interface StackedBarProps {
-  day: DailyActivity
-  maxValue: number
-  barWidth: number
-  index: number
+  day: DailyActivity;
+  maxValue: number;
+  barWidth: number;
+  index: number;
 }
 
 function StackedBar({ day, maxValue, barWidth, index }: StackedBarProps) {
-  const total = day.created + day.approved
+  const total = day.created + day.approved;
   const totalHeight =
     total > 0
-      ? Math.max((total / maxValue) * CHART_CONFIG.height, CHART_CONFIG.minBarHeight)
-      : CHART_CONFIG.minBarHeight
+      ? Math.max(
+          (total / maxValue) * CHART_CONFIG.height,
+          CHART_CONFIG.minBarHeight,
+        )
+      : CHART_CONFIG.minBarHeight;
 
   const createdHeight =
-    total > 0 ? (day.created / total) * totalHeight : CHART_CONFIG.minBarHeight / 2
-  const approvedHeight = total > 0 ? (day.approved / total) * totalHeight : 0
+    total > 0
+      ? (day.created / total) * totalHeight
+      : CHART_CONFIG.minBarHeight / 2;
+  const approvedHeight = total > 0 ? (day.approved / total) * totalHeight : 0;
 
-  const x = index * (barWidth + CHART_CONFIG.barGap)
-  const baseY = CHART_CONFIG.height
+  const x = index * (barWidth + CHART_CONFIG.barGap);
+  const baseY = CHART_CONFIG.height;
 
   return (
     <Tooltip>
@@ -178,37 +183,38 @@ function StackedBar({ day, maxValue, barWidth, index }: StackedBarProps) {
         </div>
       </TooltipContent>
     </Tooltip>
-  )
+  );
 }
 
 interface BarChartProps {
-  daily: DailyActivity[]
+  daily: DailyActivity[];
 }
 
 function BarChart({ daily }: BarChartProps) {
-  const maxValue = getMaxActivity(daily)
-  const barCount = daily.length || 30
+  const maxValue = getMaxActivity(daily);
+  const barCount = daily.length || 30;
 
   // Calculate bar width based on available space
   // Total width = barCount * barWidth + (barCount - 1) * gap
   // We want the total to fit in ~280px (accounting for padding)
-  const totalWidth = 280
+  const totalWidth = 280;
   const barWidth = Math.max(
     4,
-    (totalWidth - (barCount - 1) * CHART_CONFIG.barGap) / barCount
-  )
-  const svgWidth = barCount * (barWidth + CHART_CONFIG.barGap) - CHART_CONFIG.barGap
+    (totalWidth - (barCount - 1) * CHART_CONFIG.barGap) / barCount,
+  );
+  const svgWidth =
+    barCount * (barWidth + CHART_CONFIG.barGap) - CHART_CONFIG.barGap;
 
   if (daily.length === 0) {
     return (
       <div className="flex h-[100px] items-center justify-center text-sm text-muted-foreground">
         No activity data
       </div>
-    )
+    );
   }
 
-  const firstDate = daily[0]?.date
-  const lastDate = daily[daily.length - 1]?.date
+  const firstDate = daily[0]?.date;
+  const lastDate = daily[daily.length - 1]?.date;
 
   return (
     <div className="space-y-1">
@@ -232,16 +238,14 @@ function BarChart({ daily }: BarChartProps) {
 
       {/* X-axis labels */}
       <div className="flex justify-between text-[10px] text-muted-foreground">
-        <span>{firstDate ? formatDate(firstDate) : ''}</span>
-        <span>{lastDate ? formatDate(lastDate) : ''}</span>
+        <span>{firstDate ? formatDate(firstDate) : ""}</span>
+        <span>{lastDate ? formatDate(lastDate) : ""}</span>
       </div>
     </div>
-  )
+  );
 }
 
-interface LegendProps {}
-
-function Legend({}: LegendProps) {
+function Legend() {
   return (
     <div className="flex items-center gap-4 text-xs">
       <div className="flex items-center gap-1.5">
@@ -259,12 +263,12 @@ function Legend({}: LegendProps) {
         <span className="text-muted-foreground">Approved</span>
       </div>
     </div>
-  )
+  );
 }
 
 interface StatRowProps {
-  label: string
-  value: string
+  label: string;
+  value: string;
 }
 
 function StatRow({ label, value }: StatRowProps) {
@@ -273,7 +277,7 @@ function StatRow({ label, value }: StatRowProps) {
       <span className="text-sm text-muted-foreground">{label}</span>
       <span className="text-[16px] font-medium tabular-nums">{value}</span>
     </div>
-  )
+  );
 }
 
 // =============================================================================
@@ -281,16 +285,16 @@ function StatRow({ label, value }: StatRowProps) {
 // =============================================================================
 
 export function ActivityTimeline({ data, className }: ActivityTimelineProps) {
-  const timeline = data ?? DEFAULT_DATA
+  const timeline = data ?? DEFAULT_DATA;
 
-  const avgDisplay = `${timeline.avgPerDay.toFixed(1)} / day`
+  const avgDisplay = `${timeline.avgPerDay.toFixed(1)} / day`;
   const peakDisplay = timeline.peak.date
     ? `${timeline.peak.count} (${formatDate(timeline.peak.date)})`
-    : '0'
-  const streakDisplay = `${timeline.currentStreak} days`
+    : "0";
+  const streakDisplay = `${timeline.currentStreak} days`;
 
   return (
-    <div className={cn('space-y-2 p-3', className)}>
+    <div className={cn("space-y-2 p-3", className)}>
       {/* Section header */}
       <SectionHeader>Activity</SectionHeader>
 
@@ -307,5 +311,5 @@ export function ActivityTimeline({ data, className }: ActivityTimelineProps) {
         <StatRow label="Streak" value={streakDisplay} />
       </div>
     </div>
-  )
+  );
 }

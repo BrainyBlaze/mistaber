@@ -1,27 +1,27 @@
-import { Circle, CircleDot, X } from 'lucide-react'
-import { Separator } from '@/components/ui/separator'
-import { cn } from '@/lib/utils'
+import { Circle, CircleDot, X } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
 // =============================================================================
 // Types
 // =============================================================================
 
 export interface QualityMetricsData {
-  testCoverage: number // 0-100
-  testsPerSeif: number
-  machloketPerSeif: number
-  avgReviewMinutes: number
-  checklistCompletion: number // 0-100
+  testCoverage: number; // 0-100
+  testsPerSeif: number;
+  machloketPerSeif: number;
+  avgReviewMinutes: number;
+  checklistCompletion: number; // 0-100
   statusCounts: {
-    approved: number
-    inReview: number
-    rejected: number
-  }
+    approved: number;
+    inReview: number;
+    rejected: number;
+  };
 }
 
 export interface QualityMetricsProps {
-  data?: QualityMetricsData
-  className?: string
+  data?: QualityMetricsData;
+  className?: string;
 }
 
 // =============================================================================
@@ -32,10 +32,10 @@ export interface QualityMetricsProps {
  * Status colors matching the design spec.
  */
 const STATUS_COLORS = {
-  approved: '#22c55e', // green-500
-  inReview: '#a855f7', // purple-500
-  rejected: '#ef4444', // red-500
-} as const
+  approved: "#22c55e", // green-500
+  inReview: "#a855f7", // purple-500
+  rejected: "#ef4444", // red-500
+} as const;
 
 /**
  * Default/placeholder data when no data is provided.
@@ -51,7 +51,7 @@ const DEFAULT_DATA: QualityMetricsData = {
     inReview: 0,
     rejected: 0,
   },
-}
+};
 
 // =============================================================================
 // Helpers
@@ -61,21 +61,21 @@ const DEFAULT_DATA: QualityMetricsData = {
  * Format minutes as a display string (e.g., "23m").
  */
 function formatMinutes(minutes: number): string {
-  return `${Math.round(minutes)}m`
+  return `${Math.round(minutes)}m`;
 }
 
 /**
  * Format a number with one decimal place.
  */
 function formatDecimal(value: number): string {
-  return value.toFixed(1)
+  return value.toFixed(1);
 }
 
 /**
  * Format a percentage value.
  */
 function formatPercentage(value: number): string {
-  return `${Math.round(value)}%`
+  return `${Math.round(value)}%`;
 }
 
 // =============================================================================
@@ -83,7 +83,7 @@ function formatPercentage(value: number): string {
 // =============================================================================
 
 interface SectionHeaderProps {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 function SectionHeader({ children }: SectionHeaderProps) {
@@ -91,16 +91,16 @@ function SectionHeader({ children }: SectionHeaderProps) {
     <h3 className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
       {children}
     </h3>
-  )
+  );
 }
 
 interface ProgressBarProps {
-  value: number
-  label: string
+  value: number;
+  label: string;
 }
 
 function ProgressBar({ value, label }: ProgressBarProps) {
-  const clampedValue = Math.min(100, Math.max(0, value))
+  const clampedValue = Math.min(100, Math.max(0, value));
 
   return (
     <div className="space-y-1">
@@ -117,12 +117,12 @@ function ProgressBar({ value, label }: ProgressBarProps) {
         />
       </div>
     </div>
-  )
+  );
 }
 
 interface MetricRowProps {
-  label: string
-  value: string
+  label: string;
+  value: string;
 }
 
 function MetricRow({ label, value }: MetricRowProps) {
@@ -131,14 +131,14 @@ function MetricRow({ label, value }: MetricRowProps) {
       <span className="text-sm text-muted-foreground">{label}</span>
       <span className="text-[16px] font-medium tabular-nums">{value}</span>
     </div>
-  )
+  );
 }
 
 interface StatusCountProps {
-  icon: React.ReactNode
-  count: number
-  label: string
-  color: string
+  icon: React.ReactNode;
+  count: number;
+  label: string;
+  color: string;
 }
 
 function StatusCount({ icon, count, label, color }: StatusCountProps) {
@@ -146,11 +146,11 @@ function StatusCount({ icon, count, label, color }: StatusCountProps) {
     <div className="flex items-center gap-2">
       <span style={{ color }}>{icon}</span>
       <span className="text-sm">
-        <span className="font-medium tabular-nums">{count}</span>{' '}
+        <span className="font-medium tabular-nums">{count}</span>{" "}
         <span className="text-muted-foreground">{label}</span>
       </span>
     </div>
-  )
+  );
 }
 
 // =============================================================================
@@ -158,10 +158,10 @@ function StatusCount({ icon, count, label, color }: StatusCountProps) {
 // =============================================================================
 
 export function QualityMetrics({ data, className }: QualityMetricsProps) {
-  const metrics = data ?? DEFAULT_DATA
+  const metrics = data ?? DEFAULT_DATA;
 
   return (
-    <div className={cn('p-3 space-y-3', className)}>
+    <div className={cn("p-3 space-y-3", className)}>
       {/* Section header */}
       <SectionHeader>Quality Metrics</SectionHeader>
 
@@ -170,7 +170,10 @@ export function QualityMetrics({ data, className }: QualityMetricsProps) {
 
       {/* Metric rows */}
       <div className="space-y-2">
-        <MetricRow label="Tests/Seif" value={formatDecimal(metrics.testsPerSeif)} />
+        <MetricRow
+          label="Tests/Seif"
+          value={formatDecimal(metrics.testsPerSeif)}
+        />
         <MetricRow
           label="Machloket/Seif"
           value={formatDecimal(metrics.machloketPerSeif)}
@@ -210,5 +213,5 @@ export function QualityMetrics({ data, className }: QualityMetricsProps) {
         />
       </div>
     </div>
-  )
+  );
 }

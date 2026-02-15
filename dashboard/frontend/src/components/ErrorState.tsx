@@ -1,12 +1,12 @@
-import { AlertTriangle } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { AlertTriangle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface ErrorStateProps {
-  title?: string
-  message: string
-  onRetry?: () => void
+  title?: string;
+  message: string;
+  onRetry?: () => void;
   /** Contextual hint shown as a monospace code block (e.g. CLI command) */
-  hint?: string
+  hint?: string;
 }
 
 export function ErrorState({
@@ -30,15 +30,10 @@ export function ErrorState({
         </code>
       )}
       {onRetry && (
-        <Button
-          size="sm"
-          variant="outline"
-          className="mt-4"
-          onClick={onRetry}
-        >
+        <Button size="sm" variant="outline" className="mt-4" onClick={onRetry}>
           Retry
         </Button>
       )}
     </div>
-  )
+  );
 }

@@ -9,26 +9,26 @@
  * - Category filter tabs
  */
 
-import { useState, useMemo } from "react"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { useState, useMemo } from "react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible"
-import { cn } from "@/lib/utils"
-import { ArrowLeft } from "lucide-react"
-import type { Predicate, Sort } from "@/lib/api"
+} from "@/components/ui/collapsible";
+import { cn } from "@/lib/utils";
+import { ArrowLeft } from "lucide-react";
+import type { Predicate, Sort } from "@/lib/api";
 
 interface OntologyBrowserProps {
-  predicates: Predicate[]
-  sorts: Sort[]
-  onSelectPredicate: (predicate: Predicate) => void
-  selectedPredicate: Predicate | null
+  predicates: Predicate[];
+  sorts: Sort[];
+  onSelectPredicate: (predicate: Predicate) => void;
+  selectedPredicate: Predicate | null;
 }
 
 /** Category display config — uses semantic theme colours */
@@ -56,7 +56,7 @@ const CATEGORY_CONFIG: Record<
     color: "bg-chart-5/10 text-chart-5 border-chart-5/30",
     description: "Provenance (rule, makor, madrega, scope)",
   },
-}
+};
 
 export function OntologyBrowser({
   predicates,
@@ -64,43 +64,47 @@ export function OntologyBrowser({
   onSelectPredicate,
   selectedPredicate,
 }: OntologyBrowserProps) {
-  const [search, setSearch] = useState("")
-  const [activeTab, setActiveTab] = useState("predicates")
+  const [search, setSearch] = useState("");
+  const [activeTab, setActiveTab] = useState("predicates");
   const [inspectedPredicate, setInspectedPredicate] =
-    useState<Predicate | null>(null)
-  const [categoryFilter, setCategoryFilter] = useState<string | null>(null)
+    useState<Predicate | null>(null);
+  const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
 
   // Filter predicates by search and category
   const filteredPredicates = useMemo(() => {
-    let filtered = predicates
+    let filtered = predicates;
     if (categoryFilter) {
-      filtered = filtered.filter((p) => p.category === categoryFilter)
+      filtered = filtered.filter((p) => p.category === categoryFilter);
     }
     if (search.trim()) {
-      const q = search.toLowerCase()
+      const q = search.toLowerCase();
       filtered = filtered.filter(
         (p) =>
           p.name.toLowerCase().includes(q) ||
           p.description.toLowerCase().includes(q) ||
           p.signature.some((s) => s.toLowerCase().includes(q)),
-      )
+      );
     }
-    return filtered
-  }, [predicates, search, categoryFilter])
+    return filtered;
+  }, [predicates, search, categoryFilter]);
 
   // Group by category
   const grouped = useMemo(() => {
-    const groups: Record<string, Predicate[]> = {}
+    const groups: Record<string, Predicate[]> = {};
     for (const p of filteredPredicates) {
-      if (!groups[p.category]) groups[p.category] = []
-      groups[p.category].push(p)
+      if (!groups[p.category]) groups[p.category] = [];
+      groups[p.category].push(p);
     }
-    return groups
-  }, [filteredPredicates])
+    return groups;
+  }, [filteredPredicates]);
 
   return (
     <div className="flex flex-col h-full overflow-hidden">
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="flex flex-col flex-1 min-h-0">
+      <Tabs
+        value={activeTab}
+        onValueChange={setActiveTab}
+        className="flex flex-col flex-1 min-h-0"
+      >
         <TabsList className="w-full flex-shrink-0">
           <TabsTrigger value="predicates" className="flex-1">
             Predicates
@@ -110,7 +114,10 @@ export function OntologyBrowser({
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="predicates" className="mt-2 flex-1 flex flex-col min-h-0">
+        <TabsContent
+          value="predicates"
+          className="mt-2 flex-1 flex flex-col min-h-0"
+        >
           {/* Inspect panel replaces the list when active */}
           {inspectedPredicate ? (
             <div className="p-3 space-y-3">
@@ -154,14 +161,16 @@ export function OntologyBrowser({
                 </div>
                 <div>
                   <span className="font-medium">Assumption: </span>
-                  {inspectedPredicate.cwa ? "Closed World (CWA)" : "Open World (OWA)"}
+                  {inspectedPredicate.cwa
+                    ? "Closed World (CWA)"
+                    : "Open World (OWA)"}
                 </div>
                 <div className="pt-1">
                   <span className="font-medium">Sort values:</span>
                   <div className="mt-1 space-y-1">
                     {inspectedPredicate.signature.map((sig) => {
-                      const sort = sorts.find((s) => s.name === sig)
-                      if (!sort) return null
+                      const sort = sorts.find((s) => s.name === sig);
+                      if (!sort) return null;
                       return (
                         <div key={sig} className="text-xs">
                           <span className="text-muted-foreground font-medium">
@@ -171,7 +180,7 @@ export function OntologyBrowser({
                             ? sort.values.join(", ")
                             : "(no enumerated values)"}
                         </div>
-                      )
+                      );
                     })}
                   </div>
                 </div>
@@ -181,8 +190,8 @@ export function OntologyBrowser({
                 size="sm"
                 className="w-full mt-2"
                 onClick={() => {
-                  onSelectPredicate(inspectedPredicate)
-                  setInspectedPredicate(null)
+                  onSelectPredicate(inspectedPredicate);
+                  setInspectedPredicate(null);
                 }}
               >
                 Use in Query Builder
@@ -210,8 +219,8 @@ export function OntologyBrowser({
                 {Object.entries(CATEGORY_CONFIG).map(([key, cfg]) => {
                   const count = predicates.filter(
                     (p) => p.category === key,
-                  ).length
-                  if (count === 0) return null
+                  ).length;
+                  if (count === 0) return null;
                   return (
                     <Badge
                       key={key}
@@ -226,7 +235,7 @@ export function OntologyBrowser({
                     >
                       {cfg.label} ({count})
                     </Badge>
-                  )
+                  );
                 })}
               </div>
 
@@ -274,8 +283,8 @@ export function OntologyBrowser({
                               size="sm"
                               className="h-5 px-1.5 text-xs flex-shrink-0 text-muted-foreground hover:text-foreground"
                               onClick={(e) => {
-                                e.stopPropagation()
-                                setInspectedPredicate(pred)
+                                e.stopPropagation();
+                                setInspectedPredicate(pred);
                               }}
                             >
                               ⓘ
@@ -313,5 +322,5 @@ export function OntologyBrowser({
         </TabsContent>
       </Tabs>
     </div>
-  )
+  );
 }

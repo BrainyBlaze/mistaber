@@ -6,10 +6,7 @@ interface TextBlockSkeletonProps {
   rtl?: boolean;
 }
 
-function TextBlockSkeleton({
-  lines = 8,
-  rtl = false,
-}: TextBlockSkeletonProps) {
+function TextBlockSkeleton({ lines = 8, rtl = false }: TextBlockSkeletonProps) {
   return (
     <div className="space-y-2.5">
       {Array.from({ length: lines }, (_, i) => {

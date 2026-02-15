@@ -6,18 +6,18 @@
  * matches, conflicts, and undefined values.
  */
 
-import { useState, useEffect, useCallback } from "react"
-import { AlertCircle, RefreshCw } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { useState, useEffect, useCallback } from "react";
+import { AlertCircle, RefreshCw } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Skeleton } from "@/components/ui/skeleton"
+} from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -25,21 +25,21 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { cn } from "@/lib/utils"
-import { useCompareMutation } from "@/hooks/useEngine"
-import type { CompareResponse } from "@/lib/api"
+} from "@/components/ui/table";
+import { cn } from "@/lib/utils";
+import { useCompareMutation } from "@/hooks/useEngine";
+import type { CompareResponse } from "@/lib/api";
 
 export interface AtomComparison {
-  predicate: string
-  arguments: string[]
-  worlds: Record<string, boolean | string>
-  hasConflict: boolean
+  predicate: string;
+  arguments: string[];
+  worlds: Record<string, boolean | string>;
+  hasConflict: boolean;
 }
 
 interface DiffViewProps {
-  seif: string
-  pattern: string | null
+  seif: string;
+  pattern: string | null;
 }
 
 function LoadingSkeleton() {
@@ -62,11 +62,11 @@ function LoadingSkeleton() {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 interface ErrorStateProps {
-  onRetry: () => void
+  onRetry: () => void;
 }
 
 function ErrorState({ onRetry }: ErrorStateProps) {
@@ -84,7 +84,7 @@ function ErrorState({ onRetry }: ErrorStateProps) {
         Retry
       </Button>
     </div>
-  )
+  );
 }
 
 function SelectPatternState() {
@@ -98,48 +98,46 @@ function SelectPatternState() {
         </p>
       </div>
     </div>
-  )
+  );
 }
 
 /**
  * Transform CompareResponse into AtomComparison[] format.
  * Groups atoms by predicate and determines conflicts.
  */
-function transformCompareResponse(
-  response: CompareResponse
-): AtomComparison[] {
-  const { results } = response
-  const worlds = Object.keys(results)
+function transformCompareResponse(response: CompareResponse): AtomComparison[] {
+  const { results } = response;
+  const worlds = Object.keys(results);
 
   if (worlds.length === 0) {
-    return []
+    return [];
   }
 
   // Collect all unique atoms across all worlds
   const atomsMap = new Map<
     string,
     { worlds: Record<string, boolean | string>; hasConflict: boolean }
-  >()
+  >();
 
   for (const world of worlds) {
-    const worldResults = results[world] || []
-    const atomSet = new Set<string>()
+    const worldResults = results[world] || [];
+    const atomSet = new Set<string>();
 
     for (const binding of worldResults) {
       // Extract the atom value (typically in X variable)
-      const atomValue = binding.X as string | undefined
+      const atomValue = binding.X as string | undefined;
       if (atomValue) {
-        atomSet.add(atomValue)
+        atomSet.add(atomValue);
       }
     }
 
     // Mark atoms present in this world
     for (const atom of atomSet) {
       if (!atomsMap.has(atom)) {
-        atomsMap.set(atom, { worlds: {}, hasConflict: false })
+        atomsMap.set(atom, { worlds: {}, hasConflict: false });
       }
-      const entry = atomsMap.get(atom)!
-      entry.worlds[world] = true
+      const entry = atomsMap.get(atom)!;
+      entry.worlds[world] = true;
     }
   }
 
@@ -147,28 +145,28 @@ function transformCompareResponse(
   for (const entry of atomsMap.values()) {
     for (const world of worlds) {
       if (!(world in entry.worlds)) {
-        entry.worlds[world] = false
+        entry.worlds[world] = false;
       }
     }
 
     // Determine if there's a conflict (different values across worlds)
-    const values = Object.values(entry.worlds)
-    const firstValue = values[0]
-    entry.hasConflict = values.some((v) => v !== firstValue)
+    const values = Object.values(entry.worlds);
+    const firstValue = values[0];
+    entry.hasConflict = values.some((v) => v !== firstValue);
   }
 
   // Convert to AtomComparison array
-  const comparisons: AtomComparison[] = []
+  const comparisons: AtomComparison[] = [];
   for (const [atom, entry] of atomsMap) {
     // Parse predicate and arguments from atom
-    const match = atom.match(/^(\w+)\((.+)\)$/)
+    const match = atom.match(/^(\w+)\((.+)\)$/);
     if (match) {
       comparisons.push({
         predicate: match[1],
         arguments: match[2].split(",").map((a) => a.trim()),
         worlds: entry.worlds,
         hasConflict: entry.hasConflict,
-      })
+      });
     } else {
       // Simple atom without arguments
       comparisons.push({
@@ -176,33 +174,33 @@ function transformCompareResponse(
         arguments: [],
         worlds: entry.worlds,
         hasConflict: entry.hasConflict,
-      })
+      });
     }
   }
 
-  return comparisons.sort((a, b) => a.predicate.localeCompare(b.predicate))
+  return comparisons.sort((a, b) => a.predicate.localeCompare(b.predicate));
 }
 
 // Extract unique worlds from comparisons
 function getWorlds(comparisons: AtomComparison[]): string[] {
-  const worldSet = new Set<string>()
+  const worldSet = new Set<string>();
   for (const comp of comparisons) {
     for (const world of Object.keys(comp.worlds)) {
-      worldSet.add(world)
+      worldSet.add(world);
     }
   }
-  return Array.from(worldSet).sort()
+  return Array.from(worldSet).sort();
 }
 
 // Format predicate with arguments for display
 function formatPredicate(predicate: string, args: string[]): string {
-  if (args.length === 0) return predicate
-  return `${predicate}(${args.join(", ")})`
+  if (args.length === 0) return predicate;
+  return `${predicate}(${args.join(", ")})`;
 }
 
 // Format world name for display (e.g., w_mechaber -> mechaber)
 function formatWorldName(world: string): string {
-  return world.replace(/^w_/, "")
+  return world.replace(/^w_/, "");
 }
 
 // Render a cell value with appropriate styling
@@ -210,11 +208,11 @@ function CellValue({
   value,
   hasConflict,
 }: {
-  value: boolean | string | undefined
-  hasConflict: boolean
+  value: boolean | string | undefined;
+  hasConflict: boolean;
 }) {
   if (value === undefined) {
-    return <span className="text-muted-foreground italic">not defined</span>
+    return <span className="text-muted-foreground italic">not defined</span>;
   }
 
   if (typeof value === "boolean") {
@@ -226,60 +224,62 @@ function CellValue({
             ? value
               ? "text-green-600 dark:text-green-400"
               : "text-red-600 dark:text-red-400"
-            : "text-foreground"
+            : "text-foreground",
         )}
       >
         {value ? "true" : "false"}
       </span>
-    )
+    );
   }
 
-  return <span className="font-mono text-sm">{value}</span>
+  return <span className="font-mono text-sm">{value}</span>;
 }
 
 export function DiffView({ seif, pattern }: DiffViewProps) {
-  const [filter, setFilter] = useState<"all" | "conflicts">("all")
+  const [filter, setFilter] = useState<"all" | "conflicts">("all");
 
-  const { mutate, isPending, isError, data, reset } = useCompareMutation()
+  const { mutate, isPending, isError, data, reset } = useCompareMutation();
 
   // Fetch data on mount and when pattern changes
   useEffect(() => {
     if (pattern) {
-      mutate({ pattern })
+      mutate({ pattern });
     }
-  }, [pattern, mutate])
+  }, [pattern, mutate]);
 
   const handleRetry = useCallback(() => {
     if (pattern) {
-      reset()
-      mutate({ pattern })
+      reset();
+      mutate({ pattern });
     }
-  }, [pattern, mutate, reset])
+  }, [pattern, mutate, reset]);
 
   // Show select pattern state when no pattern
   if (!pattern) {
-    return <SelectPatternState />
+    return <SelectPatternState />;
   }
 
   // Show loading state
   if (isPending) {
-    return <LoadingSkeleton />
+    return <LoadingSkeleton />;
   }
 
   // Show error state
   if (isError) {
-    return <ErrorState onRetry={handleRetry} />
+    return <ErrorState onRetry={handleRetry} />;
   }
 
   // Transform API response to display format
-  const comparisons = data ? transformCompareResponse(data) : []
-  const worlds = getWorlds(comparisons)
+  const comparisons = data ? transformCompareResponse(data) : [];
+  const worlds = getWorlds(comparisons);
 
   const filteredData =
-    filter === "conflicts" ? comparisons.filter((c) => c.hasConflict) : comparisons
+    filter === "conflicts"
+      ? comparisons.filter((c) => c.hasConflict)
+      : comparisons;
 
-  const conflictCount = comparisons.filter((c) => c.hasConflict).length
-  const matchCount = comparisons.length - conflictCount
+  const conflictCount = comparisons.filter((c) => c.hasConflict).length;
+  const matchCount = comparisons.length - conflictCount;
 
   return (
     <div className="flex flex-col h-full">
@@ -349,18 +349,21 @@ export function DiffView({ seif, pattern }: DiffViewProps) {
                   key={index}
                   className={cn(
                     comparison.hasConflict &&
-                      "bg-red-50 dark:bg-red-950/20 hover:bg-red-100 dark:hover:bg-red-950/30"
+                      "bg-red-50 dark:bg-red-950/20 hover:bg-red-100 dark:hover:bg-red-950/30",
                   )}
                 >
                   <TableCell className="font-mono text-sm">
-                    {formatPredicate(comparison.predicate, comparison.arguments)}
+                    {formatPredicate(
+                      comparison.predicate,
+                      comparison.arguments,
+                    )}
                   </TableCell>
                   {worlds.map((world) => (
                     <TableCell
                       key={world}
                       className={cn(
                         "text-center",
-                        comparison.worlds[world] === undefined && "bg-muted/50"
+                        comparison.worlds[world] === undefined && "bg-muted/50",
                       )}
                     >
                       <CellValue
@@ -395,5 +398,5 @@ export function DiffView({ seif, pattern }: DiffViewProps) {
         </Table>
       </div>
     </div>
-  )
+  );
 }

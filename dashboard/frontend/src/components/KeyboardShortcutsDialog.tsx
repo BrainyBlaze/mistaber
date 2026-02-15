@@ -11,23 +11,24 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from "@/components/ui/dialog"
-import { Badge } from "@/components/ui/badge"
-import { SHORTCUT_DEFINITIONS } from "@/hooks/useKeyboardShortcuts"
-import type { ShortcutDefinition } from "@/hooks/useKeyboardShortcuts"
+} from "@/components/ui/dialog";
+import { Badge } from "@/components/ui/badge";
+import { SHORTCUT_DEFINITIONS } from "@/hooks/useKeyboardShortcuts";
+import type { ShortcutDefinition } from "@/hooks/useKeyboardShortcuts";
 
 interface KeyboardShortcutsDialogProps {
-  open: boolean
-  onOpenChange: (open: boolean) => void
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }
 
 /** Human-readable category labels in display order. */
-const CATEGORY_ORDER: { id: ShortcutDefinition["category"]; label: string }[] = [
-  { id: "navigation", label: "Navigation" },
-  { id: "query", label: "Query" },
-  { id: "session", label: "Session" },
-  { id: "global", label: "Global" },
-]
+const CATEGORY_ORDER: { id: ShortcutDefinition["category"]; label: string }[] =
+  [
+    { id: "navigation", label: "Navigation" },
+    { id: "query", label: "Query" },
+    { id: "session", label: "Session" },
+    { id: "global", label: "Global" },
+  ];
 
 /**
  * Maps a key token to a human-friendly display label.
@@ -49,13 +50,13 @@ function formatKeyToken(token: string): string {
     backspace: "Backspace",
     delete: "Delete",
     tab: "Tab",
-  }
-  const lower = token.toLowerCase()
-  if (labels[lower]) return labels[lower]
+  };
+  const lower = token.toLowerCase();
+  if (labels[lower]) return labels[lower];
   // Single character keys: display uppercase for letters
-  if (token.length === 1 && /[a-z]/i.test(token)) return token.toUpperCase()
+  if (token.length === 1 && /[a-z]/i.test(token)) return token.toUpperCase();
   // Numbers and symbols stay as-is
-  return token
+  return token;
 }
 
 /**
@@ -63,7 +64,7 @@ function formatKeyToken(token: string): string {
  * E.g., "ctrl+enter" -> ["Ctrl", "Enter"], "alt+1" -> ["Alt", "1"]
  */
 function parseKeyTokens(combo: string): string[] {
-  return combo.split("+").map(formatKeyToken)
+  return combo.split("+").map(formatKeyToken);
 }
 
 export function KeyboardShortcutsDialog({
@@ -71,13 +72,16 @@ export function KeyboardShortcutsDialog({
   onOpenChange,
 }: KeyboardShortcutsDialogProps) {
   // Group definitions by category
-  const grouped = new Map<ShortcutDefinition["category"], ShortcutDefinition[]>()
+  const grouped = new Map<
+    ShortcutDefinition["category"],
+    ShortcutDefinition[]
+  >();
   for (const def of SHORTCUT_DEFINITIONS) {
-    const existing = grouped.get(def.category)
+    const existing = grouped.get(def.category);
     if (existing) {
-      existing.push(def)
+      existing.push(def);
     } else {
-      grouped.set(def.category, [def])
+      grouped.set(def.category, [def]);
     }
   }
 
@@ -93,8 +97,8 @@ export function KeyboardShortcutsDialog({
 
         <div className="space-y-6 mt-2">
           {CATEGORY_ORDER.map(({ id, label }) => {
-            const shortcuts = grouped.get(id)
-            if (!shortcuts || shortcuts.length === 0) return null
+            const shortcuts = grouped.get(id);
+            if (!shortcuts || shortcuts.length === 0) return null;
 
             return (
               <div key={id}>
@@ -103,7 +107,7 @@ export function KeyboardShortcutsDialog({
                 </h3>
                 <div className="space-y-2">
                   {shortcuts.map((shortcut) => {
-                    const tokens = parseKeyTokens(shortcut.key)
+                    const tokens = parseKeyTokens(shortcut.key);
                     return (
                       <div
                         key={shortcut.key}
@@ -122,14 +126,14 @@ export function KeyboardShortcutsDialog({
                           ))}
                         </div>
                       </div>
-                    )
+                    );
                   })}
                 </div>
               </div>
-            )
+            );
           })}
         </div>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

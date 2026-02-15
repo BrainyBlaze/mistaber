@@ -8,42 +8,44 @@
  * - Predicate usage analysis
  */
 
-import { useState, useEffect, useMemo } from "react"
-import { useQuery } from "@tanstack/react-query"
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { useState, useEffect, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { CodeEditor } from "@/components/CodeEditor"
-import { BookOpen, Copy, Clipboard, ExternalLink } from "lucide-react"
-import { ViewContextMenu } from "@/components/ViewContextMenu"
-import type { ContextAction } from "@/components/ViewContextMenu"
-import { EmptyState } from "@/components/EmptyState"
-import { ErrorState } from "@/components/ErrorState"
-import { TextBlockSkeleton } from "@/components/skeletons/TextBlockSkeleton"
-import { LoadingSpinner } from "@/components/LoadingSpinner"
-import { api } from "@/lib/api"
-import { useDashboardStore } from "@/stores/dashboardStore"
-import { useHighlightStore } from "@/stores/highlightStore"
-import { cn } from "@/lib/utils"
+} from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { CodeEditor } from "@/components/CodeEditor";
+import { BookOpen, Copy, Clipboard, ExternalLink } from "lucide-react";
+import { ViewContextMenu } from "@/components/ViewContextMenu";
+import type { ContextAction } from "@/components/ViewContextMenu";
+import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
+import { TextBlockSkeleton } from "@/components/skeletons/TextBlockSkeleton";
+import { LoadingSpinner } from "@/components/LoadingSpinner";
+import { api } from "@/lib/api";
+import { useDashboardStore } from "@/stores/dashboardStore";
+import { useHighlightStore } from "@/stores/highlightStore";
+import { cn } from "@/lib/utils";
 
 /** Split Hebrew text into sentence-level segments for highlighting. */
 function splitIntoSegments(text: string): string[] {
-  const segments = text.split(/(?<=[.׃:])\s+/).filter(Boolean)
-  return segments.length > 0 ? segments : [text]
+  const segments = text.split(/(?<=[.׃:])\s+/).filter(Boolean);
+  return segments.length > 0 ? segments : [text];
 }
 
 export function SourcesView() {
-  const { currentReference, setCurrentReference } = useDashboardStore()
-  const [selectedFile, setSelectedFile] = useState<string | null>(null)
+  const { currentReference, setCurrentReference } = useDashboardStore();
+  const [internalSelectedFile, setInternalSelectedFile] = useState<
+    string | null
+  >(null);
 
   // Fetch available references
   const {
@@ -54,7 +56,7 @@ export function SourcesView() {
   } = useQuery({
     queryKey: ["artifacts"],
     queryFn: () => api.listArtifacts(),
-  })
+  });
 
   // Fetch encoding for current reference
   const {
@@ -65,7 +67,7 @@ export function SourcesView() {
     queryKey: ["encoding", currentReference],
     queryFn: () => api.getEncoding(currentReference),
     enabled: !!currentReference,
-  })
+  });
 
   // Fetch source text for current reference
   const {
@@ -76,34 +78,39 @@ export function SourcesView() {
     queryKey: ["sourceText", currentReference],
     queryFn: () => api.getSourceText(currentReference),
     enabled: !!currentReference,
-  })
+  });
 
   // Auto-select first artifact if none selected
   useEffect(() => {
     if (!currentReference && artifacts && artifacts.length > 0) {
-      setCurrentReference(artifacts[0].reference)
+      setCurrentReference(artifacts[0].reference);
     }
-  }, [artifacts, currentReference, setCurrentReference])
+  }, [artifacts, currentReference, setCurrentReference]);
 
-  // Reset selected file when reference changes
-  useEffect(() => {
-    setSelectedFile(null)
-  }, [currentReference])
+  // Compute selected file based on reference and encoding
+  const selectedFile = useMemo(() => {
+    // If reference changed or no file selected, use first file from encoding
+    if (encoding?.files.length) {
+      // If user has manually selected a file and it exists in current encoding, keep it
+      if (
+        internalSelectedFile &&
+        encoding.files.find((f) => f.name === internalSelectedFile)
+      ) {
+        return internalSelectedFile;
+      }
+      // Otherwise default to first file
+      return encoding.files[0].name;
+    }
+    return null;
+  }, [encoding, internalSelectedFile]);
 
-  const isLoading = encodingLoading || sourceLoading
+  const isLoading = encodingLoading || sourceLoading;
 
   // Get currently selected file content
   const selectedFileContent =
     encoding?.files.find((f) => f.name === selectedFile)?.content ||
     encoding?.files[0]?.content ||
-    ""
-
-  // Set selected file to first file if not set
-  useEffect(() => {
-    if (encoding?.files.length && !selectedFile) {
-      setSelectedFile(encoding.files[0].name)
-    }
-  }, [encoding, selectedFile])
+    "";
 
   const {
     highlightedRuleId,
@@ -112,58 +119,58 @@ export function SourcesView() {
     setHighlightedSource,
     setMappings,
     clearHighlight,
-  } = useHighlightStore()
+  } = useHighlightStore();
 
   // Count source segments
   const sourceSegmentCount = useMemo(() => {
-    if (!sourceText?.mechaber?.hebrew) return 0
-    return splitIntoSegments(sourceText.mechaber.hebrew).length
-  }, [sourceText])
+    if (!sourceText?.mechaber?.hebrew) return 0;
+    return splitIntoSegments(sourceText.mechaber.hebrew).length;
+  }, [sourceText]);
 
   // Build rule-to-source mappings when encoding data loads
   useEffect(() => {
     if (!encoding?.rules || sourceSegmentCount === 0) {
-      setMappings({}, {})
-      return
+      setMappings({}, {});
+      return;
     }
 
-    const ruleToSource: Record<string, number[]> = {}
-    const sourceToRule: Record<number, string[]> = {}
-    const totalRules = encoding.rules.length
+    const ruleToSource: Record<string, number[]> = {};
+    const sourceToRule: Record<number, string[]> = {};
+    const totalRules = encoding.rules.length;
 
     encoding.rules.forEach((_, idx) => {
-      const ruleId = `rule-${idx}`
+      const ruleId = `rule-${idx}`;
       const segmentIdx = Math.min(
         Math.floor((idx / totalRules) * sourceSegmentCount),
         sourceSegmentCount - 1,
-      )
-      ruleToSource[ruleId] = [segmentIdx]
-      if (!sourceToRule[segmentIdx]) sourceToRule[segmentIdx] = []
-      sourceToRule[segmentIdx].push(ruleId)
-    })
+      );
+      ruleToSource[ruleId] = [segmentIdx];
+      if (!sourceToRule[segmentIdx]) sourceToRule[segmentIdx] = [];
+      sourceToRule[segmentIdx].push(ruleId);
+    });
 
-    setMappings(ruleToSource, sourceToRule)
-    return () => clearHighlight()
-  }, [encoding, sourceSegmentCount, setMappings, clearHighlight])
+    setMappings(ruleToSource, sourceToRule);
+    return () => clearHighlight();
+  }, [encoding, sourceSegmentCount, setMappings, clearHighlight]);
 
   // Compute highlighted lines from rule ID
   const highlightedCodeLines = useMemo(() => {
-    if (!highlightedRuleId || !encoding?.rules) return []
-    const ruleIdx = parseInt(highlightedRuleId.replace("rule-", ""), 10)
-    if (isNaN(ruleIdx)) return []
+    if (!highlightedRuleId || !encoding?.rules) return [];
+    const ruleIdx = parseInt(highlightedRuleId.replace("rule-", ""), 10);
+    if (isNaN(ruleIdx)) return [];
 
-    const rule = encoding.rules[ruleIdx]
-    if (!rule) return []
+    const rule = encoding.rules[ruleIdx];
+    if (!rule) return [];
 
-    const lines = selectedFileContent.split("\n")
-    const matchingLines: number[] = []
+    const lines = selectedFileContent.split("\n");
+    const matchingLines: number[] = [];
     lines.forEach((line, lineIdx) => {
       if (line.includes(rule.head)) {
-        matchingLines.push(lineIdx)
+        matchingLines.push(lineIdx);
       }
-    })
-    return matchingLines
-  }, [highlightedRuleId, encoding, selectedFileContent])
+    });
+    return matchingLines;
+  }, [highlightedRuleId, encoding, selectedFileContent]);
 
   return (
     <div className="flex gap-4 h-full min-h-0">
@@ -211,93 +218,102 @@ export function SourcesView() {
               <div className="space-y-4">
                 {/* Mechaber Text */}
                 {(() => {
-                  const sourceActions: ContextAction[] = sourceText ? [
-                    {
-                      label: "Copy Hebrew Text",
-                      icon: Copy,
-                      onClick: () => {
-                        if (sourceText.mechaber?.hebrew) {
-                          navigator.clipboard.writeText(sourceText.mechaber.hebrew)
-                        }
-                      },
-                      disabled: !sourceText.mechaber?.hebrew,
-                    },
-                    {
-                      label: "Copy Reference",
-                      icon: Clipboard,
-                      onClick: () => {
-                        if (currentReference) navigator.clipboard.writeText(currentReference)
-                      },
-                    },
-                    {
-                      label: "Open on Sefaria",
-                      icon: ExternalLink,
-                      onClick: () => {
-                        if (sourceText.sefaria_url) window.open(sourceText.sefaria_url, "_blank")
-                      },
-                      separator: true,
-                    },
-                  ] : []
+                  const sourceActions: ContextAction[] = sourceText
+                    ? [
+                        {
+                          label: "Copy Hebrew Text",
+                          icon: Copy,
+                          onClick: () => {
+                            if (sourceText.mechaber?.hebrew) {
+                              navigator.clipboard.writeText(
+                                sourceText.mechaber.hebrew,
+                              );
+                            }
+                          },
+                          disabled: !sourceText.mechaber?.hebrew,
+                        },
+                        {
+                          label: "Copy Reference",
+                          icon: Clipboard,
+                          onClick: () => {
+                            if (currentReference)
+                              navigator.clipboard.writeText(currentReference);
+                          },
+                        },
+                        {
+                          label: "Open on Sefaria",
+                          icon: ExternalLink,
+                          onClick: () => {
+                            if (sourceText.sefaria_url)
+                              window.open(sourceText.sefaria_url, "_blank");
+                          },
+                          separator: true,
+                        },
+                      ]
+                    : [];
                   return (
                     <ViewContextMenu actions={sourceActions}>
                       <div className="p-4 border rounded-lg bg-card">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Badge className="bg-status-info">Mechaber</Badge>
-                    <span className="text-sm text-muted-foreground">
-                      {sourceText.sefaria_reference}
-                    </span>
-                  </div>
-                  {sourceText.mechaber?.hebrew ? (
-                    <div
-                      className="text-lg leading-loose font-serif"
-                      dir="rtl"
-                      lang="he"
-                    >
-                      {splitIntoSegments(sourceText.mechaber.hebrew).map(
-                        (segment, idx) => (
-                          <span
-                            key={idx}
-                            className={cn(
-                              "cursor-pointer rounded px-0.5 transition-colors",
-                              highlightedSourceSegment === idx
-                                ? "bg-status-warning-soft ring-1 ring-status-warning"
-                                : "hover:bg-muted/50",
-                            )}
-                            onClick={() => setHighlightedSource(idx)}
-                          >
-                            {segment}{" "}
+                        <div className="flex items-center gap-2 mb-3">
+                          <Badge className="bg-status-info">Mechaber</Badge>
+                          <span className="text-sm text-muted-foreground">
+                            {sourceText.sefaria_reference}
                           </span>
-                        ),
-                      )}
-                    </div>
-                  ) : (
-                    <p className="text-muted-foreground">
-                      Hebrew text not available.{" "}
-                      <a
-                        href={sourceText.sefaria_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-primary hover:underline"
-                      >
-                        View on Sefaria →
-                      </a>
-                    </p>
-                  )}
-                  {sourceText.mechaber?.english && (
-                    <p className="mt-3 text-sm text-muted-foreground italic border-t pt-3">
-                      {sourceText.mechaber.english}
-                    </p>
-                  )}
+                        </div>
+                        {sourceText.mechaber?.hebrew ? (
+                          <div
+                            className="text-lg leading-loose font-serif"
+                            dir="rtl"
+                            lang="he"
+                          >
+                            {splitIntoSegments(sourceText.mechaber.hebrew).map(
+                              (segment, idx) => (
+                                <span
+                                  key={idx}
+                                  className={cn(
+                                    "cursor-pointer rounded px-0.5 transition-colors",
+                                    highlightedSourceSegment === idx
+                                      ? "bg-status-warning-soft ring-1 ring-status-warning"
+                                      : "hover:bg-muted/50",
+                                  )}
+                                  onClick={() => setHighlightedSource(idx)}
+                                >
+                                  {segment}{" "}
+                                </span>
+                              ),
+                            )}
+                          </div>
+                        ) : (
+                          <p className="text-muted-foreground">
+                            Hebrew text not available.{" "}
+                            <a
+                              href={sourceText.sefaria_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-primary hover:underline"
+                            >
+                              View on Sefaria →
+                            </a>
+                          </p>
+                        )}
+                        {sourceText.mechaber?.english && (
+                          <p className="mt-3 text-sm text-muted-foreground italic border-t pt-3">
+                            {sourceText.mechaber.english}
+                          </p>
+                        )}
                       </div>
                     </ViewContextMenu>
-                  )
+                  );
                 })()}
 
                 {/* Rema Text */}
                 {sourceText.rema?.hebrew && (
                   <div className="p-4 border rounded-lg bg-muted/30">
                     <div className="flex items-center gap-2 mb-3">
-                      <Badge variant="outline" className="border-status-success text-status-success">
+                      <Badge
+                        variant="outline"
+                        className="border-status-success text-status-success"
+                      >
                         Rema
                       </Badge>
                     </div>
@@ -343,12 +359,16 @@ export function SourcesView() {
                             className="no-underline"
                           >
                             <Badge
-                              variant={comm.has_encoding ? "default" : "outline"}
+                              variant={
+                                comm.has_encoding ? "default" : "outline"
+                              }
                               className="cursor-pointer hover:bg-muted transition-colors"
                             >
                               {comm.name}
                               {comm.has_encoding && (
-                                <span className="ml-1 text-status-success">✓</span>
+                                <span className="ml-1 text-status-success">
+                                  ✓
+                                </span>
                               )}
                               <span className="ml-1 text-xs opacity-60">↗</span>
                             </Badge>
@@ -361,14 +381,17 @@ export function SourcesView() {
                           >
                             {comm.name}
                             {comm.has_encoding && (
-                              <span className="ml-1 text-status-success">✓</span>
+                              <span className="ml-1 text-status-success">
+                                ✓
+                              </span>
                             )}
                           </Badge>
-                        )
+                        ),
                       )}
                     </div>
                     <p className="text-xs text-muted-foreground mt-2">
-                      ✓ = Encoding available in corpus • Click to view on Sefaria
+                      ✓ = Encoding available in corpus • Click to view on
+                      Sefaria
                     </p>
                   </div>
                 )}
@@ -388,9 +411,7 @@ export function SourcesView() {
               </div>
             ) : currentReference ? (
               sourceError ? (
-                <ErrorState
-                  message="Failed to load source text. Check that the engine is running."
-                />
+                <ErrorState message="Failed to load source text. Check that the engine is running." />
               ) : (
                 <EmptyState
                   icon={BookOpen}
@@ -427,7 +448,10 @@ export function SourcesView() {
             {isLoading ? (
               <TextBlockSkeleton lines={8} />
             ) : encoding?.exists ? (
-              <Tabs defaultValue="code" className="flex-1 flex flex-col min-h-0">
+              <Tabs
+                defaultValue="code"
+                className="flex-1 flex flex-col min-h-0"
+              >
                 <TabsList className="w-full justify-start flex-shrink-0">
                   <TabsTrigger value="code">Code</TabsTrigger>
                   <TabsTrigger value="rules">
@@ -438,12 +462,15 @@ export function SourcesView() {
                   </TabsTrigger>
                 </TabsList>
 
-                <TabsContent value="code" className="flex-1 flex flex-col mt-4 min-h-0">
+                <TabsContent
+                  value="code"
+                  className="flex-1 flex flex-col mt-4 min-h-0"
+                >
                   {/* File Selector */}
                   {encoding.files.length > 1 && (
                     <Select
                       value={selectedFile || encoding.files[0]?.name}
-                      onValueChange={setSelectedFile}
+                      onValueChange={setInternalSelectedFile}
                     >
                       <SelectTrigger className="mb-3">
                         <SelectValue />
@@ -467,14 +494,14 @@ export function SourcesView() {
                       className="h-full"
                       highlightedLines={highlightedCodeLines}
                       onLineClick={(lineIdx) => {
-                        const lines = selectedFileContent.split("\n")
-                        const line = lines[lineIdx]
-                        if (!line || !encoding?.rules) return
-                        const ruleIdx = encoding.rules.findIndex(
-                          (r) => line.includes(r.head),
-                        )
+                        const lines = selectedFileContent.split("\n");
+                        const line = lines[lineIdx];
+                        if (!line || !encoding?.rules) return;
+                        const ruleIdx = encoding.rules.findIndex((r) =>
+                          line.includes(r.head),
+                        );
                         if (ruleIdx >= 0) {
-                          setHighlightedRule(`rule-${ruleIdx}`)
+                          setHighlightedRule(`rule-${ruleIdx}`);
                         }
                       }}
                     />
@@ -504,7 +531,10 @@ export function SourcesView() {
                               </span>
                               {rule.body && (
                                 <>
-                                  <span className="text-status-warning"> :- </span>
+                                  <span className="text-status-warning">
+                                    {" "}
+                                    :-{" "}
+                                  </span>
                                   <span className="text-muted-foreground break-all">
                                     {rule.body}
                                   </span>
@@ -557,9 +587,7 @@ export function SourcesView() {
               </Tabs>
             ) : currentReference ? (
               encodingError ? (
-                <ErrorState
-                  message="Failed to load encoding. Check that the engine is running."
-                />
+                <ErrorState message="Failed to load encoding. Check that the engine is running." />
               ) : (
                 <EmptyState
                   icon={BookOpen}
@@ -578,7 +606,7 @@ export function SourcesView() {
         </Card>
       </div>
     </div>
-  )
+  );
 }
 
-export default SourcesView
+export default SourcesView;

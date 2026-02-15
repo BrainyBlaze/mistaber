@@ -6,7 +6,8 @@
  * - downloadFromApi: Fetch binary data from API and trigger download
  */
 
-const API_BASE = import.meta.env.VITE_API_BASE || `${window.location.origin}/api`
+const API_BASE =
+  import.meta.env.VITE_API_BASE || `${window.location.origin}/api`;
 
 /**
  * Trigger a browser file download from an in-memory Blob.
@@ -18,14 +19,14 @@ const API_BASE = import.meta.env.VITE_API_BASE || `${window.location.origin}/api
  * @param filename - Suggested filename for the download
  */
 function triggerDownload(blob: Blob, filename: string): void {
-  const url = URL.createObjectURL(blob)
-  const anchor = document.createElement("a")
-  anchor.href = url
-  anchor.download = filename
-  document.body.appendChild(anchor)
-  anchor.click()
-  document.body.removeChild(anchor)
-  URL.revokeObjectURL(url)
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+  URL.revokeObjectURL(url);
 }
 
 /**
@@ -35,9 +36,9 @@ function triggerDownload(blob: Blob, filename: string): void {
  * @param filename - Suggested filename (should end in .json)
  */
 export function downloadJson(data: unknown, filename: string): void {
-  const jsonStr = JSON.stringify(data, null, 2)
-  const blob = new Blob([jsonStr], { type: "application/json" })
-  triggerDownload(blob, filename)
+  const jsonStr = JSON.stringify(data, null, 2);
+  const blob = new Blob([jsonStr], { type: "application/json" });
+  triggerDownload(blob, filename);
 }
 
 /**
@@ -52,38 +53,38 @@ export function downloadJson(data: unknown, filename: string): void {
  */
 /** Download a Blob as a file (public API for other modules). */
 export function downloadFile(blob: Blob, filename: string): void {
-  triggerDownload(blob, filename)
+  triggerDownload(blob, filename);
 }
 
 export async function downloadFromApi(
   path: string,
-  fallbackFilename: string
+  fallbackFilename: string,
 ): Promise<void> {
-  const res = await fetch(`${API_BASE}${path}`)
+  const res = await fetch(`${API_BASE}${path}`);
 
   if (!res.ok) {
-    let detail = `HTTP ${res.status}`
+    let detail = `HTTP ${res.status}`;
     try {
-      const body = await res.json()
+      const body = await res.json();
       if (body.detail) {
-        detail = body.detail
+        detail = body.detail;
       }
     } catch {
       // Response body not JSON
     }
-    throw new Error(`Export failed: ${detail}`)
+    throw new Error(`Export failed: ${detail}`);
   }
 
   // Try to extract filename from Content-Disposition header
-  let filename = fallbackFilename
-  const disposition = res.headers.get("Content-Disposition")
+  let filename = fallbackFilename;
+  const disposition = res.headers.get("Content-Disposition");
   if (disposition) {
-    const match = disposition.match(/filename="?([^";\s]+)"?/)
+    const match = disposition.match(/filename="?([^";\s]+)"?/);
     if (match?.[1]) {
-      filename = match[1]
+      filename = match[1];
     }
   }
 
-  const blob = await res.blob()
-  triggerDownload(blob, filename)
+  const blob = await res.blob();
+  triggerDownload(blob, filename);
 }

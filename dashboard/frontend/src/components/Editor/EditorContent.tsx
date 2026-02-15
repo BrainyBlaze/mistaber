@@ -4,30 +4,36 @@
  * Fetches file content from GraphQL backend and displays in MonacoEditor.
  */
 
-import { useMemo } from 'react'
-import { useFileContent } from '@/hooks/useGraphQL'
-import { MonacoEditor } from './MonacoEditor'
-import { MarkdownPreview } from './MarkdownPreview'
-import { ErrorState } from '@/components/ErrorState'
-import { Skeleton } from '@/components/ui/skeleton'
-import { FileQuestion } from 'lucide-react'
+import { useMemo } from "react";
+import { useFileContent } from "@/hooks/useGraphQL";
+import { MonacoEditor } from "./MonacoEditor";
+import { MarkdownPreview } from "./MarkdownPreview";
+import { ErrorState } from "@/components/ErrorState";
+import { Skeleton } from "@/components/ui/skeleton";
+import { FileQuestion } from "lucide-react";
 
 interface EditorContentProps {
-  filePath: string
+  filePath: string;
 }
 
 /**
  * Extract filename from path.
  */
 function getFilenameFromPath(filePath: string): string {
-  const parts = filePath.split('/')
-  return parts[parts.length - 1] || filePath
+  const parts = filePath.split("/");
+  return parts[parts.length - 1] || filePath;
 }
 
 export function EditorContent({ filePath }: EditorContentProps) {
-  const filename = useMemo(() => getFilenameFromPath(filePath), [filePath])
+  const filename = useMemo(() => getFilenameFromPath(filePath), [filePath]);
 
-  const { data: content, isLoading, isError, error, refetch } = useFileContent(filePath)
+  const {
+    data: content,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useFileContent(filePath);
 
   // Loading state
   if (isLoading) {
@@ -44,7 +50,7 @@ export function EditorContent({ filePath }: EditorContentProps) {
         <Skeleton className="h-4 w-2/3" />
         <Skeleton className="flex-1" />
       </div>
-    )
+    );
   }
 
   // Error state
@@ -52,10 +58,13 @@ export function EditorContent({ filePath }: EditorContentProps) {
     return (
       <ErrorState
         title="Failed to load file"
-        message={error?.message || 'An unexpected error occurred while loading the file.'}
+        message={
+          error?.message ||
+          "An unexpected error occurred while loading the file."
+        }
         onRetry={() => refetch()}
       />
-    )
+    );
   }
 
   // File not found
@@ -65,21 +74,22 @@ export function EditorContent({ filePath }: EditorContentProps) {
         <FileQuestion className="size-12 mb-4 opacity-50" />
         <p className="text-sm font-medium">File not found</p>
         <p className="text-xs mt-1">
-          Could not load: <code className="bg-muted px-1 rounded">{filePath}</code>
+          Could not load:{" "}
+          <code className="bg-muted px-1 rounded">{filePath}</code>
         </p>
       </div>
-    )
+    );
   }
 
   // Render markdown files as preview, everything else in code editor
-  const isMarkdown = filename.endsWith('.md')
+  const isMarkdown = filename.endsWith(".md");
 
   if (isMarkdown) {
     return (
       <div className="h-full">
         <MarkdownPreview content={content} />
       </div>
-    )
+    );
   }
 
   return (
@@ -91,5 +101,5 @@ export function EditorContent({ filePath }: EditorContentProps) {
         readOnly
       />
     </div>
-  )
+  );
 }

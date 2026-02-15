@@ -1,68 +1,83 @@
-import { useMemo, useCallback, useRef, useState } from 'react'
-import { useOntologyGraph, useSessions } from '@/hooks/useGraphQL'
-import { ForceGraph, OntologyToolbar, OntologyLegend, transformGraphData } from '@/components/ontology-visualizer'
-import type { SelectedElement } from '@/components/ontology-visualizer'
-import { useDashboardStore } from '@/stores/dashboardStore'
-import { Skeleton } from '@/components/ui/skeleton'
-import { Button } from '@/components/ui/button'
-import { RefreshCw, Network } from 'lucide-react'
-import { useResizeObserver } from '@/hooks/useResizeObserver'
+import { useMemo, useCallback, useRef, useState } from "react";
+import { useOntologyGraph, useSessions } from "@/hooks/useGraphQL";
+import {
+  ForceGraph,
+  OntologyToolbar,
+  OntologyLegend,
+  transformGraphData,
+} from "@/components/ontology-visualizer";
+import type { SelectedElement } from "@/components/ontology-visualizer";
+import { useDashboardStore } from "@/stores/dashboardStore";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
+import { RefreshCw, Network } from "lucide-react";
+import { useResizeObserver } from "@/hooks/useResizeObserver";
 
 export function OntologyView() {
-  const activeSessionId = useDashboardStore((s) => s.activeSessionId)
-  const { data: sessions } = useSessions()
-  const worktreePath = sessions?.find(s => s.id === activeSessionId)?.worktreePath ?? null
-  const { data: graph, isLoading, isError, refetch } = useOntologyGraph(worktreePath)
-  const containerRef = useRef<HTMLDivElement>(null)
-  const { width, height } = useResizeObserver(containerRef)
-  const [forceKey, setForceKey] = useState(0)
+  const activeSessionId = useDashboardStore((s) => s.activeSessionId);
+  const { data: sessions } = useSessions();
+  const worktreePath =
+    sessions?.find((s) => s.id === activeSessionId)?.worktreePath ?? null;
+  const {
+    data: graph,
+    isLoading,
+    isError,
+    refetch,
+  } = useOntologyGraph(worktreePath);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { width, height } = useResizeObserver(containerRef);
+  const [forceKey, setForceKey] = useState(0);
 
-  const ontologySelection = useDashboardStore((s) => s.ontologySelection)
-  const setOntologySelection = useDashboardStore((s) => s.setOntologySelection)
-  const ontologyDomainFilter = useDashboardStore((s) => s.ontologyDomainFilter)
-  const ontologySearchQuery = useDashboardStore((s) => s.ontologySearchQuery)
+  const ontologySelection = useDashboardStore((s) => s.ontologySelection);
+  const setOntologySelection = useDashboardStore((s) => s.setOntologySelection);
+  const ontologyDomainFilter = useDashboardStore((s) => s.ontologyDomainFilter);
+  const ontologySearchQuery = useDashboardStore((s) => s.ontologySearchQuery);
 
   const graphData = useMemo(() => {
-    if (!graph) return null
-    return transformGraphData(graph)
-  }, [graph])
+    if (!graph) return null;
+    return transformGraphData(graph);
+  }, [graph]);
 
-  const handleSelect = useCallback((element: SelectedElement) => {
-    setOntologySelection(element)
-  }, [setOntologySelection])
+  const handleSelect = useCallback(
+    (element: SelectedElement) => {
+      setOntologySelection(element);
+    },
+    [setOntologySelection],
+  );
 
   const handleFitView = useCallback(() => {
-    setForceKey((k) => k + 1)
-  }, [])
+    setForceKey((k) => k + 1);
+  }, []);
 
   const handleResetLayout = useCallback(() => {
-    setForceKey((k) => k + 1)
-  }, [])
+    setForceKey((k) => k + 1);
+  }, []);
 
   const handleZoomIn = useCallback(() => {
     // TODO: expose zoom API from ForceGraph
-  }, [])
+  }, []);
 
   const handleZoomOut = useCallback(() => {
     // TODO: expose zoom API from ForceGraph
-  }, [])
+  }, []);
 
   const handleExportSvg = useCallback(() => {
-    if (!containerRef.current) return
-    const svg = containerRef.current.querySelector('svg')
-    if (!svg) return
-    const serializer = new XMLSerializer()
-    const source = serializer.serializeToString(svg)
-    const blob = new Blob([source], { type: 'image/svg+xml' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'ontology-graph.svg'
-    a.click()
-    URL.revokeObjectURL(url)
-  }, [])
+    if (!containerRef.current) return;
+    const svg = containerRef.current.querySelector("svg");
+    if (!svg) return;
+    const serializer = new XMLSerializer();
+    const source = serializer.serializeToString(svg);
+    const blob = new Blob([source], { type: "image/svg+xml" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ontology-graph.svg";
+    a.click();
+    URL.revokeObjectURL(url);
+  }, []);
 
-  const ready = !isLoading && !isError && graphData && graphData.nodes.length > 0
+  const ready =
+    !isLoading && !isError && graphData && graphData.nodes.length > 0;
 
   return (
     <div className="h-full flex flex-col">
@@ -92,7 +107,9 @@ export function OntologyView() {
           <div className="h-full flex items-center justify-center">
             <div className="space-y-4 text-center">
               <Skeleton className="h-64 w-96 mx-auto" />
-              <p className="text-sm text-muted-foreground">Loading ontology graph...</p>
+              <p className="text-sm text-muted-foreground">
+                Loading ontology graph...
+              </p>
             </div>
           </div>
         ) : isError ? (
@@ -109,7 +126,9 @@ export function OntologyView() {
           <div className="h-full flex items-center justify-center">
             <div className="text-center">
               <Network className="size-12 mx-auto text-muted-foreground/50 mb-2" />
-              <p className="text-muted-foreground">No ontology data available</p>
+              <p className="text-muted-foreground">
+                No ontology data available
+              </p>
             </div>
           </div>
         ) : (
@@ -119,9 +138,13 @@ export function OntologyView() {
               data={graphData}
               width={width}
               height={height}
-              selectedId={ontologySelection?.data
-                ? ('id' in ontologySelection.data ? ontologySelection.data.id : null)
-                : null}
+              selectedId={
+                ontologySelection?.data
+                  ? "id" in ontologySelection.data
+                    ? ontologySelection.data.id
+                    : null
+                  : null
+              }
               onSelect={handleSelect}
               domainFilter={ontologyDomainFilter}
               searchQuery={ontologySearchQuery}
@@ -133,5 +156,5 @@ export function OntologyView() {
         )}
       </div>
     </div>
-  )
+  );
 }

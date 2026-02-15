@@ -9,18 +9,18 @@
  * - Empty state is handled gracefully
  */
 
-import { render, screen, within } from "@testing-library/react"
-import userEvent from "@testing-library/user-event"
-import { describe, it, expect, vi, beforeEach } from "vitest"
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { FileExplorer } from "./FileExplorer"
-import * as useEngineModule from "@/hooks/useEngine"
-import type { CorpusReference } from "@/lib/api"
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { FileExplorer } from "./FileExplorer";
+import * as useEngineModule from "@/hooks/useEngine";
+import type { CorpusReference } from "@/lib/api";
 
 // Mock the useArtifacts hook
 vi.mock("@/hooks/useEngine", () => ({
   useArtifacts: vi.fn(),
-}))
+}));
 
 const mockArtifactsData: CorpusReference[] = [
   {
@@ -41,7 +41,7 @@ const mockArtifactsData: CorpusReference[] = [
     file_count: 3,
     files: ["mechaber.lp", "rema.lp", "taz.lp"],
   },
-]
+];
 
 function createWrapper() {
   const queryClient = new QueryClient({
@@ -50,16 +50,16 @@ function createWrapper() {
         retry: false,
       },
     },
-  })
+  });
   return ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  )
+  );
 }
 
 describe("FileExplorer", () => {
   beforeEach(() => {
-    vi.clearAllMocks()
-  })
+    vi.clearAllMocks();
+  });
 
   describe("loading state", () => {
     it("renders loading skeletons when data is loading", () => {
@@ -69,14 +69,14 @@ describe("FileExplorer", () => {
         isError: false,
         error: null,
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>);
 
-      render(<FileExplorer />, { wrapper: createWrapper() })
+      render(<FileExplorer />, { wrapper: createWrapper() });
 
-      const skeletons = screen.getAllByTestId("file-skeleton")
-      expect(skeletons.length).toBeGreaterThan(0)
-    })
-  })
+      const skeletons = screen.getAllByTestId("file-skeleton");
+      expect(skeletons.length).toBeGreaterThan(0);
+    });
+  });
 
   describe("error state", () => {
     it("shows error message when API fails", () => {
@@ -86,12 +86,12 @@ describe("FileExplorer", () => {
         isError: true,
         error: new Error("Network error"),
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>);
 
-      render(<FileExplorer />, { wrapper: createWrapper() })
+      render(<FileExplorer />, { wrapper: createWrapper() });
 
-      expect(screen.getByText(/failed to load artifacts/i)).toBeInTheDocument()
-    })
+      expect(screen.getByText(/failed to load artifacts/i)).toBeInTheDocument();
+    });
 
     it("shows retry button on error", () => {
       vi.mocked(useEngineModule.useArtifacts).mockReturnValue({
@@ -100,32 +100,34 @@ describe("FileExplorer", () => {
         isError: true,
         error: new Error("Network error"),
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>);
 
-      render(<FileExplorer />, { wrapper: createWrapper() })
+      render(<FileExplorer />, { wrapper: createWrapper() });
 
-      expect(screen.getByRole("button", { name: /retry/i })).toBeInTheDocument()
-    })
+      expect(
+        screen.getByRole("button", { name: /retry/i }),
+      ).toBeInTheDocument();
+    });
 
     it("calls refetch when retry button is clicked", async () => {
-      const user = userEvent.setup()
-      const mockRefetch = vi.fn()
+      const user = userEvent.setup();
+      const mockRefetch = vi.fn();
       vi.mocked(useEngineModule.useArtifacts).mockReturnValue({
         data: undefined,
         isLoading: false,
         isError: true,
         error: new Error("Network error"),
         refetch: mockRefetch,
-      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>);
 
-      render(<FileExplorer />, { wrapper: createWrapper() })
+      render(<FileExplorer />, { wrapper: createWrapper() });
 
-      const retryButton = screen.getByRole("button", { name: /retry/i })
-      await user.click(retryButton)
+      const retryButton = screen.getByRole("button", { name: /retry/i });
+      await user.click(retryButton);
 
-      expect(mockRefetch).toHaveBeenCalledTimes(1)
-    })
-  })
+      expect(mockRefetch).toHaveBeenCalledTimes(1);
+    });
+  });
 
   describe("success state", () => {
     beforeEach(() => {
@@ -135,62 +137,62 @@ describe("FileExplorer", () => {
         isError: false,
         error: null,
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
-    })
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>);
+    });
 
     it("renders corpus folder at root", () => {
-      render(<FileExplorer />, { wrapper: createWrapper() })
+      render(<FileExplorer />, { wrapper: createWrapper() });
 
-      expect(screen.getByText("corpus")).toBeInTheDocument()
-    })
+      expect(screen.getByText("corpus")).toBeInTheDocument();
+    });
 
     it("renders collapsible folder structure", () => {
-      render(<FileExplorer />, { wrapper: createWrapper() })
+      render(<FileExplorer />, { wrapper: createWrapper() });
 
       // Root folder should be a collapsible
-      const corpusButton = screen.getByRole("button", { name: /corpus/i })
-      expect(corpusButton).toBeInTheDocument()
+      const corpusButton = screen.getByRole("button", { name: /corpus/i });
+      expect(corpusButton).toBeInTheDocument();
 
       // Should have collapsible trigger
-      const collapsible = corpusButton.closest('[data-slot="collapsible"]')
-      expect(collapsible).toBeInTheDocument()
-    })
+      const collapsible = corpusButton.closest('[data-slot="collapsible"]');
+      expect(collapsible).toBeInTheDocument();
+    });
 
     it("renders correct folder icon based on state", () => {
-      render(<FileExplorer />, { wrapper: createWrapper() })
+      render(<FileExplorer />, { wrapper: createWrapper() });
 
       // The folder icon should be present (either open or closed variant)
-      const buttons = screen.getAllByRole("button")
+      const buttons = screen.getAllByRole("button");
       const corpusButton = buttons.find((btn) =>
-        btn.textContent?.includes("corpus")
-      )
-      expect(corpusButton).toBeInTheDocument()
+        btn.textContent?.includes("corpus"),
+      );
+      expect(corpusButton).toBeInTheDocument();
 
       // Check for folder icon class
       const folderIcon = corpusButton?.querySelector(
-        '[class*="lucide-folder"]'
-      )
-      expect(folderIcon).toBeInTheDocument()
-    })
+        '[class*="lucide-folder"]',
+      );
+      expect(folderIcon).toBeInTheDocument();
+    });
 
     it("has aria-controls linking trigger to content", () => {
-      render(<FileExplorer />, { wrapper: createWrapper() })
+      render(<FileExplorer />, { wrapper: createWrapper() });
 
-      const corpusButton = screen.getByRole("button", { name: /corpus/i })
-      const controlsId = corpusButton.getAttribute("aria-controls")
-      expect(controlsId).toBeTruthy()
+      const corpusButton = screen.getByRole("button", { name: /corpus/i });
+      const controlsId = corpusButton.getAttribute("aria-controls");
+      expect(controlsId).toBeTruthy();
 
       // The content element should exist with matching id
-      const content = document.getElementById(controlsId!)
-      expect(content).toBeInTheDocument()
-    })
-  })
+      const content = document.getElementById(controlsId!);
+      expect(content).toBeInTheDocument();
+    });
+  });
 
   describe("file selection", () => {
-    const mockOnFileSelect = vi.fn()
+    const mockOnFileSelect = vi.fn();
 
     beforeEach(() => {
-      vi.clearAllMocks()
+      vi.clearAllMocks();
       // Use simpler data with just one level for easier testing
       vi.mocked(useEngineModule.useArtifacts).mockReturnValue({
         data: [
@@ -205,8 +207,8 @@ describe("FileExplorer", () => {
         isError: false,
         error: null,
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
-    })
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>);
+    });
 
     it("renders file nodes with correct file type icon", () => {
       vi.mocked(useEngineModule.useArtifacts).mockReturnValue({
@@ -215,26 +217,28 @@ describe("FileExplorer", () => {
         isError: false,
         error: null,
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>);
 
       render(<FileExplorer onFileSelect={mockOnFileSelect} />, {
         wrapper: createWrapper(),
-      })
+      });
 
       // Get the collapsible content (even if hidden)
-      const container = document.querySelector('[data-slot="collapsible-content"]')
-      expect(container).toBeInTheDocument()
-    })
+      const container = document.querySelector(
+        '[data-slot="collapsible-content"]',
+      );
+      expect(container).toBeInTheDocument();
+    });
 
     it("has onFileSelect prop available", () => {
       render(<FileExplorer onFileSelect={mockOnFileSelect} />, {
         wrapper: createWrapper(),
-      })
+      });
 
       // Component renders without error when onFileSelect is provided
-      expect(screen.getByText("test")).toBeInTheDocument()
-    })
-  })
+      expect(screen.getByText("test")).toBeInTheDocument();
+    });
+  });
 
   describe("empty state", () => {
     it("handles empty artifacts array gracefully", () => {
@@ -244,13 +248,13 @@ describe("FileExplorer", () => {
         isError: false,
         error: null,
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>);
 
-      render(<FileExplorer />, { wrapper: createWrapper() })
+      render(<FileExplorer />, { wrapper: createWrapper() });
 
-      expect(screen.getByText(/no artifacts found/i)).toBeInTheDocument()
-    })
-  })
+      expect(screen.getByText(/no artifacts found/i)).toBeInTheDocument();
+    });
+  });
 
   describe("tree transformation", () => {
     it("groups files under correct directory paths", () => {
@@ -260,17 +264,17 @@ describe("FileExplorer", () => {
         isError: false,
         error: null,
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>);
 
-      render(<FileExplorer />, { wrapper: createWrapper() })
+      render(<FileExplorer />, { wrapper: createWrapper() });
 
       // The component should render "corpus" as root folder
-      expect(screen.getByText("corpus")).toBeInTheDocument()
+      expect(screen.getByText("corpus")).toBeInTheDocument();
 
       // All buttons should be folders (nested structure)
-      const buttons = screen.getAllByRole("button")
-      expect(buttons.length).toBeGreaterThan(0)
-    })
+      const buttons = screen.getAllByRole("button");
+      expect(buttons.length).toBeGreaterThan(0);
+    });
 
     it("handles multiple sibling directories", () => {
       vi.mocked(useEngineModule.useArtifacts).mockReturnValue({
@@ -279,15 +283,15 @@ describe("FileExplorer", () => {
         isError: false,
         error: null,
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>);
 
-      render(<FileExplorer />, { wrapper: createWrapper() })
+      render(<FileExplorer />, { wrapper: createWrapper() });
 
       // Should have corpus as the single root
-      const corpusButtons = screen.getAllByText("corpus")
-      expect(corpusButtons).toHaveLength(1)
-    })
-  })
+      const corpusButtons = screen.getAllByText("corpus");
+      expect(corpusButtons).toHaveLength(1);
+    });
+  });
 
   describe("filtering", () => {
     beforeEach(() => {
@@ -297,29 +301,31 @@ describe("FileExplorer", () => {
         isError: false,
         error: null,
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
-    })
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>);
+    });
 
     it("shows all items when filterQuery is empty", () => {
-      render(<FileExplorer filterQuery="" />, { wrapper: createWrapper() })
+      render(<FileExplorer filterQuery="" />, { wrapper: createWrapper() });
 
-      expect(screen.getByText("corpus")).toBeInTheDocument()
-    })
+      expect(screen.getByText("corpus")).toBeInTheDocument();
+    });
 
     it("filters tree by folder name - keeps matching branch", () => {
-      render(<FileExplorer filterQuery="yd" />, { wrapper: createWrapper() })
+      render(<FileExplorer filterQuery="yd" />, { wrapper: createWrapper() });
 
       // Parent "corpus" should be visible along with matching "yd"
-      expect(screen.getByText("corpus")).toBeInTheDocument()
-      expect(screen.getByText("yd")).toBeInTheDocument()
-    })
+      expect(screen.getByText("corpus")).toBeInTheDocument();
+      expect(screen.getByText("yd")).toBeInTheDocument();
+    });
 
     it("filters tree by file name - keeps branch with matching file", () => {
-      render(<FileExplorer filterQuery="shach" />, { wrapper: createWrapper() })
+      render(<FileExplorer filterQuery="shach" />, {
+        wrapper: createWrapper(),
+      });
 
       // corpus/yd/87/1 has shach.lp, so the entire parent path should be visible
-      expect(screen.getByText("corpus")).toBeInTheDocument()
-    })
+      expect(screen.getByText("corpus")).toBeInTheDocument();
+    });
 
     it("removes branches with no matches", () => {
       vi.mocked(useEngineModule.useArtifacts).mockReturnValue({
@@ -335,20 +341,22 @@ describe("FileExplorer", () => {
         isError: false,
         error: null,
         refetch: vi.fn(),
-      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>)
+      } as unknown as ReturnType<typeof useEngineModule.useArtifacts>);
 
       render(<FileExplorer filterQuery="nonexistent" />, {
         wrapper: createWrapper(),
-      })
+      });
 
       // No matching items should be rendered
-      expect(screen.queryByText("test")).not.toBeInTheDocument()
-    })
+      expect(screen.queryByText("test")).not.toBeInTheDocument();
+    });
 
     it("filter is case-insensitive", () => {
-      render(<FileExplorer filterQuery="CORPUS" />, { wrapper: createWrapper() })
+      render(<FileExplorer filterQuery="CORPUS" />, {
+        wrapper: createWrapper(),
+      });
 
-      expect(screen.getByText("corpus")).toBeInTheDocument()
-    })
-  })
-})
+      expect(screen.getByText("corpus")).toBeInTheDocument();
+    });
+  });
+});

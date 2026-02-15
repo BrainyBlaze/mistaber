@@ -1,22 +1,22 @@
 // dashboard/frontend/src/components/Editor/EditorTabs.tsx
-import { type ReactNode } from 'react'
-import { cn } from '@/lib/utils'
-import { Button } from '@/components/ui/button'
-import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
-import { X, FileCode } from 'lucide-react'
+import { type ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { X, FileCode } from "lucide-react";
 
 export interface EditorTab {
-  id: string
-  title: string
-  content: ReactNode
-  isDirty?: boolean
+  id: string;
+  title: string;
+  content: ReactNode;
+  isDirty?: boolean;
 }
 
 interface EditorTabsProps {
-  tabs: EditorTab[]
-  activeTabId: string | null
-  onTabChange: (tabId: string) => void
-  onTabClose: (tabId: string) => void
+  tabs: EditorTab[];
+  activeTabId: string | null;
+  onTabChange: (tabId: string) => void;
+  onTabClose: (tabId: string) => void;
 }
 
 export function EditorTabs({
@@ -25,7 +25,7 @@ export function EditorTabs({
   onTabChange,
   onTabClose,
 }: EditorTabsProps) {
-  const activeTab = tabs.find((t) => t.id === activeTabId)
+  const activeTab = tabs.find((t) => t.id === activeTabId);
 
   if (tabs.length === 0) {
     return (
@@ -36,7 +36,7 @@ export function EditorTabs({
           <p className="text-sm">Select a file from the explorer</p>
         </div>
       </div>
-    )
+    );
   }
 
   return (
@@ -49,11 +49,11 @@ export function EditorTabs({
               <div
                 key={tab.id}
                 className={cn(
-                  'group flex items-center gap-1 px-3 py-1.5 border-r cursor-pointer',
-                  'text-sm select-none',
+                  "group flex items-center gap-1 px-3 py-1.5 border-r cursor-pointer",
+                  "text-sm select-none",
                   activeTabId === tab.id
-                    ? 'bg-background text-foreground'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                    ? "bg-background text-foreground"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
                 )}
                 onClick={() => onTabChange(tab.id)}
               >
@@ -67,8 +67,8 @@ export function EditorTabs({
                   size="icon"
                   className="size-4 ml-1 opacity-0 group-hover:opacity-100"
                   onClick={(e) => {
-                    e.stopPropagation()
-                    onTabClose(tab.id)
+                    e.stopPropagation();
+                    onTabClose(tab.id);
                   }}
                   aria-label={`Close ${tab.title}`}
                 >
@@ -82,9 +82,7 @@ export function EditorTabs({
       </div>
 
       {/* Content Area */}
-      <div className="flex-1 overflow-hidden min-h-0">
-        {activeTab?.content}
-      </div>
+      <div className="flex-1 overflow-hidden min-h-0">{activeTab?.content}</div>
     </div>
-  )
+  );
 }

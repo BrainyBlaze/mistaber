@@ -1,25 +1,25 @@
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipTrigger,
   TooltipContent,
-} from "@/components/ui/tooltip"
-import { Keyboard, LogOut } from "lucide-react"
-import { useAuthStore } from "@/stores/authStore"
-import { useNavigate } from "react-router-dom"
+} from "@/components/ui/tooltip";
+import { Keyboard, LogOut } from "lucide-react";
+import { useAuthStore } from "@/stores/authStore";
+import { useNavigate } from "react-router-dom";
 
 interface HeaderProps {
-  onShowShortcuts?: () => void
+  onShowShortcuts?: () => void;
 }
 
 export function Header({ onShowShortcuts }: HeaderProps) {
-  const { user, clearAuth } = useAuthStore()
-  const navigate = useNavigate()
+  const { user, clearAuth } = useAuthStore();
+  const navigate = useNavigate();
 
   const handleLogout = () => {
-    clearAuth()
-    navigate("/auth")
-  }
+    clearAuth();
+    navigate("/auth");
+  };
 
   return (
     <header className="h-12 border-b bg-background/80 backdrop-blur-sm px-4 flex items-center justify-between">
@@ -75,5 +75,5 @@ export function Header({ onShowShortcuts }: HeaderProps) {
         )}
       </div>
     </header>
-  )
+  );
 }

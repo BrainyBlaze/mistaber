@@ -6,22 +6,22 @@
  * Fetches worlds from API via useWorlds hook.
  */
 
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Label } from "@/components/ui/label"
-import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
-import { useDashboardStore } from "@/stores/dashboardStore"
-import { useWorlds } from "@/hooks/useEngine"
-import { cn } from "@/lib/utils"
-import { AlertCircle, RefreshCw } from "lucide-react"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useDashboardStore } from "@/stores/dashboardStore";
+import { useWorlds } from "@/hooks/useEngine";
+import { cn } from "@/lib/utils";
+import { AlertCircle, RefreshCw } from "lucide-react";
 
 interface WorldsPanelProps {
-  className?: string
+  className?: string;
 }
 
 export function WorldsPanel({ className }: WorldsPanelProps) {
-  const { currentWorld, setCurrentWorld } = useDashboardStore()
-  const { data, isLoading, isError, refetch } = useWorlds()
+  const { currentWorld, setCurrentWorld } = useDashboardStore();
+  const { data, isLoading, isError, refetch } = useWorlds();
 
   if (isLoading) {
     return (
@@ -38,7 +38,7 @@ export function WorldsPanel({ className }: WorldsPanelProps) {
           </div>
         ))}
       </div>
-    )
+    );
   }
 
   if (isError) {
@@ -58,10 +58,10 @@ export function WorldsPanel({ className }: WorldsPanelProps) {
           </Button>
         </div>
       </div>
-    )
+    );
   }
 
-  const worlds = data?.worlds ?? []
+  const worlds = data?.worlds ?? [];
 
   if (worlds.length === 0) {
     return (
@@ -70,7 +70,7 @@ export function WorldsPanel({ className }: WorldsPanelProps) {
           No worlds available
         </p>
       </div>
-    )
+    );
   }
 
   return (
@@ -86,7 +86,7 @@ export function WorldsPanel({ className }: WorldsPanelProps) {
             className={cn(
               "flex items-center gap-2 px-2 py-1.5 rounded-sm",
               "hover:bg-accent cursor-pointer",
-              currentWorld === world.id && "bg-accent"
+              currentWorld === world.id && "bg-accent",
             )}
           >
             <RadioGroupItem
@@ -107,5 +107,5 @@ export function WorldsPanel({ className }: WorldsPanelProps) {
         ))}
       </RadioGroup>
     </div>
-  )
+  );
 }

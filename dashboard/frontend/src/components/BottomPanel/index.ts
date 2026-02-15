@@ -1,2 +1,2 @@
-export { BottomPanel } from './BottomPanel'
-export { OutputPanel } from './OutputPanel'
+export { BottomPanel } from "./BottomPanel";
+export { OutputPanel } from "./OutputPanel";

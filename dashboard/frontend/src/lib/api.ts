@@ -4,22 +4,22 @@
  * Provides typed interfaces and methods matching the FastAPI backend.
  */
 
-const API_BASE = import.meta.env.VITE_API_BASE || window.location.origin
+const API_BASE = import.meta.env.VITE_API_BASE || window.location.origin;
 
 // ============================================================================
 // Query Types
 // ============================================================================
 
 export interface QueryRequest {
-  pattern: string
-  world?: string | null
-  policy?: Record<string, string> | null
+  pattern: string;
+  world?: string | null;
+  policy?: Record<string, string> | null;
 }
 
 export interface QueryResponse {
-  results: Record<string, unknown>[]
-  count: number
-  world?: string | null
+  results: Record<string, unknown>[];
+  count: number;
+  world?: string | null;
 }
 
 // ============================================================================
@@ -27,13 +27,13 @@ export interface QueryResponse {
 // ============================================================================
 
 export interface CompareRequest {
-  pattern: string
-  worlds?: string[] | null
+  pattern: string;
+  worlds?: string[] | null;
 }
 
 export interface CompareResponse {
-  results: Record<string, Record<string, unknown>[]>
-  pattern: string
+  results: Record<string, Record<string, unknown>[]>;
+  pattern: string;
 }
 
 // ============================================================================
@@ -41,16 +41,16 @@ export interface CompareResponse {
 // ============================================================================
 
 export interface AnalyzeRequest {
-  scenario: string
-  world?: string
-  filter_pattern?: string | null
+  scenario: string;
+  world?: string;
+  filter_pattern?: string | null;
 }
 
 export interface AnalyzeResponse {
-  world: string
-  atoms: string[]
-  filtered?: string[] | null
-  scenario: string
+  world: string;
+  atoms: string[];
+  filtered?: string[] | null;
+  scenario: string;
 }
 
 // ============================================================================
@@ -58,23 +58,23 @@ export interface AnalyzeResponse {
 // ============================================================================
 
 export interface ExplainRequest {
-  atom: string
-  world?: string
-  additional_facts?: string
+  atom: string;
+  world?: string;
+  additional_facts?: string;
 }
 
 export interface DerivationNode {
-  atom: string
-  rule?: string | null
-  children: DerivationNode[]
+  atom: string;
+  rule?: string | null;
+  children: DerivationNode[];
 }
 
 export interface ExplainResponse {
-  atom: string
-  holds: boolean
-  world: string
-  tree?: Record<string, unknown> | null
-  method: string
+  atom: string;
+  holds: boolean;
+  world: string;
+  tree?: Record<string, unknown> | null;
+  method: string;
 }
 
 // ============================================================================
@@ -82,13 +82,13 @@ export interface ExplainResponse {
 // ============================================================================
 
 export interface AskRequest {
-  atom: string
-  world?: string | null
+  atom: string;
+  world?: string | null;
 }
 
 export interface AskResponse {
-  atom: string
-  holds: boolean
+  atom: string;
+  holds: boolean;
 }
 
 // ============================================================================
@@ -96,16 +96,16 @@ export interface AskResponse {
 // ============================================================================
 
 export interface World {
-  id: string
-  name: string
-  parent: string | null
-  children: string[]
-  assertion_count: number
-  override_count: number
+  id: string;
+  name: string;
+  parent: string | null;
+  children: string[];
+  assertion_count: number;
+  override_count: number;
 }
 
 export interface WorldsResponse {
-  worlds: World[]
+  worlds: World[];
 }
 
 // ============================================================================
@@ -113,22 +113,22 @@ export interface WorldsResponse {
 // ============================================================================
 
 export interface Predicate {
-  name: string
-  arity: number
-  category: "normative" | "definitional" | "world" | "metadata"
-  signature: string[]
-  cwa: boolean
-  description: string
+  name: string;
+  arity: number;
+  category: "normative" | "definitional" | "world" | "metadata";
+  signature: string[];
+  cwa: boolean;
+  description: string;
 }
 
 export interface Sort {
-  name: string
-  values: string[]
+  name: string;
+  values: string[];
 }
 
 export interface PredicatesResponse {
-  predicates: Predicate[]
-  sorts: Sort[]
+  predicates: Predicate[];
+  sorts: Sort[];
 }
 
 // ============================================================================
@@ -136,12 +136,12 @@ export interface PredicatesResponse {
 // ============================================================================
 
 export interface HealthResponse {
-  status: "ok" | "degraded" | "error"
-  service: string
-  engine_loaded: boolean
-  ontology_path: string | null
-  atom_count: number | null
-  error: string | null
+  status: "ok" | "degraded" | "error";
+  service: string;
+  engine_loaded: boolean;
+  ontology_path: string | null;
+  atom_count: number | null;
+  error: string | null;
 }
 
 // ============================================================================
@@ -149,51 +149,51 @@ export interface HealthResponse {
 // ============================================================================
 
 export interface EncodingFile {
-  name: string
-  content: string
-  path: string
+  name: string;
+  content: string;
+  path: string;
 }
 
 export interface ExtractedRule {
-  text: string
-  head: string
-  body: string | null
-  type: "rule" | "fact"
+  text: string;
+  head: string;
+  body: string | null;
+  type: "rule" | "fact";
 }
 
 export interface EncodingResponse {
-  reference: string
-  exists: boolean
-  files: EncodingFile[]
-  rules: ExtractedRule[]
-  predicates_used: string[]
+  reference: string;
+  exists: boolean;
+  files: EncodingFile[];
+  rules: ExtractedRule[];
+  predicates_used: string[];
 }
 
 export interface SourceTextResponse {
-  reference: string
-  sefaria_reference: string
-  sefaria_url: string
-  mechaber: { hebrew: string | null; english: string | null } | null
-  rema: { hebrew: string | null; english: string | null } | null
+  reference: string;
+  sefaria_reference: string;
+  sefaria_url: string;
+  mechaber: { hebrew: string | null; english: string | null } | null;
+  rema: { hebrew: string | null; english: string | null } | null;
   commentaries: Array<{
-    name: string
-    code: string
-    has_encoding: boolean
-    sefaria_ref?: string
-    sefaria_url?: string
-  }>
+    name: string;
+    code: string;
+    has_encoding: boolean;
+    sefaria_ref?: string;
+    sefaria_url?: string;
+  }>;
   metadata?: {
-    he_title?: string
-    en_title?: string
-    api_error?: string
-  }
+    he_title?: string;
+    en_title?: string;
+    api_error?: string;
+  };
 }
 
 export interface CorpusReference {
-  reference: string
-  directory: string
-  file_count: number
-  files: string[]
+  reference: string;
+  directory: string;
+  file_count: number;
+  files: string[];
 }
 
 // ============================================================================
@@ -201,45 +201,45 @@ export interface CorpusReference {
 // ============================================================================
 
 export interface TestExpected {
-  holds?: string | string[]
-  not_holds?: string | string[]
-  count?: number
+  holds?: string | string[];
+  not_holds?: string | string[];
+  count?: number;
 }
 
 export interface TestActual {
-  error?: string
-  query_matches?: Record<string, unknown>[]
-  query_error?: string
-  atoms?: unknown[]
+  error?: string;
+  query_matches?: Record<string, unknown>[];
+  query_error?: string;
+  atoms?: unknown[];
 }
 
 export interface TestCase {
-  id: string
-  name: string
-  category: string
-  setup_facts: string[]
-  query: string
-  expected: TestExpected
-  world: string
-  reference?: string
+  id: string;
+  name: string;
+  category: string;
+  setup_facts: string[];
+  query: string;
+  expected: TestExpected;
+  world: string;
+  reference?: string;
 }
 
 export interface TestResult {
-  test_id: string
-  passed: boolean
-  expected: TestExpected
-  actual: TestActual
-  diagnosis: string | null
-  derivation: Record<string, unknown> | null
+  test_id: string;
+  passed: boolean;
+  expected: TestExpected;
+  actual: TestActual;
+  diagnosis: string | null;
+  derivation: Record<string, unknown> | null;
 }
 
 export interface TestSuiteResponse {
-  total: number
-  passed: number
-  failed: number
-  skipped: number
-  results: TestResult[]
-  pass_rate: number
+  total: number;
+  passed: number;
+  failed: number;
+  skipped: number;
+  results: TestResult[];
+  pass_rate: number;
 }
 
 // ============================================================================
@@ -247,23 +247,23 @@ export interface TestSuiteResponse {
 // ============================================================================
 
 export interface ChecklistItem {
-  id: string
-  category: string
-  label: string
-  description: string
-  signed: boolean
-  signed_at: string | null
-  evidence: string | null
+  id: string;
+  category: string;
+  label: string;
+  description: string;
+  signed: boolean;
+  signed_at: string | null;
+  evidence: string | null;
 }
 
 export interface Session {
-  id: string
-  reference: string
-  created_at: string
-  updated_at: string
-  status: "in_progress" | "approved" | "rejected"
-  checklist: ChecklistItem[]
-  notes: string | null
+  id: string;
+  reference: string;
+  created_at: string;
+  updated_at: string;
+  status: "in_progress" | "approved" | "rejected";
+  checklist: ChecklistItem[];
+  notes: string | null;
 }
 
 // ============================================================================
@@ -271,64 +271,64 @@ export interface Session {
 // ============================================================================
 
 export interface OverallProgress {
-  simanim_encoded: number
-  simanim_total: number
-  seifim_encoded: number
-  seifim_total: number
-  percent_complete: number
-  encoded_references: string[]
+  simanim_encoded: number;
+  simanim_total: number;
+  seifim_encoded: number;
+  seifim_total: number;
+  percent_complete: number;
+  encoded_references: string[];
 }
 
 export interface SectionProgress {
-  id: string
-  name: string
-  name_hebrew: string
-  siman_range: string
-  seifim_encoded: number
-  seifim_total: number
-  percent: number
+  id: string;
+  name: string;
+  name_hebrew: string;
+  siman_range: string;
+  seifim_encoded: number;
+  seifim_total: number;
+  percent: number;
 }
 
 export interface SeifStatus {
-  seif: number
-  reference: string
-  status: "approved" | "in_review" | "in_progress" | "queued" | "not_started"
-  has_encoding: boolean
-  session_id: string | null
+  seif: number;
+  reference: string;
+  status: "approved" | "in_review" | "in_progress" | "queued" | "not_started";
+  has_encoding: boolean;
+  session_id: string | null;
 }
 
 export interface SimanDetails {
-  siman: number
-  chelek: string
-  seifim: SeifStatus[]
-  total_seifim: number
-  encoded_count: number
-  approved_count: number
+  siman: number;
+  chelek: string;
+  seifim: SeifStatus[];
+  total_seifim: number;
+  encoded_count: number;
+  approved_count: number;
 }
 
 export interface HeatmapSiman {
-  siman: number
-  seifim: Array<{ seif: number; status: string }>
-  encoded_ratio: number
-  approved_ratio: number
+  siman: number;
+  seifim: Array<{ seif: number; status: string }>;
+  encoded_ratio: number;
+  approved_ratio: number;
 }
 
 export interface QualityMetrics {
-  test_coverage_percent: number
-  avg_tests_per_seif: number
-  machloket_per_seif: number
-  avg_review_time_min: number
-  total_approved: number
-  total_in_progress: number
-  total_rejected: number
-  avg_checklist_completion: number
+  test_coverage_percent: number;
+  avg_tests_per_seif: number;
+  machloket_per_seif: number;
+  avg_review_time_min: number;
+  total_approved: number;
+  total_in_progress: number;
+  total_rejected: number;
+  avg_checklist_completion: number;
 }
 
 export interface TimelineEntry {
-  date: string
-  created: number
-  updated: number
-  approved: number
+  date: string;
+  created: number;
+  updated: number;
+  approved: number;
 }
 
 // ============================================================================
@@ -336,21 +336,21 @@ export interface TimelineEntry {
 // ============================================================================
 
 export interface RegressionComparison {
-  has_baseline: boolean
-  has_regressions: boolean
-  new_failures: string[]
-  new_passes: string[]
-  unchanged: string[]
-  baseline_pass_rate: number | null
-  current_pass_rate: number
-  baseline_timestamp?: string
-  message?: string
+  has_baseline: boolean;
+  has_regressions: boolean;
+  new_failures: string[];
+  new_passes: string[];
+  unchanged: string[];
+  baseline_pass_rate: number | null;
+  current_pass_rate: number;
+  baseline_timestamp?: string;
+  message?: string;
 }
 
 export interface TestHistoryRecord {
-  reference: string
-  timestamp: string
-  results: TestSuiteResponse
+  reference: string;
+  timestamp: string;
+  results: TestSuiteResponse;
 }
 
 // ============================================================================
@@ -358,17 +358,17 @@ export interface TestHistoryRecord {
 // ============================================================================
 
 export interface WorldDiffResponse {
-  world_a: string
-  world_b: string
-  pattern: string
-  only_in_a: string[]
-  only_in_b: string[]
-  shared: string[]
-  total_a: number
-  total_b: number
-  shared_count: number
-  similarity_pct: number
-  machloket_related: string[]
+  world_a: string;
+  world_b: string;
+  pattern: string;
+  only_in_a: string[];
+  only_in_b: string[];
+  shared: string[];
+  total_a: number;
+  total_b: number;
+  shared_count: number;
+  similarity_pct: number;
+  machloket_related: string[];
 }
 
 // ============================================================================
@@ -376,33 +376,33 @@ export interface WorldDiffResponse {
 // ============================================================================
 
 export class ApiError extends Error {
-  status: number
-  detail?: string
+  status: number;
+  detail?: string;
 
   constructor(message: string, status: number, detail?: string) {
-    super(message)
-    this.name = "ApiError"
-    this.status = status
-    this.detail = detail
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.detail = detail;
   }
 }
 
 async function handleResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
-    let detail: string | undefined
+    let detail: string | undefined;
     try {
-      const body = await res.json()
-      detail = body.detail
+      const body = await res.json();
+      detail = body.detail;
     } catch {
       // Response body not JSON
     }
     throw new ApiError(
       `API request failed: ${res.status} ${res.statusText}`,
       res.status,
-      detail
-    )
+      detail,
+    );
   }
-  return res.json()
+  return res.json();
 }
 
 // ============================================================================
@@ -421,8 +421,8 @@ export const api = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(request),
-    })
-    return handleResponse<QueryResponse>(res)
+    });
+    return handleResponse<QueryResponse>(res);
   },
 
   /**
@@ -436,8 +436,8 @@ export const api = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(request),
-    })
-    return handleResponse<AskResponse>(res)
+    });
+    return handleResponse<AskResponse>(res);
   },
 
   /**
@@ -451,8 +451,8 @@ export const api = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(request),
-    })
-    return handleResponse<CompareResponse>(res)
+    });
+    return handleResponse<CompareResponse>(res);
   },
 
   /**
@@ -466,8 +466,8 @@ export const api = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(request),
-    })
-    return handleResponse<AnalyzeResponse>(res)
+    });
+    return handleResponse<AnalyzeResponse>(res);
   },
 
   /**
@@ -481,8 +481,8 @@ export const api = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(request),
-    })
-    return handleResponse<ExplainResponse>(res)
+    });
+    return handleResponse<ExplainResponse>(res);
   },
 
   /**
@@ -491,8 +491,8 @@ export const api = {
    * @returns World hierarchy with assertion/override counts
    */
   async getWorlds(): Promise<WorldsResponse> {
-    const res = await fetch(`${API_BASE}/ontology/worlds`)
-    return handleResponse<WorldsResponse>(res)
+    const res = await fetch(`${API_BASE}/ontology/worlds`);
+    return handleResponse<WorldsResponse>(res);
   },
 
   /**
@@ -501,8 +501,8 @@ export const api = {
    * @returns All predicates and sort definitions
    */
   async getPredicates(): Promise<PredicatesResponse> {
-    const res = await fetch(`${API_BASE}/ontology/predicates`)
-    return handleResponse<PredicatesResponse>(res)
+    const res = await fetch(`${API_BASE}/ontology/predicates`);
+    return handleResponse<PredicatesResponse>(res);
   },
 
   /**
@@ -511,8 +511,8 @@ export const api = {
    * @returns Engine load state, atom count, and any errors
    */
   async health(): Promise<HealthResponse> {
-    const res = await fetch(`${API_BASE}/health`)
-    return handleResponse<HealthResponse>(res)
+    const res = await fetch(`${API_BASE}/health`);
+    return handleResponse<HealthResponse>(res);
   },
 
   // ==========================================================================
@@ -525,8 +525,8 @@ export const api = {
    * @returns Directory listing with file counts
    */
   async listArtifacts(): Promise<CorpusReference[]> {
-    const res = await fetch(`${API_BASE}/artifacts`)
-    return handleResponse<CorpusReference[]>(res)
+    const res = await fetch(`${API_BASE}/artifacts`);
+    return handleResponse<CorpusReference[]>(res);
   },
 
   /**
@@ -537,9 +537,9 @@ export const api = {
    */
   async getEncoding(reference: string): Promise<EncodingResponse> {
     const res = await fetch(
-      `${API_BASE}/artifacts/${encodeURIComponent(reference)}/encoding`
-    )
-    return handleResponse<EncodingResponse>(res)
+      `${API_BASE}/artifacts/${encodeURIComponent(reference)}/encoding`,
+    );
+    return handleResponse<EncodingResponse>(res);
   },
 
   /**
@@ -550,9 +550,9 @@ export const api = {
    */
   async getSourceText(reference: string): Promise<SourceTextResponse> {
     const res = await fetch(
-      `${API_BASE}/artifacts/${encodeURIComponent(reference)}/source`
-    )
-    return handleResponse<SourceTextResponse>(res)
+      `${API_BASE}/artifacts/${encodeURIComponent(reference)}/source`,
+    );
+    return handleResponse<SourceTextResponse>(res);
   },
 
   // ==========================================================================
@@ -566,13 +566,13 @@ export const api = {
    * @returns Tests list with count
    */
   async listTests(
-    reference?: string
+    reference?: string,
   ): Promise<{ tests: TestCase[]; count: number }> {
     const url = reference
       ? `${API_BASE}/tests?reference=${encodeURIComponent(reference)}`
-      : `${API_BASE}/tests`
-    const res = await fetch(url)
-    return handleResponse(res)
+      : `${API_BASE}/tests`;
+    const res = await fetch(url);
+    return handleResponse(res);
   },
 
   /**
@@ -584,9 +584,9 @@ export const api = {
   async runTests(reference?: string): Promise<TestSuiteResponse> {
     const url = reference
       ? `${API_BASE}/tests/run?reference=${encodeURIComponent(reference)}`
-      : `${API_BASE}/tests/run`
-    const res = await fetch(url, { method: "POST" })
-    return handleResponse<TestSuiteResponse>(res)
+      : `${API_BASE}/tests/run`;
+    const res = await fetch(url, { method: "POST" });
+    return handleResponse<TestSuiteResponse>(res);
   },
 
   /**
@@ -598,9 +598,9 @@ export const api = {
   async runSingleTest(testId: string): Promise<TestResult> {
     const res = await fetch(
       `${API_BASE}/tests/${encodeURIComponent(testId)}/run`,
-      { method: "POST" }
-    )
-    return handleResponse<TestResult>(res)
+      { method: "POST" },
+    );
+    return handleResponse<TestResult>(res);
   },
 
   // ==========================================================================
@@ -618,8 +618,8 @@ export const api = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ reference }),
-    })
-    return handleResponse<Session>(res)
+    });
+    return handleResponse<Session>(res);
   },
 
   /**
@@ -631,9 +631,9 @@ export const api = {
   async listSessions(reference?: string): Promise<Session[]> {
     const url = reference
       ? `${API_BASE}/session?reference=${encodeURIComponent(reference)}`
-      : `${API_BASE}/session`
-    const res = await fetch(url)
-    return handleResponse<Session[]>(res)
+      : `${API_BASE}/session`;
+    const res = await fetch(url);
+    return handleResponse<Session[]>(res);
   },
 
   /**
@@ -643,8 +643,8 @@ export const api = {
    * @returns Session details
    */
   async getSession(sessionId: string): Promise<Session> {
-    const res = await fetch(`${API_BASE}/session/${sessionId}`)
-    return handleResponse<Session>(res)
+    const res = await fetch(`${API_BASE}/session/${sessionId}`);
+    return handleResponse<Session>(res);
   },
 
   /**
@@ -660,7 +660,7 @@ export const api = {
     sessionId: string,
     itemId: string,
     signed: boolean,
-    evidence?: string
+    evidence?: string,
   ): Promise<Session> {
     const res = await fetch(
       `${API_BASE}/session/${sessionId}/checklist/${itemId}`,
@@ -668,9 +668,9 @@ export const api = {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ signed, evidence }),
-      }
-    )
-    return handleResponse<Session>(res)
+      },
+    );
+    return handleResponse<Session>(res);
   },
 
   /**
@@ -683,9 +683,9 @@ export const api = {
   async approveSession(sessionId: string, notes?: string): Promise<Session> {
     const url = notes
       ? `${API_BASE}/session/${sessionId}/approve?notes=${encodeURIComponent(notes)}`
-      : `${API_BASE}/session/${sessionId}/approve`
-    const res = await fetch(url, { method: "POST" })
-    return handleResponse<Session>(res)
+      : `${API_BASE}/session/${sessionId}/approve`;
+    const res = await fetch(url, { method: "POST" });
+    return handleResponse<Session>(res);
   },
 
   /**
@@ -698,9 +698,9 @@ export const api = {
   async rejectSession(sessionId: string, notes?: string): Promise<Session> {
     const url = notes
       ? `${API_BASE}/session/${sessionId}/reject?notes=${encodeURIComponent(notes)}`
-      : `${API_BASE}/session/${sessionId}/reject`
-    const res = await fetch(url, { method: "POST" })
-    return handleResponse<Session>(res)
+      : `${API_BASE}/session/${sessionId}/reject`;
+    const res = await fetch(url, { method: "POST" });
+    return handleResponse<Session>(res);
   },
 
   // ==========================================================================
@@ -713,8 +713,8 @@ export const api = {
    * @returns Progress counts and percentages
    */
   async getCoverageProgress(): Promise<OverallProgress> {
-    const res = await fetch(`${API_BASE}/coverage/progress`)
-    return handleResponse<OverallProgress>(res)
+    const res = await fetch(`${API_BASE}/coverage/progress`);
+    return handleResponse<OverallProgress>(res);
   },
 
   /**
@@ -723,8 +723,8 @@ export const api = {
    * @returns Section progress list
    */
   async getCoverageSections(): Promise<SectionProgress[]> {
-    const res = await fetch(`${API_BASE}/coverage/sections`)
-    return handleResponse<SectionProgress[]>(res)
+    const res = await fetch(`${API_BASE}/coverage/sections`);
+    return handleResponse<SectionProgress[]>(res);
   },
 
   /**
@@ -734,8 +734,8 @@ export const api = {
    * @returns Siman details with seif statuses
    */
   async getSimanDetails(siman: number): Promise<SimanDetails> {
-    const res = await fetch(`${API_BASE}/coverage/siman/${siman}`)
-    return handleResponse<SimanDetails>(res)
+    const res = await fetch(`${API_BASE}/coverage/siman/${siman}`);
+    return handleResponse<SimanDetails>(res);
   },
 
   /**
@@ -747,9 +747,9 @@ export const api = {
   async getHeatmapData(section?: string): Promise<HeatmapSiman[]> {
     const url = section
       ? `${API_BASE}/coverage/heatmap?section=${encodeURIComponent(section)}`
-      : `${API_BASE}/coverage/heatmap`
-    const res = await fetch(url)
-    return handleResponse<HeatmapSiman[]>(res)
+      : `${API_BASE}/coverage/heatmap`;
+    const res = await fetch(url);
+    return handleResponse<HeatmapSiman[]>(res);
   },
 
   /**
@@ -758,8 +758,8 @@ export const api = {
    * @returns Quality metrics across all encodings
    */
   async getQualityMetrics(): Promise<QualityMetrics> {
-    const res = await fetch(`${API_BASE}/coverage/metrics`)
-    return handleResponse<QualityMetrics>(res)
+    const res = await fetch(`${API_BASE}/coverage/metrics`);
+    return handleResponse<QualityMetrics>(res);
   },
 
   /**
@@ -771,48 +771,69 @@ export const api = {
   async getActivityTimeline(days?: number): Promise<TimelineEntry[]> {
     const url = days
       ? `${API_BASE}/coverage/timeline?days=${days}`
-      : `${API_BASE}/coverage/timeline`
-    const res = await fetch(url)
-    return handleResponse<TimelineEntry[]>(res)
+      : `${API_BASE}/coverage/timeline`;
+    const res = await fetch(url);
+    return handleResponse<TimelineEntry[]>(res);
   },
 
   // ==========================================================================
   // Regression Methods
   // ==========================================================================
 
-  async saveTestResults(reference: string, results: TestSuiteResponse): Promise<{ path: string; timestamp: string }> {
-    const res = await fetch(`${API_BASE}/regression/save?reference=${encodeURIComponent(reference)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(results),
-    })
-    return handleResponse<{ path: string; timestamp: string }>(res)
+  async saveTestResults(
+    reference: string,
+    results: TestSuiteResponse,
+  ): Promise<{ path: string; timestamp: string }> {
+    const res = await fetch(
+      `${API_BASE}/regression/save?reference=${encodeURIComponent(reference)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(results),
+      },
+    );
+    return handleResponse<{ path: string; timestamp: string }>(res);
   },
 
-  async saveTestBaseline(reference: string, results: TestSuiteResponse): Promise<{ path: string; timestamp: string }> {
-    const res = await fetch(`${API_BASE}/regression/baseline?reference=${encodeURIComponent(reference)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(results),
-    })
-    return handleResponse<{ path: string; timestamp: string }>(res)
+  async saveTestBaseline(
+    reference: string,
+    results: TestSuiteResponse,
+  ): Promise<{ path: string; timestamp: string }> {
+    const res = await fetch(
+      `${API_BASE}/regression/baseline?reference=${encodeURIComponent(reference)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(results),
+      },
+    );
+    return handleResponse<{ path: string; timestamp: string }>(res);
   },
 
-  async compareWithBaseline(reference: string, results: TestSuiteResponse): Promise<RegressionComparison> {
-    const res = await fetch(`${API_BASE}/regression/compare?reference=${encodeURIComponent(reference)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(results),
-    })
-    return handleResponse<RegressionComparison>(res)
+  async compareWithBaseline(
+    reference: string,
+    results: TestSuiteResponse,
+  ): Promise<RegressionComparison> {
+    const res = await fetch(
+      `${API_BASE}/regression/compare?reference=${encodeURIComponent(reference)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(results),
+      },
+    );
+    return handleResponse<RegressionComparison>(res);
   },
 
-  async getTestHistory(reference: string, limit?: number): Promise<TestHistoryRecord[]> {
+  async getTestHistory(
+    reference: string,
+    limit?: number,
+  ): Promise<TestHistoryRecord[]> {
     const url = limit
       ? `${API_BASE}/regression/history/${encodeURIComponent(reference)}?limit=${limit}`
-      : `${API_BASE}/regression/history/${encodeURIComponent(reference)}`
-    const res = await fetch(url)
-    return handleResponse<TestHistoryRecord[]>(res)
+      : `${API_BASE}/regression/history/${encodeURIComponent(reference)}`;
+    const res = await fetch(url);
+    return handleResponse<TestHistoryRecord[]>(res);
   },
 
   // ==========================================================================
@@ -827,7 +848,11 @@ export const api = {
    * @param pattern - Query pattern (default: "holds(X, W)")
    * @returns Diff with only-in-A, only-in-B, shared, and machloket atoms
    */
-  async diffWorlds(worldA: string, worldB: string, pattern?: string): Promise<WorldDiffResponse> {
+  async diffWorlds(
+    worldA: string,
+    worldB: string,
+    pattern?: string,
+  ): Promise<WorldDiffResponse> {
     const res = await fetch(`${API_BASE}/diff/worlds`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -836,9 +861,9 @@ export const api = {
         world_b: worldB,
         pattern: pattern || "holds(X, W)",
       }),
-    })
-    return handleResponse<WorldDiffResponse>(res)
+    });
+    return handleResponse<WorldDiffResponse>(res);
   },
-}
+};
 
-export default api
+export default api;

@@ -1,46 +1,57 @@
-import { ScrollArea } from '@/components/ui/scroll-area'
-import { Input } from '@/components/ui/input'
-import { Search, ChevronDown, FolderOpen, FileText, BarChart3 } from 'lucide-react'
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Input } from "@/components/ui/input";
+import {
+  Search,
+  ChevronDown,
+  FolderOpen,
+  FileText,
+  BarChart3,
+} from "lucide-react";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from '@/components/ui/collapsible'
-import { useState } from 'react'
-import { cn } from '@/lib/utils'
-import { FileExplorer } from './FileExplorer'
-import { SessionsPanel } from './SessionsPanel'
-import { CoverageSummary } from './CoverageSummary'
+} from "@/components/ui/collapsible";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { FileExplorer } from "./FileExplorer";
+import { SessionsPanel } from "./SessionsPanel";
+import { CoverageSummary } from "./CoverageSummary";
 
 interface SectionProps {
-  title: string
-  icon: React.ReactNode
-  children: React.ReactNode
-  defaultOpen?: boolean
+  title: string;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+  defaultOpen?: boolean;
 }
 
 function Section({ title, icon, children, defaultOpen = true }: SectionProps) {
-  const [isOpen, setIsOpen] = useState(defaultOpen)
+  const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <CollapsibleTrigger className="flex items-center gap-2 w-full px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground">
-        <ChevronDown className={cn('size-3 transition-transform', !isOpen && '-rotate-90')} />
+        <ChevronDown
+          className={cn("size-3 transition-transform", !isOpen && "-rotate-90")}
+        />
         {icon}
         <span>{title}</span>
       </CollapsibleTrigger>
       <CollapsibleContent>{children}</CollapsibleContent>
     </Collapsible>
-  )
+  );
 }
 
 interface ExplorerPanelProps {
-  onFileSelect?: (path: string) => void
-  onSessionSelect?: (sessionId: string) => void
+  onFileSelect?: (path: string) => void;
+  onSessionSelect?: (sessionId: string) => void;
 }
 
-export function ExplorerPanel({ onFileSelect, onSessionSelect }: ExplorerPanelProps) {
-  const [searchQuery, setSearchQuery] = useState('')
+export function ExplorerPanel({
+  onFileSelect,
+  onSessionSelect,
+}: ExplorerPanelProps) {
+  const [searchQuery, setSearchQuery] = useState("");
 
   return (
     <div className="h-full flex flex-col">
@@ -66,10 +77,14 @@ export function ExplorerPanel({ onFileSelect, onSessionSelect }: ExplorerPanelPr
           <SessionsPanel onSessionSelect={onSessionSelect} />
         </Section>
 
-        <Section title="Coverage" icon={<BarChart3 className="size-3.5" />} defaultOpen={false}>
+        <Section
+          title="Coverage"
+          icon={<BarChart3 className="size-3.5" />}
+          defaultOpen={false}
+        >
           <CoverageSummary />
         </Section>
       </ScrollArea>
     </div>
-  )
+  );
 }

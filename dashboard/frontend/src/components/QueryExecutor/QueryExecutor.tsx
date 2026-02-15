@@ -7,32 +7,32 @@
  * - File: Select .lp file from artifacts
  */
 
-import { useState, useCallback } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Label } from "@/components/ui/label"
+import { useState, useCallback } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { useWorlds, useQueryMutation } from "@/hooks/useEngine"
-import { useDashboardStore } from "@/stores/dashboardStore"
-import { toast } from "sonner"
-import { Play, FileCode } from "lucide-react"
-import { ResultsDisplay } from "./ResultsDisplay"
-import { FilePicker } from "./FilePicker"
-import type { QueryResponse } from "@/lib/api"
+} from "@/components/ui/select";
+import { useWorlds, useQueryMutation } from "@/hooks/useEngine";
+import { useDashboardStore } from "@/stores/dashboardStore";
+import { toast } from "sonner";
+import { Play, FileCode } from "lucide-react";
+import { ResultsDisplay } from "./ResultsDisplay";
+import { FilePicker } from "./FilePicker";
+import type { QueryResponse } from "@/lib/api";
 
 export interface QueryExecutorProps {
   /** Optional initial query pattern */
-  initialPattern?: string
+  initialPattern?: string;
   /** Optional callback when query completes */
-  onQueryComplete?: (results: QueryResponse) => void
+  onQueryComplete?: (results: QueryResponse) => void;
 }
 
 export function QueryExecutor({
@@ -40,33 +40,34 @@ export function QueryExecutor({
   onQueryComplete,
 }: QueryExecutorProps) {
   // State
-  const [pattern, setPattern] = useState(initialPattern)
+  const [pattern, setPattern] = useState(initialPattern);
   const [selectedFile, setSelectedFile] = useState<{
-    path: string
-    reference: string
-  } | null>(null)
+    path: string;
+    reference: string;
+  } | null>(null);
   const [activeTab, setActiveTab] = useState<"interactive" | "file">(
-    "interactive"
-  )
-  const [executionTime, setExecutionTime] = useState<number | undefined>()
+    "interactive",
+  );
+  const [executionTime, setExecutionTime] = useState<number | undefined>();
 
   // Global state
-  const { currentWorld, setCurrentWorld } = useDashboardStore()
+  const { currentWorld, setCurrentWorld } = useDashboardStore();
 
   // API hooks
-  const { data: worldsData, isLoading: worldsLoading } = useWorlds()
-  const queryMutation = useQueryMutation()
+  const { data: worldsData, isLoading: worldsLoading } = useWorlds();
+  const queryMutation = useQueryMutation();
 
   // Handle query execution
   const handleExecute = useCallback(() => {
-    const queryPattern = activeTab === "interactive" ? pattern : selectedFile?.path
+    const queryPattern =
+      activeTab === "interactive" ? pattern : selectedFile?.path;
 
     if (!queryPattern) {
-      toast.error("Please enter a query pattern or select a file")
-      return
+      toast.error("Please enter a query pattern or select a file");
+      return;
     }
 
-    const startTime = performance.now()
+    const startTime = performance.now();
 
     queryMutation.mutate(
       {
@@ -75,34 +76,41 @@ export function QueryExecutor({
       },
       {
         onSuccess: (data) => {
-          const endTime = performance.now()
-          setExecutionTime(endTime - startTime)
+          const endTime = performance.now();
+          setExecutionTime(endTime - startTime);
           toast.success(
-            `Query returned ${data.count} result${data.count !== 1 ? "s" : ""}`
-          )
-          onQueryComplete?.(data)
+            `Query returned ${data.count} result${data.count !== 1 ? "s" : ""}`,
+          );
+          onQueryComplete?.(data);
         },
         onError: (error) => {
-          setExecutionTime(undefined)
-          toast.error("Query failed", { description: error.message })
+          setExecutionTime(undefined);
+          toast.error("Query failed", { description: error.message });
         },
-      }
-    )
-  }, [activeTab, pattern, selectedFile, currentWorld, queryMutation, onQueryComplete])
+      },
+    );
+  }, [
+    activeTab,
+    pattern,
+    selectedFile,
+    currentWorld,
+    queryMutation,
+    onQueryComplete,
+  ]);
 
   // Handle file selection
   const handleFileSelect = (path: string, reference: string) => {
-    setSelectedFile({ path, reference })
-    setActiveTab("file")
-  }
+    setSelectedFile({ path, reference });
+    setActiveTab("file");
+  };
 
   // Handle Enter key in input
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault()
-      handleExecute()
+      e.preventDefault();
+      handleExecute();
     }
-  }
+  };
 
   return (
     <div className="space-y-4">
@@ -228,7 +236,9 @@ export function QueryExecutor({
         <CardContent>
           <ResultsDisplay
             results={queryMutation.data ?? null}
-            pattern={activeTab === "interactive" ? pattern : selectedFile?.path ?? ""}
+            pattern={
+              activeTab === "interactive" ? pattern : (selectedFile?.path ?? "")
+            }
             executionTime={executionTime}
             isLoading={queryMutation.isPending}
           />
@@ -246,7 +256,7 @@ export function QueryExecutor({
         </Card>
       )}
     </div>
-  )
+  );
 }
 
-export default QueryExecutor
+export default QueryExecutor;

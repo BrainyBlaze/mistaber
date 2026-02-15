@@ -1,20 +1,20 @@
-import { Loader2 } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface LoadingSpinnerProps {
   /** Text shown next to the spinner */
-  label?: string
+  label?: string;
   /** Spinner size variant */
-  size?: "sm" | "md" | "lg"
+  size?: "sm" | "md" | "lg";
   /** Additional className */
-  className?: string
+  className?: string;
 }
 
 const sizeClasses = {
   sm: "size-3.5",
   md: "size-5",
   lg: "size-8",
-} as const
+} as const;
 
 export function LoadingSpinner({
   label,
@@ -31,5 +31,5 @@ export function LoadingSpinner({
       <Loader2 className={cn("animate-spin", sizeClasses[size])} />
       {label && <span className="text-sm">{label}</span>}
     </div>
-  )
+  );
 }

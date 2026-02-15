@@ -5,42 +5,42 @@
  * All settings are persisted to localStorage via zustand/persist.
  */
 
-import { create } from "zustand"
-import { persist } from "zustand/middleware"
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
 
 export interface EditorSettings {
-  fontSize: number
-  tabSize: number
-  wordWrap: boolean
-  minimap: boolean
-  lineNumbers: boolean
+  fontSize: number;
+  tabSize: number;
+  wordWrap: boolean;
+  minimap: boolean;
+  lineNumbers: boolean;
 }
 
 export interface TerminalSettings {
-  fontSize: number
+  fontSize: number;
 }
 
 export interface TestRunnerSettings {
   /** Timeout for .lp file execution (seconds) */
-  lpTimeout: number
+  lpTimeout: number;
   /** Timeout for .py pytest execution (seconds) */
-  pyTimeout: number
+  pyTimeout: number;
 }
 
 export interface SettingsState {
-  editor: EditorSettings
-  terminal: TerminalSettings
-  testRunner: TestRunnerSettings
+  editor: EditorSettings;
+  terminal: TerminalSettings;
+  testRunner: TestRunnerSettings;
 
   // Actions
-  updateEditor: (patch: Partial<EditorSettings>) => void
-  updateTerminal: (patch: Partial<TerminalSettings>) => void
-  updateTestRunner: (patch: Partial<TestRunnerSettings>) => void
-  resetAll: () => void
+  updateEditor: (patch: Partial<EditorSettings>) => void;
+  updateTerminal: (patch: Partial<TerminalSettings>) => void;
+  updateTestRunner: (patch: Partial<TestRunnerSettings>) => void;
+  resetAll: () => void;
 }
 
 // ---------------------------------------------------------------------------
@@ -53,16 +53,16 @@ const DEFAULT_EDITOR: EditorSettings = {
   wordWrap: false,
   minimap: false,
   lineNumbers: true,
-}
+};
 
 const DEFAULT_TERMINAL: TerminalSettings = {
   fontSize: 14,
-}
+};
 
 const DEFAULT_TEST_RUNNER: TestRunnerSettings = {
   lpTimeout: 30,
   pyTimeout: 60,
-}
+};
 
 // ---------------------------------------------------------------------------
 // Store
@@ -93,9 +93,9 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: "mistaber-settings",
-    }
-  )
-)
+    },
+  ),
+);
 
 // Re-export defaults for reset/comparison
-export { DEFAULT_EDITOR, DEFAULT_TERMINAL, DEFAULT_TEST_RUNNER }
+export { DEFAULT_EDITOR, DEFAULT_TERMINAL, DEFAULT_TEST_RUNNER };
