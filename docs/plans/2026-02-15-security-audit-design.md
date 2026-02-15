@@ -9,10 +9,10 @@
 | Severity | Count | Description |
 |----------|-------|-------------|
 | Critical | 3 | JWT default secret, command injection, unauthenticated WebSocket shell |
-| High | 7 | Unauthenticated GraphQL, long token expiry, path traversal, branch name injection |
+| High | 9 | Unauthenticated GraphQL, long token expiry, path traversal, branch name injection, **Mermaid SVG XSS, D3 tooltip XSS** |
 | Medium | 14 | Security headers, CORS, rate limiting, token blacklist, status validation |
 | Low/Info | 2 | Pagination, WebSocket token in query params |
-| **Total** | **26** | |
+| **Total** | **28** | |
 
 ## Round 1: Critical Fixes (Must-Fix Before Public)
 

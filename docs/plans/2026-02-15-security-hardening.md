@@ -1198,7 +1198,116 @@ EOF
 
 ---
 
-### Task 15: Final Verification & Lint
+### Task 15: Frontend XSS — Sanitize Mermaid SVG Output
+
+**Files:**
+- Modify: `dashboard/frontend/src/components/Editor/MarkdownPreview.tsx:30-33`
+- Modify: `dashboard/frontend/package.json` (add dompurify)
+
+**Context:** The `MermaidBlock` component renders mermaid diagrams by assigning `mermaid.render()` output directly to the DOM via unsafe assignment. While mermaid's own renderer performs some sanitization, SVG can still contain event handlers (`onload`, `onerror`) or embedded script elements if the mermaid code is crafted maliciously. Since the mermaid code comes from user-visible markdown files (potentially from session artifacts), this is an XSS vector.
+
+**Step 1: Install DOMPurify**
+
+Run: `cd /home/dev/projects/mistaber/dashboard/frontend && npm install dompurify && npm install -D @types/dompurify`
+
+**Step 2: Sanitize SVG before DOM insertion**
+
+In `MarkdownPreview.tsx`, add DOMPurify import at the top:
+
+```typescript
+import DOMPurify from "dompurify";
+```
+
+Then change the render callback (lines 30-33) to sanitize the SVG output through DOMPurify before assigning it to the container element. Use `DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_TAGS: ["foreignObject"] })` to produce a safe SVG string, then assign that sanitized string to the container.
+
+**Step 3: Run type check**
+
+Run: `cd /home/dev/projects/mistaber/dashboard/frontend && npx tsc --noEmit`
+Expected: No errors
+
+**Step 4: Run frontend tests**
+
+Run: `cd /home/dev/projects/mistaber/dashboard/frontend && npx vitest run`
+Expected: ALL PASS
+
+**Step 5: Commit**
+
+```bash
+git add dashboard/frontend/src/components/Editor/MarkdownPreview.tsx dashboard/frontend/package.json dashboard/frontend/package-lock.json
+git commit -m "$(cat <<'EOF'
+fix(security): sanitize mermaid SVG output with DOMPurify
+
+Prevent XSS via crafted mermaid diagrams by sanitizing the rendered
+SVG through DOMPurify before DOM insertion.
+EOF
+)"
+```
+
+---
+
+### Task 16: Frontend XSS — Escape D3 Tooltip Content
+
+**Files:**
+- Modify: `dashboard/frontend/src/components/ontology-visualizer/ForceGraph.tsx:260-270`
+
+**Context:** The ontology graph tooltip uses D3's `.html()` method to render node labels, Hebrew names, and encoding notes. D3's `.html()` does NOT escape HTML entities. While the data originates from the backend (YAML files), a compromised or malicious encoding note could contain script payloads.
+
+**Step 1: Replace `.html()` with safe DOM construction**
+
+Change the tooltip rendering (lines 260-270). Replace the D3 `.html(interpolatedString)` call with safe DOM construction using D3's `.text()` (which auto-escapes) and `.append()` (which creates DOM elements safely):
+
+```typescript
+if (note || hebrew) {
+  tooltip.selectAll("*").remove();
+  tooltip.text("");
+  tooltip.append("strong").text(d.label);
+  if (hebrew)
+    tooltip
+      .append("span")
+      .style("opacity", "0.7")
+      .text(` (${hebrew})`);
+  if (note) {
+    tooltip.append("br");
+    tooltip
+      .append("span")
+      .style("opacity", "0.8")
+      .style("font-style", "italic")
+      .text(note);
+  }
+  tooltip
+    .style("left", `${event.offsetX + 12}px`)
+    .style("top", `${event.offsetY - 10}px`)
+    .style("opacity", "1");
+}
+```
+
+**Step 2: Run type check**
+
+Run: `cd /home/dev/projects/mistaber/dashboard/frontend && npx tsc --noEmit`
+Expected: No errors
+
+**Step 3: Run frontend tests**
+
+Run: `cd /home/dev/projects/mistaber/dashboard/frontend && npx vitest run`
+Expected: ALL PASS
+
+**Step 4: Commit**
+
+```bash
+git add dashboard/frontend/src/components/ontology-visualizer/ForceGraph.tsx
+git commit -m "$(cat <<'EOF'
+fix(security): escape D3 tooltip content to prevent XSS
+
+Replace D3 .html() with .text() and .append() for tooltip rendering
+in the ontology graph. Prevents XSS via crafted encoding notes or
+Hebrew names containing HTML payloads.
+EOF
+)"
+```
+
+---
+
+### Task 17: Final Verification & Lint
 
 **Step 1: Run full backend test suite**
 
@@ -1250,6 +1359,10 @@ After all tasks are complete, verify each finding is addressed:
 - [ ] Session test filenames validated
 - [ ] DB echo disabled for PostgreSQL
 
+### Round 2 (High) — Frontend
+- [ ] Mermaid SVG sanitized with DOMPurify before DOM insertion
+- [ ] D3 tooltip uses `.text()` / `.append()` instead of `.html()`
+
 ### Round 3 (Defense-in-Depth)
 - [ ] ASP query input validated (length, variables, directives)
 - [ ] Checkpoint status transitions enforced
@@ -1257,7 +1370,7 @@ After all tasks are complete, verify each finding is addressed:
 
 ### Not Vulnerable (confirmed)
 - [ ] SQL injection: SQLAlchemy ORM only (zero raw SQL)
-- [ ] XSS: React JSX auto-escaping, zero unsafe HTML APIs
+- [ ] XSS (general): React JSX auto-escaping covers all components except Mermaid/D3 (fixed above)
 - [ ] Password storage: bcrypt with auto-salt
 - [ ] CSRF: Not applicable (Bearer token auth)
 
