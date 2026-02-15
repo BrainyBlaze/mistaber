@@ -18,6 +18,7 @@ from app.api.session_state import router as session_state_router
 from app.db.database import AsyncSessionLocal
 from app.graphql.schema import schema
 from app.middleware.rate_limit import GraphQLRateLimitMiddleware
+from app.middleware.security_headers import SecurityHeadersMiddleware
 from app.services.auth_service import get_user_from_token
 from app.services.session_service import SessionService
 from app.services.terminal_manager import terminal_manager
@@ -65,6 +66,9 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# Security headers middleware (outermost — runs on every response)
+app.add_middleware(SecurityHeadersMiddleware)
+
 # Rate limiting middleware (added before CORS so it runs first)
 app.add_middleware(GraphQLRateLimitMiddleware)
 
@@ -86,8 +90,9 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
+    max_age=3600,
 )
 
 # Mount REST API router for agent hooks/skills
