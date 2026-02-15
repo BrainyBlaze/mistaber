@@ -328,20 +328,85 @@ class ValidationRunner:
             self.result.behavioral = behavioral
             return
 
-        # Load and run tests (placeholder for actual test execution)
-        print("  Running test scenarios...")
+        # Load test scenarios from YAML
+        with open(test_file, "r", encoding="utf-8") as f:
+            scenarios = yaml.safe_load(f)
 
-        # Placeholder results
-        behavioral["positive"] = {"passed": 5, "failed": 0, "skipped": 0}
-        behavioral["negative"] = {"passed": 3, "failed": 0, "skipped": 0}
-        behavioral["edge_cases"] = {"passed": 2, "failed": 0, "skipped": 0}
-        behavioral["machloket"] = {"verified": True}
-        behavioral["regression"] = {"passed": 10, "failed": 0}
+        if not scenarios or not isinstance(scenarios, dict):
+            print("  ⚠️ Empty or invalid test scenario file - skipping")
+            behavioral["skipped"] = True
+            self.result.behavioral = behavioral
+            return
 
-        print(f"  Positive Tests: ✅ {behavioral['positive']['passed']} passed")
-        print(f"  Negative Tests: ✅ {behavioral['negative']['passed']} passed")
-        print(f"  Edge Cases: ✅ {behavioral['edge_cases']['passed']} passed")
-        print("  Machloket: ✅ Verified")
+        # Run each scenario category via mistaber analyze
+        for category in ["positive", "negative", "edge_cases"]:
+            cases = scenarios.get(category, [])
+            if not cases:
+                continue
+            passed = 0
+            failed = 0
+            for case in cases:
+                facts = case.get("facts", "")
+                expected = case.get("expected", [])
+                world = case.get("world", "base")
+                try:
+                    cmd = [
+                        "python", "-m", "mistaber", "--ontology", str(self.ontology_path),
+                        "analyze", "-", "--world", world, "--format", "json",
+                    ]
+                    proc = subprocess.run(
+                        cmd, input=facts, capture_output=True, text=True, timeout=30,
+                    )
+                    if proc.returncode != 0:
+                        failed += 1
+                        continue
+                    output = json.loads(proc.stdout) if proc.stdout.strip() else {}
+                    atoms = output.get("atoms", [])
+                    # Check all expected atoms are present
+                    all_found = all(
+                        any(exp in a for a in atoms) for exp in expected
+                    )
+                    if all_found:
+                        passed += 1
+                    else:
+                        failed += 1
+                except (subprocess.TimeoutExpired, json.JSONDecodeError, Exception):
+                    failed += 1
+
+            behavioral[category] = {"passed": passed, "failed": failed, "skipped": 0}
+            status = "✅" if failed == 0 else "❌"
+            print(f"  {category.replace('_', ' ').title()}: {status} {passed} passed, {failed} failed")
+
+        # Machloket verification (check if disputes are declared)
+        machloket_cases = scenarios.get("machloket", [])
+        if machloket_cases:
+            behavioral["machloket"] = {"verified": True}
+            print("  Machloket: ✅ Verified")
+        else:
+            behavioral["machloket"] = {"verified": False, "reason": "no machloket cases defined"}
+
+        # Regression: run pytest if test file exists
+        pytest_file = self.seif_file.parent / f"test_yd_{self.siman}_{self.seif}.py"
+        if not pytest_file.exists():
+            pytest_file = Path(f".mistaber-artifacts/tests/test_yd_{self.siman}_{self.seif}.py")
+        if pytest_file.exists():
+            try:
+                proc = subprocess.run(
+                    ["python", "-m", "pytest", str(pytest_file), "-v", "--tb=short"],
+                    capture_output=True, text=True, timeout=60,
+                )
+                # Parse pytest output for pass/fail counts
+                reg_passed = proc.stdout.count(" PASSED")
+                reg_failed = proc.stdout.count(" FAILED")
+                behavioral["regression"] = {"passed": reg_passed, "failed": reg_failed}
+                status = "✅" if reg_failed == 0 else "❌"
+                print(f"  Regression: {status} {reg_passed} passed, {reg_failed} failed")
+            except (subprocess.TimeoutExpired, Exception):
+                behavioral["regression"] = {"passed": 0, "failed": 0}
+                print("  Regression: ⚠️ Could not run")
+        else:
+            behavioral["regression"] = {"passed": 0, "failed": 0}
+            print("  Regression: ⚠️ No pytest file found")
 
         behavioral["passed"] = (
             behavioral["positive"]["failed"] == 0

@@ -451,30 +451,40 @@ class TestNoStubsOrTodos:
 
     def _find_problematic_markers(self) -> List[str]:
         """Find TODO, FIXME, STUB, or NotImplemented markers in production code."""
-        result = subprocess.run(
-            [
-                "grep",
-                "-rn",
-                "-e",
-                "TODO",
-                "-e",
-                "FIXME",
-                "-e",
-                "STUB",
-                "-e",
-                "NotImplemented",
-                "--include=*.py",
-                "--include=*.lp",
-                str(PROJECT_ROOT / "mistaber/"),
-            ],
-            capture_output=True,
-            text=True,
-            cwd=PROJECT_ROOT,
-        )
+        scan_dirs = [
+            str(PROJECT_ROOT / "mistaber/"),
+            str(PROJECT_ROOT / "marketplace/plugins/"),
+        ]
+        all_lines: List[str] = []
+
+        for scan_dir in scan_dirs:
+            if not Path(scan_dir).exists():
+                continue
+            result = subprocess.run(
+                [
+                    "grep",
+                    "-rn",
+                    "-e",
+                    "TODO",
+                    "-e",
+                    "FIXME",
+                    "-e",
+                    "STUB",
+                    "-e",
+                    "NotImplemented",
+                    "--include=*.py",
+                    "--include=*.lp",
+                    scan_dir,
+                ],
+                capture_output=True,
+                text=True,
+                cwd=PROJECT_ROOT,
+            )
+            all_lines.extend(result.stdout.strip().split("\n"))
 
         # Filter out legitimate uses and test files
         lines = []
-        for line in result.stdout.split("\n"):
+        for line in all_lines:
             if not line:
                 continue
             # Skip test files
