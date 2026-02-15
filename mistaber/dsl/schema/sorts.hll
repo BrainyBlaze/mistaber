@@ -41,9 +41,10 @@
 @sort(integer, classification, "Numeric values")
 @sort(policy_type, classification, "Policy setting categories")
 @sort(policy_value, classification, "Policy setting values")
+@sort(safek_resolution, classification, "Resolution direction for safek (doubt)")
 
 % ============================================================================
-% ENUMERATION DECLARATIONS (11 enums)
+% ENUMERATION DECLARATIONS (12 enums)
 % ============================================================================
 
 @enum(food_category, [maakhal, basar, chalav, parve, beheima, chaya, of, dag, mashkeh, tavlin, yayin, dagan, yerek, peri, ofeh])
@@ -52,12 +53,13 @@
 @enum(temp_status, [tzonen, cham, roteiach])
 @enum(kli_status, [kli_rishon, kli_sheni, kli_shlishi, iruy])
 @enum(madrega_type, [d_oraita, d_rabanan, minhag, chumra])
-@enum(status_type, [assur, mutar, chiyuv, reshut, mitzvah, sakanah])
+@enum(status_type, [assur, mutar, chiyuv, reshut, mitzvah, sakanah, forbidden])
 @enum(stringency_level, [lechatchila, bediavad])
 @enum(shiur_type, [k_zayit, k_beitza, shishim, mashehu, rov, noten_taam])
 @enum(context, [ctx_normal, ctx_hefsed, ctx_shaat_hadchak, ctx_choleh, ctx_pikuach_nefesh])
-@enum(policy_type, [minhag_region, chumra_level, safek_treatment, shiur_standard, bitul_threshold])
-@enum(policy_value, [ashkenaz, sefard, teiman, frankfurt, chazon_ish, meikil, beinoni, machmir, lechumra, lekula, chazon_ish_shiurim, gra_shiurim, shishim, shishim_lechol, miyut])
+@enum(policy_type, [safek_issur, shiur_system, minhag_region, shaat_hadchak, hefsed_merubeh])
+@enum(policy_value, [strict, lenient, chazon_ish, rav_chaim_naeh, ashkenaz, sepharad, teiman, applies, not_applies, ashkenaz_litvish, ashkenaz_russian, sefardi_edot_hamizrach])
+@enum(safek_resolution, [l_chumra, l_kula])
 
 % ============================================================================
 % SORT-MEMBERSHIP PREDICATE DECLARATIONS (13 predicates)
@@ -89,6 +91,28 @@
 @declare(stringency_level, [stringency_level], hebrew="רמת_חומרה", english="Value is a stringency level", cwa=true)
 @declare(policy_type, [policy_type], hebrew="סוג_מדיניות", english="Value is a policy type", cwa=true)
 @declare(policy_value, [policy_type, policy_value], hebrew="ערך_מדיניות", english="Valid policy value for a given policy type", cwa=true)
+
+% ============================================================================
+% ENUM MEMBERSHIP PREDICATES (arity-1 declarations for sort-membership facts)
+% ============================================================================
+
+@declare(action_type, [action_type], hebrew="סוג_פעולה", english="Action type enum member", cwa=true)
+@declare(issur_type, [issur_type], hebrew="סוג_איסור", english="Issur type enum member", cwa=true)
+@declare(temp_status, [temp_status], hebrew="מעמד_חום", english="Temperature status enum member", cwa=true)
+@declare(kli_status, [kli_status], hebrew="מעמד_כלי", english="Vessel status enum member", cwa=true)
+@declare(status, [status_type], hebrew="סטטוס", english="Status type enum member", cwa=true)
+@declare(shiur_type, [shiur_type], hebrew="סוג_שיעור", english="Shiur type enum member", cwa=true)
+@declare(context_type, [context], hebrew="סוג_הקשר", english="Context type enum member", cwa=true)
+
+% ============================================================================
+% SORT-MEMBERSHIP PREDICATES FOR INFRASTRUCTURE SORTS
+% ============================================================================
+
+@declare(food, [food], hebrew="מאכל", english="Food entity (alias for is_food)", cwa=true)
+@declare(mixture, [mixture], hebrew="תערובת", english="Mixture entity (alias for is_mixture)", cwa=true)
+@declare(vessel, [vessel], hebrew="כלי", english="Vessel entity (alias for is_vessel)", cwa=true)
+@declare(contains, [mixture, food], hebrew="מכיל", english="Mixture contains food component", cwa=true)
+@declare(time_point, [time_point], hebrew="נקודת_זמן", english="Time point entity membership", cwa=true)
 
 % ============================================================================
 % FOOD CATEGORY FACTS (ASP runtime data)

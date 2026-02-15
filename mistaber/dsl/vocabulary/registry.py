@@ -38,6 +38,14 @@ class Predicate:
         mandatory: Whether this predicate must be specified (optional)
         derived: Whether this predicate is derived from others (optional)
         note: Additional documentation (optional)
+        safe_negation: Explicit exception for OWA predicates where negation-as-failure
+            is architecturally intentional and safe. Does NOT change CWA semantics —
+            the predicate remains open-world. It only suppresses the type checker
+            warning for ``not pred(...)`` usage. Each use must be justified: the
+            predicate's absence in a world must have a well-defined closed meaning
+            (e.g., "world didn't address this topic") rather than representing
+            genuine epistemic uncertainty. Requires review — this is a targeted
+            waiver, not a blanket escape hatch.
     """
 
     name: str
@@ -49,6 +57,7 @@ class Predicate:
     mandatory: bool = False
     derived: bool = False
     note: Optional[str] = None
+    safe_negation: bool = False
 
 
 class PredicateRegistry:
@@ -108,6 +117,7 @@ class PredicateRegistry:
                     mandatory=pred_data.get("mandatory", False),
                     derived=pred_data.get("derived", False),
                     note=pred_data.get("note"),
+                    safe_negation=pred_data.get("safe_negation", False),
                 )
                 registry._predicates[predicate.name] = predicate
 
@@ -201,6 +211,26 @@ class PredicateRegistry:
         if pred is None:
             return False
         return not pred.cwa
+
+    def is_unsafe_owa_negation(self, name: str) -> bool:
+        """Check if negating this predicate is potentially unsafe.
+
+        Returns True for OWA predicates that have NOT been marked
+        safe_negation=true. Predicates like asserts/endorses are OWA
+        but their negation is architecturally safe (e.g., "world didn't
+        explicitly state this" is a valid closed-world check within
+        that world's own assertions).
+
+        Args:
+            name: Predicate name
+
+        Returns:
+            True if OWA and negation is not marked safe
+        """
+        pred = self.get_predicate(name)
+        if pred is None:
+            return False
+        return not pred.cwa and not pred.safe_negation
 
     def get_sorts(self) -> List[str]:
         """Get list of all sort names.

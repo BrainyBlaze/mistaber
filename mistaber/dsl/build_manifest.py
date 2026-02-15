@@ -36,6 +36,7 @@ class ManifestPredicate:
     mandatory: bool = False
     derived: bool = False
     note: Optional[str] = None
+    safe_negation: bool = False
     source_file: str = ""
 
 
@@ -188,6 +189,7 @@ class BuildManifest:
             mandatory=decl.kwargs.get("mandatory", False),
             derived=decl.kwargs.get("derived", False),
             note=decl.kwargs.get("note"),
+            safe_negation=decl.kwargs.get("safe_negation", False),
             source_file=source_file,
         )
 

@@ -4,9 +4,8 @@
 % PREDICATE DECLARATIONS
 % ============================================================================
 
-@declare(shiur_type, [food, shiur_type], hebrew="סוג_שיעור", english="Measurement type classification", cwa=true, note="Use shiur_type(F, k_zayit), shiur_type(F, k_beitza), etc.")
 @declare(has_shiur, [food, shiur_type, quantity], hebrew="יש_שיעור", english="Food has specific measurement amount", cwa=true)
-@declare(ratio, [mixture, food, integer], hebrew="יחס", english="Ratio of component to mixture", cwa=true)
+@declare(ratio, [mixture, integer], hebrew="יחס", english="Ratio of component to mixture", cwa=true)
 @declare(shiur, [food, shiur_type, quantity], hebrew="שיעור", english="Food has a specific measurement amount for a shiur type", cwa=true)
 @declare(shiur_value, [shiur_type, integer, posek], hebrew="ערך_שיעור", english="Measurement value according to a halachic authority", cwa=true)
 @declare(nullified, [mixture], hebrew="בטל", english="Mixture component is nullified by ratio", cwa=false, derived=true)

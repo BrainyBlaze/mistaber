@@ -36,6 +36,7 @@ domain(condition, classification).
 domain(integer, classification).
 domain(policy_type, classification).
 domain(policy_value, classification).
+domain(safek_resolution, classification).
 domain(holding_strength_level, classification).
 domain(annotation_tag, meta).
 domain(dispute_topic, meta).
@@ -76,6 +77,7 @@ sort_info(condition, classification, "Boolean conditions (Reserved for Phase 2)"
 sort_info(integer, classification, "Numeric values").
 sort_info(policy_type, classification, "Policy setting categories").
 sort_info(policy_value, classification, "Policy setting values").
+sort_info(safek_resolution, classification, "Resolution direction for safek (doubt)").
 sort_info(holding_strength_level, classification, "Strength levels for holdings (strong, moderate, weak)").
 sort_info(annotation_tag, meta, "Tag describing an annotation or textual note on a rule").
 sort_info(dispute_topic, meta, "Topic identifier for a dispute between commentators").
@@ -101,6 +103,7 @@ enum_type(shiur_type).
 enum_type(context).
 enum_type(policy_type).
 enum_type(policy_value).
+enum_type(safek_resolution).
 enum_type(holding_strength_level).
 enum_type(waiting_mode_value).
 
@@ -149,6 +152,7 @@ enum_value(status_type, chiyuv).
 enum_value(status_type, reshut).
 enum_value(status_type, mitzvah).
 enum_value(status_type, sakanah).
+enum_value(status_type, forbidden).
 enum_value(stringency_level, lechatchila).
 enum_value(stringency_level, bediavad).
 enum_value(shiur_type, k_zayit).
@@ -162,26 +166,25 @@ enum_value(context, ctx_hefsed).
 enum_value(context, ctx_shaat_hadchak).
 enum_value(context, ctx_choleh).
 enum_value(context, ctx_pikuach_nefesh).
+enum_value(policy_type, safek_issur).
+enum_value(policy_type, shiur_system).
 enum_value(policy_type, minhag_region).
-enum_value(policy_type, chumra_level).
-enum_value(policy_type, safek_treatment).
-enum_value(policy_type, shiur_standard).
-enum_value(policy_type, bitul_threshold).
-enum_value(policy_value, ashkenaz).
-enum_value(policy_value, sefard).
-enum_value(policy_value, teiman).
-enum_value(policy_value, frankfurt).
+enum_value(policy_type, shaat_hadchak).
+enum_value(policy_type, hefsed_merubeh).
+enum_value(policy_value, strict).
+enum_value(policy_value, lenient).
 enum_value(policy_value, chazon_ish).
-enum_value(policy_value, meikil).
-enum_value(policy_value, beinoni).
-enum_value(policy_value, machmir).
-enum_value(policy_value, lechumra).
-enum_value(policy_value, lekula).
-enum_value(policy_value, chazon_ish_shiurim).
-enum_value(policy_value, gra_shiurim).
-enum_value(policy_value, shishim).
-enum_value(policy_value, shishim_lechol).
-enum_value(policy_value, miyut).
+enum_value(policy_value, rav_chaim_naeh).
+enum_value(policy_value, ashkenaz).
+enum_value(policy_value, sepharad).
+enum_value(policy_value, teiman).
+enum_value(policy_value, applies).
+enum_value(policy_value, not_applies).
+enum_value(policy_value, ashkenaz_litvish).
+enum_value(policy_value, ashkenaz_russian).
+enum_value(policy_value, sefardi_edot_hamizrach).
+enum_value(safek_resolution, l_chumra).
+enum_value(safek_resolution, l_kula).
 enum_value(holding_strength_level, strong).
 enum_value(holding_strength_level, moderate).
 enum_value(holding_strength_level, weak).
@@ -190,6 +193,9 @@ enum_value(waiting_mode_value, meal_based).
 
 %% Predicate definitions
 %% predicate_def(Name, Arity, CWA, Description)
+predicate_def(has_contents, 1, true, "Mixture contains at least one food item").
+predicate_def(has_makor, 1, true, "Rule has at least one source citation").
+predicate_def(has_scope, 1, true, "Rule is scoped to at least one world").
 predicate_def(is_food, 1, true, "Entity is a food item").
 predicate_def(is_vessel, 1, true, "Entity is a vessel").
 predicate_def(is_mixture, 1, true, "Entity is a mixture").
@@ -203,23 +209,55 @@ predicate_def(min_of, 1, true, "Food derives from bird").
 predicate_def(min_dag, 1, true, "Food derives from fish").
 predicate_def(is_mashkeh, 1, true, "Food is a liquid").
 predicate_def(is_tavlin, 1, true, "Food is a spice/seasoning").
-predicate_def(context_type, 2, true, "Situational context classification").
+predicate_def(food_category, 1, true, "Value is a food category").
+predicate_def(subcategory, 2, true, "First category is a subcategory of second").
+predicate_def(subcategory_of, 2, true, "Transitive subcategory relationship").
+predicate_def(madrega_type, 1, true, "Value is a madrega (obligation level) type").
+predicate_def(stronger, 2, true, "First madrega level is stronger than second").
+predicate_def(stringency_level, 1, true, "Value is a stringency level").
+predicate_def(policy_type, 1, true, "Value is a policy type").
+predicate_def(policy_value, 2, true, "Valid policy value for a given policy type").
+predicate_def(action_type, 1, true, "Action type enum member").
+predicate_def(issur_type, 1, true, "Issur type enum member").
+predicate_def(temp_status, 1, true, "Temperature status enum member").
+predicate_def(kli_status, 1, true, "Vessel status enum member").
+predicate_def(status, 1, true, "Status type enum member").
+predicate_def(shiur_type, 1, true, "Shiur type enum member").
+predicate_def(context_type, 1, true, "Context type enum member").
+predicate_def(food, 1, true, "Food entity (alias for is_food)").
+predicate_def(mixture, 1, true, "Mixture entity (alias for is_mixture)").
+predicate_def(vessel, 1, true, "Vessel entity (alias for is_vessel)").
+predicate_def(contains, 2, true, "Mixture contains food component").
+predicate_def(time_point, 1, true, "Time point entity membership").
 predicate_def(makor, 2, true, "Source citation for assertion").
 predicate_def(cites, 2, true, "Rule cites source").
-predicate_def(issur_type, 2, true, "Food has prohibition type").
+predicate_def(context, 1, true, "A defined situational context").
+predicate_def(more_lenient_context, 2, true, "First context is more lenient than second").
+predicate_def(more_lenient_transitive, 2, true, "Transitive closure of context leniency ordering").
+predicate_def(context_applies, 1, true, "Context condition is currently met").
+predicate_def(hefsed_condition_met, 0, false, "External hefsed condition is currently met").
+predicate_def(shaat_hadchak_condition_met, 0, false, "External shaat hadchak condition is currently met").
 predicate_def(issur_achiila, 1, false, "Food has eating prohibition").
 predicate_def(issur_hanaah, 1, false, "Food has benefit prohibition").
+predicate_def(implies_issur, 2, true, "One prohibition type implies another").
+predicate_def(issur_to_action, 2, true, "Maps prohibition type to action type").
 predicate_def(madrega, 2, true, "Prohibition level (d'oraita, d'rabanan, etc.)").
 predicate_def(is_d_oraita, 1, false, "Biblical-level prohibition").
 predicate_def(is_d_rabanan, 1, false, "Rabbinic-level prohibition").
 predicate_def(is_minhag, 1, false, "Customary practice").
 predicate_def(is_chumra, 1, false, "Stringency beyond requirement").
-predicate_def(shiur_type, 2, true, "Measurement type classification").
+predicate_def(stronger_transitive, 2, true, "Transitive closure of madrega strength ordering").
+predicate_def(rule_madrega_stronger, 2, true, "First rule has a stronger madrega than second").
+predicate_def(default_madrega, 2, true, "Default madrega assigned when none is explicit").
 predicate_def(has_shiur, 3, true, "Food has specific measurement amount").
-predicate_def(ratio, 3, true, "Ratio of component to mixture").
+predicate_def(ratio, 2, true, "Ratio of component to mixture").
+predicate_def(shiur, 3, true, "Food has a specific measurement amount for a shiur type").
+predicate_def(shiur_value, 3, true, "Measurement value according to a halachic authority").
+predicate_def(nullified, 1, false, "Mixture component is nullified by ratio").
+predicate_def(above_shiur, 2, false, "Food amount exceeds the required measurement").
+predicate_def(below_shiur, 2, false, "Food amount is below the required measurement").
 predicate_def(is_kosher, 1, false, "Food is inherently kosher").
 predicate_def(is_treif, 1, false, "Food is inherently non-kosher").
-predicate_def(status, 2, false, "Normative status classification").
 predicate_def(assur, 1, false, "Prohibited").
 predicate_def(mutar, 1, false, "Permitted").
 predicate_def(chiyuv, 1, false, "Obligatory").
@@ -229,50 +267,110 @@ predicate_def(sakanah, 1, false, "Dangerous (medical/safety)").
 predicate_def(stringency, 2, true, "Application stringency level").
 predicate_def(lechatchila, 1, false, "Initially/ab initio permissible").
 predicate_def(bediavad, 1, false, "Post facto permissible").
-predicate_def(permitted, 1, false, "Food is permitted for consumption").
-predicate_def(forbidden, 1, false, "Food is forbidden for consumption").
+predicate_def(permitted, 4, false, "Food is permitted for consumption in world/context").
+predicate_def(forbidden, 4, false, "Food is forbidden for consumption in world/context").
 predicate_def(requires_bedika, 1, false, "Requires inspection").
 predicate_def(requires_sheilah, 1, false, "Requires consultation with authority").
-predicate_def(kli_status, 2, true, "Vessel status (rishon, sheni, shlishi)").
+predicate_def(has_bediavad_heter, 4, false, "Bediavad leniency exists for the combination").
+predicate_def(has_sakanah_status, 1, false, "Food has a sakanah (danger) status").
+predicate_def(permitted_bediavad, 4, false, "Permitted post facto despite initial prohibition").
+predicate_def(status_conflict, 3, false, "Food has conflicting status classifications").
+predicate_def(vessel_status, 2, true, "Vessel kli status classification").
 predicate_def(kli_rishon, 1, false, "Primary cooking vessel").
 predicate_def(kli_sheni, 1, false, "Secondary vessel (poured into)").
 predicate_def(kli_shlishi, 1, false, "Tertiary vessel").
 predicate_def(in_vessel, 2, true, "Food is contained in vessel").
 predicate_def(absorbed_in_vessel, 2, false, "Food absorbed into vessel walls").
-predicate_def(temp_status, 2, true, "Temperature status classification").
+predicate_def(temperature, 2, true, "Food temperature classification").
 predicate_def(is_tzonen, 1, false, "Cold/room temperature").
 predicate_def(is_cham, 1, false, "Hot (yad soledet bo)").
 predicate_def(is_roteiach, 1, false, "Boiling/actively cooking").
 predicate_def(mixed_with, 3, true, "Two foods mixed to form mixture").
 predicate_def(noten_taam, 2, false, "First food imparts taste to second").
-predicate_def(action_type, 2, true, "Action type classification").
+predicate_def(action_classification, 2, true, "Action type classification").
 predicate_def(performed, 3, true, "Agent performed action on food").
 predicate_def(achiila, 2, true, "Eating action").
 predicate_def(bishul, 3, true, "Cooking one food with another").
 predicate_def(hanaah, 2, true, "Deriving benefit").
+predicate_def(mixture_contains_basar, 1, true, "Mixture contains a meat component").
+predicate_def(mixture_contains_chalav, 1, true, "Mixture contains a dairy component").
+predicate_def(mixture_is_basar_bechalav, 1, true, "Mixture is a meat-dairy combination").
+predicate_def(known_food_type, 1, true, "Food has a known type classification").
+predicate_def(classification_unknown, 1, false, "Food has no known type classification").
 predicate_def(before, 2, false, "Temporal ordering relation").
 predicate_def(during, 2, true, "Action occurs at time").
 predicate_def(at_time, 2, false, "Food state at specific time").
+predicate_def(ben_yomo, 1, false, "Vessel was used within 24 hours").
+predicate_def(eino_ben_yomo, 1, false, "Vessel was not used within 24 hours").
+predicate_def(kavush_complete, 2, false, "Soaking for 24 hours is complete (kavush k'mevushal)").
+predicate_def(pagum, 1, false, "Vessel taste is degraded (noten taam lifgam)").
+predicate_def(not_pagum, 1, false, "Vessel taste is not degraded").
+predicate_def(yad_soledet_threshold, 1, true, "Temperature threshold for yad soledet bo").
+predicate_def(is_yad_soledet, 1, false, "Food is at yad soledet bo temperature").
+predicate_def(hours_since_use, 2, true, "Hours since vessel was last used").
+predicate_def(soaking, 2, true, "Food is soaking in vessel").
+predicate_def(hours_soaking, 3, true, "Hours food has been soaking in vessel").
+predicate_def(temperature_celsius, 2, true, "Temperature of food in Celsius").
+predicate_def(used_with_davar_charif, 1, false, "Vessel was used with a sharp/pungent food").
+predicate_def(safek_policy, 3, true, "Default safek resolution policy per world and madrega").
+predicate_def(minhag_region, 2, true, "Regional minhag tradition of a halachic world").
+predicate_def(mb_waiting_hours, 1, true, "Required waiting hours between meat and dairy per Mishnah Berurah").
+predicate_def(world, 1, true, "World entity membership").
+predicate_def(asserts, 2, false, "World asserts a proposition").
+predicate_def(holds, 2, false, "Proposition holds in world").
+predicate_def(holds_via, 3, false, "Proposition holds via a specific mode").
+predicate_def(endorses, 2, false, "World endorses inherited proposition").
+predicate_def(override, 3, false, "World overrides a proposition with replacement").
+predicate_def(inherits, 2, false, "World inheritance relation").
+predicate_def(machloket, 4, false, "Dispute between worlds on topic").
 predicate_def(accessible, 2, false, "Modal accessibility relation").
 predicate_def(actual_world, 1, true, "Designated actual world").
 predicate_def(holds_in, 2, false, "Predicate holds in specific world").
 predicate_def(policy_setting, 2, true, "System policy configuration").
 predicate_def(follows_shitah, 1, true, "System follows opinion of posek").
+predicate_def(holding_strength, 3, true, "Strength level of a holding in a world").
+predicate_def(inheritance_source, 3, false, "Traces a proposition back to the world that originated it").
+predicate_def(overridden, 2, true, "Proposition is overridden in a world").
+predicate_def(accessible_transitive, 2, false, "Transitive closure of world accessibility").
+predicate_def(requires_shishim_bitul, 1, true, "Mixture requires sixty-fold bitul for nullification").
+predicate_def(is_treifa, 1, false, "Food is non-kosher (treifa)").
+predicate_def(no_bb_issur, 1, false, "Mixture has no basar bechalav prohibition").
 predicate_def(commentator, 1, true, "Named commentator on the Shulchan Aruch").
 predicate_def(interprets, 2, true, "Commentator interprets an authority's rulings").
 predicate_def(interpretation, 3, false, "Commentator's interpretation of a rule").
 predicate_def(effective_interpretation, 3, false, "Effective interpretation after conflict resolution").
 predicate_def(interpretation_precedence, 3, true, "Precedence rank of commentator for an authority").
+predicate_def(effective_precedence, 3, false, "Effective precedence after considering config overrides").
+predicate_def(superseded_interpretation, 3, true, "Interpretation superseded by higher-precedence commentator").
+predicate_def(conflicts, 2, false, "Two interpretation actions conflict with each other").
+predicate_def(config_interp_precedence, 2, true, "Config override for commentator precedence").
+predicate_def(restricts_scope, 3, false, "Commentator restricts scope of a rule").
+predicate_def(adds_condition, 3, false, "Commentator adds condition to rule").
+predicate_def(removes_condition, 3, false, "Commentator removes condition from rule").
+predicate_def(expands_scope, 3, false, "Commentator expands scope of rule").
 predicate_def(policy, 3, false, "Effective policy for world+type").
 predicate_def(policy_global_type, 1, true, "Policy type that must be uniform across all worlds").
 predicate_def(bitul_threshold, 1, false, "Bitul ratio threshold from shiur system").
+predicate_def(has_policy_override, 2, true, "World has an explicit policy override for a given type").
+predicate_def(policy_derived, 3, false, "Intermediate derived policy before validation").
+predicate_def(config_policy, 2, true, "Runtime-global policy defaults injected from Python").
+predicate_def(policy_override, 3, true, "Per-world policy override for scenarios").
+predicate_def(rule, 1, true, "Rule entity membership").
+predicate_def(scope, 2, true, "Rule is scoped to world").
 predicate_def(ancestor, 2, false, "Transitive closure of world accessibility").
 predicate_def(active_in_world, 2, false, "Rule is active (not overridden) in world").
-predicate_def(overridden_in, 2, false, "Rule is overridden in world").
+predicate_def(overridden_in, 2, true, "Rule is overridden in world").
 predicate_def(conflict, 2, false, "Diamond inheritance conflict detected").
 predicate_def(has_resolution, 2, false, "Diamond conflict has priority resolution").
 predicate_def(derives_in_world, 2, false, "Conclusion derived in specific world").
 predicate_def(priority_winner, 2, false, "Rule wins priority resolution in world").
+predicate_def(active_override, 4, false, "Override relationship is active between child and parent rule in world").
+predicate_def(override_applies, 4, false, "Override condition is satisfied for rule pair in world").
+predicate_def(overrides, 4, false, "Child rule overrides parent rule in world with condition").
+predicate_def(condition_holds, 1, false, "Override condition is satisfied").
+predicate_def(priority, 3, false, "First world has priority over second in context of third").
+predicate_def(rule_concludes, 2, false, "Rule reaches a conclusion on a topic").
+predicate_def(rule_conditions_met, 1, false, "All conditions of a rule are met").
 predicate_def(unknown, 2, false, "Explicit unknown marker for OWA attribute").
 predicate_def(safek, 5, false, "Doubt about forbidden status").
 predicate_def(safek_resolved, 4, false, "Safek resolved via policy or sfek sfeika").
@@ -282,6 +380,27 @@ predicate_def(independent_doubt_count, 5, false, "Count of independent doubt rea
 predicate_def(madrega_of_safek, 5, false, "Normative level of a safek").
 predicate_def(effective_madrega_of_safek, 5, false, "Effective normative level considering hierarchy").
 predicate_def(derives, 2, false, "Derived conclusion in a world").
+predicate_def(volume, 2, true, "Food volume measurement").
+predicate_def(source, 2, true, "Food origin/source attribution").
+predicate_def(status_time, 2, true, "Time of food status determination").
+predicate_def(known_contains, 1, true, "Mixture has at least one known ingredient").
+predicate_def(known_temperature, 1, true, "Food has a known temperature declaration").
+predicate_def(known_volume, 1, true, "Food has a known volume declaration").
+predicate_def(known_source, 1, true, "Food has a known source/origin declaration").
+predicate_def(known_status_time, 1, true, "Food has a known status time declaration").
+predicate_def(explicit_madrega_of_safek, 4, true, "Safek has an explicitly declared d'oraita madrega").
+predicate_def(safek_is_resolved, 4, true, "Safek is resolved by any mechanism").
+predicate_def(safek_stronger, 6, false, "One safek madrega is stronger than another").
+predicate_def(potentially_forbidden, 4, false, "Food is potentially forbidden pending OWA resolution").
+predicate_def(potentially_forbidden_mixture, 4, false, "Mixture is potentially forbidden pending OWA resolution").
+predicate_def(potentially_forbidden_temperature, 4, false, "Food potentially forbidden due to unknown temperature").
+predicate_def(potentially_forbidden_unknown, 5, false, "Food potentially forbidden due to unknown attribute").
+predicate_def(derives_from_safek, 5, false, "Derived food depends on safek source food").
+predicate_def(external_safek_resolution, 5, false, "External marker resolving a safek").
+predicate_def(doubt_reason, 5, false, "Independent reason for doubt in safek analysis").
+predicate_def(sfek_sfeika_strict, 1, false, "World treats sfek sfeika strictly").
+predicate_def(annotation, 3, true, "Textual annotation on a rule by a commentator").
+predicate_def(dispute, 3, true, "Dispute between two commentators on a topic").
 predicate_def(basar_type, 1, true, "Meat type classification").
 predicate_def(issur_type_bb, 1, true, "Basar bechalav prohibition type").
 predicate_def(makor_type, 1, true, "Source citation type").
@@ -298,69 +417,6 @@ predicate_def(basar_chalav_madrega, 2, true, "Obligation level for basar bechala
 predicate_def(basar_chalav_is_dag, 1, true, "Identifies fish-dairy mixtures").
 predicate_def(requires_bb_evaluation, 1, true, "Mixture needs basar bechalav evaluation").
 predicate_def(requires_bishul_manner, 2, true, "Mixture requires cooking method check").
-predicate_def(has_contents, 1, true, "Mixture contains at least one food item").
-predicate_def(has_makor, 1, true, "Rule has at least one source citation").
-predicate_def(has_scope, 1, true, "Rule is scoped to at least one world").
-predicate_def(food_category, 1, true, "Value is a food category").
-predicate_def(subcategory, 2, true, "First category is a subcategory of second").
-predicate_def(subcategory_of, 2, true, "Transitive subcategory relationship").
-predicate_def(madrega_type, 1, true, "Value is a madrega (obligation level) type").
-predicate_def(stronger, 2, true, "First madrega level is stronger than second").
-predicate_def(stringency_level, 1, true, "Value is a stringency level").
-predicate_def(policy_type, 1, true, "Value is a policy type").
-predicate_def(policy_value, 2, true, "Valid policy value for a given policy type").
-predicate_def(context, 1, true, "A defined situational context").
-predicate_def(more_lenient_context, 2, true, "First context is more lenient than second").
-predicate_def(more_lenient_transitive, 2, true, "Transitive closure of context leniency ordering").
-predicate_def(context_applies, 1, false, "Context condition is currently met").
-predicate_def(implies_issur, 2, true, "One prohibition type implies another").
-predicate_def(issur_to_action, 2, true, "Maps prohibition type to action type").
-predicate_def(stronger_transitive, 2, true, "Transitive closure of madrega strength ordering").
-predicate_def(rule_madrega_stronger, 2, true, "First rule has a stronger madrega than second").
-predicate_def(default_madrega, 2, true, "Default madrega assigned when none is explicit").
-predicate_def(shiur_value, 3, true, "Measurement value according to a halachic authority").
-predicate_def(nullified, 1, false, "Mixture component is nullified by ratio").
-predicate_def(above_shiur, 2, false, "Food amount exceeds the required measurement").
-predicate_def(below_shiur, 2, false, "Food amount is below the required measurement").
-predicate_def(permitted_bediavad, 4, false, "Permitted post facto despite initial prohibition").
-predicate_def(status_conflict, 3, false, "Food has conflicting status classifications").
-predicate_def(mixture_contains_basar, 1, true, "Mixture contains a meat component").
-predicate_def(mixture_contains_chalav, 1, true, "Mixture contains a dairy component").
-predicate_def(mixture_is_basar_bechalav, 1, true, "Mixture is a meat-dairy combination").
-predicate_def(known_food_type, 1, true, "Food has a known type classification").
-predicate_def(classification_unknown, 1, false, "Food has no known type classification").
-predicate_def(ben_yomo, 1, false, "Vessel was used within 24 hours").
-predicate_def(eino_ben_yomo, 1, false, "Vessel was not used within 24 hours").
-predicate_def(kavush_complete, 2, false, "Soaking for 24 hours is complete (kavush k'mevushal)").
-predicate_def(pagum, 1, false, "Vessel taste is degraded (noten taam lifgam)").
-predicate_def(not_pagum, 1, false, "Vessel taste is not degraded").
-predicate_def(yad_soledet_threshold, 1, true, "Temperature threshold for yad soledet bo").
-predicate_def(is_yad_soledet, 1, false, "Food is at yad soledet bo temperature").
-predicate_def(safek_policy, 3, true, "Default safek resolution policy per world and madrega").
-predicate_def(minhag_region, 2, true, "Regional minhag tradition of a halachic world").
-predicate_def(mb_waiting_hours, 1, true, "Required waiting hours between meat and dairy per Mishnah Berurah").
-predicate_def(holding_strength, 3, false, "Strength level of a holding in a world").
-predicate_def(inheritance_source, 3, false, "Traces a proposition back to the world that originated it").
-predicate_def(overridden, 2, false, "Proposition is overridden in a world").
-predicate_def(accessible_transitive, 2, false, "Transitive closure of world accessibility").
-predicate_def(requires_shishim_bitul, 1, true, "Mixture requires sixty-fold bitul for nullification").
-predicate_def(effective_precedence, 3, false, "Effective precedence after considering config overrides").
-predicate_def(superseded_interpretation, 3, false, "Interpretation superseded by higher-precedence commentator").
-predicate_def(conflicts, 2, false, "Two interpretation actions conflict with each other").
-predicate_def(has_policy_override, 2, true, "World has an explicit policy override for a given type").
-predicate_def(policy_derived, 3, false, "Intermediate derived policy before validation").
-predicate_def(active_override, 4, false, "Override relationship is active between child and parent rule in world").
-predicate_def(override_applies, 4, false, "Override condition is satisfied for rule pair in world").
-predicate_def(known_contains, 1, true, "Mixture has at least one known ingredient").
-predicate_def(known_temperature, 1, true, "Food has a known temperature declaration").
-predicate_def(known_volume, 1, true, "Food has a known volume declaration").
-predicate_def(known_source, 1, true, "Food has a known source/origin declaration").
-predicate_def(known_status_time, 1, true, "Food has a known status time declaration").
-predicate_def(explicit_madrega_of_safek, 4, true, "Safek has an explicitly declared d'oraita madrega").
-predicate_def(safek_is_resolved, 4, false, "Safek is resolved by any mechanism").
-predicate_def(safek_stronger, 6, false, "One safek madrega is stronger than another").
-predicate_def(annotation, 3, true, "Textual annotation on a rule by a commentator").
-predicate_def(dispute, 3, true, "Dispute between two commentators on a topic").
 predicate_def(ate_meat, 2, true, "Person ate meat at time").
 predicate_def(ate_dairy, 2, true, "Person ate dairy at time").
 predicate_def(person, 1, true, "Person entity membership").
@@ -399,36 +455,12 @@ predicate_def(derivation_step, 3, true, "Step in the derivation chain of a rule"
 predicate_def(commentary_support, 2, true, "Commentary source supporting a rule").
 predicate_def(may_eat_dairy, 2, true, "Permission to eat dairy (asserted in world)").
 predicate_def(rema_teeth_resolved, 2, true, "Rema's meat-between-teeth requirement resolved").
-predicate_def(shiur, 3, true, "Food has a specific measurement amount for a shiur type").
-predicate_def(has_bediavad_heter, 4, false, "Bediavad leniency exists for the combination").
-predicate_def(has_sakanah_status, 1, false, "Food has a sakanah (danger) status").
-predicate_def(hours_since_use, 2, true, "Hours since vessel was last used").
-predicate_def(soaking, 2, true, "Food is soaking in vessel").
-predicate_def(hours_soaking, 3, true, "Hours food has been soaking in vessel").
-predicate_def(temperature_celsius, 2, true, "Temperature of food in Celsius").
-predicate_def(used_with_davar_charif, 1, false, "Vessel was used with a sharp/pungent food").
-predicate_def(is_treifa, 1, false, "Food is non-kosher (treifa)").
-predicate_def(no_bb_issur, 1, false, "Mixture has no basar bechalav prohibition").
-predicate_def(config_interp_precedence, 2, true, "Config override for commentator precedence").
-predicate_def(restricts_scope, 3, false, "Commentator restricts scope of a rule").
-predicate_def(config_policy, 2, true, "Runtime-global policy defaults injected from Python").
-predicate_def(policy_override, 3, true, "Per-world policy override for scenarios").
-predicate_def(overrides, 4, false, "Child rule overrides parent rule in world with condition").
-predicate_def(condition_holds, 1, false, "Override condition is satisfied").
-predicate_def(priority, 3, false, "First world has priority over second in context of third").
-predicate_def(rule_concludes, 2, false, "Rule reaches a conclusion on a topic").
-predicate_def(rule_conditions_met, 1, false, "All conditions of a rule are met").
-predicate_def(potentially_forbidden, 4, false, "Food is potentially forbidden pending OWA resolution").
-predicate_def(potentially_forbidden_mixture, 4, false, "Mixture is potentially forbidden pending OWA resolution").
-predicate_def(potentially_forbidden_temperature, 4, false, "Food potentially forbidden due to unknown temperature").
-predicate_def(potentially_forbidden_unknown, 5, false, "Food potentially forbidden due to unknown attribute").
-predicate_def(derives_from_safek, 5, false, "Derived food depends on safek source food").
-predicate_def(external_safek_resolution, 5, false, "External marker resolving a safek").
-predicate_def(doubt_reason, 5, false, "Independent reason for doubt in safek analysis").
-predicate_def(sfek_sfeika_strict, 1, false, "World treats sfek sfeika strictly").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
+predicate_arg(has_contents, 1, mixture).
+predicate_arg(has_makor, 1, rule_id).
+predicate_arg(has_scope, 1, rule_id).
 predicate_arg(is_food, 1, food).
 predicate_arg(is_vessel, 1, vessel).
 predicate_arg(is_mixture, 1, mixture).
@@ -444,34 +476,77 @@ predicate_arg(min_of, 1, food).
 predicate_arg(min_dag, 1, food).
 predicate_arg(is_mashkeh, 1, food).
 predicate_arg(is_tavlin, 1, food).
-predicate_arg(context_type, 1, issue).
-predicate_arg(context_type, 2, context).
-predicate_arg(makor, 1, food).
+predicate_arg(food_category, 1, food_category).
+predicate_arg(subcategory, 1, food_category).
+predicate_arg(subcategory, 2, food_category).
+predicate_arg(subcategory_of, 1, food_category).
+predicate_arg(subcategory_of, 2, food_category).
+predicate_arg(madrega_type, 1, madrega_type).
+predicate_arg(stronger, 1, madrega_type).
+predicate_arg(stronger, 2, madrega_type).
+predicate_arg(stringency_level, 1, stringency_level).
+predicate_arg(policy_type, 1, policy_type).
+predicate_arg(policy_value, 1, policy_type).
+predicate_arg(policy_value, 2, policy_value).
+predicate_arg(action_type, 1, action_type).
+predicate_arg(issur_type, 1, issur_type).
+predicate_arg(temp_status, 1, temp_status).
+predicate_arg(kli_status, 1, kli_status).
+predicate_arg(status, 1, status_type).
+predicate_arg(shiur_type, 1, shiur_type).
+predicate_arg(context_type, 1, context).
+predicate_arg(food, 1, food).
+predicate_arg(mixture, 1, mixture).
+predicate_arg(vessel, 1, vessel).
+predicate_arg(contains, 1, mixture).
+predicate_arg(contains, 2, food).
+predicate_arg(time_point, 1, time_point).
+predicate_arg(makor, 1, rule_id).
 predicate_arg(makor, 2, source_ref).
 predicate_arg(cites, 1, rule_id).
 predicate_arg(cites, 2, source_ref).
-predicate_arg(issur_type, 1, food).
-predicate_arg(issur_type, 2, issur_type).
+predicate_arg(context, 1, context).
+predicate_arg(more_lenient_context, 1, context).
+predicate_arg(more_lenient_context, 2, context).
+predicate_arg(more_lenient_transitive, 1, context).
+predicate_arg(more_lenient_transitive, 2, context).
+predicate_arg(context_applies, 1, context).
 predicate_arg(issur_achiila, 1, food).
 predicate_arg(issur_hanaah, 1, food).
-predicate_arg(madrega, 1, food).
+predicate_arg(implies_issur, 1, issur_type).
+predicate_arg(implies_issur, 2, issur_type).
+predicate_arg(issur_to_action, 1, issur_type).
+predicate_arg(issur_to_action, 2, action_type).
+predicate_arg(madrega, 1, rule_id).
 predicate_arg(madrega, 2, madrega_type).
 predicate_arg(is_d_oraita, 1, food).
 predicate_arg(is_d_rabanan, 1, food).
 predicate_arg(is_minhag, 1, food).
 predicate_arg(is_chumra, 1, food).
-predicate_arg(shiur_type, 1, food).
-predicate_arg(shiur_type, 2, shiur_type).
+predicate_arg(stronger_transitive, 1, madrega_type).
+predicate_arg(stronger_transitive, 2, madrega_type).
+predicate_arg(rule_madrega_stronger, 1, rule_id).
+predicate_arg(rule_madrega_stronger, 2, rule_id).
+predicate_arg(default_madrega, 1, rule_id).
+predicate_arg(default_madrega, 2, madrega_type).
 predicate_arg(has_shiur, 1, food).
 predicate_arg(has_shiur, 2, shiur_type).
 predicate_arg(has_shiur, 3, quantity).
 predicate_arg(ratio, 1, mixture).
-predicate_arg(ratio, 2, food).
-predicate_arg(ratio, 3, integer).
+predicate_arg(ratio, 2, integer).
+predicate_arg(shiur, 1, food).
+predicate_arg(shiur, 2, shiur_type).
+predicate_arg(shiur, 3, quantity).
+predicate_arg(shiur_value, 1, shiur_type).
+predicate_arg(shiur_value, 2, integer).
+predicate_arg(shiur_value, 3, posek).
+predicate_arg(nullified, 1, mixture).
+predicate_arg(above_shiur, 1, food).
+predicate_arg(above_shiur, 2, shiur_type).
+predicate_arg(below_shiur, 1, food).
+predicate_arg(below_shiur, 2, shiur_type).
 predicate_arg(is_kosher, 1, food).
 predicate_arg(is_treif, 1, food).
-predicate_arg(status, 1, food).
-predicate_arg(status, 2, status_type).
 predicate_arg(assur, 1, food).
 predicate_arg(mutar, 1, food).
 predicate_arg(chiyuv, 1, food).
@@ -482,12 +557,30 @@ predicate_arg(stringency, 1, food).
 predicate_arg(stringency, 2, stringency_level).
 predicate_arg(lechatchila, 1, food).
 predicate_arg(bediavad, 1, food).
-predicate_arg(permitted, 1, food).
-predicate_arg(forbidden, 1, food).
+predicate_arg(permitted, 1, world).
+predicate_arg(permitted, 2, action_type).
+predicate_arg(permitted, 3, food).
+predicate_arg(permitted, 4, context).
+predicate_arg(forbidden, 1, world).
+predicate_arg(forbidden, 2, action_type).
+predicate_arg(forbidden, 3, food).
+predicate_arg(forbidden, 4, context).
 predicate_arg(requires_bedika, 1, food).
 predicate_arg(requires_sheilah, 1, issue).
-predicate_arg(kli_status, 1, vessel).
-predicate_arg(kli_status, 2, kli_status).
+predicate_arg(has_bediavad_heter, 1, world).
+predicate_arg(has_bediavad_heter, 2, action).
+predicate_arg(has_bediavad_heter, 3, food).
+predicate_arg(has_bediavad_heter, 4, context).
+predicate_arg(has_sakanah_status, 1, food).
+predicate_arg(permitted_bediavad, 1, world).
+predicate_arg(permitted_bediavad, 2, action).
+predicate_arg(permitted_bediavad, 3, food).
+predicate_arg(permitted_bediavad, 4, context).
+predicate_arg(status_conflict, 1, food).
+predicate_arg(status_conflict, 2, status_type).
+predicate_arg(status_conflict, 3, status_type).
+predicate_arg(vessel_status, 1, vessel).
+predicate_arg(vessel_status, 2, kli_status).
 predicate_arg(kli_rishon, 1, vessel).
 predicate_arg(kli_sheni, 1, vessel).
 predicate_arg(kli_shlishi, 1, vessel).
@@ -495,8 +588,8 @@ predicate_arg(in_vessel, 1, food).
 predicate_arg(in_vessel, 2, vessel).
 predicate_arg(absorbed_in_vessel, 1, food).
 predicate_arg(absorbed_in_vessel, 2, vessel).
-predicate_arg(temp_status, 1, food).
-predicate_arg(temp_status, 2, temp_status).
+predicate_arg(temperature, 1, food).
+predicate_arg(temperature, 2, temp_status).
 predicate_arg(is_tzonen, 1, food).
 predicate_arg(is_cham, 1, food).
 predicate_arg(is_roteiach, 1, food).
@@ -505,8 +598,8 @@ predicate_arg(mixed_with, 2, food).
 predicate_arg(mixed_with, 3, mixture).
 predicate_arg(noten_taam, 1, food).
 predicate_arg(noten_taam, 2, food).
-predicate_arg(action_type, 1, action).
-predicate_arg(action_type, 2, action_type).
+predicate_arg(action_classification, 1, action).
+predicate_arg(action_classification, 2, action_type).
 predicate_arg(performed, 1, agent).
 predicate_arg(performed, 2, action).
 predicate_arg(performed, 3, food).
@@ -517,12 +610,60 @@ predicate_arg(bishul, 2, food).
 predicate_arg(bishul, 3, food).
 predicate_arg(hanaah, 1, agent).
 predicate_arg(hanaah, 2, food).
+predicate_arg(mixture_contains_basar, 1, mixture).
+predicate_arg(mixture_contains_chalav, 1, mixture).
+predicate_arg(mixture_is_basar_bechalav, 1, mixture).
+predicate_arg(known_food_type, 1, food).
+predicate_arg(classification_unknown, 1, food).
 predicate_arg(before, 1, time_point).
 predicate_arg(before, 2, time_point).
 predicate_arg(during, 1, action).
 predicate_arg(during, 2, time_point).
 predicate_arg(at_time, 1, food).
 predicate_arg(at_time, 2, time_point).
+predicate_arg(ben_yomo, 1, vessel).
+predicate_arg(eino_ben_yomo, 1, vessel).
+predicate_arg(kavush_complete, 1, food).
+predicate_arg(kavush_complete, 2, vessel).
+predicate_arg(pagum, 1, vessel).
+predicate_arg(not_pagum, 1, vessel).
+predicate_arg(yad_soledet_threshold, 1, integer).
+predicate_arg(is_yad_soledet, 1, food).
+predicate_arg(hours_since_use, 1, vessel).
+predicate_arg(hours_since_use, 2, integer).
+predicate_arg(soaking, 1, food).
+predicate_arg(soaking, 2, vessel).
+predicate_arg(hours_soaking, 1, food).
+predicate_arg(hours_soaking, 2, vessel).
+predicate_arg(hours_soaking, 3, integer).
+predicate_arg(temperature_celsius, 1, food).
+predicate_arg(temperature_celsius, 2, integer).
+predicate_arg(used_with_davar_charif, 1, vessel).
+predicate_arg(safek_policy, 1, world).
+predicate_arg(safek_policy, 2, madrega_type).
+predicate_arg(safek_policy, 3, safek_resolution).
+predicate_arg(minhag_region, 1, world).
+predicate_arg(minhag_region, 2, policy_value).
+predicate_arg(mb_waiting_hours, 1, integer).
+predicate_arg(world, 1, world).
+predicate_arg(asserts, 1, world).
+predicate_arg(asserts, 2, food).
+predicate_arg(holds, 1, food).
+predicate_arg(holds, 2, world).
+predicate_arg(holds_via, 1, food).
+predicate_arg(holds_via, 2, food).
+predicate_arg(holds_via, 3, world).
+predicate_arg(endorses, 1, world).
+predicate_arg(endorses, 2, food).
+predicate_arg(override, 1, world).
+predicate_arg(override, 2, food).
+predicate_arg(override, 3, food).
+predicate_arg(inherits, 1, world).
+predicate_arg(inherits, 2, world).
+predicate_arg(machloket, 1, issue).
+predicate_arg(machloket, 2, world).
+predicate_arg(machloket, 3, world).
+predicate_arg(machloket, 4, food).
 predicate_arg(accessible, 1, world).
 predicate_arg(accessible, 2, world).
 predicate_arg(actual_world, 1, world).
@@ -531,6 +672,19 @@ predicate_arg(holds_in, 2, world).
 predicate_arg(policy_setting, 1, policy_type).
 predicate_arg(policy_setting, 2, policy_value).
 predicate_arg(follows_shitah, 1, posek).
+predicate_arg(holding_strength, 1, holding_strength_level).
+predicate_arg(holding_strength, 2, food).
+predicate_arg(holding_strength, 3, world).
+predicate_arg(inheritance_source, 1, food).
+predicate_arg(inheritance_source, 2, world).
+predicate_arg(inheritance_source, 3, world).
+predicate_arg(overridden, 1, food).
+predicate_arg(overridden, 2, world).
+predicate_arg(accessible_transitive, 1, world).
+predicate_arg(accessible_transitive, 2, world).
+predicate_arg(requires_shishim_bitul, 1, mixture).
+predicate_arg(is_treifa, 1, food).
+predicate_arg(no_bb_issur, 1, mixture).
 predicate_arg(commentator, 1, posek).
 predicate_arg(interprets, 1, posek).
 predicate_arg(interprets, 2, world).
@@ -543,11 +697,46 @@ predicate_arg(effective_interpretation, 3, food).
 predicate_arg(interpretation_precedence, 1, world).
 predicate_arg(interpretation_precedence, 2, posek).
 predicate_arg(interpretation_precedence, 3, integer).
+predicate_arg(effective_precedence, 1, world).
+predicate_arg(effective_precedence, 2, posek).
+predicate_arg(effective_precedence, 3, integer).
+predicate_arg(superseded_interpretation, 1, world).
+predicate_arg(superseded_interpretation, 2, rule_id).
+predicate_arg(superseded_interpretation, 3, posek).
+predicate_arg(conflicts, 1, condition).
+predicate_arg(conflicts, 2, condition).
+predicate_arg(config_interp_precedence, 1, posek).
+predicate_arg(config_interp_precedence, 2, integer).
+predicate_arg(restricts_scope, 1, posek).
+predicate_arg(restricts_scope, 2, rule_id).
+predicate_arg(restricts_scope, 3, condition).
+predicate_arg(adds_condition, 1, posek).
+predicate_arg(adds_condition, 2, rule_id).
+predicate_arg(adds_condition, 3, condition).
+predicate_arg(removes_condition, 1, posek).
+predicate_arg(removes_condition, 2, rule_id).
+predicate_arg(removes_condition, 3, condition).
+predicate_arg(expands_scope, 1, posek).
+predicate_arg(expands_scope, 2, rule_id).
+predicate_arg(expands_scope, 3, condition).
 predicate_arg(policy, 1, world).
 predicate_arg(policy, 2, policy_type).
 predicate_arg(policy, 3, policy_value).
 predicate_arg(policy_global_type, 1, policy_type).
 predicate_arg(bitul_threshold, 1, integer).
+predicate_arg(has_policy_override, 1, world).
+predicate_arg(has_policy_override, 2, policy_type).
+predicate_arg(policy_derived, 1, world).
+predicate_arg(policy_derived, 2, policy_type).
+predicate_arg(policy_derived, 3, policy_value).
+predicate_arg(config_policy, 1, policy_type).
+predicate_arg(config_policy, 2, policy_value).
+predicate_arg(policy_override, 1, world).
+predicate_arg(policy_override, 2, policy_type).
+predicate_arg(policy_override, 3, policy_value).
+predicate_arg(rule, 1, rule_id).
+predicate_arg(scope, 1, rule_id).
+predicate_arg(scope, 2, world).
 predicate_arg(ancestor, 1, world).
 predicate_arg(ancestor, 2, world).
 predicate_arg(active_in_world, 1, rule_id).
@@ -562,6 +751,25 @@ predicate_arg(derives_in_world, 1, world).
 predicate_arg(derives_in_world, 2, food).
 predicate_arg(priority_winner, 1, rule_id).
 predicate_arg(priority_winner, 2, world).
+predicate_arg(active_override, 1, rule_id).
+predicate_arg(active_override, 2, rule_id).
+predicate_arg(active_override, 3, world).
+predicate_arg(active_override, 4, condition).
+predicate_arg(override_applies, 1, rule_id).
+predicate_arg(override_applies, 2, rule_id).
+predicate_arg(override_applies, 3, world).
+predicate_arg(override_applies, 4, condition).
+predicate_arg(overrides, 1, rule_id).
+predicate_arg(overrides, 2, rule_id).
+predicate_arg(overrides, 3, world).
+predicate_arg(overrides, 4, condition).
+predicate_arg(condition_holds, 1, condition).
+predicate_arg(priority, 1, world).
+predicate_arg(priority, 2, world).
+predicate_arg(priority, 3, world).
+predicate_arg(rule_concludes, 1, rule_id).
+predicate_arg(rule_concludes, 2, food).
+predicate_arg(rule_conditions_met, 1, rule_id).
 predicate_arg(unknown, 1, food).
 predicate_arg(unknown, 2, food).
 predicate_arg(safek, 1, status_type).
@@ -598,122 +806,12 @@ predicate_arg(effective_madrega_of_safek, 4, context).
 predicate_arg(effective_madrega_of_safek, 5, madrega_type).
 predicate_arg(derives, 1, world).
 predicate_arg(derives, 2, food).
-predicate_arg(basar_type, 1, food_category).
-predicate_arg(issur_type_bb, 1, action_type).
-predicate_arg(makor_type, 1, source_ref).
-predicate_arg(bishul_manner, 1, temp_status).
-predicate_arg(is_basar_type, 1, food_category).
-predicate_arg(mixture_has_basar, 1, mixture).
-predicate_arg(mixture_has_basar, 2, food_category).
-predicate_arg(mixture_has_chalav, 1, mixture).
-predicate_arg(mixture_has_any_basar, 1, mixture).
-predicate_arg(is_beheima_chalav_mixture, 1, mixture).
-predicate_arg(is_chaya_chalav_mixture, 1, mixture).
-predicate_arg(is_of_chalav_mixture, 1, mixture).
-predicate_arg(is_dag_chalav_mixture, 1, mixture).
-predicate_arg(basar_chalav_madrega, 1, mixture).
-predicate_arg(basar_chalav_madrega, 2, madrega_type).
-predicate_arg(basar_chalav_is_dag, 1, mixture).
-predicate_arg(requires_bb_evaluation, 1, mixture).
-predicate_arg(requires_bishul_manner, 1, mixture).
-predicate_arg(requires_bishul_manner, 2, temp_status).
-predicate_arg(has_contents, 1, mixture).
-predicate_arg(has_makor, 1, rule_id).
-predicate_arg(has_scope, 1, rule_id).
-predicate_arg(food_category, 1, food_category).
-predicate_arg(subcategory, 1, food_category).
-predicate_arg(subcategory, 2, food_category).
-predicate_arg(subcategory_of, 1, food_category).
-predicate_arg(subcategory_of, 2, food_category).
-predicate_arg(madrega_type, 1, madrega_type).
-predicate_arg(stronger, 1, madrega_type).
-predicate_arg(stronger, 2, madrega_type).
-predicate_arg(stringency_level, 1, stringency_level).
-predicate_arg(policy_type, 1, policy_type).
-predicate_arg(policy_value, 1, policy_type).
-predicate_arg(policy_value, 2, policy_value).
-predicate_arg(context, 1, context).
-predicate_arg(more_lenient_context, 1, context).
-predicate_arg(more_lenient_context, 2, context).
-predicate_arg(more_lenient_transitive, 1, context).
-predicate_arg(more_lenient_transitive, 2, context).
-predicate_arg(context_applies, 1, context).
-predicate_arg(implies_issur, 1, issur_type).
-predicate_arg(implies_issur, 2, issur_type).
-predicate_arg(issur_to_action, 1, issur_type).
-predicate_arg(issur_to_action, 2, action_type).
-predicate_arg(stronger_transitive, 1, madrega_type).
-predicate_arg(stronger_transitive, 2, madrega_type).
-predicate_arg(rule_madrega_stronger, 1, rule_id).
-predicate_arg(rule_madrega_stronger, 2, rule_id).
-predicate_arg(default_madrega, 1, rule_id).
-predicate_arg(default_madrega, 2, madrega_type).
-predicate_arg(shiur_value, 1, shiur_type).
-predicate_arg(shiur_value, 2, integer).
-predicate_arg(shiur_value, 3, posek).
-predicate_arg(nullified, 1, mixture).
-predicate_arg(above_shiur, 1, food).
-predicate_arg(above_shiur, 2, shiur_type).
-predicate_arg(below_shiur, 1, food).
-predicate_arg(below_shiur, 2, shiur_type).
-predicate_arg(permitted_bediavad, 1, world).
-predicate_arg(permitted_bediavad, 2, action).
-predicate_arg(permitted_bediavad, 3, food).
-predicate_arg(permitted_bediavad, 4, context).
-predicate_arg(status_conflict, 1, food).
-predicate_arg(status_conflict, 2, status_type).
-predicate_arg(status_conflict, 3, status_type).
-predicate_arg(mixture_contains_basar, 1, mixture).
-predicate_arg(mixture_contains_chalav, 1, mixture).
-predicate_arg(mixture_is_basar_bechalav, 1, mixture).
-predicate_arg(known_food_type, 1, food).
-predicate_arg(classification_unknown, 1, food).
-predicate_arg(ben_yomo, 1, vessel).
-predicate_arg(eino_ben_yomo, 1, vessel).
-predicate_arg(kavush_complete, 1, food).
-predicate_arg(kavush_complete, 2, vessel).
-predicate_arg(pagum, 1, vessel).
-predicate_arg(not_pagum, 1, vessel).
-predicate_arg(yad_soledet_threshold, 1, integer).
-predicate_arg(is_yad_soledet, 1, food).
-predicate_arg(safek_policy, 1, world).
-predicate_arg(safek_policy, 2, policy_type).
-predicate_arg(safek_policy, 3, policy_value).
-predicate_arg(minhag_region, 1, world).
-predicate_arg(minhag_region, 2, policy_value).
-predicate_arg(mb_waiting_hours, 1, integer).
-predicate_arg(holding_strength, 1, holding_strength_level).
-predicate_arg(holding_strength, 2, food).
-predicate_arg(holding_strength, 3, world).
-predicate_arg(inheritance_source, 1, food).
-predicate_arg(inheritance_source, 2, world).
-predicate_arg(inheritance_source, 3, world).
-predicate_arg(overridden, 1, food).
-predicate_arg(overridden, 2, world).
-predicate_arg(accessible_transitive, 1, world).
-predicate_arg(accessible_transitive, 2, world).
-predicate_arg(requires_shishim_bitul, 1, mixture).
-predicate_arg(effective_precedence, 1, world).
-predicate_arg(effective_precedence, 2, posek).
-predicate_arg(effective_precedence, 3, integer).
-predicate_arg(superseded_interpretation, 1, world).
-predicate_arg(superseded_interpretation, 2, rule_id).
-predicate_arg(superseded_interpretation, 3, posek).
-predicate_arg(conflicts, 1, condition).
-predicate_arg(conflicts, 2, condition).
-predicate_arg(has_policy_override, 1, world).
-predicate_arg(has_policy_override, 2, policy_type).
-predicate_arg(policy_derived, 1, world).
-predicate_arg(policy_derived, 2, policy_type).
-predicate_arg(policy_derived, 3, policy_value).
-predicate_arg(active_override, 1, rule_id).
-predicate_arg(active_override, 2, rule_id).
-predicate_arg(active_override, 3, world).
-predicate_arg(active_override, 4, condition).
-predicate_arg(override_applies, 1, rule_id).
-predicate_arg(override_applies, 2, rule_id).
-predicate_arg(override_applies, 3, world).
-predicate_arg(override_applies, 4, condition).
+predicate_arg(volume, 1, food).
+predicate_arg(volume, 2, quantity).
+predicate_arg(source, 1, food).
+predicate_arg(source, 2, food).
+predicate_arg(status_time, 1, food).
+predicate_arg(status_time, 2, time_point).
 predicate_arg(known_contains, 1, mixture).
 predicate_arg(known_temperature, 1, food).
 predicate_arg(known_volume, 1, food).
@@ -733,12 +831,64 @@ predicate_arg(safek_stronger, 3, food).
 predicate_arg(safek_stronger, 4, context).
 predicate_arg(safek_stronger, 5, madrega_type).
 predicate_arg(safek_stronger, 6, madrega_type).
+predicate_arg(potentially_forbidden, 1, world).
+predicate_arg(potentially_forbidden, 2, action_type).
+predicate_arg(potentially_forbidden, 3, food).
+predicate_arg(potentially_forbidden, 4, context).
+predicate_arg(potentially_forbidden_mixture, 1, world).
+predicate_arg(potentially_forbidden_mixture, 2, action_type).
+predicate_arg(potentially_forbidden_mixture, 3, mixture).
+predicate_arg(potentially_forbidden_mixture, 4, context).
+predicate_arg(potentially_forbidden_temperature, 1, world).
+predicate_arg(potentially_forbidden_temperature, 2, action_type).
+predicate_arg(potentially_forbidden_temperature, 3, food).
+predicate_arg(potentially_forbidden_temperature, 4, context).
+predicate_arg(potentially_forbidden_unknown, 1, world).
+predicate_arg(potentially_forbidden_unknown, 2, action_type).
+predicate_arg(potentially_forbidden_unknown, 3, food).
+predicate_arg(potentially_forbidden_unknown, 4, context).
+predicate_arg(potentially_forbidden_unknown, 5, food).
+predicate_arg(derives_from_safek, 1, world).
+predicate_arg(derives_from_safek, 2, action_type).
+predicate_arg(derives_from_safek, 3, food).
+predicate_arg(derives_from_safek, 4, context).
+predicate_arg(derives_from_safek, 5, food).
+predicate_arg(external_safek_resolution, 1, world).
+predicate_arg(external_safek_resolution, 2, action_type).
+predicate_arg(external_safek_resolution, 3, food).
+predicate_arg(external_safek_resolution, 4, context).
+predicate_arg(external_safek_resolution, 5, food).
+predicate_arg(doubt_reason, 1, world).
+predicate_arg(doubt_reason, 2, action_type).
+predicate_arg(doubt_reason, 3, food).
+predicate_arg(doubt_reason, 4, context).
+predicate_arg(doubt_reason, 5, food).
+predicate_arg(sfek_sfeika_strict, 1, world).
 predicate_arg(annotation, 1, posek).
 predicate_arg(annotation, 2, rule_id).
 predicate_arg(annotation, 3, annotation_tag).
 predicate_arg(dispute, 1, posek).
 predicate_arg(dispute, 2, posek).
 predicate_arg(dispute, 3, dispute_topic).
+predicate_arg(basar_type, 1, food_category).
+predicate_arg(issur_type_bb, 1, action_type).
+predicate_arg(makor_type, 1, source_ref).
+predicate_arg(bishul_manner, 1, temp_status).
+predicate_arg(is_basar_type, 1, food_category).
+predicate_arg(mixture_has_basar, 1, mixture).
+predicate_arg(mixture_has_basar, 2, food_category).
+predicate_arg(mixture_has_chalav, 1, mixture).
+predicate_arg(mixture_has_any_basar, 1, mixture).
+predicate_arg(is_beheima_chalav_mixture, 1, mixture).
+predicate_arg(is_chaya_chalav_mixture, 1, mixture).
+predicate_arg(is_of_chalav_mixture, 1, mixture).
+predicate_arg(is_dag_chalav_mixture, 1, mixture).
+predicate_arg(basar_chalav_madrega, 1, mixture).
+predicate_arg(basar_chalav_madrega, 2, madrega_type).
+predicate_arg(basar_chalav_is_dag, 1, mixture).
+predicate_arg(requires_bb_evaluation, 1, mixture).
+predicate_arg(requires_bishul_manner, 1, mixture).
+predicate_arg(requires_bishul_manner, 2, temp_status).
 predicate_arg(ate_meat, 1, person).
 predicate_arg(ate_meat, 2, time_point).
 predicate_arg(ate_dairy, 1, person).
@@ -819,83 +969,12 @@ predicate_arg(may_eat_dairy, 1, person).
 predicate_arg(may_eat_dairy, 2, time_point).
 predicate_arg(rema_teeth_resolved, 1, person).
 predicate_arg(rema_teeth_resolved, 2, time_point).
-predicate_arg(shiur, 1, food).
-predicate_arg(shiur, 2, shiur_type).
-predicate_arg(shiur, 3, quantity).
-predicate_arg(has_bediavad_heter, 1, world).
-predicate_arg(has_bediavad_heter, 2, action).
-predicate_arg(has_bediavad_heter, 3, food).
-predicate_arg(has_bediavad_heter, 4, context).
-predicate_arg(has_sakanah_status, 1, food).
-predicate_arg(hours_since_use, 1, vessel).
-predicate_arg(hours_since_use, 2, integer).
-predicate_arg(soaking, 1, food).
-predicate_arg(soaking, 2, vessel).
-predicate_arg(hours_soaking, 1, food).
-predicate_arg(hours_soaking, 2, vessel).
-predicate_arg(hours_soaking, 3, integer).
-predicate_arg(temperature_celsius, 1, food).
-predicate_arg(temperature_celsius, 2, integer).
-predicate_arg(used_with_davar_charif, 1, vessel).
-predicate_arg(is_treifa, 1, food).
-predicate_arg(no_bb_issur, 1, mixture).
-predicate_arg(config_interp_precedence, 1, posek).
-predicate_arg(config_interp_precedence, 2, integer).
-predicate_arg(restricts_scope, 1, posek).
-predicate_arg(restricts_scope, 2, rule_id).
-predicate_arg(restricts_scope, 3, condition).
-predicate_arg(config_policy, 1, policy_type).
-predicate_arg(config_policy, 2, policy_value).
-predicate_arg(policy_override, 1, world).
-predicate_arg(policy_override, 2, policy_type).
-predicate_arg(policy_override, 3, policy_value).
-predicate_arg(overrides, 1, rule_id).
-predicate_arg(overrides, 2, rule_id).
-predicate_arg(overrides, 3, world).
-predicate_arg(overrides, 4, condition).
-predicate_arg(condition_holds, 1, condition).
-predicate_arg(priority, 1, world).
-predicate_arg(priority, 2, world).
-predicate_arg(priority, 3, world).
-predicate_arg(rule_concludes, 1, rule_id).
-predicate_arg(rule_concludes, 2, food).
-predicate_arg(rule_conditions_met, 1, rule_id).
-predicate_arg(potentially_forbidden, 1, world).
-predicate_arg(potentially_forbidden, 2, action_type).
-predicate_arg(potentially_forbidden, 3, food).
-predicate_arg(potentially_forbidden, 4, context).
-predicate_arg(potentially_forbidden_mixture, 1, world).
-predicate_arg(potentially_forbidden_mixture, 2, action_type).
-predicate_arg(potentially_forbidden_mixture, 3, mixture).
-predicate_arg(potentially_forbidden_mixture, 4, context).
-predicate_arg(potentially_forbidden_temperature, 1, world).
-predicate_arg(potentially_forbidden_temperature, 2, action_type).
-predicate_arg(potentially_forbidden_temperature, 3, food).
-predicate_arg(potentially_forbidden_temperature, 4, context).
-predicate_arg(potentially_forbidden_unknown, 1, world).
-predicate_arg(potentially_forbidden_unknown, 2, action_type).
-predicate_arg(potentially_forbidden_unknown, 3, food).
-predicate_arg(potentially_forbidden_unknown, 4, context).
-predicate_arg(potentially_forbidden_unknown, 5, food).
-predicate_arg(derives_from_safek, 1, world).
-predicate_arg(derives_from_safek, 2, action_type).
-predicate_arg(derives_from_safek, 3, food).
-predicate_arg(derives_from_safek, 4, context).
-predicate_arg(derives_from_safek, 5, food).
-predicate_arg(external_safek_resolution, 1, world).
-predicate_arg(external_safek_resolution, 2, action_type).
-predicate_arg(external_safek_resolution, 3, food).
-predicate_arg(external_safek_resolution, 4, context).
-predicate_arg(external_safek_resolution, 5, food).
-predicate_arg(doubt_reason, 1, world).
-predicate_arg(doubt_reason, 2, action_type).
-predicate_arg(doubt_reason, 3, food).
-predicate_arg(doubt_reason, 4, context).
-predicate_arg(doubt_reason, 5, food).
-predicate_arg(sfek_sfeika_strict, 1, world).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
+predicate_hebrew(has_contents, "יש_תוכן").
+predicate_hebrew(has_makor, "יש_מקור").
+predicate_hebrew(has_scope, "יש_תחום").
 predicate_hebrew(is_food, "מאכל").
 predicate_hebrew(is_vessel, "כלי").
 predicate_hebrew(is_mixture, "תערובת").
@@ -909,23 +988,55 @@ predicate_hebrew(min_of, "מן_העוף").
 predicate_hebrew(min_dag, "מן_הדג").
 predicate_hebrew(is_mashkeh, "משקה").
 predicate_hebrew(is_tavlin, "תבלין").
+predicate_hebrew(food_category, "קטגוריית_מאכל").
+predicate_hebrew(subcategory, "תת_קטגוריה").
+predicate_hebrew(subcategory_of, "תת_קטגוריה_של").
+predicate_hebrew(madrega_type, "סוג_מדרגה").
+predicate_hebrew(stronger, "חמור_מ").
+predicate_hebrew(stringency_level, "רמת_חומרה").
+predicate_hebrew(policy_type, "סוג_מדיניות").
+predicate_hebrew(policy_value, "ערך_מדיניות").
+predicate_hebrew(action_type, "סוג_פעולה").
+predicate_hebrew(issur_type, "סוג_איסור").
+predicate_hebrew(temp_status, "מעמד_חום").
+predicate_hebrew(kli_status, "מעמד_כלי").
+predicate_hebrew(status, "סטטוס").
+predicate_hebrew(shiur_type, "סוג_שיעור").
 predicate_hebrew(context_type, "סוג_הקשר").
+predicate_hebrew(food, "מאכל").
+predicate_hebrew(mixture, "תערובת").
+predicate_hebrew(vessel, "כלי").
+predicate_hebrew(contains, "מכיל").
+predicate_hebrew(time_point, "נקודת_זמן").
 predicate_hebrew(makor, "מקור").
 predicate_hebrew(cites, "מצטט").
-predicate_hebrew(issur_type, "סוג_איסור").
+predicate_hebrew(context, "הקשר").
+predicate_hebrew(more_lenient_context, "הקשר_מיקל_יותר").
+predicate_hebrew(more_lenient_transitive, "הקשר_מיקל_טרנזיטיבי").
+predicate_hebrew(context_applies, "הקשר_חל").
+predicate_hebrew(hefsed_condition_met, "תנאי_הפסד_מתקיים").
+predicate_hebrew(shaat_hadchak_condition_met, "תנאי_שעת_הדחק_מתקיים").
 predicate_hebrew(issur_achiila, "איסור_אכילה").
 predicate_hebrew(issur_hanaah, "איסור_הנאה").
+predicate_hebrew(implies_issur, "גורר_איסור").
+predicate_hebrew(issur_to_action, "איסור_לפעולה").
 predicate_hebrew(madrega, "מדרגה").
 predicate_hebrew(is_d_oraita, "דאורייתא").
 predicate_hebrew(is_d_rabanan, "דרבנן").
 predicate_hebrew(is_minhag, "מנהג").
 predicate_hebrew(is_chumra, "חומרה").
-predicate_hebrew(shiur_type, "סוג_שיעור").
+predicate_hebrew(stronger_transitive, "חזק_יותר_טרנזיטיבי").
+predicate_hebrew(rule_madrega_stronger, "כלל_מדרגה_חזקה").
+predicate_hebrew(default_madrega, "מדרגת_ברירת_מחדל").
 predicate_hebrew(has_shiur, "יש_שיעור").
 predicate_hebrew(ratio, "יחס").
+predicate_hebrew(shiur, "שיעור").
+predicate_hebrew(shiur_value, "ערך_שיעור").
+predicate_hebrew(nullified, "בטל").
+predicate_hebrew(above_shiur, "מעל_שיעור").
+predicate_hebrew(below_shiur, "מתחת_שיעור").
 predicate_hebrew(is_kosher, "כשר").
 predicate_hebrew(is_treif, "טריף").
-predicate_hebrew(status, "סטטוס").
 predicate_hebrew(assur, "אסור").
 predicate_hebrew(mutar, "מותר").
 predicate_hebrew(chiyuv, "חיוב").
@@ -939,39 +1050,92 @@ predicate_hebrew(permitted, "מותר_לאכול").
 predicate_hebrew(forbidden, "אסור_לאכול").
 predicate_hebrew(requires_bedika, "טעון_בדיקה").
 predicate_hebrew(requires_sheilah, "טעון_שאלה").
-predicate_hebrew(kli_status, "מעמד_כלי").
+predicate_hebrew(has_bediavad_heter, "יש_היתר_בדיעבד").
+predicate_hebrew(has_sakanah_status, "סטטוס_סכנה").
+predicate_hebrew(permitted_bediavad, "מותר_בדיעבד").
+predicate_hebrew(status_conflict, "התנגשות_סטטוס").
+predicate_hebrew(vessel_status, "מעמד_כלי_בפועל").
 predicate_hebrew(kli_rishon, "כלי_ראשון").
 predicate_hebrew(kli_sheni, "כלי_שני").
 predicate_hebrew(kli_shlishi, "כלי_שלישי").
 predicate_hebrew(in_vessel, "בכלי").
 predicate_hebrew(absorbed_in_vessel, "נבלע_בכלי").
-predicate_hebrew(temp_status, "מעמד_חום").
+predicate_hebrew(temperature, "טמפרטורה").
 predicate_hebrew(is_tzonen, "צונן").
 predicate_hebrew(is_cham, "חם").
 predicate_hebrew(is_roteiach, "רותח").
 predicate_hebrew(mixed_with, "מעורב_עם").
 predicate_hebrew(noten_taam, "נותן_טעם").
-predicate_hebrew(action_type, "סוג_פעולה").
+predicate_hebrew(action_classification, "סוג_פעולה_מסווג").
 predicate_hebrew(performed, "ביצע").
 predicate_hebrew(achiila, "אכילה").
 predicate_hebrew(bishul, "בישול").
 predicate_hebrew(hanaah, "הנאה").
+predicate_hebrew(mixture_contains_basar, "תערובת_מכילה_בשר").
+predicate_hebrew(mixture_contains_chalav, "תערובת_מכילה_חלב").
+predicate_hebrew(mixture_is_basar_bechalav, "תערובת_בשר_בחלב").
+predicate_hebrew(known_food_type, "סוג_מאכל_ידוע").
+predicate_hebrew(classification_unknown, "סיווג_לא_ידוע").
 predicate_hebrew(before, "לפני").
 predicate_hebrew(during, "במהלך").
 predicate_hebrew(at_time, "בזמן").
+predicate_hebrew(ben_yomo, "בן_יומו").
+predicate_hebrew(eino_ben_yomo, "אינו_בן_יומו").
+predicate_hebrew(kavush_complete, "כבוש_שלם").
+predicate_hebrew(pagum, "פגום").
+predicate_hebrew(not_pagum, "לא_פגום").
+predicate_hebrew(yad_soledet_threshold, "סף_יד_סולדת").
+predicate_hebrew(is_yad_soledet, "יד_סולדת_בו").
+predicate_hebrew(hours_since_use, "שעות_מאז_שימוש").
+predicate_hebrew(soaking, "שריה").
+predicate_hebrew(hours_soaking, "שעות_שריה").
+predicate_hebrew(temperature_celsius, "טמפרטורה_מעלות").
+predicate_hebrew(used_with_davar_charif, "שימוש_עם_דבר_חריף").
+predicate_hebrew(safek_policy, "מדיניות_ספק").
+predicate_hebrew(minhag_region, "מנהג_אזורי").
+predicate_hebrew(mb_waiting_hours, "שעות_המתנה_מב").
+predicate_hebrew(world, "עולם").
+predicate_hebrew(asserts, "טוען").
+predicate_hebrew(holds, "מחזיק").
+predicate_hebrew(holds_via, "מחזיק_דרך").
+predicate_hebrew(endorses, "מאמץ").
+predicate_hebrew(override, "דריסה").
+predicate_hebrew(inherits, "יורש").
+predicate_hebrew(machloket, "מחלוקת").
 predicate_hebrew(accessible, "נגיש").
 predicate_hebrew(actual_world, "עולם_ממשי").
 predicate_hebrew(holds_in, "תקף_ב").
 predicate_hebrew(policy_setting, "הגדרת_מדיניות").
 predicate_hebrew(follows_shitah, "לפי_שיטת").
+predicate_hebrew(holding_strength, "חוזק_החזקה").
+predicate_hebrew(inheritance_source, "מקור_ירושה").
+predicate_hebrew(overridden, "נדחה").
+predicate_hebrew(accessible_transitive, "נגיש_טרנזיטיבי").
+predicate_hebrew(requires_shishim_bitul, "טעון_ביטול_בשישים").
+predicate_hebrew(is_treifa, "טריפה").
+predicate_hebrew(no_bb_issur, "אין_איסור_בב").
 predicate_hebrew(commentator, "פרשן").
 predicate_hebrew(interprets, "מפרש").
 predicate_hebrew(interpretation, "פירוש").
 predicate_hebrew(effective_interpretation, "פירוש_אפקטיבי").
 predicate_hebrew(interpretation_precedence, "קדימות_פירוש").
+predicate_hebrew(effective_precedence, "קדימות_אפקטיבית").
+predicate_hebrew(superseded_interpretation, "פירוש_נדחה").
+predicate_hebrew(conflicts, "סתירת_פירושים").
+predicate_hebrew(config_interp_precedence, "קביעת_קדימות_פירוש").
+predicate_hebrew(restricts_scope, "מצמצם_תחולה").
+predicate_hebrew(adds_condition, "מוסיף_תנאי").
+predicate_hebrew(removes_condition, "מסיר_תנאי").
+predicate_hebrew(expands_scope, "מרחיב_תחולה").
 predicate_hebrew(policy, "מדיניות").
 predicate_hebrew(policy_global_type, "מדיניות_גלובלית").
 predicate_hebrew(bitul_threshold, "סף_ביטול").
+predicate_hebrew(has_policy_override, "יש_דריסת_מדיניות").
+predicate_hebrew(policy_derived, "מדיניות_נגזרת").
+predicate_hebrew(config_policy, "מדיניות_תצורה").
+predicate_hebrew(policy_override, "דריסת_מדיניות").
+predicate_hebrew(rule, "כלל").
+predicate_hebrew(scope, "תחום").
 predicate_hebrew(ancestor, "קדם").
 predicate_hebrew(active_in_world, "פעיל_בעולם").
 predicate_hebrew(overridden_in, "נדחה_ב").
@@ -979,6 +1143,13 @@ predicate_hebrew(conflict, "סתירה").
 predicate_hebrew(has_resolution, "יש_פתרון").
 predicate_hebrew(derives_in_world, "נגזר_בעולם").
 predicate_hebrew(priority_winner, "מנצח_עדיפות").
+predicate_hebrew(active_override, "דחייה_פעילה").
+predicate_hebrew(override_applies, "דחייה_חלה").
+predicate_hebrew(overrides, "דחייה").
+predicate_hebrew(condition_holds, "תנאי_מתקיים").
+predicate_hebrew(priority, "עדיפות").
+predicate_hebrew(rule_concludes, "מסקנת_כלל").
+predicate_hebrew(rule_conditions_met, "תנאי_כלל_מתקיימים").
 predicate_hebrew(unknown, "לא_ידוע").
 predicate_hebrew(safek, "ספק").
 predicate_hebrew(safek_resolved, "ספק_נפתר").
@@ -988,6 +1159,27 @@ predicate_hebrew(independent_doubt_count, "מניית_ספקות").
 predicate_hebrew(madrega_of_safek, "מדרגת_ספק").
 predicate_hebrew(effective_madrega_of_safek, "מדרגה_אפקטיבית").
 predicate_hebrew(derives, "נגזר").
+predicate_hebrew(volume, "נפח").
+predicate_hebrew(source, "מקור_מזון").
+predicate_hebrew(status_time, "זמן_סטטוס").
+predicate_hebrew(known_contains, "תכולה_ידועה").
+predicate_hebrew(known_temperature, "טמפרטורה_ידועה").
+predicate_hebrew(known_volume, "נפח_ידוע").
+predicate_hebrew(known_source, "מקור_ידוע").
+predicate_hebrew(known_status_time, "זמן_סטטוס_ידוע").
+predicate_hebrew(explicit_madrega_of_safek, "מדרגת_ספק_מפורשת").
+predicate_hebrew(safek_is_resolved, "ספק_נפתר_כללי").
+predicate_hebrew(safek_stronger, "ספק_חזק_יותר").
+predicate_hebrew(potentially_forbidden, "אולי_אסור").
+predicate_hebrew(potentially_forbidden_mixture, "אולי_אסור_תערובת").
+predicate_hebrew(potentially_forbidden_temperature, "אולי_אסור_טמפרטורה").
+predicate_hebrew(potentially_forbidden_unknown, "אולי_אסור_לא_ידוע").
+predicate_hebrew(derives_from_safek, "נגזר_מספק").
+predicate_hebrew(external_safek_resolution, "פתרון_ספק_חיצוני").
+predicate_hebrew(doubt_reason, "סיבת_ספק").
+predicate_hebrew(sfek_sfeika_strict, "ספק_ספיקא_מחמיר").
+predicate_hebrew(annotation, "הערה").
+predicate_hebrew(dispute, "מחלוקת_פרשנים").
 predicate_hebrew(basar_type, "סוג_בשר").
 predicate_hebrew(issur_type_bb, "סוג_איסור_בב").
 predicate_hebrew(makor_type, "סוג_מקור").
@@ -1004,69 +1196,6 @@ predicate_hebrew(basar_chalav_madrega, "מדרגת_בב").
 predicate_hebrew(basar_chalav_is_dag, "בב_דג").
 predicate_hebrew(requires_bb_evaluation, "טעון_בדיקת_בב").
 predicate_hebrew(requires_bishul_manner, "טעון_אופן_בישול").
-predicate_hebrew(has_contents, "יש_תוכן").
-predicate_hebrew(has_makor, "יש_מקור").
-predicate_hebrew(has_scope, "יש_תחום").
-predicate_hebrew(food_category, "קטגוריית_מאכל").
-predicate_hebrew(subcategory, "תת_קטגוריה").
-predicate_hebrew(subcategory_of, "תת_קטגוריה_של").
-predicate_hebrew(madrega_type, "סוג_מדרגה").
-predicate_hebrew(stronger, "חמור_מ").
-predicate_hebrew(stringency_level, "רמת_חומרה").
-predicate_hebrew(policy_type, "סוג_מדיניות").
-predicate_hebrew(policy_value, "ערך_מדיניות").
-predicate_hebrew(context, "הקשר").
-predicate_hebrew(more_lenient_context, "הקשר_מיקל_יותר").
-predicate_hebrew(more_lenient_transitive, "הקשר_מיקל_טרנזיטיבי").
-predicate_hebrew(context_applies, "הקשר_חל").
-predicate_hebrew(implies_issur, "גורר_איסור").
-predicate_hebrew(issur_to_action, "איסור_לפעולה").
-predicate_hebrew(stronger_transitive, "חזק_יותר_טרנזיטיבי").
-predicate_hebrew(rule_madrega_stronger, "כלל_מדרגה_חזקה").
-predicate_hebrew(default_madrega, "מדרגת_ברירת_מחדל").
-predicate_hebrew(shiur_value, "ערך_שיעור").
-predicate_hebrew(nullified, "בטל").
-predicate_hebrew(above_shiur, "מעל_שיעור").
-predicate_hebrew(below_shiur, "מתחת_שיעור").
-predicate_hebrew(permitted_bediavad, "מותר_בדיעבד").
-predicate_hebrew(status_conflict, "התנגשות_סטטוס").
-predicate_hebrew(mixture_contains_basar, "תערובת_מכילה_בשר").
-predicate_hebrew(mixture_contains_chalav, "תערובת_מכילה_חלב").
-predicate_hebrew(mixture_is_basar_bechalav, "תערובת_בשר_בחלב").
-predicate_hebrew(known_food_type, "סוג_מאכל_ידוע").
-predicate_hebrew(classification_unknown, "סיווג_לא_ידוע").
-predicate_hebrew(ben_yomo, "בן_יומו").
-predicate_hebrew(eino_ben_yomo, "אינו_בן_יומו").
-predicate_hebrew(kavush_complete, "כבוש_שלם").
-predicate_hebrew(pagum, "פגום").
-predicate_hebrew(not_pagum, "לא_פגום").
-predicate_hebrew(yad_soledet_threshold, "סף_יד_סולדת").
-predicate_hebrew(is_yad_soledet, "יד_סולדת_בו").
-predicate_hebrew(safek_policy, "מדיניות_ספק").
-predicate_hebrew(minhag_region, "מנהג_אזורי").
-predicate_hebrew(mb_waiting_hours, "שעות_המתנה_מב").
-predicate_hebrew(holding_strength, "חוזק_החזקה").
-predicate_hebrew(inheritance_source, "מקור_ירושה").
-predicate_hebrew(overridden, "נדחה").
-predicate_hebrew(accessible_transitive, "נגיש_טרנזיטיבי").
-predicate_hebrew(requires_shishim_bitul, "טעון_ביטול_בשישים").
-predicate_hebrew(effective_precedence, "קדימות_אפקטיבית").
-predicate_hebrew(superseded_interpretation, "פירוש_נדחה").
-predicate_hebrew(conflicts, "סתירת_פירושים").
-predicate_hebrew(has_policy_override, "יש_דריסת_מדיניות").
-predicate_hebrew(policy_derived, "מדיניות_נגזרת").
-predicate_hebrew(active_override, "דחייה_פעילה").
-predicate_hebrew(override_applies, "דחייה_חלה").
-predicate_hebrew(known_contains, "תכולה_ידועה").
-predicate_hebrew(known_temperature, "טמפרטורה_ידועה").
-predicate_hebrew(known_volume, "נפח_ידוע").
-predicate_hebrew(known_source, "מקור_ידוע").
-predicate_hebrew(known_status_time, "זמן_סטטוס_ידוע").
-predicate_hebrew(explicit_madrega_of_safek, "מדרגת_ספק_מפורשת").
-predicate_hebrew(safek_is_resolved, "ספק_נפתר_כללי").
-predicate_hebrew(safek_stronger, "ספק_חזק_יותר").
-predicate_hebrew(annotation, "הערה").
-predicate_hebrew(dispute, "מחלוקת_פרשנים").
 predicate_hebrew(ate_meat, "אכל_בשר").
 predicate_hebrew(ate_dairy, "אכל_חלב").
 predicate_hebrew(person, "אדם").
@@ -1105,33 +1234,6 @@ predicate_hebrew(derivation_step, "שלב_בשרשרת").
 predicate_hebrew(commentary_support, "תמיכת_פרשנות").
 predicate_hebrew(may_eat_dairy, "מותר_לאכול_חלבי").
 predicate_hebrew(rema_teeth_resolved, "שיניים_נפתרו_רמא").
-predicate_hebrew(shiur, "שיעור").
-predicate_hebrew(has_bediavad_heter, "יש_היתר_בדיעבד").
-predicate_hebrew(has_sakanah_status, "סטטוס_סכנה").
-predicate_hebrew(hours_since_use, "שעות_מאז_שימוש").
-predicate_hebrew(soaking, "שריה").
-predicate_hebrew(hours_soaking, "שעות_שריה").
-predicate_hebrew(temperature_celsius, "טמפרטורה_מעלות").
-predicate_hebrew(used_with_davar_charif, "שימוש_עם_דבר_חריף").
-predicate_hebrew(is_treifa, "טריפה").
-predicate_hebrew(no_bb_issur, "אין_איסור_בב").
-predicate_hebrew(config_interp_precedence, "קביעת_קדימות_פירוש").
-predicate_hebrew(restricts_scope, "מצמצם_תחולה").
-predicate_hebrew(config_policy, "מדיניות_תצורה").
-predicate_hebrew(policy_override, "דריסת_מדיניות").
-predicate_hebrew(overrides, "דחייה").
-predicate_hebrew(condition_holds, "תנאי_מתקיים").
-predicate_hebrew(priority, "עדיפות").
-predicate_hebrew(rule_concludes, "מסקנת_כלל").
-predicate_hebrew(rule_conditions_met, "תנאי_כלל_מתקיימים").
-predicate_hebrew(potentially_forbidden, "אולי_אסור").
-predicate_hebrew(potentially_forbidden_mixture, "אולי_אסור_תערובת").
-predicate_hebrew(potentially_forbidden_temperature, "אולי_אסור_טמפרטורה").
-predicate_hebrew(potentially_forbidden_unknown, "אולי_אסור_לא_ידוע").
-predicate_hebrew(derives_from_safek, "נגזר_מספק").
-predicate_hebrew(external_safek_resolution, "פתרון_ספק_חיצוני").
-predicate_hebrew(doubt_reason, "סיבת_ספק").
-predicate_hebrew(sfek_sfeika_strict, "ספק_ספיקא_מחמיר").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1142,23 +1244,6 @@ predicate_mandatory(policy_setting).
 
 %% Derived predicates -- computed by rules, not asserted
 %% predicate_derived(Name)
-predicate_derived(status).
-predicate_derived(permitted).
-predicate_derived(forbidden).
-predicate_derived(requires_bedika).
-predicate_derived(requires_sheilah).
-predicate_derived(is_basar_type).
-predicate_derived(mixture_has_basar).
-predicate_derived(mixture_has_chalav).
-predicate_derived(mixture_has_any_basar).
-predicate_derived(is_beheima_chalav_mixture).
-predicate_derived(is_chaya_chalav_mixture).
-predicate_derived(is_of_chalav_mixture).
-predicate_derived(is_dag_chalav_mixture).
-predicate_derived(basar_chalav_madrega).
-predicate_derived(basar_chalav_is_dag).
-predicate_derived(requires_bb_evaluation).
-predicate_derived(requires_bishul_manner).
 predicate_derived(has_contents).
 predicate_derived(has_makor).
 predicate_derived(has_scope).
@@ -1171,6 +1256,12 @@ predicate_derived(default_madrega).
 predicate_derived(nullified).
 predicate_derived(above_shiur).
 predicate_derived(below_shiur).
+predicate_derived(permitted).
+predicate_derived(forbidden).
+predicate_derived(requires_bedika).
+predicate_derived(requires_sheilah).
+predicate_derived(has_bediavad_heter).
+predicate_derived(has_sakanah_status).
 predicate_derived(permitted_bediavad).
 predicate_derived(status_conflict).
 predicate_derived(mixture_contains_basar).
@@ -1184,6 +1275,8 @@ predicate_derived(kavush_complete).
 predicate_derived(pagum).
 predicate_derived(not_pagum).
 predicate_derived(is_yad_soledet).
+predicate_derived(holds).
+predicate_derived(holds_via).
 predicate_derived(holding_strength).
 predicate_derived(inheritance_source).
 predicate_derived(overridden).
@@ -1196,6 +1289,8 @@ predicate_derived(has_policy_override).
 predicate_derived(policy_derived).
 predicate_derived(active_override).
 predicate_derived(override_applies).
+predicate_derived(condition_holds).
+predicate_derived(rule_conditions_met).
 predicate_derived(known_contains).
 predicate_derived(known_temperature).
 predicate_derived(known_volume).
@@ -1204,6 +1299,22 @@ predicate_derived(known_status_time).
 predicate_derived(explicit_madrega_of_safek).
 predicate_derived(safek_is_resolved).
 predicate_derived(safek_stronger).
+predicate_derived(potentially_forbidden).
+predicate_derived(potentially_forbidden_mixture).
+predicate_derived(potentially_forbidden_temperature).
+predicate_derived(potentially_forbidden_unknown).
+predicate_derived(is_basar_type).
+predicate_derived(mixture_has_basar).
+predicate_derived(mixture_has_chalav).
+predicate_derived(mixture_has_any_basar).
+predicate_derived(is_beheima_chalav_mixture).
+predicate_derived(is_chaya_chalav_mixture).
+predicate_derived(is_of_chalav_mixture).
+predicate_derived(is_dag_chalav_mixture).
+predicate_derived(basar_chalav_madrega).
+predicate_derived(basar_chalav_is_dag).
+predicate_derived(requires_bb_evaluation).
+predicate_derived(requires_bishul_manner).
 predicate_derived(hours_since_meat).
 predicate_derived(most_recent_meat_time).
 predicate_derived(exists_later_meat).
@@ -1219,41 +1330,37 @@ predicate_derived(base_may_eat_dairy).
 predicate_derived(chewing_requires_waiting).
 predicate_derived(may_eat_dairy).
 predicate_derived(rema_teeth_resolved).
-predicate_derived(has_bediavad_heter).
-predicate_derived(has_sakanah_status).
-predicate_derived(condition_holds).
-predicate_derived(rule_conditions_met).
-predicate_derived(potentially_forbidden).
-predicate_derived(potentially_forbidden_mixture).
-predicate_derived(potentially_forbidden_temperature).
-predicate_derived(potentially_forbidden_unknown).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)
 predicate_encoding_note(is_food, "Closed world - only explicitly declared foods exist").
 predicate_encoding_note(food_cat, "Core taxonomic classification").
 predicate_encoding_note(food_type, "Alias for food_cat, target of surface syntax expansion").
-predicate_encoding_note(context_type, "Use context_type(I, ctx_normal), context_type(I, ctx_hefsed), etc.").
 predicate_encoding_note(makor, "Every factual claim requires source attribution").
 predicate_encoding_note(madrega, "Every issur must have a madrega").
-predicate_encoding_note(shiur_type, "Use shiur_type(F, k_zayit), shiur_type(F, k_beitza), etc.").
 predicate_encoding_note(is_kosher, "Open world - absence doesn't imply non-kosher").
-predicate_encoding_note(status, "Derived from other predicates").
 predicate_encoding_note(permitted, "Derived from absence of issur and other conditions").
+predicate_encoding_note(asserts, "Second arg is proposition compound term").
+predicate_encoding_note(holds, "First arg is proposition compound term").
+predicate_encoding_note(holds_via, "Args: mode, proposition, world").
+predicate_encoding_note(endorses, "Second arg is proposition compound term").
+predicate_encoding_note(override, "Args: world, overridden_prop, replacement").
+predicate_encoding_note(machloket, "Args: topic_id, world1, world2, scope").
 predicate_encoding_note(accessible, "For deontic and counterfactual reasoning").
 predicate_encoding_note(policy_setting, "Must be specified for each policy_type").
+predicate_encoding_note(holding_strength, "First arg is strength level; second arg is proposition compound term").
+predicate_encoding_note(inheritance_source, "First arg is proposition compound term").
+predicate_encoding_note(overridden, "First arg is proposition compound term").
 predicate_encoding_note(interpretation, "Third arg is compound term (action type)").
 predicate_encoding_note(effective_interpretation, "Third arg is compound term").
 predicate_encoding_note(policy, "Derived only - never assert directly").
 predicate_encoding_note(conflict, "Second arg is topic compound term").
 predicate_encoding_note(has_resolution, "Second arg is topic compound term").
 predicate_encoding_note(derives_in_world, "Second arg is conclusion compound term").
+predicate_encoding_note(rule_concludes, "Second arg is compound term position(topic, value)").
 predicate_encoding_note(unknown, "First arg is attribute name, second is entity").
 predicate_encoding_note(derives, "Second arg is compound term (conclusion)").
-predicate_encoding_note(holding_strength, "First arg is strength level; second arg is proposition compound term").
-predicate_encoding_note(inheritance_source, "First arg is proposition compound term").
-predicate_encoding_note(overridden, "First arg is proposition compound term").
-predicate_encoding_note(rule_concludes, "Second arg is compound term position(topic, value)").
+predicate_encoding_note(source, "Second arg is source identifier").
 predicate_encoding_note(potentially_forbidden_unknown, "Fifth arg is attribute name").
 
 %% Ordering definitions
@@ -1317,6 +1424,7 @@ viz_hint(condition, sort, color, "#ffc").
 viz_hint(integer, sort, color, "#ffc").
 viz_hint(policy_type, sort, color, "#ffc").
 viz_hint(policy_value, sort, color, "#ffc").
+viz_hint(safek_resolution, sort, color, "#ffc").
 viz_hint(holding_strength_level, sort, color, "#ffc").
 viz_hint(annotation_tag, sort, color, "#eee").
 viz_hint(dispute_topic, sort, color, "#eee").

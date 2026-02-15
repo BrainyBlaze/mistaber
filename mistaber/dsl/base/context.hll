@@ -4,13 +4,14 @@
 % PREDICATE DECLARATIONS
 % ============================================================================
 
-@declare(context_type, [issue, context], hebrew="סוג_הקשר", english="Situational context classification", cwa=true, note="Use context_type(I, ctx_normal), context_type(I, ctx_hefsed), etc.")
-@declare(makor, [food, source_ref], hebrew="מקור", english="Source citation for assertion", cwa=true, mandatory=true, note="Every factual claim requires source attribution")
+@declare(makor, [rule_id, source_ref], hebrew="מקור", english="Source citation for assertion", cwa=true, mandatory=true, note="Every factual claim requires source attribution")
 @declare(cites, [rule_id, source_ref], hebrew="מצטט", english="Rule cites source", cwa=true, mandatory=true)
 @declare(context, [context], hebrew="הקשר", english="A defined situational context", cwa=true)
 @declare(more_lenient_context, [context, context], hebrew="הקשר_מיקל_יותר", english="First context is more lenient than second", cwa=true)
 @declare(more_lenient_transitive, [context, context], hebrew="הקשר_מיקל_טרנזיטיבי", english="Transitive closure of context leniency ordering", cwa=true, derived=true)
-@declare(context_applies, [context], hebrew="הקשר_חל", english="Context condition is currently met", cwa=false, derived=true)
+@declare(context_applies, [context], hebrew="הקשר_חל", english="Context condition is currently met", cwa=true, derived=true)
+@declare(hefsed_condition_met, [], hebrew="תנאי_הפסד_מתקיים", english="External hefsed condition is currently met", cwa=false)
+@declare(shaat_hadchak_condition_met, [], hebrew="תנאי_שעת_הדחק_מתקיים", english="External shaat hadchak condition is currently met", cwa=false)
 
 % ============================================================================
 % RULES

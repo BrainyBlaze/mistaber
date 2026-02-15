@@ -131,6 +131,8 @@ class YAMLMerger:
                 pred_dict["derived"] = True
             if pred_entry.note:
                 pred_dict["note"] = pred_entry.note
+            if pred_entry.safe_negation:
+                pred_dict["safe_negation"] = True
             predicates.append(pred_dict)
             existing_pred_map[pred_name] = pred_entry.arity
 

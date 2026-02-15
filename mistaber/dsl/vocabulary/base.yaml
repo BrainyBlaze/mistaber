@@ -80,6 +80,9 @@ sorts:
 - name: policy_value
   domain: classification
   description: Policy setting values
+- name: safek_resolution
+  domain: classification
+  description: Resolution direction for safek (doubt)
 - name: holding_strength_level
   domain: classification
   description: Strength levels for holdings (strong, moderate, weak)
@@ -111,6 +114,30 @@ sorts:
   domain: meta
   description: How a practical ruling resolves between rationales
 predicates:
+- name: has_contents
+  arity: 1
+  signature:
+  - mixture
+  hebrew: יש_תוכן
+  english: Mixture contains at least one food item
+  cwa: true
+  derived: true
+- name: has_makor
+  arity: 1
+  signature:
+  - rule_id
+  hebrew: יש_מקור
+  english: Rule has at least one source citation
+  cwa: true
+  derived: true
+- name: has_scope
+  arity: 1
+  signature:
+  - rule_id
+  hebrew: יש_תחום
+  english: Rule is scoped to at least one world
+  cwa: true
+  derived: true
 - name: is_food
   arity: 1
   signature:
@@ -207,19 +234,156 @@ predicates:
   hebrew: תבלין
   english: Food is a spice/seasoning
   cwa: true
-- name: context_type
+- name: food_category
+  arity: 1
+  signature:
+  - food_category
+  hebrew: קטגוריית_מאכל
+  english: Value is a food category
+  cwa: true
+- name: subcategory
   arity: 2
   signature:
-  - issue
+  - food_category
+  - food_category
+  hebrew: תת_קטגוריה
+  english: First category is a subcategory of second
+  cwa: true
+- name: subcategory_of
+  arity: 2
+  signature:
+  - food_category
+  - food_category
+  hebrew: תת_קטגוריה_של
+  english: Transitive subcategory relationship
+  cwa: true
+  derived: true
+- name: madrega_type
+  arity: 1
+  signature:
+  - madrega_type
+  hebrew: סוג_מדרגה
+  english: Value is a madrega (obligation level) type
+  cwa: true
+- name: stronger
+  arity: 2
+  signature:
+  - madrega_type
+  - madrega_type
+  hebrew: חמור_מ
+  english: First madrega level is stronger than second
+  cwa: true
+- name: stringency_level
+  arity: 1
+  signature:
+  - stringency_level
+  hebrew: רמת_חומרה
+  english: Value is a stringency level
+  cwa: true
+- name: policy_type
+  arity: 1
+  signature:
+  - policy_type
+  hebrew: סוג_מדיניות
+  english: Value is a policy type
+  cwa: true
+- name: policy_value
+  arity: 2
+  signature:
+  - policy_type
+  - policy_value
+  hebrew: ערך_מדיניות
+  english: Valid policy value for a given policy type
+  cwa: true
+- name: action_type
+  arity: 1
+  signature:
+  - action_type
+  hebrew: סוג_פעולה
+  english: Action type enum member
+  cwa: true
+- name: issur_type
+  arity: 1
+  signature:
+  - issur_type
+  hebrew: סוג_איסור
+  english: Issur type enum member
+  cwa: true
+- name: temp_status
+  arity: 1
+  signature:
+  - temp_status
+  hebrew: מעמד_חום
+  english: Temperature status enum member
+  cwa: true
+- name: kli_status
+  arity: 1
+  signature:
+  - kli_status
+  hebrew: מעמד_כלי
+  english: Vessel status enum member
+  cwa: true
+- name: status
+  arity: 1
+  signature:
+  - status_type
+  hebrew: סטטוס
+  english: Status type enum member
+  cwa: true
+- name: shiur_type
+  arity: 1
+  signature:
+  - shiur_type
+  hebrew: סוג_שיעור
+  english: Shiur type enum member
+  cwa: true
+- name: context_type
+  arity: 1
+  signature:
   - context
   hebrew: סוג_הקשר
-  english: Situational context classification
+  english: Context type enum member
   cwa: true
-  note: Use context_type(I, ctx_normal), context_type(I, ctx_hefsed), etc.
+- name: food
+  arity: 1
+  signature:
+  - food
+  hebrew: מאכל
+  english: Food entity (alias for is_food)
+  cwa: true
+- name: mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת
+  english: Mixture entity (alias for is_mixture)
+  cwa: true
+- name: vessel
+  arity: 1
+  signature:
+  - vessel
+  hebrew: כלי
+  english: Vessel entity (alias for is_vessel)
+  cwa: true
+- name: contains
+  arity: 2
+  signature:
+  - mixture
+  - food
+  hebrew: מכיל
+  english: Mixture contains food component
+  cwa: true
+- name: time_point
+  arity: 1
+  signature:
+  - time_point
+  hebrew: נקודת_זמן
+  english: Time point entity membership
+  cwa: true
 - name: makor
   arity: 2
   signature:
-  - food
+  - rule_id
   - source_ref
   hebrew: מקור
   english: Source citation for assertion
@@ -235,14 +399,50 @@ predicates:
   english: Rule cites source
   cwa: true
   mandatory: true
-- name: issur_type
+- name: context
+  arity: 1
+  signature:
+  - context
+  hebrew: הקשר
+  english: A defined situational context
+  cwa: true
+- name: more_lenient_context
   arity: 2
   signature:
-  - food
-  - issur_type
-  hebrew: סוג_איסור
-  english: Food has prohibition type
+  - context
+  - context
+  hebrew: הקשר_מיקל_יותר
+  english: First context is more lenient than second
   cwa: true
+- name: more_lenient_transitive
+  arity: 2
+  signature:
+  - context
+  - context
+  hebrew: הקשר_מיקל_טרנזיטיבי
+  english: Transitive closure of context leniency ordering
+  cwa: true
+  derived: true
+- name: context_applies
+  arity: 1
+  signature:
+  - context
+  hebrew: הקשר_חל
+  english: Context condition is currently met
+  cwa: true
+  derived: true
+- name: hefsed_condition_met
+  arity: 0
+  signature: []
+  hebrew: תנאי_הפסד_מתקיים
+  english: External hefsed condition is currently met
+  cwa: false
+- name: shaat_hadchak_condition_met
+  arity: 0
+  signature: []
+  hebrew: תנאי_שעת_הדחק_מתקיים
+  english: External shaat hadchak condition is currently met
+  cwa: false
 - name: issur_achiila
   arity: 1
   signature:
@@ -257,10 +457,26 @@ predicates:
   hebrew: איסור_הנאה
   english: Food has benefit prohibition
   cwa: false
+- name: implies_issur
+  arity: 2
+  signature:
+  - issur_type
+  - issur_type
+  hebrew: גורר_איסור
+  english: One prohibition type implies another
+  cwa: true
+- name: issur_to_action
+  arity: 2
+  signature:
+  - issur_type
+  - action_type
+  hebrew: איסור_לפעולה
+  english: Maps prohibition type to action type
+  cwa: true
 - name: madrega
   arity: 2
   signature:
-  - food
+  - rule_id
   - madrega_type
   hebrew: מדרגה
   english: Prohibition level (d'oraita, d'rabanan, etc.)
@@ -294,15 +510,33 @@ predicates:
   hebrew: חומרה
   english: Stringency beyond requirement
   cwa: false
-- name: shiur_type
+- name: stronger_transitive
   arity: 2
   signature:
-  - food
-  - shiur_type
-  hebrew: סוג_שיעור
-  english: Measurement type classification
+  - madrega_type
+  - madrega_type
+  hebrew: חזק_יותר_טרנזיטיבי
+  english: Transitive closure of madrega strength ordering
   cwa: true
-  note: Use shiur_type(F, k_zayit), shiur_type(F, k_beitza), etc.
+  derived: true
+- name: rule_madrega_stronger
+  arity: 2
+  signature:
+  - rule_id
+  - rule_id
+  hebrew: כלל_מדרגה_חזקה
+  english: First rule has a stronger madrega than second
+  cwa: true
+  derived: true
+- name: default_madrega
+  arity: 2
+  signature:
+  - rule_id
+  - madrega_type
+  hebrew: מדרגת_ברירת_מחדל
+  english: Default madrega assigned when none is explicit
+  cwa: true
+  derived: true
 - name: has_shiur
   arity: 3
   signature:
@@ -313,14 +547,57 @@ predicates:
   english: Food has specific measurement amount
   cwa: true
 - name: ratio
-  arity: 3
+  arity: 2
   signature:
   - mixture
-  - food
   - integer
   hebrew: יחס
   english: Ratio of component to mixture
   cwa: true
+- name: shiur
+  arity: 3
+  signature:
+  - food
+  - shiur_type
+  - quantity
+  hebrew: שיעור
+  english: Food has a specific measurement amount for a shiur type
+  cwa: true
+- name: shiur_value
+  arity: 3
+  signature:
+  - shiur_type
+  - integer
+  - posek
+  hebrew: ערך_שיעור
+  english: Measurement value according to a halachic authority
+  cwa: true
+- name: nullified
+  arity: 1
+  signature:
+  - mixture
+  hebrew: בטל
+  english: Mixture component is nullified by ratio
+  cwa: false
+  derived: true
+- name: above_shiur
+  arity: 2
+  signature:
+  - food
+  - shiur_type
+  hebrew: מעל_שיעור
+  english: Food amount exceeds the required measurement
+  cwa: false
+  derived: true
+- name: below_shiur
+  arity: 2
+  signature:
+  - food
+  - shiur_type
+  hebrew: מתחת_שיעור
+  english: Food amount is below the required measurement
+  cwa: false
+  derived: true
 - name: is_kosher
   arity: 1
   signature:
@@ -336,16 +613,6 @@ predicates:
   hebrew: טריף
   english: Food is inherently non-kosher
   cwa: false
-- name: status
-  arity: 2
-  signature:
-  - food
-  - status_type
-  hebrew: סטטוס
-  english: Normative status classification
-  cwa: false
-  derived: true
-  note: Derived from other predicates
 - name: assur
   arity: 1
   signature:
@@ -411,20 +678,26 @@ predicates:
   english: Post facto permissible
   cwa: false
 - name: permitted
-  arity: 1
+  arity: 4
   signature:
+  - world
+  - action_type
   - food
+  - context
   hebrew: מותר_לאכול
-  english: Food is permitted for consumption
+  english: Food is permitted for consumption in world/context
   cwa: false
   derived: true
   note: Derived from absence of issur and other conditions
 - name: forbidden
-  arity: 1
+  arity: 4
   signature:
+  - world
+  - action_type
   - food
+  - context
   hebrew: אסור_לאכול
-  english: Food is forbidden for consumption
+  english: Food is forbidden for consumption in world/context
   cwa: false
   derived: true
 - name: requires_bedika
@@ -443,13 +716,53 @@ predicates:
   english: Requires consultation with authority
   cwa: false
   derived: true
-- name: kli_status
+- name: has_bediavad_heter
+  arity: 4
+  signature:
+  - world
+  - action
+  - food
+  - context
+  hebrew: יש_היתר_בדיעבד
+  english: Bediavad leniency exists for the combination
+  cwa: false
+  derived: true
+- name: has_sakanah_status
+  arity: 1
+  signature:
+  - food
+  hebrew: סטטוס_סכנה
+  english: Food has a sakanah (danger) status
+  cwa: false
+  derived: true
+- name: permitted_bediavad
+  arity: 4
+  signature:
+  - world
+  - action
+  - food
+  - context
+  hebrew: מותר_בדיעבד
+  english: Permitted post facto despite initial prohibition
+  cwa: false
+  derived: true
+- name: status_conflict
+  arity: 3
+  signature:
+  - food
+  - status_type
+  - status_type
+  hebrew: התנגשות_סטטוס
+  english: Food has conflicting status classifications
+  cwa: false
+  derived: true
+- name: vessel_status
   arity: 2
   signature:
   - vessel
   - kli_status
-  hebrew: מעמד_כלי
-  english: Vessel status (rishon, sheni, shlishi)
+  hebrew: מעמד_כלי_בפועל
+  english: Vessel kli status classification
   cwa: true
 - name: kli_rishon
   arity: 1
@@ -488,13 +801,13 @@ predicates:
   hebrew: נבלע_בכלי
   english: Food absorbed into vessel walls
   cwa: false
-- name: temp_status
+- name: temperature
   arity: 2
   signature:
   - food
   - temp_status
-  hebrew: מעמד_חום
-  english: Temperature status classification
+  hebrew: טמפרטורה
+  english: Food temperature classification
   cwa: true
 - name: is_tzonen
   arity: 1
@@ -534,12 +847,12 @@ predicates:
   hebrew: נותן_טעם
   english: First food imparts taste to second
   cwa: false
-- name: action_type
+- name: action_classification
   arity: 2
   signature:
   - action
   - action_type
-  hebrew: סוג_פעולה
+  hebrew: סוג_פעולה_מסווג
   english: Action type classification
   cwa: true
 - name: performed
@@ -576,6 +889,46 @@ predicates:
   hebrew: הנאה
   english: Deriving benefit
   cwa: true
+- name: mixture_contains_basar
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_מכילה_בשר
+  english: Mixture contains a meat component
+  cwa: true
+  derived: true
+- name: mixture_contains_chalav
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_מכילה_חלב
+  english: Mixture contains a dairy component
+  cwa: true
+  derived: true
+- name: mixture_is_basar_bechalav
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_בשר_בחלב
+  english: Mixture is a meat-dairy combination
+  cwa: true
+  derived: true
+- name: known_food_type
+  arity: 1
+  signature:
+  - food
+  hebrew: סוג_מאכל_ידוע
+  english: Food has a known type classification
+  cwa: true
+  derived: true
+- name: classification_unknown
+  arity: 1
+  signature:
+  - food
+  hebrew: סיווג_לא_ידוע
+  english: Food has no known type classification
+  cwa: false
+  derived: true
 - name: before
   arity: 2
   signature:
@@ -600,6 +953,204 @@ predicates:
   hebrew: בזמן
   english: Food state at specific time
   cwa: false
+- name: ben_yomo
+  arity: 1
+  signature:
+  - vessel
+  hebrew: בן_יומו
+  english: Vessel was used within 24 hours
+  cwa: false
+  derived: true
+- name: eino_ben_yomo
+  arity: 1
+  signature:
+  - vessel
+  hebrew: אינו_בן_יומו
+  english: Vessel was not used within 24 hours
+  cwa: false
+  derived: true
+- name: kavush_complete
+  arity: 2
+  signature:
+  - food
+  - vessel
+  hebrew: כבוש_שלם
+  english: Soaking for 24 hours is complete (kavush k'mevushal)
+  cwa: false
+  derived: true
+- name: pagum
+  arity: 1
+  signature:
+  - vessel
+  hebrew: פגום
+  english: Vessel taste is degraded (noten taam lifgam)
+  cwa: false
+  derived: true
+- name: not_pagum
+  arity: 1
+  signature:
+  - vessel
+  hebrew: לא_פגום
+  english: Vessel taste is not degraded
+  cwa: false
+  derived: true
+- name: yad_soledet_threshold
+  arity: 1
+  signature:
+  - integer
+  hebrew: סף_יד_סולדת
+  english: Temperature threshold for yad soledet bo
+  cwa: true
+- name: is_yad_soledet
+  arity: 1
+  signature:
+  - food
+  hebrew: יד_סולדת_בו
+  english: Food is at yad soledet bo temperature
+  cwa: false
+  derived: true
+- name: hours_since_use
+  arity: 2
+  signature:
+  - vessel
+  - integer
+  hebrew: שעות_מאז_שימוש
+  english: Hours since vessel was last used
+  cwa: true
+- name: soaking
+  arity: 2
+  signature:
+  - food
+  - vessel
+  hebrew: שריה
+  english: Food is soaking in vessel
+  cwa: true
+- name: hours_soaking
+  arity: 3
+  signature:
+  - food
+  - vessel
+  - integer
+  hebrew: שעות_שריה
+  english: Hours food has been soaking in vessel
+  cwa: true
+- name: temperature_celsius
+  arity: 2
+  signature:
+  - food
+  - integer
+  hebrew: טמפרטורה_מעלות
+  english: Temperature of food in Celsius
+  cwa: true
+- name: used_with_davar_charif
+  arity: 1
+  signature:
+  - vessel
+  hebrew: שימוש_עם_דבר_חריף
+  english: Vessel was used with a sharp/pungent food
+  cwa: false
+  safe_negation: true
+- name: safek_policy
+  arity: 3
+  signature:
+  - world
+  - madrega_type
+  - safek_resolution
+  hebrew: מדיניות_ספק
+  english: Default safek resolution policy per world and madrega
+  cwa: true
+- name: minhag_region
+  arity: 2
+  signature:
+  - world
+  - policy_value
+  hebrew: מנהג_אזורי
+  english: Regional minhag tradition of a halachic world
+  cwa: true
+- name: mb_waiting_hours
+  arity: 1
+  signature:
+  - integer
+  hebrew: שעות_המתנה_מב
+  english: Required waiting hours between meat and dairy per Mishnah Berurah
+  cwa: true
+- name: world
+  arity: 1
+  signature:
+  - world
+  hebrew: עולם
+  english: World entity membership
+  cwa: true
+- name: asserts
+  arity: 2
+  signature:
+  - world
+  - food
+  hebrew: טוען
+  english: World asserts a proposition
+  cwa: false
+  note: Second arg is proposition compound term
+  safe_negation: true
+- name: holds
+  arity: 2
+  signature:
+  - food
+  - world
+  hebrew: מחזיק
+  english: Proposition holds in world
+  cwa: false
+  derived: true
+  note: First arg is proposition compound term
+- name: holds_via
+  arity: 3
+  signature:
+  - food
+  - food
+  - world
+  hebrew: מחזיק_דרך
+  english: Proposition holds via a specific mode
+  cwa: false
+  derived: true
+  note: 'Args: mode, proposition, world'
+- name: endorses
+  arity: 2
+  signature:
+  - world
+  - food
+  hebrew: מאמץ
+  english: World endorses inherited proposition
+  cwa: false
+  note: Second arg is proposition compound term
+  safe_negation: true
+- name: override
+  arity: 3
+  signature:
+  - world
+  - food
+  - food
+  hebrew: דריסה
+  english: World overrides a proposition with replacement
+  cwa: false
+  note: 'Args: world, overridden_prop, replacement'
+- name: inherits
+  arity: 2
+  signature:
+  - world
+  - world
+  hebrew: יורש
+  english: World inheritance relation
+  cwa: false
+- name: machloket
+  arity: 4
+  signature:
+  - issue
+  - world
+  - world
+  - food
+  hebrew: מחלוקת
+  english: Dispute between worlds on topic
+  cwa: false
+  note: 'Args: topic_id, world1, world2, scope'
 - name: accessible
   arity: 2
   signature:
@@ -642,6 +1193,69 @@ predicates:
   hebrew: לפי_שיטת
   english: System follows opinion of posek
   cwa: true
+- name: holding_strength
+  arity: 3
+  signature:
+  - holding_strength_level
+  - food
+  - world
+  hebrew: חוזק_החזקה
+  english: Strength level of a holding in a world
+  cwa: true
+  derived: true
+  note: First arg is strength level; second arg is proposition compound term
+- name: inheritance_source
+  arity: 3
+  signature:
+  - food
+  - world
+  - world
+  hebrew: מקור_ירושה
+  english: Traces a proposition back to the world that originated it
+  cwa: false
+  derived: true
+  note: First arg is proposition compound term
+- name: overridden
+  arity: 2
+  signature:
+  - food
+  - world
+  hebrew: נדחה
+  english: Proposition is overridden in a world
+  cwa: true
+  derived: true
+  note: First arg is proposition compound term
+- name: accessible_transitive
+  arity: 2
+  signature:
+  - world
+  - world
+  hebrew: נגיש_טרנזיטיבי
+  english: Transitive closure of world accessibility
+  cwa: false
+  derived: true
+- name: requires_shishim_bitul
+  arity: 1
+  signature:
+  - mixture
+  hebrew: טעון_ביטול_בשישים
+  english: Mixture requires sixty-fold bitul for nullification
+  cwa: true
+  derived: true
+- name: is_treifa
+  arity: 1
+  signature:
+  - food
+  hebrew: טריפה
+  english: Food is non-kosher (treifa)
+  cwa: false
+- name: no_bb_issur
+  arity: 1
+  signature:
+  - mixture
+  hebrew: אין_איסור_בב
+  english: Mixture has no basar bechalav prohibition
+  cwa: false
 - name: commentator
   arity: 1
   signature:
@@ -686,6 +1300,79 @@ predicates:
   hebrew: קדימות_פירוש
   english: Precedence rank of commentator for an authority
   cwa: true
+- name: effective_precedence
+  arity: 3
+  signature:
+  - world
+  - posek
+  - integer
+  hebrew: קדימות_אפקטיבית
+  english: Effective precedence after considering config overrides
+  cwa: false
+  derived: true
+- name: superseded_interpretation
+  arity: 3
+  signature:
+  - world
+  - rule_id
+  - posek
+  hebrew: פירוש_נדחה
+  english: Interpretation superseded by higher-precedence commentator
+  cwa: true
+  derived: true
+- name: conflicts
+  arity: 2
+  signature:
+  - condition
+  - condition
+  hebrew: סתירת_פירושים
+  english: Two interpretation actions conflict with each other
+  cwa: false
+  derived: true
+- name: config_interp_precedence
+  arity: 2
+  signature:
+  - posek
+  - integer
+  hebrew: קביעת_קדימות_פירוש
+  english: Config override for commentator precedence
+  cwa: true
+- name: restricts_scope
+  arity: 3
+  signature:
+  - posek
+  - rule_id
+  - condition
+  hebrew: מצמצם_תחולה
+  english: Commentator restricts scope of a rule
+  cwa: false
+- name: adds_condition
+  arity: 3
+  signature:
+  - posek
+  - rule_id
+  - condition
+  hebrew: מוסיף_תנאי
+  english: Commentator adds condition to rule
+  cwa: false
+- name: removes_condition
+  arity: 3
+  signature:
+  - posek
+  - rule_id
+  - condition
+  hebrew: מסיר_תנאי
+  english: Commentator removes condition from rule
+  cwa: false
+- name: expands_scope
+  arity: 3
+  signature:
+  - posek
+  - rule_id
+  - condition
+  hebrew: מרחיב_תחולה
+  english: Commentator expands scope of rule
+  cwa: false
 - name: policy
   arity: 3
   signature:
@@ -710,6 +1397,57 @@ predicates:
   hebrew: סף_ביטול
   english: Bitul ratio threshold from shiur system
   cwa: false
+- name: has_policy_override
+  arity: 2
+  signature:
+  - world
+  - policy_type
+  hebrew: יש_דריסת_מדיניות
+  english: World has an explicit policy override for a given type
+  cwa: true
+  derived: true
+- name: policy_derived
+  arity: 3
+  signature:
+  - world
+  - policy_type
+  - policy_value
+  hebrew: מדיניות_נגזרת
+  english: Intermediate derived policy before validation
+  cwa: false
+  derived: true
+- name: config_policy
+  arity: 2
+  signature:
+  - policy_type
+  - policy_value
+  hebrew: מדיניות_תצורה
+  english: Runtime-global policy defaults injected from Python
+  cwa: true
+- name: policy_override
+  arity: 3
+  signature:
+  - world
+  - policy_type
+  - policy_value
+  hebrew: דריסת_מדיניות
+  english: Per-world policy override for scenarios
+  cwa: true
+- name: rule
+  arity: 1
+  signature:
+  - rule_id
+  hebrew: כלל
+  english: Rule entity membership
+  cwa: true
+- name: scope
+  arity: 2
+  signature:
+  - rule_id
+  - world
+  hebrew: תחום
+  english: Rule is scoped to world
+  cwa: true
 - name: ancestor
   arity: 2
   signature:
@@ -733,7 +1471,7 @@ predicates:
   - world
   hebrew: נדחה_ב
   english: Rule is overridden in world
-  cwa: false
+  cwa: true
 - name: conflict
   arity: 2
   signature:
@@ -769,6 +1507,73 @@ predicates:
   hebrew: מנצח_עדיפות
   english: Rule wins priority resolution in world
   cwa: false
+- name: active_override
+  arity: 4
+  signature:
+  - rule_id
+  - rule_id
+  - world
+  - condition
+  hebrew: דחייה_פעילה
+  english: Override relationship is active between child and parent rule in world
+  cwa: false
+  derived: true
+- name: override_applies
+  arity: 4
+  signature:
+  - rule_id
+  - rule_id
+  - world
+  - condition
+  hebrew: דחייה_חלה
+  english: Override condition is satisfied for rule pair in world
+  cwa: false
+  derived: true
+- name: overrides
+  arity: 4
+  signature:
+  - rule_id
+  - rule_id
+  - world
+  - condition
+  hebrew: דחייה
+  english: Child rule overrides parent rule in world with condition
+  cwa: false
+- name: condition_holds
+  arity: 1
+  signature:
+  - condition
+  hebrew: תנאי_מתקיים
+  english: Override condition is satisfied
+  cwa: false
+  derived: true
+- name: priority
+  arity: 3
+  signature:
+  - world
+  - world
+  - world
+  hebrew: עדיפות
+  english: First world has priority over second in context of third
+  cwa: false
+  safe_negation: true
+- name: rule_concludes
+  arity: 2
+  signature:
+  - rule_id
+  - food
+  hebrew: מסקנת_כלל
+  english: Rule reaches a conclusion on a topic
+  cwa: false
+  note: Second arg is compound term position(topic, value)
+- name: rule_conditions_met
+  arity: 1
+  signature:
+  - rule_id
+  hebrew: תנאי_כלל_מתקיימים
+  english: All conditions of a rule are met
+  cwa: false
+  derived: true
 - name: unknown
   arity: 2
   signature:
@@ -841,6 +1646,7 @@ predicates:
   hebrew: מדרגת_ספק
   english: Normative level of a safek
   cwa: false
+  safe_negation: true
 - name: effective_madrega_of_safek
   arity: 5
   signature:
@@ -861,6 +1667,211 @@ predicates:
   english: Derived conclusion in a world
   cwa: false
   note: Second arg is compound term (conclusion)
+- name: volume
+  arity: 2
+  signature:
+  - food
+  - quantity
+  hebrew: נפח
+  english: Food volume measurement
+  cwa: true
+- name: source
+  arity: 2
+  signature:
+  - food
+  - food
+  hebrew: מקור_מזון
+  english: Food origin/source attribution
+  cwa: true
+  note: Second arg is source identifier
+- name: status_time
+  arity: 2
+  signature:
+  - food
+  - time_point
+  hebrew: זמן_סטטוס
+  english: Time of food status determination
+  cwa: true
+- name: known_contains
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תכולה_ידועה
+  english: Mixture has at least one known ingredient
+  cwa: true
+  derived: true
+- name: known_temperature
+  arity: 1
+  signature:
+  - food
+  hebrew: טמפרטורה_ידועה
+  english: Food has a known temperature declaration
+  cwa: true
+  derived: true
+- name: known_volume
+  arity: 1
+  signature:
+  - food
+  hebrew: נפח_ידוע
+  english: Food has a known volume declaration
+  cwa: true
+  derived: true
+- name: known_source
+  arity: 1
+  signature:
+  - food
+  hebrew: מקור_ידוע
+  english: Food has a known source/origin declaration
+  cwa: true
+  derived: true
+- name: known_status_time
+  arity: 1
+  signature:
+  - food
+  hebrew: זמן_סטטוס_ידוע
+  english: Food has a known status time declaration
+  cwa: true
+  derived: true
+- name: explicit_madrega_of_safek
+  arity: 4
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  hebrew: מדרגת_ספק_מפורשת
+  english: Safek has an explicitly declared d'oraita madrega
+  cwa: true
+  derived: true
+- name: safek_is_resolved
+  arity: 4
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  hebrew: ספק_נפתר_כללי
+  english: Safek is resolved by any mechanism
+  cwa: true
+  derived: true
+- name: safek_stronger
+  arity: 6
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  - madrega_type
+  - madrega_type
+  hebrew: ספק_חזק_יותר
+  english: One safek madrega is stronger than another
+  cwa: false
+  derived: true
+- name: potentially_forbidden
+  arity: 4
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  hebrew: אולי_אסור
+  english: Food is potentially forbidden pending OWA resolution
+  cwa: false
+  derived: true
+- name: potentially_forbidden_mixture
+  arity: 4
+  signature:
+  - world
+  - action_type
+  - mixture
+  - context
+  hebrew: אולי_אסור_תערובת
+  english: Mixture is potentially forbidden pending OWA resolution
+  cwa: false
+  derived: true
+- name: potentially_forbidden_temperature
+  arity: 4
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  hebrew: אולי_אסור_טמפרטורה
+  english: Food potentially forbidden due to unknown temperature
+  cwa: false
+  derived: true
+- name: potentially_forbidden_unknown
+  arity: 5
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  - food
+  hebrew: אולי_אסור_לא_ידוע
+  english: Food potentially forbidden due to unknown attribute
+  cwa: false
+  derived: true
+  note: Fifth arg is attribute name
+- name: derives_from_safek
+  arity: 5
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  - food
+  hebrew: נגזר_מספק
+  english: Derived food depends on safek source food
+  cwa: false
+- name: external_safek_resolution
+  arity: 5
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  - food
+  hebrew: פתרון_ספק_חיצוני
+  english: External marker resolving a safek
+  cwa: false
+- name: doubt_reason
+  arity: 5
+  signature:
+  - world
+  - action_type
+  - food
+  - context
+  - food
+  hebrew: סיבת_ספק
+  english: Independent reason for doubt in safek analysis
+  cwa: false
+- name: sfek_sfeika_strict
+  arity: 1
+  signature:
+  - world
+  hebrew: ספק_ספיקא_מחמיר
+  english: World treats sfek sfeika strictly
+  cwa: false
+  safe_negation: true
+- name: annotation
+  arity: 3
+  signature:
+  - posek
+  - rule_id
+  - annotation_tag
+  hebrew: הערה
+  english: Textual annotation on a rule by a commentator
+  cwa: true
+- name: dispute
+  arity: 3
+  signature:
+  - posek
+  - posek
+  - dispute_topic
+  hebrew: מחלוקת_פרשנים
+  english: Dispute between two commentators on a topic
+  cwa: true
 - name: basar_type
   arity: 1
   signature:
@@ -988,554 +1999,6 @@ predicates:
   english: Mixture requires cooking method check
   cwa: true
   derived: true
-- name: has_contents
-  arity: 1
-  signature:
-  - mixture
-  hebrew: יש_תוכן
-  english: Mixture contains at least one food item
-  cwa: true
-  derived: true
-- name: has_makor
-  arity: 1
-  signature:
-  - rule_id
-  hebrew: יש_מקור
-  english: Rule has at least one source citation
-  cwa: true
-  derived: true
-- name: has_scope
-  arity: 1
-  signature:
-  - rule_id
-  hebrew: יש_תחום
-  english: Rule is scoped to at least one world
-  cwa: true
-  derived: true
-- name: food_category
-  arity: 1
-  signature:
-  - food_category
-  hebrew: קטגוריית_מאכל
-  english: Value is a food category
-  cwa: true
-- name: subcategory
-  arity: 2
-  signature:
-  - food_category
-  - food_category
-  hebrew: תת_קטגוריה
-  english: First category is a subcategory of second
-  cwa: true
-- name: subcategory_of
-  arity: 2
-  signature:
-  - food_category
-  - food_category
-  hebrew: תת_קטגוריה_של
-  english: Transitive subcategory relationship
-  cwa: true
-  derived: true
-- name: madrega_type
-  arity: 1
-  signature:
-  - madrega_type
-  hebrew: סוג_מדרגה
-  english: Value is a madrega (obligation level) type
-  cwa: true
-- name: stronger
-  arity: 2
-  signature:
-  - madrega_type
-  - madrega_type
-  hebrew: חמור_מ
-  english: First madrega level is stronger than second
-  cwa: true
-- name: stringency_level
-  arity: 1
-  signature:
-  - stringency_level
-  hebrew: רמת_חומרה
-  english: Value is a stringency level
-  cwa: true
-- name: policy_type
-  arity: 1
-  signature:
-  - policy_type
-  hebrew: סוג_מדיניות
-  english: Value is a policy type
-  cwa: true
-- name: policy_value
-  arity: 2
-  signature:
-  - policy_type
-  - policy_value
-  hebrew: ערך_מדיניות
-  english: Valid policy value for a given policy type
-  cwa: true
-- name: context
-  arity: 1
-  signature:
-  - context
-  hebrew: הקשר
-  english: A defined situational context
-  cwa: true
-- name: more_lenient_context
-  arity: 2
-  signature:
-  - context
-  - context
-  hebrew: הקשר_מיקל_יותר
-  english: First context is more lenient than second
-  cwa: true
-- name: more_lenient_transitive
-  arity: 2
-  signature:
-  - context
-  - context
-  hebrew: הקשר_מיקל_טרנזיטיבי
-  english: Transitive closure of context leniency ordering
-  cwa: true
-  derived: true
-- name: context_applies
-  arity: 1
-  signature:
-  - context
-  hebrew: הקשר_חל
-  english: Context condition is currently met
-  cwa: false
-  derived: true
-- name: implies_issur
-  arity: 2
-  signature:
-  - issur_type
-  - issur_type
-  hebrew: גורר_איסור
-  english: One prohibition type implies another
-  cwa: true
-- name: issur_to_action
-  arity: 2
-  signature:
-  - issur_type
-  - action_type
-  hebrew: איסור_לפעולה
-  english: Maps prohibition type to action type
-  cwa: true
-- name: stronger_transitive
-  arity: 2
-  signature:
-  - madrega_type
-  - madrega_type
-  hebrew: חזק_יותר_טרנזיטיבי
-  english: Transitive closure of madrega strength ordering
-  cwa: true
-  derived: true
-- name: rule_madrega_stronger
-  arity: 2
-  signature:
-  - rule_id
-  - rule_id
-  hebrew: כלל_מדרגה_חזקה
-  english: First rule has a stronger madrega than second
-  cwa: true
-  derived: true
-- name: default_madrega
-  arity: 2
-  signature:
-  - rule_id
-  - madrega_type
-  hebrew: מדרגת_ברירת_מחדל
-  english: Default madrega assigned when none is explicit
-  cwa: true
-  derived: true
-- name: shiur_value
-  arity: 3
-  signature:
-  - shiur_type
-  - integer
-  - posek
-  hebrew: ערך_שיעור
-  english: Measurement value according to a halachic authority
-  cwa: true
-- name: nullified
-  arity: 1
-  signature:
-  - mixture
-  hebrew: בטל
-  english: Mixture component is nullified by ratio
-  cwa: false
-  derived: true
-- name: above_shiur
-  arity: 2
-  signature:
-  - food
-  - shiur_type
-  hebrew: מעל_שיעור
-  english: Food amount exceeds the required measurement
-  cwa: false
-  derived: true
-- name: below_shiur
-  arity: 2
-  signature:
-  - food
-  - shiur_type
-  hebrew: מתחת_שיעור
-  english: Food amount is below the required measurement
-  cwa: false
-  derived: true
-- name: permitted_bediavad
-  arity: 4
-  signature:
-  - world
-  - action
-  - food
-  - context
-  hebrew: מותר_בדיעבד
-  english: Permitted post facto despite initial prohibition
-  cwa: false
-  derived: true
-- name: status_conflict
-  arity: 3
-  signature:
-  - food
-  - status_type
-  - status_type
-  hebrew: התנגשות_סטטוס
-  english: Food has conflicting status classifications
-  cwa: false
-  derived: true
-- name: mixture_contains_basar
-  arity: 1
-  signature:
-  - mixture
-  hebrew: תערובת_מכילה_בשר
-  english: Mixture contains a meat component
-  cwa: true
-  derived: true
-- name: mixture_contains_chalav
-  arity: 1
-  signature:
-  - mixture
-  hebrew: תערובת_מכילה_חלב
-  english: Mixture contains a dairy component
-  cwa: true
-  derived: true
-- name: mixture_is_basar_bechalav
-  arity: 1
-  signature:
-  - mixture
-  hebrew: תערובת_בשר_בחלב
-  english: Mixture is a meat-dairy combination
-  cwa: true
-  derived: true
-- name: known_food_type
-  arity: 1
-  signature:
-  - food
-  hebrew: סוג_מאכל_ידוע
-  english: Food has a known type classification
-  cwa: true
-  derived: true
-- name: classification_unknown
-  arity: 1
-  signature:
-  - food
-  hebrew: סיווג_לא_ידוע
-  english: Food has no known type classification
-  cwa: false
-  derived: true
-- name: ben_yomo
-  arity: 1
-  signature:
-  - vessel
-  hebrew: בן_יומו
-  english: Vessel was used within 24 hours
-  cwa: false
-  derived: true
-- name: eino_ben_yomo
-  arity: 1
-  signature:
-  - vessel
-  hebrew: אינו_בן_יומו
-  english: Vessel was not used within 24 hours
-  cwa: false
-  derived: true
-- name: kavush_complete
-  arity: 2
-  signature:
-  - food
-  - vessel
-  hebrew: כבוש_שלם
-  english: Soaking for 24 hours is complete (kavush k'mevushal)
-  cwa: false
-  derived: true
-- name: pagum
-  arity: 1
-  signature:
-  - vessel
-  hebrew: פגום
-  english: Vessel taste is degraded (noten taam lifgam)
-  cwa: false
-  derived: true
-- name: not_pagum
-  arity: 1
-  signature:
-  - vessel
-  hebrew: לא_פגום
-  english: Vessel taste is not degraded
-  cwa: false
-  derived: true
-- name: yad_soledet_threshold
-  arity: 1
-  signature:
-  - integer
-  hebrew: סף_יד_סולדת
-  english: Temperature threshold for yad soledet bo
-  cwa: true
-- name: is_yad_soledet
-  arity: 1
-  signature:
-  - food
-  hebrew: יד_סולדת_בו
-  english: Food is at yad soledet bo temperature
-  cwa: false
-  derived: true
-- name: safek_policy
-  arity: 3
-  signature:
-  - world
-  - policy_type
-  - policy_value
-  hebrew: מדיניות_ספק
-  english: Default safek resolution policy per world and madrega
-  cwa: true
-- name: minhag_region
-  arity: 2
-  signature:
-  - world
-  - policy_value
-  hebrew: מנהג_אזורי
-  english: Regional minhag tradition of a halachic world
-  cwa: true
-- name: mb_waiting_hours
-  arity: 1
-  signature:
-  - integer
-  hebrew: שעות_המתנה_מב
-  english: Required waiting hours between meat and dairy per Mishnah Berurah
-  cwa: true
-- name: holding_strength
-  arity: 3
-  signature:
-  - holding_strength_level
-  - food
-  - world
-  hebrew: חוזק_החזקה
-  english: Strength level of a holding in a world
-  cwa: false
-  derived: true
-  note: First arg is strength level; second arg is proposition compound term
-- name: inheritance_source
-  arity: 3
-  signature:
-  - food
-  - world
-  - world
-  hebrew: מקור_ירושה
-  english: Traces a proposition back to the world that originated it
-  cwa: false
-  derived: true
-  note: First arg is proposition compound term
-- name: overridden
-  arity: 2
-  signature:
-  - food
-  - world
-  hebrew: נדחה
-  english: Proposition is overridden in a world
-  cwa: false
-  derived: true
-  note: First arg is proposition compound term
-- name: accessible_transitive
-  arity: 2
-  signature:
-  - world
-  - world
-  hebrew: נגיש_טרנזיטיבי
-  english: Transitive closure of world accessibility
-  cwa: false
-  derived: true
-- name: requires_shishim_bitul
-  arity: 1
-  signature:
-  - mixture
-  hebrew: טעון_ביטול_בשישים
-  english: Mixture requires sixty-fold bitul for nullification
-  cwa: true
-  derived: true
-- name: effective_precedence
-  arity: 3
-  signature:
-  - world
-  - posek
-  - integer
-  hebrew: קדימות_אפקטיבית
-  english: Effective precedence after considering config overrides
-  cwa: false
-  derived: true
-- name: superseded_interpretation
-  arity: 3
-  signature:
-  - world
-  - rule_id
-  - posek
-  hebrew: פירוש_נדחה
-  english: Interpretation superseded by higher-precedence commentator
-  cwa: false
-  derived: true
-- name: conflicts
-  arity: 2
-  signature:
-  - condition
-  - condition
-  hebrew: סתירת_פירושים
-  english: Two interpretation actions conflict with each other
-  cwa: false
-  derived: true
-- name: has_policy_override
-  arity: 2
-  signature:
-  - world
-  - policy_type
-  hebrew: יש_דריסת_מדיניות
-  english: World has an explicit policy override for a given type
-  cwa: true
-  derived: true
-- name: policy_derived
-  arity: 3
-  signature:
-  - world
-  - policy_type
-  - policy_value
-  hebrew: מדיניות_נגזרת
-  english: Intermediate derived policy before validation
-  cwa: false
-  derived: true
-- name: active_override
-  arity: 4
-  signature:
-  - rule_id
-  - rule_id
-  - world
-  - condition
-  hebrew: דחייה_פעילה
-  english: Override relationship is active between child and parent rule in world
-  cwa: false
-  derived: true
-- name: override_applies
-  arity: 4
-  signature:
-  - rule_id
-  - rule_id
-  - world
-  - condition
-  hebrew: דחייה_חלה
-  english: Override condition is satisfied for rule pair in world
-  cwa: false
-  derived: true
-- name: known_contains
-  arity: 1
-  signature:
-  - mixture
-  hebrew: תכולה_ידועה
-  english: Mixture has at least one known ingredient
-  cwa: true
-  derived: true
-- name: known_temperature
-  arity: 1
-  signature:
-  - food
-  hebrew: טמפרטורה_ידועה
-  english: Food has a known temperature declaration
-  cwa: true
-  derived: true
-- name: known_volume
-  arity: 1
-  signature:
-  - food
-  hebrew: נפח_ידוע
-  english: Food has a known volume declaration
-  cwa: true
-  derived: true
-- name: known_source
-  arity: 1
-  signature:
-  - food
-  hebrew: מקור_ידוע
-  english: Food has a known source/origin declaration
-  cwa: true
-  derived: true
-- name: known_status_time
-  arity: 1
-  signature:
-  - food
-  hebrew: זמן_סטטוס_ידוע
-  english: Food has a known status time declaration
-  cwa: true
-  derived: true
-- name: explicit_madrega_of_safek
-  arity: 4
-  signature:
-  - world
-  - action_type
-  - food
-  - context
-  hebrew: מדרגת_ספק_מפורשת
-  english: Safek has an explicitly declared d'oraita madrega
-  cwa: true
-  derived: true
-- name: safek_is_resolved
-  arity: 4
-  signature:
-  - world
-  - action_type
-  - food
-  - context
-  hebrew: ספק_נפתר_כללי
-  english: Safek is resolved by any mechanism
-  cwa: false
-  derived: true
-- name: safek_stronger
-  arity: 6
-  signature:
-  - world
-  - action_type
-  - food
-  - context
-  - madrega_type
-  - madrega_type
-  hebrew: ספק_חזק_יותר
-  english: One safek madrega is stronger than another
-  cwa: false
-  derived: true
-- name: annotation
-  arity: 3
-  signature:
-  - posek
-  - rule_id
-  - annotation_tag
-  hebrew: הערה
-  english: Textual annotation on a rule by a commentator
-  cwa: true
-- name: dispute
-  arity: 3
-  signature:
-  - posek
-  - posek
-  - dispute_topic
-  hebrew: מחלוקת_פרשנים
-  english: Dispute between two commentators on a topic
-  cwa: true
 - name: ate_meat
   arity: 2
   signature:
@@ -1859,252 +2322,6 @@ predicates:
   english: Rema's meat-between-teeth requirement resolved
   cwa: true
   derived: true
-- name: shiur
-  arity: 3
-  signature:
-  - food
-  - shiur_type
-  - quantity
-  hebrew: שיעור
-  english: Food has a specific measurement amount for a shiur type
-  cwa: true
-- name: has_bediavad_heter
-  arity: 4
-  signature:
-  - world
-  - action
-  - food
-  - context
-  hebrew: יש_היתר_בדיעבד
-  english: Bediavad leniency exists for the combination
-  cwa: false
-  derived: true
-- name: has_sakanah_status
-  arity: 1
-  signature:
-  - food
-  hebrew: סטטוס_סכנה
-  english: Food has a sakanah (danger) status
-  cwa: false
-  derived: true
-- name: hours_since_use
-  arity: 2
-  signature:
-  - vessel
-  - integer
-  hebrew: שעות_מאז_שימוש
-  english: Hours since vessel was last used
-  cwa: true
-- name: soaking
-  arity: 2
-  signature:
-  - food
-  - vessel
-  hebrew: שריה
-  english: Food is soaking in vessel
-  cwa: true
-- name: hours_soaking
-  arity: 3
-  signature:
-  - food
-  - vessel
-  - integer
-  hebrew: שעות_שריה
-  english: Hours food has been soaking in vessel
-  cwa: true
-- name: temperature_celsius
-  arity: 2
-  signature:
-  - food
-  - integer
-  hebrew: טמפרטורה_מעלות
-  english: Temperature of food in Celsius
-  cwa: true
-- name: used_with_davar_charif
-  arity: 1
-  signature:
-  - vessel
-  hebrew: שימוש_עם_דבר_חריף
-  english: Vessel was used with a sharp/pungent food
-  cwa: false
-- name: is_treifa
-  arity: 1
-  signature:
-  - food
-  hebrew: טריפה
-  english: Food is non-kosher (treifa)
-  cwa: false
-- name: no_bb_issur
-  arity: 1
-  signature:
-  - mixture
-  hebrew: אין_איסור_בב
-  english: Mixture has no basar bechalav prohibition
-  cwa: false
-- name: config_interp_precedence
-  arity: 2
-  signature:
-  - posek
-  - integer
-  hebrew: קביעת_קדימות_פירוש
-  english: Config override for commentator precedence
-  cwa: true
-- name: restricts_scope
-  arity: 3
-  signature:
-  - posek
-  - rule_id
-  - condition
-  hebrew: מצמצם_תחולה
-  english: Commentator restricts scope of a rule
-  cwa: false
-- name: config_policy
-  arity: 2
-  signature:
-  - policy_type
-  - policy_value
-  hebrew: מדיניות_תצורה
-  english: Runtime-global policy defaults injected from Python
-  cwa: true
-- name: policy_override
-  arity: 3
-  signature:
-  - world
-  - policy_type
-  - policy_value
-  hebrew: דריסת_מדיניות
-  english: Per-world policy override for scenarios
-  cwa: true
-- name: overrides
-  arity: 4
-  signature:
-  - rule_id
-  - rule_id
-  - world
-  - condition
-  hebrew: דחייה
-  english: Child rule overrides parent rule in world with condition
-  cwa: false
-- name: condition_holds
-  arity: 1
-  signature:
-  - condition
-  hebrew: תנאי_מתקיים
-  english: Override condition is satisfied
-  cwa: false
-  derived: true
-- name: priority
-  arity: 3
-  signature:
-  - world
-  - world
-  - world
-  hebrew: עדיפות
-  english: First world has priority over second in context of third
-  cwa: false
-- name: rule_concludes
-  arity: 2
-  signature:
-  - rule_id
-  - food
-  hebrew: מסקנת_כלל
-  english: Rule reaches a conclusion on a topic
-  cwa: false
-  note: Second arg is compound term position(topic, value)
-- name: rule_conditions_met
-  arity: 1
-  signature:
-  - rule_id
-  hebrew: תנאי_כלל_מתקיימים
-  english: All conditions of a rule are met
-  cwa: false
-  derived: true
-- name: potentially_forbidden
-  arity: 4
-  signature:
-  - world
-  - action_type
-  - food
-  - context
-  hebrew: אולי_אסור
-  english: Food is potentially forbidden pending OWA resolution
-  cwa: false
-  derived: true
-- name: potentially_forbidden_mixture
-  arity: 4
-  signature:
-  - world
-  - action_type
-  - mixture
-  - context
-  hebrew: אולי_אסור_תערובת
-  english: Mixture is potentially forbidden pending OWA resolution
-  cwa: false
-  derived: true
-- name: potentially_forbidden_temperature
-  arity: 4
-  signature:
-  - world
-  - action_type
-  - food
-  - context
-  hebrew: אולי_אסור_טמפרטורה
-  english: Food potentially forbidden due to unknown temperature
-  cwa: false
-  derived: true
-- name: potentially_forbidden_unknown
-  arity: 5
-  signature:
-  - world
-  - action_type
-  - food
-  - context
-  - food
-  hebrew: אולי_אסור_לא_ידוע
-  english: Food potentially forbidden due to unknown attribute
-  cwa: false
-  derived: true
-  note: Fifth arg is attribute name
-- name: derives_from_safek
-  arity: 5
-  signature:
-  - world
-  - action_type
-  - food
-  - context
-  - food
-  hebrew: נגזר_מספק
-  english: Derived food depends on safek source food
-  cwa: false
-- name: external_safek_resolution
-  arity: 5
-  signature:
-  - world
-  - action_type
-  - food
-  - context
-  - food
-  hebrew: פתרון_ספק_חיצוני
-  english: External marker resolving a safek
-  cwa: false
-- name: doubt_reason
-  arity: 5
-  signature:
-  - world
-  - action_type
-  - food
-  - context
-  - food
-  hebrew: סיבת_ספק
-  english: Independent reason for doubt in safek analysis
-  cwa: false
-- name: sfek_sfeika_strict
-  arity: 1
-  signature:
-  - world
-  hebrew: ספק_ספיקא_מחמיר
-  english: World treats sfek sfeika strictly
-  cwa: false
 enumerations:
   food_category:
   - maakhal
@@ -2156,6 +2373,7 @@ enumerations:
   - reshut
   - mitzvah
   - sakanah
+  - forbidden
   stringency_level:
   - lechatchila
   - bediavad
@@ -2173,27 +2391,27 @@ enumerations:
   - ctx_choleh
   - ctx_pikuach_nefesh
   policy_type:
+  - safek_issur
+  - shiur_system
   - minhag_region
-  - chumra_level
-  - safek_treatment
-  - shiur_standard
-  - bitul_threshold
+  - shaat_hadchak
+  - hefsed_merubeh
   policy_value:
-  - ashkenaz
-  - sefard
-  - teiman
-  - frankfurt
+  - strict
+  - lenient
   - chazon_ish
-  - meikil
-  - beinoni
-  - machmir
-  - lechumra
-  - lekula
-  - chazon_ish_shiurim
-  - gra_shiurim
-  - shishim
-  - shishim_lechol
-  - miyut
+  - rav_chaim_naeh
+  - ashkenaz
+  - sepharad
+  - teiman
+  - applies
+  - not_applies
+  - ashkenaz_litvish
+  - ashkenaz_russian
+  - sefardi_edot_hamizrach
+  safek_resolution:
+  - l_chumra
+  - l_kula
   holding_strength_level:
   - strong
   - moderate
@@ -2201,13 +2419,7 @@ enumerations:
   waiting_mode_value:
   - time_based
   - meal_based
-metadata:
-  version: 1.0.0
-  phase: 1
-  last_updated: '2026-02-11'
-  description: Canonical predicate registry for Mistaber
-  note: This registry is auto-generated by the DSL build pipeline from @sort, @enum,
-    and @declare directives in .hll source files. Do not edit manually.
+metadata: {}
 worlds:
 - name: ashk_ah
   parents:

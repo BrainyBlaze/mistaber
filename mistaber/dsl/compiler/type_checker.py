@@ -129,7 +129,7 @@ class TypeChecker:
                     continue  # Comparisons don't reference predicates
                 errors.extend(self._check_atom(lit, locally_declared))
                 # Warn about OWA predicates with negation
-                if lit.negated and self.registry.is_owa(lit.predicate):
+                if lit.negated and self.registry.is_unsafe_owa_negation(lit.predicate):
                     errors.append(
                         TypeCheckError(
                             message=f"Using negation on OWA predicate '{lit.predicate}' may cause unsafe permissiveness",
@@ -146,9 +146,9 @@ class TypeChecker:
                 errors.extend(self._check_atom(lit, locally_declared))
 
         # Check makor requirement for normative rules.
-        # Warn rather than error: engine framework files define normative
-        # predicates without making halachic claims, and corpus files may
-        # add @makor later during the encoding pipeline.
+        # Only warn for world-specific files (those with @world directive)
+        # or files with @rule blocks. Framework/engine files that define
+        # normative predicates without making halachic claims are exempt.
         if has_normative_rule:
             if ast.rule_blocks:
                 for block in ast.rule_blocks:
@@ -160,7 +160,8 @@ class TypeChecker:
                                 severity="warning",
                             )
                         )
-            else:
+            elif ast.world:
+                # Only warn about missing @makor in world-scoped files
                 errors.append(
                     TypeCheckError(
                         message="Normative rules require @makor directive with source citations",
@@ -307,16 +308,9 @@ class TypeChecker:
                         severity="error",
                     )
                 )
-            # Check for conflict with existing sort that has different domain
-            if self.registry.is_valid_sort(sort_dir.name):
-                # Existing sort — idempotent if same, but we can't easily check domain
-                # since Sort currently doesn't store domain. Warn.
-                errors.append(
-                    TypeCheckError(
-                        message=f"@sort({sort_dir.name}): sort already exists in registry (will be skipped during build)",
-                        severity="warning",
-                    )
-                )
+            # Idempotent @sort re-declaration is expected — sorts.hll is the
+            # canonical source, and base.yaml is rebuilt from it each build.
+            # No warning needed for re-declaration.
 
         # Validate @subsort references
         known_sorts = {s.name for s in ast.sorts}

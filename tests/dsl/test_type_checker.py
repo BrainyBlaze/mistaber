@@ -58,7 +58,7 @@ def test_missing_makor_for_normative_rule(checker, parser):
     source = """
     @world(base)
     @rule(r_test)
-    forbidden(F) :- food_cat(F, basar).
+    forbidden(W, achiila, F, ctx_normal) :- food_cat(F, basar).
     """
     result = parser.parse(source)
     errors = checker.check(result)
@@ -73,7 +73,7 @@ def test_valid_normative_rule_with_makor(checker, parser):
     @world(base)
     @rule(r_test)
     @makor([sa("yd:87:1")])
-    forbidden(F) :- food_cat(F, basar).
+    forbidden(W, achiila, F, ctx_normal) :- food_cat(F, basar).
     """
     result = parser.parse(source)
     errors = checker.check(result)
@@ -92,6 +92,31 @@ def test_warn_owa_with_negation(checker, parser):
     assert len(warnings) >= 1
 
 
+def test_owa_safe_negation_no_warning(checker, parser):
+    """OWA predicate with safe_negation=true does not generate warning."""
+    # 'asserts' is cwa=false, safe_negation=true — negation is intentional
+    source = """
+    derived(Prop, W) :- not asserts(W, Prop), world(W).
+    """
+    result = parser.parse(source)
+    errors = checker.check(result)
+    owa_warnings = [e for e in errors if "OWA" in e.message or "unsafe permissiveness" in e.message]
+    assert len(owa_warnings) == 0, f"Unexpected OWA warnings: {owa_warnings}"
+
+
+def test_owa_without_safe_negation_still_warns(checker, parser):
+    """OWA predicate without safe_negation=true still generates warning."""
+    # 'is_kosher' is cwa=false, safe_negation=false (default)
+    source = """
+    derived_fact(F) :- not is_kosher(F).
+    """
+    result = parser.parse(source)
+    errors = checker.check(result)
+    owa_warnings = [e for e in errors if "unsafe permissiveness" in e.message]
+    assert len(owa_warnings) == 1
+    assert "is_kosher" in owa_warnings[0].predicate
+
+
 def test_valid_enumeration_value(checker, parser):
     """Valid enumeration values pass type checking."""
     # achiila is a valid action_type
@@ -99,7 +124,7 @@ def test_valid_enumeration_value(checker, parser):
     @world(base)
     @rule(r_test)
     @makor([sa("yd:87:1")])
-    forbidden(F) :- food_cat(F, basar), action_type(A, achiila).
+    forbidden(W, achiila, F, ctx_normal) :- food_cat(F, basar), action_type(achiila).
     """
     result = parser.parse(source)
     errors = checker.check(result)

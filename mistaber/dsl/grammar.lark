@@ -44,7 +44,7 @@ source_list: "[" source ("," source)* "]"
 source: IDENTIFIER "(" STRING ")"
 
 // Helper rules for directive arguments
-sort_list: IDENTIFIER ("," IDENTIFIER)*
+sort_list: (IDENTIFIER ("," IDENTIFIER)*)?
 id_list: IDENTIFIER ("," IDENTIFIER)*
 parent_spec: IDENTIFIER | "[" id_list "]"
 kv_pair: IDENTIFIER "=" kv_value

@@ -9,9 +9,11 @@
 % PREDICATE DECLARATIONS
 % ============================================================================
 
+@declare(rule, [rule_id], hebrew="כלל", english="Rule entity membership", cwa=true)
+@declare(scope, [rule_id, world], hebrew="תחום", english="Rule is scoped to world", cwa=true)
 @declare(ancestor, [world, world], hebrew="קדם", english="Transitive closure of world accessibility", cwa=false)
 @declare(active_in_world, [rule_id, world], hebrew="פעיל_בעולם", english="Rule is active (not overridden) in world", cwa=false)
-@declare(overridden_in, [rule_id, world], hebrew="נדחה_ב", english="Rule is overridden in world", cwa=false)
+@declare(overridden_in, [rule_id, world], hebrew="נדחה_ב", english="Rule is overridden in world", cwa=true)
 @declare(conflict, [world, food], hebrew="סתירה", english="Diamond inheritance conflict detected", cwa=false, note="Second arg is topic compound term")
 @declare(has_resolution, [world, food], hebrew="יש_פתרון", english="Diamond conflict has priority resolution", cwa=false, note="Second arg is topic compound term")
 @declare(derives_in_world, [world, food], hebrew="נגזר_בעולם", english="Conclusion derived in specific world", cwa=false, note="Second arg is conclusion compound term")
@@ -21,7 +23,7 @@
 @declare(override_applies, [rule_id, rule_id, world, condition], hebrew="דחייה_חלה", english="Override condition is satisfied for rule pair in world", cwa=false, derived=true)
 @declare(overrides, [rule_id, rule_id, world, condition], hebrew="דחייה", english="Child rule overrides parent rule in world with condition", cwa=false)
 @declare(condition_holds, [condition], hebrew="תנאי_מתקיים", english="Override condition is satisfied", cwa=false, derived=true)
-@declare(priority, [world, world, world], hebrew="עדיפות", english="First world has priority over second in context of third", cwa=false)
+@declare(priority, [world, world, world], hebrew="עדיפות", english="First world has priority over second in context of third", cwa=false, safe_negation=true)
 @declare(rule_concludes, [rule_id, food], hebrew="מסקנת_כלל", english="Rule reaches a conclusion on a topic", cwa=false, note="Second arg is compound term position(topic, value)")
 @declare(rule_conditions_met, [rule_id], hebrew="תנאי_כלל_מתקיימים", english="All conditions of a rule are met", cwa=false, derived=true)
 

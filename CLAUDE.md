@@ -431,6 +431,7 @@ holds(Atom, World) :- asserts(World, Atom).
 | `mandatory` | bool | `false` | Must be specified for every entity |
 | `derived` | bool | `false` | Computed from other predicates |
 | `note` | string | none | Documentation note |
+| `safe_negation` | bool | `false` | OWA predicate where `not pred(...)` is architecturally safe (suppresses warning; requires review justification) |
 
 #### World Definitions
 
@@ -542,7 +543,7 @@ The type checker validates against the predicate registry. Most issues are **war
 | Invalid `@sort` domain | error | Must be: physical, normative, classification, temporal, meta |
 | Invalid `@interpretation` action | error | Must be: adds_condition, removes_condition, restricts_scope, expands_scope |
 | Self-referential `@world_def` parent | error | World cannot be its own parent |
-| OWA predicate with negation | warning | May cause unsafe permissiveness |
+| OWA predicate with negation | warning | May cause unsafe permissiveness (suppressed by `safe_negation=true`) |
 | Normative rule without `@makor` | warning | Per-block: each `@rule` block checked individually |
 | Invalid `@madrega` value | error | Per-block: checked in each `@rule` block |
 | Orphan `@makor`/`@madrega` | warning | No preceding `@rule` to attach to |

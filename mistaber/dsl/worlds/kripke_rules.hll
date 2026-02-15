@@ -5,6 +5,14 @@
 % PREDICATE DECLARATIONS
 % ============================================================================
 
+@declare(world, [world], hebrew="עולם", english="World entity membership", cwa=true)
+@declare(asserts, [world, food], hebrew="טוען", english="World asserts a proposition", cwa=false, safe_negation=true, note="Second arg is proposition compound term")
+@declare(holds, [food, world], hebrew="מחזיק", english="Proposition holds in world", cwa=false, derived=true, note="First arg is proposition compound term")
+@declare(holds_via, [food, food, world], hebrew="מחזיק_דרך", english="Proposition holds via a specific mode", cwa=false, derived=true, note="Args: mode, proposition, world")
+@declare(endorses, [world, food], hebrew="מאמץ", english="World endorses inherited proposition", cwa=false, safe_negation=true, note="Second arg is proposition compound term")
+@declare(override, [world, food, food], hebrew="דריסה", english="World overrides a proposition with replacement", cwa=false, note="Args: world, overridden_prop, replacement")
+@declare(inherits, [world, world], hebrew="יורש", english="World inheritance relation", cwa=false)
+@declare(machloket, [issue, world, world, food], hebrew="מחלוקת", english="Dispute between worlds on topic", cwa=false, note="Args: topic_id, world1, world2, scope")
 @declare(accessible, [world, world], hebrew="נגיש", english="Modal accessibility relation", cwa=false, note="For deontic and counterfactual reasoning")
 @declare(actual_world, [world], hebrew="עולם_ממשי", english="Designated actual world", cwa=true, mandatory=true)
 @declare(holds_in, [food, world], hebrew="תקף_ב", english="Predicate holds in specific world", cwa=false)
@@ -14,9 +22,9 @@
 @sort(holding_strength_level, classification, "Strength levels for holdings (strong, moderate, weak)")
 @enum(holding_strength_level, [strong, moderate, weak])
 
-@declare(holding_strength, [holding_strength_level, food, world], hebrew="חוזק_החזקה", english="Strength level of a holding in a world", cwa=false, derived=true, note="First arg is strength level; second arg is proposition compound term")
+@declare(holding_strength, [holding_strength_level, food, world], hebrew="חוזק_החזקה", english="Strength level of a holding in a world", cwa=true, derived=true, note="First arg is strength level; second arg is proposition compound term")
 @declare(inheritance_source, [food, world, world], hebrew="מקור_ירושה", english="Traces a proposition back to the world that originated it", cwa=false, derived=true, note="First arg is proposition compound term")
-@declare(overridden, [food, world], hebrew="נדחה", english="Proposition is overridden in a world", cwa=false, derived=true, note="First arg is proposition compound term")
+@declare(overridden, [food, world], hebrew="נדחה", english="Proposition is overridden in a world", cwa=true, derived=true, note="First arg is proposition compound term")
 @declare(accessible_transitive, [world, world], hebrew="נגיש_טרנזיטיבי", english="Transitive closure of world accessibility", cwa=false, derived=true)
 
 % ============================================================================

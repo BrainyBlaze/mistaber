@@ -4,13 +4,13 @@
 % PREDICATE DECLARATIONS — Physical properties
 % ============================================================================
 
-@declare(kli_status, [vessel, kli_status], hebrew="מעמד_כלי", english="Vessel status (rishon, sheni, shlishi)", cwa=true)
+@declare(vessel_status, [vessel, kli_status], hebrew="מעמד_כלי_בפועל", english="Vessel kli status classification", cwa=true)
 @declare(kli_rishon, [vessel], hebrew="כלי_ראשון", english="Primary cooking vessel", cwa=false)
 @declare(kli_sheni, [vessel], hebrew="כלי_שני", english="Secondary vessel (poured into)", cwa=false)
 @declare(kli_shlishi, [vessel], hebrew="כלי_שלישי", english="Tertiary vessel", cwa=false)
 @declare(in_vessel, [food, vessel], hebrew="בכלי", english="Food is contained in vessel", cwa=true)
 @declare(absorbed_in_vessel, [food, vessel], hebrew="נבלע_בכלי", english="Food absorbed into vessel walls", cwa=false)
-@declare(temp_status, [food, temp_status], hebrew="מעמד_חום", english="Temperature status classification", cwa=true)
+@declare(temperature, [food, temp_status], hebrew="טמפרטורה", english="Food temperature classification", cwa=true)
 @declare(is_tzonen, [food], hebrew="צונן", english="Cold/room temperature", cwa=false)
 @declare(is_cham, [food], hebrew="חם", english="Hot (yad soledet bo)", cwa=false)
 @declare(is_roteiach, [food], hebrew="רותח", english="Boiling/actively cooking", cwa=false)
@@ -21,7 +21,7 @@
 % PREDICATE DECLARATIONS — Actions
 % ============================================================================
 
-@declare(action_type, [action, action_type], hebrew="סוג_פעולה", english="Action type classification", cwa=true)
+@declare(action_classification, [action, action_type], hebrew="סוג_פעולה_מסווג", english="Action type classification", cwa=true)
 @declare(performed, [agent, action, food], hebrew="ביצע", english="Agent performed action on food", cwa=true)
 @declare(achiila, [agent, food], hebrew="אכילה", english="Eating action", cwa=true)
 @declare(bishul, [agent, food, food], hebrew="בישול", english="Cooking one food with another", cwa=true)

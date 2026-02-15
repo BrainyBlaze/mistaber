@@ -21,9 +21,14 @@
 @declare(sfek_sfeika, [world, action_type, food, context], hebrew="ספק_ספיקא", english="Double doubt from two independent reasons", cwa=false)
 @declare(unresolved_safek, [world, action_type, food, context], hebrew="ספק_לא_נפתר", english="Safek not yet resolved", cwa=false)
 @declare(independent_doubt_count, [world, action_type, food, context, integer], hebrew="מניית_ספקות", english="Count of independent doubt reasons", cwa=false)
-@declare(madrega_of_safek, [world, action_type, food, context, madrega_type], hebrew="מדרגת_ספק", english="Normative level of a safek", cwa=false)
+@declare(madrega_of_safek, [world, action_type, food, context, madrega_type], hebrew="מדרגת_ספק", english="Normative level of a safek", cwa=false, safe_negation=true)
 @declare(effective_madrega_of_safek, [world, action_type, food, context, madrega_type], hebrew="מדרגה_אפקטיבית", english="Effective normative level considering hierarchy", cwa=false)
 @declare(derives, [world, food], hebrew="נגזר", english="Derived conclusion in a world", cwa=false, note="Second arg is compound term (conclusion)")
+@declare(volume, [food, quantity], hebrew="נפח", english="Food volume measurement", cwa=true)
+@declare(source, [food, food], hebrew="מקור_מזון", english="Food origin/source attribution", cwa=true, note="Second arg is source identifier")
+@declare(status_time, [food, time_point], hebrew="זמן_סטטוס", english="Time of food status determination", cwa=true)
+@declare(policy, [world, policy_type, policy_value], hebrew="מדיניות", english="World policy setting", cwa=true)
+@declare(bitul_threshold, [integer], hebrew="סף_ביטול", english="Nullification ratio threshold", cwa=true)
 
 @declare(known_contains, [mixture], hebrew="תכולה_ידועה", english="Mixture has at least one known ingredient", cwa=true, derived=true)
 @declare(known_temperature, [food], hebrew="טמפרטורה_ידועה", english="Food has a known temperature declaration", cwa=true, derived=true)
@@ -31,7 +36,7 @@
 @declare(known_source, [food], hebrew="מקור_ידוע", english="Food has a known source/origin declaration", cwa=true, derived=true)
 @declare(known_status_time, [food], hebrew="זמן_סטטוס_ידוע", english="Food has a known status time declaration", cwa=true, derived=true)
 @declare(explicit_madrega_of_safek, [world, action_type, food, context], hebrew="מדרגת_ספק_מפורשת", english="Safek has an explicitly declared d'oraita madrega", cwa=true, derived=true)
-@declare(safek_is_resolved, [world, action_type, food, context], hebrew="ספק_נפתר_כללי", english="Safek is resolved by any mechanism", cwa=false, derived=true)
+@declare(safek_is_resolved, [world, action_type, food, context], hebrew="ספק_נפתר_כללי", english="Safek is resolved by any mechanism", cwa=true, derived=true)
 @declare(safek_stronger, [world, action_type, food, context, madrega_type, madrega_type], hebrew="ספק_חזק_יותר", english="One safek madrega is stronger than another", cwa=false, derived=true)
 @declare(potentially_forbidden, [world, action_type, food, context], hebrew="אולי_אסור", english="Food is potentially forbidden pending OWA resolution", cwa=false, derived=true)
 @declare(potentially_forbidden_mixture, [world, action_type, mixture, context], hebrew="אולי_אסור_תערובת", english="Mixture is potentially forbidden pending OWA resolution", cwa=false, derived=true)
@@ -40,7 +45,7 @@
 @declare(derives_from_safek, [world, action_type, food, context, food], hebrew="נגזר_מספק", english="Derived food depends on safek source food", cwa=false)
 @declare(external_safek_resolution, [world, action_type, food, context, food], hebrew="פתרון_ספק_חיצוני", english="External marker resolving a safek", cwa=false)
 @declare(doubt_reason, [world, action_type, food, context, food], hebrew="סיבת_ספק", english="Independent reason for doubt in safek analysis", cwa=false)
-@declare(sfek_sfeika_strict, [world], hebrew="ספק_ספיקא_מחמיר", english="World treats sfek sfeika strictly", cwa=false)
+@declare(sfek_sfeika_strict, [world], hebrew="ספק_ספיקא_מחמיר", english="World treats sfek sfeika strictly", cwa=false, safe_negation=true)
 
 % ============================================================================
 % EXPLICIT UNKNOWN MARKERS

@@ -14,10 +14,13 @@
 @declare(interpretation_precedence, [world, posek, integer], hebrew="קדימות_פירוש", english="Precedence rank of commentator for an authority", cwa=true)
 
 @declare(effective_precedence, [world, posek, integer], hebrew="קדימות_אפקטיבית", english="Effective precedence after considering config overrides", cwa=false, derived=true)
-@declare(superseded_interpretation, [world, rule_id, posek], hebrew="פירוש_נדחה", english="Interpretation superseded by higher-precedence commentator", cwa=false, derived=true)
+@declare(superseded_interpretation, [world, rule_id, posek], hebrew="פירוש_נדחה", english="Interpretation superseded by higher-precedence commentator", cwa=true, derived=true)
 @declare(conflicts, [condition, condition], hebrew="סתירת_פירושים", english="Two interpretation actions conflict with each other", cwa=false, derived=true)
 @declare(config_interp_precedence, [posek, integer], hebrew="קביעת_קדימות_פירוש", english="Config override for commentator precedence", cwa=true)
 @declare(restricts_scope, [posek, rule_id, condition], hebrew="מצמצם_תחולה", english="Commentator restricts scope of a rule", cwa=false)
+@declare(adds_condition, [posek, rule_id, condition], hebrew="מוסיף_תנאי", english="Commentator adds condition to rule", cwa=false)
+@declare(removes_condition, [posek, rule_id, condition], hebrew="מסיר_תנאי", english="Commentator removes condition from rule", cwa=false)
+@declare(expands_scope, [posek, rule_id, condition], hebrew="מרחיב_תחולה", english="Commentator expands scope of rule", cwa=false)
 
 % ============================================================================
 % COMMENTATOR DECLARATIONS
