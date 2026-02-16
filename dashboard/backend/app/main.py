@@ -196,84 +196,12 @@ async def terminal_websocket(websocket: WebSocket, token: Optional[str] = None):
     await _handle_terminal_websocket(websocket, terminal_id)
 
 
-async def _capture_claude_session_id(session_id: str, worktree_path: str):
-    """Background task: find Claude's session ID from the worktree and persist it.
-
-    Claude Code can take 30-60s to fully initialize (loading plugins, MCP
-    servers, etc.) so we poll aggressively: 12 attempts x 10s = 2 minutes.
-    We also track the session start time to only capture NEW session files.
-    """
-    import pathlib
-    import time
-
-    start_time = time.time()
-    claude_projects = pathlib.Path("/home/app/.claude/projects")
-
-    # Claude Code slugifies the project path by replacing / and . with -
-    # e.g. /app/.worktrees/sessions/uuid/name → -app--worktrees-sessions-uuid-name
-    worktree_slug = worktree_path.replace("/", "-").replace(".", "-")
-    logger.info(f"Session capture started for {session_id}, slug={worktree_slug}")
-
-    for attempt in range(12):
-        await asyncio.sleep(10)
-
-        if not claude_projects.exists():
-            logger.info(f"Capture attempt {attempt + 1}/12: No .claude/projects dir yet")
-            continue
-
-        # Try exact match first
-        project_dir = claude_projects / worktree_slug
-        if not project_dir.exists():
-            # Fallback: search all project dirs for a suffix match
-            found_dir: Optional[pathlib.Path] = None
-            try:
-                for d in claude_projects.iterdir():
-                    if d.is_dir() and d.name.endswith(worktree_slug[-40:]):
-                        found_dir = d
-                        break
-            except OSError:
-                pass
-            if not found_dir:
-                logger.info(
-                    f"Capture attempt {attempt + 1}/12: No project dir (slug={worktree_slug})"
-                )
-                continue
-            project_dir = found_dir
-
-        # Find .jsonl files created AFTER the session started
-        session_files = sorted(
-            project_dir.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True
-        )
-        if not session_files:
-            logger.info(
-                f"Capture attempt {attempt + 1}/12: Dir exists but no .jsonl files in {project_dir.name}"
-            )
-            continue
-
-        newest = session_files[0]
-        file_mtime = newest.stat().st_mtime
-
-        # Only capture files created after we started looking (new sessions)
-        if file_mtime < start_time - 5:
-            logger.info(
-                f"Capture attempt {attempt + 1}/12: Only old session files (newest mtime={file_mtime:.0f}, start={start_time:.0f})"
-            )
-            continue
-
-        claude_sid = newest.stem
-        logger.info(
-            f"Captured Claude session ID: {claude_sid} for session {session_id} (attempt {attempt + 1}/12)"
-        )
-
-        async with AsyncSessionLocal() as db:
-            service = SessionService(db)
-            await service.update_terminal_info(session_id, claude_session_id=claude_sid)
-            await db.commit()
-        return
-
-    logger.warning(
-        f"Failed to capture Claude session ID for {session_id} after 12 attempts (2 minutes)"
-    )
+async def _persist_claude_session_id(session_id: str, claude_session_id: str):
+    """Persist the assigned Claude session ID to the database."""
+    async with AsyncSessionLocal() as db:
+        service = SessionService(db)
+        await service.update_terminal_info(session_id, claude_session_id=claude_session_id)
+    logger.info(f"Persisted Claude session ID {claude_session_id} for session {session_id}")
 
 
 @app.websocket("/ws/terminal/{session_id}")
@@ -312,9 +240,28 @@ async def session_terminal_websocket(
     # Claude agents require unrestricted filesystem access within their
     # isolated git worktree. Security boundary: Docker container +
     # worktree isolation + per-user auth on WebSocket endpoint.
+    # Session ID strategy: assign a stable UUID on first connect via
+    # --session-id, then use --resume on reconnect. This eliminates the
+    # fragile background polling that tried to capture IDs from .jsonl files.
+    import uuid as _uuid
+
     claude_cmd = ["claude", "--dangerously-skip-permissions"]
     if claude_session_id:
+        # Reconnect: resume the exact session we assigned earlier
         claude_cmd.extend(["--resume", claude_session_id])
+    else:
+        # First connect: assign a deterministic session ID and persist it
+        claude_session_id = str(_uuid.uuid4())
+        claude_cmd.extend(["--session-id", claude_session_id])
+        # Persist immediately so reconnects can --resume
+        asyncio.create_task(
+            _persist_claude_session_id(session_id, claude_session_id)
+        )
+
+    logger.info(
+        f"Launching Claude for session {session_id}: cmd={claude_cmd}, "
+        f"claude_sid={claude_session_id}, cwd={worktree_path}"
+    )
 
     # Build environment variables for session
     from app.utils.security import create_access_token as _create_token
@@ -331,10 +278,6 @@ async def session_terminal_websocket(
     terminal_manager.create_attach(
         terminal_id, cwd=worktree_path, command=claude_cmd, extra_env=session_env
     )
-
-    # Capture Claude's session ID in background (for --resume on reconnect)
-    if not claude_session_id and worktree_path:
-        asyncio.create_task(_capture_claude_session_id(session_id, worktree_path))
 
     await _handle_terminal_websocket(websocket, terminal_id)
 
