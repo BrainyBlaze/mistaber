@@ -254,9 +254,7 @@ async def session_terminal_websocket(
         claude_session_id = str(_uuid.uuid4())
         claude_cmd.extend(["--session-id", claude_session_id])
         # Persist immediately so reconnects can --resume
-        asyncio.create_task(
-            _persist_claude_session_id(session_id, claude_session_id)
-        )
+        asyncio.create_task(_persist_claude_session_id(session_id, claude_session_id))
 
     logger.info(
         f"Launching Claude for session {session_id}: cmd={claude_cmd}, "
