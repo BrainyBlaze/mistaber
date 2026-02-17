@@ -293,26 +293,57 @@ async def shutdown_event():
 
 
 async def cleanup_orphaned_sessions():
-    """Delete sessions whose worktree_path no longer exists on disk."""
+    """Restore or mark sessions whose worktree_path no longer exists on disk.
+
+    Instead of deleting orphaned sessions immediately, first try to restore
+    their worktrees from remote branches. Only delete completed sessions
+    that can't be restored. Active sessions are marked as error to preserve
+    their DB records for manual recovery.
+    """
     from sqlalchemy import select
 
     from app.db.models import Session
+    from app.services.git_service import restore_worktree_from_remote
 
     async with AsyncSessionLocal() as db:
         result = await db.execute(select(Session))
         sessions = result.scalars().all()
 
-        orphaned_count = 0
+        restored_count = 0
+        error_count = 0
+        deleted_count = 0
+
         for session in sessions:
             if session.worktree_path and not os.path.isdir(session.worktree_path):
-                logger.warning(
-                    f"Deleting orphaned session {session.id} ({session.name}): worktree {session.worktree_path} not found"
-                )
-                await db.delete(session)
-                orphaned_count += 1
+                # Try to restore from remote branch first
+                restored = restore_worktree_from_remote(session)
+                if restored:
+                    logger.info(
+                        f"Restored worktree for session {session.id} ({session.name}) "
+                        f"from branch {session.branch_name}"
+                    )
+                    restored_count += 1
+                elif session.status == "completed":
+                    # Completed sessions with no worktree can be safely deleted
+                    logger.warning(
+                        f"Deleting completed orphaned session {session.id} ({session.name})"
+                    )
+                    await db.delete(session)
+                    deleted_count += 1
+                else:
+                    # Active sessions: preserve DB record, mark as error
+                    logger.warning(
+                        f"Marking session {session.id} ({session.name}) as error: "
+                        f"worktree lost, branch {session.branch_name} not on remote"
+                    )
+                    session.status = "error"
+                    error_count += 1
 
-        if orphaned_count > 0:
+        if restored_count + error_count + deleted_count > 0:
             await db.commit()
-            logger.info(f"Cleaned up {orphaned_count} orphaned sessions")
+            logger.info(
+                f"Orphan cleanup: {restored_count} restored, "
+                f"{error_count} marked error, {deleted_count} deleted"
+            )
         else:
             logger.info("No orphaned sessions found")
