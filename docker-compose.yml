@@ -24,8 +24,10 @@ services:
       - ADMIN_EMAIL
       - RECAPTCHA_SECRET_KEY
       - MISTABER_ONTOLOGY=/app/mistaber/ontology
+      - GITHUB_TOKEN
+      - GIT_REPO_URL
     volumes:
-      - worktrees:/home/app/worktrees
+      - worktrees:/app/.worktrees
     expose:
       - "8001"
     restart: unless-stopped
