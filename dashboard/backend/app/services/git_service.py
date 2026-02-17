@@ -259,3 +259,53 @@ def get_repo_root() -> str:
         Absolute path to the git repository root
     """
     return str(_find_repo_root())
+
+
+def restore_worktree_from_remote(session) -> bool:
+    """Restore a session's worktree from its remote branch.
+
+    Used during startup to recover worktrees lost after container rebuild.
+
+    Args:
+        session: Session DB model with branch_name and worktree_path.
+
+    Returns:
+        True if worktree was successfully restored, False otherwise.
+    """
+    if not session.branch_name or not session.worktree_path:
+        return False
+
+    try:
+        repo_root = _find_repo_root()
+    except RuntimeError:
+        return False
+
+    worktree_path = Path(session.worktree_path)
+
+    # Fetch latest from remote
+    _run_git_command(["fetch", "origin"], repo_root)
+
+    # Check if branch exists on remote
+    remote_ref = f"origin/{session.branch_name}"
+    success, _, _ = _run_git_command(["rev-parse", "--verify", remote_ref], repo_root)
+    if not success:
+        return False
+
+    # Create parent directories
+    worktree_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Create worktree from remote branch
+    success, _, stderr = _run_git_command(
+        ["worktree", "add", str(worktree_path), remote_ref], repo_root
+    )
+    if not success:
+        return False
+
+    # Copy .mcp.json to restored worktree
+    mcp_source = Path("/app/.mcp.json")
+    if mcp_source.exists() and worktree_path.exists():
+        import shutil
+
+        shutil.copy2(str(mcp_source), str(worktree_path / ".mcp.json"))
+
+    return True
