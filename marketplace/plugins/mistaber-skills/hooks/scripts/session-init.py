@@ -122,10 +122,11 @@ def get_phase_guidance(phase: str) -> str:
             "- Wait for human approval before proceeding"
         ),
         "commit": (
-            "COMMIT PHASE: Archive artifacts and commit to worktree.\n"
+            "COMMIT PHASE: Archive artifacts, commit, push, and create PR.\n"
             "- Copy from .mistaber-artifacts/ to $WORKTREE/mistaber/corpus/\n"
             "- Do NOT copy to the main repo — stay in your worktree\n"
-            "- Git add, commit, and push from the worktree"
+            "- Git add, commit, push to remote, and create PR\n"
+            "- Use `gh pr create` for pull request creation"
         ),
     }
     return guidance.get(phase, "")
@@ -210,7 +211,8 @@ def main():
         "- All rules require @makor attribution\n"
         "- Use mistaber CLI / MistaberEngine API (NOT raw clingo)\n"
         "- Use mistaber_client for dashboard updates (NOT raw HTTP)\n"
-        "- Copy artifacts to $WORKTREE/mistaber/corpus/ (NOT main repo)"
+        "- Copy artifacts to $WORKTREE/mistaber/corpus/ (NOT main repo)\n"
+        "- Push session branch to remote after commit (backup)"
     )
 
     output["message"] = "\n".join(messages)
