@@ -51,11 +51,43 @@ jobs:
           ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
           RECAPTCHA_SECRET_KEY: ${{ secrets.RECAPTCHA_SECRET_KEY }}
           VITE_RECAPTCHA_SITE_KEY: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN_CONTAINER }}
+          GIT_REPO_URL: https://github.com/BrainyBlaze/mistaber.git
         run: |
-          printenv | grep -E '^(DATABASE_URL|JWT_SECRET_KEY|CLAUDE_TOKEN|CORS_ORIGINS|SENDGRID_API_KEY|SENDGRID_SENDER|ADMIN_EMAIL|RECAPTCHA_SECRET_KEY|VITE_RECAPTCHA_SITE_KEY)=' > /tmp/deploy.env
+          printenv | grep -E '^(DATABASE_URL|JWT_SECRET_KEY|CLAUDE_TOKEN|CORS_ORIGINS|SENDGRID_API_KEY|SENDGRID_SENDER|ADMIN_EMAIL|RECAPTCHA_SECRET_KEY|VITE_RECAPTCHA_SITE_KEY|GITHUB_TOKEN|GIT_REPO_URL)=' > /tmp/deploy.env
           scp -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no \
             /tmp/deploy.env "root@${DEPLOY_HOST}:${DEPLOY_DIR}/.env"
           rm -f /tmp/deploy.env
+
+      - name: Pre-deploy drain (backup active session branches)
+        run: |
+          ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "root@${DEPLOY_HOST}" bash << 'DRAIN'
+          set -e
+          cd /opt/mistaber
+
+          # Check if backend container is running
+          if ! docker compose ps --status running backend --quiet 2>/dev/null | grep -q .; then
+            echo "Backend not running, skipping drain"
+            exit 0
+          fi
+
+          # Push all session branches to remote from inside the container
+          echo "Draining active session branches..."
+          docker compose exec -T backend bash -c '
+            if [ -d "/app/.git" ] && command -v git >/dev/null; then
+              for branch in $(git -C /app branch --list "session/*" 2>/dev/null); do
+                branch=$(echo "$branch" | sed "s/^[* ]*//" | xargs)
+                if [ -n "$branch" ]; then
+                  echo "  Pushing: $branch"
+                  git -C /app push origin "$branch" --force-with-lease 2>/dev/null || echo "  WARNING: Failed to push $branch"
+                fi
+              done
+              echo "Drain complete"
+            else
+              echo "No git repo found, skipping drain"
+            fi
+          ' || echo "Drain step failed (non-fatal)"
+          DRAIN
 
       - name: Deploy
         env:
