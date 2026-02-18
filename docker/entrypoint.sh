@@ -1,56 +1,48 @@
 #!/bin/bash
 set -e
 
-# 1. Initialize git repo from GitHub (required for worktree-based session isolation)
 GIT_REPO_URL="${GIT_REPO_URL:-https://github.com/BrainyBlaze/mistaber.git}"
 
-# Set git identity early (needed before any commits, including fallback path)
-git config --global user.email "app@mistaber.ai"
-git config --global user.name "Mistaber"
+# 1. Set git identity
+git config --global user.email "leviyd@protonmail.com"
+git config --global user.name "levi770"
 
-if [ ! -d "/app/.git" ]; then
-    echo "Cloning repository from GitHub..."
-    if git clone --no-checkout "$GIT_REPO_URL" /tmp/repo-clone 2>/dev/null; then
-        mv /tmp/repo-clone/.git /app/.git
-        rm -rf /tmp/repo-clone
-        git -C /app checkout main -- 2>/dev/null || git -C /app checkout master -- 2>/dev/null || true
-        git -C /app reset --hard HEAD
-        echo "Repository cloned successfully"
-    else
-        echo "WARNING: Clone failed, falling back to git init (no remote)"
-        cd /app
-        git init -q
-        echo "__pycache__/" > .gitignore
-        echo "*.pyc" >> .gitignore
-        git add -A
-        git commit -q -m "Initial container state"
-    fi
-else
-    echo "Git repository already exists, fetching latest..."
-    git -C /app fetch origin 2>/dev/null || true
+# 2. Authenticate git for GitHub (must happen before git clone)
+if [ -n "$GITHUB_TOKEN" ]; then
+    echo "Authenticating GitHub..."
+    # gh CLI auto-uses GITHUB_TOKEN env var; configure git to use it for clone/push
+    git config --global credential.helper '!gh auth git-credential'
+    echo "  GitHub token configured for git operations"
 fi
 
-# 2. Authenticate Claude Code (shared subscription)
+# 3. Clone or fetch git repo (required for worktree-based session isolation)
+if [ ! -d "/app/.git" ]; then
+    echo "Cloning repository from GitHub..."
+    git clone --no-checkout "$GIT_REPO_URL" /tmp/repo-clone
+    mv /tmp/repo-clone/.git /app/.git
+    rm -rf /tmp/repo-clone
+    git -C /app checkout main -- 2>/dev/null || git -C /app checkout master -- 2>/dev/null || true
+    git -C /app reset --hard HEAD
+    echo "Repository cloned successfully"
+else
+    echo "Git repository already exists, fetching latest..."
+    git -C /app fetch origin
+fi
+
+# 4. Authenticate Claude Code (shared subscription)
 if [ -n "$CLAUDE_TOKEN" ]; then
     echo "Authenticating Claude Code..."
     claude setup-token "$CLAUDE_TOKEN" 2>/dev/null || echo "Claude auth skipped (CLI not available or token invalid)"
 fi
 
-# 3. Authenticate GitHub CLI (for branch push + PR creation)
-if [ -n "$GITHUB_TOKEN" ]; then
-    echo "Authenticating GitHub CLI..."
-    echo "$GITHUB_TOKEN" | gh auth login --with-token 2>/dev/null || echo "gh auth skipped"
-    git -C /app config credential.helper '!gh auth git-credential' 2>/dev/null || true
-fi
-
-# 4. Install mistaber-skills plugin from local marketplace
+# 5. Install mistaber-skills plugin from local marketplace
 if [ -d "/app/marketplace/.claude-plugin" ]; then
     echo "Installing mistaber-skills plugin..."
     claude plugin marketplace add /app/marketplace 2>/dev/null || true
     claude plugin install mistaber-skills 2>/dev/null || true
 fi
 
-# 5. Configure MCP servers (Sefaria) - user scope so they're available in all projects
+# 6. Configure MCP servers (Sefaria) - user scope so they're available in all projects
 echo "Configuring MCP servers..."
 if claude mcp add --scope user --transport sse sefaria-texts https://mcp.sefaria.org/sse 2>/dev/null; then
     echo "  sefaria-texts: OK"
@@ -77,7 +69,7 @@ fi
 MCPEOF
 chmod +x /app/scripts/copy-mcp-to-worktree.sh
 
-# 6. Restore session worktrees from remote branches
+# 7. Restore session worktrees from remote branches
 restore_worktrees() {
     echo "Checking for session branches to restore..."
     git -C /app fetch origin 2>/dev/null || return 0
@@ -106,7 +98,7 @@ restore_worktrees() {
 }
 restore_worktrees
 
-# 7. Configure Claude Code attribution settings + enable plugin
+# 8. Configure Claude Code attribution settings + enable plugin
 mkdir -p /home/app/.claude
 cat > /home/app/.claude/settings.json << 'SETTINGS'
 {
@@ -120,12 +112,12 @@ cat > /home/app/.claude/settings.json << 'SETTINGS'
 }
 SETTINGS
 
-# 8. Run database migrations
+# 9. Run database migrations
 echo "Running database migrations..."
 cd /app/dashboard/backend
 alembic upgrade head
 
-# 9. Start the server (CWD=/app so worktrees resolve correctly)
+# 10. Start the server (CWD=/app so worktrees resolve correctly)
 echo "Starting Mistaber Dashboard backend..."
 cd /app
 exec uvicorn app.main:app --host 0.0.0.0 --port 8001 --app-dir /app/dashboard/backend

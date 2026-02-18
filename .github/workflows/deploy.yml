@@ -51,7 +51,7 @@ jobs:
           ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
           RECAPTCHA_SECRET_KEY: ${{ secrets.RECAPTCHA_SECRET_KEY }}
           VITE_RECAPTCHA_SITE_KEY: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN_CONTAINER }}
+          GITHUB_TOKEN: ${{ secrets.GH_DEPLOY_TOKEN }}
           GIT_REPO_URL: https://github.com/BrainyBlaze/mistaber.git
         run: |
           printenv | grep -E '^(DATABASE_URL|JWT_SECRET_KEY|CLAUDE_TOKEN|CORS_ORIGINS|SENDGRID_API_KEY|SENDGRID_SENDER|ADMIN_EMAIL|RECAPTCHA_SECRET_KEY|VITE_RECAPTCHA_SITE_KEY|GITHUB_TOKEN|GIT_REPO_URL)=' > /tmp/deploy.env
