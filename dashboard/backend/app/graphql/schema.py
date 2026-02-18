@@ -28,7 +28,13 @@ from app.graphql.resolvers.session import (
     advance_phase as _advance_phase,
 )
 from app.graphql.resolvers.session import (
+    commit_session as _commit_session,
+)
+from app.graphql.resolvers.session import (
     create_session as _create_session,
+)
+from app.graphql.resolvers.session import (
+    delete_session as _delete_session,
 )
 from app.graphql.resolvers.session import (
     get_active_session as _get_active_session,
@@ -38,6 +44,15 @@ from app.graphql.resolvers.session import (
 )
 from app.graphql.resolvers.session import (
     get_sessions as _get_sessions,
+)
+from app.graphql.resolvers.session import (
+    merge_session as _merge_session,
+)
+from app.graphql.resolvers.session import (
+    publish_session as _publish_session,
+)
+from app.graphql.resolvers.session import (
+    sync_session as _sync_session,
 )
 from app.graphql.resolvers.session_tests import (
     get_session_tests as _get_session_tests,
@@ -437,6 +452,76 @@ class Mutation:
         if not info.context.get("token"):
             raise GraphQLError("Authentication required")
         return await _run_session_test(session_id, filename, timeout_seconds=timeout_seconds)
+
+    # =========================================================================
+    # Session Lifecycle Mutations
+    # =========================================================================
+
+    @strawberry.mutation
+    async def sync_session(self, info: Info, session_id: str) -> Optional[Session]:
+        """
+        Sync a session's worktree from remote, restoring if missing.
+
+        Args:
+            session_id: The session ID to sync
+
+        Returns:
+            The updated session, or None if not found/not owned
+        """
+        return await _sync_session(info, session_id)
+
+    @strawberry.mutation
+    async def publish_session(self, info: Info, session_id: str) -> Optional[Session]:
+        """
+        Push a session's worktree branch to remote origin.
+
+        Args:
+            session_id: The session ID to publish
+
+        Returns:
+            The updated session, or None if not found/not owned
+        """
+        return await _publish_session(info, session_id)
+
+    @strawberry.mutation
+    async def commit_session(self, info: Info, session_id: str, message: str) -> Optional[Session]:
+        """
+        Stage all changes, commit, and push in a session's worktree.
+
+        Args:
+            session_id: The session ID to commit
+            message: The commit message
+
+        Returns:
+            The updated session, or None if not found/not owned
+        """
+        return await _commit_session(info, session_id, message)
+
+    @strawberry.mutation
+    async def merge_session(self, info: Info, session_id: str) -> Optional[Session]:
+        """
+        Merge a session's branch into main and push.
+
+        Args:
+            session_id: The session ID to merge
+
+        Returns:
+            The updated session, or None if not found/not owned
+        """
+        return await _merge_session(info, session_id)
+
+    @strawberry.mutation
+    async def delete_session(self, info: Info, session_id: str) -> bool:
+        """
+        Delete a session, cleaning up PTY, worktree, and remote branch.
+
+        Args:
+            session_id: The session ID to delete
+
+        Returns:
+            True if deleted successfully
+        """
+        return await _delete_session(info, session_id)
 
     # =========================================================================
     # Auth Mutations

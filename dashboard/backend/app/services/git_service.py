@@ -261,6 +261,150 @@ def get_repo_root() -> str:
     return str(_find_repo_root())
 
 
+def remove_worktree_by_path(worktree_path: str) -> Tuple[bool, Optional[str]]:
+    """Remove a worktree given its absolute path.
+
+    Unlike remove_session_worktree which derives the path from name+user_id,
+    this takes the path directly from the DB record.
+
+    Returns:
+        (success, error_message)
+    """
+    try:
+        repo_root = _find_repo_root()
+    except RuntimeError as e:
+        return False, str(e)
+
+    success, stdout, stderr = _run_git_command(
+        ["worktree", "remove", worktree_path, "--force"], repo_root
+    )
+    if not success:
+        return False, f"Failed to remove worktree: {stderr}"
+    return True, None
+
+
+def sync_worktree(worktree_path: str, branch_name: str) -> Tuple[bool, Optional[str]]:
+    """Fetch origin and reset worktree to match remote branch.
+
+    Returns:
+        (success, error_message)
+    """
+    wt = Path(worktree_path)
+    if not wt.exists():
+        return False, f"Worktree path does not exist: {worktree_path}"
+
+    success, _, stderr = _run_git_command(["fetch", "origin"], wt)
+    if not success:
+        return False, f"Fetch failed: {stderr}"
+
+    success, _, stderr = _run_git_command(["reset", "--hard", f"origin/{branch_name}"], wt)
+    if not success:
+        return False, f"Reset failed: {stderr}"
+
+    return True, None
+
+
+def push_worktree_branch(worktree_path: str, branch_name: str) -> Tuple[bool, Optional[str]]:
+    """Push worktree branch to remote origin.
+
+    Returns:
+        (success, error_message)
+    """
+    wt = Path(worktree_path)
+    if not wt.exists():
+        return False, f"Worktree path does not exist: {worktree_path}"
+
+    success, _, stderr = _run_git_command(["push", "-u", "origin", branch_name], wt)
+    if not success:
+        return False, f"Push failed: {stderr}"
+
+    return True, None
+
+
+def commit_and_push_worktree(worktree_path: str, message: str) -> Tuple[bool, Optional[str]]:
+    """Stage all, commit, and push in a worktree.
+
+    Returns success even if there is nothing to commit (clean tree).
+
+    Returns:
+        (success, error_message)
+    """
+    wt = Path(worktree_path)
+    if not wt.exists():
+        return False, f"Worktree path does not exist: {worktree_path}"
+
+    # Stage all changes
+    success, _, stderr = _run_git_command(["add", "-A"], wt)
+    if not success:
+        return False, f"Stage failed: {stderr}"
+
+    # Commit (allow nothing-to-commit to succeed)
+    success, _, stderr = _run_git_command(["commit", "-m", message], wt)
+    if not success and "nothing to commit" not in stderr:
+        return False, f"Commit failed: {stderr}"
+
+    # Push
+    success, _, stderr = _run_git_command(["push", "-u", "origin", "HEAD"], wt)
+    if not success:
+        return False, f"Push failed: {stderr}"
+
+    return True, None
+
+
+def merge_branch_into_main(branch_name: str) -> Tuple[bool, Optional[str]]:
+    """Merge a session branch into main and push.
+
+    Operates from the repo root. Returns to the previous branch on completion.
+
+    Returns:
+        (success, error_message)
+    """
+    try:
+        repo_root = _find_repo_root()
+    except RuntimeError as e:
+        return False, str(e)
+
+    steps = [
+        (["fetch", "origin"], "Fetch failed"),
+        (["checkout", "main"], "Checkout main failed"),
+        (["pull", "origin", "main"], "Pull main failed"),
+        (
+            ["merge", "--no-ff", branch_name, "-m", f"Merge session branch {branch_name}"],
+            "Merge failed",
+        ),
+        (["push", "origin", "main"], "Push main failed"),
+    ]
+
+    for args, err_prefix in steps:
+        success, _, stderr = _run_git_command(args, repo_root)
+        if not success:
+            # Try to return to previous branch before reporting error
+            _run_git_command(["checkout", "-"], repo_root)
+            return False, f"{err_prefix}: {stderr}"
+
+    # Return to previous branch
+    _run_git_command(["checkout", "-"], repo_root)
+    return True, None
+
+
+def delete_remote_branch(branch_name: str) -> Tuple[bool, Optional[str]]:
+    """Delete a branch from remote origin.
+
+    Returns:
+        (success, error_message)
+    """
+    try:
+        repo_root = _find_repo_root()
+    except RuntimeError as e:
+        return False, str(e)
+
+    success, _, stderr = _run_git_command(["push", "origin", "--delete", branch_name], repo_root)
+    if not success:
+        return False, f"Delete remote branch failed: {stderr}"
+
+    return True, None
+
+
 def restore_worktree_from_remote(session) -> bool:
     """Restore a session's worktree from its remote branch.
 

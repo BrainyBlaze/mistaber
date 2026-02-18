@@ -814,6 +814,142 @@ export const CREATE_SESSION_MUTATION = `
   }
 `;
 
+export const SYNC_SESSION_MUTATION = `
+  mutation SyncSession($sessionId: String!) {
+    syncSession(sessionId: $sessionId) {
+      id
+      name
+      seif
+      phase
+      status
+      checkpoints { phase completed completedAt }
+      artifacts { path type size }
+      createdAt
+      branchName
+      worktreePath
+      terminalId
+      terminalActive
+      agentPid
+      agentActive
+      errorMessage
+      targetSeif
+      complexityScore
+      complexityFactors
+      questionsPending
+      questionsResolved
+      dependenciesData
+      metrics
+      started
+      lastActivity
+      checkpointDetails { id phase status approvedBy completedAt artifacts testResults compileResults metadata }
+      sourceChain { id tool reference category fetched timestamp }
+      notes { id phase note timestamp }
+    }
+  }
+`;
+
+export const PUBLISH_SESSION_MUTATION = `
+  mutation PublishSession($sessionId: String!) {
+    publishSession(sessionId: $sessionId) {
+      id
+      name
+      seif
+      phase
+      status
+      checkpoints { phase completed completedAt }
+      artifacts { path type size }
+      createdAt
+      branchName
+      worktreePath
+      terminalId
+      terminalActive
+      agentPid
+      agentActive
+      errorMessage
+      targetSeif
+      complexityScore
+      complexityFactors
+      questionsPending
+      questionsResolved
+      dependenciesData
+      metrics
+      started
+      lastActivity
+      checkpointDetails { id phase status approvedBy completedAt artifacts testResults compileResults metadata }
+      sourceChain { id tool reference category fetched timestamp }
+      notes { id phase note timestamp }
+    }
+  }
+`;
+
+export const COMMIT_SESSION_MUTATION = `
+  mutation CommitSession($sessionId: String!, $message: String!) {
+    commitSession(sessionId: $sessionId, message: $message) {
+      id
+      name
+      seif
+      phase
+      status
+      checkpoints { phase completed completedAt }
+      artifacts { path type size }
+      createdAt
+      branchName
+      worktreePath
+      terminalId
+      terminalActive
+      agentPid
+      agentActive
+      errorMessage
+      targetSeif
+      complexityScore
+      complexityFactors
+      questionsPending
+      questionsResolved
+      dependenciesData
+      metrics
+      started
+      lastActivity
+      checkpointDetails { id phase status approvedBy completedAt artifacts testResults compileResults metadata }
+      sourceChain { id tool reference category fetched timestamp }
+      notes { id phase note timestamp }
+    }
+  }
+`;
+
+export const MERGE_SESSION_MUTATION = `
+  mutation MergeSession($sessionId: String!) {
+    mergeSession(sessionId: $sessionId) {
+      id
+      name
+      seif
+      phase
+      status
+      checkpoints { phase completed completedAt }
+      artifacts { path type size }
+      createdAt
+      branchName
+      worktreePath
+      terminalId
+      terminalActive
+      agentPid
+      agentActive
+      errorMessage
+      targetSeif
+      complexityScore
+      complexityFactors
+      questionsPending
+      questionsResolved
+      dependenciesData
+      metrics
+      started
+      lastActivity
+      checkpointDetails { id phase status approvedBy completedAt artifacts testResults compileResults metadata }
+      sourceChain { id tool reference category fetched timestamp }
+      notes { id phase note timestamp }
+    }
+  }
+`;
+
 export const DELETE_SESSION_MUTATION = `
   mutation DeleteSession($sessionId: String!) {
     deleteSession(sessionId: $sessionId)
@@ -1095,6 +1231,22 @@ export interface CorpusCoverageQueryResponse {
 
 export interface CreateSessionMutationResponse {
   createSession: GqlSession;
+}
+
+export interface SyncSessionMutationResponse {
+  syncSession: GqlSession | null;
+}
+
+export interface PublishSessionMutationResponse {
+  publishSession: GqlSession | null;
+}
+
+export interface CommitSessionMutationResponse {
+  commitSession: GqlSession | null;
+}
+
+export interface MergeSessionMutationResponse {
+  mergeSession: GqlSession | null;
 }
 
 export interface DeleteSessionMutationResponse {

@@ -51,6 +51,23 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   - GraphQL file tree query deepened to 5 levels
   - HLL test files visible in tests sidebar panel
   - xclingo explain wired to GraphQL and ProofView
+- **Terminal session persistence**
+  - PTY processes survive browser refresh and session switches (no more `--resume` needed)
+  - Concurrent tab guard: second tab evicts the first with close code 4009
+  - Jiggle resize on PTY reattach forces Claude TUI redraw
+  - Terminal tab shows active session name (e.g., "Terminal: test1")
+- **Session manual controls** (Sync, Publish, Commit, Merge, Delete)
+  - 5 GraphQL mutations for session lifecycle operations
+  - Git service functions: sync, push, commit+push, merge into main, delete remote branch
+  - Action bar in SessionHeader with loading states and confirmation dialogs
+  - Delete cleans up PTY, worktree, remote branch, and DB records
+  - All operations add notes to session state for agent discoverability
+- **Session infrastructure**
+  - Worktree restoration from remote branches on container rebuild
+  - Deterministic Claude session ID assignment (no more polling)
+  - Orphan cleanup at startup: restore-first strategy prevents data loss
+  - GitHub CLI added to backend container for git operations
+  - Pre-deploy drain and `GITHUB_TOKEN` in CI/CD pipeline
 - **Monaco editor: HLL syntax highlighting**
   - Custom `hll` language with Monarch tokenizer extending clingo/ASP
   - 15 `@directive` keywords highlighted as bold magenta annotations
@@ -131,6 +148,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   - All mypy type errors resolved across backend
   - All ESLint errors and prettier formatting fixed across frontend
   - Prettier formatting fixed in ForceGraph.tsx
+- **Terminal & session fixes**
+  - Claude TUI blank on session switch (jiggle resize forces ink renderer redraw)
+  - "No conversation found" on browser refresh (PTY persistence replaces kill+resume)
+  - Docker worktree volume mount ownership (`/app/.worktrees`)
+  - Git identity set before clone/init to prevent fallback failure
 - **Engine fixes**
   - `corpus/` directory loaded in `MistaberEngine` (was previously skipped)
 - **Dependency security**

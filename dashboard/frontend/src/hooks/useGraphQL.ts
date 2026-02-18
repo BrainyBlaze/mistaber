@@ -30,6 +30,10 @@ import {
   RUN_TEST_MODULE_MUTATION,
   SESSION_TESTS_QUERY,
   RUN_SESSION_TEST_MUTATION,
+  SYNC_SESSION_MUTATION,
+  PUBLISH_SESSION_MUTATION,
+  COMMIT_SESSION_MUTATION,
+  MERGE_SESSION_MUTATION,
   EXPLAIN_ATOM_MUTATION,
   ONTOLOGY_GRAPH_QUERY,
   type HealthQueryResponse,
@@ -54,6 +58,10 @@ import {
   type RunTestModuleMutationResponse,
   type SessionTestsQueryResponse,
   type RunSessionTestMutationResponse,
+  type SyncSessionMutationResponse,
+  type PublishSessionMutationResponse,
+  type CommitSessionMutationResponse,
+  type MergeSessionMutationResponse,
   type ExplainAtomMutationResponse,
   type ExplainResult,
   type OntologyGraphQueryResponse,
@@ -331,6 +339,86 @@ export function useDeleteSession() {
         sessionId,
       }),
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["sessions"] });
+      queryClient.invalidateQueries({ queryKey: ["activeSession"] });
+    },
+  });
+}
+
+/**
+ * Sync a session's worktree from remote (fetch + reset).
+ */
+export function useSyncSession() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (sessionId: string) =>
+      executeQuery<SyncSessionMutationResponse>(SYNC_SESSION_MUTATION, {
+        sessionId,
+      }),
+    onSuccess: (_, sessionId) => {
+      queryClient.invalidateQueries({ queryKey: ["session", sessionId] });
+      queryClient.invalidateQueries({ queryKey: ["sessions"] });
+    },
+  });
+}
+
+/**
+ * Publish (push) a session's branch to remote.
+ */
+export function usePublishSession() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (sessionId: string) =>
+      executeQuery<PublishSessionMutationResponse>(PUBLISH_SESSION_MUTATION, {
+        sessionId,
+      }),
+    onSuccess: (_, sessionId) => {
+      queryClient.invalidateQueries({ queryKey: ["session", sessionId] });
+      queryClient.invalidateQueries({ queryKey: ["sessions"] });
+    },
+  });
+}
+
+/**
+ * Commit all changes and push in a session's worktree.
+ */
+export function useCommitSession() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      sessionId,
+      message,
+    }: {
+      sessionId: string;
+      message: string;
+    }) =>
+      executeQuery<CommitSessionMutationResponse>(COMMIT_SESSION_MUTATION, {
+        sessionId,
+        message,
+      }),
+    onSuccess: (_, { sessionId }) => {
+      queryClient.invalidateQueries({ queryKey: ["session", sessionId] });
+      queryClient.invalidateQueries({ queryKey: ["sessions"] });
+    },
+  });
+}
+
+/**
+ * Merge a session's branch into main.
+ */
+export function useMergeSession() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (sessionId: string) =>
+      executeQuery<MergeSessionMutationResponse>(MERGE_SESSION_MUTATION, {
+        sessionId,
+      }),
+    onSuccess: (_, sessionId) => {
+      queryClient.invalidateQueries({ queryKey: ["session", sessionId] });
       queryClient.invalidateQueries({ queryKey: ["sessions"] });
       queryClient.invalidateQueries({ queryKey: ["activeSession"] });
     },

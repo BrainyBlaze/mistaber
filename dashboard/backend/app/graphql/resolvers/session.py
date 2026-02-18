@@ -1,6 +1,7 @@
 # dashboard/backend/app/graphql/resolvers/session.py
 """Resolvers for session management queries and mutations."""
 
+from pathlib import Path
 from typing import Any, List, Optional, cast
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -22,8 +23,18 @@ from app.graphql.types.session import (
 )
 from app.services.auth_service import get_user_from_token
 from app.services.email_service import send_admin_new_session, send_admin_session_finalized
-from app.services.git_service import create_session_worktree
+from app.services.git_service import (
+    commit_and_push_worktree,
+    create_session_worktree,
+    delete_remote_branch,
+    merge_branch_into_main,
+    push_worktree_branch,
+    remove_worktree_by_path,
+    restore_worktree_from_remote,
+    sync_worktree,
+)
 from app.services.session_service import SessionService
+from app.services.terminal_manager import terminal_manager
 
 # Phase progression order
 PHASE_ORDER = [
@@ -423,3 +434,189 @@ async def advance_phase(info: Info, session_id: str) -> Optional[Session]:
             send_admin_session_finalized(user.username, session.name, next_phase.value)
 
         return (await _session_model_to_type_full(session, db)) if session else None
+
+
+async def sync_session(info: Info, session_id: str) -> Optional[Session]:
+    """Sync a session's worktree from remote, restoring if missing.
+
+    Returns None if not authenticated, not owner, or git error.
+    """
+    token = info.context.get("token")
+
+    async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return None
+
+        service = SessionService(db)
+        session = await service.get_session(session_id)
+
+        if not session or session.user_id != user.id:
+            return None
+
+        if not session.branch_name:
+            return None
+
+        # If worktree is missing, restore from remote
+        if not session.worktree_path or not Path(session.worktree_path).exists():
+            restored = restore_worktree_from_remote(session)
+            if not restored:
+                await service.set_session_error(
+                    session_id, "Failed to restore worktree from remote"
+                )
+                updated = await service.get_session(session_id)
+                return (await _session_model_to_type_full(updated, db)) if updated else None
+        else:
+            # Worktree exists — fetch + reset to remote
+            ok, err = sync_worktree(session.worktree_path, session.branch_name)
+            if not ok:
+                await service.set_session_error(session_id, err or "Sync failed")
+                updated = await service.get_session(session_id)
+                return (await _session_model_to_type_full(updated, db)) if updated else None
+
+        # Clear any previous error state
+        await service.update_session(session_id, status="ready", error_message=None)
+        await service.add_note(
+            session_id, session.phase or "corpus_prep", "Manual sync from remote by user"
+        )
+
+        updated = await service.get_session(session_id)
+        return (await _session_model_to_type_full(updated, db)) if updated else None
+
+
+async def publish_session(info: Info, session_id: str) -> Optional[Session]:
+    """Push a session's worktree branch to remote origin.
+
+    Returns None if not authenticated, not owner, or git error.
+    """
+    token = info.context.get("token")
+
+    async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return None
+
+        service = SessionService(db)
+        session = await service.get_session(session_id)
+
+        if not session or session.user_id != user.id:
+            return None
+
+        if not session.worktree_path or not session.branch_name:
+            return None
+
+        ok, err = push_worktree_branch(session.worktree_path, session.branch_name)
+        if not ok:
+            await service.set_session_error(session_id, err or "Publish failed")
+            updated = await service.get_session(session_id)
+            return (await _session_model_to_type_full(updated, db)) if updated else None
+
+        await service.add_note(
+            session_id, session.phase or "corpus_prep", "Branch published to remote by user"
+        )
+
+        updated = await service.get_session(session_id)
+        return (await _session_model_to_type_full(updated, db)) if updated else None
+
+
+async def commit_session(info: Info, session_id: str, message: str) -> Optional[Session]:
+    """Stage all changes, commit, and push in a session's worktree.
+
+    Returns None if not authenticated, not owner, or git error.
+    """
+    token = info.context.get("token")
+
+    async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return None
+
+        service = SessionService(db)
+        session = await service.get_session(session_id)
+
+        if not session or session.user_id != user.id:
+            return None
+
+        if not session.worktree_path:
+            return None
+
+        ok, err = commit_and_push_worktree(session.worktree_path, message)
+        if not ok:
+            await service.set_session_error(session_id, err or "Commit+push failed")
+            updated = await service.get_session(session_id)
+            return (await _session_model_to_type_full(updated, db)) if updated else None
+
+        await service.add_note(
+            session_id, session.phase or "corpus_prep", f"Manual commit+push: {message}"
+        )
+
+        updated = await service.get_session(session_id)
+        return (await _session_model_to_type_full(updated, db)) if updated else None
+
+
+async def merge_session(info: Info, session_id: str) -> Optional[Session]:
+    """Merge a session's branch into main and push.
+
+    Returns None if not authenticated, not owner, or git error.
+    """
+    token = info.context.get("token")
+
+    async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return None
+
+        service = SessionService(db)
+        session = await service.get_session(session_id)
+
+        if not session or session.user_id != user.id:
+            return None
+
+        if not session.branch_name:
+            return None
+
+        ok, err = merge_branch_into_main(session.branch_name)
+        if not ok:
+            await service.set_session_error(session_id, err or "Merge failed")
+            updated = await service.get_session(session_id)
+            return (await _session_model_to_type_full(updated, db)) if updated else None
+
+        await service.update_session(session_id, status="completed")
+        await service.add_note(session_id, "commit", "Branch merged into main by user")
+
+        updated = await service.get_session(session_id)
+        return (await _session_model_to_type_full(updated, db)) if updated else None
+
+
+async def delete_session(info: Info, session_id: str) -> bool:
+    """Delete a session, cleaning up PTY, worktree, and remote branch.
+
+    Returns False if not authenticated or not owner.
+    """
+    token = info.context.get("token")
+
+    async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return False
+
+        service = SessionService(db)
+        session = await service.get_session(session_id)
+
+        if not session or session.user_id != user.id:
+            return False
+
+        # Kill PTY
+        terminal_manager.detach(f"session-{session_id}")
+
+        # Remove worktree
+        if session.worktree_path:
+            remove_worktree_by_path(session.worktree_path)
+
+        # Delete remote branch (best-effort)
+        if session.branch_name:
+            delete_remote_branch(session.branch_name)
+
+        # Delete from DB (cascading)
+        await service.delete_session(session_id)
+        return True

@@ -10,7 +10,16 @@
  * - NotesLog: Timestamped activity notes
  */
 
-import { useSession } from "@/hooks/useGraphQL";
+import {
+  useSession,
+  useSyncSession,
+  usePublishSession,
+  useCommitSession,
+  useMergeSession,
+  useDeleteSession,
+} from "@/hooks/useGraphQL";
+import { useEditorStore } from "@/stores/editorStore";
+import { useDashboardStore } from "@/stores/dashboardStore";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { RefreshCw } from "lucide-react";
@@ -316,6 +325,49 @@ export function SessionDetailView({ sessionId }: SessionDetailViewProps) {
     dataUpdatedAt,
   } = useSession(sessionId);
 
+  const syncMutation = useSyncSession();
+  const publishMutation = usePublishSession();
+  const commitMutation = useCommitSession();
+  const mergeMutation = useMergeSession();
+  const deleteMutation = useDeleteSession();
+
+  const closeTab = useEditorStore((s) => s.closeTab);
+  const setActiveSessionId = useDashboardStore((s) => s.setActiveSessionId);
+
+  const handleSync = () => syncMutation.mutate(sessionId);
+
+  const handlePublish = () => publishMutation.mutate(sessionId);
+
+  const handleCommit = () => {
+    const message = window.prompt("Commit message:");
+    if (message) {
+      commitMutation.mutate({ sessionId, message });
+    }
+  };
+
+  const handleMerge = () => {
+    const ok = window.confirm(
+      "Merge this session branch into main? This cannot be undone.",
+    );
+    if (ok) {
+      mergeMutation.mutate(sessionId);
+    }
+  };
+
+  const handleDelete = () => {
+    const ok = window.confirm(
+      "Delete this session? This will remove the worktree, remote branch, and all data.",
+    );
+    if (ok) {
+      deleteMutation.mutate(sessionId, {
+        onSuccess: () => {
+          closeTab(`session-${sessionId}`);
+          setActiveSessionId(null);
+        },
+      });
+    }
+  };
+
   if (isLoading) {
     return <SessionDetailSkeleton />;
   }
@@ -378,6 +430,18 @@ export function SessionDetailView({ sessionId }: SessionDetailViewProps) {
         lastUpdated={lastUpdated}
         onRefresh={() => refetch()}
         isRefreshing={isFetching}
+        actions={{
+          onSync: handleSync,
+          onPublish: handlePublish,
+          onCommit: handleCommit,
+          onMerge: handleMerge,
+          onDelete: handleDelete,
+          isSyncing: syncMutation.isPending,
+          isPublishing: publishMutation.isPending,
+          isCommitting: commitMutation.isPending,
+          isMerging: mergeMutation.isPending,
+          isDeleting: deleteMutation.isPending,
+        }}
       />
 
       {/* Main content area with left rail */}

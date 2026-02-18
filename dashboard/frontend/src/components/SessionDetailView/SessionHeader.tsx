@@ -1,4 +1,13 @@
-import { RefreshCw, Circle, AlertCircle } from "lucide-react";
+import {
+  RefreshCw,
+  Circle,
+  AlertCircle,
+  Upload,
+  GitCommit,
+  GitMerge,
+  Trash2,
+  Loader2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Phase } from "@/lib/graphql-operations";
@@ -6,6 +15,19 @@ import type { Phase } from "@/lib/graphql-operations";
 // =============================================================================
 // Types
 // =============================================================================
+
+export interface SessionActionProps {
+  onSync: () => void;
+  onPublish: () => void;
+  onCommit: () => void;
+  onMerge: () => void;
+  onDelete: () => void;
+  isSyncing?: boolean;
+  isPublishing?: boolean;
+  isCommitting?: boolean;
+  isMerging?: boolean;
+  isDeleting?: boolean;
+}
 
 export interface SessionHeaderProps {
   session: {
@@ -17,6 +39,7 @@ export interface SessionHeaderProps {
   lastUpdated?: Date;
   onRefresh: () => void;
   isRefreshing?: boolean;
+  actions?: SessionActionProps;
 }
 
 // =============================================================================
@@ -119,6 +142,43 @@ function SyncIndicator({ status, lastUpdated }: SyncIndicatorProps) {
   );
 }
 
+/**
+ * Small action button with icon, label, and loading state.
+ */
+function ActionButton({
+  icon: Icon,
+  label,
+  onClick,
+  isLoading,
+  variant = "outline",
+  className,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  onClick: () => void;
+  isLoading?: boolean;
+  variant?: "outline" | "destructive";
+  className?: string;
+}) {
+  const anyLoading = isLoading;
+  return (
+    <Button
+      variant={variant}
+      size="sm"
+      onClick={onClick}
+      disabled={anyLoading}
+      className={cn("h-7 gap-1.5 px-2.5 text-xs", className)}
+    >
+      {isLoading ? (
+        <Loader2 className="size-3.5 animate-spin" />
+      ) : (
+        <Icon className="size-3.5" />
+      )}
+      {label}
+    </Button>
+  );
+}
+
 // =============================================================================
 // SessionHeader Component
 // =============================================================================
@@ -129,42 +189,87 @@ export function SessionHeader({
   lastUpdated,
   onRefresh,
   isRefreshing = false,
+  actions,
 }: SessionHeaderProps) {
   const createdAt = new Date(session.createdAt);
   const phaseLabel = PHASE_LABELS[session.phase];
   const duration = formatRelativeTime(createdAt);
 
   return (
-    <div className="flex justify-between items-center border-b p-4">
-      {/* Left side: Seif reference + Phase */}
-      <div className="flex flex-col gap-0.5">
-        <h1 className="text-[20px] font-mono font-semibold leading-tight">
-          {session.seif}
-        </h1>
-        <span className="text-sm text-muted-foreground">{phaseLabel}</span>
+    <div className="shrink-0 border-b">
+      {/* Row 1: Seif reference + Phase + Sync status */}
+      <div className="flex justify-between items-center p-4 pb-2">
+        {/* Left side: Seif reference + Phase */}
+        <div className="flex flex-col gap-0.5">
+          <h1 className="text-[20px] font-mono font-semibold leading-tight">
+            {session.seif}
+          </h1>
+          <span className="text-sm text-muted-foreground">{phaseLabel}</span>
+        </div>
+
+        {/* Right side: Duration + Sync indicator + Refresh button */}
+        <div className="flex items-center gap-4">
+          {/* Duration */}
+          <span className="text-sm text-muted-foreground">
+            Started: {duration}
+          </span>
+
+          {/* Sync indicator */}
+          <SyncIndicator status={syncStatus} lastUpdated={lastUpdated} />
+
+          {/* Refresh button */}
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={onRefresh}
+            disabled={isRefreshing}
+            aria-label="Refresh session"
+          >
+            <RefreshCw
+              className={cn("size-4", isRefreshing && "animate-spin")}
+            />
+          </Button>
+        </div>
       </div>
 
-      {/* Right side: Duration + Sync indicator + Refresh button */}
-      <div className="flex items-center gap-4">
-        {/* Duration */}
-        <span className="text-sm text-muted-foreground">
-          Started: {duration}
-        </span>
-
-        {/* Sync indicator */}
-        <SyncIndicator status={syncStatus} lastUpdated={lastUpdated} />
-
-        {/* Refresh button */}
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          onClick={onRefresh}
-          disabled={isRefreshing}
-          aria-label="Refresh session"
-        >
-          <RefreshCw className={cn("size-4", isRefreshing && "animate-spin")} />
-        </Button>
-      </div>
+      {/* Row 2: Action bar */}
+      {actions && (
+        <div className="flex items-center gap-2 px-4 pb-3">
+          <ActionButton
+            icon={RefreshCw}
+            label="Sync"
+            onClick={actions.onSync}
+            isLoading={actions.isSyncing}
+          />
+          <ActionButton
+            icon={Upload}
+            label="Publish"
+            onClick={actions.onPublish}
+            isLoading={actions.isPublishing}
+          />
+          <ActionButton
+            icon={GitCommit}
+            label="Commit"
+            onClick={actions.onCommit}
+            isLoading={actions.isCommitting}
+          />
+          <ActionButton
+            icon={GitMerge}
+            label="Merge"
+            onClick={actions.onMerge}
+            isLoading={actions.isMerging}
+          />
+          <div className="ml-auto">
+            <ActionButton
+              icon={Trash2}
+              label="Delete"
+              onClick={actions.onDelete}
+              isLoading={actions.isDeleting}
+              variant="destructive"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
