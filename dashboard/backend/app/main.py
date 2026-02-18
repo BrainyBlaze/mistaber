@@ -128,7 +128,7 @@ _active_websockets: dict[str, WebSocket] = {}
 
 
 async def _handle_terminal_websocket(
-    websocket: WebSocket, terminal_id: str, *, persist: bool = False
+    websocket: WebSocket, terminal_id: str, *, persist: bool = False, reattach: bool = False
 ):
     """WebSocket read/write loop piping between browser and PTY handle.
 
@@ -147,6 +147,13 @@ async def _handle_terminal_websocket(
             pass  # already closed
 
     _active_websockets[terminal_id] = websocket
+
+    # On reattach, the frontend sends resize with the same dimensions the PTY
+    # already has.  Claude's ink renderer receives SIGWINCH, sees no actual
+    # size change, and skips the redraw — leaving the new xterm blank.
+    # Fix: on the first resize after reattach, briefly shrink by 1 row so
+    # the subsequent real resize is an actual change that forces a repaint.
+    needs_jiggle = reattach
 
     running = True
 
@@ -175,7 +182,13 @@ async def _handle_terminal_websocket(
                 try:
                     data = json.loads(text)
                     if isinstance(data, dict) and data.get("type") == "resize":
-                        terminal_manager.resize(terminal_id, data["rows"], data["cols"])
+                        rows, cols = data["rows"], data["cols"]
+                        if needs_jiggle:
+                            # Shrink by 1 row so the real resize is a change
+                            terminal_manager.resize(terminal_id, max(rows - 1, 1), cols)
+                            await asyncio.sleep(0.05)
+                            needs_jiggle = False
+                        terminal_manager.resize(terminal_id, rows, cols)
                         continue
                 except (json.JSONDecodeError, TypeError):
                     pass
@@ -309,7 +322,8 @@ async def session_terminal_websocket(
             terminal_id, cwd=worktree_path, command=claude_cmd, extra_env=session_env
         )
 
-    await _handle_terminal_websocket(websocket, terminal_id, persist=True)
+    is_reattach = existing is not None
+    await _handle_terminal_websocket(websocket, terminal_id, persist=True, reattach=is_reattach)
 
 
 @app.on_event("startup")
