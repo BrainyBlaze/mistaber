@@ -4,6 +4,10 @@ set -e
 # 1. Initialize git repo from GitHub (required for worktree-based session isolation)
 GIT_REPO_URL="${GIT_REPO_URL:-https://github.com/BrainyBlaze/mistaber.git}"
 
+# Set git identity early (needed before any commits, including fallback path)
+git config --global user.email "app@mistaber.ai"
+git config --global user.name "Mistaber"
+
 if [ ! -d "/app/.git" ]; then
     echo "Cloning repository from GitHub..."
     if git clone --no-checkout "$GIT_REPO_URL" /tmp/repo-clone 2>/dev/null; then
@@ -25,9 +29,6 @@ else
     echo "Git repository already exists, fetching latest..."
     git -C /app fetch origin 2>/dev/null || true
 fi
-
-git -C /app config user.email "app@mistaber.ai"
-git -C /app config user.name "Mistaber"
 
 # 2. Authenticate Claude Code (shared subscription)
 if [ -n "$CLAUDE_TOKEN" ]; then
