@@ -3,7 +3,7 @@
 
 import logging
 from pathlib import Path
-from typing import List, Optional
+from typing import Any, List, Optional, cast
 
 from app.graphql.types.ontology import (
     ConstraintNode,
@@ -255,7 +255,7 @@ def get_ontology_graph(worktree_path: Optional[str] = None) -> OntologyGraph:
             constraints=constraints,
             provenance=provenance,
             edges=edges,
-            viz_hints=graph.viz_hints,
+            viz_hints=cast(Any, graph.viz_hints),
             statistics=statistics,
             version=graph.version,
         )
