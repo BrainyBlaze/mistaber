@@ -1,11 +1,8 @@
 """Tests for worktree restoration from remote branches."""
 
-import subprocess
-from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-
 from app.services.git_service import restore_worktree_from_remote
 
 
@@ -53,9 +50,6 @@ class TestRestoreWorktreeFromRemote:
         """Restoration copies .mcp.json to the restored worktree."""
         worktree_dir = tmp_path / ".worktrees" / "sessions" / "user123" / "yd_87_3"
         mock_session.worktree_path = str(worktree_dir)
-
-        # Create .mcp.json source
-        mcp_source = Path("/app/.mcp.json")
 
         with patch("app.services.git_service._find_repo_root", return_value=tmp_path):
             with patch("app.services.git_service._run_git_command") as mock_git:
