@@ -56,7 +56,9 @@ RUN chmod +x /entrypoint.sh
 COPY dashboard/backend/alembic.ini ./dashboard/backend/
 
 # Create directories for worktrees and Claude config
-RUN mkdir -p /home/app/worktrees /home/app/.claude \
+# /app/.worktrees must exist with app ownership BEFORE Docker mounts the named volume,
+# so Docker propagates the ownership to the volume on first run.
+RUN mkdir -p /app/.worktrees /home/app/.claude \
     && chown -R app:app /home/app /app
 
 USER app
