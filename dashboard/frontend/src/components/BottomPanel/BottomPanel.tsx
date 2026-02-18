@@ -15,19 +15,23 @@ interface BottomPanelProps {
   onMaximize?: () => void;
   isMaximized?: boolean;
   sessionId?: string | null; // Session ID for terminal - only connects when explicitly provided
+  sessionName?: string | null;
 }
 
 export function BottomPanel({
   onMaximize,
   isMaximized,
   sessionId,
+  sessionName,
 }: BottomPanelProps) {
   const activeTab = useDashboardStore((s) => s.activeBottomTab);
   const setActiveTab = useDashboardStore((s) => s.setActiveBottomTab);
 
+  const terminalLabel = sessionName ? `Terminal: ${sessionName}` : "Terminal";
+
   const tabs: { id: BottomTab; label: string; icon: typeof TerminalSquare }[] =
     [
-      { id: "terminal", label: "Terminal", icon: TerminalSquare },
+      { id: "terminal", label: terminalLabel, icon: TerminalSquare },
       { id: "output", label: "Output", icon: ScrollText },
     ];
 

@@ -104,10 +104,12 @@ export function AppShell() {
     }
   }, [activeSessionId, sessions, setActiveSessionId]);
 
-  const activeWorktreePath = useMemo(() => {
+  const activeSession = useMemo(() => {
     if (!activeSessionId || !sessions) return null;
-    return sessions.find((s) => s.id === activeSessionId)?.worktreePath ?? null;
+    return sessions.find((s) => s.id === activeSessionId) ?? null;
   }, [activeSessionId, sessions]);
+
+  const activeWorktreePath = activeSession?.worktreePath ?? null;
 
   const handleFileSelect = useCallback(
     (path: string) => {
@@ -356,6 +358,7 @@ export function AppShell() {
             onMaximize={toggleTerminalMaximize}
             isMaximized={terminalMaximized}
             sessionId={activeSessionId}
+            sessionName={activeSession?.name ?? null}
           />
         }
         statusBar={<StatusBar />}
