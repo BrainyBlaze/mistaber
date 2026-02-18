@@ -122,8 +122,32 @@ async def health_check():
     return {"status": "ok", "version": "1.0.0"}
 
 
-async def _handle_terminal_websocket(websocket: WebSocket, terminal_id: str):
-    """WebSocket read/write loop piping between browser and PTY handle."""
+# Track the active WebSocket per terminal so that when a second tab connects
+# to the same session, the first tab gets a clean close ("last writer wins").
+_active_websockets: dict[str, WebSocket] = {}
+
+
+async def _handle_terminal_websocket(
+    websocket: WebSocket, terminal_id: str, *, persist: bool = False
+):
+    """WebSocket read/write loop piping between browser and PTY handle.
+
+    Args:
+        persist: If True, keep the PTY alive on disconnect (for session
+                 terminals that survive browser refreshes). If False,
+                 kill the process on disconnect (for shared terminals).
+    """
+    # Evict previous WebSocket for this terminal (second-tab guard).
+    old_ws = _active_websockets.pop(terminal_id, None)
+    if old_ws is not None:
+        logger.info(f"Evicting previous WebSocket for {terminal_id}")
+        try:
+            await old_ws.close(code=4009, reason="Session opened in another tab")
+        except Exception:
+            pass  # already closed
+
+    _active_websockets[terminal_id] = websocket
+
     running = True
 
     async def read_output():
@@ -168,8 +192,14 @@ async def _handle_terminal_websocket(websocket: WebSocket, terminal_id: str):
             await read_task
         except asyncio.CancelledError:
             pass
-        # Detach (kills the process in direct shell mode)
-        terminal_manager.detach(terminal_id)
+        # Only remove from tracking if we are still the active WebSocket
+        # (avoid clearing a newer connection's entry).
+        if _active_websockets.get(terminal_id) is websocket:
+            _active_websockets.pop(terminal_id, None)
+        if persist:
+            logger.info(f"WebSocket disconnected for {terminal_id}, PTY kept alive")
+        else:
+            terminal_manager.detach(terminal_id)
 
 
 @app.websocket("/ws/terminal")
@@ -235,49 +265,51 @@ async def session_terminal_websocket(
 
     await websocket.accept()
 
-    # Build Claude command as list to prevent shell injection.
-    # SECURITY NOTE: --dangerously-skip-permissions is intentional.
-    # Claude agents require unrestricted filesystem access within their
-    # isolated git worktree. Security boundary: Docker container +
-    # worktree isolation + per-user auth on WebSocket endpoint.
-    # Session ID strategy: assign a stable UUID on first connect via
-    # --session-id, then use --resume on reconnect. This eliminates the
-    # fragile background polling that tried to capture IDs from .jsonl files.
-    import uuid as _uuid
-
-    claude_cmd = ["claude", "--dangerously-skip-permissions"]
-    if claude_session_id:
-        # Reconnect: resume the exact session we assigned earlier
-        claude_cmd.extend(["--resume", claude_session_id])
+    # Try to reattach to an existing live PTY (survives browser refresh).
+    # The PTY persists across WebSocket disconnects so the Claude process
+    # keeps running and no --resume is needed.
+    existing = terminal_manager.get_active_handle(terminal_id)
+    if existing:
+        logger.info(f"Reattaching to existing PTY for session {session_id} (pid={existing.pid})")
     else:
-        # First connect: assign a deterministic session ID and persist it
-        claude_session_id = str(_uuid.uuid4())
-        claude_cmd.extend(["--session-id", claude_session_id])
-        # Persist immediately so reconnects can --resume
-        asyncio.create_task(_persist_claude_session_id(session_id, claude_session_id))
+        # No live PTY — spawn a new Claude process.
+        # SECURITY NOTE: --dangerously-skip-permissions is intentional.
+        # Claude agents require unrestricted filesystem access within their
+        # isolated git worktree. Security boundary: Docker container +
+        # worktree isolation + per-user auth on WebSocket endpoint.
+        import uuid as _uuid
 
-    logger.info(
-        f"Launching Claude for session {session_id}: cmd={claude_cmd}, "
-        f"claude_sid={claude_session_id}, cwd={worktree_path}"
-    )
+        claude_cmd = ["claude", "--dangerously-skip-permissions"]
+        if claude_session_id:
+            # Returning to a session whose PTY has exited: try --resume
+            claude_cmd.extend(["--resume", claude_session_id])
+        else:
+            # First connect ever: assign a deterministic session ID
+            claude_session_id = str(_uuid.uuid4())
+            claude_cmd.extend(["--session-id", claude_session_id])
+            asyncio.create_task(_persist_claude_session_id(session_id, claude_session_id))
 
-    # Build environment variables for session
-    from app.utils.security import create_access_token as _create_token
+        logger.info(
+            f"Launching Claude for session {session_id}: cmd={claude_cmd}, "
+            f"claude_sid={claude_session_id}, cwd={worktree_path}"
+        )
 
-    api_token = _create_token(user.id, user.username)
-    session_env = {
-        "MISTABER_SESSION_ID": session_id,
-        "MISTABER_API_TOKEN": api_token,
-        "MISTABER_API_BASE": "http://localhost:8001",
-        "WORKTREE_PATH": worktree_path or "",
-    }
+        # Build environment variables for session
+        from app.utils.security import create_access_token as _create_token
 
-    # Spawn Claude CLI directly via PTY
-    terminal_manager.create_attach(
-        terminal_id, cwd=worktree_path, command=claude_cmd, extra_env=session_env
-    )
+        api_token = _create_token(user.id, user.username)
+        session_env = {
+            "MISTABER_SESSION_ID": session_id,
+            "MISTABER_API_TOKEN": api_token,
+            "MISTABER_API_BASE": "http://localhost:8001",
+            "WORKTREE_PATH": worktree_path or "",
+        }
 
-    await _handle_terminal_websocket(websocket, terminal_id)
+        terminal_manager.create_attach(
+            terminal_id, cwd=worktree_path, command=claude_cmd, extra_env=session_env
+        )
+
+    await _handle_terminal_websocket(websocket, terminal_id, persist=True)
 
 
 @app.on_event("startup")

@@ -3,8 +3,9 @@
 
 Architecture:
 - Each session gets a direct PTY subprocess
-- On disconnect, the process is killed
-- On reconnect, a new process is spawned (with --resume for continuity)
+- On disconnect, the PTY stays alive (process keeps running)
+- On reconnect, the WebSocket re-attaches to the existing PTY
+- Only when a session is explicitly closed (or process exits) is the PTY killed
 """
 
 import asyncio
@@ -30,6 +31,21 @@ class AttachHandle:
     pid: int
     master_fd: int
     active: bool = True
+
+    def is_alive(self) -> bool:
+        """Check if the underlying process is still running."""
+        if not self.active:
+            return False
+        try:
+            pid, status = os.waitpid(self.pid, os.WNOHANG)
+            if pid != 0:
+                # Process has exited
+                self.active = False
+                return False
+            return True
+        except (ChildProcessError, OSError):
+            self.active = False
+            return False
 
     def close(self):
         """Kill the process and close the PTY."""
@@ -69,6 +85,25 @@ class TerminalManager:
         Returns True (always 'new' since we spawn fresh each time).
         """
         return True
+
+    def get_active_handle(self, session_id: str) -> Optional[AttachHandle]:
+        """Return an existing live handle, or None if no live handle exists.
+
+        Cleans up dead handles automatically.
+        """
+        handle = self._handles.get(session_id)
+        if handle is None:
+            return None
+        if handle.is_alive():
+            return handle
+        # Process died — clean up the stale handle
+        logger.info(f"Process for {session_id} has exited, cleaning up stale handle")
+        self._handles.pop(session_id, None)
+        try:
+            os.close(handle.master_fd)
+        except OSError:
+            pass
+        return None
 
     def create_attach(
         self,

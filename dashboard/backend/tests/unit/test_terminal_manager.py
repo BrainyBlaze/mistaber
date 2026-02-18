@@ -78,3 +78,55 @@ def test_create_attach_with_command_list(terminal_mgr, mock_popen, mock_pty):
     mock_popen.assert_called_once()
     cmd_arg = mock_popen.call_args[0][0]
     assert cmd_arg == ["claude", "--resume", "abc123"]
+
+
+class TestGetActiveHandle:
+    """Tests for PTY persistence across WebSocket disconnects."""
+
+    def test_returns_none_when_no_handle(self, terminal_mgr):
+        """No handle stored → returns None."""
+        assert terminal_mgr.get_active_handle("nonexistent") is None
+
+    def test_returns_handle_when_process_alive(self, terminal_mgr, mock_popen):
+        """Returns the existing handle when the process is still running."""
+        handle = terminal_mgr.create_attach("s1", command=["bash"])
+        with patch.object(handle, "is_alive", return_value=True):
+            result = terminal_mgr.get_active_handle("s1")
+            assert result is handle
+            assert result.pid == 12345
+
+    def test_returns_none_and_cleans_up_when_process_dead(self, terminal_mgr, mock_popen):
+        """Returns None and removes the stale handle when process has exited."""
+        handle = terminal_mgr.create_attach("s1", command=["bash"])
+        with patch.object(handle, "is_alive", return_value=False):
+            with patch("app.services.terminal_manager.os.close"):
+                result = terminal_mgr.get_active_handle("s1")
+                assert result is None
+        # Handle was cleaned up
+        assert "s1" not in terminal_mgr._handles
+
+
+class TestAttachHandleIsAlive:
+    """Tests for AttachHandle.is_alive() process liveness check."""
+
+    def test_alive_when_process_running(self):
+        from app.services.terminal_manager import AttachHandle
+
+        handle = AttachHandle(pid=99999, master_fd=10)
+        with patch("app.services.terminal_manager.os.waitpid", return_value=(0, 0)):
+            assert handle.is_alive() is True
+            assert handle.active is True
+
+    def test_dead_when_process_exited(self):
+        from app.services.terminal_manager import AttachHandle
+
+        handle = AttachHandle(pid=99999, master_fd=10)
+        with patch("app.services.terminal_manager.os.waitpid", return_value=(99999, 0)):
+            assert handle.is_alive() is False
+            assert handle.active is False
+
+    def test_dead_when_already_inactive(self):
+        from app.services.terminal_manager import AttachHandle
+
+        handle = AttachHandle(pid=99999, master_fd=10, active=False)
+        assert handle.is_alive() is False
