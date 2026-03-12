@@ -49,6 +49,7 @@ wrote commentaries that sometimes modify, restrict, or expand these rulings.
 This creates an inheritance hierarchy:
 \begin{figure}[htbp]
 \centering
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
     % Professional node styling
     base/.style={rectangle, rounded corners=4pt, draw=black!80, fill=gray!15,
@@ -91,10 +92,10 @@ This creates an inheritance hierarchy:
   \draw[inherit] (ashk_ah) -- (rema);
   \draw[diamond] (ashk_ah) -- (gra);  % Diamond inheritance
 
-  % === Tier Labels (right side, well-spaced) ===
-  \node[tierlabel, gray!80] at (5.5, 0) {Tier 1: Common Ground};
-  \node[tierlabel, blue!70] at (5.5, 2) {Tier 2: Classical Authorities};
-  \node[tierlabel, green!50!black] at (5.5, 4) {Tier 3: Modern Traditions};
+  % === Tier Labels (right side) ===
+  \node[tierlabel, gray!80, anchor=west] at (5.0, 0) {\scriptsize Tier 1: Common Ground};
+  \node[tierlabel, blue!70, anchor=west] at (5.0, 2) {\scriptsize Tier 2: Classical Auth.};
+  \node[tierlabel, green!50!black, anchor=west] at (5.0, 4) {\scriptsize Tier 3: Modern Trad.};
 
   % === Decorative tier background bands ===
   \begin{scope}[on background layer]
@@ -102,8 +103,19 @@ This creates an inheritance hierarchy:
     \fill[blue!5, rounded corners=3pt] (-4.8, 1.4) rectangle (4.8, 2.6);
     \fill[green!5, rounded corners=3pt] (-4.8, 3.4) rectangle (4.8, 4.6);
   \end{scope}
-\end{tikzpicture}
-\caption{Authority world inheritance hierarchy. Solid arrows indicate single inheritance; the dashed orange arrow shows diamond inheritance (Ashk-AH inherits from both Rema and Gra). Mechaber = R.\ Yosef Karo (Sephardic), Rema = R.\ Moshe Isserles (Ashkenazic), Gra = Vilna Gaon, Ashk-MB = Ashkenazi tradition following the Mishna Berura (R.\ Yisrael Meir Kagan), Ashk-AH = Ashkenazi tradition following the Aruch HaShulchan (R.\ Yechiel Michel Epstein), Sefardi-YO = Sephardic tradition following R.\ Ovadia Yosef. While the Mishna Berura primarily comments on Orach Chaim, ``Ashk-MB'' here represents the broader stringent Ashkenazi approach that the Chofetz Chaim's methodology exemplifies, applied to Yoreh De'ah matters through associated rulings.}
+\end{tikzpicture}%
+}
+\caption{Authority world inheritance hierarchy. Solid arrows indicate single
+inheritance; the dashed orange arrow shows diamond inheritance (Ashk-AH
+inherits from both Rema and Gra). Mechaber = R.~Yosef Karo (Sephardic),
+Rema = R.~Moshe Isserles (Ashkenazic), Gra = Vilna Gaon, Ashk-MB =
+Ashkenazi tradition following the Mishna Berura (R.~Yisrael Meir Kagan),
+Ashk-AH = Ashkenazi tradition following the Aruch HaShulchan
+(R.~Yechiel Michel Epstein), Sefardi-YO = Sephardic tradition following
+R.~Ovadia Yosef. While the Mishna Berura primarily comments on Orach
+Chaim, ``Ashk-MB'' here represents the broader stringent Ashkenazi
+approach that the Chofetz Chaim's methodology exemplifies, applied to
+Yoreh De'ah matters through associated rulings.}
 \label{fig:world-hierarchy}
 \end{figure}
 
@@ -241,6 +253,7 @@ Note that \mistaber{} classifies predicates individually as CWA or OWA
 depending on domain requirements (\Cref{sec:system-ontology}).
 
 \paragraph{Non-monotonicity}
+\begin{sloppypar}
 Adding information can invalidate previous conclusions---essential for
 modeling how later authorities override or reinterpret earlier ones.
 Notably, halachic reasoning exhibits \emph{both} monotonic and non-monotonic
@@ -251,6 +264,7 @@ defeated by new information. Override, interpretation, and safek
 resolution are non-monotonic. ASP naturally accommodates both: ground
 facts provide the monotonic base while negation-as-failure and rule
 priority enable non-monotonic override.
+\end{sloppypar}
 
 \paragraph{Constraint Handling}
 Integrity constraints eliminate models violating specified conditions,
@@ -287,9 +301,9 @@ Following standard practice~\cite{guarino1998,smith2004}, we distinguish between
 \label{sec:background-juris}
 
 While the preceding subsections introduce the \emph{technical} foundations of
-\mistaber{}, the system also engages with deeper questions about the nature of
-legal reasoning. Three concepts from legal and continental philosophy inform
-our approach.
+\mistaber{}, the system also engages with deeper questions about the nature
+of legal reasoning. Three concepts from legal and continental philosophy
+inform our approach.
 
 \paragraph{Repetition with Difference}
 Deleuze~\cite{deleuze1994difference} argues that repetition in law is never
@@ -314,9 +328,9 @@ presence of walls. The ``public'' being repeated is not the same ``public''
 the Talmud envisioned; the repetition produces difference.
 
 This insight bears on how we model inheritance: \mistaber{}'s current
-semantics treats inheritance as \emph{identity propagation}---the same
-atom $\mathit{holds}(P, W)$ appears in child and parent worlds. We
-acknowledge this as a simplification; a richer model might record
+semantics treats inheritance as \emph{identity propagation}---the same atom
+$\mathit{holds}(P, W)$ appears in child and parent worlds.
+We acknowledge this as a simplification; a richer model might record
 \emph{that} an authority re-affirms a position, \emph{when}, and with
 what contextual awareness (\Cref{sec:future-event}).
 
@@ -327,11 +341,11 @@ interpreted~\cite{deleuze1990logic}. Crucially, the event operates at the
 level of \emph{sense}, not physical occurrence~\cite{deleuze1990logic}: what
 physically happens (a chemical process in a laboratory, an electrical circuit
 closing) and what it \emph{means} legally (``cooking,'' ``building,''
-``lighting a fire'') are categorically different. Law is centrally an
-event-naming system: ``This was a contract,'' ``This counts as consent,''
-``This is self-defense.'' These are not descriptions of physics but
-\emph{sense-making acts} that turn messy reality into legally legible
-categories.
+``lighting a fire'') are categorically different. Law is centrally
+an event-naming system: ``This was a contract,'' ``This counts as
+consent,'' ``This is self-defense.'' These are not descriptions of
+physics but \emph{sense-making acts} that turn messy reality into legally
+legible categories.
 
 When genuinely novel events arrive---laboratory-grown meat, AI-generated
 content, novel reproductive technologies---they may not fit existing
@@ -353,8 +367,8 @@ Lefebvre observes~\cite{lefebvre2008image}, Deleuze's notion of
 jurisprudence emphasizes that legal creativity occurs not despite formal
 rules but \emph{through} them---the constraints of existing law channel
 rather than prevent innovation. The gap between the physical occurrence
-(fish prepared near dairy) and its legal sense (sakana? issur? nothing?)
-is exactly where the jurisprudential act lives.
+(fish prepared near dairy) and its legal sense (sakana?\ issur?\
+nothing?) is exactly where the jurisprudential act lives.
 
 \mistaber{} sits squarely on the ``code'' side of this distinction: it
 formalizes the current state of codified positions. But we design it with

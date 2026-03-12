@@ -120,13 +120,16 @@ machinery for indexing norms by interpretive authority or preserving
 plurality of normative positions.
 
 \paragraph{Defeasible Deontic Logic.}
+\begin{sloppypar}
 Horty's work on nonmonotonic deontic logic~\cite{horty1997} addresses how
 obligations change as new information arrives, using default logic and
 related formalisms. More recently, Governatori has explored the integration
-of defeasible deontic logic with Answer Set Programming~\cite{governatori2024asp},
-enabling practical computation of defeasible normative conclusions.
-The \emph{Handbook of Deontic Logic}~\cite{gabbay2013handbook,gabbay2021handbook}
-provides comprehensive surveys of the field's development.
+of defeasible deontic logic with Answer Set
+Programming~\cite{governatori2024asp}, enabling practical computation of
+defeasible normative conclusions. The \emph{Handbook of Deontic
+Logic}~\cite{gabbay2013handbook,gabbay2021handbook} provides comprehensive
+surveys of the field's development.
+\end{sloppypar}
 
 These approaches handle defeasibility---norms that can be overridden---but
 still assume that overriding produces a \emph{single} resulting obligation.
@@ -241,13 +244,16 @@ Recent NLP work has addressed the unique challenges of Hebrew and Aramaic
 religious texts. Named entity recognition for Talmudic literature~\cite{satlow2022talmudner}
 has tackled the complex reference patterns in rabbinic texts
 (abbreviations, honorifics, indirect references) using specialized gazetteers.
+\begin{sloppypar}
 Citation network extraction~\cite{waxman2021} has mapped cross-references
 across corpora, revealing the structure of halakhic discourse.
 
-Hebrew-specific language models have emerged, including DictaLM 2.0~\cite{shmidman2024dictalm},
-trained on Hebrew texts with enhanced vocabulary for rabbinic literature. These
-models can assist with text understanding but do not perform formal
-reasoning---they generate plausible continuations, not valid inferences.
+Hebrew-specific language models have emerged, including
+DictaLM~2.0~\cite{shmidman2024dictalm}, trained on Hebrew texts with enhanced
+vocabulary for rabbinic literature. These models can assist with text
+understanding but do not perform formal reasoning---they generate plausible
+continuations, not valid inferences.
+\end{sloppypar}
 
 \paragraph{Formal Methods for Religious Law.}
 Limited work has applied formal methods to halacha specifically. The
@@ -312,6 +318,7 @@ classification produces different normative consequences, and the debate
 itself generates new halachic knowledge.
 
 \paragraph{Implications for Computational Halacha.}
+\begin{sloppypar}
 Drawing on Deleuze's broader philosophy of
 difference~\cite{deleuze1994difference}, scholars of law have distinguished
 between ``major jurisprudence'' (application of existing rules within
@@ -321,6 +328,7 @@ cases)~\cite{lefebvre2008image,desutter2012deleuze}. Computational systems
 excel at major jurisprudence: given encoded rules, they derive conclusions
 with formal guarantees. Minor jurisprudence---the creative work of deciding
 what new events mean for existing categories---remains irreducibly human.
+\end{sloppypar}
 
 \mistaber{} is designed with this distinction in mind. The formal engine
 handles major jurisprudence (derivation, inheritance, conflict detection),
@@ -328,8 +336,8 @@ while the human-in-the-loop encoding pipeline (\Cref{sec:system-encoding-act})
 acknowledges that minor jurisprudence---deciding what the event is, which
 features matter, which predicates to use---cannot be automated. The
 interpretation layer (\Cref{sec:system-interp}), with its rule-level
-\texttt{adds\_condition} and \texttt{expands\_scope} predicates, provides
-a formal vocabulary for representing the products of minor jurisprudence
+\texttt{adds\_condition} and \texttt{expands\_scope}
+predicates, provides a formal vocabulary for representing the products of minor jurisprudence
 after human scholars have performed the creative work.
 
 \paragraph{Gap Addressed by Mistaber.}
@@ -355,10 +363,10 @@ that assume hierarchical institutional authority, Mistaber represents
 concurrent interpretive authorities whose legitimacy derives from
 scholarly tradition rather than jurisdictional hierarchy.
 
-\item \textbf{Ontological inheritance with world-indexing}: While ASP-ontology
-hybrids support inheritance, Mistaber's inheritance is parameterized by
-interpretive world---the same category can have different membership
-conditions across authorities.
+\item \textbf{Ontological inheritance with world-indexing}: While ASP\nobreakdash-ontology
+hybrids support inheritance, Mistaber's inheritance is
+parameterized by interpretive world---the same category can have different
+membership conditions across authorities.
 
 \item \textbf{Complete provenance}: Every derived conclusion traces back
 through intermediate rules to source texts and interpretive decisions,
@@ -386,10 +394,10 @@ epistemologically transparent.
 \centering
 \caption{Comparison of Mistaber with related systems across key dimensions}
 \label{tab:related-comparison}
-\small
-\begin{tabular}{lcccccc}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-\textbf{System/Approach} & \textbf{Multi-Auth.} & \textbf{Inherit.} & \textbf{Prov.} & \textbf{Plur.} & \textbf{Relig.} & \textbf{Juris.} \\
+\textbf{System} & \textbf{M-A} & \textbf{Inh.} & \textbf{Prov.} & \textbf{Plur.} & \textbf{Rel.} & \textbf{Jur.} \\
 \midrule
 \multicolumn{7}{l}{\textit{Computational Law}} \\
 LegalRuleML~\cite{athan2013} & \textcolor{gray}{--} & \checkmark & \checkmark & \textcolor{gray}{--} & \textcolor{gray}{--} & \textcolor{gray}{--} \\
@@ -416,12 +424,12 @@ Talmudic Logic~\cite{gabbay2019talmudic} & $\sim$ & \textcolor{gray}{--} & \text
 \vspace{1ex}
 
 \footnotesize
-\textit{Legend:} Multi-Auth.~= Multi-authority representation;
-Inherit.~= Ontological inheritance;
-Prov.~= Provenance tracking;
-Plur.~= Preserves pluralism (no forced resolution);
-Relig.~= Religious law support;
-Juris.~= Jurisprudential self-awareness (distinguishes encoded from living law).
+\textit{Legend:} M-A~= Multi-authority;
+Inh.~= Inheritance;
+Prov.~= Provenance;
+Plur.~= Pluralism (no forced resolution);
+Rel.~= Religious law;
+Jur.~= Jurisprudential self-awareness.
 \checkmark~= supported; $\sim$~= partial; \textcolor{gray}{--}~= not supported.
 \end{table}
 

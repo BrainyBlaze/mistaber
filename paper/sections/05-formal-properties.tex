@@ -105,18 +105,20 @@ Termination follows from three structural properties of the \mistaber{} program:
 
 \textbf{(1) Finite World Graph:} The world graph $\mathcal{G}$ is a finite DAG with
 $|W| = 7$ worlds. The \texttt{accessible/2} relation contains at most $|W|^2 = 49$
-edges (in practice, 7 edges). The \texttt{accessible\_transitive/2} closure is
-bounded by $|W|^2$.
+edges (in practice, 7 edges). The \acctrans{}\texttt{/2}
+closure is bounded by~$|W|^2$.
 
 \textbf{(2) Finite Domains:} The ontology defines 29 sorts with finitely many
 ground instances. Each predicate has bounded arity (maximum 5 arguments), yielding
 a finite Herbrand base. Let $n$ be the maximum domain size across all sorts;
 the grounded program size is $O(n^5 \cdot |W|)$.
 
-\textbf{(3) Stratified Negation:} The program is stratified---negation only occurs
-in \texttt{not overridden/2}, where \texttt{overridden/2} depends only on
-\texttt{override/3} facts, not on \texttt{holds/2}. This eliminates cycles through
-negation, ensuring a unique stable model computable by iterative fixpoint.
+{\sloppy\textbf{(3) Stratified Negation:} The program is
+stratified---negation only occurs in \texttt{not overridden/2},
+where \texttt{overridden/2} depends only on \texttt{override/3}
+facts, not on \texttt{holds/2}. This eliminates cycles through
+negation, ensuring a unique stable model computable by iterative
+fixpoint.\par}
 
 The \texttt{holds/2} derivation terminates because: (a) the base case requires
 only fact lookup; (b) the recursive case strictly decreases along the finite
@@ -195,36 +197,41 @@ a world. Consider all possible derivation scenarios:
 \textbf{Case 1 (Multiple paths agree):}
 Suppose $\mathit{holds}(P, W)$ is derivable via multiple paths through the
 accessibility DAG---e.g., through ancestors $W_1$ and $W_2$ where both
-$\mathit{accessible\_transitive}(W, W_1)$ and $\mathit{accessible\_transitive}(W, W_2)$.
+$\mathit{accessible\_trans}(W, W_1)$ and
+$\mathit{accessible\_trans}(W, W_2)$ hold.
 Since both paths derive the same truth value, confluence holds trivially.
 The Kripke semantics ensures monotonicity: if $P$ holds in an ancestor and
 is not overridden, it holds in the descendant regardless of path.
 
-\textbf{Case 2 (Explicit override):}
-Suppose $W$ has an explicit $\mathit{override}(W, P, \_)$ fact. Then
-$\mathit{overridden}(P, W)$ holds, blocking all inherited values of $P$.
-The local assertion $\mathit{asserts}(W, P')$ (where $P'$ may differ from
-inherited values) becomes the unique source of truth. The \texttt{accessible/2}
-relation ensures overrides apply uniformly---a child world's override
-supersedes all parent values, not selectively.
+{\sloppy\textbf{Case 2 (Explicit override):}
+Suppose $W$ has an explicit $\mathit{override}(W, P, \_)$ fact.
+Then $\mathit{overridden}(P, W)$ holds, blocking all inherited
+values of~$P$. The local assertion $\mathit{asserts}(W, P')$
+(where $P'$ may differ from inherited values) becomes the unique
+source of truth. The \texttt{accessible/2} relation ensures
+overrides apply uniformly---a child world's override supersedes
+all parent values, not selectively.\par}
 
 \textbf{Case 3 (Machloket---representational plurality):}
 Apparent conflicts between poskim are \emph{not} logical contradictions but
 representational plurality across different worlds. Consider fish with dairy:
-$\mathit{holds}(\mathit{issur}(\mathit{achiila}, M, \mathit{sakana}), \mathit{mechaber})$
-and $\mathit{holds}(\mathit{heter}(\mathit{achiila}, M), \mathit{rema})$ are
-both derivable, but these are \emph{distinct propositions in distinct worlds}.
+\begin{align*}
+&\mathit{holds}(\mathit{issur}(\mathit{achiila}, M, \mathit{sakana}), \mathit{mechaber}) \\
+&\mathit{holds}(\mathit{heter}(\mathit{achiila}, M), \mathit{rema})
+\end{align*}
+are both derivable, but these are \emph{distinct propositions in distinct worlds}.
 The Kripke semantics localizes truth: $\mathcal{M}, W \models P$ does not
 imply $\mathcal{M}, W' \models P$ for $W' \neq W$.
 
 When worlds share ancestry (e.g., both \texttt{mechaber} and \texttt{rema}
 access \texttt{base}), common rulings are inherited identically. Disagreements
-are expressed through world-specific assertions or overrides. The \texttt{machloket/4}
-predicate explicitly marks such disputes without introducing inconsistency:
-\[
-\mathit{machloket}(T, W_1, W_2, X) \leftarrow \mathit{holds}(P, W_1),
+are expressed through world-specific assertions or overrides. The
+\texttt{machloket/4} predicate explicitly marks such disputes without
+introducing inconsistency:
+\begin{multline*}
+\mathit{machloket}(T, W_1, W_2, X) \leftarrow \mathit{holds}(P, W_1), \\
 \mathit{holds}(\neg P, W_2), \mathit{topic}(T, P, X)
-\]
+\end{multline*}
 This records the disagreement as metadata while preserving per-world consistency.
 
 Since all cases yield at most one truth value per world, confluence holds.
@@ -273,10 +280,11 @@ Rules without sources fail validation, preventing unsourced assertions from
 entering the knowledge base.
 
 \textbf{Inheritance preserves provenance:} When a proposition is inherited via
-\texttt{accessible/2}, the original rule's makor remains attached. The
-$\mathit{holds}(P, W_{\mathit{child}})$ derivation traces to $\mathit{holds}(P, W_{\mathit{parent}})$,
-which traces to $\mathit{asserts}(W_{\mathit{parent}}, P)$, which traces to
-$\mathit{rule}(r)$ and $\mathit{makor}(r, S)$.
+\texttt{accessible/2}, the original rule's makor remains attached. The derivation chain is:
+$\mathit{holds}(P, W_{\mathit{child}})$
+$\to \mathit{holds}(P, W_{\mathit{parent}})$
+$\to \mathit{asserts}(W_{\mathit{parent}}, P)$
+$\to \mathit{rule}(r)$ and $\mathit{makor}(r, S)$.
 
 \textbf{Overrides require new sources:} When $\mathit{override}(W, P, V)$
 introduces a new value, the corresponding rule must also satisfy the makor

@@ -6,7 +6,7 @@ Mistaber establishes computational halacha as a viable research domain, demonstr
 \subsection{Domain Expansion}
 \label{sec:future-domain}
 
-The current implementation focuses on Yoreh De'ah Siman 87 (basar b'chalav). Natural extensions include:
+The current implementation focuses on Yoreh De'ah Siman~87 (\textit{basar b'chalav}). Natural extensions include:
 
 \begin{itemize}
     \item \textbf{Additional simanim:} Yoreh De'ah 93--111 covers taarovet (mixtures) with complex ratio calculations, nullification rules (bitul b'shishim), and the distinction between min b'mino and min b'she'eino mino---all amenable to formal modeling.
@@ -120,15 +120,18 @@ existing axioms, and tracking the provenance of the extension itself
 (which authority motivated it, which source texts justify it).
 
 \paragraph{Repetition with Difference: Enriched Inheritance}
+\begin{sloppypar}
 Our current inheritance semantics treats world inheritance as identity
-propagation: $\mathit{holds}(P, W_{\mathit{child}})$ carries the same
-atom from parent to child. A richer model could treat inheritance as
-\emph{affirmation}---recording that an authority \emph{re-affirms} a
-position in a new context, with metadata capturing the era, the
-awareness of competing positions, and the practical implications. This
-would distinguish between ``inherits by default (never considered the
-question)'' and ``actively endorses after deliberation''---a distinction
-that matters in practice when assessing the weight of a ruling.
+propagation: $\mathit{holds}(P, W_{\mathit{child}})$
+carries the same atom from parent to child. A richer model could treat
+inheritance as \emph{affirmation}---recording that an authority
+\emph{re-affirms} a position in a new context, with metadata capturing
+the era, the awareness of competing positions, and the practical
+implications. This would distinguish between ``inherits by default (never
+considered the question)'' and ``actively endorses after
+deliberation''---a distinction that matters in practice when assessing
+the weight of a ruling.
+\end{sloppypar}
 
 \paragraph{Event Detection and Category Pressure}
 A long-term goal is modeling the \emph{pressure} that novel events exert

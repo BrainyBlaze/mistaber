@@ -111,11 +111,14 @@ requiring $O(|\Pi_i|)$ rule evaluations. Total: $O(|\Pi|^2)$ where $|\Pi|$
 is the ground program size.
 
 The \mistaber{} program is stratified with two strata:
+{\sloppy
 \begin{itemize}
-  \item Stratum 0: \texttt{asserts/2}, \texttt{override/3}, \texttt{accessible/2},
-        \texttt{accessible\_transitive/2}, \texttt{overridden/2}
-  \item Stratum 1: \texttt{holds/2} (uses \texttt{not overridden/2})
+  \item Stratum~0: \texttt{asserts/2}, \texttt{override/3},
+        \texttt{accessible/2}, \acctrans{}\texttt{/2},
+        \texttt{overridden/2}
+  \item Stratum~1: \texttt{holds/2} (uses \texttt{not overridden/2})
 \end{itemize}
+}
 \end{proof}
 
 \begin{theorem}[Query Complexity]
@@ -145,53 +148,63 @@ with large domains simultaneously.
 
 \begin{lemma}[Transitive Closure Correctness]
 \label{lem:transitive}
-The predicate \texttt{accessible\_transitive/2} correctly computes the transitive
-closure of \texttt{accessible/2}. That is:
+{\sloppy The predicate \acctrans{}\texttt{/2} correctly computes the
+transitive closure of \texttt{accessible/2}. That~is:\par}
 \[
-\mathit{accessible\_transitive}(w_1, w_2) \iff \exists \text{ path } w_1 \to \cdots \to w_2 \text{ in } \mathcal{G}
+\mathit{acc\_trans}(w_1, w_2) \iff \exists \text{ path } w_1 \to \cdots \to w_2 \text{ in } \mathcal{G}
 \]
+where $\mathit{acc\_trans}$ abbreviates $\mathit{accessible\_transitive}$.
 \end{lemma}
 
 \begin{proof}
 The definition is:
+\begingroup\small
 \begin{align*}
-\mathit{accessible\_transitive}(W_1, W_2) &\leftarrow \mathit{accessible}(W_1, W_2) \\
-\mathit{accessible\_transitive}(W_1, W_3) &\leftarrow \mathit{accessible}(W_1, W_2),
-  \mathit{accessible\_transitive}(W_2, W_3)
+\mathit{acc\_trans}(W_1, W_2) &\leftarrow \mathit{accessible}(W_1, W_2) \\
+\mathit{acc\_trans}(W_1, W_3) &\leftarrow \mathit{accessible}(W_1, W_2),\;
+  \mathit{acc\_trans}(W_2, W_3)
 \end{align*}
+\endgroup
+where $\mathit{acc\_trans}$ abbreviates $\mathit{accessible\_transitive}$.
 
 \textbf{Soundness (derivable $\Rightarrow$ path exists):}
 By induction on the derivation height $h$.
 
-\emph{Base case} ($h = 1$): $\mathit{accessible\_transitive}(w_1, w_2)$ derived by rule 1.
-Then $\mathit{accessible}(w_1, w_2)$ holds, so edge $(w_1, w_2) \in E$ is a path of length 1.
+\emph{Base case} ($h = 1$):
+$\mathit{acc\_trans}(w_1, w_2)$ derived by rule~1.
+Then $\mathit{accessible}(w_1, w_2)$ holds, so edge
+$(w_1, w_2) \in E$ is a path of length~1.
 
-\emph{Inductive case} ($h > 1$): $\mathit{accessible\_transitive}(w_1, w_3)$ derived by rule 2.
-Then $\mathit{accessible}(w_1, w_2)$ and $\mathit{accessible\_transitive}(w_2, w_3)$ hold
-for some $w_2$. By IH, there exists a path $w_2 \to \cdots \to w_3$. Prepending edge
-$(w_1, w_2)$ yields a path $w_1 \to w_2 \to \cdots \to w_3$.
+{\sloppy\emph{Inductive case} ($h > 1$):
+$\mathit{acc\_trans}(w_1, w_3)$ derived by rule~2.
+Then $\mathit{accessible}(w_1, w_2)$ and
+$\mathit{acc\_trans}(w_2, w_3)$ hold for some~$w_2$.
+By~IH, a path $w_2 \to \cdots \to w_3$ exists.
+Prepending $(w_1, w_2)$ yields a path $w_1 \to \cdots \to w_3$.\par}
 
 \textbf{Completeness (path exists $\Rightarrow$ derivable):}
 By induction on path length $\ell$.
 
 \emph{Base case} ($\ell = 1$): Path is single edge $(w_1, w_2)$. Then
-$\mathit{accessible}(w_1, w_2)$ holds, so rule 1 derives $\mathit{accessible\_transitive}(w_1, w_2)$.
+$\mathit{accessible}(w_1, w_2)$ holds, so rule~1 derives
+$\mathit{acc\_trans}(w_1, w_2)$.
 
 \emph{Inductive case} ($\ell > 1$): Path is $w_1 \to w_2 \to \cdots \to w_3$ with
 $\ell$ edges. The subpath $w_2 \to \cdots \to w_3$ has $\ell - 1$ edges. By IH,
-$\mathit{accessible\_transitive}(w_2, w_3)$ is derivable. Since $(w_1, w_2) \in E$,
-we have $\mathit{accessible}(w_1, w_2)$. Rule 2 derives $\mathit{accessible\_transitive}(w_1, w_3)$.
+$\mathit{acc\_trans}(w_2, w_3)$ is derivable. Since $(w_1, w_2) \in E$,
+we have $\mathit{accessible}(w_1, w_2)$. Rule~2 derives
+$\mathit{acc\_trans}(w_1, w_3)$.
 \end{proof}
 
 \begin{lemma}[Termination of Transitive Closure]
 \label{lem:tc-termination}
-The computation of \texttt{accessible\_transitive/2} terminates.
+The computation of \acctrans{}\texttt{/2} terminates.
 \end{lemma}
 
 \begin{proof}
 Termination follows from two properties:
 
-\textbf{(1) Finite output:} The predicate $\mathit{accessible\_transitive}(W_1, W_2)$
+\textbf{(1) Finite output:} The predicate $\mathit{acc\_trans}(W_1, W_2)$
 ranges over $W \times W$, which has $|W|^2 = 49$ possible ground instances.
 
 \textbf{(2) Monotonic progress:} Bottom-up evaluation adds atoms monotonically.
@@ -206,7 +219,8 @@ recursion depth is at most $\max \ell(w) = 2$. Each derivation path terminates.
 
 \begin{corollary}[Transitive Closure Size]
 \label{cor:tc-size}
-For the \mistaber{} world graph, $|\mathit{accessible\_transitive}| = 10$.
+For the \mistaber{} world graph, the set
+$\mathit{accessible\_transitive}$ has size~$10$.
 \end{corollary}
 
 \begin{proof}

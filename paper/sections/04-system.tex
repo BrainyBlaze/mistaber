@@ -34,6 +34,7 @@ are extracted from stable model atoms.
 
 \begin{figure}[htbp]
 \centering
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
     node distance=0.8cm,
     % Layer styles with professional shadows
@@ -94,7 +95,8 @@ are extracted from stable model atoms.
 
   % Connection line from main to detail
   \draw[dotted, gray!50, thick] (compiler.east) -- (parser.west);
-\end{tikzpicture}
+\end{tikzpicture}%
+}
 \caption{\mistaber{} system architecture. Queries flow down through five layers; results return via the engine (left path). The HLL compiler pipeline (right) transforms domain-specific source to ASP.}
 \label{fig:architecture}
 \end{figure}
@@ -239,7 +241,7 @@ asserts(mechaber, issur(achiila, M, d_oraita)) :-
 \begin{itemize}
   \item \texttt{@world(id)}: Declares a possible world (authority)
   \item \texttt{@rule(id)}: Names a rule with mandatory metadata
-  \item \texttt{@makor([sources])}: Source citations as typed list, e.g., \texttt{sa("yd:87:1")} for Shulchan Aruch
+  \item \texttt{@makor([sources])}: Source citations as typed list, e.g., \texttt{sa("yd:87:1")}
   \item \texttt{@madrega(level)}: Normative level (d\_oraita, d\_rabanan, minhag, chumra)
 \end{itemize}
 
@@ -270,7 +272,7 @@ The type checker enforces that:
 \centering
 \caption{Surface syntax expansions}
 \label{tab:syntax}
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}lp{7.5cm}@{}}
 \toprule
 \textbf{Surface Form} & \textbf{Expansion} \\
 \midrule
@@ -449,11 +451,11 @@ We therefore introduce an \emph{interpretation layer} that operates at the rule
 level rather than the world level. Three predicates capture the interpretive moves
 commentators make:
 
-\begin{definition}[Interpretation Predicates]
+\begin{definition}[Interpretation Predicates]\leavevmode
 \begin{itemize}
-  \item \texttt{adds\_condition(C, R, Cond)}: Commentator $C$ adds condition $Cond$ to rule $R$
-  \item \texttt{removes\_condition(C, R, Cond)}: Commentator $C$ removes condition $Cond$ from rule $R$
-  \item \texttt{expands\_scope(C, R, Scope)}: Commentator $C$ expands the applicability of rule $R$ to include $Scope$
+  \item \texttt{adds\_condition(C,\,R,\,Cond)}: Commentator~$C$ adds condition \emph{Cond} to rule~$R$
+  \item \texttt{removes\_condition(C,\,R,\,Cond)}: Commentator~$C$ removes condition \emph{Cond} from rule~$R$
+  \item \texttt{expands\_scope(C,\,R,\,Scope)}: Commentator~$C$ expands the applicability of rule~$R$ to include \emph{Scope}
 \end{itemize}
 \end{definition}
 
@@ -504,11 +506,13 @@ features of the physical situation as legally decisive, producing different
 normative conclusions from the same source material.
 
 This is precisely the pattern Deleuze describes: disagreements among
-authorities often reflect not ``who reasons better'' but \emph{which features
-of the event are treated as essential}---different ways the event gets legally
-expressed. Our three interpretation predicates (\texttt{adds\_condition},
-\texttt{removes\_condition}, \texttt{expands\_scope}) formalize the three
-fundamental moves by which commentators re-specify events at rule granularity.
+authorities often reflect not ``who reasons better'' but \emph{which
+features of the event are treated as essential}---different ways the event
+gets legally
+expressed. Our three interpretation predicates
+(\texttt{adds\_condition}, \texttt{removes\_condition},
+\texttt{expands\_scope})
+formalize the three fundamental moves by which commentators re-specify events at rule granularity.
 
 \subsection{Safek Calculus}
 \label{sec:system-safek}
@@ -683,6 +687,7 @@ would require not just new predicates but a rethinking of the ontology's
 architecture.
 
 \paragraph{Implications for System Outputs}
+\begin{sloppypar}
 This means that \mistaber{}'s outputs---``holds(issur(achiila, M, sakana),
 mechaber)''---should be read as: \emph{given our encoding of the Mechaber's
 position, this prohibition is derivable with these sources}. The formal
@@ -692,6 +697,7 @@ The provenance mechanism (\texttt{makor/2}) ensures that every derivation
 traces to cited sources, enabling scholars to audit both the logical
 inference \emph{and} the encoding decisions that produced the formal
 representation.
+\end{sloppypar}
 
 \paragraph{Encoding as Collaborative Scholarship}
 We design the encoding workflow (\Cref{sec:evaluation}) as a human-in-the-loop

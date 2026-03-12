@@ -124,10 +124,12 @@ Python modules (.py) & 38 \\
 \subsection{Reasoning Case Studies}
 \label{sec:eval-cases}
 
+\begin{sloppypar}
 We present four case studies demonstrating \mistaber{}'s reasoning capabilities across
 the spectrum of halachic scenarios: universal agreement, cross-authority machloket,
 safek resolution, and commentator interpretation. These cases illustrate the system's
 ability to derive correct conclusions while preserving the plurality of halachic opinion.
+\end{sloppypar}
 
 \paragraph{Case Study 1: Universal Agreement (Beheima + Chalav)}
 
@@ -145,7 +147,8 @@ has_component(beef_milk_mix, cow_milk).
 \end{lstlisting}
 
 Table~\ref{tab:case1-results} shows the results across all seven worlds.
-All worlds return \texttt{holds(issur(achiila, beef\_milk\_mix, d\_oraita), W)}---the
+All worlds return
+\texttt{holds(issur(achiila, beef\_milk\_mix,} \texttt{d\_oraita), W)}---the
 mixture is biblically prohibited for eating, cooking, and deriving benefit. This
 unanimous result demonstrates correct inheritance: the base world asserts the biblical
 prohibition (YD 87:1), and all derivative worlds inherit it without override.
@@ -302,12 +305,13 @@ operates at the rule level, providing finer granularity than world inheritance.
 \centering
 \caption{Effect of Shach's interpretation}
 \label{tab:case4-results}
-\begin{tabular}{llll}
+\small
+\begin{tabular}{@{}llll@{}}
 \toprule
-\textbf{Scenario} & \textbf{Mechaber (plain)} & \textbf{Mechaber + Shach} & \textbf{Rema} \\
+\textbf{Scenario} & \textbf{Mechaber} & \textbf{Mech.\ + Shach} & \textbf{Rema} \\
 \midrule
-Fish cooked in cream sauce & assur (sakana) & assur (sakana) & mutar \\
-Cold lox with cream cheese & assur (sakana) & mutar (cold) & mutar \\
+Fish cooked in cream & assur (sakana) & assur (sakana) & mutar \\
+Cold lox + cream cheese & assur (sakana) & mutar (cold) & mutar \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -323,9 +327,9 @@ size. Table~\ref{tab:performance} summarizes query latencies.
 \centering
 \caption{Query performance metrics (mean of 100 runs)}
 \label{tab:performance}
-\begin{tabular}{lrrr}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-\textbf{Query Type} & \textbf{Grounding (ms)} & \textbf{Solving (ms)} & \textbf{Total (ms)} \\
+\textbf{Query Type} & \textbf{Ground (ms)} & \textbf{Solve (ms)} & \textbf{Total (ms)} \\
 \midrule
 Single-world status & 45 & 3 & 48 \\
 Cross-world comparison & 52 & 8 & 60 \\
