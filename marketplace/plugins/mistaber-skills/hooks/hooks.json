@@ -44,7 +44,7 @@
         ]
       },
       {
-        "matcher": "Write",
+        "matcher": "Write|Edit",
         "hooks": [
           {
             "type": "command",
@@ -104,7 +104,7 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PLUGIN_ROOT/hooks/scripts/sefaria-guard.py\"",
-            "timeout": 5
+            "timeout": 5000
           }
         ]
       }
@@ -127,6 +127,17 @@
       }
     ],
     "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/checkpoint-enforcement.py",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
       {
         "hooks": [
           {
