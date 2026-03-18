@@ -12,6 +12,7 @@ const LOGIN_MUTATION = `
   mutation Login($username: String!, $password: String!, $captchaToken: String!) {
     login(username: $username, password: $password, captchaToken: $captchaToken) {
       token
+      refreshToken
       user { id username email status }
     }
   }
@@ -49,13 +50,17 @@ export function AuthPage() {
     try {
       if (isLogin) {
         const result = await executeQuery<{
-          login: { token: string; user: { id: string; username: string } };
+          login: {
+            token: string;
+            refreshToken: string;
+            user: { id: string; username: string; email: string };
+          };
         }>(LOGIN_MUTATION, {
           username,
           password,
           captchaToken: captchaToken || "",
         });
-        setAuth(result.login.token, result.login.user);
+        setAuth(result.login.token, result.login.refreshToken, result.login.user);
         navigate("/");
       } else {
         await executeQuery<{ register: { message: string } }>(
