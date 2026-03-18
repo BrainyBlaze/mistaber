@@ -138,9 +138,7 @@ async def refresh_access_token(db: AsyncSession, raw_refresh_token: str) -> Tupl
     token_hash = hash_refresh_token(raw_refresh_token)
 
     # Look up token in DB
-    result = await db.execute(
-        select(RefreshToken).where(RefreshToken.token_hash == token_hash)
-    )
+    result = await db.execute(select(RefreshToken).where(RefreshToken.token_hash == token_hash))
     token_record = result.scalar_one_or_none()
 
     if token_record is None:

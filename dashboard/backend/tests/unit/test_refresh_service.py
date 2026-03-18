@@ -30,9 +30,7 @@ async def active_user(test_session):
 
 @pytest.mark.asyncio
 async def test_login_returns_refresh_token(test_session, active_user):
-    user, access_token, refresh_token = await login_user(
-        test_session, "refreshuser", "password123"
-    )
+    user, access_token, refresh_token = await login_user(test_session, "refreshuser", "password123")
     assert access_token is not None
     assert refresh_token is not None
     assert len(refresh_token) >= 32
@@ -40,9 +38,7 @@ async def test_login_returns_refresh_token(test_session, active_user):
 
 @pytest.mark.asyncio
 async def test_refresh_returns_new_tokens(test_session, active_user):
-    _, _, refresh_token = await login_user(
-        test_session, "refreshuser", "password123"
-    )
+    _, _, refresh_token = await login_user(test_session, "refreshuser", "password123")
     new_access, new_refresh = await refresh_access_token(test_session, refresh_token)
     assert new_access is not None
     assert new_refresh is not None
@@ -51,9 +47,7 @@ async def test_refresh_returns_new_tokens(test_session, active_user):
 
 @pytest.mark.asyncio
 async def test_refresh_revokes_old_token(test_session, active_user):
-    _, _, refresh_token = await login_user(
-        test_session, "refreshuser", "password123"
-    )
+    _, _, refresh_token = await login_user(test_session, "refreshuser", "password123")
     await refresh_access_token(test_session, refresh_token)
     with pytest.raises(AuthError, match="revoked"):
         await refresh_access_token(test_session, refresh_token)
@@ -61,9 +55,7 @@ async def test_refresh_revokes_old_token(test_session, active_user):
 
 @pytest.mark.asyncio
 async def test_refresh_replay_revokes_family(test_session, active_user):
-    _, _, refresh_token = await login_user(
-        test_session, "refreshuser", "password123"
-    )
+    _, _, refresh_token = await login_user(test_session, "refreshuser", "password123")
     _, new_refresh = await refresh_access_token(test_session, refresh_token)
     with pytest.raises(AuthError, match="revoked"):
         await refresh_access_token(test_session, refresh_token)
@@ -73,11 +65,10 @@ async def test_refresh_replay_revokes_family(test_session, active_user):
 
 @pytest.mark.asyncio
 async def test_refresh_expired_token_fails(test_session, active_user):
-    _, _, refresh_token = await login_user(
-        test_session, "refreshuser", "password123"
-    )
+    _, _, refresh_token = await login_user(test_session, "refreshuser", "password123")
     token_hash = hash_refresh_token(refresh_token)
     from sqlalchemy import update
+
     await test_session.execute(
         update(RefreshToken)
         .where(RefreshToken.token_hash == token_hash)
@@ -96,9 +87,7 @@ async def test_refresh_invalid_token_fails(test_session):
 
 @pytest.mark.asyncio
 async def test_revoke_user_tokens(test_session, active_user):
-    _, _, refresh_token = await login_user(
-        test_session, "refreshuser", "password123"
-    )
+    _, _, refresh_token = await login_user(test_session, "refreshuser", "password123")
     count = await revoke_user_tokens(test_session, active_user.id)
     assert count >= 1
     with pytest.raises(AuthError, match="revoked"):
@@ -108,9 +97,7 @@ async def test_revoke_user_tokens(test_session, active_user):
 @pytest.mark.asyncio
 async def test_logout_revokes_tokens_via_service(test_session, active_user):
     """Verify that revoke_user_tokens (used by logout) invalidates refresh tokens."""
-    _, _, refresh_token = await login_user(
-        test_session, "refreshuser", "password123"
-    )
+    _, _, refresh_token = await login_user(test_session, "refreshuser", "password123")
     count = await revoke_user_tokens(test_session, active_user.id)
     assert count >= 1
     with pytest.raises(AuthError, match="revoked"):

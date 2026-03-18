@@ -331,12 +331,15 @@ async def session_terminal_websocket(
 
         family_id = str(_uuid.uuid4())
         async with AsyncSessionLocal() as _db:
-            _db.add(_RefreshToken(
-                user_id=user.id,
-                token_hash=hashed_refresh,
-                family=family_id,
-                expires_at=datetime.now(timezone.utc) + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS),
-            ))
+            _db.add(
+                _RefreshToken(
+                    user_id=user.id,
+                    token_hash=hashed_refresh,
+                    family=family_id,
+                    expires_at=datetime.now(timezone.utc)
+                    + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS),
+                )
+            )
             await _db.commit()
 
         session_env = {

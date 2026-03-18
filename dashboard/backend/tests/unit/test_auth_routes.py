@@ -12,6 +12,7 @@ from httpx import ASGITransport, AsyncClient
 @pytest.fixture
 def app_client(mock_async_session_local):
     from app.main import app
+
     return app
 
 
@@ -33,7 +34,9 @@ async def login_tokens(test_session, mock_async_session_local):
 @pytest.mark.asyncio
 async def test_refresh_returns_new_tokens(app_client, login_tokens):
     user, access, refresh = login_tokens
-    async with AsyncClient(transport=ASGITransport(app=app_client), base_url="http://test") as client:
+    async with AsyncClient(
+        transport=ASGITransport(app=app_client), base_url="http://test"
+    ) as client:
         resp = await client.post("/api/auth/refresh", json={"refresh_token": refresh})
     assert resp.status_code == 200
     data = resp.json()
@@ -44,7 +47,9 @@ async def test_refresh_returns_new_tokens(app_client, login_tokens):
 
 @pytest.mark.asyncio
 async def test_refresh_invalid_token_returns_401(app_client, mock_async_session_local):
-    async with AsyncClient(transport=ASGITransport(app=app_client), base_url="http://test") as client:
+    async with AsyncClient(
+        transport=ASGITransport(app=app_client), base_url="http://test"
+    ) as client:
         resp = await client.post("/api/auth/refresh", json={"refresh_token": "invalid-token"})
     assert resp.status_code == 401
 
@@ -52,7 +57,9 @@ async def test_refresh_invalid_token_returns_401(app_client, mock_async_session_
 @pytest.mark.asyncio
 async def test_refresh_replay_returns_401(app_client, login_tokens):
     user, access, refresh = login_tokens
-    async with AsyncClient(transport=ASGITransport(app=app_client), base_url="http://test") as client:
+    async with AsyncClient(
+        transport=ASGITransport(app=app_client), base_url="http://test"
+    ) as client:
         resp1 = await client.post("/api/auth/refresh", json={"refresh_token": refresh})
         assert resp1.status_code == 200
         resp2 = await client.post("/api/auth/refresh", json={"refresh_token": refresh})
@@ -61,7 +68,9 @@ async def test_refresh_replay_returns_401(app_client, login_tokens):
 
 @pytest.mark.asyncio
 async def test_revoke_requires_auth(app_client, mock_async_session_local):
-    async with AsyncClient(transport=ASGITransport(app=app_client), base_url="http://test") as client:
+    async with AsyncClient(
+        transport=ASGITransport(app=app_client), base_url="http://test"
+    ) as client:
         resp = await client.delete("/api/auth/refresh")
     assert resp.status_code == 401
 
@@ -69,8 +78,12 @@ async def test_revoke_requires_auth(app_client, mock_async_session_local):
 @pytest.mark.asyncio
 async def test_revoke_clears_all_tokens(app_client, login_tokens):
     user, access, refresh = login_tokens
-    async with AsyncClient(transport=ASGITransport(app=app_client), base_url="http://test") as client:
-        resp = await client.delete("/api/auth/refresh", headers={"Authorization": f"Bearer {access}"})
+    async with AsyncClient(
+        transport=ASGITransport(app=app_client), base_url="http://test"
+    ) as client:
+        resp = await client.delete(
+            "/api/auth/refresh", headers={"Authorization": f"Bearer {access}"}
+        )
         assert resp.status_code == 200
         resp2 = await client.post("/api/auth/refresh", json={"refresh_token": refresh})
         assert resp2.status_code == 401
@@ -79,11 +92,16 @@ async def test_revoke_clears_all_tokens(app_client, login_tokens):
 @pytest.mark.asyncio
 async def test_rate_limit_returns_429(app_client, mock_async_session_local):
     from app.api.auth_routes import _refresh_attempts
+
     _refresh_attempts.clear()
 
-    async with AsyncClient(transport=ASGITransport(app=app_client), base_url="http://test") as client:
+    async with AsyncClient(
+        transport=ASGITransport(app=app_client), base_url="http://test"
+    ) as client:
         for i in range(11):
-            resp = await client.post("/api/auth/refresh", json={"refresh_token": "same-token-for-rate-test"})
+            resp = await client.post(
+                "/api/auth/refresh", json={"refresh_token": "same-token-for-rate-test"}
+            )
             if i < 10:
                 assert resp.status_code == 401
             else:

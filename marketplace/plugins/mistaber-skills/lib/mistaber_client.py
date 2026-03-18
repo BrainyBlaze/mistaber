@@ -135,9 +135,7 @@ def _raw_request(method: str, url: str, data: Optional[bytes] = None) -> Any:
     Raises on network-level errors (connection refused, DNS failure, etc.).
     """
     if _HAS_REQUESTS:
-        return _requests_lib.request(
-            method, url, headers=_headers(), data=data, timeout=_TIMEOUT
-        )
+        return _requests_lib.request(method, url, headers=_headers(), data=data, timeout=_TIMEOUT)
     else:
         req = urllib.request.Request(url, data=data, headers=_headers(), method=method)
         try:

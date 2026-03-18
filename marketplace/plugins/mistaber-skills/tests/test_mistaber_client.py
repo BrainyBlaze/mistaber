@@ -9,9 +9,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-sys.path.insert(
-    0, os.path.join(os.path.dirname(__file__), "..")
-)
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 
 @pytest.fixture(autouse=True)
@@ -231,10 +229,12 @@ def test_refresh_access_token_updates_overrides(env_and_reset):
         "access_token": "new-access",
         "refresh_token": "new-refresh",
     }
-    mock_resp.read.return_value = json.dumps({
-        "access_token": "new-access",
-        "refresh_token": "new-refresh",
-    }).encode()
+    mock_resp.read.return_value = json.dumps(
+        {
+            "access_token": "new-access",
+            "refresh_token": "new-refresh",
+        }
+    ).encode()
 
     with patch.object(mc, "_raw_request", return_value=mock_resp):
         result = mc._refresh_access_token()
@@ -292,9 +292,7 @@ def test_update_checkpoint_calls_request(env_and_reset):
     with patch.object(mc, "_request", return_value={"ok": True}) as mock_req:
         result = mc.update_checkpoint("corpus-prep", status="in_progress")
     assert result is True
-    mock_req.assert_called_once_with(
-        "PUT", "/checkpoint/corpus-prep", {"status": "in_progress"}
-    )
+    mock_req.assert_called_once_with("PUT", "/checkpoint/corpus-prep", {"status": "in_progress"})
 
 
 def test_log_source_fetch_calls_request(env_and_reset):
