@@ -264,7 +264,7 @@ def main():
         output["message"] = "\n".join(messages)
 
     print(json.dumps(output))
-    return 1 if blockers else 0
+    return 2 if blockers else 0
 
 
 if __name__ == "__main__":
