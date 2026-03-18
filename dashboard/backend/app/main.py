@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import sys
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from fastapi import FastAPI
@@ -312,12 +313,32 @@ async def session_terminal_websocket(
         )
 
         # Build environment variables for session
-        from app.utils.security import create_access_token as _create_token
+        from app.utils.security import (
+            REFRESH_TOKEN_EXPIRE_DAYS,
+            create_access_token as _create_token,
+            create_refresh_token as _create_refresh,
+        )
 
         api_token = _create_token(user.id, user.username)
+        raw_refresh, hashed_refresh = _create_refresh()
+
+        # Store refresh token in DB for the agent
+        from app.db.models import RefreshToken as _RefreshToken
+
+        family_id = str(_uuid.uuid4())
+        async with AsyncSessionLocal() as _db:
+            _db.add(_RefreshToken(
+                user_id=user.id,
+                token_hash=hashed_refresh,
+                family=family_id,
+                expires_at=datetime.now(timezone.utc) + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS),
+            ))
+            await _db.commit()
+
         session_env = {
             "MISTABER_SESSION_ID": session_id,
             "MISTABER_API_TOKEN": api_token,
+            "MISTABER_REFRESH_TOKEN": raw_refresh,
             "MISTABER_API_BASE": "http://localhost:8001",
             "WORKTREE_PATH": worktree_path or "",
         }
