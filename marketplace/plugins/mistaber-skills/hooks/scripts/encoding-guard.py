@@ -16,6 +16,7 @@ BLOCKS write if any enforcement check fails.
 """
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -93,11 +94,17 @@ VALID_MADREGA = frozenset({"d_oraita", "d_rabanan", "minhag", "chumra"})
 # Locate base.yaml relative to this script
 _SCRIPT_DIR = Path(__file__).resolve().parent
 _PROJECT_ROOT = _SCRIPT_DIR.parents[2]  # hooks/scripts/ → marketplace/plugins/mistaber-skills
-# Try multiple paths to find base.yaml
-_BASE_YAML_CANDIDATES = [
-    Path("/home/dev/projects/mistaber/mistaber/dsl/vocabulary/base.yaml"),
-    _PROJECT_ROOT.parents[2] / "mistaber" / "dsl" / "vocabulary" / "base.yaml",
-]
+
+
+def _base_yaml_candidates() -> list[Path]:
+    """Build candidate paths for base.yaml, preferring worktree if set."""
+    candidates = []
+    wt = os.environ.get("WORKTREE_PATH")
+    if wt:
+        candidates.append(Path(wt) / "mistaber" / "dsl" / "vocabulary" / "base.yaml")
+    candidates.append(_PROJECT_ROOT.parents[2] / "mistaber" / "dsl" / "vocabulary" / "base.yaml")
+    candidates.append(Path("mistaber/dsl/vocabulary/base.yaml"))
+    return candidates
 
 
 def load_registry_predicates() -> set[str]:
@@ -106,7 +113,7 @@ def load_registry_predicates() -> set[str]:
     Returns both predicate names and sort names, since sort names
     are used as predicates for sort membership (e.g., food(X)., mixture(M).).
     """
-    for candidate in _BASE_YAML_CANDIDATES:
+    for candidate in _base_yaml_candidates():
         if candidate.exists():
             content = candidate.read_text()
             names = set()
@@ -395,6 +402,10 @@ def main():
 
     file_path = data.get("file_path", "")
     content = data.get("content", "")
+
+    # Handle Edit tool input: validate the new content being added
+    if not content and "new_string" in data:
+        content = data.get("new_string", "")
 
     output = {"continue": True, "message": ""}
 
