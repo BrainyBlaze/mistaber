@@ -30,6 +30,16 @@ except ImportError:
     mistaber_client = None
 
 
+# Minimum notes required per phase (from CLAUDE.md Dashboard State Calls table)
+PHASE_MIN_NOTES = {
+    "corpus-prep": 5,
+    "hll-encode": 5,
+    "validate": 4,
+    "review": 5,
+    "commit": 4,
+}
+
+
 def load_session_state() -> dict | None:
     """Load session state from the dashboard API."""
     if mistaber_client is None:
@@ -112,36 +122,69 @@ def main():
 
     # ── BLOCKING CHECKS ──────────────────────────────────────────────
 
-    # 1. Validate phase: missing test files
+    # 1. Validate phase: test files must have real content
     if current_phase == "validate":
         cp_status = get_checkpoint_status(session, "validate")
         if cp_status == "in_progress":
             artifacts_dir = Path(".mistaber-artifacts")
             tests_dir = artifacts_dir / "tests"
-            has_lp = any(tests_dir.glob("*.lp")) if tests_dir.exists() else False
-            has_py = any(tests_dir.glob("test_*.py")) if tests_dir.exists() else False
-            if not has_lp or not has_py:
+
+            # Check .lp scenario files exist and have substance
+            lp_files = list(tests_dir.glob("*.lp")) if tests_dir.exists() else []
+            lp_valid = False
+            for lp in lp_files:
+                content = lp.read_text()
+                if "is_food(" in content or "mixture(" in content or "food_cat(" in content:
+                    lp_valid = True
+                    break
+
+            # Check test_*.py files exist and have substance
+            py_files = list(tests_dir.glob("test_*.py")) if tests_dir.exists() else []
+            py_valid = False
+            for py in py_files:
+                content = py.read_text()
+                if "def test_" in content and ("analyze(" in content or "engine" in content):
+                    py_valid = True
+                    break
+
+            if not lp_valid or not py_valid:
                 missing = []
-                if not has_lp:
-                    missing.append(".lp scenario file")
-                if not has_py:
-                    missing.append("test_*.py pytest file")
+                if not lp_valid:
+                    if not lp_files:
+                        missing.append(".lp scenario file")
+                    else:
+                        missing.append(".lp file with scenario facts (is_food, mixture, food_cat)")
+                if not py_valid:
+                    if not py_files:
+                        missing.append("test_*.py pytest file")
+                    else:
+                        missing.append("test_*.py with test functions using engine.analyze()")
                 blockers.append(
-                    f"MISSING TEST FILES: {', '.join(missing)}\n"
-                    "   Create test files in .mistaber-artifacts/tests/ before stopping.\n"
+                    f"INVALID TEST FILES: {', '.join(missing)}\n"
+                    "   Test files must contain real scenario data and assertions.\n"
+                    "   .lp files need: is_food(), mixture(), or food_cat() facts\n"
+                    "   .py files need: def test_*() with engine.analyze() calls\n"
                     "   This is a MANDATORY Definition of Done requirement."
                 )
 
-    # 2. In-progress phase with 0 notes = agent skipped dashboard updates
+    # 2. In-progress phase with insufficient notes
     if current_phase and current_phase not in ["complete", "not_started"]:
-        cp_status = get_checkpoint_status(session, current_phase.replace("_", "-"))
-        if cp_status == "in_progress":
+        phase_key = current_phase.replace("_", "-")
+        cp_status = get_checkpoint_status(session, phase_key)
+        if cp_status in ("in_progress", "pending_review"):
             notes_count = get_notes_count(session)
+            min_notes = PHASE_MIN_NOTES.get(phase_key, 1)
             if notes_count == 0:
                 blockers.append(
                     f"NO NOTES LOGGED for phase '{current_phase}'\n"
                     "   You must call mistaber_client.add_note() at each milestone.\n"
-                    "   Log at least one note before stopping."
+                    f"   Minimum required: {min_notes} notes. Currently: 0."
+                )
+            elif notes_count < min_notes:
+                warnings.append(
+                    f"INSUFFICIENT NOTES for phase '{current_phase}': "
+                    f"{notes_count}/{min_notes}\n"
+                    f"   CLAUDE.md requires at least {min_notes} add_note() calls for this phase."
                 )
 
     # 3. Corpus-prep with 0 source chain entries
