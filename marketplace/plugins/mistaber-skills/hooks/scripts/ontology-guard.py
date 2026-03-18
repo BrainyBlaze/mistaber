@@ -69,7 +69,7 @@ def main():
             "For test scenario .lp files, write to .mistaber-artifacts/tests/ instead."
         )
         print(json.dumps(output))
-        return 1
+        return 2
 
     print(json.dumps(output))
     return 0

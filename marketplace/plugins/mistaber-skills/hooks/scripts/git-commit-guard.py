@@ -196,7 +196,7 @@ def main():
                 "then try again."
             )
             print(json.dumps(output))
-            return 1
+            return 2
 
         review_status = statuses.get("review", "not_started")
         validate_status = statuses.get("validate", "not_started")
@@ -227,7 +227,7 @@ def main():
                 "Complete the remaining checkpoints before committing."
             )
             print(json.dumps(output))
-            return 1
+            return 2
 
         # All checkpoints approved - allow commit
         ontology_files = get_staged_ontology_files()
@@ -248,7 +248,7 @@ def main():
                 "If you need to merge, create a Pull Request instead."
             )
             print(json.dumps(output))
-            return 1
+            return 2
 
         if not is_push_to_session_branch(command):
             # Allow push but warn if not a session branch

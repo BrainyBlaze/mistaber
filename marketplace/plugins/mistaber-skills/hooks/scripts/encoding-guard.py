@@ -338,6 +338,21 @@ def check_rule_metadata(content: str, code: str) -> list[str]:
     return issues
 
 
+def check_show_directives(content: str, file_path: str) -> list[str]:
+    """Check that corpus files include @show directives for xclingo traces."""
+    if not is_corpus_file(file_path):
+        return []
+    # Only enforce on seif files (not base.hll which has shared definitions)
+    if "base.hll" in file_path:
+        return []
+    if "@show(" in content:
+        return []
+    return [
+        "@show directives required in corpus seif files for xclingo derivation traces. "
+        "Add at minimum: @show(holds/2) and @show(asserts/2)"
+    ]
+
+
 def check_world_def(content: str, file_path: str) -> list[str]:
     """Check that world files have @world_def."""
     if not is_world_file(file_path):
@@ -445,6 +460,9 @@ def main():
     # 6. Valid world references
     all_issues.extend(validate_worlds(code))
 
+    # 7. @show directives in corpus files
+    all_issues.extend(check_show_directives(content, file_path))
+
     if all_issues:
         output["continue"] = False
         issues_text = "\n".join(f"  - {issue}" for issue in all_issues)
@@ -461,7 +479,7 @@ def main():
             "- All worlds must be valid: base, mechaber, rema, gra, etc."
         )
         print(json.dumps(output))
-        return 1
+        return 2
 
     # Passed — report summary
     heads = extract_predicate_heads(code)

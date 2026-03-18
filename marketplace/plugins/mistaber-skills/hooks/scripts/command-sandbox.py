@@ -169,7 +169,7 @@ def main():
 
     output = check_command(command)
     print(json.dumps(output))
-    return 0 if output["continue"] else 1
+    return 0 if output["continue"] else 2
 
 
 if __name__ == "__main__":
