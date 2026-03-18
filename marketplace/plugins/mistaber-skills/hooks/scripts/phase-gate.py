@@ -101,13 +101,18 @@ def main():
     approved = check_checkpoint_approved(required_checkpoint)
 
     if approved is None:
-        # API unreachable - allow the action (don't block on API failure)
+        # API unreachable — fail closed (same policy as git-commit-guard)
+        output["continue"] = False
         output["message"] = (
-            f"Phase gate: Could not verify {required_checkpoint} status "
-            "(API unreachable), allowing write"
+            f"BLOCKED: Cannot Verify Phase Gate\n\n"
+            f"Cannot write to: {file_path}\n\n"
+            f"Required checkpoint: **{required_checkpoint}**\n"
+            f"The Mistaber dashboard API is unreachable.\n\n"
+            "Ensure the dashboard is running and MISTABER_SESSION_ID is set,\n"
+            "then try again."
         )
         print(json.dumps(output))
-        return 0
+        return 2
 
     if not approved:
         output["continue"] = False
