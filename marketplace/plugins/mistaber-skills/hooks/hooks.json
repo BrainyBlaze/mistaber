@@ -136,6 +136,17 @@
           }
         ]
       }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/checkpoint-enforcement.py",
+            "timeout": 10000
+          }
+        ]
+      }
     ]
   }
 }
