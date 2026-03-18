@@ -100,7 +100,7 @@ def main():
         result = {"continue": True}
 
     print(json.dumps(result))
-    return 0
+    return 2 if not result.get("continue", True) else 0
 
 
 if __name__ == "__main__":
