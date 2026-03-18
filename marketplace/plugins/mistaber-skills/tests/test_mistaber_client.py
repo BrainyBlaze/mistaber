@@ -2,12 +2,12 @@
 
 import json
 import os
-from unittest.mock import MagicMock, patch
-
-import pytest
 
 # We need sys.path manipulation to import from lib/
 import sys
+from unittest.mock import MagicMock, patch
+
+import pytest
 
 sys.path.insert(
     0, os.path.join(os.path.dirname(__file__), "..")

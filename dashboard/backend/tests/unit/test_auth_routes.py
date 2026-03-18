@@ -3,11 +3,10 @@
 
 import pytest
 import pytest_asyncio
-from httpx import ASGITransport, AsyncClient
-
 from app.db.models import User
 from app.services.auth_service import login_user
 from app.utils.security import hash_password
+from httpx import ASGITransport, AsyncClient
 
 
 @pytest.fixture

@@ -315,7 +315,11 @@ async def session_terminal_websocket(
         # Build environment variables for session
         from app.utils.security import (
             REFRESH_TOKEN_EXPIRE_DAYS,
+        )
+        from app.utils.security import (
             create_access_token as _create_token,
+        )
+        from app.utils.security import (
             create_refresh_token as _create_refresh,
         )
 

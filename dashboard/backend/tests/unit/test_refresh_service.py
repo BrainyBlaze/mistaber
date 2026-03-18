@@ -1,15 +1,15 @@
 """Tests for refresh token service functions."""
 
-import pytest
-import pytest_asyncio
 from datetime import datetime, timedelta, timezone
 
+import pytest
+import pytest_asyncio
 from app.db.models import RefreshToken, User
 from app.services.auth_service import (
+    AuthError,
     login_user,
     refresh_access_token,
     revoke_user_tokens,
-    AuthError,
 )
 from app.utils.security import hash_password, hash_refresh_token
 
