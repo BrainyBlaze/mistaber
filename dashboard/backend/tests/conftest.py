@@ -96,10 +96,18 @@ def mock_async_session_local(test_engine):
         expire_on_commit=False,
     )
 
-    with patch("app.db.database.AsyncSessionLocal", TestSessionLocal):
-        with patch("app.graphql.resolvers.session.AsyncSessionLocal", TestSessionLocal):
-            with patch("app.api.session_state.AsyncSessionLocal", TestSessionLocal):
-                yield TestSessionLocal
+    targets = [
+        "app.db.database.AsyncSessionLocal",
+        "app.graphql.resolvers.session.AsyncSessionLocal",
+        "app.api.session_state.AsyncSessionLocal",
+        "app.api.auth_routes.AsyncSessionLocal",
+    ]
+    patches = [patch(t, TestSessionLocal) for t in targets]
+    for p in patches:
+        p.start()
+    yield TestSessionLocal
+    for p in patches:
+        p.stop()
 
 
 @pytest.fixture

@@ -14,6 +14,7 @@ from starlette.requests import Request
 from starlette.websockets import WebSocket
 from strawberry.fastapi import GraphQLRouter
 
+from app.api.auth_routes import router as auth_router
 from app.api.session_state import router as session_state_router
 from app.db.database import AsyncSessionLocal
 from app.graphql.schema import schema
@@ -103,13 +104,16 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "Authorization"],
     max_age=3600,
 )
 
 # Mount REST API router for agent hooks/skills
 app.include_router(session_state_router)
+
+# Mount auth router (refresh, revoke)
+app.include_router(auth_router)
 
 # Mount GraphQL router
 graphql_app = GraphQLRouter(schema, context_getter=get_context)  # type: ignore[arg-type]
