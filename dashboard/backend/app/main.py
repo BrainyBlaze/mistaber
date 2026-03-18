@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import sys
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from fastapi import FastAPI
@@ -14,6 +15,7 @@ from starlette.requests import Request
 from starlette.websockets import WebSocket
 from strawberry.fastapi import GraphQLRouter
 
+from app.api.auth_routes import router as auth_router
 from app.api.session_state import router as session_state_router
 from app.db.database import AsyncSessionLocal
 from app.graphql.schema import schema
@@ -103,13 +105,16 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "Authorization"],
     max_age=3600,
 )
 
 # Mount REST API router for agent hooks/skills
 app.include_router(session_state_router)
+
+# Mount auth router (refresh, revoke)
+app.include_router(auth_router)
 
 # Mount GraphQL router
 graphql_app = GraphQLRouter(schema, context_getter=get_context)  # type: ignore[arg-type]
@@ -308,12 +313,32 @@ async def session_terminal_websocket(
         )
 
         # Build environment variables for session
-        from app.utils.security import create_access_token as _create_token
+        from app.utils.security import (
+            REFRESH_TOKEN_EXPIRE_DAYS,
+            create_access_token as _create_token,
+            create_refresh_token as _create_refresh,
+        )
 
         api_token = _create_token(user.id, user.username)
+        raw_refresh, hashed_refresh = _create_refresh()
+
+        # Store refresh token in DB for the agent
+        from app.db.models import RefreshToken as _RefreshToken
+
+        family_id = str(_uuid.uuid4())
+        async with AsyncSessionLocal() as _db:
+            _db.add(_RefreshToken(
+                user_id=user.id,
+                token_hash=hashed_refresh,
+                family=family_id,
+                expires_at=datetime.now(timezone.utc) + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS),
+            ))
+            await _db.commit()
+
         session_env = {
             "MISTABER_SESSION_ID": session_id,
             "MISTABER_API_TOKEN": api_token,
+            "MISTABER_REFRESH_TOKEN": raw_refresh,
             "MISTABER_API_BASE": "http://localhost:8001",
             "WORKTREE_PATH": worktree_path or "",
         }

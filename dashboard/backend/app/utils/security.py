@@ -1,7 +1,9 @@
 # dashboard/backend/app/utils/security.py
 """Security utilities for password hashing and JWT tokens."""
 
+import hashlib
 import os
+import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
@@ -16,6 +18,23 @@ if len(SECRET_KEY) < 32:
     )
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_DAYS = 1  # Reduced from 7 days
+REFRESH_TOKEN_EXPIRE_DAYS = 30
+
+
+def create_refresh_token() -> tuple[str, str]:
+    """Generate a refresh token and its SHA-256 hash.
+
+    Returns:
+        (raw_token, hashed_token) — raw for the client, hash for DB storage.
+    """
+    raw = secrets.token_urlsafe(32)
+    hashed = hashlib.sha256(raw.encode()).hexdigest()
+    return raw, hashed
+
+
+def hash_refresh_token(raw_token: str) -> str:
+    """Hash a raw refresh token with SHA-256 for DB lookup."""
+    return hashlib.sha256(raw_token.encode()).hexdigest()
 
 
 def hash_password(password: str) -> str:

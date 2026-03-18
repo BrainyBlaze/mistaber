@@ -21,9 +21,10 @@ export interface User {
 
 interface AuthState {
   token: string | null;
+  refreshToken: string | null;
   user: User | null;
   isAuthenticated: boolean;
-  setAuth: (token: string, user: User) => void;
+  setAuth: (token: string, refreshToken: string, user: User) => void;
   clearAuth: () => void;
   checkAndClearExpiredToken: () => void;
 }
@@ -32,14 +33,17 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
       token: null,
+      refreshToken: null,
       user: null,
       isAuthenticated: false,
-      setAuth: (token, user) => set({ token, user, isAuthenticated: true }),
-      clearAuth: () => set({ token: null, user: null, isAuthenticated: false }),
+      setAuth: (token, refreshToken, user) =>
+        set({ token, refreshToken, user, isAuthenticated: true }),
+      clearAuth: () =>
+        set({ token: null, refreshToken: null, user: null, isAuthenticated: false }),
       checkAndClearExpiredToken: () => {
         const token = get().token;
         if (token && !isTokenValid(token)) {
-          set({ token: null, user: null, isAuthenticated: false });
+          set({ token: null, refreshToken: null, user: null, isAuthenticated: false });
         }
       },
     }),

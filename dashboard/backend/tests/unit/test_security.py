@@ -39,3 +39,35 @@ def test_jwt_roundtrip():
     assert payload is not None
     assert payload["sub"] == "user-1"
     assert payload["username"] == "testuser"
+
+
+def test_create_refresh_token_returns_raw_and_hash():
+    from app.utils.security import create_refresh_token
+
+    raw, hashed = create_refresh_token()
+    assert isinstance(raw, str)
+    assert isinstance(hashed, str)
+    assert len(raw) >= 32  # url-safe base64
+    assert len(hashed) == 64  # SHA-256 hex digest
+    assert raw != hashed
+
+
+def test_hash_refresh_token_deterministic():
+    from app.utils.security import create_refresh_token, hash_refresh_token
+
+    raw, hashed = create_refresh_token()
+    assert hash_refresh_token(raw) == hashed
+
+
+def test_hash_refresh_token_different_inputs():
+    from app.utils.security import hash_refresh_token
+
+    h1 = hash_refresh_token("token-a")
+    h2 = hash_refresh_token("token-b")
+    assert h1 != h2
+
+
+def test_refresh_token_expire_days():
+    from app.utils.security import REFRESH_TOKEN_EXPIRE_DAYS
+
+    assert REFRESH_TOKEN_EXPIRE_DAYS == 30

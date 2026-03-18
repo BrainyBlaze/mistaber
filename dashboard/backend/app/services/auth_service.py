@@ -2,17 +2,21 @@
 """Authentication service for user management."""
 
 import re
-from datetime import datetime, timezone
+import uuid
+from datetime import datetime, timedelta, timezone
 from typing import Optional, Tuple
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.models import User
+from app.db.models import RefreshToken, User
 from app.utils.security import (
+    REFRESH_TOKEN_EXPIRE_DAYS,
     create_access_token,
+    create_refresh_token,
     decode_access_token,
     hash_password,
+    hash_refresh_token,
     verify_password,
 )
 
@@ -82,10 +86,10 @@ async def register_user(db: AsyncSession, username: str, email: str, password: s
     return user
 
 
-async def login_user(db: AsyncSession, username: str, password: str) -> Tuple[User, str]:
+async def login_user(db: AsyncSession, username: str, password: str) -> Tuple[User, str, str]:
     """Authenticate a user.
 
-    Returns: (user, token) tuple
+    Returns: (user, access_token, refresh_token) tuple
     Raises: AuthError if credentials are invalid
     """
     # Find user
@@ -102,12 +106,119 @@ async def login_user(db: AsyncSession, username: str, password: str) -> Tuple[Us
 
     # Update last login
     user.last_login_at = datetime.now(timezone.utc)
+
+    # Generate access token
+    access_token = create_access_token(user.id, user.username)
+
+    # Generate refresh token and store in DB
+    raw_refresh, token_hash = create_refresh_token()
+    family_id = str(uuid.uuid4())
+    refresh_record = RefreshToken(
+        user_id=user.id,
+        token_hash=token_hash,
+        family=family_id,
+        expires_at=datetime.now(timezone.utc) + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS),
+        revoked=False,
+    )
+    db.add(refresh_record)
     await db.commit()
 
-    # Generate token
-    token = create_access_token(user.id, user.username)
+    return user, access_token, raw_refresh
 
-    return user, token
+
+async def refresh_access_token(db: AsyncSession, raw_refresh_token: str) -> Tuple[str, str]:
+    """Exchange a refresh token for a new access token + refresh token (rotation).
+
+    Implements family-based replay detection: if a revoked token is reused,
+    the entire token family is revoked (theft response).
+
+    Returns: (new_access_token, new_refresh_token)
+    Raises: AuthError if token is invalid, revoked, or expired
+    """
+    token_hash = hash_refresh_token(raw_refresh_token)
+
+    # Look up token in DB
+    result = await db.execute(
+        select(RefreshToken).where(RefreshToken.token_hash == token_hash)
+    )
+    token_record = result.scalar_one_or_none()
+
+    if token_record is None:
+        raise AuthError("Invalid refresh token")
+
+    if token_record.revoked:
+        # Replay detected — revoke entire family (theft response)
+        await db.execute(
+            update(RefreshToken)
+            .where(RefreshToken.family == token_record.family)
+            .values(revoked=True)
+        )
+        await db.commit()
+        raise AuthError("Refresh token has been revoked")
+
+    now = datetime.now(timezone.utc)
+    expires_at = token_record.expires_at
+    # Normalize to UTC-aware if needed
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+
+    if expires_at < now:
+        raise AuthError("Refresh token has expired")
+
+    # Fetch the user
+    result = await db.execute(select(User).where(User.id == token_record.user_id))
+    user = result.scalar_one_or_none()
+    if not user or user.status != "active":
+        raise AuthError("Invalid refresh token")
+
+    # Revoke old token
+    token_record.revoked = True
+
+    # Issue new access token
+    new_access = create_access_token(user.id, user.username)
+
+    # Issue new refresh token in same family
+    raw_new_refresh, new_hash = create_refresh_token()
+    new_record = RefreshToken(
+        user_id=user.id,
+        token_hash=new_hash,
+        family=token_record.family,
+        expires_at=datetime.now(timezone.utc) + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS),
+        revoked=False,
+    )
+    db.add(new_record)
+    await db.commit()
+
+    return new_access, raw_new_refresh
+
+
+async def revoke_user_tokens(db: AsyncSession, user_id: str) -> int:
+    """Revoke all non-revoked refresh tokens for a user (e.g., on logout or account lock).
+
+    Returns: count of tokens revoked
+    """
+    # Count active tokens before revoking
+    result = await db.execute(
+        select(RefreshToken).where(
+            RefreshToken.user_id == user_id,
+            RefreshToken.revoked == False,  # noqa: E712
+        )
+    )
+    active_tokens = result.scalars().all()
+    count = len(active_tokens)
+
+    if count > 0:
+        await db.execute(
+            update(RefreshToken)
+            .where(
+                RefreshToken.user_id == user_id,
+                RefreshToken.revoked == False,  # noqa: E712
+            )
+            .values(revoked=True)
+        )
+        await db.commit()
+
+    return count
 
 
 async def get_user_from_token(db: AsyncSession, token: str) -> Optional[User]:
