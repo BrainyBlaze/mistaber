@@ -103,3 +103,15 @@ async def test_revoke_user_tokens(test_session, active_user):
     assert count >= 1
     with pytest.raises(AuthError, match="revoked"):
         await refresh_access_token(test_session, refresh_token)
+
+
+@pytest.mark.asyncio
+async def test_logout_revokes_tokens_via_service(test_session, active_user):
+    """Verify that revoke_user_tokens (used by logout) invalidates refresh tokens."""
+    _, _, refresh_token = await login_user(
+        test_session, "refreshuser", "password123"
+    )
+    count = await revoke_user_tokens(test_session, active_user.id)
+    assert count >= 1
+    with pytest.raises(AuthError, match="revoked"):
+        await refresh_access_token(test_session, refresh_token)

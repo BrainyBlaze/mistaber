@@ -24,6 +24,7 @@ class AuthPayload:
     """Response from auth mutations."""
 
     token: str
+    refresh_token: str
     user: User
 
 

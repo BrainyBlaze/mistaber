@@ -48,9 +48,10 @@ async def resolve_login(username: str, password: str, captcha_token: str) -> Aut
 
     async with AsyncSessionLocal() as db:
         try:
-            user, token = await login_user(db, username, password)
+            user, access_token, refresh_token = await login_user(db, username, password)
             return AuthPayload(
-                token=token,
+                token=access_token,
+                refresh_token=refresh_token,
                 user=_user_model_to_type(user),
             )
         except AuthError as e:

@@ -541,9 +541,19 @@ class Mutation:
 
     @strawberry.mutation
     async def logout(self, info: Info) -> bool:
-        """Logout current user (client should clear token)."""
-        # Server-side logout is a no-op for JWT (stateless)
-        # In the future, could implement token blacklisting
+        """Logout current user — revokes all refresh tokens."""
+        user_data = info.context.get("current_user")
+        if not user_data:
+            return False
+        user_id = user_data.get("sub")
+        if not user_id:
+            return False
+
+        from app.db.database import AsyncSessionLocal
+        from app.services.auth_service import revoke_user_tokens
+
+        async with AsyncSessionLocal() as db:
+            await revoke_user_tokens(db, user_id)
         return True
 
 
