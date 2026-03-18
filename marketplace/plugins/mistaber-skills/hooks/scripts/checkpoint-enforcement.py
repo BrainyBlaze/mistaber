@@ -129,14 +129,18 @@ def main():
             artifacts_dir = Path(".mistaber-artifacts")
             tests_dir = artifacts_dir / "tests"
 
-            # Check .lp scenario files exist and have substance
+            # Check .hll scenario files exist and have substance
+            hll_files = list(tests_dir.glob("*.hll")) if tests_dir.exists() else []
             lp_files = list(tests_dir.glob("*.lp")) if tests_dir.exists() else []
-            lp_valid = False
-            for lp in lp_files:
-                content = lp.read_text()
+            scenario_files = hll_files + lp_files
+            scenario_valid = False
+            has_show = False
+            for sf in scenario_files:
+                content = sf.read_text()
                 if "is_food(" in content or "mixture(" in content or "food_cat(" in content:
-                    lp_valid = True
-                    break
+                    scenario_valid = True
+                if "@show(" in content:
+                    has_show = True
 
             # Check test_*.py files exist and have substance
             py_files = list(tests_dir.glob("test_*.py")) if tests_dir.exists() else []
@@ -147,13 +151,13 @@ def main():
                     py_valid = True
                     break
 
-            if not lp_valid or not py_valid:
+            if not scenario_valid or not py_valid:
                 missing = []
-                if not lp_valid:
-                    if not lp_files:
-                        missing.append(".lp scenario file")
+                if not scenario_valid:
+                    if not scenario_files:
+                        missing.append(".hll scenario file")
                     else:
-                        missing.append(".lp file with scenario facts (is_food, mixture, food_cat)")
+                        missing.append(".hll file with scenario facts (is_food, mixture, food_cat)")
                 if not py_valid:
                     if not py_files:
                         missing.append("test_*.py pytest file")
@@ -162,9 +166,16 @@ def main():
                 blockers.append(
                     f"INVALID TEST FILES: {', '.join(missing)}\n"
                     "   Test files must contain real scenario data and assertions.\n"
-                    "   .lp files need: is_food(), mixture(), or food_cat() facts\n"
+                    "   .hll files need: is_food(), mixture(), or food_cat() facts\n"
                     "   .py files need: def test_*() with engine.analyze() calls\n"
                     "   This is a MANDATORY Definition of Done requirement."
+                )
+            elif not has_show:
+                blockers.append(
+                    "MISSING @show DIRECTIVES in scenario files\n"
+                    "   Scenario .hll files must include @show directives for xclingo traces.\n"
+                    "   Add at minimum: @show(holds/2) and @show(asserts/2)\n"
+                    "   This enables derivation trace output in the dashboard test runner."
                 )
 
     # 2. In-progress phase with insufficient notes
