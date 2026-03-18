@@ -21,7 +21,7 @@ from app.graphql.types.session import (
     SessionStatus,
     SourceChainEntryType,
 )
-from app.services.auth_service import get_user_from_token
+from app.services.auth_service import get_user_from_token, revoke_user_tokens
 from app.services.email_service import send_admin_new_session, send_admin_session_finalized
 from app.services.git_service import (
     commit_and_push_worktree,
@@ -616,6 +616,9 @@ async def delete_session(info: Info, session_id: str) -> bool:
         # Delete remote branch (best-effort)
         if session.branch_name:
             delete_remote_branch(session.branch_name)
+
+        # Revoke refresh tokens for the session's agent
+        await revoke_user_tokens(db, user.id)
 
         # Delete from DB (cascading)
         await service.delete_session(session_id)
