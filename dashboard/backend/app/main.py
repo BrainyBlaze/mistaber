@@ -346,7 +346,7 @@ async def session_terminal_websocket(
             "MISTABER_SESSION_ID": session_id,
             "MISTABER_API_TOKEN": api_token,
             "MISTABER_REFRESH_TOKEN": raw_refresh,
-            "MISTABER_API_BASE": "http://localhost:8001",
+            "MISTABER_API_BASE": os.environ.get("MISTABER_API_BASE", "http://localhost:8001"),
             "WORKTREE_PATH": worktree_path or "",
         }
 

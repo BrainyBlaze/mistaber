@@ -169,14 +169,39 @@ function ActiveTerminal({
           1000 * Math.pow(2, reconnectAttempts.current),
           30000,
         );
-        term.write(`\r\nDisconnected. Reconnecting in ${delay / 1000}s...\r\n`);
+        term.write(
+          `\r\nDisconnected. Reconnecting in ${delay / 1000}s...\r\n`,
+        );
 
         reconnectTimeoutRef.current = setTimeout(() => {
           reconnectAttempts.current++;
-          // Note: reconnection would need to recreate WS - simplified for now
+          // Get fresh token for reconnection (may have been refreshed)
+          const freshToken = useAuthStore.getState().token;
+          const reconnUrl = freshToken
+            ? `${wsProtocol}//${wsHost}${wsPath}?token=${freshToken}`
+            : `${wsProtocol}//${wsHost}${wsPath}`;
+          const newWs = new WebSocket(reconnUrl);
+          wsRef.current = newWs;
+
+          newWs.onopen = () => {
+            reconnectAttempts.current = 0;
+            term.write("\r\nReconnected.\r\n");
+            newWs.send(
+              JSON.stringify({
+                type: "resize",
+                rows: term.rows,
+                cols: term.cols,
+              }),
+            );
+          };
+          newWs.onmessage = ws.onmessage;
+          newWs.onclose = ws.onclose;
+          newWs.onerror = ws.onerror;
         }, delay);
       } else {
-        term.write("\r\nDisconnected. Max reconnection attempts reached.\r\n");
+        term.write(
+          "\r\nDisconnected. Max reconnection attempts reached. Refresh the page.\r\n",
+        );
       }
     };
 
@@ -185,8 +210,9 @@ function ActiveTerminal({
     };
 
     term.onData((data) => {
-      if (ws.readyState === WebSocket.OPEN) {
-        ws.send(data);
+      const active = wsRef.current;
+      if (active && active.readyState === WebSocket.OPEN) {
+        active.send(data);
       }
     });
 
