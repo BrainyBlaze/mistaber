@@ -350,9 +350,14 @@ async def session_terminal_websocket(
             "WORKTREE_PATH": worktree_path or "",
         }
 
-        terminal_manager.create_attach(
-            terminal_id, cwd=worktree_path, command=claude_cmd, extra_env=session_env
-        )
+        try:
+            terminal_manager.create_attach(
+                terminal_id, cwd=worktree_path, command=claude_cmd, extra_env=session_env
+            )
+        except Exception as e:
+            logger.error(f"Failed to spawn terminal for session {session_id}: {e}")
+            await websocket.close(code=4010, reason=f"Terminal spawn failed: {e}")
+            return
 
     is_reattach = existing is not None
     await _handle_terminal_websocket(websocket, terminal_id, persist=True, reattach=is_reattach)
