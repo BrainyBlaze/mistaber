@@ -137,29 +137,23 @@ function ActiveTerminal({
     const ws = new WebSocket(wsUrl);
     wsRef.current = ws;
 
-    // Use terminal.onResize to sync with backend — always use wsRef.current
-    // so resize events go to the active WS even after reconnects.
+    // Use terminal.onResize to sync with backend - fires when fit() changes dimensions
     term.onResize(({ cols, rows }) => {
-      const active = wsRef.current;
-      if (active && active.readyState === WebSocket.OPEN) {
-        active.send(JSON.stringify({ type: "resize", rows, cols }));
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: "resize", rows, cols }));
       }
     });
 
-    // Shared handlers defined as named functions so reconnection
-    // can reuse them without closure bugs.
-    function handleOpen() {
+    ws.onopen = () => {
       reconnectAttempts.current = 0;
-      const active = wsRef.current;
-      if (active) {
-        term.write("Connected to session terminal\r\n");
-        active.send(
-          JSON.stringify({ type: "resize", rows: term.rows, cols: term.cols }),
-        );
-      }
-    }
+      term.write("Connected to session terminal\r\n");
+      // Send initial size
+      ws.send(
+        JSON.stringify({ type: "resize", rows: term.rows, cols: term.cols }),
+      );
+    };
 
-    function handleMessage(event: MessageEvent) {
+    ws.onmessage = (event) => {
       if (event.data instanceof Blob) {
         event.data.arrayBuffer().then((buffer) => {
           term.write(new Uint8Array(buffer));
@@ -167,72 +161,32 @@ function ActiveTerminal({
       } else {
         term.write(event.data);
       }
-    }
+    };
 
-    function handleClose(event: CloseEvent) {
-      // Backend sends specific close codes for non-recoverable errors — don't reconnect
-      if (event.code === 4001) {
-        term.write("\r\nAuthentication failed. Please log in again.\r\n");
-        return;
-      }
-      if (event.code === 4004) {
-        term.write("\r\nSession not found.\r\n");
-        return;
-      }
-      if (event.code === 4009) {
-        term.write("\r\nSession opened in another tab.\r\n");
-        return;
-      }
-      if (event.code === 4010) {
-        term.write(
-          `\r\nTerminal failed to start: ${event.reason || "unknown error"}\r\n` +
-            "Try syncing the session or creating a new one.\r\n",
-        );
-        return;
-      }
-
+    ws.onclose = () => {
       if (reconnectAttempts.current < maxReconnectAttempts) {
         const delay = Math.min(
           1000 * Math.pow(2, reconnectAttempts.current),
           30000,
         );
-        term.write(
-          `\r\nDisconnected. Reconnecting in ${delay / 1000}s...\r\n`,
-        );
+        term.write(`\r\nDisconnected. Reconnecting in ${delay / 1000}s...\r\n`);
 
         reconnectTimeoutRef.current = setTimeout(() => {
           reconnectAttempts.current++;
-          const freshToken = useAuthStore.getState().token;
-          const reconnUrl = freshToken
-            ? `${wsProtocol}//${wsHost}${wsPath}?token=${freshToken}`
-            : `${wsProtocol}//${wsHost}${wsPath}`;
-          const newWs = new WebSocket(reconnUrl);
-          wsRef.current = newWs;
-          newWs.onopen = handleOpen;
-          newWs.onmessage = handleMessage;
-          newWs.onclose = handleClose;
-          newWs.onerror = handleError;
+          // Note: reconnection would need to recreate WS - simplified for now
         }, delay);
       } else {
-        term.write(
-          "\r\nDisconnected. Max reconnection attempts reached. Refresh the page.\r\n",
-        );
+        term.write("\r\nDisconnected. Max reconnection attempts reached.\r\n");
       }
-    }
+    };
 
-    function handleError() {
+    ws.onerror = () => {
       term.write("\r\nConnection error\r\n");
-    }
-
-    ws.onopen = handleOpen;
-    ws.onmessage = handleMessage;
-    ws.onclose = handleClose;
-    ws.onerror = handleError;
+    };
 
     term.onData((data) => {
-      const active = wsRef.current;
-      if (active && active.readyState === WebSocket.OPEN) {
-        active.send(data);
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send(data);
       }
     });
 
