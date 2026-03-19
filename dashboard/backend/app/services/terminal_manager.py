@@ -120,8 +120,10 @@ class TerminalManager:
             old_handle.close()
 
         # Fallback to /app if cwd doesn't exist
+        worktree_missing = False
         if cwd and not os.path.isdir(cwd):
             logger.warning(f"CWD {cwd} does not exist, falling back to /app")
+            worktree_missing = True
             cwd = "/app"
 
         master_fd, slave_fd = pty.openpty()
@@ -134,6 +136,8 @@ class TerminalManager:
         env["LANG"] = "en_US.UTF-8"
         if extra_env:
             env.update(extra_env)
+        if worktree_missing:
+            env["WORKTREE_MISSING"] = "1"
 
         if command:
             cmd = command if isinstance(command, list) else ["bash", "-c", command]
