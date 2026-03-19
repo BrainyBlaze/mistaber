@@ -53,8 +53,9 @@ jobs:
           VITE_RECAPTCHA_SITE_KEY: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
           GITHUB_TOKEN: ${{ secrets.GH_DEPLOY_TOKEN }}
           GIT_REPO_URL: https://github.com/BrainyBlaze/mistaber.git
+          MISTABER_API_BASE: http://backend:8001
         run: |
-          printenv | grep -E '^(DATABASE_URL|JWT_SECRET_KEY|CLAUDE_TOKEN|CORS_ORIGINS|SENDGRID_API_KEY|SENDGRID_SENDER|ADMIN_EMAIL|RECAPTCHA_SECRET_KEY|VITE_RECAPTCHA_SITE_KEY|GITHUB_TOKEN|GIT_REPO_URL)=' > /tmp/deploy.env
+          printenv | grep -E '^(DATABASE_URL|JWT_SECRET_KEY|CLAUDE_TOKEN|CORS_ORIGINS|SENDGRID_API_KEY|SENDGRID_SENDER|ADMIN_EMAIL|RECAPTCHA_SECRET_KEY|VITE_RECAPTCHA_SITE_KEY|GITHUB_TOKEN|GIT_REPO_URL|MISTABER_API_BASE)=' > /tmp/deploy.env
           scp -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no \
             /tmp/deploy.env "root@${DEPLOY_HOST}:${DEPLOY_DIR}/.env"
           rm -f /tmp/deploy.env
