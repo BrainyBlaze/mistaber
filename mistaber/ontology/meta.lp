@@ -47,6 +47,9 @@ domain(rationale_id, meta).
 domain(machloket_option_id, meta).
 domain(implication_type, meta).
 domain(resolution_type, meta).
+domain(cooking_method_type, classification).
+domain(derech_class, classification).
+domain(safek_type, classification).
 
 %% Sort descriptions
 %% sort_info(SortName, DomainType, Description)
@@ -88,6 +91,9 @@ sort_info(rationale_id, meta, "Identifier for a halachic rationale or reasoning"
 sort_info(machloket_option_id, meta, "Identifier for a specific position within a machloket").
 sort_info(implication_type, meta, "Implication derived from a rationale").
 sort_info(resolution_type, meta, "How a practical ruling resolves between rationales").
+sort_info(cooking_method_type, classification, "Method of combining basar and chalav (אופן בישול)").
+sort_info(derech_class, classification, "Classification of cooking method as derech bishul (סיווג דרך בישול)").
+sort_info(safek_type, classification, "Type of halachic uncertainty (סוג ספק)").
 
 %% Enumeration types
 %% enum_type(TypeName)
@@ -106,6 +112,9 @@ enum_type(policy_value).
 enum_type(safek_resolution).
 enum_type(holding_strength_level).
 enum_type(waiting_mode_value).
+enum_type(cooking_method_type).
+enum_type(derech_class).
+enum_type(safek_type).
 
 %% Enumeration values
 %% enum_value(TypeName, Value)
@@ -190,6 +199,17 @@ enum_value(holding_strength_level, moderate).
 enum_value(holding_strength_level, weak).
 enum_value(waiting_mode_value, time_based).
 enum_value(waiting_mode_value, meal_based).
+enum_value(cooking_method_type, bishul_al_ha_esh).
+enum_value(cooking_method_type, toldot_ha_esh).
+enum_value(cooking_method_type, meusshan).
+enum_value(cooking_method_type, chamei_tverya).
+enum_value(cooking_method_type, metugan).
+enum_value(cooking_method_type, tzonein).
+enum_value(derech_class, vadai_ken).
+enum_value(derech_class, vadai_lo).
+enum_value(safek_type, textual).
+enum_value(safek_type, factual).
+enum_value(safek_type, applicative).
 
 %% Predicate definitions
 %% predicate_def(Name, Arity, CWA, Description)
@@ -455,6 +475,25 @@ predicate_def(derivation_step, 3, true, "Step in the derivation chain of a rule"
 predicate_def(commentary_support, 2, true, "Commentary source supporting a rule").
 predicate_def(may_eat_dairy, 2, true, "Permission to eat dairy (asserted in world)").
 predicate_def(rema_teeth_resolved, 2, true, "Rema's meat-between-teeth requirement resolved").
+predicate_def(tzonen_interaction, 1, true, "Mixture created via cold interaction").
+predicate_def(cooking_method_of, 2, true, "Cooking method used to create mixture").
+predicate_def(unknown_cooking_method, 1, true, "Cooking method of mixture is unknown").
+predicate_def(vessel_used, 2, true, "Vessel type used for mixture").
+predicate_def(derech_bishul_class, 2, true, "Whether method qualifies as derech bishul").
+predicate_def(derech_bishul_safek, 2, true, "Textual uncertainty whether method is derech bishul").
+predicate_def(safek_applicability, 2, true, "Uncertainty whether rule applies to specific case").
+predicate_def(is_bishul_act, 2, true, "Mixture created via definite derech bishul in world").
+predicate_def(is_safek_bishul_act, 3, true, "Mixture has safek on derech bishul status").
+predicate_def(safek_issur, 4, true, "Doubtful prohibition with typed uncertainty").
+predicate_def(encoded_method, 1, true, "Cooking method has been encoded in the system").
+predicate_def(unclassified_method, 3, true, "Method not yet classified in world").
+predicate_def(encoding_gap, 3, true, "Encoding gap detected — not heter, not issur").
+predicate_def(blocked_limud, 3, true, "Blocked derivation path").
+predicate_def(gezera, 2, true, "Rabbinic decree applied to mixture").
+predicate_def(gezera_applicable, 2, true, "Gezera is applicable to this mixture").
+predicate_def(cooking_method_type, 1, true, "Cooking method type enum member").
+predicate_def(derech_class, 1, true, "Derech class enum member").
+predicate_def(safek_type, 1, true, "Safek type enum member").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -969,6 +1008,44 @@ predicate_arg(may_eat_dairy, 1, person).
 predicate_arg(may_eat_dairy, 2, time_point).
 predicate_arg(rema_teeth_resolved, 1, person).
 predicate_arg(rema_teeth_resolved, 2, time_point).
+predicate_arg(tzonen_interaction, 1, mixture).
+predicate_arg(cooking_method_of, 1, mixture).
+predicate_arg(cooking_method_of, 2, cooking_method_type).
+predicate_arg(unknown_cooking_method, 1, mixture).
+predicate_arg(vessel_used, 1, mixture).
+predicate_arg(vessel_used, 2, kli_status).
+predicate_arg(derech_bishul_class, 1, cooking_method_type).
+predicate_arg(derech_bishul_class, 2, derech_class).
+predicate_arg(derech_bishul_safek, 1, cooking_method_type).
+predicate_arg(derech_bishul_safek, 2, safek_type).
+predicate_arg(safek_applicability, 1, mixture).
+predicate_arg(safek_applicability, 2, rule_id).
+predicate_arg(is_bishul_act, 1, mixture).
+predicate_arg(is_bishul_act, 2, world).
+predicate_arg(is_safek_bishul_act, 1, mixture).
+predicate_arg(is_safek_bishul_act, 2, safek_type).
+predicate_arg(is_safek_bishul_act, 3, world).
+predicate_arg(safek_issur, 1, action_type).
+predicate_arg(safek_issur, 2, mixture).
+predicate_arg(safek_issur, 3, madrega_type).
+predicate_arg(safek_issur, 4, safek_type).
+predicate_arg(encoded_method, 1, cooking_method_type).
+predicate_arg(unclassified_method, 1, mixture).
+predicate_arg(unclassified_method, 2, cooking_method_type).
+predicate_arg(unclassified_method, 3, world).
+predicate_arg(encoding_gap, 1, mixture).
+predicate_arg(encoding_gap, 2, cooking_method_type).
+predicate_arg(encoding_gap, 3, world).
+predicate_arg(blocked_limud, 1, food).
+predicate_arg(blocked_limud, 2, food).
+predicate_arg(blocked_limud, 3, food).
+predicate_arg(gezera, 1, mixture).
+predicate_arg(gezera, 2, food).
+predicate_arg(gezera_applicable, 1, mixture).
+predicate_arg(gezera_applicable, 2, food).
+predicate_arg(cooking_method_type, 1, cooking_method_type).
+predicate_arg(derech_class, 1, derech_class).
+predicate_arg(safek_type, 1, safek_type).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1234,6 +1311,25 @@ predicate_hebrew(derivation_step, "שלב_בשרשרת").
 predicate_hebrew(commentary_support, "תמיכת_פרשנות").
 predicate_hebrew(may_eat_dairy, "מותר_לאכול_חלבי").
 predicate_hebrew(rema_teeth_resolved, "שיניים_נפתרו_רמא").
+predicate_hebrew(tzonen_interaction, "אינטראקציה_צוננת").
+predicate_hebrew(cooking_method_of, "אופן_בישול_של").
+predicate_hebrew(unknown_cooking_method, "אופן_בישול_לא_ידוע").
+predicate_hebrew(vessel_used, "כלי_ששימש").
+predicate_hebrew(derech_bishul_class, "סיווג_דרך_בישול").
+predicate_hebrew(derech_bishul_safek, "ספק_דרך_בישול").
+predicate_hebrew(safek_applicability, "ספק_יישום").
+predicate_hebrew(is_bishul_act, "מעשה_בישול").
+predicate_hebrew(is_safek_bishul_act, "ספק_מעשה_בישול").
+predicate_hebrew(safek_issur, "ספק_איסור").
+predicate_hebrew(encoded_method, "שיטה_מקודדת").
+predicate_hebrew(unclassified_method, "שיטה_לא_מסווגת").
+predicate_hebrew(encoding_gap, "פער_קידוד").
+predicate_hebrew(blocked_limud, "לימוד_חסום").
+predicate_hebrew(gezera, "גזירה").
+predicate_hebrew(gezera_applicable, "גזירה_חלה").
+predicate_hebrew(cooking_method_type, "סוג_אופן_בישול").
+predicate_hebrew(derech_class, "סיווג_דרך").
+predicate_hebrew(safek_type, "סוג_ספק").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1330,6 +1426,13 @@ predicate_derived(base_may_eat_dairy).
 predicate_derived(chewing_requires_waiting).
 predicate_derived(may_eat_dairy).
 predicate_derived(rema_teeth_resolved).
+predicate_derived(tzonen_interaction).
+predicate_derived(is_bishul_act).
+predicate_derived(is_safek_bishul_act).
+predicate_derived(safek_issur).
+predicate_derived(unclassified_method).
+predicate_derived(encoding_gap).
+predicate_derived(gezera_applicable).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)
@@ -1362,6 +1465,10 @@ predicate_encoding_note(unknown, "First arg is attribute name, second is entity"
 predicate_encoding_note(derives, "Second arg is compound term (conclusion)").
 predicate_encoding_note(source, "Second arg is source identifier").
 predicate_encoding_note(potentially_forbidden_unknown, "Fifth arg is attribute name").
+predicate_encoding_note(derech_bishul_class, "Lives in asserts/holds — per-world classification").
+predicate_encoding_note(derech_bishul_safek, "Only textual safek lives on Method-level").
+predicate_encoding_note(blocked_limud, "Args: from(...), to(...), reason(...)").
+predicate_encoding_note(gezera, "Second arg is compound term reason").
 
 %% Ordering definitions
 %% ordering_def(SortName, OrderingLabel)
@@ -1387,10 +1494,11 @@ world_parent(sefardi_yo, mechaber).
 
 %% Interpretation metadata
 %% interpretation_source(Commentator, RuleId, SourceFile)
-interpretation_source(shach, r_bb_dag_sakana, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll").
-interpretation_source(shach, r_bitul_shishim, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll").
-interpretation_source(taz, r_bb_dag_sakana, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll").
-interpretation_source(taz, r_bitul_shishim, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll").
+interpretation_source(shach, r_bb_dag_sakana, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/дерех_бишуль/mistaber/dsl/interpretations/shach.hll").
+interpretation_source(shach, r_bitul_shishim, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/дерех_бишуль/mistaber/dsl/interpretations/shach.hll").
+interpretation_source(shita_rashba, r_bb_beheima_achiila, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/дерех_бишуль/mistaber/dsl/interpretations/shita_rashba.hll").
+interpretation_source(taz, r_bb_dag_sakana, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/дерех_бишуль/mistaber/dsl/interpretations/taz.hll").
+interpretation_source(taz, r_bitul_shishim, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/дерех_бишуль/mistaber/dsl/interpretations/taz.hll").
 
 %% Constraint definitions (manual -- see ontology/schema/)
 %% constraint_def/3 facts should be added to ontology/schema/constraints.lp
@@ -1435,3 +1543,6 @@ viz_hint(rationale_id, sort, color, "#eee").
 viz_hint(machloket_option_id, sort, color, "#eee").
 viz_hint(implication_type, sort, color, "#eee").
 viz_hint(resolution_type, sort, color, "#eee").
+viz_hint(cooking_method_type, sort, color, "#ffc").
+viz_hint(derech_class, sort, color, "#ffc").
+viz_hint(safek_type, sort, color, "#ffc").

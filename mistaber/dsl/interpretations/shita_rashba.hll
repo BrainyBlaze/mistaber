@@ -1,0 +1,58 @@
+% Shita Rashba (שיטת הרשב"א) — Interpretation on Mechaber
+%
+% R' Shlomo ben Aderet (Rashba), Torat HaBayit HaAroch 3:4:1
+%
+% Rashba AGREES with Tur/SA on scope of de-rabanan (bekhol inyan).
+% His contribution is:
+%   1. Explicit kli_sheni boundary for DE-ORAITA (כלי שני אינו מבשל)
+%   2. Identifies the mechanism: gezera (not just "issur de-rabanan")
+%   3. Provides ta'am: שמא יעלה באלפס ראשון
+%   4. Gives concrete example: אפילו בצונן
+%
+% The ta'am is an EXPLANATION of why chachamim enacted the gezera,
+% NOT a condition limiting when it applies. בכל ענין remains בכל ענין.
+
+@interprets(shita_rashba, mechaber)
+
+@encoding_note("ED-87-DB-003: Rashba agrees with bekhol inyan, adds ta'am (shema ya'ale) and mechanism (gezera). Does NOT restrict scope.")
+@encoding_note("ED-87-DB-004: Rashba adds kli_sheni = vadai_lo for de-oraita (Torat HaBayit: כלי שני אינו מבשל)")
+
+% ============================================================================
+% RASHBA: KLI SHENI BOUNDARY (de-oraita only)
+% ============================================================================
+
+% Rashba's chidush: kli sheni is NOT derech bishul for de-oraita purposes
+% Source: Torat HaBayit 3:4:1 —
+%   "אפילו לבשלו בכלי שני דבר תורה מותר לפי שאין כלי שני מבשל"
+%
+% This is a classification for DE-ORAITA level.
+% For de-rabanan, kli sheni is still assur (bekhol inyan from Tur).
+
+@interpretation(shita_rashba, r_bb_beheima_achiila, adds_condition, kli_sheni_not_bishul)
+    @makor([rashba_torat_habayit("3:4:1")])
+    @encoding_note("ED-87-DB-004: Rashba: כלי שני אינו מבשל — kli sheni is vadai_lo for derech bishul")
+
+asserts(shita_rashba, derech_bishul_class(kli_sheni, vadai_lo)).
+
+% Coverage: mark kli_sheni as encoded in Rashba's context
+asserts(shita_rashba, encoded_method(kli_sheni)).
+
+% ============================================================================
+% RASHBA: TA'AM DOCUMENTATION (rationale, not restriction)
+% ============================================================================
+
+% The ta'am explains WHY chachamim enacted bekhol inyan,
+% but does not limit WHEN it applies.
+%
+% גזרו חכמים שלא לאכול בשר עם חלב אפילו בצונן שמא יעלה באלפס ראשון
+%
+% "אפילו בצונן" = example of how broad bekhol inyan is
+% "שמא יעלה" = reason for the gezera, not condition of it
+
+@encoding_note("Rashba ta'am: shema ya'ale bealpas rishon. This is rationale for the gezera, not a condition limiting its application. De-rabanan applies bekhol inyan per both Tur and Rashba.")
+
+% ============================================================================
+% SHOW DIRECTIVES
+% ============================================================================
+
+@show(derech_bishul_class/2)

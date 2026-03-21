@@ -1,0 +1,169 @@
+reference: "YD 87 — Derech Bishul (concept)"
+session_id: "1b2cb103-e507-4b1f-980b-95ef4d8c129c"
+encoder: "agent"
+reviewer: "pending"
+date: "2026-03-20"
+
+decisions:
+  - id: "ED-87-DB-001"
+    type: event_identification
+    confidence: definitive
+    practical_impact: >
+      Determines how derech bishul enters the formal model.
+      Two independent functions, not one concept with two readings.
+      Definer controls de-oraita status, Limiter blocks specific limud.
+    question: >
+      What is the legally salient structure of derech bishul?
+    choice: >
+      Two independent functions operating on mixture (M):
+      (1) Definer — is_bishul_act(M, W) determines de-oraita act status (Rashba/BY source).
+      (2) Limiter — blocked_limud(from(bb), to(taamo_ke_ikaro_deoraita), ...)
+          blocks Abaye's derivation of ta'amo ke-ikaro from BB (Rava, Chullin 108a).
+      cooking_method is a property of mixture (M), not a separate event (E),
+      for compatibility with existing issur(Action, M, Madrega) signature.
+    rationale: >
+      Rava (Chullin 108a) uses derech bishul as a negative boundary on limud scope,
+      not as a definition. Rashba (Torat HaBayit 3:4:1) formulates positively:
+      "ein basar bechalav assur ela derech bishul". These are two different logical
+      functions operating at different levels. Existing codebase uses mixture(M)
+      throughout — introducing event(E) would break compatibility.
+    alternatives:
+      - approach: "Single unified predicate is_derech_bishul(Method, W)"
+        not_chosen_because: >
+          Conflates two logical levels: meta-condition (Rava) and
+          act definition (Rashba). Different predicate types needed.
+      - approach: "Event(E) wrapper over mixture"
+        not_chosen_because: >
+          Breaks compatibility with existing issur(Action, M, Madrega) signature
+          used in mechaber.hll and all corpus files.
+    sources:
+      - "chullin:108a:5"
+      - "rashba_torat_habayit:3:4:1"
+      - "sanhedrin:4b:16"
+    hll_refs: []
+
+  - id: "ED-87-DB-002"
+    type: feature_selection
+    confidence: definitive
+    practical_impact: >
+      Defines the vocabulary for classifying cooking methods and their
+      derech bishul status. Controls what physical features the solver
+      can reason about.
+    question: >
+      Which physical features enter the formal representation?
+    choice: >
+      New enums:
+      - cooking_method_type: [bishul_al_ha_esh, toldot_ha_esh, meusshan,
+        chamei_tverya, metugan, tzonein]
+      - derech_class: [vadai_ken, vadai_lo] (binary; safek is separate predicate)
+      - safek_type: [textual, factual, applicative] (three object levels)
+      Reuse existing: kli_status, temp_status (connect via derived rules).
+      toldot_ha_esh NOT in base — only per-world (no consensus).
+      All 6 methods are overridable per-world via additive Kripke mechanism.
+    rationale: >
+      cooking_method_type captures the primary axis from sources (Tur, Rambam,
+      Yerushalmi Nedarim 6:1). derech_class is binary because safek is not a
+      classification value but a statement about knowledge state (different
+      object level). Three safek types needed: textual lives on Method-level,
+      factual and applicative live on M-level (Event-level in semantic terms).
+      kli_status and temp_status already exist — connect, don't duplicate.
+    alternatives:
+      - approach: "Include safek as third value in derech_class"
+        not_chosen_because: >
+          Safek is a statement about knowledge, not a classification.
+          Different object level: textual=Method, factual=M, applicative=M+Rule.
+      - approach: "Separate maliach/kavush as cooking_method values"
+        not_chosen_because: >
+          Maliach/kavush have their own halachic equivalence logic
+          (maliach keroteiach, kavush kemevushal) — separate axis, not same enum.
+    sources:
+      - "yerushalmi_nedarim:6:1:4"
+      - "rambam_maachalot_asurot:9:6"
+      - "rashba_torat_habayit:3:4:1"
+    hll_refs: []
+
+  - id: "ED-87-DB-003"
+    type: category_assignment
+    confidence: probable
+    practical_impact: >
+      Determines whether Rashba's interpretation actually changes normative
+      outcomes or merely adds explanation. If done correctly, querying with
+      Rashba interpretation yields DIFFERENT results (no d_rabanan where
+      gezera inapplicable). If done wrong, Rashba is cosmetic.
+    question: >
+      How to classify the de-rabanan mechanism for non-derech-bishul cases?
+    choice: >
+      Tur/SA: Positive assertion issur(achiila, M, d_rabanan) bekhol inyan.
+      NOT derived from NOT-derech-bishul. Independent positive din.
+      Rashba: @interprets(shita_rashba, mechaber) with restricts_scope.
+      CRITICALLY: Rashba must OVERRIDE mechaber's flat d_rabanan rule,
+      not add alongside it. In interpretation context, r_tur_bekhol_inyan
+      is replaced by gezera(M, shema_yaale) with ta'am condition.
+      If ta'am inapplicable — no d_rabanan in Rashba interpretation.
+      Priorities engine: d_oraita subsumes d_rabanan.
+    rationale: >
+      Tur YD 87:1 says "midrabanan assur bekhol inyan" — blanket positive.
+      Rashba in Torat HaBayit derives d_rabanan from specific gezera
+      "shema ya'ale be-alpas rishon" — with ta'am. Beit Yosef 87:2
+      attributes principle to Rashba. If Rashba merely adds alongside,
+      the flat bekhol inyan covers everything and Rashba changes nothing.
+      Must use override mechanism so Rashba's interpretation actually
+      modifies operative scope of the rule.
+    alternatives:
+      - approach: "Rashba as parallel addition without override"
+        not_chosen_because: >
+          Flat d_rabanan bekhol inyan already covers all cases.
+          Adding gezera alongside changes nothing operationally.
+          Rashba must restrict, not supplement.
+      - approach: "Rashba as separate world (not interpretation)"
+        not_chosen_because: >
+          Rashba is not a posek with independent psak — he's interpreting
+          the mechanism behind the SA's rule. @interprets is the correct
+          semantic relationship. Separate world would multiply worlds
+          without benefit.
+    sources:
+      - "tur:yd:87:1"
+      - "rashba_torat_habayit:3:4:1"
+      - "beit_yosef:yd:87:2"
+    hll_refs: []
+
+  - id: "ED-87-DB-004"
+    type: boundary_case
+    confidence: definitive
+    practical_impact: >
+      Modifying existing mechaber.hll rules changes behavior of all
+      existing tests. Encoding_gap prevents false heter for unencoded
+      methods. Atomic package prevents dangerous intermediate states.
+    question: >
+      How to handle the boundary between encoded and unencoded cooking methods?
+    choice: >
+      ATOMIC PACKAGE (all in one step, no intermediate states):
+      1. Modify r_bb_beheima_achiila/bishul/hanaah in mechaber.hll —
+         add is_bishul_act(M, mechaber) condition
+      2. Introduce is_bishul_act(M, W) + cooking_method_of(M, Method) +
+         all new enums/sorts/declares
+      3. Introduce encoded_method(Method) + encoding_gap(M, Method, W) —
+         unclassified method is NOT heter, NOT issur, but "model incomplete"
+      4. ONLY THEN introduce @interprets for Rashba
+      Rashba override must replace mechaber's flat d_rabanan, not sit alongside.
+    rationale: >
+      Between steps there must be no state where mechaber rules fire
+      without cooking method check (step 1 depends on step 2).
+      encoding_gap prevents CWA from treating unencoded methods as mutar.
+      Rashba interpretation depends on mechaber rules being correctly
+      structured first — otherwise restricts_scope has nothing to restrict.
+    alternatives:
+      - approach: "New corpus file with override, don't touch mechaber.hll"
+        not_chosen_because: >
+          Override mechanism is more complex and less transparent than
+          direct modification. Also, the original rule without cooking
+          method check is architecturally incomplete — should be fixed
+          at source.
+      - approach: "Modify mechaber without encoding_gap"
+        not_chosen_because: >
+          Silence on unencoded methods becomes indistinguishable from
+          heter. Dangerous: "not encoded" ≠ "permitted".
+    sources:
+      - "sa:yd:87:1"
+      - "rashba_torat_habayit:3:4:1"
+    hll_refs: []

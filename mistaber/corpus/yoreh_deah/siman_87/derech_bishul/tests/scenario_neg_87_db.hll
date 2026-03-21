@@ -1,0 +1,23 @@
+%% scenario_neg_87_db.hll — Negative test: tzonein should NOT produce d_oraita
+%% Tests that cold mixing only gets d_rabanan (bekhol inyan), not d_oraita
+
+%% Setup facts
+is_food(beef). food_cat(beef, beheima). food_type(beef, basar). food_type(beef, beheima).
+is_food(milk). food_cat(milk, chalav). food_type(milk, chalav).
+mixture(m_neg). contains(m_neg, beef). contains(m_neg, milk).
+cooking_method_of(m_neg, tzonein).
+
+%% Policy
+config_policy(shiur_system, rav_chaim_naeh).
+config_policy(safek_issur, strict).
+
+%% Expected in mechaber:
+%%   asserts(mechaber, issur(achiila, m_neg, d_rabanan))  — from bekhol inyan
+%%   NOT asserts(mechaber, issur(achiila, m_neg, d_oraita)) — tzonein = vadai_lo
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_bishul_act/2)
+@show(is_safek_bishul_act/3)
+@show(derech_bishul_class/2)
+@show(gezera_applicable/2)

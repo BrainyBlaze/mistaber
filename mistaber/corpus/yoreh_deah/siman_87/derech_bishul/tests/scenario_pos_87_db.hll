@@ -1,0 +1,24 @@
+%% scenario_pos_87_db.hll — Positive tests for YD 87 Derech Bishul
+%% Tests that bishul_al_ha_esh produces d_oraita issur in mechaber world
+
+%% Setup facts
+is_food(beef). food_cat(beef, beheima). food_type(beef, basar). food_type(beef, beheima).
+is_food(milk). food_cat(milk, chalav). food_type(milk, chalav).
+mixture(m_pos). contains(m_pos, beef). contains(m_pos, milk).
+cooking_method_of(m_pos, bishul_al_ha_esh).
+
+%% Policy (required by engine/policy.hll)
+config_policy(shiur_system, rav_chaim_naeh).
+config_policy(safek_issur, strict).
+
+%% Expected:
+%%   asserts(mechaber, issur(achiila, m_pos, d_oraita))
+%%   asserts(mechaber, issur(bishul, m_pos, d_oraita))
+%%   asserts(mechaber, issur(hanaah, m_pos, d_oraita))
+%%   is_bishul_act(m_pos, mechaber)
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_bishul_act/2)
+@show(is_beheima_chalav_mixture/1)
+@show(derech_bishul_class/2)

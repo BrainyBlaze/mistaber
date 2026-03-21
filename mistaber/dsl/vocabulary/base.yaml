@@ -113,6 +113,15 @@ sorts:
 - name: resolution_type
   domain: meta
   description: How a practical ruling resolves between rationales
+- name: cooking_method_type
+  domain: classification
+  description: Method of combining basar and chalav (אופן בישול)
+- name: derech_class
+  domain: classification
+  description: Classification of cooking method as derech bishul (סיווג דרך בישול)
+- name: safek_type
+  domain: classification
+  description: Type of halachic uncertainty (סוג ספק)
 predicates:
 - name: has_contents
   arity: 1
@@ -2322,6 +2331,169 @@ predicates:
   english: Rema's meat-between-teeth requirement resolved
   cwa: true
   derived: true
+- name: tzonen_interaction
+  arity: 1
+  signature:
+  - mixture
+  hebrew: אינטראקציה_צוננת
+  english: Mixture created via cold interaction
+  cwa: true
+  derived: true
+- name: cooking_method_of
+  arity: 2
+  signature:
+  - mixture
+  - cooking_method_type
+  hebrew: אופן_בישול_של
+  english: Cooking method used to create mixture
+  cwa: true
+- name: unknown_cooking_method
+  arity: 1
+  signature:
+  - mixture
+  hebrew: אופן_בישול_לא_ידוע
+  english: Cooking method of mixture is unknown
+  cwa: true
+- name: vessel_used
+  arity: 2
+  signature:
+  - mixture
+  - kli_status
+  hebrew: כלי_ששימש
+  english: Vessel type used for mixture
+  cwa: true
+- name: derech_bishul_class
+  arity: 2
+  signature:
+  - cooking_method_type
+  - derech_class
+  hebrew: סיווג_דרך_בישול
+  english: Whether method qualifies as derech bishul
+  cwa: true
+  note: Lives in asserts/holds — per-world classification
+- name: derech_bishul_safek
+  arity: 2
+  signature:
+  - cooking_method_type
+  - safek_type
+  hebrew: ספק_דרך_בישול
+  english: Textual uncertainty whether method is derech bishul
+  cwa: true
+  note: Only textual safek lives on Method-level
+- name: safek_applicability
+  arity: 2
+  signature:
+  - mixture
+  - rule_id
+  hebrew: ספק_יישום
+  english: Uncertainty whether rule applies to specific case
+  cwa: true
+- name: is_bishul_act
+  arity: 2
+  signature:
+  - mixture
+  - world
+  hebrew: מעשה_בישול
+  english: Mixture created via definite derech bishul in world
+  cwa: true
+  derived: true
+- name: is_safek_bishul_act
+  arity: 3
+  signature:
+  - mixture
+  - safek_type
+  - world
+  hebrew: ספק_מעשה_בישול
+  english: Mixture has safek on derech bishul status
+  cwa: true
+  derived: true
+- name: safek_issur
+  arity: 4
+  signature:
+  - action_type
+  - mixture
+  - madrega_type
+  - safek_type
+  hebrew: ספק_איסור
+  english: Doubtful prohibition with typed uncertainty
+  cwa: true
+  derived: true
+- name: encoded_method
+  arity: 1
+  signature:
+  - cooking_method_type
+  hebrew: שיטה_מקודדת
+  english: Cooking method has been encoded in the system
+  cwa: true
+- name: unclassified_method
+  arity: 3
+  signature:
+  - mixture
+  - cooking_method_type
+  - world
+  hebrew: שיטה_לא_מסווגת
+  english: Method not yet classified in world
+  cwa: true
+  derived: true
+- name: encoding_gap
+  arity: 3
+  signature:
+  - mixture
+  - cooking_method_type
+  - world
+  hebrew: פער_קידוד
+  english: Encoding gap detected — not heter, not issur
+  cwa: true
+  derived: true
+- name: blocked_limud
+  arity: 3
+  signature:
+  - food
+  - food
+  - food
+  hebrew: לימוד_חסום
+  english: Blocked derivation path
+  cwa: true
+  note: 'Args: from(...), to(...), reason(...)'
+- name: gezera
+  arity: 2
+  signature:
+  - mixture
+  - food
+  hebrew: גזירה
+  english: Rabbinic decree applied to mixture
+  cwa: true
+  note: Second arg is compound term reason
+- name: gezera_applicable
+  arity: 2
+  signature:
+  - mixture
+  - food
+  hebrew: גזירה_חלה
+  english: Gezera is applicable to this mixture
+  cwa: true
+  derived: true
+- name: cooking_method_type
+  arity: 1
+  signature:
+  - cooking_method_type
+  hebrew: סוג_אופן_בישול
+  english: Cooking method type enum member
+  cwa: true
+- name: derech_class
+  arity: 1
+  signature:
+  - derech_class
+  hebrew: סיווג_דרך
+  english: Derech class enum member
+  cwa: true
+- name: safek_type
+  arity: 1
+  signature:
+  - safek_type
+  hebrew: סוג_ספק
+  english: Safek type enum member
+  cwa: true
 enumerations:
   food_category:
   - maakhal
@@ -2419,6 +2591,20 @@ enumerations:
   waiting_mode_value:
   - time_based
   - meal_based
+  cooking_method_type:
+  - bishul_al_ha_esh
+  - toldot_ha_esh
+  - meusshan
+  - chamei_tverya
+  - metugan
+  - tzonein
+  derech_class:
+  - vadai_ken
+  - vadai_lo
+  safek_type:
+  - textual
+  - factual
+  - applicative
 metadata: {}
 worlds:
 - name: ashk_ah
@@ -2447,19 +2633,26 @@ interpretations:
   - rule: r_bb_dag_sakana
     type: adds_condition
     condition: cooked_together
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll
+    source_file: /app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/дерех_бишуль/mistaber/dsl/interpretations/shach.hll
   - rule: r_bitul_shishim
     type: adds_condition
     condition: not_noten_taam_lifgam
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll
+    source_file: /app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/дерех_бишуль/mistaber/dsl/interpretations/shach.hll
+- commentator: shita_rashba
+  interprets: mechaber
+  rules:
+  - rule: r_bb_beheima_achiila
+    type: adds_condition
+    condition: kli_sheni_not_bishul
+    source_file: /app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/дерех_бишуль/mistaber/dsl/interpretations/shita_rashba.hll
 - commentator: taz
   interprets: mechaber
   rules:
   - rule: r_bb_dag_sakana
     type: removes_condition
     condition: sakana
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll
+    source_file: /app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/дерех_бишуль/mistaber/dsl/interpretations/taz.hll
   - rule: r_bitul_shishim
     type: expands_scope
     condition: hefsed_merubeh
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll
+    source_file: /app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/дерех_бишуль/mistaber/dsl/interpretations/taz.hll

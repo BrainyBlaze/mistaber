@@ -1,0 +1,41 @@
+graph TD
+    TORAH["Torah: לא תבשל גדי x3<br/>Shemot 23:19, 34:26<br/>Devarim 14:21"]
+
+    CHULLIN108["Chullin 108a:5<br/>Rava: דרך בישול אסרה תורה<br/><i>Limiter: blocks taamo ke-ikaro limud</i>"]
+    CHULLIN115["Chullin 115b:6<br/>Beit R' Yishmael: 3x lo tevashel<br/><i>Structure: achila/hana'ah/bishul</i>"]
+    SANHEDRIN["Sanhedrin 4b:16<br/>Rav Acha: דרך בישול<br/><i>Why chalav not chelev</i>"]
+    YERUSHALMI["Yerushalmi Nedarim 6:1:4<br/>Be'ayot: meusshan, chamei tverya,<br/>metugan, bishulei goyim, shabbat, bb<br/><i>ALL UNRESOLVED</i>"]
+    MISHNAH_NED["Mishnah Nedarim 6:1<br/>הנודר מן המבושל<br/>מותר בצלי ובשלוק"]
+
+    RAMBAM["Rambam MA 9:6<br/>המעושן והמבושל בחמי טבריא<br/>אין לוקין עליו<br/><i>Negative cases</i>"]
+    MAGGID["Maggid Mishneh on 9:6<br/>meusshan = be'aya Yerushalmi<br/>chamei tverya = shave le-meusshan"]
+    RASHBA["Rashba, Torat HaBayit 3:4:1<br/>אין בב אסור אלא דרך בישול<br/>+ כלי שני boundary<br/>+ גזרה שמא יעלה<br/><i>DEFINER function</i>"]
+
+    TUR["Tur YD 87:1<br/>שאינו אסור אלא דרך בישול<br/>מדרבנן אסור בכל ענין<br/><i>Codification + blanket d_rabanan</i>"]
+    BY2["Beit Yosef 87:2<br/>כ״כ הרשב״א בת״ה<br/><i>Attributes to Rashba</i>"]
+    BY6["Beit Yosef 87:6<br/>Analysis of Rambam cases<br/>via Maggid Mishneh"]
+    SA["SA YD 87:1<br/>Lashon of Tur codified<br/><i>Operative halacha</i>"]
+
+    TORAH --> CHULLIN108
+    TORAH --> CHULLIN115
+    TORAH --> SANHEDRIN
+    MISHNAH_NED --> YERUSHALMI
+    CHULLIN108 --> RASHBA
+    CHULLIN115 --> RASHBA
+    YERUSHALMI --> RAMBAM
+    YERUSHALMI --> MAGGID
+    RAMBAM --> MAGGID
+    RASHBA --> TUR
+    MAGGID --> BY6
+    TUR --> BY2
+    RASHBA --> BY2
+    TUR --> SA
+    BY2 --> SA
+    BY6 --> SA
+
+    style TORAH fill:#f9f,stroke:#333
+    style CHULLIN108 fill:#bbf,stroke:#333
+    style YERUSHALMI fill:#fbb,stroke:#333
+    style RASHBA fill:#bfb,stroke:#333
+    style TUR fill:#fbf,stroke:#333
+    style SA fill:#ff9,stroke:#333

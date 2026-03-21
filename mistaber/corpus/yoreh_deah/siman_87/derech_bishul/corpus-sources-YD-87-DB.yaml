@@ -1,0 +1,133 @@
+reference: "YD 87 — Derech Bishul"
+fetched_at: "2026-03-20"
+
+primary:
+  hebrew: >
+    והוציא איסור אכילה בלשון בישול לומר שאינו אסור מן התורה אלא דרך בישול
+    אבל מדרבנן אסור בכל ענין
+  english: >
+    The Torah expressed the prohibition of eating in the language of cooking,
+    to say that it is not forbidden by Torah law except through derech bishul
+    (the manner of cooking), but by rabbinic law it is forbidden in every manner.
+  source: "Tur, Yoreh Deah 87:1"
+
+statements:
+  - id: s1
+    type: PRINCIPLE
+    text_he: "שאינו אסור מן התורה אלא דרך בישול"
+    text_en: "Not forbidden de-oraita except derech bishul"
+    source_level: rishonim
+    conditions: [requires_derech_bishul]
+
+  - id: s2
+    type: DERABANAN
+    text_he: "מדרבנן אסור בכל ענין"
+    text_en: "De-rabanan forbidden in every manner"
+    source_level: rishonim
+    conditions: []
+
+  - id: s3
+    type: LIMITER
+    text_he: "דרך בישול אסרה תורה"
+    text_en: "The Torah forbade in the manner of cooking"
+    source_level: gemara
+    context: "Blocks Abaye's limud of taamo ke-ikaro from BB"
+
+  - id: s4
+    type: NEGATIVE_CASE
+    text_he: "המעושן והמבושל בחמי טבריא — אין לוקין עליו"
+    text_en: "Smoked and cooked in hot springs of Tiberias — no lashes"
+    source_level: gemara_rishonim
+    note: "Rambam 9:6. ein lokin has two possible readings."
+
+  - id: s5
+    type: BOUNDARY
+    text_he: "אפילו לבשלו בכלי שני דבר תורה מותר לפי שאין כלי שני מבשל"
+    text_en: "Even cooking in kli sheni is mutar de-oraita because kli sheni doesn't cook"
+    source_level: rishonim
+    posek_specific: rashba
+
+  - id: s6
+    type: GEZERA
+    text_he: "גזרה שמא יעלה באלפס ראשון"
+    text_en: "Decree lest one come to cook in a primary vessel"
+    source_level: gemara_rishonim
+    posek_specific: rashba
+
+commentaries:
+  rashba_torat_habayit:
+    - location: "Third House, Fourth Gate 1"
+      type: FOUNDATIONAL
+      content: >
+        First positive formulation of derech bishul principle.
+        Adds kli sheni boundary. De-rabanan via specific gezera.
+  maggid_mishneh:
+    - location: "on Rambam Ma'achalot Asurot 9:6"
+      type: CLARIFICATION
+      content: >
+        Meusshan = be'aya in Yerushalmi Nedarim ch. 6.
+        Chamei tverya = same status as meusshan.
+  beit_yosef:
+    - location: "YD 87:2"
+      type: ATTRIBUTION
+      content: "Attributes Tur's formulation to Rashba in Torat HaBayit"
+    - location: "YD 87:6"
+      type: ANALYSIS
+      content: "Detailed analysis of Rambam's cases via Maggid Mishneh"
+
+derivation_chain:
+  - level: 0
+    source: "SA YD 87:1"
+    ref: "Shulchan Arukh, Yoreh De'ah 87:1"
+  - level: 1
+    source: "Tur YD 87:1"
+    ref: "Tur, Yoreh Deah 87:1"
+  - level: 2
+    source: "Rashba, Torat HaBayit"
+    ref: "Torat HaBayit HaAroch, Third House, Fourth Gate 1"
+  - level: 3a
+    source: "Rava (Chullin 108a)"
+    ref: "Chullin 108a:5"
+    role: "limiter"
+  - level: 3b
+    source: "Beit R' Yishmael (Chullin 115b)"
+    ref: "Chullin 115b:6"
+    role: "three_lo_tevashel"
+  - level: 3c
+    source: "Yerushalmi Nedarim 6:1"
+    ref: "Jerusalem Talmud Nedarim 6:1:4"
+    role: "beyayot_on_methods"
+  - level: 4
+    source: "Torah: lo tevashel gedi x3"
+    ref: "Shemot 23:19, 34:26, Devarim 14:21"
+
+machloket:
+  - id: m1
+    topic: "mechanism_of_derabanan"
+    position_a:
+      authority: tur
+      ruling: "bekhol inyan — absolute blanket"
+      source: "Tur YD 87:1"
+    position_b:
+      authority: rashba
+      ruling: "gezera shema ya'ale — with ta'am, can be inapplicable"
+      source: "Torat HaBayit 3:4:1"
+    practical_difference: >
+      Where ta'am of gezera doesn't apply:
+      Tur = still de-rabanan, Rashba = mutar.
+
+  - id: m2
+    topic: "kli_sheni_classification"
+    position_a:
+      authority: rashba
+      ruling: "vadai_lo — kli sheni eino mevashel"
+      source: "Torat HaBayit 3:4:1"
+    position_b:
+      authority: mechaber_default
+      ruling: "unclassified — not addressed"
+      source: "SA YD 87:1 (silence)"
+    practical_difference: >
+      Rashba: kli sheni = de-oraita mutar.
+      Without Rashba interpretation: encoding_gap.
+
+encoding_decisions_file: "encoding-decisions-YD-87-DB.yaml"

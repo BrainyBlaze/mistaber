@@ -1,0 +1,188 @@
+% Yoreh Deah Siman 87: Derech Bishul (דרך בישול)
+%
+% Conceptual encoding of "derech bishul" as a condition for de-oraita
+% status of basar bechalav. Two independent functions:
+%   (1) Definer — determines de-oraita act status (Rashba/BY)
+%   (2) Limiter — blocks specific limud from BB (Rava)
+%
+% Sources: Chullin 108a, 115b; Sanhedrin 4b; Yerushalmi Nedarim 6:1;
+%          Rashba Torat HaBayit 3:4:1; Tur YD 87:1; Rambam MA 9:6
+
+@encoding_note("ED-87-DB-001: Two independent functions on M — Definer (Rashba) + Limiter (Rava). cooking_method = property of mixture.")
+@encoding_note("ED-87-DB-002: cooking_method_type 6 values, derech_class binary, safek_type 3 levels. toldot_ha_esh NOT in base.")
+
+% ============================================================================
+% PREDICATE DECLARATIONS
+% ============================================================================
+
+@declare(cooking_method_of, [mixture, cooking_method_type], hebrew="אופן_בישול_של", english="Cooking method used to create mixture", cwa=true)
+@declare(unknown_cooking_method, [mixture], hebrew="אופן_בישול_לא_ידוע", english="Cooking method of mixture is unknown", cwa=true)
+@declare(vessel_used, [mixture, kli_status], hebrew="כלי_ששימש", english="Vessel type used for mixture", cwa=true)
+@declare(derech_bishul_class, [cooking_method_type, derech_class], hebrew="סיווג_דרך_בישול", english="Whether method qualifies as derech bishul", cwa=true, note="Lives in asserts/holds — per-world classification")
+@declare(derech_bishul_safek, [cooking_method_type, safek_type], hebrew="ספק_דרך_בישול", english="Textual uncertainty whether method is derech bishul", cwa=true, note="Only textual safek lives on Method-level")
+@declare(safek_applicability, [mixture, rule_id], hebrew="ספק_יישום", english="Uncertainty whether rule applies to specific case", cwa=true)
+@declare(is_bishul_act, [mixture, world], hebrew="מעשה_בישול", english="Mixture created via definite derech bishul in world", cwa=true, derived=true)
+@declare(is_safek_bishul_act, [mixture, safek_type, world], hebrew="ספק_מעשה_בישול", english="Mixture has safek on derech bishul status", cwa=true, derived=true)
+@declare(safek_issur, [action_type, mixture, madrega_type, safek_type], hebrew="ספק_איסור", english="Doubtful prohibition with typed uncertainty", cwa=true, derived=true)
+@declare(encoded_method, [cooking_method_type], hebrew="שיטה_מקודדת", english="Cooking method has been encoded in the system", cwa=true)
+@declare(unclassified_method, [mixture, cooking_method_type, world], hebrew="שיטה_לא_מסווגת", english="Method not yet classified in world", cwa=true, derived=true)
+@declare(encoding_gap, [mixture, cooking_method_type, world], hebrew="פער_קידוד", english="Encoding gap detected — not heter, not issur", cwa=true, derived=true)
+@declare(blocked_limud, [food, food, food], hebrew="לימוד_חסום", english="Blocked derivation path", cwa=true, note="Args: from(...), to(...), reason(...)")
+@declare(gezera, [mixture, food], hebrew="גזירה", english="Rabbinic decree applied to mixture", cwa=true, note="Second arg is compound term reason")
+@declare(gezera_applicable, [mixture, food], hebrew="גזירה_חלה", english="Gezera is applicable to this mixture", cwa=true, derived=true)
+
+% Enum membership predicates (arity-1 sort membership facts)
+@declare(cooking_method_type, [cooking_method_type], hebrew="סוג_אופן_בישול", english="Cooking method type enum member", cwa=true)
+@declare(derech_class, [derech_class], hebrew="סיווג_דרך", english="Derech class enum member", cwa=true)
+@declare(safek_type, [safek_type], hebrew="סוג_ספק", english="Safek type enum member", cwa=true)
+
+% ============================================================================
+% ENUM MEMBERSHIP FACTS
+% ============================================================================
+
+cooking_method_type(bishul_al_ha_esh).
+cooking_method_type(toldot_ha_esh).
+cooking_method_type(meusshan).
+cooking_method_type(chamei_tverya).
+cooking_method_type(metugan).
+cooking_method_type(tzonein).
+
+derech_class(vadai_ken).
+derech_class(vadai_lo).
+
+safek_type(textual).
+safek_type(factual).
+safek_type(applicative).
+
+% ============================================================================
+% LEVEL 1: BASE WORLD CLASSIFICATION (inherited by all via accessible)
+% ============================================================================
+
+@encoding_note("ED-87-DB-002: Base consensus. bishul_al_ha_esh = vadai_ken, tzonein = vadai_lo.")
+
+asserts(base, derech_bishul_class(bishul_al_ha_esh, vadai_ken)).
+asserts(base, derech_bishul_class(tzonein, vadai_lo)).
+asserts(base, derech_bishul_safek(meusshan, textual)).
+asserts(base, derech_bishul_safek(chamei_tverya, textual)).
+% metugan: NOT in base — no direct makor for BB (be'aya in Yerushalmi is about nedarim only)
+% If a posek classifies it, goes in their world file.
+
+% toldot_ha_esh NOT in base — no consensus. Per-world only.
+
+% ============================================================================
+% COVERAGE TRACKING
+% ============================================================================
+
+@encoding_note("ED-87-DB-004: Coverage tracking — distinguish not-encoded from permitted")
+
+encoded_method(bishul_al_ha_esh).
+encoded_method(tzonein).
+encoded_method(meusshan).
+encoded_method(chamei_tverya).
+% metugan: not encoded in base (no direct BB makor)
+
+% ============================================================================
+% LEVEL 2: DEFINITION OF ACT (derived, per-world)
+% ============================================================================
+
+@encoding_note("ED-87-DB-001: Definer function — is_bishul_act determines de-oraita status")
+
+is_bishul_act(M, W) :-
+    cooking_method_of(M, Method),
+    holds(derech_bishul_class(Method, vadai_ken), W).
+
+is_safek_bishul_act(M, textual, W) :-
+    cooking_method_of(M, Method),
+    holds(derech_bishul_safek(Method, textual), W).
+
+is_safek_bishul_act(M, factual, W) :-
+    requires_bb_evaluation(M),
+    unknown_cooking_method(M),
+    world(W).
+
+is_safek_bishul_act(M, applicative, W) :-
+    cooking_method_of(M, Method),
+    holds(safek_applicability(M, _), W).
+
+% ============================================================================
+% GAP DETECTION
+% ============================================================================
+
+% NOTE: negation on holds/2 (OWA) is intentional here — this detects
+% ABSENCE of classification, which is the gap we want to find.
+% safe_negation justified: if no world has classified a method,
+% that IS the gap condition we're detecting.
+unclassified_method(M, Method, W) :-
+    cooking_method_of(M, Method),
+    requires_bb_evaluation(M),
+    world(W),
+    not holds(derech_bishul_class(Method, _), W),
+    not holds(derech_bishul_safek(Method, _), W).
+
+encoding_gap(M, Method, W) :-
+    unclassified_method(M, Method, W).
+
+% ============================================================================
+% LEVEL 3: LIMITER (Rava, world-neutral)
+% ============================================================================
+
+@encoding_note("ED-87-DB-001: Limiter — Rava blocks Abaye taamo ke-ikaro limud from BB")
+
+blocked_limud(
+    from(basar_bechalav),
+    to(taamo_ke_ikaro_deoraita),
+    reason(noten_taam_consequence_of_derech_bishul)
+).
+
+% ============================================================================
+% LEVEL 4: SAFEK ISSUR
+% ============================================================================
+
+asserts(W, safek_issur(Action, M, d_oraita, ST)) :-
+    requires_bb_evaluation(M),
+    is_beheima_chalav_mixture(M),
+    is_safek_bishul_act(M, ST, W),
+    issur_type_bb(Action),
+    world(W).
+
+% ============================================================================
+% LEVEL 4: DE-RABANAN — Tur positive bekhol inyan
+% ============================================================================
+
+@encoding_note("ED-87-DB-003: Tur d_rabanan is POSITIVE, NOT from NOT. Rashba AGREES with bekhol inyan, adds ta'am (shema ya'ale) as rationale, not restriction.")
+
+@rule(r_tur_bekhol_inyan_achiila)
+@makor([tur("yd:87:1")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(achiila, M, d_rabanan)) :-
+    is_beheima_chalav_mixture(M).
+
+@rule(r_tur_bekhol_inyan_bishul)
+@makor([tur("yd:87:1")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(bishul, M, d_rabanan)) :-
+    is_beheima_chalav_mixture(M).
+
+@rule(r_tur_bekhol_inyan_hanaah)
+@makor([tur("yd:87:1")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(hanaah, M, d_rabanan)) :-
+    is_beheima_chalav_mixture(M).
+
+% ============================================================================
+% NOTE: gezera_applicable removed — Rashba agrees with bekhol inyan,
+% ta'am (shema ya'ale) is rationale, not condition. See shita_rashba.hll.
+% ============================================================================
+
+% ============================================================================
+% SHOW DIRECTIVES
+% ============================================================================
+
+@show(cooking_method_of/2)
+@show(derech_bishul_class/2)
+@show(derech_bishul_safek/2)
+@show(is_bishul_act/2)
+@show(is_safek_bishul_act/3)
+@show(safek_issur/4)
+@show(encoding_gap/3)
+@show(blocked_limud/3)
