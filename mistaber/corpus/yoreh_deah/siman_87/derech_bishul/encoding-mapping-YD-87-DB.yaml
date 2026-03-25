@@ -1,0 +1,122 @@
+reference: "YD 87 — Derech Bishul"
+encoded_at: "2026-03-21"
+
+mappings:
+  # Level 0: Physical predicates
+  - statement_id: s1
+    statement: "Derech bishul as condition — cooking method is property of mixture"
+    rule_ids: []
+    predicates: ["cooking_method_of/2", "unknown_cooking_method/1", "vessel_used/2"]
+    file: "dsl/corpus/yd_87/derech_bishul.hll"
+    notes: "Physical layer — scenario facts, no normative content"
+
+  # Level 1: Classification in base world
+  - statement_id: s2
+    statement: "bishul_al_ha_esh = vadai derech bishul (consensus)"
+    rule_ids: []
+    predicates: ["derech_bishul_class/2"]
+    world: base
+    file: "dsl/corpus/yd_87/derech_bishul.hll"
+    notes: "asserts(base, derech_bishul_class(bishul_al_ha_esh, vadai_ken))"
+
+  - statement_id: s3
+    statement: "tzonein = vadai NOT derech bishul (consensus)"
+    rule_ids: []
+    predicates: ["derech_bishul_class/2"]
+    world: base
+    file: "dsl/corpus/yd_87/derech_bishul.hll"
+    notes: "asserts(base, derech_bishul_class(tzonein, vadai_lo))"
+
+  - statement_id: s4
+    statement: "meusshan = textual safek (Yerushalmi Nedarim 6:1 be'aya)"
+    rule_ids: []
+    predicates: ["derech_bishul_safek/2"]
+    world: base
+    file: "dsl/corpus/yd_87/derech_bishul.hll"
+    notes: "asserts(base, derech_bishul_safek(meusshan, textual))"
+
+  - statement_id: s5
+    statement: "chamei_tverya = textual safek (via Maggid Mishneh)"
+    rule_ids: []
+    predicates: ["derech_bishul_safek/2"]
+    world: base
+    file: "dsl/corpus/yd_87/derech_bishul.hll"
+    notes: "asserts(base, derech_bishul_safek(chamei_tverya, textual))"
+
+  # Level 2: Derived act definition
+  - statement_id: s6
+    statement: "Mixture is bishul act if cooking method = vadai_ken in world W"
+    rule_ids: []
+    predicates: ["is_bishul_act/2"]
+    file: "dsl/corpus/yd_87/derech_bishul.hll"
+    notes: "Definer function (Rashba). Derived from cooking_method_of + holds(derech_bishul_class)"
+
+  - statement_id: s7
+    statement: "Safek bishul act — textual, factual, applicative"
+    rule_ids: []
+    predicates: ["is_safek_bishul_act/3"]
+    file: "dsl/corpus/yd_87/derech_bishul.hll"
+    notes: "Three separate rules for three safek types at different object levels"
+
+  # Level 3: Limiter
+  - statement_id: s8
+    statement: "Rava: cannot derive taamo ke-ikaro de-oraita from BB"
+    rule_ids: ["r_rava_limiter_taam_keikkar"]
+    predicates: ["blocked_limud/3"]
+    file: "dsl/corpus/yd_87/derech_bishul.hll"
+    notes: "Limiter function (Rava, Chullin 108a). Blocks Abaye's specific limud."
+    makor: ["chullin:108a:5", "sanhedrin:4b:16"]
+
+  # Level 4: Mechaber modification
+  - statement_id: s9
+    statement: "De-oraita issur for beheima+chalav requires is_bishul_act"
+    rule_ids: ["r_bb_beheima_achiila", "r_bb_beheima_bishul", "r_bb_beheima_hanaah"]
+    predicates: ["issur/3"]
+    world: mechaber
+    file: "dsl/worlds/mechaber.hll"
+    notes: "MODIFIED existing rules — added is_bishul_act(M, mechaber) condition"
+    makor: ["sa:yd:87:1"]
+
+  # Level 4: Tur bekhol inyan
+  - statement_id: s10
+    statement: "Tur: de-rabanan bekhol inyan — positive, independent din"
+    rule_ids: ["r_tur_bekhol_inyan_achiila", "r_tur_bekhol_inyan_bishul", "r_tur_bekhol_inyan_hanaah"]
+    predicates: ["issur/3"]
+    world: mechaber
+    file: "dsl/corpus/yd_87/derech_bishul.hll"
+    notes: "NOT derived from NOT. Positive assertion. De-oraita subsumes via priorities."
+    makor: ["tur:yd:87:1"]
+
+  # Level 4: Safek issur
+  - statement_id: s11
+    statement: "Safek de-oraita for meusshan/chamei_tverya/unknown method"
+    rule_ids: []
+    predicates: ["safek_issur/4"]
+    file: "dsl/corpus/yd_87/derech_bishul.hll"
+    notes: "Marker only — connection to safek engine is future scope"
+
+  # Rashba interpretation
+  - statement_id: s12
+    statement: "Rashba: kli_sheni = vadai_lo for de-oraita"
+    rule_ids: []
+    predicates: ["derech_bishul_class/2"]
+    world: shita_rashba
+    file: "dsl/interpretations/shita_rashba.hll"
+    notes: "Rashba's chidush via @interprets. Only for de-oraita level."
+    makor: ["rashba_torat_habayit:3:4:1"]
+
+  - statement_id: s13
+    statement: "Rashba agrees with bekhol inyan, adds ta'am documentation"
+    rule_ids: []
+    predicates: []
+    world: shita_rashba
+    file: "dsl/interpretations/shita_rashba.hll"
+    notes: "No override on d_rabanan. Ta'am (shema ya'ale) is rationale, not restriction."
+
+  # Meta: coverage tracking
+  - statement_id: s14
+    statement: "Encoding gap detection for unclassified methods"
+    rule_ids: []
+    predicates: ["encoded_method/1", "unclassified_method/3", "encoding_gap/3"]
+    file: "dsl/corpus/yd_87/derech_bishul.hll"
+    notes: "Safety mechanism: unclassified ≠ heter. Prevents false mutar from incomplete encoding."
