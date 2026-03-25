@@ -1491,6 +1491,8 @@ world_def(rema).
 world_parent(rema, base).
 world_def(sefardi_yo).
 world_parent(sefardi_yo, mechaber).
+world_def(shita_rashba).
+world_parent(shita_rashba, mechaber).
 
 %% Interpretation metadata
 %% interpretation_source(Commentator, RuleId, SourceFile)

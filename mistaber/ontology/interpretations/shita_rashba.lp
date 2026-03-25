@@ -8,6 +8,10 @@
 
 % Encoding note: Rashba ta'am: shema ya'ale bealpas rishon. This is rationale for the gezera, not a condition limiting its application. De-rabanan applies bekhol inyan per both Tur and Rashba.
 
+% World definition: shita_rashba
+world(shita_rashba).
+accessible(shita_rashba, mechaber).
+
 interprets(shita_rashba, mechaber).
 adds_condition(shita_rashba, r_bb_beheima_achiila, kli_sheni_not_bishul).
 makor(interpretation(shita_rashba, r_bb_beheima_achiila), rashba_torat_habayit("3:4:1")).

@@ -50,6 +50,9 @@ encoded_method(tzonein).
 encoded_method(meusshan).
 encoded_method(chamei_tverya).
 blocked_limud(from(basar_bechalav), to(taamo_ke_ikaro_deoraita), reason(noten_taam_consequence_of_derech_bishul)).
+scope(r_tur_bekhol_inyan_achiila, mechaber).
+scope(r_tur_bekhol_inyan_bishul, mechaber).
+scope(r_tur_bekhol_inyan_hanaah, mechaber).
 is_bishul_act(M, W) :- cooking_method_of(M, Method), holds(derech_bishul_class(Method, vadai_ken), W).
 is_safek_bishul_act(M, textual, W) :- cooking_method_of(M, Method), holds(derech_bishul_safek(Method, textual), W).
 is_safek_bishul_act(M, factual, W) :- requires_bb_evaluation(M), unknown_cooking_method(M), world(W).
