@@ -158,9 +158,10 @@ class TestRashbaInterpretation:
     cooking_method_of(m5, tzonein).
     """
 
-    def test_rashba_kli_sheni_classified(self):
+    def test_rashba_kli_sheni_interpreted(self):
+        """Rashba's kli_sheni classification lives in interpretation layer, not as world fact."""
         _, atoms = solve(self.SCENARIO_TZONEIN)
-        assert "asserts(shita_rashba,derech_bishul_class(kli_sheni,vadai_lo))" in atoms
+        assert "interpreted_derech_bishul_class(rashba,kli_sheni,vadai_lo)" in atoms
 
     def test_rashba_agrees_bekhol_inyan(self):
         """Rashba agrees with bekhol inyan — de-rabanan comes from mechaber, not Rashba override."""

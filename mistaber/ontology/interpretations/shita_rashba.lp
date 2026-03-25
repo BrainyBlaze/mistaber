@@ -2,21 +2,15 @@
 % Source: dsl/interpretations/shita_rashba.hll
 % Regenerate: python -m mistaber.dsl.build
 
-% Encoding note: ED-87-DB-003: Rashba agrees with bekhol inyan, adds ta'am (shema ya'ale) and mechanism (gezera). Does NOT restrict scope.
+% Encoding note: ED-87-DB-003: Rashba agrees with Tur bekhol inyan. Ta'am: shema ya'ale bealpas rishon. Rationale, not condition.
 
-% Encoding note: ED-87-DB-004: Rashba adds kli_sheni = vadai_lo for de-oraita (Torat HaBayit: כלי שני אינו מבשל)
-
-% Encoding note: Rashba ta'am: shema ya'ale bealpas rishon. This is rationale for the gezera, not a condition limiting its application. De-rabanan applies bekhol inyan per both Tur and Rashba.
-
-% World definition: shita_rashba
-world(shita_rashba).
-accessible(shita_rashba, mechaber).
+% Encoding note: Rashba: גזרו חכמים שלא לאכול בשר עם חלב אפילו בצונן שמא יעלה באלפס ראשון
 
 interprets(shita_rashba, mechaber).
 adds_condition(shita_rashba, r_bb_beheima_achiila, kli_sheni_not_bishul).
 makor(interpretation(shita_rashba, r_bb_beheima_achiila), rashba_torat_habayit("3:4:1")).
-% Interpretation note: ED-87-DB-004: Rashba: כלי שני אינו מבשל — kli sheni is vadai_lo for derech bishul
+% Interpretation note: ED-87-DB-004: Rashba chidush — כלי שני אינו מבשל. Interpretation-scoped, not world-level.
 
-asserts(shita_rashba, derech_bishul_class(kli_sheni, vadai_lo)).
-asserts(shita_rashba, encoded_method(kli_sheni)).
-#show derech_bishul_class/2.
+interpreted_derech_bishul_class(rashba, kli_sheni, vadai_lo).
+#show interpreted_derech_bishul_class/3.
+#show interprets/2.

@@ -494,6 +494,7 @@ predicate_def(gezera_applicable, 2, true, "Gezera is applicable to this mixture"
 predicate_def(cooking_method_type, 1, true, "Cooking method type enum member").
 predicate_def(derech_class, 1, true, "Derech class enum member").
 predicate_def(safek_type, 1, true, "Safek type enum member").
+predicate_def(interpreted_derech_bishul_class, 3, true, "Interpretation-scoped classification of cooking method as derech bishul").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -1046,6 +1047,9 @@ predicate_arg(gezera_applicable, 2, food).
 predicate_arg(cooking_method_type, 1, cooking_method_type).
 predicate_arg(derech_class, 1, derech_class).
 predicate_arg(safek_type, 1, safek_type).
+predicate_arg(interpreted_derech_bishul_class, 1, posek).
+predicate_arg(interpreted_derech_bishul_class, 2, cooking_method_type).
+predicate_arg(interpreted_derech_bishul_class, 3, derech_class).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1330,6 +1334,7 @@ predicate_hebrew(gezera_applicable, "גזירה_חלה").
 predicate_hebrew(cooking_method_type, "סוג_אופן_בישול").
 predicate_hebrew(derech_class, "סיווג_דרך").
 predicate_hebrew(safek_type, "סוג_ספק").
+predicate_hebrew(interpreted_derech_bishul_class, "סיווג_דרך_בישול_פרשני").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1469,6 +1474,7 @@ predicate_encoding_note(derech_bishul_class, "Lives in asserts/holds — per-wor
 predicate_encoding_note(derech_bishul_safek, "Only textual safek lives on Method-level").
 predicate_encoding_note(blocked_limud, "Args: from(...), to(...), reason(...)").
 predicate_encoding_note(gezera, "Second arg is compound term reason").
+predicate_encoding_note(interpreted_derech_bishul_class, "Lives in interpretation layer, not in a world. Posek who accepts this must explicitly adopt it in their world via asserts().").
 
 %% Ordering definitions
 %% ordering_def(SortName, OrderingLabel)
@@ -1491,8 +1497,6 @@ world_def(rema).
 world_parent(rema, base).
 world_def(sefardi_yo).
 world_parent(sefardi_yo, mechaber).
-world_def(shita_rashba).
-world_parent(shita_rashba, mechaber).
 
 %% Interpretation metadata
 %% interpretation_source(Commentator, RuleId, SourceFile)

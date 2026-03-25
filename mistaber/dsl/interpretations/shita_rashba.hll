@@ -1,59 +1,58 @@
-% Shita Rashba (שיטת הרשב"א) — Interpretation on Mechaber
+% Shita Rashba (שיטת הרשב"א) — Interpretation overlay on Tur
 %
 % R' Shlomo ben Aderet (Rashba), Torat HaBayit HaAroch 3:4:1
 %
-% Rashba AGREES with Tur/SA on scope of de-rabanan (bekhol inyan).
-% His contribution is:
-%   1. Explicit kli_sheni boundary for DE-ORAITA (כלי שני אינו מבשל)
-%   2. Identifies the mechanism: gezera (not just "issur de-rabanan")
-%   3. Provides ta'am: שמא יעלה באלפס ראשון
-%   4. Gives concrete example: אפילו בצונן
+% Rashba interprets the mechanism behind Tur's ruling:
+%   - AGREES with Tur on scope: מדרבנן אסור בכל ענין
+%   - IDENTIFIES mechanism: gezera (גזרו חכמים), not just "issur de-rabanan"
+%   - PROVIDES ta'am: שמא יעלה באלפס ראשון
+%   - GIVES example: אפילו בצונן (illustrates breadth of bekhol inyan)
+%   - ESTABLISHES boundary: כלי שני אינו מבשל (for de-oraita only)
 %
-% The ta'am is an EXPLANATION of why chachamim enacted the gezera,
-% NOT a condition limiting when it applies. בכל ענין remains בכל ענין.
+% Rashba is NOT a separate world. He is an interpretation overlay on Tur.
+% His only independent classification is kli_sheni = vadai_lo for de-oraita.
 
-@world_def(shita_rashba, mechaber)
 @interprets(shita_rashba, mechaber)
 
-@encoding_note("ED-87-DB-003: Rashba agrees with bekhol inyan, adds ta'am (shema ya'ale) and mechanism (gezera). Does NOT restrict scope.")
-@encoding_note("ED-87-DB-004: Rashba adds kli_sheni = vadai_lo for de-oraita (Torat HaBayit: כלי שני אינו מבשל)")
-
 % ============================================================================
-% RASHBA: KLI SHENI BOUNDARY (de-oraita only)
+% VOCABULARY
 % ============================================================================
 
-% Rashba's chidush: kli sheni is NOT derech bishul for de-oraita purposes
+@declare(interpreted_derech_bishul_class, [posek, cooking_method_type, derech_class],
+    hebrew="סיווג_דרך_בישול_פרשני",
+    english="Interpretation-scoped classification of cooking method as derech bishul",
+    cwa=true,
+    note="Lives in interpretation layer, not in a world. Posek who accepts this must explicitly adopt it in their world via asserts().")
+
+% ============================================================================
+% RASHBA: KLI SHENI BOUNDARY (interpretation-scoped classification)
+% ============================================================================
+
+% Rashba's chidush: kli sheni is NOT derech bishul for de-oraita
 % Source: Torat HaBayit 3:4:1 —
 %   "אפילו לבשלו בכלי שני דבר תורה מותר לפי שאין כלי שני מבשל"
 %
-% This is a classification for DE-ORAITA level.
-% For de-rabanan, kli sheni is still assur (bekhol inyan from Tur).
+% This is a CLASSIFICATION in the interpretation layer.
+% It does NOT create holds() or normative facts.
+% A posek who accepts this must explicitly adopt it:
+%   asserts(some_world, derech_bishul_class(kli_sheni, vadai_lo)).
 
 @interpretation(shita_rashba, r_bb_beheima_achiila, adds_condition, kli_sheni_not_bishul)
     @makor([rashba_torat_habayit("3:4:1")])
-    @encoding_note("ED-87-DB-004: Rashba: כלי שני אינו מבשל — kli sheni is vadai_lo for derech bishul")
+    @encoding_note("ED-87-DB-004: Rashba chidush — כלי שני אינו מבשל. Interpretation-scoped, not world-level.")
 
-asserts(shita_rashba, derech_bishul_class(kli_sheni, vadai_lo)).
-
-% Coverage: mark kli_sheni as encoded in Rashba's context
-asserts(shita_rashba, encoded_method(kli_sheni)).
+interpreted_derech_bishul_class(rashba, kli_sheni, vadai_lo).
 
 % ============================================================================
-% RASHBA: TA'AM DOCUMENTATION (rationale, not restriction)
+% RASHBA: TA'AM DOCUMENTATION (annotation, not restriction)
 % ============================================================================
 
-% The ta'am explains WHY chachamim enacted bekhol inyan,
-% but does not limit WHEN it applies.
-%
-% גזרו חכמים שלא לאכול בשר עם חלב אפילו בצונן שמא יעלה באלפס ראשון
-%
-% "אפילו בצונן" = example of how broad bekhol inyan is
-% "שמא יעלה" = reason for the gezera, not condition of it
-
-@encoding_note("Rashba ta'am: shema ya'ale bealpas rishon. This is rationale for the gezera, not a condition limiting its application. De-rabanan applies bekhol inyan per both Tur and Rashba.")
+@encoding_note("ED-87-DB-003: Rashba agrees with Tur bekhol inyan. Ta'am: shema ya'ale bealpas rishon. Rationale, not condition.")
+@encoding_note("Rashba: גזרו חכמים שלא לאכול בשר עם חלב אפילו בצונן שמא יעלה באלפס ראשון")
 
 % ============================================================================
 % SHOW DIRECTIVES
 % ============================================================================
 
-@show(derech_bishul_class/2)
+@show(interpreted_derech_bishul_class/3)
+@show(interprets/2)
