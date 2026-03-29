@@ -51,11 +51,11 @@ makor(r_rema_bb_treif_no_bb, rema("yd:87:4")).
 
 minhag_region(rema, ashkenaz).
 %!trace_rule {"r_rema_bb_beheima_achiila: asserts derived"}
-asserts(rema, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+asserts(rema, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M).
 %!trace_rule {"r_rema_bb_beheima_bishul: asserts derived"}
-asserts(rema, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+asserts(rema, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M).
 %!trace_rule {"r_rema_bb_beheima_hanaah: asserts derived"}
-asserts(rema, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+asserts(rema, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M).
 %!trace_rule {"r_rema_bb_hanaah_non_doraita: asserts derived"}
 asserts(rema, heter(hanaah, M)) :- basar_chalav_madrega(M, d_rabanan).
 %!trace_rule {"r_rema_bb_of_achiila: asserts derived"}

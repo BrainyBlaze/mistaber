@@ -363,6 +363,7 @@ class TestWithRealWorldFiles:
             [],
             """
             is_beheima_chalav_mixture(test_mix).
+            is_derech_bishul(test_mix).
             #show holds_via/3.
             """,
         )

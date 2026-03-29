@@ -57,11 +57,11 @@ makor(r_bb_dag_sakana, sa("yd:87:3")).
 makor(r_bb_dag_sakana, beit_yosef("yd:87")).
 
 %!trace_rule {"r_bb_beheima_achiila: asserts derived"}
-asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M).
 %!trace_rule {"r_bb_beheima_bishul: asserts derived"}
-asserts(mechaber, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+asserts(mechaber, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M).
 %!trace_rule {"r_bb_beheima_hanaah: asserts derived"}
-asserts(mechaber, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+asserts(mechaber, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M).
 %!trace_rule {"r_bb_of_achiila: asserts derived"}
 asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_of_chalav_mixture(M).
 %!trace_rule {"r_bb_of_bishul_mutar: asserts derived"}

@@ -1,0 +1,37 @@
+graph TD
+    SA["SA YD 87:1<br/>Three prohibitions:<br/>bishul, achiila, hanaah"]
+    TUR["Tur YD 87<br/>Three Torah prohibitions"]
+    RAMBAM["Rambam MA 9:1<br/>D'oraita: cook, eat, benefit<br/>K'zayit, lashes"]
+    CHULLIN["Chullin 115b<br/>School of R' Yishmael:<br/>3x lo tevashel = 3 issurim"]
+    KIDDUSHIN["Kiddushin 57b:9<br/>Same derivation"]
+    SHEMOT1["Shemot 23:19<br/>לא תבשל גדי בחלב אמו"]
+    SHEMOT2["Shemot 34:26<br/>לא תבשל גדי בחלב אמו"]
+    DEVARIM["Devarim 14:21<br/>לא תבשל גדי בחלב אמו"]
+
+    SA --> TUR
+    TUR --> RAMBAM
+    RAMBAM --> CHULLIN
+    CHULLIN --> KIDDUSHIN
+    KIDDUSHIN --> SHEMOT1
+    KIDDUSHIN --> SHEMOT2
+    KIDDUSHIN --> DEVARIM
+
+    SHACH["Shach sk 1-2<br/>Derech bishul excludes<br/>kavush, maliach"]
+    TAZ["Taz sk 1<br/>Rashal stricter on hanaah<br/>but we follow majority"]
+    GRA["GRA sk 1<br/>Everything by fire<br/>= derech bishul"]
+    REMA["Rema<br/>Non-d'oraita → mutar hanaah"]
+
+    SA -.-> SHACH
+    SA -.-> TAZ
+    SA -.-> GRA
+    SA -.-> REMA
+
+    classDef torah fill:#f9d71c,stroke:#333,stroke-width:2px
+    classDef talmud fill:#a8d5e2,stroke:#333
+    classDef halacha fill:#c5e1a5,stroke:#333
+    classDef commentary fill:#ffccbc,stroke:#333
+
+    class SHEMOT1,SHEMOT2,DEVARIM torah
+    class CHULLIN,KIDDUSHIN talmud
+    class SA,TUR,RAMBAM halacha
+    class SHACH,TAZ,GRA,REMA commentary

@@ -47,6 +47,7 @@ domain(rationale_id, meta).
 domain(machloket_option_id, meta).
 domain(implication_type, meta).
 domain(resolution_type, meta).
+domain(cooking_method_type, classification).
 
 %% Sort descriptions
 %% sort_info(SortName, DomainType, Description)
@@ -88,6 +89,7 @@ sort_info(rationale_id, meta, "Identifier for a halachic rationale or reasoning"
 sort_info(machloket_option_id, meta, "Identifier for a specific position within a machloket").
 sort_info(implication_type, meta, "Implication derived from a rationale").
 sort_info(resolution_type, meta, "How a practical ruling resolves between rationales").
+sort_info(cooking_method_type, classification, "Method of combining meat and milk").
 
 %% Enumeration types
 %% enum_type(TypeName)
@@ -106,6 +108,7 @@ enum_type(policy_value).
 enum_type(safek_resolution).
 enum_type(holding_strength_level).
 enum_type(waiting_mode_value).
+enum_type(cooking_method_type).
 
 %% Enumeration values
 %% enum_value(TypeName, Value)
@@ -190,6 +193,10 @@ enum_value(holding_strength_level, moderate).
 enum_value(holding_strength_level, weak).
 enum_value(waiting_mode_value, time_based).
 enum_value(waiting_mode_value, meal_based).
+enum_value(cooking_method_type, derech_bishul).
+enum_value(cooking_method_type, sheria).
+enum_value(cooking_method_type, kavush).
+enum_value(cooking_method_type, maliach).
 
 %% Predicate definitions
 %% predicate_def(Name, Arity, CWA, Description)
@@ -455,6 +462,12 @@ predicate_def(derivation_step, 3, true, "Step in the derivation chain of a rule"
 predicate_def(commentary_support, 2, true, "Commentary source supporting a rule").
 predicate_def(may_eat_dairy, 2, true, "Permission to eat dairy (asserted in world)").
 predicate_def(rema_teeth_resolved, 2, true, "Rema's meat-between-teeth requirement resolved").
+predicate_def(cooking_method_of, 2, true, "Method by which mixture was created").
+predicate_def(is_derech_bishul, 1, true, "Mixture was created via cooking (fire/heat)").
+predicate_def(is_not_derech_bishul, 1, true, "Mixture was NOT created via cooking").
+predicate_def(bb_doraita, 1, true, "Mixture has d'oraita basar bechalav status").
+predicate_def(bb_derabanan_method, 1, true, "B'B d'rabanan due to non-cooking method").
+predicate_def(has_cooking_method, 1, true, "Mixture has explicit cooking method specified").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -969,6 +982,13 @@ predicate_arg(may_eat_dairy, 1, person).
 predicate_arg(may_eat_dairy, 2, time_point).
 predicate_arg(rema_teeth_resolved, 1, person).
 predicate_arg(rema_teeth_resolved, 2, time_point).
+predicate_arg(cooking_method_of, 1, mixture).
+predicate_arg(cooking_method_of, 2, cooking_method_type).
+predicate_arg(is_derech_bishul, 1, mixture).
+predicate_arg(is_not_derech_bishul, 1, mixture).
+predicate_arg(bb_doraita, 1, mixture).
+predicate_arg(bb_derabanan_method, 1, mixture).
+predicate_arg(has_cooking_method, 1, mixture).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1234,6 +1254,12 @@ predicate_hebrew(derivation_step, "שלב_בשרשרת").
 predicate_hebrew(commentary_support, "תמיכת_פרשנות").
 predicate_hebrew(may_eat_dairy, "מותר_לאכול_חלבי").
 predicate_hebrew(rema_teeth_resolved, "שיניים_נפתרו_רמא").
+predicate_hebrew(cooking_method_of, "אופן_עירוב").
+predicate_hebrew(is_derech_bishul, "דרך_בישול").
+predicate_hebrew(is_not_derech_bishul, "לא_דרך_בישול").
+predicate_hebrew(bb_doraita, "בב_דאורייתא").
+predicate_hebrew(bb_derabanan_method, "בב_דרבנן_אופן").
+predicate_hebrew(has_cooking_method, "יש_אופן_עירוב").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1330,6 +1356,11 @@ predicate_derived(base_may_eat_dairy).
 predicate_derived(chewing_requires_waiting).
 predicate_derived(may_eat_dairy).
 predicate_derived(rema_teeth_resolved).
+predicate_derived(is_derech_bishul).
+predicate_derived(is_not_derech_bishul).
+predicate_derived(bb_doraita).
+predicate_derived(bb_derabanan_method).
+predicate_derived(has_cooking_method).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)
@@ -1387,10 +1418,10 @@ world_parent(sefardi_yo, mechaber).
 
 %% Interpretation metadata
 %% interpretation_source(Commentator, RuleId, SourceFile)
-interpretation_source(shach, r_bb_dag_sakana, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll").
-interpretation_source(shach, r_bitul_shishim, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll").
-interpretation_source(taz, r_bb_dag_sakana, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll").
-interpretation_source(taz, r_bitul_shishim, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll").
+interpretation_source(shach, r_bb_dag_sakana, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-1/mistaber/dsl/interpretations/shach.hll").
+interpretation_source(shach, r_bitul_shishim, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-1/mistaber/dsl/interpretations/shach.hll").
+interpretation_source(taz, r_bb_dag_sakana, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-1/mistaber/dsl/interpretations/taz.hll").
+interpretation_source(taz, r_bitul_shishim, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-1/mistaber/dsl/interpretations/taz.hll").
 
 %% Constraint definitions (manual -- see ontology/schema/)
 %% constraint_def/3 facts should be added to ontology/schema/constraints.lp
@@ -1435,3 +1466,4 @@ viz_hint(rationale_id, sort, color, "#eee").
 viz_hint(machloket_option_id, sort, color, "#eee").
 viz_hint(implication_type, sort, color, "#eee").
 viz_hint(resolution_type, sort, color, "#eee").
+viz_hint(cooking_method_type, sort, color, "#ffc").
