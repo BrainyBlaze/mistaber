@@ -1,0 +1,156 @@
+reference: "YD:87:2"
+fetched_at: "2026-04-14T00:00:00Z"
+session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+encoding_decisions_file: "encoding-decisions-YD-87-2.yaml"
+
+primary:
+  ref: "Shulchan Arukh, Yoreh De'ah 87:2"
+  hebrew: "גדי לאו דוקא דהוא הדין שור שה ועז ולא שנא בחלב אם לא שנא בחלב אחרת אלא שדבר הכתוב בהווה:"
+  english: "[The word] 'kid' is not specific; the same rule applies to ox, sheep, and goat. And there is no difference whether [it is cooked] in the milk of the mother or in other milk. Rather, the verse speaks of what happens most commonly."
+  inline_commentators:
+    - name: "Be'er HaGolah"
+      anchor: "גדי לאו דוקא"
+      reference: "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:3"
+      note: "משנה וגמ' שם דף קי\"ג — cites Mishnah and Gemara Chullin 113"
+    - name: "Beur HaGra"
+      anchor: "ולא שנא"
+      reference: "Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:4"
+      note: "קי\"ד א' — cites Chullin 114a for milk-side expansion"
+
+statements:
+  - id: s1
+    type: DEFINITIONAL_EXPANSION
+    text_he: "גדי לאו דוקא דהוא הדין שור שה ועז"
+    text_en: "'Kid' is not specific — the same rule applies to ox (shor), sheep (se), and goat (ez)."
+    target: "meat scope of basar bechalav prohibition"
+    expands: "Torah term 'גדי' (kid) in Shemot 23:19, 34:26, Devarim 14:21"
+    to_include: ["cow offspring", "sheep offspring", "goat offspring"]
+    excludes: ["chaya (wild animals)", "of (poultry)", "dag (fish)"]
+
+  - id: s2
+    type: DEFINITIONAL_EXPANSION
+    text_he: "ולא שנא בחלב אם לא שנא בחלב אחרת"
+    text_en: "There is no difference whether [it is cooked] in the milk of the mother or in other milk."
+    target: "milk scope of basar bechalav prohibition"
+    expands: "Torah term 'חלב אמו' (mother's milk)"
+    to_include: ["milk from same animal's mother", "milk from any kosher beheima"]
+
+  - id: s3
+    type: HERMENEUTIC_PRINCIPLE
+    text_he: "אלא שדבר הכתוב בהווה"
+    text_en: "Rather, the verse speaks of what happens most commonly (dibber hakatuv bahoveh)."
+    principle: "dibber_hakatuv_bahoveh"
+    role: "justifies non-literal reading of 'kid' and 'mother's milk'"
+
+commentaries:
+  shach_sk_1:
+    ref: "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:1"
+    relation: "on-seif-1-not-seif-2"
+    type: CLARIFICATION
+    topic: "Torah prohibition only via cooking (not pickling/salting)"
+    text_he: "שאינו אסור מן התורה אלא דרך בישול כו' כלומר אבל לא ע\"י כבוש ומליחה..."
+
+  shach_sk_2:
+    ref: "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:2"
+    relation: "on-seif-3-not-seif-2"
+    type: PRACTICAL
+    topic: "Kol basar bechalav...mutar behanaah (seif 3 lemma) — chicken+milk d'rabanan, permitted for benefit"
+    note: "Sefaria commentary numbering does not align with SA seif numbering; Shach has no independent comment on the scope-expansion of 87:2."
+
+  taz_sk_1:
+    ref: "Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:1"
+    type: QUALIFICATION
+    topic: "Whether benefit permitted even d'rabanan — Rashal vs. Rambam/Mordechai dispute"
+
+  taz_sk_2:
+    ref: "Turei Zahav on Shulchan Arukh, Yoreh De'ah 87:2"
+    relation: "on-seif-3-not-seif-2"
+    type: CLARIFICATION
+    topic: "'Muttarim b'bishul u'b'hanaah' — applies to basar of/chaya, not to meat-of-kosher-with-tamei-milk"
+
+  be'er_hagolah_on_87_3:
+    ref: "Be'er HaGolah on Shulchan Arukh, Yoreh De'ah 87:3"
+    actually_anchors_to: "SA YD 87:2 phrase 'גדי לאו דוקא'"
+    type: SOURCE_CITATION
+    text_he: "משנה וגמ' שם דף קי\"ג"
+    english: "Mishnah and Gemara there, daf 113 (Chullin)"
+
+  beur_hagra_on_87_4:
+    ref: "Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:4"
+    actually_anchors_to: "SA YD 87:2 phrase 'ולא שנא'"
+    type: SOURCE_CITATION
+    text_he: "ול\"ש כו'. קי\"ד א'"
+    english: "Chullin 114a"
+
+  rema:
+    present: false
+    note: "No Rema gloss on SA YD 87:2. This is a universally-accepted scope rule."
+
+derivation_chain:
+  - level: 0
+    source: "SA YD 87:2"
+    ref: "Shulchan Arukh, Yoreh De'ah 87:2"
+    role: primary
+  - level: 1
+    source: "Tur YD 87 (intro)"
+    ref: "Tur, Yoreh De'ah 87"
+    role: direct_parallel
+    text: "וגדי לאו דוקא דהוא הדין נמי שור שה ועז ולא שנא בחלב אמו ולא שנא בחלב אחרת אלא שדבר הכתוב בהווה"
+  - level: 2
+    source: "Rambam, Hilchot Maachalot Asurot 9:3"
+    ref: "Mishneh Torah, Forbidden Foods 9:3"
+    role: codification
+  - level: 3
+    source: "Gemara Chullin 113b:2"
+    ref: "Chullin 113b:2"
+    role: primary_derivation_meat
+    text_he: "כל מקום שנאמר גדי סתם אפילו פרה ורחל במשמע"
+    english: "anywhere the word 'kid' is stated without specification, it means even a cow or a ewe"
+  - level: 3
+    source: "Gemara Chullin 114a"
+    ref: "Chullin 114a"
+    role: primary_derivation_milk
+    note: "Cited by Beur HaGra for milk-side expansion"
+  - level: 4
+    source: "Mishnah Chullin 8:1"
+    ref: "Mishnah Chullin 8:1"
+    role: mishnaic_context
+    text_he: "כל הבשר אסור לבשל בחלב, חוץ מבשר דגים וחגבים"
+  - level: 5
+    source: "Torah — Shemot 23:19 (and parallels 34:26, Devarim 14:21)"
+    ref: "Exodus 23:19"
+    role: biblical_source
+    text_he: "לא תבשל גדי בחלב אמו"
+
+machloket: []
+machloket_note: "No machloket on YD 87:2. Universal acceptance of scope expansion via 'dibber hakatuv bahoveh'."
+
+cross_references:
+  - target: "YD:87:1"
+    relation: "depends-on"
+    note: "87:2 presupposes the three-way BB prohibition (bishul/achiila/hanaah) from 87:1 and defines its scope."
+  - target: "YD:87:3"
+    relation: "delineates-boundary"
+    note: "87:2 establishes scope d_oraita (beheima+chalav tahor); 87:3 handles d_rabanan edges (chaya, of, tamei)."
+
+ontology_coverage:
+  existing_predicates_used:
+    - food_type/2
+    - mixture_has_basar/2
+    - mixture_has_chalav/1
+    - is_beheima_chalav_mixture/1
+    - basar_chalav_madrega/2
+  missing_predicates:
+    - name: "beheima_species"
+      expected_arity: 1
+      context: "enum {cow, sheep, goat} — explicit kid-expansion"
+    - name: "chalav_source_unrestricted"
+      expected_arity: 1
+      context: "fact that chalav may come from any kosher beheima, not mother-specific"
+    - name: "hermeneutic_principle"
+      expected_arity: 1
+      context: "meta: dibber_hakatuv_bahoveh"
+
+world_coverage:
+  worlds_needed: [base, mechaber]
+  new_worlds: []

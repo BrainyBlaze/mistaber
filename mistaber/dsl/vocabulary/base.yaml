@@ -113,6 +113,13 @@ sorts:
 - name: resolution_type
   domain: meta
   description: How a practical ruling resolves between rationales
+- name: beheima_species
+  domain: classification
+  description: Kosher beheima species covered by the Torah term גדי per SA YD 87:2
+- name: hermeneutic_principle_type
+  domain: meta
+  description: Classical hermeneutic principles justifying non-literal reading of
+    Torah
 predicates:
 - name: has_contents
   arity: 1
@@ -2322,6 +2329,58 @@ predicates:
   english: Rema's meat-between-teeth requirement resolved
   cwa: true
   derived: true
+- name: is_beheima_species
+  arity: 1
+  signature:
+  - beheima_species
+  hebrew: מין_בהמה
+  english: Kosher beheima species per SA YD 87:2 expansion of 'גדי'
+  cwa: true
+- name: chalav_source_unrestricted
+  arity: 1
+  signature:
+  - food_category
+  hebrew: מקור_חלב_לא_מוגבל
+  english: Chalav scope does not require species-match or mother-relation to basar
+    (per SA YD 87:2)
+  cwa: true
+- name: hermeneutic_principle_applied
+  arity: 2
+  signature:
+  - rule_id
+  - hermeneutic_principle_type
+  hebrew: כלל_דרש_חל
+  english: Hermeneutic principle applied to derive a rule
+  cwa: true
+- name: scope_expansion_source
+  arity: 2
+  signature:
+  - rule_id
+  - source_ref
+  hebrew: מקור_הרחבת_תחום
+  english: Source attesting a scope-expansion rule
+  cwa: true
+- name: bb_d_oraita_basar_scope
+  arity: 1
+  signature:
+  - food_category
+  hebrew: תחום_בשר_בב_דאורייתא
+  english: Food category inside d_oraita basar scope of BB (87:2)
+  cwa: true
+- name: bb_d_oraita_chalav_scope
+  arity: 1
+  signature:
+  - food_category
+  hebrew: תחום_חלב_בב_דאורייתא
+  english: Food category inside d_oraita chalav scope of BB (87:2)
+  cwa: true
+- name: bb_d_oraita_excludes
+  arity: 1
+  signature:
+  - food_category
+  hebrew: חוץ_מתחום_בב_דאורייתא
+  english: Food category explicitly outside d_oraita BB scope (deferred to 87:3)
+  cwa: true
 enumerations:
   food_category:
   - maakhal
@@ -2419,6 +2478,12 @@ enumerations:
   waiting_mode_value:
   - time_based
   - meal_based
+  beheima_species:
+  - cow
+  - sheep
+  - goat
+  hermeneutic_principle_type:
+  - dibber_hakatuv_bahoveh
 metadata: {}
 worlds:
 - name: ashk_ah
@@ -2447,19 +2512,19 @@ interpretations:
   - rule: r_bb_dag_sakana
     type: adds_condition
     condition: cooked_together
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll
+    source_file: /app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-2/mistaber/dsl/interpretations/shach.hll
   - rule: r_bitul_shishim
     type: adds_condition
     condition: not_noten_taam_lifgam
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll
+    source_file: /app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-2/mistaber/dsl/interpretations/shach.hll
 - commentator: taz
   interprets: mechaber
   rules:
   - rule: r_bb_dag_sakana
     type: removes_condition
     condition: sakana
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll
+    source_file: /app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-2/mistaber/dsl/interpretations/taz.hll
   - rule: r_bitul_shishim
     type: expands_scope
     condition: hefsed_merubeh
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll
+    source_file: /app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-2/mistaber/dsl/interpretations/taz.hll

@@ -47,6 +47,8 @@ domain(rationale_id, meta).
 domain(machloket_option_id, meta).
 domain(implication_type, meta).
 domain(resolution_type, meta).
+domain(beheima_species, classification).
+domain(hermeneutic_principle_type, meta).
 
 %% Sort descriptions
 %% sort_info(SortName, DomainType, Description)
@@ -88,6 +90,8 @@ sort_info(rationale_id, meta, "Identifier for a halachic rationale or reasoning"
 sort_info(machloket_option_id, meta, "Identifier for a specific position within a machloket").
 sort_info(implication_type, meta, "Implication derived from a rationale").
 sort_info(resolution_type, meta, "How a practical ruling resolves between rationales").
+sort_info(beheima_species, classification, "Kosher beheima species covered by the Torah term גדי per SA YD 87:2").
+sort_info(hermeneutic_principle_type, meta, "Classical hermeneutic principles justifying non-literal reading of Torah").
 
 %% Enumeration types
 %% enum_type(TypeName)
@@ -106,6 +110,8 @@ enum_type(policy_value).
 enum_type(safek_resolution).
 enum_type(holding_strength_level).
 enum_type(waiting_mode_value).
+enum_type(beheima_species).
+enum_type(hermeneutic_principle_type).
 
 %% Enumeration values
 %% enum_value(TypeName, Value)
@@ -190,6 +196,10 @@ enum_value(holding_strength_level, moderate).
 enum_value(holding_strength_level, weak).
 enum_value(waiting_mode_value, time_based).
 enum_value(waiting_mode_value, meal_based).
+enum_value(beheima_species, cow).
+enum_value(beheima_species, sheep).
+enum_value(beheima_species, goat).
+enum_value(hermeneutic_principle_type, dibber_hakatuv_bahoveh).
 
 %% Predicate definitions
 %% predicate_def(Name, Arity, CWA, Description)
@@ -455,6 +465,13 @@ predicate_def(derivation_step, 3, true, "Step in the derivation chain of a rule"
 predicate_def(commentary_support, 2, true, "Commentary source supporting a rule").
 predicate_def(may_eat_dairy, 2, true, "Permission to eat dairy (asserted in world)").
 predicate_def(rema_teeth_resolved, 2, true, "Rema's meat-between-teeth requirement resolved").
+predicate_def(is_beheima_species, 1, true, "Kosher beheima species per SA YD 87:2 expansion of 'גדי'").
+predicate_def(chalav_source_unrestricted, 1, true, "Chalav scope does not require species-match or mother-relation to basar (per SA YD 87:2)").
+predicate_def(hermeneutic_principle_applied, 2, true, "Hermeneutic principle applied to derive a rule").
+predicate_def(scope_expansion_source, 2, true, "Source attesting a scope-expansion rule").
+predicate_def(bb_d_oraita_basar_scope, 1, true, "Food category inside d_oraita basar scope of BB (87:2)").
+predicate_def(bb_d_oraita_chalav_scope, 1, true, "Food category inside d_oraita chalav scope of BB (87:2)").
+predicate_def(bb_d_oraita_excludes, 1, true, "Food category explicitly outside d_oraita BB scope (deferred to 87:3)").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -969,6 +986,15 @@ predicate_arg(may_eat_dairy, 1, person).
 predicate_arg(may_eat_dairy, 2, time_point).
 predicate_arg(rema_teeth_resolved, 1, person).
 predicate_arg(rema_teeth_resolved, 2, time_point).
+predicate_arg(is_beheima_species, 1, beheima_species).
+predicate_arg(chalav_source_unrestricted, 1, food_category).
+predicate_arg(hermeneutic_principle_applied, 1, rule_id).
+predicate_arg(hermeneutic_principle_applied, 2, hermeneutic_principle_type).
+predicate_arg(scope_expansion_source, 1, rule_id).
+predicate_arg(scope_expansion_source, 2, source_ref).
+predicate_arg(bb_d_oraita_basar_scope, 1, food_category).
+predicate_arg(bb_d_oraita_chalav_scope, 1, food_category).
+predicate_arg(bb_d_oraita_excludes, 1, food_category).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1234,6 +1260,13 @@ predicate_hebrew(derivation_step, "שלב_בשרשרת").
 predicate_hebrew(commentary_support, "תמיכת_פרשנות").
 predicate_hebrew(may_eat_dairy, "מותר_לאכול_חלבי").
 predicate_hebrew(rema_teeth_resolved, "שיניים_נפתרו_רמא").
+predicate_hebrew(is_beheima_species, "מין_בהמה").
+predicate_hebrew(chalav_source_unrestricted, "מקור_חלב_לא_מוגבל").
+predicate_hebrew(hermeneutic_principle_applied, "כלל_דרש_חל").
+predicate_hebrew(scope_expansion_source, "מקור_הרחבת_תחום").
+predicate_hebrew(bb_d_oraita_basar_scope, "תחום_בשר_בב_דאורייתא").
+predicate_hebrew(bb_d_oraita_chalav_scope, "תחום_חלב_בב_דאורייתא").
+predicate_hebrew(bb_d_oraita_excludes, "חוץ_מתחום_בב_דאורייתא").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1387,10 +1420,10 @@ world_parent(sefardi_yo, mechaber).
 
 %% Interpretation metadata
 %% interpretation_source(Commentator, RuleId, SourceFile)
-interpretation_source(shach, r_bb_dag_sakana, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll").
-interpretation_source(shach, r_bitul_shishim, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll").
-interpretation_source(taz, r_bb_dag_sakana, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll").
-interpretation_source(taz, r_bitul_shishim, "/home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll").
+interpretation_source(shach, r_bb_dag_sakana, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-2/mistaber/dsl/interpretations/shach.hll").
+interpretation_source(shach, r_bitul_shishim, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-2/mistaber/dsl/interpretations/shach.hll").
+interpretation_source(taz, r_bb_dag_sakana, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-2/mistaber/dsl/interpretations/taz.hll").
+interpretation_source(taz, r_bitul_shishim, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-2/mistaber/dsl/interpretations/taz.hll").
 
 %% Constraint definitions (manual -- see ontology/schema/)
 %% constraint_def/3 facts should be added to ontology/schema/constraints.lp
@@ -1435,3 +1468,5 @@ viz_hint(rationale_id, sort, color, "#eee").
 viz_hint(machloket_option_id, sort, color, "#eee").
 viz_hint(implication_type, sort, color, "#eee").
 viz_hint(resolution_type, sort, color, "#eee").
+viz_hint(beheima_species, sort, color, "#ffc").
+viz_hint(hermeneutic_principle_type, sort, color, "#eee").

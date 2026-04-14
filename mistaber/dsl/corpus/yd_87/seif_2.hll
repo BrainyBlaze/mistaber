@@ -1,0 +1,106 @@
+% Yoreh Deah 87:2 — Scope Expansion of "Kid" and "Mother's Milk"
+%
+% Meta-rule: SA YD 87:2 states that the Torah term "גדי" (kid) in the
+% three-fold prohibition (Shemot 23:19, 34:26, Devarim 14:21) is not to
+% be read literally — it extends to any kosher beheima offspring (cow,
+% sheep, goat). Likewise "חלב אמו" (mother's milk) extends to any milk,
+% not only the mother's. The justification is the hermeneutic principle
+% "דבר הכתוב בהווה" (Torah speaks of the common case).
+%
+% This seif does NOT introduce new asserts() rules. The d_oraita issur
+% on beheima+chalav mixtures is already asserted by seif 87:1 and the
+% yd_87/base.hll mixture detection predicates already absorb the
+% expanded scope. This file formalizes the scope-expansion declaratively,
+% so that the width of categories `beheima` and `chalav` in 87:1 is
+% inspectable and traceable to its Torah/Gemara source.
+%
+% Source chain:
+%   Torah (Shemot 23:19, 34:26, Devarim 14:21)
+%   → Mishnah Chullin 8:1
+%   → Gemara Chullin 113b:2   (meat-side expansion, proof-text Bereishit 27:16)
+%   → Gemara Chullin 114a     (milk-side expansion, per Beur HaGra)
+%   → Rambam, Maachalot Asurot 9:3
+%   → Tur, Yoreh De'ah 87 (intro)
+%   → SA YD 87:2
+
+@encoding_note("ED-87-2-001: Modeled as meta-rule scope-expansion — declarative facts about category extension, not new asserts(). Justification: re-asserting would duplicate 87:1's d_oraita rules, which already absorb the expanded scope via is_beheima_chalav_mixture/1.")
+@encoding_note("ED-87-2-003: Definitional rule — no madrega attached to new atoms. The widened scope inherits the d_oraita classification already asserted by 87:1's r_bb_beheima_* rules.")
+
+% === Vocabulary Registration ===
+
+% New sort: enumeration of kosher beheima species that 'גדי' covers
+@sort(beheima_species, classification, "Kosher beheima species covered by the Torah term גדי per SA YD 87:2")
+@enum(beheima_species, [cow, sheep, goat])
+
+% New sort: hermeneutic derivation principles
+@sort(hermeneutic_principle_type, meta, "Classical hermeneutic principles justifying non-literal reading of Torah")
+@enum(hermeneutic_principle_type, [dibber_hakatuv_bahoveh])
+
+% Declarative scope-expansion predicates
+@declare(is_beheima_species, [beheima_species], hebrew="מין_בהמה", english="Kosher beheima species per SA YD 87:2 expansion of 'גדי'", cwa=true)
+@declare(chalav_source_unrestricted, [food_category], hebrew="מקור_חלב_לא_מוגבל", english="Chalav scope does not require species-match or mother-relation to basar (per SA YD 87:2)", cwa=true)
+
+% Meta: hermeneutic principle attribution
+@declare(hermeneutic_principle_applied, [rule_id, hermeneutic_principle_type], hebrew="כלל_דרש_חל", english="Hermeneutic principle applied to derive a rule", cwa=true)
+@declare(scope_expansion_source, [rule_id, source_ref], hebrew="מקור_הרחבת_תחום", english="Source attesting a scope-expansion rule", cwa=true)
+
+% Boundary-case predicates (auditable documentation of ED-87-2-004)
+@declare(bb_d_oraita_basar_scope, [food_category], hebrew="תחום_בשר_בב_דאורייתא", english="Food category inside d_oraita basar scope of BB (87:2)", cwa=true)
+@declare(bb_d_oraita_chalav_scope, [food_category], hebrew="תחום_חלב_בב_דאורייתא", english="Food category inside d_oraita chalav scope of BB (87:2)", cwa=true)
+@declare(bb_d_oraita_excludes, [food_category], hebrew="חוץ_מתחום_בב_דאורייתא", english="Food category explicitly outside d_oraita BB scope (deferred to 87:3)", cwa=true)
+
+% === Statement s1: "גדי" = any kosher beheima ===
+
+@encoding_note("ED-87-2-002 + ED-87-2-004: beheima_species enumeration {cow, sheep, goat} — explicit formalization of Chullin 113b 'כל מקום שנאמר גדי סתם אפילו פרה ורחל במשמע'. Excludes chaya, of, dag (those are d_rabanan per 87:3 / outside BB per Mishnah Chullin 8:1).")
+
+is_beheima_species(cow).
+is_beheima_species(sheep).
+is_beheima_species(goat).
+
+% Boundary: inside d_oraita basar scope = beheima only (not chaya/of/dag)
+bb_d_oraita_basar_scope(beheima).
+
+% Explicit exclusions (documented per ED-87-2-004)
+bb_d_oraita_excludes(chaya).
+bb_d_oraita_excludes(of).
+bb_d_oraita_excludes(dag).
+
+% === Statement s2: "חלב אמו" = any chalav, no species-match required ===
+
+@encoding_note("ED-87-2-002 + ED-87-2-004: chalav_source_unrestricted(chalav) — milk need not come from the meat-animal's mother, or from the same species. Per Chullin 114a (cited by Beur HaGra on SA YD 87:4). Restriction: milk must be from a kosher beheima (tahor); tamei-source milk is outside BB d_oraita per Rambam MA 9:3 — NB: 'outside BB scope' does NOT mean permitted. Tamei meat/milk is still d_oraita forbidden under a DIFFERENT issur family (ma'achalot asurot / tumah). 87:2 draws the BB-scope boundary only.")
+
+chalav_source_unrestricted(chalav).
+
+% Boundary: inside d_oraita chalav scope = chalav (tahor, any source animal)
+bb_d_oraita_chalav_scope(chalav).
+
+% === Statement s3: hermeneutic principle ===
+
+@encoding_note("ED-87-2-001: The Torah's use of 'גדי' and 'חלב אמו' is explained via the meta-principle 'דבר הכתוב בהווה' — the verse speaks of the common case. This is not itself an obligation; it is the justification for reading (s1) and (s2) non-literally.")
+
+hermeneutic_principle_applied(r_yd87_2_scope_expansion, dibber_hakatuv_bahoveh).
+
+% === Provenance: scope-expansion source attestation ===
+
+% The scope-expansion itself has a metadata rule-id for provenance tracking.
+% No madrega is attached: ED-87-2-003 determined this is a definitional rule,
+% not a new normative atom. The d_oraita madrega is inherited from 87:1's
+% r_bb_beheima_achiila/bishul/hanaah, whose scope this seif widens.
+
+scope_expansion_source(r_yd87_2_scope_expansion, sa("yd:87:2")).
+scope_expansion_source(r_yd87_2_scope_expansion, tur("yd:87")).
+scope_expansion_source(r_yd87_2_scope_expansion, rambam("ma:9:3")).
+scope_expansion_source(r_yd87_2_scope_expansion, gemara("chullin:113b")).
+scope_expansion_source(r_yd87_2_scope_expansion, gemara("chullin:114a")).
+scope_expansion_source(r_yd87_2_scope_expansion, mishnah("chullin:8:1")).
+scope_expansion_source(r_yd87_2_scope_expansion, torah("shemot:23:19")).
+scope_expansion_source(r_yd87_2_scope_expansion, torah("shemot:34:26")).
+scope_expansion_source(r_yd87_2_scope_expansion, torah("devarim:14:21")).
+
+@show(is_beheima_species/1)
+@show(chalav_source_unrestricted/1)
+@show(bb_d_oraita_basar_scope/1)
+@show(bb_d_oraita_chalav_scope/1)
+@show(bb_d_oraita_excludes/1)
+@show(hermeneutic_principle_applied/2)
+@show(scope_expansion_source/2)

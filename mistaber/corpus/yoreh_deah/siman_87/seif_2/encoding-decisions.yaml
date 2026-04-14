@@ -1,0 +1,160 @@
+reference: "YD 87:2"
+session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+encoder: "agent"
+reviewer: "pending"
+date: "2026-04-14"
+
+decisions:
+  - id: "ED-87-2-001"
+    type: event_identification
+    confidence: definitive
+    practical_impact: >-
+      Seif 87:2 does not create new asserts() rules for forbidden/permitted;
+      instead it specifies the semantic scope of 'kid' and 'mother's milk'
+      in the 87:1 prohibition. Treating it as scope-expansion avoids
+      duplicate issur rules while making the underlying category semantics explicit.
+    question: "What is the legally salient 'event' in SA YD 87:2?"
+    choice: "Meta-rule scope-expansion — declarative facts about the extension of categories beheima and chalav"
+    rationale: >-
+      SA YD 87:2 is hermeneutic commentary on SA YD 87:1. It asserts that
+      Torah term 'גדי' covers all kosher beheima offspring, and 'חלב אמו'
+      covers any chalav source. It does not add a new normative atom;
+      rather it tells us the intended extension of existing predicates
+      (food_type/2 with category beheima/chalav).
+    alternatives:
+      - approach: "Model as a violation event (basar+chalav mixture with beheima∈{cow,sheep,goat} and any chalav)"
+        not_chosen_because: >-
+          Would duplicate seif 87:1. The d_oraita beheima+chalav mixture rule
+          in yd_87/base.hll already absorbs the expanded scope, so re-asserting
+          it here is redundant.
+      - approach: "Hermeneutic note only (no new predicates)"
+        not_chosen_because: >-
+          User requested explicit formalization of beheima_species enum and
+          chalav_source_independent so that scope decisions are inspectable,
+          not hidden inside base.hll comments.
+    sources:
+      - "sa:yd:87:2"
+      - "gemara:chullin:113b:2"
+      - "rambam:maachalot_asurot:9:3"
+    hll_refs: []
+
+  - id: "ED-87-2-002"
+    type: feature_selection
+    confidence: definitive
+    practical_impact: >-
+      Explicit enum of beheima species and explicit non-matching-source milk
+      predicate make the scope auditable: downstream encodings can cite
+      beheima_species(cow) directly instead of relying on implicit coverage.
+    question: "Which physical/definitional features enter the formal representation?"
+    choice: >-
+      Include: (a) beheima_species enumeration {cow, sheep, goat};
+      (b) chalav_source_independent fact (milk need not match species);
+      (c) hermeneutic_principle(dibber_hakatuv_bahoveh) as pure metadata.
+      Exclude: any age/offspring modeling for 'גדי'.
+    rationale: >-
+      Per user: the concrete halachic content of 87:2 is the extension of the
+      two categories; the hermeneutic principle is the *justification* for
+      that extension, not a physical feature of the food. Treating
+      dibber_hakatuv_bahoveh as metadata (rule-provenance tag) preserves the
+      semantic information without introducing spurious physical predicates.
+      'גדי' = 'young offspring' is *rejected* as a modeling feature because
+      87:2 explicitly negates the age reading ('לאו דוקא').
+    alternatives:
+      - approach: "Model 'גדי' as an age-feature (young animal)"
+        not_chosen_because: >-
+          Directly contradicts the seif, which states the term is non-specific
+          and does not restrict by age.
+      - approach: "No new predicates (rely on existing food_type/2 with beheima)"
+        not_chosen_because: >-
+          Hides the 87:2 scope decision inside implicit base.hll semantics;
+          makes provenance auditing harder.
+    sources:
+      - "sa:yd:87:2"
+      - "rambam:maachalot_asurot:9:3"
+    hll_refs: []
+
+  - id: "ED-87-2-003"
+    type: category_assignment
+    confidence: definitive
+    practical_impact: >-
+      Because 87:2 does not create a new issur atom, it receives no madrega
+      of its own. Its content is absorbed into the d_oraita classification
+      already assigned by 87:1 (r_bb_beheima_achiila, r_bb_beheima_bishul,
+      r_bb_beheima_hanaah). This prevents double-counting of obligation levels.
+    question: "How should SA YD 87:2 be classified normatively?"
+    choice: "Definitional rule (no madrega on new atoms)"
+    rationale: >-
+      The expansion is d'oraita-sourced (derived by the Gemara Chullin 113b
+      from the Torah itself), so anything to which it applies inherits the
+      d_oraita madrega already asserted in 87:1. The seif itself does not
+      introduce a new obligation level; it widens the extension of existing
+      d_oraita atoms.
+    alternatives:
+      - approach: "Classify as d_oraita — attach madrega(r_scope_expansion, d_oraita)"
+        not_chosen_because: >-
+          There is no normative atom to attach the madrega to. The beheima+chalav
+          d_oraita rule lives in 87:1's r_bb_* rules. Adding a dummy rule here
+          would fabricate structure not present in the halacha.
+      - approach: "Create hermeneutic_derashah as its own madrega category"
+        not_chosen_because: >-
+          'dibber hakatuv bahoveh' is a hermeneutic device, not an obligation
+          level. Standard madrega values (d_oraita/d_rabanan/minhag/...) are
+          about binding force, which this meta-rule does not carry on its own.
+    sources:
+      - "sa:yd:87:2"
+      - "gemara:chullin:113b:2"
+    hll_refs: []
+
+  - id: "ED-87-2-004"
+    type: boundary_case
+    confidence: definitive
+    reviewer_note: |
+      Accepted (Phase 4) with clarification: tamei-milk (and tamei-meat)
+      being outside 87:2's BB d_oraita scope does NOT mean they are
+      permitted. They fall under a DIFFERENT issur family — ma'achalot
+      asurot / tumah — which is itself a (separate) d_oraita prohibition.
+      So the boundary here is: "outside BB d_oraita" = "governed by a
+      different normative framework", not "permitted".
+    practical_impact: >-
+      Documenting scope limits explicitly prevents over-application of 87:2.
+      In particular, it clarifies that chaya/of/dag are outside 87:2's
+      'kid-expansion' (they are treated in 87:3 as d_rabanan), and that
+      tamei milk does not count as chalav for BB d_oraita (Rambam 9:3).
+      IMPORTANT: tamei meat/milk is still prohibited — but under the
+      ma'achalot asurot (tumah) issur family, not the basar-bechalav issur.
+      87:2 draws the BB-scope boundary; it does not adjudicate what
+      different issur families apply to items outside that boundary.
+    question: "What boundary cases define the scope of beheima and chalav here?"
+    choice: >-
+      INCLUDED — (A) Kosher beheima species: cow, sheep, goat;
+      (B) Kosher chalav from any kosher beheima (no species-match, no mother-relation).
+      EXCLUDED — (C) Chaya (wild kosher animals) and of (poultry) — not beheima
+      per 87:2, handled d_rabanan in 87:3; (D) Dag (fish) — not basar for BB;
+      (E) Mother-relationship between meat and milk — not required;
+      (F) Milk of tamei beheima — not chalav for BB d_oraita.
+    rationale: >-
+      Rambam MA 9:3 explicitly carves out 'bassar behema tehora b'chalav behema
+      tehora' as the d_oraita scope and puts tamei-milk-side cases into the
+      permitted-to-cook-and-benefit bucket (with separate tamei prohibitions).
+      Chullin 113b:2 derives the beheima-species expansion; Chullin 114a is
+      cited by Beur HaGra for the milk-source expansion. User confirmed that
+      all four boundaries (species expansion, milk expansion, chaya/of
+      exclusion, tamei milk exclusion) must be documented.
+    alternatives:
+      - approach: "Enumerate only INCLUDED boundaries; leave EXCLUDED implicit"
+        not_chosen_because: >-
+          User explicitly requested that chaya/of and chalav-tamei exclusions
+          be documented to surface the boundary between d_oraita (87:1-2) and
+          d_rabanan (87:3).
+      - approach: "Defer chalav-tamei boundary to YD 87:3 encoding"
+        not_chosen_because: >-
+          The tamei-milk boundary is a direct consequence of how 87:2
+          expansion applies (only tahor-source milk), so documenting it here
+          makes the decision chain traceable.
+    sources:
+      - "sa:yd:87:2"
+      - "rambam:maachalot_asurot:9:3"
+      - "rambam:maachalot_asurot:9:4"
+      - "gemara:chullin:113b:2"
+      - "gemara:chullin:114a"
+    hll_refs: []
