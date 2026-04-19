@@ -14,6 +14,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -115,6 +116,9 @@ class Session(Base):
     notes: Mapped[List["SessionNote"]] = relationship(
         "SessionNote", back_populates="session", cascade="all, delete-orphan"
     )
+    api_keys: Mapped[List["SessionApiKey"]] = relationship(
+        "SessionApiKey", back_populates="session", cascade="all, delete-orphan"
+    )
 
     def __repr__(self) -> str:
         return f"<Session {self.name} ({self.status})>"
@@ -202,3 +206,34 @@ class SessionNote(Base):
 
     def __repr__(self) -> str:
         return f"<SessionNote {self.phase} at {self.timestamp}>"
+
+
+class SessionApiKey(Base):
+    __tablename__ = "session_api_keys"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("sessions.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    key_hash: Mapped[str] = mapped_column(
+        String(64), nullable=False, unique=True, index=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
+    expires_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    revoked_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    last_used_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+    session: Mapped["Session"] = relationship("Session", back_populates="api_keys")
