@@ -24,7 +24,7 @@ VALID_TRANSITIONS: dict[str, set[str]] = {
     "approved": set(),
 }
 
-router = APIRouter(prefix="/api/session/{session_id}", tags=["session-state"])
+router = APIRouter(tags=["session-state"])
 
 
 # ---------------------------------------------------------------------------
@@ -113,7 +113,7 @@ async def _verify_ownership(service: SessionService, session_id: str, user_id: s
 # ---------------------------------------------------------------------------
 
 
-@router.get("/state")
+@router.get("/{session_id}/state")
 async def get_state(session_id: str, request: Request):
     """Return full session state dict."""
     token = _extract_token(request)
@@ -131,7 +131,7 @@ async def get_state(session_id: str, request: Request):
         await db.close()
 
 
-@router.put("/phase")
+@router.put("/{session_id}/phase")
 async def update_phase(session_id: str, body: PhaseUpdate, request: Request):
     """Update session phase."""
     token = _extract_token(request)
@@ -147,7 +147,7 @@ async def update_phase(session_id: str, body: PhaseUpdate, request: Request):
         await db.close()
 
 
-@router.put("/status")
+@router.put("/{session_id}/status")
 async def update_status(session_id: str, body: StatusUpdate, request: Request):
     """Update session status."""
     token = _extract_token(request)
@@ -166,7 +166,7 @@ async def update_status(session_id: str, body: StatusUpdate, request: Request):
         await db.close()
 
 
-@router.get("/checkpoint/{phase}")
+@router.get("/{session_id}/checkpoint/{phase}")
 async def get_checkpoint(session_id: str, phase: str, request: Request):
     """Get a single checkpoint by phase."""
     token = _extract_token(request)
@@ -193,7 +193,7 @@ async def get_checkpoint(session_id: str, phase: str, request: Request):
         await db.close()
 
 
-@router.put("/checkpoint/{phase}")
+@router.put("/{session_id}/checkpoint/{phase}")
 async def update_checkpoint(session_id: str, phase: str, body: CheckpointUpdate, request: Request):
     """Update a checkpoint."""
     token = _extract_token(request)
@@ -247,7 +247,7 @@ async def update_checkpoint(session_id: str, phase: str, body: CheckpointUpdate,
         await db.close()
 
 
-@router.post("/source-chain", status_code=201)
+@router.post("/{session_id}/source-chain", status_code=201)
 async def create_source_chain_entry(session_id: str, body: SourceChainCreate, request: Request):
     """Add a source chain entry."""
     token = _extract_token(request)
@@ -275,7 +275,7 @@ async def create_source_chain_entry(session_id: str, body: SourceChainCreate, re
         await db.close()
 
 
-@router.get("/source-chain")
+@router.get("/{session_id}/source-chain")
 async def get_source_chain(session_id: str, request: Request):
     """Get all source chain entries."""
     token = _extract_token(request)
@@ -301,7 +301,7 @@ async def get_source_chain(session_id: str, request: Request):
         await db.close()
 
 
-@router.post("/notes", status_code=201)
+@router.post("/{session_id}/notes", status_code=201)
 async def create_note(session_id: str, body: NoteCreate, request: Request):
     """Add a note to the session."""
     token = _extract_token(request)
@@ -322,7 +322,7 @@ async def create_note(session_id: str, body: NoteCreate, request: Request):
         await db.close()
 
 
-@router.get("/notes")
+@router.get("/{session_id}/notes")
 async def get_notes(session_id: str, request: Request):
     """Get all notes for a session."""
     token = _extract_token(request)
@@ -346,7 +346,7 @@ async def get_notes(session_id: str, request: Request):
         await db.close()
 
 
-@router.put("/complexity")
+@router.put("/{session_id}/complexity")
 async def update_complexity(session_id: str, body: ComplexityUpdate, request: Request):
     """Update complexity score and factors."""
     token = _extract_token(request)
@@ -365,7 +365,7 @@ async def update_complexity(session_id: str, body: ComplexityUpdate, request: Re
         await db.close()
 
 
-@router.put("/metrics")
+@router.put("/{session_id}/metrics")
 async def update_metrics(session_id: str, request: Request):
     """Merge incoming fields with existing metrics dict (partial update)."""
     token = _extract_token(request)
@@ -385,7 +385,7 @@ async def update_metrics(session_id: str, request: Request):
         await db.close()
 
 
-@router.put("/dependencies")
+@router.put("/{session_id}/dependencies")
 async def update_dependencies(session_id: str, body: DependenciesUpdate, request: Request):
     """Update session dependencies."""
     token = _extract_token(request)
@@ -402,7 +402,7 @@ async def update_dependencies(session_id: str, body: DependenciesUpdate, request
         await db.close()
 
 
-@router.put("/questions")
+@router.put("/{session_id}/questions")
 async def update_questions(session_id: str, body: QuestionsUpdate, request: Request):
     """Update question counts."""
     token = _extract_token(request)

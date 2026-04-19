@@ -111,7 +111,7 @@ app.add_middleware(
 )
 
 # Mount REST API router for agent hooks/skills
-app.include_router(session_state_router)
+app.include_router(session_state_router, prefix="/api/session")
 
 # Mount auth router (refresh, revoke)
 app.include_router(auth_router)
