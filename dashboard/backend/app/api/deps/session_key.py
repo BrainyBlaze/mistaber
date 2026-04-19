@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
@@ -14,6 +15,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.database import AsyncSessionLocal
 from app.db.models import SessionApiKey
 from app.services import session_api_key_service
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -48,12 +51,19 @@ async def require_session_key(
 
 
 async def _touch_last_used(key_id: int) -> None:
-    """Background helper — opens its own session because the request-scoped one
-    is closed by the time BackgroundTasks runs."""
-    async with AsyncSessionLocal() as s:
-        await s.execute(
-            update(SessionApiKey)
-            .where(SessionApiKey.id == key_id)
-            .values(last_used_at=datetime.now(timezone.utc))
-        )
-        await s.commit()
+    """Background helper — best-effort update of last_used_at.
+
+    Opens its own session because the request-scoped one is closed by the
+    time BackgroundTasks runs. Failures are swallowed (telemetry only);
+    the request has already succeeded.
+    """
+    try:
+        async with AsyncSessionLocal() as s:
+            await s.execute(
+                update(SessionApiKey)
+                .where(SessionApiKey.id == key_id)
+                .values(last_used_at=datetime.now(timezone.utc))
+            )
+            await s.commit()
+    except Exception:  # noqa: BLE001 — best-effort telemetry
+        logger.warning("failed to touch last_used_at for key %s", key_id, exc_info=True)
