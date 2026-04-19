@@ -338,7 +338,7 @@ async def session_terminal_websocket(
         )
 
         # Build environment variables for the spawned agent process.
-        session_env = await build_session_env(user, session_id, worktree_path)
+        session_env = await build_session_env(user, session_id, worktree_path or "")
 
         try:
             terminal_manager.create_attach(

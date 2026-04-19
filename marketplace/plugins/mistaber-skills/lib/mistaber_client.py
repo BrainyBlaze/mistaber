@@ -52,7 +52,7 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 try:
-    import requests as _requests_lib
+    import requests as _requests_lib  # type: ignore[import-untyped]
 
     _HAS_REQUESTS = True
 except ImportError:  # pragma: no cover

@@ -72,7 +72,7 @@ def session_get_checkpoint(phase: str) -> dict:
 def session_get_source_chain() -> list:
     """List all Sefaria fetches logged in this session (from session state)."""
     state = mc.get_state() or {}
-    return state.get("source_chain", [])
+    return list(state.get("source_chain", []))
 
 
 @mcp.tool()
@@ -82,7 +82,7 @@ def session_get_notes(phase: str | None = None) -> list:
     notes = state.get("notes", [])
     if phase:
         notes = [n for n in notes if n.get("phase") == phase]
-    return notes
+    return list(notes)
 
 
 # ---------------------------------------------------------------------------
