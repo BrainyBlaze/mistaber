@@ -343,3 +343,54 @@ def test_refresh_function_removed():
     assert not hasattr(mc, "_refresh_access_token"), (
         "T2.3 should have removed _refresh_access_token"
     )
+
+
+def test_strict_mode_only_enabled_by_explicit_true_values(monkeypatch):
+    """STRICT should NOT be enabled by '0', 'false', etc."""
+    import lib.mistaber_client as mc
+    from lib.mistaber_client import get_state
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.setenv("MISTABER_API_KEY", "bad")
+
+    class _R:
+        status_code = 401
+        text = "bad"
+        request = type("Req", (), {"url": "http://x/state"})()
+        def json(self): return {}
+
+    monkeypatch.setattr(mc, "_raw_request", lambda *a, **kw: _R())
+
+    # These should NOT raise — they're falsy values
+    for val in ["0", "false", "False", "no", "off", ""]:
+        monkeypatch.setenv("MISTABER_CLIENT_STRICT", val)
+        assert get_state() is None, f"{val!r} should NOT enable strict mode"
+
+    # These should raise — explicit truthy values
+    from lib.mistaber_client import MistaberClientError
+    for val in ["1", "true", "True", "yes", "on"]:
+        monkeypatch.setenv("MISTABER_CLIENT_STRICT", val)
+        with pytest.raises(MistaberClientError):
+            get_state()
+
+
+def test_is_connected_returns_false_under_strict_on_backend_error(monkeypatch):
+    """is_connected must return bool even when backend errors under STRICT mode."""
+    import lib.mistaber_client as mc
+    from lib.mistaber_client import is_connected
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.setenv("MISTABER_API_KEY", "bad")
+    monkeypatch.setenv("MISTABER_CLIENT_STRICT", "1")
+
+    class _R:
+        status_code = 500
+        text = "server boom"
+        request = type("Req", (), {"url": "http://x/state"})()
+        def json(self): return {}
+
+    monkeypatch.setattr(mc, "_raw_request", lambda *a, **kw: _R())
+
+    # Must NOT raise — contract is always bool
+    result = is_connected()
+    assert result is False

@@ -128,6 +128,20 @@ def _legacy_token() -> Optional[str]:
     return _access_token_override or os.environ.get("MISTABER_API_TOKEN")
 
 
+# Strict mode configuration
+_STRICT_VALUES = {"1", "true", "yes", "on"}
+
+
+def _strict_mode() -> bool:
+    """Check if strict mode is enabled.
+
+    Strict mode is only enabled when MISTABER_CLIENT_STRICT is set to an
+    explicit truthy value (1, true, yes, on). Avoids Python truthiness
+    pitfall where "0", "false", etc. are truthy strings.
+    """
+    return os.environ.get("MISTABER_CLIENT_STRICT", "").strip().lower() in _STRICT_VALUES
+
+
 # ---------------------------------------------------------------------------
 # Internal HTTP helpers
 # ---------------------------------------------------------------------------
@@ -233,7 +247,7 @@ def _handle_response(resp: Any) -> Any:
     # Non-2xx
     body = getattr(resp, "text", "") or ""
     url = getattr(getattr(resp, "request", None), "url", "?")
-    if os.environ.get("MISTABER_CLIENT_STRICT"):
+    if _strict_mode():
         raise MistaberClientError(
             status=status,
             message=body[:500],
@@ -467,6 +481,8 @@ def is_connected() -> bool:
 
     Returns ``True`` when ``MISTABER_SESSION_ID`` and either ``MISTABER_API_KEY``
     or ``MISTABER_API_TOKEN`` are set **and** a GET to the session state succeeds.
+
+    Always returns bool, never raises — even under STRICT mode.
     """
     if not _session_id():
         logger.warning("MISTABER_SESSION_ID not set")
@@ -476,4 +492,7 @@ def is_connected() -> bool:
             "Neither MISTABER_API_KEY nor MISTABER_API_TOKEN set; cannot reach backend"
         )
         return False
-    return get_state() is not None
+    try:
+        return get_state() is not None
+    except MistaberClientError:
+        return False
