@@ -528,13 +528,15 @@ def update_questions(pending: int, resolved: int) -> bool:
 def is_connected() -> bool:
     """Check whether the client is configured and the API is reachable.
 
-    Returns ``True`` when ``MISTABER_SESSION_ID`` and ``MISTABER_API_TOKEN``
-    are set **and** a GET to ``/api/session/{id}/state`` succeeds.
+    Returns ``True`` when ``MISTABER_SESSION_ID`` and either ``MISTABER_API_KEY``
+    or ``MISTABER_API_TOKEN`` are set **and** a GET to the session state succeeds.
     """
     if not _session_id():
         logger.warning("MISTABER_SESSION_ID not set")
         return False
-    if not _api_token():
-        logger.warning("MISTABER_API_TOKEN not set")
+    if not _auth_key() and not _api_token():
+        logger.warning(
+            "Neither MISTABER_API_KEY nor MISTABER_API_TOKEN set; cannot reach backend"
+        )
         return False
     return get_state() is not None

@@ -413,3 +413,19 @@ def test_headers_includes_idempotency_key_when_passed(monkeypatch):
     h = _headers(idempotency_key="stable-abc")
     assert h["Idempotency-Key"] == "stable-abc"
     assert h["X-API-Key"] == "k"
+
+
+def test_headers_prefers_api_key_when_both_set(monkeypatch):
+    """During PR #2–#3 transition both env vars can coexist.
+    The contract: API-key wins; Bearer is ignored."""
+    from lib.mistaber_client import _headers, _url
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.setenv("MISTABER_API_KEY", "new-key")
+    monkeypatch.setenv("MISTABER_API_TOKEN", "old-jwt")
+
+    h = _headers()
+    assert h["X-API-Key"] == "new-key"
+    assert "Authorization" not in h
+    assert "/api/v1/session/sess" in _url("/state")
+    assert "/api/session/sess/" not in _url("/state")  # no legacy path
