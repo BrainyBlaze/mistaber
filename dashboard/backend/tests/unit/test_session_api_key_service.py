@@ -4,10 +4,9 @@ import hashlib
 import uuid
 
 import pytest
-from sqlalchemy import select
-
 from app.db.models import Session, SessionApiKey
 from app.services import session_api_key_service
+from sqlalchemy import select
 
 
 def test_session_api_key_has_expected_columns():

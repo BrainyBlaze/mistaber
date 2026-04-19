@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import secrets
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -23,7 +23,7 @@ async def mint(
     """
     plaintext = secrets.token_urlsafe(32)
     key_hash = hashlib.sha256(plaintext.encode()).hexdigest()
-    expires_at = datetime.utcnow() + ttl if ttl else None
+    expires_at = datetime.now(timezone.utc) + ttl if ttl else None
     row = SessionApiKey(
         session_id=session_id,
         key_hash=key_hash,
