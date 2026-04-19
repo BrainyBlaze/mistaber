@@ -190,3 +190,101 @@ def test_session_update_status(monkeypatch):
 
     monkeypatch.setattr(srv.mc, "update_status", lambda s: True)
     assert srv.session_update_status("complete") == {"ok": True}
+
+
+def test_session_add_note_forwards_idempotency_key(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    captured = {}
+    def fake(phase, note, *, idempotency_key=None):
+        captured["phase"] = phase
+        captured["note"] = note
+        captured["idempotency_key"] = idempotency_key
+        return True
+
+    monkeypatch.setattr(srv.mc, "add_note", fake)
+    srv.session_add_note(phase="corpus-prep", note="hi", idempotency_key="stable-1")
+    assert captured["idempotency_key"] == "stable-1"
+    assert captured["phase"] == "corpus-prep"
+    assert captured["note"] == "hi"
+
+
+def test_session_log_source_fetch(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    captured = {}
+    def fake(tool, reference, category=None, *, idempotency_key=None):
+        captured.update(locals())
+        return True
+
+    monkeypatch.setattr(srv.mc, "log_source_fetch", fake)
+    result = srv.session_log_source_fetch(
+        tool="sefaria_get_text",
+        reference="Shulchan Arukh, Yoreh De'ah 87:3",
+        category="primary_text",
+    )
+    assert result == {"ok": True}
+    assert captured["tool"] == "sefaria_get_text"
+    assert captured["category"] == "primary_text"
+
+
+def test_session_update_metrics_passes_kwargs(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    captured = {}
+    monkeypatch.setattr(srv.mc, "update_metrics", lambda **kw: captured.update(kw) or True)
+    srv.session_update_metrics(rulesCount=12, worlds=6)
+    assert captured == {"rulesCount": 12, "worlds": 6}
+
+
+def test_session_update_dependencies(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    captured = {}
+    monkeypatch.setattr(
+        srv.mc,
+        "update_dependencies",
+        lambda required=None, optional=None: captured.update(
+            {"required": required, "optional": optional}
+        ) or True,
+    )
+    srv.session_update_dependencies(required=["SA YD 87"], optional=["Shach"])
+    assert captured == {"required": ["SA YD 87"], "optional": ["Shach"]}
+
+
+def test_session_update_questions(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    captured = {}
+    monkeypatch.setattr(
+        srv.mc,
+        "update_questions",
+        lambda pending, resolved: captured.update({"pending": pending, "resolved": resolved}) or True,
+    )
+    srv.session_update_questions(pending=3, resolved=7)
+    assert captured == {"pending": 3, "resolved": 7}
+
+
+def test_session_update_complexity(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    captured = {}
+    monkeypatch.setattr(
+        srv.mc,
+        "update_complexity",
+        lambda score, factors=None: captured.update({"score": score, "factors": factors}) or True,
+    )
+    srv.session_update_complexity(score=7, factors={"machloket": 2})
+    assert captured == {"score": 7, "factors": {"machloket": 2}}

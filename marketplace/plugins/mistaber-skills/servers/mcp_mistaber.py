@@ -130,6 +130,69 @@ def session_update_status(status: str) -> dict:
     return {"ok": bool(mc.update_status(status))}
 
 
+# ---------------------------------------------------------------------------
+# Session write tools — notes / source-fetch / metrics / deps / questions / complexity
+# ---------------------------------------------------------------------------
+
+
+@mcp.tool()
+def session_add_note(
+    phase: str,
+    note: str,
+    idempotency_key: str | None = None,
+) -> dict:
+    """Add a milestone note to the session. Provide an explicit idempotency_key
+    if you intend to retry across logical failures."""
+    return {"ok": bool(mc.add_note(phase=phase, note=note, idempotency_key=idempotency_key))}
+
+
+@mcp.tool()
+def session_log_source_fetch(
+    tool: str,
+    reference: str,
+    category: str | None = None,
+    idempotency_key: str | None = None,
+) -> dict:
+    """Log a Sefaria MCP tool call to the session's source chain."""
+    return {
+        "ok": bool(
+            mc.log_source_fetch(
+                tool=tool,
+                reference=reference,
+                category=category,
+                idempotency_key=idempotency_key,
+            )
+        )
+    }
+
+
+@mcp.tool()
+def session_update_metrics(**fields) -> dict:
+    """Merge arbitrary key-value pairs into session metrics."""
+    return {"ok": bool(mc.update_metrics(**fields))}
+
+
+@mcp.tool()
+def session_update_dependencies(
+    required: list[str] | None = None,
+    optional: list[str] | None = None,
+) -> dict:
+    """Track dependencies on external sources (required/optional)."""
+    return {"ok": bool(mc.update_dependencies(required=required, optional=optional))}
+
+
+@mcp.tool()
+def session_update_questions(pending: int, resolved: int) -> dict:
+    """Update pending/resolved question counts."""
+    return {"ok": bool(mc.update_questions(pending=pending, resolved=resolved))}
+
+
+@mcp.tool()
+def session_update_complexity(score: int, factors: dict | None = None) -> dict:
+    """Update the seif's complexity score and (optional) factor breakdown."""
+    return {"ok": bool(mc.update_complexity(score=score, factors=factors))}
+
+
 if __name__ == "__main__":
     # Activate strict mode so library errors surface as structured exceptions
     # instead of the hook-friendly silent-None default. Only set when running
