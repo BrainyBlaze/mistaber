@@ -48,6 +48,40 @@ def session_is_connected() -> dict:
     return {"ok": mc.is_connected()}
 
 
+# ---------------------------------------------------------------------------
+# Session read tools — thin wrappers over mistaber_client
+# ---------------------------------------------------------------------------
+
+
+@mcp.tool()
+def session_get_state() -> dict:
+    """Fetch full session state: phase, checkpoints, notes, source_chain, metrics."""
+    return mc.get_state() or {}
+
+
+@mcp.tool()
+def session_get_checkpoint(phase: str) -> dict:
+    """Fetch a single checkpoint by phase name (corpus-prep, hll-encode, validate, review, commit)."""
+    return mc.get_checkpoint(phase) or {}
+
+
+@mcp.tool()
+def session_get_source_chain() -> list:
+    """List all Sefaria fetches logged in this session (from session state)."""
+    state = mc.get_state() or {}
+    return state.get("source_chain", [])
+
+
+@mcp.tool()
+def session_get_notes(phase: str | None = None) -> list:
+    """List session notes. Optionally filter by phase name."""
+    state = mc.get_state() or {}
+    notes = state.get("notes", [])
+    if phase:
+        notes = [n for n in notes if n.get("phase") == phase]
+    return notes
+
+
 if __name__ == "__main__":
     # Activate strict mode so library errors surface as structured exceptions
     # instead of the hook-friendly silent-None default. Only set when running

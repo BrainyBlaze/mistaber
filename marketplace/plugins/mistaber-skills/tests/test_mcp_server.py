@@ -54,3 +54,78 @@ def test_session_is_connected_delegates_to_client(monkeypatch):
 
     monkeypatch.setattr(srv.mc, "is_connected", lambda: False)
     assert srv.session_is_connected() == {"ok": False}
+
+
+def test_session_get_state_returns_dict(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    monkeypatch.setattr(srv.mc, "get_state", lambda: {"phase": "corpus-prep", "notes": [], "source_chain": []})
+    result = srv.session_get_state()
+    assert result["phase"] == "corpus-prep"
+    assert result["notes"] == []
+
+
+def test_session_get_state_returns_empty_when_client_returns_none(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    monkeypatch.setattr(srv.mc, "get_state", lambda: None)
+    result = srv.session_get_state()
+    assert result == {}
+
+
+def test_session_get_checkpoint(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    monkeypatch.setattr(srv.mc, "get_checkpoint", lambda phase: {"status": "approved", "phase": phase})
+    assert srv.session_get_checkpoint(phase="corpus-prep") == {"status": "approved", "phase": "corpus-prep"}
+
+
+def test_session_get_source_chain_reads_from_state(monkeypatch):
+    """source_chain is part of get_state, not a separate endpoint."""
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    state = {"source_chain": [{"tool": "sefaria_get_text", "reference": "YD 87:3"}]}
+    monkeypatch.setattr(srv.mc, "get_state", lambda: state)
+    assert srv.session_get_source_chain() == state["source_chain"]
+
+    # No state → empty list
+    monkeypatch.setattr(srv.mc, "get_state", lambda: None)
+    assert srv.session_get_source_chain() == []
+
+
+def test_session_get_notes_unfiltered(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    state = {"notes": [
+        {"phase": "corpus-prep", "note": "a"},
+        {"phase": "hll-encode", "note": "b"},
+    ]}
+    monkeypatch.setattr(srv.mc, "get_state", lambda: state)
+    result = srv.session_get_notes()
+    assert len(result) == 2
+
+
+def test_session_get_notes_filtered_by_phase(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    state = {"notes": [
+        {"phase": "corpus-prep", "note": "a"},
+        {"phase": "hll-encode", "note": "b"},
+        {"phase": "corpus-prep", "note": "c"},
+    ]}
+    monkeypatch.setattr(srv.mc, "get_state", lambda: state)
+    result = srv.session_get_notes(phase="corpus-prep")
+    assert len(result) == 2
+    assert all(n["phase"] == "corpus-prep" for n in result)
