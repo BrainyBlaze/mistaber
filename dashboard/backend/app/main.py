@@ -260,6 +260,67 @@ async def _persist_claude_session_id(session_id: str, claude_session_id: str):
     logger.info(f"Persisted Claude session ID {claude_session_id} for session {session_id}")
 
 
+async def build_session_env(
+    user,
+    session_id: str,
+    worktree_path: str,
+) -> dict[str, str]:
+    """Build the env dict injected into a spawned session's Claude process.
+
+    Auth mode is controlled by MISTABER_AUTH_MODE:
+    - api_key (default): mint a per-session API key, inject as MISTABER_API_KEY.
+    - jwt: legacy — mint JWT + refresh token, inject as MISTABER_API_TOKEN +
+      MISTABER_REFRESH_TOKEN. Used as rollback path through PRs #1-#3.
+    """
+    import uuid as _uuid
+
+    base = {
+        "MISTABER_SESSION_ID": session_id,
+        "MISTABER_API_BASE": os.environ.get("MISTABER_API_BASE", "http://localhost:8001"),
+        "WORKTREE_PATH": worktree_path or "",
+    }
+
+    mode = os.environ.get("MISTABER_AUTH_MODE", "api_key").strip().lower()
+
+    if mode == "jwt":
+        # Legacy rollback path — mint JWT + refresh token pair.
+        from app.db.models import RefreshToken
+        from app.utils.security import (
+            REFRESH_TOKEN_EXPIRE_DAYS,
+            create_access_token,
+            create_refresh_token,
+        )
+
+        api_token = create_access_token(user.id, user.username)
+        raw_refresh, hashed_refresh = create_refresh_token()
+        family_id = str(_uuid.uuid4())
+        async with AsyncSessionLocal() as db:
+            db.add(
+                RefreshToken(
+                    user_id=user.id,
+                    token_hash=hashed_refresh,
+                    family=family_id,
+                    expires_at=datetime.now(timezone.utc)
+                    + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS),
+                )
+            )
+            await db.commit()
+
+        base["MISTABER_API_TOKEN"] = api_token
+        base["MISTABER_REFRESH_TOKEN"] = raw_refresh
+        return base
+
+    # Default: API-key mint.
+    from app.services import session_api_key_service
+
+    async with AsyncSessionLocal() as db:
+        plaintext, _ = await session_api_key_service.mint(
+            db, session_id=session_id, ttl=None
+        )
+    base["MISTABER_API_KEY"] = plaintext
+    return base
+
+
 @app.websocket("/ws/terminal/{session_id}")
 async def session_terminal_websocket(
     websocket: WebSocket, session_id: str, token: Optional[str] = None
@@ -320,43 +381,8 @@ async def session_terminal_websocket(
             f"claude_sid={claude_session_id}, cwd={worktree_path}"
         )
 
-        # Build environment variables for session
-        from app.utils.security import (
-            REFRESH_TOKEN_EXPIRE_DAYS,
-        )
-        from app.utils.security import (
-            create_access_token as _create_token,
-        )
-        from app.utils.security import (
-            create_refresh_token as _create_refresh,
-        )
-
-        api_token = _create_token(user.id, user.username)
-        raw_refresh, hashed_refresh = _create_refresh()
-
-        # Store refresh token in DB for the agent
-        from app.db.models import RefreshToken as _RefreshToken
-
-        family_id = str(_uuid.uuid4())
-        async with AsyncSessionLocal() as _db:
-            _db.add(
-                _RefreshToken(
-                    user_id=user.id,
-                    token_hash=hashed_refresh,
-                    family=family_id,
-                    expires_at=datetime.now(timezone.utc)
-                    + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS),
-                )
-            )
-            await _db.commit()
-
-        session_env = {
-            "MISTABER_SESSION_ID": session_id,
-            "MISTABER_API_TOKEN": api_token,
-            "MISTABER_REFRESH_TOKEN": raw_refresh,
-            "MISTABER_API_BASE": os.environ.get("MISTABER_API_BASE", "http://localhost:8001"),
-            "WORKTREE_PATH": worktree_path or "",
-        }
+        # Build environment variables for the spawned agent process.
+        session_env = await build_session_env(user, session_id, worktree_path)
 
         try:
             terminal_manager.create_attach(

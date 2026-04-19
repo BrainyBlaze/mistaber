@@ -138,3 +138,56 @@ async def test_v1_post_idempotent_with_same_key(
         )
         matching = [n for n in r.json() if n.get("note") == body["note"]]
         assert len(matching) == 1
+
+
+async def test_build_session_env_default_mints_api_key(
+    mock_async_session_local, test_user, monkeypatch
+):
+    """Default mode injects MISTABER_API_KEY, not MISTABER_API_TOKEN."""
+    monkeypatch.delenv("MISTABER_AUTH_MODE", raising=False)
+
+    # Create a session so the mint() call has a valid FK target.
+    from app.main import build_session_env
+    from app.services.session_service import SessionService
+
+    # Need a real AsyncSession for the service; use the patched local.
+    async with mock_async_session_local() as s:
+        svc = SessionService(s)
+        session = await svc.create_session(
+            user_id=test_user.id, name="spawn-test", seif="YD_87_1"
+        )
+
+    env = await build_session_env(
+        user=test_user, session_id=session.id, worktree_path="/tmp/wt"
+    )
+
+    assert env["MISTABER_SESSION_ID"] == session.id
+    assert env["WORKTREE_PATH"] == "/tmp/wt"
+    assert "MISTABER_API_KEY" in env
+    assert len(env["MISTABER_API_KEY"]) >= 40
+    assert "MISTABER_API_TOKEN" not in env
+    assert "MISTABER_REFRESH_TOKEN" not in env
+
+
+async def test_build_session_env_jwt_mode_mints_legacy_tokens(
+    mock_async_session_local, test_user, monkeypatch
+):
+    """MISTABER_AUTH_MODE=jwt retains the legacy mint behavior."""
+    monkeypatch.setenv("MISTABER_AUTH_MODE", "jwt")
+
+    from app.main import build_session_env
+    from app.services.session_service import SessionService
+
+    async with mock_async_session_local() as s:
+        svc = SessionService(s)
+        session = await svc.create_session(
+            user_id=test_user.id, name="legacy-spawn", seif="YD_87_2"
+        )
+
+    env = await build_session_env(
+        user=test_user, session_id=session.id, worktree_path="/tmp/wt"
+    )
+
+    assert "MISTABER_API_TOKEN" in env
+    assert "MISTABER_REFRESH_TOKEN" in env
+    assert "MISTABER_API_KEY" not in env
