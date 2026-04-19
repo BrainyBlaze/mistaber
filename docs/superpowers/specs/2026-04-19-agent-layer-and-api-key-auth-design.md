@@ -288,19 +288,23 @@ This is the piece of the plan that makes `MISTABER_AUTH_MODE=jwt` a real rollbac
 
 ### 5.2 MCP server (`servers/mcp_mistaber.py`)
 
-Stdio MCP server. Registered via the plugin's `.mcp.json`:
+Stdio MCP server. **Registered in the repo-root `.mcp.json`** (`/home/dev/projects/mistaber/.mcp.json`), alongside the existing `sefaria-developers` and `sefaria-texts` entries:
 
 ```json
 {
   "mcpServers": {
+    "sefaria-developers": { ... },
+    "sefaria-texts": { ... },
     "mistaber": {
       "type": "stdio",
       "command": "python3",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/servers/mcp_mistaber.py"]
+      "args": ["marketplace/plugins/mistaber-skills/servers/mcp_mistaber.py"]
     }
   }
 }
 ```
+
+**Why repo-root instead of plugin-local?** T2.0's probe verified that Claude Code does NOT auto-discover plugin-local `.mcp.json` files in a mistaber-skills-style repo layout (the plugin isn't marketplace-installed; it's developed in-tree). The repo-root file is auto-loaded for the current project and, crucially, `git_service.py:166` copies it into every session worktree — so any session container spawned from this repo inherits the server registration without further wiring. The path `marketplace/plugins/mistaber-skills/servers/mcp_mistaber.py` is relative; Claude Code resolves it from the project root containing the `.mcp.json`.
 
 Inherits env from the session container. Sets `MISTABER_CLIENT_STRICT=1` at startup so tool failures surface as structured errors.
 
@@ -548,7 +552,7 @@ Delete the legacy `/api/session/*` mount and `legacy_require_jwt` dep from `main
 ### Resolved during review
 
 - **TTL default.** Resolved: `ttl=None` by default. Keys live as long as the session row, removed via `ON DELETE CASCADE`. The `expires_at` column stays nullable for admin-set TTLs, but the spawn flow does not populate it.
-- **MCP registration.** Resolved: the `mistaber` MCP server is registered in a new `marketplace/plugins/mistaber-skills/.mcp.json`, delivered via plugin marketplace install. This is distinct from the repo-root `.mcp.json` that `git_service.py:166` copies into each worktree (which stays scoped to external Sefaria MCP servers).
+- **MCP registration.** Resolved — took the fallback path from §10's T2.0 checkpoint: the `mistaber` server is registered in the **repo-root** `/home/dev/projects/mistaber/.mcp.json` (joining `sefaria-developers` and `sefaria-texts`). Plugin-local `.mcp.json` auto-discovery did not work because `mistaber-skills` lives in-tree rather than being marketplace-installed. Because `git_service.py:166` copies the repo-root file into each session worktree, the registration automatically propagates to every spawned agent container. If/when `mistaber-skills` is eventually published and installed as a marketplace plugin, a plugin-local `.mcp.json` can be restored to shadow the repo-root entry; until then, repo-root is canonical.
 - **Dual-route coexistence.** Resolved in §5.4 via FastAPI's per-mount dependency injection and a router refactor that removes the hardcoded prefix.
 - **Rollout/rollback compatibility.** Resolved in §5.1 via a short-lived dual-stack branch in the library that reads either `MISTABER_API_KEY` or `MISTABER_API_TOKEN` and picks the matching URL + auth header.
 
