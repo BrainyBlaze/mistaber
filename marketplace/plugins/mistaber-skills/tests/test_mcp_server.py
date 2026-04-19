@@ -129,3 +129,64 @@ def test_session_get_notes_filtered_by_phase(monkeypatch):
     result = srv.session_get_notes(phase="corpus-prep")
     assert len(result) == 2
     assert all(n["phase"] == "corpus-prep" for n in result)
+
+
+def test_session_update_checkpoint_passes_fields(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    captured = {}
+    def fake(phase, **kw):
+        captured["phase"] = phase
+        captured["kw"] = kw
+        return True
+
+    monkeypatch.setattr(srv.mc, "update_checkpoint", fake)
+    result = srv.session_update_checkpoint(
+        phase="corpus-prep",
+        status="pending_review",
+        artifacts={"report": "path.md"},
+    )
+    assert result == {"ok": True}
+    assert captured["phase"] == "corpus-prep"
+    assert captured["kw"] == {"status": "pending_review", "artifacts": {"report": "path.md"}}
+
+
+def test_session_update_checkpoint_omits_none_fields(monkeypatch):
+    """Only non-None kwargs should reach mistaber_client; default None means 'don't change'."""
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    captured = {}
+    monkeypatch.setattr(
+        srv.mc,
+        "update_checkpoint",
+        lambda phase, **kw: captured.update({"phase": phase, "kw": kw}) or True,
+    )
+
+    srv.session_update_checkpoint(phase="validate", status="tests_passed")
+    assert captured["kw"] == {"status": "tests_passed"}
+    # None-valued optional fields (approved_by, artifacts, etc.) must NOT be forwarded
+
+
+def test_session_update_phase(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    monkeypatch.setattr(srv.mc, "update_phase", lambda phase: True)
+    assert srv.session_update_phase("hll-encode") == {"ok": True}
+
+    monkeypatch.setattr(srv.mc, "update_phase", lambda phase: False)
+    assert srv.session_update_phase("hll-encode") == {"ok": False}
+
+
+def test_session_update_status(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    monkeypatch.setattr(srv.mc, "update_status", lambda s: True)
+    assert srv.session_update_status("complete") == {"ok": True}

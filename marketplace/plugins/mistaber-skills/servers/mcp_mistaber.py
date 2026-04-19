@@ -82,6 +82,54 @@ def session_get_notes(phase: str | None = None) -> list:
     return notes
 
 
+# ---------------------------------------------------------------------------
+# Session write tools — phase / status / checkpoint
+# ---------------------------------------------------------------------------
+
+
+@mcp.tool()
+def session_update_checkpoint(
+    phase: str,
+    status: str | None = None,
+    approved_by: str | None = None,
+    artifacts: dict | None = None,
+    test_results: dict | None = None,
+    compile_results: dict | None = None,
+    metadata: dict | None = None,
+) -> dict:
+    """Update a phase checkpoint. Only non-None fields are sent to the backend.
+
+    phase values: corpus-prep | hll-encode | validate | review | commit.
+    status values: not_started | in_progress | pending_review | approved |
+      complete | tests_passed | tests_failed.
+    """
+    kw = {
+        k: v
+        for k, v in {
+            "status": status,
+            "approved_by": approved_by,
+            "artifacts": artifacts,
+            "test_results": test_results,
+            "compile_results": compile_results,
+            "metadata": metadata,
+        }.items()
+        if v is not None
+    }
+    return {"ok": bool(mc.update_checkpoint(phase=phase, **kw))}
+
+
+@mcp.tool()
+def session_update_phase(phase: str) -> dict:
+    """Set the session's current workflow phase."""
+    return {"ok": bool(mc.update_phase(phase))}
+
+
+@mcp.tool()
+def session_update_status(status: str) -> dict:
+    """Update session status (e.g. in_progress, complete)."""
+    return {"ok": bool(mc.update_status(status))}
+
+
 if __name__ == "__main__":
     # Activate strict mode so library errors surface as structured exceptions
     # instead of the hook-friendly silent-None default. Only set when running
