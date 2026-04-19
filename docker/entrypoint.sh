@@ -29,10 +29,35 @@ else
     git -C /app fetch origin
 fi
 
-# 4. Authenticate Claude Code (shared subscription)
+# 4. Authenticate Claude Code (idempotent — skip if cached creds still valid)
 if [ -n "$CLAUDE_TOKEN" ]; then
-    echo "Authenticating Claude Code..."
-    claude setup-token "$CLAUDE_TOKEN" 2>/dev/null || echo "Claude auth skipped (CLI not available or token invalid)"
+    CRED_FILE="/home/app/.claude/.credentials.json"
+    HASH_FILE="/home/app/.claude/.token-hash"
+    EXPECTED_HASH=$(printf '%s' "$CLAUDE_TOKEN" | sha256sum | cut -d ' ' -f 1)
+    CACHED_HASH=""
+    [ -f "$HASH_FILE" ] && CACHED_HASH=$(cat "$HASH_FILE")
+
+    SHOULD_SETUP=1
+    if [ -f "$CRED_FILE" ] && [ "$EXPECTED_HASH" = "$CACHED_HASH" ]; then
+        if claude auth status --text 2>&1 | grep -qi "Claude Max"; then
+            echo "Claude Code auth: using cached credentials (hash match, auth valid)"
+            SHOULD_SETUP=0
+        else
+            echo "Claude Code auth: cached credentials invalid; re-authenticating"
+        fi
+    fi
+
+    if [ "$SHOULD_SETUP" = "1" ]; then
+        echo "Authenticating Claude Code (running setup-token)..."
+        if claude setup-token "$CLAUDE_TOKEN" 2>/dev/null; then
+            printf '%s' "$EXPECTED_HASH" > "$HASH_FILE"
+            echo "Claude Code auth: setup-token succeeded, hash cached"
+        else
+            echo "Claude Code auth: setup-token FAILED; container will exit"
+            rm -f "$HASH_FILE" 2>/dev/null
+            exit 1
+        fi
+    fi
 fi
 
 # 5. Install mistaber-skills plugin from local marketplace
