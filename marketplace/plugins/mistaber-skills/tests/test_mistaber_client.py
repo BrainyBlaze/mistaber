@@ -19,43 +19,14 @@ def env_and_reset():
         os.environ,
         {
             "MISTABER_SESSION_ID": "test-session-id",
-            "MISTABER_API_TOKEN": "test-access-token",
+            "MISTABER_API_KEY": "test-api-key",
             "MISTABER_API_BASE": "http://localhost:8001",
         },
     ):
         import lib.mistaber_client as mc
 
-        mc._access_token_override = None
-        if hasattr(mc, "_api_key_override"):
-            mc._api_key_override = None
+        mc._api_key_override = None
         yield mc
-
-
-# ---- Token and header tests ----
-
-
-def test_headers_uses_env_token(env_and_reset):
-    mc = env_and_reset
-    headers = mc._headers()
-    assert headers["Authorization"] == "Bearer test-access-token"
-
-
-def test_headers_prefers_override(env_and_reset):
-    mc = env_and_reset
-    mc._access_token_override = "refreshed-token"
-    headers = mc._headers()
-    assert headers["Authorization"] == "Bearer refreshed-token"
-
-
-def test_api_token_returns_env_when_no_override(env_and_reset):
-    mc = env_and_reset
-    assert mc._api_token() == "test-access-token"
-
-
-def test_api_token_returns_override_when_set(env_and_reset):
-    mc = env_and_reset
-    mc._access_token_override = "override-token"
-    assert mc._api_token() == "override-token"
 
 
 # ---- is_connected tests ----
@@ -70,13 +41,6 @@ def test_is_connected_returns_true_on_success(env_and_reset):
 def test_is_connected_returns_false_on_missing_session_id(env_and_reset):
     mc = env_and_reset
     with patch.dict(os.environ, {"MISTABER_SESSION_ID": ""}):
-        assert mc.is_connected() is False
-
-
-def test_is_connected_returns_false_on_missing_api_token(env_and_reset):
-    mc = env_and_reset
-    with patch.dict(os.environ, {"MISTABER_API_TOKEN": ""}):
-        mc._access_token_override = None
         assert mc.is_connected() is False
 
 
@@ -218,39 +182,17 @@ def test_headers_prefers_api_key(monkeypatch):
     assert "/api/v1/session/sess" in _url("/state")
 
 
-def test_headers_falls_back_to_jwt(monkeypatch):
-    """When only MISTABER_API_TOKEN is set, use Bearer + /api/session/ path."""
-    from lib.mistaber_client import _headers, _url
-
-    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
-    monkeypatch.delenv("MISTABER_API_KEY", raising=False)
-    monkeypatch.setenv("MISTABER_API_TOKEN", "jwt")
-
-    # This should emit a DeprecationWarning but still return valid headers.
-    import warnings
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", DeprecationWarning)
-        h = _headers()
-        assert h["Authorization"] == "Bearer jwt"
-        assert "X-API-Key" not in h
-        assert "/api/session/sess" in _url("/state")
-        assert "/api/v1" not in _url("/state")
-
-
 def test_headers_raises_when_no_auth(monkeypatch):
-    """Neither env var set → MistaberClientError (misconfigured session)."""
+    """MISTABER_API_KEY not set → MistaberClientError (misconfigured session)."""
     import pytest
     from lib.mistaber_client import MistaberClientError, _headers
 
     monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
     monkeypatch.delenv("MISTABER_API_KEY", raising=False)
-    monkeypatch.delenv("MISTABER_API_TOKEN", raising=False)
 
     # Also clear any module-level override set by earlier tests.
     import lib.mistaber_client as mc
-    mc._access_token_override = None
-    if hasattr(mc, "_api_key_override"):
-        mc._api_key_override = None
+    mc._api_key_override = None
 
     with pytest.raises(MistaberClientError):
         _headers()

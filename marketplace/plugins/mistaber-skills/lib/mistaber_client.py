@@ -10,7 +10,6 @@ Environment variables
 ---------------------
 MISTABER_SESSION_ID   (required) UUID of the active encoding session.
 MISTABER_API_KEY      (required) API key for v1 authentication.
-MISTABER_API_TOKEN    (legacy)   Bearer token for legacy JWT authentication.
 MISTABER_API_BASE     (optional) Base URL of the dashboard backend.
                        Defaults to http://localhost:8001
 MISTABER_CLIENT_STRICT (optional) When set to any truthy value, non-2xx
@@ -40,7 +39,6 @@ import logging
 import os
 import time
 import uuid
-import warnings
 from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
@@ -73,12 +71,10 @@ _RATE_LIMIT_BACKOFF_BASE = 1.0  # Initial backoff in seconds (exponential: 1s, 2
 # ---------------------------------------------------------------------------
 # Module-level token override state
 # ---------------------------------------------------------------------------
-# _access_token_override is kept for test-fixture injection (legacy JWT path).
 # _api_key_override is kept for test-fixture injection (v1 API key path).
 # ---------------------------------------------------------------------------
 
-_access_token_override: Optional[str] = None
-# Test-fixture injection for v1 API key (parallel to _access_token_override).
+# Test-fixture injection for v1 API key.
 _api_key_override: Optional[str] = None
 
 
@@ -122,18 +118,9 @@ def _api_base() -> str:
     return os.environ.get("MISTABER_API_BASE", "http://localhost:8001").rstrip("/")
 
 
-def _api_token() -> Optional[str]:
-    return _access_token_override or os.environ.get("MISTABER_API_TOKEN")
-
-
 def _auth_key() -> Optional[str]:
     """Prefer the test-override, else the env var. Used only for v1 auth."""
     return _api_key_override or os.environ.get("MISTABER_API_KEY")
-
-
-def _legacy_token() -> Optional[str]:
-    """Prefer the test-override, else the env var. Used only for legacy auth."""
-    return _access_token_override or os.environ.get("MISTABER_API_TOKEN")
 
 
 # Strict mode configuration
@@ -156,36 +143,26 @@ def _strict_mode() -> bool:
 
 
 def _headers(idempotency_key: Optional[str] = None) -> Dict[str, str]:
-    """Build request headers. Prefers API-key (v1); falls back to Bearer (legacy).
+    """Build request headers. Requires MISTABER_API_KEY in env.
 
-    Raises MistaberClientError if neither env var is set.
+    Raises MistaberClientError if the key is missing.
     """
     headers: Dict[str, str] = {"Content-Type": "application/json"}
     key = _auth_key()
-    if key:
-        headers["X-API-Key"] = key
-    else:
-        tok = _legacy_token()
-        if tok:
-            warnings.warn(
-                "MISTABER_API_TOKEN is deprecated; expect MISTABER_API_KEY after PR #3",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-            headers["Authorization"] = f"Bearer {tok}"
-        else:
-            raise MistaberClientError(
-                status=None,
-                message="neither MISTABER_API_KEY nor MISTABER_API_TOKEN is set",
-                hint="this session is misconfigured; respawn",
-            )
+    if not key:
+        raise MistaberClientError(
+            status=None,
+            message="MISTABER_API_KEY is not set",
+            hint="this session is misconfigured; respawn",
+        )
+    headers["X-API-Key"] = key
     if idempotency_key:
         headers["Idempotency-Key"] = idempotency_key
     return headers
 
 
 def _url(path: str) -> Optional[str]:
-    """Build the full endpoint URL, choosing prefix by auth mode.
+    """Build the full endpoint URL (always /api/v1/session/...).
 
     Returns ``None`` if ``MISTABER_SESSION_ID`` is not set.
     """
@@ -193,8 +170,7 @@ def _url(path: str) -> Optional[str]:
     if not sid:
         logger.warning("MISTABER_SESSION_ID not set; skipping API call")
         return None
-    prefix = "/api/v1/session" if _auth_key() else "/api/session"
-    return f"{_api_base()}{prefix}/{sid}{path}"
+    return f"{_api_base()}/api/v1/session/{sid}{path}"
 
 
 # ---------------------------------------------------------------------------
@@ -535,18 +511,13 @@ def update_status(status: str) -> bool:
 def is_connected() -> bool:
     """Check whether the client is configured and the API is reachable.
 
-    Returns ``True`` when ``MISTABER_SESSION_ID`` and either ``MISTABER_API_KEY``
-    or ``MISTABER_API_TOKEN`` are set **and** a GET to the session state succeeds.
+    Returns ``True`` when ``MISTABER_SESSION_ID`` and ``MISTABER_API_KEY``
+    are set **and** a GET to the session state succeeds.
 
     Always returns bool, never raises — even under STRICT mode.
     """
-    if not _session_id():
-        logger.warning("MISTABER_SESSION_ID not set")
-        return False
-    if not _auth_key() and not _api_token():
-        logger.warning(
-            "Neither MISTABER_API_KEY nor MISTABER_API_TOKEN set; cannot reach backend"
-        )
+    if not _auth_key():
+        logger.warning("MISTABER_API_KEY not set; cannot reach backend")
         return False
     try:
         return get_state() is not None
