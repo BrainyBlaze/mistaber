@@ -81,16 +81,29 @@ class QuestionsUpdate(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-def _extract_token(request: Request) -> str:
-    """Extract bearer token from Authorization header. Raises 401 on failure."""
+def _extract_token(request: Request) -> Optional[str]:
+    """Extract bearer token from Authorization header.
+
+    Returns None when the request was already authenticated via API key
+    (``require_session_key`` dep sets ``request.state.session_principal``).
+    Raises 401 when neither auth mechanism is present.
+    """
+    if getattr(request.state, "session_principal", None) is not None:
+        return None
     auth = request.headers.get("Authorization", "")
     if not auth.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
     return auth[7:]
 
 
-def _get_user_id(token: str) -> str:
-    """Decode token and return user_id. Raises 401 on failure."""
+def _get_user_id(token: Optional[str]) -> Optional[str]:
+    """Decode token and return user_id.
+
+    Returns None when token is None (API-key path — auth already done).
+    Raises 401 on invalid/expired token.
+    """
+    if token is None:
+        return None
     payload = decode_access_token(token)
     if payload is None:
         raise HTTPException(status_code=401, detail="Invalid or expired token")
@@ -100,10 +113,17 @@ def _get_user_id(token: str) -> str:
     return str(user_id)
 
 
-async def _verify_ownership(service: SessionService, session_id: str, user_id: str):
-    """Verify session exists and is owned by user_id. Raises 404 on failure."""
+async def _verify_ownership(service: SessionService, session_id: str, user_id: Optional[str]):
+    """Verify session exists and is owned by user_id.
+
+    When user_id is None the request was API-key authenticated and the
+    ``require_session_key`` dep already verified ``session_id`` binding, so
+    only existence is checked.
+    """
     session = await service.get_session(session_id)
-    if session is None or session.user_id != user_id:
+    if session is None:
+        raise HTTPException(status_code=404, detail="Session not found")
+    if user_id is not None and session.user_id != user_id:
         raise HTTPException(status_code=404, detail="Session not found")
     return session
 

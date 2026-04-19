@@ -6,13 +6,12 @@ import hashlib
 import logging
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Optional
 
-from fastapi import BackgroundTasks, HTTPException, Request
+from fastapi import BackgroundTasks, Depends, HTTPException, Request
 from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.database import AsyncSessionLocal
+from app.db.database import AsyncSessionLocal, get_db
 from app.db.models import SessionApiKey
 from app.services import session_api_key_service
 
@@ -28,8 +27,8 @@ class SessionPrincipal:
 async def require_session_key(
     session_id: str,
     request: Request,
-    db: AsyncSession,
-    background: Optional[BackgroundTasks] = None,
+    db: AsyncSession = Depends(get_db),
+    background: BackgroundTasks = None,  # type: ignore[assignment]
 ) -> SessionPrincipal:
     plaintext = request.headers.get("X-API-Key") if request is not None else None
     if not plaintext:
@@ -47,7 +46,9 @@ async def require_session_key(
     if background is not None:
         background.add_task(_touch_last_used, row.id)
 
-    return SessionPrincipal(session_id=row.session_id, key_id=row.id)
+    principal = SessionPrincipal(session_id=row.session_id, key_id=row.id)
+    request.state.session_principal = principal
+    return principal
 
 
 async def _touch_last_used(key_id: int) -> None:

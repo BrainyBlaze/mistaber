@@ -9,13 +9,14 @@ import sys
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.requests import Request
 from starlette.websockets import WebSocket
 from strawberry.fastapi import GraphQLRouter
 
 from app.api.auth_routes import router as auth_router
+from app.api.deps.session_key import require_session_key
 from app.api.session_state import router as session_state_router
 from app.db.database import AsyncSessionLocal
 from app.graphql.schema import schema
@@ -112,6 +113,13 @@ app.add_middleware(
 
 # Mount REST API router for agent hooks/skills
 app.include_router(session_state_router, prefix="/api/session")
+
+# v1 API-key mount for agents (same router, API-key auth enforced per-mount)
+app.include_router(
+    session_state_router,
+    prefix="/api/v1/session",
+    dependencies=[Depends(require_session_key)],
+)
 
 # Mount auth router (refresh, revoke)
 app.include_router(auth_router)
