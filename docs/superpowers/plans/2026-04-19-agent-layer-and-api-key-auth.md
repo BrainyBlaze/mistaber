@@ -921,16 +921,21 @@ class SessionRateLimiter:
 limiter = SessionRateLimiter()
 
 
-def require_rate_limit(is_write: bool):
-    """Dependency factory — import and attach via router dependencies."""
-    from fastapi import HTTPException
+def require_rate_limit():
+    """FastAPI dependency factory. Determines is_write from request.method.
 
-    from app.api.deps.session_key import SessionPrincipal
+    Depends transitively on require_session_key — FastAPI deduplicates, so
+    the principal lookup runs once per request.
+    """
+    from fastapi import Depends, HTTPException, Request
 
-    async def _dep(principal: SessionPrincipal = None) -> None:
-        # principal comes from require_session_key via the same route's deps
-        if principal is None:
-            return
+    from app.api.deps.session_key import SessionPrincipal, require_session_key
+
+    async def _dep(
+        request: Request,
+        principal: SessionPrincipal = Depends(require_session_key),
+    ) -> None:
+        is_write = request.method.upper() in {"POST", "PUT", "PATCH", "DELETE"}
         if not limiter.allow(
             session_id=principal.session_id,
             key_id=principal.key_id,
@@ -1327,42 +1332,6 @@ In `main.py`:
 ```python
 from app.middleware.session_rate_limit import require_rate_limit
 
-app.include_router(
-    session_state_router,
-    prefix="/api/v1/session",
-    dependencies=[
-        Depends(require_session_key),
-        Depends(require_rate_limit(is_write=False)),  # baseline rpm
-    ],
-)
-```
-
-The write-bucket rule is also cheap to enforce as a per-method check — simplest approach: modify `require_rate_limit` to read `request.method` and determine `is_write` dynamically:
-
-```python
-def require_rate_limit():
-    from fastapi import HTTPException, Request
-
-    from app.api.deps.session_key import SessionPrincipal
-
-    async def _dep(
-        request: Request,
-        principal: SessionPrincipal = Depends(require_session_key),
-    ) -> None:
-        is_write = request.method.upper() in {"POST", "PUT", "PATCH", "DELETE"}
-        if not limiter.allow(
-            session_id=principal.session_id,
-            key_id=principal.key_id,
-            is_write=is_write,
-        ):
-            raise HTTPException(status_code=429, detail="rate limit exceeded")
-
-    return _dep
-```
-
-And simplify the mount:
-
-```python
 app.include_router(
     session_state_router,
     prefix="/api/v1/session",
