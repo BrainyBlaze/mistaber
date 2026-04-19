@@ -71,6 +71,33 @@ _refresh_token_override: Optional[str] = None
 
 
 # ---------------------------------------------------------------------------
+# Exception classes
+# ---------------------------------------------------------------------------
+
+
+class MistaberClientError(Exception):
+    """Raised (under STRICT mode) when a backend call fails.
+
+    Attributes:
+        status: HTTP status code, or None when the error predates sending (e.g.
+            missing API key).
+        message: short server-returned body or local descriptor.
+        hint: one-line suggestion for the caller (e.g. "respawn the session").
+    """
+
+    def __init__(
+        self,
+        status: int | None = None,
+        message: str = "",
+        hint: str = "",
+    ) -> None:
+        self.status = status
+        self.message = message
+        self.hint = hint
+        super().__init__(f"[{status}] {message} ({hint})")
+
+
+# ---------------------------------------------------------------------------
 # Configuration helpers
 # ---------------------------------------------------------------------------
 

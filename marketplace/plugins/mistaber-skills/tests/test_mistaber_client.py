@@ -332,3 +332,17 @@ def test_post_delegates_to_request(env_and_reset):
         result = mc._post("/notes", {"note": "test"})
     assert result == {"ok": True}
     mock_req.assert_called_once_with("POST", "/notes", {"note": "test"})
+
+
+# ---- MistaberClientError tests ----
+
+
+def test_mistaber_client_error_carries_fields():
+    from lib.mistaber_client import MistaberClientError
+
+    e = MistaberClientError(status=401, message="no key", hint="set MISTABER_API_KEY")
+    assert e.status == 401
+    assert e.message == "no key"
+    assert e.hint == "set MISTABER_API_KEY"
+    # Stringification should include the status so log lines and repr are useful.
+    assert "401" in str(e)
