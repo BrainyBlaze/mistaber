@@ -410,7 +410,7 @@ Rate limiter and idempotency are **route-scoped** (registered via dependencies o
 
 ### 5.6 Documentation and env-var migration surface
 
-`MISTABER_API_TOKEN` and `MISTABER_REFRESH_TOKEN` are referenced by 15 files outside of this spec and the old `jwt-refresh` design doc (both of which stay as-is). These are part of PR #3's change set — not incidental cleanup:
+`MISTABER_API_TOKEN` and `MISTABER_REFRESH_TOKEN` are referenced by 14 files outside of this spec, the old `jwt-refresh` spec, and the old `jwt-refresh` plan (all three stay as historical record). These are part of PR #3's change set — not incidental cleanup:
 
 ```
 dashboard/backend/app/main.py                                       (spawn flow)
@@ -528,7 +528,7 @@ Delete the legacy `/api/session/*` mount and `legacy_require_jwt` dep from `main
 
 - [ ] Agent container env carries no JWT. `MISTABER_API_TOKEN` and `MISTABER_REFRESH_TOKEN` are gone.
 - [ ] Every call from `mistaber_client` carries `X-API-Key` and (POSTs) `Idempotency-Key`.
-- [ ] All 14 session-state routes require a matching-session API key. Cross-session access returns 403.
+- [ ] All 13 session-state routes require a matching-session API key. Cross-session access returns 403.
 - [ ] Claude agents complete a full 5-phase encoding cycle using only MCP tools and slash commands. Skills rewritten to drop bash one-liners.
 - [ ] Hook scripts pass integration tests with no changes beyond the library rewrite.
 - [ ] 429 appears under synthetic load at the documented thresholds and never under normal skill flow.
@@ -545,6 +545,12 @@ Delete the legacy `/api/session/*` mount and `legacy_require_jwt` dep from `main
 - **MCP registration.** Resolved: the `mistaber` MCP server is registered in a new `marketplace/plugins/mistaber-skills/.mcp.json`, delivered via plugin marketplace install. This is distinct from the repo-root `.mcp.json` that `git_service.py:166` copies into each worktree (which stays scoped to external Sefaria MCP servers).
 - **Dual-route coexistence.** Resolved in §5.4 via FastAPI's per-mount dependency injection and a router refactor that removes the hardcoded prefix.
 - **Rollout/rollback compatibility.** Resolved in §5.1 via a short-lived dual-stack branch in the library that reads either `MISTABER_API_KEY` or `MISTABER_API_TOKEN` and picks the matching URL + auth header.
+
+### Implementation-time assumptions to verify
+
+These are decisions the spec leans on that can only be confirmed by running the code. The implementation plan should treat them as explicit early checkpoints, not deferred risks.
+
+1. **Plugin-local `.mcp.json` auto-registration.** The spec assumes Claude Code discovers MCP servers declared in a plugin's own `.mcp.json` once the plugin is installed via the marketplace. The repo's own `docs/plugin/installation.md:95` describes user-level and project-level `.mcp.json` locations but is silent on the plugin-local case. **Plan checkpoint #1: confirm the MCP server starts and its tools appear under `mcp__mistaber__*` after installing the plugin in a fresh test environment.** Fallback path if it does not: register the `mistaber` server in the repo-root `.mcp.json` (which `git_service.py:166` copies to every worktree) and update §5.2 accordingly. The rest of the spec is unaffected by this choice.
 
 ### Future work (explicitly out of scope here)
 
