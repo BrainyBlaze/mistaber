@@ -111,9 +111,6 @@ app.add_middleware(
     max_age=3600,
 )
 
-# Mount REST API router for agent hooks/skills
-app.include_router(session_state_router, prefix="/api/session")
-
 # v1 API-key mount for agents (same router, API-key auth enforced per-mount)
 app.include_router(
     session_state_router,

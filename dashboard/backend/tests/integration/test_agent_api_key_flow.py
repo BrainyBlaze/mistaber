@@ -1,7 +1,7 @@
 """End-to-end: mint → call /api/v1 route with X-API-Key → 200.
 
-Verifies the dual-mount: /api/session (legacy JWT) stays alive,
-/api/v1/session (new API-key) is now reachable.
+Verifies /api/v1/session routes are reachable with X-API-Key auth.
+The legacy /api/session JWT mount has been removed (T4.1).
 """
 
 import pytest
@@ -9,7 +9,6 @@ import pytest_asyncio
 from app.main import app
 from app.services import session_api_key_service
 from app.services.session_service import SessionService
-from app.utils.security import create_access_token
 from httpx import ASGITransport, AsyncClient
 
 pytestmark = pytest.mark.asyncio
@@ -56,26 +55,6 @@ async def test_v1_state_wrong_key_returns_401(
             headers={"X-API-Key": "not-the-right-key"},
         )
     assert resp.status_code == 401
-
-
-async def test_legacy_jwt_mount_still_works(
-    mock_async_session_local, test_session, test_user
-):
-    """The /api/session/* legacy tree continues serving JWT-authed requests."""
-    svc = SessionService(test_session)
-    session = await svc.create_session(
-        user_id=test_user.id,
-        name="Legacy Test Session",
-        seif="YD_89_1",
-    )
-    token = create_access_token(test_user.id, test_user.username)
-    async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
-        resp = await client.get(
-            f"/api/session/{session.id}/state",
-            headers={"Authorization": f"Bearer {token}"},
-        )
-    assert resp.status_code == 200
-    assert resp.json()["id"] == session.id
 
 
 async def test_v1_rate_limit_returns_429(

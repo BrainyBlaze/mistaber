@@ -1,24 +1,14 @@
-"""Tests for API-key / legacy-JWT dependency injection."""
+"""Tests for API-key dependency injection."""
 
 import uuid
 from unittest.mock import MagicMock
 
 import pytest
-from app.api.deps.legacy_jwt import legacy_require_jwt
 from app.api.deps.session_key import SessionPrincipal, require_session_key
 from app.db.models import Session, SessionApiKey
 from app.services import session_api_key_service
 from fastapi import BackgroundTasks, HTTPException
 from sqlalchemy import select
-
-
-@pytest.mark.asyncio
-async def test_legacy_require_jwt_missing_header_raises_401():
-    request = MagicMock()
-    request.headers = {}
-    with pytest.raises(HTTPException) as exc:
-        await legacy_require_jwt(session_id="s1", request=request, db=None)
-    assert exc.value.status_code == 401
 
 
 def _build_request(headers: dict | None = None):
