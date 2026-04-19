@@ -46,10 +46,8 @@ async def legacy_require_jwt(
     try:
         service = SessionService(owned_by)
         session = await service.get_session(session_id)
-        if session is None:
+        if session is None or str(session.user_id) != user_id:
             raise HTTPException(status_code=404, detail="Session not found")
-        if str(session.user_id) != user_id:
-            raise HTTPException(status_code=403, detail="Not your session")
     finally:
         if close_after:
             await owned_by.close()
