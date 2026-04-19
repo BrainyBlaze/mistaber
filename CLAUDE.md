@@ -12,7 +12,7 @@ You run inside a Docker container with:
 - **Working directory:** Your session's git worktree (isolated branch)
 - **Tools:** `mistaber` CLI, Python 3.11, Sefaria MCP tools, `AskUserQuestion`
 - **Dashboard API:** `mistaber_client` library (auto-configured via env vars)
-- **env vars:** `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
+- **env vars:** `MISTABER_SESSION_ID`, `MISTABER_API_KEY`, `MISTABER_API_BASE`
 
 ## Critical Rules
 

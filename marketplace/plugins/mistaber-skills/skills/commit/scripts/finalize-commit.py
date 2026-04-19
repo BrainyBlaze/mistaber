@@ -6,7 +6,7 @@ Automates the commit process for approved encodings.
 Verifies checkpoints, organizes files, generates commit message, and creates commit.
 
 Session state is fetched from the Mistaber dashboard API via ``mistaber_client``.
-Requires ``MISTABER_SESSION_ID`` and ``MISTABER_API_TOKEN`` environment variables.
+Requires ``MISTABER_SESSION_ID`` and ``MISTABER_API_KEY`` environment variables.
 
 Usage:
     python finalize-commit.py [--dry-run]
@@ -111,7 +111,7 @@ class CommitFinalizer:
         if state is None:
             self.errors.append(
                 "Could not fetch session state from API. "
-                "Ensure MISTABER_SESSION_ID and MISTABER_API_TOKEN are set "
+                "Ensure MISTABER_SESSION_ID and MISTABER_API_KEY are set "
                 "and the dashboard backend is reachable."
             )
             return False
