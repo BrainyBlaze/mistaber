@@ -480,6 +480,26 @@ mcp__mistaber__session_update_checkpoint(
 )
 ```
 
+## Post-PR: Copilot review loop
+
+After `gh pr create` succeeds and captures `${PR_NUMBER}`, launch the review loop:
+
+    /mistaber-review-copilot ${PR_NUMBER}
+
+The command will self-schedule subsequent iterations via `ScheduleWakeup` up to 10 times (~20 min total). During each iteration you may be interrupted by `AskUserQuestion` prompts from the triage step — answer them to drive the fix/dismiss/defer flow.
+
+When the loop exits (early on 2-iterations-without-new-comments, or hits the iteration cap), mark the session complete:
+
+    mcp__mistaber__session_update_checkpoint(
+      phase="commit",
+      status="complete",
+      metadata={
+        "pr_url": "<PR URL>",
+        "copilot_iterations": <N>,
+        "copilot_comments_resolved": <M>
+      }
+    )
+
 ## Phase D: Post-Commit
 
 ### Step 1: Update Progress Tracking
@@ -616,6 +636,23 @@ The commit skill completes the encoding cycle:
 - [ ] Session archived
 - [ ] Progress updated
 - [ ] Next steps suggested
+
+## Validation (hard gate — run this before marking checkpoint pending_review)
+
+Before calling `mcp__mistaber__session_update_checkpoint(phase="commit", status="pending_review", ...)`, invoke the encoding-validator subagent:
+
+    Agent(
+      subagent_type="encoding-validator",
+      prompt="Validate phase=commit for session=${MISTABER_SESSION_ID}, siman=<N>, seif=<M>"
+    )
+
+The subagent will write `.mistaber-artifacts/validation-report-commit.md`. Read it.
+
+If the frontmatter declares `passed: true`: proceed to the checkpoint transition. The validator-gate.py hook will verify the artifact and allow the call.
+
+If `passed: false`: the `findings_summary` block lists exactly which items failed with `detail` strings. Address every one, then re-invoke the validator. Do NOT attempt to bypass — the gate will reject the transition with the same failure detail.
+
+The validator is read-only. You are the only writer to source code.
 
 ## MANDATORY: Definition of Done — Self-Validation Checklist
 
