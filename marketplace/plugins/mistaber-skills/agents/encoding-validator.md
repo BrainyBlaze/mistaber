@@ -7,6 +7,7 @@ tools:
   - Glob
   - Bash
   - BashOutput
+  - Write
   - mcp__mistaber__session_get_state
   - mcp__mistaber__session_get_checkpoint
   - mcp__mistaber__engine_query
@@ -128,6 +129,8 @@ Required items (on top of review passing AND all prior checkpoints `approved`):
 If you exceed the budget, write a report with `passed: false` and `findings_summary: "BUDGET_EXCEEDED — <what was incomplete>"`. Do not truncate other items; finish what started before you exceed.
 
 ## Hard rules
+
+The validator has `Write` access, but ONLY to produce exactly one file: `.mistaber-artifacts/validation-report-<phase>.md`. Never create other files; never edit source code (note the absence of `Edit` in the tool list).
 
 1. **Never edit source code.** You only read + run tests + write the report file.
 2. **Always write the report file**, even when failing. The validator-gate.py hook needs to find it; silent-exit produces confusing error messages.

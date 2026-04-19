@@ -12,11 +12,11 @@ following job names (exact spellings — any drift between this list and
 the workflow job IDs will cause branch protection to silently not
 enforce):
 
-- `lint` — runs `ruff check .` and `ruff format --check .`
-- `type-check` — runs `mypy --config-file pyproject.toml`
-- `test (3.10)` — `pytest --tb=short -q` on Python 3.10
-- `test (3.11)` — `pytest --tb=short -q` on Python 3.11
-- `test (3.12)` — `pytest --tb=short -q` on Python 3.12
+- `Lint` — runs `ruff check .` and `ruff format --check .`
+- `Type Check` — runs `mypy --config-file pyproject.toml`
+- `Test (Python 3.10)` — `pytest --tb=short -q` on Python 3.10
+- `Test (Python 3.11)` — `pytest --tb=short -q` on Python 3.11
+- `Test (Python 3.12)` — `pytest --tb=short -q` on Python 3.12
 
 "Require branches to be up to date before merging" should also be on so
 that each PR's CI is against current `main`.
