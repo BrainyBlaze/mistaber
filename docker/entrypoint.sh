@@ -39,7 +39,7 @@ if [ -n "$CLAUDE_TOKEN" ]; then
 
     SHOULD_SETUP=1
     if [ -f "$CRED_FILE" ] && [ "$EXPECTED_HASH" = "$CACHED_HASH" ]; then
-        if claude auth status --text 2>&1 | grep -qiE "(claude max|logged in|authenticated)"; then
+        if claude auth status --text 2>&1 | grep -qi "^Login method:"; then
             echo "Claude Code auth: using cached credentials (hash match, auth valid)"
             SHOULD_SETUP=0
         else
