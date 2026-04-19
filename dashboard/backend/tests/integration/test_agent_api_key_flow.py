@@ -76,3 +76,65 @@ async def test_legacy_jwt_mount_still_works(
         )
     assert resp.status_code == 200
     assert resp.json()["id"] == session.id
+
+
+async def test_v1_rate_limit_returns_429(
+    mock_async_session_local, seeded_session_with_api_key
+):
+    """Over-limit requests to the v1 mount return 429."""
+    import app.middleware.session_rate_limit as srl
+    from app.middleware.session_rate_limit import SessionRateLimiter
+
+    # Fresh limiter with low rpm so the test finishes quickly.
+    srl.limiter = SessionRateLimiter(rpm=5, write_rps=15, maxsize=64)
+
+    session, plaintext = seeded_session_with_api_key
+    headers = {"X-API-Key": plaintext}
+    async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
+        for _ in range(5):
+            resp = await client.get(
+                f"/api/v1/session/{session.id}/state", headers=headers
+            )
+            assert resp.status_code == 200
+        resp = await client.get(
+            f"/api/v1/session/{session.id}/state", headers=headers
+        )
+        assert resp.status_code == 429
+
+
+async def test_v1_post_idempotent_with_same_key(
+    mock_async_session_local, seeded_session_with_api_key
+):
+    """Two POSTs to /notes with the same Idempotency-Key produce one note row."""
+    # Reset the rate limiter to defaults in case the prior test left it low.
+    import app.middleware.session_rate_limit as srl
+    from app.middleware.session_rate_limit import SessionRateLimiter
+    srl.limiter = SessionRateLimiter()
+
+    # Reset the idempotency cache so prior test runs don't bleed in.
+    import app.middleware.idempotency as idem_mod
+    from app.middleware.idempotency import IdempotencyCache
+    idem_mod.cache = IdempotencyCache()
+
+    session, plaintext = seeded_session_with_api_key
+    headers = {"X-API-Key": plaintext, "Idempotency-Key": "same-key-twice"}
+    body = {"phase": "corpus-prep", "note": "idempotent test note"}
+
+    async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
+        r1 = await client.post(
+            f"/api/v1/session/{session.id}/notes", headers=headers, json=body
+        )
+        r2 = await client.post(
+            f"/api/v1/session/{session.id}/notes", headers=headers, json=body
+        )
+        assert r1.status_code == 201
+        assert r2.status_code == 201
+        # Second response should be the cached first response — same body
+        assert r1.json() == r2.json()
+
+        # And the backend should have exactly ONE note matching our text.
+        r = await client.get(
+            f"/api/v1/session/{session.id}/notes", headers={"X-API-Key": plaintext}
+        )
+        matching = [n for n in r.json() if n.get("note") == body["note"]]
+        assert len(matching) == 1

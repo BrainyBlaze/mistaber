@@ -1,13 +1,15 @@
 # dashboard/backend/app/api/session_state.py
 """REST API router exposing session workflow state for agent hooks/skills."""
 
+import json
 import logging
 from typing import List, Optional
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel
 
 from app.db.database import AsyncSessionLocal
+from app.middleware.idempotency import cache as _idem_cache
 from app.services.session_service import SessionService
 from app.utils.security import decode_access_token
 
@@ -270,6 +272,14 @@ async def update_checkpoint(session_id: str, phase: str, body: CheckpointUpdate,
 @router.post("/{session_id}/source-chain", status_code=201)
 async def create_source_chain_entry(session_id: str, body: SourceChainCreate, request: Request):
     """Add a source chain entry."""
+    # Idempotency check — only applies when the caller supplies the header.
+    idem_key = request.headers.get("Idempotency-Key")
+    if idem_key is not None:
+        cached = _idem_cache.get((session_id, idem_key))
+        if cached is not None:
+            status_code, body_bytes = cached
+            return Response(content=body_bytes, status_code=status_code, media_type="application/json")
+
     token = _extract_token(request)
     user_id = _get_user_id(token)
 
@@ -283,7 +293,7 @@ async def create_source_chain_entry(session_id: str, body: SourceChainCreate, re
             reference=body.reference,
             category=body.category,
         )
-        return {
+        result = {
             "id": entry.id,
             "tool": entry.tool,
             "reference": entry.reference,
@@ -291,6 +301,9 @@ async def create_source_chain_entry(session_id: str, body: SourceChainCreate, re
             "fetched": entry.fetched,
             "timestamp": entry.timestamp.isoformat() if entry.timestamp else None,
         }
+        if idem_key is not None:
+            _idem_cache.set((session_id, idem_key), (201, json.dumps(result).encode()))
+        return result
     finally:
         await db.close()
 
@@ -324,6 +337,14 @@ async def get_source_chain(session_id: str, request: Request):
 @router.post("/{session_id}/notes", status_code=201)
 async def create_note(session_id: str, body: NoteCreate, request: Request):
     """Add a note to the session."""
+    # Idempotency check — only applies when the caller supplies the header.
+    idem_key = request.headers.get("Idempotency-Key")
+    if idem_key is not None:
+        cached = _idem_cache.get((session_id, idem_key))
+        if cached is not None:
+            status_code, body_bytes = cached
+            return Response(content=body_bytes, status_code=status_code, media_type="application/json")
+
     token = _extract_token(request)
     user_id = _get_user_id(token)
 
@@ -332,12 +353,15 @@ async def create_note(session_id: str, body: NoteCreate, request: Request):
         service = SessionService(db)
         await _verify_ownership(service, session_id, user_id)
         note = await service.add_note(session_id, phase=body.phase, note=body.note)
-        return {
+        result = {
             "id": note.id,
             "phase": note.phase,
             "note": note.note,
             "timestamp": note.timestamp.isoformat() if note.timestamp else None,
         }
+        if idem_key is not None:
+            _idem_cache.set((session_id, idem_key), (201, json.dumps(result).encode()))
+        return result
     finally:
         await db.close()
 

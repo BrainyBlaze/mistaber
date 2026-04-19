@@ -10,6 +10,10 @@ import time
 from collections import OrderedDict
 from typing import Any, Callable
 
+from fastapi import Depends, HTTPException, Request
+
+from app.api.deps.session_key import SessionPrincipal, require_session_key
+
 
 class TokenBucket:
     __slots__ = ("capacity", "refill_per_sec", "_tokens", "_last")
@@ -94,10 +98,6 @@ def require_rate_limit() -> Callable:
     Depends transitively on require_session_key — FastAPI deduplicates, so
     the principal lookup runs once per request.
     """
-    from fastapi import Depends, HTTPException, Request
-
-    from app.api.deps.session_key import SessionPrincipal, require_session_key
-
     async def _dep(
         request: Request,
         principal: SessionPrincipal = Depends(require_session_key),

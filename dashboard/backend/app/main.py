@@ -16,12 +16,12 @@ from starlette.websockets import WebSocket
 from strawberry.fastapi import GraphQLRouter
 
 from app.api.auth_routes import router as auth_router
-from app.api.deps.session_key import require_session_key
 from app.api.session_state import router as session_state_router
 from app.db.database import AsyncSessionLocal
 from app.graphql.schema import schema
 from app.middleware.rate_limit import GraphQLRateLimitMiddleware
 from app.middleware.security_headers import SecurityHeadersMiddleware
+from app.middleware.session_rate_limit import require_rate_limit
 from app.services.auth_service import get_user_from_token
 from app.services.session_service import SessionService
 from app.services.terminal_manager import terminal_manager
@@ -118,7 +118,7 @@ app.include_router(session_state_router, prefix="/api/session")
 app.include_router(
     session_state_router,
     prefix="/api/v1/session",
-    dependencies=[Depends(require_session_key)],
+    dependencies=[Depends(require_rate_limit())],
 )
 
 # Mount auth router (refresh, revoke)
