@@ -476,6 +476,21 @@ def update_questions(pending: int, resolved: int) -> bool:
     return result is not None
 
 
+def update_status(status: str) -> bool:
+    """Update session status (e.g. 'in_progress', 'complete').
+
+    Args:
+        status: New status value.
+
+    Returns:
+        ``True`` on success, ``False`` on error.
+
+    Endpoint: ``PUT /api/session/{id}/status``
+    """
+    result = _put("/status", {"status": status})
+    return result is not None
+
+
 def is_connected() -> bool:
     """Check whether the client is configured and the API is reachable.
 

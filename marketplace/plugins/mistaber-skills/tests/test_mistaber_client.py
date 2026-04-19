@@ -394,3 +394,23 @@ def test_is_connected_returns_false_under_strict_on_backend_error(monkeypatch):
     # Must NOT raise — contract is always bool
     result = is_connected()
     assert result is False
+
+
+def test_update_status_calls_put(monkeypatch):
+    import lib.mistaber_client as mc
+
+    captured = {}
+
+    def _fake_put(path, data):
+        captured["path"] = path
+        captured["data"] = data
+        return {"ok": True}
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.setenv("MISTABER_API_KEY", "k")
+    monkeypatch.setattr(mc, "_put", _fake_put)
+
+    result = mc.update_status("complete")
+    assert captured["path"] == "/status"
+    assert captured["data"] == {"status": "complete"}
+    assert result is True
