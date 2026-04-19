@@ -97,16 +97,12 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
+    """Upgrade schema."""
     op.create_table(
         "session_api_keys",
-        sa.Column("id", sa.Integer, primary_key=True),
-        sa.Column(
-            "session_id",
-            sa.dialects.postgresql.UUID(as_uuid=True),
-            sa.ForeignKey("sessions.id", ondelete="CASCADE"),
-            nullable=False,
-        ),
-        sa.Column("key_hash", sa.String(64), nullable=False, unique=True),
+        sa.Column("id", sa.Integer(), nullable=False),
+        sa.Column("session_id", sa.String(length=36), nullable=False),
+        sa.Column("key_hash", sa.String(length=64), nullable=False),
         sa.Column(
             "created_at",
             sa.DateTime(timezone=True),
@@ -116,24 +112,39 @@ def upgrade() -> None:
         sa.Column("expires_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("revoked_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("last_used_at", sa.DateTime(timezone=True), nullable=True),
+        sa.ForeignKeyConstraint(
+            ["session_id"],
+            ["sessions.id"],
+            ondelete="CASCADE",
+        ),
+        sa.PrimaryKeyConstraint("id"),
     )
     op.create_index(
-        "idx_session_api_keys_hash",
+        op.f("ix_session_api_keys_key_hash"),
         "session_api_keys",
         ["key_hash"],
+        unique=True,
     )
     op.create_index(
-        "idx_session_api_keys_session",
+        op.f("ix_session_api_keys_session_id"),
         "session_api_keys",
         ["session_id"],
+        unique=False,
     )
 
 
 def downgrade() -> None:
-    op.drop_index("idx_session_api_keys_session", table_name="session_api_keys")
-    op.drop_index("idx_session_api_keys_hash", table_name="session_api_keys")
+    """Downgrade schema."""
+    op.drop_index(op.f("ix_session_api_keys_session_id"), table_name="session_api_keys")
+    op.drop_index(op.f("ix_session_api_keys_key_hash"), table_name="session_api_keys")
     op.drop_table("session_api_keys")
 ```
+
+**Type & style choices explained:**
+- `session_id` is `String(length=36)` — the repo's `sessions.id` is `String(36)` (see `initial_schema.py:38` and `models.py:74`). A PostgreSQL `UUID` column would fail the FK constraint against a `VARCHAR(36)` parent.
+- Index names use `op.f("ix_<table>_<col>")` — matches every sibling migration and lets Alembic's naming convention metadata normalize them.
+- `key_hash` uniqueness is on the index (`unique=True`), not on the column, to avoid creating a redundant second unique index on the same column.
+- Function docstrings, `sa.Integer()` (instantiated), `sa.String(length=N)`, and `ForeignKeyConstraint`/`PrimaryKeyConstraint` block style all follow the sibling `f3f1f3b009b0_add_refresh_tokens_table.py`.
 
 - [ ] **Step 3: Run migration and rollback to verify it's reversible**
 
@@ -196,28 +207,36 @@ Expected: `ImportError: cannot import name 'SessionApiKey' from 'app.db.models'`
 
 - [ ] **Step 3: Add the model to `models.py`**
 
-Append to `dashboard/backend/app/db/models.py` (match the style of the existing `Session` class; use `Mapped[…]` typed columns if the file already uses them, else classical `Column(...)`):
+Append to `dashboard/backend/app/db/models.py`. The repo uses `Mapped[...] / mapped_column(...)` typed columns throughout — match that style. `session_id` is `str` (not UUID) because `sessions.id` is `String(36)` elsewhere in the codebase (models.py:74 and initial_schema.py:38).
 
 ```python
 class SessionApiKey(Base):
     __tablename__ = "session_api_keys"
 
-    id = Column(Integer, primary_key=True)
-    session_id = Column(
-        PGUUID(as_uuid=True),
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[str] = mapped_column(
+        String(36),
         ForeignKey("sessions.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    key_hash = Column(String(64), nullable=False, unique=True, index=True)
-    created_at = Column(
+    key_hash: Mapped[str] = mapped_column(
+        String(64), nullable=False, unique=True, index=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,
         server_default=func.now(),
     )
-    expires_at = Column(DateTime(timezone=True), nullable=True)
-    revoked_at = Column(DateTime(timezone=True), nullable=True)
-    last_used_at = Column(DateTime(timezone=True), nullable=True)
+    expires_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    revoked_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    last_used_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
     session = relationship("Session", back_populates="api_keys")
 ```
@@ -232,7 +251,7 @@ And add the reverse relationship on `Session`:
     )
 ```
 
-Ensure the imports at the top of `models.py` include `String`, `Integer`, `ForeignKey`, `DateTime`, `Column`, `func`, and `PGUUID` (from `sqlalchemy.dialects.postgresql import UUID as PGUUID`).
+Ensure the imports at the top of `models.py` include `String`, `Integer`, `ForeignKey`, `DateTime`, `func`, `Mapped`, `mapped_column`, plus `Optional` from `typing` and `datetime` from `datetime`. Do **not** import `PGUUID` — this table uses `String(36)` like every other table in the schema.
 
 - [ ] **Step 4: Run test, verify it passes**
 
@@ -276,7 +295,7 @@ from app.db.models import SessionApiKey, Session
 async def test_mint_returns_plaintext_and_persists_hash(async_db_session, user_factory):
     # Arrange: a session owned by a user
     user = await user_factory()
-    sess = Session(id=uuid.uuid4(), user_id=user.id, name="test")
+    sess = Session(id=str(uuid.uuid4()), user_id=user.id, name="test")
     async_db_session.add(sess)
     await async_db_session.commit()
 
@@ -316,7 +335,6 @@ from __future__ import annotations
 
 import hashlib
 import secrets
-import uuid
 from datetime import datetime, timedelta
 from typing import Optional
 
@@ -328,7 +346,7 @@ from app.db.models import SessionApiKey
 
 async def mint(
     db: AsyncSession,
-    session_id: uuid.UUID,
+    session_id: str,  # VARCHAR(36) — matches sessions.id throughout the codebase
     ttl: Optional[timedelta] = None,
 ) -> tuple[str, SessionApiKey]:
     """Mint a new API key for the given session.
@@ -604,7 +622,7 @@ async def test_require_session_key_missing_header(mock_request):
     mock_request.headers = {}
     with pytest.raises(HTTPException) as exc:
         await require_session_key(
-            session_id=uuid.uuid4(),
+            session_id=str(uuid.uuid4()),
             request=mock_request,
             db=None,
             background=None,
@@ -617,7 +635,7 @@ async def test_require_session_key_unknown_key(async_db_session, mock_request):
     mock_request.headers = {"X-API-Key": "does-not-exist"}
     with pytest.raises(HTTPException) as exc:
         await require_session_key(
-            session_id=uuid.uuid4(),
+            session_id=str(uuid.uuid4()),
             request=mock_request,
             db=async_db_session,
             background=None,
@@ -700,7 +718,6 @@ Create `dashboard/backend/app/api/deps/session_key.py`:
 from __future__ import annotations
 
 import hashlib
-import uuid
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Optional
@@ -716,12 +733,12 @@ from app.services import session_api_key_service
 
 @dataclass
 class SessionPrincipal:
-    session_id: uuid.UUID
+    session_id: str   # matches sessions.id — String(36)
     key_id: int
 
 
 async def require_session_key(
-    session_id: uuid.UUID,
+    session_id: str,
     request: Request,
     db: AsyncSession,
     background: Optional[BackgroundTasks] = None,
@@ -2657,9 +2674,9 @@ async def build_session_env(
         base["MISTABER_REFRESH_TOKEN"] = refresh
     else:
         from app.services import session_api_key_service
-        from uuid import UUID
+        # session_id stays a str throughout — matches sessions.id (String(36)).
         plaintext, _ = await session_api_key_service.mint(
-            db, session_id=UUID(session_id), ttl=None,
+            db, session_id=session_id, ttl=None,
         )
         base["MISTABER_API_KEY"] = plaintext
     return base

@@ -126,8 +126,10 @@ All five are folded into this spec as "bonus fixes" since we're already touching
 On session spawn (in `dashboard/backend/app/main.py` around the current line 326–350 where JWT and refresh tokens are created today):
 
 ```python
+# session.id is str (VARCHAR(36)); match the repo's existing type everywhere.
 plaintext, _ = await session_api_key_service.mint(
-    session_id=session.id,
+    db,
+    session_id=str(session.id),
     ttl=None,   # default: key lives as long as the session row
 )
 session_env = {
@@ -144,17 +146,20 @@ Default TTL is **None** — keys live as long as the session row and are removed
 `session_api_key_service.mint()` generates `secrets.token_urlsafe(32)` (~43 chars of URL-safe base64), SHA-256-hashes it, and inserts:
 
 ```sql
+-- session_id is VARCHAR(36) to match sessions.id (VARCHAR(36) in initial_schema.py:38
+-- and Mapped[str] = mapped_column(String(36), ...) in app/db/models.py:74).
 CREATE TABLE session_api_keys (
-    id           SERIAL      PRIMARY KEY,
-    session_id   UUID        NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
-    key_hash     VARCHAR(64) NOT NULL UNIQUE,
-    created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    id           SERIAL       PRIMARY KEY,
+    session_id   VARCHAR(36)  NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    key_hash     VARCHAR(64)  NOT NULL UNIQUE,
+    created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     expires_at   TIMESTAMPTZ,
     revoked_at   TIMESTAMPTZ,
     last_used_at TIMESTAMPTZ
 );
-CREATE INDEX idx_session_api_keys_hash    ON session_api_keys(key_hash);
-CREATE INDEX idx_session_api_keys_session ON session_api_keys(session_id);
+-- Index names follow the repo's existing Alembic convention (op.f("ix_<table>_<col>")).
+CREATE INDEX ix_session_api_keys_session_id ON session_api_keys(session_id);
+-- key_hash uniqueness is enforced via a unique index (no separate column-level unique).
 ```
 
 Plaintext is never stored. It lives only in container env and in `mistaber_client`'s stack frames.
@@ -165,8 +170,9 @@ A new FastAPI dependency replaces the trio `_extract_token() + _get_user_id() + 
 
 ```python
 # app/api/deps/session_key.py
+# session_id is str (matches sessions.id — String(36) — throughout the codebase).
 async def require_session_key(
-    session_id: UUID = Path(...),
+    session_id: str = Path(...),
     request: Request = None,
     db: AsyncSession = Depends(get_db),
     background: BackgroundTasks = None,
