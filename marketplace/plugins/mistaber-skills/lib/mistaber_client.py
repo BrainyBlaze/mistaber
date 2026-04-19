@@ -35,6 +35,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import warnings
 from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
@@ -68,6 +69,8 @@ _TIMEOUT = 5  # seconds
 
 _access_token_override: Optional[str] = None
 _refresh_token_override: Optional[str] = None
+# Test-fixture injection for v1 API key (parallel to _access_token_override).
+_api_key_override: Optional[str] = None
 
 
 # ---------------------------------------------------------------------------
@@ -118,22 +121,52 @@ def _refresh_token() -> Optional[str]:
     return _refresh_token_override or os.environ.get("MISTABER_REFRESH_TOKEN")
 
 
+def _auth_key() -> Optional[str]:
+    """Prefer the test-override, else the env var. Used only for v1 auth."""
+    return _api_key_override or os.environ.get("MISTABER_API_KEY")
+
+
+def _legacy_token() -> Optional[str]:
+    """Prefer the test-override, else the env var. Used only for legacy auth."""
+    return _access_token_override or os.environ.get("MISTABER_API_TOKEN")
+
+
 # ---------------------------------------------------------------------------
 # Internal HTTP helpers
 # ---------------------------------------------------------------------------
 
 
-def _headers() -> Dict[str, str]:
-    """Build common request headers including Authorization."""
-    token = _api_token()
-    headers = {"Content-Type": "application/json"}
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
+def _headers(idempotency_key: Optional[str] = None) -> Dict[str, str]:
+    """Build request headers. Prefers API-key (v1); falls back to Bearer (legacy).
+
+    Raises MistaberClientError if neither env var is set.
+    """
+    headers: Dict[str, str] = {"Content-Type": "application/json"}
+    key = _auth_key()
+    if key:
+        headers["X-API-Key"] = key
+    else:
+        tok = _legacy_token()
+        if tok:
+            warnings.warn(
+                "MISTABER_API_TOKEN is deprecated; expect MISTABER_API_KEY after PR #3",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            headers["Authorization"] = f"Bearer {tok}"
+        else:
+            raise MistaberClientError(
+                status=None,
+                message="neither MISTABER_API_KEY nor MISTABER_API_TOKEN is set",
+                hint="this session is misconfigured; respawn",
+            )
+    if idempotency_key:
+        headers["Idempotency-Key"] = idempotency_key
     return headers
 
 
 def _url(path: str) -> Optional[str]:
-    """Build the full endpoint URL.
+    """Build the full endpoint URL, choosing prefix by auth mode.
 
     Returns ``None`` if ``MISTABER_SESSION_ID`` is not set.
     """
@@ -141,7 +174,8 @@ def _url(path: str) -> Optional[str]:
     if not sid:
         logger.warning("MISTABER_SESSION_ID not set; skipping API call")
         return None
-    return f"{_api_base()}/api/session/{sid}{path}"
+    prefix = "/api/v1/session" if _auth_key() else "/api/session"
+    return f"{_api_base()}{prefix}/{sid}{path}"
 
 
 # ---------------------------------------------------------------------------

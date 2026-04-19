@@ -28,6 +28,8 @@ def env_and_reset():
 
         mc._access_token_override = None
         mc._refresh_token_override = None
+        if hasattr(mc, "_api_key_override"):
+            mc._api_key_override = None
         yield mc
 
 
@@ -346,3 +348,68 @@ def test_mistaber_client_error_carries_fields():
     assert e.hint == "set MISTABER_API_KEY"
     # Stringification should include the status so log lines and repr are useful.
     assert "401" in str(e)
+
+
+def test_headers_prefers_api_key(monkeypatch):
+    """When MISTABER_API_KEY is set, use X-API-Key header and /api/v1/ path."""
+    from lib.mistaber_client import _headers, _url
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.setenv("MISTABER_API_KEY", "secret")
+    monkeypatch.delenv("MISTABER_API_TOKEN", raising=False)
+
+    h = _headers()
+    assert h["X-API-Key"] == "secret"
+    assert "Authorization" not in h
+
+    assert "/api/v1/session/sess" in _url("/state")
+
+
+def test_headers_falls_back_to_jwt(monkeypatch):
+    """When only MISTABER_API_TOKEN is set, use Bearer + /api/session/ path."""
+    from lib.mistaber_client import _headers, _url
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.delenv("MISTABER_API_KEY", raising=False)
+    monkeypatch.setenv("MISTABER_API_TOKEN", "jwt")
+
+    # This should emit a DeprecationWarning but still return valid headers.
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", DeprecationWarning)
+        h = _headers()
+        assert h["Authorization"] == "Bearer jwt"
+        assert "X-API-Key" not in h
+        assert "/api/session/sess" in _url("/state")
+        assert "/api/v1" not in _url("/state")
+
+
+def test_headers_raises_when_no_auth(monkeypatch):
+    """Neither env var set → MistaberClientError (misconfigured session)."""
+    import pytest
+    from lib.mistaber_client import MistaberClientError, _headers
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.delenv("MISTABER_API_KEY", raising=False)
+    monkeypatch.delenv("MISTABER_API_TOKEN", raising=False)
+
+    # Also clear any module-level override set by earlier tests.
+    import lib.mistaber_client as mc
+    mc._access_token_override = None
+    if hasattr(mc, "_api_key_override"):
+        mc._api_key_override = None
+
+    with pytest.raises(MistaberClientError):
+        _headers()
+
+
+def test_headers_includes_idempotency_key_when_passed(monkeypatch):
+    """If _headers() receives an idempotency_key, it's added as a header."""
+    from lib.mistaber_client import _headers
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.setenv("MISTABER_API_KEY", "k")
+
+    h = _headers(idempotency_key="stable-abc")
+    assert h["Idempotency-Key"] == "stable-abc"
+    assert h["X-API-Key"] == "k"
