@@ -486,3 +486,68 @@ def test_log_source_fetch_propagates_idempotency_key(monkeypatch):
     )
     assert seen["key"] == "stable-fetch-1"
     assert seen["path"] == "/source-chain"
+
+
+# ---- T2.6: 429 exponential backoff ----
+
+
+def test_429_retries_with_exponential_backoff(monkeypatch):
+    """On 429, the library retries up to 3 times with backoff, then succeeds."""
+    import lib.mistaber_client as mc
+
+    calls = {"n": 0}
+    sleeps = []
+
+    def _fake_raw_request(method, url, data=None, idempotency_key=None):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            return type("R", (), {
+                "status_code": 429,
+                "text": "slow down",
+                "request": type("Req", (), {"url": url})(),
+                "json": lambda self: {},
+            })()
+        return type("R", (), {
+            "status_code": 200,
+            "text": '{"ok": true}',
+            "request": type("Req", (), {"url": url})(),
+            "json": lambda self: {"ok": True},
+        })()
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.setenv("MISTABER_API_KEY", "k")
+    monkeypatch.setattr(mc, "_raw_request", _fake_raw_request)
+    # Capture sleep delays without actually sleeping.
+    monkeypatch.setattr(mc.time, "sleep", lambda d: sleeps.append(d))
+
+    result = mc.get_state()
+    assert result == {"ok": True}
+    assert calls["n"] == 3, f"expected 3 attempts, got {calls['n']}"
+    # Backoff delays should be exponential: 1s, 2s (no third sleep because 3rd attempt succeeded)
+    assert sleeps == [1.0, 2.0], f"unexpected backoff sequence: {sleeps}"
+
+
+def test_429_gives_up_after_max_retries(monkeypatch):
+    """After 3 retries all 429, return None (silent mode) — no further attempts."""
+    import lib.mistaber_client as mc
+
+    calls = {"n": 0}
+
+    def _always_429(method, url, data=None, idempotency_key=None):
+        calls["n"] += 1
+        return type("R", (), {
+            "status_code": 429,
+            "text": "rate limited",
+            "request": type("Req", (), {"url": url})(),
+            "json": lambda self: {},
+        })()
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.setenv("MISTABER_API_KEY", "k")
+    monkeypatch.delenv("MISTABER_CLIENT_STRICT", raising=False)
+    monkeypatch.setattr(mc, "_raw_request", _always_429)
+    monkeypatch.setattr(mc.time, "sleep", lambda d: None)
+
+    assert mc.get_state() is None
+    # 1 initial + 3 retries = 4 total attempts
+    assert calls["n"] == 4, f"expected 4 attempts (1+3 retries), got {calls['n']}"

@@ -38,6 +38,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import time
 import uuid
 import warnings
 from typing import Any, Dict, List, Optional
@@ -62,6 +63,12 @@ except ImportError:  # pragma: no cover
     import urllib.request
 
 _TIMEOUT = 5  # seconds
+
+# ---------------------------------------------------------------------------
+# Rate limit retry configuration
+# ---------------------------------------------------------------------------
+_RATE_LIMIT_RETRIES = 3  # Max retry attempts on 429
+_RATE_LIMIT_BACKOFF_BASE = 1.0  # Initial backoff in seconds (exponential: 1s, 2s, 4s)
 
 # ---------------------------------------------------------------------------
 # Module-level token override state
@@ -218,6 +225,33 @@ def _raw_request(method: str, url: str, data: Optional[bytes] = None, idempotenc
             return exc
 
 
+def _request_with_retry(method: str, url: str, data: Optional[bytes] = None, idempotency_key: Optional[str] = None) -> Any:
+    """Retry on 429 (rate limit) with exponential backoff.
+
+    Retries up to _RATE_LIMIT_RETRIES times on 429, sleeping with exponential
+    backoff (1s, 2s, 4s). Passes through all other status codes.
+
+    Args:
+        method: HTTP method (GET, POST, etc.)
+        url: Full URL to request
+        data: Optional request body as bytes
+        idempotency_key: Optional idempotency key for deduplication
+
+    Returns:
+        Raw response object (same as _raw_request).
+    """
+    delay = _RATE_LIMIT_BACKOFF_BASE
+    attempt = 0
+    while True:
+        resp = _raw_request(method, url, data=data, idempotency_key=idempotency_key)
+        status = getattr(resp, "status_code", None) or getattr(resp, "code", None)
+        if status != 429 or attempt >= _RATE_LIMIT_RETRIES:
+            return resp
+        time.sleep(delay)
+        delay *= 2
+        attempt += 1
+
+
 def _handle_response(resp: Any) -> Any:
     """Standardize response handling.
 
@@ -262,11 +296,11 @@ def _request(method: str, path: str, data: Any = None, idempotency_key: Optional
     """Unified HTTP request handler.
 
     1. Builds the full URL from path.
-    2. Performs the request via ``_raw_request``.
+    2. Performs the request via ``_request_with_retry`` (retries on 429).
     3. Routes the response through ``_handle_response`` which handles
        2xx (parse JSON) and non-2xx (raise in strict mode, warn + None
        in silent mode).  Transport-level errors bubble up from
-       ``_raw_request`` and are caught here, returning ``None``.
+       ``_request_with_retry`` and are caught here, returning ``None``.
     """
     url = _url(path)
     if url is None:
@@ -275,7 +309,7 @@ def _request(method: str, path: str, data: Any = None, idempotency_key: Optional
     body = json.dumps(data).encode("utf-8") if data is not None else b"{}"
 
     try:
-        resp = _raw_request(method, url, data=body, idempotency_key=idempotency_key)
+        resp = _request_with_retry(method, url, data=body, idempotency_key=idempotency_key)
     except Exception as exc:
         logger.warning("%s %s failed: %s", method, url, exc)
         return None
