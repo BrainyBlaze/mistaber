@@ -6,7 +6,6 @@ import json
 import logging
 import os
 import sys
-from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from fastapi import Depends, FastAPI
@@ -258,64 +257,24 @@ async def _persist_claude_session_id(session_id: str, claude_session_id: str):
 
 
 async def build_session_env(
-    user,
+    user,  # noqa: ARG001 — retained for signature stability; callers pass user
     session_id: str,
     worktree_path: str,
 ) -> dict[str, str]:
-    """Build the env dict injected into a spawned session's Claude process.
-
-    Auth mode is controlled by MISTABER_AUTH_MODE:
-    - api_key (default): mint a per-session API key, inject as MISTABER_API_KEY.
-    - jwt: legacy — mint JWT + refresh token, inject as MISTABER_API_TOKEN +
-      MISTABER_REFRESH_TOKEN. Used as rollback path through PRs #1-#3.
-    """
-    import uuid as _uuid
-
-    base = {
-        "MISTABER_SESSION_ID": session_id,
-        "MISTABER_API_BASE": os.environ.get("MISTABER_API_BASE", "http://localhost:8001"),
-        "WORKTREE_PATH": worktree_path or "",
-    }
-
-    mode = os.environ.get("MISTABER_AUTH_MODE", "api_key").strip().lower()
-
-    if mode == "jwt":
-        # Legacy rollback path — mint JWT + refresh token pair.
-        from app.db.models import RefreshToken
-        from app.utils.security import (
-            REFRESH_TOKEN_EXPIRE_DAYS,
-            create_access_token,
-            create_refresh_token,
-        )
-
-        api_token = create_access_token(user.id, user.username)
-        raw_refresh, hashed_refresh = create_refresh_token()
-        family_id = str(_uuid.uuid4())
-        async with AsyncSessionLocal() as db:
-            db.add(
-                RefreshToken(
-                    user_id=user.id,
-                    token_hash=hashed_refresh,
-                    family=family_id,
-                    expires_at=datetime.now(timezone.utc)
-                    + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS),
-                )
-            )
-            await db.commit()
-
-        base["MISTABER_API_TOKEN"] = api_token
-        base["MISTABER_REFRESH_TOKEN"] = raw_refresh
-        return base
-
-    # Default: API-key mint.
+    """Build the env dict injected into a spawned session's Claude process."""
     from app.services import session_api_key_service
 
     async with AsyncSessionLocal() as db:
         plaintext, _ = await session_api_key_service.mint(
             db, session_id=session_id, ttl=None
         )
-    base["MISTABER_API_KEY"] = plaintext
-    return base
+
+    return {
+        "MISTABER_SESSION_ID": session_id,
+        "MISTABER_API_KEY": plaintext,
+        "MISTABER_API_BASE": os.environ.get("MISTABER_API_BASE", "http://localhost:8001"),
+        "WORKTREE_PATH": worktree_path or "",
+    }
 
 
 @app.websocket("/ws/terminal/{session_id}")
