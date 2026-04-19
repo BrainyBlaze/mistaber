@@ -1,6 +1,15 @@
 """Legacy JWT dependency — mirrors today's inline auth code in session_state.py.
 
-Removed in PR #4 when the /api/session/* mount is deleted.
+Currently **not wired** to any mount. The legacy /api/session/* mount
+continues to rely on the inline _extract_token / _get_user_id /
+_verify_ownership calls inside each handler (which run only when
+`request.state.session_principal` is absent, i.e. on non-v1 requests).
+Wiring this dep in addition would cause double-auth on every legacy
+request for no benefit.
+
+Reserved as a future refactor target: when the inline helpers are
+removed from handlers, this dep takes over. Task 4.1 will delete both
+this module and the legacy mount together.
 """
 
 from __future__ import annotations

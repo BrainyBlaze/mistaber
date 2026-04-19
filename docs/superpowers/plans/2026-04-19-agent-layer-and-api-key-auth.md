@@ -1254,14 +1254,15 @@ from fastapi import Depends
 from app.api.deps.session_key import require_session_key
 from app.api.deps.legacy_jwt import legacy_require_jwt
 
-# Legacy JWT mount (kept through PRs #1-#3)
-app.include_router(
-    session_state_router,
-    prefix="/api/session",
-    dependencies=[Depends(legacy_require_jwt)],
-)
+# Legacy JWT mount (kept through PRs #1-#3). No dep is wired — the inline
+# _extract_token/_get_user_id/_verify_ownership calls inside each handler
+# continue to enforce JWT auth verbatim. This keeps legacy behavior 100%
+# preserved and avoids double-auth work.
+app.include_router(session_state_router, prefix="/api/session")
 
-# New API-key mount
+# New API-key mount. require_session_key sets request.state.session_principal
+# on success; the same inline helpers then detect that flag and skip the JWT
+# extraction, so v1 requests flow through to handlers cleanly.
 app.include_router(
     session_state_router,
     prefix="/api/v1/session",
@@ -1269,7 +1270,7 @@ app.include_router(
 )
 ```
 
-Note: the legacy routes today use inline token extraction inside each handler. After this mount, the dep runs *before* the handler. You may also remove the inline `_extract_token`/`_get_user_id` calls from the handlers in `session_state.py` since the dep now enforces auth — but **do this in a separate commit** to keep blast radius small. Mark it as a follow-up task if desired; the dual-mount works correctly either way because the handlers are idempotent about re-extracting the token.
+Note on the inline-helper bypass: handler bodies in `session_state.py` call `_extract_token(request)` unconditionally. To make the v1 mount work without refactoring every handler, `require_session_key` sets `request.state.session_principal` on success, and `_extract_token` / `_get_user_id` / `_verify_ownership` each short-circuit when that flag is set. Legacy requests (no such flag) take the unmodified Bearer-auth path. `legacy_require_jwt` (from T1.5) is retained as a future refactor target but is not wired here — keeping it wired *in addition* to the inline helpers would mean auth runs twice on every legacy request. Task 4.1 will delete both the legacy mount and `legacy_require_jwt` together.
 
 - [ ] **Step 4: Run, verify passes**
 
