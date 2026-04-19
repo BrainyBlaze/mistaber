@@ -93,7 +93,7 @@ def test_request_does_not_retry_on_non_401_error(env_and_reset):
     mc = env_and_reset
     call_count = 0
 
-    def mock_raw(method, url, data=None):
+    def mock_raw(method, url, data=None, idempotency_key=None):
         nonlocal call_count
         call_count += 1
         resp = MagicMock()
@@ -155,11 +155,11 @@ def test_log_source_fetch_calls_request(env_and_reset):
     with patch.object(mc, "_request", return_value={"ok": True}) as mock_req:
         result = mc.log_source_fetch("get_text", "Genesis 1:1", "text_fetch")
     assert result is True
-    mock_req.assert_called_once_with(
-        "POST",
-        "/source-chain",
-        {"tool": "get_text", "reference": "Genesis 1:1", "category": "text_fetch"},
-    )
+    # Check the call, accounting for auto-generated idempotency_key
+    call_args = mock_req.call_args
+    assert call_args[0] == ("POST", "/source-chain", {"tool": "get_text", "reference": "Genesis 1:1", "category": "text_fetch"})
+    assert "idempotency_key" in call_args[1]
+    assert call_args[1]["idempotency_key"] is not None
 
 
 # ---- _get/_put/_post thin wrapper tests ----
@@ -186,7 +186,7 @@ def test_post_delegates_to_request(env_and_reset):
     with patch.object(mc, "_request", return_value={"ok": True}) as mock_req:
         result = mc._post("/notes", {"note": "test"})
     assert result == {"ok": True}
-    mock_req.assert_called_once_with("POST", "/notes", {"note": "test"})
+    mock_req.assert_called_once_with("POST", "/notes", {"note": "test"}, idempotency_key=None)
 
 
 # ---- MistaberClientError tests ----
@@ -304,7 +304,7 @@ def test_no_refresh_on_401_silent_mode(monkeypatch):
         request = type("Req", (), {"url": "http://x/state"})()
         def json(self): return {}
 
-    def _fake_raw_request(method, url, data=None):
+    def _fake_raw_request(method, url, data=None, idempotency_key=None):
         calls["n"] += 1
         return _R()
 
@@ -414,3 +414,75 @@ def test_update_status_calls_put(monkeypatch):
     assert captured["path"] == "/status"
     assert captured["data"] == {"status": "complete"}
     assert result is True
+
+
+# ---- T2.5: idempotency_key parameter tests ----
+
+
+def test_add_note_auto_generates_idempotency_key(monkeypatch):
+    """Without an explicit key, add_note generates a per-call UUID."""
+    import lib.mistaber_client as mc
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.setenv("MISTABER_API_KEY", "k")
+
+    # Capture the idempotency_key argument that reaches _post.
+    seen_keys = []
+
+    def _spy_post(path, data, *, idempotency_key=None, **kw):
+        seen_keys.append(idempotency_key)
+        # Return a fake success — don't actually hit the network.
+        return {"id": len(seen_keys)}
+
+    monkeypatch.setattr(mc, "_post", _spy_post)
+
+    mc.add_note(phase="corpus-prep", note="a")
+    mc.add_note(phase="corpus-prep", note="b")
+
+    assert len(seen_keys) == 2
+    assert seen_keys[0] is not None
+    assert seen_keys[1] is not None
+    # Auto-UUIDs must differ between calls.
+    assert seen_keys[0] != seen_keys[1]
+
+
+def test_add_note_respects_caller_supplied_idempotency_key(monkeypatch):
+    """If the caller passes an explicit key, the library uses it verbatim."""
+    import lib.mistaber_client as mc
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.setenv("MISTABER_API_KEY", "k")
+
+    seen = {}
+    def _spy_post(path, data, *, idempotency_key=None, **kw):
+        seen["key"] = idempotency_key
+        return True
+
+    monkeypatch.setattr(mc, "_post", _spy_post)
+
+    mc.add_note(phase="corpus-prep", note="hi", idempotency_key="caller-supplied-xyz")
+    assert seen["key"] == "caller-supplied-xyz"
+
+
+def test_log_source_fetch_propagates_idempotency_key(monkeypatch):
+    """log_source_fetch accepts and forwards an idempotency_key too."""
+    import lib.mistaber_client as mc
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.setenv("MISTABER_API_KEY", "k")
+
+    seen = {}
+    def _spy_post(path, data, *, idempotency_key=None, **kw):
+        seen["key"] = idempotency_key
+        seen["path"] = path
+        return True
+
+    monkeypatch.setattr(mc, "_post", _spy_post)
+
+    mc.log_source_fetch(
+        tool="sefaria_get_text",
+        reference="Shulchan Arukh, Yoreh De'ah 87:3",
+        idempotency_key="stable-fetch-1",
+    )
+    assert seen["key"] == "stable-fetch-1"
+    assert seen["path"] == "/source-chain"

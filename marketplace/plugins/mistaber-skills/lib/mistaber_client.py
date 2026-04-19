@@ -38,6 +38,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import uuid
 import warnings
 from typing import Any, Dict, List, Optional
 
@@ -194,7 +195,7 @@ def _url(path: str) -> Optional[str]:
 # ---------------------------------------------------------------------------
 
 
-def _raw_request(method: str, url: str, data: Optional[bytes] = None) -> Any:
+def _raw_request(method: str, url: str, data: Optional[bytes] = None, idempotency_key: Optional[str] = None) -> Any:
     """Perform an HTTP request and return the raw response object.
 
     For ``requests`` lib: returns the ``Response`` object directly (does NOT
@@ -207,9 +208,9 @@ def _raw_request(method: str, url: str, data: Optional[bytes] = None) -> Any:
     Raises on network-level errors (connection refused, DNS failure, etc.).
     """
     if _HAS_REQUESTS:
-        return _requests_lib.request(method, url, headers=_headers(), data=data, timeout=_TIMEOUT)
+        return _requests_lib.request(method, url, headers=_headers(idempotency_key=idempotency_key), data=data, timeout=_TIMEOUT)
     else:
-        req = urllib.request.Request(url, data=data, headers=_headers(), method=method)
+        req = urllib.request.Request(url, data=data, headers=_headers(idempotency_key=idempotency_key), method=method)
         try:
             return urllib.request.urlopen(req, timeout=_TIMEOUT)
         except urllib.error.HTTPError as exc:
@@ -257,7 +258,7 @@ def _handle_response(resp: Any) -> Any:
     return None
 
 
-def _request(method: str, path: str, data: Any = None) -> Optional[Any]:
+def _request(method: str, path: str, data: Any = None, idempotency_key: Optional[str] = None) -> Optional[Any]:
     """Unified HTTP request handler.
 
     1. Builds the full URL from path.
@@ -274,7 +275,7 @@ def _request(method: str, path: str, data: Any = None) -> Optional[Any]:
     body = json.dumps(data).encode("utf-8") if data is not None else b"{}"
 
     try:
-        resp = _raw_request(method, url, data=body)
+        resp = _raw_request(method, url, data=body, idempotency_key=idempotency_key)
     except Exception as exc:
         logger.warning("%s %s failed: %s", method, url, exc)
         return None
@@ -297,9 +298,9 @@ def _put(path: str, data: Any = None) -> Optional[Any]:
     return _request("PUT", path, data)
 
 
-def _post(path: str, data: Any = None) -> Optional[Any]:
+def _post(path: str, data: Any = None, *, idempotency_key: Optional[str] = None) -> Optional[Any]:
     """Perform a POST request and return parsed JSON, or ``None`` on error."""
-    return _request("POST", path, data)
+    return _request("POST", path, data, idempotency_key=idempotency_key)
 
 
 # ---------------------------------------------------------------------------
@@ -365,13 +366,15 @@ def update_phase(phase: str) -> bool:
     return result is not None
 
 
-def log_source_fetch(tool: str, reference: str, category: Optional[str] = None) -> bool:
+def log_source_fetch(tool: str, reference: str, category: Optional[str] = None, *, idempotency_key: Optional[str] = None) -> bool:
     """Log a source fetch to the session's source chain.
 
     Args:
         tool: Name of the tool that performed the fetch.
         reference: The textual reference fetched.
         category: Optional category (e.g. ``"text_fetch"``, ``"search"``).
+        idempotency_key: Optional stable key for deduplication. If not provided,
+            a UUID is auto-generated.
 
     Returns:
         ``True`` on success, ``False`` on error.
@@ -381,23 +384,27 @@ def log_source_fetch(tool: str, reference: str, category: Optional[str] = None) 
     data: Dict[str, Any] = {"tool": tool, "reference": reference}
     if category is not None:
         data["category"] = category
-    result = _post("/source-chain", data)
+    key = idempotency_key or str(uuid.uuid4())
+    result = _post("/source-chain", data, idempotency_key=key)
     return result is not None
 
 
-def add_note(phase: str, note: str) -> bool:
+def add_note(phase: str, note: str, *, idempotency_key: Optional[str] = None) -> bool:
     """Add a note to the session.
 
     Args:
         phase: Phase the note belongs to.
         note: Note text content.
+        idempotency_key: Optional stable key for deduplication. If not provided,
+            a UUID is auto-generated.
 
     Returns:
         ``True`` on success, ``False`` on error.
 
     Endpoint: ``POST /api/session/{id}/notes``
     """
-    result = _post("/notes", {"phase": phase, "note": note})
+    key = idempotency_key or str(uuid.uuid4())
+    result = _post("/notes", {"phase": phase, "note": note}, idempotency_key=key)
     return result is not None
 
 
