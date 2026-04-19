@@ -288,3 +288,143 @@ def test_session_update_complexity(monkeypatch):
     )
     srv.session_update_complexity(score=7, factors={"machloket": 2})
     assert captured == {"score": 7, "factors": {"machloket": 2}}
+
+
+def test_engine_query_shells_out_to_cli(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    captured = {}
+
+    class _Ok:
+        def __init__(self):
+            self.stdout = '{"results": ["a", "b"], "count": 2}'
+            self.stderr = ""
+
+    def fake_run(cmd, capture_output, text, check, timeout):
+        captured["cmd"] = cmd
+        return _Ok()
+
+    monkeypatch.setattr(srv.subprocess, "run", fake_run)
+    monkeypatch.setenv("WORKTREE_PATH", "/tmp/wt")
+
+    result = srv.engine_query(pattern="holds(issur(A,M,L), W)", world="mechaber")
+    assert result.get("results") == ["a", "b"]
+    # CLI invocation built correctly
+    assert captured["cmd"][0] == "mistaber"
+    assert "--ontology" in captured["cmd"]
+    assert "/tmp/wt/mistaber/ontology" in captured["cmd"]
+    assert "query" in captured["cmd"]
+    assert "holds(issur(A,M,L), W)" in captured["cmd"]
+    assert "--world" in captured["cmd"]
+    assert "mechaber" in captured["cmd"]
+    assert "--format" in captured["cmd"]
+    assert "json" in captured["cmd"]
+
+
+def test_engine_query_handles_cli_not_found(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    def boom(*a, **kw):
+        raise FileNotFoundError("mistaber")
+
+    monkeypatch.setattr(srv.subprocess, "run", boom)
+    result = srv.engine_query(pattern="holds(x, W)")
+    assert result["ok"] is False
+    assert "not found" in result["error"].lower()
+
+
+def test_engine_query_handles_non_zero_exit(monkeypatch):
+    import subprocess
+
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    def fake_run(*a, **kw):
+        raise subprocess.CalledProcessError(1, "mistaber", stderr="parser error")
+
+    monkeypatch.setattr(srv.subprocess, "run", fake_run)
+    result = srv.engine_query(pattern="bad")
+    assert result["ok"] is False
+    assert "parser error" in result["error"]
+
+
+def test_engine_compare_joins_worlds(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    captured = {}
+
+    class _Ok:
+        stdout = "{}"
+        stderr = ""
+
+    def fake_run(cmd, **kw):
+        captured["cmd"] = cmd
+        return _Ok()
+
+    monkeypatch.setattr(srv.subprocess, "run", fake_run)
+
+    srv.engine_compare(pattern="status(X, Y)", worlds=["mechaber", "rema"])
+    assert "--worlds" in captured["cmd"]
+    idx = captured["cmd"].index("--worlds")
+    assert captured["cmd"][idx + 1] == "mechaber,rema"
+
+
+def test_engine_health_reports_cli_presence(monkeypatch, tmp_path):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    monkeypatch.setenv("WORKTREE_PATH", str(tmp_path))
+    (tmp_path / "mistaber" / "ontology").mkdir(parents=True)
+    # Pretend CLI is on path
+    monkeypatch.setattr(srv.shutil, "which", lambda name: "/usr/local/bin/mistaber")
+
+    result = srv.engine_health()
+    assert result["cli_on_path"] is True
+    assert result["ontology_exists"] is True
+    assert result["worktree_path"] == str(tmp_path)
+
+
+def test_engine_health_reports_missing_cli(monkeypatch):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    monkeypatch.setattr(srv.shutil, "which", lambda name: None)
+    monkeypatch.delenv("WORKTREE_PATH", raising=False)
+
+    result = srv.engine_health()
+    assert result["cli_on_path"] is False
+    # ontology_exists reports False for the fallback path when it doesn't exist
+    # (we can't assert its value without knowing CWD — skip that check)
+
+
+def test_dsl_build_invokes_python_module(monkeypatch, tmp_path):
+    if "servers.mcp_mistaber" in sys.modules:
+        del sys.modules["servers.mcp_mistaber"]
+    from servers import mcp_mistaber as srv
+
+    captured = {}
+    class _Ok:
+        returncode = 0
+        stdout = "built ok"
+        stderr = ""
+    def fake_run(cmd, cwd=None, capture_output=None, text=None, timeout=None):
+        captured["cmd"] = cmd
+        captured["cwd"] = cwd
+        return _Ok()
+
+    monkeypatch.setattr(srv.subprocess, "run", fake_run)
+    monkeypatch.setenv("WORKTREE_PATH", str(tmp_path))
+
+    result = srv.dsl_build()
+    assert result["ok"] is True
+    assert captured["cmd"] == ["python3", "-m", "mistaber.dsl.build"]
+    assert captured["cwd"] == str(tmp_path)

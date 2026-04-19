@@ -6,7 +6,10 @@ Registered via the repo-root .mcp.json (see /home/dev/projects/mistaber/.mcp.jso
 
 from __future__ import annotations
 
+import json
 import os
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -191,6 +194,106 @@ def session_update_questions(pending: int, resolved: int) -> dict:
 def session_update_complexity(score: int, factors: dict | None = None) -> dict:
     """Update the seif's complexity score and (optional) factor breakdown."""
     return {"ok": bool(mc.update_complexity(score=score, factors=factors))}
+
+
+# ---------------------------------------------------------------------------
+# Engine CLI wrappers — local ASP engine operations
+# ---------------------------------------------------------------------------
+
+
+def _ontology_path() -> str:
+    wt = os.environ.get("WORKTREE_PATH") or ""
+    if wt:
+        return str(Path(wt) / "mistaber" / "ontology")
+    return "./mistaber/ontology"
+
+
+def _run_cli(args: list[str], timeout: int = 30) -> dict:
+    cmd = ["mistaber", "--ontology", _ontology_path(), *args, "--format", "json"]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, check=True, timeout=timeout)
+        return json.loads(r.stdout) if r.stdout.strip() else {"ok": True}
+    except subprocess.CalledProcessError as e:
+        return {"ok": False, "error": e.stderr or str(e), "hint": "mistaber CLI exited non-zero"}
+    except FileNotFoundError:
+        return {"ok": False, "error": "mistaber CLI not found on PATH", "hint": "run /mistaber-doctor or install the CLI"}
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": f"timed out after {timeout}s", "hint": "try a more specific pattern"}
+    except json.JSONDecodeError:
+        return {"ok": False, "error": "CLI output was not valid JSON", "hint": "pattern may need quoting"}
+
+
+@mcp.tool()
+def engine_query(pattern: str, world: str | None = None) -> dict:
+    """Query atoms matching an ASP pattern (e.g. `holds(issur(A,M,L), W)`)."""
+    args = ["query", pattern]
+    if world:
+        args += ["--world", world]
+    return _run_cli(args)
+
+
+@mcp.tool()
+def engine_analyze(scenario_path: str, world: str | None = None) -> dict:
+    """Analyze a scenario file (.hll or .lp) and return derived atoms."""
+    args = ["analyze", scenario_path]
+    if world:
+        args += ["--world", world]
+    return _run_cli(args, timeout=60)
+
+
+@mcp.tool()
+def engine_explain(atom: str, world: str | None = None) -> dict:
+    """Explain the derivation of an atom via xclingo."""
+    args = ["explain", atom]
+    if world:
+        args += ["--world", world]
+    return _run_cli(args, timeout=60)
+
+
+@mcp.tool()
+def engine_compare(pattern: str, worlds: list[str]) -> dict:
+    """Compare query results across multiple worlds."""
+    return _run_cli(["compare", pattern, "--worlds", ",".join(worlds)])
+
+
+@mcp.tool()
+def engine_machloket(pattern: str) -> dict:
+    """Find machloket (disputes) — atoms that disagree across worlds."""
+    return _run_cli(["machloket", pattern])
+
+
+@mcp.tool()
+def engine_health() -> dict:
+    """Check that the mistaber CLI is on PATH and the ontology dir exists."""
+    cli = shutil.which("mistaber")
+    ont = Path(_ontology_path())
+    return {
+        "cli_on_path": cli is not None,
+        "cli_path": cli or "",
+        "ontology_dir": str(ont),
+        "ontology_exists": ont.is_dir(),
+        "worktree_path": os.environ.get("WORKTREE_PATH", ""),
+    }
+
+
+@mcp.tool()
+def dsl_build() -> dict:
+    """Rebuild ontology/ from dsl/*.hll — runs `python -m mistaber.dsl.build`."""
+    try:
+        r = subprocess.run(
+            ["python3", "-m", "mistaber.dsl.build"],
+            cwd=os.environ.get("WORKTREE_PATH") or None,
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        return {
+            "ok": r.returncode == 0,
+            "stdout": r.stdout[-2000:] if r.stdout else "",
+            "stderr": r.stderr[-2000:] if r.stderr else "",
+        }
+    except Exception as e:
+        return {"ok": False, "error": str(e)}
 
 
 if __name__ == "__main__":
