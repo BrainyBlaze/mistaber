@@ -14,7 +14,6 @@ tools:
   - mcp__mistaber__engine_analyze
   - mcp__mistaber__engine_machloket
   - mcp__mistaber__engine_health
-  - mcp__mistaber__dsl_build
 model: sonnet
 ---
 
@@ -77,7 +76,7 @@ Required items (on top of corpus-prep passing):
 - `world_directive_present` — `@world(...)` in the new file
 - `rule_makor_madrega_present` — every `@rule(...)` block has `@makor(...)` and `@madrega(...)`
 - `all_predicates_declared` — every predicate used in new rules has an `@declare`
-- `dsl_build_succeeds` — run `mcp__mistaber__dsl_build`; expect `ok: true`
+- `dsl_build_artifact_present` — the main agent should have run `python -m mistaber.dsl.build` before invoking you. Verify `mistaber/ontology/corpus/yd_{siman}/seif_{seif}.lp` (or equivalent) exists and is newer than the source `.hll` file. Do NOT run `dsl_build` yourself — that's a mutating tool and you are read-only.
 - `engine_sanity_query` — run `mcp__mistaber__engine_query` with a pattern derived from the encoding; expect non-empty `atoms`
 - `min_notes_5` — `>= 5` notes for phase=hll-encode
 - `metadata_rules_count_set` — checkpoint metadata includes `rulesCount`

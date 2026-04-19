@@ -17,6 +17,8 @@ argument-hint: <pr-number>
 
 **Argument:** `$1` is the PR number. If missing, read it from `.mistaber-artifacts/copilot-loop-state.json`.
 
+**Path resolution:** All file paths in this command — including `.mistaber-artifacts/copilot-loop-state.json` — are **relative to `$WORKTREE_PATH`** (the env var the session-spawn flow injects). If `WORKTREE_PATH` is unset, fall back to the current working directory. Never use absolute paths; the state file must live inside the session's worktree so a stale one from another session can't shadow it.
+
 ## Step 1 — Bounds check
 
 Load `.mistaber-artifacts/copilot-loop-state.json`. Shape:
