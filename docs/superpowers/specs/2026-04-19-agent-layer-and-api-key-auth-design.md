@@ -31,7 +31,7 @@ While mapping the above, we also found:
 
 - `mistaber_client.update_status()` is missing — `finalize-commit.py:95` reaches into the private `_put()` to set session status.
 - Zero rate limiting on session writes. `/api/auth/refresh` is the only throttled route.
-- POST endpoints (`/notes`, `/source-chain`) accept no idempotency key — agent retries after network hiccups create duplicate entries.
+- POST endpoints (`/notes`, `/source-chain`) accept no idempotency key — library-level retries after transient failures can create duplicate writes when the original request landed server-side but the response was lost.
 - No API versioning prefix. Any breaking change to the agent surface ripples into every installed plugin environment.
 - The library returns `None` on failure rather than raising — hooks depend on this, but it hides real errors from agents that would otherwise self-correct.
 
@@ -111,7 +111,7 @@ All five are folded into this spec as "bonus fixes" since we're already touching
 | Decision | Choice | Alternatives rejected | Why |
 |---|---|---|---|
 | Exposure shape | MCP server (primary) + ~5 slash commands | Slash-only; MCP-only with hooks shelled-out; Python-import-only | MCP matches ecosystem idioms; slash commands cover human-triggered ops; hooks stay simple |
-| Auth model | Per-session API key, hashed in DB, auto-expires | Global static key; hybrid token; renamed JWT | Tightest blast radius; single indexed lookup combines identity and ownership |
+| Auth model | Per-session API key, hashed in DB, scoped to session lifetime via cascade-on-delete | Global static key; hybrid token; renamed JWT | Tightest blast radius; single indexed lookup combines identity and ownership |
 | Engine exec | MCP wraps local `mistaber` CLI | Proxy through GraphQL resolvers; keep out of scope | Fast, offline-capable; dashboard doesn't need to observe every query |
 | Rollout | 4 PRs with feature flag | One big PR; indefinite grace period | Each PR is safe to ship alone; flag supports rollback |
 | Idempotency cache backend | In-memory LRU | Redis from day 1 | Single-instance backend today; LRU is adequate and simpler |
@@ -123,18 +123,23 @@ All five are folded into this spec as "bonus fixes" since we're already touching
 
 ### 4.1 Mint
 
-On session spawn (in `main.py` around the current line 326 where the JWT is created today):
+On session spawn (in `dashboard/backend/app/main.py` around the current line 326–350 where JWT and refresh tokens are created today):
 
 ```python
-plaintext, _ = session_api_key_service.mint(
+plaintext, _ = await session_api_key_service.mint(
     session_id=session.id,
-    ttl=timedelta(days=30),
+    ttl=None,   # default: key lives as long as the session row
 )
-env["MISTABER_API_KEY"] = plaintext
-env["MISTABER_SESSION_ID"] = str(session.id)
-env["MISTABER_API_BASE"] = settings.api_base  # unchanged
-# JWT mint and refresh-token mint are removed
+session_env = {
+    "MISTABER_SESSION_ID": session_id,
+    "MISTABER_API_KEY":    plaintext,
+    "MISTABER_API_BASE":   os.environ.get("MISTABER_API_BASE", "http://localhost:8001"),
+    "WORKTREE_PATH":       worktree_path or "",
+}
+# MISTABER_API_TOKEN and MISTABER_REFRESH_TOKEN removed in PR #3
 ```
+
+Default TTL is **None** — keys live as long as the session row and are removed via `ON DELETE CASCADE` when the session is deleted. The `expires_at` column is kept nullable to support explicit admin-set TTLs in the future (e.g. for leaked-key rotation scenarios) but is not populated by the spawn flow. This resolves the TTL question raised in review: there is one default, and it is "lifetime of the session".
 
 `session_api_key_service.mint()` generates `secrets.token_urlsafe(32)` (~43 chars of URL-safe base64), SHA-256-hashes it, and inserts:
 
@@ -156,33 +161,45 @@ Plaintext is never stored. It lives only in container env and in `mistaber_clien
 
 ### 4.2 Validate
 
-A new FastAPI dependency replaces the trio `_extract_token() + _get_user_id() + _verify_ownership()`:
+A new FastAPI dependency replaces the trio `_extract_token() + _get_user_id() + _verify_ownership()`. The backend is async (`AsyncSession` from `dashboard/backend/app/db/database.py:59`), so the dependency and service helpers are too. The `last_used_at` touch opens its **own** short-lived `AsyncSessionLocal()` because the request-scoped session is closed by the time a `BackgroundTasks` callback runs.
 
 ```python
+# app/api/deps/session_key.py
 async def require_session_key(
     session_id: UUID = Path(...),
-    request: Request = ...,
-    db: Session = Depends(get_db),
-    background: BackgroundTasks = Depends(),
+    request: Request = None,
+    db: AsyncSession = Depends(get_db),
+    background: BackgroundTasks = None,
 ) -> SessionPrincipal:
     plaintext = request.headers.get("X-API-Key")
     if not plaintext:
         raise HTTPException(401, "missing X-API-Key")
     key_hash = hashlib.sha256(plaintext.encode()).hexdigest()
-    row = db.execute(
+    result = await db.execute(
         select(SessionApiKey).where(SessionApiKey.key_hash == key_hash)
-    ).scalar_one_or_none()
+    )
+    row = result.scalar_one_or_none()
     if row is None or row.revoked_at is not None:
         raise HTTPException(401, "invalid or revoked key")
     if row.expires_at and row.expires_at < datetime.utcnow():
         raise HTTPException(401, "key expired")
     if row.session_id != session_id:
         raise HTTPException(403, "key not for this session")
-    background.add_task(_touch_last_used, db, row.id)
+    background.add_task(_touch_last_used, row.id)   # opens its own session
     return SessionPrincipal(session_id=row.session_id, key_id=row.id)
+
+
+async def _touch_last_used(key_id: int) -> None:
+    async with AsyncSessionLocal() as s:
+        await s.execute(
+            update(SessionApiKey)
+            .where(SessionApiKey.id == key_id)
+            .values(last_used_at=datetime.utcnow())
+        )
+        await s.commit()
 ```
 
-The key_hash → session_id binding is cryptographic. One indexed lookup replaces two DB round-trips (decode + ownership). Net ~30% fewer queries per agent request.
+The `key_hash → session_id` binding is cryptographic. One indexed lookup replaces two DB round-trips (decode + ownership). Net ~30% fewer queries per agent request.
 
 ### 4.3 Lifecycle matrix
 
@@ -192,7 +209,7 @@ The key_hash → session_id binding is cryptographic. One indexed lookup replace
 | Session delete | DB cascade removes key row → all future calls return 401 |
 | Manual revoke | Set `revoked_at` → 401 on next call |
 | Container rebuild / worktree restore | Session and key rows preserved → key still works |
-| Idle session past `expires_at` | 401 on next call; a future reaper job can sweep rows |
+| `expires_at` set and elapsed (admin TTL only; default `None`) | 401 on next call; a future reaper job can sweep rows |
 | 401 seen by agent | Skill prose directs human to respawn the session |
 
 ### 4.4 What stays on JWT
@@ -207,17 +224,20 @@ The key_hash → session_id binding is cryptographic. One indexed lookup replace
 
 ### 5.1 Internal library (`lib/mistaber_client.py`)
 
-**Removed**
+**Removed (post-transition — see "Transition mode" below for PR #2 state)**
 
-- `_access_token_override`, `_refresh_token_override` module globals.
-- `_refresh_access_token()` and the 401→refresh→retry flow.
-- `MISTABER_API_TOKEN`, `MISTABER_REFRESH_TOKEN` env handling.
+- `_access_token_override`, `_refresh_token_override` module globals (removed in PR #2).
+- `_refresh_access_token()` and the 401→refresh→retry flow (removed in PR #2).
+- `MISTABER_API_TOKEN`, `MISTABER_REFRESH_TOKEN` env handling (removed in PR #4 — kept as a read-only fallback in PRs #2–#3 to support dual-stack transition).
 
 **Added**
 
 - `MISTABER_API_KEY` env read on every call (no caching).
 - `X-API-Key` header on every request.
-- `Idempotency-Key` header (UUIDv4 per call) on POSTs to `/notes` and `/source-chain`.
+- **Two-layer idempotency on POSTs to `/notes` and `/source-chain`:**
+  - (a) **Caller-supplied key (optional)** — `add_note()` and `log_source_fetch()` accept a new keyword argument `idempotency_key: str | None = None`. Same MCP tools accept the same argument. Callers with logical-retry needs (e.g. a hook that re-invokes on timeout) pass a stable key they compute; repeated invocations collapse to one server row.
+  - (b) **Library-retry key (automatic)** — if the caller does not pass a key, the library generates a UUIDv4 **per call**. This key is reused across the library's internal 5xx/429 retry attempts within that same call, so a retry after the server already wrote the row (but the response was lost) is idempotent.
+  - The library no longer claims to dedupe caller-level re-invocations by default; it only solves the HTTP-retry case unless the caller supplies a key. The problem statement in §1.3 has been narrowed to match.
 - 429 handling with exponential backoff (1s, 2s, 4s; max 3 retries).
 - `MistaberClientError(status, message, hint)` exception class.
 - `MISTABER_CLIENT_STRICT` env flag. When set (MCP server sets this), functions raise `MistaberClientError` instead of returning None on failure. When unset (hooks), silent-None default is preserved.
@@ -231,6 +251,34 @@ The key_hash → session_id binding is cryptographic. One indexed lookup replace
 - Silent-None default.
 
 Size: ~480 lines → ~380 lines.
+
+**Transition mode (PRs #2–#3)**
+
+PR #2 ships the rewritten library to plugin marketplace users. At that moment, no backend has yet mounted `/api/v1/session/*` — the spawn flow still injects `MISTABER_API_TOKEN` (JWT) and the live routes are still `/api/session/*`. A library that hard-switched to `X-API-Key` + `/api/v1/` on PR #2 would break every running session. Finding #1 in review caught this: **"zero production impact" was wrong.**
+
+To make PR #2 actually shippable alone, the library goes through a short dual-stack phase:
+
+```python
+def _auth_header_and_url(path: str) -> tuple[dict, str]:
+    sid = os.environ["MISTABER_SESSION_ID"]
+    if key := os.environ.get("MISTABER_API_KEY"):
+        return ({"X-API-Key": key}, f"{_api_base()}/api/v1/session/{sid}{path}")
+    if tok := os.environ.get("MISTABER_API_TOKEN"):
+        warnings.warn("MISTABER_API_TOKEN is deprecated; expect MISTABER_API_KEY after PR #3",
+                      DeprecationWarning, stacklevel=2)
+        return ({"Authorization": f"Bearer {tok}"}, f"{_api_base()}/api/session/{sid}{path}")
+    raise MistaberClientError("neither MISTABER_API_KEY nor MISTABER_API_TOKEN is set")
+```
+
+- If `MISTABER_API_KEY` is present (post PR #3 spawn), use new path + `X-API-Key`.
+- Else if `MISTABER_API_TOKEN` is present (pre PR #3 spawn, or PR #3 rolled back), fall back to old path + `Bearer`, log a deprecation warning.
+- Else raise — the session env is misconfigured.
+
+Critically, the dual-stack client does **not** carry the old 401→refresh flow. If a `Bearer`-auth request returns 401 in the transition window, it fails cleanly; the refresh flow is gone from day one of PR #2. The user's 24-hour JWT window is short enough that a session in the transition period won't hit a natural expiration before the rollout completes; in the extremely unlikely case it does, a human respawn is the remedy.
+
+**PR #4 removes** the `MISTABER_API_TOKEN` branch and the deprecation warning. The library becomes API-key-only.
+
+This is the piece of the plan that makes `MISTABER_AUTH_MODE=jwt` a real rollback button: if PR #3 is reverted in-place (backend reverts spawn flow + remounts legacy routes with JWT), the library running in any existing session container picks up the old env vars and routes automatically. Without the dual-stack client, the "rollback" is fiction.
 
 ### 5.2 MCP server (`servers/mcp_mistaber.py`)
 
@@ -277,7 +325,9 @@ Inherits env from the session container. Sets `MISTABER_CLIENT_STRICT=1` at star
 | `engine_health` | R | local — CLI + ontology dir present |
 | `dsl_build` | W | local `python -m mistaber.dsl.build` |
 
-Each tool is ~10 lines: parse args, call library, return dict. Engine tools resolve the ontology path from `MISTABER_WORKTREE` (set by the existing session-spawn flow that places each session in its own git worktree); fallback to the repo default if unset. Library exceptions are caught and returned as `{"ok": false, "error": str, "hint": str}`.
+Each tool is ~10 lines: parse args, call library, return dict. Engine tools resolve the ontology path from `WORKTREE_PATH` (the env var the existing spawn flow injects at `main.py:350`, and the same var every current hook script reads — e.g. `encoding-guard.py:102`, `checkpoint-enforcement.py:218`, `path-validator.py:163`). Fallback to the repo default if unset. Library exceptions are caught and returned as `{"ok": false, "error": str, "hint": str}`.
+
+**MCP registration — plugin-local, not repo-root.** A new file `marketplace/plugins/mistaber-skills/.mcp.json` declares the server. The plugin is installed via the Claude Code marketplace, so Claude Code picks up the MCP server automatically when the plugin is active. This is **distinct from** the repo-root `.mcp.json` that `git_service.py:166` copies into each worktree — that file is for project-scoped external MCP servers (`sefaria-texts`, `sefaria-developers`) and does not need to contain the `mistaber` server. The plugin's own `.mcp.json` travels via plugin install; no worktree copy is needed.
 
 ### 5.3 Slash commands (`commands/*.md`)
 
@@ -307,12 +357,44 @@ Write-heavy ops that happen every few seconds (`add_note`, `log_source_fetch`, `
 
 **Modified files**
 
-- `app/main.py` — mount routers under `/api/v1/`; register new middlewares; replace JWT mint with API-key mint at session spawn; inject `MISTABER_API_KEY` into container env.
-- `app/api/session_state.py` — swap token+ownership trio for `Depends(require_session_key)` on all 14 routes; decorate POSTs with `idempotent`.
+- `app/main.py` — mount existing session-state router under **both** `/api/session` (legacy, JWT) and `/api/v1/session` (new, API-key) during PRs #1–#3; register new middlewares scoped to the v1 mount only; flip session-spawn to mint API-key in PR #3.
+- `app/api/session_state.py` — the router at line 27 no longer hardcodes its prefix. It becomes `APIRouter(tags=["session-state"])`, and every route's path gets a leading `/{session_id}` segment (e.g. `@router.get("/{session_id}/state")`). This is what lets `main.py` mount the same router twice under different prefixes with different auth dependencies.
+
+**Dual-tree mount (PR #1–#3)**
+
+FastAPI supports including the same router multiple times with different prefixes and per-mount dependencies. Concretely:
+
+```python
+# main.py — PR #1–#3 state
+from app.api.session_state import router as session_state_router
+from app.api.deps.session_key import require_session_key
+from app.api.deps.legacy_jwt import legacy_require_jwt   # new file, extracts
+                                                          # _extract_token +
+                                                          # _get_user_id +
+                                                          # _verify_ownership
+                                                          # from today's inline code
+
+app.include_router(
+    session_state_router,
+    prefix="/api/session",
+    dependencies=[Depends(legacy_require_jwt)],
+)
+app.include_router(
+    session_state_router,
+    prefix="/api/v1/session",
+    dependencies=[Depends(require_session_key)],
+)
+```
+
+In PR #4, the legacy mount is deleted and only the v1 mount remains. This is the concrete "router factory or duplicated route tree" answer raised in review — no factory needed, because FastAPI's per-mount dependency injection is the idiomatic way to parameterize auth across route trees.
+
+**Middleware scope**
+
+Rate limiter and idempotency are **route-scoped** (registered via dependencies on the v1 mount or as decorators on v1 routes), not app-level. The legacy mount is entirely unaffected by either.
 
 **Rate limiter**
 
-- Applies only to `/api/v1/*` routes. Old `/api/session/*` routes (kept alive during PR #1–#3) are unchanged.
+- Applies only to routes mounted under `/api/v1/session`.
 - Two conjunctive rules — both must pass for the request to proceed:
   - 60 req/min per `(session_id, key_id)` on all `/api/v1/session/{id}/*`.
   - 15 writes/sec per session across all PUT/POST.
@@ -320,20 +402,51 @@ Write-heavy ops that happen every few seconds (`add_note`, `log_source_fetch`, `
 
 **Idempotency cache**
 
-- Applies to POST `/notes` and `/source-chain`.
+- Applies to POST `/notes` and `/source-chain` on the v1 mount.
 - Keyed on `(session_id, Idempotency-Key)`. Value: `(status_code, response_body)`. TTL 10 min.
 - In-memory LRU. On hit, return without re-executing.
 
-**JWT path** is unchanged.
+**JWT path** is unchanged. `/api/auth/*`, `/graphql`, and the legacy `/api/session/*` mount all continue to use the existing JWT flow.
+
+### 5.6 Documentation and env-var migration surface
+
+`MISTABER_API_TOKEN` and `MISTABER_REFRESH_TOKEN` are referenced by 15 files outside of this spec and the old `jwt-refresh` design doc (both of which stay as-is). These are part of PR #3's change set — not incidental cleanup:
+
+```
+dashboard/backend/app/main.py                                       (spawn flow)
+marketplace/plugins/mistaber-skills/lib/mistaber_client.py          (env reads)
+marketplace/plugins/mistaber-skills/tests/test_mistaber_client.py   (test fixtures)
+marketplace/plugins/mistaber-skills/skills/commit/SKILL.md
+marketplace/plugins/mistaber-skills/skills/corpus-prep/SKILL.md
+marketplace/plugins/mistaber-skills/skills/hll-encode/SKILL.md
+marketplace/plugins/mistaber-skills/skills/review/SKILL.md
+marketplace/plugins/mistaber-skills/skills/validate/SKILL.md
+marketplace/plugins/mistaber-skills/skills/using-mistaber/SKILL.md
+marketplace/plugins/mistaber-skills/skills/using-mistaber/references/artifact-formats.md
+marketplace/plugins/mistaber-skills/skills/commit/scripts/finalize-commit.py
+marketplace/plugins/mistaber-skills/skills/commit/scripts/archive-session.py
+marketplace/plugins/mistaber-skills/README.md
+CLAUDE.md
+```
+
+Migration rules applied to each:
+
+- Replace `MISTABER_API_TOKEN` references with `MISTABER_API_KEY` where the doc describes the agent env.
+- Remove `MISTABER_REFRESH_TOKEN` references outright — no equivalent exists in the new model.
+- Update skill prose that instructs bash one-liners like `python3 -c "from lib.mistaber_client import ..."` to reference the corresponding MCP tool (`mcp__mistaber__session_add_note`, etc.). Old prose is updated, not appended.
+- The CLAUDE.md "Your Environment" section loses `MISTABER_API_TOKEN` from the env-var list and gains `MISTABER_API_KEY`.
+- `test_mistaber_client.py` fixtures switch from setting `MISTABER_API_TOKEN` to setting `MISTABER_API_KEY`; Bearer-header assertions become `X-API-Key` assertions.
+
+PR #3 carries all of these changes. They do not need to land in PR #2 — during PR #2 the library reads both env vars per §5.1 transition mode.
 
 ### 5.5 Feature flag
 
-`MISTABER_AUTH_MODE=api_key|jwt` is a backend env var that controls which dependency is applied to `/api/v1/session/*` routes:
+`MISTABER_AUTH_MODE=api_key|jwt` is a backend env var read at session-spawn time (not per-request). It gates the **spawn flow**, not the route dependencies — the route dependencies are already permanent in each tree:
 
-- `api_key` (default once PR #3 ships) — routes use `require_session_key`.
-- `jwt` (rollback path) — routes fall back to the legacy `_extract_token + _get_user_id + _verify_ownership` trio.
+- `api_key` (default once PR #3 ships) — spawn mints an API key, injects `MISTABER_API_KEY`, and does **not** inject `MISTABER_API_TOKEN` / `MISTABER_REFRESH_TOKEN`. The library's dual-stack logic picks the new path.
+- `jwt` (rollback path) — spawn falls back to the legacy JWT + refresh-token mint, injecting `MISTABER_API_TOKEN` and `MISTABER_REFRESH_TOKEN`. The library's dual-stack logic picks the legacy path. Requests hit the legacy `/api/session` mount that is still alive until PR #4.
 
-The old `/api/session/*` routes are untouched by this flag — they keep JWT auth throughout PRs #1–#3 and are removed entirely in PR #4, at which point the flag is also deleted. During PRs #1 and #2 the flag doesn't need to be set by operators; it becomes operationally relevant only when PR #3 ships.
+The old `/api/session/*` mount is untouched by this flag — it stays JWT-authed throughout PRs #1–#3 and is removed entirely in PR #4, at which point the flag and the library's dual-stack branch are both deleted. During PR #1 and PR #2 the flag doesn't need to be set by operators; it becomes operationally relevant only when PR #3 ships. The flag exists *only* to make PR #3 revertible without re-deploying the client; after one week in production, PR #4 removes both.
 
 ---
 
@@ -395,19 +508,19 @@ Coverage target: every touched file meets the repo's current threshold or better
 
 ### PR #1 — Backend foundation
 
-Alembic migration; `SessionApiKey` model; service; `require_session_key` dep; rate limiter and idempotency middleware wired in but flag-off. Old `/api/session/*` routes unchanged. Safe to deploy alone.
+Alembic migration; `SessionApiKey` model; service; `require_session_key` async dep; `legacy_require_jwt` extracted; router refactor (drop hardcoded prefix, prepend `{session_id}` to routes); rate limiter + idempotency middleware as route-scoped dependencies for the v1 mount; **dual mount** in `main.py` (`/api/session` with legacy JWT dep, `/api/v1/session` with API-key dep). Unit + dep tests. Spawn flow unchanged. Safe to ship alone — new v1 tree exists but no clients hit it yet.
 
-### PR #2 — Plugin layer
+### PR #2 — Plugin layer (dual-stack)
 
-Library rewrite; MCP server; five slash commands; `.mcp.json` registration; tests. Zero production impact until PR #3 flips the mint flow.
+Library rewrite **with the dual-stack transition branch** (§5.1). MCP server (`.mcp.json` at plugin root). Five slash commands. `MistaberClientError`. Idempotency-key support. Tests. Hook scripts work unchanged under both env-var regimes. Ships alone: any session spawned before PR #3 keeps using its JWT, library detects that and takes the legacy branch. No production breakage.
 
-### PR #3 — Session-spawn switch
+### PR #3 — Session-spawn switch + docs migration
 
-`main.py` session-spawn mints API key instead of JWT; injects `MISTABER_API_KEY`. Backend mounts `/api/v1/session/*` behind the new dep. `MISTABER_AUTH_MODE` default flips to `api_key`. New sessions work immediately; any running old session container fails on its next HTTP call (expected) and prompts a respawn.
+`main.py` session-spawn mints API key instead of JWT (gated on `MISTABER_AUTH_MODE=api_key`, which becomes the default). Injects `MISTABER_API_KEY` and stops injecting `MISTABER_API_TOKEN` / `MISTABER_REFRESH_TOKEN`. Docs/skills/scripts that reference the old env vars are updated (see §5.6 below). New sessions use v1 routes and new env. **Any session running from before PR #3 keeps its JWT env and keeps hitting the legacy `/api/session/*` mount** — no forced respawns. Rollback path: set `MISTABER_AUTH_MODE=jwt` and redeploy; new sessions revert to JWT mint. Library dual-stack makes this transparent.
 
 ### PR #4 — Cleanup
 
-Remove old `/api/session/*` routes. Remove JWT-mint calls from spawn flow. Delete `MISTABER_REFRESH_TOKEN` handling. Drop the feature flag. Ships only after one week of production traffic on PR #3 with no rollbacks.
+Delete the legacy `/api/session/*` mount and `legacy_require_jwt` dep from `main.py`. Delete the library's `MISTABER_API_TOKEN` fallback branch. Delete the feature flag. Remove any remaining `MISTABER_REFRESH_TOKEN` references. Ships only after one week of production traffic on PR #3 with no rollbacks and no sessions observed hitting the legacy mount in the last 72 hours.
 
 ---
 
@@ -424,7 +537,16 @@ Remove old `/api/session/*` routes. Remove JWT-mint calls from spawn flow. Delet
 
 ---
 
-## 10. Open questions / future work
+## 10. Resolved questions / future work
+
+### Resolved during review
+
+- **TTL default.** Resolved: `ttl=None` by default. Keys live as long as the session row, removed via `ON DELETE CASCADE`. The `expires_at` column stays nullable for admin-set TTLs, but the spawn flow does not populate it.
+- **MCP registration.** Resolved: the `mistaber` MCP server is registered in a new `marketplace/plugins/mistaber-skills/.mcp.json`, delivered via plugin marketplace install. This is distinct from the repo-root `.mcp.json` that `git_service.py:166` copies into each worktree (which stays scoped to external Sefaria MCP servers).
+- **Dual-route coexistence.** Resolved in §5.4 via FastAPI's per-mount dependency injection and a router refactor that removes the hardcoded prefix.
+- **Rollout/rollback compatibility.** Resolved in §5.1 via a short-lived dual-stack branch in the library that reads either `MISTABER_API_KEY` or `MISTABER_API_TOKEN` and picks the matching URL + auth header.
+
+### Future work (explicitly out of scope here)
 
 - **Key rotation.** Not needed today. If sessions ever run weeks or longer, add a rotation ceremony (mint new, return new plaintext, deprecate old with grace period).
 - **Key reaper.** Today, expired rows accumulate until session deletion cascades. At current scale this is harmless; at 10× scale, add a nightly job.
