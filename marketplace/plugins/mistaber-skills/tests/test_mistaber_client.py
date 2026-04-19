@@ -1,4 +1,4 @@
-"""Tests for mistaber_client 401 detection and auto-refresh logic."""
+"""Tests for mistaber_client response handling and strict mode."""
 
 import json
 import os
@@ -20,14 +20,12 @@ def env_and_reset():
         {
             "MISTABER_SESSION_ID": "test-session-id",
             "MISTABER_API_TOKEN": "test-access-token",
-            "MISTABER_REFRESH_TOKEN": "test-refresh-token",
             "MISTABER_API_BASE": "http://localhost:8001",
         },
     ):
         import lib.mistaber_client as mc
 
         mc._access_token_override = None
-        mc._refresh_token_override = None
         if hasattr(mc, "_api_key_override"):
             mc._api_key_override = None
         yield mc
@@ -60,17 +58,6 @@ def test_api_token_returns_override_when_set(env_and_reset):
     assert mc._api_token() == "override-token"
 
 
-def test_refresh_token_returns_env(env_and_reset):
-    mc = env_and_reset
-    assert mc._refresh_token() == "test-refresh-token"
-
-
-def test_refresh_token_returns_override_when_set(env_and_reset):
-    mc = env_and_reset
-    mc._refresh_token_override = "override-refresh"
-    assert mc._refresh_token() == "override-refresh"
-
-
 # ---- is_connected tests ----
 
 
@@ -99,81 +86,7 @@ def test_is_connected_returns_false_when_get_state_fails(env_and_reset):
         assert mc.is_connected() is False
 
 
-# ---- _is_401 / _is_error tests ----
-
-
-def test_is_401_true_on_401(env_and_reset):
-    mc = env_and_reset
-    resp = MagicMock()
-    resp.status_code = 401
-    resp.code = 401
-    assert mc._is_401(resp) is True
-
-
-def test_is_401_false_on_200(env_and_reset):
-    mc = env_and_reset
-    resp = MagicMock()
-    resp.status_code = 200
-    resp.code = 200
-    assert mc._is_401(resp) is False
-
-
-def test_is_error_true_on_500(env_and_reset):
-    mc = env_and_reset
-    resp = MagicMock()
-    resp.status_code = 500
-    resp.code = 500
-    assert mc._is_error(resp) is True
-
-
-def test_is_error_false_on_200(env_and_reset):
-    mc = env_and_reset
-    resp = MagicMock()
-    resp.status_code = 200
-    resp.code = 200
-    assert mc._is_error(resp) is False
-
-
-# ---- _request retry logic ----
-
-
-def test_request_retries_on_401_after_refresh(env_and_reset):
-    mc = env_and_reset
-    call_count = 0
-
-    def mock_raw(method, url, data=None):
-        nonlocal call_count
-        call_count += 1
-        resp = MagicMock()
-        if call_count == 1:
-            resp.status_code = 401
-            resp.code = 401
-        else:
-            resp.status_code = 200
-            resp.code = 200
-            resp.json.return_value = {"phase": "corpus-prep"}
-            resp.read.return_value = json.dumps({"phase": "corpus-prep"}).encode()
-        return resp
-
-    with patch.object(mc, "_raw_request", side_effect=mock_raw):
-        with patch.object(mc, "_refresh_access_token", return_value=True):
-            result = mc._request("GET", "/state")
-
-    assert result == {"phase": "corpus-prep"}
-    assert call_count == 2
-
-
-def test_request_fails_when_refresh_fails(env_and_reset):
-    mc = env_and_reset
-    resp_401 = MagicMock()
-    resp_401.status_code = 401
-    resp_401.code = 401
-
-    with patch.object(mc, "_raw_request", return_value=resp_401):
-        with patch.object(mc, "_refresh_access_token", return_value=False):
-            result = mc._request("GET", "/state")
-
-    assert result is None
+# ---- _request error handling ----
 
 
 def test_request_does_not_retry_on_non_401_error(env_and_reset):
@@ -216,66 +129,6 @@ def test_request_returns_none_on_network_error(env_and_reset):
         result = mc._request("GET", "/state")
 
     assert result is None
-
-
-# ---- _refresh_access_token tests ----
-
-
-def test_refresh_access_token_updates_overrides(env_and_reset):
-    mc = env_and_reset
-
-    mock_resp = MagicMock()
-    mock_resp.status_code = 200
-    mock_resp.code = 200
-    mock_resp.json.return_value = {
-        "access_token": "new-access",
-        "refresh_token": "new-refresh",
-    }
-    mock_resp.read.return_value = json.dumps(
-        {
-            "access_token": "new-access",
-            "refresh_token": "new-refresh",
-        }
-    ).encode()
-
-    with patch.object(mc, "_raw_request", return_value=mock_resp):
-        result = mc._refresh_access_token()
-
-    assert result is True
-    assert mc._access_token_override == "new-access"
-    assert mc._refresh_token_override == "new-refresh"
-
-
-def test_refresh_access_token_returns_false_on_failure(env_and_reset):
-    mc = env_and_reset
-
-    mock_resp = MagicMock()
-    mock_resp.status_code = 401
-    mock_resp.code = 401
-
-    with patch.object(mc, "_raw_request", return_value=mock_resp):
-        result = mc._refresh_access_token()
-
-    assert result is False
-    assert mc._access_token_override is None
-
-
-def test_refresh_access_token_returns_false_on_exception(env_and_reset):
-    mc = env_and_reset
-
-    with patch.object(mc, "_raw_request", side_effect=Exception("network error")):
-        result = mc._refresh_access_token()
-
-    assert result is False
-    assert mc._access_token_override is None
-
-
-def test_refresh_access_token_returns_false_when_no_refresh_token(env_and_reset):
-    mc = env_and_reset
-    with patch.dict(os.environ, {"MISTABER_REFRESH_TOKEN": ""}):
-        mc._refresh_token_override = None
-        result = mc._refresh_access_token()
-    assert result is False
 
 
 # ---- Public API passthrough tests ----
@@ -429,3 +282,64 @@ def test_headers_prefers_api_key_when_both_set(monkeypatch):
     assert "Authorization" not in h
     assert "/api/v1/session/sess" in _url("/state")
     assert "/api/session/sess/" not in _url("/state")  # no legacy path
+
+
+# ---- T2.3: strict mode and removal of refresh ----
+
+
+def test_no_refresh_on_401_silent_mode(monkeypatch):
+    """By default (STRICT not set) a 401 returns None and does NOT retry."""
+    import lib.mistaber_client as mc
+    from lib.mistaber_client import get_state
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.setenv("MISTABER_API_KEY", "bad")
+    monkeypatch.delenv("MISTABER_CLIENT_STRICT", raising=False)
+
+    calls = {"n": 0}
+
+    class _R:
+        status_code = 401
+        text = "bad key"
+        request = type("Req", (), {"url": "http://x/state"})()
+        def json(self): return {}
+
+    def _fake_raw_request(method, url, data=None):
+        calls["n"] += 1
+        return _R()
+
+    monkeypatch.setattr(mc, "_raw_request", _fake_raw_request)
+
+    assert get_state() is None
+    assert calls["n"] == 1, "no retry expected in silent mode"
+
+
+def test_strict_mode_raises_on_401(monkeypatch):
+    """When MISTABER_CLIENT_STRICT is set, 401 raises MistaberClientError."""
+    import lib.mistaber_client as mc
+    import pytest
+    from lib.mistaber_client import MistaberClientError, get_state
+
+    monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
+    monkeypatch.setenv("MISTABER_API_KEY", "bad")
+    monkeypatch.setenv("MISTABER_CLIENT_STRICT", "1")
+
+    class _R:
+        status_code = 401
+        text = "bad key"
+        request = type("Req", (), {"url": "http://x/state"})()
+        def json(self): return {}
+
+    monkeypatch.setattr(mc, "_raw_request", lambda *a, **kw: _R())
+
+    with pytest.raises(MistaberClientError) as exc:
+        get_state()
+    assert exc.value.status == 401
+
+
+def test_refresh_function_removed():
+    """_refresh_access_token should no longer exist."""
+    import lib.mistaber_client as mc
+    assert not hasattr(mc, "_refresh_access_token"), (
+        "T2.3 should have removed _refresh_access_token"
+    )

@@ -9,10 +9,13 @@ inside Claude Code sessions.
 Environment variables
 ---------------------
 MISTABER_SESSION_ID   (required) UUID of the active encoding session.
-MISTABER_API_TOKEN    (required) Bearer token for API authentication.
-MISTABER_REFRESH_TOKEN (optional) Refresh token for automatic JWT renewal.
+MISTABER_API_KEY      (required) API key for v1 authentication.
+MISTABER_API_TOKEN    (legacy)   Bearer token for legacy JWT authentication.
 MISTABER_API_BASE     (optional) Base URL of the dashboard backend.
                        Defaults to http://localhost:8001
+MISTABER_CLIENT_STRICT (optional) When set to any truthy value, non-2xx
+                       responses raise ``MistaberClientError`` instead of
+                       returning ``None`` silently.
 
 Usage example
 -------------
@@ -27,7 +30,7 @@ Usage example
     log_source_fetch("get_text", "Genesis 1:1", "text_fetch")
 
 All public functions return ``None`` or ``False`` on failure and never raise
-exceptions to the caller.
+exceptions to the caller (unless ``MISTABER_CLIENT_STRICT`` is set).
 """
 
 from __future__ import annotations
@@ -62,13 +65,11 @@ _TIMEOUT = 5  # seconds
 # ---------------------------------------------------------------------------
 # Module-level token override state
 # ---------------------------------------------------------------------------
-# These are set by _refresh_access_token() when a 401 triggers a token
-# refresh.  They take priority over the environment variables, allowing
-# the client to continue working with new tokens without restarting.
+# _access_token_override is kept for test-fixture injection (legacy JWT path).
+# _api_key_override is kept for test-fixture injection (v1 API key path).
 # ---------------------------------------------------------------------------
 
 _access_token_override: Optional[str] = None
-_refresh_token_override: Optional[str] = None
 # Test-fixture injection for v1 API key (parallel to _access_token_override).
 _api_key_override: Optional[str] = None
 
@@ -115,10 +116,6 @@ def _api_base() -> str:
 
 def _api_token() -> Optional[str]:
     return _access_token_override or os.environ.get("MISTABER_API_TOKEN")
-
-
-def _refresh_token() -> Optional[str]:
-    return _refresh_token_override or os.environ.get("MISTABER_REFRESH_TOKEN")
 
 
 def _auth_key() -> Optional[str]:
@@ -206,93 +203,55 @@ def _raw_request(method: str, url: str, data: Optional[bytes] = None) -> Any:
             return exc
 
 
-def _is_401(response: Any) -> bool:
-    """Check whether a response indicates a 401 Unauthorized status."""
-    code = getattr(response, "status_code", None) or getattr(response, "code", None)
-    return code == 401
+def _handle_response(resp: Any) -> Any:
+    """Standardize response handling.
 
+    On 2xx: return parsed JSON (or None if no body).
+    On non-2xx: raise ``MistaberClientError`` when ``MISTABER_CLIENT_STRICT``
+    is set, else log a warning and return ``None``.
+    """
+    status = getattr(resp, "status_code", None) or getattr(resp, "code", None)
 
-def _is_error(response: Any) -> bool:
-    """Check whether a response indicates an HTTP error (status >= 400)."""
-    code = getattr(response, "status_code", None) or getattr(response, "code", None)
-    return code is not None and code >= 400
+    if status is not None and status < 300:
+        # Try requests-style .json() first
+        try:
+            if hasattr(resp, "json") and callable(resp.json):
+                return resp.json()
+        except Exception:
+            pass
+        # Fallback: urllib response / HTTPError — both have .read()
+        try:
+            if hasattr(resp, "read"):
+                raw = resp.read()
+                if isinstance(raw, bytes):
+                    return json.loads(raw.decode("utf-8"))
+                return json.loads(raw)
+        except Exception:
+            pass
+        return None
 
-
-def _parse_response(response: Any) -> Optional[Any]:
-    """Extract JSON from a response object, returning None on error."""
-    try:
-        # requests library
-        if hasattr(response, "json") and callable(response.json):
-            return response.json()
-    except Exception:
-        pass
-
-    try:
-        # urllib response or HTTPError — both support .read()
-        if hasattr(response, "read"):
-            raw = response.read()
-            if isinstance(raw, bytes):
-                return json.loads(raw.decode("utf-8"))
-            return json.loads(raw)
-    except Exception:
-        pass
-
+    # Non-2xx
+    body = getattr(resp, "text", "") or ""
+    url = getattr(getattr(resp, "request", None), "url", "?")
+    if os.environ.get("MISTABER_CLIENT_STRICT"):
+        raise MistaberClientError(
+            status=status,
+            message=body[:500],
+            hint="",
+        )
+    logger.warning("%s -> %s", url, status)
     return None
 
 
-def _refresh_access_token() -> bool:
-    """Attempt to refresh the access token using the refresh token.
-
-    POSTs directly to ``/api/auth/refresh`` (NOT through ``_request()`` to
-    avoid infinite recursion).
-
-    On success, updates both ``_access_token_override`` and
-    ``_refresh_token_override`` module globals.
-
-    Returns:
-        ``True`` if refresh succeeded and new tokens are stored, ``False``
-        otherwise.
-    """
-    global _access_token_override, _refresh_token_override
-
-    rt = _refresh_token()
-    if not rt:
-        logger.warning("No refresh token available; cannot refresh access token")
-        return False
-
-    url = f"{_api_base()}/api/auth/refresh"
-    body = json.dumps({"refresh_token": rt}).encode("utf-8")
-
-    try:
-        resp = _raw_request("POST", url, data=body)
-    except Exception as exc:
-        logger.warning("Token refresh request failed: %s", exc)
-        return False
-
-    if _is_error(resp):
-        logger.warning("Token refresh returned error status")
-        return False
-
-    data = _parse_response(resp)
-    if not data or "access_token" not in data:
-        logger.warning("Token refresh response missing access_token")
-        return False
-
-    _access_token_override = data["access_token"]
-    if "refresh_token" in data:
-        _refresh_token_override = data["refresh_token"]
-
-    logger.info("Successfully refreshed access token")
-    return True
-
-
 def _request(method: str, path: str, data: Any = None) -> Optional[Any]:
-    """Unified HTTP request handler with 401 auto-refresh.
+    """Unified HTTP request handler.
 
     1. Builds the full URL from path.
     2. Performs the request via ``_raw_request``.
-    3. If response is 401, attempts token refresh and retries once.
-    4. Parses and returns JSON on success, ``None`` on any error.
+    3. Routes the response through ``_handle_response`` which handles
+       2xx (parse JSON) and non-2xx (raise in strict mode, warn + None
+       in silent mode).  Transport-level errors bubble up from
+       ``_raw_request`` and are caught here, returning ``None``.
     """
     url = _url(path)
     if url is None:
@@ -306,29 +265,7 @@ def _request(method: str, path: str, data: Any = None) -> Optional[Any]:
         logger.warning("%s %s failed: %s", method, url, exc)
         return None
 
-    # 401 — attempt refresh and retry once
-    if _is_401(resp):
-        logger.warning("%s %s returned 401; attempting token refresh", method, url)
-        if _refresh_access_token():
-            try:
-                resp = _raw_request(method, url, data=body)
-            except Exception as exc:
-                logger.warning("%s %s retry failed: %s", method, url, exc)
-                return None
-            if _is_error(resp):
-                logger.warning("%s %s failed after refresh with status error", method, url)
-                return None
-            return _parse_response(resp)
-        else:
-            logger.warning("Token refresh failed; cannot retry %s %s", method, url)
-            return None
-
-    # Other errors
-    if _is_error(resp):
-        logger.warning("%s %s failed with error status", method, url)
-        return None
-
-    return _parse_response(resp)
+    return _handle_response(resp)
 
 
 # ---------------------------------------------------------------------------
