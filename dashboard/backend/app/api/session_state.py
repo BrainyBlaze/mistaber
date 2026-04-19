@@ -11,7 +11,6 @@ from pydantic import BaseModel
 from app.db.database import AsyncSessionLocal
 from app.middleware.idempotency import cache as _idem_cache
 from app.services.session_service import SessionService
-from app.utils.security import decode_access_token
 
 logger = logging.getLogger(__name__)
 
@@ -79,125 +78,47 @@ class QuestionsUpdate(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# Auth helpers
-# ---------------------------------------------------------------------------
-
-
-def _extract_token(request: Request) -> Optional[str]:
-    """Extract bearer token from Authorization header.
-
-    Returns None when the request was already authenticated via API key
-    (``require_session_key`` dep sets ``request.state.session_principal``).
-    Raises 401 when neither auth mechanism is present.
-    """
-    if getattr(request.state, "session_principal", None) is not None:
-        return None
-    auth = request.headers.get("Authorization", "")
-    if not auth.startswith("Bearer "):
-        raise HTTPException(status_code=401, detail="Missing or invalid Authorization header")
-    return auth[7:]
-
-
-def _get_user_id(token: Optional[str]) -> Optional[str]:
-    """Decode token and return user_id.
-
-    Returns None when token is None (API-key path — auth already done).
-    Raises 401 on invalid/expired token.
-    """
-    if token is None:
-        return None
-    payload = decode_access_token(token)
-    if payload is None:
-        raise HTTPException(status_code=401, detail="Invalid or expired token")
-    user_id = payload.get("sub")
-    if not user_id:
-        raise HTTPException(status_code=401, detail="Token missing subject")
-    return str(user_id)
-
-
-async def _verify_ownership(service: SessionService, session_id: str, user_id: Optional[str]):
-    """Verify session exists and is owned by user_id.
-
-    When user_id is None the request was API-key authenticated and the
-    ``require_session_key`` dep already verified ``session_id`` binding, so
-    only existence is checked.
-    """
-    session = await service.get_session(session_id)
-    if session is None:
-        raise HTTPException(status_code=404, detail="Session not found")
-    if user_id is not None and session.user_id != user_id:
-        raise HTTPException(status_code=404, detail="Session not found")
-    return session
-
-
-# ---------------------------------------------------------------------------
 # Endpoints
 # ---------------------------------------------------------------------------
 
 
 @router.get("/{session_id}/state")
-async def get_state(session_id: str, request: Request):
+async def get_state(session_id: str):
     """Return full session state dict."""
-    token = _extract_token(request)
-    user_id = _get_user_id(token)
-
-    db = AsyncSessionLocal()
-    try:
+    async with AsyncSessionLocal() as db:
         service = SessionService(db)
-        await _verify_ownership(service, session_id, user_id)
         state = await service.get_full_state(session_id)
         if state is None:
             raise HTTPException(status_code=404, detail="Session not found")
         return state
-    finally:
-        await db.close()
 
 
 @router.put("/{session_id}/phase")
-async def update_phase(session_id: str, body: PhaseUpdate, request: Request):
+async def update_phase(session_id: str, body: PhaseUpdate):
     """Update session phase."""
-    token = _extract_token(request)
-    user_id = _get_user_id(token)
-
-    db = AsyncSessionLocal()
-    try:
+    async with AsyncSessionLocal() as db:
         service = SessionService(db)
-        await _verify_ownership(service, session_id, user_id)
         await service.update_session(session_id, phase=body.phase)
         return {"phase": body.phase}
-    finally:
-        await db.close()
 
 
 @router.put("/{session_id}/status")
-async def update_status(session_id: str, body: StatusUpdate, request: Request):
+async def update_status(session_id: str, body: StatusUpdate):
     """Update session status."""
-    token = _extract_token(request)
-    user_id = _get_user_id(token)
-
-    db = AsyncSessionLocal()
-    try:
+    async with AsyncSessionLocal() as db:
         service = SessionService(db)
-        await _verify_ownership(service, session_id, user_id)
         kwargs = {"status": body.status}
         if body.error_message is not None:
             kwargs["error_message"] = body.error_message
         await service.update_session(session_id, **kwargs)
         return {"status": body.status}
-    finally:
-        await db.close()
 
 
 @router.get("/{session_id}/checkpoint/{phase}")
-async def get_checkpoint(session_id: str, phase: str, request: Request):
+async def get_checkpoint(session_id: str, phase: str):
     """Get a single checkpoint by phase."""
-    token = _extract_token(request)
-    user_id = _get_user_id(token)
-
-    db = AsyncSessionLocal()
-    try:
+    async with AsyncSessionLocal() as db:
         service = SessionService(db)
-        await _verify_ownership(service, session_id, user_id)
         cp = await service.get_checkpoint(session_id, phase)
         if cp is None:
             raise HTTPException(status_code=404, detail=f"Checkpoint '{phase}' not found")
@@ -211,20 +132,13 @@ async def get_checkpoint(session_id: str, phase: str, request: Request):
             "compile_results": cp.compile_results,
             "checkpoint_metadata": cp.checkpoint_metadata,
         }
-    finally:
-        await db.close()
 
 
 @router.put("/{session_id}/checkpoint/{phase}")
-async def update_checkpoint(session_id: str, phase: str, body: CheckpointUpdate, request: Request):
+async def update_checkpoint(session_id: str, phase: str, body: CheckpointUpdate):
     """Update a checkpoint."""
-    token = _extract_token(request)
-    user_id = _get_user_id(token)
-
-    db = AsyncSessionLocal()
-    try:
+    async with AsyncSessionLocal() as db:
         service = SessionService(db)
-        await _verify_ownership(service, session_id, user_id)
 
         # Validate status transition before building kwargs
         if body.status is not None:
@@ -265,8 +179,6 @@ async def update_checkpoint(session_id: str, phase: str, body: CheckpointUpdate,
             "compile_results": cp.compile_results,
             "checkpoint_metadata": cp.checkpoint_metadata,
         }
-    finally:
-        await db.close()
 
 
 @router.post("/{session_id}/source-chain", status_code=201)
@@ -280,13 +192,8 @@ async def create_source_chain_entry(session_id: str, body: SourceChainCreate, re
             status_code, body_bytes = cached
             return Response(content=body_bytes, status_code=status_code, media_type="application/json")
 
-    token = _extract_token(request)
-    user_id = _get_user_id(token)
-
-    db = AsyncSessionLocal()
-    try:
+    async with AsyncSessionLocal() as db:
         service = SessionService(db)
-        await _verify_ownership(service, session_id, user_id)
         entry = await service.add_source_chain_entry(
             session_id,
             tool=body.tool,
@@ -304,20 +211,13 @@ async def create_source_chain_entry(session_id: str, body: SourceChainCreate, re
         if idem_key is not None:
             _idem_cache.set((session_id, idem_key), (201, json.dumps(result).encode()))
         return result
-    finally:
-        await db.close()
 
 
 @router.get("/{session_id}/source-chain")
-async def get_source_chain(session_id: str, request: Request):
+async def get_source_chain(session_id: str):
     """Get all source chain entries."""
-    token = _extract_token(request)
-    user_id = _get_user_id(token)
-
-    db = AsyncSessionLocal()
-    try:
+    async with AsyncSessionLocal() as db:
         service = SessionService(db)
-        await _verify_ownership(service, session_id, user_id)
         entries = await service.get_source_chain(session_id)
         return [
             {
@@ -330,8 +230,6 @@ async def get_source_chain(session_id: str, request: Request):
             }
             for e in entries
         ]
-    finally:
-        await db.close()
 
 
 @router.post("/{session_id}/notes", status_code=201)
@@ -345,13 +243,8 @@ async def create_note(session_id: str, body: NoteCreate, request: Request):
             status_code, body_bytes = cached
             return Response(content=body_bytes, status_code=status_code, media_type="application/json")
 
-    token = _extract_token(request)
-    user_id = _get_user_id(token)
-
-    db = AsyncSessionLocal()
-    try:
+    async with AsyncSessionLocal() as db:
         service = SessionService(db)
-        await _verify_ownership(service, session_id, user_id)
         note = await service.add_note(session_id, phase=body.phase, note=body.note)
         result = {
             "id": note.id,
@@ -362,20 +255,13 @@ async def create_note(session_id: str, body: NoteCreate, request: Request):
         if idem_key is not None:
             _idem_cache.set((session_id, idem_key), (201, json.dumps(result).encode()))
         return result
-    finally:
-        await db.close()
 
 
 @router.get("/{session_id}/notes")
-async def get_notes(session_id: str, request: Request):
+async def get_notes(session_id: str):
     """Get all notes for a session."""
-    token = _extract_token(request)
-    user_id = _get_user_id(token)
-
-    db = AsyncSessionLocal()
-    try:
+    async with AsyncSessionLocal() as db:
         service = SessionService(db)
-        await _verify_ownership(service, session_id, user_id)
         notes = await service.get_notes(session_id)
         return [
             {
@@ -386,81 +272,54 @@ async def get_notes(session_id: str, request: Request):
             }
             for n in notes
         ]
-    finally:
-        await db.close()
 
 
 @router.put("/{session_id}/complexity")
-async def update_complexity(session_id: str, body: ComplexityUpdate, request: Request):
+async def update_complexity(session_id: str, body: ComplexityUpdate):
     """Update complexity score and factors."""
-    token = _extract_token(request)
-    user_id = _get_user_id(token)
-
-    db = AsyncSessionLocal()
-    try:
+    async with AsyncSessionLocal() as db:
         service = SessionService(db)
-        await _verify_ownership(service, session_id, user_id)
         kwargs: dict[str, object] = {"complexity_score": body.score}
         if body.factors is not None:
             kwargs["complexity_factors"] = body.factors
         await service.update_session(session_id, **kwargs)
         return {"score": body.score, "factors": body.factors}
-    finally:
-        await db.close()
 
 
 @router.put("/{session_id}/metrics")
 async def update_metrics(session_id: str, request: Request):
     """Merge incoming fields with existing metrics dict (partial update)."""
-    token = _extract_token(request)
-    user_id = _get_user_id(token)
-
-    db = AsyncSessionLocal()
-    try:
+    async with AsyncSessionLocal() as db:
         service = SessionService(db)
-        session = await _verify_ownership(service, session_id, user_id)
+        session = await service.get_session(session_id)
+        if session is None:
+            raise HTTPException(status_code=404, detail="Session not found")
 
         incoming = await request.json()
         existing = session.metrics or {}
         merged = {**existing, **incoming}
         await service.update_session(session_id, metrics=merged)
         return merged
-    finally:
-        await db.close()
 
 
 @router.put("/{session_id}/dependencies")
-async def update_dependencies(session_id: str, body: DependenciesUpdate, request: Request):
+async def update_dependencies(session_id: str, body: DependenciesUpdate):
     """Update session dependencies."""
-    token = _extract_token(request)
-    user_id = _get_user_id(token)
-
-    db = AsyncSessionLocal()
-    try:
+    async with AsyncSessionLocal() as db:
         service = SessionService(db)
-        await _verify_ownership(service, session_id, user_id)
         deps = {"required": body.required, "optional": body.optional}
         await service.update_session(session_id, dependencies=deps)
         return deps
-    finally:
-        await db.close()
 
 
 @router.put("/{session_id}/questions")
-async def update_questions(session_id: str, body: QuestionsUpdate, request: Request):
+async def update_questions(session_id: str, body: QuestionsUpdate):
     """Update question counts."""
-    token = _extract_token(request)
-    user_id = _get_user_id(token)
-
-    db = AsyncSessionLocal()
-    try:
+    async with AsyncSessionLocal() as db:
         service = SessionService(db)
-        await _verify_ownership(service, session_id, user_id)
         await service.update_session(
             session_id,
             questions_pending=body.pending,
             questions_resolved=body.resolved,
         )
         return {"pending": body.pending, "resolved": body.resolved}
-    finally:
-        await db.close()
