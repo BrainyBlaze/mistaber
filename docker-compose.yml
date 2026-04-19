@@ -29,9 +29,11 @@ services:
       - GIT_REPO_URL
     volumes:
       - worktrees:/app/.worktrees
+      - claude-creds:/home/app/.claude
     expose:
       - "8001"
     restart: unless-stopped
 
 volumes:
   worktrees:
+  claude-creds:
