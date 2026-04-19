@@ -62,3 +62,59 @@ async def test_mint_returns_plaintext_and_persists_hash(test_session, test_user)
         )
     ).scalar_one()
     assert stored.key_hash == expected
+
+
+@pytest.mark.asyncio
+async def test_revoke_marks_row(test_session, test_user):
+    sess = Session(
+        id=str(uuid.uuid4()),
+        user_id=test_user.id,
+        name="test-session",
+        seif="87:3",
+        status="active",
+    )
+    test_session.add(sess)
+    await test_session.commit()
+
+    _, row = await session_api_key_service.mint(test_session, session_id=sess.id)
+
+    await session_api_key_service.revoke(test_session, key_id=row.id)
+
+    refreshed = (
+        await test_session.execute(
+            select(SessionApiKey).where(SessionApiKey.id == row.id)
+        )
+    ).scalar_one()
+    assert refreshed.revoked_at is not None
+
+
+@pytest.mark.asyncio
+async def test_get_by_hash_returns_row(test_session, test_user):
+    sess = Session(
+        id=str(uuid.uuid4()),
+        user_id=test_user.id,
+        name="test-session",
+        seif="87:3",
+        status="active",
+    )
+    test_session.add(sess)
+    await test_session.commit()
+
+    plaintext, minted = await session_api_key_service.mint(
+        test_session, session_id=sess.id
+    )
+    key_hash = hashlib.sha256(plaintext.encode()).hexdigest()
+
+    found = await session_api_key_service.get_by_hash(
+        test_session, key_hash=key_hash
+    )
+    assert found is not None
+    assert found.id == minted.id
+
+
+@pytest.mark.asyncio
+async def test_get_by_hash_returns_none_for_unknown(test_session):
+    found = await session_api_key_service.get_by_hash(
+        test_session, key_hash="0" * 64
+    )
+    assert found is None
