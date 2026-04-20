@@ -10,7 +10,11 @@ set -euo pipefail
 
 REPO="${1:-/app}"
 ORIGIN_OVERRIDE="${2:-}"
-BACKUP_DIR="${BACKUP_DIR:-/opt/mistaber/drain-backups/$(date +%Y%m%d-%H%M%S)}"
+# Default backup dir is under the repo's worktrees/ volume — always
+# container-writable and survives redeploys. Override with $BACKUP_DIR on
+# the host (e.g., /opt/mistaber/drain-backups/<ts>/) when you want the
+# archive to land on the deploy host instead of the container volume.
+BACKUP_DIR="${BACKUP_DIR:-$REPO/.worktrees/.drain-backups/$(date +%Y%m%d-%H%M%S)}"
 MAX_RETRIES="${MAX_RETRIES:-3}"
 WORKTREES_BASE="${WORKTREES_BASE:-$REPO/.worktrees/sessions}"
 
@@ -35,6 +39,14 @@ fi
 
 while IFS= read -r branch; do
   echo "drain: pushing $branch"
+  # Refresh this branch's remote-tracking ref so --force-with-lease has
+  # current info. Without this, a "stale info" rejection fires whenever
+  # local's view of origin/<branch> is older than origin's actual tip,
+  # which happens whenever the container hasn't fetched that specific
+  # session branch (the entrypoint only fetches main-ish refs on boot).
+  # Ignore fetch failures — a missing/unreachable origin ref just means
+  # the branch isn't on origin yet; the subsequent push will create it.
+  git -C "$REPO" fetch origin "$branch" 2>/dev/null || true
   attempt=1
   pushed=0
   while [ "$attempt" -le "$MAX_RETRIES" ]; do
@@ -45,6 +57,8 @@ while IFS= read -r branch; do
     sleep_s=$((attempt * 2))
     echo "drain: push $branch attempt $attempt failed, retrying in ${sleep_s}s"
     sleep "$sleep_s"
+    # Re-fetch before retry in case origin advanced between attempts.
+    git -C "$REPO" fetch origin "$branch" 2>/dev/null || true
     attempt=$((attempt + 1))
   done
   if [ "$pushed" -ne 1 ]; then
