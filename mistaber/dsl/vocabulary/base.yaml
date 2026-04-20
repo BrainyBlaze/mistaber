@@ -128,6 +128,13 @@ sorts:
 - name: kashrut_status_type
   domain: classification
   description: Kashrut purity of an animal species or food
+- name: beheima_species
+  domain: classification
+  description: Kosher beheima species covered by the Torah term גדי per SA YD 87:2
+- name: hermeneutic_principle_type
+  domain: meta
+  description: Classical hermeneutic principles justifying non-literal reading of
+    Torah
 predicates:
 - name: has_contents
   arity: 1
@@ -2570,6 +2577,58 @@ predicates:
   english: Source precedent that the maras-ayin rule draws upon
   cwa: true
   derived: true
+- name: is_beheima_species
+  arity: 1
+  signature:
+  - beheima_species
+  hebrew: מין_בהמה
+  english: Kosher beheima species per SA YD 87:2 expansion of 'גדי'
+  cwa: true
+- name: chalav_source_unrestricted
+  arity: 1
+  signature:
+  - food_category
+  hebrew: מקור_חלב_לא_מוגבל
+  english: Chalav scope does not require species-match or mother-relation to basar
+    (per SA YD 87:2)
+  cwa: true
+- name: hermeneutic_principle_applied
+  arity: 2
+  signature:
+  - rule_id
+  - hermeneutic_principle_type
+  hebrew: כלל_דרש_חל
+  english: Hermeneutic principle applied to derive a rule
+  cwa: true
+- name: scope_expansion_source
+  arity: 2
+  signature:
+  - rule_id
+  - source_ref
+  hebrew: מקור_הרחבת_תחום
+  english: Source attesting a scope-expansion rule
+  cwa: true
+- name: bb_d_oraita_basar_scope
+  arity: 1
+  signature:
+  - food_category
+  hebrew: תחום_בשר_בב_דאורייתא
+  english: Food category inside d_oraita basar scope of BB (87:2)
+  cwa: true
+- name: bb_d_oraita_chalav_scope
+  arity: 1
+  signature:
+  - food_category
+  hebrew: תחום_חלב_בב_דאורייתא
+  english: Food category inside d_oraita chalav scope of BB (87:2)
+  cwa: true
+- name: bb_d_oraita_excludes
+  arity: 1
+  signature:
+  - food_category
+  hebrew: חוץ_מתחום_בב_דאורייתא
+  english: Food category explicitly outside d_oraita BB scope (deferred to 87:3)
+  cwa: true
 enumerations:
   food_category:
   - maakhal
@@ -2681,6 +2740,12 @@ enumerations:
   kashrut_status_type:
   - tahor
   - tamei
+  beheima_species:
+  - cow
+  - sheep
+  - goat
+  hermeneutic_principle_type:
+  - dibber_hakatuv_bahoveh
 metadata: {}
 worlds:
 - name: ashk_ah

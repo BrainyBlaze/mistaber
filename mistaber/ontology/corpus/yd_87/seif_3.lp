@@ -7,7 +7,7 @@
 
 % Encoding note: ED-87-3-001: Mixture-centric event model -- reuses is_beheima_chalav_mixture etc. from yd_87/base.hll, extends with tamei+tahor cross-mixture and chagav+chalav predicates.
 
-% Encoding note: ED-87-3-002: Features = species × kashrut_status × action_type. Nevela/terefa (Ben Ish Hai) deferred to interpretation layer. Almond-milk modeled as chalav-substitute substance.
+% Encoding note: ED-87-3-002: Features = species  kashrut_status  action_type. Nevela/terefa (Ben Ish Hai) deferred to interpretation layer. Almond-milk modeled as chalav-substitute substance.
 
 % Encoding note: ED-87-3-003: Mechaber canonical (Beit Yosef/Shach line). Bach's d'rabbanan-BB chumra for tamei+tahor goes to interpretations/bach.hll. Ben Ish Hai maras-ayin chumra in sefardi_yo world (separate file).
 

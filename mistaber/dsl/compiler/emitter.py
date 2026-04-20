@@ -34,6 +34,41 @@ class ASPEmitter:
     # Characters that could be used for ASP code injection
     DANGEROUS_CHARS = {";", "\n", "\r", "%", ".", ":-", "#"}
 
+    # Typographic characters we replace with ASCII equivalents before emitting
+    # comments, because asprin's lexer rejects non-ASCII bytes even inside `%`
+    # comments (clingo itself is UTF-8 tolerant, but asprin 3.x is not).
+    _TYPOGRAPHIC_REPLACEMENTS = {
+        "\u2014": "--",  # em dash
+        "\u2013": "-",  # en dash
+        "\u2212": "-",  # minus sign
+        "\u2018": "'",  # left single quote
+        "\u2019": "'",  # right single quote
+        "\u201c": '"',  # left double quote
+        "\u201d": '"',  # right double quote
+        "\u2026": "...",  # horizontal ellipsis
+        "\u00a0": " ",  # non-breaking space
+        "\u2192": "->",  # right arrow
+        "\u2190": "<-",  # left arrow
+    }
+
+    @classmethod
+    def _ascii_safe_comment(cls, text: str) -> str:
+        """Return an ASCII-only rendering of comment text.
+
+        Asprin's lexer rejects any non-ASCII byte, even inside `%` line comments.
+        We transliterate common typographic punctuation (em dash, smart quotes,
+        ellipsis, etc.) and strip remaining non-ASCII characters (e.g. Hebrew)
+        from emitted comments. Full Unicode is preserved in the .hll source and
+        in dashboard-facing YAML; only the comment bytes written to .lp are
+        ASCII-sanitized to keep the toolchain portable.
+        """
+        if not text:
+            return ""
+        for ch, repl in cls._TYPOGRAPHIC_REPLACEMENTS.items():
+            text = text.replace(ch, repl)
+        # Drop any remaining non-ASCII bytes (Hebrew, symbols, etc.)
+        return text.encode("ascii", "ignore").decode("ascii")
+
     @staticmethod
     def _sanitize_argument(arg: str) -> str:
         """Sanitize an argument to prevent ASP code injection."""
@@ -91,7 +126,7 @@ class ASPEmitter:
         # Emit encoding notes as comments
         for note in ast.encoding_notes:
             for note_line in note.text.split("\n"):
-                lines.append(f"% Encoding note: {note_line.strip()}")
+                lines.append(f"% Encoding note: {self._ascii_safe_comment(note_line.strip())}")
             lines.append("")
 
         # Emit world definitions
@@ -114,7 +149,7 @@ class ASPEmitter:
                 lines.append(f"world_aware_of({wd.name}, {other}).")
             enc_note = wd.kwargs.get("encoding_note")
             if enc_note:
-                lines.append(f"% Encoding note: {enc_note}")
+                lines.append(f"% Encoding note: {self._ascii_safe_comment(enc_note)}")
             lines.append("")
 
         # Emit interprets directives
@@ -142,7 +177,9 @@ class ASPEmitter:
                     )
             # Emit encoding note if provided
             if interpretation.encoding_note:
-                lines.append(f"% Interpretation note: {interpretation.encoding_note}")
+                lines.append(
+                    f"% Interpretation note: {self._ascii_safe_comment(interpretation.encoding_note)}"
+                )
 
         # Emit endorsements
         for endorse in ast.endorsements:
@@ -155,11 +192,14 @@ class ASPEmitter:
                 lines.append(f"endorses({endorse.world}, {prop_str}).")
             enc_note = endorse.kwargs.get("encoding_note")
             if enc_note:
-                lines.append(f"% Endorsement note: {enc_note}")
+                lines.append(f"% Endorsement note: {self._ascii_safe_comment(enc_note)}")
 
         # Emit constraint definitions (just the comment/metadata)
         for cdef in ast.constraint_defs:
-            lines.append(f"% Constraint: {cdef.name} ({cdef.category}) — {cdef.description}")
+            lines.append(
+                f"% Constraint: {cdef.name} ({cdef.category}) -- "
+                f"{self._ascii_safe_comment(cdef.description)}"
+            )
 
         # Separator if we had directives
         if ast.world_defs or ast.interprets_list or ast.interpretations or ast.endorsements:

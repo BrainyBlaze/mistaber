@@ -1,0 +1,147 @@
+reference: "YD:87:2"
+validated_at: "2026-04-14T00:00:00Z"
+session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+status: passed
+
+compilation:
+  hll_compilation: passed
+  build_command: "python -m mistaber.dsl.build"
+  build_output: "28 .hll files compiled, 269 predicates, 6 worlds, 2 interpretations"
+  asp_grounding: passed
+  satisfiability: SAT
+  warnings: 0
+  errors: 0
+
+semantic:
+  disjointness: passed
+  madrega_consistency: n/a_definitional
+  world_inheritance: passed
+  makor_integrity: n/a_no_asserts_rules
+  vocabulary_completeness:
+    new_predicates_registered: 7
+    all_declared: true
+    base_yaml_updated: true
+    encoding_notes_per_file: 5
+  decision_completeness:
+    types_present: 4
+    total_decisions: 4
+    confidenceBreakdown:
+      definitive: 4
+      probable: 0
+      debatable: 0
+    cross_references:
+      encoding_notes: 5
+      all_valid: true
+    debatable_flagged: []
+
+behavioral:
+  scenario_tests:
+    positive:
+      total: 1
+      passed: 1
+      failed: 0
+      cases:
+        - id: pos_beheima_plus_chalav_mechaber
+          expected: "is_beheima_chalav_mixture(m1), basar_chalav_madrega(m1,d_oraita), asserts(mechaber,issur({achiila,bishul,hanaah},m1,d_oraita))"
+          result: passed
+    negative:
+      total: 3
+      passed: 3
+      failed: 0
+      cases:
+        - id: neg_chaya_plus_chalav
+          expected_absent: "is_beheima_chalav_mixture(m2)"
+          expected_present: "is_chaya_chalav_mixture(m2)"
+          result: passed
+        - id: neg_of_plus_chalav
+          expected_absent: "is_beheima_chalav_mixture(m3)"
+          expected_present: "is_of_chalav_mixture(m3)"
+          result: passed
+        - id: neg_dag_plus_chalav
+          expected_absent: "is_beheima_chalav_mixture(m4)"
+          expected_present: "is_dag_chalav_mixture(m4)"
+          result: passed
+    boundary:
+      total: 4
+      passed: 4
+      failed: 0
+      cases:
+        - id: is_beheima_species_enum
+          expected: "{cow, sheep, goat}"
+          result: passed
+        - id: bb_d_oraita_basar_scope
+          expected: "{beheima}"
+          result: passed
+        - id: bb_d_oraita_excludes
+          expected: "{chaya, of, dag}"
+          result: passed
+        - id: chalav_source_unrestricted
+          expected: "{chalav}"
+          result: passed
+    hermeneutic_and_provenance:
+      total: 2
+      passed: 2
+      failed: 0
+      cases:
+        - id: hermeneutic_principle_applied
+          expected: "dibber_hakatuv_bahoveh"
+          result: passed
+        - id: provenance_chain
+          expected_count: 9
+          expected_levels: "Torah, Mishnah, Gemara 113b/114a, Rambam, Tur, SA"
+          result: passed
+    derivation_trace:
+      total: 1
+      passed: 1
+      failed: 0
+  machloket:
+    verified: n/a_no_machloket
+
+  pytest_suite:
+    file: ".mistaber-artifacts/tests/test_yd_87_2.py"
+    total: 15
+    passed: 15
+    failed: 0
+    duration_seconds: 4.90
+    parts:
+      part_1_declarative_facts: 6
+      part_2_integration_scenarios: 6
+      part_3_meta_consistency: 3
+    notable_additions:
+      - "test_s2_parity_mother_milk_vs_other_milk_indistinguishable (s2 parity)"
+      - "test_consistency_declared_basar_scope_is_classified_d_oraita_by_base_hll"
+      - "test_consistency_declared_exclusions_are_not_classified_d_oraita_by_base_hll"
+      - "test_consistency_no_category_is_both_in_scope_and_excluded"
+    naming_fix: "Refactored fact identifiers to neutral basar_item/chalav_item — no species hints (facts are category-level only, which is exactly what 87:2 sanctions)."
+    honest_limitation_note: |
+      Per ED-87-2-001 and reviewer Option A, seif_2.hll is a pure metadata layer.
+      Parts 1 and 2 exercise classification logic that lives entirely in
+      yd_87/base.hll (written during seif 1) and does NOT read seif_2 predicates.
+      Those tests would pass even if seif_2.hll were deleted. Part 3 adds explicit
+      consistency tests that cross-check seif_2's declared scope/exclusions
+      against base.hll's actual classification — if base.hll drifts, Part 3 fails.
+
+  regression:
+    full_suite_total: 707
+    passed: 706
+    failed: 1
+    skipped: 0
+    unrelated_failures:
+      - test: "tests/engine/test_asprin.py::TestEngineQueryPreferred::test_query_preferred_uses_asprin_when_available"
+        reason: "Pre-existing on main — asprin fallback issue unrelated to YD 87:2 encoding. Verified by re-running on clean main via git stash."
+    related_failures: []
+
+performance:
+  note: "All queries in MistaberEngine completed within milliseconds (not formally measured)"
+
+artifacts:
+  - path: ".mistaber-artifacts/validation-report-YD-87-2.md"
+    type: markdown
+  - path: ".mistaber-artifacts/validation-results-YD-87-2.yaml"
+    type: yaml
+  - path: ".mistaber-artifacts/tests/scenario_pos_87_2.hll"
+    type: hll
+  - path: ".mistaber-artifacts/tests/scenario_neg_87_2.hll"
+    type: hll
+  - path: ".mistaber-artifacts/tests/test_yd_87_2.py"
+    type: python
