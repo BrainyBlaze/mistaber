@@ -135,40 +135,76 @@ restore_worktrees() {
         return 1
     fi
 
-    # Back up any stale session dirs whose admin entry is gone so we can
-    # restore them fresh from origin. "Stale" means the .git pointer file
-    # exists but its gitdir target is missing (persistent worktrees/ volume
-    # survived a fresh /app/.git clone). We tar the contents to a backup
-    # path so any uncommitted work is recoverable.
+    # Session working dirs on the persistent worktrees/ volume can survive
+    # a fresh /app/.git clone — but their .git admin entry is gone with the
+    # old image layer. Two recovery modes:
+    #
+    #   Preferred: reconstruct the admin files in place (HEAD + commondir +
+    #   gitdir) and seed the worktree index from origin/<branch>. The
+    #   working-tree contents stay untouched; any uncommitted user work is
+    #   preserved.
+    #
+    #   Fallback (when origin doesn't have the branch or the admin id
+    #   collides): tar the dir to a backup so nothing is destroyed silently,
+    #   then remove it so the restore loop below can recreate it fresh.
     local backup_root="$worktrees_base/.backup/$(date +%Y%m%d-%H%M%S)"
     local backed_up=0
+    local reconstructed=0
     for dir in "$worktrees_base"/*/*/; do
         [ -d "$dir" ] || continue
         local gitfile="$dir.git"
-        local is_stale=0
+
+        # Skip dirs whose admin entry is already valid.
         if [ -f "$gitfile" ]; then
             local admin_path
             admin_path=$(sed -n 's/^gitdir: //p' "$gitfile")
-            if [ -z "$admin_path" ] || [ ! -d "$admin_path" ]; then
-                is_stale=1
+            if [ -n "$admin_path" ] && [ -d "$admin_path" ]; then
+                continue
             fi
-        else
-            # No .git pointer at all — definitely not a usable worktree.
-            is_stale=1
         fi
-        if [ "$is_stale" = "1" ]; then
-            mkdir -p "$backup_root"
-            local safe
-            safe=$(echo "${dir%/}" | sed "s|^$worktrees_base/||" | tr '/' '_')
-            tar -czf "$backup_root/${safe}.tar.gz" -C "$(dirname "$dir")" \
-                "$(basename "$dir")" 2>/dev/null || true
-            rm -rf "$dir"
-            backed_up=$((backed_up + 1))
-            echo "  Backed up stale worktree: $dir -> $backup_root/${safe}.tar.gz"
+
+        # Try in-place reconstruction.
+        local wt="${dir%/}"
+        local relative="${wt#$worktrees_base/}"  # <user_id>/<session_name>
+        local branch_name="session/$relative"
+        local commit_sha
+        local admin_id=""
+        if [ -f "$gitfile" ]; then
+            admin_id=$(sed -n 's|^gitdir: .*/worktrees/||p' "$gitfile" | head -1)
         fi
+        [ -z "$admin_id" ] && admin_id=$(basename "$wt")
+        local admin_dir="$app_dir/.git/worktrees/$admin_id"
+
+        if commit_sha=$(git -C "$app_dir" rev-parse "origin/$branch_name" 2>/dev/null) \
+             && [ ! -d "$admin_dir" ]; then
+            mkdir -p "$admin_dir"
+            printf '%s\n' "$commit_sha" > "$admin_dir/HEAD"
+            printf '%s\n' "../.." > "$admin_dir/commondir"
+            printf '%s\n' "$wt/.git" > "$admin_dir/gitdir"
+            printf 'gitdir: %s\n' "$admin_dir" > "$gitfile"
+            # Seed the index so `git status` shows only real diffs instead
+            # of flagging every tracked file as deleted.
+            git -C "$wt" read-tree HEAD 2>/dev/null || true
+            reconstructed=$((reconstructed + 1))
+            echo "  Reconstructed worktree admin in place: $wt -> $branch_name"
+            continue
+        fi
+
+        # Fallback: tar + remove so the main restore loop recreates fresh.
+        mkdir -p "$backup_root"
+        local safe
+        safe=$(echo "$wt" | sed "s|^$worktrees_base/||" | tr '/' '_')
+        tar -czf "$backup_root/${safe}.tar.gz" -C "$(dirname "$wt")" \
+            "$(basename "$wt")" 2>/dev/null || true
+        rm -rf "$wt"
+        backed_up=$((backed_up + 1))
+        echo "  Backed up stale worktree: $wt -> $backup_root/${safe}.tar.gz"
     done
+    if [ "$reconstructed" -gt 0 ]; then
+        echo "  Reconstructed $reconstructed worktree(s) in place"
+    fi
     if [ "$backed_up" -gt 0 ]; then
-        echo "  $backed_up stale worktree(s) backed up and removed; will restore from origin"
+        echo "  $backed_up stale worktree(s) backed up; main loop will re-add from origin"
     fi
 
     local restored=0
