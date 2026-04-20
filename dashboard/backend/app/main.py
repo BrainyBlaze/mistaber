@@ -353,8 +353,11 @@ async def session_terminal_websocket(
 
 @app.on_event("startup")
 async def startup_event():
-    """Clean up orphaned sessions on startup."""
+    """Clean up orphaned sessions and resume pending cleanups on startup."""
+    from app.services.session_cleanup import resume_pending_cleanups
+
     await cleanup_orphaned_sessions()
+    await resume_pending_cleanups()
 
 
 @app.on_event("shutdown")
