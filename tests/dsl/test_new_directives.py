@@ -83,6 +83,28 @@ class TestParserNewDirectives:
         assert wd.kwargs["era"] == "21st_century"
         assert wd.kwargs["endorsement"] == "active"
 
+    def test_world_def_rootless(self):
+        """@world_def(base) without parent should parse as root world."""
+        source = "@world_def(base)"
+        parser = HLLParser()
+        result = parser.parse(source)
+        assert len(result.world_defs) == 1
+        wd = result.world_defs[0]
+        assert wd.name == "base"
+        assert wd.parents == []
+        assert wd.kwargs == {}
+
+    def test_world_def_rootless_with_kwargs(self):
+        """@world_def(base, era="pre-halacha") — no parent but kwargs present."""
+        source = '@world_def(base, era="pre-halacha")'
+        parser = HLLParser()
+        result = parser.parse(source)
+        assert len(result.world_defs) == 1
+        wd = result.world_defs[0]
+        assert wd.name == "base"
+        assert wd.parents == []
+        assert wd.kwargs.get("era") == "pre-halacha"
+
     def test_parse_endorses_directive(self):
         source = "@endorses(gra, issur(achiila))"
         parser = HLLParser()
