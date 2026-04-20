@@ -1,0 +1,89 @@
+% Positive test scenarios for YD 87:3
+% Verifies canonical halachic conclusions in each relevant world.
+
+% ============================================================================
+% Common test food taxonomy
+% ============================================================================
+food(t_beef). is_food(t_beef). food_type(t_beef,beheima). food_cat(t_beef,beheima). kashrut_status(t_beef,tahor).
+food(t_chicken). is_food(t_chicken). food_type(t_chicken,of). food_cat(t_chicken,of). kashrut_status(t_chicken,tahor).
+food(t_venison). is_food(t_venison). food_type(t_venison,chaya). food_cat(t_venison,chaya). kashrut_status(t_venison,tahor).
+food(t_salmon). is_food(t_salmon). food_type(t_salmon,dag). food_cat(t_salmon,dag). kashrut_status(t_salmon,tahor).
+food(t_locust). is_food(t_locust). food_type(t_locust,chagav). food_cat(t_locust,chagav). kashrut_status(t_locust,tahor). chagav_type(t_locust).
+food(t_cow_milk). is_food(t_cow_milk). food_type(t_cow_milk,chalav). food_cat(t_cow_milk,chalav). kashrut_status(t_cow_milk,tahor).
+food(t_camel_milk). is_food(t_camel_milk). food_type(t_camel_milk,chalav). food_cat(t_camel_milk,chalav). kashrut_status(t_camel_milk,tamei).
+food(t_pork). is_food(t_pork). food_type(t_pork,beheima). food_cat(t_pork,beheima). kashrut_status(t_pork,tamei).
+food(t_almond_milk). is_food(t_almond_milk). food_type(t_almond_milk,parve). food_cat(t_almond_milk,parve). is_chalav_substitute(t_almond_milk).
+
+% ============================================================================
+% SCENARIO 1: beheima + chalav (both tahor) → d'oraita issur (all three)
+% Expected: holds(issur(achiila,m1,d_oraita), mechaber) and in rema, base
+% ============================================================================
+mixture(m1). is_mixture(m1). contains(m1,t_beef). contains(m1,t_cow_milk).
+
+% ============================================================================
+% SCENARIO 2: dag + chalav → FULLY MUTAR in mechaber & rema (Taz correction)
+% Expected: holds(heter(bishul,m2), mechaber) ; NOT holds(sakana(m2), mechaber)
+% ============================================================================
+mixture(m2). is_mixture(m2). contains(m2,t_salmon). contains(m2,t_cow_milk).
+
+% ============================================================================
+% SCENARIO 3: tamei + tahor cross (tahor basar + tamei chalav) → heter bishul/hanaah
+% Expected: is_tamei_tahor_cross_mixture(m3); holds(heter(bishul,m3), mechaber)
+% (Achiila remains issur as tamei per se — not part of BB reasoning)
+% ============================================================================
+mixture(m3). is_mixture(m3). contains(m3,t_beef). contains(m3,t_camel_milk).
+
+% ============================================================================
+% SCENARIO 4: Rema beheima + almond_milk → heter + maras_ayin warning
+% Expected: holds(heter(bishul,m4), rema) AND asserts(rema, requires_maras_ayin_marker(m4,beheima))
+% ============================================================================
+mixture(m4). is_mixture(m4). contains(m4,t_beef). contains(m4,t_almond_milk).
+
+% ============================================================================
+% SCENARIO 5: Rema of (poultry) + almond_milk → heter only (NO maras_ayin warning)
+% Expected: holds(heter(bishul,m5), rema) ; NOT requires_maras_ayin_marker(m5, _)
+% ============================================================================
+mixture(m5). is_mixture(m5). contains(m5,t_chicken). contains(m5,t_almond_milk).
+
+% ============================================================================
+% SCENARIO 6: chagav + chalav → fully mutar (parallel to dag)
+% Expected: holds(heter(bishul,m6), mechaber) AND holds(heter(achiila,m6), base)
+% ============================================================================
+mixture(m6). is_mixture(m6). contains(m6,t_locust). contains(m6,t_cow_milk).
+
+% ============================================================================
+% SCENARIO 7: Bach world — tamei+tahor triggers d'rabbanan BB chumra
+% Expected: holds(issur(achiila,m7,d_rabanan), bach)
+% ============================================================================
+mixture(m7). is_mixture(m7). contains(m7,t_beef). contains(m7,t_camel_milk).
+
+% ============================================================================
+% SCENARIO 8: Minhag-ashk-fish-dairy world — chumra(achiila) for fish+dairy
+% Expected: holds(chumra(achiila,m8,minhag_maris), minhag_ashk_fish_dairy)
+% BUT canonical mechaber world sees NO chumra for m8
+% ============================================================================
+mixture(m8). is_mixture(m8). contains(m8,t_salmon). contains(m8,t_cow_milk).
+
+% ============================================================================
+% SCENARIO 9: chaya + chalav → d'rabanan achiila, heter bishul/hanaah
+% Expected: holds(issur(achiila,m9,d_rabanan), mechaber); holds(heter(bishul,m9), mechaber)
+% ============================================================================
+mixture(m9). is_mixture(m9). contains(m9,t_venison). contains(m9,t_cow_milk).
+
+% ============================================================================
+% Output filter — scenario-relevant derived conclusions only
+% ============================================================================
+@show(holds/2)
+@show(asserts/2)
+@show(is_beheima_chalav_mixture/1)
+@show(is_chaya_chalav_mixture/1)
+@show(is_of_chalav_mixture/1)
+@show(is_dag_chalav_mixture/1)
+@show(is_chagav_chalav_mixture/1)
+@show(is_tamei_tahor_cross_mixture/1)
+@show(is_beheima_substitute_mixture/1)
+@show(is_of_substitute_mixture/1)
+@show(requires_maras_ayin_marker/2)
+@show(machloket/4)
+@show(historical_basis/3)
+@show(disputed_basis/3)

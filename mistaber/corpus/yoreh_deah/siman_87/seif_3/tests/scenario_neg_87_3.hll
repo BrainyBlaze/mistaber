@@ -1,0 +1,51 @@
+% Negative test scenarios for YD 87:3
+% Verifies the absence of atoms that MUST NOT be derived (regressions checks).
+
+% Taxonomy reused from positive scenarios
+food(n_beef). is_food(n_beef). food_type(n_beef,beheima). food_cat(n_beef,beheima). kashrut_status(n_beef,tahor).
+food(n_salmon). is_food(n_salmon). food_type(n_salmon,dag). food_cat(n_salmon,dag). kashrut_status(n_salmon,tahor).
+food(n_cow_milk). is_food(n_cow_milk). food_type(n_cow_milk,chalav). food_cat(n_cow_milk,chalav). kashrut_status(n_cow_milk,tahor).
+food(n_camel_milk). is_food(n_camel_milk). food_type(n_camel_milk,chalav). food_cat(n_camel_milk,chalav). kashrut_status(n_camel_milk,tamei).
+food(n_chicken). is_food(n_chicken). food_type(n_chicken,of). food_cat(n_chicken,of). kashrut_status(n_chicken,tahor).
+food(n_almond_milk). is_food(n_almond_milk). food_type(n_almond_milk,parve). food_cat(n_almond_milk,parve). is_chalav_substitute(n_almond_milk).
+
+% ============================================================================
+% NEGATIVE 1 — dag+chalav should NEVER yield sakana in ANY canonical world
+% (per Taz 87:3 textual correction; sakana only in opt-in minhag world)
+% ============================================================================
+mixture(neg1). is_mixture(neg1). contains(neg1,n_salmon). contains(neg1,n_cow_milk).
+% Expected absences:
+%   NOT holds(sakana(neg1), mechaber)
+%   NOT holds(sakana(neg1), rema)
+%   NOT holds(sakana(neg1), base)
+%   NOT holds(issur(_,neg1,sakana), _)
+
+% ============================================================================
+% NEGATIVE 2 — tamei+tahor in mechaber should NOT have d'rabbanan BB
+% (Shach 87:3:1 explicitly rejects Bach's chumra in canonical Mechaber)
+% ============================================================================
+mixture(neg2). is_mixture(neg2). contains(neg2,n_beef). contains(neg2,n_camel_milk).
+% Expected absences:
+%   NOT holds(issur(achiila, neg2, d_rabanan), mechaber)   (it's only in bach world)
+
+% ============================================================================
+% NEGATIVE 3 — of (poultry) + almond_milk in rema should NOT trigger maras_ayin
+% (Rema explicitly permits — only beheima + substitute needs marker)
+% ============================================================================
+mixture(neg3). is_mixture(neg3). contains(neg3,n_chicken). contains(neg3,n_almond_milk).
+% Expected absence:
+%   NOT holds(requires_maras_ayin_marker(neg3, _), rema)
+%   NOT asserts(rema, requires_maras_ayin_marker(neg3, _))
+
+% ============================================================================
+% NEGATIVE 4 — fish+dairy minhag-chumra should NOT leak into mechaber canonical
+% ============================================================================
+mixture(neg4). is_mixture(neg4). contains(neg4,n_salmon). contains(neg4,n_cow_milk).
+% Expected absence:
+%   NOT holds(chumra(_, neg4, _), mechaber)
+%   NOT holds(chumra(_, neg4, _), rema)
+
+@show(holds/2)
+@show(asserts/2)
+@show(sakana/1)
+@show(requires_maras_ayin_marker/2)

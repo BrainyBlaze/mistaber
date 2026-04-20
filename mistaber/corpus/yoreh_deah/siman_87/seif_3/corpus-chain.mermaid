@@ -1,0 +1,68 @@
+graph TD
+    TORAH1["Shemot 23:19<br/>לא תבשל גדי בחלב אמו"]
+    TORAH2["Shemot 34:26<br/>לא תבשל גדי בחלב אמו"]
+    TORAH3["Devarim 14:21<br/>לא תבשל גדי בחלב אמו"]
+    MISHNA["Mishna Chullin 8:1<br/>(103b:16)<br/>כל הבשר אסור לבשל בחלב<br/>חוץ מבשר דגים וחגבים"]
+    GEM["Gemara Chullin 104a:7<br/>Rav Ashi: מהן מדברי תורה<br/>ומהן מדברי סופרים"]
+    RAMBAM3["Rambam MA 9:3<br/>beheima+chalav = d'oraita<br/>tamei+tahor = mutar"]
+    RAMBAM4["Rambam MA 9:4<br/>chaya+of = d'rabbanan<br/>(gezera lest confusion)"]
+    RAMBAM5["Rambam MA 9:5<br/>dag+chagav = mutar<br/>even rabbinically"]
+    SMAG["SMaG<br/>Negative Commandment 141"]
+    TUR["Tur YD 87"]
+    BY["Beit Yosef on Tur YD 87"]
+    SA["SA YD 87:3<br/>Mechaber (canonical)"]
+    REMA["Rema YD 87:3<br/>(almond milk maras ayin)"]
+    SHACH["Shach 87:3:1<br/>(rejects Bach re: tamei-tahor)"]
+    TAZ["Taz 87:3<br/>(corrects BY text error)"]
+    BACH["Bach on Tur 87<br/>(tamei-tahor d'rabbanan BB)"]
+    BAER["Baer Hetev 87:3<br/>(summarizes Shach-Bach)"]
+    GRA["Beur HaGra 87:5"]
+    PMG["Pri Megadim MZ 87:3"]
+    BIH["Ben Ish Hai Behaalotcha 5:1<br/>(Sefardi maras ayin chumra)"]
+    ARUCHH["Arukh HaShulchan 87:8"]
+    YD66["YD 66 (blood maras ayin precedent)<br/>cross-reference from Rema"]
+    CHULLIN113["Chullin 113a<br/>(chanan discussion)"]
+
+    TORAH1 --> MISHNA
+    TORAH2 --> MISHNA
+    TORAH3 --> MISHNA
+    MISHNA --> GEM
+    GEM --> RAMBAM3
+    GEM --> RAMBAM4
+    GEM --> RAMBAM5
+    CHULLIN113 -.-> BACH
+    RAMBAM3 --> TUR
+    RAMBAM4 --> TUR
+    RAMBAM5 --> TUR
+    SMAG --> TUR
+    TUR --> BY
+    BY --> SA
+    SA --> REMA
+    YD66 -.-> REMA
+    SA --> SHACH
+    SA --> TAZ
+    SA --> BACH
+    SHACH -.rejects.-> BACH
+    TAZ -.corrects.-> BY
+    SHACH --> BAER
+    BACH --> BAER
+    SA --> GRA
+    SA --> PMG
+    SA --> ARUCHH
+    SA --> BIH
+
+    classDef torah fill:#e8d5b7,stroke:#8b6914,stroke-width:2px
+    classDef mishna fill:#d6ccc2,stroke:#55423d
+    classDef gemara fill:#e3d5ca,stroke:#55423d
+    classDef rambam fill:#d5bdaf,stroke:#7f5539
+    classDef sa fill:#c9ada7,stroke:#9a8c98,stroke-width:3px
+    classDef commentary fill:#e8e8e4,stroke:#6c757d
+    classDef disputed fill:#f4a261,stroke:#e76f51,stroke-width:2px,stroke-dasharray: 5 5
+
+    class TORAH1,TORAH2,TORAH3 torah
+    class MISHNA mishna
+    class GEM,CHULLIN113 gemara
+    class RAMBAM3,RAMBAM4,RAMBAM5,SMAG,TUR,BY rambam
+    class SA,REMA sa
+    class SHACH,TAZ,BAER,GRA,PMG,ARUCHH,BIH commentary
+    class BACH disputed

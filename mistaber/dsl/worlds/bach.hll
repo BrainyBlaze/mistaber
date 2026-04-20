@@ -1,0 +1,60 @@
+% World: Bach (Bayit Chadash, R' Yoel Sirkis)
+% Commentary on Tur Yoreh Deah; independent acharonim pesak.
+%
+% Bach represents a minority halachic position that ADDS a new normative
+% assertion (not present in canonical Mechaber pesak): tamei+tahor cross
+% mixture triggers a d'rabbanan basar-bechalav prohibition layer.
+% Because Bach asserts something new (rather than modifying an existing
+% rule via @interpretation), it is modeled as a proper Kripke world
+% inheriting from mechaber, NOT as an overlay/interpretation.
+%
+% Nafka mina:
+%   (1) chanan (chatichah na'asit nevelah) -- see YD 92:4
+%   (2) chatichah hareuyah lehitkabed -- see YD 110
+%
+% Shach 87:3:1 DECISIVELY REJECTS Bach:
+%   "No authority says this"; Rashi and Ran confirm no BB layer exists;
+%   gezera unnecessary since item is already d'oraita forbidden as tamei.
+%   Perisha follows Bach; Drisha eventually agrees with Shach/Beit Yosef.
+%
+% Querying semantics:
+%   holds(_, mechaber) -- will NOT see Bach chumra (canonical pesak)
+%   holds(_, bach)     -- WILL see Bach chumra (opt-in analysis)
+
+@encoding_note("ED-87-3-003: Bach is a Kripke world inheriting from mechaber. It ADDS a d'rabbanan BB assertion for tamei+tahor cross-mixture (not canonical pesak, Shach rejects). Modeled as a world rather than an @interpretation because it asserts a new proposition rather than modifying an existing rule.")
+
+@world_def(bach, mechaber, era="acharonim", endorsement=machmir)
+@world(bach)
+
+% === BACH'S CHUMRA: TAMEI+TAHOR CROSS MIXTURE HAS D'RABBANAN BB LAYER ===
+
+@rule(r_bach_tamei_tahor_drabbanan_bb)
+@makor([bach("tur_yd:87"), perisha("yd:87")])
+@madrega(d_rabanan)
+asserts(bach, issur(achiila, M, d_rabanan)) :-
+    is_tamei_tahor_cross_mixture(M).
+
+% Bach's nafka mina #1: chanan (chatichah na'asit nevelah in siman 92)
+@rule(r_bach_tamei_tahor_chanan)
+@makor([bach("tur_yd:87"), perisha("yd:87")])
+asserts(bach, has_bb_dimension(M)) :-
+    is_tamei_tahor_cross_mixture(M).
+
+% Bach's nafka mina #2: chatichah hareuyah lehitkabed in siman 110
+@rule(r_bach_tamei_tahor_chatichah_hareuyah)
+@makor([bach("tur_yd:87")])
+asserts(bach, has_bb_dimension(M)) :-
+    is_tamei_tahor_cross_mixture(M),
+    mixture_has_basar(M, _).
+
+% === DECLARATION FOR has_bb_dimension (used by nafka mina rules) ===
+@declare(has_bb_dimension, [mixture], hebrew="יש_ממד_בב", english="Mixture is considered to have a basar-bechalav dimension for chanan and chatichah reasoning (Bach interpretation)", cwa=false)
+
+% === MACHLOKET MARKER: Shach vs Bach on tamei+tahor ===
+machloket(tamei_tahor_drabbanan_bb, shach, bach, M) :-
+    is_tamei_tahor_cross_mixture(M).
+
+@show(world/1)
+@show(asserts/2)
+@show(machloket/4)
+@show(has_bb_dimension/1)

@@ -1,0 +1,197 @@
+% Yoreh Deah 87:3 -- Scope of Basar Bechalav + Species Classification + Almond-Milk Maras Ayin
+%
+% Primary ruling (Mechaber, plain text):
+%   (a) D'oraita basar bechalav applies ONLY to beheima+beheima pairing.
+%   (b) Tamei+tahor cross-mixture: mutar b'vishul u'v'hanaah (and achiila is already
+%       forbidden as tamei per se; no additional BB layer -- see Shach 87:3:1 vs Bach).
+%   (c) Chaya-chalav and of-chalav: d'rabbanan for achiila, mutar for bishul+hanaah.
+%       (Encoded already in worlds/mechaber.hll and worlds/rema.hll.)
+%   (d) Dag-chalav and chagav-chalav: fully mutar -- NO issur even d'rabbanan
+%       (Mishna Chullin 103b, Rambam MA 9:5). Taz 87:3 corrects Beit Yosef's
+%       textual error: the "fish+dairy sakana" reference should read "fish+MEAT"
+%       (Orach Chaim 173). Our canonical Mechaber encoding therefore does NOT
+%       attach sakana to dag-chalav -- see ED-87-3-003.
+%
+% Rema gloss:
+%   (e) Almond-milk + poultry meat: no visual marker needed (d'rabbanan only).
+%   (f) Almond-milk + beheima meat: requires visible almonds as maras-ayin marker
+%       (parallel to YD 66 blood precedent).
+%
+% Derivation chain:
+%   Torah (Shemot 23:19 × 3) -> Mishna Chullin 8:1 / 103b:16 -> Gemara Chullin 104a:7
+%   -> Rambam MA 9:3-5 -> Tur YD 87 -> Beit Yosef -> SA YD 87:3 -> Rema gloss.
+
+% File-level world scope: all @rule blocks in this file are universal (base world).
+% Individual world-specific assertions (asserts(mechaber,...), asserts(rema,...)) live
+% in worlds/mechaber.hll and worlds/rema.hll, where @world(...) sets their scope.
+@world(base)
+
+@encoding_note("ED-87-3-001: Mixture-centric event model -- reuses is_beheima_chalav_mixture etc. from yd_87/base.hll, extends with tamei+tahor cross-mixture and chagav+chalav predicates.")
+@encoding_note("ED-87-3-002: Features = species × kashrut_status × action_type. Nevela/terefa (Ben Ish Hai) deferred to interpretation layer. Almond-milk modeled as chalav-substitute substance.")
+@encoding_note("ED-87-3-003: Mechaber canonical (Beit Yosef/Shach line). Bach's d'rabbanan-BB chumra for tamei+tahor goes to interpretations/bach.hll. Ben Ish Hai maras-ayin chumra in sefardi_yo world (separate file).")
+@encoding_note("ED-87-3-004: beheima={shor,seh,ez}; chaya=kosher wild; of=kosher poultry; dag=all fish; chagav=all kosher locusts. Dag≈chagav (both fully mutar). Almond-milk food_type=parve with substance(almond_milk,almond).")
+@encoding_note("ED-87-3-005: requires_maras_ayin_marker is a WARNING atom (derived=true, cwa=true), NOT an integrity constraint. Heter remains in force regardless of marker presence; marker absence is an observable signal for UI/explain only.")
+
+% ============================================================================
+% VOCABULARY REGISTRATION
+% ============================================================================
+
+% --- Kashrut status (tahor/tamei) ---
+@enum(kashrut_status_type, [tahor, tamei])
+@sort(kashrut_status_type, classification, "Kashrut purity of an animal species or food")
+@declare(kashrut_status_type, [kashrut_status_type], hebrew="סוג_מעמד_כשרות", english="Kashrut status enum member", cwa=true)
+@declare(kashrut_status, [food, kashrut_status_type], hebrew="מעמד_כשרות", english="Food has kashrut status (tahor/tamei)", cwa=true)
+
+% --- Chagav (locusts) -- per Mishna Chullin 8:1, grouped with dag (fish) ---
+@declare(chagav_type, [food], hebrew="מן_החגב", english="Food derives from chagav (locust)", cwa=true)
+@declare(mixture_has_chagav, [mixture], hebrew="תערובת_חגב", english="Mixture contains chagav", cwa=true, derived=true)
+@declare(is_chagav_chalav_mixture, [mixture], hebrew="תערובת_חגב_חלב", english="Chagav-dairy mixture (fully mutar)", cwa=true, derived=true)
+
+% --- Tamei+tahor cross-mixture (mutar per Rambam MA 9:3) ---
+@declare(has_tamei_basar, [mixture], hebrew="יש_בשר_טמא", english="Mixture has tamei (non-kosher) meat component", cwa=true, derived=true)
+@declare(has_tamei_chalav, [mixture], hebrew="יש_חלב_טמא", english="Mixture has tamei (non-kosher) milk component", cwa=true, derived=true)
+@declare(has_tahor_basar, [mixture], hebrew="יש_בשר_טהור", english="Mixture has tahor (kosher) meat component", cwa=true, derived=true)
+@declare(has_tahor_chalav, [mixture], hebrew="יש_חלב_טהור", english="Mixture has tahor (kosher) milk component", cwa=true, derived=true)
+@declare(is_tamei_tahor_cross_mixture, [mixture], hebrew="תערובת_טמא_טהור", english="Cross mixture: tahor meat + tamei milk, or vice versa", cwa=true, derived=true)
+
+% --- Chalav substitutes (almond-milk etc.) for maras-ayin handling ---
+@declare(is_chalav_substitute, [food], hebrew="תחליף_חלב", english="Food resembles dairy but is not chalav (e.g. almond/soy/oat milk)", cwa=true)
+@declare(substance_origin, [food, food_category], hebrew="מקור_חומר", english="Primary substance origin of a food item", cwa=true)
+@declare(mixture_has_chalav_substitute, [mixture], hebrew="תערובת_תחליף_חלב", english="Mixture contains a chalav-substitute component", cwa=true, derived=true)
+@declare(is_beheima_substitute_mixture, [mixture], hebrew="תערובת_בהמה_תחליף_חלב", english="Beheima meat + chalav-substitute (maras-ayin target)", cwa=true, derived=true)
+@declare(is_of_substitute_mixture, [mixture], hebrew="תערובת_עוף_תחליף_חלב", english="Of meat + chalav-substitute (no marker needed)", cwa=true, derived=true)
+
+% --- Maras-ayin marker (WARNING atom, NOT a constraint -- see ED-87-3-005) ---
+@declare(requires_maras_ayin_marker, [mixture, food_category], hebrew="דורש_סימן_מראית_עין", english="Warning: mixture should carry a visible marker to avoid maras ayin (heter remains valid)", cwa=true, derived=true)
+@declare(maras_ayin_precedent, [mixture, source_ref], hebrew="תקדים_מראית_עין", english="Source precedent that the maras-ayin rule draws upon", cwa=true, derived=true)
+
+% ============================================================================
+% HELPER RULES -- Kashrut status propagation
+% ============================================================================
+
+% Every kosher-species food is tahor by default when kashrut_status not otherwise stated.
+% We DO NOT assume tahor via CWA here; callers must assert kashrut_status(F, tahor|tamei).
+
+has_tamei_basar(M) :-
+    mixture(M),
+    contains(M, F),
+    food(F),
+    mixture_has_any_basar(M),
+    food_type(F, BType),
+    is_basar_type(BType),
+    kashrut_status(F, tamei).
+
+has_tahor_basar(M) :-
+    mixture(M),
+    contains(M, F),
+    food(F),
+    food_type(F, BType),
+    is_basar_type(BType),
+    kashrut_status(F, tahor).
+
+has_tamei_chalav(M) :-
+    mixture(M),
+    contains(M, F),
+    food(F),
+    food_type(F, chalav),
+    kashrut_status(F, tamei).
+
+has_tahor_chalav(M) :-
+    mixture(M),
+    contains(M, F),
+    food(F),
+    food_type(F, chalav),
+    kashrut_status(F, tahor).
+
+% Cross-mixture: tahor basar + tamei chalav
+is_tamei_tahor_cross_mixture(M) :-
+    has_tahor_basar(M),
+    has_tamei_chalav(M).
+
+% Cross-mixture: tamei basar + tahor chalav
+is_tamei_tahor_cross_mixture(M) :-
+    has_tamei_basar(M),
+    has_tahor_chalav(M).
+
+% ============================================================================
+% HELPER RULES -- Chagav (locusts) mixtures
+% ============================================================================
+
+mixture_has_chagav(M) :-
+    mixture(M),
+    contains(M, F),
+    food(F),
+    chagav_type(F).
+
+is_chagav_chalav_mixture(M) :-
+    mixture_has_chagav(M),
+    mixture_has_chalav(M).
+
+% ============================================================================
+% HELPER RULES -- Chalav-substitute mixtures (almond milk etc.)
+% ============================================================================
+
+mixture_has_chalav_substitute(M) :-
+    mixture(M),
+    contains(M, F),
+    food(F),
+    is_chalav_substitute(F).
+
+is_beheima_substitute_mixture(M) :-
+    mixture_has_basar(M, beheima),
+    mixture_has_chalav_substitute(M).
+
+is_of_substitute_mixture(M) :-
+    mixture_has_basar(M, of),
+    mixture_has_chalav_substitute(M).
+
+% ============================================================================
+% MARAS-AYIN WARNING RULES (cross-world helpers; see worlds for world-scoped asserts)
+% ============================================================================
+
+% Beheima + chalav-substitute triggers maras-ayin marker requirement (warning, not constraint).
+requires_maras_ayin_marker(M, beheima) :-
+    is_beheima_substitute_mixture(M).
+
+% The Rema invokes siman 66 (blood maras-ayin) as precedent.
+maras_ayin_precedent(M, sa("yd:66")) :-
+    requires_maras_ayin_marker(M, beheima).
+
+% ============================================================================
+% CANONICAL SPECIES FACTS (Rambam MA 9:3 "gidi" includes ox/sheep/goat only)
+% ============================================================================
+
+@rule(r_bb_beheima_species_scope)
+@makor([rambam("maachalot_asurot:9:3"), sa("yd:87:3"), torah("shemot:23:19")])
+@madrega(d_oraita)
+scope(r_bb_beheima_species_scope, base).
+
+% beheima membership is supplied by callers via food_type/2; the scope rule here only
+% documents which species are d'oraita-eligible. No derivation added -- this is a meta fact.
+%
+% NOTE: Normative asserts for dag/chagav full heter are emitted PER-WORLD in
+% worlds/mechaber.hll and worlds/rema.hll (see r_bb_dag_full_heter_mechaber_* and
+% r_rema_bb_dag_full_heter_*). The 'base' world hosts only shared structural facts
+% (type memberships, helper predicates, meta scopes). It does NOT emit asserts/2
+% as if it were a halachic authority -- that role belongs to specific worlds.
+
+% ============================================================================
+% OUTPUT DIRECTIVES
+% ============================================================================
+
+@show(kashrut_status/2)
+@show(has_tamei_basar/1)
+@show(has_tahor_basar/1)
+@show(has_tamei_chalav/1)
+@show(has_tahor_chalav/1)
+@show(is_tamei_tahor_cross_mixture/1)
+@show(chagav_type/1)
+@show(mixture_has_chagav/1)
+@show(is_chagav_chalav_mixture/1)
+@show(is_chalav_substitute/1)
+@show(mixture_has_chalav_substitute/1)
+@show(is_beheima_substitute_mixture/1)
+@show(is_of_substitute_mixture/1)
+@show(requires_maras_ayin_marker/2)
+@show(maras_ayin_precedent/2)
+@show(asserts/2)
