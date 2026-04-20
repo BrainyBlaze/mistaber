@@ -265,9 +265,7 @@ async def build_session_env(
     from app.services import session_api_key_service
 
     async with AsyncSessionLocal() as db:
-        plaintext, _ = await session_api_key_service.mint(
-            db, session_id=session_id, ttl=None
-        )
+        plaintext, _ = await session_api_key_service.mint(db, session_id=session_id, ttl=None)
 
     return {
         "MISTABER_SESSION_ID": session_id,
@@ -378,9 +376,7 @@ async def cleanup_orphaned_sessions():
     from app.services.health_reconciler import refresh_session_health
 
     async with AsyncSessionLocal() as db:
-        result = await db.execute(
-            select(Session).where(Session.deleted_at.is_(None))
-        )
+        result = await db.execute(select(Session).where(Session.deleted_at.is_(None)))
         sessions = result.scalars().all()
 
         restored = 0
@@ -392,7 +388,9 @@ async def cleanup_orphaned_sessions():
                 if restore_worktree_from_remote(session):
                     logger.info(
                         "Restored worktree for session %s (%s) from branch %s",
-                        session.id, session.name, session.branch_name,
+                        session.id,
+                        session.name,
+                        session.branch_name,
                     )
                     restored += 1
 
@@ -402,5 +400,6 @@ async def cleanup_orphaned_sessions():
         await db.commit()
         logger.info(
             "Session reconciliation: %d restored; health distribution: %s",
-            restored, health_counts,
+            restored,
+            health_counts,
         )
