@@ -1,0 +1,170 @@
+reference: "YD:87:3"
+encoded_at: "2026-04-15T09:00:00Z"
+session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+
+total_rules: 29
+files_touched:
+  - mistaber/dsl/schema/sorts.hll            # chagav added to enum + subcategory
+  - mistaber/dsl/corpus/yd_87/seif_3.hll     # NEW — shared structural helpers (no normative dag/chagav heter)
+  - mistaber/dsl/worlds/mechaber.hll         # REVISED — removed erroneous r_bb_dag_sakana; added 9 new rule blocks
+  - mistaber/dsl/worlds/rema.hll             # REVISED — simplified dag (no override); added almond-milk maras-ayin
+  - mistaber/dsl/worlds/bach.hll             # NEW — Bach Kripke world (chumra for tamei+tahor)
+  - mistaber/dsl/worlds/minhag_ashk_fish_dairy.hll  # NEW — Ashkenazi minhag Kripke world for fish+dairy avoidance + epistemic provenance
+
+mappings:
+  - statement_id: s1
+    statement_text: "Scope: d'oraita applies only to beheima-tahor + chalav-tahor"
+    rule_ids:
+      - r_bb_beheima_species_scope        # seif_3.hll (base world — meta fact)
+      - r_bb_beheima_achiila              # mechaber.hll (pre-existing 87:1)
+      - r_bb_beheima_bishul               # mechaber.hll (pre-existing 87:1)
+      - r_bb_beheima_hanaah               # mechaber.hll (pre-existing 87:1)
+    notes: "Scope is narrowed via is_beheima_chalav_mixture/1 which already requires food_type=beheima. The kashrut_status(F,tahor) filter is enforced by has_tahor_basar/has_tahor_chalav for the cross-mixture rules."
+
+  - statement_id: s2
+    statement_text: "Tamei-tahor cross mixture: mutar b'vishul u'v'hanaah"
+    rule_ids:
+      - r_bb_tamei_tahor_heter_bishul_mechaber      # mechaber.hll
+      - r_bb_tamei_tahor_heter_hanaah_mechaber      # mechaber.hll
+      - r_rema_bb_tamei_tahor_heter_bishul          # rema.hll
+      - r_rema_bb_tamei_tahor_heter_hanaah          # rema.hll
+    predicate: "heter/2"
+    notes: "is_tamei_tahor_cross_mixture/1 predicate detects the case. Achiila NOT asserted as heter — the food remains assur as tamei per se (independent of BB)."
+    decision_refs: [ED-87-3-001, ED-87-3-002, ED-87-3-003, ED-87-3-004]
+
+  - statement_id: s3
+    statement_text: "Chaya/of-chalav: d'rabbanan achiila, heter bishul/hanaah"
+    rule_ids:
+      - r_bb_of_achiila                    # mechaber.hll (pre-existing)
+      - r_bb_of_bishul_mutar               # mechaber.hll (pre-existing)
+      - r_bb_of_hanaah_mutar               # mechaber.hll (pre-existing)
+      - r_bb_chaya_achiila                 # mechaber.hll (pre-existing)
+      - r_bb_chaya_bishul_mutar            # mechaber.hll (pre-existing)
+      - r_bb_chaya_hanaah_mutar            # mechaber.hll (pre-existing)
+      - r_rema_bb_of_achiila               # rema.hll (pre-existing)
+      - r_rema_bb_chaya_achiila            # rema.hll (pre-existing)
+    predicate: "issur/3 (d_rabanan), heter/2"
+    notes: "Pre-existing encoding from earlier YD 87 work. No changes for 87:3."
+
+  - statement_id: s4
+    statement_text: "Dag (fish) and chagav (locusts) + chalav: fully mutar, no issur even d'rabbanan"
+    rule_ids:
+      - r_bb_dag_full_heter_mechaber_achiila         # mechaber.hll
+      - r_bb_dag_full_heter_mechaber_bishul          # mechaber.hll
+      - r_bb_dag_full_heter_mechaber_hanaah          # mechaber.hll
+      - r_bb_chagav_full_heter_mechaber_achiila      # mechaber.hll
+      - r_bb_chagav_full_heter_mechaber_bishul       # mechaber.hll
+      - r_bb_chagav_full_heter_mechaber_hanaah       # mechaber.hll
+      - r_rema_bb_dag_full_heter_achiila             # rema.hll
+      - r_rema_bb_dag_full_heter_bishul              # rema.hll
+      - r_rema_bb_dag_full_heter_hanaah              # rema.hll
+      - r_rema_bb_chagav_full_heter_achiila          # rema.hll
+    predicate: "heter/2"
+    notes: "REPLACES prior erroneous r_bb_dag_sakana rule (based on BY scribal error per Taz 87:3 correction). No machloket retained at canonical level; historical machloket documented in corpus-sources M2."
+    decision_refs: [ED-87-3-001, ED-87-3-003, ED-87-3-004]
+
+  - statement_id: s5
+    statement_text: "Rema: poultry + almond-milk — no marker needed (only d'rabbanan anyway)"
+    rule_ids:
+      - r_rema_bb_of_substitute_heter                # rema.hll
+      - r_rema_bb_of_substitute_heter_bishul         # rema.hll
+    predicate: "heter/2"
+    world: rema
+    notes: "is_of_substitute_mixture/1 derived from mixture_has_basar(M,of) + mixture_has_chalav_substitute(M)"
+    decision_refs: [ED-87-3-005]
+
+  - statement_id: s6
+    statement_text: "Rema: beheima-meat + almond-milk — heter holds AND maras-ayin marker warning emitted"
+    rule_ids:
+      - r_rema_bb_beheima_substitute_heter           # rema.hll (heter bishul)
+      - r_rema_bb_beheima_substitute_heter_hanaah    # rema.hll (heter hanaah)
+      - r_rema_bb_beheima_substitute_maras_ayin      # rema.hll (warning atom)
+    predicate: "heter/2 + requires_maras_ayin_marker/2"
+    world: rema
+    notes: "Warning-atom semantics per ED-87-3-005: heter remains in force, marker is observable signal only. Cross-ref via maras_ayin_precedent(M, sa('yd:66'))."
+    decision_refs: [ED-87-3-005]
+
+machloket_encodings:
+  - id: m1
+    topic: tamei_tahor_has_drabbanan_bb_layer
+    canonical_world: mechaber
+    canonical_rules: [r_bb_tamei_tahor_heter_bishul_mechaber, r_bb_tamei_tahor_heter_hanaah_mechaber]
+    opposing_world: bach
+    opposing_rules: [r_bach_tamei_tahor_drabbanan_bb, r_bach_tamei_tahor_chanan, r_bach_tamei_tahor_chatichah_hareuyah]
+    machloket_marker: "machloket(tamei_tahor_drabbanan_bb, shach, bach, M)"
+  - id: m2
+    topic: fish_dairy_sakana
+    resolution: "Resolved against sakana in canonical Mechaber pesak per Taz 87:3 textual correction. Minhag-level practice preserved in interpretations/minhag_ashk_fish_dairy.hll as opt-in world with epistemic provenance (historical_basis + disputed_basis meta-facts)."
+    canonical_world: mechaber
+    canonical_position: "heter(bishul|achiila|hanaah) — fully mutar"
+    minhag_world: minhag_ashk_fish_dairy
+    minhag_position: "chumra(achiila|bishul, M, minhag_maris)"
+    epistemic_provenance:
+      historical_basis:
+        - beit_yosef("yd:87")
+        - chochmas_adam("68:1")
+        - kaf_hachayim("yd:87:28")
+      disputed_basis:
+        - {by: taz("yd:87:3"), reason: scribal_error}
+        - {by: shach("yd:87:3:1"), reason: no_source}
+        - {by: darchei_moshe("yd:87"), reason: scribal_error}
+  - id: m3
+    topic: nevela_terefa_as_basar_for_bb
+    resolution: "Deferred — Ben Ish Hai chumra not encoded in this pass (notebook for future sefardi_yo layer)."
+
+decisions_hll_refs:
+  ED-87-3-001:
+    location: "mistaber/dsl/corpus/yd_87/seif_3.hll:22"
+    context: "Mixture-centric event model cross-ref"
+  ED-87-3-002:
+    location: "mistaber/dsl/corpus/yd_87/seif_3.hll:23"
+    context: "Features selection cross-ref"
+  ED-87-3-003:
+    location: "mistaber/dsl/corpus/yd_87/seif_3.hll:24; mistaber/dsl/worlds/mechaber.hll (4x); mistaber/dsl/worlds/rema.hll (1x); mistaber/dsl/interpretations/bach.hll (1x)"
+    context: "Canonical Mechaber + Bach/Ben-Ish-Hai as layers"
+  ED-87-3-004:
+    location: "mistaber/dsl/corpus/yd_87/seif_3.hll:25; mistaber/dsl/worlds/mechaber.hll (chagav block)"
+    context: "Boundary cases and species scope"
+  ED-87-3-005:
+    location: "mistaber/dsl/corpus/yd_87/seif_3.hll:26; mistaber/dsl/worlds/rema.hll (2x)"
+    context: "Maras-ayin marker as warning atom"
+
+new_predicates:
+  - kashrut_status/2
+  - chagav_type/1
+  - mixture_has_chagav/1
+  - is_chagav_chalav_mixture/1
+  - has_tamei_basar/1
+  - has_tamei_chalav/1
+  - has_tahor_basar/1
+  - has_tahor_chalav/1
+  - is_tamei_tahor_cross_mixture/1
+  - is_chalav_substitute/1
+  - substance_origin/2
+  - mixture_has_chalav_substitute/1
+  - is_beheima_substitute_mixture/1
+  - is_of_substitute_mixture/1
+  - requires_maras_ayin_marker/2
+  - maras_ayin_precedent/2
+  - has_bb_dimension/1
+
+new_worlds:
+  - bach                       # interpretation layer (parent: mechaber) — tamei+tahor d'rabbanan BB chumra
+  - minhag_ashk_fish_dairy     # minhag layer (parent: mechaber) — fish+dairy avoidance with epistemic provenance
+
+new_enum_values:
+  - food_category: chagav
+  - kashrut_status_type: tahor, tamei (new enum)
+
+schema_changes:
+  - "Added chagav to food_category enum in schema/sorts.hll"
+  - "Added subcategory(chagav, basar) to align with dag pattern"
+  - "Added food_category(chagav) fact"
+
+build_status: success
+build_stats:
+  files_compiled: 29
+  total_predicates: 280
+  total_sorts: 39
+  total_worlds: 7
+  total_interpretations: 3

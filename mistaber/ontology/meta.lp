@@ -48,6 +48,10 @@ domain(machloket_option_id, meta).
 domain(implication_type, meta).
 domain(resolution_type, meta).
 domain(cooking_method_type, classification).
+domain(minhag_topic, normative).
+domain(dispute_reason, normative).
+domain(chumra_basis, classification).
+domain(kashrut_status_type, classification).
 
 %% Sort descriptions
 %% sort_info(SortName, DomainType, Description)
@@ -90,6 +94,10 @@ sort_info(machloket_option_id, meta, "Identifier for a specific position within 
 sort_info(implication_type, meta, "Implication derived from a rationale").
 sort_info(resolution_type, meta, "How a practical ruling resolves between rationales").
 sort_info(cooking_method_type, classification, "Method of combining meat and milk").
+sort_info(minhag_topic, normative, "Named minhag topic (e.g. fish_dairy_avoidance)").
+sort_info(dispute_reason, normative, "Reason a historical basis is disputed").
+sort_info(chumra_basis, classification, "Basis class for a chumra (minhag vs ruling vs custom)").
+sort_info(kashrut_status_type, classification, "Kashrut purity of an animal species or food").
 
 %% Enumeration types
 %% enum_type(TypeName)
@@ -109,6 +117,8 @@ enum_type(safek_resolution).
 enum_type(holding_strength_level).
 enum_type(waiting_mode_value).
 enum_type(cooking_method_type).
+enum_type(chumra_basis).
+enum_type(kashrut_status_type).
 
 %% Enumeration values
 %% enum_value(TypeName, Value)
@@ -127,6 +137,7 @@ enum_value(food_category, dagan).
 enum_value(food_category, yerek).
 enum_value(food_category, peri).
 enum_value(food_category, ofeh).
+enum_value(food_category, chagav).
 enum_value(action_type, achiila).
 enum_value(action_type, bishul).
 enum_value(action_type, hanaah).
@@ -197,6 +208,12 @@ enum_value(cooking_method_type, derech_bishul).
 enum_value(cooking_method_type, sheria).
 enum_value(cooking_method_type, kavush).
 enum_value(cooking_method_type, maliach).
+enum_value(chumra_basis, minhag_maris).
+enum_value(chumra_basis, minhag_regional).
+enum_value(chumra_basis, chumra_beit_din).
+enum_value(chumra_basis, chumra_rav).
+enum_value(kashrut_status_type, tahor).
+enum_value(kashrut_status_type, tamei).
 
 %% Predicate definitions
 %% predicate_def(Name, Arity, CWA, Description)
@@ -468,6 +485,29 @@ predicate_def(is_not_derech_bishul, 1, true, "Mixture was NOT created via cookin
 predicate_def(bb_doraita, 1, true, "Mixture has d'oraita basar bechalav status").
 predicate_def(bb_derabanan_method, 1, true, "B'B d'rabanan due to non-cooking method").
 predicate_def(has_cooking_method, 1, true, "Mixture has explicit cooking method specified").
+predicate_def(has_bb_dimension, 1, false, "Mixture is considered to have a basar-bechalav dimension for chanan and chatichah reasoning (Bach interpretation)").
+predicate_def(minhag_topic, 1, true, "Minhag topic identifier").
+predicate_def(dispute_reason, 1, true, "Reason for disputing a historical basis").
+predicate_def(historical_basis, 3, true, "World practices minhag TOPIC based on historical source REF").
+predicate_def(disputed_basis, 3, true, "The historical basis for TOPIC is disputed by SOURCE for REASON").
+predicate_def(chumra_basis, 1, true, "Chumra basis classification").
+predicate_def(kashrut_status_type, 1, true, "Kashrut status enum member").
+predicate_def(kashrut_status, 2, true, "Food has kashrut status (tahor/tamei)").
+predicate_def(chagav_type, 1, true, "Food derives from chagav (locust)").
+predicate_def(mixture_has_chagav, 1, true, "Mixture contains chagav").
+predicate_def(is_chagav_chalav_mixture, 1, true, "Chagav-dairy mixture (fully mutar)").
+predicate_def(has_tamei_basar, 1, true, "Mixture has tamei (non-kosher) meat component").
+predicate_def(has_tamei_chalav, 1, true, "Mixture has tamei (non-kosher) milk component").
+predicate_def(has_tahor_basar, 1, true, "Mixture has tahor (kosher) meat component").
+predicate_def(has_tahor_chalav, 1, true, "Mixture has tahor (kosher) milk component").
+predicate_def(is_tamei_tahor_cross_mixture, 1, true, "Cross mixture: tahor meat + tamei milk, or vice versa").
+predicate_def(is_chalav_substitute, 1, true, "Food resembles dairy but is not chalav (e.g. almond/soy/oat milk)").
+predicate_def(substance_origin, 2, true, "Primary substance origin of a food item").
+predicate_def(mixture_has_chalav_substitute, 1, true, "Mixture contains a chalav-substitute component").
+predicate_def(is_beheima_substitute_mixture, 1, true, "Beheima meat + chalav-substitute (maras-ayin target)").
+predicate_def(is_of_substitute_mixture, 1, true, "Of meat + chalav-substitute (no marker needed)").
+predicate_def(requires_maras_ayin_marker, 2, true, "Warning: mixture should carry a visible marker to avoid maras ayin (heter remains valid)").
+predicate_def(maras_ayin_precedent, 2, true, "Source precedent that the maras-ayin rule draws upon").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -989,6 +1029,37 @@ predicate_arg(is_not_derech_bishul, 1, mixture).
 predicate_arg(bb_doraita, 1, mixture).
 predicate_arg(bb_derabanan_method, 1, mixture).
 predicate_arg(has_cooking_method, 1, mixture).
+predicate_arg(has_bb_dimension, 1, mixture).
+predicate_arg(minhag_topic, 1, minhag_topic).
+predicate_arg(dispute_reason, 1, dispute_reason).
+predicate_arg(historical_basis, 1, world).
+predicate_arg(historical_basis, 2, minhag_topic).
+predicate_arg(historical_basis, 3, source_ref).
+predicate_arg(disputed_basis, 1, minhag_topic).
+predicate_arg(disputed_basis, 2, source_ref).
+predicate_arg(disputed_basis, 3, dispute_reason).
+predicate_arg(chumra_basis, 1, chumra_basis).
+predicate_arg(kashrut_status_type, 1, kashrut_status_type).
+predicate_arg(kashrut_status, 1, food).
+predicate_arg(kashrut_status, 2, kashrut_status_type).
+predicate_arg(chagav_type, 1, food).
+predicate_arg(mixture_has_chagav, 1, mixture).
+predicate_arg(is_chagav_chalav_mixture, 1, mixture).
+predicate_arg(has_tamei_basar, 1, mixture).
+predicate_arg(has_tamei_chalav, 1, mixture).
+predicate_arg(has_tahor_basar, 1, mixture).
+predicate_arg(has_tahor_chalav, 1, mixture).
+predicate_arg(is_tamei_tahor_cross_mixture, 1, mixture).
+predicate_arg(is_chalav_substitute, 1, food).
+predicate_arg(substance_origin, 1, food).
+predicate_arg(substance_origin, 2, food_category).
+predicate_arg(mixture_has_chalav_substitute, 1, mixture).
+predicate_arg(is_beheima_substitute_mixture, 1, mixture).
+predicate_arg(is_of_substitute_mixture, 1, mixture).
+predicate_arg(requires_maras_ayin_marker, 1, mixture).
+predicate_arg(requires_maras_ayin_marker, 2, food_category).
+predicate_arg(maras_ayin_precedent, 1, mixture).
+predicate_arg(maras_ayin_precedent, 2, source_ref).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1260,6 +1331,29 @@ predicate_hebrew(is_not_derech_bishul, "לא_דרך_בישול").
 predicate_hebrew(bb_doraita, "בב_דאורייתא").
 predicate_hebrew(bb_derabanan_method, "בב_דרבנן_אופן").
 predicate_hebrew(has_cooking_method, "יש_אופן_עירוב").
+predicate_hebrew(has_bb_dimension, "יש_ממד_בב").
+predicate_hebrew(minhag_topic, "נושא_מנהג").
+predicate_hebrew(dispute_reason, "סיבת_מחלוקת").
+predicate_hebrew(historical_basis, "בסיס_היסטורי").
+predicate_hebrew(disputed_basis, "בסיס_שנוי_במחלוקת").
+predicate_hebrew(chumra_basis, "בסיס_חומרא").
+predicate_hebrew(kashrut_status_type, "סוג_מעמד_כשרות").
+predicate_hebrew(kashrut_status, "מעמד_כשרות").
+predicate_hebrew(chagav_type, "מן_החגב").
+predicate_hebrew(mixture_has_chagav, "תערובת_חגב").
+predicate_hebrew(is_chagav_chalav_mixture, "תערובת_חגב_חלב").
+predicate_hebrew(has_tamei_basar, "יש_בשר_טמא").
+predicate_hebrew(has_tamei_chalav, "יש_חלב_טמא").
+predicate_hebrew(has_tahor_basar, "יש_בשר_טהור").
+predicate_hebrew(has_tahor_chalav, "יש_חלב_טהור").
+predicate_hebrew(is_tamei_tahor_cross_mixture, "תערובת_טמא_טהור").
+predicate_hebrew(is_chalav_substitute, "תחליף_חלב").
+predicate_hebrew(substance_origin, "מקור_חומר").
+predicate_hebrew(mixture_has_chalav_substitute, "תערובת_תחליף_חלב").
+predicate_hebrew(is_beheima_substitute_mixture, "תערובת_בהמה_תחליף_חלב").
+predicate_hebrew(is_of_substitute_mixture, "תערובת_עוף_תחליף_חלב").
+predicate_hebrew(requires_maras_ayin_marker, "דורש_סימן_מראית_עין").
+predicate_hebrew(maras_ayin_precedent, "תקדים_מראית_עין").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1361,6 +1455,18 @@ predicate_derived(is_not_derech_bishul).
 predicate_derived(bb_doraita).
 predicate_derived(bb_derabanan_method).
 predicate_derived(has_cooking_method).
+predicate_derived(mixture_has_chagav).
+predicate_derived(is_chagav_chalav_mixture).
+predicate_derived(has_tamei_basar).
+predicate_derived(has_tamei_chalav).
+predicate_derived(has_tahor_basar).
+predicate_derived(has_tahor_chalav).
+predicate_derived(is_tamei_tahor_cross_mixture).
+predicate_derived(mixture_has_chalav_substitute).
+predicate_derived(is_beheima_substitute_mixture).
+predicate_derived(is_of_substitute_mixture).
+predicate_derived(requires_maras_ayin_marker).
+predicate_derived(maras_ayin_precedent).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)
@@ -1393,6 +1499,8 @@ predicate_encoding_note(unknown, "First arg is attribute name, second is entity"
 predicate_encoding_note(derives, "Second arg is compound term (conclusion)").
 predicate_encoding_note(source, "Second arg is source identifier").
 predicate_encoding_note(potentially_forbidden_unknown, "Fifth arg is attribute name").
+predicate_encoding_note(historical_basis, "Meta-fact tracing the epistemic origin of a minhag; NOT a normative assertion").
+predicate_encoding_note(disputed_basis, "Meta-fact recording disputes against a minhag's textual foundation").
 
 %% Ordering definitions
 %% ordering_def(SortName, OrderingLabel)
@@ -1407,11 +1515,19 @@ world_parent(ashk_ah, rema).
 world_parent(ashk_ah, gra).
 world_def(ashk_mb).
 world_parent(ashk_mb, rema).
+world_def(bach).
+world_parent(bach, mechaber).
+world_era(bach, "acharonim").
+world_endorsement_mode(bach, machmir).
 world_def(base).
 world_def(gra).
 world_parent(gra, base).
 world_def(mechaber).
 world_parent(mechaber, base).
+world_def(minhag_ashk_fish_dairy).
+world_parent(minhag_ashk_fish_dairy, mechaber).
+world_era(minhag_ashk_fish_dairy, "acharonim").
+world_endorsement_mode(minhag_ashk_fish_dairy, machmir).
 world_def(rema).
 world_parent(rema, base).
 world_def(sefardi_yo).
@@ -1468,3 +1584,7 @@ viz_hint(machloket_option_id, sort, color, "#eee").
 viz_hint(implication_type, sort, color, "#eee").
 viz_hint(resolution_type, sort, color, "#eee").
 viz_hint(cooking_method_type, sort, color, "#ffc").
+viz_hint(minhag_topic, sort, color, "#c4e0a5").
+viz_hint(dispute_reason, sort, color, "#c4e0a5").
+viz_hint(chumra_basis, sort, color, "#ffc").
+viz_hint(kashrut_status_type, sort, color, "#ffc").
