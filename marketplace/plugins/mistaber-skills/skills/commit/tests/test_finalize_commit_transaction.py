@@ -74,16 +74,29 @@ def test_rollback_restores_pre_script_state(repo):
 
 
 def test_nested_stash_inside_body_does_not_corrupt_rollback(repo):
-    """Isolation: a stash pushed inside the body must not cause us to pop
-    the wrong entry on rollback."""
+    """Isolation: a stash pushed inside the body and LEFT on the stack
+    must not cause us to drop the wrong entry on rollback.
+
+    This is the load-bearing isolation test: if the wrapper used bare
+    stash@{0} / stash drop, it would drop the nested entry (not ours)
+    and fail to rematerialize pre-script state on apply.
+    """
     (repo / "seif.hll").write_text("rule(z).\n")
     try:
         with git_worktree_transaction(repo):
-            (repo / "base.txt").write_text("a\ninner-mod\n")
-            _git(repo, "stash", "push", "-m", "nested")
-            _git(repo, "stash", "pop")
+            # Simulate a sub-tool stashing during the body and NOT popping.
+            # The nested stash entry shifts our entry to stash@{1}.
+            (repo / "nested-untracked.txt").write_text("nested\n")
+            _git(repo, "stash", "push", "-u", "-m", "nested-stays")
             raise RuntimeError("boom")
     except RuntimeError:
         pass
+    # Pre-script untracked must be restored, nested artifact must be gone.
     assert (repo / "seif.hll").read_text() == "rule(z).\n"
     assert (repo / "base.txt").read_text() == "a\n"
+    assert not (repo / "nested-untracked.txt").exists()
+    # The nested stash entry is orphaned but still on the stack; our entry
+    # has been dropped. The stash list should show only the nested one.
+    listing = _git(repo, "stash", "list", "--format=%gs").stdout
+    assert "nested-stays" in listing
+    assert "finalize-commit-rollback-" not in listing
