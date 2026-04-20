@@ -103,6 +103,7 @@ def mock_async_session_local(test_engine):
         "app.api.auth_routes.AsyncSessionLocal",
         "app.api.deps.session_key.AsyncSessionLocal",
         "app.main.AsyncSessionLocal",
+        "app.services.session_cleanup.AsyncSessionLocal",
     ]
     patches = [patch(t, TestSessionLocal) for t in targets]
     for p in patches:
