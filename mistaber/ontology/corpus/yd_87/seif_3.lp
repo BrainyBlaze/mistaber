@@ -11,7 +11,7 @@
 
 % Encoding note: ED-87-3-003: Mechaber canonical (Beit Yosef/Shach line). Bach's d'rabbanan-BB chumra for tamei+tahor goes to interpretations/bach.hll. Ben Ish Hai maras-ayin chumra in sefardi_yo world (separate file).
 
-% Encoding note: ED-87-3-004: beheima={shor,seh,ez}; chaya=kosher wild; of=kosher poultry; dag=all fish; chagav=all kosher locusts. Dag≈chagav (both fully mutar). Almond-milk food_type=parve with substance(almond_milk,almond).
+% Encoding note: ED-87-3-004: beheima={shor,seh,ez}; chaya=kosher wild; of=kosher poultry; dag=all fish; chagav=all kosher locusts. Dag~=chagav (both fully mutar). Almond-milk food_type=parve with substance(almond_milk,almond).
 
 % Encoding note: ED-87-3-005: requires_maras_ayin_marker is a WARNING atom (derived=true, cwa=true), NOT an integrity constraint. Heter remains in force regardless of marker presence; marker absence is an observable signal for UI/explain only.
 

@@ -13,7 +13,7 @@ Encoded YD 87:3 (scope of basar bechalav, species classification, Rema's almond-
 | File | Change | New Rule Blocks |
 |---|---|---|
 | `mistaber/dsl/schema/sorts.hll` | Added `chagav` to `food_category` enum, added `subcategory(chagav, basar)`, `food_category(chagav).` | 0 (schema) |
-| `mistaber/dsl/corpus/yd_87/seif_3.hll` | **NEW** — vocabulary + helpers + base-world dag/chagav heter | 7 |
+| `mistaber/dsl/corpus/yd_87/seif_3.hll` | **NEW** — shared structural vocabulary + helpers (no normative dag/chagav heter; those are in mechaber/rema worlds) | 7 |
 | `mistaber/dsl/worlds/mechaber.hll` | Removed erroneous `r_bb_dag_sakana`; added dag-full-heter, chagav-full-heter, tamei-tahor-heter | 8 |
 | `mistaber/dsl/worlds/rema.hll` | Simplified dag rules (no override needed); added almond-milk maras-ayin rules | 11 |
 | `mistaber/dsl/worlds/bach.hll` | **NEW** — Bach Kripke world (inherits from mechaber); adds d'rabbanan BB for tamei+tahor | 3 |
@@ -33,7 +33,7 @@ Encoded YD 87:3 (scope of basar bechalav, species classification, Rema's almond-
 ## Encoding Highlights
 
 ### 1. Correction of Pre-Existing Encoding Error
-The prior `r_bb_dag_sakana` rule (asserting sakana for fish+dairy in mechaber world) was based on Beit Yosef's textual corruption which Taz 87:3 explicitly corrects. Per ED-87-3-003, we removed the sakana rule and now encode dag-chalav as **fully mutar** in all worlds (Mechaber, Rema, and base).
+The prior `r_bb_dag_sakana` rule (asserting sakana for fish+dairy in mechaber world) was based on Beit Yosef's textual corruption which Taz 87:3 explicitly corrects. Per ED-87-3-003, we removed the sakana rule and now encode dag-chalav as **fully mutar** in Mechaber and Rema worlds (base world contains only shared structural facts — normative asserts belong in individual posek worlds).
 
 ### 2. Tamei-Tahor Cross Mixture
 SA YD 87:3 states such a mix is "mutar b'vishul u'v'hanaah." Shach 87:3:1 rejects Bach's chumra that would add a d'rabbanan-BB layer. Canonical worlds (mechaber, rema) now correctly assert heter for bishul + hanaah. Achiila remains forbidden (but NOT asserted as such) because the food is already issur as tamei per se — this is handled outside BB reasoning and therefore correctly not touched here.

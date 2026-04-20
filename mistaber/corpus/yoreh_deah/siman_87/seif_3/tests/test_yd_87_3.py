@@ -17,8 +17,8 @@ import pytest
 
 from mistaber.engine import MistaberEngine
 
-
-ONTOLOGY = Path(__file__).resolve().parents[2] / "mistaber" / "ontology"
+_here = Path(__file__).resolve()
+ONTOLOGY = next(p for p in [_here, *_here.parents] if (p / "pyproject.toml").exists()) / "mistaber" / "ontology"
 
 
 @pytest.fixture(scope="module")
