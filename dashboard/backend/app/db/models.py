@@ -102,6 +102,16 @@ class Session(Base):
     last_activity: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+    deleted_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True, index=True,
+    )
+    deletion_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    last_health_check: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True,
+    )
+    health: Mapped[str] = mapped_column(
+        String(32), default="healthy", server_default="healthy", nullable=False,
+    )
 
     user: Mapped["User"] = relationship("User", back_populates="sessions")
     events: Mapped[List["SessionEvent"]] = relationship(
@@ -237,3 +247,23 @@ class SessionApiKey(Base):
     )
 
     session: Mapped["Session"] = relationship("Session", back_populates="api_keys")
+
+
+class GitOperationLog(Base):
+    __tablename__ = "git_operations_log"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    session_id: Mapped[Optional[str]] = mapped_column(
+        String(36), ForeignKey("sessions.id", ondelete="SET NULL"), nullable=True, index=True,
+    )
+    operation: Mapped[str] = mapped_column(String(64), nullable=False)
+    outcome: Mapped[str] = mapped_column(String(16), nullable=False)
+    branch_name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    duration_ms: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    error: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False,
+    )
+
+    def __repr__(self) -> str:
+        return f"<GitOperationLog op={self.operation} outcome={self.outcome}>"
