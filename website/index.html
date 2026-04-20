@@ -746,15 +746,23 @@
     }
 
     /* Trace tree rendering (IDE mockup) */
-    .ide-mockup-body {
+    .trace-block {
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      color: inherit;
+      white-space: pre;
       overflow-x: auto;
+      margin: 0.6rem 0;
+      padding: 0.25rem 0;
+      tab-size: 2;
     }
-    .trace-line {
-      white-space: nowrap;
-    }
+    .term-cmd, .term-out, .term-ok { white-space: pre-wrap; word-break: break-word; }
+    .term-out { color: var(--muted); margin-bottom: 0.35rem; }
+    .term-ok  { margin-top: 0.35rem; }
     .trace-branch { color: var(--muted); opacity: 0.75; }
-    .trace-meta   { color: var(--muted); font-size: 0.78em; }
-    .trace-leaf   { color: var(--muted); opacity: 0.7; font-size: 0.82em; }
+    .trace-meta   { color: var(--muted); font-size: 0.82em; }
+    .trace-leaf   { color: var(--muted); opacity: 0.65; font-size: 0.82em; }
 
     /* ═══════════════════════════════════════════════════════════
        IDE Section
@@ -1222,22 +1230,19 @@
               <span class="ide-mockup-dot"></span>
             </div>
             <div class="ide-mockup-body" role="region" aria-label="Real xclingo derivation trace for YD 87:1">
-              <div><span class="prompt">$</span> <span class="cmd">mistaber --ontology ./mistaber/ontology \</span></div>
-              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmd">explain "asserts(ashk_mb, issur(achiila, m1, d_oraita))"</span></div>
-              <div>&nbsp;</div>
-              <div><span class="out">── derivation (xclingo) ──────────────────────────</span></div>
-              <div class="trace-line"><span class="trace-branch">*</span> <span class="atom-hl">asserts</span>(<span class="atom-world">ashk_mb</span>, <span class="atom-kind issur">issur</span>(achiila, m1, <span class="atom-madrega doraita">d_oraita</span>))</div>
-              <div class="trace-line">&nbsp;&nbsp;<span class="trace-meta">[<span class="rule-id">r_bb_beheima_achiila</span> · <span class="makor-ref">sa("yd:87:1")</span>]</span></div>
-              <div class="trace-line"><span class="trace-branch">├──</span> <span class="atom-derived">is_beheima_chalav_mixture</span>(m1)</div>
-              <div class="trace-line"><span class="trace-branch">│&nbsp;&nbsp;├──</span> <span class="atom-derived">mixture_has_basar</span>(m1, beheima)</div>
-              <div class="trace-line"><span class="trace-branch">│&nbsp;&nbsp;│&nbsp;&nbsp;├──</span> contains(m1, beef) <span class="trace-leaf">[scenario]</span></div>
-              <div class="trace-line"><span class="trace-branch">│&nbsp;&nbsp;│&nbsp;&nbsp;└──</span> food_type(beef, beheima) <span class="trace-leaf">[scenario]</span></div>
-              <div class="trace-line"><span class="trace-branch">│&nbsp;&nbsp;└──</span> <span class="atom-derived">mixture_has_chalav</span>(m1)</div>
-              <div class="trace-line"><span class="trace-branch">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──</span> contains(m1, cow_milk) <span class="trace-leaf">[scenario]</span></div>
-              <div class="trace-line"><span class="trace-branch">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──</span> food_type(cow_milk, chalav) <span class="trace-leaf">[scenario]</span></div>
-              <div class="trace-line"><span class="trace-branch">└──</span> cooking_method_of(m1, derech_bishul) <span class="trace-leaf">[scenario]</span></div>
-              <div>&nbsp;</div>
-              <div><span class="ok">✓ chain closed · all premises grounded</span></div>
+              <div class="term-cmd"><span class="prompt">$</span> <span class="cmd">mistaber explain</span> <span class="out">&lt;atom&gt;</span></div>
+              <div class="term-out">── derivation (xclingo) ─────────</div>
+<pre class="trace-block"><span class="trace-branch">*</span> <span class="atom-hl">asserts</span>(<span class="atom-world">ashk_mb</span>, <span class="atom-kind issur">issur</span>(achiila, m1, <span class="atom-madrega doraita">d_oraita</span>))
+  <span class="trace-meta">[<span class="rule-id">r_bb_beheima_achiila</span> · <span class="makor-ref">sa("yd:87:1")</span>]</span>
+<span class="trace-branch">├──</span> <span class="atom-derived">is_beheima_chalav_mixture</span>(m1)
+<span class="trace-branch">│  ├──</span> <span class="atom-derived">mixture_has_basar</span>(m1, beheima)
+<span class="trace-branch">│  │  ├──</span> contains(m1, beef) <span class="trace-leaf">[scenario]</span>
+<span class="trace-branch">│  │  └──</span> food_type(beef, beheima) <span class="trace-leaf">[scenario]</span>
+<span class="trace-branch">│  └──</span> <span class="atom-derived">mixture_has_chalav</span>(m1)
+<span class="trace-branch">│     ├──</span> contains(m1, cow_milk) <span class="trace-leaf">[scenario]</span>
+<span class="trace-branch">│     └──</span> food_type(cow_milk, chalav) <span class="trace-leaf">[scenario]</span>
+<span class="trace-branch">└──</span> cooking_method_of(m1, derech_bishul) <span class="trace-leaf">[scenario]</span></pre>
+              <div class="term-ok"><span class="ok">✓ chain closed · all premises grounded</span></div>
             </div>
           </div>
         </div>
