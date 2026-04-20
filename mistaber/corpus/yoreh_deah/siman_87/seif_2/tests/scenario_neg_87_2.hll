@@ -1,0 +1,51 @@
+% scenario_neg_87_2.hll — Negative/boundary tests for YD 87:2
+%
+% SA YD 87:2's d_oraita scope covers only the `beheima` food category.
+% chaya/of/dag + chalav must NOT derive is_beheima_chalav_mixture/1 or
+% basar_chalav_madrega(_, d_oraita) — they belong to seif 87:3 regimes.
+%
+% As in the positive file, all facts are category-level only.
+
+% === m2: food_type(X, chaya) + chalav ===
+% Expected: is_chaya_chalav_mixture(m2) present;
+%           is_beheima_chalav_mixture(m2) ABSENT;
+%           basar_chalav_madrega(m2, d_oraita) ABSENT.
+food(basar_chaya).
+food_type(basar_chaya, chaya).
+food(chalav_for_m2).
+food_type(chalav_for_m2, chalav).
+mixture(m2).
+contains(m2, basar_chaya).
+contains(m2, chalav_for_m2).
+
+% === m3: food_type(X, of) + chalav ===
+food(basar_of).
+food_type(basar_of, of).
+food(chalav_for_m3).
+food_type(chalav_for_m3, chalav).
+mixture(m3).
+contains(m3, basar_of).
+contains(m3, chalav_for_m3).
+
+% === m4: food_type(X, dag) + chalav ===
+% (Disputed further in 87:3: Mechaber sakana, Rema mutar.)
+food(basar_dag).
+food_type(basar_dag, dag).
+food(chalav_for_m4).
+food_type(chalav_for_m4, chalav).
+mixture(m4).
+contains(m4, basar_dag).
+contains(m4, chalav_for_m4).
+
+% === 87:2 boundary derivations (always present, from seif_2.hll) ===
+% bb_d_oraita_basar_scope(beheima)            — only beheima is IN
+% bb_d_oraita_excludes(chaya), ...(of), ...(dag) — these three are OUT
+
+@show(is_beheima_chalav_mixture/1)
+@show(is_chaya_chalav_mixture/1)
+@show(is_of_chalav_mixture/1)
+@show(is_dag_chalav_mixture/1)
+@show(basar_chalav_madrega/2)
+@show(bb_d_oraita_basar_scope/1)
+@show(bb_d_oraita_excludes/1)
+@show(asserts/2)

@@ -52,6 +52,8 @@ domain(minhag_topic, normative).
 domain(dispute_reason, normative).
 domain(chumra_basis, classification).
 domain(kashrut_status_type, classification).
+domain(beheima_species, classification).
+domain(hermeneutic_principle_type, meta).
 
 %% Sort descriptions
 %% sort_info(SortName, DomainType, Description)
@@ -98,6 +100,8 @@ sort_info(minhag_topic, normative, "Named minhag topic (e.g. fish_dairy_avoidanc
 sort_info(dispute_reason, normative, "Reason a historical basis is disputed").
 sort_info(chumra_basis, classification, "Basis class for a chumra (minhag vs ruling vs custom)").
 sort_info(kashrut_status_type, classification, "Kashrut purity of an animal species or food").
+sort_info(beheima_species, classification, "Kosher beheima species covered by the Torah term גדי per SA YD 87:2").
+sort_info(hermeneutic_principle_type, meta, "Classical hermeneutic principles justifying non-literal reading of Torah").
 
 %% Enumeration types
 %% enum_type(TypeName)
@@ -119,6 +123,8 @@ enum_type(waiting_mode_value).
 enum_type(cooking_method_type).
 enum_type(chumra_basis).
 enum_type(kashrut_status_type).
+enum_type(beheima_species).
+enum_type(hermeneutic_principle_type).
 
 %% Enumeration values
 %% enum_value(TypeName, Value)
@@ -214,6 +220,10 @@ enum_value(chumra_basis, chumra_beit_din).
 enum_value(chumra_basis, chumra_rav).
 enum_value(kashrut_status_type, tahor).
 enum_value(kashrut_status_type, tamei).
+enum_value(beheima_species, cow).
+enum_value(beheima_species, sheep).
+enum_value(beheima_species, goat).
+enum_value(hermeneutic_principle_type, dibber_hakatuv_bahoveh).
 
 %% Predicate definitions
 %% predicate_def(Name, Arity, CWA, Description)
@@ -508,6 +518,13 @@ predicate_def(is_beheima_substitute_mixture, 1, true, "Beheima meat + chalav-sub
 predicate_def(is_of_substitute_mixture, 1, true, "Of meat + chalav-substitute (no marker needed)").
 predicate_def(requires_maras_ayin_marker, 2, true, "Warning: mixture should carry a visible marker to avoid maras ayin (heter remains valid)").
 predicate_def(maras_ayin_precedent, 2, true, "Source precedent that the maras-ayin rule draws upon").
+predicate_def(is_beheima_species, 1, true, "Kosher beheima species per SA YD 87:2 expansion of 'גדי'").
+predicate_def(chalav_source_unrestricted, 1, true, "Chalav scope does not require species-match or mother-relation to basar (per SA YD 87:2)").
+predicate_def(hermeneutic_principle_applied, 2, true, "Hermeneutic principle applied to derive a rule").
+predicate_def(scope_expansion_source, 2, true, "Source attesting a scope-expansion rule").
+predicate_def(bb_d_oraita_basar_scope, 1, true, "Food category inside d_oraita basar scope of BB (87:2)").
+predicate_def(bb_d_oraita_chalav_scope, 1, true, "Food category inside d_oraita chalav scope of BB (87:2)").
+predicate_def(bb_d_oraita_excludes, 1, true, "Food category explicitly outside d_oraita BB scope (deferred to 87:3)").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -1060,6 +1077,15 @@ predicate_arg(requires_maras_ayin_marker, 1, mixture).
 predicate_arg(requires_maras_ayin_marker, 2, food_category).
 predicate_arg(maras_ayin_precedent, 1, mixture).
 predicate_arg(maras_ayin_precedent, 2, source_ref).
+predicate_arg(is_beheima_species, 1, beheima_species).
+predicate_arg(chalav_source_unrestricted, 1, food_category).
+predicate_arg(hermeneutic_principle_applied, 1, rule_id).
+predicate_arg(hermeneutic_principle_applied, 2, hermeneutic_principle_type).
+predicate_arg(scope_expansion_source, 1, rule_id).
+predicate_arg(scope_expansion_source, 2, source_ref).
+predicate_arg(bb_d_oraita_basar_scope, 1, food_category).
+predicate_arg(bb_d_oraita_chalav_scope, 1, food_category).
+predicate_arg(bb_d_oraita_excludes, 1, food_category).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1354,6 +1380,13 @@ predicate_hebrew(is_beheima_substitute_mixture, "תערובת_בהמה_תחלי�
 predicate_hebrew(is_of_substitute_mixture, "תערובת_עוף_תחליף_חלב").
 predicate_hebrew(requires_maras_ayin_marker, "דורש_סימן_מראית_עין").
 predicate_hebrew(maras_ayin_precedent, "תקדים_מראית_עין").
+predicate_hebrew(is_beheima_species, "מין_בהמה").
+predicate_hebrew(chalav_source_unrestricted, "מקור_חלב_לא_מוגבל").
+predicate_hebrew(hermeneutic_principle_applied, "כלל_דרש_חל").
+predicate_hebrew(scope_expansion_source, "מקור_הרחבת_תחום").
+predicate_hebrew(bb_d_oraita_basar_scope, "תחום_בשר_בב_דאורייתא").
+predicate_hebrew(bb_d_oraita_chalav_scope, "תחום_חלב_בב_דאורייתא").
+predicate_hebrew(bb_d_oraita_excludes, "חוץ_מתחום_בב_דאורייתא").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1588,3 +1621,5 @@ viz_hint(minhag_topic, sort, color, "#c4e0a5").
 viz_hint(dispute_reason, sort, color, "#c4e0a5").
 viz_hint(chumra_basis, sort, color, "#ffc").
 viz_hint(kashrut_status_type, sort, color, "#ffc").
+viz_hint(beheima_species, sort, color, "#ffc").
+viz_hint(hermeneutic_principle_type, sort, color, "#eee").

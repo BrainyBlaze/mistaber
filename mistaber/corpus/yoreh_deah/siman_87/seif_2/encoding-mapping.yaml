@@ -1,0 +1,170 @@
+reference: "YD:87:2"
+encoded_at: "2026-04-14T00:00:00Z"
+session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+hll_file: "mistaber/dsl/corpus/yd_87/seif_2.hll"
+compiled_file: "mistaber/ontology/corpus/yd_87/seif_2.lp"
+
+# Decision Traceability Matrix
+decisions_traceability:
+  - id: ED-87-2-001
+    type: event_identification
+    choice: "meta-rule scope-expansion"
+    hll_refs:
+      - file: mistaber/dsl/corpus/yd_87/seif_2.hll
+        line: 20
+        directive: "@encoding_note"
+      - file: mistaber/dsl/corpus/yd_87/seif_2.hll
+        line: 62
+        directive: "@encoding_note (hermeneutic principle)"
+    affected_predicates:
+      - scope_expansion_source/2
+      - hermeneutic_principle_applied/2
+
+  - id: ED-87-2-002
+    type: feature_selection
+    choice: "beheima_species enum + chalav_source_independent + hermeneutic metadata"
+    hll_refs:
+      - file: mistaber/dsl/corpus/yd_87/seif_2.hll
+        line: 39
+        directive: "@encoding_note (s1 beheima expansion)"
+      - file: mistaber/dsl/corpus/yd_87/seif_2.hll
+        line: 53
+        directive: "@encoding_note (s2 chalav expansion)"
+    affected_predicates:
+      - is_beheima_species/1
+      - chalav_source_unrestricted/1
+      - hermeneutic_principle_applied/2
+
+  - id: ED-87-2-003
+    type: category_assignment
+    choice: "definitional rule (no madrega on new atoms)"
+    hll_refs:
+      - file: mistaber/dsl/corpus/yd_87/seif_2.hll
+        line: 21
+        directive: "@encoding_note"
+    affected_predicates: []
+    note: "No @rule/@madrega blocks — widened scope inherits d_oraita from 87:1's r_bb_beheima_* rules"
+
+  - id: ED-87-2-004
+    type: boundary_case
+    choice: "INCLUDE beheima×any-chalav; EXCLUDE chaya/of/dag and tamei milk"
+    hll_refs:
+      - file: mistaber/dsl/corpus/yd_87/seif_2.hll
+        line: 39
+        directive: "@encoding_note"
+      - file: mistaber/dsl/corpus/yd_87/seif_2.hll
+        line: 53
+        directive: "@encoding_note"
+    affected_predicates:
+      - bb_d_oraita_basar_scope/1
+      - bb_d_oraita_chalav_scope/1
+      - bb_d_oraita_excludes/1
+
+# Statement → Rule mappings
+mappings:
+  - statement_id: s1
+    statement_text_he: "גדי לאו דוקא דהוא הדין שור שה ועז"
+    type: DEFINITIONAL_EXPANSION
+    predicates:
+      - is_beheima_species/1
+      - bb_d_oraita_basar_scope/1
+      - bb_d_oraita_excludes/1
+    facts_generated:
+      - "is_beheima_species(cow)."
+      - "is_beheima_species(sheep)."
+      - "is_beheima_species(goat)."
+      - "bb_d_oraita_basar_scope(beheima)."
+      - "bb_d_oraita_excludes(chaya)."
+      - "bb_d_oraita_excludes(of)."
+      - "bb_d_oraita_excludes(dag)."
+    world: base
+    sources:
+      - "gemara:chullin:113b:2"
+      - "rambam:ma:9:3"
+      - "sa:yd:87:2"
+
+  - statement_id: s2
+    statement_text_he: "ולא שנא בחלב אם לא שנא בחלב אחרת"
+    type: DEFINITIONAL_EXPANSION
+    predicates:
+      - chalav_source_unrestricted/1
+      - bb_d_oraita_chalav_scope/1
+    facts_generated:
+      - "chalav_source_unrestricted(chalav)."
+      - "bb_d_oraita_chalav_scope(chalav)."
+    world: base
+    sources:
+      - "gemara:chullin:114a"
+      - "beur_hagra:yd:87:4"
+      - "rambam:ma:9:3"
+      - "sa:yd:87:2"
+
+  - statement_id: s3
+    statement_text_he: "אלא שדבר הכתוב בהווה"
+    type: HERMENEUTIC_PRINCIPLE
+    predicates:
+      - hermeneutic_principle_applied/2
+    facts_generated:
+      - "hermeneutic_principle_applied(r_yd87_2_scope_expansion, dibber_hakatuv_bahoveh)."
+    world: base
+    sources:
+      - "sa:yd:87:2"
+      - "rambam:ma:9:3"
+    note: "Meta-principle, not an obligation"
+
+# New vocabulary introduced
+vocabulary_added:
+  sorts:
+    - name: beheima_species
+      domain: classification
+      description: "Kosher beheima species covered by Torah term גדי per SA YD 87:2"
+    - name: hermeneutic_principle_type
+      domain: meta
+      description: "Classical hermeneutic principles justifying non-literal Torah reading"
+  enums:
+    - sort: beheima_species
+      values: [cow, sheep, goat]
+    - sort: hermeneutic_principle_type
+      values: [dibber_hakatuv_bahoveh]
+  predicates:
+    - name: is_beheima_species
+      arity: 1
+      hebrew: "מין_בהמה"
+    - name: chalav_source_unrestricted
+      arity: 1
+      hebrew: "מקור_חלב_לא_מוגבל"
+    - name: hermeneutic_principle_applied
+      arity: 2
+      hebrew: "כלל_דרש_חל"
+    - name: scope_expansion_source
+      arity: 2
+      hebrew: "מקור_הרחבת_תחום"
+    - name: bb_d_oraita_basar_scope
+      arity: 1
+      hebrew: "תחום_בשר_בב_דאורייתא"
+    - name: bb_d_oraita_chalav_scope
+      arity: 1
+      hebrew: "תחום_חלב_בב_דאורייתא"
+    - name: bb_d_oraita_excludes
+      arity: 1
+      hebrew: "חוץ_מתחום_בב_דאורייתא"
+
+# Rule IDs
+rule_ids:
+  - id: r_yd87_2_scope_expansion
+    type: meta-rule
+    madrega: null
+    scope: base
+    sources_count: 9
+
+machloket: []
+
+stats:
+  total_facts: 19
+  predicates_new: 7
+  sorts_new: 2
+  enums_new: 2
+  madrega_rules: 0
+  asserts_rules: 0
+  override_rules: 0
+  worlds: [base]

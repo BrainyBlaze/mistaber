@@ -77,6 +77,7 @@ class BuildPipeline:
         meta_lp_path: Optional[Path] = None,
         verbose: bool = True,
         skip_type_check: bool = False,
+        project_root: Optional[Path] = None,
     ):
         """Initialize build pipeline.
 
@@ -88,6 +89,11 @@ class BuildPipeline:
             verbose: Print progress messages to stderr
             skip_type_check: If True, skip type checking for ALL files.
                 If False, type checking is still skipped for SKIP_TYPE_CHECK_LAYERS.
+            project_root: Root of the repo used to record repo-relative
+                source_file paths in base.yaml. Defaults to dsl_root.parent.parent
+                (i.e. the directory containing `mistaber/`), which is the repo
+                root in the standard layout. Storing paths relative to this root
+                keeps base.yaml / meta.lp portable across worktrees and machines.
         """
         self.dsl_root = dsl_root
         self.ontology_root = ontology_root
@@ -95,6 +101,20 @@ class BuildPipeline:
         self.meta_lp_path = meta_lp_path or (ontology_root / "meta.lp")
         self.verbose = verbose
         self.skip_type_check = skip_type_check
+        self.project_root = project_root or dsl_root.parent.parent
+
+    def _hll_source_key(self, hll_path: Path) -> str:
+        """Return a repo-relative, POSIX-style key for a .hll path.
+
+        Used as the `source_file` value stored in base.yaml / meta.lp so that
+        provenance records are portable and don't leak session / worktree paths.
+        Falls back to the absolute path if the file lives outside project_root.
+        """
+        try:
+            rel = hll_path.resolve().relative_to(self.project_root.resolve())
+            return rel.as_posix()
+        except ValueError:
+            return hll_path.as_posix()
 
     def _log(self, msg: str) -> None:
         if self.verbose:
@@ -191,17 +211,12 @@ class BuildPipeline:
         manifest = BuildManifest()
         parsed_sources: Dict[Path, str] = {}
 
-        repo_root = self.dsl_root.parent.parent
         for hll_path in hll_files:
             try:
                 source = hll_path.read_text(encoding="utf-8")
                 parsed_sources[hll_path] = source
                 ast = parse_hll(source)
-                try:
-                    rel_path = str(hll_path.relative_to(repo_root))
-                except ValueError:
-                    rel_path = str(hll_path)
-                manifest.add_from_parse_result(ast, rel_path)
+                manifest.add_from_parse_result(ast, self._hll_source_key(hll_path))
             except (CompileError, BuildManifestError) as e:
                 result.errors.append(f"{hll_path}: {e}")
             except Exception as e:

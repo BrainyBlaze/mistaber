@@ -9,8 +9,13 @@
 # - Validation status
 # - Encoding date
 
+<<<<<<< HEAD
+version: "1.0"
+last_updated: "2026-04-14"
+=======
 version: '1.0'
 last_updated: '2026-04-20'
+>>>>>>> 3fe3515b3ed853b4453627bc9d631d9ee00a56d3
 
 encoded_seifim:
   yd_87:
@@ -19,6 +24,41 @@ encoded_seifim:
     status: partial
     seifim:
       base:
+<<<<<<< HEAD
+        file: "yd_87/base.lp"
+        description: "Base definitions for basar bechalav categories"
+        encoded_date: "2026-01-15"
+      seif_2:
+        file: "yd_87/seif_2.lp"
+        base_file: "yd_87/base.lp"
+        description: "Scope expansion of 'kid' and 'mother's milk' in basar bechalav (meta-rule)"
+        rules_count: 19
+        makor_count: 9
+        worlds: ["base"]
+        validation_status: passed
+        tests_passed: 15
+        tests_total: 15
+        encoded_date: "2026-04-14"
+        session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+        key_rulings:
+          - "'גדי' expands to any kosher beheima (cow, sheep, goat)"
+          - "'חלב אמו' expands to any chalav (no species-match / no mother-relation)"
+          - "Justified by 'דבר הכתוב בהווה' — the verse speaks of the common case"
+          - "chaya/of/dag are OUTSIDE d_oraita BB scope (→ 87:3 d_rabanan regime)"
+        machloket: []
+        encoding_decisions:
+          total: 4
+          definitive: 4
+          probable: 0
+          debatable: 0
+        semantic_role: "metadata-only (Option A per Phase 3 review); base.hll absorbs the widening, seif_2 provides auditable provenance and scope declarations"
+        artifacts:
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_2/corpus-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_2/encoding-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_2/validation-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_2/review-package.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_2/encoding-decisions.yaml"
+=======
         file: yd_87/base.lp
         description: Base definitions for basar bechalav categories
         encoded_date: '2026-01-15'
@@ -67,6 +107,7 @@ encoded_seifim:
         encoded_date: '2026-04-20'
         encoding_decisions: 5
         revisions: 3
+>>>>>>> 3fe3515b3ed853b4453627bc9d631d9ee00a56d3
 
   # Yoreh De'ah Siman 89: Waiting Between Meat and Dairy
   yd_89:
@@ -107,6 +148,28 @@ encoded_seifim:
         - .mistaber-artifacts/review-package-YD-89-1.md
 progress:
   total_simanim_started: 2
+<<<<<<< HEAD
+  total_seifim_encoded: 3  # YD 89:1 + YD 87:base + YD 87:2
+  total_rules: 31  # YD 89:1 (12) + YD 87:2 (19)
+  total_makor: 34  # YD 89:1 (25) + YD 87:2 (9)
+
+# Next targets (suggested)
+next_targets:
+  - ref: "YD 87:3"
+    topic: "Chaya/of d_rabanan, dag machloket (Mechaber sakana vs Rema mutar)"
+    priority: high
+    notes: "Directly consumes bb_d_oraita_excludes/1 from YD 87:2"
+
+  - ref: "YD 89:2"
+    topic: "Eating meat after dairy (reverse direction)"
+    priority: high
+    notes: "Natural continuation of YD 89:1"
+
+  - ref: "YD 89:3"
+    topic: "Hard cheese requiring waiting"
+    priority: medium
+    notes: "Machloket about aged cheese"
+=======
   total_seifim_encoded: 3
   total_rules: 53
 next_targets:
@@ -122,3 +185,4 @@ next_targets:
   topic: Beheima details
   priority: medium
   notes: Expand YD 87 base
+>>>>>>> 3fe3515b3ed853b4453627bc9d631d9ee00a56d3

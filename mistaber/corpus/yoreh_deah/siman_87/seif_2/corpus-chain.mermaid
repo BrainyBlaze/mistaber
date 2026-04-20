@@ -1,0 +1,29 @@
+graph TD
+    SA["SA YD 87:2<br/>גדי לאו דוקא"]
+    TUR["Tur YD 87 (intro)<br/>parallel language"]
+    RAMBAM["Rambam MA 9:3<br/>codification"]
+    GEM_MEAT["Gemara Chullin 113b:2<br/>'כל מקום שנאמר גדי סתם...'"]
+    GEM_MILK["Gemara Chullin 114a<br/>(cited by Beur HaGra)"]
+    MISH["Mishnah Chullin 8:1<br/>'כל הבשר אסור לבשל בחלב'"]
+    TORAH1["Torah — Shemot 23:19<br/>לא תבשל גדי בחלב אמו"]
+    TORAH2["Torah — Shemot 34:26<br/>parallel verse"]
+    TORAH3["Torah — Devarim 14:21<br/>parallel verse"]
+    GEN["Torah — Bereishit 27:16<br/>'ערות גדיי העזים'<br/>(proof-text for non-specificity)"]
+
+    SA --> TUR
+    TUR --> RAMBAM
+    RAMBAM --> GEM_MEAT
+    RAMBAM --> GEM_MILK
+    GEM_MEAT --> MISH
+    GEM_MEAT -. "derashah" .-> GEN
+    GEM_MILK --> MISH
+    MISH --> TORAH1
+    MISH -. "parallels" .-> TORAH2
+    MISH -. "parallels" .-> TORAH3
+
+    classDef primary fill:#fff4e6,stroke:#e67e22
+    classDef gemara fill:#e8f4f8,stroke:#3498db
+    classDef torah fill:#fef5e7,stroke:#d4ac0d
+    class SA,TUR,RAMBAM primary
+    class GEM_MEAT,GEM_MILK,MISH gemara
+    class TORAH1,TORAH2,TORAH3,GEN torah

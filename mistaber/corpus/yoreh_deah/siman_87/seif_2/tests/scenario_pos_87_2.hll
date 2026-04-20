@@ -1,0 +1,53 @@
+% scenario_pos_87_2.hll — Positive tests for YD 87:2 scope expansion
+%
+% SA YD 87:2 widens d_oraita BB scope at the CATEGORY level:
+%   - basar = any food with food_type(X, beheima)  — no species requirement (s1)
+%   - chalav = any food with food_type(X, chalav)  — no mother-relation (s2)
+%
+% These scenarios therefore use ONLY category-level facts. That is what
+% 87:2 asserts is sufficient.
+
+% === Scenario A: 'mother's milk' pairing (same conceptual source) ===
+food(basar_a).
+food_type(basar_a, beheima).
+food(chalav_a).
+food_type(chalav_a, chalav).
+mixture(m_mother).
+contains(m_mother, basar_a).
+contains(m_mother, chalav_a).
+
+% === Scenario B: 'other milk' pairing (different conceptual source) ===
+% s2 parity: this must derive d_oraita BB identically to Scenario A,
+% because 87:2 explicitly negates the mother-relation requirement.
+food(basar_b).
+food_type(basar_b, beheima).
+food(chalav_c).
+food_type(chalav_c, chalav).
+mixture(m_other).
+contains(m_other, basar_b).
+contains(m_other, chalav_c).
+
+% Expected derivations (BOTH mixtures):
+%   is_beheima_chalav_mixture(m_mother), is_beheima_chalav_mixture(m_other)
+%   basar_chalav_madrega(m_mother, d_oraita), basar_chalav_madrega(m_other, d_oraita)
+%   asserts(mechaber, issur(achiila, m_*, d_oraita))  ×2
+%   asserts(mechaber, issur(bishul,  m_*, d_oraita))  ×2
+%   asserts(mechaber, issur(hanaah,  m_*, d_oraita))  ×2
+
+% === 87:2 declarative facts (derivable without scenario facts) ===
+%   is_beheima_species(cow), is_beheima_species(sheep), is_beheima_species(goat)
+%   bb_d_oraita_basar_scope(beheima)
+%   bb_d_oraita_chalav_scope(chalav)
+%   chalav_source_unrestricted(chalav)
+%   bb_d_oraita_excludes(chaya), bb_d_oraita_excludes(of), bb_d_oraita_excludes(dag)
+%   hermeneutic_principle_applied(r_yd87_2_scope_expansion, dibber_hakatuv_bahoveh)
+
+@show(is_beheima_chalav_mixture/1)
+@show(basar_chalav_madrega/2)
+@show(asserts/2)
+@show(is_beheima_species/1)
+@show(bb_d_oraita_basar_scope/1)
+@show(bb_d_oraita_chalav_scope/1)
+@show(chalav_source_unrestricted/1)
+@show(bb_d_oraita_excludes/1)
+@show(hermeneutic_principle_applied/2)
