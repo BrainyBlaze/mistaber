@@ -267,12 +267,21 @@ async def build_session_env(
     async with AsyncSessionLocal() as db:
         plaintext, _ = await session_api_key_service.mint(db, session_id=session_id, ttl=None)
 
-    return {
+    env: dict[str, str] = {
         "MISTABER_SESSION_ID": session_id,
         "MISTABER_API_KEY": plaintext,
         "MISTABER_API_BASE": os.environ.get("MISTABER_API_BASE", "http://localhost:8001"),
         "WORKTREE_PATH": worktree_path or "",
     }
+    # Explicitly propagate Claude OAuth token into the spawned agent's env.
+    # terminal_manager.create_attach copies os.environ first, but being
+    # explicit here protects against any future refactor that tightens the
+    # env scope. The CLI honors CLAUDE_CODE_OAUTH_TOKEN as a non-interactive
+    # auth path.
+    oauth = os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("CLAUDE_TOKEN")
+    if oauth:
+        env["CLAUDE_CODE_OAUTH_TOKEN"] = oauth
+    return env
 
 
 @app.websocket("/ws/terminal/{session_id}")
