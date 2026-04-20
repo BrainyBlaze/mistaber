@@ -1,10 +1,13 @@
 # dashboard/backend/tests/unit/test_audit_wiring.py
 """Verify every decorated git_service function emits an audit row."""
 
+import asyncio
+
 import pytest
+from sqlalchemy import select
+
 from app.db.models import GitOperationLog
 from app.services import git_service
-from sqlalchemy import select
 
 
 @pytest.mark.asyncio
@@ -29,6 +32,9 @@ async def test_create_worktree_emits_audit_row(
     except Exception:
         # Downstream may throw due to file operations; audit must still be recorded.
         pass
+    # Sync wrapper schedules audit write on the current loop; yield to flush.
+    await asyncio.sleep(0)
+    await asyncio.sleep(0)
 
     async with AsyncSessionLocal() as db:
         rows = (
@@ -61,6 +67,8 @@ async def test_delete_remote_branch_emits_audit_row(
         lambda args, cwd: (True, "", ""),
     )
     git_service.delete_remote_branch("session/u/s")
+    await asyncio.sleep(0)
+    await asyncio.sleep(0)
 
     async with AsyncSessionLocal() as db:
         rows = (

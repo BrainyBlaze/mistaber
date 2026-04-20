@@ -35,7 +35,6 @@ import asyncio
 import functools
 import inspect
 import logging
-import threading
 import time
 from typing import Any, Callable
 
@@ -101,22 +100,31 @@ def _run_record_sync(
 ) -> None:
     """Flush an audit row from a synchronous context.
 
-    We always offload to a short-lived thread and join — the row is
-    visible immediately after the sync wrapper returns. We never call
-    `asyncio.run` on the caller's thread because it clears that thread's
-    event-loop policy on exit, which pollutes any session-scoped
-    `event_loop` fixture (e.g. pytest-asyncio) or other code relying on
-    the default-loop binding. Running inside a fresh thread isolates the
-    loop lifecycle completely.
+    When invoked from inside a FastAPI async request (or any async
+    coroutine calling a decorated sync function), we schedule the async
+    recorder on the CURRENT running loop via `loop.create_task` and
+    return immediately. The audit row lands after the caller's `await`
+    yields. This is essential because `AsyncSessionLocal` is bound to
+    the main loop's asyncpg pool — opening a second loop on a worker
+    thread and trying to reuse that pool triggers asyncpg's "another
+    operation is in progress" error (connections are loop-bound).
+
+    When there's no running loop (pure sync context, e.g. a CLI tool),
+    we log-and-skip the DB write. The wrapped operation has already run
+    successfully from the caller's perspective; losing the audit row is
+    preferable to blocking or failing.
     """
     coro_args = (session_id, branch_name, operation, outcome, duration_ms, error)
-    thread = threading.Thread(
-        target=lambda: asyncio.run(_record(*coro_args)),
-        name="git-audit-writer",
-        daemon=True,
-    )
-    thread.start()
-    thread.join()
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        logger.info(
+            "git_audit: no running loop; skipping DB write for %s", operation
+        )
+        return
+    # Fire-and-forget on the caller's loop. The audit uses that loop's
+    # own asyncpg pool, avoiding cross-loop connection issues.
+    loop.create_task(_record(*coro_args))
 
 
 def audit_git_op(operation: str) -> Callable:
