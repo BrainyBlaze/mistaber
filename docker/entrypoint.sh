@@ -226,6 +226,34 @@ restore_worktrees() {
         fi
     done
 
+    # Refresh every worktree's .mcp.json from the canonical /app/.mcp.json so
+    # agent sessions always see the current MCP server manifest — including
+    # recent additions (e.g. the `mistaber` stdio server) that landed on main
+    # AFTER the session branch was originally created.
+    #
+    # Without this, the three restoration paths leave stale `.mcp.json`:
+    #   • in-place admin reconstruction — volume file untouched
+    #   • `git worktree add` from origin/session/* — tree contains whatever
+    #     was committed when the branch was cut, which may pre-date
+    #     `/app/.mcp.json`'s current contents
+    #   • persistent-volume survivors (no admin entry on boot) — same
+    #
+    # The copy happens AFTER the restore loop so it covers every worktree
+    # shape: newly-added, reconstructed-in-place, or long-lived.
+    if [ -f "$app_dir/.mcp.json" ]; then
+        local refreshed=0
+        shopt -s nullglob
+        for wt in "$worktrees_base"/*/*/; do
+            [ -d "$wt" ] || continue
+            cp "$app_dir/.mcp.json" "${wt}.mcp.json"
+            refreshed=$((refreshed + 1))
+        done
+        shopt -u nullglob
+        if [ "$refreshed" -gt 0 ]; then
+            echo "Refreshed .mcp.json in $refreshed worktree(s) from $app_dir/.mcp.json"
+        fi
+    fi
+
     flock -u 200
 
     if [ "$restored" -gt 0 ]; then
