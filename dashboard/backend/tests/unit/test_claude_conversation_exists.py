@@ -8,7 +8,6 @@ point at conversation JSONLs that no longer exist. Attempting
 and the PTY never reaches the prompt. Before launching, we check whether
 the conversation file is actually on disk."""
 
-
 import pytest
 
 
