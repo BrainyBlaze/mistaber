@@ -60,6 +60,20 @@ jobs:
             /tmp/deploy.env "root@${DEPLOY_HOST}:${DEPLOY_DIR}/.env"
           rm -f /tmp/deploy.env
 
+      - name: Pull latest code on server
+        env:
+          GH_TOKEN: ${{ secrets.GH_DEPLOY_TOKEN }}
+        run: |
+          ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "root@${DEPLOY_HOST}" bash -s "$GH_TOKEN" << 'PULL'
+          set -e
+          TOKEN="$1"
+          cd /opt/mistaber
+          git remote set-url origin "https://x-access-token:${TOKEN}@github.com/BrainyBlaze/mistaber.git"
+          git fetch origin main
+          git reset --hard origin/main
+          git remote set-url origin https://github.com/BrainyBlaze/mistaber.git
+          PULL
+
       - name: Pre-deploy drain (backup active session branches)
         run: |
           ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "root@${DEPLOY_HOST}" bash << 'DRAIN'
@@ -71,29 +85,21 @@ jobs:
             exit 0
           fi
 
-          # Copy the drain script into the container and execute it. On non-zero
-          # exit the SSH command fails and the workflow stops before teardown.
+          # Script is now on-disk (pulled in previous step) but the running
+          # container still has the OLD image. Copy the fresh drain script
+          # into the running container and execute it. On non-zero exit the
+          # SSH command fails and the workflow stops before teardown.
           docker compose cp ./scripts/drain-session-branches.sh backend:/tmp/drain.sh
           docker compose exec -T backend bash /tmp/drain.sh /app
           DRAIN
 
       - name: Deploy
-        env:
-          GH_TOKEN: ${{ secrets.GH_DEPLOY_TOKEN }}
         run: |
-          ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "root@${DEPLOY_HOST}" bash -s "$GH_TOKEN" << 'DEPLOY'
+          ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "root@${DEPLOY_HOST}" bash << 'DEPLOY'
           set -e
-          TOKEN="$1"
-
           cd /opt/mistaber
 
-          # Pull latest code
-          git remote set-url origin "https://x-access-token:${TOKEN}@github.com/BrainyBlaze/mistaber.git"
-          git fetch origin main
-          git reset --hard origin/main
-          git remote set-url origin https://github.com/BrainyBlaze/mistaber.git
-
-          # Build and start containers
+          # Build and start containers (code was pulled before drain).
           docker compose up -d --build --remove-orphans
 
           # Wait for services to start
