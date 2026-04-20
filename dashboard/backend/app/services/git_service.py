@@ -397,7 +397,8 @@ def merge_branch_into_main(branch_name: str) -> Tuple[bool, Optional[str]]:
             return False, f"checkout main failed: {err}"
 
         ok, _, err = _run_git_command(
-            ["merge", "--ff-only", "origin/main"], cwd=repo,
+            ["merge", "--ff-only", "origin/main"],
+            cwd=repo,
         )
         if not ok:
             return False, f"fast-forward of main failed: {err}"
@@ -421,11 +422,9 @@ def merge_branch_into_main(branch_name: str) -> Tuple[bool, Optional[str]]:
         # Remote-advance race: rewind merge, back off, retry.
         _run_git_command(["reset", "--hard", "origin/main"], cwd=repo)
         if attempt < MAX_ATTEMPTS:
-            time.sleep(2 ** attempt)
+            time.sleep(2**attempt)
 
-    raise MergePushExhaustedError(
-        f"push of {branch_name} into main rejected {MAX_ATTEMPTS} times"
-    )
+    raise MergePushExhaustedError(f"push of {branch_name} into main rejected {MAX_ATTEMPTS} times")
 
 
 @audit_git_op("delete_remote_branch")

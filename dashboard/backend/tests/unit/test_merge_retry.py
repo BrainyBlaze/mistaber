@@ -1,12 +1,14 @@
 # dashboard/backend/tests/unit/test_merge_retry.py
 """Retry + backoff + conflict-error semantics for merge_branch_into_main."""
-import pytest
 
+import pytest
 from app.services import git_service
 
 
 def test_retries_up_to_three_times_on_remote_advance(
-    test_engine, mock_async_session_local, monkeypatch,
+    test_engine,
+    mock_async_session_local,
+    monkeypatch,
 ):
     calls = {"push": 0}
 
@@ -29,7 +31,9 @@ def test_retries_up_to_three_times_on_remote_advance(
 
 
 def test_raises_merge_conflict_error(
-    test_engine, mock_async_session_local, monkeypatch,
+    test_engine,
+    mock_async_session_local,
+    monkeypatch,
 ):
     def fake_run(args, cwd):
         if args[:2] == ["merge", "--no-ff"]:
@@ -44,7 +48,9 @@ def test_raises_merge_conflict_error(
 
 
 def test_raises_exhaustion_after_three_push_failures(
-    test_engine, mock_async_session_local, monkeypatch,
+    test_engine,
+    mock_async_session_local,
+    monkeypatch,
 ):
     def fake_run(args, cwd):
         if args[:2] == ["push", "origin"]:

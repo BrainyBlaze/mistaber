@@ -82,6 +82,7 @@ async def reap_stale_branches() -> None:
         stale = list(result.scalars())
 
     for session in stale:
+        assert session.branch_name is not None  # narrowed by query filter
         try:
             _archive_and_delete_branch(session.branch_name)
         except Exception as e:  # noqa: BLE001
