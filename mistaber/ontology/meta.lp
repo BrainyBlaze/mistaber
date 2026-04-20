@@ -1376,6 +1376,7 @@ world_parent(ashk_ah, rema).
 world_parent(ashk_ah, gra).
 world_def(ashk_mb).
 world_parent(ashk_mb, rema).
+world_def(base).
 world_def(gra).
 world_parent(gra, base).
 world_def(mechaber).
