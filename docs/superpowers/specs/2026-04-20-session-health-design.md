@@ -65,9 +65,13 @@ Root-cause chain:
 
 ## 3. Architecture
 
-### 3.1 Core invariant
+### 3.1 Core invariants
 
-> *For every row in the `sessions` table, either: (a) `deleted_at IS NOT NULL`, OR (b) the session is recoverable — either its worktree exists on disk, or its branch exists on origin, or both. Reconciliation moves sessions toward this invariant; it never violates it by hard-deleting.*
+> **I1 (No silent data loss).** Reconciliation code paths never call `db.delete()` on a session row, never set `deleted_at` on a session row, and never drop a local or remote branch that is still referenced by any non-soft-deleted session. The only path that sets `deleted_at` is an explicit user action — the `deleteSession` mutation, triggered either by the "Delete" button on a live session or by the "Archive" button on an `unrecoverable` session. The branch-TTL reaper (§7.1) deletes git branches referenced by already-soft-deleted rows; it does not itself set `deleted_at` or remove DB rows.
+>
+> **I2 (Health reflects physical reality).** For every row with `deleted_at IS NULL`, the `health` column is one of `{healthy, stale, missing_worktree, missing_branch, unrecoverable}` and accurately reflects the on-disk / remote state as of `last_health_check`. `unrecoverable` rows stay visible (grayed out in the UI) so the user can consciously choose to archive them.
+>
+> **I3 (Soft-delete is final for active visibility).** `deleted_at IS NOT NULL` implies `health = 'deleted'` and the row is excluded from the default sessions list. Physical cleanup of its worktree and remote branch happens asynchronously (§6.2) and is idempotent; the row itself persists for audit until the reaper (§7.1) archives it.
 
 ### 3.2 Diagram
 
@@ -295,9 +299,7 @@ This makes the rule deterministic from existing schema — no extra column neede
 
 ### 6.3 `finalize-commit.py` transaction
 
-**Correction from review:** the naïve `git stash push -u` model is destructive — the script's Phase B (`_organize_files` at `finalize-commit.py:199`) reads the encoding `.hll` file in place, and stashing untracked content on entry makes that file disappear during the run.
-
-The correct model uses **`git stash create`**, which produces a snapshot commit SHA without modifying the working tree or the stash stack. The working tree stays live during the script; on exception, we reset to the pre-script HEAD and then apply the snapshot to rematerialize the pre-script uncommitted state.
+**Correction from review:** `git stash create` does NOT capture untracked files — verified empirically (documented in `git-stash(1)` but easy to miss). That breaks rollback for the seif `.hll` files, which are untracked when Phase B runs. The correct primitive is `git stash push -u` (captures tracked + untracked) followed *immediately* by `git stash apply --index` (re-materializes the working tree so Phase B's `encoding_file.exists()` check still succeeds). The stash ref holds the restorable snapshot; on exception we reset HEAD, clean untracked, then re-apply the snapshot to restore the exact pre-script state.
 
 New `git_worktree_transaction(worktree_path)` context manager in `marketplace/plugins/mistaber-skills/skills/commit/scripts/finalize-commit.py`:
 
@@ -308,48 +310,68 @@ from pathlib import Path
 
 @contextmanager
 def git_worktree_transaction(worktree_path: Path):
-    """Non-destructive transaction: snapshot via `git stash create`, leave
-    the working tree untouched during the body, restore on exception only.
+    """Transactional wrapper using `git stash push -u` + immediate
+    `git stash apply --index` to capture a restorable snapshot of tracked
+    AND untracked state while keeping the working tree live for the body.
 
-    The script's Phase B reads the encoding .hll file from the live worktree.
-    Any approach that MOVES it out during the run (like `git stash push -u`)
-    breaks Phase B's file-existence check. `git stash create` solves this:
-    it writes a commit object + returns its SHA, without touching HEAD, the
-    index, the working tree, or the stash ref stack.
+    On success: drop the stash entry.
+    On exception: reset HEAD, clean untracked (to strip anything the
+    script created), then apply the stash to restore the exact pre-script
+    state (tracked + untracked + index).
     """
-    # Capture HEAD and a restorable snapshot of the pre-script state.
-    head = subprocess.check_output(
-        ["git", "-C", str(worktree_path), "rev-parse", "HEAD"], text=True,
-    ).strip()
-    snapshot = subprocess.check_output(
-        ["git", "-C", str(worktree_path), "stash", "create"], text=True,
-    ).strip()
-    # snapshot is empty string if there was nothing to stash (clean worktree).
+    def run(*args):
+        subprocess.run(
+            ["git", "-C", str(worktree_path), *args],
+            check=True,
+        )
+
+    def run_out(*args):
+        return subprocess.check_output(
+            ["git", "-C", str(worktree_path), *args], text=True,
+        ).strip()
+
+    head = run_out("rev-parse", "HEAD")
+
+    # Snapshot tracked + untracked. Tag with a unique message so we can
+    # identify + drop our own entry even if something else stashes.
+    stash_msg = "finalize-commit-rollback"
+    push = subprocess.run(
+        ["git", "-C", str(worktree_path), "stash", "push", "-u", "-m", stash_msg],
+        capture_output=True, text=True,
+    )
+    # `stash push` exits 0 with "No local changes to save" when clean.
+    stashed = push.returncode == 0 and "No local changes to save" not in push.stdout
+    if push.returncode != 0:
+        raise RuntimeError(f"stash push failed: {push.stderr}")
+
+    if stashed:
+        # Immediately rematerialize into the working tree + index so Phase B
+        # can read the live encoding .hll file. The stash ref remains.
+        run("stash", "apply", "--index")
 
     try:
         yield
-        # On success: nothing to roll back. The snapshot commit is dangling
-        # and will be reaped by git gc. No cleanup needed.
+        # Success: drop our snapshot.
+        if stashed:
+            run("stash", "drop")
     except Exception:
-        # Roll back any commits the script made.
-        subprocess.run(
-            ["git", "-C", str(worktree_path), "reset", "--hard", head],
-            check=True,
-        )
-        # Re-materialize the pre-script uncommitted state, if any.
-        if snapshot:
-            subprocess.run(
-                ["git", "-C", str(worktree_path), "stash", "apply", snapshot],
-                check=True,
-            )
+        # Reset tracked state to pre-script HEAD.
+        run("reset", "--hard", head)
+        # Strip any untracked files/dirs the script created.
+        run("clean", "-fd")
+        # Re-materialize the original untracked + index.
+        if stashed:
+            run("stash", "apply", "--index")
+            run("stash", "drop")
         raise
 ```
 
 **What this covers and what it doesn't:**
 
 - ✓ Rolls back any commits the script made (`_do_commit`)
-- ✓ Restores pre-script index + untracked .hll file + any other dirty content
-- ✓ Working tree files stay live and readable throughout the body — Phase B's `encoding_file.exists()` check works
+- ✓ Restores pre-script index + untracked `.hll` file + any other dirty content
+- ✓ Working tree files stay live and readable throughout the body — Phase B's `encoding_file.exists()` check works (verified in shell: `stash push -u` + immediate `stash apply --index` leaves the untracked file on disk)
+- ✓ On rollback, `clean -fd` strips script-created untracked, then `stash apply --index` restores only pre-script untracked — verified end-to-end
 - ✗ Does NOT roll back filesystem operations OUTSIDE the git repo (e.g., `_archive_session` copying artifacts to `mistaber/corpus/yoreh_deah/...`, or `_update_corpus_manifest` editing a YAML). Those mutations live on the filesystem but aren't git-tracked at the time of copy.
 - ✗ Does NOT roll back remote-side effects (no `git push` runs inside `finalize-commit.py` today, so this is moot; if that changes, the transaction boundary needs reconsideration)
 
@@ -402,15 +424,15 @@ Alembic migration (4 new columns + `git_operations_log`). `_with_session_lock` p
 
 ### PR #2 — Lossless redeploy
 
-deploy.yml drain rewrite. entrypoint.sh flock + fatal fetch. cleanup_orphaned_sessions rewritten for soft-delete. Shell test fixtures. **First user-visible change:** deploys may now fail loudly. Soak in production before PR #3.
+`deploy.yml` drain rewrite (retry + tar + abort). `entrypoint.sh` flock + fatal fetch. `cleanup_orphaned_sessions` rewritten to never hard-delete and to never set `deleted_at` — it computes `health` only (per invariant I1). Shell test fixtures for drain-fail and fetch-fail paths. **First user-visible change:** deploys may now fail loudly. Soak in production before PR #3.
 
 ### PR #3 — UI + two-phase delete + finalize-commit transaction
 
-GraphQL Session type additions + sessions filter + admin routes. Frontend per-state UX + Restore affordances + terminal modal. delete_session two-phase. session_cleanup.py worker. finalize-commit.py transaction wrapper. **Largest PR.**
+GraphQL `Session` type additions (`health`, `health_detail`, `last_health_check`, `deleted_at`, `deletion_reason`), default `deleted_at IS NULL` filter on sessions-list, plus owner-scoped `my_deleted_sessions` query and `restore_deleted_session` mutation (no admin role introduced). Frontend per-state UX + Restore affordances + terminal-missing-worktree modal. `delete_session` two-phase (sync soft-delete + background worker). `session_cleanup.py` worker with exponential backoff. `finalize-commit.py` transaction wrapper (§6.3). **Largest PR.**
 
 ### PR #4 — Reaper + audit log wiring + merge retry
 
-Apply `@audit_git_op` to existing `git_service` functions. `branch_reaper.py` + startup hook. `merge_branch_into_main` retry/backoff. Admin `session_git_audit` GraphQL field. Lowest-risk polish PR.
+Apply `@audit_git_op` to existing `git_service` functions (one row per call, written in the decorator's `finally`). `branch_reaper.py` + fire-and-forget startup hook. `merge_branch_into_main` retry/backoff with rebase-on-remote-advance. Owner-scoped `session_git_audit(session_id)` GraphQL field. Lowest-risk polish PR.
 
 ---
 
@@ -419,7 +441,7 @@ Apply `@audit_git_op` to existing `git_service` functions. `branch_reaper.py` + 
 - [ ] Pre-deploy drain push failure aborts CI with a clear error + tarball backup; containers are never torn down while local-only session branches exist.
 - [ ] `docker compose restart` with a healthy deploy does not re-run `claude setup-token` (regression from prior scope).
 - [ ] `restore_worktrees` fatally exits if `git fetch origin` fails — no silent skip.
-- [ ] `cleanup_orphaned_sessions` never calls `db.delete()`. Every row with `deleted_at IS NULL` maps to a recoverable session.
+- [ ] `cleanup_orphaned_sessions` never calls `db.delete()` and never sets `deleted_at`. Every row with `deleted_at IS NULL` has an accurate `health` value in `{healthy, stale, missing_worktree, missing_branch, unrecoverable}`; `unrecoverable` rows remain visible (grayed out) per I2.
 - [ ] GraphQL `Session.health` returns the correct enum for every observable state (6 fixtures cover all states).
 - [ ] Session list in the frontend hides `deleted_at IS NOT NULL` rows by default; owner-scoped `my_deleted_sessions` resolver exists for audit.
 - [ ] Terminal WebSocket does NOT silently fall back to `/app` when worktree is missing; returns structured error and closes with 4011.
