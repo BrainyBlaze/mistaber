@@ -116,7 +116,8 @@ Root-cause chain:
 ┌────────────────────────────────────────────────────────────────────┤
 │ FastAPI startup: cleanup_orphaned_sessions                         │
 │   never calls db.delete. computes health, sets flags.              │
-│   missing_both → sets deleted_at (soft-delete) + deletion_reason   │
+│   missing_both → sets health=unrecoverable (STAYS visible;          │
+│                   deleted_at NOT set — user manually archives)      │
 │                                                                    │
 │ FastAPI startup: resume_pending_cleanups                           │
 │   enqueue cleanup worker for any soft-deleted row whose physical   │
@@ -161,8 +162,8 @@ CREATE INDEX ix_git_operations_log_session
 | `stale` | worktree exists but behind remote | yellow / "Sync" button highlighted |
 | `missing_worktree` | worktree gone; branch on remote | yellow / "Restore from remote" one-click |
 | `missing_branch` | worktree intact; remote branch gone | yellow / "Push local" or "Archive" |
-| `unrecoverable` | neither worktree nor branch; `deleted_at` set | red / grayed out |
-| `deleted` | `deleted_at IS NOT NULL` | filtered out by default |
+| `unrecoverable` | neither worktree nor branch — stays visible by default (`deleted_at` NOT auto-set) | red / grayed out, non-clickable, tooltip shows `health_detail` |
+| `deleted` | `deleted_at IS NOT NULL` (only set by user action or explicit archive) | filtered out by default |
 
 ### 3.5 Concurrency primitives
 
@@ -198,11 +199,11 @@ Wrap `restore_worktrees()` in `flock`. Change `git fetch origin` to `git fetch -
 
 ### 4.3 `cleanup_orphaned_sessions`
 
-Rewritten to compute `health` + set `deleted_at` on unrecoverable cases. Never calls `db.delete()`. Full pseudocode in Section 2.3 of the brainstorming record.
+Rewritten to compute `health` only; NEVER sets `deleted_at` during reconciliation. Never calls `db.delete()`. `unrecoverable` sessions stay visible (grayed out) so users see them and can choose to archive manually; automatic reconciliation never takes the soft-delete path.
 
 | Previous behavior | New |
 |---|---|
-| `status=completed` + no worktree + no remote → **`db.delete`** | `health=unrecoverable` + soft-delete |
+| `status=completed` + no worktree + no remote → **`db.delete`** | `health=unrecoverable`; session stays visible (grayed out); `deleted_at` NOT auto-set |
 | else missing worktree → `status=error` | `health=missing_worktree` + detail message; stays active |
 | No explicit `missing_branch` state | new enum value |
 | `error_message` populated only on generic error | `health_detail` populated on every non-healthy state |
@@ -215,7 +216,7 @@ Rewritten to compute `health` + set `deleted_at` on unrecoverable cases. Never c
 
 `Session` type gains: `health: HealthState`, `health_detail: Optional[str]`, `last_health_check: Optional[datetime]`, `deleted_at: Optional[datetime]`, `deletion_reason: Optional[str]`.
 
-Sessions-list resolver filters `deleted_at IS NULL` by default. Admin-only resolver `deleted_sessions` + mutation `restore_deleted_session` for audit/recovery.
+Sessions-list resolver filters `deleted_at IS NULL` by default. **Owner-scoped** resolver `my_deleted_sessions` + mutation `restore_deleted_session` for audit/recovery (any user sees their own deleted sessions, not others'). The codebase has no admin role today (verified: `User` at `models.py:28-50` has no `is_admin` field; `auth_service.py:102` only distinguishes `status == "active"` from not-active). Introducing cross-user admin requires a separate spec to define the auth model; this spec scopes the new routes to owner-only. Similarly, `session_git_audit(session_id)` (§7.2) is owner-scoped.
 
 ### 5.2 Live health refresh
 
@@ -264,11 +265,105 @@ Sync side: set `deleted_at`, `deletion_reason`, `health=deleted`; commit; enqueu
 
 ### 6.2 Idempotent cleanup worker
 
-New module `app/services/session_cleanup.py`. `_cleanup_session_resources(session_id, ...)`: up to 10 retries with exponential backoff (60s → 120s → 240s → ... capped at 600s). Each retry is idempotent (skips if resource already gone). Wrapped in `_with_session_lock`. On exhaustion: appends reason to `deletion_reason` and logs an ERROR for admin intervention. Startup `resume_pending_cleanups` re-enqueues any deleted-but-not-fully-cleaned rows.
+New module `app/services/session_cleanup.py`. `_cleanup_session_resources(session_id, ...)`: up to 10 retries with exponential backoff (60s → 120s → 240s → ... capped at 600s). Each retry is idempotent (skips if resource already gone). Wrapped in `_with_session_lock`. On exhaustion: appends reason to `deletion_reason` and logs an ERROR for admin intervention.
+
+**Startup `resume_pending_cleanups` re-enqueue rule (disambiguated):** no dedicated cleanup-state column is added to `sessions`. Instead, the migration's existing `deleted_at` + the live presence of physical resources is the signal:
+
+> A soft-deleted session (`deleted_at IS NOT NULL`) needs cleanup resumption **if and only if** `worktree_path` still points at an existing directory on disk OR `branch_name` still exists on origin (via `git rev-parse origin/<branch>`). If neither resource exists, cleanup has already completed; the row stays at rest.
+
+Pseudocode:
+
+```python
+async def resume_pending_cleanups():
+    async with AsyncSessionLocal() as db:
+        result = await db.execute(
+            select(Session).where(Session.deleted_at.is_not(None))
+        )
+        for s in result.scalars():
+            needs_cleanup = False
+            if s.worktree_path and Path(s.worktree_path).exists():
+                needs_cleanup = True
+            elif s.branch_name and await git_service.branch_exists_on_origin(s.branch_name):
+                needs_cleanup = True
+            if needs_cleanup:
+                asyncio.create_task(_cleanup_session_resources(
+                    s.id, s.name, s.worktree_path, s.branch_name
+                ))
+```
+
+This makes the rule deterministic from existing schema — no extra column needed, no hidden state, and re-running the startup resumer is idempotent (already-cleaned rows match neither condition).
 
 ### 6.3 `finalize-commit.py` transaction
 
-New `git_worktree_transaction(worktree_path)` context manager in `marketplace/plugins/mistaber-skills/skills/commit/scripts/finalize-commit.py`. Uses `git stash push -u` on entry to checkpoint index + untracked state; on exception, `git reset --hard <pre_head> && git stash pop` restores. On success, drops the stash.
+**Correction from review:** the naïve `git stash push -u` model is destructive — the script's Phase B (`_organize_files` at `finalize-commit.py:199`) reads the encoding `.hll` file in place, and stashing untracked content on entry makes that file disappear during the run.
+
+The correct model uses **`git stash create`**, which produces a snapshot commit SHA without modifying the working tree or the stash stack. The working tree stays live during the script; on exception, we reset to the pre-script HEAD and then apply the snapshot to rematerialize the pre-script uncommitted state.
+
+New `git_worktree_transaction(worktree_path)` context manager in `marketplace/plugins/mistaber-skills/skills/commit/scripts/finalize-commit.py`:
+
+```python
+from contextlib import contextmanager
+import subprocess
+from pathlib import Path
+
+@contextmanager
+def git_worktree_transaction(worktree_path: Path):
+    """Non-destructive transaction: snapshot via `git stash create`, leave
+    the working tree untouched during the body, restore on exception only.
+
+    The script's Phase B reads the encoding .hll file from the live worktree.
+    Any approach that MOVES it out during the run (like `git stash push -u`)
+    breaks Phase B's file-existence check. `git stash create` solves this:
+    it writes a commit object + returns its SHA, without touching HEAD, the
+    index, the working tree, or the stash ref stack.
+    """
+    # Capture HEAD and a restorable snapshot of the pre-script state.
+    head = subprocess.check_output(
+        ["git", "-C", str(worktree_path), "rev-parse", "HEAD"], text=True,
+    ).strip()
+    snapshot = subprocess.check_output(
+        ["git", "-C", str(worktree_path), "stash", "create"], text=True,
+    ).strip()
+    # snapshot is empty string if there was nothing to stash (clean worktree).
+
+    try:
+        yield
+        # On success: nothing to roll back. The snapshot commit is dangling
+        # and will be reaped by git gc. No cleanup needed.
+    except Exception:
+        # Roll back any commits the script made.
+        subprocess.run(
+            ["git", "-C", str(worktree_path), "reset", "--hard", head],
+            check=True,
+        )
+        # Re-materialize the pre-script uncommitted state, if any.
+        if snapshot:
+            subprocess.run(
+                ["git", "-C", str(worktree_path), "stash", "apply", snapshot],
+                check=True,
+            )
+        raise
+```
+
+**What this covers and what it doesn't:**
+
+- ✓ Rolls back any commits the script made (`_do_commit`)
+- ✓ Restores pre-script index + untracked .hll file + any other dirty content
+- ✓ Working tree files stay live and readable throughout the body — Phase B's `encoding_file.exists()` check works
+- ✗ Does NOT roll back filesystem operations OUTSIDE the git repo (e.g., `_archive_session` copying artifacts to `mistaber/corpus/yoreh_deah/...`, or `_update_corpus_manifest` editing a YAML). Those mutations live on the filesystem but aren't git-tracked at the time of copy.
+- ✗ Does NOT roll back remote-side effects (no `git push` runs inside `finalize-commit.py` today, so this is moot; if that changes, the transaction boundary needs reconsideration)
+
+**Mitigating the non-git mutations:** the script's existing Phase B is nearly idempotent — `_organize_files` creates dirs with `exist_ok=True`; `_update_manifest` and `_archive_session` overwrite. On script re-run after a failure, Phase B converges on the correct state. The transaction wrapper then ensures git-tracked state (HEAD + index + untracked) is pristine. Combined, rerunning a failed finalize-commit is safe.
+
+Usage in the script's `main()`:
+
+```python
+def main() -> None:
+    worktree = Path(os.environ.get("WORKTREE_PATH") or ".")
+    finalizer = CommitFinalizer(dry_run=args.dry_run)
+    with git_worktree_transaction(worktree):
+        finalizer.run()
+```
 
 ---
 
@@ -280,7 +375,7 @@ New `git_worktree_transaction(worktree_path)` context manager in `marketplace/pl
 
 ### 7.2 `@audit_git_op` decorator
 
-Applied to every public `git_service` function. Emits a `git_operations_log` row on entry+exit with `operation`, `outcome`, `session_id`, `branch_name`, `duration_ms`, `error`. Admin GraphQL resolver `session_git_audit(session_id)` exposes the log.
+Applied to every public `git_service` function. Emits **exactly one** `git_operations_log` row per call, written in the decorator's `finally` block (after the wrapped operation has succeeded or raised). Row fields: `operation`, `outcome` (`success` / `failure`), `session_id`, `branch_name`, `duration_ms`, `error` (nullable error string). Owner-scoped GraphQL resolver `session_git_audit(session_id)` returns the log for the caller's own sessions.
 
 ### 7.3 `merge_branch_into_main` retry
 
@@ -326,11 +421,11 @@ Apply `@audit_git_op` to existing `git_service` functions. `branch_reaper.py` + 
 - [ ] `restore_worktrees` fatally exits if `git fetch origin` fails — no silent skip.
 - [ ] `cleanup_orphaned_sessions` never calls `db.delete()`. Every row with `deleted_at IS NULL` maps to a recoverable session.
 - [ ] GraphQL `Session.health` returns the correct enum for every observable state (6 fixtures cover all states).
-- [ ] Session list in the frontend hides `deleted_at IS NOT NULL` rows by default; admin route exists.
+- [ ] Session list in the frontend hides `deleted_at IS NOT NULL` rows by default; owner-scoped `my_deleted_sessions` resolver exists for audit.
 - [ ] Terminal WebSocket does NOT silently fall back to `/app` when worktree is missing; returns structured error and closes with 4011.
 - [ ] `delete_session` mutation returns success in ≤200ms regardless of physical-cleanup state; background worker retries up to 10 times with backoff.
 - [ ] Concurrent `create + sync + delete` on the same `session_id` serialize cleanly (no corruption).
-- [ ] `git_operations_log` has one row per public `git_service` call; admin can query per session.
+- [ ] `git_operations_log` has exactly one row per public `git_service` call (written in the decorator's `finally` block); owner can query their own sessions via `session_git_audit(session_id)`.
 - [ ] `finalize-commit.py` leaves the worktree pristine on any mid-script exception.
 - [ ] `merge_branch_into_main` survives 3 remote-advances during a single merge window.
 - [ ] `reap_stale_branches` never touches a branch referenced by an active or <180-day-deleted session.
