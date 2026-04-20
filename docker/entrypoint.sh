@@ -135,6 +135,35 @@ restore_worktrees() {
         return 1
     fi
 
+    # Back up any stale session dirs whose admin entry is gone so we can
+    # restore them fresh from origin. "Stale" means the .git pointer file
+    # exists but its gitdir target is missing (persistent worktrees/ volume
+    # survived a fresh /app/.git clone). We tar the contents to a backup
+    # path so any uncommitted work is recoverable.
+    local backup_root="$worktrees_base/.backup/$(date +%Y%m%d-%H%M%S)"
+    local backed_up=0
+    for dir in "$worktrees_base"/*/*/; do
+        [ -d "$dir" ] || continue
+        local gitfile="$dir.git"
+        if [ -f "$gitfile" ]; then
+            local admin_path
+            admin_path=$(sed -n 's/^gitdir: //p' "$gitfile")
+            if [ -n "$admin_path" ] && [ ! -d "$admin_path" ]; then
+                mkdir -p "$backup_root"
+                local safe
+                safe=$(echo "${dir%/}" | sed "s|^$worktrees_base/||" | tr '/' '_')
+                tar -czf "$backup_root/${safe}.tar.gz" -C "$(dirname "$dir")" \
+                    "$(basename "$dir")" 2>/dev/null || true
+                rm -rf "$dir"
+                backed_up=$((backed_up + 1))
+                echo "  Backed up stale worktree: $dir -> $backup_root/${safe}.tar.gz"
+            fi
+        fi
+    done
+    if [ "$backed_up" -gt 0 ]; then
+        echo "  $backed_up stale worktree(s) backed up and removed; will restore from origin"
+    fi
+
     local restored=0
     for remote_ref in $(git -C "$app_dir" branch -r 2>/dev/null \
                           | grep 'origin/session/' \
@@ -149,11 +178,6 @@ restore_worktrees() {
             else
                 echo "  WARNING: Failed to restore $remote_ref (non-fatal; startup will mark as missing)"
             fi
-        else
-            # Working tree dir already present (persistent volume) but admin
-            # entry may be missing after a fresh .git clone. `git worktree
-            # repair` reconnects the admin side without touching contents.
-            git -C "$app_dir" worktree repair "$local_path" 2>/dev/null || true
         fi
     done
 
