@@ -39,14 +39,20 @@ def branch_exists_on_origin(branch_name: str, repo_root: str | Path = "/app") ->
 
 
 def _branch_matches_remote(worktree_path: str, branch_name: str) -> bool:
+    # stderr is silenced because this is a read-only probe — a stale
+    # worktree .git pointer makes git print "fatal: not a git repository:
+    # <admin_path>" on every call, which floods the backend logs during
+    # reconciliation without changing the outcome (we return False).
     try:
         local = subprocess.check_output(
             ["git", "-C", worktree_path, "rev-parse", "HEAD"],
             text=True,
+            stderr=subprocess.DEVNULL,
         ).strip()
         remote = subprocess.check_output(
             ["git", "-C", worktree_path, "rev-parse", f"origin/{branch_name}"],
             text=True,
+            stderr=subprocess.DEVNULL,
         ).strip()
         return local == remote
     except Exception:
