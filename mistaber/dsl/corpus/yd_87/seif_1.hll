@@ -1,0 +1,192 @@
+% Yoreh Deah Siman 87 Seif 1: Core Prohibition of Basar Bechalav
+%
+% Encoded: 2026-03-29
+% Corpus: corpus-sources-YD-87-1.yaml
+%
+% Topic: The three Torah prohibitions (bishul, achiila, hanaah) for
+%        beheima tehora + chalav beheima tehora, and the d'rabanan
+%        extension for non-derech-bishul methods.
+%
+% SA Text:
+%   כתוב בתורה לא תבשל גדי בחלב אמו ג' פעמים — אחד לאיסור בישול,
+%   ואחד לאיסור אכילה, ואחד לאיסור הנאה. והוציא אכילה בלשון בישול
+%   לומר שאינו אסור מן התורה אלא דרך בישול, אבל מדרבנן אסור בכל ענין.
+%
+% Rema: כל בשר בחלב שאינו אסור מן התורה מותר בהנאה
+
+@world(base)
+
+% ============================================================================
+% VOCABULARY: Cooking Method Classification
+% ============================================================================
+
+@encoding_note("ED-87-1-002: Cooking method included as feature - SA explicitly distinguishes derech bishul (d'oraita) from other methods (d'rabanan)")
+
+@sort(cooking_method_type, classification, "Method of combining meat and milk")
+
+@enum(cooking_method_type, [derech_bishul, sheria, kavush, maliach])
+
+@declare(cooking_method_of, [mixture, cooking_method_type], hebrew="אופן_עירוב", english="Method by which mixture was created", cwa=true)
+@declare(has_cooking_method, [mixture], hebrew="יש_אופן_עירוב", english="Mixture has explicit cooking method specified", cwa=true, derived=true)
+@declare(is_derech_bishul, [mixture], hebrew="דרך_בישול", english="Mixture was created via cooking (fire/heat)", cwa=true, derived=true)
+@declare(is_not_derech_bishul, [mixture], hebrew="לא_דרך_בישול", english="Mixture was NOT created via cooking", cwa=true, derived=true)
+@declare(bb_doraita, [mixture], hebrew="בב_דאורייתא", english="Mixture has d'oraita basar bechalav status", cwa=true, derived=true)
+@declare(bb_derabanan_method, [mixture], hebrew="בב_דרבנן_אופן", english="B'B d'rabanan due to non-cooking method", cwa=true, derived=true)
+
+% ============================================================================
+% COOKING METHOD DETECTION
+% ============================================================================
+
+@encoding_note("ED-87-1-004: derech_bishul = fire/heat processes per Shach sk 1 and GRA sk 1; excludes kavush, maliach, sheria")
+
+% Track whether cooking method is explicitly specified
+has_cooking_method(M) :- cooking_method_of(M, _).
+
+% Derech bishul: cooking on fire / heat (explicit)
+is_derech_bishul(M) :-
+    mixture(M),
+    cooking_method_of(M, derech_bishul).
+
+% DEFAULT: If no cooking method specified, assume derech bishul
+% (the SA's default case — "lo tevashel" = cooking is the base scenario)
+is_derech_bishul(M) :-
+    is_beheima_chalav_mixture(M),
+    not has_cooking_method(M).
+
+% Not derech bishul: soaking, pickling, salting (only if not also cooked, since cooking takes precedence)
+is_not_derech_bishul(M) :-
+    mixture(M),
+    cooking_method_of(M, sheria),
+    not cooking_method_of(M, derech_bishul).
+
+is_not_derech_bishul(M) :-
+    mixture(M),
+    cooking_method_of(M, kavush),
+    not cooking_method_of(M, derech_bishul).
+
+is_not_derech_bishul(M) :-
+    mixture(M),
+    cooking_method_of(M, maliach),
+    not cooking_method_of(M, derech_bishul).
+
+% ============================================================================
+% D'ORAITA / D'RABANAN CLASSIFICATION BY METHOD
+% ============================================================================
+
+@encoding_note("ED-87-1-003: Two-level classification - d'oraita for derech_bishul, d'rabanan for other methods. This is the central teaching of seif 1.")
+
+% Beheima + chalav + derech bishul = d'oraita
+bb_doraita(M) :-
+    is_beheima_chalav_mixture(M),
+    is_derech_bishul(M).
+
+% Beheima + chalav + NOT derech bishul = d'rabanan (by method)
+bb_derabanan_method(M) :-
+    is_beheima_chalav_mixture(M),
+    is_not_derech_bishul(M).
+
+% ============================================================================
+% D'RABANAN RULES: NON-DERECH-BISHUL METHODS (Seif 1 specific)
+% ============================================================================
+% SA: "אבל מדרבנן אסור בכל ענין"
+% When beheima+chalav is combined NOT by cooking, all three
+% prohibitions still apply but at d'rabanan level.
+
+@encoding_note("ED-87-1-001: Triple prohibition modeled as three separate rules, each with own Torah source chain. D'rabanan variant mirrors d'oraita structure.")
+
+@rule(r_bb_beheima_sheria_achiila)
+@makor([sa("yd:87:1")])
+@madrega(d_rabanan)
+asserts(base, issur(achiila, M, d_rabanan)) :-
+    bb_derabanan_method(M).
+
+@rule(r_bb_beheima_sheria_bishul)
+@makor([sa("yd:87:1")])
+@madrega(d_rabanan)
+asserts(base, issur(bishul, M, d_rabanan)) :-
+    bb_derabanan_method(M).
+
+@rule(r_bb_beheima_sheria_hanaah)
+@makor([sa("yd:87:1")])
+@madrega(d_rabanan)
+asserts(base, issur(hanaah, M, d_rabanan)) :-
+    bb_derabanan_method(M).
+
+% ============================================================================
+% EXTENDED MAKOR CHAINS (Seif 1 derivation)
+% ============================================================================
+% The three repetitions of "lo tevashel gedi bachalev imo" in Torah:
+%   Shemot 23:19 — for bishul
+%   Shemot 34:26 — for achiila
+%   Devarim 14:21 — for hanaah
+% Via: Chullin 115b (school of R' Yishmael), Kiddushin 57b:9
+
+% Achiila chain
+makor(r_bb_beheima_sheria_achiila, gemara("chullin:115b")).
+makor(r_bb_beheima_sheria_achiila, gemara("kiddushin:57b")).
+
+% Bishul chain
+makor(r_bb_beheima_sheria_bishul, gemara("chullin:115b")).
+
+% Hanaah chain
+makor(r_bb_beheima_sheria_hanaah, gemara("chullin:115b")).
+
+% ============================================================================
+% EXTENDED MAKOR CHAINS FOR EXISTING D'ORAITA RULES
+% ============================================================================
+% These extend the makor chains defined in mechaber.hll / rema.hll
+% with the full derivation chain to Torah.
+
+% Mechaber rules: extended chain
+makor(r_bb_beheima_achiila, tur("yd:87")).
+makor(r_bb_beheima_achiila, rambam("maachalot:9:1")).
+makor(r_bb_beheima_achiila, gemara("chullin:115b")).
+makor(r_bb_beheima_achiila, gemara("kiddushin:57b")).
+makor(r_bb_beheima_achiila, torah("shemot:34:26")).
+
+makor(r_bb_beheima_bishul, tur("yd:87")).
+makor(r_bb_beheima_bishul, rambam("maachalot:9:1")).
+makor(r_bb_beheima_bishul, gemara("chullin:115b")).
+makor(r_bb_beheima_bishul, torah("shemot:23:19")).
+
+makor(r_bb_beheima_hanaah, tur("yd:87")).
+makor(r_bb_beheima_hanaah, rambam("maachalot:9:1")).
+makor(r_bb_beheima_hanaah, gemara("chullin:115b")).
+makor(r_bb_beheima_hanaah, torah("devarim:14:21")).
+
+% Rema rules: extended chain
+makor(r_rema_bb_beheima_achiila, tur("yd:87")).
+makor(r_rema_bb_beheima_achiila, gemara("chullin:115b")).
+makor(r_rema_bb_beheima_achiila, torah("shemot:34:26")).
+
+makor(r_rema_bb_beheima_bishul, tur("yd:87")).
+makor(r_rema_bb_beheima_bishul, gemara("chullin:115b")).
+makor(r_rema_bb_beheima_bishul, torah("shemot:23:19")).
+
+makor(r_rema_bb_beheima_hanaah, tur("yd:87")).
+makor(r_rema_bb_beheima_hanaah, gemara("chullin:115b")).
+makor(r_rema_bb_beheima_hanaah, torah("devarim:14:21")).
+
+% Rema heter hanaah for non-d'oraita
+makor(r_rema_bb_hanaah_non_doraita, tur("yd:87:1")).
+makor(r_rema_bb_hanaah_non_doraita, aruch("klal:30")).
+
+% ============================================================================
+% REMA GLOSS: Non-cooking beheima+chalav is mutar b'hanaah
+% ============================================================================
+% Rema (YD 87:1): any B"B not d'oraita is mutar b'hanaah.
+% rema.hll covers chaya/of via basar_chalav_madrega(M, d_rabanan).
+% This rule extends it to beheima+chalav created via non-cooking methods.
+
+asserts(rema, heter(hanaah, M)) :-
+    bb_derabanan_method(M).
+
+% ============================================================================
+% SHOW DIRECTIVES
+% ============================================================================
+
+@show(is_derech_bishul/1)
+@show(is_not_derech_bishul/1)
+@show(bb_doraita/1)
+@show(bb_derabanan_method/1)
+@show(cooking_method_of/2)

@@ -113,6 +113,9 @@ sorts:
 - name: resolution_type
   domain: meta
   description: How a practical ruling resolves between rationales
+- name: cooking_method_type
+  domain: classification
+  description: Method of combining meat and milk
 predicates:
 - name: has_contents
   arity: 1
@@ -2322,6 +2325,54 @@ predicates:
   english: Rema's meat-between-teeth requirement resolved
   cwa: true
   derived: true
+- name: cooking_method_of
+  arity: 2
+  signature:
+  - mixture
+  - cooking_method_type
+  hebrew: אופן_עירוב
+  english: Method by which mixture was created
+  cwa: true
+- name: is_derech_bishul
+  arity: 1
+  signature:
+  - mixture
+  hebrew: דרך_בישול
+  english: Mixture was created via cooking (fire/heat)
+  cwa: true
+  derived: true
+- name: is_not_derech_bishul
+  arity: 1
+  signature:
+  - mixture
+  hebrew: לא_דרך_בישול
+  english: Mixture was NOT created via cooking
+  cwa: true
+  derived: true
+- name: bb_doraita
+  arity: 1
+  signature:
+  - mixture
+  hebrew: בב_דאורייתא
+  english: Mixture has d'oraita basar bechalav status
+  cwa: true
+  derived: true
+- name: bb_derabanan_method
+  arity: 1
+  signature:
+  - mixture
+  hebrew: בב_דרבנן_אופן
+  english: B'B d'rabanan due to non-cooking method
+  cwa: true
+  derived: true
+- name: has_cooking_method
+  arity: 1
+  signature:
+  - mixture
+  hebrew: יש_אופן_עירוב
+  english: Mixture has explicit cooking method specified
+  cwa: true
+  derived: true
 enumerations:
   food_category:
   - maakhal
@@ -2419,6 +2470,11 @@ enumerations:
   waiting_mode_value:
   - time_based
   - meal_based
+  cooking_method_type:
+  - derech_bishul
+  - sheria
+  - kavush
+  - maliach
 metadata: {}
 worlds:
 - name: ashk_ah
@@ -2449,19 +2505,19 @@ interpretations:
   - rule: r_bb_dag_sakana
     type: adds_condition
     condition: cooked_together
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll
+    source_file: mistaber/dsl/interpretations/shach.hll
   - rule: r_bitul_shishim
     type: adds_condition
     condition: not_noten_taam_lifgam
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/shach.hll
+    source_file: mistaber/dsl/interpretations/shach.hll
 - commentator: taz
   interprets: mechaber
   rules:
   - rule: r_bb_dag_sakana
     type: removes_condition
     condition: sakana
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll
+    source_file: mistaber/dsl/interpretations/taz.hll
   - rule: r_bitul_shishim
     type: expands_scope
     condition: hefsed_merubeh
-    source_file: /home/dev/projects/mistaber/mistaber/dsl/interpretations/taz.hll
+    source_file: mistaber/dsl/interpretations/taz.hll

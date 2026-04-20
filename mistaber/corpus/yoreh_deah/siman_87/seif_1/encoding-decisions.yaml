@@ -1,0 +1,103 @@
+reference: "YD 87:1"
+session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+encoder: "agent"
+reviewer: "pending"
+date: "2026-03-29"
+
+decisions:
+  - id: "ED-87-1-001"
+    type: event_identification
+    confidence: definitive
+    practical_impact: "Determines whether the three Torah prohibitions are modeled as independent rules (enabling per-action queries) or collapsed into a single status"
+    question: "What is the legally salient event in this seif?"
+    choice: "Triple prohibition — three separate asserts() rules for bishul, achiila, hanaah, each with its own Torah source"
+    rationale: "The SA explicitly derives three distinct prohibitions from three repetitions of the verse. The Gemara (Chullin 115b, Kiddushin 57b) treats each as independent derivation. Modeling them separately preserves this structure and enables per-action queries."
+    alternatives:
+      - approach: "Single status predicate with action list"
+        not_chosen_because: "Loses the three-verse derivation structure that is central to the SA's formulation"
+      - approach: "Event-focused model (mixing as trigger)"
+        not_chosen_because: "SA focuses on prohibitions (issur), not on the act of mixing"
+    sources:
+      - "sa:yd:87:1"
+      - "chullin:115b"
+      - "kiddushin:57b:9"
+    hll_refs:
+      - "dsl/corpus/yd_87/seif_1.hll:67 (@encoding_note ED-87-1-001)"
+      - "dsl/worlds/mechaber.hll:14 (r_bb_beheima_achiila)"
+      - "dsl/worlds/mechaber.hll:20 (r_bb_beheima_bishul)"
+      - "dsl/worlds/mechaber.hll:26 (r_bb_beheima_hanaah)"
+
+  - id: "ED-87-1-002"
+    type: feature_selection
+    confidence: definitive
+    practical_impact: "Determines which physical properties enter the formal model — affects sort definitions and predicate arities"
+    question: "Which physical features are relevant to the formal representation?"
+    choice: "Include food_type (beheima/chalav), cooking_method (bishul/sheria), and mixture composition"
+    rationale: "SA 87:1 references all three features: meat type (implicit beheima tehora from verse 'gedi'), dairy type (implicit chalav beheima tehora), and cooking method (explicit 'derech bishul' distinction). Shach sk1 confirms cooking method matters for d'oraita/d'rabanan distinction."
+    alternatives:
+      - approach: "Only food_type and mixture, without cooking method"
+        not_chosen_because: "Loses the explicit d'oraita/d'rabanan distinction based on cooking method, which is a primary teaching of this seif"
+    sources:
+      - "sa:yd:87:1"
+      - "shach:yd:87:1:1"
+      - "gra:yd:87:1"
+    hll_refs:
+      - "dsl/corpus/yd_87/seif_1.hll:22 (@encoding_note ED-87-1-002)"
+      - "dsl/corpus/yd_87/seif_1.hll:28 (cooking_method_type sort+enum)"
+      - "dsl/corpus/yd_87/seif_1.hll:32 (cooking_method_of predicate)"
+    included_features:
+      - "food_type (beheima, chalav)"
+      - "cooking_method (derech_bishul vs. sheria)"
+      - "mixture composition (contains/2)"
+    excluded_features:
+      - "specific animal species (cow vs. sheep — not distinguished in SA)"
+      - "temperature details (addressed in other seifim)"
+      - "volume/k'zayit measure (from Rambam, not explicit in SA)"
+
+  - id: "ED-87-1-003"
+    type: category_assignment
+    confidence: definitive
+    practical_impact: "Determines the madrega (normative level) of each rule — affects which rules the Rema's hanaah heter applies to"
+    question: "How should the prohibition be classified normatively?"
+    choice: "Two-level: d'oraita for derech bishul, d'rabanan for other methods. Rema's gloss: non-d'oraita permits hanaah."
+    rationale: "SA explicitly states 'she'eino assur min haTorah ela derech bishul' — d'oraita only via cooking. D'rabanan 'assur b'chol inyan'. Rema adds: any b'b not d'oraita is mutar for hanaah. This is unanimous across all sources."
+    alternatives:
+      - approach: "D'oraita only, defer d'rabanan to separate file"
+        not_chosen_because: "The d'oraita/d'rabanan distinction is the central teaching of this seif — deferring d'rabanan would incompletely encode the seif"
+    sources:
+      - "sa:yd:87:1"
+      - "rema:yd:87:1"
+      - "taz:yd:87:1"
+    hll_refs:
+      - "dsl/corpus/yd_87/seif_1.hll:55 (@encoding_note ED-87-1-003)"
+      - "dsl/corpus/yd_87/seif_1.hll:58 (bb_doraita predicate)"
+      - "dsl/corpus/yd_87/seif_1.hll:63 (bb_derabanan_method predicate)"
+
+  - id: "ED-87-1-004"
+    type: boundary_case
+    confidence: definitive
+    practical_impact: "Defines the scope of d'oraita prohibition — what's included/excluded from each sort directly affects which mixtures trigger which level of prohibition"
+    question: "What boundary cases exist for the sorts involved?"
+    choice: "beheima = cow, sheep, goat (kosher domesticated); chalav = milk of beheima tehora only; derech_bishul = all processes involving fire/heat, excluding kavush (pickling), maliach (salting), sheria (soaking)"
+    rationale: "Shach sk1 explicitly excludes kavush and maliach from derech bishul. Shach sk2 excludes milk of non-kosher animals. GRA confirms anything by fire counts as derech bishul. These boundaries are well-established and not disputed."
+    alternatives:
+      - approach: "Broader interpretation: beheima includes all domesticated animals, derech_bishul includes any hot process"
+        not_chosen_because: "Less precise than the Shach's explicit exclusions — beheima tehora is specifically kosher domesticated, and the Shach specifically excludes kavush/maliach"
+    sources:
+      - "shach:yd:87:1:1"
+      - "shach:yd:87:1:2"
+      - "gra:yd:87:1"
+    hll_refs:
+      - "dsl/corpus/yd_87/seif_1.hll:42 (@encoding_note ED-87-1-004)"
+      - "dsl/corpus/yd_87/seif_1.hll:45 (is_derech_bishul rule)"
+      - "dsl/corpus/yd_87/seif_1.hll:49-52 (is_not_derech_bishul rules)"
+    boundaries:
+      beheima:
+        includes: ["cow", "sheep", "goat"]
+        excludes: ["chaya (wild kosher)", "of (poultry)", "dag (fish)", "non-kosher animals"]
+      chalav:
+        includes: ["milk of beheima tehora"]
+        excludes: ["milk of non-kosher animal"]
+      derech_bishul:
+        includes: ["cooking on fire", "roasting", "baking", "any heat process"]
+        excludes: ["kavush (pickling)", "maliach (salting)", "sheria (soaking)"]
