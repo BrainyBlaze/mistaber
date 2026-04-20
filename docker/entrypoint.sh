@@ -120,6 +120,15 @@ restore_worktrees() {
         return 1
     fi
 
+    # Prune orphaned worktree admin entries before any other git work.
+    # Common scenario: persistent .worktrees/ volume survives a redeploy, but
+    # /app/.git is freshly cloned — or vice versa, the admin dir lingers after
+    # a worktree was deleted out-of-band. Without prune, every subsequent git
+    # command that walks the worktree list emits
+    #   fatal: not a git repository: /app/.git/worktrees/<name>
+    # to stderr. Harmless but very noisy, and it masks real errors in logs.
+    git -C "$app_dir" worktree prune 2>&1 | sed 's/^/worktree-prune: /' || true
+
     echo "Fetching remote refs (fatal on failure)..."
     if ! git -C "$app_dir" fetch --prune origin; then
         echo "FATAL: git fetch --prune origin failed; refusing to proceed with partial remote view" >&2
@@ -140,6 +149,11 @@ restore_worktrees() {
             else
                 echo "  WARNING: Failed to restore $remote_ref (non-fatal; startup will mark as missing)"
             fi
+        else
+            # Working tree dir already present (persistent volume) but admin
+            # entry may be missing after a fresh .git clone. `git worktree
+            # repair` reconnects the admin side without touching contents.
+            git -C "$app_dir" worktree repair "$local_path" 2>/dev/null || true
         fi
     done
 
