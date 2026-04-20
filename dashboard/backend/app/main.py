@@ -303,6 +303,25 @@ async def session_terminal_websocket(
 
         worktree_path = session.worktree_path
         claude_session_id = session.claude_session_id
+        session_health = session.health
+        session_health_detail = session.error_message
+
+    # Preflight: refuse to open a PTY when the worktree is unusable.
+    # The terminal_manager used to silently fall back to /app, which left the
+    # user typing in a defined-but-wrong directory; instead, tell the client
+    # what happened and whether a restore is available.
+    if not worktree_path or not os.path.isdir(worktree_path):
+        await websocket.accept()
+        await websocket.send_text(
+            json.dumps({
+                "type": "error",
+                "code": "worktree_missing",
+                "detail": session_health_detail or "worktree not accessible",
+                "restore_available": session_health == "missing_worktree",
+            })
+        )
+        await websocket.close(code=4011, reason="worktree missing")
+        return
 
     await websocket.accept()
 
