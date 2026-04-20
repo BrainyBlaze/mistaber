@@ -1,7 +1,6 @@
 import asyncio
 
 import pytest
-
 from app.services.session_locks import _with_session_lock
 
 
@@ -18,9 +17,12 @@ async def test_same_session_serializes():
     await asyncio.gather(worker("A", 0.05), worker("B", 0.01))
     # Whichever starts first must finish before the other starts.
     first = order[0].split("-")[0]
-    assert order == [f"{first}-start", f"{first}-end",
-                     f"{'B' if first == 'A' else 'A'}-start",
-                     f"{'B' if first == 'A' else 'A'}-end"]
+    assert order == [
+        f"{first}-start",
+        f"{first}-end",
+        f"{'B' if first == 'A' else 'A'}-start",
+        f"{'B' if first == 'A' else 'A'}-end",
+    ]
 
 
 @pytest.mark.asyncio
