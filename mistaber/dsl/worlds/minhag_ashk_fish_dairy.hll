@@ -1,0 +1,105 @@
+% World: Minhag Ashkenaz -- Fish/Dairy Avoidance
+%
+% This world represents the PRACTICE of communities that avoid cooking or eating
+% fish together with dairy. It is a MINHAG-level chumra world, NOT a canonical
+% Mechaber pesak (see Taz 87:3 rejecting the textual basis, and plain SA YD 87:3
+% which states "ein bahem issur afilu mid'rabbanan"). Modeled as a Kripke world
+% (not @interpretation overlay) because it asserts a new chumra proposition
+% rather than modifying an existing rule.
+%
+% Epistemic provenance (recorded via historical_basis / disputed_basis below):
+%   - Historical textual basis: Beit Yosef YD 87 contains a sentence
+%     "u'mi-kol makom ein le'echol dagim b'chalav mipnei ha-sakana"
+%     ("nevertheless one should not eat fish in milk because of danger").
+%   - Taz 87:3 identifies this as a scribal error (ta'ut sofer) -- should read
+%     "fish WITH MEAT" (consistent with Orach Chaim 173). Darchei Moshe concurs.
+%   - Shach 87:3 (implicit) and Baer Hetev 87:3 follow Taz.
+%   - Despite the textual critique, several Ashkenazi acharonim (Chochmat Adam 68:1,
+%     Kaf HaChayim YD 87:28, etc.) preserve the practice on the basis of:
+%       (a) "al tashlich 'azmecha b'sakana" -- avoid potential danger even if
+%           the textual basis is disputed
+%       (b) Independent minhag, separable from the textual question
+%
+% Halachic class: minhag_chumra, NOT d'oraita, NOT d'rabbanan.
+% Opting in: analyses using world=minhag_ashk_fish_dairy will see the chumra.
+% Opting out: queries against mechaber/rema/base do NOT see it.
+
+@encoding_note("ED-87-3-003 extension: Minhag layer for Ashkenazi fish-dairy avoidance. Carries epistemic provenance (historical_basis + disputed_basis) so querying consumers can trace WHY the minhag exists and who disputes its textual source.")
+
+@world_def(minhag_ashk_fish_dairy, mechaber, era="acharonim", endorsement=machmir)
+@world(minhag_ashk_fish_dairy)
+
+% ============================================================================
+% VOCABULARY FOR EPISTEMIC PROVENANCE
+% ============================================================================
+
+@sort(minhag_topic, normative, "Named minhag topic (e.g. fish_dairy_avoidance)")
+@sort(dispute_reason, normative, "Reason a historical basis is disputed")
+
+@declare(minhag_topic, [minhag_topic], hebrew="נושא_מנהג", english="Minhag topic identifier", cwa=true)
+@declare(dispute_reason, [dispute_reason], hebrew="סיבת_מחלוקת", english="Reason for disputing a historical basis", cwa=true)
+
+@declare(historical_basis, [world, minhag_topic, source_ref], hebrew="בסיס_היסטורי", english="World practices minhag TOPIC based on historical source REF", cwa=true, note="Meta-fact tracing the epistemic origin of a minhag; NOT a normative assertion")
+@declare(disputed_basis, [minhag_topic, source_ref, dispute_reason], hebrew="בסיס_שנוי_במחלוקת", english="The historical basis for TOPIC is disputed by SOURCE for REASON", cwa=true, note="Meta-fact recording disputes against a minhag's textual foundation")
+
+% Optional: named topics and dispute reasons as facts
+minhag_topic(fish_dairy_avoidance).
+dispute_reason(scribal_error).
+dispute_reason(no_source).
+dispute_reason(misattribution).
+
+% ============================================================================
+% EPISTEMIC PROVENANCE (meta-facts -- NOT normative asserts)
+% ============================================================================
+
+% This world practices fish-dairy avoidance based on the BY text (as commonly read).
+historical_basis(minhag_ashk_fish_dairy, fish_dairy_avoidance, beit_yosef("yd:87")).
+historical_basis(minhag_ashk_fish_dairy, fish_dairy_avoidance, chochmas_adam("68:1")).
+historical_basis(minhag_ashk_fish_dairy, fish_dairy_avoidance, kaf_hachayim("yd:87:28")).
+
+% The BY basis is DISPUTED by Taz (scribal error thesis) and by Shach's alignment.
+disputed_basis(fish_dairy_avoidance, taz("yd:87:3"), scribal_error).
+disputed_basis(fish_dairy_avoidance, shach("yd:87:3:1"), no_source).
+disputed_basis(fish_dairy_avoidance, darchei_moshe("yd:87"), scribal_error).
+
+% ============================================================================
+% NORMATIVE MINHAG-CHUMRA (world-scoped)
+% ============================================================================
+
+@rule(r_minhag_ashk_fish_dairy_avoid_achiila)
+@makor([beit_yosef("yd:87"), chochmas_adam("68:1"), kaf_hachayim("yd:87:28")])
+@madrega(minhag)
+asserts(minhag_ashk_fish_dairy, chumra(achiila, M, minhag_maris)) :-
+    is_dag_chalav_mixture(M).
+
+@rule(r_minhag_ashk_fish_dairy_avoid_bishul)
+@makor([beit_yosef("yd:87"), chochmas_adam("68:1")])
+@madrega(minhag)
+asserts(minhag_ashk_fish_dairy, chumra(bishul, M, minhag_maris)) :-
+    is_dag_chalav_mixture(M).
+
+% ============================================================================
+% MACHLOKET MARKER -- this world disagrees with mechaber on fish+dairy
+% ============================================================================
+
+machloket(fish_dairy_avoidance, mechaber, minhag_ashk_fish_dairy, M) :-
+    is_dag_chalav_mixture(M).
+
+% ============================================================================
+% VOCABULARY REGISTRATION FOR CHUMRA-TYPE CLASSIFICATION
+% ============================================================================
+
+@enum(chumra_basis, [minhag_maris, minhag_regional, chumra_beit_din, chumra_rav])
+@sort(chumra_basis, classification, "Basis class for a chumra (minhag vs ruling vs custom)")
+@declare(chumra_basis, [chumra_basis], hebrew="בסיס_חומרא", english="Chumra basis classification", cwa=true)
+
+chumra_basis(minhag_maris).
+chumra_basis(minhag_regional).
+chumra_basis(chumra_beit_din).
+chumra_basis(chumra_rav).
+
+@show(world/1)
+@show(asserts/2)
+@show(machloket/4)
+@show(historical_basis/3)
+@show(disputed_basis/3)

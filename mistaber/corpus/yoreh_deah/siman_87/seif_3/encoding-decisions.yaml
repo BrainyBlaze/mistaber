@@ -1,0 +1,178 @@
+reference: "YD 87:3"
+session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+encoder: "agent"
+reviewer: "pending"
+date: "2026-04-15"
+
+decisions:
+  - id: "ED-87-3-001"
+    type: event_identification
+    confidence: definitive
+    practical_impact: >
+      Determines how every scenario is classified. Mixture-centric predicates
+      allow the rule base to scale across basar bechalav types (beheima/chaya/of/dag)
+      and to compose with future simanim 88-97 (cooking vessels, waiting times).
+    question: "Как моделировать юридически значимое событие сейфа 87:3?"
+    choice: "Mixture-centric predicates (is_beheima_chalav_mixture, is_chaya_chalav_mixture, is_of_chalav_mixture, is_dag_chalav_mixture, is_tamei_tahor_mixture)."
+    rationale: >
+      Rambam MA 9:3-5 и Shach 87:3:1 оба классифицируют по типу смеси, не по действию.
+      Existing yd_87/base.hll уже ввёл эту парадигму. Consistency with already-encoded
+      base.hll preserves derivation traces and makor chains.
+    alternatives:
+      - approach: "Action-centric (bishul/achiila/hanaah как primary axis)"
+        not_chosen_because: >
+          87:3 явно разделяет НЕ по действию (все три запрещены для beheima),
+          а по species. Action-centric удобнее для OC 173 (fish+meat sakana),
+          но создаёт излишнюю индиректность здесь.
+      - approach: "Per-ingredient-pair flat rules без mixture-абстракции"
+        not_chosen_because: >
+          Дублирует логику для каждого типа, не масштабируется на смеси >2 компонентов
+          (таароvот-би-таароvот симан 92), теряет derived helpers.
+    sources:
+      - "sa:yd:87:3"
+      - "rambam:maachalot_asurot:9:3"
+      - "rambam:maachalot_asurot:9:4"
+      - "rambam:maachalot_asurot:9:5"
+      - "shach:yd:87:3:1"
+    hll_refs: []
+
+  - id: "ED-87-3-002"
+    type: feature_selection
+    confidence: definitive
+    practical_impact: >
+      Узкий feature-set (species × kashrut × action) даёт минимальную ontology,
+      достаточную для всех правил 87:3. Nevela/terefa хранится как interpretation
+      layer — не раздувает base.
+    question: "Какие физические признаки войдут в формальное представление сейфа?"
+    choice: "species ∈ {beheima, chaya, of, dag, chagav, tamei}, kashrut_status ∈ {tahor, tamei}, action_type ∈ {bishul, achiila, hanaah}."
+    rationale: >
+      Текст сейфа оперирует только этими осями. Температура, посуда, время не упоминаются.
+      Nevela/terefa (Ben Ish Hai) — interpretation layer: влияет только на одну chumra,
+      не на base classification. Almond-milk (Rema) — это substance-type, не новая axis.
+    alternatives:
+      - approach: "Добавить nevela/terefa в ядро"
+        not_chosen_because: >
+          Ben Ish Hai 5:1 добавляет эту chumra, но Mechaber, Tur, Rambam не различают
+          nevela vs shchita внутри beheima для BB. Это single-commentator expansion,
+          корректно моделируется interpretation_layer, а не базовыми фактами.
+      - approach: "Только species (игнорировать kashrut_status)"
+        not_chosen_because: >
+          Потеряется половина сейфа: tamei+tahor case (mutar) не может быть выведен
+          без kashrut_status. Рамбам 9:3 явно требует 'tahor+tahor' для д'орайта.
+    sources:
+      - "sa:yd:87:3"
+      - "rambam:maachalot_asurot:9:3"
+      - "rambam:maachalot_asurot:9:4"
+      - "ben_ish_hai:behaalotcha:5:1"
+    hll_refs: []
+
+  - id: "ED-87-3-003"
+    type: category_assignment
+    confidence: probable
+    practical_impact: >
+      Разделяет canonical Mechaber ruling (используется в default query)
+      от chumra-layer (Bach для chanan, Ben Ish Hai для maras ayin). Позволяет engine
+      корректно отвечать на 'what is the halacha?' vs 'что есть chumra?'
+    question: "Как классифицировать нормативные уровни и обрабатывать махлокет?"
+    choice: >
+      World mechaber:
+      (a) beheima+chalav ⇒ issur(bishul|achiila|hanaah, d_oraita);
+      (b) chaya+chalav, of+chalav ⇒ issur(achiila, d_rabbanan) + heter(bishul) + heter(hanaah);
+      (c) dag+chalav, chagav+chalav ⇒ heter(achiila|bishul|hanaah);
+      (d) tamei+tahor mix ⇒ heter(bishul|hanaah) + issur d_oraita в силу самого tamei;
+      Bach chumra (d_rabbanan BB для tamei+tahor) — отдельное interpretations/bach.hll;
+      Ben Ish Hai maras-ayin chumra — в sefardi_yo world. Rema almond-milk maras-ayin
+      в rema world.
+    rationale: >
+      Mechaber сам формулирует plainly 'mutar b'vishul u'v'hanaah' для tamei+tahor.
+      Shach 87:3:1 явно отвергает Bach/Perisha, выстраивая единодушную линию
+      Beit Yosef-Rambam-Rashi-Ran. Эта линия — canonical pesak.
+      Bach и Ben Ish Hai — важные голоса, но не рулят default world.
+    alternatives:
+      - approach: "Plain SA text only — без commentary layers"
+        not_chosen_because: >
+          Пропадают Shach's критические clarifications (tamei+tahor не имеет d_rabbanan BB)
+          и Rema's maras-ayin правило. Dashboard теряет machloket visualization.
+      - approach: "All positions as equal machloket"
+        not_chosen_because: >
+          Shach-Bach — не настоящий machloket: Shach прямо отмечает что Bach не поддержан
+          другими posekim. Ben Ish Hai chumra — не disagreement с Mechaber, а l'chatchila
+          enhancement. Flat machloket исказит halakhic ландшафт.
+    sources:
+      - "sa:yd:87:3"
+      - "shach:yd:87:3:1"
+      - "taz:yd:87:3"
+      - "baer_hetev:yd:87:3"
+      - "ben_ish_hai:behaalotcha:5:1"
+    hll_refs: []
+
+  - id: "ED-87-3-004"
+    type: boundary_case
+    confidence: probable
+    practical_impact: >
+      Определяет extensional scope каждого сорта. Прямо влияет на ответы engine
+      на scenario queries ('is buffalo+milk d_oraita?', 'is shrimp+milk forbidden?').
+    question: "Какие границы сортов и включений зафиксировать?"
+    choice: >
+      beheima = {shor (ox/cow), seh (sheep), ez (goat)} per Rambam MA 9:3;
+      chaya = kosher wild mammals (tzvi, ayal, yachmur, ...);
+      of = все kosher poultry (tarnegol, tarnegolet, ...);
+      dag = все kosher рыбы; chagav = все kosher locusts;
+      dag и chagav трактуются identical (mutar полностью, даже не d_rabbanan, Mishna Chullin 103b);
+      almond-milk: food_type=parve, substance=almond — НЕ chalav (Rema явно);
+      nevela/terefa kosher beheima: считаются basar beheima для BB (Ben Ish Hai chumra,
+      записывается в interpretations/ben_ish_hai.hll);
+      имитации (soy/almond/oat) — НЕ chalav (по substance), но могут triggering maras-ayin
+      rules в rema и sefardi_yo worlds.
+    rationale: >
+      Rambam MA 9:3 явно defines gidi как включающий всё трёх молодняков — минимум и исчерпание.
+      Chullin 103b Mishna перечисляет dag+chagav вместе как 'не basar' — трактовка identical.
+      Almond-milk как non-chalav явно implied в Rema glosse (нужен marker только для маскировки).
+    alternatives:
+      - approach: "Broader beheima = все одомашненные kosher (incl. buffalo, alpaca)"
+        not_chosen_because: >
+          Выходит за пределы Rambam'овского прочтения gidi. Практически редкие случаи.
+          Если нужно, могут быть добавлены через interpretation rule.
+      - approach: "Minimal: только explicit cases из текста"
+        not_chosen_because: >
+          Не покрывает реальные scenario queries engine. Нет extensional coverage
+          для ontology queries.
+    sources:
+      - "sa:yd:87:3"
+      - "rema:yd:87:3"
+      - "rambam:maachalot_asurot:9:3"
+      - "rambam:maachalot_asurot:9:5"
+      - "chullin:103b:16"
+      - "ben_ish_hai:behaalotcha:5:1"
+    hll_refs: []
+
+  - id: "ED-87-3-005"
+    type: category_assignment
+    confidence: definitive
+    practical_impact: >
+      Определяет семантику requires_maras_ayin_marker/2 в engine:
+      как warning atom, а не integrity constraint. Heter остаётся в силе независимо
+      от наличия маркера; движок лишь эмитит уведомление "требуется маркер"
+      рядом с heter-атомами. Это соответствует halakhic природе мараит аин:
+      запрета по сути нет, есть l'chatchila требование визуального разделения.
+    question: "Должен ли requires_maras_ayin_marker быть warning atom или integrity constraint?"
+    choice: "Warning atom — эмитируется параллельно heter, НЕ блокирует его."
+    rationale: >
+      Мараит аин не отменяет heter; это не chiyuv, а l'chatchila minhag. Constraint
+      исказил бы halakhic семантику, сделав scenario unsatisfiable при отсутствии маркера.
+      Warning atom сохраняет корректный pesak + даёт observable signal для UI/explain.
+    alternatives:
+      - approach: "Integrity constraint (:- heter(...), not marker_present(...))"
+        not_chosen_because: >
+          Constraint заставляет engine отклонять сценарии без маркера как недопустимые,
+          что не соответствует halacha: готовка беhема+almond_milk без видимых миндалей
+          остаётся разрешённой по сути (b'dieved), но нарушает мараит аин l'chatchila.
+      - approach: "Hidden side-condition в asserts()"
+        not_chosen_because: >
+          Теряется observability через query/explain. Маркер становится невидим
+          для dashboard и xclingo traces.
+    sources:
+      - "rema:yd:87:3"
+      - "sa:yd:66 (precedent pattern)"
+      - "ben_ish_hai:behaalotcha:5:1"
+    hll_refs: []

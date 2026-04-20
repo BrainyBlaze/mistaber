@@ -14,21 +14,24 @@
 @madrega(d_oraita)
 asserts(rema, issur(achiila, M, d_oraita)) :-
     is_beheima_chalav_mixture(M),
-    is_derech_bishul(M).
+    is_derech_bishul(M),
+    not is_tamei_tahor_cross_mixture(M).
 
 @rule(r_rema_bb_beheima_bishul)
 @makor([sa("yd:87:1")])
 @madrega(d_oraita)
 asserts(rema, issur(bishul, M, d_oraita)) :-
     is_beheima_chalav_mixture(M),
-    is_derech_bishul(M).
+    is_derech_bishul(M),
+    not is_tamei_tahor_cross_mixture(M).
 
 @rule(r_rema_bb_beheima_hanaah)
 @makor([sa("yd:87:1")])
 @madrega(d_oraita)
 asserts(rema, issur(hanaah, M, d_oraita)) :-
     is_beheima_chalav_mixture(M),
-    is_derech_bishul(M).
+    is_derech_bishul(M),
+    not is_tamei_tahor_cross_mixture(M).
 
 % Rema's gloss on YD 87:1 - Benefit from non-d'oraita mixtures
 @rule(r_rema_bb_hanaah_non_doraita)
@@ -64,30 +67,71 @@ asserts(rema, heter(bishul, M)) :-
 asserts(rema, heter(hanaah, M)) :-
     is_chaya_chalav_mixture(M).
 
-% === YD 87:3 - DAG + CHALAV: PERMITTED (REMA DISAGREES) ===
+% === YD 87:3 - DAG + CHALAV: FULLY MUTAR (AGREED WITH MECHABER) ===
+@encoding_note("ED-87-3-003: Historical machloket about fish+dairy sakana was resolved by Taz's textual correction. Rema worldwide agrees with Mechaber plain text.")
 
-@rule(r_rema_dag_chalav_mutar)
-@makor([rema("yd:87:3"), taz("yd:87:3"), shach("yd:87:5")])
-override(rema, sakana(M), no_sakana) :-
-    is_dag_chalav_mixture(M).
-
-override(rema, issur(achiila, M, sakana), permitted) :-
-    is_dag_chalav_mixture(M).
-
+@rule(r_rema_bb_dag_full_heter_achiila)
+@makor([rema("yd:87:3"), taz("yd:87:3"), shach("yd:87:3:1")])
 asserts(rema, heter(achiila, M)) :-
     is_dag_chalav_mixture(M).
 
+@rule(r_rema_bb_dag_full_heter_bishul)
+@makor([rema("yd:87:3"), taz("yd:87:3")])
 asserts(rema, heter(bishul, M)) :-
     is_dag_chalav_mixture(M).
 
+@rule(r_rema_bb_dag_full_heter_hanaah)
+@makor([rema("yd:87:3"), taz("yd:87:3")])
 asserts(rema, heter(hanaah, M)) :-
     is_dag_chalav_mixture(M).
 
-asserts(rema, no_sakana(M)) :-
-    is_dag_chalav_mixture(M).
+% === YD 87:3 - CHAGAV + CHALAV: FULLY MUTAR ===
+@rule(r_rema_bb_chagav_full_heter_achiila)
+@makor([rema("yd:87:3"), mishnah("chullin:8:1")])
+asserts(rema, heter(achiila, M)) :-
+    is_chagav_chalav_mixture(M).
 
-machloket(dag_chalav, mechaber, rema, M) :-
-    is_dag_chalav_mixture(M).
+% === YD 87:3 - TAMEI+TAHOR CROSS-MIXTURE: MUTAR (AGREED) ===
+@rule(r_rema_bb_tamei_tahor_heter_bishul)
+@makor([sa("yd:87:3"), rambam("maachalot_asurot:9:3")])
+asserts(rema, heter(bishul, M)) :-
+    is_tamei_tahor_cross_mixture(M).
+
+@rule(r_rema_bb_tamei_tahor_heter_hanaah)
+@makor([sa("yd:87:3"), rambam("maachalot_asurot:9:3")])
+asserts(rema, heter(hanaah, M)) :-
+    is_tamei_tahor_cross_mixture(M).
+
+% === YD 87:3 REMA GLOSS - ALMOND MILK + POULTRY: NO MARKER NEEDED ===
+@encoding_note("ED-87-3-005: Warning-atom semantics -- requires_maras_ayin_marker emits alongside heter, does NOT override it. Of+almond-milk: heter holds, NO marker required.")
+
+@rule(r_rema_bb_of_substitute_heter)
+@makor([rema("yd:87:3")])
+asserts(rema, heter(achiila, M)) :-
+    is_of_substitute_mixture(M).
+
+@rule(r_rema_bb_of_substitute_heter_bishul)
+@makor([rema("yd:87:3")])
+asserts(rema, heter(bishul, M)) :-
+    is_of_substitute_mixture(M).
+
+% === YD 87:3 REMA GLOSS - ALMOND MILK + BEHEIMA: REQUIRES MARAS-AYIN MARKER ===
+@encoding_note("ED-87-3-005: Beheima+almond-milk -- heter holds (cooking/benefit permitted), AND requires_maras_ayin_marker/2 emitted as warning atom per ED-87-3-005 decision (warning atom, not integrity constraint).")
+
+@rule(r_rema_bb_beheima_substitute_heter)
+@makor([rema("yd:87:3")])
+asserts(rema, heter(bishul, M)) :-
+    is_beheima_substitute_mixture(M).
+
+@rule(r_rema_bb_beheima_substitute_heter_hanaah)
+@makor([rema("yd:87:3")])
+asserts(rema, heter(hanaah, M)) :-
+    is_beheima_substitute_mixture(M).
+
+@rule(r_rema_bb_beheima_substitute_maras_ayin)
+@makor([rema("yd:87:3"), sa("yd:66")])
+asserts(rema, requires_maras_ayin_marker(M, beheima)) :-
+    is_beheima_substitute_mixture(M).
 
 % === YD 87:4 - IMPURE ANIMALS ===
 

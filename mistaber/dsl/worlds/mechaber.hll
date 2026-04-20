@@ -8,26 +8,36 @@
 
 % === YD 87:1 - BEHEIMA + CHALAV: D'ORAITA ===
 
+% SA YD 87:3: "eino noheg ela b'basar beheima TAHORA b'chalav beheima TAHORA"
+% D'oraita BB applies ONLY when both components are tahor. If either is tamei,
+% the tamei+tahor cross-mixture rules apply instead (heter bishul/hanaah).
+% NAF guard: not is_tamei_tahor_cross_mixture(M) ensures d'oraita does NOT fire
+% for mixed-kashrut scenarios. When kashrut_status is unspecified (CWA), the guard
+% is vacuously satisfied (is_tamei_tahor_cross_mixture requires explicit tamei facts).
+
 @rule(r_bb_beheima_achiila)
 @makor([sa("yd:87:1")])
 @madrega(d_oraita)
 asserts(mechaber, issur(achiila, M, d_oraita)) :-
     is_beheima_chalav_mixture(M),
-    is_derech_bishul(M).
+    is_derech_bishul(M),
+    not is_tamei_tahor_cross_mixture(M).
 
 @rule(r_bb_beheima_bishul)
 @makor([sa("yd:87:1")])
 @madrega(d_oraita)
 asserts(mechaber, issur(bishul, M, d_oraita)) :-
     is_beheima_chalav_mixture(M),
-    is_derech_bishul(M).
+    is_derech_bishul(M),
+    not is_tamei_tahor_cross_mixture(M).
 
 @rule(r_bb_beheima_hanaah)
 @makor([sa("yd:87:1")])
 @madrega(d_oraita)
 asserts(mechaber, issur(hanaah, M, d_oraita)) :-
     is_beheima_chalav_mixture(M),
-    is_derech_bishul(M).
+    is_derech_bishul(M),
+    not is_tamei_tahor_cross_mixture(M).
 
 % === YD 87:3 - OF (POULTRY) + CHALAV: D'RABANAN ===
 
@@ -65,20 +75,64 @@ asserts(mechaber, heter(bishul, M)) :-
 asserts(mechaber, heter(hanaah, M)) :-
     is_chaya_chalav_mixture(M).
 
-% === YD 87:3 - DAG (FISH) + CHALAV: SAKANA ===
+% === YD 87:3 - DAG (FISH) + CHALAV: FULLY MUTAR ===
+% Taz 87:3 corrects the Beit Yosef textual error: the "fish+dairy sakana" reference
+% in BY is a scribal corruption of "fish+MEAT sakana" (Orach Chaim 173). The plain
+% text of SA YD 87:3 states: "ein bahem issur afilu mid'rabbanan" -- no prohibition
+% at all, not even rabbinic. Shach 87:3:1 and Baer Hetev 87:3 confirm this reading.
+@encoding_note("ED-87-3-003: Mechaber canonical pesak on fish+dairy is full heter. The prior r_bb_dag_sakana encoding was based on BY's scribal error and is replaced per Taz 87:3.")
 
-@rule(r_bb_dag_sakana)
-@makor([sa("yd:87:3"), beit_yosef("yd:87")])
-asserts(mechaber, sakana(M)) :-
+@rule(r_bb_dag_full_heter_mechaber_achiila)
+@makor([sa("yd:87:3"), taz("yd:87:3"), shach("yd:87:3:1"), rambam("maachalot_asurot:9:5")])
+asserts(mechaber, heter(achiila, M)) :-
     is_dag_chalav_mixture(M).
 
-asserts(mechaber, issur(achiila, M, sakana)) :-
+@rule(r_bb_dag_full_heter_mechaber_bishul)
+@makor([sa("yd:87:3"), taz("yd:87:3"), rambam("maachalot_asurot:9:5")])
+asserts(mechaber, heter(bishul, M)) :-
     is_dag_chalav_mixture(M).
+
+@rule(r_bb_dag_full_heter_mechaber_hanaah)
+@makor([sa("yd:87:3"), rambam("maachalot_asurot:9:5")])
+asserts(mechaber, heter(hanaah, M)) :-
+    is_dag_chalav_mixture(M).
+
+% === YD 87:3 - CHAGAV (LOCUSTS) + CHALAV: FULLY MUTAR ===
+@encoding_note("ED-87-3-004: Chagav treated identically to dag per Mishna Chullin 8:1 (Kol HaBasar).")
+
+@rule(r_bb_chagav_full_heter_mechaber_achiila)
+@makor([sa("yd:87:3"), rambam("maachalot_asurot:9:5"), mishnah("chullin:8:1")])
+asserts(mechaber, heter(achiila, M)) :-
+    is_chagav_chalav_mixture(M).
+
+@rule(r_bb_chagav_full_heter_mechaber_bishul)
+@makor([sa("yd:87:3"), rambam("maachalot_asurot:9:5"), mishnah("chullin:8:1")])
+asserts(mechaber, heter(bishul, M)) :-
+    is_chagav_chalav_mixture(M).
+
+@rule(r_bb_chagav_full_heter_mechaber_hanaah)
+@makor([sa("yd:87:3"), rambam("maachalot_asurot:9:5")])
+asserts(mechaber, heter(hanaah, M)) :-
+    is_chagav_chalav_mixture(M).
+
+% === YD 87:3 - TAMEI+TAHOR CROSS-MIXTURE: MUTAR B'VISHUL U'V'HANAAH ===
+@encoding_note("ED-87-3-003: Mechaber canonical -- tamei+tahor cross mixture has no BB dimension; Shach explicitly rejects Bach's d'rabbanan-BB chumra. Achiila prohibition arises from tamei per se, not BB.")
+
+@rule(r_bb_tamei_tahor_heter_bishul_mechaber)
+@makor([sa("yd:87:3"), rambam("maachalot_asurot:9:3"), shach("yd:87:3:1")])
+asserts(mechaber, heter(bishul, M)) :-
+    is_tamei_tahor_cross_mixture(M).
+
+@rule(r_bb_tamei_tahor_heter_hanaah_mechaber)
+@makor([sa("yd:87:3"), rambam("maachalot_asurot:9:3"), shach("yd:87:3:1")])
+asserts(mechaber, heter(hanaah, M)) :-
+    is_tamei_tahor_cross_mixture(M).
 
 % === Bitul Rules ===
 
 requires_shishim_bitul(M) :-
-    is_beheima_chalav_mixture(M).
+    is_beheima_chalav_mixture(M),
+    not is_tamei_tahor_cross_mixture(M).
 
 @show(world/1)
 @show(accessible/2)
