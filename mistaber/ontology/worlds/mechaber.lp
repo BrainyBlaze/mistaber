@@ -3,7 +3,13 @@
 % Regenerate: python -m mistaber.dsl.build
 
 % World: mechaber
-% Rule IDs: r_bb_beheima_achiila, r_bb_beheima_bishul, r_bb_beheima_hanaah, r_bb_of_achiila, r_bb_of_bishul_mutar, r_bb_of_hanaah_mutar, r_bb_chaya_achiila, r_bb_chaya_bishul_mutar, r_bb_chaya_hanaah_mutar, r_bb_dag_sakana
+% Rule IDs: r_bb_beheima_achiila, r_bb_beheima_bishul, r_bb_beheima_hanaah, r_bb_of_achiila, r_bb_of_bishul_mutar, r_bb_of_hanaah_mutar, r_bb_chaya_achiila, r_bb_chaya_bishul_mutar, r_bb_chaya_hanaah_mutar, r_bb_dag_full_heter_mechaber_achiila, r_bb_dag_full_heter_mechaber_bishul, r_bb_dag_full_heter_mechaber_hanaah, r_bb_chagav_full_heter_mechaber_achiila, r_bb_chagav_full_heter_mechaber_bishul, r_bb_chagav_full_heter_mechaber_hanaah, r_bb_tamei_tahor_heter_bishul_mechaber, r_bb_tamei_tahor_heter_hanaah_mechaber
+
+% Encoding note: ED-87-3-003: Mechaber canonical pesak on fish+dairy is full heter. The prior r_bb_dag_sakana encoding was based on BY's scribal error and is replaced per Taz 87:3.
+
+% Encoding note: ED-87-3-004: Chagav treated identically to dag per Mishna Chullin 8:1 (Kol HaBasar).
+
+% Encoding note: ED-87-3-003: Mechaber canonical -- tamei+tahor cross mixture has no BB dimension; Shach explicitly rejects Bach's d'rabbanan-BB chumra. Achiila prohibition arises from tamei per se, not BB.
 
 % World definition: mechaber
 world(mechaber).
@@ -51,17 +57,59 @@ rule(r_bb_chaya_hanaah_mutar).
 scope(r_bb_chaya_hanaah_mutar, mechaber).
 makor(r_bb_chaya_hanaah_mutar, sa("yd:87:3")).
 
-rule(r_bb_dag_sakana).
-scope(r_bb_dag_sakana, mechaber).
-makor(r_bb_dag_sakana, sa("yd:87:3")).
-makor(r_bb_dag_sakana, beit_yosef("yd:87")).
+rule(r_bb_dag_full_heter_mechaber_achiila).
+scope(r_bb_dag_full_heter_mechaber_achiila, mechaber).
+makor(r_bb_dag_full_heter_mechaber_achiila, sa("yd:87:3")).
+makor(r_bb_dag_full_heter_mechaber_achiila, taz("yd:87:3")).
+makor(r_bb_dag_full_heter_mechaber_achiila, shach("yd:87:3:1")).
+makor(r_bb_dag_full_heter_mechaber_achiila, rambam("maachalot_asurot:9:5")).
+
+rule(r_bb_dag_full_heter_mechaber_bishul).
+scope(r_bb_dag_full_heter_mechaber_bishul, mechaber).
+makor(r_bb_dag_full_heter_mechaber_bishul, sa("yd:87:3")).
+makor(r_bb_dag_full_heter_mechaber_bishul, taz("yd:87:3")).
+makor(r_bb_dag_full_heter_mechaber_bishul, rambam("maachalot_asurot:9:5")).
+
+rule(r_bb_dag_full_heter_mechaber_hanaah).
+scope(r_bb_dag_full_heter_mechaber_hanaah, mechaber).
+makor(r_bb_dag_full_heter_mechaber_hanaah, sa("yd:87:3")).
+makor(r_bb_dag_full_heter_mechaber_hanaah, rambam("maachalot_asurot:9:5")).
+
+rule(r_bb_chagav_full_heter_mechaber_achiila).
+scope(r_bb_chagav_full_heter_mechaber_achiila, mechaber).
+makor(r_bb_chagav_full_heter_mechaber_achiila, sa("yd:87:3")).
+makor(r_bb_chagav_full_heter_mechaber_achiila, rambam("maachalot_asurot:9:5")).
+makor(r_bb_chagav_full_heter_mechaber_achiila, mishnah("chullin:8:1")).
+
+rule(r_bb_chagav_full_heter_mechaber_bishul).
+scope(r_bb_chagav_full_heter_mechaber_bishul, mechaber).
+makor(r_bb_chagav_full_heter_mechaber_bishul, sa("yd:87:3")).
+makor(r_bb_chagav_full_heter_mechaber_bishul, rambam("maachalot_asurot:9:5")).
+makor(r_bb_chagav_full_heter_mechaber_bishul, mishnah("chullin:8:1")).
+
+rule(r_bb_chagav_full_heter_mechaber_hanaah).
+scope(r_bb_chagav_full_heter_mechaber_hanaah, mechaber).
+makor(r_bb_chagav_full_heter_mechaber_hanaah, sa("yd:87:3")).
+makor(r_bb_chagav_full_heter_mechaber_hanaah, rambam("maachalot_asurot:9:5")).
+
+rule(r_bb_tamei_tahor_heter_bishul_mechaber).
+scope(r_bb_tamei_tahor_heter_bishul_mechaber, mechaber).
+makor(r_bb_tamei_tahor_heter_bishul_mechaber, sa("yd:87:3")).
+makor(r_bb_tamei_tahor_heter_bishul_mechaber, rambam("maachalot_asurot:9:3")).
+makor(r_bb_tamei_tahor_heter_bishul_mechaber, shach("yd:87:3:1")).
+
+rule(r_bb_tamei_tahor_heter_hanaah_mechaber).
+scope(r_bb_tamei_tahor_heter_hanaah_mechaber, mechaber).
+makor(r_bb_tamei_tahor_heter_hanaah_mechaber, sa("yd:87:3")).
+makor(r_bb_tamei_tahor_heter_hanaah_mechaber, rambam("maachalot_asurot:9:3")).
+makor(r_bb_tamei_tahor_heter_hanaah_mechaber, shach("yd:87:3:1")).
 
 %!trace_rule {"r_bb_beheima_achiila: asserts derived"}
-asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M).
+asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_bb_beheima_bishul: asserts derived"}
-asserts(mechaber, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M).
+asserts(mechaber, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_bb_beheima_hanaah: asserts derived"}
-asserts(mechaber, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M).
+asserts(mechaber, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_bb_of_achiila: asserts derived"}
 asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_of_chalav_mixture(M).
 %!trace_rule {"r_bb_of_bishul_mutar: asserts derived"}
@@ -74,12 +122,24 @@ asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_chaya_chalav_mixture(M).
 asserts(mechaber, heter(bishul, M)) :- is_chaya_chalav_mixture(M).
 %!trace_rule {"r_bb_chaya_hanaah_mutar: asserts derived"}
 asserts(mechaber, heter(hanaah, M)) :- is_chaya_chalav_mixture(M).
-%!trace_rule {"r_bb_dag_sakana: asserts derived"}
-asserts(mechaber, sakana(M)) :- is_dag_chalav_mixture(M).
-%!trace_rule {"r_bb_dag_sakana: asserts derived"}
-asserts(mechaber, issur(achiila, M, sakana)) :- is_dag_chalav_mixture(M).
-%!trace_rule {"r_bb_dag_sakana: requires_shishim_bitul derived"}
-requires_shishim_bitul(M) :- is_beheima_chalav_mixture(M).
+%!trace_rule {"r_bb_dag_full_heter_mechaber_achiila: asserts derived"}
+asserts(mechaber, heter(achiila, M)) :- is_dag_chalav_mixture(M).
+%!trace_rule {"r_bb_dag_full_heter_mechaber_bishul: asserts derived"}
+asserts(mechaber, heter(bishul, M)) :- is_dag_chalav_mixture(M).
+%!trace_rule {"r_bb_dag_full_heter_mechaber_hanaah: asserts derived"}
+asserts(mechaber, heter(hanaah, M)) :- is_dag_chalav_mixture(M).
+%!trace_rule {"r_bb_chagav_full_heter_mechaber_achiila: asserts derived"}
+asserts(mechaber, heter(achiila, M)) :- is_chagav_chalav_mixture(M).
+%!trace_rule {"r_bb_chagav_full_heter_mechaber_bishul: asserts derived"}
+asserts(mechaber, heter(bishul, M)) :- is_chagav_chalav_mixture(M).
+%!trace_rule {"r_bb_chagav_full_heter_mechaber_hanaah: asserts derived"}
+asserts(mechaber, heter(hanaah, M)) :- is_chagav_chalav_mixture(M).
+%!trace_rule {"r_bb_tamei_tahor_heter_bishul_mechaber: asserts derived"}
+asserts(mechaber, heter(bishul, M)) :- is_tamei_tahor_cross_mixture(M).
+%!trace_rule {"r_bb_tamei_tahor_heter_hanaah_mechaber: asserts derived"}
+asserts(mechaber, heter(hanaah, M)) :- is_tamei_tahor_cross_mixture(M).
+%!trace_rule {"r_bb_tamei_tahor_heter_hanaah_mechaber: requires_shishim_bitul derived"}
+requires_shishim_bitul(M) :- is_beheima_chalav_mixture(M), not is_tamei_tahor_cross_mixture(M).
 #show world/1.
 #show accessible/2.
 #show asserts/2.
