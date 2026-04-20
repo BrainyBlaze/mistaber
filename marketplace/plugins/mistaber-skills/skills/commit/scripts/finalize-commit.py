@@ -18,6 +18,8 @@ import re
 import shutil
 import subprocess
 import sys
+import uuid
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -35,6 +37,61 @@ try:
 except ImportError:
     print("Error: PyYAML required. Install with: pip install pyyaml")
     sys.exit(1)
+
+
+@contextmanager
+def git_worktree_transaction(worktree_path: Path):
+    """Snapshot tracked+untracked state via ``git stash push -u``; immediately
+    ``apply --index <sha>`` to keep the worktree live. On success, drop our
+    stash entry by unique message. On exception, reset HEAD, clean, then
+    apply + drop our snapshot by SHA/message.
+
+    Isolation: all apply/drop operations reference our snapshot by SHA or
+    by unique message — never bare ``stash@{0}`` — so nested stash activity
+    inside the body cannot redirect the rollback.
+    """
+    def run(*args):
+        subprocess.run(
+            ["git", "-C", str(worktree_path), *args], check=True,
+        )
+
+    def run_out(*args):
+        return subprocess.check_output(
+            ["git", "-C", str(worktree_path), *args], text=True,
+        ).strip()
+
+    head = run_out("rev-parse", "HEAD")
+    stash_msg = f"finalize-commit-rollback-{uuid.uuid4().hex[:12]}"
+    push = subprocess.run(
+        ["git", "-C", str(worktree_path), "stash", "push", "-u", "-m", stash_msg],
+        capture_output=True, text=True,
+    )
+    if push.returncode != 0:
+        raise RuntimeError(f"stash push failed: {push.stderr}")
+    stashed = "No local changes to save" not in push.stdout
+    stash_sha = run_out("rev-parse", "stash@{0}") if stashed else None
+
+    def _drop_ours():
+        listing = run_out("stash", "list", "--format=%gd %gs")
+        for line in listing.splitlines():
+            if stash_msg in line:
+                run("stash", "drop", line.split()[0])
+                return
+
+    if stashed:
+        run("stash", "apply", "--index", stash_sha)
+
+    try:
+        yield
+        if stashed:
+            _drop_ours()
+    except Exception:
+        run("reset", "--hard", head)
+        run("clean", "-fd")
+        if stashed:
+            run("stash", "apply", "--index", stash_sha)
+            _drop_ours()
+        raise
 
 
 class CommitFinalizer:
@@ -688,8 +745,10 @@ def main():
 
     args = parser.parse_args()
 
-    finalizer = CommitFinalizer(args.dry_run)
-    success = finalizer.run()
+    worktree = Path(os.environ.get("WORKTREE_PATH") or ".")
+    with git_worktree_transaction(worktree):
+        finalizer = CommitFinalizer(args.dry_run)
+        success = finalizer.run()
 
     sys.exit(0 if success else 1)
 
