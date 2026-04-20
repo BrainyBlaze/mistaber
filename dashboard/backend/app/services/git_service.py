@@ -12,6 +12,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Tuple
 
+from app.services.git_audit import audit_git_op
+
 
 @dataclass
 class WorktreeInfo:
@@ -98,6 +100,7 @@ def _run_git_command(args: list[str], cwd: Path) -> Tuple[bool, str, str]:
         return False, "", str(e)
 
 
+@audit_git_op("create_session_worktree")
 def create_session_worktree(session_name: str, user_id: str) -> WorktreeInfo:
     """Create a new git branch and worktree for a session.
 
@@ -177,6 +180,7 @@ def create_session_worktree(session_name: str, user_id: str) -> WorktreeInfo:
     )
 
 
+@audit_git_op("remove_session_worktree")
 def remove_session_worktree(session_name: str, user_id: str) -> Tuple[bool, Optional[str]]:
     """Remove a session's worktree.
 
@@ -261,6 +265,7 @@ def get_repo_root() -> str:
     return str(_find_repo_root())
 
 
+@audit_git_op("remove_worktree_by_path")
 def remove_worktree_by_path(worktree_path: str) -> Tuple[bool, Optional[str]]:
     """Remove a worktree given its absolute path.
 
@@ -283,6 +288,7 @@ def remove_worktree_by_path(worktree_path: str) -> Tuple[bool, Optional[str]]:
     return True, None
 
 
+@audit_git_op("sync_worktree")
 def sync_worktree(worktree_path: str, branch_name: str) -> Tuple[bool, Optional[str]]:
     """Fetch origin and reset worktree to match remote branch.
 
@@ -304,6 +310,7 @@ def sync_worktree(worktree_path: str, branch_name: str) -> Tuple[bool, Optional[
     return True, None
 
 
+@audit_git_op("push_worktree_branch")
 def push_worktree_branch(worktree_path: str, branch_name: str) -> Tuple[bool, Optional[str]]:
     """Push worktree branch to remote origin.
 
@@ -321,6 +328,7 @@ def push_worktree_branch(worktree_path: str, branch_name: str) -> Tuple[bool, Op
     return True, None
 
 
+@audit_git_op("commit_and_push_worktree")
 def commit_and_push_worktree(worktree_path: str, message: str) -> Tuple[bool, Optional[str]]:
     """Stage all, commit, and push in a worktree.
 
@@ -351,6 +359,7 @@ def commit_and_push_worktree(worktree_path: str, message: str) -> Tuple[bool, Op
     return True, None
 
 
+@audit_git_op("merge_branch_into_main")
 def merge_branch_into_main(branch_name: str) -> Tuple[bool, Optional[str]]:
     """Merge a session branch into main and push.
 
@@ -387,6 +396,7 @@ def merge_branch_into_main(branch_name: str) -> Tuple[bool, Optional[str]]:
     return True, None
 
 
+@audit_git_op("delete_remote_branch")
 def delete_remote_branch(branch_name: str) -> Tuple[bool, Optional[str]]:
     """Delete a branch from remote origin.
 
@@ -405,6 +415,7 @@ def delete_remote_branch(branch_name: str) -> Tuple[bool, Optional[str]]:
     return True, None
 
 
+@audit_git_op("restore_worktree_from_remote")
 def restore_worktree_from_remote(session) -> bool:
     """Restore a session's worktree from its remote branch.
 

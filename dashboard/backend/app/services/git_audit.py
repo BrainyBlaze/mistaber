@@ -12,17 +12,23 @@ Design notes
   patching `app.db.database.AsyncSessionLocal`; binding the symbol at
   import time would freeze the dev-DB binding into the decorator.
 - The sync wrapper must flush its audit row before the wrapped call
-  returns (tests query the DB immediately after). When we're invoked
-  from inside a running event loop (e.g. a FastAPI request handler that
-  calls a sync git function, or a pytest-asyncio test), `asyncio.run`
-  would raise. We detect that case and run the async recorder on a
-  fresh loop inside a short-lived thread, joining before returning.
-  This preserves the "one row per call, visible synchronously" contract.
+  returns (tests query the DB immediately after). We always offload the
+  async recorder to a short-lived thread and join before returning. This
+  preserves the "one row per call, visible synchronously" contract AND
+  avoids polluting the caller's event-loop state. (Running `asyncio.run`
+  on the caller's thread would clear its event-loop policy on exit,
+  which breaks pytest-asyncio session-scoped `event_loop` fixtures and
+  any other code relying on the default loop binding.)
 - `BaseException` catch is intentional: we want audit rows for
   KeyboardInterrupt / SystemExit before reraising, since the log is a
   post-mortem artifact.
 - Audit-write failures are caught inside `_record` and logged — never
   propagated — so a bad DB state cannot break the wrapped git call.
+- `GitOperationLog` is imported lazily inside `_record` to avoid an
+  import cycle: `app.db.database` imports `app.services.git_service`
+  (for `get_repo_root`) which now imports this module; a top-level
+  `from app.db.models import GitOperationLog` would re-enter
+  `app.db.database` mid-load.
 """
 
 import asyncio
@@ -36,7 +42,6 @@ from typing import Any, Callable
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from app.db import database as _database
-from app.db.models import GitOperationLog
 
 logger = logging.getLogger(__name__)
 
@@ -63,6 +68,11 @@ async def _record(
     sessionmaker: async_sessionmaker | None = None,
 ) -> None:
     """Persist one GitOperationLog row. Never raises."""
+    # Lazy import to avoid import cycle:
+    # app.db.database -> app.services.git_service -> app.services.git_audit
+    # would otherwise re-enter app.db.models -> app.db.database mid-load.
+    from app.db.models import GitOperationLog
+
     maker = sessionmaker or _database.AsyncSessionLocal
     try:
         async with maker() as db:
@@ -91,19 +101,15 @@ def _run_record_sync(
 ) -> None:
     """Flush an audit row from a synchronous context.
 
-    If no event loop is running we can call `asyncio.run` directly. If a
-    loop is already running on this thread (the typical case inside
-    FastAPI request handlers or pytest-asyncio tests) we offload to a
-    short-lived thread and join — so the row is visible immediately
-    after the sync wrapper returns.
+    We always offload to a short-lived thread and join — the row is
+    visible immediately after the sync wrapper returns. We never call
+    `asyncio.run` on the caller's thread because it clears that thread's
+    event-loop policy on exit, which pollutes any session-scoped
+    `event_loop` fixture (e.g. pytest-asyncio) or other code relying on
+    the default-loop binding. Running inside a fresh thread isolates the
+    loop lifecycle completely.
     """
     coro_args = (session_id, branch_name, operation, outcome, duration_ms, error)
-    try:
-        asyncio.get_running_loop()
-    except RuntimeError:
-        asyncio.run(_record(*coro_args))
-        return
-
     thread = threading.Thread(
         target=lambda: asyncio.run(_record(*coro_args)),
         name="git-audit-writer",
