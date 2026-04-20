@@ -49,13 +49,13 @@ from app.graphql.resolvers.session import (
     get_sessions as _get_sessions,
 )
 from app.graphql.resolvers.session import (
+    hard_delete_session as _hard_delete_session,
+)
+from app.graphql.resolvers.session import (
     merge_session as _merge_session,
 )
 from app.graphql.resolvers.session import (
     publish_session as _publish_session,
-)
-from app.graphql.resolvers.session import (
-    hard_delete_session as _hard_delete_session,
 )
 from app.graphql.resolvers.session import (
     restore_deleted_session as _restore_deleted_session,
