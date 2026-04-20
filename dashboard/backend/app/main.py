@@ -6,10 +6,9 @@ import json
 import logging
 import os
 import sys
-from datetime import datetime, timedelta, timezone
 from typing import Optional
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.requests import Request
 from starlette.websockets import WebSocket
@@ -21,6 +20,7 @@ from app.db.database import AsyncSessionLocal
 from app.graphql.schema import schema
 from app.middleware.rate_limit import GraphQLRateLimitMiddleware
 from app.middleware.security_headers import SecurityHeadersMiddleware
+from app.middleware.session_rate_limit import require_rate_limit
 from app.services.auth_service import get_user_from_token
 from app.services.session_service import SessionService
 from app.services.terminal_manager import terminal_manager
@@ -110,8 +110,12 @@ app.add_middleware(
     max_age=3600,
 )
 
-# Mount REST API router for agent hooks/skills
-app.include_router(session_state_router)
+# v1 API-key mount for agents (same router, API-key auth enforced per-mount)
+app.include_router(
+    session_state_router,
+    prefix="/api/v1/session",
+    dependencies=[Depends(require_rate_limit())],
+)
 
 # Mount auth router (refresh, revoke)
 app.include_router(auth_router)
@@ -252,6 +256,67 @@ async def _persist_claude_session_id(session_id: str, claude_session_id: str):
     logger.info(f"Persisted Claude session ID {claude_session_id} for session {session_id}")
 
 
+def _claude_conversation_exists(claude_session_id: str) -> bool:
+    """Check whether Claude has a stored conversation file for this session id.
+
+    Claude stores conversations as `~/.claude/projects/<cwd-slug>/<uuid>.jsonl`.
+    Volume resets (or auth changes that rewrite the user id) can leave the
+    DB pointing at a `claude_session_id` whose JSONL is gone. Attempting
+    `claude --resume <gone_id>` in that state errors with
+
+        No conversation found with session ID: <id>
+
+    and the PTY never reaches the prompt. Before spawning, walk the
+    projects/ tree and confirm the file exists; if it doesn't, callers
+    should generate a fresh id instead of resuming.
+    """
+    from pathlib import Path
+
+    home = os.environ.get("HOME", "/home/app")
+    projects_root = Path(home) / ".claude" / "projects"
+    if not projects_root.is_dir():
+        return False
+    # Each immediate subdirectory is a cwd-slug; sessions are
+    # <uuid>.jsonl inside them.
+    try:
+        for slug_dir in projects_root.iterdir():
+            if not slug_dir.is_dir():
+                continue
+            if (slug_dir / f"{claude_session_id}.jsonl").exists():
+                return True
+    except OSError:
+        return False
+    return False
+
+
+async def build_session_env(
+    user,  # noqa: ARG001 — retained for signature stability; callers pass user
+    session_id: str,
+    worktree_path: str,
+) -> dict[str, str]:
+    """Build the env dict injected into a spawned session's Claude process."""
+    from app.services import session_api_key_service
+
+    async with AsyncSessionLocal() as db:
+        plaintext, _ = await session_api_key_service.mint(db, session_id=session_id, ttl=None)
+
+    env: dict[str, str] = {
+        "MISTABER_SESSION_ID": session_id,
+        "MISTABER_API_KEY": plaintext,
+        "MISTABER_API_BASE": os.environ.get("MISTABER_API_BASE", "http://localhost:8001"),
+        "WORKTREE_PATH": worktree_path or "",
+    }
+    # Explicitly propagate Claude OAuth token into the spawned agent's env.
+    # terminal_manager.create_attach copies os.environ first, but being
+    # explicit here protects against any future refactor that tightens the
+    # env scope. The CLI honors CLAUDE_CODE_OAUTH_TOKEN as a non-interactive
+    # auth path.
+    oauth = os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("CLAUDE_TOKEN")
+    if oauth:
+        env["CLAUDE_CODE_OAUTH_TOKEN"] = oauth
+    return env
+
+
 @app.websocket("/ws/terminal/{session_id}")
 async def session_terminal_websocket(
     websocket: WebSocket, session_id: str, token: Optional[str] = None
@@ -280,6 +345,27 @@ async def session_terminal_websocket(
 
         worktree_path = session.worktree_path
         claude_session_id = session.claude_session_id
+        session_health = session.health
+        session_health_detail = session.error_message
+
+    # Preflight: refuse to open a PTY when the worktree is unusable.
+    # The terminal_manager used to silently fall back to /app, which left the
+    # user typing in a defined-but-wrong directory; instead, tell the client
+    # what happened and whether a restore is available.
+    if not worktree_path or not os.path.isdir(worktree_path):
+        await websocket.accept()
+        await websocket.send_text(
+            json.dumps(
+                {
+                    "type": "error",
+                    "code": "worktree_missing",
+                    "detail": session_health_detail or "worktree not accessible",
+                    "restore_available": session_health == "missing_worktree",
+                }
+            )
+        )
+        await websocket.close(code=4011, reason="worktree missing")
+        return
 
     await websocket.accept()
 
@@ -298,11 +384,19 @@ async def session_terminal_websocket(
         import uuid as _uuid
 
         claude_cmd = ["claude", "--dangerously-skip-permissions"]
-        if claude_session_id:
-            # Returning to a session whose PTY has exited: try --resume
+        if claude_session_id and _claude_conversation_exists(claude_session_id):
+            # Conversation JSONL on disk — resume preserves the context.
             claude_cmd.extend(["--resume", claude_session_id])
         else:
-            # First connect ever: assign a deterministic session ID
+            # Either no id stored, or the stored id's conversation is gone
+            # (claude-creds volume reset). Generate a fresh id and persist
+            # it so future reconnects can actually resume.
+            if claude_session_id:
+                logger.info(
+                    "Stored claude_session_id %s has no conversation file on disk; "
+                    "starting a fresh conversation instead of --resume",
+                    claude_session_id,
+                )
             claude_session_id = str(_uuid.uuid4())
             claude_cmd.extend(["--session-id", claude_session_id])
             asyncio.create_task(_persist_claude_session_id(session_id, claude_session_id))
@@ -312,43 +406,8 @@ async def session_terminal_websocket(
             f"claude_sid={claude_session_id}, cwd={worktree_path}"
         )
 
-        # Build environment variables for session
-        from app.utils.security import (
-            REFRESH_TOKEN_EXPIRE_DAYS,
-        )
-        from app.utils.security import (
-            create_access_token as _create_token,
-        )
-        from app.utils.security import (
-            create_refresh_token as _create_refresh,
-        )
-
-        api_token = _create_token(user.id, user.username)
-        raw_refresh, hashed_refresh = _create_refresh()
-
-        # Store refresh token in DB for the agent
-        from app.db.models import RefreshToken as _RefreshToken
-
-        family_id = str(_uuid.uuid4())
-        async with AsyncSessionLocal() as _db:
-            _db.add(
-                _RefreshToken(
-                    user_id=user.id,
-                    token_hash=hashed_refresh,
-                    family=family_id,
-                    expires_at=datetime.now(timezone.utc)
-                    + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS),
-                )
-            )
-            await _db.commit()
-
-        session_env = {
-            "MISTABER_SESSION_ID": session_id,
-            "MISTABER_API_TOKEN": api_token,
-            "MISTABER_REFRESH_TOKEN": raw_refresh,
-            "MISTABER_API_BASE": os.environ.get("MISTABER_API_BASE", "http://localhost:8001"),
-            "WORKTREE_PATH": worktree_path or "",
-        }
+        # Build environment variables for the spawned agent process.
+        session_env = await build_session_env(user, session_id, worktree_path or "")
 
         try:
             terminal_manager.create_attach(
@@ -365,8 +424,33 @@ async def session_terminal_websocket(
 
 @app.on_event("startup")
 async def startup_event():
-    """Clean up orphaned sessions on startup."""
-    await cleanup_orphaned_sessions()
+    """Startup reconciliation — all background, never blocks readiness.
+
+    cleanup_orphaned_sessions and resume_pending_cleanups can both emit
+    concurrent DB operations (audit writes, multiple sessions) that
+    contend for asyncpg connections if awaited sequentially on the
+    startup loop. We fire-and-forget them instead; if any of them fail
+    transiently, uvicorn stays up and the reconciliation retries on the
+    next boot.
+    """
+    from app.services.branch_reaper import reap_stale_branches
+    from app.services.session_cleanup import resume_pending_cleanups
+
+    async def _reconcile_bg() -> None:
+        try:
+            await cleanup_orphaned_sessions()
+        except Exception:
+            logger.exception("startup: cleanup_orphaned_sessions failed (non-fatal)")
+        try:
+            await resume_pending_cleanups()
+        except Exception:
+            logger.exception("startup: resume_pending_cleanups failed (non-fatal)")
+        try:
+            await reap_stale_branches()
+        except Exception:
+            logger.exception("startup: reap_stale_branches failed (non-fatal)")
+
+    asyncio.create_task(_reconcile_bg())
 
 
 @app.on_event("shutdown")
@@ -376,57 +460,42 @@ async def shutdown_event():
 
 
 async def cleanup_orphaned_sessions():
-    """Restore or mark sessions whose worktree_path no longer exists on disk.
+    """Reconcile session rows against disk + remote.
 
-    Instead of deleting orphaned sessions immediately, first try to restore
-    their worktrees from remote branches. Only delete completed sessions
-    that can't be restored. Active sessions are marked as error to preserve
-    their DB records for manual recovery.
+    Invariant I1: never calls db.delete(); never sets deleted_at.
+    Invariant I2: populates Session.health for every non-soft-deleted row.
     """
     from sqlalchemy import select
 
     from app.db.models import Session
     from app.services.git_service import restore_worktree_from_remote
+    from app.services.health_reconciler import refresh_session_health
 
     async with AsyncSessionLocal() as db:
-        result = await db.execute(select(Session))
+        result = await db.execute(select(Session).where(Session.deleted_at.is_(None)))
         sessions = result.scalars().all()
 
-        restored_count = 0
-        error_count = 0
-        deleted_count = 0
+        restored = 0
+        health_counts: dict[str, int] = {}
 
         for session in sessions:
+            # Try a one-shot restore before committing to missing_worktree.
             if session.worktree_path and not os.path.isdir(session.worktree_path):
-                # Try to restore from remote branch first
-                restored = restore_worktree_from_remote(session)
-                if restored:
+                if restore_worktree_from_remote(session):
                     logger.info(
-                        f"Restored worktree for session {session.id} ({session.name}) "
-                        f"from branch {session.branch_name}"
+                        "Restored worktree for session %s (%s) from branch %s",
+                        session.id,
+                        session.name,
+                        session.branch_name,
                     )
-                    restored_count += 1
-                elif session.status == "completed":
-                    # Completed sessions with no worktree can be safely deleted
-                    logger.warning(
-                        f"Deleting completed orphaned session {session.id} ({session.name})"
-                    )
-                    await db.delete(session)
-                    deleted_count += 1
-                else:
-                    # Active sessions: preserve DB record, mark as error
-                    logger.warning(
-                        f"Marking session {session.id} ({session.name}) as error: "
-                        f"worktree lost, branch {session.branch_name} not on remote"
-                    )
-                    session.status = "error"
-                    error_count += 1
+                    restored += 1
 
-        if restored_count + error_count + deleted_count > 0:
-            await db.commit()
-            logger.info(
-                f"Orphan cleanup: {restored_count} restored, "
-                f"{error_count} marked error, {deleted_count} deleted"
-            )
-        else:
-            logger.info("No orphaned sessions found")
+            await refresh_session_health(session)
+            health_counts[session.health] = health_counts.get(session.health, 0) + 1
+
+        await db.commit()
+        logger.info(
+            "Session reconciliation: %d restored; health distribution: %s",
+            restored,
+            health_counts,
+        )

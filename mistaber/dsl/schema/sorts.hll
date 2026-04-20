@@ -47,7 +47,7 @@
 % ENUMERATION DECLARATIONS (12 enums)
 % ============================================================================
 
-@enum(food_category, [maakhal, basar, chalav, parve, beheima, chaya, of, dag, mashkeh, tavlin, yayin, dagan, yerek, peri, ofeh])
+@enum(food_category, [maakhal, basar, chalav, parve, beheima, chaya, of, dag, chagav, mashkeh, tavlin, yayin, dagan, yerek, peri, ofeh])
 @enum(action_type, [achiila, bishul, hanaah, melicha, kavush, netila])
 @enum(issur_type, [achiila, hanaah, bishul, taarovet, kli])
 @enum(temp_status, [tzonen, cham, roteiach])
@@ -127,6 +127,7 @@ food_category(beheima).
 food_category(chaya).
 food_category(of).
 food_category(dag).
+food_category(chagav).
 food_category(mashkeh).
 food_category(tavlin).
 
@@ -138,6 +139,7 @@ subcategory(beheima, basar).
 subcategory(chaya, basar).
 subcategory(of, basar).
 subcategory(dag, basar).
+subcategory(chagav, basar).
 
 % Transitive closure
 subcategory_of(X, Y) :- subcategory(X, Y).

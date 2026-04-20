@@ -17,20 +17,16 @@ Before invoking this skill:
 3. Verify via `mistaber_client.get_state()` that `validate` status is `approved`
 
 > **Environment:** The API client is configured via environment variables:
-> `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
+> `MISTABER_SESSION_ID`, `MISTABER_API_KEY`, `MISTABER_API_BASE`
 
 ## MANDATORY: Session State — Mark Phase Active
 
-> **Agent execution note:** All `mistaber_client` calls below are shown as `python3 -c "..."` bash commands. Run these directly in your terminal — do NOT write standalone Python scripts.
+> **Agent execution note:** All `mistaber_client` calls below use MCP tools directly. Invoke them as tool calls — do NOT write standalone Python scripts.
 
 **FIRST THING you must do before any other work in this skill:**
 
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import update_checkpoint
-update_checkpoint('review', status='in_progress')
-"
+```
+mcp__mistaber__session_update_checkpoint(phase='review', status='in_progress')
 ```
 
 This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
@@ -40,69 +36,33 @@ This updates the dashboard to show this phase is active. Failure to call this wi
 Throughout this phase, you MUST call the following `mistaber_client` API functions to keep the session dashboard populated. **Failure to make these calls leaves the dashboard empty.**
 
 ### Notes — Log Key Milestones
-```bash
+```
 # At start:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('review', 'Starting review package assembly for {seif_reference}')
-"
+mcp__mistaber__session_add_note(phase='review', note='Starting review package assembly for {seif_reference}')
 
 # After executive summary:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('review', 'Executive summary drafted')
-"
+mcp__mistaber__session_add_note(phase='review', note='Executive summary drafted')
 
 # After source verification:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('review', 'Source verification: {verified}/{total} sources checked')
-"
+mcp__mistaber__session_add_note(phase='review', note='Source verification: {verified}/{total} sources checked')
 
 # After encoding review:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('review', 'Encoding review: {N} rules reviewed, {issues} issues found')
-"
+mcp__mistaber__session_add_note(phase='review', note='Encoding review: {N} rules reviewed, {issues} issues found')
 
 # After validation evidence:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('review', 'Validation evidence compiled: {test_count} tests, all passing')
-"
+mcp__mistaber__session_add_note(phase='review', note='Validation evidence compiled: {test_count} tests, all passing')
 
 # After halachic checklist:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('review', 'Halachic accuracy checklist: {completed}/{total} items verified')
-"
+mcp__mistaber__session_add_note(phase='review', note='Halachic accuracy checklist: {completed}/{total} items verified')
 
 # After technical checklist:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('review', 'Technical accuracy checklist: {completed}/{total} items verified')
-"
+mcp__mistaber__session_add_note(phase='review', note='Technical accuracy checklist: {completed}/{total} items verified')
 
 # After encoding decisions checklist:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('review', 'Encoding decisions review: {approved}/{total} decisions approved, {debatable} marked debatable')
-"
+mcp__mistaber__session_add_note(phase='review', note='Encoding decisions review: {approved}/{total} decisions approved, {debatable} marked debatable')
 
 # After review package complete:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('review', 'Review package assembled and ready for human approval')
-"
+mcp__mistaber__session_add_note(phase='review', note='Review package assembled and ready for human approval')
 ```
 
 ## Review Package Assembly
@@ -444,12 +404,8 @@ reviewer_note: "Accepted because..."
 - All `boundary_case` decisions: approved
 
 **MANDATORY:** After presenting all encoding decisions, log the result:
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('review', 'Encoding decisions review: {approved}/{total} decisions approved, {debatable} marked debatable')
-"
+```
+mcp__mistaber__session_add_note(phase='review', note='Encoding decisions review: {approved}/{total} decisions approved, {debatable} marked debatable')
 ```
 
 ## Interactive Query Testing
@@ -551,6 +507,23 @@ Before marking review complete, human must confirm:
 - [ ] All open questions documented or resolved
 - [ ] Ready for permanent inclusion in ontology
 
+## Validation (hard gate — run this before marking checkpoint pending_review)
+
+Before calling `mcp__mistaber__session_update_checkpoint(phase="review", status="pending_review", ...)`, invoke the encoding-validator subagent:
+
+    Agent(
+      subagent_type="encoding-validator",
+      prompt="Validate phase=review for session=${MISTABER_SESSION_ID}, siman=<N>, seif=<M>"
+    )
+
+The subagent will write `.mistaber-artifacts/validation-report-review.md`. Read it.
+
+If the frontmatter declares `passed: true`: proceed to the checkpoint transition. The validator-gate.py hook will verify the artifact and allow the call.
+
+If `passed: false`: the `findings_summary` block lists exactly which items failed with `detail` strings. Address every one, then re-invoke the validator. Do NOT attempt to bypass — the gate will reject the transition with the same failure detail.
+
+The validator is read-only. You are the only writer to source code.
+
 ## MANDATORY: Definition of Done — Self-Validation Checklist
 
 **You MUST verify ALL items below BEFORE calling `update_checkpoint` with `pending_review`.** Do NOT skip any item.
@@ -585,12 +558,10 @@ Before marking review complete, human must confirm:
 
 After verifying ALL items above, update state. **Include metadata with checklistProgress** so the dashboard CurrentPhaseCard renders correctly:
 
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import update_phase, update_checkpoint
-update_phase('review')
-update_checkpoint('review',
+```
+mcp__mistaber__session_update_phase(phase='review')
+mcp__mistaber__session_update_checkpoint(
+    phase='review',
     status='pending_review',
     artifacts=[
         {'path': '.mistaber-artifacts/review-package-YD-{siman}-{seif}.md', 'type': 'markdown', 'size': 0},
@@ -602,7 +573,6 @@ update_checkpoint('review',
         },
     },
 )
-"
 ```
 
 ## Additional Resources

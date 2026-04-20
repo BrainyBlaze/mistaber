@@ -1,0 +1,75 @@
+reference: "YD:87:1"
+encoded_at: "2026-03-29T16:30:00Z"
+
+mappings:
+  - statement_id: s1
+    rule_ids: []
+    predicate: "structure"
+    notes: "Structural statement — three verse repetitions. Encoded implicitly via three separate rule blocks."
+
+  - statement_id: s2
+    rule_ids:
+      - r_bb_beheima_bishul
+      - r_rema_bb_beheima_bishul
+    predicate: "issur(bishul, M, d_oraita)"
+    world: "mechaber, rema"
+    notes: "Issur bishul d'oraita — in world files. Torah source: Shemot 23:19"
+
+  - statement_id: s3
+    rule_ids:
+      - r_bb_beheima_achiila
+      - r_rema_bb_beheima_achiila
+    predicate: "issur(achiila, M, d_oraita)"
+    world: "mechaber, rema"
+    notes: "Issur achiila d'oraita — in world files. Torah source: Shemot 34:26"
+
+  - statement_id: s4
+    rule_ids:
+      - r_bb_beheima_hanaah
+      - r_rema_bb_beheima_hanaah
+    predicate: "issur(hanaah, M, d_oraita)"
+    world: "mechaber, rema"
+    notes: "Issur hanaah d'oraita — in world files. Torah source: Devarim 14:21"
+
+  - statement_id: s5
+    rule_ids: []
+    predicate: "is_derech_bishul/1, bb_doraita/1"
+    notes: "Qualification: d'oraita only derech bishul. Encoded via is_derech_bishul helper in seif_1.hll"
+
+  - statement_id: s6
+    rule_ids:
+      - r_bb_beheima_sheria_achiila
+      - r_bb_beheima_sheria_bishul
+      - r_bb_beheima_sheria_hanaah
+    predicate: "issur(A, M, d_rabanan)"
+    world: "base"
+    notes: "D'rabanan for non-derech-bishul. New rules in seif_1.hll"
+
+  - statement_id: s7
+    rule_ids:
+      - r_rema_bb_hanaah_non_doraita
+    predicate: "heter(hanaah, M)"
+    world: "rema"
+    notes: "Rema's gloss: non-d'oraita b'b permitted for hanaah. Existing rule in rema.hll"
+
+new_predicates:
+  - name: cooking_method_of
+    arity: 2
+    sort: cooking_method_type
+    file: "dsl/corpus/yd_87/seif_1.hll"
+  - name: is_derech_bishul
+    arity: 1
+    derived: true
+    file: "dsl/corpus/yd_87/seif_1.hll"
+  - name: is_not_derech_bishul
+    arity: 1
+    derived: true
+    file: "dsl/corpus/yd_87/seif_1.hll"
+  - name: bb_doraita
+    arity: 1
+    derived: true
+    file: "dsl/corpus/yd_87/seif_1.hll"
+  - name: bb_derabanan_method
+    arity: 1
+    derived: true
+    file: "dsl/corpus/yd_87/seif_1.hll"

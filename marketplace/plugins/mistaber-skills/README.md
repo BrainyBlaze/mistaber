@@ -186,7 +186,7 @@ The plugin manages session state through the dashboard API. Environment variable
 
 ```
 MISTABER_SESSION_ID   - Active encoding session ID
-MISTABER_API_TOKEN    - JWT token for API authentication
+MISTABER_API_KEY      - API key for agent authentication
 MISTABER_API_BASE     - API base URL (default: http://localhost:8001)
 ```
 

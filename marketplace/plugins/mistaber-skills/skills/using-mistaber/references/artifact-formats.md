@@ -1434,7 +1434,7 @@ Hooks and skills receive these environment variables in the tmux session:
 | Variable | Description |
 |----------|-------------|
 | `MISTABER_SESSION_ID` | Active encoding session UUID |
-| `MISTABER_API_TOKEN` | JWT token for API authentication |
+| `MISTABER_API_KEY` | API key for agent authentication |
 | `MISTABER_API_BASE` | API base URL (default: `http://localhost:8001`) |
 
 ---

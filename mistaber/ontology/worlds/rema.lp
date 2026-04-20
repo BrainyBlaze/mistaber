@@ -3,7 +3,13 @@
 % Regenerate: python -m mistaber.dsl.build
 
 % World: rema
-% Rule IDs: r_rema_bb_beheima_achiila, r_rema_bb_beheima_bishul, r_rema_bb_beheima_hanaah, r_rema_bb_hanaah_non_doraita, r_rema_bb_of_achiila, r_rema_bb_chaya_achiila, r_rema_dag_chalav_mutar, r_rema_bb_treif_no_bb
+% Rule IDs: r_rema_bb_beheima_achiila, r_rema_bb_beheima_bishul, r_rema_bb_beheima_hanaah, r_rema_bb_hanaah_non_doraita, r_rema_bb_of_achiila, r_rema_bb_chaya_achiila, r_rema_bb_dag_full_heter_achiila, r_rema_bb_dag_full_heter_bishul, r_rema_bb_dag_full_heter_hanaah, r_rema_bb_chagav_full_heter_achiila, r_rema_bb_tamei_tahor_heter_bishul, r_rema_bb_tamei_tahor_heter_hanaah, r_rema_bb_of_substitute_heter, r_rema_bb_of_substitute_heter_bishul, r_rema_bb_beheima_substitute_heter, r_rema_bb_beheima_substitute_heter_hanaah, r_rema_bb_beheima_substitute_maras_ayin, r_rema_bb_treif_no_bb
+
+% Encoding note: ED-87-3-003: Historical machloket about fish+dairy sakana was resolved by Taz's textual correction. Rema worldwide agrees with Mechaber plain text.
+
+% Encoding note: ED-87-3-005: Warning-atom semantics -- requires_maras_ayin_marker emits alongside heter, does NOT override it. Of+almond-milk: heter holds, NO marker required.
+
+% Encoding note: ED-87-3-005: Beheima+almond-milk -- heter holds (cooking/benefit permitted), AND requires_maras_ayin_marker/2 emitted as warning atom per ED-87-3-005 decision (warning atom, not integrity constraint).
 
 % World definition: rema
 world(rema).
@@ -39,11 +45,57 @@ scope(r_rema_bb_chaya_achiila, rema).
 makor(r_rema_bb_chaya_achiila, sa("yd:87:3")).
 madrega(r_rema_bb_chaya_achiila, d_rabanan).
 
-rule(r_rema_dag_chalav_mutar).
-scope(r_rema_dag_chalav_mutar, rema).
-makor(r_rema_dag_chalav_mutar, rema("yd:87:3")).
-makor(r_rema_dag_chalav_mutar, taz("yd:87:3")).
-makor(r_rema_dag_chalav_mutar, shach("yd:87:5")).
+rule(r_rema_bb_dag_full_heter_achiila).
+scope(r_rema_bb_dag_full_heter_achiila, rema).
+makor(r_rema_bb_dag_full_heter_achiila, rema("yd:87:3")).
+makor(r_rema_bb_dag_full_heter_achiila, taz("yd:87:3")).
+makor(r_rema_bb_dag_full_heter_achiila, shach("yd:87:3:1")).
+
+rule(r_rema_bb_dag_full_heter_bishul).
+scope(r_rema_bb_dag_full_heter_bishul, rema).
+makor(r_rema_bb_dag_full_heter_bishul, rema("yd:87:3")).
+makor(r_rema_bb_dag_full_heter_bishul, taz("yd:87:3")).
+
+rule(r_rema_bb_dag_full_heter_hanaah).
+scope(r_rema_bb_dag_full_heter_hanaah, rema).
+makor(r_rema_bb_dag_full_heter_hanaah, rema("yd:87:3")).
+makor(r_rema_bb_dag_full_heter_hanaah, taz("yd:87:3")).
+
+rule(r_rema_bb_chagav_full_heter_achiila).
+scope(r_rema_bb_chagav_full_heter_achiila, rema).
+makor(r_rema_bb_chagav_full_heter_achiila, rema("yd:87:3")).
+makor(r_rema_bb_chagav_full_heter_achiila, mishnah("chullin:8:1")).
+
+rule(r_rema_bb_tamei_tahor_heter_bishul).
+scope(r_rema_bb_tamei_tahor_heter_bishul, rema).
+makor(r_rema_bb_tamei_tahor_heter_bishul, sa("yd:87:3")).
+makor(r_rema_bb_tamei_tahor_heter_bishul, rambam("maachalot_asurot:9:3")).
+
+rule(r_rema_bb_tamei_tahor_heter_hanaah).
+scope(r_rema_bb_tamei_tahor_heter_hanaah, rema).
+makor(r_rema_bb_tamei_tahor_heter_hanaah, sa("yd:87:3")).
+makor(r_rema_bb_tamei_tahor_heter_hanaah, rambam("maachalot_asurot:9:3")).
+
+rule(r_rema_bb_of_substitute_heter).
+scope(r_rema_bb_of_substitute_heter, rema).
+makor(r_rema_bb_of_substitute_heter, rema("yd:87:3")).
+
+rule(r_rema_bb_of_substitute_heter_bishul).
+scope(r_rema_bb_of_substitute_heter_bishul, rema).
+makor(r_rema_bb_of_substitute_heter_bishul, rema("yd:87:3")).
+
+rule(r_rema_bb_beheima_substitute_heter).
+scope(r_rema_bb_beheima_substitute_heter, rema).
+makor(r_rema_bb_beheima_substitute_heter, rema("yd:87:3")).
+
+rule(r_rema_bb_beheima_substitute_heter_hanaah).
+scope(r_rema_bb_beheima_substitute_heter_hanaah, rema).
+makor(r_rema_bb_beheima_substitute_heter_hanaah, rema("yd:87:3")).
+
+rule(r_rema_bb_beheima_substitute_maras_ayin).
+scope(r_rema_bb_beheima_substitute_maras_ayin, rema).
+makor(r_rema_bb_beheima_substitute_maras_ayin, rema("yd:87:3")).
+makor(r_rema_bb_beheima_substitute_maras_ayin, sa("yd:66")).
 
 rule(r_rema_bb_treif_no_bb).
 scope(r_rema_bb_treif_no_bb, rema).
@@ -51,11 +103,11 @@ makor(r_rema_bb_treif_no_bb, rema("yd:87:4")).
 
 minhag_region(rema, ashkenaz).
 %!trace_rule {"r_rema_bb_beheima_achiila: asserts derived"}
-asserts(rema, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+asserts(rema, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_rema_bb_beheima_bishul: asserts derived"}
-asserts(rema, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+asserts(rema, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_rema_bb_beheima_hanaah: asserts derived"}
-asserts(rema, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+asserts(rema, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_rema_bb_hanaah_non_doraita: asserts derived"}
 asserts(rema, heter(hanaah, M)) :- basar_chalav_madrega(M, d_rabanan).
 %!trace_rule {"r_rema_bb_of_achiila: asserts derived"}
@@ -70,20 +122,28 @@ asserts(rema, issur(achiila, M, d_rabanan)) :- is_chaya_chalav_mixture(M).
 asserts(rema, heter(bishul, M)) :- is_chaya_chalav_mixture(M).
 %!trace_rule {"r_rema_bb_chaya_achiila: asserts derived"}
 asserts(rema, heter(hanaah, M)) :- is_chaya_chalav_mixture(M).
-%!trace_rule {"r_rema_dag_chalav_mutar: override derived"}
-override(rema, sakana(M), no_sakana) :- is_dag_chalav_mixture(M).
-%!trace_rule {"r_rema_dag_chalav_mutar: override derived"}
-override(rema, issur(achiila, M, sakana), permitted) :- is_dag_chalav_mixture(M).
-%!trace_rule {"r_rema_dag_chalav_mutar: asserts derived"}
+%!trace_rule {"r_rema_bb_dag_full_heter_achiila: asserts derived"}
 asserts(rema, heter(achiila, M)) :- is_dag_chalav_mixture(M).
-%!trace_rule {"r_rema_dag_chalav_mutar: asserts derived"}
+%!trace_rule {"r_rema_bb_dag_full_heter_bishul: asserts derived"}
 asserts(rema, heter(bishul, M)) :- is_dag_chalav_mixture(M).
-%!trace_rule {"r_rema_dag_chalav_mutar: asserts derived"}
+%!trace_rule {"r_rema_bb_dag_full_heter_hanaah: asserts derived"}
 asserts(rema, heter(hanaah, M)) :- is_dag_chalav_mixture(M).
-%!trace_rule {"r_rema_dag_chalav_mutar: asserts derived"}
-asserts(rema, no_sakana(M)) :- is_dag_chalav_mixture(M).
-%!trace_rule {"r_rema_dag_chalav_mutar: machloket derived"}
-machloket(dag_chalav, mechaber, rema, M) :- is_dag_chalav_mixture(M).
+%!trace_rule {"r_rema_bb_chagav_full_heter_achiila: asserts derived"}
+asserts(rema, heter(achiila, M)) :- is_chagav_chalav_mixture(M).
+%!trace_rule {"r_rema_bb_tamei_tahor_heter_bishul: asserts derived"}
+asserts(rema, heter(bishul, M)) :- is_tamei_tahor_cross_mixture(M).
+%!trace_rule {"r_rema_bb_tamei_tahor_heter_hanaah: asserts derived"}
+asserts(rema, heter(hanaah, M)) :- is_tamei_tahor_cross_mixture(M).
+%!trace_rule {"r_rema_bb_of_substitute_heter: asserts derived"}
+asserts(rema, heter(achiila, M)) :- is_of_substitute_mixture(M).
+%!trace_rule {"r_rema_bb_of_substitute_heter_bishul: asserts derived"}
+asserts(rema, heter(bishul, M)) :- is_of_substitute_mixture(M).
+%!trace_rule {"r_rema_bb_beheima_substitute_heter: asserts derived"}
+asserts(rema, heter(bishul, M)) :- is_beheima_substitute_mixture(M).
+%!trace_rule {"r_rema_bb_beheima_substitute_heter_hanaah: asserts derived"}
+asserts(rema, heter(hanaah, M)) :- is_beheima_substitute_mixture(M).
+%!trace_rule {"r_rema_bb_beheima_substitute_maras_ayin: asserts derived"}
+asserts(rema, requires_maras_ayin_marker(M, beheima)) :- is_beheima_substitute_mixture(M).
 %!trace_rule {"r_rema_bb_treif_no_bb: asserts derived"}
 asserts(rema, no_bb_issur(M)) :- mixture(M), contains(M, F), food(F), is_treifa(F).
 #show world/1.

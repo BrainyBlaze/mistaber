@@ -1,0 +1,26 @@
+%% scenario_pos_87_1.hll — Positive tests for YD 87:1
+%% Basar Bechalav Core Prohibition
+%%
+%% Test: beheima + chalav + derech_bishul should produce d'oraita issur
+%% in all worlds (no machloket on seif 1)
+
+%% Setup facts
+food(beef). food_type(beef, beheima).
+food(milk). food_type(milk, chalav).
+mixture(m1). contains(m1, beef). contains(m1, milk).
+cooking_method_of(m1, derech_bishul).
+
+%% Expected:
+%% holds(issur(achiila, m1, d_oraita), mechaber)
+%% holds(issur(bishul, m1, d_oraita), mechaber)
+%% holds(issur(hanaah, m1, d_oraita), mechaber)
+%% bb_doraita(m1)
+%% is_beheima_chalav_mixture(m1)
+
+%% === Output filter ===
+@show(holds/2)
+@show(asserts/2)
+@show(is_beheima_chalav_mixture/1)
+@show(bb_doraita/1)
+@show(bb_derabanan_method/1)
+@show(is_derech_bishul/1)

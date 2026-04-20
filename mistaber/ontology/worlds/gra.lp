@@ -9,12 +9,12 @@
 world(gra).
 accessible(gra, base).
 
-endorses(gra, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
-% Endorsement note: Biur HaGra YD 87:1 cites Chullin 104b-115a directly
-endorses(gra, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M).
-% Endorsement note: Biur HaGra YD 87:1 independent derivation from Torah sources
-endorses(gra, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M).
-% Endorsement note: Biur HaGra YD 87:1 independent derivation from Devarim 14:21
+endorses(gra, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M), not is_tamei_tahor_cross_mixture(M).
+% Endorsement note: Biur HaGra YD 87:1 cites Chullin 104b-115a directly; NAF guard per SA 87:3 tahor-only scope
+endorses(gra, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M), not is_tamei_tahor_cross_mixture(M).
+% Endorsement note: Biur HaGra YD 87:1 independent derivation from Torah sources; NAF guard per SA 87:3
+endorses(gra, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M), not is_tamei_tahor_cross_mixture(M).
+% Endorsement note: Biur HaGra YD 87:1 independent derivation from Devarim 14:21; NAF guard per SA 87:3
 endorses(gra, issur(achiila, M, d_rabanan)) :- is_of_chalav_mixture(M).
 % Endorsement note: Biur HaGra YD 87:3 affirms d'rabanan status from Chullin 104a
 

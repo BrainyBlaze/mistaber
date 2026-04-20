@@ -1,15 +1,16 @@
 # dashboard/backend/tests/unit/test_session_state_api.py
 """Tests for the REST session state API router.
 
-Exercises endpoints under /api/session/{session_id}/... used by agent hooks
-running inside tmux.
+Exercises endpoints under /api/v1/session/{session_id}/... used by agent
+hooks running inside tmux. Authentication is via X-API-Key (T4.1 — legacy
+JWT mount removed).
 """
 
 import pytest
 import pytest_asyncio
 from app.main import app
+from app.services import session_api_key_service
 from app.services.session_service import SessionService
-from app.utils.security import create_access_token
 from httpx import ASGITransport, AsyncClient
 
 pytestmark = pytest.mark.asyncio
@@ -19,19 +20,19 @@ TRANSPORT = ASGITransport(app=app)
 
 @pytest_asyncio.fixture
 async def seeded_session(test_session, test_user):
-    """Create a session with checkpoints in the test DB and return (session, token)."""
+    """Create a session + mint an API key for it. Returns (session, plaintext)."""
     svc = SessionService(test_session)
     session = await svc.create_session(
         user_id=test_user.id,
         name="API Test Session",
         seif="YD_89_api",
     )
-    token = create_access_token(test_user.id, test_user.username)
-    return session, token
+    plaintext, _ = await session_api_key_service.mint(test_session, session_id=session.id)
+    return session, plaintext
 
 
 def _auth(token: str) -> dict:
-    return {"Authorization": f"Bearer {token}"}
+    return {"X-API-Key": token}
 
 
 # ---------------------------------------------------------------------------
@@ -44,7 +45,7 @@ class TestGetState:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.get(
-                f"/api/session/{session.id}/state",
+                f"/api/v1/session/{session.id}/state",
                 headers=_auth(token),
             )
         assert resp.status_code == 200
@@ -60,30 +61,35 @@ class TestGetState:
     async def test_unauthenticated_returns_401(self, mock_async_session_local, seeded_session):
         session, _ = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
-            resp = await client.get(f"/api/session/{session.id}/state")
+            resp = await client.get(f"/api/v1/session/{session.id}/state")
         assert resp.status_code == 401
 
-    async def test_invalid_token_returns_401(self, mock_async_session_local, seeded_session):
+    async def test_invalid_key_returns_401(self, mock_async_session_local, seeded_session):
         session, _ = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.get(
-                f"/api/session/{session.id}/state",
-                headers=_auth("invalid-token"),
+                f"/api/v1/session/{session.id}/state",
+                headers=_auth("invalid-key"),
             )
         assert resp.status_code == 401
 
-    async def test_wrong_user_returns_404(
-        self, mock_async_session_local, seeded_session, test_session
+    async def test_wrong_session_key_returns_403(
+        self, mock_async_session_local, seeded_session, test_session, test_user
     ):
-        """A valid token for a different user should yield 404."""
+        """A valid key bound to a different session yields 403."""
         session, _ = seeded_session
-        other_token = create_access_token("other-user-id", "otheruser")
+        # Mint a fresh session + key that are NOT linked to session.id
+        other_svc = SessionService(test_session)
+        other_session = await other_svc.create_session(
+            user_id=test_user.id, name="Other Session", seif="YD_87_1"
+        )
+        other_key, _ = await session_api_key_service.mint(test_session, session_id=other_session.id)
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.get(
-                f"/api/session/{session.id}/state",
-                headers=_auth(other_token),
+                f"/api/v1/session/{session.id}/state",
+                headers=_auth(other_key),
             )
-        assert resp.status_code == 404
+        assert resp.status_code == 403
 
 
 # ---------------------------------------------------------------------------
@@ -96,7 +102,7 @@ class TestUpdatePhase:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.put(
-                f"/api/session/{session.id}/phase",
+                f"/api/v1/session/{session.id}/phase",
                 headers=_auth(token),
                 json={"phase": "hll-encode"},
             )
@@ -114,7 +120,7 @@ class TestUpdateStatus:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.put(
-                f"/api/session/{session.id}/status",
+                f"/api/v1/session/{session.id}/status",
                 headers=_auth(token),
                 json={"status": "running"},
             )
@@ -125,7 +131,7 @@ class TestUpdateStatus:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.put(
-                f"/api/session/{session.id}/status",
+                f"/api/v1/session/{session.id}/status",
                 headers=_auth(token),
                 json={"status": "error", "error_message": "Something broke"},
             )
@@ -143,7 +149,7 @@ class TestCheckpoint:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.get(
-                f"/api/session/{session.id}/checkpoint/corpus-prep",
+                f"/api/v1/session/{session.id}/checkpoint/corpus-prep",
                 headers=_auth(token),
             )
         assert resp.status_code == 200
@@ -155,7 +161,7 @@ class TestCheckpoint:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.get(
-                f"/api/session/{session.id}/checkpoint/nonexistent",
+                f"/api/v1/session/{session.id}/checkpoint/nonexistent",
                 headers=_auth(token),
             )
         assert resp.status_code == 404
@@ -164,7 +170,7 @@ class TestCheckpoint:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.put(
-                f"/api/session/{session.id}/checkpoint/corpus-prep",
+                f"/api/v1/session/{session.id}/checkpoint/corpus-prep",
                 headers=_auth(token),
                 json={"status": "in_progress"},
             )
@@ -181,19 +187,19 @@ class TestCheckpoint:
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             # Walk through valid transitions: not_started -> in_progress -> pending_review -> approved
             resp = await client.put(
-                f"/api/session/{session.id}/checkpoint/validate",
+                f"/api/v1/session/{session.id}/checkpoint/validate",
                 headers=_auth(token),
                 json={"status": "in_progress"},
             )
             assert resp.status_code == 200
             resp = await client.put(
-                f"/api/session/{session.id}/checkpoint/validate",
+                f"/api/v1/session/{session.id}/checkpoint/validate",
                 headers=_auth(token),
                 json={"status": "pending_review"},
             )
             assert resp.status_code == 200
             resp = await client.put(
-                f"/api/session/{session.id}/checkpoint/validate",
+                f"/api/v1/session/{session.id}/checkpoint/validate",
                 headers=_auth(token),
                 json={"status": "approved", "approved_by": "reviewer1"},
             )
@@ -208,7 +214,7 @@ class TestCheckpoint:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.put(
-                f"/api/session/{session.id}/checkpoint/corpus-prep",
+                f"/api/v1/session/{session.id}/checkpoint/corpus-prep",
                 headers=_auth(token),
                 json={"status": "approved"},
             )
@@ -226,7 +232,7 @@ class TestSourceChain:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.post(
-                f"/api/session/{session.id}/source-chain",
+                f"/api/v1/session/{session.id}/source-chain",
                 headers=_auth(token),
                 json={"tool": "sefaria", "reference": "YD 89:1", "category": "primary"},
             )
@@ -242,17 +248,17 @@ class TestSourceChain:
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             # Create two entries
             await client.post(
-                f"/api/session/{session.id}/source-chain",
+                f"/api/v1/session/{session.id}/source-chain",
                 headers=_auth(token),
                 json={"tool": "sefaria", "reference": "YD 89:1", "category": "primary"},
             )
             await client.post(
-                f"/api/session/{session.id}/source-chain",
+                f"/api/v1/session/{session.id}/source-chain",
                 headers=_auth(token),
                 json={"tool": "hebrewbooks", "reference": "Shakh 89:1"},
             )
             resp = await client.get(
-                f"/api/session/{session.id}/source-chain",
+                f"/api/v1/session/{session.id}/source-chain",
                 headers=_auth(token),
             )
         assert resp.status_code == 200
@@ -272,7 +278,7 @@ class TestNotes:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.post(
-                f"/api/session/{session.id}/notes",
+                f"/api/v1/session/{session.id}/notes",
                 headers=_auth(token),
                 json={"phase": "corpus-prep", "note": "Found ambiguous source"},
             )
@@ -286,17 +292,17 @@ class TestNotes:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             await client.post(
-                f"/api/session/{session.id}/notes",
+                f"/api/v1/session/{session.id}/notes",
                 headers=_auth(token),
                 json={"phase": "corpus-prep", "note": "Note A"},
             )
             await client.post(
-                f"/api/session/{session.id}/notes",
+                f"/api/v1/session/{session.id}/notes",
                 headers=_auth(token),
                 json={"phase": "hll-encode", "note": "Note B"},
             )
             resp = await client.get(
-                f"/api/session/{session.id}/notes",
+                f"/api/v1/session/{session.id}/notes",
                 headers=_auth(token),
             )
         assert resp.status_code == 200
@@ -314,7 +320,7 @@ class TestComplexity:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.put(
-                f"/api/session/{session.id}/complexity",
+                f"/api/v1/session/{session.id}/complexity",
                 headers=_auth(token),
                 json={"score": 7, "factors": {"sources": 3, "disputes": 2}},
             )
@@ -335,13 +341,13 @@ class TestMetrics:
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             # Set initial metrics
             await client.put(
-                f"/api/session/{session.id}/metrics",
+                f"/api/v1/session/{session.id}/metrics",
                 headers=_auth(token),
                 json={"lines_encoded": 10, "accuracy": 0.95},
             )
             # Merge additional fields
             resp = await client.put(
-                f"/api/session/{session.id}/metrics",
+                f"/api/v1/session/{session.id}/metrics",
                 headers=_auth(token),
                 json={"lines_encoded": 20, "coverage": 0.8},
             )
@@ -363,7 +369,7 @@ class TestDependencies:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.put(
-                f"/api/session/{session.id}/dependencies",
+                f"/api/v1/session/{session.id}/dependencies",
                 headers=_auth(token),
                 json={"required": ["YD_88"], "optional": ["YD_90"]},
             )
@@ -383,7 +389,7 @@ class TestQuestions:
         session, token = seeded_session
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.put(
-                f"/api/session/{session.id}/questions",
+                f"/api/v1/session/{session.id}/questions",
                 headers=_auth(token),
                 json={"pending": 3, "resolved": 1},
             )

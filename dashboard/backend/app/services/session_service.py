@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.db.models import Checkpoint, Session, SessionEvent, SessionNote, SourceChainEntry
+from app.services.session_cleanup import enqueue_cleanup
 
 CHECKPOINT_PHASES = ["corpus-prep", "hll-encode", "validate", "review", "commit"]
 
@@ -292,11 +293,66 @@ class SessionService:
         return result.scalar_one_or_none()
 
     async def get_user_sessions(self, user_id: str) -> List[Session]:
-        """Get all sessions for a user."""
+        """Get all non-soft-deleted sessions for a user."""
         result = await self.db.execute(
-            select(Session).where(Session.user_id == user_id).order_by(Session.created_at.desc())
+            select(Session)
+            .where(Session.user_id == user_id)
+            .where(Session.deleted_at.is_(None))
+            .order_by(Session.created_at.desc())
         )
         return list(result.scalars().all())
+
+    async def get_user_deleted_sessions(self, user_id: str) -> List[Session]:
+        """Get soft-deleted sessions for a user, newest-first."""
+        result = await self.db.execute(
+            select(Session)
+            .where(Session.user_id == user_id)
+            .where(Session.deleted_at.is_not(None))
+            .order_by(Session.deleted_at.desc())
+        )
+        return list(result.scalars().all())
+
+    async def restore_deleted_session(self, session_id: str, user_id: str) -> Optional[Session]:
+        """Undo soft-delete for a session owned by user_id.
+
+        Returns the session on success; None if not found, not owned, or
+        not deleted. Sets health to 'unrecoverable' so the next
+        reconciliation refreshes it against actual disk/remote state.
+        """
+        session = await self.get_session(session_id)
+        if not session or session.user_id != user_id or session.deleted_at is None:
+            return None
+        session.deleted_at = None
+        session.deletion_reason = None
+        session.health = "unrecoverable"
+        await self.db.commit()
+        await self.db.refresh(session)
+        return session
+
+    async def hard_delete_session(self, session_id: str, user_id: str) -> bool:
+        """Permanently remove a session row from the DB.
+
+        **Breaks invariant I1 intentionally.** This is the only path that
+        calls `db.delete()` on a session. Gated to:
+          - Owner only (`session.user_id == user_id`).
+          - Sessions that are genuinely irrecoverable — either
+            `health == "unrecoverable"` (both worktree and remote branch
+            already gone) or already soft-deleted (`deleted_at IS NOT NULL`).
+
+        Returns False if not found, not owned, or the session is still
+        recoverable (healthy / stale / missing_worktree / missing_branch
+        with no prior soft-delete). In those cases the user should go
+        through the normal two-phase delete first — preventing accidental
+        data loss on a session that could still be restored from origin.
+        """
+        session = await self.get_session(session_id)
+        if not session or session.user_id != user_id:
+            return False
+        if session.deleted_at is None and session.health != "unrecoverable":
+            return False
+        await self.db.delete(session)
+        await self.db.commit()
+        return True
 
     async def update_session(self, session_id: str, **kwargs) -> Optional[Session]:
         """Update session fields."""
@@ -349,14 +405,31 @@ class SessionService:
         """Mark session as error with message."""
         return await self.update_session(session_id, status="error", error_message=error_message)
 
-    async def delete_session(self, session_id: str) -> bool:
-        """Delete a session."""
+    async def delete_session(
+        self,
+        session_id: str,
+        reason: str = "user_requested",
+    ) -> bool:
+        """Two-phase delete: sync soft-delete + async cleanup.
+
+        Sets deleted_at and enqueues background physical cleanup. Returns
+        quickly regardless of git/FS state.
+        """
         session = await self.get_session(session_id)
         if not session:
             return False
 
-        await self.db.delete(session)
+        session.deleted_at = datetime.now(timezone.utc)
+        session.deletion_reason = reason
+        session.health = "deleted"
         await self.db.commit()
+
+        await enqueue_cleanup(
+            session_id=session.id,
+            session_name=session.name,
+            worktree_path=session.worktree_path,
+            branch_name=session.branch_name,
+        )
         return True
 
     async def _log_event(

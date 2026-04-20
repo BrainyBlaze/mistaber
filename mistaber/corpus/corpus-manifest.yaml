@@ -9,17 +9,22 @@
 # - Validation status
 # - Encoding date
 
+<<<<<<< HEAD
 version: "1.0"
 last_updated: "2026-04-14"
+=======
+version: '1.0'
+last_updated: '2026-04-20'
+>>>>>>> 3fe3515b3ed853b4453627bc9d631d9ee00a56d3
 
 encoded_seifim:
-  # Yoreh De'ah Siman 87: Basar Bechalav (Meat and Milk)
   yd_87:
     siman: 87
-    topic: "Basar Bechalav - Prohibition of meat and milk"
+    topic: Basar Bechalav - Prohibition of meat and milk
     status: partial
     seifim:
       base:
+<<<<<<< HEAD
         file: "yd_87/base.lp"
         description: "Base definitions for basar bechalav categories"
         encoded_date: "2026-01-15"
@@ -53,46 +58,97 @@ encoded_seifim:
           - "mistaber/corpus/yoreh_deah/siman_87/seif_2/validation-report.md"
           - "mistaber/corpus/yoreh_deah/siman_87/seif_2/review-package.md"
           - "mistaber/corpus/yoreh_deah/siman_87/seif_2/encoding-decisions.yaml"
+=======
+        file: yd_87/base.lp
+        description: Base definitions for basar bechalav categories
+        encoded_date: '2026-01-15'
+      seif_1:
+        file: yd_87/seif_1.lp
+        base_file: yd_87/base.lp
+        description: Three Torah prohibitions (bishul, achiila, hanaah) with derech bishul distinction
+        rules_count: 9
+        makor_count: 20
+        worlds:
+        - base
+        - mechaber
+        - rema
+        - ashk_mb
+        validation_status: passed
+        tests_passed: 7
+        tests_total: 7
+        encoded_date: '2026-03-29'
+        session_id: 687d3b39-20f1-487b-afec-b18588f75241
+        key_rulings:
+        - "D'oraita triple prohibition: bishul, achiila, hanaah (derech bishul only)"
+        - "D'rabanan for non-cooking methods (sheria, kavush, maliach)"
+        - Rema: non-d'oraita permits hanaah
+        - 'Default: assume derech bishul when method unspecified'
+        machloket: []
+        artifacts:
+        - mistaber/corpus/yoreh_deah/siman_87/seif_1/corpus-report.md
+        - mistaber/corpus/yoreh_deah/siman_87/seif_1/encoding-report.md
+        - mistaber/corpus/yoreh_deah/siman_87/seif_1/validation-report.md
+        - mistaber/corpus/yoreh_deah/siman_87/seif_1/review-package.md
+        - mistaber/corpus/yoreh_deah/siman_87/seif_1/encoding-decisions.yaml
+      seif_3:
+        file: yd_87/seif_3.lp
+        base_file: yd_87/base.lp
+        description: 'Scope of BB: species classification, tamei+tahor, almond-milk maras-ayin'
+        rules_count: 32
+        worlds:
+        - base
+        - mechaber
+        - rema
+        - bach
+        - minhag_ashk_fish_dairy
+        validation_status: passed
+        tests_passed: 730
+        tests_total: 730
+        encoded_date: '2026-04-20'
+        encoding_decisions: 5
+        revisions: 3
+>>>>>>> 3fe3515b3ed853b4453627bc9d631d9ee00a56d3
 
   # Yoreh De'ah Siman 89: Waiting Between Meat and Dairy
   yd_89:
     siman: 89
-    topic: "Waiting between meat and dairy"
+    topic: Waiting between meat and dairy
     status: in_progress
     seifim:
       seif_1:
-        file: "yd_89/seif_1.lp"
-        base_file: "yd_89/base.lp"
-        description: "Waiting period requirement - 6 hours"
+        file: yd_89/seif_1.lp
+        base_file: yd_89/base.lp
+        description: Waiting period requirement - 6 hours
         rules_count: 12
         makor_count: 25
-        worlds: ["mechaber", "rema"]
+        worlds:
+        - mechaber
+        - rema
         validation_status: passed
         tests_passed: 12
         tests_total: 12
-        encoded_date: "2026-01-28"
-        session_id: "yd-89-1-20260128"
+        encoded_date: '2026-01-28'
+        session_id: yd-89-1-20260128
         key_rulings:
-          - "Six-hour waiting (mechaber and rema default)"
-          - "Applies to beheima, chaya, of"
-          - "Meat between teeth must be removed"
-          - "Chewing for child requires waiting"
+        - Six-hour waiting (mechaber and rema default)
+        - Applies to beheima, chaya, of
+        - Meat between teeth must be removed
+        - Chewing for child requires waiting
         machloket:
-          - id: "waiting_time"
-            mechaber: "6 hours"
-            rema_default: "6 hours (nachon la'asos)"
-            rema_alternatives:
-              - "yesh_omrim: immediate with conditions"
-              - "minhag: 1 hour with birkat hamazon"
+        - id: waiting_time
+          mechaber: 6 hours
+          rema_default: 6 hours (nachon la'asos)
+          rema_alternatives:
+          - 'yesh_omrim: immediate with conditions'
+          - 'minhag: 1 hour with birkat hamazon'
         artifacts:
-          - ".mistaber-artifacts/corpus-report-YD-89-1.md"
-          - ".mistaber-artifacts/encoding-report-YD-89-1.md"
-          - ".mistaber-artifacts/validation-report-YD-89-1.md"
-          - ".mistaber-artifacts/review-package-YD-89-1.md"
-
-# Progress tracking
+        - .mistaber-artifacts/corpus-report-YD-89-1.md
+        - .mistaber-artifacts/encoding-report-YD-89-1.md
+        - .mistaber-artifacts/validation-report-YD-89-1.md
+        - .mistaber-artifacts/review-package-YD-89-1.md
 progress:
   total_simanim_started: 2
+<<<<<<< HEAD
   total_seifim_encoded: 3  # YD 89:1 + YD 87:base + YD 87:2
   total_rules: 31  # YD 89:1 (12) + YD 87:2 (19)
   total_makor: 34  # YD 89:1 (25) + YD 87:2 (9)
@@ -113,3 +169,20 @@ next_targets:
     topic: "Hard cheese requiring waiting"
     priority: medium
     notes: "Machloket about aged cheese"
+=======
+  total_seifim_encoded: 3
+  total_rules: 53
+next_targets:
+- ref: YD 89:2
+  topic: Eating meat after dairy (reverse direction)
+  priority: high
+  notes: Natural continuation of YD 89:1
+- ref: YD 89:3
+  topic: Hard cheese requiring waiting
+  priority: medium
+  notes: Machloket about aged cheese
+- ref: YD 87:2
+  topic: Beheima details
+  priority: medium
+  notes: Expand YD 87 base
+>>>>>>> 3fe3515b3ed853b4453627bc9d631d9ee00a56d3

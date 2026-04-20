@@ -402,12 +402,26 @@ class HLLTransformer(Transformer):
         return None
 
     def world_def_directive(self, items):
-        """Process @world_def(name, parent_or_parents, key=value, ...)."""
+        """Process @world_def(name[, parent_or_parents][, key=value, ...]).
+
+        Parent is optional for root worlds (e.g. ``@world_def(base)``).
+        A bare IDENTIFIER immediately after the name is a parent_spec (str);
+        a bracketed list is a parent_spec (list); kv_pairs are tuples. This
+        lets us distinguish the rootless-with-kwargs shape like
+        ``@world_def(base, era="...")`` from the parent-plus-kwargs shape.
+        """
         name = str(items[0])
-        parents = items[1]  # parent_spec returns str or list
-        if isinstance(parents, str):
-            parents = [parents]
-        kv_pairs = [item for item in items[2:] if isinstance(item, tuple)]
+        rest = items[1:]
+        parents: list[str] = []
+        # Parent is the first non-tuple item after name (tuples are kv_pairs).
+        if rest and not isinstance(rest[0], tuple):
+            parent_spec = rest[0]
+            if isinstance(parent_spec, str):
+                parents = [parent_spec]
+            else:
+                parents = list(parent_spec)
+            rest = rest[1:]
+        kv_pairs = [item for item in rest if isinstance(item, tuple)]
         self.world_defs.append(
             WorldDefDirective(name=name, parents=parents, kwargs=_kv_pairs_to_dict(kv_pairs))
         )

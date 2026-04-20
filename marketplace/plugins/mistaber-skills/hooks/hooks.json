@@ -107,6 +107,16 @@
             "timeout": 5000
           }
         ]
+      },
+      {
+        "matcher": "mcp__mistaber__session_update_checkpoint",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/validator-gate.py \"$TOOL_INPUT\"",
+            "timeout": 5000
+          }
+        ]
       }
     ],
     "PostToolUse": [

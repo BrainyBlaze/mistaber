@@ -8,9 +8,20 @@ Each session gets its own isolated worktree to work in.
 import os
 import re
 import subprocess
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Tuple
+
+from app.services.git_audit import audit_git_op
+
+
+class MergeConflictError(Exception):
+    """Genuine git merge conflict — requires manual resolution."""
+
+
+class MergePushExhaustedError(Exception):
+    """All retry attempts on push-after-merge failed."""
 
 
 @dataclass
@@ -98,6 +109,7 @@ def _run_git_command(args: list[str], cwd: Path) -> Tuple[bool, str, str]:
         return False, "", str(e)
 
 
+@audit_git_op("create_session_worktree")
 def create_session_worktree(session_name: str, user_id: str) -> WorktreeInfo:
     """Create a new git branch and worktree for a session.
 
@@ -177,6 +189,7 @@ def create_session_worktree(session_name: str, user_id: str) -> WorktreeInfo:
     )
 
 
+@audit_git_op("remove_session_worktree")
 def remove_session_worktree(session_name: str, user_id: str) -> Tuple[bool, Optional[str]]:
     """Remove a session's worktree.
 
@@ -261,6 +274,7 @@ def get_repo_root() -> str:
     return str(_find_repo_root())
 
 
+@audit_git_op("remove_worktree_by_path")
 def remove_worktree_by_path(worktree_path: str) -> Tuple[bool, Optional[str]]:
     """Remove a worktree given its absolute path.
 
@@ -283,6 +297,7 @@ def remove_worktree_by_path(worktree_path: str) -> Tuple[bool, Optional[str]]:
     return True, None
 
 
+@audit_git_op("sync_worktree")
 def sync_worktree(worktree_path: str, branch_name: str) -> Tuple[bool, Optional[str]]:
     """Fetch origin and reset worktree to match remote branch.
 
@@ -304,6 +319,7 @@ def sync_worktree(worktree_path: str, branch_name: str) -> Tuple[bool, Optional[
     return True, None
 
 
+@audit_git_op("push_worktree_branch")
 def push_worktree_branch(worktree_path: str, branch_name: str) -> Tuple[bool, Optional[str]]:
     """Push worktree branch to remote origin.
 
@@ -321,6 +337,7 @@ def push_worktree_branch(worktree_path: str, branch_name: str) -> Tuple[bool, Op
     return True, None
 
 
+@audit_git_op("commit_and_push_worktree")
 def commit_and_push_worktree(worktree_path: str, message: str) -> Tuple[bool, Optional[str]]:
     """Stage all, commit, and push in a worktree.
 
@@ -351,42 +368,66 @@ def commit_and_push_worktree(worktree_path: str, message: str) -> Tuple[bool, Op
     return True, None
 
 
+@audit_git_op("merge_branch_into_main")
 def merge_branch_into_main(branch_name: str) -> Tuple[bool, Optional[str]]:
-    """Merge a session branch into main and push.
+    """Merge a session branch into main and push, with retry on remote-advance.
 
-    Operates from the repo root. Returns to the previous branch on completion.
+    Up to 3 attempts. Each attempt fetches origin/main, fast-forwards local
+    main, performs a --no-ff merge of the session branch, and pushes. If the
+    push is rejected (remote advanced during our window), we rewind the local
+    merge via reset --hard origin/main, back off exponentially (2**attempt s),
+    and retry.
+
+    Raises:
+        MergeConflictError: genuine content conflict — manual resolution needed.
+        MergePushExhaustedError: all 3 attempts rejected by remote.
 
     Returns:
-        (success, error_message)
+        (True, None) on success, (False, err) on non-retryable git failure.
     """
-    try:
-        repo_root = _find_repo_root()
-    except RuntimeError as e:
-        return False, str(e)
+    repo = _find_repo_root()
+    MAX_ATTEMPTS = 3
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        ok, _, err = _run_git_command(["fetch", "origin", "main"], cwd=repo)
+        if not ok:
+            return False, f"fetch failed: {err}"
 
-    steps = [
-        (["fetch", "origin"], "Fetch failed"),
-        (["checkout", "main"], "Checkout main failed"),
-        (["pull", "origin", "main"], "Pull main failed"),
-        (
-            ["merge", "--no-ff", branch_name, "-m", f"Merge session branch {branch_name}"],
-            "Merge failed",
-        ),
-        (["push", "origin", "main"], "Push main failed"),
-    ]
+        ok, _, err = _run_git_command(["checkout", "main"], cwd=repo)
+        if not ok:
+            return False, f"checkout main failed: {err}"
 
-    for args, err_prefix in steps:
-        success, _, stderr = _run_git_command(args, repo_root)
-        if not success:
-            # Try to return to previous branch before reporting error
-            _run_git_command(["checkout", "-"], repo_root)
-            return False, f"{err_prefix}: {stderr}"
+        ok, _, err = _run_git_command(
+            ["merge", "--ff-only", "origin/main"],
+            cwd=repo,
+        )
+        if not ok:
+            return False, f"fast-forward of main failed: {err}"
 
-    # Return to previous branch
-    _run_git_command(["checkout", "-"], repo_root)
-    return True, None
+        ok, _, err = _run_git_command(
+            ["merge", "--no-ff", branch_name, "-m", f"merge {branch_name}"],
+            cwd=repo,
+        )
+        if not ok:
+            if "CONFLICT" in err:
+                _run_git_command(["merge", "--abort"], cwd=repo)
+                raise MergeConflictError(err)
+            return False, f"merge failed: {err}"
+
+        ok, _, err = _run_git_command(["push", "origin", "main"], cwd=repo)
+        if ok:
+            return True, None
+        if "rejected" not in err.lower():
+            return False, f"push failed: {err}"
+
+        # Remote-advance race: rewind merge, back off, retry.
+        _run_git_command(["reset", "--hard", "origin/main"], cwd=repo)
+        if attempt < MAX_ATTEMPTS:
+            time.sleep(2**attempt)
+
+    raise MergePushExhaustedError(f"push of {branch_name} into main rejected {MAX_ATTEMPTS} times")
 
 
+@audit_git_op("delete_remote_branch")
 def delete_remote_branch(branch_name: str) -> Tuple[bool, Optional[str]]:
     """Delete a branch from remote origin.
 
@@ -405,6 +446,7 @@ def delete_remote_branch(branch_name: str) -> Tuple[bool, Optional[str]]:
     return True, None
 
 
+@audit_git_op("restore_worktree_from_remote")
 def restore_worktree_from_remote(session) -> bool:
     """Restore a session's worktree from its remote branch.
 

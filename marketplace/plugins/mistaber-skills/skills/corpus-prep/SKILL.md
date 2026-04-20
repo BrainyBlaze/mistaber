@@ -20,16 +20,12 @@ Before invoking this skill:
 
 ## MANDATORY: Session State — Mark Phase Active
 
-> **Agent execution note:** All `mistaber_client` calls below are shown as `python3 -c "..."` bash commands. Run these directly in your terminal — do NOT write standalone Python scripts.
+> **Agent execution note:** All `mistaber_client` calls below use MCP tools directly. Invoke them as tool calls — do NOT write standalone Python scripts.
 
 **FIRST THING you must do before any other work in this skill:**
 
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import update_checkpoint
-update_checkpoint('corpus-prep', status='in_progress')
-"
+```
+mcp__mistaber__session_update_checkpoint(phase='corpus-prep', status='in_progress')
 ```
 
 This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
@@ -40,80 +36,41 @@ Throughout this phase, you MUST call the following `mistaber_client` API functio
 
 ### Source Chain — Log EVERY Sefaria Fetch
 After **every** Sefaria MCP tool call, immediately log it:
-```bash
+```
 # After get_text:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import log_source_fetch
-log_source_fetch('get_text', 'Shulchan Arukh, Yoreh De\'ah {siman}:{seif}', 'primary')
-"
+mcp__mistaber__session_log_source_fetch(tool='get_text', reference='Shulchan Arukh, Yoreh De\'ah {siman}:{seif}', category='primary')
 
 # After get_links_between_texts:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import log_source_fetch
-log_source_fetch('get_links', '{source_ref} → {target_ref}', 'commentary')
-"
+mcp__mistaber__session_log_source_fetch(tool='get_links', reference='{source_ref} → {target_ref}', category='commentary')
 
 # After text_search or english_semantic_search:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import log_source_fetch
-log_source_fetch('search', '{search_query}', 'search')
-"
+mcp__mistaber__session_log_source_fetch(tool='search', reference='{search_query}', category='search')
 ```
 
 ### Notes — Log Key Milestones
-```bash
+```
 # At start:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('corpus-prep', 'Starting corpus preparation for {seif_reference}')
-"
+mcp__mistaber__session_add_note(phase='corpus-prep', note='Starting corpus preparation for {seif_reference}')
 
 # After primary text fetched:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('corpus-prep', 'Fetched primary text: {ref} ({word_count} words)')
-"
+mcp__mistaber__session_add_note(phase='corpus-prep', note='Fetched primary text: {ref} ({word_count} words)')
 
 # After commentaries complete:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('corpus-prep', 'Fetched {N} commentaries: {names}')
-"
+mcp__mistaber__session_add_note(phase='corpus-prep', note='Fetched {N} commentaries: {names}')
 
 # After derivation chain built:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('corpus-prep', 'Built derivation chain: {chain_depth} levels, {total_sources} sources')
-"
+mcp__mistaber__session_add_note(phase='corpus-prep', note='Built derivation chain: {chain_depth} levels, {total_sources} sources')
 
 # After gap analysis:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('corpus-prep', 'Gap analysis: {gaps_found} gaps identified, {gaps_resolved} resolved')
-"
+mcp__mistaber__session_add_note(phase='corpus-prep', note='Gap analysis: {gaps_found} gaps identified, {gaps_resolved} resolved')
 
 # After artifacts generated:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('corpus-prep', 'Generated artifacts: corpus-report, corpus-sources, corpus-chain, encoding-decisions')
-"
+mcp__mistaber__session_add_note(phase='corpus-prep', note='Generated artifacts: corpus-report, corpus-sources, corpus-chain, encoding-decisions')
 ```
 
 ### Complexity — After Analysis
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import update_complexity
-update_complexity(
+```
+mcp__mistaber__session_update_complexity(
     score=N,  # 1-10 overall complexity
     factors={
         'machloket': N,        # 0-10: Number and complexity of disputes
@@ -123,19 +80,14 @@ update_complexity(
         'novelPredicates': N,  # 0-10: New predicates needed
     }
 )
-"
 ```
 
 ### Dependencies — After Identifying Cross-References
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import update_dependencies
-update_dependencies(
+```
+mcp__mistaber__session_update_dependencies(
     required=['YD:{siman}:{seif}'],   # Seifim this encoding depends on
     optional=['YD:{other}:{seif}'],   # Related but not required
 )
-"
 ```
 
 ## Phase A: Reference Resolution & Validation
@@ -178,7 +130,7 @@ Read session state via `mistaber_client.get_state()` to determine:
 - Active encoding session
 
 > **Environment:** The API client is configured via environment variables:
-> `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
+> `MISTABER_SESSION_ID`, `MISTABER_API_KEY`, `MISTABER_API_BASE`
 
 ### Step 4: Identify Dependencies
 
@@ -649,6 +601,23 @@ Before requesting human approval, verify:
 - [ ] `encoding-decisions-YD-{siman}-{seif}.yaml` generated with at least 4 decisions covering all 4 types
 - [ ] All four artifacts generated (report, sources, chain, encoding-decisions)
 
+## Validation (hard gate — run this before marking checkpoint pending_review)
+
+Before calling `mcp__mistaber__session_update_checkpoint(phase="corpus-prep", status="pending_review", ...)`, invoke the encoding-validator subagent:
+
+    Agent(
+      subagent_type="encoding-validator",
+      prompt="Validate phase=corpus-prep for session=${MISTABER_SESSION_ID}, siman=<N>, seif=<M>"
+    )
+
+The subagent will write `.mistaber-artifacts/validation-report-corpus-prep.md`. Read it.
+
+If the frontmatter declares `passed: true`: proceed to the checkpoint transition. The validator-gate.py hook will verify the artifact and allow the call.
+
+If `passed: false`: the `findings_summary` block lists exactly which items failed with `detail` strings. Address every one, then re-invoke the validator. Do NOT attempt to bypass — the gate will reject the transition with the same failure detail.
+
+The validator is read-only. You are the only writer to source code.
+
 ## MANDATORY: Definition of Done — Self-Validation Checklist
 
 **You MUST verify ALL items below BEFORE calling `update_checkpoint` with `pending_review`.** Do NOT skip any item. If any item fails, fix it before proceeding.
@@ -687,12 +656,10 @@ Before requesting human approval, verify:
 
 After verifying ALL items above, update state:
 
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import update_phase, update_checkpoint
-update_phase('corpus-prep')
-update_checkpoint('corpus-prep',
+```
+mcp__mistaber__session_update_phase(phase='corpus-prep')
+mcp__mistaber__session_update_checkpoint(
+    phase='corpus-prep',
     status='pending_review',
     artifacts=[
         {'path': '.mistaber-artifacts/corpus-report-YD-{siman}-{seif}.md', 'type': 'markdown', 'size': 0},
@@ -702,7 +669,6 @@ update_checkpoint('corpus-prep',
     ],
     metadata={'decisionsCount': N},  # N = number of encoding decisions recorded
 )
-"
 ```
 
 ## Additional Resources

@@ -1,20 +1,24 @@
 # dashboard/backend/app/graphql/resolvers/session.py
 """Resolvers for session management queries and mutations."""
 
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, List, Optional, cast
 
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from strawberry.types import Info
 
 from app.db.database import AsyncSessionLocal
 from app.db.models import Session as SessionModel
 from app.db.models import User
+from app.graphql.enums.health_state import HealthState
 from app.graphql.types.session import (
     Artifact,
     Checkpoint,
     CheckpointDetail,
     CheckpointStatus,
+    GitOperationLogEntry,
     Phase,
     Session,
     SessionNoteType,
@@ -33,6 +37,7 @@ from app.services.git_service import (
     restore_worktree_from_remote,
     sync_worktree,
 )
+from app.services.health_reconciler import REFRESH_TTL_SECONDS, refresh_session_health
 from app.services.session_service import SessionService
 from app.services.terminal_manager import terminal_manager
 
@@ -235,6 +240,12 @@ async def _session_model_to_type_full(model: SessionModel, db: AsyncSession) -> 
                         )
                     )
 
+    # Project health + soft-delete fields from model → GraphQL type
+    try:
+        health = HealthState(model.health)
+    except ValueError:
+        health = HealthState.HEALTHY
+
     return Session(
         id=model.id,
         name=model.name,
@@ -265,6 +276,12 @@ async def _session_model_to_type_full(model: SessionModel, db: AsyncSession) -> 
         checkpoint_details=checkpoint_details,
         source_chain=source_chain,
         notes=notes,
+        # Health + soft-delete surfaces
+        health=health,
+        health_detail=model.error_message,
+        last_health_check=model.last_health_check,
+        deleted_at=model.deleted_at,
+        deletion_reason=model.deletion_reason,
     )
 
 
@@ -298,9 +315,104 @@ async def get_sessions(info: Info) -> List[Session]:
         return result
 
 
-async def get_session(info: Info, session_id: str) -> Optional[Session]:
+async def get_my_deleted_sessions(info: Info) -> List[Session]:
+    """Owner-scoped list of the caller's soft-deleted sessions."""
+    token = info.context.get("token")
+    async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return []
+        service = SessionService(db)
+        rows = await service.get_user_deleted_sessions(user.id)
+        result = []
+        for s in rows:
+            result.append(await _session_model_to_type_full(s, db))
+        return result
+
+
+async def restore_deleted_session(info: Info, session_id: str) -> Optional[Session]:
+    """Undo soft-delete for a session the caller owns."""
+    token = info.context.get("token")
+    async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return None
+        service = SessionService(db)
+        restored = await service.restore_deleted_session(session_id, user.id)
+        if restored is None:
+            return None
+        return await _session_model_to_type_full(restored, db)
+
+
+async def hard_delete_session(info: Info, session_id: str) -> bool:
+    """Permanently delete a session row — only for unrecoverable or
+    already-soft-deleted rows owned by the caller. See
+    `SessionService.hard_delete_session` for the safety gate."""
+    token = info.context.get("token")
+    async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return False
+        service = SessionService(db)
+        return await service.hard_delete_session(session_id, user.id)
+
+
+async def session_git_audit(
+    info: Info,
+    session_id: str,
+) -> List[GitOperationLogEntry]:
+    """Owner-scoped git_operations_log entries for a session.
+
+    Returns [] if the caller doesn't own the session (no error: avoids
+    leaking session-existence).
+    """
+    from app.db.models import GitOperationLog
+    from app.db.models import Session as SessionModel
+
+    token = info.context.get("token")
+    async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return []
+        owner_id = (
+            await db.execute(select(SessionModel.user_id).where(SessionModel.id == session_id))
+        ).scalar_one_or_none()
+        if owner_id != user.id:
+            return []
+        rows = (
+            (
+                await db.execute(
+                    select(GitOperationLog)
+                    .where(GitOperationLog.session_id == session_id)
+                    .order_by(GitOperationLog.created_at.desc())
+                )
+            )
+            .scalars()
+            .all()
+        )
+    return [
+        GitOperationLogEntry(
+            id=r.id,
+            operation=r.operation,
+            outcome=r.outcome,
+            branch_name=r.branch_name,
+            duration_ms=r.duration_ms,
+            error=r.error,
+            created_at=r.created_at,
+        )
+        for r in rows
+    ]
+
+
+async def get_session(
+    info: Info,
+    session_id: str,
+    refresh_health: bool = False,
+) -> Optional[Session]:
     """Get a session by ID (only if owned by current user).
 
+    If `refresh_health` is True or the last health check is older than
+    REFRESH_TTL_SECONDS, refresh health before returning.
     Returns None if not authenticated or not owner.
     """
     token = info.context.get("token")
@@ -312,9 +424,21 @@ async def get_session(info: Info, session_id: str) -> Optional[Session]:
 
         service = SessionService(db)
         session = await service.get_session(session_id)
-        if session and session.user_id == user.id:
-            return await _session_model_to_type_full(session, db)
-        return None
+        if not session or session.user_id != user.id:
+            return None
+
+        last_check = session.last_health_check or datetime(1970, 1, 1, tzinfo=timezone.utc)
+        # SQLite returns naive datetimes even for DateTime(timezone=True);
+        # treat them as UTC so the subtraction is well-defined.
+        if last_check.tzinfo is None:
+            last_check = last_check.replace(tzinfo=timezone.utc)
+        age = datetime.now(timezone.utc) - last_check
+        if refresh_health or age > timedelta(seconds=REFRESH_TTL_SECONDS):
+            await refresh_session_health(session)
+            await db.commit()
+            await db.refresh(session)
+
+        return await _session_model_to_type_full(session, db)
 
 
 async def get_active_session(info: Info) -> Optional[Session]:

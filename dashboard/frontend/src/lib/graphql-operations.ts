@@ -93,6 +93,18 @@ export interface GqlSession {
   agentActive: boolean;
   // Error info
   errorMessage: string | null;
+  // Health tracking
+  health:
+    | "HEALTHY"
+    | "STALE"
+    | "MISSING_WORKTREE"
+    | "MISSING_BRANCH"
+    | "UNRECOVERABLE"
+    | "DELETED";
+  healthDetail?: string | null;
+  lastHealthCheck?: string | null;
+  deletedAt?: string | null;
+  deletionReason?: string | null;
   // Workflow fields
   targetSeif: string | null;
   complexityScore: number;
@@ -409,6 +421,11 @@ export const SESSIONS_QUERY = `
       agentPid
       agentActive
       errorMessage
+      health
+      healthDetail
+      lastHealthCheck
+      deletedAt
+      deletionReason
       targetSeif
       complexityScore
       complexityFactors
@@ -956,6 +973,12 @@ export const DELETE_SESSION_MUTATION = `
   }
 `;
 
+export const HARD_DELETE_SESSION_MUTATION = `
+  mutation HardDeleteSession($sessionId: String!) {
+    hardDeleteSession(sessionId: $sessionId)
+  }
+`;
+
 export const ADVANCE_PHASE_MUTATION = `
   mutation AdvancePhase($sessionId: String!) {
     advancePhase(sessionId: $sessionId) {
@@ -1251,6 +1274,10 @@ export interface MergeSessionMutationResponse {
 
 export interface DeleteSessionMutationResponse {
   deleteSession: boolean;
+}
+
+export interface HardDeleteSessionMutationResponse {
+  hardDeleteSession: boolean;
 }
 
 export interface AdvancePhaseMutationResponse {

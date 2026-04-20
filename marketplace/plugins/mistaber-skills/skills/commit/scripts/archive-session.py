@@ -85,7 +85,7 @@ class SessionArchiver:
 
         if state is None:
             print("    ❌ Could not retrieve session state from API")
-            print("       Check MISTABER_SESSION_ID, MISTABER_API_TOKEN, and API availability")
+            print("       Check MISTABER_SESSION_ID, MISTABER_API_KEY, and API availability")
             return False
 
         self.session = state

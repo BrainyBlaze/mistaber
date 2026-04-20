@@ -22,7 +22,7 @@ subsort_directive: "@subsort" "(" IDENTIFIER "," IDENTIFIER ")"
 enum_directive: "@enum" "(" IDENTIFIER "," "[" id_list "]" ")"
 
 // World definition directives
-world_def_directive: "@world_def" "(" IDENTIFIER "," parent_spec ("," kv_pair)* ")"
+world_def_directive: "@world_def" "(" IDENTIFIER ("," parent_spec)? ("," kv_pair)* ")"
 endorses_directive: "@endorses" "(" IDENTIFIER "," atom ("," kv_pair)* ")"
 interprets_directive: "@interprets" "(" IDENTIFIER "," IDENTIFIER ")"
 interpretation_directive: "@interpretation" "(" IDENTIFIER "," IDENTIFIER "," IDENTIFIER "," IDENTIFIER ")" interp_makor? interp_encoding_note?
