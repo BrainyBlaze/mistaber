@@ -96,24 +96,44 @@ chmod +x /app/scripts/copy-mcp-to-worktree.sh
 
 # 7. Restore session worktrees from remote branches
 restore_worktrees() {
-    echo "Checking for session branches to restore..."
-    git -C /app fetch origin 2>/dev/null || return 0
+    local app_dir="${1:-/app}"
+    local worktrees_base="${2:-/app/.worktrees/sessions}"
+    local lock_dir="$app_dir/.worktrees/.locks"
+    local lock_file="$lock_dir/startup.lock"
+
+    mkdir -p "$lock_dir"
+
+    # Serialize startup restoration across any concurrent container boots.
+    exec 200>"$lock_file"
+    if ! flock -x 200; then
+        echo "restore_worktrees: could not acquire startup lock" >&2
+        return 1
+    fi
+
+    echo "Fetching remote refs (fatal on failure)..."
+    if ! git -C "$app_dir" fetch --prune origin; then
+        echo "FATAL: git fetch --prune origin failed; refusing to proceed with partial remote view" >&2
+        return 1
+    fi
 
     local restored=0
-    for remote_ref in $(git -C /app branch -r 2>/dev/null | grep 'origin/session/' | sed 's|^[[:space:]]*origin/||'); do
-        local local_path="/app/.worktrees/sessions/$(echo "$remote_ref" | sed 's|^session/||')"
-
+    for remote_ref in $(git -C "$app_dir" branch -r 2>/dev/null \
+                          | grep 'origin/session/' \
+                          | sed 's|^[[:space:]]*origin/||'); do
+        local local_path="$worktrees_base/$(echo "$remote_ref" | sed 's|^session/||')"
         if [ ! -d "$local_path" ]; then
             echo "  Restoring worktree: $remote_ref -> $local_path"
             mkdir -p "$(dirname "$local_path")"
-            if git -C /app worktree add "$local_path" "origin/$remote_ref" 2>/dev/null; then
-                [ -f "/app/.mcp.json" ] && cp /app/.mcp.json "$local_path/.mcp.json"
+            if git -C "$app_dir" worktree add "$local_path" "origin/$remote_ref" 2>/dev/null; then
+                [ -f "$app_dir/.mcp.json" ] && cp "$app_dir/.mcp.json" "$local_path/.mcp.json"
                 restored=$((restored + 1))
             else
-                echo "  WARNING: Failed to restore $remote_ref"
+                echo "  WARNING: Failed to restore $remote_ref (non-fatal; startup will mark as missing)"
             fi
         fi
     done
+
+    flock -u 200
 
     if [ "$restored" -gt 0 ]; then
         echo "Restored $restored session worktree(s) from remote"
