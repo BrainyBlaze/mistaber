@@ -256,6 +256,39 @@ async def _persist_claude_session_id(session_id: str, claude_session_id: str):
     logger.info(f"Persisted Claude session ID {claude_session_id} for session {session_id}")
 
 
+def _claude_conversation_exists(claude_session_id: str) -> bool:
+    """Check whether Claude has a stored conversation file for this session id.
+
+    Claude stores conversations as `~/.claude/projects/<cwd-slug>/<uuid>.jsonl`.
+    Volume resets (or auth changes that rewrite the user id) can leave the
+    DB pointing at a `claude_session_id` whose JSONL is gone. Attempting
+    `claude --resume <gone_id>` in that state errors with
+
+        No conversation found with session ID: <id>
+
+    and the PTY never reaches the prompt. Before spawning, walk the
+    projects/ tree and confirm the file exists; if it doesn't, callers
+    should generate a fresh id instead of resuming.
+    """
+    from pathlib import Path
+
+    home = os.environ.get("HOME", "/home/app")
+    projects_root = Path(home) / ".claude" / "projects"
+    if not projects_root.is_dir():
+        return False
+    # Each immediate subdirectory is a cwd-slug; sessions are
+    # <uuid>.jsonl inside them.
+    try:
+        for slug_dir in projects_root.iterdir():
+            if not slug_dir.is_dir():
+                continue
+            if (slug_dir / f"{claude_session_id}.jsonl").exists():
+                return True
+    except OSError:
+        return False
+    return False
+
+
 async def build_session_env(
     user,  # noqa: ARG001 — retained for signature stability; callers pass user
     session_id: str,
@@ -351,11 +384,19 @@ async def session_terminal_websocket(
         import uuid as _uuid
 
         claude_cmd = ["claude", "--dangerously-skip-permissions"]
-        if claude_session_id:
-            # Returning to a session whose PTY has exited: try --resume
+        if claude_session_id and _claude_conversation_exists(claude_session_id):
+            # Conversation JSONL on disk — resume preserves the context.
             claude_cmd.extend(["--resume", claude_session_id])
         else:
-            # First connect ever: assign a deterministic session ID
+            # Either no id stored, or the stored id's conversation is gone
+            # (claude-creds volume reset). Generate a fresh id and persist
+            # it so future reconnects can actually resume.
+            if claude_session_id:
+                logger.info(
+                    "Stored claude_session_id %s has no conversation file on disk; "
+                    "starting a fresh conversation instead of --resume",
+                    claude_session_id,
+                )
             claude_session_id = str(_uuid.uuid4())
             claude_cmd.extend(["--session-id", claude_session_id])
             asyncio.create_task(_persist_claude_session_id(session_id, claude_session_id))
