@@ -1420,10 +1420,10 @@ world_parent(sefardi_yo, mechaber).
 
 %% Interpretation metadata
 %% interpretation_source(Commentator, RuleId, SourceFile)
-interpretation_source(shach, r_bb_dag_sakana, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-2/mistaber/dsl/interpretations/shach.hll").
-interpretation_source(shach, r_bitul_shishim, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-2/mistaber/dsl/interpretations/shach.hll").
-interpretation_source(taz, r_bb_dag_sakana, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-2/mistaber/dsl/interpretations/taz.hll").
-interpretation_source(taz, r_bitul_shishim, "/app/.worktrees/sessions/687d3b39-20f1-487b-afec-b18588f75241/yd_87-2/mistaber/dsl/interpretations/taz.hll").
+interpretation_source(shach, r_bb_dag_sakana, "mistaber/dsl/interpretations/shach.hll").
+interpretation_source(shach, r_bitul_shishim, "mistaber/dsl/interpretations/shach.hll").
+interpretation_source(taz, r_bb_dag_sakana, "mistaber/dsl/interpretations/taz.hll").
+interpretation_source(taz, r_bitul_shishim, "mistaber/dsl/interpretations/taz.hll").
 
 %% Constraint definitions (manual -- see ontology/schema/)
 %% constraint_def/3 facts should be added to ontology/schema/constraints.lp

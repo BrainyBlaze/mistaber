@@ -12,6 +12,7 @@ test facts deliberately use ONLY category information — `food_type(X, beheima)
 and `food_type(X, chalav)` — with no species tags and no mother-relation.
 That is exactly what 87:2 says is sufficient for d_oraita BB.
 """
+
 from pathlib import Path
 
 from mistaber.engine import MistaberEngine
@@ -26,6 +27,7 @@ def _atoms(result):
 # ---------------------------------------------------------------------------
 # Part 1 — Scope-expansion declarative facts from seif_2.hll
 # ---------------------------------------------------------------------------
+
 
 def test_beheima_species_enum_populated():
     """s1 formal side: the three species that 'גדי' is expanded to."""
@@ -82,6 +84,7 @@ def test_provenance_chain_reaches_torah_and_sa():
 # Part 2 — Integration: category-only facts trigger d_oraita BB in mechaber
 # ---------------------------------------------------------------------------
 
+
 def test_pos_category_beheima_plus_category_chalav_triggers_d_oraita():
     """POS: food_type(X, beheima) + food_type(Y, chalav) → d_oraita BB in mechaber.
 
@@ -131,9 +134,7 @@ def test_s2_parity_mother_milk_vs_other_milk_indistinguishable():
         assert any(f"basar_chalav_madrega({mix},d_oraita)" in a for a in atoms)
         for action in ("achiila", "bishul", "hanaah"):
             needle = f"asserts(mechaber,issur({action},{mix},d_oraita))"
-            assert any(needle in a for a in atoms), (
-                f"parity broken — {mix} missing {needle}"
-            )
+            assert any(needle in a for a in atoms), f"parity broken — {mix} missing {needle}"
 
 
 def test_s1_boundary_chaya_category_not_d_oraita_bb():
@@ -213,6 +214,7 @@ def test_derivation_trace_beheima_category_issur():
 # actually classifies mixtures. If some future edit of base.hll drifts away
 # from 87:2's declared scope, these tests will fail and surface the drift.
 # ---------------------------------------------------------------------------
+
 
 def _mk_mixture_facts(mix_id: str, basar_category: str):
     """Return ASP facts for a mixture with one basar-of-category + one chalav."""

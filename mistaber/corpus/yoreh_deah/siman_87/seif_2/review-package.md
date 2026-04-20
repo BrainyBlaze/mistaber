@@ -265,12 +265,12 @@ Seif_2 does not rewrite this; it **documents** the widened scope and provides in
 
 ## 6. Encoding Decisions Review Table
 
-| ID          | Type                  | Choice                                                       | Confidence   | Status (awaiting) |
-|-------------|-----------------------|--------------------------------------------------------------|--------------|-------------------|
-| ED-87-2-001 | event_identification  | Meta-rule scope-expansion (declarative, no new asserts)      | definitive   | pending reviewer  |
-| ED-87-2-002 | feature_selection     | beheima_species enum + chalav_source_independent + metadata  | definitive   | pending reviewer  |
-| ED-87-2-003 | category_assignment   | Definitional (no madrega on new atoms)                       | definitive   | pending reviewer  |
-| ED-87-2-004 | boundary_case         | IN beheima × any-chalav; OUT chaya/of/dag, chalav tamei, mother-relation | definitive | approved w/ reviewer note  |
+| ID          | Type                  | Choice                                                       | Confidence   | Status           |
+|-------------|-----------------------|--------------------------------------------------------------|--------------|------------------|
+| ED-87-2-001 | event_identification  | Meta-rule scope-expansion (declarative, no new asserts)      | definitive   | approved         |
+| ED-87-2-002 | feature_selection     | beheima_species enum + chalav_source_independent + metadata  | definitive   | approved         |
+| ED-87-2-003 | category_assignment   | Definitional (no madrega on new atoms)                       | definitive   | approved         |
+| ED-87-2-004 | boundary_case         | IN beheima × any-chalav; OUT chaya/of/dag, chalav tamei, mother-relation | definitive | approved w/ reviewer note |
 
 Full decision records with alternatives and rationale: `encoding-decisions-YD-87-2.yaml`.
 

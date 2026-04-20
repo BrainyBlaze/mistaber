@@ -2,15 +2,15 @@
 % Source: dsl/corpus/yd_87/seif_2.hll
 % Regenerate: python -m mistaber.dsl.build
 
-% Encoding note: ED-87-2-001: Modeled as meta-rule scope-expansion — declarative facts about category extension, not new asserts(). Justification: re-asserting would duplicate 87:1's d_oraita rules, which already absorb the expanded scope via is_beheima_chalav_mixture/1.
+% Encoding note: ED-87-2-001: Modeled as meta-rule scope-expansion -- declarative facts about category extension, not new asserts(). Justification: re-asserting would duplicate 87:1's d_oraita rules, which already absorb the expanded scope via is_beheima_chalav_mixture/1.
 
-% Encoding note: ED-87-2-003: Definitional rule — no madrega attached to new atoms. The widened scope inherits the d_oraita classification already asserted by 87:1's r_bb_beheima_* rules.
+% Encoding note: ED-87-2-003: Definitional rule -- no madrega attached to new atoms. The widened scope inherits the d_oraita classification already asserted by 87:1's r_bb_beheima_* rules.
 
-% Encoding note: ED-87-2-002 + ED-87-2-004: beheima_species enumeration {cow, sheep, goat} — explicit formalization of Chullin 113b 'כל מקום שנאמר גדי סתם אפילו פרה ורחל במשמע'. Excludes chaya, of, dag (those are d_rabanan per 87:3 / outside BB per Mishnah Chullin 8:1).
+% Encoding note: ED-87-2-002 + ED-87-2-004: beheima_species enumeration {cow, sheep, goat} -- explicit formalization of Chullin 113b '        '. Excludes chaya, of, dag (those are d_rabanan per 87:3 / outside BB per Mishnah Chullin 8:1).
 
-% Encoding note: ED-87-2-002 + ED-87-2-004: chalav_source_unrestricted(chalav) — milk need not come from the meat-animal's mother, or from the same species. Per Chullin 114a (cited by Beur HaGra on SA YD 87:4). Restriction: milk must be from a kosher beheima (tahor); tamei-source milk is outside BB d_oraita per Rambam MA 9:3 — NB: 'outside BB scope' does NOT mean permitted. Tamei meat/milk is still d_oraita forbidden under a DIFFERENT issur family (ma'achalot asurot / tumah). 87:2 draws the BB-scope boundary only.
+% Encoding note: ED-87-2-002 + ED-87-2-004: chalav_source_unrestricted(chalav) -- milk need not come from the meat-animal's mother, or from the same species. Per Chullin 114a (cited by Beur HaGra on SA YD 87:4). Restriction: milk must be from a kosher beheima (tahor); tamei-source milk is outside BB d_oraita per Rambam MA 9:3 -- NB: 'outside BB scope' does NOT mean permitted. Tamei meat/milk is still d_oraita forbidden under a DIFFERENT issur family (ma'achalot asurot / tumah). 87:2 draws the BB-scope boundary only.
 
-% Encoding note: ED-87-2-001: The Torah's use of 'גדי' and 'חלב אמו' is explained via the meta-principle 'דבר הכתוב בהווה' — the verse speaks of the common case. This is not itself an obligation; it is the justification for reading (s1) and (s2) non-literally.
+% Encoding note: ED-87-2-001: The Torah's use of '' and ' ' is explained via the meta-principle '  ' -- the verse speaks of the common case. This is not itself an obligation; it is the justification for reading (s1) and (s2) non-literally.
 
 is_beheima_species(cow).
 is_beheima_species(sheep).
