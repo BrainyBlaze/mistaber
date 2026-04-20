@@ -66,28 +66,15 @@ jobs:
           set -e
           cd /opt/mistaber
 
-          # Check if backend container is running
           if ! docker compose ps --status running backend --quiet 2>/dev/null | grep -q .; then
-            echo "Backend not running, skipping drain"
+            echo "drain: backend not running, skipping"
             exit 0
           fi
 
-          # Push all session branches to remote from inside the container
-          echo "Draining active session branches..."
-          docker compose exec -T backend bash -c '
-            if [ -d "/app/.git" ] && command -v git >/dev/null; then
-              for branch in $(git -C /app branch --list "session/*" 2>/dev/null); do
-                branch=$(echo "$branch" | sed "s/^[* ]*//" | xargs)
-                if [ -n "$branch" ]; then
-                  echo "  Pushing: $branch"
-                  git -C /app push origin "$branch" --force-with-lease 2>/dev/null || echo "  WARNING: Failed to push $branch"
-                fi
-              done
-              echo "Drain complete"
-            else
-              echo "No git repo found, skipping drain"
-            fi
-          ' || echo "Drain step failed (non-fatal)"
+          # Copy the drain script into the container and execute it. On non-zero
+          # exit the SSH command fails and the workflow stops before teardown.
+          docker compose cp ./scripts/drain-session-branches.sh backend:/tmp/drain.sh
+          docker compose exec -T backend bash /tmp/drain.sh /app
           DRAIN
 
       - name: Deploy
