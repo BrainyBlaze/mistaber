@@ -40,6 +40,9 @@ from app.graphql.resolvers.session import (
     get_active_session as _get_active_session,
 )
 from app.graphql.resolvers.session import (
+    get_my_deleted_sessions as _get_my_deleted_sessions,
+)
+from app.graphql.resolvers.session import (
     get_session as _get_session,
 )
 from app.graphql.resolvers.session import (
@@ -47,9 +50,6 @@ from app.graphql.resolvers.session import (
 )
 from app.graphql.resolvers.session import (
     merge_session as _merge_session,
-)
-from app.graphql.resolvers.session import (
-    get_my_deleted_sessions as _get_my_deleted_sessions,
 )
 from app.graphql.resolvers.session import (
     publish_session as _publish_session,
@@ -158,7 +158,10 @@ class Query:
 
     @strawberry.field
     async def session(
-        self, info: Info, id: str, refresh_health: bool = False,
+        self,
+        info: Info,
+        id: str,
+        refresh_health: bool = False,
     ) -> Optional[Session]:
         """
         Get a session by ID (only if owned by current user).
@@ -532,9 +535,7 @@ class Mutation:
         return await _delete_session(info, session_id)
 
     @strawberry.mutation
-    async def restore_deleted_session(
-        self, info: Info, session_id: str
-    ) -> Optional[Session]:
+    async def restore_deleted_session(self, info: Info, session_id: str) -> Optional[Session]:
         """Undo soft-delete for a session the caller owns."""
         return await _restore_deleted_session(info, session_id)
 

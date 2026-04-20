@@ -3,7 +3,6 @@
 from datetime import datetime, timezone
 
 import pytest
-
 from app.graphql.enums.health_state import HealthState
 from app.graphql.types.session import Session as SessionGQL
 
@@ -20,15 +19,16 @@ def test_session_gql_type_has_health_fields():
 
 def test_health_state_enum_wired():
     """health field should be typed as HealthState."""
-    hf = next(f for f in SessionGQL.__strawberry_definition__.fields
-              if f.name == "health")
+    hf = next(f for f in SessionGQL.__strawberry_definition__.fields if f.name == "health")
     # Strawberry wraps enums in StrawberryEnumDefinition, check wrapped_cls
     assert hf.type.wrapped_cls == HealthState or hf.type == HealthState
 
 
 @pytest.mark.asyncio
 async def test_sessions_hides_soft_deleted(
-    test_engine, mock_async_session_local, test_user,
+    test_engine,
+    mock_async_session_local,
+    test_user,
 ):
     """The default sessions query filters out deleted_at IS NOT NULL rows."""
     from app.db.database import AsyncSessionLocal
@@ -38,7 +38,9 @@ async def test_sessions_hides_soft_deleted(
     async with AsyncSessionLocal() as db:
         live = Session(user_id=test_user.id, name="live", seif="87:3", health="healthy")
         gone = Session(
-            user_id=test_user.id, name="gone", seif="87:4",
+            user_id=test_user.id,
+            name="gone",
+            seif="87:4",
             health="deleted",
             deleted_at=datetime.now(timezone.utc),
             deletion_reason="user",
@@ -61,7 +63,9 @@ async def test_sessions_hides_soft_deleted(
 
 @pytest.mark.asyncio
 async def test_restore_deleted_session_owner_only(
-    test_engine, mock_async_session_local, test_user,
+    test_engine,
+    mock_async_session_local,
+    test_user,
 ):
     """restore_deleted_session returns the row for the owner; None for others."""
     from app.db.database import AsyncSessionLocal
@@ -69,19 +73,24 @@ async def test_restore_deleted_session_owner_only(
     from app.services.session_service import SessionService
 
     async with AsyncSessionLocal() as db:
-        other = User(username="other", email="o@ex.com", password_hash="x",
-                     status="active")
+        other = User(username="other", email="o@ex.com", password_hash="x", status="active")
         db.add(other)
         await db.flush()
         mine = Session(
-            user_id=test_user.id, name="mine", seif="87:3",
+            user_id=test_user.id,
+            name="mine",
+            seif="87:3",
             health="deleted",
-            deleted_at=datetime.now(timezone.utc), deletion_reason="user",
+            deleted_at=datetime.now(timezone.utc),
+            deletion_reason="user",
         )
         theirs = Session(
-            user_id=other.id, name="theirs", seif="87:4",
+            user_id=other.id,
+            name="theirs",
+            seif="87:4",
             health="deleted",
-            deleted_at=datetime.now(timezone.utc), deletion_reason="user",
+            deleted_at=datetime.now(timezone.utc),
+            deletion_reason="user",
         )
         db.add_all([mine, theirs])
         await db.commit()
@@ -101,7 +110,10 @@ async def test_restore_deleted_session_owner_only(
 
 @pytest.mark.asyncio
 async def test_get_session_refreshes_stale_health(
-    test_engine, mock_async_session_local, test_user, tmp_path,
+    test_engine,
+    mock_async_session_local,
+    test_user,
+    tmp_path,
 ):
     """When last_health_check is older than REFRESH_TTL_SECONDS, the
     session resolver refreshes health before returning."""
@@ -117,8 +129,11 @@ async def test_get_session_refreshes_stale_health(
 
     async with AsyncSessionLocal() as db:
         s = Session(
-            user_id=test_user.id, name="stale-health", seif="87:3",
-            worktree_path=str(wt), branch_name="session/u/s",
+            user_id=test_user.id,
+            name="stale-health",
+            seif="87:3",
+            worktree_path=str(wt),
+            branch_name="session/u/s",
             health="healthy",
             last_health_check=datetime.now(timezone.utc) - timedelta(minutes=5),
         )
@@ -136,10 +151,10 @@ async def test_get_session_refreshes_stale_health(
     class FakeInfo:
         context = {"token": "stub"}
 
-    with patch("app.graphql.resolvers.session.get_current_user",
-               return_value=test_user), \
-         patch("app.graphql.resolvers.session.refresh_session_health",
-               side_effect=fake_refresh):
+    with (
+        patch("app.graphql.resolvers.session.get_current_user", return_value=test_user),
+        patch("app.graphql.resolvers.session.refresh_session_health", side_effect=fake_refresh),
+    ):
         result = await resolver_get_session(FakeInfo(), sid)
 
     assert result is not None
@@ -149,7 +164,10 @@ async def test_get_session_refreshes_stale_health(
 
 @pytest.mark.asyncio
 async def test_get_session_skips_refresh_when_fresh(
-    test_engine, mock_async_session_local, test_user, tmp_path,
+    test_engine,
+    mock_async_session_local,
+    test_user,
+    tmp_path,
 ):
     """When last_health_check is within TTL, no refresh is triggered."""
     from unittest.mock import patch
@@ -163,8 +181,11 @@ async def test_get_session_skips_refresh_when_fresh(
 
     async with AsyncSessionLocal() as db:
         s = Session(
-            user_id=test_user.id, name="fresh-health", seif="87:3",
-            worktree_path=str(wt), branch_name="session/u/s",
+            user_id=test_user.id,
+            name="fresh-health",
+            seif="87:3",
+            worktree_path=str(wt),
+            branch_name="session/u/s",
             health="healthy",
             last_health_check=datetime.now(timezone.utc),
         )
@@ -180,10 +201,10 @@ async def test_get_session_skips_refresh_when_fresh(
     class FakeInfo:
         context = {"token": "stub"}
 
-    with patch("app.graphql.resolvers.session.get_current_user",
-               return_value=test_user), \
-         patch("app.graphql.resolvers.session.refresh_session_health",
-               side_effect=fake_refresh):
+    with (
+        patch("app.graphql.resolvers.session.get_current_user", return_value=test_user),
+        patch("app.graphql.resolvers.session.refresh_session_health", side_effect=fake_refresh),
+    ):
         await resolver_get_session(FakeInfo(), sid)
 
     assert calls == []  # not called

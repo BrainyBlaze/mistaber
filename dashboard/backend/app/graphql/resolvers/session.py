@@ -25,7 +25,6 @@ from app.graphql.types.session import (
 )
 from app.services.auth_service import get_user_from_token, revoke_user_tokens
 from app.services.email_service import send_admin_new_session, send_admin_session_finalized
-from app.services.health_reconciler import REFRESH_TTL_SECONDS, refresh_session_health
 from app.services.git_service import (
     commit_and_push_worktree,
     create_session_worktree,
@@ -36,6 +35,7 @@ from app.services.git_service import (
     restore_worktree_from_remote,
     sync_worktree,
 )
+from app.services.health_reconciler import REFRESH_TTL_SECONDS, refresh_session_health
 from app.services.session_service import SessionService
 from app.services.terminal_manager import terminal_manager
 
@@ -343,7 +343,9 @@ async def restore_deleted_session(info: Info, session_id: str) -> Optional[Sessi
 
 
 async def get_session(
-    info: Info, session_id: str, refresh_health: bool = False,
+    info: Info,
+    session_id: str,
+    refresh_health: bool = False,
 ) -> Optional[Session]:
     """Get a session by ID (only if owned by current user).
 

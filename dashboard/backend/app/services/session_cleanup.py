@@ -64,13 +64,17 @@ async def _cleanup_session_resources(
                     delete_remote_branch(branch_name)
                 logger.info(
                     "session_cleanup: %s done on attempt %d",
-                    session_id, attempt,
+                    session_id,
+                    attempt,
                 )
                 return
             except Exception as e:  # noqa: BLE001
                 logger.warning(
                     "session_cleanup: attempt %d/%d for %s failed: %s",
-                    attempt, len(_BACKOFF_SCHEDULE), session_id, e,
+                    attempt,
+                    len(_BACKOFF_SCHEDULE),
+                    session_id,
+                    e,
                 )
                 if attempt < len(_BACKOFF_SCHEDULE):
                     await asyncio.sleep(backoff)
@@ -95,9 +99,7 @@ async def _cleanup_session_resources(
 async def resume_pending_cleanups() -> None:
     """Startup hook: re-enqueue soft-deleted rows whose resources still exist."""
     async with AsyncSessionLocal() as db:
-        result = await db.execute(
-            select(Session).where(Session.deleted_at.is_not(None))
-        )
+        result = await db.execute(select(Session).where(Session.deleted_at.is_not(None)))
         rows = list(result.scalars())
 
     for s in rows:
@@ -108,6 +110,8 @@ async def resume_pending_cleanups() -> None:
             needs = True
         if needs:
             await enqueue_cleanup(
-                session_id=s.id, session_name=s.name,
-                worktree_path=s.worktree_path, branch_name=s.branch_name,
+                session_id=s.id,
+                session_name=s.name,
+                worktree_path=s.worktree_path,
+                branch_name=s.branch_name,
             )

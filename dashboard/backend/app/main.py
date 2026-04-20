@@ -313,12 +313,14 @@ async def session_terminal_websocket(
     if not worktree_path or not os.path.isdir(worktree_path):
         await websocket.accept()
         await websocket.send_text(
-            json.dumps({
-                "type": "error",
-                "code": "worktree_missing",
-                "detail": session_health_detail or "worktree not accessible",
-                "restore_available": session_health == "missing_worktree",
-            })
+            json.dumps(
+                {
+                    "type": "error",
+                    "code": "worktree_missing",
+                    "detail": session_health_detail or "worktree not accessible",
+                    "restore_available": session_health == "missing_worktree",
+                }
+            )
         )
         await websocket.close(code=4011, reason="worktree missing")
         return

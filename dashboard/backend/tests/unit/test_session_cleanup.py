@@ -2,7 +2,6 @@
 from pathlib import Path
 
 import pytest
-
 from app.services.session_cleanup import (
     _cleanup_session_resources,
     resume_pending_cleanups,
@@ -36,13 +35,17 @@ async def test_cleanup_is_idempotent(tmp_path, monkeypatch):
     )
 
     await _cleanup_session_resources(
-        session_id="s1", session_name="s1",
-        worktree_path=str(wt), branch_name="session/u/s1",
+        session_id="s1",
+        session_name="s1",
+        worktree_path=str(wt),
+        branch_name="session/u/s1",
     )
     # Second run must not re-remove the worktree (already gone).
     await _cleanup_session_resources(
-        session_id="s1", session_name="s1",
-        worktree_path=str(wt), branch_name="session/u/s1",
+        session_id="s1",
+        session_name="s1",
+        worktree_path=str(wt),
+        branch_name="session/u/s1",
     )
     assert calls.count(f"remove-{wt}") == 1
     # delete_remote_branch is safe to call twice; exact count isn't asserted.
@@ -50,7 +53,11 @@ async def test_cleanup_is_idempotent(tmp_path, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_resume_enqueues_only_rows_with_resources(
-    test_engine, mock_async_session_local, test_user, tmp_path, monkeypatch,
+    test_engine,
+    mock_async_session_local,
+    test_user,
+    tmp_path,
+    monkeypatch,
 ):
     from datetime import datetime, timezone
 
@@ -62,16 +69,24 @@ async def test_resume_enqueues_only_rows_with_resources(
         live = tmp_path / "live"
         live.mkdir()
         s1 = Session(
-            user_id=test_user.id, name="s1", seif="87:3",
-            deleted_at=datetime.now(timezone.utc), deletion_reason="user",
-            health="deleted", worktree_path=str(live),
+            user_id=test_user.id,
+            name="s1",
+            seif="87:3",
+            deleted_at=datetime.now(timezone.utc),
+            deletion_reason="user",
+            health="deleted",
+            worktree_path=str(live),
             branch_name="session/u/s1",
         )
         # Row whose resources are already gone → no enqueue.
         s2 = Session(
-            user_id=test_user.id, name="s2", seif="87:4",
-            deleted_at=datetime.now(timezone.utc), deletion_reason="user",
-            health="deleted", worktree_path=str(tmp_path / "gone"),
+            user_id=test_user.id,
+            name="s2",
+            seif="87:4",
+            deleted_at=datetime.now(timezone.utc),
+            deletion_reason="user",
+            health="deleted",
+            worktree_path=str(tmp_path / "gone"),
             branch_name="session/u/s2",
         )
         db.add_all([s1, s2])
@@ -89,7 +104,8 @@ async def test_resume_enqueues_only_rows_with_resources(
         enqueued.append(kwargs["session_id"])
 
     monkeypatch.setattr(
-        "app.services.session_cleanup.enqueue_cleanup", fake_enqueue,
+        "app.services.session_cleanup.enqueue_cleanup",
+        fake_enqueue,
     )
     await resume_pending_cleanups()
     assert enqueued == [s1_id]

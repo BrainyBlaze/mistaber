@@ -312,9 +312,7 @@ class SessionService:
         )
         return list(result.scalars().all())
 
-    async def restore_deleted_session(
-        self, session_id: str, user_id: str
-    ) -> Optional[Session]:
+    async def restore_deleted_session(self, session_id: str, user_id: str) -> Optional[Session]:
         """Undo soft-delete for a session owned by user_id.
 
         Returns the session on success; None if not found, not owned, or
@@ -383,7 +381,9 @@ class SessionService:
         return await self.update_session(session_id, status="error", error_message=error_message)
 
     async def delete_session(
-        self, session_id: str, reason: str = "user_requested",
+        self,
+        session_id: str,
+        reason: str = "user_requested",
     ) -> bool:
         """Two-phase delete: sync soft-delete + async cleanup.
 
