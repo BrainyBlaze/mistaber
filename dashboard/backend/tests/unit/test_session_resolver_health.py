@@ -97,3 +97,93 @@ async def test_restore_deleted_session_owner_only(
 
         not_restored = await service.restore_deleted_session(theirs_id, test_user.id)
         assert not_restored is None
+
+
+@pytest.mark.asyncio
+async def test_get_session_refreshes_stale_health(
+    test_engine, mock_async_session_local, test_user, tmp_path,
+):
+    """When last_health_check is older than REFRESH_TTL_SECONDS, the
+    session resolver refreshes health before returning."""
+    from datetime import timedelta
+    from unittest.mock import patch
+
+    from app.db.database import AsyncSessionLocal
+    from app.db.models import Session
+    from app.graphql.resolvers.session import get_session as resolver_get_session
+
+    wt = tmp_path / "wt"
+    wt.mkdir()
+
+    async with AsyncSessionLocal() as db:
+        s = Session(
+            user_id=test_user.id, name="stale-health", seif="87:3",
+            worktree_path=str(wt), branch_name="session/u/s",
+            health="healthy",
+            last_health_check=datetime.now(timezone.utc) - timedelta(minutes=5),
+        )
+        db.add(s)
+        await db.commit()
+        sid = s.id
+
+    calls: list[str] = []
+
+    async def fake_refresh(session):
+        calls.append(session.id)
+        session.health = "missing_branch"
+        session.last_health_check = datetime.now(timezone.utc)
+
+    class FakeInfo:
+        context = {"token": "stub"}
+
+    with patch("app.graphql.resolvers.session.get_current_user",
+               return_value=test_user), \
+         patch("app.graphql.resolvers.session.refresh_session_health",
+               side_effect=fake_refresh):
+        result = await resolver_get_session(FakeInfo(), sid)
+
+    assert result is not None
+    assert result.health.value == "missing_branch"
+    assert sid in calls
+
+
+@pytest.mark.asyncio
+async def test_get_session_skips_refresh_when_fresh(
+    test_engine, mock_async_session_local, test_user, tmp_path,
+):
+    """When last_health_check is within TTL, no refresh is triggered."""
+    from unittest.mock import patch
+
+    from app.db.database import AsyncSessionLocal
+    from app.db.models import Session
+    from app.graphql.resolvers.session import get_session as resolver_get_session
+
+    wt = tmp_path / "wt"
+    wt.mkdir()
+
+    async with AsyncSessionLocal() as db:
+        s = Session(
+            user_id=test_user.id, name="fresh-health", seif="87:3",
+            worktree_path=str(wt), branch_name="session/u/s",
+            health="healthy",
+            last_health_check=datetime.now(timezone.utc),
+        )
+        db.add(s)
+        await db.commit()
+        sid = s.id
+
+    calls: list[str] = []
+
+    async def fake_refresh(session):
+        calls.append(session.id)
+
+    class FakeInfo:
+        context = {"token": "stub"}
+
+    with patch("app.graphql.resolvers.session.get_current_user",
+               return_value=test_user), \
+         patch("app.graphql.resolvers.session.refresh_session_health",
+               side_effect=fake_refresh):
+        await resolver_get_session(FakeInfo(), sid)
+
+    assert calls == []  # not called

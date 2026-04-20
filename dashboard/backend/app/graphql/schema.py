@@ -157,17 +157,14 @@ class Query:
         return await _get_my_deleted_sessions(info)
 
     @strawberry.field
-    async def session(self, info: Info, id: str) -> Optional[Session]:
+    async def session(
+        self, info: Info, id: str, refresh_health: bool = False,
+    ) -> Optional[Session]:
         """
         Get a session by ID (only if owned by current user).
-
-        Args:
-            id: The session ID
-
-        Returns:
-            The session if found and owned, None otherwise
+        Optionally refreshes health if stale or requested.
         """
-        return await _get_session(info, id)
+        return await _get_session(info, id, refresh_health=refresh_health)
 
     @strawberry.field
     async def active_session(self, info: Info) -> Optional[Session]:
