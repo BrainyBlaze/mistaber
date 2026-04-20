@@ -374,13 +374,33 @@ async def session_terminal_websocket(
 
 @app.on_event("startup")
 async def startup_event():
-    """Clean up orphaned sessions and resume pending cleanups on startup."""
+    """Startup reconciliation — all background, never blocks readiness.
+
+    cleanup_orphaned_sessions and resume_pending_cleanups can both emit
+    concurrent DB operations (audit writes, multiple sessions) that
+    contend for asyncpg connections if awaited sequentially on the
+    startup loop. We fire-and-forget them instead; if any of them fail
+    transiently, uvicorn stays up and the reconciliation retries on the
+    next boot.
+    """
     from app.services.branch_reaper import reap_stale_branches
     from app.services.session_cleanup import resume_pending_cleanups
 
-    await cleanup_orphaned_sessions()
-    await resume_pending_cleanups()
-    asyncio.create_task(reap_stale_branches())
+    async def _reconcile_bg() -> None:
+        try:
+            await cleanup_orphaned_sessions()
+        except Exception:
+            logger.exception("startup: cleanup_orphaned_sessions failed (non-fatal)")
+        try:
+            await resume_pending_cleanups()
+        except Exception:
+            logger.exception("startup: resume_pending_cleanups failed (non-fatal)")
+        try:
+            await reap_stale_branches()
+        except Exception:
+            logger.exception("startup: reap_stale_branches failed (non-fatal)")
+
+    asyncio.create_task(_reconcile_bg())
 
 
 @app.on_event("shutdown")
