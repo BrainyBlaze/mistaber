@@ -647,6 +647,5 @@ def test_base_world_in_meta_lp():
     )
     # Root worlds must NOT emit world_parent rows (nothing to parent to).
     assert "world_parent(base," not in content, (
-        "meta.lp emits a world_parent row for base — but base is the root "
-        "world with no parent."
+        "meta.lp emits a world_parent row for base — but base is the root world with no parent."
     )
