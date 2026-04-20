@@ -145,19 +145,26 @@ restore_worktrees() {
     for dir in "$worktrees_base"/*/*/; do
         [ -d "$dir" ] || continue
         local gitfile="$dir.git"
+        local is_stale=0
         if [ -f "$gitfile" ]; then
             local admin_path
             admin_path=$(sed -n 's/^gitdir: //p' "$gitfile")
-            if [ -n "$admin_path" ] && [ ! -d "$admin_path" ]; then
-                mkdir -p "$backup_root"
-                local safe
-                safe=$(echo "${dir%/}" | sed "s|^$worktrees_base/||" | tr '/' '_')
-                tar -czf "$backup_root/${safe}.tar.gz" -C "$(dirname "$dir")" \
-                    "$(basename "$dir")" 2>/dev/null || true
-                rm -rf "$dir"
-                backed_up=$((backed_up + 1))
-                echo "  Backed up stale worktree: $dir -> $backup_root/${safe}.tar.gz"
+            if [ -z "$admin_path" ] || [ ! -d "$admin_path" ]; then
+                is_stale=1
             fi
+        else
+            # No .git pointer at all — definitely not a usable worktree.
+            is_stale=1
+        fi
+        if [ "$is_stale" = "1" ]; then
+            mkdir -p "$backup_root"
+            local safe
+            safe=$(echo "${dir%/}" | sed "s|^$worktrees_base/||" | tr '/' '_')
+            tar -czf "$backup_root/${safe}.tar.gz" -C "$(dirname "$dir")" \
+                "$(basename "$dir")" 2>/dev/null || true
+            rm -rf "$dir"
+            backed_up=$((backed_up + 1))
+            echo "  Backed up stale worktree: $dir -> $backup_root/${safe}.tar.gz"
         fi
     done
     if [ "$backed_up" -gt 0 ]; then
