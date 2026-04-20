@@ -40,12 +40,11 @@ asserts(bach, issur(achiila, M, d_rabanan)) :-
 asserts(bach, has_bb_dimension(M)) :-
     is_tamei_tahor_cross_mixture(M).
 
-% Bach's nafka mina #2: chatichah hareuyah lehitkabed in siman 110
-@rule(r_bach_tamei_tahor_chatichah_hareuyah)
-@makor([bach("tur_yd:87")])
-asserts(bach, has_bb_dimension(M)) :-
-    is_tamei_tahor_cross_mixture(M),
-    mixture_has_basar(M, _).
+% Bach's nafka mina #2 (chatichah hareuyah lehitkabed in siman 110) is covered by
+% r_bach_tamei_tahor_chanan above: any is_tamei_tahor_cross_mixture implies
+% has_bb_dimension, which is the observable signal for both nafka-mina contexts.
+% A separate rule with mixture_has_basar/2 would be subsumed (redundant).
+% Makor: bach("tur_yd:87").
 
 % === DECLARATION FOR has_bb_dimension (used by nafka mina rules) ===
 @declare(has_bb_dimension, [mixture], hebrew="יש_ממד_בב", english="Mixture is considered to have a basar-bechalav dimension for chanan and chatichah reasoning (Bach interpretation)", cwa=false)

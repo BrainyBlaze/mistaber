@@ -63,7 +63,7 @@ Added 5 new tests on top of rewritten ones: `test_bach_world_declared`, `test_ba
 - D'oraita rules: 10 total, 7 reach Torah/SA/Rambam/Mishna directly; 3 pre-existing MB-scoped rules have only `mishnah_berurah()` citation (pre-existing, not touched by this encoding)
 
 ### 3.4 World Inheritance
-- Base-asserts for dag+chalav heter propagate correctly to child worlds (mechaber, rema, gra, ashk_ah, sefardi_yo) via `holds/2`: PASS
+- Mechaber/Rema world asserts for dag+chalav heter propagate correctly to child worlds (gra, ashk_ah, sefardi_yo) via `holds/2` (base world hosts only shared structural facts, not normative heter asserts): PASS
 
 ### 3.5 Minhag World Dedicated Validation (`minhag_ashk_fish_dairy`)
 

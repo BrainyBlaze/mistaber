@@ -3,7 +3,7 @@
 % Regenerate: python -m mistaber.dsl.build
 
 % World: bach
-% Rule IDs: r_bach_tamei_tahor_drabbanan_bb, r_bach_tamei_tahor_chanan, r_bach_tamei_tahor_chatichah_hareuyah
+% Rule IDs: r_bach_tamei_tahor_drabbanan_bb, r_bach_tamei_tahor_chanan
 
 % Encoding note: ED-87-3-003: Bach is a Kripke world inheriting from mechaber. It ADDS a d'rabbanan BB assertion for tamei+tahor cross-mixture (not canonical pesak, Shach rejects). Modeled as a world rather than an @interpretation because it asserts a new proposition rather than modifying an existing rule.
 
@@ -25,17 +25,11 @@ scope(r_bach_tamei_tahor_chanan, bach).
 makor(r_bach_tamei_tahor_chanan, bach("tur_yd:87")).
 makor(r_bach_tamei_tahor_chanan, perisha("yd:87")).
 
-rule(r_bach_tamei_tahor_chatichah_hareuyah).
-scope(r_bach_tamei_tahor_chatichah_hareuyah, bach).
-makor(r_bach_tamei_tahor_chatichah_hareuyah, bach("tur_yd:87")).
-
 %!trace_rule {"r_bach_tamei_tahor_drabbanan_bb: asserts derived"}
 asserts(bach, issur(achiila, M, d_rabanan)) :- is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_bach_tamei_tahor_chanan: asserts derived"}
 asserts(bach, has_bb_dimension(M)) :- is_tamei_tahor_cross_mixture(M).
-%!trace_rule {"r_bach_tamei_tahor_chatichah_hareuyah: asserts derived"}
-asserts(bach, has_bb_dimension(M)) :- is_tamei_tahor_cross_mixture(M), mixture_has_basar(M, _).
-%!trace_rule {"r_bach_tamei_tahor_chatichah_hareuyah: machloket derived"}
+%!trace_rule {"r_bach_tamei_tahor_chanan: machloket derived"}
 machloket(tamei_tahor_drabbanan_bb, shach, bach, M) :- is_tamei_tahor_cross_mixture(M).
 #show world/1.
 #show asserts/2.
