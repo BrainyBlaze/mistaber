@@ -63,9 +63,7 @@ async def test_require_session_key_wrong_session(test_session, test_user):
     test_session.add_all([sess_a, sess_b])
     await test_session.commit()
 
-    plaintext, _ = await session_api_key_service.mint(
-        test_session, session_id=sess_a.id
-    )
+    plaintext, _ = await session_api_key_service.mint(test_session, session_id=sess_a.id)
     request = _build_request({"X-API-Key": plaintext})
 
     with pytest.raises(HTTPException) as exc:
@@ -90,9 +88,7 @@ async def test_require_session_key_happy_path(test_session, test_user):
     test_session.add(sess)
     await test_session.commit()
 
-    plaintext, row = await session_api_key_service.mint(
-        test_session, session_id=sess.id
-    )
+    plaintext, row = await session_api_key_service.mint(test_session, session_id=sess.id)
     request = _build_request({"X-API-Key": plaintext})
 
     principal = await require_session_key(
@@ -121,9 +117,7 @@ async def test_require_session_key_touches_last_used(
     test_session.add(sess)
     await test_session.commit()
 
-    plaintext, row = await session_api_key_service.mint(
-        test_session, session_id=sess.id
-    )
+    plaintext, row = await session_api_key_service.mint(test_session, session_id=sess.id)
     request = _build_request({"X-API-Key": plaintext})
     background = BackgroundTasks()
 
@@ -139,9 +133,7 @@ async def test_require_session_key_touches_last_used(
 
     # Re-read the row via a fresh query and verify last_used_at was written.
     refreshed = (
-        await test_session.execute(
-            select(SessionApiKey).where(SessionApiKey.id == row.id)
-        )
+        await test_session.execute(select(SessionApiKey).where(SessionApiKey.id == row.id))
     ).scalar_one()
     # Force refresh from DB (the update happened in a separate session).
     await test_session.refresh(refreshed)

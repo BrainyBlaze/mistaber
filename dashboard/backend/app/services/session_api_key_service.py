@@ -46,11 +46,7 @@ async def revoke(db: AsyncSession, key_id: int) -> None:
     await db.commit()
 
 
-async def get_by_hash(
-    db: AsyncSession, key_hash: str
-) -> Optional[SessionApiKey]:
+async def get_by_hash(db: AsyncSession, key_hash: str) -> Optional[SessionApiKey]:
     """Return the row with matching SHA-256 hash, or None."""
-    result = await db.execute(
-        select(SessionApiKey).where(SessionApiKey.key_hash == key_hash)
-    )
+    result = await db.execute(select(SessionApiKey).where(SessionApiKey.key_hash == key_hash))
     return result.scalar_one_or_none()

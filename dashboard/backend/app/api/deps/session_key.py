@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class SessionPrincipal:
-    session_id: str   # matches sessions.id (String(36))
+    session_id: str  # matches sessions.id (String(36))
     key_id: int
 
 

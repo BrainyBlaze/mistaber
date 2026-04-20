@@ -61,7 +61,9 @@ def test_session_get_state_returns_dict(monkeypatch):
         del sys.modules["servers.mcp_mistaber"]
     from servers import mcp_mistaber as srv
 
-    monkeypatch.setattr(srv.mc, "get_state", lambda: {"phase": "corpus-prep", "notes": [], "source_chain": []})
+    monkeypatch.setattr(
+        srv.mc, "get_state", lambda: {"phase": "corpus-prep", "notes": [], "source_chain": []}
+    )
     result = srv.session_get_state()
     assert result["phase"] == "corpus-prep"
     assert result["notes"] == []
@@ -82,8 +84,13 @@ def test_session_get_checkpoint(monkeypatch):
         del sys.modules["servers.mcp_mistaber"]
     from servers import mcp_mistaber as srv
 
-    monkeypatch.setattr(srv.mc, "get_checkpoint", lambda phase: {"status": "approved", "phase": phase})
-    assert srv.session_get_checkpoint(phase="corpus-prep") == {"status": "approved", "phase": "corpus-prep"}
+    monkeypatch.setattr(
+        srv.mc, "get_checkpoint", lambda phase: {"status": "approved", "phase": phase}
+    )
+    assert srv.session_get_checkpoint(phase="corpus-prep") == {
+        "status": "approved",
+        "phase": "corpus-prep",
+    }
 
 
 def test_session_get_source_chain_reads_from_state(monkeypatch):
@@ -106,10 +113,12 @@ def test_session_get_notes_unfiltered(monkeypatch):
         del sys.modules["servers.mcp_mistaber"]
     from servers import mcp_mistaber as srv
 
-    state = {"notes": [
-        {"phase": "corpus-prep", "note": "a"},
-        {"phase": "hll-encode", "note": "b"},
-    ]}
+    state = {
+        "notes": [
+            {"phase": "corpus-prep", "note": "a"},
+            {"phase": "hll-encode", "note": "b"},
+        ]
+    }
     monkeypatch.setattr(srv.mc, "get_state", lambda: state)
     result = srv.session_get_notes()
     assert len(result) == 2
@@ -120,11 +129,13 @@ def test_session_get_notes_filtered_by_phase(monkeypatch):
         del sys.modules["servers.mcp_mistaber"]
     from servers import mcp_mistaber as srv
 
-    state = {"notes": [
-        {"phase": "corpus-prep", "note": "a"},
-        {"phase": "hll-encode", "note": "b"},
-        {"phase": "corpus-prep", "note": "c"},
-    ]}
+    state = {
+        "notes": [
+            {"phase": "corpus-prep", "note": "a"},
+            {"phase": "hll-encode", "note": "b"},
+            {"phase": "corpus-prep", "note": "c"},
+        ]
+    }
     monkeypatch.setattr(srv.mc, "get_state", lambda: state)
     result = srv.session_get_notes(phase="corpus-prep")
     assert len(result) == 2
@@ -137,6 +148,7 @@ def test_session_update_checkpoint_passes_fields(monkeypatch):
     from servers import mcp_mistaber as srv
 
     captured = {}
+
     def fake(phase, **kw):
         captured["phase"] = phase
         captured["kw"] = kw
@@ -198,6 +210,7 @@ def test_session_add_note_forwards_idempotency_key(monkeypatch):
     from servers import mcp_mistaber as srv
 
     captured = {}
+
     def fake(phase, note, *, idempotency_key=None):
         captured["phase"] = phase
         captured["note"] = note
@@ -217,6 +230,7 @@ def test_session_log_source_fetch(monkeypatch):
     from servers import mcp_mistaber as srv
 
     captured = {}
+
     def fake(tool, reference, category=None, *, idempotency_key=None):
         captured.update(locals())
         return True
@@ -252,9 +266,9 @@ def test_session_update_dependencies(monkeypatch):
     monkeypatch.setattr(
         srv.mc,
         "update_dependencies",
-        lambda required=None, optional=None: captured.update(
-            {"required": required, "optional": optional}
-        ) or True,
+        lambda required=None, optional=None: (
+            captured.update({"required": required, "optional": optional}) or True
+        ),
     )
     srv.session_update_dependencies(required=["SA YD 87"], optional=["Shach"])
     assert captured == {"required": ["SA YD 87"], "optional": ["Shach"]}
@@ -269,7 +283,9 @@ def test_session_update_questions(monkeypatch):
     monkeypatch.setattr(
         srv.mc,
         "update_questions",
-        lambda pending, resolved: captured.update({"pending": pending, "resolved": resolved}) or True,
+        lambda pending, resolved: (
+            captured.update({"pending": pending, "resolved": resolved}) or True
+        ),
     )
     srv.session_update_questions(pending=3, resolved=7)
     assert captured == {"pending": 3, "resolved": 7}
@@ -412,10 +428,12 @@ def test_dsl_build_invokes_python_module(monkeypatch, tmp_path):
     from servers import mcp_mistaber as srv
 
     captured = {}
+
     class _Ok:
         returncode = 0
         stdout = "built ok"
         stderr = ""
+
     def fake_run(cmd, cwd=None, capture_output=None, text=None, timeout=None):
         captured["cmd"] = cmd
         captured["cwd"] = cwd

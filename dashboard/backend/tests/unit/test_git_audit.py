@@ -16,10 +16,9 @@ which exercises the sync-wrapper's "running loop" fallback path.
 import asyncio
 
 import pytest
-from sqlalchemy import select
-
 from app.db.models import GitOperationLog
 from app.services.git_audit import audit_git_op
+from sqlalchemy import select
 
 
 @pytest.mark.asyncio

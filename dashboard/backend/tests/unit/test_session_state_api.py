@@ -83,9 +83,7 @@ class TestGetState:
         other_session = await other_svc.create_session(
             user_id=test_user.id, name="Other Session", seif="YD_87_1"
         )
-        other_key, _ = await session_api_key_service.mint(
-            test_session, session_id=other_session.id
-        )
+        other_key, _ = await session_api_key_service.mint(test_session, session_id=other_session.id)
         async with AsyncClient(transport=TRANSPORT, base_url="http://test") as client:
             resp = await client.get(
                 f"/api/v1/session/{session.id}/state",

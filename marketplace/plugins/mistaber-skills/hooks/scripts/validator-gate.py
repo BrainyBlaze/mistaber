@@ -50,6 +50,7 @@ def _parse_frontmatter(text: str) -> dict | None:
 
     try:
         import yaml  # type: ignore[import-untyped]
+
         parsed = yaml.safe_load(fm_raw)
         return parsed if isinstance(parsed, dict) else None
     except ImportError:
@@ -79,7 +80,7 @@ def main() -> None:
         _respond(
             False,
             "validator-gate: session_update_checkpoint missing 'phase'; "
-            "cannot verify validation report."
+            "cannot verify validation report.",
         )
 
     worktree = os.environ.get("WORKTREE_PATH") or ""
@@ -93,22 +94,19 @@ def main() -> None:
             False,
             f"validator-gate: {report_path} missing. Invoke the encoding-validator "
             f"subagent with phase={phase!r} BEFORE marking this checkpoint "
-            f"pending_review."
+            f"pending_review.",
         )
 
     meta = _parse_frontmatter(report_path.read_text(encoding="utf-8"))
     if meta is None:
-        _respond(
-            False,
-            f"validator-gate: {report_path} has malformed or missing YAML frontmatter."
-        )
+        _respond(False, f"validator-gate: {report_path} has malformed or missing YAML frontmatter.")
 
     if meta.get("phase") != phase:
         _respond(
             False,
             f"validator-gate: {report_path} reports phase="
             f"{meta.get('phase')!r} but transition is for phase={phase!r}. "
-            f"Re-run the validator with the correct phase."
+            f"Re-run the validator with the correct phase.",
         )
 
     passed = meta.get("passed")
@@ -117,7 +115,7 @@ def main() -> None:
             False,
             f"validator-gate: {report_path} reports passed={passed!r}. "
             f"Read its findings_summary, address each failing item, then "
-            f"re-invoke the validator."
+            f"re-invoke the validator.",
         )
 
     _respond(True, f"validator-gate: {report_path} PASS; allowing transition.")

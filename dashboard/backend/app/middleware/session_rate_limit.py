@@ -98,6 +98,7 @@ def require_rate_limit() -> Callable:
     Depends transitively on require_session_key — FastAPI deduplicates, so
     the principal lookup runs once per request.
     """
+
     async def _dep(
         request: Request,
         principal: SessionPrincipal = Depends(require_session_key),
@@ -108,8 +109,6 @@ def require_rate_limit() -> Callable:
             key_id=principal.key_id,
             is_write=is_write,
         ):
-            raise HTTPException(
-                status_code=429, detail="rate limit exceeded"
-            )
+            raise HTTPException(status_code=429, detail="rate limit exceeded")
 
     return _dep

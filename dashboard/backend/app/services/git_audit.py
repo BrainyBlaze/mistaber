@@ -118,9 +118,7 @@ def _run_record_sync(
     try:
         loop = asyncio.get_running_loop()
     except RuntimeError:
-        logger.info(
-            "git_audit: no running loop; skipping DB write for %s", operation
-        )
+        logger.info("git_audit: no running loop; skipping DB write for %s", operation)
         return
     # Fire-and-forget on the caller's loop. The audit uses that loop's
     # own asyncpg pool, avoiding cross-loop connection issues.

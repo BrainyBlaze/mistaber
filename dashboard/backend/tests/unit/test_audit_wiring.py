@@ -4,10 +4,9 @@
 import asyncio
 
 import pytest
-from sqlalchemy import select
-
 from app.db.models import GitOperationLog
 from app.services import git_service
+from sqlalchemy import select
 
 
 @pytest.mark.asyncio

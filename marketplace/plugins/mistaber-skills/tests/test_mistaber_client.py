@@ -121,7 +121,11 @@ def test_log_source_fetch_calls_request(env_and_reset):
     assert result is True
     # Check the call, accounting for auto-generated idempotency_key
     call_args = mock_req.call_args
-    assert call_args[0] == ("POST", "/source-chain", {"tool": "get_text", "reference": "Genesis 1:1", "category": "text_fetch"})
+    assert call_args[0] == (
+        "POST",
+        "/source-chain",
+        {"tool": "get_text", "reference": "Genesis 1:1", "category": "text_fetch"},
+    )
     assert "idempotency_key" in call_args[1]
     assert call_args[1]["idempotency_key"] is not None
 
@@ -192,6 +196,7 @@ def test_headers_raises_when_no_auth(monkeypatch):
 
     # Also clear any module-level override set by earlier tests.
     import lib.mistaber_client as mc
+
     mc._api_key_override = None
 
     with pytest.raises(MistaberClientError):
@@ -244,7 +249,9 @@ def test_no_refresh_on_401_silent_mode(monkeypatch):
         status_code = 401
         text = "bad key"
         request = type("Req", (), {"url": "http://x/state"})()
-        def json(self): return {}
+
+        def json(self):
+            return {}
 
     def _fake_raw_request(method, url, data=None, idempotency_key=None):
         calls["n"] += 1
@@ -270,7 +277,9 @@ def test_strict_mode_raises_on_401(monkeypatch):
         status_code = 401
         text = "bad key"
         request = type("Req", (), {"url": "http://x/state"})()
-        def json(self): return {}
+
+        def json(self):
+            return {}
 
     monkeypatch.setattr(mc, "_raw_request", lambda *a, **kw: _R())
 
@@ -282,6 +291,7 @@ def test_strict_mode_raises_on_401(monkeypatch):
 def test_refresh_function_removed():
     """_refresh_access_token should no longer exist."""
     import lib.mistaber_client as mc
+
     assert not hasattr(mc, "_refresh_access_token"), (
         "T2.3 should have removed _refresh_access_token"
     )
@@ -299,7 +309,9 @@ def test_strict_mode_only_enabled_by_explicit_true_values(monkeypatch):
         status_code = 401
         text = "bad"
         request = type("Req", (), {"url": "http://x/state"})()
-        def json(self): return {}
+
+        def json(self):
+            return {}
 
     monkeypatch.setattr(mc, "_raw_request", lambda *a, **kw: _R())
 
@@ -310,6 +322,7 @@ def test_strict_mode_only_enabled_by_explicit_true_values(monkeypatch):
 
     # These should raise — explicit truthy values
     from lib.mistaber_client import MistaberClientError
+
     for val in ["1", "true", "True", "yes", "on"]:
         monkeypatch.setenv("MISTABER_CLIENT_STRICT", val)
         with pytest.raises(MistaberClientError):
@@ -329,7 +342,9 @@ def test_is_connected_returns_false_under_strict_on_backend_error(monkeypatch):
         status_code = 500
         text = "server boom"
         request = type("Req", (), {"url": "http://x/state"})()
-        def json(self): return {}
+
+        def json(self):
+            return {}
 
     monkeypatch.setattr(mc, "_raw_request", lambda *a, **kw: _R())
 
@@ -396,6 +411,7 @@ def test_add_note_respects_caller_supplied_idempotency_key(monkeypatch):
     monkeypatch.setenv("MISTABER_API_KEY", "k")
 
     seen = {}
+
     def _spy_post(path, data, *, idempotency_key=None, **kw):
         seen["key"] = idempotency_key
         return True
@@ -414,6 +430,7 @@ def test_log_source_fetch_propagates_idempotency_key(monkeypatch):
     monkeypatch.setenv("MISTABER_API_KEY", "k")
 
     seen = {}
+
     def _spy_post(path, data, *, idempotency_key=None, **kw):
         seen["key"] = idempotency_key
         seen["path"] = path
@@ -443,18 +460,26 @@ def test_429_retries_with_exponential_backoff(monkeypatch):
     def _fake_raw_request(method, url, data=None, idempotency_key=None):
         calls["n"] += 1
         if calls["n"] < 3:
-            return type("R", (), {
-                "status_code": 429,
-                "text": "slow down",
+            return type(
+                "R",
+                (),
+                {
+                    "status_code": 429,
+                    "text": "slow down",
+                    "request": type("Req", (), {"url": url})(),
+                    "json": lambda self: {},
+                },
+            )()
+        return type(
+            "R",
+            (),
+            {
+                "status_code": 200,
+                "text": '{"ok": true}',
                 "request": type("Req", (), {"url": url})(),
-                "json": lambda self: {},
-            })()
-        return type("R", (), {
-            "status_code": 200,
-            "text": '{"ok": true}',
-            "request": type("Req", (), {"url": url})(),
-            "json": lambda self: {"ok": True},
-        })()
+                "json": lambda self: {"ok": True},
+            },
+        )()
 
     monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
     monkeypatch.setenv("MISTABER_API_KEY", "k")
@@ -477,12 +502,16 @@ def test_429_gives_up_after_max_retries(monkeypatch):
 
     def _always_429(method, url, data=None, idempotency_key=None):
         calls["n"] += 1
-        return type("R", (), {
-            "status_code": 429,
-            "text": "rate limited",
-            "request": type("Req", (), {"url": url})(),
-            "json": lambda self: {},
-        })()
+        return type(
+            "R",
+            (),
+            {
+                "status_code": 429,
+                "text": "rate limited",
+                "request": type("Req", (), {"url": url})(),
+                "json": lambda self: {},
+            },
+        )()
 
     monkeypatch.setenv("MISTABER_SESSION_ID", "sess")
     monkeypatch.setenv("MISTABER_API_KEY", "k")

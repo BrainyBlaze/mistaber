@@ -50,21 +50,25 @@ def git_worktree_transaction(worktree_path: Path):
     by unique message — never bare ``stash@{0}`` — so nested stash activity
     inside the body cannot redirect the rollback.
     """
+
     def run(*args):
         subprocess.run(
-            ["git", "-C", str(worktree_path), *args], check=True,
+            ["git", "-C", str(worktree_path), *args],
+            check=True,
         )
 
     def run_out(*args):
         return subprocess.check_output(
-            ["git", "-C", str(worktree_path), *args], text=True,
+            ["git", "-C", str(worktree_path), *args],
+            text=True,
         ).strip()
 
     head = run_out("rev-parse", "HEAD")
     stash_msg = f"finalize-commit-rollback-{uuid.uuid4().hex[:12]}"
     push = subprocess.run(
         ["git", "-C", str(worktree_path), "stash", "push", "-u", "-m", stash_msg],
-        capture_output=True, text=True,
+        capture_output=True,
+        text=True,
     )
     if push.returncode != 0:
         raise RuntimeError(f"stash push failed: {push.stderr}")

@@ -11,12 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-HOOK = (
-    Path(__file__).resolve().parent.parent
-    / "hooks"
-    / "scripts"
-    / "validator-gate.py"
-)
+HOOK = Path(__file__).resolve().parent.parent / "hooks" / "scripts" / "validator-gate.py"
 
 
 def _run(tool_input: dict, worktree: Path | None = None) -> tuple[int, dict]:

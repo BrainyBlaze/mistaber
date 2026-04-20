@@ -216,11 +216,23 @@ def _run_cli(args: list[str], timeout: int = 30) -> dict:
     except subprocess.CalledProcessError as e:
         return {"ok": False, "error": e.stderr or str(e), "hint": "mistaber CLI exited non-zero"}
     except FileNotFoundError:
-        return {"ok": False, "error": "mistaber CLI not found on PATH", "hint": "run /mistaber-doctor or install the CLI"}
+        return {
+            "ok": False,
+            "error": "mistaber CLI not found on PATH",
+            "hint": "run /mistaber-doctor or install the CLI",
+        }
     except subprocess.TimeoutExpired:
-        return {"ok": False, "error": f"timed out after {timeout}s", "hint": "try a more specific pattern"}
+        return {
+            "ok": False,
+            "error": f"timed out after {timeout}s",
+            "hint": "try a more specific pattern",
+        }
     except json.JSONDecodeError:
-        return {"ok": False, "error": "CLI output was not valid JSON", "hint": "pattern may need quoting"}
+        return {
+            "ok": False,
+            "error": "CLI output was not valid JSON",
+            "hint": "pattern may need quoting",
+        }
 
 
 @mcp.tool()

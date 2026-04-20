@@ -60,7 +60,9 @@ def test_round_trip_session_add_note(monkeypatch):
     assert captured["headers"].get("Idempotency-Key") == "abc-123"
     assert captured["headers"].get("Content-Type") == "application/json"
     assert "Authorization" not in captured["headers"]
-    body = json.loads(captured["data"].decode() if isinstance(captured["data"], bytes) else captured["data"])
+    body = json.loads(
+        captured["data"].decode() if isinstance(captured["data"], bytes) else captured["data"]
+    )
     assert body == {"phase": "corpus-prep", "note": "hello"}
 
 
@@ -100,5 +102,3 @@ def test_round_trip_session_get_state(monkeypatch):
     assert result["phase"] == "hll-encode"
     assert captured_url["url"] == "http://backend/api/v1/session/sess-rt/state"
     assert captured_url["method"] == "GET"
-
-

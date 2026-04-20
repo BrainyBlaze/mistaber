@@ -5,22 +5,21 @@ Runs in a throwaway temp repo. Confirms the isolation guarantee: bare
 body does not corrupt the rollback target.
 """
 
-import os
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
+# finalize-commit.py uses a hyphen, so it isn't a regular Python module;
+# load it via importlib against the scripts/ path.
 SCRIPT_DIR = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPT_DIR))
 
-# Import using an alias that matches the file name (finalize-commit.py has a
-# hyphen which isn't a valid Python module name; the file needs to be loadable
-# via its path — use importlib if needed).
-import importlib.util
 _spec = importlib.util.spec_from_file_location(
-    "finalize_commit", str(SCRIPT_DIR / "finalize-commit.py"),
+    "finalize_commit",
+    str(SCRIPT_DIR / "finalize-commit.py"),
 )
 _mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mod)
@@ -29,8 +28,10 @@ git_worktree_transaction = _mod.git_worktree_transaction
 
 def _git(cwd, *args, check=True):
     return subprocess.run(
-        ["git", "-C", str(cwd), *args], check=check,
-        capture_output=True, text=True,
+        ["git", "-C", str(cwd), *args],
+        check=check,
+        capture_output=True,
+        text=True,
     )
 
 

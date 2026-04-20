@@ -178,7 +178,9 @@ def _url(path: str) -> Optional[str]:
 # ---------------------------------------------------------------------------
 
 
-def _raw_request(method: str, url: str, data: Optional[bytes] = None, idempotency_key: Optional[str] = None) -> Any:
+def _raw_request(
+    method: str, url: str, data: Optional[bytes] = None, idempotency_key: Optional[str] = None
+) -> Any:
     """Perform an HTTP request and return the raw response object.
 
     For ``requests`` lib: returns the ``Response`` object directly (does NOT
@@ -191,9 +193,17 @@ def _raw_request(method: str, url: str, data: Optional[bytes] = None, idempotenc
     Raises on network-level errors (connection refused, DNS failure, etc.).
     """
     if _HAS_REQUESTS:
-        return _requests_lib.request(method, url, headers=_headers(idempotency_key=idempotency_key), data=data, timeout=_TIMEOUT)
+        return _requests_lib.request(
+            method,
+            url,
+            headers=_headers(idempotency_key=idempotency_key),
+            data=data,
+            timeout=_TIMEOUT,
+        )
     else:
-        req = urllib.request.Request(url, data=data, headers=_headers(idempotency_key=idempotency_key), method=method)
+        req = urllib.request.Request(
+            url, data=data, headers=_headers(idempotency_key=idempotency_key), method=method
+        )
         try:
             return urllib.request.urlopen(req, timeout=_TIMEOUT)
         except urllib.error.HTTPError as exc:
@@ -201,7 +211,9 @@ def _raw_request(method: str, url: str, data: Optional[bytes] = None, idempotenc
             return exc
 
 
-def _request_with_retry(method: str, url: str, data: Optional[bytes] = None, idempotency_key: Optional[str] = None) -> Any:
+def _request_with_retry(
+    method: str, url: str, data: Optional[bytes] = None, idempotency_key: Optional[str] = None
+) -> Any:
     """Retry on 429 (rate limit) with exponential backoff.
 
     Retries up to _RATE_LIMIT_RETRIES times on 429, sleeping with exponential
@@ -268,7 +280,9 @@ def _handle_response(resp: Any) -> Any:
     return None
 
 
-def _request(method: str, path: str, data: Any = None, idempotency_key: Optional[str] = None) -> Optional[Any]:
+def _request(
+    method: str, path: str, data: Any = None, idempotency_key: Optional[str] = None
+) -> Optional[Any]:
     """Unified HTTP request handler.
 
     1. Builds the full URL from path.
@@ -376,7 +390,13 @@ def update_phase(phase: str) -> bool:
     return result is not None
 
 
-def log_source_fetch(tool: str, reference: str, category: Optional[str] = None, *, idempotency_key: Optional[str] = None) -> bool:
+def log_source_fetch(
+    tool: str,
+    reference: str,
+    category: Optional[str] = None,
+    *,
+    idempotency_key: Optional[str] = None,
+) -> bool:
     """Log a source fetch to the session's source chain.
 
     Args:

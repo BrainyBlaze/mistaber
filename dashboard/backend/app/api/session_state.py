@@ -190,7 +190,9 @@ async def create_source_chain_entry(session_id: str, body: SourceChainCreate, re
         cached = _idem_cache.get((session_id, idem_key))
         if cached is not None:
             status_code, body_bytes = cached
-            return Response(content=body_bytes, status_code=status_code, media_type="application/json")
+            return Response(
+                content=body_bytes, status_code=status_code, media_type="application/json"
+            )
 
     async with AsyncSessionLocal() as db:
         service = SessionService(db)
@@ -241,7 +243,9 @@ async def create_note(session_id: str, body: NoteCreate, request: Request):
         cached = _idem_cache.get((session_id, idem_key))
         if cached is not None:
             status_code, body_bytes = cached
-            return Response(content=body_bytes, status_code=status_code, media_type="application/json")
+            return Response(
+                content=body_bytes, status_code=status_code, media_type="application/json"
+            )
 
     async with AsyncSessionLocal() as db:
         service = SessionService(db)
