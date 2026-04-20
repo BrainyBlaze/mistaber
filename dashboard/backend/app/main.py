@@ -366,57 +366,41 @@ async def shutdown_event():
 
 
 async def cleanup_orphaned_sessions():
-    """Restore or mark sessions whose worktree_path no longer exists on disk.
+    """Reconcile session rows against disk + remote.
 
-    Instead of deleting orphaned sessions immediately, first try to restore
-    their worktrees from remote branches. Only delete completed sessions
-    that can't be restored. Active sessions are marked as error to preserve
-    their DB records for manual recovery.
+    Invariant I1: never calls db.delete(); never sets deleted_at.
+    Invariant I2: populates Session.health for every non-soft-deleted row.
     """
     from sqlalchemy import select
 
     from app.db.models import Session
     from app.services.git_service import restore_worktree_from_remote
+    from app.services.health_reconciler import refresh_session_health
 
     async with AsyncSessionLocal() as db:
-        result = await db.execute(select(Session))
+        result = await db.execute(
+            select(Session).where(Session.deleted_at.is_(None))
+        )
         sessions = result.scalars().all()
 
-        restored_count = 0
-        error_count = 0
-        deleted_count = 0
+        restored = 0
+        health_counts: dict[str, int] = {}
 
         for session in sessions:
+            # Try a one-shot restore before committing to missing_worktree.
             if session.worktree_path and not os.path.isdir(session.worktree_path):
-                # Try to restore from remote branch first
-                restored = restore_worktree_from_remote(session)
-                if restored:
+                if restore_worktree_from_remote(session):
                     logger.info(
-                        f"Restored worktree for session {session.id} ({session.name}) "
-                        f"from branch {session.branch_name}"
+                        "Restored worktree for session %s (%s) from branch %s",
+                        session.id, session.name, session.branch_name,
                     )
-                    restored_count += 1
-                elif session.status == "completed":
-                    # Completed sessions with no worktree can be safely deleted
-                    logger.warning(
-                        f"Deleting completed orphaned session {session.id} ({session.name})"
-                    )
-                    await db.delete(session)
-                    deleted_count += 1
-                else:
-                    # Active sessions: preserve DB record, mark as error
-                    logger.warning(
-                        f"Marking session {session.id} ({session.name}) as error: "
-                        f"worktree lost, branch {session.branch_name} not on remote"
-                    )
-                    session.status = "error"
-                    error_count += 1
+                    restored += 1
 
-        if restored_count + error_count + deleted_count > 0:
-            await db.commit()
-            logger.info(
-                f"Orphan cleanup: {restored_count} restored, "
-                f"{error_count} marked error, {deleted_count} deleted"
-            )
-        else:
-            logger.info("No orphaned sessions found")
+            await refresh_session_health(session)
+            health_counts[session.health] = health_counts.get(session.health, 0) + 1
+
+        await db.commit()
+        logger.info(
+            "Session reconciliation: %d restored; health distribution: %s",
+            restored, health_counts,
+        )
