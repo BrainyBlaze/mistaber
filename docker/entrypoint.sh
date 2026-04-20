@@ -226,6 +226,43 @@ restore_worktrees() {
         fi
     done
 
+    # Rewrite relative paths in /app/.mcp.json to absolute before propagating.
+    # The committed manifest uses a relative path
+    #   "args": ["marketplace/plugins/mistaber-skills/servers/mcp_mistaber.py"]
+    # which works when someone runs `claude` from the repo root locally. In
+    # Docker, claude is spawned with cwd = worktree (not /app), and older
+    # session branches never had `servers/mcp_mistaber.py` committed at that
+    # relative path — so the server binary literally doesn't exist there and
+    # `python3 <relpath>` exits 2. Rewriting to the absolute `/app/...`
+    # before the refresh loop makes the manifest worktree-cwd-independent:
+    # every `python3 /app/marketplace/.../mcp_mistaber.py` resolves to the
+    # up-to-date plugin copy that landed with this deploy.
+    if [ -f "$app_dir/.mcp.json" ] && command -v python3 >/dev/null 2>&1; then
+        python3 - "$app_dir" <<'REWRITE'
+import json, sys
+from pathlib import Path
+
+app = Path(sys.argv[1])
+manifest = app / ".mcp.json"
+data = json.loads(manifest.read_text())
+changed = False
+for name, cfg in (data.get("mcpServers") or {}).items():
+    args = cfg.get("args") or []
+    new_args = []
+    for a in args:
+        if isinstance(a, str) and a.endswith(".py") and not a.startswith("/"):
+            new_args.append(str(app / a))
+            changed = True
+        else:
+            new_args.append(a)
+    if new_args != args:
+        cfg["args"] = new_args
+if changed:
+    manifest.write_text(json.dumps(data, indent=2) + "\n")
+    print(f"Rewrote relative MCP args to absolute paths in {manifest}")
+REWRITE
+    fi
+
     # Refresh every worktree's .mcp.json from the canonical /app/.mcp.json so
     # agent sessions always see the current MCP server manifest — including
     # recent additions (e.g. the `mistaber` stdio server) that landed on main
