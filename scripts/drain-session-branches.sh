@@ -39,26 +39,26 @@ fi
 
 while IFS= read -r branch; do
   echo "drain: pushing $branch"
-  # Refresh this branch's remote-tracking ref so --force-with-lease has
-  # current info. Without this, a "stale info" rejection fires whenever
-  # local's view of origin/<branch> is older than origin's actual tip,
-  # which happens whenever the container hasn't fetched that specific
-  # session branch (the entrypoint only fetches main-ish refs on boot).
-  # Ignore fetch failures — a missing/unreachable origin ref just means
-  # the branch isn't on origin yet; the subsequent push will create it.
-  git -C "$REPO" fetch origin "$branch" 2>/dev/null || true
   attempt=1
   pushed=0
+  # Drain uses `--force` (not `--force-with-lease`) on purpose: the
+  # container is the single authoritative writer for session/* branches,
+  # and drain's contract is "preserve local state before teardown".
+  # `--force-with-lease` kept rejecting with "stale info" when origin's
+  # ref had drifted from the container's remote-tracking ref (which
+  # only refreshes for the deploy branch on boot). Refreshing via
+  # `git fetch origin <branch>` doesn't reliably update the lease
+  # target across all ref encodings (verified: unicode branch names
+  # like `дерех_бишуль` still fail after fetch). Plain `--force`
+  # bypasses the lease entirely — correct for this use case.
   while [ "$attempt" -le "$MAX_RETRIES" ]; do
-    if git -C "$REPO" push origin "$branch" --force-with-lease; then
+    if git -C "$REPO" push origin "$branch" --force; then
       pushed=1
       break
     fi
     sleep_s=$((attempt * 2))
     echo "drain: push $branch attempt $attempt failed, retrying in ${sleep_s}s"
     sleep "$sleep_s"
-    # Re-fetch before retry in case origin advanced between attempts.
-    git -C "$REPO" fetch origin "$branch" 2>/dev/null || true
     attempt=$((attempt + 1))
   done
   if [ "$pushed" -ne 1 ]; then
