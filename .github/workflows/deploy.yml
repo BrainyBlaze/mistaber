@@ -103,18 +103,22 @@ jobs:
           # Build and start containers (code was pulled before drain).
           docker compose up -d --build --remove-orphans
 
-          # Wait for services to start
-          echo "Waiting for services to start..."
-          sleep 15
+          # Wait for the backend to become healthy. The entrypoint can
+          # take 30–90s (clone + plugin setup + MCP config + worktree
+          # admin reconstruction + DB migrations + uvicorn boot), so poll
+          # with a timeout instead of a fixed sleep.
+          echo "Waiting for health..."
+          deadline=$(( $(date +%s) + 180 ))
+          while [ "$(date +%s)" -lt "$deadline" ]; do
+            if curl -sf http://localhost:3000/health > /dev/null 2>&1; then
+              echo "Health check passed"
+              echo "Deployment successful"
+              exit 0
+            fi
+            sleep 5
+          done
 
-          # Health check
-          if curl -sf http://localhost:3000/health > /dev/null; then
-            echo "Health check passed"
-          else
-            echo "Health check failed!"
-            docker compose logs --tail=50
-            exit 1
-          fi
-
-          echo "Deployment successful"
+          echo "Health check timed out after 180s"
+          docker compose logs --tail=100
+          exit 1
           DEPLOY
