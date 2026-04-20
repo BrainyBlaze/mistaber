@@ -208,3 +208,45 @@ async def test_get_session_skips_refresh_when_fresh(
         await resolver_get_session(FakeInfo(), sid)
 
     assert calls == []  # not called
+
+
+@pytest.mark.asyncio
+async def test_session_git_audit_owner_scoped(
+    test_engine,
+    mock_async_session_local,
+    test_user,
+):
+    from app.db.database import AsyncSessionLocal
+    from app.db.models import GitOperationLog, Session, User
+    from app.graphql.resolvers.session import session_git_audit
+
+    async with AsyncSessionLocal() as db:
+        other = User(username="other4_4", email="o44@ex.com", password_hash="x", status="active")
+        db.add(other)
+        await db.flush()
+        mine = Session(user_id=test_user.id, name="audit-mine", seif="1:1", health="healthy")
+        theirs = Session(user_id=other.id, name="audit-theirs", seif="1:1", health="healthy")
+        db.add_all([mine, theirs])
+        await db.flush()
+        db.add_all(
+            [
+                GitOperationLog(session_id=mine.id, operation="sync_worktree", outcome="success"),
+                GitOperationLog(session_id=theirs.id, operation="sync_worktree", outcome="success"),
+            ]
+        )
+        await db.commit()
+        mine_id = mine.id
+        theirs_id = theirs.id
+
+    class FakeInfo:
+        context = {"token": "stub"}
+
+    from unittest.mock import patch
+
+    with patch("app.graphql.resolvers.session.get_current_user", return_value=test_user):
+        mine_rows = await session_git_audit(FakeInfo(), mine_id)
+        theirs_rows = await session_git_audit(FakeInfo(), theirs_id)
+
+    assert len(mine_rows) == 1
+    assert mine_rows[0].operation == "sync_worktree"
+    assert theirs_rows == []  # owner-scoped: no peek at other users' audit

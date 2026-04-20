@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, List, Optional, cast
 
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from strawberry.types import Info
 
@@ -17,6 +18,7 @@ from app.graphql.types.session import (
     Checkpoint,
     CheckpointDetail,
     CheckpointStatus,
+    GitOperationLogEntry,
     Phase,
     Session,
     SessionNoteType,
@@ -340,6 +342,53 @@ async def restore_deleted_session(info: Info, session_id: str) -> Optional[Sessi
         if restored is None:
             return None
         return await _session_model_to_type_full(restored, db)
+
+
+async def session_git_audit(
+    info: Info,
+    session_id: str,
+) -> List[GitOperationLogEntry]:
+    """Owner-scoped git_operations_log entries for a session.
+
+    Returns [] if the caller doesn't own the session (no error: avoids
+    leaking session-existence).
+    """
+    from app.db.models import GitOperationLog
+    from app.db.models import Session as SessionModel
+
+    token = info.context.get("token")
+    async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return []
+        owner_id = (
+            await db.execute(select(SessionModel.user_id).where(SessionModel.id == session_id))
+        ).scalar_one_or_none()
+        if owner_id != user.id:
+            return []
+        rows = (
+            (
+                await db.execute(
+                    select(GitOperationLog)
+                    .where(GitOperationLog.session_id == session_id)
+                    .order_by(GitOperationLog.created_at.desc())
+                )
+            )
+            .scalars()
+            .all()
+        )
+    return [
+        GitOperationLogEntry(
+            id=r.id,
+            operation=r.operation,
+            outcome=r.outcome,
+            branch_name=r.branch_name,
+            duration_ms=r.duration_ms,
+            error=r.error,
+            created_at=r.created_at,
+        )
+        for r in rows
+    ]
 
 
 async def get_session(

@@ -58,6 +58,9 @@ from app.graphql.resolvers.session import (
     restore_deleted_session as _restore_deleted_session,
 )
 from app.graphql.resolvers.session import (
+    session_git_audit as _session_git_audit,
+)
+from app.graphql.resolvers.session import (
     sync_session as _sync_session,
 )
 from app.graphql.resolvers.session_tests import (
@@ -79,7 +82,7 @@ from app.graphql.types.ontology import (
 )
 from app.graphql.types.query import ExplainResult, QueryResult
 from app.graphql.types.sefaria import SefariaText
-from app.graphql.types.session import Session
+from app.graphql.types.session import GitOperationLogEntry, Session
 from app.graphql.types.session_tests import SessionTestFile, SessionTestResult
 
 
@@ -155,6 +158,15 @@ class Query:
     async def my_deleted_sessions(self, info: Info) -> List[Session]:
         """Owner-scoped list of the caller's soft-deleted sessions."""
         return await _get_my_deleted_sessions(info)
+
+    @strawberry.field
+    async def session_git_audit(
+        self,
+        info: Info,
+        session_id: str,
+    ) -> List[GitOperationLogEntry]:
+        """Owner-scoped git_operations_log entries for a session."""
+        return await _session_git_audit(info, session_id)
 
     @strawberry.field
     async def session(

@@ -153,3 +153,16 @@ class Session:
     last_health_check: Optional[datetime] = None
     deleted_at: Optional[datetime] = None
     deletion_reason: Optional[str] = None
+
+
+@strawberry.type
+class GitOperationLogEntry:
+    """A single entry in the git operations audit log for a session."""
+
+    id: int
+    operation: str
+    outcome: str
+    created_at: datetime
+    branch_name: Optional[str] = None
+    duration_ms: Optional[int] = None
+    error: Optional[str] = None
