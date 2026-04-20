@@ -78,8 +78,10 @@ Root-cause chain:
 ```
                     ┌─────────────────────────────────────────┐
                     │  GraphQL API (backend)                  │
-                    │  • sessions(include_deleted=false)       │
+                    │  • sessions (default: deleted_at IS NULL)│
+                    │  • my_deleted_sessions (owner-scoped)    │
                     │  • createSession / deleteSession         │
+                    │  • restore_deleted_session               │
                     │  • syncSession (restore on demand)       │
                     │  • Session.health, health_detail         │
                     └──────────────┬──────────────────────────┘
@@ -306,18 +308,26 @@ New `git_worktree_transaction(worktree_path)` context manager in `marketplace/pl
 ```python
 from contextlib import contextmanager
 import subprocess
+import uuid
 from pathlib import Path
 
 @contextmanager
 def git_worktree_transaction(worktree_path: Path):
     """Transactional wrapper using `git stash push -u` + immediate
-    `git stash apply --index` to capture a restorable snapshot of tracked
-    AND untracked state while keeping the working tree live for the body.
+    `git stash apply --index <sha>` to capture a restorable snapshot of
+    tracked AND untracked state while keeping the working tree live for
+    the body.
 
-    On success: drop the stash entry.
-    On exception: reset HEAD, clean untracked (to strip anything the
-    script created), then apply the stash to restore the exact pre-script
-    state (tracked + untracked + index).
+    Isolation guarantee: every apply/drop references our snapshot by an
+    explicit SHA or by a unique message, so nested `git stash` activity
+    inside the body (for example, a sub-tool that stashes and restores)
+    cannot cause the wrapper to pop the wrong entry. Verified empirically:
+    the snapshot commit SHA remains valid for `stash apply` even after our
+    `stash@{n}` position shifts.
+
+    On success: drop our stash entry (looked up by unique message).
+    On exception: reset HEAD, clean untracked, then apply + drop our
+    snapshot by SHA / message to restore the exact pre-script state.
     """
     def run(*args):
         subprocess.run(
@@ -332,37 +342,45 @@ def git_worktree_transaction(worktree_path: Path):
 
     head = run_out("rev-parse", "HEAD")
 
-    # Snapshot tracked + untracked. Tag with a unique message so we can
-    # identify + drop our own entry even if something else stashes.
-    stash_msg = "finalize-commit-rollback"
+    # Unique message so we can locate our stash@{n} even if the body
+    # pushes additional stashes.
+    stash_msg = f"finalize-commit-rollback-{uuid.uuid4().hex[:12]}"
+
     push = subprocess.run(
         ["git", "-C", str(worktree_path), "stash", "push", "-u", "-m", stash_msg],
         capture_output=True, text=True,
     )
-    # `stash push` exits 0 with "No local changes to save" when clean.
-    stashed = push.returncode == 0 and "No local changes to save" not in push.stdout
     if push.returncode != 0:
         raise RuntimeError(f"stash push failed: {push.stderr}")
+    stashed = "No local changes to save" not in push.stdout
+
+    stash_sha = run_out("rev-parse", f"stash@{{0}}") if stashed else None
+
+    def _drop_ours():
+        """Find our stash@{n} by unique message and drop that specific entry."""
+        listing = run_out("stash", "list", "--format=%gd %gs")
+        for line in listing.splitlines():
+            if stash_msg in line:
+                ref = line.split()[0]  # e.g. "stash@{2}"
+                run("stash", "drop", ref)
+                return
 
     if stashed:
-        # Immediately rematerialize into the working tree + index so Phase B
-        # can read the live encoding .hll file. The stash ref remains.
-        run("stash", "apply", "--index")
+        # Rematerialize into the working tree + index so Phase B can read
+        # the live encoding .hll file. Apply by SHA to be safe against
+        # concurrent stash activity between push and apply.
+        run("stash", "apply", "--index", stash_sha)
 
     try:
         yield
-        # Success: drop our snapshot.
         if stashed:
-            run("stash", "drop")
+            _drop_ours()
     except Exception:
-        # Reset tracked state to pre-script HEAD.
         run("reset", "--hard", head)
-        # Strip any untracked files/dirs the script created.
         run("clean", "-fd")
-        # Re-materialize the original untracked + index.
         if stashed:
-            run("stash", "apply", "--index")
-            run("stash", "drop")
+            run("stash", "apply", "--index", stash_sha)
+            _drop_ours()
         raise
 ```
 
