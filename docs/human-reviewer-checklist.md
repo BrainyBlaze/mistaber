@@ -80,20 +80,44 @@ Agent deliverables:
 - ☐ `.mistaber-artifacts/tests/test_yd_{siman}_{seif}.py` — pytest reproducing the scenarios through `MistaberEngine.analyze()`
 - ☐ `validation-report-YD-{siman}-{seif}.md`
 
-Runs you should see in the agent's transcript:
+### `@show` directives in scenario files (mandatory — without them the trace is unverifiable)
 
-- ☐ `mistaber --ontology ./mistaber/ontology analyze <scenario.hll> --world mechaber` (and rema / any other relevant world)
-- ☐ `mistaber --ontology ./mistaber/ontology machloket "<pattern>"` for any disputed topic
-- ☐ `mistaber --ontology ./mistaber/ontology explain "<holds(...)>" --world <w>` — xclingo derivation tree
+Each scenario `.hll` must declare what the engine should project, otherwise the output is ~1000 atoms of ontology noise. Open each scenario file and confirm:
+
+- ☐ `@show(holds/2)` — the final-answer predicate; every rabbinic claim is read from here
+- ☐ `@show(asserts/2)` — who originally stated the claim (rules out inherited-only rulings)
+- ☐ `@show(holds_via/3)` — how the claim reached each world (`asserted` / `endorsed` / `inherited(parent)`)
+- ☐ `@show` directives for EACH new helper predicate the encoding introduced (e.g. `@show(is_beheima_chalav_mixture/1)`) — so you can see the classification step, not just the conclusion
+- ☐ For machloket scenarios: `@show(overridden/2)` and `@show(override/3)` so the override edge is explicit
+- ☐ For disputed rulings on sakana / heter / issur: `@show(sakana/1)`, `@show(heter/2)`, plus the specific issur form in the source (`issur/4` or the pattern used in the encoding)
+- ☐ No `@show(food/1)` / `@show(mixture/1)` / `@show(contains/2)` — those are scenario inputs, not inference; including them only adds noise
+
+### Runs you should see in the agent's transcript
+
+- ☐ `mistaber --ontology ./mistaber/ontology analyze <scenario.hll> --world <w>` — run **per relevant world** (at minimum: mechaber, rema; plus any parent/child world whose behaviour the encoding changes)
+- ☐ `mistaber --ontology ./mistaber/ontology machloket "<pattern>"` — for every disputed topic, to confirm the engine itself sees the dispute
+- ☐ `mistaber --ontology ./mistaber/ontology explain "<target_atom>" --world <w> --facts "<scenario_facts>"` — xclingo derivation tree, **one per key claim** (see next section)
 - ☐ `pytest .mistaber-artifacts/tests/` — all new tests pass
 
-Rabbinic content you verify from the scenario outputs:
+### xclingo traces — what each trace MUST contain
+
+Run `explain` for every principal `holds(...)` the encoding introduces. The returned tree must show the full chain, not an empty/"No derivation trace available" stub. For each:
+
+- ☐ Tree depth ≥3 (conclusion → `holds_via(…)` → `asserts(W, …)` or `endorses(W, …)` → rule body → scenario facts)
+- ☐ The rule that fires is identifiable by its `@rule(id)` — cross-check that the ID matches Phase-2 encoding
+- ☐ `@makor` sources from Phase 2 visible on the rule node — trace back to a Shulchan Aruch siman:seif, Talmud, Torah, or commentary
+- ☐ For inherited claims: the tree contains `holds_via(inherited(<parent_world>), …)` with `accessible(<child>, <parent>)` as a branch — the Kripke edge is explicit, not hidden
+- ☐ For endorsed claims: `holds_via(endorsed, …)` appears separately from `asserted` — the trace distinguishes "derived the same conclusion independently" from "inherited by accessibility"
+- ☐ For override cases: `explain` on the overridden atom in the overriding world should return **no derivation** (correct — the atom shouldn't hold there); run `explain` on the `overridden(Prop, W)` atom instead to see the override rule firing
+
+### Rabbinic content you verify from the scenario outputs
 
 - ☐ Atoms at `d_oraita` appear only where the halachah is biblical
 - ☐ Atoms at `d_rabanan` appear only where the halachah is rabbinic
 - ☐ `sakana` atoms appear only where the source cites danger (not issur proper)
 - ☐ Machloket scenarios show disjoint `holds(...)` surfaces in the two worlds
 - ☐ Kripke inheritance (`holds_via(inherited(parent), ...)`) fires only where the child world did not explicitly override
+- ☐ `holding_strength(strong, ...)` appears for directly-asserted positions; `moderate` for inherited-from-direct-parent — any encoding that claims a "strong" ruling in a world that only inherits is a bug
 
 Dashboard: phase notes ≥4; `test_results` + `compile_results` in checkpoint metadata. Validator report for `validate` shows `passed: true`.
 
