@@ -1,4 +1,5 @@
 """Integration tests for YD 87:1 encoding -- Basar Bechalav Core Prohibition."""
+
 from pathlib import Path
 
 from mistaber.engine import MistaberEngine
@@ -11,6 +12,7 @@ def _engine():
 
 
 # === Positive Tests ===
+
 
 def test_beheima_chalav_doraita_mechaber():
     """Beheima + chalav + derech_bishul produces d'oraita issur in mechaber."""
@@ -109,6 +111,7 @@ def test_sheria_rema_mutar_hanaah():
 
 
 # === Negative Tests ===
+
 
 def test_empty_mixture_no_issur():
     """Empty mixture should not trigger any issur."""
