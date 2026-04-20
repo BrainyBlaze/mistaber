@@ -292,11 +292,43 @@ class SessionService:
         return result.scalar_one_or_none()
 
     async def get_user_sessions(self, user_id: str) -> List[Session]:
-        """Get all sessions for a user."""
+        """Get all non-soft-deleted sessions for a user."""
         result = await self.db.execute(
-            select(Session).where(Session.user_id == user_id).order_by(Session.created_at.desc())
+            select(Session)
+            .where(Session.user_id == user_id)
+            .where(Session.deleted_at.is_(None))
+            .order_by(Session.created_at.desc())
         )
         return list(result.scalars().all())
+
+    async def get_user_deleted_sessions(self, user_id: str) -> List[Session]:
+        """Get soft-deleted sessions for a user, newest-first."""
+        result = await self.db.execute(
+            select(Session)
+            .where(Session.user_id == user_id)
+            .where(Session.deleted_at.is_not(None))
+            .order_by(Session.deleted_at.desc())
+        )
+        return list(result.scalars().all())
+
+    async def restore_deleted_session(
+        self, session_id: str, user_id: str
+    ) -> Optional[Session]:
+        """Undo soft-delete for a session owned by user_id.
+
+        Returns the session on success; None if not found, not owned, or
+        not deleted. Sets health to 'unrecoverable' so the next
+        reconciliation refreshes it against actual disk/remote state.
+        """
+        session = await self.get_session(session_id)
+        if not session or session.user_id != user_id or session.deleted_at is None:
+            return None
+        session.deleted_at = None
+        session.deletion_reason = None
+        session.health = "unrecoverable"
+        await self.db.commit()
+        await self.db.refresh(session)
+        return session
 
     async def update_session(self, session_id: str, **kwargs) -> Optional[Session]:
         """Update session fields."""

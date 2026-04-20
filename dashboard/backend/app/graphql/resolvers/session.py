@@ -298,6 +298,35 @@ async def get_sessions(info: Info) -> List[Session]:
         return result
 
 
+async def get_my_deleted_sessions(info: Info) -> List[Session]:
+    """Owner-scoped list of the caller's soft-deleted sessions."""
+    token = info.context.get("token")
+    async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return []
+        service = SessionService(db)
+        rows = await service.get_user_deleted_sessions(user.id)
+        result = []
+        for s in rows:
+            result.append(await _session_model_to_type_full(s, db))
+        return result
+
+
+async def restore_deleted_session(info: Info, session_id: str) -> Optional[Session]:
+    """Undo soft-delete for a session the caller owns."""
+    token = info.context.get("token")
+    async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return None
+        service = SessionService(db)
+        restored = await service.restore_deleted_session(session_id, user.id)
+        if restored is None:
+            return None
+        return await _session_model_to_type_full(restored, db)
+
+
 async def get_session(info: Info, session_id: str) -> Optional[Session]:
     """Get a session by ID (only if owned by current user).
 
