@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.db.models import Checkpoint, Session, SessionEvent, SessionNote, SourceChainEntry
+from app.services.session_cleanup import enqueue_cleanup
 
 CHECKPOINT_PHASES = ["corpus-prep", "hll-encode", "validate", "review", "commit"]
 
@@ -381,14 +382,29 @@ class SessionService:
         """Mark session as error with message."""
         return await self.update_session(session_id, status="error", error_message=error_message)
 
-    async def delete_session(self, session_id: str) -> bool:
-        """Delete a session."""
+    async def delete_session(
+        self, session_id: str, reason: str = "user_requested",
+    ) -> bool:
+        """Two-phase delete: sync soft-delete + async cleanup.
+
+        Sets deleted_at and enqueues background physical cleanup. Returns
+        quickly regardless of git/FS state.
+        """
         session = await self.get_session(session_id)
         if not session:
             return False
 
-        await self.db.delete(session)
+        session.deleted_at = datetime.now(timezone.utc)
+        session.deletion_reason = reason
+        session.health = "deleted"
         await self.db.commit()
+
+        await enqueue_cleanup(
+            session_id=session.id,
+            session_name=session.name,
+            worktree_path=session.worktree_path,
+            branch_name=session.branch_name,
+        )
         return True
 
     async def _log_event(
