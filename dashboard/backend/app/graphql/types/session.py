@@ -8,6 +8,8 @@ from typing import List, Optional
 import strawberry
 import strawberry.scalars
 
+from app.graphql.enums.health_state import HealthState
+
 
 @strawberry.enum
 class Phase(Enum):
@@ -144,3 +146,10 @@ class Session:
     checkpoint_details: List[CheckpointDetail] = strawberry.field(default_factory=list)
     source_chain: List[SourceChainEntryType] = strawberry.field(default_factory=list)
     notes: List[SessionNoteType] = strawberry.field(default_factory=list)
+
+    # Health + soft-delete surfaces
+    health: HealthState = HealthState.HEALTHY
+    health_detail: Optional[str] = None
+    last_health_check: Optional[datetime] = None
+    deleted_at: Optional[datetime] = None
+    deletion_reason: Optional[str] = None
