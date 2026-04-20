@@ -12,7 +12,11 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
-import { useSessions, useCreateSession } from "@/hooks/useGraphQL";
+import {
+  useSessions,
+  useCreateSession,
+  useHardDeleteSession,
+} from "@/hooks/useGraphQL";
 import type { GqlSession, Phase } from "@/lib/graphql-operations";
 import {
   Play,
@@ -27,6 +31,7 @@ import {
   Terminal,
   GitBranch,
   Loader2,
+  Trash2,
 } from "lucide-react";
 
 const PHASE_CONFIG: Record<
@@ -107,11 +112,23 @@ export function SessionsPanel({
 }: SessionsPanelProps) {
   const { data: sessions, isLoading, isError, refetch } = useSessions();
   const createSession = useCreateSession();
+  const hardDeleteSession = useHardDeleteSession();
 
   const handleCreateSession = () => {
     const name = prompt("Enter session name:");
     if (name && name.trim()) {
       createSession.mutate(name.trim());
+    }
+  };
+
+  const handleHardDelete = (session: GqlSession) => {
+    const confirmed = window.confirm(
+      `Permanently delete session "${session.name}"?\n\n` +
+        "This removes the row from the database and cannot be undone. " +
+        "Only unrecoverable or already-deleted sessions can be hard-deleted.",
+    );
+    if (confirmed) {
+      hardDeleteSession.mutate(session.id);
     }
   };
 
@@ -182,25 +199,38 @@ export function SessionsPanel({
               const hasError = session.status === "ERROR";
               const isInitializing = session.status === "INITIALIZING";
 
+              const isUnrecoverable = session.health === "UNRECOVERABLE";
+
               return (
-                <button
+                <div
                   key={session.id}
+                  role="button"
+                  tabIndex={isUnrecoverable ? -1 : 0}
                   onClick={
-                    session.health === "UNRECOVERABLE"
+                    isUnrecoverable
                       ? undefined
                       : () => onSessionSelect?.(session)
                   }
-                  disabled={session.health === "UNRECOVERABLE"}
+                  onKeyDown={
+                    isUnrecoverable
+                      ? undefined
+                      : (e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            onSessionSelect?.(session);
+                          }
+                        }
+                  }
                   className={cn(
                     "flex flex-col gap-1 w-full px-2 py-2 rounded-sm text-left",
                     "hover:bg-accent transition-colors",
                     isActive && "bg-accent",
                     hasError && "border-l-2 border-red-500",
-                    session.health === "UNRECOVERABLE" &&
-                      "opacity-50 cursor-not-allowed",
+                    isUnrecoverable && "opacity-60 cursor-not-allowed",
+                    !isUnrecoverable && "cursor-pointer",
                   )}
                 >
-                  {/* Top row: name and phase badge */}
+                  {/* Top row: name, health, phase badge, and unrecoverable-only delete */}
                   <div className="flex items-center gap-2 w-full">
                     {isInitializing ? (
                       <Loader2 className="size-3.5 shrink-0 text-yellow-500 animate-spin" />
@@ -226,6 +256,20 @@ export function SessionsPanel({
                     >
                       {hasError ? "Error" : phaseConfig.label}
                     </Badge>
+                    {isUnrecoverable && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleHardDelete(session);
+                        }}
+                        disabled={hardDeleteSession.isPending}
+                        className="pointer-events-auto cursor-pointer rounded p-0.5 text-red-600 hover:bg-red-100 dark:hover:bg-red-900/30 disabled:opacity-50"
+                        title="Permanently delete from database"
+                      >
+                        <Trash2 className="size-3.5" />
+                      </button>
+                    )}
                   </div>
 
                   {/* Bottom row: status indicators */}
@@ -275,7 +319,7 @@ export function SessionsPanel({
                       </span>
                     )}
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>

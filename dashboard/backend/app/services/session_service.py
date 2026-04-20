@@ -329,6 +329,31 @@ class SessionService:
         await self.db.refresh(session)
         return session
 
+    async def hard_delete_session(self, session_id: str, user_id: str) -> bool:
+        """Permanently remove a session row from the DB.
+
+        **Breaks invariant I1 intentionally.** This is the only path that
+        calls `db.delete()` on a session. Gated to:
+          - Owner only (`session.user_id == user_id`).
+          - Sessions that are genuinely irrecoverable — either
+            `health == "unrecoverable"` (both worktree and remote branch
+            already gone) or already soft-deleted (`deleted_at IS NOT NULL`).
+
+        Returns False if not found, not owned, or the session is still
+        recoverable (healthy / stale / missing_worktree / missing_branch
+        with no prior soft-delete). In those cases the user should go
+        through the normal two-phase delete first — preventing accidental
+        data loss on a session that could still be restored from origin.
+        """
+        session = await self.get_session(session_id)
+        if not session or session.user_id != user_id:
+            return False
+        if session.deleted_at is None and session.health != "unrecoverable":
+            return False
+        await self.db.delete(session)
+        await self.db.commit()
+        return True
+
     async def update_session(self, session_id: str, **kwargs) -> Optional[Session]:
         """Update session fields."""
         session = await self.get_session(session_id)

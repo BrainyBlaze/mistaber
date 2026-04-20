@@ -973,6 +973,12 @@ export const DELETE_SESSION_MUTATION = `
   }
 `;
 
+export const HARD_DELETE_SESSION_MUTATION = `
+  mutation HardDeleteSession($sessionId: String!) {
+    hardDeleteSession(sessionId: $sessionId)
+  }
+`;
+
 export const ADVANCE_PHASE_MUTATION = `
   mutation AdvancePhase($sessionId: String!) {
     advancePhase(sessionId: $sessionId) {
@@ -1268,6 +1274,10 @@ export interface MergeSessionMutationResponse {
 
 export interface DeleteSessionMutationResponse {
   deleteSession: boolean;
+}
+
+export interface HardDeleteSessionMutationResponse {
+  hardDeleteSession: boolean;
 }
 
 export interface AdvancePhaseMutationResponse {

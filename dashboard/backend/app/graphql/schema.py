@@ -55,6 +55,9 @@ from app.graphql.resolvers.session import (
     publish_session as _publish_session,
 )
 from app.graphql.resolvers.session import (
+    hard_delete_session as _hard_delete_session,
+)
+from app.graphql.resolvers.session import (
     restore_deleted_session as _restore_deleted_session,
 )
 from app.graphql.resolvers.session import (
@@ -550,6 +553,12 @@ class Mutation:
     async def restore_deleted_session(self, info: Info, session_id: str) -> Optional[Session]:
         """Undo soft-delete for a session the caller owns."""
         return await _restore_deleted_session(info, session_id)
+
+    @strawberry.mutation
+    async def hard_delete_session(self, info: Info, session_id: str) -> bool:
+        """Permanently delete a session row (only for unrecoverable /
+        already-soft-deleted rows owned by the caller)."""
+        return await _hard_delete_session(info, session_id)
 
     # =========================================================================
     # Auth Mutations

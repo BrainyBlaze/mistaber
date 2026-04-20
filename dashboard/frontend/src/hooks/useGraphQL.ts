@@ -23,6 +23,7 @@ import {
   TEST_MODULES_QUERY,
   CREATE_SESSION_MUTATION,
   DELETE_SESSION_MUTATION,
+  HARD_DELETE_SESSION_MUTATION,
   ADVANCE_PHASE_MUTATION,
   EXECUTE_QUERY_MUTATION,
   EXECUTE_FILE_MUTATION,
@@ -51,6 +52,7 @@ import {
   type TestModulesQueryResponse,
   type CreateSessionMutationResponse,
   type DeleteSessionMutationResponse,
+  type HardDeleteSessionMutationResponse,
   type AdvancePhaseMutationResponse,
   type ExecuteQueryMutationResponse,
   type ExecuteFileMutationResponse,
@@ -338,6 +340,26 @@ export function useDeleteSession() {
       executeQuery<DeleteSessionMutationResponse>(DELETE_SESSION_MUTATION, {
         sessionId,
       }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["sessions"] });
+      queryClient.invalidateQueries({ queryKey: ["activeSession"] });
+    },
+  });
+}
+
+/**
+ * Permanently hard-delete an unrecoverable (or already-soft-deleted) session.
+ * Backend gate refuses the call on healthy/stale/missing_* rows.
+ */
+export function useHardDeleteSession() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (sessionId: string) =>
+      executeQuery<HardDeleteSessionMutationResponse>(
+        HARD_DELETE_SESSION_MUTATION,
+        { sessionId },
+      ),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["sessions"] });
       queryClient.invalidateQueries({ queryKey: ["activeSession"] });

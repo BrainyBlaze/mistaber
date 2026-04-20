@@ -344,6 +344,19 @@ async def restore_deleted_session(info: Info, session_id: str) -> Optional[Sessi
         return await _session_model_to_type_full(restored, db)
 
 
+async def hard_delete_session(info: Info, session_id: str) -> bool:
+    """Permanently delete a session row — only for unrecoverable or
+    already-soft-deleted rows owned by the caller. See
+    `SessionService.hard_delete_session` for the safety gate."""
+    token = info.context.get("token")
+    async with AsyncSessionLocal() as db:
+        user = await get_current_user(db, token)
+        if not user:
+            return False
+        service = SessionService(db)
+        return await service.hard_delete_session(session_id, user.id)
+
+
 async def session_git_audit(
     info: Info,
     session_id: str,
