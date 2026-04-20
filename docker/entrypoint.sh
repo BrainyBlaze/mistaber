@@ -16,17 +16,27 @@ if [ -n "$GITHUB_TOKEN" ]; then
 fi
 
 # 3. Clone or fetch git repo (required for worktree-based session isolation)
+GIT_BRANCH="${GIT_BRANCH:-main}"
+
 if [ ! -d "/app/.git" ]; then
     echo "Cloning repository from GitHub..."
     git clone --no-checkout "$GIT_REPO_URL" /tmp/repo-clone
     mv /tmp/repo-clone/.git /app/.git
     rm -rf /tmp/repo-clone
-    git -C /app checkout main -- 2>/dev/null || git -C /app checkout master -- 2>/dev/null || true
-    git -C /app reset --hard HEAD
-    echo "Repository cloned successfully"
+    git -C /app fetch origin "$GIT_BRANCH"
+    git -C /app checkout "$GIT_BRANCH" -- 2>/dev/null \
+        || git -C /app checkout master -- 2>/dev/null \
+        || true
+    git -C /app reset --hard "origin/$GIT_BRANCH"
+    echo "Repository cloned successfully (branch=$GIT_BRANCH)"
 else
     echo "Git repository already exists, fetching latest..."
-    git -C /app fetch origin
+    git -C /app fetch origin "$GIT_BRANCH"
+    # Fast-forward the checked-out branch to origin so the container runs
+    # whatever was just pushed. Prior behavior fetched but left HEAD
+    # unchanged, which masked production hotfixes.
+    git -C /app checkout "$GIT_BRANCH" 2>/dev/null || true
+    git -C /app reset --hard "origin/$GIT_BRANCH"
 fi
 
 # 4. Authenticate Claude Code (idempotent — skip if cached creds still valid)
