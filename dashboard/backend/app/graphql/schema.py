@@ -40,16 +40,28 @@ from app.graphql.resolvers.session import (
     get_active_session as _get_active_session,
 )
 from app.graphql.resolvers.session import (
+    get_my_deleted_sessions as _get_my_deleted_sessions,
+)
+from app.graphql.resolvers.session import (
     get_session as _get_session,
 )
 from app.graphql.resolvers.session import (
     get_sessions as _get_sessions,
 )
 from app.graphql.resolvers.session import (
+    hard_delete_session as _hard_delete_session,
+)
+from app.graphql.resolvers.session import (
     merge_session as _merge_session,
 )
 from app.graphql.resolvers.session import (
     publish_session as _publish_session,
+)
+from app.graphql.resolvers.session import (
+    restore_deleted_session as _restore_deleted_session,
+)
+from app.graphql.resolvers.session import (
+    session_git_audit as _session_git_audit,
 )
 from app.graphql.resolvers.session import (
     sync_session as _sync_session,
@@ -73,7 +85,7 @@ from app.graphql.types.ontology import (
 )
 from app.graphql.types.query import ExplainResult, QueryResult
 from app.graphql.types.sefaria import SefariaText
-from app.graphql.types.session import Session
+from app.graphql.types.session import GitOperationLogEntry, Session
 from app.graphql.types.session_tests import SessionTestFile, SessionTestResult
 
 
@@ -146,17 +158,31 @@ class Query:
         return await _get_sessions(info)
 
     @strawberry.field
-    async def session(self, info: Info, id: str) -> Optional[Session]:
+    async def my_deleted_sessions(self, info: Info) -> List[Session]:
+        """Owner-scoped list of the caller's soft-deleted sessions."""
+        return await _get_my_deleted_sessions(info)
+
+    @strawberry.field
+    async def session_git_audit(
+        self,
+        info: Info,
+        session_id: str,
+    ) -> List[GitOperationLogEntry]:
+        """Owner-scoped git_operations_log entries for a session."""
+        return await _session_git_audit(info, session_id)
+
+    @strawberry.field
+    async def session(
+        self,
+        info: Info,
+        id: str,
+        refresh_health: bool = False,
+    ) -> Optional[Session]:
         """
         Get a session by ID (only if owned by current user).
-
-        Args:
-            id: The session ID
-
-        Returns:
-            The session if found and owned, None otherwise
+        Optionally refreshes health if stale or requested.
         """
-        return await _get_session(info, id)
+        return await _get_session(info, id, refresh_health=refresh_health)
 
     @strawberry.field
     async def active_session(self, info: Info) -> Optional[Session]:
@@ -522,6 +548,17 @@ class Mutation:
             True if deleted successfully
         """
         return await _delete_session(info, session_id)
+
+    @strawberry.mutation
+    async def restore_deleted_session(self, info: Info, session_id: str) -> Optional[Session]:
+        """Undo soft-delete for a session the caller owns."""
+        return await _restore_deleted_session(info, session_id)
+
+    @strawberry.mutation
+    async def hard_delete_session(self, info: Info, session_id: str) -> bool:
+        """Permanently delete a session row (only for unrecoverable /
+        already-soft-deleted rows owned by the caller)."""
+        return await _hard_delete_session(info, session_id)
 
     # =========================================================================
     # Auth Mutations

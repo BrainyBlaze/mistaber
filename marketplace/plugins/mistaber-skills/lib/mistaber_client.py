@@ -9,10 +9,12 @@ inside Claude Code sessions.
 Environment variables
 ---------------------
 MISTABER_SESSION_ID   (required) UUID of the active encoding session.
-MISTABER_API_TOKEN    (required) Bearer token for API authentication.
-MISTABER_REFRESH_TOKEN (optional) Refresh token for automatic JWT renewal.
+MISTABER_API_KEY      (required) API key for v1 authentication.
 MISTABER_API_BASE     (optional) Base URL of the dashboard backend.
                        Defaults to http://localhost:8001
+MISTABER_CLIENT_STRICT (optional) When set to any truthy value, non-2xx
+                       responses raise ``MistaberClientError`` instead of
+                       returning ``None`` silently.
 
 Usage example
 -------------
@@ -27,7 +29,7 @@ Usage example
     log_source_fetch("get_text", "Genesis 1:1", "text_fetch")
 
 All public functions return ``None`` or ``False`` on failure and never raise
-exceptions to the caller.
+exceptions to the caller (unless ``MISTABER_CLIENT_STRICT`` is set).
 """
 
 from __future__ import annotations
@@ -35,6 +37,8 @@ from __future__ import annotations
 import json
 import logging
 import os
+import time
+import uuid
 from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
@@ -48,7 +52,7 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 try:
-    import requests as _requests_lib
+    import requests as _requests_lib  # type: ignore[import-untyped]
 
     _HAS_REQUESTS = True
 except ImportError:  # pragma: no cover
@@ -59,15 +63,46 @@ except ImportError:  # pragma: no cover
 _TIMEOUT = 5  # seconds
 
 # ---------------------------------------------------------------------------
+# Rate limit retry configuration
+# ---------------------------------------------------------------------------
+_RATE_LIMIT_RETRIES = 3  # Max retry attempts on 429
+_RATE_LIMIT_BACKOFF_BASE = 1.0  # Initial backoff in seconds (exponential: 1s, 2s, 4s)
+
+# ---------------------------------------------------------------------------
 # Module-level token override state
 # ---------------------------------------------------------------------------
-# These are set by _refresh_access_token() when a 401 triggers a token
-# refresh.  They take priority over the environment variables, allowing
-# the client to continue working with new tokens without restarting.
+# _api_key_override is kept for test-fixture injection (v1 API key path).
 # ---------------------------------------------------------------------------
 
-_access_token_override: Optional[str] = None
-_refresh_token_override: Optional[str] = None
+# Test-fixture injection for v1 API key.
+_api_key_override: Optional[str] = None
+
+
+# ---------------------------------------------------------------------------
+# Exception classes
+# ---------------------------------------------------------------------------
+
+
+class MistaberClientError(Exception):
+    """Raised (under STRICT mode) when a backend call fails.
+
+    Attributes:
+        status: HTTP status code, or None when the error predates sending (e.g.
+            missing API key).
+        message: short server-returned body or local descriptor.
+        hint: one-line suggestion for the caller (e.g. "respawn the session").
+    """
+
+    def __init__(
+        self,
+        status: int | None = None,
+        message: str = "",
+        hint: str = "",
+    ) -> None:
+        self.status = status
+        self.message = message
+        self.hint = hint
+        super().__init__(f"[{status}] {message} ({hint})")
 
 
 # ---------------------------------------------------------------------------
@@ -83,12 +118,23 @@ def _api_base() -> str:
     return os.environ.get("MISTABER_API_BASE", "http://localhost:8001").rstrip("/")
 
 
-def _api_token() -> Optional[str]:
-    return _access_token_override or os.environ.get("MISTABER_API_TOKEN")
+def _auth_key() -> Optional[str]:
+    """Prefer the test-override, else the env var. Used only for v1 auth."""
+    return _api_key_override or os.environ.get("MISTABER_API_KEY")
 
 
-def _refresh_token() -> Optional[str]:
-    return _refresh_token_override or os.environ.get("MISTABER_REFRESH_TOKEN")
+# Strict mode configuration
+_STRICT_VALUES = {"1", "true", "yes", "on"}
+
+
+def _strict_mode() -> bool:
+    """Check if strict mode is enabled.
+
+    Strict mode is only enabled when MISTABER_CLIENT_STRICT is set to an
+    explicit truthy value (1, true, yes, on). Avoids Python truthiness
+    pitfall where "0", "false", etc. are truthy strings.
+    """
+    return os.environ.get("MISTABER_CLIENT_STRICT", "").strip().lower() in _STRICT_VALUES
 
 
 # ---------------------------------------------------------------------------
@@ -96,17 +142,27 @@ def _refresh_token() -> Optional[str]:
 # ---------------------------------------------------------------------------
 
 
-def _headers() -> Dict[str, str]:
-    """Build common request headers including Authorization."""
-    token = _api_token()
-    headers = {"Content-Type": "application/json"}
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
+def _headers(idempotency_key: Optional[str] = None) -> Dict[str, str]:
+    """Build request headers. Requires MISTABER_API_KEY in env.
+
+    Raises MistaberClientError if the key is missing.
+    """
+    headers: Dict[str, str] = {"Content-Type": "application/json"}
+    key = _auth_key()
+    if not key:
+        raise MistaberClientError(
+            status=None,
+            message="MISTABER_API_KEY is not set",
+            hint="this session is misconfigured; respawn",
+        )
+    headers["X-API-Key"] = key
+    if idempotency_key:
+        headers["Idempotency-Key"] = idempotency_key
     return headers
 
 
 def _url(path: str) -> Optional[str]:
-    """Build the full endpoint URL.
+    """Build the full endpoint URL (always /api/v1/session/...).
 
     Returns ``None`` if ``MISTABER_SESSION_ID`` is not set.
     """
@@ -114,7 +170,7 @@ def _url(path: str) -> Optional[str]:
     if not sid:
         logger.warning("MISTABER_SESSION_ID not set; skipping API call")
         return None
-    return f"{_api_base()}/api/session/{sid}{path}"
+    return f"{_api_base()}/api/v1/session/{sid}{path}"
 
 
 # ---------------------------------------------------------------------------
@@ -122,7 +178,9 @@ def _url(path: str) -> Optional[str]:
 # ---------------------------------------------------------------------------
 
 
-def _raw_request(method: str, url: str, data: Optional[bytes] = None) -> Any:
+def _raw_request(
+    method: str, url: str, data: Optional[bytes] = None, idempotency_key: Optional[str] = None
+) -> Any:
     """Perform an HTTP request and return the raw response object.
 
     For ``requests`` lib: returns the ``Response`` object directly (does NOT
@@ -135,9 +193,17 @@ def _raw_request(method: str, url: str, data: Optional[bytes] = None) -> Any:
     Raises on network-level errors (connection refused, DNS failure, etc.).
     """
     if _HAS_REQUESTS:
-        return _requests_lib.request(method, url, headers=_headers(), data=data, timeout=_TIMEOUT)
+        return _requests_lib.request(
+            method,
+            url,
+            headers=_headers(idempotency_key=idempotency_key),
+            data=data,
+            timeout=_TIMEOUT,
+        )
     else:
-        req = urllib.request.Request(url, data=data, headers=_headers(), method=method)
+        req = urllib.request.Request(
+            url, data=data, headers=_headers(idempotency_key=idempotency_key), method=method
+        )
         try:
             return urllib.request.urlopen(req, timeout=_TIMEOUT)
         except urllib.error.HTTPError as exc:
@@ -145,93 +211,86 @@ def _raw_request(method: str, url: str, data: Optional[bytes] = None) -> Any:
             return exc
 
 
-def _is_401(response: Any) -> bool:
-    """Check whether a response indicates a 401 Unauthorized status."""
-    code = getattr(response, "status_code", None) or getattr(response, "code", None)
-    return code == 401
+def _request_with_retry(
+    method: str, url: str, data: Optional[bytes] = None, idempotency_key: Optional[str] = None
+) -> Any:
+    """Retry on 429 (rate limit) with exponential backoff.
+
+    Retries up to _RATE_LIMIT_RETRIES times on 429, sleeping with exponential
+    backoff (1s, 2s, 4s). Passes through all other status codes.
+
+    Args:
+        method: HTTP method (GET, POST, etc.)
+        url: Full URL to request
+        data: Optional request body as bytes
+        idempotency_key: Optional idempotency key for deduplication
+
+    Returns:
+        Raw response object (same as _raw_request).
+    """
+    delay = _RATE_LIMIT_BACKOFF_BASE
+    attempt = 0
+    while True:
+        resp = _raw_request(method, url, data=data, idempotency_key=idempotency_key)
+        status = getattr(resp, "status_code", None) or getattr(resp, "code", None)
+        if status != 429 or attempt >= _RATE_LIMIT_RETRIES:
+            return resp
+        time.sleep(delay)
+        delay *= 2
+        attempt += 1
 
 
-def _is_error(response: Any) -> bool:
-    """Check whether a response indicates an HTTP error (status >= 400)."""
-    code = getattr(response, "status_code", None) or getattr(response, "code", None)
-    return code is not None and code >= 400
+def _handle_response(resp: Any) -> Any:
+    """Standardize response handling.
 
+    On 2xx: return parsed JSON (or None if no body).
+    On non-2xx: raise ``MistaberClientError`` when ``MISTABER_CLIENT_STRICT``
+    is set, else log a warning and return ``None``.
+    """
+    status = getattr(resp, "status_code", None) or getattr(resp, "code", None)
 
-def _parse_response(response: Any) -> Optional[Any]:
-    """Extract JSON from a response object, returning None on error."""
-    try:
-        # requests library
-        if hasattr(response, "json") and callable(response.json):
-            return response.json()
-    except Exception:
-        pass
+    if status is not None and status < 300:
+        # Try requests-style .json() first
+        try:
+            if hasattr(resp, "json") and callable(resp.json):
+                return resp.json()
+        except Exception:
+            pass
+        # Fallback: urllib response / HTTPError — both have .read()
+        try:
+            if hasattr(resp, "read"):
+                raw = resp.read()
+                if isinstance(raw, bytes):
+                    return json.loads(raw.decode("utf-8"))
+                return json.loads(raw)
+        except Exception:
+            pass
+        return None
 
-    try:
-        # urllib response or HTTPError — both support .read()
-        if hasattr(response, "read"):
-            raw = response.read()
-            if isinstance(raw, bytes):
-                return json.loads(raw.decode("utf-8"))
-            return json.loads(raw)
-    except Exception:
-        pass
-
+    # Non-2xx
+    body = getattr(resp, "text", "") or ""
+    url = getattr(getattr(resp, "request", None), "url", "?")
+    if _strict_mode():
+        raise MistaberClientError(
+            status=status,
+            message=body[:500],
+            hint="",
+        )
+    logger.warning("%s -> %s", url, status)
     return None
 
 
-def _refresh_access_token() -> bool:
-    """Attempt to refresh the access token using the refresh token.
-
-    POSTs directly to ``/api/auth/refresh`` (NOT through ``_request()`` to
-    avoid infinite recursion).
-
-    On success, updates both ``_access_token_override`` and
-    ``_refresh_token_override`` module globals.
-
-    Returns:
-        ``True`` if refresh succeeded and new tokens are stored, ``False``
-        otherwise.
-    """
-    global _access_token_override, _refresh_token_override
-
-    rt = _refresh_token()
-    if not rt:
-        logger.warning("No refresh token available; cannot refresh access token")
-        return False
-
-    url = f"{_api_base()}/api/auth/refresh"
-    body = json.dumps({"refresh_token": rt}).encode("utf-8")
-
-    try:
-        resp = _raw_request("POST", url, data=body)
-    except Exception as exc:
-        logger.warning("Token refresh request failed: %s", exc)
-        return False
-
-    if _is_error(resp):
-        logger.warning("Token refresh returned error status")
-        return False
-
-    data = _parse_response(resp)
-    if not data or "access_token" not in data:
-        logger.warning("Token refresh response missing access_token")
-        return False
-
-    _access_token_override = data["access_token"]
-    if "refresh_token" in data:
-        _refresh_token_override = data["refresh_token"]
-
-    logger.info("Successfully refreshed access token")
-    return True
-
-
-def _request(method: str, path: str, data: Any = None) -> Optional[Any]:
-    """Unified HTTP request handler with 401 auto-refresh.
+def _request(
+    method: str, path: str, data: Any = None, idempotency_key: Optional[str] = None
+) -> Optional[Any]:
+    """Unified HTTP request handler.
 
     1. Builds the full URL from path.
-    2. Performs the request via ``_raw_request``.
-    3. If response is 401, attempts token refresh and retries once.
-    4. Parses and returns JSON on success, ``None`` on any error.
+    2. Performs the request via ``_request_with_retry`` (retries on 429).
+    3. Routes the response through ``_handle_response`` which handles
+       2xx (parse JSON) and non-2xx (raise in strict mode, warn + None
+       in silent mode).  Transport-level errors bubble up from
+       ``_request_with_retry`` and are caught here, returning ``None``.
     """
     url = _url(path)
     if url is None:
@@ -240,34 +299,12 @@ def _request(method: str, path: str, data: Any = None) -> Optional[Any]:
     body = json.dumps(data).encode("utf-8") if data is not None else b"{}"
 
     try:
-        resp = _raw_request(method, url, data=body)
+        resp = _request_with_retry(method, url, data=body, idempotency_key=idempotency_key)
     except Exception as exc:
         logger.warning("%s %s failed: %s", method, url, exc)
         return None
 
-    # 401 — attempt refresh and retry once
-    if _is_401(resp):
-        logger.warning("%s %s returned 401; attempting token refresh", method, url)
-        if _refresh_access_token():
-            try:
-                resp = _raw_request(method, url, data=body)
-            except Exception as exc:
-                logger.warning("%s %s retry failed: %s", method, url, exc)
-                return None
-            if _is_error(resp):
-                logger.warning("%s %s failed after refresh with status error", method, url)
-                return None
-            return _parse_response(resp)
-        else:
-            logger.warning("Token refresh failed; cannot retry %s %s", method, url)
-            return None
-
-    # Other errors
-    if _is_error(resp):
-        logger.warning("%s %s failed with error status", method, url)
-        return None
-
-    return _parse_response(resp)
+    return _handle_response(resp)
 
 
 # ---------------------------------------------------------------------------
@@ -285,9 +322,9 @@ def _put(path: str, data: Any = None) -> Optional[Any]:
     return _request("PUT", path, data)
 
 
-def _post(path: str, data: Any = None) -> Optional[Any]:
+def _post(path: str, data: Any = None, *, idempotency_key: Optional[str] = None) -> Optional[Any]:
     """Perform a POST request and return parsed JSON, or ``None`` on error."""
-    return _request("POST", path, data)
+    return _request("POST", path, data, idempotency_key=idempotency_key)
 
 
 # ---------------------------------------------------------------------------
@@ -353,13 +390,21 @@ def update_phase(phase: str) -> bool:
     return result is not None
 
 
-def log_source_fetch(tool: str, reference: str, category: Optional[str] = None) -> bool:
+def log_source_fetch(
+    tool: str,
+    reference: str,
+    category: Optional[str] = None,
+    *,
+    idempotency_key: Optional[str] = None,
+) -> bool:
     """Log a source fetch to the session's source chain.
 
     Args:
         tool: Name of the tool that performed the fetch.
         reference: The textual reference fetched.
         category: Optional category (e.g. ``"text_fetch"``, ``"search"``).
+        idempotency_key: Optional stable key for deduplication. If not provided,
+            a UUID is auto-generated.
 
     Returns:
         ``True`` on success, ``False`` on error.
@@ -369,23 +414,27 @@ def log_source_fetch(tool: str, reference: str, category: Optional[str] = None) 
     data: Dict[str, Any] = {"tool": tool, "reference": reference}
     if category is not None:
         data["category"] = category
-    result = _post("/source-chain", data)
+    key = idempotency_key or str(uuid.uuid4())
+    result = _post("/source-chain", data, idempotency_key=key)
     return result is not None
 
 
-def add_note(phase: str, note: str) -> bool:
+def add_note(phase: str, note: str, *, idempotency_key: Optional[str] = None) -> bool:
     """Add a note to the session.
 
     Args:
         phase: Phase the note belongs to.
         note: Note text content.
+        idempotency_key: Optional stable key for deduplication. If not provided,
+            a UUID is auto-generated.
 
     Returns:
         ``True`` on success, ``False`` on error.
 
     Endpoint: ``POST /api/session/{id}/notes``
     """
-    result = _post("/notes", {"phase": phase, "note": note})
+    key = idempotency_key or str(uuid.uuid4())
+    result = _post("/notes", {"phase": phase, "note": note}, idempotency_key=key)
     return result is not None
 
 
@@ -464,16 +513,33 @@ def update_questions(pending: int, resolved: int) -> bool:
     return result is not None
 
 
+def update_status(status: str) -> bool:
+    """Update session status (e.g. 'in_progress', 'complete').
+
+    Args:
+        status: New status value.
+
+    Returns:
+        ``True`` on success, ``False`` on error.
+
+    Endpoint: ``PUT /api/session/{id}/status``
+    """
+    result = _put("/status", {"status": status})
+    return result is not None
+
+
 def is_connected() -> bool:
     """Check whether the client is configured and the API is reachable.
 
-    Returns ``True`` when ``MISTABER_SESSION_ID`` and ``MISTABER_API_TOKEN``
-    are set **and** a GET to ``/api/session/{id}/state`` succeeds.
+    Returns ``True`` when ``MISTABER_SESSION_ID`` and ``MISTABER_API_KEY``
+    are set **and** a GET to the session state succeeds.
+
+    Always returns bool, never raises — even under STRICT mode.
     """
-    if not _session_id():
-        logger.warning("MISTABER_SESSION_ID not set")
+    if not _auth_key():
+        logger.warning("MISTABER_API_KEY not set; cannot reach backend")
         return False
-    if not _api_token():
-        logger.warning("MISTABER_API_TOKEN not set")
+    try:
+        return get_state() is not None
+    except MistaberClientError:
         return False
-    return get_state() is not None

@@ -18,20 +18,16 @@ Before invoking this skill:
 4. All validation tests passing
 
 > **Environment:** The API client is configured via environment variables:
-> `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
+> `MISTABER_SESSION_ID`, `MISTABER_API_KEY`, `MISTABER_API_BASE`
 
 ## MANDATORY: Session State — Mark Phase Active
 
-> **Agent execution note:** All `mistaber_client` calls below are shown as `python3 -c "..."` bash commands. Run these directly in your terminal — do NOT write standalone Python scripts.
+> **Agent execution note:** All `mistaber_client` calls below use MCP tools directly. Invoke them as tool calls — do NOT write standalone Python scripts.
 
 **FIRST THING you must do before any other work in this skill:**
 
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import update_checkpoint
-update_checkpoint('commit', status='in_progress')
-"
+```
+mcp__mistaber__session_update_checkpoint(phase='commit', status='in_progress')
 ```
 
 This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
@@ -41,72 +37,37 @@ This updates the dashboard to show this phase is active. Failure to call this wi
 Throughout this phase, you MUST call the following `mistaber_client` API functions to keep the session dashboard populated. **Failure to make these calls leaves the dashboard empty.**
 
 ### Notes — Log Key Milestones
-```bash
+```
 # At start:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('commit', 'Starting commit process for {seif_reference}')
-"
+mcp__mistaber__session_add_note(phase='commit', note='Starting commit process for {seif_reference}')
 
 # After pre-commit verification:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('commit', 'Pre-commit verification passed: all 4 checkpoints approved, final validation clean')
-"
+mcp__mistaber__session_add_note(phase='commit', note='Pre-commit verification passed: all 4 checkpoints approved, final validation clean')
 
 # After file organization:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('commit', 'Files organized: {N} files staged for commit')
-"
+mcp__mistaber__session_add_note(phase='commit', note='Files organized: {N} files staged for commit')
 
 # After artifact archival:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('commit', 'Artifacts archived to mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/')
-"
+mcp__mistaber__session_add_note(phase='commit', note='Artifacts archived to mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/')
 
 # After manifest update:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('commit', 'Corpus manifest updated with new entry')
-"
+mcp__mistaber__session_add_note(phase='commit', note='Corpus manifest updated with new entry')
 
 # After git commit:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('commit', 'Git commit created: {commit_hash[:8]} — {N} files committed to {branch}')
-"
+mcp__mistaber__session_add_note(phase='commit', note='Git commit created: {commit_hash[:8]} — {N} files committed to {branch}')
 
 # After session finalization:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('commit', 'Session complete. Encoding permanently archived.')
-"
+mcp__mistaber__session_add_note(phase='commit', note='Session complete. Encoding permanently archived.')
 ```
 
 ## Phase A: Pre-Commit Verification
 
 ### Step 1: Verify All Checkpoints Cleared
 
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import get_state
-session = get_state()
-required_checkpoints = ['corpus-prep', 'hll-encode', 'validate', 'review']
-for checkpoint in required_checkpoints:
-    status = session['checkpoints'][checkpoint]['status']
-    assert status == 'approved', f'Checkpoint {checkpoint} not approved: {status}'
-print('All checkpoints approved.')
-"
+```
+# Use mcp__mistaber__session_get_state() to fetch session state, then verify each checkpoint status.
+mcp__mistaber__session_get_state()
+# Confirm: checkpoints for corpus-prep, hll-encode, validate, review all have status='approved'.
 ```
 
 ### Step 2: Final Validation Run
@@ -149,15 +110,11 @@ encoding_metadata:
 
 Resolve the worktree path **once** at the start of this phase and reuse it throughout:
 
-```bash
-# Get the worktree path from session state
-WORKTREE=$(python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import get_state
-state = get_state()
-print(state.get('worktree_path', '.') if state else '.')
-")
-echo "Worktree path: $WORKTREE"
+```
+# Get the worktree path from session state using the MCP tool
+mcp__mistaber__session_get_state()
+# Use the 'worktree_path' field from the result (default: '.' if absent).
+# Set WORKTREE to that value for all subsequent file operations.
 ```
 
 ### Step 1: DSL Source & Generated Ontology File Placement
@@ -332,70 +289,17 @@ if index_path.exists():
 
 **MANDATORY:** Update `mistaber/corpus/corpus-manifest.yaml` with the new encoding entry. This file drives the Coverage View dashboard — without this update, the encoding will not appear in the coverage heatmap.
 
+First, fetch session state to get siman/seif/metrics:
+```
+mcp__mistaber__session_get_state()
+```
+
+Then use the `scripts/archive-session.py` helper or edit `mistaber/corpus/corpus-manifest.yaml` directly with the values returned:
+
 ```bash
-python3 -c "
-import sys, yaml
-from pathlib import Path
-from datetime import datetime
-
-sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import get_state
-
-state = get_state()
-metrics = state.get('metrics', {})
-siman = state.get('siman', '')
-seif = state.get('seif', '')
-topic = state.get('topic', f'YD {siman}:{seif}')
-session_id = state.get('session_id', '')
-worlds = metrics.get('worlds', ['base'])
-
-WORKTREE = '$WORKTREE'
-manifest_path = Path(WORKTREE) / 'mistaber' / 'corpus' / 'corpus-manifest.yaml'
-
-manifest = yaml.safe_load(manifest_path.read_text()) if manifest_path.exists() else {
-    'version': '1.0', 'last_updated': '', 'encoded_seifim': {}, 'progress': {}
-}
-
-siman_key = f'yd_{siman}'
-
-if siman_key not in manifest['encoded_seifim']:
-    manifest['encoded_seifim'][siman_key] = {
-        'siman': int(siman),
-        'topic': topic,
-        'status': 'partial',
-        'seifim': {},
-    }
-
-manifest['encoded_seifim'][siman_key]['seifim'][f'seif_{seif}'] = {
-    'file': f'yd_{siman}/seif_{seif}.lp',
-    'base_file': f'yd_{siman}/base.lp',
-    'description': topic,
-    'rules_count': metrics.get('rules_count', 0),
-    'makor_count': metrics.get('makor_count', 0),
-    'worlds': worlds,
-    'validation_status': 'passed',
-    'tests_passed': metrics.get('tests_passed', 0),
-    'tests_total': metrics.get('test_count', 0),
-    'encoded_date': datetime.now().strftime('%Y-%m-%d'),
-    'session_id': session_id,
-}
-
-# Update progress
-all_seifim = []
-for entry in manifest['encoded_seifim'].values():
-    all_seifim.extend(entry.get('seifim', {}).values())
-
-manifest['progress'] = {
-    'total_simanim_started': len(manifest['encoded_seifim']),
-    'total_seifim_encoded': len(all_seifim),
-    'total_rules': sum(s.get('rules_count', 0) for s in all_seifim),
-    'total_makor': sum(s.get('makor_count', 0) for s in all_seifim),
-}
-manifest['last_updated'] = datetime.now().strftime('%Y-%m-%d')
-
-manifest_path.write_text(yaml.dump(manifest, default_flow_style=False, allow_unicode=True, sort_keys=False))
-print(f'Updated corpus manifest: {len(all_seifim)} seifim')
-"
+# Extract fields from the state result above, then update the manifest.
+# WORKTREE is the worktree_path from session state.
+python3 "$WORKTREE/marketplace/plugins/mistaber-skills/skills/commit/scripts/archive-session.py"
 ```
 
 ## Phase C: Git Operations
@@ -513,12 +417,8 @@ git push --force-with-lease -u origin "$BRANCH"
 
 Log the push:
 
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('commit', 'Branch pushed to remote: $(git rev-parse --abbrev-ref HEAD)')
-"
+```
+mcp__mistaber__session_add_note(phase='commit', note='Branch pushed to remote: {branch_name}')
 ```
 
 ### Step 7: Create Pull Request
@@ -567,25 +467,38 @@ fi
 
 Store PR metadata in the checkpoint:
 
-```bash
-python3 -c "
-import sys, subprocess, json
-sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note, update_checkpoint
-
-# Get PR info
-pr_info = subprocess.run(['gh', 'pr', 'view', '--json', 'number,url'],
-                        capture_output=True, text=True, cwd='$WORKTREE')
-if pr_info.returncode == 0:
-    pr = json.loads(pr_info.stdout)
-    add_note('commit', f'PR created: {pr[\"url\"]}')
-    update_checkpoint('commit', metadata={
-        'pr_url': pr['url'],
-        'pr_number': pr['number'],
-        'branch_pushed': True,
-    })
-"
 ```
+# After gh pr create succeeds, log the PR URL and update the checkpoint.
+mcp__mistaber__session_add_note(phase='commit', note='PR created: {pr_url}')
+mcp__mistaber__session_update_checkpoint(
+    phase='commit',
+    metadata={
+        'pr_url': '{pr_url}',
+        'pr_number': {pr_number},
+        'branch_pushed': True,
+    }
+)
+```
+
+## Post-PR: Copilot review loop
+
+After `gh pr create` succeeds and captures `${PR_NUMBER}`, launch the review loop:
+
+    /mistaber-review-copilot ${PR_NUMBER}
+
+The command will self-schedule subsequent iterations via `ScheduleWakeup` up to 10 times (~20 min total). During each iteration you may be interrupted by `AskUserQuestion` prompts from the triage step — answer them to drive the fix/dismiss/defer flow.
+
+When the loop exits (early on 2-iterations-without-new-comments, or hits the iteration cap), mark the session complete:
+
+    mcp__mistaber__session_update_checkpoint(
+      phase="commit",
+      status="complete",
+      metadata={
+        "pr_url": "<PR URL>",
+        "copilot_iterations": <N>,
+        "copilot_comments_resolved": <M>
+      }
+    )
 
 ## Phase D: Post-Commit
 
@@ -615,19 +528,8 @@ yoreh_deah:
 Archive and reset session via the API client:
 
 ```bash
-# Archive session state
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import archive_session
-archive_session(archive_path='mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/')
-"
-
-# Reset for next encoding (clears API session state and local artifacts)
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import reset_session
-reset_session()
-"
+# Archive session state via the finalize-commit script
+python3 "$WORKTREE/marketplace/plugins/mistaber-skills/skills/commit/scripts/finalize-commit.py"
 ```
 
 ```bash
@@ -735,6 +637,23 @@ The commit skill completes the encoding cycle:
 - [ ] Progress updated
 - [ ] Next steps suggested
 
+## Validation (hard gate — run this before marking checkpoint pending_review)
+
+Before calling `mcp__mistaber__session_update_checkpoint(phase="commit", status="pending_review", ...)`, invoke the encoding-validator subagent:
+
+    Agent(
+      subagent_type="encoding-validator",
+      prompt="Validate phase=commit for session=${MISTABER_SESSION_ID}, siman=<N>, seif=<M>"
+    )
+
+The subagent will write `.mistaber-artifacts/validation-report-commit.md`. Read it.
+
+If the frontmatter declares `passed: true`: proceed to the checkpoint transition. The validator-gate.py hook will verify the artifact and allow the call.
+
+If `passed: false`: the `findings_summary` block lists exactly which items failed with `detail` strings. Address every one, then re-invoke the validator. Do NOT attempt to bypass — the gate will reject the transition with the same failure detail.
+
+The validator is read-only. You are the only writer to source code.
+
 ## MANDATORY: Definition of Done — Self-Validation Checklist
 
 **You MUST verify ALL items below BEFORE marking the session as complete.** Do NOT skip any item.
@@ -769,12 +688,10 @@ The commit skill completes the encoding cycle:
 
 After verifying ALL items above, finalize the session:
 
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import update_phase, update_checkpoint
-update_phase('complete')
-update_checkpoint('commit',
+```
+mcp__mistaber__session_update_phase(phase='complete')
+mcp__mistaber__session_update_checkpoint(
+    phase='commit',
     status='complete',
     artifacts=[
         {'path': 'mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/corpus-report.md', 'type': 'markdown', 'size': 0},
@@ -789,7 +706,6 @@ update_checkpoint('commit',
         'confidenceBreakdown': {'definitive': X, 'probable': Y, 'debatable': Z},
     },
 )
-"
 ```
 
 ## Additional Resources

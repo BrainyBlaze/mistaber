@@ -80,11 +80,11 @@ safek_policy(ashk_mb, d_rabanan, l_chumra).
 mb_waiting_hours(6).
 minhag_region(ashk_mb, ashkenaz_litvish).
 %!trace_rule {"r_mb_bb_beheima_achiila: asserts derived"}
-asserts(ashk_mb, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+asserts(ashk_mb, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_mb_bb_beheima_bishul: asserts derived"}
-asserts(ashk_mb, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+asserts(ashk_mb, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_mb_bb_beheima_hanaah: asserts derived"}
-asserts(ashk_mb, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M).
+asserts(ashk_mb, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_mb_bb_of_achiila: asserts derived"}
 asserts(ashk_mb, issur(achiila, M, d_rabanan)) :- is_of_chalav_mixture(M).
 %!trace_rule {"r_mb_bb_of_bishul_mutar: asserts derived"}

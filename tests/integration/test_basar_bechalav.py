@@ -219,35 +219,30 @@ contains(chicken_milk_mix, goat_milk).
             f"Of+chalav should NOT be d'oraita: {ground_atoms}"
         )
 
-    def test_fish_and_dairy_machloket(self):
+    def test_fish_and_dairy_fully_mutar(self):
         """
-        YD 87:3 - Fish (dag) with milk is a machloket.
+        YD 87:3 - Fish (dag) with milk is FULLY PERMITTED in all canonical worlds.
 
-        Mechaber (Sefardi): Fish with milk is forbidden due to sakana (danger).
-        This is based on medical concerns mentioned in the Gemara.
+        Per Taz 87:3's textual correction of Beit Yosef (the "fish+dairy sakana"
+        reference is a scribal error for "fish+meat sakana" per OC 173), and the
+        plain text of SA YD 87:3 ("ein bahem issur afilu mid'rabbanan"), both
+        Mechaber and Rema now agree: fish with dairy is fully permitted — heter
+        for cooking, eating, and benefit. No sakana. No machloket at canonical level.
 
-        Rema (Ashkenazi): Fish with milk is PERMITTED. Ashkenazi tradition
-        does not follow the sakana concern for fish and dairy specifically.
+        The Ashkenazi MINHAG of avoiding fish+dairy is preserved as an opt-in
+        layer in `interpretations/minhag_ashk_fish_dairy.hll`, with epistemic
+        provenance (historical_basis + disputed_basis). See encoding decision
+        ED-87-3-003.
 
-        This is the KEY TEST demonstrating the override mechanism:
-        - Mechaber asserts: forbidden(dag + chalav, sakana)
-        - Rema overrides: permitted(dag + chalav)
-
-        Reference: SA YD 87:3 - "dagim v'chagavim ein bahem issur afilu miderabanan"
-        Note: The Mechaber's position on sakana comes from Beit Yosef citing medical sources.
+        Reference: SA YD 87:3; Taz 87:3; Shach 87:3:1; Baer Hetev 87:3.
         """
         files = get_all_ontology_files()
 
         scenario = """
-% Test foods - salmon is dag (fish)
 food(salmon_fillet).
 food(cream).
-
-% Food types
 food_type(salmon_fillet, dag).
 food_type(cream, chalav).
-
-% Create a mixture - lox with cream cheese is the classic example
 mixture(fish_dairy_mix).
 contains(fish_dairy_mix, salmon_fillet).
 contains(fish_dairy_mix, cream).
@@ -258,34 +253,28 @@ contains(fish_dairy_mix, cream).
         assert satisfiable, "Scenario should be satisfiable"
         normalized = ground_atoms.replace(" ", "")
 
-        # Mechaber should derive that fish+dairy is forbidden (sakana)
-        # Note: sakana is a distinct status, not regular issur
-        assert (
-            "holds(issur(achiila,fish_dairy_mix,sakana),mechaber)" in normalized
-            or "holds(sakana(fish_dairy_mix),mechaber)" in normalized
-        ), f"Mechaber should forbid fish+dairy due to sakana: {ground_atoms}"
-
-        # Rema should override and permit fish+dairy
-        # The override mechanism should prevent inheritance from base/mechaber
-        rema_permits = (
-            "holds(heter(achiila,fish_dairy_mix),rema)" in normalized
-            or "holds(mutar(achiila,fish_dairy_mix),rema)" in normalized
-        )
-        _rema_no_issur = (  # noqa: F841
-            "holds(issur(achiila,fish_dairy_mix" not in normalized.split("rema")[0]
-            if "rema" in normalized
-            else True
+        # Mechaber should permit fish+dairy (Taz correction)
+        assert "holds(heter(achiila,fish_dairy_mix),mechaber)" in normalized, (
+            f"Mechaber should permit fish+dairy (Taz 87:3 correction): {ground_atoms}"
         )
 
-        # The key assertion: Rema's ruling differs from Mechaber's
-        assert rema_permits or ("holds(sakana(fish_dairy_mix),rema)" not in normalized), (
-            f"Rema should permit fish+dairy (Ashkenazi minhag): {ground_atoms}"
+        # No sakana should be derived in any canonical world
+        assert "holds(sakana(fish_dairy_mix),mechaber)" not in normalized, (
+            "Mechaber should NOT assert sakana for fish+dairy (removed per Taz 87:3)"
+        )
+        assert "holds(sakana(fish_dairy_mix),rema)" not in normalized, (
+            "Rema should NOT assert sakana for fish+dairy"
         )
 
-        # Verify this is a machloket (dispute)
-        assert "machloket(fish_dairy" in normalized or (
-            "mechaber" in normalized and "rema" in normalized and "fish_dairy_mix" in normalized
-        ), f"Should show machloket on fish+dairy: {ground_atoms}"
+        # Rema also permits
+        assert "holds(heter(achiila,fish_dairy_mix),rema)" in normalized, (
+            f"Rema should permit fish+dairy: {ground_atoms}"
+        )
+
+        # No canonical BB-machloket between mechaber and rema on fish+dairy
+        assert "machloket(dag_chalav,mechaber,rema" not in normalized, (
+            "No canonical mechaber-vs-rema machloket on fish+dairy (resolved by Taz)"
+        )
 
     def test_chaya_and_chalav_drabanan(self):
         """

@@ -10,6 +10,7 @@ on:
       - "docker-compose.yml"
       - "docker/**"
       - "marketplace/**"
+      - "scripts/**"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
@@ -60,67 +61,64 @@ jobs:
             /tmp/deploy.env "root@${DEPLOY_HOST}:${DEPLOY_DIR}/.env"
           rm -f /tmp/deploy.env
 
+      - name: Pull latest code on server
+        env:
+          GH_TOKEN: ${{ secrets.GH_DEPLOY_TOKEN }}
+        run: |
+          ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "root@${DEPLOY_HOST}" bash -s "$GH_TOKEN" << 'PULL'
+          set -e
+          TOKEN="$1"
+          cd /opt/mistaber
+          git remote set-url origin "https://x-access-token:${TOKEN}@github.com/BrainyBlaze/mistaber.git"
+          git fetch origin main
+          git reset --hard origin/main
+          git remote set-url origin https://github.com/BrainyBlaze/mistaber.git
+          PULL
+
       - name: Pre-deploy drain (backup active session branches)
         run: |
           ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "root@${DEPLOY_HOST}" bash << 'DRAIN'
           set -e
           cd /opt/mistaber
 
-          # Check if backend container is running
           if ! docker compose ps --status running backend --quiet 2>/dev/null | grep -q .; then
-            echo "Backend not running, skipping drain"
+            echo "drain: backend not running, skipping"
             exit 0
           fi
 
-          # Push all session branches to remote from inside the container
-          echo "Draining active session branches..."
-          docker compose exec -T backend bash -c '
-            if [ -d "/app/.git" ] && command -v git >/dev/null; then
-              for branch in $(git -C /app branch --list "session/*" 2>/dev/null); do
-                branch=$(echo "$branch" | sed "s/^[* ]*//" | xargs)
-                if [ -n "$branch" ]; then
-                  echo "  Pushing: $branch"
-                  git -C /app push origin "$branch" --force-with-lease 2>/dev/null || echo "  WARNING: Failed to push $branch"
-                fi
-              done
-              echo "Drain complete"
-            else
-              echo "No git repo found, skipping drain"
-            fi
-          ' || echo "Drain step failed (non-fatal)"
+          # Script is now on-disk (pulled in previous step) but the running
+          # container still has the OLD image. Copy the fresh drain script
+          # into the running container and execute it. On non-zero exit the
+          # SSH command fails and the workflow stops before teardown.
+          docker compose cp ./scripts/drain-session-branches.sh backend:/tmp/drain.sh
+          docker compose exec -T backend bash /tmp/drain.sh /app
           DRAIN
 
       - name: Deploy
-        env:
-          GH_TOKEN: ${{ secrets.GH_DEPLOY_TOKEN }}
         run: |
-          ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "root@${DEPLOY_HOST}" bash -s "$GH_TOKEN" << 'DEPLOY'
+          ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "root@${DEPLOY_HOST}" bash << 'DEPLOY'
           set -e
-          TOKEN="$1"
-
           cd /opt/mistaber
 
-          # Pull latest code
-          git remote set-url origin "https://x-access-token:${TOKEN}@github.com/BrainyBlaze/mistaber.git"
-          git fetch origin main
-          git reset --hard origin/main
-          git remote set-url origin https://github.com/BrainyBlaze/mistaber.git
-
-          # Build and start containers
+          # Build and start containers (code was pulled before drain).
           docker compose up -d --build --remove-orphans
 
-          # Wait for services to start
-          echo "Waiting for services to start..."
-          sleep 15
+          # Wait for the backend to become healthy. The entrypoint can
+          # take 30–90s (clone + plugin setup + MCP config + worktree
+          # admin reconstruction + DB migrations + uvicorn boot), so poll
+          # with a timeout instead of a fixed sleep.
+          echo "Waiting for health..."
+          deadline=$(( $(date +%s) + 180 ))
+          while [ "$(date +%s)" -lt "$deadline" ]; do
+            if curl -sf http://localhost:3000/health > /dev/null 2>&1; then
+              echo "Health check passed"
+              echo "Deployment successful"
+              exit 0
+            fi
+            sleep 5
+          done
 
-          # Health check
-          if curl -sf http://localhost:3000/health > /dev/null; then
-            echo "Health check passed"
-          else
-            echo "Health check failed!"
-            docker compose logs --tail=50
-            exit 1
-          fi
-
-          echo "Deployment successful"
+          echo "Health check timed out after 180s"
+          docker compose logs --tail=100
+          exit 1
           DEPLOY

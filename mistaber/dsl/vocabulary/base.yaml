@@ -113,6 +113,21 @@ sorts:
 - name: resolution_type
   domain: meta
   description: How a practical ruling resolves between rationales
+- name: cooking_method_type
+  domain: classification
+  description: Method of combining meat and milk
+- name: minhag_topic
+  domain: normative
+  description: Named minhag topic (e.g. fish_dairy_avoidance)
+- name: dispute_reason
+  domain: normative
+  description: Reason a historical basis is disputed
+- name: chumra_basis
+  domain: classification
+  description: Basis class for a chumra (minhag vs ruling vs custom)
+- name: kashrut_status_type
+  domain: classification
+  description: Kashrut purity of an animal species or food
 - name: beheima_species
   domain: classification
   description: Kosher beheima species covered by the Torah term גדי per SA YD 87:2
@@ -2329,6 +2344,239 @@ predicates:
   english: Rema's meat-between-teeth requirement resolved
   cwa: true
   derived: true
+- name: cooking_method_of
+  arity: 2
+  signature:
+  - mixture
+  - cooking_method_type
+  hebrew: אופן_עירוב
+  english: Method by which mixture was created
+  cwa: true
+- name: is_derech_bishul
+  arity: 1
+  signature:
+  - mixture
+  hebrew: דרך_בישול
+  english: Mixture was created via cooking (fire/heat)
+  cwa: true
+  derived: true
+- name: is_not_derech_bishul
+  arity: 1
+  signature:
+  - mixture
+  hebrew: לא_דרך_בישול
+  english: Mixture was NOT created via cooking
+  cwa: true
+  derived: true
+- name: bb_doraita
+  arity: 1
+  signature:
+  - mixture
+  hebrew: בב_דאורייתא
+  english: Mixture has d'oraita basar bechalav status
+  cwa: true
+  derived: true
+- name: bb_derabanan_method
+  arity: 1
+  signature:
+  - mixture
+  hebrew: בב_דרבנן_אופן
+  english: B'B d'rabanan due to non-cooking method
+  cwa: true
+  derived: true
+- name: has_cooking_method
+  arity: 1
+  signature:
+  - mixture
+  hebrew: יש_אופן_עירוב
+  english: Mixture has explicit cooking method specified
+  cwa: true
+  derived: true
+- name: has_bb_dimension
+  arity: 1
+  signature:
+  - mixture
+  hebrew: יש_ממד_בב
+  english: Mixture is considered to have a basar-bechalav dimension for chanan and
+    chatichah reasoning (Bach interpretation)
+  cwa: false
+- name: minhag_topic
+  arity: 1
+  signature:
+  - minhag_topic
+  hebrew: נושא_מנהג
+  english: Minhag topic identifier
+  cwa: true
+- name: dispute_reason
+  arity: 1
+  signature:
+  - dispute_reason
+  hebrew: סיבת_מחלוקת
+  english: Reason for disputing a historical basis
+  cwa: true
+- name: historical_basis
+  arity: 3
+  signature:
+  - world
+  - minhag_topic
+  - source_ref
+  hebrew: בסיס_היסטורי
+  english: World practices minhag TOPIC based on historical source REF
+  cwa: true
+  note: Meta-fact tracing the epistemic origin of a minhag; NOT a normative assertion
+- name: disputed_basis
+  arity: 3
+  signature:
+  - minhag_topic
+  - source_ref
+  - dispute_reason
+  hebrew: בסיס_שנוי_במחלוקת
+  english: The historical basis for TOPIC is disputed by SOURCE for REASON
+  cwa: true
+  note: Meta-fact recording disputes against a minhag's textual foundation
+- name: chumra_basis
+  arity: 1
+  signature:
+  - chumra_basis
+  hebrew: בסיס_חומרא
+  english: Chumra basis classification
+  cwa: true
+- name: kashrut_status_type
+  arity: 1
+  signature:
+  - kashrut_status_type
+  hebrew: סוג_מעמד_כשרות
+  english: Kashrut status enum member
+  cwa: true
+- name: kashrut_status
+  arity: 2
+  signature:
+  - food
+  - kashrut_status_type
+  hebrew: מעמד_כשרות
+  english: Food has kashrut status (tahor/tamei)
+  cwa: true
+- name: chagav_type
+  arity: 1
+  signature:
+  - food
+  hebrew: מן_החגב
+  english: Food derives from chagav (locust)
+  cwa: true
+- name: mixture_has_chagav
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_חגב
+  english: Mixture contains chagav
+  cwa: true
+  derived: true
+- name: is_chagav_chalav_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_חגב_חלב
+  english: Chagav-dairy mixture (fully mutar)
+  cwa: true
+  derived: true
+- name: has_tamei_basar
+  arity: 1
+  signature:
+  - mixture
+  hebrew: יש_בשר_טמא
+  english: Mixture has tamei (non-kosher) meat component
+  cwa: true
+  derived: true
+- name: has_tamei_chalav
+  arity: 1
+  signature:
+  - mixture
+  hebrew: יש_חלב_טמא
+  english: Mixture has tamei (non-kosher) milk component
+  cwa: true
+  derived: true
+- name: has_tahor_basar
+  arity: 1
+  signature:
+  - mixture
+  hebrew: יש_בשר_טהור
+  english: Mixture has tahor (kosher) meat component
+  cwa: true
+  derived: true
+- name: has_tahor_chalav
+  arity: 1
+  signature:
+  - mixture
+  hebrew: יש_חלב_טהור
+  english: Mixture has tahor (kosher) milk component
+  cwa: true
+  derived: true
+- name: is_tamei_tahor_cross_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_טמא_טהור
+  english: 'Cross mixture: tahor meat + tamei milk, or vice versa'
+  cwa: true
+  derived: true
+- name: is_chalav_substitute
+  arity: 1
+  signature:
+  - food
+  hebrew: תחליף_חלב
+  english: Food resembles dairy but is not chalav (e.g. almond/soy/oat milk)
+  cwa: true
+- name: substance_origin
+  arity: 2
+  signature:
+  - food
+  - food_category
+  hebrew: מקור_חומר
+  english: Primary substance origin of a food item
+  cwa: true
+- name: mixture_has_chalav_substitute
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_תחליף_חלב
+  english: Mixture contains a chalav-substitute component
+  cwa: true
+  derived: true
+- name: is_beheima_substitute_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_בהמה_תחליף_חלב
+  english: Beheima meat + chalav-substitute (maras-ayin target)
+  cwa: true
+  derived: true
+- name: is_of_substitute_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_עוף_תחליף_חלב
+  english: Of meat + chalav-substitute (no marker needed)
+  cwa: true
+  derived: true
+- name: requires_maras_ayin_marker
+  arity: 2
+  signature:
+  - mixture
+  - food_category
+  hebrew: דורש_סימן_מראית_עין
+  english: 'Warning: mixture should carry a visible marker to avoid maras ayin (heter
+    remains valid)'
+  cwa: true
+  derived: true
+- name: maras_ayin_precedent
+  arity: 2
+  signature:
+  - mixture
+  - source_ref
+  hebrew: תקדים_מראית_עין
+  english: Source precedent that the maras-ayin rule draws upon
+  cwa: true
+  derived: true
 - name: is_beheima_species
   arity: 1
   signature:
@@ -2398,6 +2646,7 @@ enumerations:
   - yerek
   - peri
   - ofeh
+  - chagav
   action_type:
   - achiila
   - bishul
@@ -2478,6 +2727,19 @@ enumerations:
   waiting_mode_value:
   - time_based
   - meal_based
+  cooking_method_type:
+  - derech_bishul
+  - sheria
+  - kavush
+  - maliach
+  chumra_basis:
+  - minhag_maris
+  - minhag_regional
+  - chumra_beit_din
+  - chumra_rav
+  kashrut_status_type:
+  - tahor
+  - tamei
   beheima_species:
   - cow
   - sheep
@@ -2493,12 +2755,24 @@ worlds:
 - name: ashk_mb
   parents:
   - rema
+- name: bach
+  parents:
+  - mechaber
+  era: acharonim
+  endorsement: machmir
+- name: base
+  parents: []
 - name: gra
   parents:
   - base
 - name: mechaber
   parents:
   - base
+- name: minhag_ashk_fish_dairy
+  parents:
+  - mechaber
+  era: acharonim
+  endorsement: machmir
 - name: rema
   parents:
   - base

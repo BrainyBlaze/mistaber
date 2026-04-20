@@ -27,11 +27,17 @@ services:
       - MISTABER_API_BASE=http://backend:8001
       - GITHUB_TOKEN
       - GIT_REPO_URL
+      - GIT_BRANCH
+      # Claude Code OAuth — agent processes read this env var directly.
+      # CLAUDE_TOKEN is preserved as the legacy name (entrypoint reads it).
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_TOKEN}
     volumes:
       - worktrees:/app/.worktrees
+      - claude-creds:/home/app/.claude
     expose:
       - "8001"
     restart: unless-stopped
 
 volumes:
   worktrees:
+  claude-creds:

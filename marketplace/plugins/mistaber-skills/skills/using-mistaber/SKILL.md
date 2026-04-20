@@ -340,7 +340,7 @@ Only after all 4 checkpoints are approved.
 
 The workflow maintains state via the API client (`mistaber_client`). Read state with `mistaber_client.get_state()`. Update with `mistaber_client.update_phase()` and `mistaber_client.update_checkpoint()`.
 
-Environment variables are pre-configured: `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`.
+Environment variables are pre-configured: `MISTABER_SESSION_ID`, `MISTABER_API_KEY`, `MISTABER_API_BASE`.
 
 ## Main Documentation Links
 

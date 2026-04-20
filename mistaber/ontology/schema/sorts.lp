@@ -10,6 +10,7 @@ food_category(beheima).
 food_category(chaya).
 food_category(of).
 food_category(dag).
+food_category(chagav).
 food_category(mashkeh).
 food_category(tavlin).
 subcategory(basar, maakhal).
@@ -19,6 +20,7 @@ subcategory(beheima, basar).
 subcategory(chaya, basar).
 subcategory(of, basar).
 subcategory(dag, basar).
+subcategory(chagav, basar).
 action_type(achiila).
 action_type(bishul).
 action_type(hanaah).

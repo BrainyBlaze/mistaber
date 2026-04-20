@@ -23,20 +23,16 @@ Before invoking this skill:
 4. Verify via `mistaber_client.get_state()` that `hll-encode` status is `approved`
 
 > **Environment:** The API client is configured via environment variables:
-> `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
+> `MISTABER_SESSION_ID`, `MISTABER_API_KEY`, `MISTABER_API_BASE`
 
 ## MANDATORY: Session State — Mark Phase Active
 
-> **Agent execution note:** All `mistaber_client` calls below are shown as `python3 -c "..."` bash commands. Run these directly in your terminal — do NOT write standalone Python scripts.
+> **Agent execution note:** All `mistaber_client` calls below use MCP tools directly. Invoke them as tool calls — do NOT write standalone Python scripts.
 
 **FIRST THING you must do before any other work in this skill:**
 
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import update_checkpoint
-update_checkpoint('validate', status='in_progress')
-"
+```
+mcp__mistaber__session_update_checkpoint(phase='validate', status='in_progress')
 ```
 
 This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
@@ -46,62 +42,30 @@ This updates the dashboard to show this phase is active. Failure to call this wi
 Throughout this phase, you MUST call the following `mistaber_client` API functions to keep the session dashboard populated. **Failure to make these calls leaves the dashboard empty.**
 
 ### Notes — Log Key Milestones
-```bash
+```
 # At start:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('validate', 'Starting validation for {seif_reference}')
-"
+mcp__mistaber__session_add_note(phase='validate', note='Starting validation for {seif_reference}')
 
 # After compilation:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('validate', 'Compilation: {SAT/UNSAT} — {N} rules loaded, {M} atoms grounded')
-"
+mcp__mistaber__session_add_note(phase='validate', note='Compilation: {SAT/UNSAT} — {N} rules loaded, {M} atoms grounded')
 
 # After semantic checks:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('validate', 'Semantic checks: {passed}/{total} passed')
-"
+mcp__mistaber__session_add_note(phase='validate', note='Semantic checks: {passed}/{total} passed')
 
 # After decision completeness validation:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('validate', 'Decision completeness: {N} decisions ({X} definitive, {Y} probable, {Z} debatable), {M} cross-refs valid')
-"
+mcp__mistaber__session_add_note(phase='validate', note='Decision completeness: {N} decisions ({X} definitive, {Y} probable, {Z} debatable), {M} cross-refs valid')
 
 # After behavioral tests:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('validate', 'Behavioral tests: {passed}p {failed}f {skipped}s')
-"
+mcp__mistaber__session_add_note(phase='validate', note='Behavioral tests: {passed}p {failed}f {skipped}s')
 
 # After test file generation:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('validate', 'Generated test files: {N} .hll scenarios, {M} .py tests')
-"
+mcp__mistaber__session_add_note(phase='validate', note='Generated test files: {N} .hll scenarios, {M} .py tests')
 
 # After query verification:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('validate', 'Query verification: {N} queries tested, all consistent')
-"
+mcp__mistaber__session_add_note(phase='validate', note='Query verification: {N} queries tested, all consistent')
 
 # After report generation:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('validate', 'Validation report generated with {total_checks} total checks')
-"
+mcp__mistaber__session_add_note(phase='validate', note='Validation report generated with {total_checks} total checks')
 ```
 
 ## Phase A: Compilation Validation
@@ -709,6 +673,23 @@ Before requesting human approval, verify:
 - [ ] Performance acceptable (<100ms avg query)
 - [ ] Decision completeness validation passed (all 4 types, cross-refs valid)
 
+## Validation (hard gate — run this before marking checkpoint pending_review)
+
+Before calling `mcp__mistaber__session_update_checkpoint(phase="validate", status="pending_review", ...)`, invoke the encoding-validator subagent:
+
+    Agent(
+      subagent_type="encoding-validator",
+      prompt="Validate phase=validate for session=${MISTABER_SESSION_ID}, siman=<N>, seif=<M>"
+    )
+
+The subagent will write `.mistaber-artifacts/validation-report-validate.md`. Read it.
+
+If the frontmatter declares `passed: true`: proceed to the checkpoint transition. The validator-gate.py hook will verify the artifact and allow the call.
+
+If `passed: false`: the `findings_summary` block lists exactly which items failed with `detail` strings. Address every one, then re-invoke the validator. Do NOT attempt to bypass — the gate will reject the transition with the same failure detail.
+
+The validator is read-only. You are the only writer to source code.
+
 ## MANDATORY: Definition of Done — Self-Validation Checklist
 
 **You MUST verify ALL items below BEFORE calling `update_checkpoint` with `pending_review`.** Do NOT skip any item.
@@ -751,12 +732,10 @@ Before requesting human approval, verify:
 
 After verifying ALL items above, update state. **Include test_results and compile_results** so the dashboard CurrentPhaseCard renders correctly:
 
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import update_phase, update_checkpoint
-update_phase('validate')
-update_checkpoint('validate',
+```
+mcp__mistaber__session_update_phase(phase='validate')
+mcp__mistaber__session_update_checkpoint(
+    phase='validate',
     status='pending_review',
     artifacts=[
         {'path': '.mistaber-artifacts/validation-report-YD-{siman}-{seif}.md', 'type': 'markdown', 'size': 0},
@@ -772,7 +751,6 @@ update_checkpoint('validate',
         'status': '<SAT or UNSAT>',
     },
 )
-"
 ```
 
 ## Additional Resources

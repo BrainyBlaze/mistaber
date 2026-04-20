@@ -18,20 +18,16 @@ Before invoking this skill:
 4. Verify via `mistaber_client.get_state()` that `corpus-prep` status is `approved`
 
 > **Environment:** The API client is configured via environment variables:
-> `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
+> `MISTABER_SESSION_ID`, `MISTABER_API_KEY`, `MISTABER_API_BASE`
 
 ## MANDATORY: Session State — Mark Phase Active
 
-> **Agent execution note:** All `mistaber_client` calls below are shown as `python3 -c "..."` bash commands. Run these directly in your terminal — do NOT write standalone Python scripts.
+> **Agent execution note:** All `mistaber_client` calls below use MCP tools directly. Invoke them as tool calls — do NOT write standalone Python scripts.
 
 **FIRST THING you must do before any other work in this skill:**
 
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import update_checkpoint
-update_checkpoint('hll-encode', status='in_progress')
-"
+```
+mcp__mistaber__session_update_checkpoint(phase='hll-encode', status='in_progress')
 ```
 
 This updates the dashboard to show this phase is active. Failure to call this will leave the session dashboard showing stale phase data.
@@ -41,79 +37,39 @@ This updates the dashboard to show this phase is active. Failure to call this wi
 Throughout this phase, you MUST call the following `mistaber_client` API functions to keep the session dashboard populated. **Failure to make these calls leaves the dashboard empty.**
 
 ### Notes — Log Key Milestones
-```bash
+```
 # At start:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('hll-encode', 'Starting HLL encoding for {seif_reference}')
-"
+mcp__mistaber__session_add_note(phase='hll-encode', note='Starting HLL encoding for {seif_reference}')
 
 # After context initialization:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('hll-encode', 'Loaded {N} predicates, {M} existing worlds from ontology')
-"
+mcp__mistaber__session_add_note(phase='hll-encode', note='Loaded {N} predicates, {M} existing worlds from ontology')
 
 # After statement transformation:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('hll-encode', 'Transformed {N} halachic statements to rule candidates')
-"
+mcp__mistaber__session_add_note(phase='hll-encode', note='Transformed {N} halachic statements to rule candidates')
 
 # After base world rules:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('hll-encode', 'Generated {N} base rules in base.hll')
-"
+mcp__mistaber__session_add_note(phase='hll-encode', note='Generated {N} base rules in base.hll')
 
 # After world-specific rules:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('hll-encode', 'Generated rules for {N} worlds: {world_names}')
-"
+mcp__mistaber__session_add_note(phase='hll-encode', note='Generated rules for {N} worlds: {world_names}')
 
 # After machloket encoding:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('hll-encode', 'Encoded {N} machloket positions with override rules')
-"
+mcp__mistaber__session_add_note(phase='hll-encode', note='Encoded {N} machloket positions with override rules')
 
 # After makor chain:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('hll-encode', 'Attached makor chain: {N} source attributions')
-"
+mcp__mistaber__session_add_note(phase='hll-encode', note='Attached makor chain: {N} source attributions')
 
 # After pre-compile validation:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('hll-encode', 'Pre-compile check: {status} — {N} rules, {M} warnings')
-"
+mcp__mistaber__session_add_note(phase='hll-encode', note='Pre-compile check: {status} — {N} rules, {M} warnings')
 
 # After output generation:
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import add_note
-add_note('hll-encode', 'Generated encoding artifacts: {artifact_count} files')
-"
+mcp__mistaber__session_add_note(phase='hll-encode', note='Generated encoding artifacts: {artifact_count} files')
 ```
 
 ### Source Chain — Log Reference Lookups
 If you look up existing ontology files, predicate definitions, or examples during encoding:
-```bash
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import log_source_fetch
-log_source_fetch('get_text', '{reference_looked_up}', 'ontology')
-"
+```
+mcp__mistaber__session_log_source_fetch(tool='get_text', reference='{reference_looked_up}', category='ontology')
 ```
 
 ## Phase A: Encoding Context Initialization
@@ -788,6 +744,23 @@ Before requesting human approval, verify:
 - [ ] Pre-compile validation passes
 - [ ] All four outputs generated
 
+## Validation (hard gate — run this before marking checkpoint pending_review)
+
+Before calling `mcp__mistaber__session_update_checkpoint(phase="hll-encode", status="pending_review", ...)`, invoke the encoding-validator subagent:
+
+    Agent(
+      subagent_type="encoding-validator",
+      prompt="Validate phase=hll-encode for session=${MISTABER_SESSION_ID}, siman=<N>, seif=<M>"
+    )
+
+The subagent will write `.mistaber-artifacts/validation-report-hll-encode.md`. Read it.
+
+If the frontmatter declares `passed: true`: proceed to the checkpoint transition. The validator-gate.py hook will verify the artifact and allow the call.
+
+If `passed: false`: the `findings_summary` block lists exactly which items failed with `detail` strings. Address every one, then re-invoke the validator. Do NOT attempt to bypass — the gate will reject the transition with the same failure detail.
+
+The validator is read-only. You are the only writer to source code.
+
 ## MANDATORY: Definition of Done — Self-Validation Checklist
 
 **You MUST verify ALL items below BEFORE calling `update_checkpoint` with `pending_review`.** Do NOT skip any item.
@@ -831,15 +804,11 @@ Before requesting human approval, verify:
 
 After verifying ALL items above, update state. **Include metadata with rulesCount and worlds** so the dashboard CurrentPhaseCard renders correctly:
 
-```bash
-# Collect actual counts and substitute into the command
-python3 -c "
-import sys; sys.path.insert(0, '/app/marketplace/plugins/mistaber-skills')
-from lib.mistaber_client import update_phase, update_checkpoint
-rules_count = <total number of HLL rules generated>
-worlds_list = ['mechaber', 'rema', 'shach']  # example — use actual world names
-update_phase('hll-encode')
-update_checkpoint('hll-encode',
+```
+# Collect actual counts and substitute into the call
+mcp__mistaber__session_update_phase(phase='hll-encode')
+mcp__mistaber__session_update_checkpoint(
+    phase='hll-encode',
     status='pending_review',
     artifacts=[
         {'path': 'mistaber/dsl/corpus/yd_{siman}/base.hll', 'type': 'hll', 'size': 0},
@@ -848,9 +817,8 @@ update_checkpoint('hll-encode',
         {'path': '.mistaber-artifacts/encoding-report-YD-{siman}-{seif}.md', 'type': 'markdown', 'size': 0},
         {'path': '.mistaber-artifacts/encoding-mapping-YD-{siman}-{seif}.yaml', 'type': 'yaml', 'size': 0},
     ],
-    metadata={'rulesCount': rules_count, 'worlds': worlds_list},
+    metadata={'rulesCount': <total number of HLL rules generated>, 'worlds': ['mechaber', 'rema', 'shach']},  # use actual world names
 )
-"
 ```
 
 ## Additional Resources

@@ -2,7 +2,10 @@
 % Source: dsl/worlds/base.hll
 % Regenerate: python -m mistaber.dsl.build
 
+% World definition: base
 world(base).
+
+
 safek_policy(base, d_oraita, l_chumra).
 safek_policy(base, d_rabanan, l_kula).
 #show world/1.

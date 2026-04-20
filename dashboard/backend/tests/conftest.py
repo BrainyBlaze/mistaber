@@ -101,6 +101,10 @@ def mock_async_session_local(test_engine):
         "app.graphql.resolvers.session.AsyncSessionLocal",
         "app.api.session_state.AsyncSessionLocal",
         "app.api.auth_routes.AsyncSessionLocal",
+        "app.api.deps.session_key.AsyncSessionLocal",
+        "app.main.AsyncSessionLocal",
+        "app.services.session_cleanup.AsyncSessionLocal",
+        "app.services.branch_reaper.AsyncSessionLocal",
     ]
     patches = [patch(t, TestSessionLocal) for t in targets]
     for p in patches:

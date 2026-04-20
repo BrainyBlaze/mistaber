@@ -12,7 +12,7 @@ You run inside a Docker container with:
 - **Working directory:** Your session's git worktree (isolated branch)
 - **Tools:** `mistaber` CLI, Python 3.11, Sefaria MCP tools, `AskUserQuestion`
 - **Dashboard API:** `mistaber_client` library (auto-configured via env vars)
-- **env vars:** `MISTABER_SESSION_ID`, `MISTABER_API_TOKEN`, `MISTABER_API_BASE`
+- **env vars:** `MISTABER_SESSION_ID`, `MISTABER_API_KEY`, `MISTABER_API_BASE`
 
 ## Critical Rules
 
@@ -56,6 +56,48 @@ You MUST validate your own behavior against the skill instructions at every step
 | commit | `add_note()` x4+, include `metadata.commit_hash` + `metadata.files_committed` in checkpoint |
 
 If you find yourself about to skip a `mistaber_client` call that the skill requires, STOP and re-read the skill. The dashboard depends on these calls.
+
+### Validation Contract (hard gate)
+
+Every phase-transition from `in_progress` to `pending_review` goes through a
+**hard gate**. You MUST invoke the `encoding-validator` subagent at the end of
+each phase, and the generated `validation-report-<phase>.md` artifact MUST
+report `passed: true` before the `mcp__mistaber__session_update_checkpoint`
+call for that transition will succeed.
+
+**Invocation shape:**
+
+    Agent(
+      subagent_type="encoding-validator",
+      prompt="Validate phase=<p> for session=${MISTABER_SESSION_ID}, siman=<N>, seif=<M>"
+    )
+
+After the subagent returns, read `.mistaber-artifacts/validation-report-<p>.md`.
+If `passed: true` → proceed to mark the checkpoint `pending_review`. If
+`passed: false` → address the items under `findings_summary`, then re-invoke
+the validator. Do NOT attempt to bypass the gate; the `validator-gate.py`
+PreToolUse hook will reject the transition with the specific failure detail.
+
+**What the validator checks per phase** (authoritative list lives in the
+subagent's own file at `marketplace/plugins/mistaber-skills/agents/encoding-validator.md`):
+
+- **corpus-prep**: 4 decision types present, ≥5 notes, every Sefaria ref logged, `@encoding_note` IDs cross-reference YAML decisions
+- **hll-encode**: new `.hll` file exists; `@world`/`@rule`/`@makor`/`@madrega` present; every new predicate has `@declare`; `dsl build` succeeds; decision cross-refs
+- **validate**: scenario `.hll` files + `test_yd_*.py` exist and pass; `engine_analyze` + `engine_machloket` confirm claims; ≥4 notes; `test_results` + `compile_results` in metadata
+- **review**: `review-package.md` exists; every decision reviewed; `checklistProgress == complete`; ≥5 notes
+- **commit**: all prior checkpoints approved; archived to corpus/; `ruff + ruff format --check + mypy + pytest` across all three test trees all PASS; `commit_hash` + `files_committed` in metadata
+
+**The validator is read-only.** It does not apply fixes. You do.
+
+**After PR creation** (at the end of the commit phase), launch the Copilot
+review loop:
+
+    /mistaber-review-copilot ${PR_NUMBER}
+
+The loop self-schedules via `ScheduleWakeup` up to 10 iterations over ~20 min,
+processing new Copilot comments (`copilot[bot]`, `github-advanced-security[bot]`)
+with user-in-loop triage. Each chosen Fix re-runs the validator at commit scope
+before pushing.
 
 ## The Five-Phase Encoding Pipeline
 
