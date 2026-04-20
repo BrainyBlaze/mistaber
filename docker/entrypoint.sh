@@ -250,6 +250,43 @@ cat > /home/app/.claude/settings.json << 'SETTINGS'
 }
 SETTINGS
 
+# 8b. Skip first-run interactive wizards for every spawned claude process.
+# Without these flags, each session terminal hits: (1) theme picker,
+# (2) workspace trust dialog, (3) bypass-permissions acceptance.
+# We write the top-level flags and pre-trust /app at project scope —
+# subdirectories (including every /app/.worktrees/sessions/<uid>/<name>/)
+# inherit the trust from /app. Merges with any existing .claude.json so
+# runtime-discovered state (userID, MCP config, theme refinements) is
+# preserved across boots.
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+path = Path("/home/app/.claude.json")
+data = json.loads(path.read_text()) if path.exists() else {}
+
+data.setdefault("theme", "dark")
+data["hasCompletedOnboarding"] = True
+data["bypassPermissionsModeAccepted"] = True
+data["hasTrustDialogAccepted"] = True
+data.setdefault("numStartups", 10)
+
+projects = data.get("projects")
+if not isinstance(projects, dict):
+    projects = {}
+app_project = projects.get("/app")
+if not isinstance(app_project, dict):
+    app_project = {}
+app_project["hasTrustDialogAccepted"] = True
+app_project["hasClaudeMdExternalIncludesApproved"] = True
+app_project["hasClaudeMdExternalIncludesWarningShown"] = True
+projects["/app"] = app_project
+data["projects"] = projects
+
+path.write_text(json.dumps(data, indent=2))
+print("Claude Code onboarding flags set — wizards bypassed for spawned sessions")
+PY
+
 # 9. Run database migrations
 echo "Running database migrations..."
 cd /app/dashboard/backend
