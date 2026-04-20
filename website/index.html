@@ -513,18 +513,50 @@
       border-radius: 50%;
     }
     .query-code pre {
-      padding: 1.5rem;
+      padding: 1rem 0.9rem;
       font-family: var(--font-mono);
-      font-size: 0.85rem;
-      line-height: 1.7;
+      font-size: 0.8rem;
+      line-height: 1.55;
       overflow-x: auto;
     }
-    .query-code .kw  { color: var(--magenta); }
+    .code-filename {
+      color: var(--text);
+      opacity: 0.9;
+    }
+    .code-lang {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(107, 157, 237, 0.1);
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+    }
+    .query-code-bar {
+      flex-wrap: wrap;
+    }
+    .query-code .kw  { color: var(--magenta); font-weight: 500; }
     .query-code .fn  { color: var(--accent); }
     .query-code .str { color: var(--green); }
     .query-code .cm  { color: var(--muted); font-style: italic; }
     .query-code .var { color: var(--text); }
     .query-code .op  { color: var(--muted); }
+    .query-code .cls { color: var(--amber); font-weight: 500; }
+    .query-code .mod { color: var(--accent); opacity: 0.9; }
+    .query-code .ln  {
+      color: var(--muted);
+      user-select: none;
+      display: inline-block;
+      width: 2.2ch;
+      text-align: right;
+      margin-right: 0.85rem;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.55;
+      border-right: 1px solid var(--border);
+      padding-right: 0.55rem;
+    }
 
     .query-results {
       display: flex;
@@ -1076,26 +1108,23 @@
             <span class="query-code-dot" style="background:#e06c75"></span>
             <span class="query-code-dot" style="background:#d4a656"></span>
             <span class="query-code-dot" style="background:#7dcc8a"></span>
-            &nbsp; yd_87_3.py
+            &nbsp; <span class="code-filename">yd_87_3.py</span>
+            <span class="code-lang">python</span>
           </div>
-          <pre><span class="cm"># Scenario facts are NOT in the ontology.</span>
-<span class="cm"># Inject per-case, solve, read atoms.</span>
-
-<span class="kw">from</span> <span class="var">pathlib</span> <span class="kw">import</span> <span class="var">Path</span>
-<span class="kw">from</span> <span class="var">mistaber.engine</span> <span class="kw">import</span> <span class="var">MistaberEngine</span>
-
-<span class="var">engine</span> <span class="op">=</span> <span class="fn">MistaberEngine</span><span class="op">(</span><span class="fn">Path</span><span class="op">(</span><span class="str">"mistaber/ontology"</span><span class="op">))</span>
-
-<span class="cm"># Case 1 — beef + cow milk + derech bishul</span>
-<span class="var">facts</span> <span class="op">=</span> <span class="str">"""
-    food(beef). food_type(beef, beheima).
-    food(cow_milk). food_type(cow_milk, chalav).
-    mixture(m1). contains(m1, beef). contains(m1, cow_milk).
-    cooking_method_of(m1, derech_bishul).
-"""</span>
-
-<span class="var">out</span> <span class="op">=</span> <span class="var">engine</span><span class="op">.</span><span class="fn">analyze</span><span class="op">(</span><span class="var">facts</span><span class="op">,</span> <span class="var">world</span><span class="op">=</span><span class="str">"ashk_mb"</span><span class="op">)</span>
-<span class="fn">print</span><span class="op">(</span><span class="var">out</span><span class="op">[</span><span class="str">"atoms"</span><span class="op">])</span></pre>
+          <pre class="code-block"><span class="ln"> 1</span>  <span class="kw">from</span> <span class="mod">mistaber.engine</span> <span class="kw">import</span> <span class="cls">MistaberEngine</span>
+<span class="ln"> 2</span>
+<span class="ln"> 3</span>  <span class="var">eng</span> <span class="op">=</span> <span class="cls">MistaberEngine</span><span class="op">(</span><span class="str">"mistaber/ontology"</span><span class="op">)</span>
+<span class="ln"> 4</span>
+<span class="ln"> 5</span>  <span class="cm"># Inject scenario facts — not in the ontology.</span>
+<span class="ln"> 6</span>  <span class="var">cases</span> <span class="op">=</span> <span class="op">{</span>
+<span class="ln"> 7</span>    <span class="str">"pos"</span><span class="op">:</span>       <span class="str">"food_type(beef, beheima). food_type(cow_milk, chalav)."</span><span class="op">,</span>
+<span class="ln"> 8</span>    <span class="str">"machloket"</span><span class="op">:</span> <span class="str">"food_type(carp, dag).    food_type(cream, chalav)."</span><span class="op">,</span>
+<span class="ln"> 9</span>    <span class="str">"neg"</span><span class="op">:</span>       <span class="str">"food_type(chicken, of). food_type(almond_milk, pareve)."</span><span class="op">,</span>
+<span class="ln">10</span>  <span class="op">}</span>
+<span class="ln">11</span>
+<span class="ln">12</span>  <span class="kw">for</span> <span class="var">name</span><span class="op">,</span> <span class="var">facts</span> <span class="kw">in</span> <span class="var">cases</span><span class="op">.</span><span class="fn">items</span><span class="op">():</span>
+<span class="ln">13</span>    <span class="var">out</span> <span class="op">=</span> <span class="var">eng</span><span class="op">.</span><span class="fn">analyze</span><span class="op">(</span><span class="var">facts</span><span class="op">,</span> world<span class="op">=</span><span class="str">"ashk_mb"</span><span class="op">)</span>
+<span class="ln">14</span>    <span class="fn">print</span><span class="op">(</span><span class="var">name</span><span class="op">,</span> <span class="var">out</span><span class="op">[</span><span class="str">"atoms"</span><span class="op">])</span>  <span class="cm"># → see cards →</span></pre>
         </div>
 
         <div class="query-results reveal">
