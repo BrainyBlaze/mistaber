@@ -609,3 +609,44 @@ class TestLayerOrder:
 
     def test_corpus_last(self):
         assert LAYER_ORDER[-1] == "corpus"
+
+
+def test_base_world_in_registry():
+    """Issue #9: root `base` world must be present in the predicate registry.
+
+    Reads the committed base.yaml and asserts base is listed as a
+    rootless world (parents: []). Catches regressions where the grammar
+    change, worlds/base.hll edit, or YAMLMerger behavior breaks the root
+    world's propagation into the registry.
+    """
+    with REAL_BASE_YAML.open(encoding="utf-8") as f:
+        vocab = yaml.safe_load(f)
+    world_names = [w["name"] for w in vocab.get("worlds", [])]
+    assert "base" in world_names, (
+        f"'base' missing from base.yaml worlds. Current worlds: {world_names}"
+    )
+    base_entry = next(w for w in vocab["worlds"] if w["name"] == "base")
+    assert base_entry.get("parents", []) == [], (
+        f"'base' should have empty parents list, got: {base_entry.get('parents')}"
+    )
+
+
+def test_base_world_in_meta_lp():
+    """Issue #9: meta.lp must emit `world_def(base).` so the viz graph
+    includes the root node.
+
+    Reads the generated meta.lp directly. This catches gaps in
+    viz/generate_meta.py where a valid registry entry fails to produce
+    a world_def fact.
+    """
+    meta_path = PROJECT_ROOT / "mistaber" / "ontology" / "meta.lp"
+    content = meta_path.read_text(encoding="utf-8")
+    assert "world_def(base)." in content, (
+        "meta.lp does not emit world_def(base). — the viz/dashboard graph "
+        "will be missing the root node."
+    )
+    # Root worlds must NOT emit world_parent rows (nothing to parent to).
+    assert "world_parent(base," not in content, (
+        "meta.lp emits a world_parent row for base — but base is the root "
+        "world with no parent."
+    )
