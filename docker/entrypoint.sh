@@ -39,33 +39,35 @@ else
     git -C /app reset --hard "origin/$GIT_BRANCH"
 fi
 
-# 4. Authenticate Claude Code (idempotent — skip if cached creds still valid)
+# 4. Authenticate Claude Code via env var (non-interactive).
+# Newer Claude CLI versions require a TTY for `claude setup-token` (Ink raw-mode
+# check). In Docker exec there's no TTY, so we export the token as
+# CLAUDE_CODE_OAUTH_TOKEN and rely on the CLI's env-var fallback — which is
+# exactly what the console tells the user to do when generating an OAuth token.
 if [ -n "$CLAUDE_TOKEN" ]; then
-    CRED_FILE="/home/app/.claude/.credentials.json"
-    HASH_FILE="/home/app/.claude/.token-hash"
-    EXPECTED_HASH=$(printf '%s' "$CLAUDE_TOKEN" | sha256sum | cut -d ' ' -f 1)
-    CACHED_HASH=""
-    [ -f "$HASH_FILE" ] && CACHED_HASH=$(cat "$HASH_FILE")
+    export CLAUDE_CODE_OAUTH_TOKEN="$CLAUDE_TOKEN"
+    echo "Claude Code auth: CLAUDE_CODE_OAUTH_TOKEN exported for spawned claude processes"
 
-    SHOULD_SETUP=1
-    if [ -f "$CRED_FILE" ] && [ "$EXPECTED_HASH" = "$CACHED_HASH" ]; then
+    # Verify the CLI accepts the token. auth status is a read-only call that
+    # exits 0 when authenticated, non-zero otherwise. Non-interactive-safe.
+    if claude auth status --text 2>&1 | grep -qi "^Login method:"; then
+        echo "Claude Code auth: verified via env var"
+    else
+        # Fall back to writing the credentials file directly for CLI versions
+        # that don't honor the env var. Structure matches `claude setup-token`'s
+        # on-disk output.
+        CRED_FILE="/home/app/.claude/.credentials.json"
+        mkdir -p "$(dirname "$CRED_FILE")"
+        printf '{"oauthAccount":{"accessToken":"%s"}}\n' "$CLAUDE_TOKEN" > "$CRED_FILE"
+        chmod 600 "$CRED_FILE"
+        echo "Claude Code auth: wrote credentials.json fallback"
+        # One more check; if still failing, don't exit — the backend itself
+        # doesn't need claude auth to serve requests. Agent-spawned claude
+        # processes pick up the env var on exec.
         if claude auth status --text 2>&1 | grep -qi "^Login method:"; then
-            echo "Claude Code auth: using cached credentials (hash match, auth valid)"
-            SHOULD_SETUP=0
+            echo "Claude Code auth: verified after fallback"
         else
-            echo "Claude Code auth: cached credentials invalid; re-authenticating"
-        fi
-    fi
-
-    if [ "$SHOULD_SETUP" = "1" ]; then
-        echo "Authenticating Claude Code (running setup-token)..."
-        if claude setup-token "$CLAUDE_TOKEN" 2>/dev/null; then
-            printf '%s' "$EXPECTED_HASH" > "$HASH_FILE"
-            echo "Claude Code auth: setup-token succeeded, hash cached"
-        else
-            echo "Claude Code auth: setup-token FAILED; container will exit"
-            rm -f "$HASH_FILE" 2>/dev/null
-            exit 1
+            echo "Claude Code auth: verification failed (non-fatal — backend will serve; agent claude processes will use env var)"
         fi
     fi
 fi
