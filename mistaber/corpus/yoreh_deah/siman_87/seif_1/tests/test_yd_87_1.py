@@ -1,5 +1,6 @@
-"""Integration tests for YD 87:1 encoding — Basar Bechalav Core Prohibition."""
+"""Integration tests for YD 87:1 encoding - Basar Bechalav Core Prohibition."""
 from pathlib import Path
+
 from mistaber.engine import MistaberEngine
 
 ONTOLOGY = Path("mistaber/ontology")
@@ -73,6 +74,38 @@ def test_sheria_derabanan():
     assert "holds(issur(bishul,m2,d_rabanan),base)" in atoms
     assert "holds(issur(hanaah,m2,d_rabanan),base)" in atoms
     assert "bb_derabanan_method(m2)" in atoms
+
+
+def test_default_no_method_assumes_derech_bishul():
+    """No cooking_method_of specified defaults to derech_bishul (d'oraita)."""
+    engine = _engine()
+    facts = (
+        "food(beef). food_type(beef, beheima). "
+        "food(milk). food_type(milk, chalav). "
+        "mixture(m_def). contains(m_def, beef). contains(m_def, milk)."
+    )
+    result = engine.analyze(facts, world="mechaber")
+    atoms = result.get("atoms", [])
+    assert "is_derech_bishul(m_def)" in atoms, "Default should assume derech_bishul"
+    assert "bb_doraita(m_def)" in atoms, "Default should classify as d'oraita"
+    assert "holds(issur(achiila,m_def,d_oraita),mechaber)" in atoms
+
+
+def test_sheria_rema_mutar_hanaah():
+    """Rema: beheima + chalav + sheria is mutar b'hanaah (no d'oraita hanaah issur in Rema)."""
+    engine = _engine()
+    facts = (
+        "food(beef). food_type(beef, beheima). "
+        "food(milk). food_type(milk, chalav). "
+        "mixture(m3). contains(m3, beef). contains(m3, milk). "
+        "cooking_method_of(m3, sheria)."
+    )
+    result = engine.analyze(facts, world="rema")
+    atoms = result.get("atoms", [])
+    assert "holds(heter(hanaah,m3),rema)" in atoms, "Rema: sheria mixture mutar b'hanaah"
+    assert "holds(issur(hanaah,m3,d_oraita),rema)" not in atoms, (
+        "Rema should not have d'oraita hanaah issur for sheria mixture"
+    )
 
 
 # === Negative Tests ===

@@ -20,7 +20,7 @@
 % VOCABULARY: Cooking Method Classification
 % ============================================================================
 
-@encoding_note("ED-87-1-002: Cooking method included as feature — SA explicitly distinguishes derech bishul (d'oraita) from other methods (d'rabanan)")
+@encoding_note("ED-87-1-002: Cooking method included as feature - SA explicitly distinguishes derech bishul (d'oraita) from other methods (d'rabanan)")
 
 @sort(cooking_method_type, classification, "Method of combining meat and milk")
 
@@ -53,24 +53,27 @@ is_derech_bishul(M) :-
     is_beheima_chalav_mixture(M),
     not has_cooking_method(M).
 
-% Not derech bishul: soaking, pickling, salting
+% Not derech bishul: soaking, pickling, salting (only if not also cooked, since cooking takes precedence)
 is_not_derech_bishul(M) :-
     mixture(M),
-    cooking_method_of(M, sheria).
+    cooking_method_of(M, sheria),
+    not cooking_method_of(M, derech_bishul).
 
 is_not_derech_bishul(M) :-
     mixture(M),
-    cooking_method_of(M, kavush).
+    cooking_method_of(M, kavush),
+    not cooking_method_of(M, derech_bishul).
 
 is_not_derech_bishul(M) :-
     mixture(M),
-    cooking_method_of(M, maliach).
+    cooking_method_of(M, maliach),
+    not cooking_method_of(M, derech_bishul).
 
 % ============================================================================
 % D'ORAITA / D'RABANAN CLASSIFICATION BY METHOD
 % ============================================================================
 
-@encoding_note("ED-87-1-003: Two-level classification — d'oraita for derech_bishul, d'rabanan for other methods. This is the central teaching of seif 1.")
+@encoding_note("ED-87-1-003: Two-level classification - d'oraita for derech_bishul, d'rabanan for other methods. This is the central teaching of seif 1.")
 
 % Beheima + chalav + derech bishul = d'oraita
 bb_doraita(M) :-
@@ -167,6 +170,16 @@ makor(r_rema_bb_beheima_hanaah, torah("devarim:14:21")).
 % Rema heter hanaah for non-d'oraita
 makor(r_rema_bb_hanaah_non_doraita, tur("yd:87:1")).
 makor(r_rema_bb_hanaah_non_doraita, aruch("klal:30")).
+
+% ============================================================================
+% REMA GLOSS: Non-cooking beheima+chalav is mutar b'hanaah
+% ============================================================================
+% Rema (YD 87:1): any B"B not d'oraita is mutar b'hanaah.
+% rema.hll covers chaya/of via basar_chalav_madrega(M, d_rabanan).
+% This rule extends it to beheima+chalav created via non-cooking methods.
+
+asserts(rema, heter(hanaah, M)) :-
+    bb_derabanan_method(M).
 
 % ============================================================================
 % SHOW DIRECTIVES

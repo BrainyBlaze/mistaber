@@ -191,12 +191,17 @@ class BuildPipeline:
         manifest = BuildManifest()
         parsed_sources: Dict[Path, str] = {}
 
+        repo_root = self.dsl_root.parent.parent
         for hll_path in hll_files:
             try:
                 source = hll_path.read_text(encoding="utf-8")
                 parsed_sources[hll_path] = source
                 ast = parse_hll(source)
-                manifest.add_from_parse_result(ast, str(hll_path))
+                try:
+                    rel_path = str(hll_path.relative_to(repo_root))
+                except ValueError:
+                    rel_path = str(hll_path)
+                manifest.add_from_parse_result(ast, rel_path)
             except (CompileError, BuildManifestError) as e:
                 result.errors.append(f"{hll_path}: {e}")
             except Exception as e:

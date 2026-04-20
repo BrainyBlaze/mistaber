@@ -58,7 +58,7 @@
 
 ## Encoding Notes
 
-1. Existing mechaber.hll/rema.hll rules for d'oraita apply unconditionally to `is_beheima_chalav_mixture(M)` — this is correct as the default case (cooking is assumed).
-2. The new `seif_1.hll` adds the refinement for non-cooking methods (sheria, kavush, maliach) which get d'rabanan status.
-3. The `bb_doraita(M)` predicate explicitly marks mixtures that are d'oraita-level when cooking method is known.
-4. Extended makor chains connect each rule back through Tur → Rambam → Chullin 115b → Torah, with specific Torah verses per prohibition type.
+1. Existing mechaber.hll/rema.hll rules for d'oraita now apply to mixtures `M` that satisfy `bb_doraita(M)`, i.e., both `is_beheima_chalav_mixture(M)` and `is_derech_bishul(M)`. When no `cooking_method_of/2` fact is present for `M`, `is_derech_bishul(M)` (and thus `bb_doraita(M)`) is assumed by default, reflecting the halachic default that basar bechalav is about cooking.
+2. The new `seif_1.hll` adds explicit refinement for non-cooking methods (sheria, kavush, maliach): these are modeled via `cooking_method_of/2` and `is_not_derech_bishul/1`, and then picked out by `bb_derabanan_method(M)` so that such mixtures get d'rabanan status instead of d'oraita.
+3. The `bb_doraita(M)` predicate explicitly marks mixtures that are d'oraita-level when the cooking method is known or defaults to derech bishul; mixtures explicitly tagged with `is_not_derech_bishul(M)` are excluded from `bb_doraita(M)` and handled by the d'rabanan rules.
+4. Extended makor chains connect each rule back through Tur - Rambam - Chullin 115b - Torah, with specific Torah verses per prohibition type.
