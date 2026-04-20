@@ -1,0 +1,18 @@
+%% scenario_neg_87_1.hll — Negative tests for YD 87:1
+%%
+%% Test 1: Empty mixture — no issur expected
+%% Test 2: Only meat, no milk — no issur expected
+
+%% Test 1: Empty mixture
+mixture(m_empty).
+
+%% Test 2: Only meat
+food(beef). food_type(beef, beheima).
+mixture(m_single). contains(m_single, beef).
+
+%% Expected: NO issur atoms for m_empty or m_single
+
+%% === Output filter ===
+@show(holds/2)
+@show(asserts/2)
+@show(is_beheima_chalav_mixture/1)

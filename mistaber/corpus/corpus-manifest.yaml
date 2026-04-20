@@ -10,7 +10,7 @@
 # - Encoding date
 
 version: "1.0"
-last_updated: "2026-01-28"
+last_updated: "2026-03-29"
 
 encoded_seifim:
   # Yoreh De'ah Siman 87: Basar Bechalav (Meat and Milk)
@@ -23,6 +23,30 @@ encoded_seifim:
         file: "yd_87/base.lp"
         description: "Base definitions for basar bechalav categories"
         encoded_date: "2026-01-15"
+      seif_1:
+        file: "yd_87/seif_1.lp"
+        base_file: "yd_87/base.lp"
+        description: "Three Torah prohibitions (bishul, achiila, hanaah) with derech bishul distinction"
+        rules_count: 9
+        makor_count: 20
+        worlds: ["base", "mechaber", "rema", "ashk_mb"]
+        validation_status: passed
+        tests_passed: 7
+        tests_total: 7
+        encoded_date: "2026-03-29"
+        session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+        key_rulings:
+          - "D'oraita triple prohibition: bishul, achiila, hanaah (derech bishul only)"
+          - "D'rabanan for non-cooking methods (sheria, kavush, maliach)"
+          - "Rema: non-d'oraita permits hanaah"
+          - "Default: assume derech bishul when method unspecified"
+        machloket: []
+        artifacts:
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_1/corpus-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_1/encoding-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_1/validation-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_1/review-package.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_1/encoding-decisions.yaml"
 
   # Yoreh De'ah Siman 89: Waiting Between Meat and Dairy
   yd_89:
@@ -63,9 +87,9 @@ encoded_seifim:
 # Progress tracking
 progress:
   total_simanim_started: 2
-  total_seifim_encoded: 2
-  total_rules: 12  # From YD 89:1 (YD 87 base doesn't have counted rules)
-  total_makor: 25
+  total_seifim_encoded: 3
+  total_rules: 21
+  total_makor: 45
 
 # Next targets (suggested)
 next_targets:
