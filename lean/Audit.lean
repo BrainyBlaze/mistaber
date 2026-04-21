@@ -70,9 +70,11 @@ def seeds : List Seed :=
   , ⟨"model.safek.integrity.no_permission_under_unresolved",
       "Mistaber.Model.SafekLayer.no_permitted_conclusion_under_unresolved_safek",
       .«blockedByBridge»⟩
-  , ⟨"model.provenance.three_layers_separation",
-      "Mistaber.Model.ProvLayer.provenance_three_layers",
-      .«underspecified»⟩
+  -- `model.provenance.three_layers_separation` retired (review
+  -- 2026-04-21 step 5). The trivial `True`-body theorem was removed;
+  -- the layer-split content is type-level (three distinct Lean types
+  -- exist), not a theorem. Ledger row carries status `refuted` with
+  -- no formal target.
   , ⟨"bridge.worldgraph.acyclic_at_snapshot",
       "Mistaber.Bridge.snapshot_yields_acyclic_graph",
       .«proved»⟩
