@@ -88,6 +88,59 @@ structure RSafek where
   prov       : Prov
 deriving Repr
 
+/-- A grounded-accessibility row from the ``mistaber query`` reflection. -/
+structure RGroundAccessible where
+  child  : String
+  parent : String
+deriving Repr
+
+/-- A grounded ``active_in_world/2`` row. Represents "rule R is active
+in world W" after scope propagation and override resolution have been
+evaluated by the engine — a fact the abstract `RuleLayer.activeInWorld`
+relation corresponds to. -/
+structure RGroundActive where
+  rule  : String
+  world : String
+deriving Repr
+
+/-- A grounded ``scope/2`` row — where the reasoner thinks each rule
+is in scope. -/
+structure RGroundScope where
+  rule  : String
+  world : String
+deriving Repr
+
+/-- A grounded ``override/3`` row. -/
+structure RGroundOverride where
+  loser  : String
+  winner : String
+  world  : String
+deriving Repr
+
+/-- A grounded ``overridden/2`` row — proposition blocked in world. -/
+structure RGroundOverridden where
+  prop  : String
+  world : String
+deriving Repr
+
+/-- Base-grounded reflection layer. Produced by invoking
+``mistaber query`` (which routes through ``MistaberEngine``, never raw
+``clingo``) on a fixed list of scenario-independent predicates. When
+the CLI is unavailable, ``available = false`` and all lists are empty;
+downstream bridges then classify honestly instead of pretending to
+verify emptiness. -/
+structure RGrounded where
+  available     : Bool
+  cliVersion    : String
+  unavailReason : String
+  accessible    : List RGroundAccessible
+  activeInWorld : List RGroundActive
+  scope         : List RGroundScope
+  override_     : List RGroundOverride
+  overridden    : List RGroundOverridden
+  errors        : List String
+deriving Repr
+
 /-- The normalized snapshot — one-to-one with the JSON produced by the
 extractor. Unsupported artifacts surface as `unsupported` entries so the
 audit can classify them as `artifact-mismatch` rather than silently drop. -/
@@ -102,6 +155,7 @@ structure Snapshot where
   makor            : List RMakor
   madrega          : List RMadrega
   safekCases       : List RSafek
+  grounded         : RGrounded
   /-- Raw normalized records that the extractor couldn't classify
   against the supported schema. Non-empty means at least one ledger
   entry will flip to `artifact-mismatch`. -/

@@ -79,6 +79,57 @@ private def decodeList (j : Json) (k : String) (f : Json → Except String α) :
       arr.toList.mapM f
   | .error _ => pure []
 
+private def decodeGroundAccessible (j : Json) : Except String RGroundAccessible := do
+  return { child := ← jstr j "C", parent := ← jstr j "P" }
+
+private def decodeGroundActive (j : Json) : Except String RGroundActive := do
+  return { rule := ← jstr j "R", world := ← jstr j "W" }
+
+private def decodeGroundScope (j : Json) : Except String RGroundScope := do
+  return { rule := ← jstr j "R", world := ← jstr j "W" }
+
+private def decodeGroundOverride (j : Json) : Except String RGroundOverride := do
+  return { loser := ← jstr j "L", winner := ← jstr j "WIN", world := ← jstr j "W" }
+
+private def decodeGroundOverridden (j : Json) : Except String RGroundOverridden := do
+  return { prop := ← jstr j "P", world := ← jstr j "W" }
+
+/-- Decode the ``grounded`` subtree. When ``available = false`` the
+atom lists are all empty — downstream bridges see that and classify
+honestly (typically ``blocked-by-bridge`` / ``artifact-mismatch``)
+rather than pretending success. -/
+private def decodeGrounded (j : Json) : Except String RGrounded := do
+  -- `available` field is mandatory even when the run failed — that's
+  -- how we distinguish "grounded layer disabled" from "zero atoms".
+  let available ←
+    match j.getObjValAs? Bool "available" with
+    | .ok b    => pure b
+    | .error _ => pure false
+  let cliVersion ←
+    match j.getObjValAs? String "cli_version" with
+    | .ok s    => pure s
+    | .error _ => pure ""
+  let unavailReason ←
+    match j.getObjValAs? String "reason" with
+    | .ok s    => pure s
+    | .error _ => pure ""
+  let errors ← decodeList j "errors" (fun v => v.getStr?)
+  -- The `atoms` sub-object may be absent when the grounding run
+  -- failed; default everything to []. We reach through a helper that
+  -- returns an empty `Json.mkObj` in that case so the nested
+  -- `decodeList` finds the expected keys and returns [].
+  let atomsJ ←
+    match j.getObjVal? "atoms" with
+    | .ok v    => pure v
+    | .error _ => pure (Json.mkObj [])
+  let accessible    ← decodeList atomsJ "accessible"      decodeGroundAccessible
+  let activeInWorld ← decodeList atomsJ "active_in_world" decodeGroundActive
+  let scope         ← decodeList atomsJ "scope"           decodeGroundScope
+  let override_     ← decodeList atomsJ "override"        decodeGroundOverride
+  let overridden    ← decodeList atomsJ "overridden"      decodeGroundOverridden
+  return { available, cliVersion, unavailReason,
+           accessible, activeInWorld, scope, override_, overridden, errors }
+
 /-- Top-level decoder. -/
 def decodeSnapshot (j : Json) : Except String Snapshot := do
   let commitSha    ← jstr j "commit_sha"
@@ -91,9 +142,14 @@ def decodeSnapshot (j : Json) : Except String Snapshot := do
   let makor        ← decodeList j "makor"       decodeMakor
   let madrega      ← decodeList j "madrega"     decodeMadrega
   let safekCases   ← decodeList j "safek_cases" decodeSafek
+  let groundedJ    ←
+    match j.getObjVal? "grounded" with
+    | .ok v    => pure v
+    | .error _ => pure (Json.mkObj [("available", Json.bool false)])
+  let grounded     ← decodeGrounded groundedJ
   let unsupported  ← decodeList j "unsupported" (fun v => v.getStr?)
   return { commitSha, snapshotHash, worlds, edges, rules, scopes,
-           overrides, makor, madrega, safekCases, unsupported }
+           overrides, makor, madrega, safekCases, grounded, unsupported }
 
 /-- Convenience: read + parse + decode in one step. Any I/O or parse
 error is surfaced to the caller. -/

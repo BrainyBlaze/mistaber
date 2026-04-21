@@ -198,3 +198,46 @@ def test_h2_malformed_makor_routes_to_unsupported() -> None:
         f"extractor matched {matched}, unsupported bucket has "
         f"{len(makor_prefix_unsupported)} — some makor lines are being silently dropped"
     )
+
+
+# --- Regression tests for grounded-reflection milestone --------------------
+
+
+def test_grounded_layer_present_and_available() -> None:
+    """Grounded-reflection regression. CLI bump or pattern drift shows up here."""
+    s = build_snapshot()
+    assert "grounded" in s, "snapshot missing `grounded` top-level key"
+    g = s["grounded"]
+    assert g["available"] is True, f"grounded layer not available: {g.get('reason', '<no reason>')}"
+    atoms = g["atoms"]
+    assert len(atoms["accessible"]) == 9, (
+        f"grounded accessible count regressed: {len(atoms['accessible'])}"
+    )
+    assert len(atoms["active_in_world"]) >= 200, (
+        f"grounded active_in_world undershot: {len(atoms['active_in_world'])}"
+    )
+    assert len(atoms["scope"]) >= 50, f"grounded scope undershot: {len(atoms['scope'])}"
+
+
+def test_grounded_accessible_matches_flat_fact_edges() -> None:
+    """Dual-channel sanity — grounding and flat-fact extraction must agree on edges."""
+    s = build_snapshot()
+    flat = {(e["child"], e["parent"]) for e in s["edges"]}
+    grounded = {(a["C"], a["P"]) for a in s["grounded"]["atoms"]["accessible"]}
+    assert flat == grounded, (
+        f"grounding vs flat-fact extraction disagree on accessibility:"
+        f" only-flat={sorted(flat - grounded)} only-grounded={sorted(grounded - flat)}"
+    )
+
+
+def test_snapshot_determinism_includes_grounded_layer() -> None:
+    a = _canonical_json(build_snapshot())
+    b = _canonical_json(build_snapshot())
+    assert a == b, "snapshot with grounded layer is not deterministic"
+
+
+def test_snapshot_without_grounding_still_builds() -> None:
+    s = build_snapshot(ground=False)
+    assert s["grounded"]["available"] is False
+    for k in ("worlds", "edges", "makor", "madrega", "unsupported"):
+        assert k in s, f"missing key {k!r} when ground=False"

@@ -351,12 +351,42 @@ def _compute_hash(payload: dict[str, Any]) -> str:
     return hashlib.sha256(blob).hexdigest()
 
 
-def build_snapshot() -> dict[str, Any]:
+def _ground_base_layer() -> dict[str, Any] | None:
+    """Invoke the clingo-grounding helper. Returns ``None`` if the
+    ``mistaber`` CLI is not on PATH — the snapshot still builds, just
+    without the grounded layer; audits will see ``grounded.available =
+    false`` and classify appropriately rather than silently assume
+    zero counts. We import lazily so the extractor keeps working in
+    environments without the CLI (e.g. docs-only CI jobs)."""
+    try:
+        from tools.lean_audit.clingo_ground import ground_all, to_dict
+    except Exception as e:  # pragma: no cover — only hit on import-time breakage
+        return {"available": False, "reason": f"import failed: {e}"}
+    try:
+        res = ground_all()
+    except RuntimeError as e:
+        return {"available": False, "reason": str(e)}
+    result = to_dict(res)
+    result["available"] = True
+    return result
+
+
+def build_snapshot(*, ground: bool = True) -> dict[str, Any]:
+    """Build the full snapshot.
+
+    ``ground=True`` (default) adds a ``grounded`` section populated by
+    invoking ``mistaber query`` on the base-grounded predicates. Tests
+    can pass ``ground=False`` to exercise the flat-fact layer in
+    isolation (the CLI dependency is otherwise a hidden requirement in
+    every extractor test).
+    """
     unsupported: list[str] = []
     worlds, edges = _extract_accessibility(unsupported)
     rules, scopes, overrides = _extract_priorities(unsupported)
     safek_cases = _extract_safek(unsupported)
     makor_rows, madrega_rows = _extract_provenance(unsupported)
+
+    grounded = _ground_base_layer() if ground else {"available": False, "reason": "ground=False"}
 
     payload: dict[str, Any] = {
         "commit_sha": _commit_sha(),
@@ -369,6 +399,7 @@ def build_snapshot() -> dict[str, Any]:
         "makor": makor_rows,
         "madrega": madrega_rows,
         "safek_cases": safek_cases,
+        "grounded": grounded,
         "unsupported": sorted(set(unsupported)),
     }
     payload["snapshot_hash"] = _compute_hash(payload)
