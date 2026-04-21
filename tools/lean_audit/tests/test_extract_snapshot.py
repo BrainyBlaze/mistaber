@@ -1,8 +1,25 @@
-"""Determinism + schema tests for the Lean audit extractor."""
+"""Determinism + schema + regression tests for the Lean audit extractor.
+
+Regression coverage:
+  * H1 (review 2026-04-21) — `accessible/2` facts live in individual
+    world modules, not only in `kripke_rules.lp`. A broken extractor
+    would return edges=0; we pin the exact set.
+  * H2 (review 2026-04-21) — `makor/2` source term is
+    `kind("ref")`, not a bare `"ref"`, and the rule id may be
+    `interpretation(agent, rule_id)`. A broken extractor would return
+    makor=0 and silently drop every makor line. We pin row counts,
+    the structured-source shape, and routing of non-matching lines.
+"""
 
 from __future__ import annotations
 
-from tools.lean_audit.extract_snapshot import _canonical_json, build_snapshot
+import re
+
+from tools.lean_audit.extract_snapshot import (
+    ONTOLOGY_ROOT,
+    _canonical_json,
+    build_snapshot,
+)
 
 
 def test_snapshot_is_deterministic() -> None:
@@ -72,3 +89,112 @@ def test_report_json_matches_known_status_keys() -> None:
         "blocked-by-bridge",
         "deferred",
     }
+
+
+# --- Regression tests for review 2026-04-21 findings ------------------------
+
+
+def test_h1_accessibility_edges_extracted_from_world_modules() -> None:
+    """REGRESSION for H1: the 9 real `accessible/2` facts live in
+    individual `worlds/*.lp` modules, not only in kripke_rules.lp. A
+    narrow extractor that only scans kripke_rules.lp returns edges=0;
+    this test pins the exact set so regression is loud."""
+    s = build_snapshot()
+    edge_pairs = {(e["child"], e["parent"]) for e in s["edges"]}
+    expected = {
+        ("ashk_ah", "gra"),
+        ("ashk_ah", "rema"),
+        ("ashk_mb", "rema"),
+        ("bach", "mechaber"),
+        ("gra", "base"),
+        ("mechaber", "base"),
+        ("minhag_ashk_fish_dairy", "mechaber"),
+        ("rema", "base"),
+        ("sefardi_yo", "mechaber"),
+    }
+    assert edge_pairs == expected, (
+        f"accessibility extraction regressed. "
+        f"missing: {sorted(expected - edge_pairs)} "
+        f"extra: {sorted(edge_pairs - expected)}"
+    )
+    # Every edge carries provenance back to the file it was extracted from,
+    # and that file lives under `mistaber/ontology/worlds/`.
+    for e in s["edges"]:
+        assert e["prov"]["source_file"].startswith("mistaber/ontology/worlds/"), (
+            f"edge {e['child']}→{e['parent']} provenance points outside worlds/: "
+            f"{e['prov']['source_file']}"
+        )
+
+
+def test_h2_makor_uses_structured_source_and_interpretation_rules() -> None:
+    """REGRESSION for H2: the real `makor/2` shape is
+    `kind("ref")`, not a bare string, and the rule argument may be
+    `interpretation(agent, rule_id)`. A narrow extractor that only
+    accepts `makor(rule, "string")` drops every real makor fact."""
+    s = build_snapshot()
+    assert len(s["makor"]) > 0, "makor extraction regressed to zero rows"
+    assert len(s["makor"]) >= 100, (
+        f"makor extraction undershot: got {len(s['makor'])} rows, "
+        f"expected ≥100 — the ontology has roughly 150 makor facts"
+    )
+
+    # Every row carries the structured kind/ref decomposition.
+    for m in s["makor"]:
+        for field in ("rule", "kind", "ref", "source", "prov"):
+            assert field in m, f"makor row missing field {field!r}: {m}"
+        # `source` must round-trip the kind/ref pair.
+        assert m["source"] == f'{m["kind"]}("{m["ref"]}")', (
+            f"makor source not canonical: {m['source']!r} vs kind={m['kind']!r} ref={m['ref']!r}"
+        )
+
+    # At least one canonical repo-verified row is present (spot check).
+    canonical = {
+        "rule": "r_bb_beheima_achiila",
+        "kind": "sa",
+        "ref": "yd:87:1",
+    }
+    hits = [m for m in s["makor"] if all(m[k] == v for k, v in canonical.items())]
+    assert hits, f"expected a row matching {canonical}, none found"
+
+    # Interpretation-wrapped rules must come through verbatim.
+    interp_rules = [m for m in s["makor"] if m["rule"].startswith("interpretation(")]
+    assert interp_rules, (
+        "no interpretation(agent, rule_id) makor rows found — "
+        "the makor regex is not accepting compound rule ids"
+    )
+    # A known interpretation row spot check.
+    assert any(
+        m["rule"] == "interpretation(shach, r_bb_dag_sakana)"
+        and m["kind"] == "shach"
+        and m["ref"] == "yd:87:5"
+        for m in interp_rules
+    ), "canonical Shach interpretation makor row missing"
+
+
+def test_h2_malformed_makor_routes_to_unsupported() -> None:
+    """REGRESSION for H2: any `makor(...)` line that fails to match
+    the supported regex MUST be added to `unsupported` rather than
+    silently dropped. Under normal repo state this count is zero; the
+    guarantee is that no makor-looking line passes through invisibly."""
+    s = build_snapshot()
+    # Count unsupported lines whose content starts with `makor(`.
+    makor_prefix_unsupported = [
+        u for u in s["unsupported"] if ":makor(" in u or u.lstrip().startswith("makor(")
+    ]
+    # Zero today because every makor fact in the repo is well-formed.
+    # The contract this test enforces is that the MAKOR_LINE_RE routing
+    # path still exists — if someone removes it and the repo grows a
+    # malformed makor line, the test would still fail loudly because
+    # the count of extracted makor rows wouldn't match the count of
+    # `makor(` lines in the repo. We codify that invariant here.
+    repo_makor_lines = 0
+    for lp in ONTOLOGY_ROOT.rglob("*.lp"):
+        for line in lp.read_text(encoding="utf-8").splitlines():
+            if re.match(r"^\s*makor\(", line):
+                repo_makor_lines += 1
+    matched = len(s["makor"])
+    assert matched + len(makor_prefix_unsupported) == repo_makor_lines, (
+        f"makor accounting mismatch: repo has {repo_makor_lines} makor lines, "
+        f"extractor matched {matched}, unsupported bucket has "
+        f"{len(makor_prefix_unsupported)} — some makor lines are being silently dropped"
+    )
