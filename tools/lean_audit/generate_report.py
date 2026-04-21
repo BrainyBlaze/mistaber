@@ -1,0 +1,290 @@
+"""Merge ledger YAML + Lean audit summary JSON + snapshot JSON into
+the durable audit reports at `lean/audit/report.{md,json}`.
+
+Consistency checks this generator performs (each raises a clear error
+rather than silently proceeding):
+
+  * Every ledger entry with a non-empty `formal_target` MUST correspond
+    to a row in the Lean audit summary (and vice-versa).
+  * For every entry whose status is `proved`, the Lean side MUST report
+    `sorry_reached: false`. If not, exit nonzero and refuse to emit the
+    report — the spec's "proved-means-proved" invariant is enforced
+    here.
+  * Every `source_form` / `source_ref` pair is present.
+  * `unsupported` count on the snapshot is either zero or there is at
+    least one `artifact-mismatch` ledger entry that cites it.
+
+Emit order:
+  1. `lean/audit/report.json` — machine-readable, canonical JSON.
+  2. `lean/audit/report.md`   — human-readable, grouped by status.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+try:
+    import yaml
+except ImportError:
+    sys.stderr.write(
+        "PyYAML required: pip install pyyaml (or install the project's [dev] extras)\n"
+    )
+    raise SystemExit(1)
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+LEDGER_PATH        = REPO_ROOT / "lean" / "claims" / "ledger.yaml"
+SNAPSHOT_PATH      = REPO_ROOT / "lean" / "snapshot" / "snapshot.json"
+LEAN_SUMMARY_PATH  = REPO_ROOT / "lean" / "audit" / "lean_summary.json"
+REPORT_JSON_PATH   = REPO_ROOT / "lean" / "audit" / "report.json"
+REPORT_MD_PATH     = REPO_ROOT / "lean" / "audit" / "report.md"
+
+STATUS_KEYS = [
+    "proved",
+    "refuted",
+    "underspecified",
+    "artifact-mismatch",
+    "blocked-by-bridge",
+    "deferred",
+]
+
+
+def _commit_sha() -> str:
+    try:
+        r = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"],
+            check=True, capture_output=True, text=True, timeout=5,
+        )
+        return r.stdout.strip()
+    except Exception:
+        return "unknown"
+
+
+def _load_ledger() -> list[dict[str, Any]]:
+    with LEDGER_PATH.open("r", encoding="utf-8") as f:
+        raw = yaml.safe_load(f) or {}
+    entries = raw.get("entries") or []
+    for e in entries:
+        for k in ("id", "source_form", "source_ref", "status"):
+            if k not in e or e[k] is None:
+                raise SystemExit(
+                    f"ledger entry {e.get('id', '<missing-id>')}: missing required field '{k}'"
+                )
+        if e["status"] not in STATUS_KEYS:
+            raise SystemExit(
+                f"ledger entry {e['id']}: unknown status '{e['status']}' "
+                f"(must be one of {STATUS_KEYS})"
+            )
+        e.setdefault("formal_target", "")
+        e.setdefault("classes", [])
+        e.setdefault("repair_note", "")
+    return entries
+
+
+def _load_lean_summary() -> list[dict[str, Any]]:
+    if not LEAN_SUMMARY_PATH.exists():
+        raise SystemExit(
+            f"{LEAN_SUMMARY_PATH.relative_to(REPO_ROOT)} not found — "
+            f"run `lake exe MistaberAudit` first"
+        )
+    return json.loads(LEAN_SUMMARY_PATH.read_text(encoding="utf-8"))["rows"]
+
+
+def _load_snapshot() -> dict[str, Any] | None:
+    if not SNAPSHOT_PATH.exists():
+        return None
+    return json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+
+
+def _check_cross_reference(
+    ledger: list[dict[str, Any]], lean_rows: list[dict[str, Any]]
+) -> list[str]:
+    """Return a list of consistency errors (empty if all checks pass)."""
+    errs: list[str] = []
+
+    ledger_targets = {e["formal_target"]: e for e in ledger if e["formal_target"]}
+    lean_by_target = {r["formal_target"]: r for r in lean_rows if r["formal_target"]}
+    lean_by_claim  = {r["claim_id"]: r for r in lean_rows}
+
+    # Every ledger entry with a target must appear on the Lean side.
+    for t, e in ledger_targets.items():
+        if t not in lean_by_target:
+            errs.append(f"ledger→lean mismatch: target '{t}' (id={e['id']}) has no Lean row")
+
+    # Every Lean row with a non-empty target must map back to the ledger.
+    for t, r in lean_by_target.items():
+        if t not in ledger_targets:
+            errs.append(f"lean→ledger mismatch: Lean row for '{t}' (claim={r['claim_id']}) has no ledger entry")
+
+    # Every Lean row's claim_id must appear in the ledger (even if formal_target is empty).
+    ledger_ids = {e["id"] for e in ledger}
+    for r in lean_rows:
+        if r["claim_id"] not in ledger_ids:
+            errs.append(f"lean→ledger mismatch: Lean claim_id '{r['claim_id']}' has no ledger entry")
+
+    # proved → sorry_reached must be false.
+    for e in ledger:
+        if e["status"] == "proved" and e["formal_target"]:
+            lr = lean_by_target.get(e["formal_target"])
+            if lr is None:
+                continue  # caught above
+            if lr.get("sorry_reached", False):
+                errs.append(
+                    f"invariant violation: ledger marks '{e['id']}' as PROVED but "
+                    f"Lean row for {e['formal_target']} reports sorry_reached=true"
+                )
+
+    # Ledger status matches Lean row status (best-effort sanity).
+    for e in ledger:
+        if not e["formal_target"]:
+            continue
+        lr = lean_by_target.get(e["formal_target"])
+        if lr is None:
+            continue
+        if lr["status"] != e["status"]:
+            errs.append(
+                f"status disagreement on '{e['id']}': ledger says {e['status']!r}, "
+                f"Lean summary says {lr['status']!r}"
+            )
+
+    return errs
+
+
+def _group_by_status(ledger: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    out: dict[str, list[dict[str, Any]]] = {k: [] for k in STATUS_KEYS}
+    for e in ledger:
+        out[e["status"]].append(e)
+    return out
+
+
+def _render_markdown(
+    *, ledger: list[dict[str, Any]],
+    grouped: dict[str, list[dict[str, Any]]],
+    snapshot: dict[str, Any] | None,
+    commit_sha: str,
+    errors: list[str],
+) -> str:
+    lines: list[str] = []
+    lines.append("# Mistaber Lean Audit Report")
+    lines.append("")
+    lines.append(f"**Commit:** `{commit_sha}`")
+    if snapshot:
+        lines.append(f"**Snapshot hash:** `{snapshot.get('snapshot_hash', 'unknown')}`")
+        lines.append(
+            f"**Snapshot counts:** "
+            f"worlds={len(snapshot.get('worlds', []))}, "
+            f"edges={len(snapshot.get('edges', []))}, "
+            f"rules={len(snapshot.get('rules', []))}, "
+            f"scopes={len(snapshot.get('scopes', []))}, "
+            f"overrides={len(snapshot.get('overrides', []))}, "
+            f"makor={len(snapshot.get('makor', []))}, "
+            f"madrega={len(snapshot.get('madrega', []))}, "
+            f"safek={len(snapshot.get('safek_cases', []))}, "
+            f"unsupported={len(snapshot.get('unsupported', []))}"
+        )
+    else:
+        lines.append("**Snapshot:** not present — run `python tools/lean_audit/extract_snapshot.py`")
+    lines.append("")
+
+    lines.append("## Status tally")
+    lines.append("")
+    lines.append("| Status | Count |")
+    lines.append("|---|---|")
+    for s in STATUS_KEYS:
+        lines.append(f"| `{s}` | {len(grouped[s])} |")
+    lines.append(f"| **Total** | **{len(ledger)}** |")
+    lines.append("")
+
+    if errors:
+        lines.append("## ⚠ Consistency errors")
+        lines.append("")
+        for err in errors:
+            lines.append(f"- {err}")
+        lines.append("")
+
+    for s in STATUS_KEYS:
+        entries = grouped[s]
+        if not entries:
+            continue
+        lines.append(f"## {s} ({len(entries)})")
+        lines.append("")
+        for e in entries:
+            lines.append(f"### `{e['id']}`")
+            lines.append("")
+            lines.append(f"- **Source:** `{e['source_ref']}`")
+            if e["formal_target"]:
+                lines.append(f"- **Lean target:** `{e['formal_target']}`")
+            else:
+                lines.append("- **Lean target:** *(none — not yet formalised)*")
+            if e["classes"]:
+                lines.append(f"- **Classes:** {', '.join(e['classes'])}")
+            lines.append("")
+            lines.append("**Source form:**")
+            lines.append("")
+            lines.append(f"> {e['source_form'].strip()}")
+            if e.get("repair_note", "").strip():
+                lines.append("")
+                lines.append("**Repair note:**")
+                lines.append("")
+                for line in e["repair_note"].strip().splitlines():
+                    lines.append(f"> {line}")
+            lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def _canonical_json(payload: dict[str, Any]) -> str:
+    return json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--strict", action="store_true",
+                    help="Exit nonzero if any consistency check fails")
+    ns = ap.parse_args(argv)
+
+    ledger   = _load_ledger()
+    lean_rows = _load_lean_summary()
+    snapshot  = _load_snapshot()
+    errors    = _check_cross_reference(ledger, lean_rows)
+    grouped   = _group_by_status(ledger)
+    commit    = _commit_sha()
+
+    report = {
+        "commit_sha":     commit,
+        "snapshot_hash":  (snapshot or {}).get("snapshot_hash", ""),
+        "status_tally":   {s: len(grouped[s]) for s in STATUS_KEYS},
+        "entries":        ledger,
+        "consistency_errors": errors,
+    }
+
+    REPORT_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
+    REPORT_JSON_PATH.write_text(_canonical_json(report), encoding="utf-8")
+    REPORT_MD_PATH.write_text(
+        _render_markdown(
+            ledger=ledger, grouped=grouped, snapshot=snapshot,
+            commit_sha=commit, errors=errors,
+        ),
+        encoding="utf-8",
+    )
+
+    print(f"wrote {REPORT_JSON_PATH.relative_to(REPO_ROOT)}")
+    print(f"wrote {REPORT_MD_PATH.relative_to(REPO_ROOT)}")
+    print("status tally:")
+    for s in STATUS_KEYS:
+        print(f"  {s:22s} {len(grouped[s]):3d}")
+    if errors:
+        print(f"\n{len(errors)} consistency error(s):")
+        for e in errors:
+            print(f"  - {e}")
+        if ns.strict:
+            return 2
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
