@@ -202,6 +202,26 @@ def _check_cross_reference(
             "Run `python tools/lean_audit/extract_snapshot.py` first."
         )
 
+    # (6) Every pinned scenario in the catalog must have status=ok. A
+    # failed scenario is NOT routed to `unsupported` (different
+    # semantics: shape mismatch vs execution failure), so the check
+    # is direct on the `scenarios` section of the snapshot.
+    if snapshot is not None:
+        scenarios = snapshot.get("scenarios") or []
+        failed = [s for s in scenarios if s.get("status") != "ok"]
+        if failed:
+            errs.append(
+                "scenario catalog failure: {} catalog scenario(s) did not ground "
+                "successfully. The pinned catalog is a trust boundary — proofs that "
+                "depend on scenario-grounded reflection cannot be claimed on a "
+                "partial catalog. Failures:".format(len(failed))
+            )
+            for f in failed:
+                errs.append(
+                    f"  - {f.get('id', '<no-id>')} (world={f.get('world', '?')}): "
+                    f"{f.get('error_kind', '?')} — {f.get('error_message', '')[:240]}"
+                )
+
     return errs
 
 

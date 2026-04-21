@@ -140,3 +140,81 @@ def test_proved_with_no_axioms_is_accepted() -> None:
     errs = _check_cross_reference(ledger, lean_rows, snapshot)
     axiom_errs = [e for e in errs if "zero-axiom contract violation" in e]
     assert not axiom_errs, f"clean proved row must not trigger axiom error; got: {axiom_errs}"
+
+
+def test_failed_scenario_triggers_strict_gate() -> None:
+    """Review 2026-04-21 step 2 contract: when any catalog scenario
+    has status != "ok", `--strict` must fail. Failure is NOT routed
+    through `unsupported`."""
+    ledger = [
+        {
+            "id": "dummy",
+            "source_form": "x",
+            "source_ref": "x",
+            "formal_target": "",
+            "classes": [],
+            "status": "deferred",
+            "repair_note": "",
+        }
+    ]
+    lean_rows: list[dict] = []
+    snapshot = {
+        "unsupported": [],
+        "scenarios": [
+            {
+                "id": "yd-87-1-pos-mechaber",
+                "world": "mechaber",
+                "path": "tests/scenario_pos.hll",
+                "status": "failed",
+                "duration_ms": 42,
+                "holds": [],
+                "holds_via": [],
+                "derives": [],
+                "safek": [],
+                "error_kind": "analyze-exit",
+                "error_message": "simulated failure for test",
+            }
+        ],
+    }
+    errs = _check_cross_reference(ledger, lean_rows, snapshot)
+    scenario_errs = [e for e in errs if "scenario catalog failure" in e]
+    assert scenario_errs, f"expected scenario-catalog-failure error; got: {errs}"
+    assert any("yd-87-1-pos-mechaber" in e for e in errs), (
+        f"error should cite the offending id; got: {errs}"
+    )
+
+
+def test_all_ok_scenarios_pass_strict_gate() -> None:
+    ledger = [
+        {
+            "id": "dummy",
+            "source_form": "x",
+            "source_ref": "x",
+            "formal_target": "",
+            "classes": [],
+            "status": "deferred",
+            "repair_note": "",
+        }
+    ]
+    lean_rows: list[dict] = []
+    snapshot = {
+        "unsupported": [],
+        "scenarios": [
+            {
+                "id": "yd-87-1-pos-mechaber",
+                "world": "mechaber",
+                "path": "tests/scenario_pos.hll",
+                "status": "ok",
+                "duration_ms": 42,
+                "holds": ["holds(issur(achiila, m1, d_oraita), mechaber)"],
+                "holds_via": ["holds_via(asserted, issur(achiila, m1, d_oraita), mechaber)"],
+                "derives": [],
+                "safek": [],
+                "error_kind": "",
+                "error_message": "",
+            }
+        ],
+    }
+    errs = _check_cross_reference(ledger, lean_rows, snapshot)
+    scenario_errs = [e for e in errs if "scenario catalog failure" in e]
+    assert not scenario_errs, f"ok scenario should not trigger gate; got: {scenario_errs}"

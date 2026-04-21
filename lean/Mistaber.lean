@@ -22,4 +22,5 @@ import Mistaber.Bridge.Kripke
 import Mistaber.Bridge.Rules
 import Mistaber.Bridge.Safek
 import Mistaber.Bridge.Grounded
+import Mistaber.Bridge.Scenarios
 import Mistaber.Report.Emit

@@ -88,6 +88,15 @@ def seeds : List Seed :=
   , ⟨"bridge.rules.activation_reachable_completeness",
       "",
       .«blockedByBridge»⟩
+  , ⟨"bridge.scenarios.every_ok_scenario_status_ok",
+      "Mistaber.Bridge.every_ok_scenario_status_ok",
+      .«proved»⟩
+  , ⟨"paper.sec5.soundness_reflected_scenarios",
+      "",
+      .«blockedByBridge»⟩
+  , ⟨"paper.sec5.completeness_reflected_scenarios",
+      "",
+      .«blockedByBridge»⟩
   , ⟨"bridge.safek.no_permission_under_unresolved_reflected",
       "Mistaber.Bridge.no_permitted_under_unresolved_reflected",
       .«blockedByBridge»⟩

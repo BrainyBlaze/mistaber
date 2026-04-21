@@ -141,6 +141,25 @@ structure RGrounded where
   errors        : List String
 deriving Repr
 
+/-- A reflected scenario-grounded row — the per-scenario output of
+`mistaber analyze` on the pinned catalog. Atoms are kept as raw
+strings: they carry structured content (e.g.
+`issur(achiila, m1, d_oraita)`) that's costlier to parse than to
+match string-level for the bridge theorems. -/
+structure RScenario where
+  id           : String
+  world        : String
+  path         : String
+  status       : String    -- "ok" | "failed"
+  durationMs   : Nat
+  holds        : List String
+  holdsVia     : List String
+  derives      : List String
+  safek        : List String
+  errorKind    : String
+  errorMessage : String
+deriving Repr
+
 /-- The normalized snapshot — one-to-one with the JSON produced by the
 extractor. Unsupported artifacts surface as `unsupported` entries so the
 audit can classify them as `artifact-mismatch` rather than silently drop. -/
@@ -156,6 +175,7 @@ structure Snapshot where
   madrega          : List RMadrega
   safekCases       : List RSafek
   grounded         : RGrounded
+  scenarios        : List RScenario
   /-- Raw normalized records that the extractor couldn't classify
   against the supported schema. Non-empty means at least one ledger
   entry will flip to `artifact-mismatch`. -/
