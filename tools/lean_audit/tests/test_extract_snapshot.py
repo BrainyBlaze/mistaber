@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import json
-
-from tools.lean_audit.extract_snapshot import build_snapshot, _canonical_json
+from tools.lean_audit.extract_snapshot import _canonical_json, build_snapshot
 
 
 def test_snapshot_is_deterministic() -> None:
@@ -17,9 +15,17 @@ def test_snapshot_is_deterministic() -> None:
 def test_snapshot_has_required_top_level_keys() -> None:
     s = build_snapshot()
     for k in (
-        "commit_sha", "snapshot_hash",
-        "worlds", "edges", "rules", "scopes", "overrides",
-        "makor", "madrega", "safek_cases", "unsupported",
+        "commit_sha",
+        "snapshot_hash",
+        "worlds",
+        "edges",
+        "rules",
+        "scopes",
+        "overrides",
+        "makor",
+        "madrega",
+        "safek_cases",
+        "unsupported",
     ):
         assert k in s, f"missing key: {k}"
 
@@ -57,7 +63,12 @@ def test_report_json_matches_known_status_keys() -> None:
     keys. If a new status is added without updating the generator, this
     test catches it at the source."""
     from tools.lean_audit.generate_report import STATUS_KEYS
+
     assert set(STATUS_KEYS) == {
-        "proved", "refuted", "underspecified",
-        "artifact-mismatch", "blocked-by-bridge", "deferred",
+        "proved",
+        "refuted",
+        "underspecified",
+        "artifact-mismatch",
+        "blocked-by-bridge",
+        "deferred",
     }
