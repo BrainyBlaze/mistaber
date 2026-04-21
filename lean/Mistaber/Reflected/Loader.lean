@@ -98,16 +98,74 @@ private def decodeLevel (j : Json) : Except String RLevel := do
   return { world := ← jstr j "world"
            level := ← jnat j "level" }
 
+/-- Decode a typed RPropTerm record. -/
+private def decodeRPropTerm (j : Json) : Except String RPropTerm := do
+  let predicate ← jstr j "predicate"
+  let args ← decodeList j "args" (fun v => v.getStr?)
+  return { predicate, args }
+
+/-- Decode an `RHoldsOrigin` from the JSON origin record emitted by
+`tools/lean_audit/atom_normalize.py`. The normalizer always produces
+`{ "kind": "asserted" | "endorsed" | "inherited" }`, with a
+`"world"` field present only for the `inherited` case. -/
+private def decodeRHoldsOrigin (j : Json) : Except String RHoldsOrigin := do
+  let kind ← jstr j "kind"
+  match kind with
+  | "asserted" => return .asserted
+  | "endorsed" => return .endorsed
+  | "inherited" =>
+      let w ← jstr j "world"
+      return .inherited w
+  | other      => .error s!"unknown holds_via origin kind: {other}"
+
+/-- Decode a typed RHoldsAtom row. Expected JSON shape:
+    `{predicate, args, world}`. -/
+private def decodeRHoldsAtom (j : Json) : Except String RHoldsAtom := do
+  let world ← jstr j "world"
+  let term ← decodeRPropTerm j  -- predicate + args live on the same object
+  return { term, world }
+
+/-- Decode a typed RHoldsViaAtom row. Expected JSON shape:
+    `{origin:{kind,...}, predicate, args, world}`. -/
+private def decodeRHoldsViaAtom (j : Json) : Except String RHoldsViaAtom := do
+  let originJ ← j.getObjVal? "origin"
+  let origin ← decodeRHoldsOrigin originJ
+  let world ← jstr j "world"
+  let term ← decodeRPropTerm j
+  return { origin, term, world }
+
+/-- Decode a typed RDerivesAtom row. `witness_rule` is mandatory on
+accepted rows (spec §6.3 / F3 contract — the Python normalizer
+rejects any derives atom for which no rule with a matching scope
+entry exists). -/
+private def decodeRDerivesAtom (j : Json) : Except String RDerivesAtom := do
+  let world ← jstr j "world"
+  let term ← decodeRPropTerm j
+  let witnessRule ← jstr j "witness_rule"
+  return { world, term, witnessRule }
+
+/-- Decode a typed RSafekAtom row. -/
+private def decodeRSafekAtom (j : Json) : Except String RSafekAtom := do
+  return { kind    := ← jstr j "kind"
+           world   := ← jstr j "world"
+           action  := ← jstr j "action"
+           subject := ← jstr j "subject"
+           context := ← jstr j "context" }
+
 private def decodeScenario (j : Json) : Except String RScenario := do
   return { id           := ← jstr j "id"
            world        := ← jstr j "world"
            path         := ← jstr j "path"
            status       := ← jstr j "status"
            durationMs   := ← jnat j "duration_ms"
-           holds        := ← decodeList j "holds"     (fun v => v.getStr?)
-           holdsVia     := ← decodeList j "holds_via" (fun v => v.getStr?)
-           derives      := ← decodeList j "derives"   (fun v => v.getStr?)
-           safek        := ← decodeList j "safek"     (fun v => v.getStr?)
+           -- Milestone 4: decode the typed_* arrays, not the raw
+           -- string lists. The raw lists still live on the JSON for
+           -- the Python count-preservation gate but the Lean side
+           -- consumes only the typed shape (§5.1 / I3).
+           holds        := ← decodeList j "holds_typed"     decodeRHoldsAtom
+           holdsVia     := ← decodeList j "holds_via_typed" decodeRHoldsViaAtom
+           derives      := ← decodeList j "derives_typed"   decodeRDerivesAtom
+           safek        := ← decodeList j "safek_typed"     decodeRSafekAtom
            errorKind    := ← jstr j "error_kind"
            errorMessage := ← jstr j "error_message" }
 

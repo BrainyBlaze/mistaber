@@ -2,31 +2,22 @@
 Bridge: scenario-grounded reflection.
 
 The pinned catalog in `tools/lean_audit/scenario_catalog.py` produces
-a fixed set of scenario rows. Each `ok` scenario carries grounded
-`holds/2` and `holds_via/3` atom lists (as strings) in the snapshot.
+a fixed set of scenario rows. Milestone 4 switches atom storage from
+raw strings to typed reflected records (`RHoldsAtom`,
+`RHoldsViaAtom`, `RDerivesAtom`, `RSafekAtom`). Raw-string
+membership helpers were removed — Lean does not re-parse raw ASP.
 
-SCOPE (honest):
+What this module delivers axiom-free:
 
-* The paper's §5 / Appendix C soundness and completeness theorems
-  are stated over abstract `PropTerm`/`World` pairs. To discharge
-  them on the reflected snapshot, Lean would need either (a) an
-  ASP abstract-syntax tree that parses each atom string into
-  `PropTerm(name, args)` or (b) a formalised clingo grounding
-  semantics. Both are out of scope for this milestone.
+* the catalog-all-ok invariant is decidable,
+* per-scenario typed-atom membership is decidable,
+* list-length relationships across the typed projections are
+  decidable and computable,
+* `every_ok_scenario_status_ok` is a named bridge-vocabulary row
+  (ledger id `bridge.scenarios.every_ok_scenario_status_ok`).
 
-* What we CAN prove axiom-free at Lean level:
-    - the catalog-all-ok invariant is decidable,
-    - per-scenario atom-membership is decidable,
-    - list-length relationships across the `holds` / `holdsVia`
-      projections are decidable and computable.
-
-* What stays `blocked-by-bridge` with explicit repair notes:
-    - `paper.sec5.soundness_reflected_scenarios` — needs AST or
-      clingo semantics.
-    - `paper.sec5.completeness_reflected_scenarios` — same shape.
-
-This file delivers the infrastructure decidability theorems. Paper
-theorem repair is deferred to reviewer step 4.
+Milestone 4 Phase D will add the reflected→abstract Kripke bridge
+theorem on top of these decidability foundations.
 -/
 
 import Mistaber.Reflected.Snapshot
@@ -62,51 +53,11 @@ def scenarioCatalogAllOk_decidable (s : Snapshot) :
     Decidable (scenarioCatalogAllOk s) :=
   inferInstance
 
-/-- Predicate: a concrete string atom is in this scenario's `holds`
-list. Kept Prop-level with an explicit decidable instance so proofs
-that depend on membership need not drag in Classical. -/
-def scenarioContainsHolds (sc : RScenario) (atom : String) : Prop :=
-  atom ∈ sc.holds
-
-instance (sc : RScenario) (atom : String) :
-    Decidable (scenarioContainsHolds sc atom) := by
-  unfold scenarioContainsHolds
-  -- Phrase list-membership as a decidable existential over a list
-  -- with a decidable body (string equality is decidable).
-  have h_iff : (atom ∈ sc.holds) ↔ (∃ a ∈ sc.holds, a = atom) := by
-    refine Iff.intro ?fwd ?bwd
-    · intro h; exact ⟨atom, h, rfl⟩
-    · rintro ⟨_, h, rfl⟩; exact h
-  exact decidable_of_iff _ h_iff.symm
-
-/-- Ledger target: `bridge.scenarios.holds_membership_decidable`.
-`def` because `Decidable X` is data. -/
-def scenarioContainsHolds_decidable (sc : RScenario) (atom : String) :
-    Decidable (scenarioContainsHolds sc atom) :=
-  inferInstance
-
-/-- Analogous for `holds_via/3`. -/
-def scenarioContainsHoldsVia (sc : RScenario) (atom : String) : Prop :=
-  atom ∈ sc.holdsVia
-
-instance (sc : RScenario) (atom : String) :
-    Decidable (scenarioContainsHoldsVia sc atom) := by
-  unfold scenarioContainsHoldsVia
-  have h_iff : (atom ∈ sc.holdsVia) ↔ (∃ a ∈ sc.holdsVia, a = atom) := by
-    refine Iff.intro ?fwd ?bwd
-    · intro h; exact ⟨atom, h, rfl⟩
-    · rintro ⟨_, h, rfl⟩; exact h
-  exact decidable_of_iff _ h_iff.symm
-
-/-- Ledger target: `bridge.scenarios.holdsvia_membership_decidable`. -/
-def scenarioContainsHoldsVia_decidable (sc : RScenario) (atom : String) :
-    Decidable (scenarioContainsHoldsVia sc atom) :=
-  inferInstance
-
 /-- Per-scenario count relation: `holds.length ≤ holdsVia.length` is
 decidable. Used by the Python regression test (through the snapshot)
-to verify that every ok scenario's `holds` projection is covered
-by its `holdsVia` projection at list-length level. -/
+to verify that every ok scenario's typed `holds` projection is
+covered by its typed `holdsVia` projection at list-length level.
+Milestone 4: operates on the typed lists, not raw strings. -/
 def scenario_count_relation_decidable (sc : RScenario) :
     Decidable (sc.holds.length ≤ sc.holdsVia.length) :=
   inferInstance
