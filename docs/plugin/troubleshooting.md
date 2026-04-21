@@ -722,5 +722,5 @@ When reporting issues, include:
 ### Community Resources
 
 - **GitHub Issues:** [github.com/BrainyBlaze/mistaber-skills/issues](https://github.com/BrainyBlaze/mistaber-skills/issues)
-- **Documentation:** [github.com/BrainyBlaze/mistraber/docs](https://github.com/BrainyBlaze/mistraber/docs)
-- **Discussions:** [github.com/BrainyBlaze/mistraber/discussions](https://github.com/BrainyBlaze/mistraber/discussions)
+- **Documentation:** [github.com/BrainyBlaze/mistaber/docs](https://github.com/BrainyBlaze/mistaber/docs)
+- **Discussions:** [github.com/BrainyBlaze/mistaber/discussions](https://github.com/BrainyBlaze/mistaber/discussions)

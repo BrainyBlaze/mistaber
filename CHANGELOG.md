@@ -209,7 +209,7 @@ This release consolidates the v0.3.2–v0.3.4 work into a minor version bump ref
 
 ### Changed
 
-- `site_url` updated from `brainyblaze.github.io/mistraber/` to `docs.mistaber.ai`
+- `site_url` updated from `brainyblaze.github.io/mistaber/` to `docs.mistaber.ai`
 - Docs workflow deploys via SSH/rsync instead of `mkdocs gh-deploy`
 - Deleted `gh-pages` branch
 

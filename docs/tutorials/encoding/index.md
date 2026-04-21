@@ -286,7 +286,7 @@ If you get stuck during a tutorial:
 1. **Check the Glossary**: [Explanation > Glossary](../../explanation/glossary.md)
 2. **Review the Reference**: [HLL Language Reference](../../reference/hll-language.md)
 3. **Consult Guidelines**: [Encoding Guidelines](../../guidelines/index.md)
-4. **Ask in Discussion**: [GitHub Discussions](https://github.com/BrainyBlaze/mistraber/discussions)
+4. **Ask in Discussion**: [GitHub Discussions](https://github.com/BrainyBlaze/mistaber/discussions)
 
 ## Start Your First Tutorial
 

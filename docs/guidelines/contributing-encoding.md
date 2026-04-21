@@ -172,8 +172,8 @@ Rema (via Taz, Shach): Fish+dairy = permitted
 
 ```bash
 # Clone repository
-git clone https://github.com/BrainyBlaze/mistraber.git
-cd mistraber
+git clone https://github.com/BrainyBlaze/mistaber.git
+cd mistaber
 
 # Create feature branch
 git checkout -b encode/yd-87-3-fish-dairy

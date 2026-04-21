@@ -107,9 +107,9 @@ The plugin is defined in `.claude-plugin/plugin.json`:
   "description": "Comprehensive AI agent skill set for systematically encoding halacha into the Mistaber formal reasoning system with human supervision at every step",
   "author": {
     "name": "Mistaber Project",
-    "url": "https://github.com/BrainyBlaze/mistraber"
+    "url": "https://github.com/BrainyBlaze/mistaber"
   },
-  "repository": "https://github.com/BrainyBlaze/mistraber",
+  "repository": "https://github.com/BrainyBlaze/mistaber",
   "license": "Apache-2.0",
   "keywords": [
     "halacha",

@@ -1,8 +1,8 @@
 # mistaber-skills
 
-Claude Code plugin for systematic halacha encoding into the [Mistaber](https://github.com/BrainyBlaze/mistraber) formal reasoning system.
+Claude Code plugin for systematic halacha encoding into the [Mistaber](https://github.com/BrainyBlaze/mistaber) formal reasoning system.
 
-[![CI](https://github.com/BrainyBlaze/mistraber/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BrainyBlaze/mistraber/actions/workflows/ci.yml)
+[![CI](https://github.com/BrainyBlaze/mistaber/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BrainyBlaze/mistaber/actions/workflows/ci.yml)
 [![Documentation](https://img.shields.io/badge/docs-latest-blue.svg)](https://docs.mistaber.ai/)
 
 ## Overview
@@ -60,15 +60,15 @@ Seif Reference → corpus-prep → hll-encode → validate → review → commit
 ### Prerequisites
 
 - [Claude Code](https://claude.ai/code) CLI installed
-- [Mistaber](https://github.com/BrainyBlaze/mistraber) development environment
+- [Mistaber](https://github.com/BrainyBlaze/mistaber) development environment
 - Sefaria MCP server configured (included in plugin)
 
 ### Install the Plugin
 
 ```bash
 # Clone the Mistaber repository (includes mistaber-skills)
-git clone https://github.com/BrainyBlaze/mistraber.git
-cd mistraber
+git clone https://github.com/BrainyBlaze/mistaber.git
+cd mistaber
 
 # Install as local plugin
 claude plugins add ./mistaber-skills
@@ -218,8 +218,8 @@ Contributions are welcome! Please see:
 
 ```bash
 # Clone the repository
-git clone https://github.com/BrainyBlaze/mistraber.git
-cd mistraber
+git clone https://github.com/BrainyBlaze/mistaber.git
+cd mistaber
 
 # Install development dependencies
 pip install -e ".[dev]"
@@ -239,5 +239,5 @@ Apache License 2.0 - see [LICENSE](../../../LICENSE) for details.
 ## Support
 
 - **Documentation**: [docs.mistaber.ai](https://docs.mistaber.ai/)
-- **Issues**: [GitHub Issues](https://github.com/BrainyBlaze/mistraber/issues)
+- **Issues**: [GitHub Issues](https://github.com/BrainyBlaze/mistaber/issues)
 - **Email**: [levi@brainyblaze.com](mailto:levi@brainyblaze.com)

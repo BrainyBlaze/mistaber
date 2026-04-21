@@ -1204,9 +1204,9 @@ When reporting bugs, include:
 
 ### Community Resources
 
-- **GitHub Issues:** [github.com/BrainyBlaze/mistraber/issues](https://github.com/BrainyBlaze/mistraber/issues)
+- **GitHub Issues:** [github.com/BrainyBlaze/mistaber/issues](https://github.com/BrainyBlaze/mistaber/issues)
 - **Documentation:** [docs.mistaber.ai](https://docs.mistaber.ai)
-- **Discussions:** [github.com/BrainyBlaze/mistraber/discussions](https://github.com/BrainyBlaze/mistraber/discussions)
+- **Discussions:** [github.com/BrainyBlaze/mistaber/discussions](https://github.com/BrainyBlaze/mistaber/discussions)
 
 ### Useful External Resources
 

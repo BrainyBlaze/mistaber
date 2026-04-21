@@ -1,11 +1,15 @@
 #!/bin/bash
 set -e
 
+# Canonical default points at the upstream repo so the official deployment
+# works without extra env wiring. Forks MUST override GIT_REPO_URL, otherwise
+# every in-container `git fetch` will pull upstream instead of the fork.
 GIT_REPO_URL="${GIT_REPO_URL:-https://github.com/BrainyBlaze/mistaber.git}"
 
-# 1. Set git identity
-git config --global user.email "leviyd@protonmail.com"
-git config --global user.name "levi770"
+# 1. Set git identity — used only for in-container automated committer name on
+# session branches. Operators can override via GIT_USER_NAME / GIT_USER_EMAIL.
+git config --global user.email "${GIT_USER_EMAIL:-code@mistaber.ai}"
+git config --global user.name "${GIT_USER_NAME:-Mistaber Code}"
 
 # 2. Authenticate git for GitHub (must happen before git clone)
 if [ -n "$GITHUB_TOKEN" ]; then

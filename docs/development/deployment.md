@@ -252,7 +252,7 @@ docker run -d \
 3. **Install Mistaber:**
 
     ```bash
-    git clone https://github.com/BrainyBlaze/mistraber.git
+    git clone https://github.com/BrainyBlaze/mistaber.git
     cd mistaber
     python3.11 -m venv venv
     source venv/bin/activate
@@ -459,7 +459,7 @@ sudo apt update
 sudo apt install python3.11 python3.11-venv python3-pip git gringo
 
 # Clone and install
-git clone https://github.com/BrainyBlaze/mistraber.git
+git clone https://github.com/BrainyBlaze/mistaber.git
 cd mistaber
 python3.11 -m venv venv
 source venv/bin/activate
