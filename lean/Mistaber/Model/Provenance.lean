@@ -61,6 +61,23 @@ makes. Ledger target: `model.provenance.rule_source_completeness`. -/
 def everyRuleHasMakor (layer : ProvLayer) : Prop :=
   ∀ r ∈ layer.rules.rules, ∃ m ∈ layer.makor, m.rule = r
 
+/-- Decidability of rule-source completeness: the audit can
+*mechanically check* whether every declared rule has a makor attached.
+This is the axiom-free abstract content of the provenance-Layer-1
+claim — not just the proposition itself (definitional unfolding) but
+the computable decision procedure that certifies or refutes it on any
+concrete `ProvLayer`.
+
+Ledger target: `model.provenance.rule_source_completeness_decidable`
+(review 2026-04-21 step 4). -/
+instance decEveryRuleHasMakor (layer : ProvLayer) :
+    Decidable (everyRuleHasMakor layer) := by
+  unfold everyRuleHasMakor
+  -- `RuleId` has `DecidableEq`, so `m.rule = r` is decidable.
+  -- `∃ m ∈ list, _` is decidable via `List.decidableBEx`.
+  -- `∀ r ∈ list, _` is decidable via `List.decidableBAll`.
+  exact inferInstance
+
 /-- Layer 2: inheritance preserves source chain. If a proposition is
 inherited from a parent in a KripkeLayer, the source chain at the child
 is `parent_chain ∪ {edge}`. Spec §9.5 repair: this is what the paper

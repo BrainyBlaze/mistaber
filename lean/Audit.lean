@@ -34,10 +34,10 @@ structure Seed where
   status       : ProofStatus
 
 def seeds : List Seed :=
-  [ ⟨"model.worldGraph.finite",
-      "Mistaber.Model.WorldGraph.worldGraph_finite",
-      .«underspecified»⟩
-  , ⟨"model.worldGraph.acyclic_for_supported_fragment",
+  [ -- `model.worldGraph.finite` retired (review 2026-04-21 step 4):
+    -- abstract finiteness is a `List`-tautology; real content relocated
+    -- to `bridge.worldgraph.bounded_by_snapshot` below.
+    ⟨"model.worldGraph.acyclic_for_supported_fragment",
       "Mistaber.Model.WorldGraph.worldGraph_acyclic_for_supported_fragment",
       .«proved»⟩
   , ⟨"model.worldGraph.acyclic_of_level_witness",
@@ -55,9 +55,9 @@ def seeds : List Seed :=
   , ⟨"model.kripke.holds.inheritance_monotone",
       "Mistaber.Model.KripkeLayer.holds_inherited_mono",
       .«proved»⟩
-  , ⟨"paper.sec5.soundness",
-      "Mistaber.Model.KripkeLayer.kripke_soundness_abstract",
-      .«underspecified»⟩
+  , ⟨"paper.sec5.soundness.holds_traces_to_assertion",
+      "Mistaber.Model.KripkeLayer.holds_traces_to_assertion",
+      .«proved»⟩
   , ⟨"paper.sec5.completeness",
       "",
       .«blockedByBridge»⟩
@@ -120,6 +120,12 @@ def seeds : List Seed :=
       .«proved»⟩
   , ⟨"bridge.grounded.unavailable_acknowledged",
       "Mistaber.Bridge.grounded_unavailable_lists_empty",
+      .«proved»⟩
+  , ⟨"bridge.worldgraph.bounded_by_snapshot",
+      "Mistaber.Bridge.worldgraph_bounded_by_snapshot",
+      .«proved»⟩
+  , ⟨"model.provenance.rule_source_completeness_decidable",
+      "Mistaber.Model.ProvLayer.decEveryRuleHasMakor",
       .«proved»⟩ ]
 
 /-- The set of "trusted kernel axioms" that even a zero-axiom proof

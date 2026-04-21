@@ -124,4 +124,27 @@ theorem snapshot_yields_acyclic_graph
     WorldGraph.isAcyclic (ofSnapshot s) :=
   WorldGraph.acyclic_of_level_witness (snapshotLevelWitness s h)
 
+/-- Axiom-free `List.length_map` — the core library's version pulls
+`propext` through simp-lemma infrastructure, which would break the
+zero-axiom contract on `proved` rows. Direct structural recursion
+stays inside the kernel rules. -/
+private theorem length_map_axfree {α β : Type _} (f : α → β) :
+    ∀ (as : List α), (as.map f).length = as.length
+  | []      => rfl
+  | _ :: xs => congrArg (· + 1) (length_map_axfree f xs)
+
+/-- Ledger target: `bridge.worldgraph.bounded_by_snapshot`.
+
+Concrete finiteness bounds: the lifted abstract graph has exactly the
+same number of worlds and edges as the reflected snapshot. This is the
+content-bearing replacement for the retired abstract
+`model.worldGraph.finite` claim, which was a `List`-tautology at the
+abstract layer (review 2026-04-21 step 4).
+
+Proved axiom-free via the local `length_map_axfree` recursion above. -/
+theorem worldgraph_bounded_by_snapshot (s : Snapshot) :
+    (ofSnapshot s).worlds.length = s.worlds.length ∧
+    (ofSnapshot s).edges.length = s.edges.length :=
+  ⟨length_map_axfree _ s.worlds, length_map_axfree _ s.edges⟩
+
 end Mistaber.Bridge

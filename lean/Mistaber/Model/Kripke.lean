@@ -106,20 +106,38 @@ theorem holds_inherited_mono {layer : KripkeLayer}
   have _ := hend  -- membership currently unused here but recorded for reflection parity
   exact holds.inherited layer p e.child e.parent e end_ he rfl rfl hew hep hem hp
 
-/-- Ledger target: `paper.sec5.soundness` (REPAIR).
+/-- Ledger target: `paper.sec5.soundness.holds_traces_to_assertion`
+(REPAIR, review 2026-04-21 step 4).
 
-Paper `source_form`: "every holds conclusion is justified by a chain
-of assertions / inheritances / endorsements".
+Paper's `source_form` blurred `holds` and `derives` into one soundness
+claim. The honest abstract split records: every `holds` fact has an
+*assertion ancestor* — some `a ∈ layer.assertions` whose world is
+reachable from `w` along the accessibility edges. This is the real
+induction content of the `holds` inductive, not a cases-renaming of
+its constructors: the recursive `inherited` case *extracts* an explicit
+reachability chain step-by-step.
 
-`formal_target` (repair): this exact induction principle, stripped of
-the paper's blurred use of `holds` to also mean `derives`.
-
-Status: `blocked-by-bridge` — the precise witness chain is exposed by
-the Bridge layer, not by this theorem. -/
-theorem kripke_soundness_abstract (_layer : KripkeLayer)
-    (_p : PropTerm) (_w : World) :
-    True := by
-  trivial
+Axiom-free by structural induction on `holds`. The paper's original
+"soundness for derives" and the reflected-bridge soundness claim are
+separate ledger rows; only the Kripke-side inheritance soundness is
+provable abstractly here. -/
+theorem holds_traces_to_assertion
+    {layer : KripkeLayer} {p : PropTerm} {w : World}
+    (h : holds layer p w) :
+    ∃ a : Assertion, a ∈ layer.assertions ∧ a.prop = p ∧
+      WorldGraph.reachable layer.graph w a.world := by
+  induction h with
+  | asserted a ha =>
+    -- Goal after induction: `∃ a', a' ∈ ... ∧ a'.prop = a.prop ∧ reachable a.world a'.world`.
+    -- Take `a` itself as the witness; reachability is reflexive.
+    exact ⟨a, ha, rfl, WorldGraph.reachable.refl _⟩
+  | inherited p' child parent e end_ he hc hp _ _ _ _ ih =>
+    -- `ih : ∃ a, a ∈ assertions ∧ a.prop = p' ∧ reachable parent a.world`.
+    -- Goal: `∃ a, a ∈ assertions ∧ a.prop = p' ∧ reachable child a.world`.
+    -- Chain by one step: `child --e--> parent --ih--> a.world`.
+    obtain ⟨a, ha, hap, hreach⟩ := ih
+    refine ⟨a, ha, hap, ?_⟩
+    exact WorldGraph.reachable.step ⟨e, he, hc, hp⟩ hreach
 
 end KripkeLayer
 

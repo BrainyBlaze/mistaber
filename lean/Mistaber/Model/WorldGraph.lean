@@ -60,16 +60,23 @@ Turning a `sorry` into a real proof is the signal that the ledger entry
 is ready to move to `proved` and undergo the axiom audit.
 -/
 
-/-- Ledger target: `model.worldGraph.finite`.
+/-!
+### On abstract finiteness
 
-Finiteness of the abstract world graph for any concrete snapshot.
-The reflected graph is finite by construction of the snapshot; the
-abstract statement lifts that to `List.length` being finite here.
-
-Status in ledger: `blocked-by-bridge` until we state the bridge. -/
-theorem worldGraph_finite (g : WorldGraph) :
-    ∃ n : Nat, g.worlds.length = n := by
-  exact ⟨g.worlds.length, rfl⟩
+The paper's "worlds and accessibility edges form a finite directed
+graph" claim is *witnessed by construction*: both `worlds : List World`
+and `edges : List AccEdge` are `List`s, hence finite by Lean's type
+discipline. A separate abstract theorem
+  `∃ n, g.worlds.length = n`
+is a tautology that adds no content beyond unfolding the projection.
+The ledger therefore retires `model.worldGraph.finite` as an abstract
+row, and relocates the real content to the Bridge layer where we can
+pin concrete bounds against the actual snapshot —
+`Mistaber.Bridge.worldgraph_bounded_by_snapshot`. That bridge theorem
+proves `|worlds|` / `|edges|` for the lifted graph equal the lengths
+on the reflected `Snapshot`, which is a content-bearing statement
+provable axiom-free via `List.length_map`.
+-/
 
 /-- A *level witness* assigns each world a natural number such that
 every edge strictly decreases the level (i.e. `level parent <
