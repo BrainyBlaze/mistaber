@@ -110,6 +110,9 @@ Contributions should include tests and maintainers will review API and ontology 
 - Website: <https://mistaber.ai/>
 - Academic paper: [`paper/main.pdf`](paper/main.pdf) — formal background on multi-world halachic encoding.
 - [`CLAUDE.md`](CLAUDE.md) — the project charter that every AI agent and human contributor follows.
+- [`ROADMAP.md`](ROADMAP.md) — near-term direction and milestones.
+- [`docs/explanation/glossary.md`](docs/explanation/glossary.md) — halachic terms, HLL directives, and Kripke semantics vocabulary used throughout the project.
+- [`docs/reference/graphql.md`](docs/reference/graphql.md) + [`docs/reference/mcp-tools.md`](docs/reference/mcp-tools.md) — dashboard GraphQL + plugin MCP tool references.
 - [`docs/human-reviewer-checklist.md`](docs/human-reviewer-checklist.md) — per-phase human reviewer checklist (RU version also shipped).
 - [`docs/release-readiness-audit.md`](docs/release-readiness-audit.md) — release-readiness findings and remediation worklist.
 

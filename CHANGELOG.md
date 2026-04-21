@@ -12,6 +12,35 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Release-readiness (PRs A–F on main, leading to 0.1.0)
+
+- **PR A** (hygiene) — drop tracked `dashboard/backend/dashboard.db`,
+  plugin `plugin.json.bak`, and `.claude/settings.local.json`; expand
+  `.gitignore`; drain 19 stale `session/*` branches from origin; add
+  `docs/release-readiness-audit.md` as the live worklist.
+- **PR B** (fork-safety) — fix `mistraber → mistaber` typo across 22
+  files; gate `deploy.yml` / `website.yml` / `docs.yml` on
+  `github.repository == 'BrainyBlaze/mistaber'`; drop `/home/dev/prj/hsrs`
+  sys.path from two integration tests; parameterize entrypoint git
+  identity + `GIT_REPO_URL` via env; expand `.env.example`.
+- **PR C** (plugin standalone) — register hooks / agents / commands /
+  mcpServers in `plugin.json`; fail-open phase-gate + git-commit-guard
+  when `MISTABER_SESSION_ID` / `MISTABER_API_KEY` unset; encoding-guard
+  skips declare-completeness when `base.yaml` unresolved; path-validator
+  `APP_ROOT` parameterized; MCP server sanitizes stderr before return.
+- **PR D** (docs + attribution + corpus-manifest invariant) —
+  `NOTICE`, `TRADEMARK.md`, `CITATION.cff`; adopt Contributor Covenant 2.1
+  by reference; README gets Further reading + Attribution + License &
+  trademark sections; encoding-error issue template;
+  `docs/reference/graphql.md` + `docs/reference/mcp-tools.md`; the
+  three-part "session truly complete" invariant (dsl-source +
+  corpus-archive + corpus-manifest in one commit) propagated into
+  `encoding-validator.md`, commit/review SKILL.md, and the EN/RU
+  human-reviewer checklists.
+- **PR F** (nits) — plugin README counts match reality; CoC link
+  case-fix; frontend `package.json` gains license/author/repository;
+  CHANGELOG 0.1.0-candidate heading.
+
 ### Summary
 
 **DSL-first architecture, security hardening, and open-source publication readiness.** `dsl/` is now the sole source of truth for all ontology content. A 4-stage HLL compiler (`parse → normalize → type-check → emit`) compiles `.hll` source files into `.lp` output in `ontology/`. The predicate registry (`base.yaml`) is auto-generated from `@declare`, `@sort`, and `@enum` directives — never edited manually. Enriched Kripke semantics add provenance tracking (`holds_via/3`), endorsement modes, and world metadata. A comprehensive security audit addressed 26 findings across the dashboard backend and frontend. Directive enforcement, encoding decision framework, and dashboard improvements round out the release.
