@@ -184,4 +184,27 @@ docs/plans/
 
 # Blog drafts
 blog-post.md
-dashboard/backend/mistaber.db
+
+# Databases + backups
+dashboard/backend/*.db
+*.sqlite
+*.sqlite3
+
+# Extra caches
+.ruff_cache/
+.benchmarks/
+
+# Claude Code user state (shared settings.json is OK)
+.claude/settings.local.json
+.claude.json
+
+# Editor local overrides
+.vscode/settings.local.json
+
+# Chat-interaction screenshots at repo root (avoid accidental commits)
+/Screenshot*.png
+
+# Stray editor/plugin backups
+*.bak
+*.orig
+*.rej
