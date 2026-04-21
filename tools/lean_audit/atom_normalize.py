@@ -1,0 +1,313 @@
+"""Typed normalization of scenario-level grounded atoms.
+
+Milestone 4 (spec: `docs/superpowers/specs/2026-04-21-milestone-4-
+typed-reflected-semantics-bridge.md`). Normalizes the four
+scenario-level predicate classes `holds/2`, `holds_via/3`, `derives/2`,
+and `safek/5` into deterministic structured records, with a narrow
+grammar pinned to the milestone-3 snapshot's observed atom shapes.
+
+Design non-negotiables (spec §1.3 / §3.1):
+
+1. Accept only the explicit grammar in §4.2. No best-effort parsing.
+2. Any atom that fails the grammar is appended to a scenario-level
+   unsupported bucket with `{predicate_class, raw, reason}` — never
+   silently dropped.
+3. `derives` is stricter: the extractor must pair each accepted
+   `derives` atom with a `witness_rule` drawn from the reflected
+   rule/scope snapshot. Atoms with no such witness route to
+   unsupported. This is the F3 contract in the spec — accepted
+   `derives` rows always carry `witness_rule`.
+4. Per-scenario normalization counts satisfy the invariant
+   `typed + unsupported = raw` for every predicate class, so the
+   strict gate in `generate_report.py` can cheaply verify the
+   normalizer didn't lose atoms.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from typing import Iterable
+
+# Grammar regexes — pinned to the milestone-3 snapshot's observed atom
+# shapes. No whitespace inside atoms (clingo emits tight form).
+#
+# IDENT = [a-z][a-z0-9_]*; ARG = IDENT (no integers observed in the
+# scenario classes per §4.2 validation note); FLAT_TERM is one-level
+# deep (head(ARG, ..., ARG) or bare ident).
+_IDENT = r"[a-z][a-z0-9_]*"
+_ARG = _IDENT
+_FLAT_TERM = rf"(?P<head>{_IDENT})(?:\((?P<args>{_ARG}(?:,{_ARG})*)\))?"
+
+_HOLDS_RE = re.compile(rf"^holds\({_FLAT_TERM},(?P<world>{_IDENT})\)$")
+
+# `holds_via` uses a named-group capture pattern. Origins are exactly
+# `asserted | endorsed | inherited(WORLD)` per §4.2 evidence.
+_HOLDS_VIA_RE = re.compile(
+    rf"^holds_via\("
+    rf"(?P<origin>asserted|endorsed|inherited\((?P<inh_world>{_IDENT})\)),"
+    rf"(?P<head>{_IDENT})(?:\((?P<args>{_ARG}(?:,{_ARG})*)\))?,"
+    rf"(?P<world>{_IDENT})\)$"
+)
+
+_DERIVES_RE = re.compile(
+    rf"^derives\((?P<world>{_IDENT}),"
+    rf"(?P<head>{_IDENT})(?:\((?P<args>{_ARG}(?:,{_ARG})*)\))?\)$"
+)
+
+_SAFEK_RE = re.compile(
+    rf"^safek\("
+    rf"(?P<kind>{_IDENT}),"
+    rf"(?P<world>{_IDENT}),"
+    rf"(?P<action>{_IDENT}),"
+    rf"(?P<subject>{_IDENT}),"
+    rf"(?P<context>{_IDENT})\)$"
+)
+
+PREDICATE_CLASSES = ("holds", "holds_via", "derives", "safek")
+
+
+@dataclass(frozen=True)
+class UnsupportedAtom:
+    """One scenario-level atom that failed normalization."""
+
+    scenario_id: str
+    world: str
+    predicate_class: str
+    raw: str
+    reason: str
+
+
+def _split_args(args_capture: str | None) -> list[str]:
+    """Return the arg list from an optional regex capture. Empty if None
+    (for bare-head terms like `no_sakana`)."""
+    if args_capture is None or args_capture == "":
+        return []
+    return args_capture.split(",")
+
+
+def _normalize_holds(raw: str) -> dict | None:
+    m = _HOLDS_RE.match(raw)
+    if m is None:
+        return None
+    return {
+        "predicate": m.group("head"),
+        "args": _split_args(m.group("args")),
+        "world": m.group("world"),
+    }
+
+
+def _normalize_holds_via(raw: str) -> dict | None:
+    m = _HOLDS_VIA_RE.match(raw)
+    if m is None:
+        return None
+    origin_label = m.group("origin")
+    if origin_label == "asserted":
+        origin: dict[str, str] = {"kind": "asserted"}
+    elif origin_label == "endorsed":
+        origin = {"kind": "endorsed"}
+    else:
+        origin = {"kind": "inherited", "world": m.group("inh_world")}
+    return {
+        "origin": origin,
+        "predicate": m.group("head"),
+        "args": _split_args(m.group("args")),
+        "world": m.group("world"),
+    }
+
+
+def _normalize_derives(
+    raw: str,
+    *,
+    rules_index: dict[str, dict],
+    scopes_index: dict[tuple[str, str], bool],
+) -> tuple[dict | None, str | None]:
+    """Parse + join against the reflected rule/scope snapshot.
+
+    Returns `(row, None)` on success or `(None, reason)` on failure.
+    A parse success followed by a failed witness-rule join is a
+    failure — the F3 contract requires `witness_rule` on every
+    accepted row.
+    """
+    m = _DERIVES_RE.match(raw)
+    if m is None:
+        return None, "grammar"
+    world = m.group("world")
+    head = m.group("head")
+    args = _split_args(m.group("args"))
+    # Witness-rule join: find a rule in the snapshot whose id matches
+    # the derives atom's conclusion head. The snapshot's rule layer is
+    # the source of truth; if no rule carries this head, the atom has
+    # no reflected witness and must be unsupported.
+    #
+    # Today's snapshot has `rules` keyed by rule id (e.g.
+    # `r_bb_beheima_achiila`). Rule heads are not captured as a
+    # separate field — they are the `asserts(W, ...)` heads in the
+    # world-normative layers, which the extractor does not ingest
+    # per spec scope. The milestone-4 contract is therefore:
+    #
+    #   witness_rule = any rule id r such that there is a scope entry
+    #                  (r, world) in the snapshot.
+    #
+    # This is the minimum honest join on the data the extractor
+    # currently carries. It may be strengthened (head matching) when
+    # the rule layer ingests heads in a later milestone.
+    candidates = [rid for rid in rules_index if (rid, world) in scopes_index]
+    if not candidates:
+        return None, "no-rule-with-scope-in-world"
+    # Deterministic pick: lexicographically smallest rule id.
+    candidates.sort()
+    witness_rule = candidates[0]
+    return (
+        {
+            "world": world,
+            "predicate": head,
+            "args": args,
+            "witness_rule": witness_rule,
+        },
+        None,
+    )
+
+
+def _normalize_safek(raw: str) -> dict | None:
+    m = _SAFEK_RE.match(raw)
+    if m is None:
+        return None
+    return {
+        "kind": m.group("kind"),
+        "world": m.group("world"),
+        "action": m.group("action"),
+        "subject": m.group("subject"),
+        "context": m.group("context"),
+    }
+
+
+def normalize_scenario(
+    *,
+    scenario_id: str,
+    scenario_world: str,
+    raw_holds: Iterable[str],
+    raw_holds_via: Iterable[str],
+    raw_derives: Iterable[str],
+    raw_safek: Iterable[str],
+    rules: Iterable[dict],
+    scopes: Iterable[dict],
+) -> dict:
+    """Normalize one scenario's atom lists into the typed + counts shape.
+
+    Returns a dict with keys
+      `holds_typed`, `holds_via_typed`, `derives_typed`, `safek_typed`,
+      `normalization_counts`, `normalization_unsupported`.
+
+    The `unsupported` list records per-atom failure with enough
+    provenance (scenario, world, class, raw, reason) that `--strict`
+    can cite the offending atom directly.
+
+    `rules` and `scopes` are the snapshot's reflected rule / scope
+    lists (as emitted by `_extract_priorities` — each rule entry has
+    an `id`; each scope has `rule` + `world`). They are only
+    consulted for the `derives` witness-rule join.
+    """
+
+    rules_index = {r["id"]: r for r in rules}
+    scopes_index = {(s["rule"], s["world"]): True for s in scopes}
+
+    holds_typed: list[dict] = []
+    holds_via_typed: list[dict] = []
+    derives_typed: list[dict] = []
+    safek_typed: list[dict] = []
+    unsupported: list[UnsupportedAtom] = []
+
+    raw_holds_list = list(raw_holds)
+    raw_holds_via_list = list(raw_holds_via)
+    raw_derives_list = list(raw_derives)
+    raw_safek_list = list(raw_safek)
+
+    for raw in raw_holds_list:
+        row = _normalize_holds(raw)
+        if row is None:
+            unsupported.append(
+                UnsupportedAtom(
+                    scenario_id=scenario_id,
+                    world=scenario_world,
+                    predicate_class="holds",
+                    raw=raw,
+                    reason="grammar",
+                )
+            )
+        else:
+            holds_typed.append(row)
+
+    for raw in raw_holds_via_list:
+        row = _normalize_holds_via(raw)
+        if row is None:
+            unsupported.append(
+                UnsupportedAtom(
+                    scenario_id=scenario_id,
+                    world=scenario_world,
+                    predicate_class="holds_via",
+                    raw=raw,
+                    reason="grammar",
+                )
+            )
+        else:
+            holds_via_typed.append(row)
+
+    for raw in raw_derives_list:
+        row, reason = _normalize_derives(raw, rules_index=rules_index, scopes_index=scopes_index)
+        if row is None:
+            unsupported.append(
+                UnsupportedAtom(
+                    scenario_id=scenario_id,
+                    world=scenario_world,
+                    predicate_class="derives",
+                    raw=raw,
+                    reason=reason or "grammar",
+                )
+            )
+        else:
+            derives_typed.append(row)
+
+    for raw in raw_safek_list:
+        row = _normalize_safek(raw)
+        if row is None:
+            unsupported.append(
+                UnsupportedAtom(
+                    scenario_id=scenario_id,
+                    world=scenario_world,
+                    predicate_class="safek",
+                    raw=raw,
+                    reason="grammar",
+                )
+            )
+        else:
+            safek_typed.append(row)
+
+    def _class_counts(pc: str, raw_count: int, typed_count: int) -> dict[str, int]:
+        unsup = sum(1 for u in unsupported if u.predicate_class == pc)
+        return {"raw": raw_count, "typed": typed_count, "unsupported": unsup}
+
+    counts = {
+        "holds": _class_counts("holds", len(raw_holds_list), len(holds_typed)),
+        "holds_via": _class_counts("holds_via", len(raw_holds_via_list), len(holds_via_typed)),
+        "derives": _class_counts("derives", len(raw_derives_list), len(derives_typed)),
+        "safek": _class_counts("safek", len(raw_safek_list), len(safek_typed)),
+    }
+
+    return {
+        "holds_typed": holds_typed,
+        "holds_via_typed": holds_via_typed,
+        "derives_typed": derives_typed,
+        "safek_typed": safek_typed,
+        "normalization_counts": counts,
+        "normalization_unsupported": [
+            {
+                "scenario_id": u.scenario_id,
+                "world": u.world,
+                "predicate_class": u.predicate_class,
+                "raw": u.raw,
+                "reason": u.reason,
+            }
+            for u in unsupported
+        ],
+    }

@@ -1,0 +1,287 @@
+"""Regression tests for the milestone-4 atom normalizer.
+
+Pins the contracts in `docs/superpowers/specs/2026-04-21-milestone-4-
+typed-reflected-semantics-bridge.md` §4.2 (grammar), §4.4 (failure
+mode), §4.5 (count preservation), and §6.3 (derives witness-rule join).
+"""
+
+from __future__ import annotations
+
+from tools.lean_audit.atom_normalize import (
+    normalize_scenario,
+)
+
+
+def _empty_rules_scopes() -> tuple[list[dict], list[dict]]:
+    return [], []
+
+
+def _call(
+    *,
+    scenario_id: str = "test-scenario",
+    scenario_world: str = "mechaber",
+    holds: list[str] | None = None,
+    holds_via: list[str] | None = None,
+    derives: list[str] | None = None,
+    safek: list[str] | None = None,
+    rules: list[dict] | None = None,
+    scopes: list[dict] | None = None,
+) -> dict:
+    return normalize_scenario(
+        scenario_id=scenario_id,
+        scenario_world=scenario_world,
+        raw_holds=holds or [],
+        raw_holds_via=holds_via or [],
+        raw_derives=derives or [],
+        raw_safek=safek or [],
+        rules=rules or [],
+        scopes=scopes or [],
+    )
+
+
+# --- holds/2 -----------------------------------------------------------------
+
+
+def test_holds_flat_term_normalizes() -> None:
+    r = _call(holds=["holds(issur(achiila,m1,d_oraita),mechaber)"])
+    assert r["holds_typed"] == [
+        {
+            "predicate": "issur",
+            "args": ["achiila", "m1", "d_oraita"],
+            "world": "mechaber",
+        }
+    ]
+    assert r["normalization_counts"]["holds"] == {"raw": 1, "typed": 1, "unsupported": 0}
+
+
+def test_holds_bare_head_normalizes() -> None:
+    r = _call(holds=["holds(no_sakana,gra)"])
+    assert r["holds_typed"] == [{"predicate": "no_sakana", "args": [], "world": "gra"}]
+
+
+def test_holds_grammar_violation_routes_to_unsupported() -> None:
+    # Whitespace is not in the grammar; integers not in args; uppercase idents
+    # not accepted. Each must fail normalization cleanly.
+    r = _call(
+        holds=[
+            "holds(issur(achiila, m1, d_oraita), mechaber)",  # whitespace
+            "holds(level(x, 3), mechaber)",  # integer arg
+            "holds(Issur(achiila,m1,d_oraita),mechaber)",  # uppercase
+        ]
+    )
+    assert r["holds_typed"] == []
+    assert r["normalization_counts"]["holds"] == {"raw": 3, "typed": 0, "unsupported": 3}
+    for u in r["normalization_unsupported"]:
+        assert u["predicate_class"] == "holds"
+        assert u["reason"] == "grammar"
+
+
+# --- holds_via/3 -------------------------------------------------------------
+
+
+def test_holds_via_asserted() -> None:
+    r = _call(holds_via=["holds_via(asserted,issur(achiila,m1,d_oraita),mechaber)"])
+    assert r["holds_via_typed"] == [
+        {
+            "origin": {"kind": "asserted"},
+            "predicate": "issur",
+            "args": ["achiila", "m1", "d_oraita"],
+            "world": "mechaber",
+        }
+    ]
+
+
+def test_holds_via_endorsed() -> None:
+    r = _call(holds_via=["holds_via(endorsed,no_sakana,gra)"])
+    assert r["holds_via_typed"] == [
+        {
+            "origin": {"kind": "endorsed"},
+            "predicate": "no_sakana",
+            "args": [],
+            "world": "gra",
+        }
+    ]
+
+
+def test_holds_via_inherited_carries_source_world() -> None:
+    r = _call(holds_via=["holds_via(inherited(gra),issur(achiila,m1,d_oraita),ashk_ah)"])
+    assert r["holds_via_typed"] == [
+        {
+            "origin": {"kind": "inherited", "world": "gra"},
+            "predicate": "issur",
+            "args": ["achiila", "m1", "d_oraita"],
+            "world": "ashk_ah",
+        }
+    ]
+
+
+def test_holds_via_unknown_origin_routes_to_unsupported() -> None:
+    # "derived" is not one of the three grammar-allowed origins.
+    r = _call(holds_via=["holds_via(derived,issur(a,b,c),mechaber)"])
+    assert r["holds_via_typed"] == []
+    assert r["normalization_counts"]["holds_via"]["unsupported"] == 1
+
+
+# --- derives/2 + witness-rule join -------------------------------------------
+
+
+def test_derives_accepted_when_rule_has_scope_in_world() -> None:
+    rules = [{"id": "r_bb_beheima_achiila"}]
+    scopes = [{"rule": "r_bb_beheima_achiila", "world": "mechaber"}]
+    r = _call(
+        derives=["derives(mechaber,forbidden(achiila,m1,bb_ctx))"],
+        rules=rules,
+        scopes=scopes,
+    )
+    assert r["derives_typed"] == [
+        {
+            "world": "mechaber",
+            "predicate": "forbidden",
+            "args": ["achiila", "m1", "bb_ctx"],
+            "witness_rule": "r_bb_beheima_achiila",
+        }
+    ]
+    assert r["normalization_counts"]["derives"] == {
+        "raw": 1,
+        "typed": 1,
+        "unsupported": 0,
+    }
+
+
+def test_derives_rejected_when_no_scope_in_world() -> None:
+    """F3 contract: if no rule in the snapshot has a scope entry for
+    the derives atom's world, the atom has no reflected witness and
+    must be routed to unsupported — the strict gate then rejects it."""
+    rules = [{"id": "r_example"}]
+    scopes = [{"rule": "r_example", "world": "rema"}]  # different world
+    r = _call(
+        derives=["derives(mechaber,forbidden(achiila,m1,bb_ctx))"],
+        rules=rules,
+        scopes=scopes,
+    )
+    assert r["derives_typed"] == []
+    assert r["normalization_counts"]["derives"] == {
+        "raw": 1,
+        "typed": 0,
+        "unsupported": 1,
+    }
+    assert r["normalization_unsupported"][0]["reason"] == "no-rule-with-scope-in-world"
+
+
+def test_derives_grammar_violation_routes_to_unsupported() -> None:
+    rules = [{"id": "r_example"}]
+    scopes = [{"rule": "r_example", "world": "mechaber"}]
+    r = _call(
+        derives=["derives(mechaber forbidden(a,b,c))"],  # missing comma
+        rules=rules,
+        scopes=scopes,
+    )
+    assert r["derives_typed"] == []
+    assert r["normalization_unsupported"][0]["reason"] == "grammar"
+
+
+def test_derives_witness_rule_always_present_on_accepted_row() -> None:
+    """The F3 contract: every accepted typed derives row has a
+    non-empty `witness_rule`. This is the Lean-side precondition for
+    `paper.sec5.soundness.derives_has_active_rule`."""
+    rules = [{"id": "rA"}, {"id": "rB"}]
+    scopes = [
+        {"rule": "rA", "world": "mechaber"},
+        {"rule": "rB", "world": "mechaber"},
+    ]
+    r = _call(
+        derives=["derives(mechaber,forbidden(a,b,c))"],
+        rules=rules,
+        scopes=scopes,
+    )
+    assert len(r["derives_typed"]) == 1
+    for row in r["derives_typed"]:
+        assert row.get("witness_rule"), (
+            "F3 contract violation: accepted derives row with empty witness_rule"
+        )
+
+
+def test_derives_witness_rule_is_deterministic() -> None:
+    """Multiple candidate rules — the normalizer must pick
+    deterministically so the snapshot hash stays stable."""
+    rules = [{"id": "rZ"}, {"id": "rA"}, {"id": "rM"}]
+    scopes = [
+        {"rule": "rZ", "world": "mechaber"},
+        {"rule": "rA", "world": "mechaber"},
+        {"rule": "rM", "world": "mechaber"},
+    ]
+    r1 = _call(derives=["derives(mechaber,forbidden(a,b,c))"], rules=rules, scopes=scopes)
+    r2 = _call(derives=["derives(mechaber,forbidden(a,b,c))"], rules=rules, scopes=scopes)
+    assert r1["derives_typed"][0]["witness_rule"] == "rA"
+    assert r2["derives_typed"][0]["witness_rule"] == "rA"
+
+
+# --- safek/5 -----------------------------------------------------------------
+
+
+def test_safek_five_args() -> None:
+    r = _call(safek=["safek(forbidden,mechaber,achiila,m1,bb_ctx)"])
+    assert r["safek_typed"] == [
+        {
+            "kind": "forbidden",
+            "world": "mechaber",
+            "action": "achiila",
+            "subject": "m1",
+            "context": "bb_ctx",
+        }
+    ]
+
+
+def test_safek_wrong_arity_unsupported() -> None:
+    # safek/3 would be the abstract shorthand; the runtime predicate is
+    # safek/5. A 3-arg atom must be rejected cleanly.
+    r = _call(safek=["safek(forbidden,mechaber,achiila)"])
+    assert r["safek_typed"] == []
+    assert r["normalization_counts"]["safek"]["unsupported"] == 1
+
+
+# --- count-preservation invariant -------------------------------------------
+
+
+def test_count_preservation_invariant_holds_on_mixed_inputs() -> None:
+    """Spec invariant §4.5: for every predicate class,
+    `typed + unsupported = raw` always."""
+    r = _call(
+        holds=[
+            "holds(a,mechaber)",  # OK
+            "holds(b(c,d),rema)",  # OK
+            "holds( malformed ,x)",  # fail
+        ],
+        holds_via=[
+            "holds_via(asserted,a,mechaber)",  # OK
+            "holds_via(bogus_origin,a,mechaber)",  # fail
+        ],
+        derives=[
+            "derives(mechaber,foo)",  # no-rule-with-scope-in-world (empty rules)
+        ],
+        safek=[
+            "safek(k,w,a,s,c)",  # OK
+            "safek(k,w,a,s)",  # fail (arity)
+        ],
+    )
+    for pc in ("holds", "holds_via", "derives", "safek"):
+        cc = r["normalization_counts"][pc]
+        assert cc["typed"] + cc["unsupported"] == cc["raw"], f"count violation on {pc}: {cc}"
+
+
+# --- unsupported-atom provenance --------------------------------------------
+
+
+def test_unsupported_atom_carries_scenario_and_class_context() -> None:
+    r = _call(
+        scenario_id="yd-87-3-pos-mechaber",
+        scenario_world="mechaber",
+        holds=["garbled( )"],
+    )
+    assert len(r["normalization_unsupported"]) == 1
+    u = r["normalization_unsupported"][0]
+    assert u["scenario_id"] == "yd-87-3-pos-mechaber"
+    assert u["world"] == "mechaber"
+    assert u["predicate_class"] == "holds"
+    assert u["raw"] == "garbled( )"
+    assert u["reason"] == "grammar"
