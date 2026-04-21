@@ -146,6 +146,41 @@ def _check_cross_reference(
                 f"lean→ledger mismatch: Lean claim_id '{r['claim_id']}' has no ledger entry"
             )
 
+    # (2b) Exact (claim_id, formal_target) pairing.
+    #
+    # Review 2026-04-21 step 4 follow-up: it is not enough for the
+    # target and the claim_id to each exist SOMEWHERE in the ledger —
+    # they must be attached to each other. A Lean row that emits
+    # (claim_id=A, formal_target=T) when the ledger has id=A with
+    # formal_target=T' is a silent rename that count-only checks miss.
+    # We reproduced the exact drift shape for the retired
+    # `paper.sec5.provenance` row; this check is the regression guard.
+    ledger_by_id = {e["id"]: e for e in ledger}
+    for r in lean_rows:
+        cid = r["claim_id"]
+        rtarget = r.get("formal_target") or ""
+        e = ledger_by_id.get(cid)
+        if e is None:
+            continue  # caught by (2) above
+        ltarget = e.get("formal_target") or ""
+        if rtarget != ltarget:
+            errs.append(
+                f"seed/ledger target drift on '{cid}': Lean row emits "
+                f"formal_target={rtarget!r} but ledger entry declares "
+                f"formal_target={ltarget!r}. Either update the Audit.lean "
+                f"seed or the ledger entry so they name the same target."
+            )
+        # Lean-side status must also match the ledger for exact pairing:
+        # if the ledger row was marked `refuted` with empty target but
+        # a stale seed still emits `underspecified` for the same
+        # claim_id, that is the same drift class.
+        if r.get("status") and r["status"] != e.get("status"):
+            errs.append(
+                f"seed/ledger status drift on '{cid}': Lean row emits "
+                f"status={r['status']!r} but ledger declares "
+                f"status={e.get('status')!r}."
+            )
+
     # (3a) proved → sorry_reached must be false.
     # (3b) proved → axioms_used must be empty (zero-axiom contract,
     # review 2026-04-21). The Lean side now emits real axiom lists via
@@ -182,6 +217,60 @@ def _check_cross_reference(
             errs.append(
                 f"status disagreement on '{e['id']}': ledger says {e['status']!r}, "
                 f"Lean summary says {lr['status']!r}"
+            )
+
+    # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
+    #
+    # Review 2026-04-21 step 4 follow-up (Finding 1): the Lean theorem
+    # `bridge.worldgraph.acyclic_at_snapshot` is CONDITIONAL —
+    #     descentHolds s = true → isAcyclic (ofSnapshot s)
+    # Marking it `proved` in the audit report without verifying the
+    # hypothesis on the concrete snapshot would let a snapshot with
+    # level-violating edges silently satisfy the acyclicity claim.
+    #
+    # For every edge `(child → parent)`, the Python extractor's
+    # `level_assignment` must satisfy `level parent < level child`.
+    # The Lean bridge re-proves this decidably in `descentHolds_imp`;
+    # the audit re-runs the same check here so the strict gate cannot
+    # emit the theorem row as usable without the hypothesis.
+    if snapshot is not None:
+        level_rows = snapshot.get("level_assignment") or []
+        edges = snapshot.get("edges") or []
+        level_of = {row.get("world", ""): int(row.get("level", 0)) for row in level_rows}
+        worlds_in_edges = {str(e.get("child", "")) for e in edges} | {
+            str(e.get("parent", "")) for e in edges
+        }
+        missing_level = sorted(w for w in worlds_in_edges if w and w not in level_of)
+        if missing_level:
+            errs.append(
+                f"snapshot descent: {len(missing_level)} world(s) in edges have no "
+                f"`level_assignment` entry: {missing_level}. The bridge theorem "
+                f"`snapshot_yields_acyclic_graph` requires a level for every "
+                f"endpoint of every edge."
+            )
+        violations = []
+        for ed in edges:
+            child = str(ed.get("child", ""))
+            parent = str(ed.get("parent", ""))
+            if child not in level_of or parent not in level_of:
+                continue  # already flagged above
+            if not (level_of[parent] < level_of[child]):
+                violations.append(
+                    f"edge child={child} parent={parent} "
+                    f"child_level={level_of[child]} parent_level={level_of[parent]}"
+                )
+        if violations:
+            capped = violations[:10]
+            more = f" (and {len(violations) - 10} more)" if len(violations) > 10 else ""
+            errs.append(
+                "snapshot descent: {n} edge(s) violate `level parent < level child`; "
+                "the Lean theorem `bridge.worldgraph.acyclic_at_snapshot` has hypothesis "
+                "`descentHolds s = true` which FAILS on this snapshot, so marking the "
+                "row as usable would be a silent lie. Violations:\n  {rows}{more}".format(
+                    n=len(violations),
+                    rows="\n  ".join(capped),
+                    more=more,
+                )
             )
 
     # (5) Unsupported snapshot entries must be acknowledged by the ledger.

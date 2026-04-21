@@ -341,3 +341,184 @@ def test_intact_catalog_passes_all_integrity_checks() -> None:
     assert not integrity_errs, (
         f"intact catalog should not trigger integrity errors; got: {integrity_errs}"
     )
+
+
+# --- Seed/ledger (claim_id, formal_target) drift gate (review 2026-04-21
+# step 4 follow-up Finding 2) --------------------------------------------
+
+
+def _mk_ok_level_snapshot() -> dict:
+    """Minimal snapshot with a level_assignment + edges that satisfy
+    descent. Used by the seed/ledger drift tests so the descent-check
+    (Finding 1 gate) doesn't fire and mask the drift error."""
+    return {
+        "unsupported": [],
+        "level_assignment": [],
+        "edges": [],
+    }
+
+
+def test_seed_ledger_target_drift_trips_strict_gate() -> None:
+    """Regression for the exact drift shape that slipped through step 4:
+    Lean seed emits (claim_id=X, formal_target=T_lean) but the ledger
+    entry for id=X has formal_target=T_ledger with T_lean != T_ledger.
+    Count-only checks miss this; the pairing check must catch it."""
+    ledger = [
+        {
+            "id": "paper.sec5.provenance",
+            "source_form": "x",
+            "source_ref": "x",
+            "formal_target": "",
+            "classes": [],
+            "status": "refuted",
+            "repair_note": "",
+        }
+    ]
+    lean_rows = [
+        {
+            "claim_id": "paper.sec5.provenance",
+            "formal_target": "Mistaber.Model.ProvLayer.provenance_three_layers",
+            "status": "underspecified",
+            "axioms_used": [],
+            "sorry_reached": False,
+        }
+    ]
+    errs = _check_cross_reference(ledger, lean_rows, _mk_ok_level_snapshot())
+    drift_errs = [e for e in errs if "seed/ledger target drift" in e]
+    assert drift_errs, (
+        f"expected a seed/ledger target drift error for the post-split "
+        f"provenance shape; got: {errs}"
+    )
+    assert any("paper.sec5.provenance" in e for e in drift_errs), (
+        f"drift error should cite the drifting claim id; got: {drift_errs}"
+    )
+
+
+def test_seed_ledger_status_drift_trips_strict_gate() -> None:
+    """The seed's status must also agree with the ledger for the same
+    claim_id. A stale `underspecified` seed emitted against a refuted
+    ledger row is the same drift class."""
+    ledger = [
+        {
+            "id": "claim.x",
+            "source_form": "x",
+            "source_ref": "x",
+            "formal_target": "Mistaber.Fake.thm",
+            "classes": [],
+            "status": "refuted",
+            "repair_note": "",
+        }
+    ]
+    lean_rows = [
+        {
+            "claim_id": "claim.x",
+            "formal_target": "Mistaber.Fake.thm",
+            "status": "underspecified",
+            "axioms_used": [],
+            "sorry_reached": False,
+        }
+    ]
+    errs = _check_cross_reference(ledger, lean_rows, _mk_ok_level_snapshot())
+    drift_errs = [e for e in errs if "seed/ledger status drift" in e]
+    assert drift_errs, f"expected a seed/ledger status drift error; got: {errs}"
+
+
+def test_seed_ledger_exact_pairing_passes_when_consistent() -> None:
+    """Mirror: when (claim_id, formal_target, status) agree on both
+    sides, the pairing check must not fire."""
+    ledger = [
+        {
+            "id": "claim.x",
+            "source_form": "x",
+            "source_ref": "x",
+            "formal_target": "Mistaber.Fake.thm",
+            "classes": [],
+            "status": "proved",
+            "repair_note": "",
+        }
+    ]
+    lean_rows = [
+        {
+            "claim_id": "claim.x",
+            "formal_target": "Mistaber.Fake.thm",
+            "status": "proved",
+            "axioms_used": [],
+            "sorry_reached": False,
+        }
+    ]
+    errs = _check_cross_reference(ledger, lean_rows, _mk_ok_level_snapshot())
+    drift_errs = [e for e in errs if "seed/ledger" in e and "drift" in e]
+    assert not drift_errs, f"consistent pairing must not trigger drift error; got: {drift_errs}"
+
+
+# --- Snapshot-descent gate (review 2026-04-21 step 4 follow-up Finding 1) ---
+
+
+def test_snapshot_descent_violation_trips_strict_gate() -> None:
+    """Regression for Finding 1: the Lean bridge theorem
+    `snapshot_yields_acyclic_graph` is CONDITIONAL on
+    `descentHolds s = true`. If the snapshot's level_assignment has
+    any `level parent >= level child` edge, the hypothesis fails and
+    the strict gate must refuse to certify the bridge claim as usable."""
+    ledger: list[dict] = []
+    lean_rows: list[dict] = []
+    snapshot = {
+        "unsupported": [],
+        "level_assignment": [
+            {"world": "base", "level": 0},
+            {"world": "mechaber", "level": 0},
+        ],
+        "edges": [
+            {"child": "mechaber", "parent": "base"},
+        ],
+    }
+    errs = _check_cross_reference(ledger, lean_rows, snapshot)
+    descent_errs = [e for e in errs if "snapshot descent" in e]
+    assert descent_errs, (
+        f"expected a snapshot-descent error when an edge violates "
+        f"`level parent < level child`; got: {errs}"
+    )
+
+
+def test_snapshot_descent_missing_level_trips_strict_gate() -> None:
+    """A world appearing on an edge but absent from `level_assignment`
+    means `levelOf` defaults to 0 in the Lean bridge, which can silently
+    satisfy descent against another world whose level is 0. Audit must
+    surface the missing-level case explicitly."""
+    ledger: list[dict] = []
+    lean_rows: list[dict] = []
+    snapshot = {
+        "unsupported": [],
+        "level_assignment": [
+            {"world": "base", "level": 0},
+        ],
+        "edges": [
+            {"child": "mechaber", "parent": "base"},
+        ],
+    }
+    errs = _check_cross_reference(ledger, lean_rows, snapshot)
+    missing_errs = [e for e in errs if "snapshot descent" in e and "no `level_assignment`" in e]
+    assert missing_errs, f"expected missing-level error; got: {errs}"
+
+
+def test_snapshot_descent_valid_passes() -> None:
+    """Mirror: a snapshot whose level_assignment satisfies descent on
+    every edge must not trigger the descent check."""
+    ledger: list[dict] = []
+    lean_rows: list[dict] = []
+    snapshot = {
+        "unsupported": [],
+        "level_assignment": [
+            {"world": "base", "level": 0},
+            {"world": "mechaber", "level": 1},
+            {"world": "rema", "level": 2},
+        ],
+        "edges": [
+            {"child": "mechaber", "parent": "base"},
+            {"child": "rema", "parent": "mechaber"},
+            {"child": "rema", "parent": "base"},
+        ],
+    }
+    errs = _check_cross_reference(ledger, lean_rows, snapshot)
+    descent_errs = [e for e in errs if "snapshot descent" in e]
+    assert not descent_errs, f"valid descent must not trigger; got: {descent_errs}"
