@@ -669,7 +669,21 @@ The validator is read-only. You are the only writer to source code.
 - [ ] ALL artifacts from `.mistaber-artifacts/` copied to `mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/`
 - [ ] Archive directory contains: corpus-report, corpus-sources, corpus-chain, encoding-report, validation-report, review-package, encoding-decisions, and tests/
 - [ ] `.mistaber-artifacts` added to `.gitignore`
-- [ ] Corpus manifest updated
+
+### Source preservation (MANDATORY — session is NOT complete otherwise)
+A session is considered truly complete **only** when ALL three of these have been
+committed together. The `.mistaber-artifacts/` copy alone does not count — those
+are transient; real reproducibility lives in the three locations below.
+- [ ] **dsl/corpus** — the per-seif `.hll` source lives at
+  `mistaber/dsl/corpus/yd_{siman}/seif_{seif}.hll` (or siman-scoped equivalent)
+  and is staged. This is the regenerable source of truth.
+- [ ] **corpus archive** — every artifact from `.mistaber-artifacts/` is present
+  under `mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/` (the permanent
+  human-readable archive).
+- [ ] **corpus-manifest.yaml** — `mistaber/corpus/corpus-manifest.yaml` carries
+  a row for `{siman}:{seif}` with: status, commit hash, archive path, reviewer,
+  completion date, and rule/world counts. Row is staged in the same commit as
+  the source/ontology/archive files.
 
 ### Git Operations
 - [ ] DSL build (`python -m mistaber.dsl.build`) ran successfully before staging

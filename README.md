@@ -77,7 +77,8 @@ print(result["atoms"][:3])
 `mistaber-skills` provides an assisted halacha-encoding workflow with checkpoints and review gates.
 
 ```bash
-claude plugins add ./mistaber-skills
+# from the repo root
+claude plugins add ./marketplace/plugins/mistaber-skills
 ```
 
 ### Dashboard
@@ -104,6 +105,26 @@ Please review:
 
 Contributions should include tests and maintainers will review API and ontology consistency before merge.
 
-## License
+## Further reading
 
-Apache-2.0, see [LICENSE](LICENSE).
+- Website: <https://mistaber.ai/>
+- Academic paper: [`paper/main.pdf`](paper/main.pdf) — formal background on multi-world halachic encoding.
+- [`CLAUDE.md`](CLAUDE.md) — the project charter that every AI agent and human contributor follows.
+- [`docs/human-reviewer-checklist.md`](docs/human-reviewer-checklist.md) — per-phase human reviewer checklist (RU version also shipped).
+- [`docs/release-readiness-audit.md`](docs/release-readiness-audit.md) — release-readiness findings and remediation worklist.
+
+## How to cite
+
+If you use Mistaber in academic work, see [`CITATION.cff`](CITATION.cff) for the canonical BibTeX. A copy of the paper is in `paper/main.pdf`.
+
+## Attribution
+
+Mistaber uses Hebrew halachic source text fetched via [Sefaria](https://www.sefaria.org/)'s public MCP server and public API. Classical rabbinic texts are in the public domain; modern English translations on Sefaria are licensed per-translation (see each corpus-sources YAML for the specific translation version). All direct HTTP access to Sefaria is forbidden by repo policy — see [`CLAUDE.md`](CLAUDE.md) and the `sefaria-guard` hook.
+
+Third-party dependencies ship under their own licenses — see [`NOTICE`](NOTICE) for the full list.
+
+## License & trademark
+
+Code and tooling are licensed under Apache-2.0 — see [LICENSE](LICENSE).
+
+The "Mistaber" name and the mem-tav (מ) logo are **not** part of the Apache-2.0 grant. See [TRADEMARK.md](TRADEMARK.md) for name-use policy.

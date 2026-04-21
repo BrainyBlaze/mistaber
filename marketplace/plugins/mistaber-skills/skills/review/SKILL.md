@@ -550,6 +550,19 @@ The validator is read-only. You are the only writer to source code.
 - [ ] No unresolved questions remain
 - [ ] All open questions documented or resolved
 
+### Session-completion readiness (preview for commit phase)
+Review is the last gate before the commit phase locks the work in. Preview the
+three "session-truly-complete" requirements here, so reviewers catch gaps early:
+- [ ] The DSL source path (`mistaber/dsl/corpus/yd_{siman}/seif_{seif}.hll` or
+  the siman-scoped equivalent) exists and matches the validation-phase artifact.
+  If it doesn't, the encoding can't be regenerated — BLOCK the phase transition.
+- [ ] The intended archive path (`mistaber/corpus/yoreh_deah/siman_{siman}/seif_{seif}/`)
+  is reachable from the review package (plan to archive there in commit phase).
+- [ ] `mistaber/corpus/corpus-manifest.yaml` is planned to receive a row for
+  `{siman}:{seif}` during the commit phase. Flag to the reviewer that *without
+  a manifest update in the commit phase, the session will NOT be considered
+  truly complete*, regardless of what else lands.
+
 ### Dashboard Verification
 - [ ] Notes have entries covering each review component
 - [ ] At least 5 notes logged during this phase

@@ -1,30 +1,40 @@
 # Code of Conduct
 
-## Our Commitment
+## Our adopted standard
 
-We are committed to providing a welcoming and respectful environment for everyone contributing to Mistaber, regardless of background or experience level.
+This project adopts the **Contributor Covenant, version 2.1**, as its Code of
+Conduct. The canonical text lives at
+<https://www.contributor-covenant.org/version/2/1/code_of_conduct/> and is
+incorporated by reference.
 
-## Expected Behavior
-
-- **Be respectful** — Treat all community members with courtesy and consideration
-- **Be constructive** — Provide helpful feedback focused on improving the project
-- **Be collaborative** — Work together to resolve disagreements and find solutions
-- **Be inclusive** — Welcome newcomers and help them participate
-- **Be professional** — Focus discussions on technical matters and project goals
+Translations are available at
+<https://www.contributor-covenant.org/translations/>.
 
 ## Scope
 
-This Code of Conduct applies to all project spaces, including:
-- GitHub issues and pull requests
-- Project discussions and forums
-- Any other communication channels related to Mistaber
+The Code of Conduct applies to all project spaces, including GitHub issues,
+pull requests, discussions, code review comments, the Mistaber dashboard,
+and any other communication channels maintained by the project. It also
+applies when an individual is officially representing the project in public
+spaces.
 
-## Enforcement
+## Enforcement contact
 
-Project maintainers are responsible for clarifying standards and taking appropriate action in response to unacceptable behavior.
+Reports of abusive, harassing, or otherwise unacceptable behavior may be
+submitted to the project maintainers at **levi@brainyblaze.com**.
 
-Instances of behavior that violates this Code of Conduct may be reported to the project team at **levi@brainyblaze.com**. All reports will be reviewed and handled with discretion.
+All complaints will be reviewed and investigated promptly and fairly. The
+project team is obligated to respect the privacy and security of the
+reporter of any incident.
+
+## Enforcement process
+
+Project maintainers who do not follow or enforce the Code of Conduct in
+good faith may face temporary or permanent repercussions as determined by
+other members of the project's leadership.
 
 ## Attribution
 
-This Code of Conduct is adapted from common open source community standards.
+This document adopts the Contributor Covenant, version 2.1, available at
+<https://www.contributor-covenant.org/version/2/1/code_of_conduct/>. The
+Contributor Covenant is itself licensed CC-BY-4.0.
