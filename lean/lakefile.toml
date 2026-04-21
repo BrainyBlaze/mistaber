@@ -1,0 +1,27 @@
+# Mistaber Lean formalization + audit spine.
+#
+# Convention: every theorem declared here starts life with `sorry` and its
+# corresponding ledger status is one of {blocked-by-bridge, underspecified,
+# deferred}. The scripts/audit_axioms.sh helper enforces that a ledger
+# claim marked `proved` has no reachable `sorryAx` axiom in its Lean
+# declaration. See lean/claims/ledger.yaml and docs/superpowers/specs/
+# 2026-04-21-lean-formalization-and-validation-design.md.
+
+name = "Mistaber"
+defaultTargets = ["Mistaber"]
+
+# Keep dependency surface minimal: stdlib only, no mathlib. The audit spine
+# does not need algebra/topology; what it needs is Lean JSON parsing (core)
+# and decidable propositions on finite structures (core). If a future
+# milestone needs mathlib, it goes behind a separate library target so the
+# baseline build stays fast.
+
+[[lean_lib]]
+name = "Mistaber"
+roots = ["Mistaber"]
+
+[[lean_exe]]
+name = "MistaberAudit"
+root = "Audit"
+# Produces the machine-readable audit artifact consumed by
+# tools/lean_audit/generate_report.py.
