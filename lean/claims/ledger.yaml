@@ -6,6 +6,50 @@
 # yet). Status is one of:
 #   proved | refuted | underspecified | artifact-mismatch | blocked-by-bridge | deferred
 #
+# Status vocabulary (review 2026-04-21 step 5 — canonical definitions):
+#
+#   proved              — Lean target exists, is axiom-free, and
+#                         discharges the source_form exactly OR the
+#                         repair_note explains the narrowing.
+#                         Audit-gate: #print axioms returns [] AND
+#                         `axioms_used` in lean_summary.json is [].
+#
+#   refuted             — Used for TWO cases, distinguished by
+#                         repair_note:
+#                         (a) the source_form is empirically falsified
+#                             (a counterexample exists), OR
+#                         (b) the source_form is a composite claim
+#                             retired in favor of a split — the
+#                             `formal_target` MUST be empty and the
+#                             repair_note MUST name the sub-claim
+#                             rows that replaced it.
+#                         Both cases share semantics: the row is no
+#                         longer an active obligation, and any seed
+#                         in Audit.lean is stale.
+#
+#   underspecified      — Source_form lacks a Lean target with
+#                         content (either no target, or a `True`/
+#                         trivially-destructured body). Must NEVER
+#                         ship at status `proved` — that would be
+#                         silent weakening.
+#
+#   artifact-mismatch   — The source_form references ontology
+#                         artifacts (rule IDs, world names, etc.)
+#                         that the reflected snapshot does not carry
+#                         in the expected shape. Repair happens at
+#                         the extractor or the ontology.
+#
+#   blocked-by-bridge   — A bridge theorem connecting the abstract
+#                         Lean model to the reflected snapshot is
+#                         required. Repair_note MUST state
+#                         concretely what artifact or theorem shape
+#                         is missing.
+#
+#   deferred            — Claim is out of scope for the current
+#                         milestone. Repair_note MUST cite the spec
+#                         section that defers it and the milestone
+#                         that would pick it up.
+#
 # If `formal_target` differs in meaning from `source_form`, `repair_note`
 # MUST explain how. This is the "no silent weakening" invariant.
 
@@ -294,27 +338,31 @@ entries:
             blocked-by-bridge.
         (c) `paper.sec5.provenance.derivation_preserves_source` —
             blocked-by-bridge.
-      The old `provenance_three_layers` target remains as an
-      architectural marker (ledger row
-      `model.provenance.three_layers_separation`) that the codebase
-      carries three distinct provenance layer types.
+      The old `provenance_three_layers` target has been removed
+      (review 2026-04-21 step 5) — layer separation is a type-level
+      guarantee, not a theorem. See the retired ledger row
+      `model.provenance.three_layers_separation` for details.
 
   - id: model.provenance.three_layers_separation
     source_form: >-
       "Provenance claims must be asserted at three distinct layers
       (rules, inheritance, derivation), not collapsed into one."
     source_ref: paper/sections/05-formal-properties.tex
-    formal_target: Mistaber.Model.ProvLayer.provenance_three_layers
+    formal_target: ""
     classes: [definition, invariant]
-    status: underspecified
+    status: refuted
     repair_note: >-
-      2026-04-21 step 4. The target carries a trivial body (`True` for
-      all three layer types). The layer separation IS content-bearing
-      at the type level — three distinct `Lean.Type`s exist — but the
-      `theorem provenance_three_layers` body itself is vacuous. Kept
-      as an architectural marker rather than `proved` to avoid silent
-      weakening. Graduates to proved only once one of the three sub-
-      claims (see split below) has its bridge theorem.
+      RETIRED 2026-04-21 step 5. The layer separation IS content-bearing
+      — `ProvLayer`, `KripkeLayer`, and `DerivLayer` are three distinct
+      Lean `Type`s — but that is a type-checker guarantee, not a
+      theorem. The previous target
+      `Mistaber.Model.ProvLayer.provenance_three_layers` was a `True`-
+      body placeholder that added no content beyond naming the split,
+      so it has been removed from the Lean code and deseeded from
+      Audit.lean. Real Layer-2 / Layer-3 claims continue to be tracked
+      under `paper.sec5.provenance.inheritance_preserves_source` and
+      `paper.sec5.provenance.derivation_preserves_source`, both
+      `blocked-by-bridge` until a provenance bridge module is opened.
 
   - id: model.provenance.rule_source_completeness_decidable
     source_form: >-

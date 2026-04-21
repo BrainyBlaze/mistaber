@@ -78,33 +78,26 @@ instance decEveryRuleHasMakor (layer : ProvLayer) :
   -- `∀ r ∈ list, _` is decidable via `List.decidableBAll`.
   exact inferInstance
 
-/-- Layer 2: inheritance preserves source chain. If a proposition is
-inherited from a parent in a KripkeLayer, the source chain at the child
-is `parent_chain ∪ {edge}`. Spec §9.5 repair: this is what the paper
-should be saying about inheritance, but it is stronger than "every rule
-has a makor" and requires a Kripke layer in scope.
-
-Stated as `True` for now; the real statement lives with the bridge. -/
-def inheritancePreservesProvenance (_kl : KripkeLayer) (_pl : ProvLayer) : Prop := True
-
-/-- Layer 3: derivation preserves source chain. If `derives w c`, then
-the derivation witness carries a chain of `makor` entries reaching
-Torah or Rabbinic axioms. Ledger target:
-`model.provenance.derivation_source_preservation`. Status:
-`blocked-by-bridge`. -/
-def derivationPreservesProvenance (_dl : DerivLayer) (_pl : ProvLayer) : Prop := True
-
 /-!
-### Theorems (statements only — no fabrication)
+### On the retired `True`-body declarations
+
+Layer-2 and Layer-3 provenance preservation (inheritance, derivation)
+were previously carried as `def _ : Prop := True` placeholders plus a
+`theorem provenance_three_layers : True` marker. Review 2026-04-21
+step 5 retired all three: they added no content beyond naming the
+layer split, and a vacuous `True` body in a `proved`-adjacent
+position is exactly the silent-weakening shape the ledger contract
+forbids. The layer split IS content-bearing — the fact that
+`ProvLayer`, `KripkeLayer`, and `DerivLayer` are three distinct Lean
+`Type`s is witnessed by the module structure itself — but that is a
+type-checker guarantee, not a theorem.
+
+The real Layer-2 and Layer-3 statements live in the ledger as
+`paper.sec5.provenance.inheritance_preserves_source` and
+`paper.sec5.provenance.derivation_preserves_source`, both
+`blocked-by-bridge`. When a provenance bridge module is opened, they
+will land there with genuine content.
 -/
-
-/-- Ledger target: `model.provenance.layer_split`.
-
-A trivial non-statement recording that provenance must be asserted at
-three different layers, not one. -/
-theorem provenance_three_layers :
-    ∀ (_kl : KripkeLayer) (_pl : ProvLayer) (_dl : DerivLayer), True :=
-  fun _ _ _ => trivial
 
 end ProvLayer
 
