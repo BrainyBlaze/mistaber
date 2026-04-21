@@ -55,8 +55,8 @@ def seeds : List Seed :=
   , ⟨"model.kripke.holds.inheritance_monotone",
       "Mistaber.Model.KripkeLayer.holds_inherited_mono",
       .«proved»⟩
-  , ⟨"paper.sec5.soundness.holds_traces_to_assertion",
-      "Mistaber.Model.KripkeLayer.holds_traces_to_assertion",
+  , ⟨"paper.sec5.soundness.holds_traces_to_assertion_or_endorsement",
+      "Mistaber.Model.KripkeLayer.holds_traces_to_assertion_or_endorsement",
       .«proved»⟩
   , ⟨"paper.sec5.completeness",
       "",

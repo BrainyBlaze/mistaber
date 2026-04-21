@@ -50,14 +50,21 @@ deriving Repr
 namespace KripkeLayer
 
 /-- `holds layer p w` = proposition `p` is true in world `w` in this
-Kripke layer. Defined as the smallest relation closed under:
+Kripke layer. Defined as the smallest relation closed under three
+distinct forms of support:
 
-  * direct assertion,
-  * inheritance via `reachable`,
-  * endorsement of a parent's proposition.
+  * direct assertion at `w`,
+  * inheritance via an accessibility edge from a parent that already
+    holds the proposition, licensed by an `endorse_inherit` endorsement,
+  * direct local support at `w` via an endorsement (milestone 4 F2).
 
-The precise closure semantics are the subject of ledger entry
-`model.kripke.holds.definition`. -/
+Milestone 4 (review 2026-04-21): the `endorsed` constructor was added
+to mirror the runtime rule
+  `holds(Prop, W) :- holds_via(endorsed, Prop, W).`
+in `mistaber/ontology/worlds/kripke_rules.lp`, which encodes
+endorsement as a DIRECT LOCAL SUPPORT at `W`, not as parent-mediated
+inheritance. Collapsing this onto the `inherited` constructor would
+be a semantic distortion — see spec §3.3. -/
 inductive holds : KripkeLayer → PropTerm → World → Prop
   /-- Directly asserted. -/
   | asserted  : ∀ (layer : KripkeLayer) (a : Assertion),
@@ -73,6 +80,16 @@ inductive holds : KripkeLayer → PropTerm → World → Prop
                 end_.mode = "endorse_inherit" →
                 holds layer p parent →
                 holds layer p child
+  /-- Direct local support at `w` via a matching endorsement record.
+  Milestone 4 F2: this is the abstract analogue of
+  `holds_via(endorsed, Prop, W)` in the ASP rule base. No
+  accessibility chain is required; the endorsement by itself
+  licenses `holds` locally at its own world. -/
+  | endorsed  : ∀ (layer : KripkeLayer) (p : PropTerm) (w : World)
+                  (end_ : Endorsement),
+                end_ ∈ layer.endorsements →
+                end_.world = w → end_.prop = p →
+                holds layer p w
 
 /-!
 ### Ledger targets
@@ -106,38 +123,68 @@ theorem holds_inherited_mono {layer : KripkeLayer}
   have _ := hend  -- membership currently unused here but recorded for reflection parity
   exact holds.inherited layer p e.child e.parent e end_ he rfl rfl hew hep hem hp
 
-/-- Ledger target: `paper.sec5.soundness.holds_traces_to_assertion`
-(REPAIR, review 2026-04-21 step 4).
+/-- Ledger target:
+`paper.sec5.soundness.holds_traces_to_assertion_or_endorsement`
+(SPLIT-REPAIR, review 2026-04-21 milestone 4 Phase C).
 
-Paper's `source_form` blurred `holds` and `derives` into one soundness
-claim. The honest abstract split records: every `holds` fact has an
-*assertion ancestor* — some `a ∈ layer.assertions` whose world is
-reachable from `w` along the accessibility edges. This is the real
-induction content of the `holds` inductive, not a cases-renaming of
-its constructors: the recursive `inherited` case *extracts* an explicit
-reachability chain step-by-step.
+Paper `source_form`: "every holds conclusion is justified by a chain
+of assertions / inheritances / endorsements".
 
-Axiom-free by structural induction on `holds`. The paper's original
-"soundness for derives" and the reflected-bridge soundness claim are
-separate ledger rows; only the Kripke-side inheritance soundness is
-provable abstractly here. -/
-theorem holds_traces_to_assertion
+Milestone 3 carried this under the name `holds_traces_to_assertion`
+with the conclusion
+    `∃ a ∈ assertions, a.prop = p ∧ reachable w a.world`.
+That statement was honest for the two-constructor `holds`
+(`asserted` + `inherited`): every `holds` fact chained back to an
+assertion. Milestone 4 adds the `endorsed` constructor (direct local
+support at `w` via an endorsement record), so an endorsed `holds`
+does not in general trace to any assertion — the endorsement is
+itself the witness. The previous theorem would be false under the
+extended inductive.
+
+Honest split: every `holds` fact traces either to an Assertion
+ancestor OR to an Endorsement at some reachable ancestor. Both
+disjuncts range over reachable-ancestor worlds; the asymmetry is
+in which list (assertions / endorsements) carries the witness.
+
+Proof: structural induction on `holds`.
+  * `asserted` — Or.inl at the assertion's world, refl reach.
+  * `inherited` — transport ih by one `reachable.step`; both
+    disjuncts preserve shape under the edge extension.
+  * `endorsed`  — Or.inr at the endorsement's world, refl reach.
+
+Axiom-free. The milestone-3 row `holds_traces_to_assertion` is
+retired (see ledger repair_note); no silent re-proof under the
+original narrower name. -/
+theorem holds_traces_to_assertion_or_endorsement
     {layer : KripkeLayer} {p : PropTerm} {w : World}
     (h : holds layer p w) :
-    ∃ a : Assertion, a ∈ layer.assertions ∧ a.prop = p ∧
-      WorldGraph.reachable layer.graph w a.world := by
+    (∃ a : Assertion, a ∈ layer.assertions ∧ a.prop = p ∧
+      WorldGraph.reachable layer.graph w a.world)
+    ∨
+    (∃ end_ : Endorsement, end_ ∈ layer.endorsements ∧ end_.prop = p ∧
+      WorldGraph.reachable layer.graph w end_.world) := by
   induction h with
   | asserted a ha =>
-    -- Goal after induction: `∃ a', a' ∈ ... ∧ a'.prop = a.prop ∧ reachable a.world a'.world`.
-    -- Take `a` itself as the witness; reachability is reflexive.
-    exact ⟨a, ha, rfl, WorldGraph.reachable.refl _⟩
+    -- `asserted` witnesses `holds` at `a.world` with `a.prop = p`.
+    -- Take the assertion itself as the Or.inl witness; refl reach.
+    exact Or.inl ⟨a, ha, rfl, WorldGraph.reachable.refl _⟩
   | inherited p' child parent e end_ he hc hp _ _ _ _ ih =>
-    -- `ih : ∃ a, a ∈ assertions ∧ a.prop = p' ∧ reachable parent a.world`.
-    -- Goal: `∃ a, a ∈ assertions ∧ a.prop = p' ∧ reachable child a.world`.
-    -- Chain by one step: `child --e--> parent --ih--> a.world`.
-    obtain ⟨a, ha, hap, hreach⟩ := ih
-    refine ⟨a, ha, hap, ?_⟩
-    exact WorldGraph.reachable.step ⟨e, he, hc, hp⟩ hreach
+    -- Extend ih's reach by one edge `child → parent`. Both Or
+    -- branches carry `reachable ... ancestor_world`, so the same
+    -- `reachable.step` closes either one.
+    match ih with
+    | Or.inl ⟨a, ha, hap, hreach⟩ =>
+      exact Or.inl
+        ⟨a, ha, hap, WorldGraph.reachable.step ⟨e, he, hc, hp⟩ hreach⟩
+    | Or.inr ⟨end0, hend0, hp0, hreach⟩ =>
+      exact Or.inr
+        ⟨end0, hend0, hp0, WorldGraph.reachable.step ⟨e, he, hc, hp⟩ hreach⟩
+  | endorsed _p _w end_ hend _hew hep =>
+    -- Direct local support — the endorsement itself witnesses
+    -- Or.inr. The asserted/inherited Or.inl branch has no
+    -- assertion ancestor to produce here, and that is by design:
+    -- endorsed holds do not trace through assertions.
+    exact Or.inr ⟨end_, hend, hep, by rw [_hew]; exact WorldGraph.reachable.refl _⟩
 
 end KripkeLayer
 
