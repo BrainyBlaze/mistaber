@@ -1,128 +1,154 @@
 /-
-`lake exe MistaberAudit` — entry point for the Lean-side audit step.
+`lake exe MistaberAudit` — Lean-side audit step.
 
-For this first spine we do the minimum that actually runs end to end:
+Per the zero-axiom contract (review 2026-04-21): every ledger row
+with status = `proved` MUST have an empty transitive-axiom set. This
+binary enforces that by:
 
-  1. attempt to load `lean/snapshot/snapshot.json` (may not exist yet),
-  2. enumerate the declared ledger targets we know about,
-  3. emit `lean/audit/lean_summary.json`.
+  1. importing the compiled `Mistaber` library,
+  2. for every known `(claim_id, formal_target, status)` triple,
+     walking the environment with `Lean.CollectAxioms.collect` to
+     find the transitive axiom dependencies,
+  3. emitting the result as `lean/audit/lean_summary.json`.
 
-Axiom walking (the honest `sorry`-hunter) will be added in a follow-up
-pass that uses `Lean.Environment` introspection. The first milestone
-exercises the plumbing; the sorry detection is ledger-side for now.
+The Python consolidator in `tools/lean_audit/generate_report.py`
+cross-checks the emitted `axioms_used` against the ledger and fails
+`--strict` if any `proved` row carries a non-empty list.
 -/
 
+import Lean
 import Mistaber
 import Mistaber.Report.Emit
+
+open Lean
 
 open Mistaber.Claims (ProofStatus)
 open Mistaber.Report
 
-/-- The static list of ledger targets the Lean side knows about. This
-table must stay in sync with `lean/claims/ledger.yaml` — the Python
-consolidator cross-checks. -/
-def seededRows : List Row :=
-  [ { claimId       := "model.worldGraph.finite"
-      formalTarget  := "Mistaber.Model.WorldGraph.worldGraph_finite"
-      -- Downgraded 2026-04-21 (review M2). The Lean theorem proves a
-      -- list-length tautology, not graph finiteness. Keep the Lean
-      -- target alive but reflect honest ledger status here.
-      status        := .«underspecified»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "model.worldGraph.acyclic_for_supported_fragment"
-      formalTarget  := "Mistaber.Model.WorldGraph.worldGraph_acyclic_for_supported_fragment"
-      status        := .«blockedByBridge»
-      axiomsUsed    := []
-      sorryReached  := true }
-  , { claimId       := "model.worldGraph.reachable.transitive"
-      formalTarget  := "Mistaber.Model.WorldGraph.reachable_trans"
-      status        := .«proved»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "model.kripke.holds.reflexivity_at_asserting_world"
-      formalTarget  := "Mistaber.Model.KripkeLayer.holds_of_asserted"
-      status        := .«proved»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "model.kripke.holds.inheritance_monotone"
-      formalTarget  := "Mistaber.Model.KripkeLayer.holds_inherited_mono"
-      status        := .«proved»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "paper.sec5.soundness"
-      formalTarget  := "Mistaber.Model.KripkeLayer.kripke_soundness_abstract"
-      status        := .«underspecified»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "paper.sec5.completeness"
-      formalTarget  := ""
-      status        := .«blockedByBridge»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "model.rules.activation.disjoint_from_holds"
-      formalTarget  := "Mistaber.Model.RuleLayer.activation_is_not_holds"
-      status        := .«proved»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "model.derives.distinct_from_holds"
-      formalTarget  := "Mistaber.Model.DerivLayer.derives_codomain_differs"
-      status        := .«proved»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "model.safek.integrity.no_permission_under_unresolved"
-      formalTarget  := "Mistaber.Model.SafekLayer.no_permitted_conclusion_under_unresolved_safek"
-      status        := .«blockedByBridge»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "paper.sec5.provenance"
-      formalTarget  := "Mistaber.Model.ProvLayer.provenance_three_layers"
-      status        := .«underspecified»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "bridge.worldgraph.acyclic_at_snapshot"
-      formalTarget  := "Mistaber.Bridge.snapshot_yields_acyclic_graph"
-      status        := .«blockedByBridge»
-      axiomsUsed    := []
-      sorryReached  := true }
-  , { claimId       := "bridge.kripke.evaluator_agrees"
-      formalTarget  := "Mistaber.Bridge.reflected_holds_agrees_with_abstract"
-      status        := .«blockedByBridge»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "bridge.rules.activation_decidable"
-      formalTarget  := "Mistaber.Bridge.activation_decidable_on_reflected"
-      status        := .«blockedByBridge»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "bridge.safek.no_permission_under_unresolved_reflected"
-      formalTarget  := "Mistaber.Bridge.no_permitted_under_unresolved_reflected"
-      status        := .«blockedByBridge»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "bridge.grounded.accessible_lift_definitional"
-      formalTarget  := "Mistaber.Bridge.grounded_edges_lift_definitional"
-      status        := .«proved»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "bridge.grounded.accessible_agrees_with_edges"
-      formalTarget  := ""
-      status        := .«blockedByBridge»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "bridge.grounded.active_in_world_iff_preimage"
-      formalTarget  := "Mistaber.Bridge.grounded_active_member_iff"
-      status        := .«proved»
-      axiomsUsed    := []
-      sorryReached  := false }
-  , { claimId       := "bridge.grounded.unavailable_acknowledged"
-      formalTarget  := "Mistaber.Bridge.grounded_unavailable_lists_empty"
-      status        := .«proved»
-      axiomsUsed    := []
-      sorryReached  := false } ]
+/-- One ledger-to-Lean seed: `(claim_id, formal_target, status)`.
+`formal_target` is the fully-qualified Lean declaration name; an
+empty string means the ledger row has no Lean side yet. -/
+structure Seed where
+  claimId      : String
+  formalTarget : String
+  status       : ProofStatus
+
+def seeds : List Seed :=
+  [ ⟨"model.worldGraph.finite",
+      "Mistaber.Model.WorldGraph.worldGraph_finite",
+      .«underspecified»⟩
+  , ⟨"model.worldGraph.acyclic_for_supported_fragment",
+      "Mistaber.Model.WorldGraph.worldGraph_acyclic_for_supported_fragment",
+      .«blockedByBridge»⟩
+  , ⟨"model.worldGraph.reachable.transitive",
+      "Mistaber.Model.WorldGraph.reachable_trans",
+      .«proved»⟩
+  , ⟨"model.kripke.holds.reflexivity_at_asserting_world",
+      "Mistaber.Model.KripkeLayer.holds_of_asserted",
+      .«proved»⟩
+  , ⟨"model.kripke.holds.inheritance_monotone",
+      "Mistaber.Model.KripkeLayer.holds_inherited_mono",
+      .«proved»⟩
+  , ⟨"paper.sec5.soundness",
+      "Mistaber.Model.KripkeLayer.kripke_soundness_abstract",
+      .«underspecified»⟩
+  , ⟨"paper.sec5.completeness",
+      "",
+      .«blockedByBridge»⟩
+  , ⟨"model.rules.activation.disjoint_from_holds",
+      "Mistaber.Model.RuleLayer.activation_is_not_holds",
+      .«proved»⟩
+  , ⟨"model.derives.distinct_from_holds",
+      "Mistaber.Model.DerivLayer.derives_codomain_differs",
+      .«proved»⟩
+  , ⟨"model.safek.integrity.no_permission_under_unresolved",
+      "Mistaber.Model.SafekLayer.no_permitted_conclusion_under_unresolved_safek",
+      .«blockedByBridge»⟩
+  , ⟨"paper.sec5.provenance",
+      "Mistaber.Model.ProvLayer.provenance_three_layers",
+      .«underspecified»⟩
+  , ⟨"bridge.worldgraph.acyclic_at_snapshot",
+      "Mistaber.Bridge.snapshot_yields_acyclic_graph",
+      .«blockedByBridge»⟩
+  , ⟨"bridge.kripke.evaluator_agrees",
+      "Mistaber.Bridge.reflected_holds_agrees_with_abstract",
+      .«blockedByBridge»⟩
+  , ⟨"bridge.rules.activation_decidable",
+      "Mistaber.Bridge.activation_decidable_on_reflected",
+      .«blockedByBridge»⟩
+  , ⟨"bridge.safek.no_permission_under_unresolved_reflected",
+      "Mistaber.Bridge.no_permitted_under_unresolved_reflected",
+      .«blockedByBridge»⟩
+  , ⟨"bridge.grounded.accessible_lift_definitional",
+      "Mistaber.Bridge.grounded_edges_lift_definitional",
+      .«proved»⟩
+  , ⟨"bridge.grounded.accessible_agrees_with_edges",
+      "",
+      .«blockedByBridge»⟩
+  , ⟨"bridge.grounded.active_in_world_iff_preimage",
+      "Mistaber.Bridge.grounded_active_member_iff",
+      .«proved»⟩
+  , ⟨"bridge.grounded.unavailable_acknowledged",
+      "Mistaber.Bridge.grounded_unavailable_lists_empty",
+      .«proved»⟩ ]
+
+/-- The set of "trusted kernel axioms" that even a zero-axiom proof
+may depend on. Today we enforce the strictest interpretation: no
+axioms at all for `proved` rows. Anything listed here would be
+*tolerated*, but for now the tolerated set is empty and we rely on
+Lean 4's kernel-proper rules (Eq.refl, Quot constructors, and
+pattern-matcher compilation) which are not surfaced by
+`CollectAxioms`. -/
+def trustedKernelAxioms : List Name := []
+
+/-- Build a Row for one seed by looking up its target in the current
+`CoreM` environment. -/
+def rowOfSeed (s : Seed) : CoreM Row := do
+  if s.formalTarget.isEmpty then
+    return { claimId       := s.claimId
+             formalTarget  := ""
+             status        := s.status
+             axiomsUsed    := []
+             sorryReached  := false }
+  let targetName := s.formalTarget.toName
+  let env ← getEnv
+  if !env.contains targetName then
+    return { claimId       := s.claimId
+             formalTarget  := s.formalTarget
+             status        := s.status
+             axiomsUsed    := ["<target-not-found>"]
+             sorryReached  := true }
+  let axs ← Lean.collectAxioms targetName
+  let axNames := axs.toList.map fun n => n.toString
+  -- `sorry` shows up in the axiom list as `sorryAx`.
+  let sorryReached := axNames.any fun s => s = "sorryAx"
+  return { claimId       := s.claimId
+           formalTarget  := s.formalTarget
+           status        := s.status
+           axiomsUsed    := axNames
+           sorryReached  := sorryReached }
+
+/-- Run the full seed walk inside CoreM. -/
+def collectRows : CoreM (List Row) :=
+  seeds.mapM rowOfSeed
 
 def main : IO Unit := do
+  -- Import the compiled Mistaber library and set up a CoreM context
+  -- so `collectAxioms` can walk the environment. Standard pattern for
+  -- introspection binaries.
+  Lean.initSearchPath (← Lean.findSysroot)
+  let env ← Lean.importModules #[{ module := `Mistaber }] (opts := {}) (trustLevel := 1024)
+  let ctx : Core.Context := { fileName := "<audit>", fileMap := default }
+  let coreState : Core.State := { env := env }
+  let (rows, _) ← collectRows.toIO ctx coreState
   let outPath : System.FilePath := "audit/lean_summary.json"
   IO.FS.createDirAll (outPath.parent.getD ".")
-  emit outPath seededRows
-  IO.println s!"wrote {outPath} with {seededRows.length} rows"
+  emit outPath rows
+  IO.println s!"wrote {outPath} with {rows.length} rows"
+  -- Summary block so the runner logs tell you at a glance whether
+  -- anything is wrong before the Python side even runs.
+  let proved := rows.filter fun r => r.status.toString = "proved"
+  let bad := proved.filter fun r => !r.axiomsUsed.isEmpty
+  IO.println s!"proved rows: {proved.length}, with non-empty axiomsUsed: {bad.length}"
+  for r in bad do
+    IO.println s!"  ! {r.claimId} ({r.formalTarget}) — axioms: {r.axiomsUsed}"
