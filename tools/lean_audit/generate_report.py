@@ -146,7 +146,12 @@ def _check_cross_reference(
                 f"lean→ledger mismatch: Lean claim_id '{r['claim_id']}' has no ledger entry"
             )
 
-    # (3) proved → sorry_reached must be false.
+    # (3a) proved → sorry_reached must be false.
+    # (3b) proved → axioms_used must be empty (zero-axiom contract,
+    # review 2026-04-21). The Lean side now emits real axiom lists via
+    # `Lean.collectAxioms`; any `proved` row carrying a non-empty
+    # list means the theorem uses propext / Quot.sound / something
+    # else that has not been allowlisted. Allowlist is empty today.
     for e in ledger:
         if e["status"] == "proved" and e["formal_target"]:
             lr = lean_by_target.get(e["formal_target"])
@@ -156,6 +161,14 @@ def _check_cross_reference(
                 errs.append(
                     f"invariant violation: ledger marks '{e['id']}' as PROVED but "
                     f"Lean row for {e['formal_target']} reports sorry_reached=true"
+                )
+            axioms_used = lr.get("axioms_used") or []
+            if axioms_used:
+                errs.append(
+                    f"zero-axiom contract violation: ledger marks '{e['id']}' as PROVED "
+                    f"but Lean row for {e['formal_target']} reports axioms "
+                    f"{axioms_used}. Either rewrite the proof axiom-free or downgrade "
+                    f"the ledger status."
                 )
 
     # (4) Ledger status matches Lean row status.

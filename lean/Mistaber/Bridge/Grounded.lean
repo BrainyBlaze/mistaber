@@ -50,29 +50,83 @@ theorem grounded_edges_lift_definitional (s : Snapshot) :
       (s.grounded.accessible.map (fun a => (⟨⟨a.child⟩, ⟨a.parent⟩⟩ : AccEdge))) := by
   rfl
 
-/-- Ledger target: `bridge.grounded.active_in_world_iff_preimage`.
+/-! Ledger target: `bridge.grounded.active_in_world_iff_preimage`.
 
 The grounded active index is searchable via its pre-image in the
-reflected atom list. Proved by the fact that `List.map` preserves
-element existence. This is the first honest concrete bridge from the
-reflected grounded layer to a Lean-checkable statement. Abstract
-`activeInWorld` stays `blocked-by-bridge` because its Prop-level
-definition quantifies over scope and override existence — connecting
-the two requires a dedicated theorem we don't state here. -/
+reflected atom list. Split into forward + backward helpers so the
+combined `iff` is assembled with only `Iff.intro`, and each helper
+avoids `List.mem_map` (which itself depends on `propext` and
+`Quot.sound`). Abstract `activeInWorld` stays `blocked-by-bridge`
+because its Prop-level definition quantifies over scope and
+override existence — connecting the two requires a dedicated
+theorem we don't state here.
+-/
+
+/-- Forward direction: `(r, w)` is in the grounded index only if
+some atom `a` in the reflected list maps to it. Reproved by direct
+structural induction — citing `List.mem_map` would pull `propext`
+and `Quot.sound`, which violates the zero-axiom contract on proved
+rows. -/
+theorem grounded_active_mem_of
+    {g : RGrounded} {r : RuleId} {w : World}
+    (hmem : (r, w) ∈ groundedActiveIndex g) :
+    ∃ a ∈ g.activeInWorld, (⟨a.rule⟩ : RuleId) = r ∧ (⟨a.world⟩ : World) = w := by
+  show ∃ a ∈ g.activeInWorld, _
+  -- `groundedActiveIndex g = g.activeInWorld.map (...)`; induct on
+  -- that list directly without routing through `List.mem_map`.
+  let liftFn : RGroundActive → RuleId × World :=
+    fun a => (⟨a.rule⟩, ⟨a.world⟩)
+  have aux :
+      ∀ (xs : List RGroundActive),
+        (r, w) ∈ xs.map liftFn →
+          ∃ a ∈ xs, (⟨a.rule⟩ : RuleId) = r ∧ (⟨a.world⟩ : World) = w := by
+    intro xs
+    induction xs with
+    | nil => intro h; cases h
+    | cons x xs ih =>
+      intro h
+      cases h with
+      | head _ =>
+        -- head: `(⟨x.rule⟩, ⟨x.world⟩) = (r, w)`. Project components.
+        refine ⟨x, List.Mem.head _, ?_, ?_⟩ <;> rfl
+      | tail _ htail =>
+        have ⟨a, ha, hr, hw⟩ := ih htail
+        exact ⟨a, List.Mem.tail _ ha, hr, hw⟩
+  exact aux g.activeInWorld hmem
+
+/-- Backward direction: any atom matching the requested (r, w) pair
+lifts back to a `groundedActiveIndex` membership. Also by direct
+induction for the same axiom-hygiene reason. -/
+theorem grounded_active_mem_mk
+    {g : RGrounded} {r : RuleId} {w : World}
+    (h : ∃ a ∈ g.activeInWorld,
+          (⟨a.rule⟩ : RuleId) = r ∧ (⟨a.world⟩ : World) = w) :
+    (r, w) ∈ groundedActiveIndex g := by
+  have ⟨a, ha, hr, hw⟩ := h
+  let liftFn : RGroundActive → RuleId × World :=
+    fun a => (⟨a.rule⟩, ⟨a.world⟩)
+  show (r, w) ∈ g.activeInWorld.map liftFn
+  -- Substitute (r, w) back to (⟨a.rule⟩, ⟨a.world⟩) and induct.
+  have hpair : ((⟨a.rule⟩, ⟨a.world⟩) : RuleId × World) = (r, w) := hr ▸ hw ▸ rfl
+  have aux :
+      ∀ (xs : List RGroundActive), a ∈ xs →
+        ((⟨a.rule⟩, ⟨a.world⟩) : RuleId × World) ∈ xs.map liftFn := by
+    intro xs hx
+    induction xs with
+    | nil => cases hx
+    | cons y ys ih =>
+      cases hx with
+      | head _    => exact List.Mem.head _
+      | tail _ ht => exact List.Mem.tail _ (ih ht)
+  exact hpair ▸ aux g.activeInWorld ha
+
+/-- Combined iff (ledger target `bridge.grounded.active_in_world_iff_preimage`).
+Proved axiom-free by combining the two direct-induction directions. -/
 theorem grounded_active_member_iff
     (g : RGrounded) (r : RuleId) (w : World) :
     (r, w) ∈ groundedActiveIndex g ↔
-      ∃ a ∈ g.activeInWorld, (⟨a.rule⟩ : RuleId) = r ∧ (⟨a.world⟩ : World) = w := by
-  unfold groundedActiveIndex
-  constructor
-  · intro hmem
-    rcases List.mem_map.mp hmem with ⟨a, ha, heq⟩
-    refine ⟨a, ha, ?_, ?_⟩
-    · exact (congrArg Prod.fst heq)
-    · exact (congrArg Prod.snd heq)
-  · rintro ⟨a, ha, hrule, hworld⟩
-    refine List.mem_map.mpr ⟨a, ha, ?_⟩
-    simp [hrule, hworld]
+      ∃ a ∈ g.activeInWorld, (⟨a.rule⟩ : RuleId) = r ∧ (⟨a.world⟩ : World) = w :=
+  Iff.intro grounded_active_mem_of grounded_active_mem_mk
 
 /-- A grounded layer is *normalised-unavailable* when the `available`
 flag is false and every atom list is empty. This is the on-the-wire
