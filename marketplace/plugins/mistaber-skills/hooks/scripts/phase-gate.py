@@ -101,18 +101,32 @@ def main():
     approved = check_checkpoint_approved(required_checkpoint)
 
     if approved is None:
-        # API unreachable — fail closed (same policy as git-commit-guard)
-        output["continue"] = False
+        # API unreachable. If we're inside a dashboard session (both creds set),
+        # fail closed — the agent must not silently bypass the gate. Otherwise
+        # (third-party install, local dev without the dashboard), fail open
+        # with a visible warning so normal Write/Edit operations are possible.
+        in_session = bool(os.environ.get("MISTABER_SESSION_ID")) and bool(
+            os.environ.get("MISTABER_API_KEY")
+        )
+        if in_session:
+            output["continue"] = False
+            output["message"] = (
+                f"BLOCKED: Cannot Verify Phase Gate\n\n"
+                f"Cannot write to: {file_path}\n\n"
+                f"Required checkpoint: **{required_checkpoint}**\n"
+                f"The Mistaber dashboard API is unreachable.\n\n"
+                "Ensure the dashboard is running and MISTABER_SESSION_ID is set,\n"
+                "then try again."
+            )
+            print(json.dumps(output))
+            return 2
+        # No active session → soft pass.
         output["message"] = (
-            f"BLOCKED: Cannot Verify Phase Gate\n\n"
-            f"Cannot write to: {file_path}\n\n"
-            f"Required checkpoint: **{required_checkpoint}**\n"
-            f"The Mistaber dashboard API is unreachable.\n\n"
-            "Ensure the dashboard is running and MISTABER_SESSION_ID is set,\n"
-            "then try again."
+            f"phase-gate: no MISTABER_SESSION_ID set — "
+            f"skipping checkpoint verification for {file_path}"
         )
         print(json.dumps(output))
-        return 2
+        return 0
 
     if not approved:
         output["continue"] = False

@@ -183,20 +183,33 @@ def main():
         statuses = check_review_status()
 
         if statuses is None:
-            # API unreachable - fail-safe: block the commit
+            # API unreachable. Fail closed only when we appear to be inside an
+            # active dashboard session; otherwise (third-party install, local
+            # dev, no dashboard running) fail open with a warning so normal
+            # commits work.
+            in_session = bool(os.environ.get("MISTABER_SESSION_ID")) and bool(
+                os.environ.get("MISTABER_API_KEY")
+            )
             ontology_files = get_staged_ontology_files()
-            output["continue"] = False
+            if in_session:
+                output["continue"] = False
+                output["message"] = (
+                    "BLOCKED: Cannot Verify Review Status\n\n"
+                    "Cannot commit ontology files: the Mistaber dashboard API is unreachable.\n"
+                    "Review approval must be verified before committing.\n\n"
+                    f"**Staged ontology files:**\n"
+                    f"{chr(10).join('  - ' + f for f in ontology_files)}\n\n"
+                    "Ensure the dashboard is running and MISTABER_SESSION_ID is set,\n"
+                    "then try again."
+                )
+                print(json.dumps(output))
+                return 2
             output["message"] = (
-                "BLOCKED: Cannot Verify Review Status\n\n"
-                "Cannot commit ontology files: the Mistaber dashboard API is unreachable.\n"
-                "Review approval must be verified before committing.\n\n"
-                f"**Staged ontology files:**\n"
-                f"{chr(10).join('  - ' + f for f in ontology_files)}\n\n"
-                "Ensure the dashboard is running and MISTABER_SESSION_ID is set,\n"
-                "then try again."
+                "git-commit-guard: no MISTABER_SESSION_ID set — "
+                f"skipping review-status verification for {len(ontology_files)} ontology file(s)"
             )
             print(json.dumps(output))
-            return 2
+            return 0
 
         review_status = statuses.get("review", "not_started")
         validate_status = statuses.get("validate", "not_started")

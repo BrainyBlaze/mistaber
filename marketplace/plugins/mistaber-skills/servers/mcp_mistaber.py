@@ -1,7 +1,8 @@
 """Mistaber MCP server — exposes mistaber_client functions and local engine CLI
 as MCP tools for Claude Code agents.
 
-Registered via the repo-root .mcp.json (see /home/dev/projects/mistaber/.mcp.json).
+Registered via the plugin manifest's ``mcpServers`` block (or, equivalently, via
+an ``.mcp.json`` in the project that references ${CLAUDE_PLUGIN_ROOT}).
 """
 
 from __future__ import annotations
@@ -192,7 +193,7 @@ def session_update_questions(pending: int, resolved: int) -> dict:
 
 @mcp.tool()
 def session_update_complexity(score: int, factors: dict | None = None) -> dict:
-    """Update the seif's complexity score and (optional) factor breakdown."""
+    """Update the session's complexity score and (optional) factor breakdown."""
     return {"ok": bool(mc.update_complexity(score=score, factors=factors))}
 
 
@@ -208,13 +209,34 @@ def _ontology_path() -> str:
     return "./mistaber/ontology"
 
 
+def _sanitize_stderr(text: str, limit: int = 500) -> str:
+    """Trim and redact subprocess stderr before surfacing to MCP callers.
+
+    Absolute paths in clingo/xclingo tracebacks leak local filesystem layout
+    to anyone listening on the MCP stream. Keep the last `limit` chars and
+    collapse `/home/<user>/` and `/root/` prefixes.
+    """
+    import re as _re
+
+    snippet = (text or "").strip()
+    if len(snippet) > limit:
+        snippet = "..." + snippet[-limit:]
+    snippet = _re.sub(r"/home/[^/\s]+/", "~/", snippet)
+    snippet = _re.sub(r"/root/", "~/", snippet)
+    return snippet
+
+
 def _run_cli(args: list[str], timeout: int = 30) -> dict:
     cmd = ["mistaber", "--ontology", _ontology_path(), *args, "--format", "json"]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, check=True, timeout=timeout)
         return json.loads(r.stdout) if r.stdout.strip() else {"ok": True}
     except subprocess.CalledProcessError as e:
-        return {"ok": False, "error": e.stderr or str(e), "hint": "mistaber CLI exited non-zero"}
+        return {
+            "ok": False,
+            "error": _sanitize_stderr(e.stderr or str(e)),
+            "hint": "mistaber CLI exited non-zero",
+        }
     except FileNotFoundError:
         return {
             "ok": False,
