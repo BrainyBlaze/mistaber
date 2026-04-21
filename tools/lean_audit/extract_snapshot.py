@@ -54,11 +54,11 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 ONTOLOGY_ROOT = REPO_ROOT / "mistaber" / "ontology"
-WORLDS_DIR    = ONTOLOGY_ROOT / "worlds"
-ENGINE_DIR    = ONTOLOGY_ROOT / "engine"
-BASE_YAML     = REPO_ROOT / "mistaber" / "dsl" / "vocabulary" / "base.yaml"
+WORLDS_DIR = ONTOLOGY_ROOT / "worlds"
+ENGINE_DIR = ONTOLOGY_ROOT / "engine"
+BASE_YAML = REPO_ROOT / "mistaber" / "dsl" / "vocabulary" / "base.yaml"
 
-SNAPSHOT_OUT  = REPO_ROOT / "lean" / "snapshot" / "snapshot.json"
+SNAPSHOT_OUT = REPO_ROOT / "lean" / "snapshot" / "snapshot.json"
 
 # === Regexes (targeted — NOT a general ASP parser) ===============
 
@@ -68,9 +68,7 @@ ACCESSIBLE_RE = re.compile(
 )
 
 # scope(rule_id, world). — rule IDs are snake case, may start with r_
-SCOPE_RE = re.compile(
-    r"^\s*scope\(\s*([a-z_][a-z0-9_]*)\s*,\s*([a-z][a-z0-9_]*)\s*\)\s*\.\s*$"
-)
+SCOPE_RE = re.compile(r"^\s*scope\(\s*([a-z_][a-z0-9_]*)\s*,\s*([a-z][a-z0-9_]*)\s*\)\s*\.\s*$")
 
 # override(loser, winner, world). — basic triple
 OVERRIDE_RE = re.compile(
@@ -85,9 +83,7 @@ SAFEK_RE = re.compile(
 )
 
 # makor(rule, "source"). — source is a quoted string; keep verbatim
-MAKOR_RE = re.compile(
-    r'^\s*makor\(\s*([a-z_][a-z0-9_]*)\s*,\s*"([^"]*)"\s*\)\s*\.\s*$'
-)
+MAKOR_RE = re.compile(r'^\s*makor\(\s*([a-z_][a-z0-9_]*)\s*,\s*"([^"]*)"\s*\)\s*\.\s*$')
 
 # madrega(rule, level).
 MADREGA_RE = re.compile(
@@ -102,8 +98,7 @@ FACTLIKE_RE = re.compile(r"^\s*[a-z_][a-z0-9_]*\(.+\)\s*\.\s*$")
 
 # Lines we intentionally ignore (comments, show directives, xclingo trace
 # annotations, and `#program`/`#show`/#minimize/etc).
-IGNORED_PREFIXES = ("%", "#show", "#minimize", "#maximize", "#program",
-                    "#const", "%%%", "//")
+IGNORED_PREFIXES = ("%", "#show", "#minimize", "#maximize", "#program", "#const", "%%%", "//")
 
 
 def _iter_source_lines(path: Path) -> list[tuple[int, str]]:
@@ -145,9 +140,7 @@ def _extract_accessibility(unsupported: list[str]) -> tuple[list[dict], list[dic
     for wf in sorted(WORLDS_DIR.glob("*.lp")):
         decl = False
         for line_no, line in _iter_source_lines(wf):
-            m = re.match(
-                r"^\s*world\(\s*([a-z][a-z0-9_]*)\s*\)\s*\.\s*$", line
-            )
+            m = re.match(r"^\s*world\(\s*([a-z][a-z0-9_]*)\s*\)\s*\.\s*$", line)
             if m:
                 name = m.group(1)
                 if name not in worlds_seen:
@@ -205,7 +198,7 @@ def _extract_priorities(
     pf = ENGINE_DIR / "priorities.lp"
 
     for line_no, line in _iter_source_lines(pf):
-        if (m := SCOPE_RE.match(line)):
+        if m := SCOPE_RE.match(line):
             rule, world = m.group(1), m.group(2)
             rules_seen.setdefault(
                 rule, {"id": rule, "prov": _prov(pf, line_no, "priorities_scope")}
@@ -218,7 +211,7 @@ def _extract_priorities(
                 }
             )
             continue
-        if (m := OVERRIDE_RE.match(line)):
+        if m := OVERRIDE_RE.match(line):
             loser, winner, world = m.group(1), m.group(2), m.group(3)
             for r in (loser, winner):
                 rules_seen.setdefault(
@@ -274,7 +267,7 @@ def _extract_provenance(unsupported: list[str]) -> tuple[list[dict], list[dict]]
     madrega_rows: list[dict[str, Any]] = []
     for lp in sorted(ONTOLOGY_ROOT.rglob("*.lp")):
         for line_no, line in _iter_source_lines(lp):
-            if (m := MAKOR_RE.match(line)):
+            if m := MAKOR_RE.match(line):
                 makor_rows.append(
                     {
                         "rule": m.group(1),
@@ -283,7 +276,7 @@ def _extract_provenance(unsupported: list[str]) -> tuple[list[dict], list[dict]]
                     }
                 )
                 continue
-            if (m := MADREGA_RE.match(line)):
+            if m := MADREGA_RE.match(line):
                 madrega_rows.append(
                     {
                         "rule": m.group(1),
@@ -302,7 +295,10 @@ def _commit_sha() -> str:
     try:
         r = subprocess.run(
             ["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"],
-            check=True, capture_output=True, text=True, timeout=5,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=5,
         )
         return r.stdout.strip()
     except Exception:
@@ -347,10 +343,17 @@ def build_snapshot() -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out", type=Path, default=SNAPSHOT_OUT,
-                    help="Output path (default: lean/snapshot/snapshot.json)")
-    ap.add_argument("--verify-deterministic", action="store_true",
-                    help="Extract twice and fail if output differs.")
+    ap.add_argument(
+        "--out",
+        type=Path,
+        default=SNAPSHOT_OUT,
+        help="Output path (default: lean/snapshot/snapshot.json)",
+    )
+    ap.add_argument(
+        "--verify-deterministic",
+        action="store_true",
+        help="Extract twice and fail if output differs.",
+    )
     ns = ap.parse_args(argv)
 
     payload = build_snapshot()

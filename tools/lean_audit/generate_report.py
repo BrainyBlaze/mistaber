@@ -37,11 +37,11 @@ except ImportError:
     raise SystemExit(1)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-LEDGER_PATH        = REPO_ROOT / "lean" / "claims" / "ledger.yaml"
-SNAPSHOT_PATH      = REPO_ROOT / "lean" / "snapshot" / "snapshot.json"
-LEAN_SUMMARY_PATH  = REPO_ROOT / "lean" / "audit" / "lean_summary.json"
-REPORT_JSON_PATH   = REPO_ROOT / "lean" / "audit" / "report.json"
-REPORT_MD_PATH     = REPO_ROOT / "lean" / "audit" / "report.md"
+LEDGER_PATH = REPO_ROOT / "lean" / "claims" / "ledger.yaml"
+SNAPSHOT_PATH = REPO_ROOT / "lean" / "snapshot" / "snapshot.json"
+LEAN_SUMMARY_PATH = REPO_ROOT / "lean" / "audit" / "lean_summary.json"
+REPORT_JSON_PATH = REPO_ROOT / "lean" / "audit" / "report.json"
+REPORT_MD_PATH = REPO_ROOT / "lean" / "audit" / "report.md"
 
 STATUS_KEYS = [
     "proved",
@@ -57,7 +57,10 @@ def _commit_sha() -> str:
     try:
         r = subprocess.run(
             ["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"],
-            check=True, capture_output=True, text=True, timeout=5,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=5,
         )
         return r.stdout.strip()
     except Exception:
@@ -108,7 +111,6 @@ def _check_cross_reference(
 
     ledger_targets = {e["formal_target"]: e for e in ledger if e["formal_target"]}
     lean_by_target = {r["formal_target"]: r for r in lean_rows if r["formal_target"]}
-    lean_by_claim  = {r["claim_id"]: r for r in lean_rows}
 
     # Every ledger entry with a target must appear on the Lean side.
     for t, e in ledger_targets.items():
@@ -118,13 +120,17 @@ def _check_cross_reference(
     # Every Lean row with a non-empty target must map back to the ledger.
     for t, r in lean_by_target.items():
         if t not in ledger_targets:
-            errs.append(f"lean→ledger mismatch: Lean row for '{t}' (claim={r['claim_id']}) has no ledger entry")
+            errs.append(
+                f"lean→ledger mismatch: Lean row for '{t}' (claim={r['claim_id']}) has no ledger entry"
+            )
 
     # Every Lean row's claim_id must appear in the ledger (even if formal_target is empty).
     ledger_ids = {e["id"] for e in ledger}
     for r in lean_rows:
         if r["claim_id"] not in ledger_ids:
-            errs.append(f"lean→ledger mismatch: Lean claim_id '{r['claim_id']}' has no ledger entry")
+            errs.append(
+                f"lean→ledger mismatch: Lean claim_id '{r['claim_id']}' has no ledger entry"
+            )
 
     # proved → sorry_reached must be false.
     for e in ledger:
@@ -162,7 +168,8 @@ def _group_by_status(ledger: list[dict[str, Any]]) -> dict[str, list[dict[str, A
 
 
 def _render_markdown(
-    *, ledger: list[dict[str, Any]],
+    *,
+    ledger: list[dict[str, Any]],
     grouped: dict[str, list[dict[str, Any]]],
     snapshot: dict[str, Any] | None,
     commit_sha: str,
@@ -187,7 +194,9 @@ def _render_markdown(
             f"unsupported={len(snapshot.get('unsupported', []))}"
         )
     else:
-        lines.append("**Snapshot:** not present — run `python tools/lean_audit/extract_snapshot.py`")
+        lines.append(
+            "**Snapshot:** not present — run `python tools/lean_audit/extract_snapshot.py`"
+        )
     lines.append("")
 
     lines.append("## Status tally")
@@ -242,22 +251,23 @@ def _canonical_json(payload: dict[str, Any]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--strict", action="store_true",
-                    help="Exit nonzero if any consistency check fails")
+    ap.add_argument(
+        "--strict", action="store_true", help="Exit nonzero if any consistency check fails"
+    )
     ns = ap.parse_args(argv)
 
-    ledger   = _load_ledger()
+    ledger = _load_ledger()
     lean_rows = _load_lean_summary()
-    snapshot  = _load_snapshot()
-    errors    = _check_cross_reference(ledger, lean_rows)
-    grouped   = _group_by_status(ledger)
-    commit    = _commit_sha()
+    snapshot = _load_snapshot()
+    errors = _check_cross_reference(ledger, lean_rows)
+    grouped = _group_by_status(ledger)
+    commit = _commit_sha()
 
     report = {
-        "commit_sha":     commit,
-        "snapshot_hash":  (snapshot or {}).get("snapshot_hash", ""),
-        "status_tally":   {s: len(grouped[s]) for s in STATUS_KEYS},
-        "entries":        ledger,
+        "commit_sha": commit,
+        "snapshot_hash": (snapshot or {}).get("snapshot_hash", ""),
+        "status_tally": {s: len(grouped[s]) for s in STATUS_KEYS},
+        "entries": ledger,
         "consistency_errors": errors,
     }
 
@@ -265,8 +275,11 @@ def main(argv: list[str] | None = None) -> int:
     REPORT_JSON_PATH.write_text(_canonical_json(report), encoding="utf-8")
     REPORT_MD_PATH.write_text(
         _render_markdown(
-            ledger=ledger, grouped=grouped, snapshot=snapshot,
-            commit_sha=commit, errors=errors,
+            ledger=ledger,
+            grouped=grouped,
+            snapshot=snapshot,
+            commit_sha=commit,
+            errors=errors,
         ),
         encoding="utf-8",
     )
