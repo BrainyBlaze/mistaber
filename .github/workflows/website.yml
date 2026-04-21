@@ -16,6 +16,7 @@ jobs:
     name: Deploy to mistaber.ai
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    if: github.repository == 'BrainyBlaze/mistaber'
     env:
       SSH_KEY_PATH: /tmp/deploy_key
       DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}

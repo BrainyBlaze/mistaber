@@ -23,6 +23,9 @@ jobs:
     name: Deploy to ide.mistaber.ai
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Only the canonical repository has the DEPLOY_HOST/DEPLOY_SSH_KEY secrets
+    # needed to land these rsync+SSH steps. Skip for forks so CI stays green.
+    if: github.repository == 'BrainyBlaze/mistaber'
     permissions:
       contents: read
 
@@ -53,7 +56,7 @@ jobs:
           RECAPTCHA_SECRET_KEY: ${{ secrets.RECAPTCHA_SECRET_KEY }}
           VITE_RECAPTCHA_SITE_KEY: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
           GITHUB_TOKEN: ${{ secrets.GH_DEPLOY_TOKEN }}
-          GIT_REPO_URL: https://github.com/BrainyBlaze/mistaber.git
+          GIT_REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
           MISTABER_API_BASE: http://backend:8001
         run: |
           printenv | grep -E '^(DATABASE_URL|JWT_SECRET_KEY|CLAUDE_TOKEN|CORS_ORIGINS|SENDGRID_API_KEY|SENDGRID_SENDER|ADMIN_EMAIL|RECAPTCHA_SECRET_KEY|VITE_RECAPTCHA_SITE_KEY|GITHUB_TOKEN|GIT_REPO_URL|MISTABER_API_BASE)=' > /tmp/deploy.env
@@ -64,15 +67,18 @@ jobs:
       - name: Pull latest code on server
         env:
           GH_TOKEN: ${{ secrets.GH_DEPLOY_TOKEN }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
         run: |
-          ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "root@${DEPLOY_HOST}" bash -s "$GH_TOKEN" << 'PULL'
+          ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "root@${DEPLOY_HOST}" bash -s "$GH_TOKEN" "$REPO_URL" << 'PULL'
           set -e
           TOKEN="$1"
+          REPO_URL="$2"
+          AUTH_URL="${REPO_URL/https:\/\//https://x-access-token:${TOKEN}@}"
           cd /opt/mistaber
-          git remote set-url origin "https://x-access-token:${TOKEN}@github.com/BrainyBlaze/mistaber.git"
+          git remote set-url origin "$AUTH_URL"
           git fetch origin main
           git reset --hard origin/main
-          git remote set-url origin https://github.com/BrainyBlaze/mistaber.git
+          git remote set-url origin "$REPO_URL"
           PULL
 
       - name: Pre-deploy drain (backup active session branches)

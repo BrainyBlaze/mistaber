@@ -291,7 +291,7 @@ Absolutely! Many contributions don't require domain expertise:
 
 ### Where do I report bugs or request features?
 
-Open an issue on [GitHub](https://github.com/BrainyBlaze/mistraber/issues).
+Open an issue on [GitHub](https://github.com/BrainyBlaze/mistaber/issues).
 
 ---
 
@@ -331,4 +331,4 @@ Large ontologies with many variables can slow grounding. Tips:
 
 ---
 
-*Have a question not answered here? [Open an issue](https://github.com/BrainyBlaze/mistraber/issues) with the "question" label.*
+*Have a question not answered here? [Open an issue](https://github.com/BrainyBlaze/mistaber/issues) with the "question" label.*

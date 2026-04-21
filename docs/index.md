@@ -138,7 +138,7 @@ Mistaber introduces ten contributions to computational law and symbolic AI:
 
 </div>
 
-[:material-file-document: Read the Paper](https://github.com/BrainyBlaze/mistraber/blob/main/paper/main.pdf){ .md-button }
+[:material-file-document: Read the Paper](https://github.com/BrainyBlaze/mistaber/blob/main/paper/main.pdf){ .md-button }
 [:material-flask: Scientific Details](getting-started/scientific-contributions.md){ .md-button }
 
 ---
@@ -229,7 +229,7 @@ mistaber --help
 ```
 
 [:material-download: Installation Guide](getting-started/installation.md){ .md-button .md-button--primary }
-[:material-github: View on GitHub](https://github.com/BrainyBlaze/mistraber){ .md-button }
+[:material-github: View on GitHub](https://github.com/BrainyBlaze/mistaber){ .md-button }
 
 </div>
 

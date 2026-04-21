@@ -122,7 +122,7 @@ Tests:      88 passed
 
 2. Ensure dev server is running:
    ```bash
-   cd /home/dev/prj/hsrs/dashboard/frontend && npm run dev
+   cd dashboard/frontend && npm run dev
    ```
 
 3. Create validation tasks and spawn haiku agents with Chrome skills to test each component
