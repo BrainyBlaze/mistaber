@@ -97,8 +97,21 @@ _PROJECT_ROOT = _SCRIPT_DIR.parents[2]  # hooks/scripts/ → marketplace/plugins
 
 
 def _base_yaml_candidates() -> list[Path]:
-    """Build candidate paths for base.yaml, preferring worktree if set."""
+    """Build candidate paths for base.yaml.
+
+    Resolution order (first match wins):
+      1. Explicit override via MISTABER_BASE_YAML env var.
+      2. Current worktree (WORKTREE_PATH/mistaber/dsl/vocabulary/base.yaml).
+      3. Monorepo layout (the repo this plugin lives in as a subdirectory).
+      4. Current working directory (standalone dev).
+    For third-party users who install the plugin alone without the main
+    mistaber repo, no candidate resolves — the guard then logs and passes
+    (no hard-block), rather than pretending every predicate is undeclared.
+    """
     candidates = []
+    override = os.environ.get("MISTABER_BASE_YAML")
+    if override:
+        candidates.append(Path(override))
     wt = os.environ.get("WORKTREE_PATH")
     if wt:
         candidates.append(Path(wt) / "mistaber" / "dsl" / "vocabulary" / "base.yaml")
@@ -248,7 +261,16 @@ def has_madrega_requiring_assertion(code: str) -> bool:
 
 
 def check_declare_completeness(content: str, code: str, registry: set[str]) -> list[str]:
-    """Check that all predicate heads have @declare or are in registry."""
+    """Check that all predicate heads have @declare or are in registry.
+
+    If the registry is empty (base.yaml not found in any candidate — typical
+    for a standalone plugin install outside the main mistaber repo), skip
+    this check entirely. An empty registry would otherwise mark every
+    predicate as undeclared, making the hook unusable outside our monorepo.
+    """
+    if not registry:
+        return []
+
     issues = []
     heads = extract_predicate_heads(code)
     declared = extract_declared_predicates(content)

@@ -16,10 +16,23 @@ import os
 import re
 import sys
 
-BLOCKED_WRITE_PREFIXES = ["/etc", "/var", "/root", "/home/app/.ssh", "/home/app/.claude"]
+# Paths the agent must never write to. System paths are always blocked; the
+# host-user-specific `.ssh` / `.claude` are blocked inside our canonical
+# container (APP_ROOT=/app, APP_USER=app) and can be overridden by operators
+# of other deploys via MISTABER_BLOCKED_WRITE_PREFIXES (colon-separated).
+APP_ROOT = os.environ.get("APP_ROOT", "/app")
+_extra = os.environ.get("MISTABER_BLOCKED_WRITE_PREFIXES", "")
+BLOCKED_WRITE_PREFIXES = [
+    "/etc",
+    "/var",
+    "/root",
+    "/home/app/.ssh",
+    "/home/app/.claude",
+] + [p for p in _extra.split(":") if p]
 BLOCKED_READ_PATHS = ["/etc/shadow", "/etc/passwd", "/root"]
 BLOCKED_READ_PREFIXES = ["/root/", "/home/app/.ssh/"]
 WORKTREE_SESSIONS_SEGMENT = ".worktrees/sessions/"
+MAIN_ONTOLOGY_PREFIX = f"{APP_ROOT}/mistaber/ontology/"
 
 
 def parse_tool_input(tool_input: str) -> dict:
@@ -62,7 +75,7 @@ def check_write_path(file_path: str, worktree: str) -> dict:
             )
 
     # Block writes to main repo ontology (must use worktree copy)
-    if is_within(resolved, "/app/mistaber/ontology/"):
+    if is_within(resolved, MAIN_ONTOLOGY_PREFIX):
         wt = worktree.rstrip("/") if worktree else "<WORKTREE>"
         return block(
             f"BLOCKED: Write to main repo ontology\n"

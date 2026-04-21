@@ -45,7 +45,7 @@ def check_broad_rm(command: str) -> str | None:
 
     Allows:
     - rm -rf .mistaber-artifacts/ (relative, targeted cleanup)
-    - rm -rf /home/dev/projects/mistaber/build (deep absolute path)
+    - rm -rf /some/project/path/build (deep absolute path, ≥4 components)
     """
     match = re.search(
         r"\brm\s+(-[a-zA-Z]*f[a-zA-Z]*\s+-[a-zA-Z]*r[a-zA-Z]*|-[a-zA-Z]*r[a-zA-Z]*\s+-[a-zA-Z]*f[a-zA-Z]*|-[a-zA-Z]*rf[a-zA-Z]*|-[a-zA-Z]*fr[a-zA-Z]*)\s+(\S+)",

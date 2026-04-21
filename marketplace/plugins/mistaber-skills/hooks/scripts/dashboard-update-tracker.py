@@ -20,9 +20,9 @@ import sys
 
 NUDGE_MESSAGE = (
     "Use mistaber_client instead of raw HTTP calls.\n"
-    "Example: python3 -c \"import sys; sys.path.insert(0, '/app/marketplace/"
-    "plugins/mistaber-skills'); from lib.mistaber_client import add_note; "
-    "add_note('phase', 'message')\""
+    "Example: python3 -c \"from lib.mistaber_client import add_note; "
+    "add_note('phase', 'message')\"  "
+    "# or: sys.path.insert(0, '${CLAUDE_PLUGIN_ROOT}')"
 )
 
 # Patterns that indicate correct mistaber_client usage

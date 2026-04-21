@@ -17,5 +17,19 @@
     "sefaria",
     "computational-halacha"
   ],
-  "skills": "./skills"
+  "skills": "./skills",
+  "hooks": "./hooks/hooks.json",
+  "agents": "./agents",
+  "commands": "./commands",
+  "mcpServers": {
+    "mistaber": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/servers/mcp_mistaber.py"],
+      "env": {
+        "MISTABER_API_BASE": "${MISTABER_API_BASE:-http://localhost:8000}",
+        "MISTABER_API_KEY": "${MISTABER_API_KEY}",
+        "MISTABER_SESSION_ID": "${MISTABER_SESSION_ID}"
+      }
+    }
+  }
 }
