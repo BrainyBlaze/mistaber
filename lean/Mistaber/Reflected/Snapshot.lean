@@ -141,6 +141,15 @@ structure RGrounded where
   errors        : List String
 deriving Repr
 
+/-- Per-world topological level emitted by the Python extractor.
+Level 0 = no outgoing accessibility edges; level `n` = one more than
+the max level of any parent. The Lean bridge re-checks the descent
+invariant decidably before invoking the abstract acyclicity theorem. -/
+structure RLevel where
+  world : String
+  level : Nat
+deriving Repr
+
 /-- A reflected scenario-grounded row — the per-scenario output of
 `mistaber analyze` on the pinned catalog. Atoms are kept as raw
 strings: they carry structured content (e.g.
@@ -175,6 +184,7 @@ structure Snapshot where
   madrega          : List RMadrega
   safekCases       : List RSafek
   grounded         : RGrounded
+  levelAssignment  : List RLevel
   scenarios        : List RScenario
   /-- Raw normalized records that the extractor couldn't classify
   against the supported schema. Non-empty means at least one ledger

@@ -241,3 +241,45 @@ def test_snapshot_without_grounding_still_builds() -> None:
     assert s["grounded"]["available"] is False
     for k in ("worlds", "edges", "makor", "madrega", "unsupported"):
         assert k in s, f"missing key {k!r} when ground=False"
+
+
+# --- Level assignment + descent invariant (review 2026-04-21 step 3) --------
+
+
+def test_level_assignment_present_and_covers_all_worlds() -> None:
+    """The snapshot's `level_assignment` section must carry one entry
+    per world in the snapshot's `worlds` list. The Lean bridge
+    theorem `snapshot_yields_acyclic_graph` consumes this field."""
+    s = build_snapshot()
+    assert "level_assignment" in s, "snapshot missing `level_assignment` key"
+    assigned = {row["world"] for row in s["level_assignment"]}
+    worlds = {w["name"] for w in s["worlds"]}
+    assert assigned >= worlds, f"level_assignment missing worlds: {worlds - assigned}"
+
+
+def test_level_assignment_satisfies_descent_invariant() -> None:
+    """Every edge `child → parent` must have `level(parent) <
+    level(child)`. This is the invariant that discharges the Lean
+    bridge theorem. If this test fails, `descentHolds s` on the Lean
+    side returns false and the acyclicity proof's hypothesis is not
+    satisfied — a real bug, not a test issue."""
+    s = build_snapshot()
+    level = {row["world"]: row["level"] for row in s["level_assignment"]}
+    for e in s["edges"]:
+        child_level = level.get(e["child"])
+        parent_level = level.get(e["parent"])
+        assert child_level is not None, f"edge {e} references unlevelled child"
+        assert parent_level is not None, f"edge {e} references unlevelled parent"
+        assert parent_level < child_level, (
+            f"descent invariant violated: edge {e['child']}→{e['parent']} "
+            f"has child.level={child_level} parent.level={parent_level}"
+        )
+
+
+def test_level_assignment_is_deterministic() -> None:
+    """Level computation must not drift between runs of the same repo."""
+    s1 = build_snapshot()
+    s2 = build_snapshot()
+    assert s1["level_assignment"] == s2["level_assignment"], (
+        "level_assignment not deterministic across runs"
+    )

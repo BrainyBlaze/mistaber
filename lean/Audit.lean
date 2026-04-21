@@ -39,7 +39,13 @@ def seeds : List Seed :=
       .«underspecified»⟩
   , ⟨"model.worldGraph.acyclic_for_supported_fragment",
       "Mistaber.Model.WorldGraph.worldGraph_acyclic_for_supported_fragment",
-      .«blockedByBridge»⟩
+      .«proved»⟩
+  , ⟨"model.worldGraph.acyclic_of_level_witness",
+      "Mistaber.Model.WorldGraph.acyclic_of_level_witness",
+      .«proved»⟩
+  , ⟨"model.worldGraph.reachable_level_monotone",
+      "Mistaber.Model.WorldGraph.reachable_level_monotone",
+      .«proved»⟩
   , ⟨"model.worldGraph.reachable.transitive",
       "Mistaber.Model.WorldGraph.reachable_trans",
       .«proved»⟩
@@ -69,7 +75,10 @@ def seeds : List Seed :=
       .«underspecified»⟩
   , ⟨"bridge.worldgraph.acyclic_at_snapshot",
       "Mistaber.Bridge.snapshot_yields_acyclic_graph",
-      .«blockedByBridge»⟩
+      .«proved»⟩
+  , ⟨"bridge.worldgraph.descent_holds_imp",
+      "Mistaber.Bridge.descentHolds_imp",
+      .«proved»⟩
   , ⟨"bridge.kripke.evaluator_agrees",
       "Mistaber.Bridge.reflected_holds_agrees_with_abstract",
       .«blockedByBridge»⟩
