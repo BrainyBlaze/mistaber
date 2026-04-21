@@ -200,9 +200,11 @@ entries:
       incoherent as a single theorem — it conflates three distinct
       judgments (`holds`, `derives`, and reflected-ASP evaluation). The
       ledger now carries the honest three-way split:
-        (a) `paper.sec5.soundness.holds_traces_to_assertion` — proved,
-            axiom-free, via real induction on the `holds` inductive
-            that extracts an assertion ancestor + reachability chain.
+        (a) `paper.sec5.soundness.holds_traces_to_assertion_or_endorsement`
+            — proved, axiom-free, via real induction on the
+            three-constructor `holds` inductive; milestone-4 split
+            from the earlier (retired) single-disjunct row
+            `paper.sec5.soundness.holds_traces_to_assertion`.
         (b) `paper.sec5.soundness.derives_has_active_rule` —
             blocked-by-bridge; abstractly `∃ r, active r w ∧ body r w`
             is already the definition of `derives`, so no non-trivial
@@ -219,19 +221,52 @@ entries:
       "Soundness of the Kripke holds judgment: every `holds` fact
       traces back to an assertion along the accessibility relation."
     source_ref: paper/sections/05-formal-properties.tex
-    formal_target: Mistaber.Model.KripkeLayer.holds_traces_to_assertion
+    formal_target: ""
+    classes: [theorem]
+    status: refuted
+    repair_note: >-
+      RETIRED 2026-04-21 milestone 4 Phase C (case-b composite
+      retirement per ledger header's `refuted` convention). The
+      milestone-3 statement
+      `∃ a ∈ assertions, a.prop = p ∧ reachable w a.world`
+      was honest for the two-constructor `holds` (asserted +
+      inherited). Milestone 4 added the `endorsed` constructor —
+      direct local support at `w` via an endorsement record, mirroring
+      the runtime rule `holds(Prop,W) :- holds_via(endorsed,Prop,W)`
+      in `mistaber/ontology/worlds/kripke_rules.lp`. An endorsed
+      `holds` does NOT in general trace to any `Assertion`, so the
+      original statement is false under the extended inductive. Per
+      spec §3.3, the row is retired rather than silently re-proved at
+      weaker meaning; the honest split rides at
+      `paper.sec5.soundness.holds_traces_to_assertion_or_endorsement`.
+
+  - id: paper.sec5.soundness.holds_traces_to_assertion_or_endorsement
+    source_form: >-
+      "Soundness of the Kripke holds judgment under the
+      three-constructor inductive: every `holds` fact traces either
+      to an assertion ancestor (asserted/inherited chains) or to an
+      endorsement at some reachable ancestor (endorsed and
+      inherited-from-endorsed chains)."
+    source_ref: paper/sections/05-formal-properties.tex
+    formal_target: Mistaber.Model.KripkeLayer.holds_traces_to_assertion_or_endorsement
     classes: [theorem]
     status: proved
     repair_note: >-
-      REPAIR 2026-04-21 step 4. Split from the original composite
-      `paper.sec5.soundness`. The theorem states: for every
-      `h : holds layer p w`, there exists `a ∈ layer.assertions` with
-      `a.prop = p` and `reachable layer.graph w a.world`. Proved
-      axiom-free by induction on `holds`: the `asserted` case
-      contributes reflexivity; the `inherited` case extends the chain
-      by one `reachable.step`. Content-bearing in the sense of the
-      advisor-gate: the proof *extracts* the chain, not just renames
-      an existential.
+      SPLIT-REPAIR 2026-04-21 milestone 4 Phase C. Replaces the
+      retired row `paper.sec5.soundness.holds_traces_to_assertion`.
+      Statement (disjunction, both disjuncts quantified over reachable
+      ancestors):
+        `(∃ a ∈ assertions, a.prop = p ∧ reachable w a.world)
+         ∨ (∃ end ∈ endorsements, end.prop = p ∧ reachable w end.world)`.
+      Proved axiom-free by structural induction on `holds`:
+      `asserted` closes Or.inl at the assertion's world with refl
+      reachability; `inherited` transports either disjunct of the IH
+      by one `reachable.step` (same shape on both sides); `endorsed`
+      closes Or.inr at the endorsement's world with refl reachability.
+      Content-bearing: the proof EXTRACTS the trace-ancestor witness
+      rather than renaming an existential, and the case split honors
+      the runtime distinction between assertion chains and direct
+      endorsement support (§3.3).
 
   - id: paper.sec5.soundness.derives_has_active_rule
     source_form: >-
@@ -397,8 +432,9 @@ entries:
     repair_note: >-
       REPAIR 2026-04-21 step 4. Bridge-layer claim: tying reflected
       endorsement provenance to the abstract `holds`-chain extracted
-      by `holds_traces_to_assertion`. Deferred until a bridge layer
-      for provenance is opened.
+      by `holds_traces_to_assertion_or_endorsement` (milestone 4
+      Phase C split). Deferred until a bridge layer for provenance
+      is opened.
 
   - id: paper.sec5.provenance.derivation_preserves_source
     source_form: >-
