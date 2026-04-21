@@ -23,8 +23,10 @@ Seif Reference → corpus-prep → hll-encode → validate → review → commit
 | Component | Count | Purpose |
 |-----------|-------|---------|
 | **Skills** | 6 | Guided workflows for each encoding phase |
-| **Hooks** | 7 | Enforcement of workflow rules and quality gates |
-| **Agents** | 1 | Autonomous orchestration of the full pipeline |
+| **Hooks** | 11 | Enforcement of workflow rules and quality gates |
+| **Agents** | 1 | Read-only validator subagent |
+| **MCP server** | 1 | `mistaber` — session state wrappers + engine CLI wrappers |
+| **Slash commands** | 3 | `/mistaber-doctor`, `/mistaber-review-copilot`, `/mistaber-sync-docs` |
 
 ### Skills
 
@@ -60,18 +62,22 @@ Seif Reference → corpus-prep → hll-encode → validate → review → commit
 ### Prerequisites
 
 - [Claude Code](https://claude.ai/code) CLI installed
-- [Mistaber](https://github.com/BrainyBlaze/mistaber) development environment
-- Sefaria MCP server configured (included in plugin)
+- A running [Mistaber dashboard](https://github.com/BrainyBlaze/mistaber) is
+  **recommended** — without it, the phase-gate and git-commit-guard hooks
+  fall back to warn-and-pass mode and the interactive checkpoint flow is
+  unavailable.
+- Sefaria MCP endpoints: the repo-root `.mcp.json` registers the public
+  `sefaria-texts` and `sefaria-developers` MCP servers. For standalone plugin
+  installs outside the main mistaber repo, add those yourself.
 
 ### Install the Plugin
 
+Canonical, marketplace-style install from a clone of the upstream repo:
+
 ```bash
-# Clone the Mistaber repository (includes mistaber-skills)
 git clone https://github.com/BrainyBlaze/mistaber.git
 cd mistaber
-
-# Install as local plugin
-claude plugins add ./mistaber-skills
+claude plugins add ./marketplace/plugins/mistaber-skills
 ```
 
 ### Verify Installation
