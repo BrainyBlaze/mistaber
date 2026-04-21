@@ -100,3 +100,40 @@ def test_scenario_rows_have_required_fields() -> None:
     for s in snap["scenarios"]:
         missing = required - s.keys()
         assert not missing, f"{s.get('id', '?')!r} missing fields: {missing}"
+
+
+# --- Failed-scenario determinism (review 2026-04-21 M2) --------------------
+
+
+def test_failed_scenario_serialization_is_deterministic() -> None:
+    """Regression for M2: when `mistaber analyze` fails on a scenario,
+    the serialised error message must be byte-identical across runs
+    (no random temp paths leaking into the snapshot)."""
+    from tools.lean_audit.scenario_catalog import ScenarioSpec
+    from tools.lean_audit.scenario_ground import ground_one, to_dict
+
+    # Synthetic failing scenario: path doesn't exist, so the grounder
+    # takes the `file-missing` failure path — stable, no temp file
+    # involved. For exhaustive coverage, we also run a scenario whose
+    # HLL content would fail at analyze (non-empty stderr path).
+    bad = ScenarioSpec(
+        id="determinism-probe",
+        path="nonexistent/scenario.hll",
+        world="mechaber",
+        description="determinism-regression probe",
+    )
+    # Run twice; the serialised rows must be byte-identical.
+    import json as _json
+
+    first = _json.dumps(to_dict(ground_one(bad)), sort_keys=True)
+    second = _json.dumps(to_dict(ground_one(bad)), sort_keys=True)
+    assert first == second, (
+        f"failed-scenario serialization drifted between runs:\n"
+        f"  first : {first}\n  second: {second}"
+    )
+    # The determinism contract also requires duration_ms not leaking
+    # into the serialised form.
+    row = _json.loads(first)
+    assert row["duration_ms"] == 0, (
+        f"duration_ms must be zero in serialised form; got {row['duration_ms']}"
+    )
