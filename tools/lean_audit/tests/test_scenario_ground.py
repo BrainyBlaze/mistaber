@@ -137,3 +137,46 @@ def test_failed_scenario_serialization_is_deterministic() -> None:
     assert row["duration_ms"] == 0, (
         f"duration_ms must be zero in serialised form; got {row['duration_ms']}"
     )
+
+
+# --- Concurrency + cross-machine determinism (review 2026-04-21 follow-up) --
+
+
+def test_tmp_namespace_is_repo_specific() -> None:
+    """The scenario-ground temp directory must be namespaced by repo
+    root so parallel worktrees can't clobber each other's temp files."""
+    from pathlib import Path as _Path
+
+    from tools.lean_audit.scenario_ground import _REPO_HASH, _TMP_BASE
+
+    # The hash is a 12-char hex string.
+    assert len(_REPO_HASH) == 12
+    assert all(c in "0123456789abcdef" for c in _REPO_HASH)
+    # The tmp base path embeds the hash.
+    assert _REPO_HASH in str(_TMP_BASE)
+    # It doesn't leak into `/tmp/mistaber-audit/` (the unnamespaced
+    # path that would race).
+    assert _TMP_BASE != _Path("/tmp/mistaber-audit")
+
+
+def test_scrub_paths_removes_namespaced_tmp_references() -> None:
+    """`_scrub_paths` must collapse any `mistaber-audit-<hash>/...`
+    reference, not just the specific hash currently in use. That is
+    what keeps the serialised error deterministic across different
+    worktrees / clones."""
+    from tools.lean_audit.scenario_ground import _TMP_BASE, _scrub_paths
+
+    tmp_path = _TMP_BASE / "scenario_yd-87-1-pos-mechaber.lp"
+    # Errors from this repo's own temp.
+    this_repo = f"parse error at {tmp_path}:22: unexpected token"
+    assert _scrub_paths(this_repo, tmp_path) == (
+        "parse error at <scenario-tmp>:22: unexpected token"
+    )
+    # Errors that happen to mention another worktree's hash — scrub
+    # too, so two clones produce byte-identical error messages.
+    other_repo = "parse error at /tmp/mistaber-audit-0123456789ab/scenario_foo.lp:1: bad token"
+    # The exact-path substitution won't fire here (different hash),
+    # but the regex branch should.
+    scrubbed = _scrub_paths(other_repo, tmp_path)
+    assert "0123456789ab" not in scrubbed, f"cross-worktree hash leaked: {scrubbed!r}"
+    assert "<scenario-tmp>" in scrubbed

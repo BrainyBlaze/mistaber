@@ -29,7 +29,9 @@ Design contract (review 2026-04-21, revised):
 from __future__ import annotations
 
 import dataclasses
+import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -40,6 +42,16 @@ from tools.lean_audit.scenario_catalog import CATALOG, ScenarioSpec
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ONTOLOGY_DIR = REPO_ROOT / "mistaber" / "ontology"
+
+# Stable, per-repo/worktree temp namespace. Parallel audits from
+# different worktrees or branches must not clobber each other's
+# scenario temp files (review 2026-04-21 follow-up). We hash the
+# absolute REPO_ROOT so every distinct worktree gets its own temp
+# directory. The scrubber below strips the hash from serialised
+# errors, so determinism of the snapshot row is preserved.
+_REPO_HASH = hashlib.sha256(str(REPO_ROOT.resolve()).encode("utf-8")).hexdigest()[:12]
+_TMP_NAMESPACE = f"mistaber-audit-{_REPO_HASH}"
+_TMP_BASE = Path(os.environ.get("TMPDIR", "/tmp")) / _TMP_NAMESPACE
 
 # Regex to recognise atom prefixes we care about in the analyze output.
 # The CLI returns a list of strings like "holds(issur(achiila,m1,d_oraita),mechaber)";
@@ -75,18 +87,31 @@ def _which_mistaber() -> str | None:
 def _scrub_paths(text: str, tmp_path: Path) -> str:
     """Strip host-filesystem paths out of CLI error output.
 
-    Motivation (review 2026-04-21 M2): the raw `stderr` from
-    `mistaber analyze` sometimes cites an absolute path to the
-    scenario temp file. Even though our tmp_path is now stable, we
-    want the serialised `error_message` to stay deterministic across
-    any future temp-path-naming changes AND free of host layout
-    leaks. Replace any occurrence of the specific tmp path (and any
-    `/tmp/mistaber-audit/...` relative) with a `<scenario-tmp>`
-    placeholder.
+    Motivation (review 2026-04-21 M2 + follow-up):
+      - `mistaber analyze` cites the scenario temp path in stderr.
+      - The temp path now includes a 12-char `_REPO_HASH` so parallel
+        worktrees don't collide — but that hash is worktree-specific
+        and would make the serialised error non-deterministic across
+        machines / clones.
+    Both concerns are solved by scrubbing any reference to the
+    per-repo temp namespace out of the error text.
+
+    Scrubbing patterns (in order):
+      1. The exact tmp_path string → `<scenario-tmp>`
+      2. Any `/tmp/mistaber-audit-<hex>/...` absolute path
+         (including current and any other worktree's hash) →
+         `<scenario-tmp>`
+      3. Any `TMPDIR`-rooted variant (`$TMPDIR/mistaber-audit-.../...`)
+         → `<scenario-tmp>`
     """
     scrubbed = text.replace(str(tmp_path), "<scenario-tmp>")
+    # Match our per-repo namespace with any hash suffix, from either
+    # `/tmp/` or a custom `TMPDIR`. `[^\s:]+` trails until a space or
+    # colon so we don't over-scrub messages that happen to mention
+    # the namespace in passing.
     scrubbed = re.sub(
-        r"/tmp/mistaber-audit/[^\s:]+",
+        r"(?:/tmp|" + re.escape(str(Path(os.environ.get("TMPDIR", "/tmp")))) + r")"
+        r"/mistaber-audit-[0-9a-f]+/[^\s:]+",
         "<scenario-tmp>",
         scrubbed,
     )
@@ -176,14 +201,15 @@ def ground_one(spec: ScenarioSpec, exe: str | None = None) -> ScenarioResult:
         return _fail("read-error", str(e))
 
     stripped = _strip_to_asp(hll_text)
-    # Use a STABLE temp path derived from the scenario id, not a
-    # random temp name. Random paths leak into stderr on failure and
-    # break the extractor's determinism contract (review 2026-04-21
-    # M2). The stable path lives under `/tmp/mistaber-audit/` so we
-    # don't collide with other tools and can still clean up.
-    tmp_dir = Path("/tmp/mistaber-audit")
-    tmp_dir.mkdir(parents=True, exist_ok=True)
-    tmp_path = tmp_dir / f"scenario_{spec.id}.lp"
+    # Use a STABLE-but-worktree-namespaced temp path. A plain shared
+    # path (`/tmp/mistaber-audit/scenario_<id>.lp`) would race across
+    # parallel worktrees/branches (review 2026-04-21 follow-up).
+    # Namespacing by `sha256(REPO_ROOT)[:12]` keeps each worktree's
+    # temps isolated — and `_scrub_paths` strips the hash from
+    # serialised errors so determinism of the snapshot row is
+    # preserved across machines / clones.
+    _TMP_BASE.mkdir(parents=True, exist_ok=True)
+    tmp_path = _TMP_BASE / f"scenario_{spec.id}.lp"
     tmp_path.write_text(stripped, encoding="utf-8")
 
     cmd = [
