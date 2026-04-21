@@ -57,6 +57,34 @@ def activeInWorld (layer : RuleLayer) (r : RuleId) (w : World) : Prop :=
   -- No override silences it in this world.
   ¬ (∃ o : Override, o ∈ layer.overrides ∧ o.loser = r ∧ o.world = w)
 
+/-- `activeInWorldPointwise layer r w` — the *weaker* variant where the
+scope entry must mention `w` exactly (not an ancestor). This is what
+the clingo-grounded reflection layer actually delivers: each grounded
+`active_in_world(r, w)` atom already has the engine-computed world,
+not a scope-declaration world plus a reachable ancestor. Keeping the
+two definitions distinct makes the gap between "what the abstract
+model says" and "what the grounded reflection directly yields"
+explicit, which is the honest shape of the bridge. -/
+def activeInWorldPointwise (layer : RuleLayer) (r : RuleId) (w : World) : Prop :=
+  (∃ s : Scope, s ∈ layer.scopes ∧ s.rule = r ∧ s.world = w)
+  ∧
+  ¬ (∃ o : Override, o ∈ layer.overrides ∧ o.loser = r ∧ o.world = w)
+
+/-- Ledger target: `model.rules.pointwise_implies_reachable_activation`.
+
+Pointwise activation implies the abstract (reachable-based) one: pick
+the same scope entry, use reflexivity of `reachable`. Axiom-free. -/
+theorem activeInWorldPointwise_implies_activeInWorld
+    {layer : RuleLayer} {r : RuleId} {w : World}
+    (h : activeInWorldPointwise layer r w) :
+    activeInWorld layer r w := by
+  obtain ⟨⟨s, hs_in, hs_rule, hs_world⟩, hno_override⟩ := h
+  refine ⟨⟨s, hs_in, hs_rule, ?_⟩, hno_override⟩
+  -- `s.world = w`, so `reachable g w s.world` reduces to `reachable g w w`,
+  -- which is the reflexive case of `reachable`.
+  rw [hs_world]
+  exact WorldGraph.reachable.refl w
+
 /-!
 ### Ledger targets
 -/

@@ -76,6 +76,18 @@ def seeds : List Seed :=
   , ⟨"bridge.rules.activation_decidable",
       "Mistaber.Bridge.activation_decidable_on_reflected",
       .«blockedByBridge»⟩
+  , ⟨"model.rules.pointwise_implies_reachable_activation",
+      "Mistaber.Model.RuleLayer.activeInWorldPointwise_implies_activeInWorld",
+      .«proved»⟩
+  , ⟨"bridge.rules.activation_pointwise_implies_reflected",
+      "Mistaber.Bridge.activeInWorldPointwise_rulesOfGrounded_forward",
+      .«proved»⟩
+  , ⟨"bridge.rules.activation_reflected_implies_pointwise",
+      "Mistaber.Bridge.activeInWorldPointwise_rulesOfGrounded_backward",
+      .«proved»⟩
+  , ⟨"bridge.rules.activation_reachable_completeness",
+      "",
+      .«blockedByBridge»⟩
   , ⟨"bridge.safek.no_permission_under_unresolved_reflected",
       "Mistaber.Bridge.no_permitted_under_unresolved_reflected",
       .«blockedByBridge»⟩

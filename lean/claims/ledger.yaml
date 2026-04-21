@@ -257,8 +257,78 @@ entries:
     classes: [bridge-obligation]
     status: blocked-by-bridge
     repair_note: >-
-      Requires a decidable Boolean evaluator for `activeInWorld` plus
-      a theorem that it agrees with the Prop-level definition.
+      LEGACY PLACEHOLDER. Kept alive as a named slot for the full
+      reachable-based `RuleLayer.activeInWorld` equivalence. The
+      concrete work has been SPLIT (2026-04-21) into four successor
+      rows below, three of which are now `proved` and one of which
+      stays `blocked-by-bridge` because it encodes a clingo
+      correctness claim (grounding is complete for reachable-closed
+      activation).
+
+  - id: model.rules.pointwise_implies_reachable_activation
+    source_form: >-
+      "If a rule's scope declaration exactly names world W, the rule
+      is active in W under the reachable-based `activeInWorld`
+      definition."
+    source_ref: lean/Mistaber/Model/Rules.lean
+    formal_target: Mistaber.Model.RuleLayer.activeInWorldPointwise_implies_activeInWorld
+    classes: [lemma]
+    status: proved
+    repair_note: >-
+      Pointwise activation (exact-world scope match) implies
+      reachable-based activation via the reflexive case of
+      `WorldGraph.reachable`. Axiom-free.
+
+  - id: bridge.rules.activation_pointwise_implies_reflected
+    source_form: >-
+      "If a rule is pointwise-active on the `rulesOfGrounded s` layer
+      (its scope in that layer lists `(r, w)`), then `(r, w)` is in
+      the grounded `active_in_world` index AND no grounded override
+      silences it."
+    source_ref: lean/Mistaber/Bridge/Grounded.lean
+    formal_target: Mistaber.Bridge.activeInWorldPointwise_rulesOfGrounded_forward
+    classes: [bridge-obligation, theorem]
+    status: proved
+    repair_note: >-
+      Forward direction of the active-in-world bridge. Axiom-free —
+      proved in pure term mode via four list-level helpers
+      (`scope_mem_of_mapped`, `scope_mapped_of_mem`,
+      `override_mem_of_mapped`, `override_mapped_of_mem`). This is
+      the first concrete link between the grounded reflection layer
+      and a Prop-level `RuleLayer.*` predicate.
+
+  - id: bridge.rules.activation_reflected_implies_pointwise
+    source_form: >-
+      "If the grounded index carries `(r, w)` with no matching
+      override, the `rulesOfGrounded s` layer yields pointwise
+      activation."
+    source_ref: lean/Mistaber/Bridge/Grounded.lean
+    formal_target: Mistaber.Bridge.activeInWorldPointwise_rulesOfGrounded_backward
+    classes: [bridge-obligation, theorem]
+    status: proved
+    repair_note: >-
+      Backward direction. Axiom-free, dual of the forward theorem.
+
+  - id: bridge.rules.activation_reachable_completeness
+    source_form: >-
+      "For every abstract `RuleLayer.activeInWorld r w` witnessed
+      through a non-trivial `reachable` chain, the clingo-grounded
+      `active_in_world(r, w)` atom is present."
+    source_ref: mistaber/ontology/engine/priorities.lp
+    formal_target: ""
+    classes: [bridge-obligation]
+    status: blocked-by-bridge
+    repair_note: >-
+      This is a *clingo correctness* claim — the grounder must
+      enumerate every (r, w) for which a rule scope propagates to w
+      through accessibility. It is NOT provable in Lean from the
+      reflected snapshot alone: the snapshot carries the grounded
+      output, but we would need a formalisation of clingo's
+      stratified fixpoint to conclude that the output is complete
+      for reachable-closed activation. Left blocked deliberately;
+      pursuing it requires either (a) a Lean model of clingo's
+      grounding semantics, or (b) external verification against a
+      known-complete test corpus.
 
   - id: bridge.grounded.accessible_lift_definitional
     source_form: >-
