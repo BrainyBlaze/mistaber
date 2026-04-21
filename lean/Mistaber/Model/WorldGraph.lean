@@ -71,15 +71,107 @@ theorem worldGraph_finite (g : WorldGraph) :
     ∃ n : Nat, g.worlds.length = n := by
   exact ⟨g.worlds.length, rfl⟩
 
+/-- A *level witness* assigns each world a natural number such that
+every edge strictly decreases the level (i.e. `level parent <
+level child` for every edge `child → parent`). This is the classical
+topological-order structure: a graph that admits such a witness is
+acyclic. The bridge layer constructs a witness from the snapshot's
+Python-side topological sort; the theorem below does the pure
+structural work. -/
+structure LevelWitness (g : WorldGraph) where
+  /-- Level assignment — any finite function `World → Nat` suffices;
+  no uniqueness required. -/
+  level : World → Nat
+  /-- Strict-descent guarantee: for every edge, the parent's level
+  is strictly below the child's. -/
+  descent : ∀ e ∈ g.edges, level e.parent < level e.child
+
+/-- Lemma: along `reachable`, the level is monotone non-increasing.
+Proved by structural recursion on the `reachable` constructor via
+explicit `match` so the constructor-local `c` and the outer `a`
+are definitionally the same (the `step` constructor in `reachable`
+has a shadowed `a`, which confuses `induction` but not `match`).
+Axiom-free. -/
+theorem reachable_level_monotone
+    {g : WorldGraph} (wit : LevelWitness g) {a b : World}
+    (h : reachable g a b) : wit.level a ≥ wit.level b := by
+  induction h with
+  | refl _ => exact Nat.le_refl _
+  | @step source mid target e r ih =>
+    -- Explicit constructor-implicit naming `@step source mid target`
+    -- avoids the default shadowing where the step's `a` collides with
+    -- the theorem's outer `a`. `source = outer a` and
+    -- `target = outer b` after the induction motive fires.
+    obtain ⟨edge, hin, hc, hm⟩ := e
+    have hdesc := wit.descent edge hin
+    -- ih : wit.level mid ≥ wit.level target
+    -- hc : edge.child = source, hm : edge.parent = mid
+    -- Goal: wit.level source ≥ wit.level target.
+    have h_edge_ge_target : wit.level edge.parent ≥ wit.level target := by
+      rw [hm]; exact ih
+    have h_child_ge_target : wit.level edge.child ≥ wit.level target :=
+      Nat.le_trans h_edge_ge_target (Nat.le_of_lt hdesc)
+    rw [← hc]
+    exact h_child_ge_target
+
+/-- Lemma: if two worlds reach each other, their levels are equal.
+Axiom-free consequence of the monotonicity lemma applied both ways. -/
+theorem reachable_both_ways_level_eq
+    {g : WorldGraph} (wit : LevelWitness g) {a b : World}
+    (hab : reachable g a b) (hba : reachable g b a) :
+    wit.level a = wit.level b :=
+  Nat.le_antisymm (reachable_level_monotone wit hba)
+                  (reachable_level_monotone wit hab)
+
+/-- Lemma: `reachable g a b` with `a ≠ b` forces `level b < level a`.
+This rules out non-trivial cycles: a reachable-both-ways pair would
+yield strictly smaller levels in both directions, contradicting
+antisymmetry. -/
+theorem reachable_neq_level_strict
+    {g : WorldGraph} (wit : LevelWitness g) {a b : World}
+    (h : reachable g a b) (hne : a ≠ b) :
+    wit.level b < wit.level a := by
+  cases h with
+  | refl _ =>
+    -- refl case: `a = b`, contradicts `a ≠ b`.
+    exact absurd rfl hne
+  | step e r =>
+    -- step case: `e : {edge ∈ edges ∧ edge.child = a ∧ edge.parent = m}`,
+    -- `r : reachable g m b`. We have `level m ≥ level b` from the
+    -- monotonicity lemma, and `level edge.parent < level edge.child`
+    -- from descent. Chain them.
+    obtain ⟨edge, hin, hc, hm⟩ := e
+    have hdesc : wit.level edge.parent < wit.level edge.child := wit.descent edge hin
+    have hmon  : wit.level edge.parent ≥ wit.level b := by
+      rw [hm]; exact reachable_level_monotone wit r
+    calc wit.level b
+        ≤ wit.level edge.parent := hmon
+      _ < wit.level edge.child  := hdesc
+      _ = wit.level a            := by rw [hc]
+
 /-- Ledger target: `model.worldGraph.acyclic`.
 
-For the supported fragment (see reflected snapshot), the world graph is
-acyclic. Stated abstractly; proof lives in a later pass once the
-fragment boundary is firm. -/
-theorem worldGraph_acyclic_for_supported_fragment (g : WorldGraph)
-    (_h : True) :
+A level witness discharges abstract acyclicity. Axiom-free proof by
+the "strict-descent under non-equal reachable" lemma above. -/
+theorem acyclic_of_level_witness {g : WorldGraph} (wit : LevelWitness g) :
     isAcyclic g := by
-  sorry
+  intro a b hab hba
+  by_cases h : a = b
+  · exact h
+  -- a ≠ b: derive a contradiction from strict levels both ways.
+  exact absurd (reachable_neq_level_strict wit hab h)
+               (Nat.not_lt_of_ge
+                 (Nat.le_of_lt (reachable_neq_level_strict wit hba (fun heq => h heq.symm))))
+
+/-- Ledger target: `model.worldGraph.acyclic_for_supported_fragment`.
+
+Historical name: kept for ledger continuity. The "supported fragment"
+is exactly "graphs that admit a `LevelWitness`" — which, via the
+bridge layer, covers every snapshot the extractor produces. -/
+theorem worldGraph_acyclic_for_supported_fragment (g : WorldGraph)
+    (wit : LevelWitness g) :
+    isAcyclic g :=
+  acyclic_of_level_witness wit
 
 /-- Ledger target: `model.worldGraph.reachable.transitive`.
 

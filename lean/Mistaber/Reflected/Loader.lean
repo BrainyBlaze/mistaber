@@ -94,6 +94,10 @@ private def decodeGroundOverride (j : Json) : Except String RGroundOverride := d
 private def decodeGroundOverridden (j : Json) : Except String RGroundOverridden := do
   return { prop := ← jstr j "P", world := ← jstr j "W" }
 
+private def decodeLevel (j : Json) : Except String RLevel := do
+  return { world := ← jstr j "world"
+           level := ← jnat j "level" }
+
 private def decodeScenario (j : Json) : Except String RScenario := do
   return { id           := ← jstr j "id"
            world        := ← jstr j "world"
@@ -168,10 +172,11 @@ def decodeSnapshot (j : Json) : Except String Snapshot := do
     | .error _ => pure (Json.mkObj [("available", Json.bool false)])
   let grounded     ← decodeGrounded groundedJ
   let scenarios    ← decodeList j "scenarios" decodeScenario
+  let levelAssignment ← decodeList j "level_assignment" decodeLevel
   let unsupported  ← decodeList j "unsupported" (fun v => v.getStr?)
   return { commitSha, snapshotHash, worlds, edges, rules, scopes,
            overrides, makor, madrega, safekCases, grounded,
-           scenarios, unsupported }
+           levelAssignment, scenarios, unsupported }
 
 /-- Convenience: read + parse + decode in one step. Any I/O or parse
 error is surfaced to the caller. -/

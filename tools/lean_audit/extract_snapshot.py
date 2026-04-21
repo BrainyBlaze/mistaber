@@ -406,6 +406,43 @@ def _ground_scenario_catalog() -> list[dict[str, Any]]:
     return [_sc_to_dict(r) for r in results]
 
 
+def _compute_level_assignment(
+    worlds: list[dict[str, Any]], edges: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Compute a topological level for each world: level 0 for worlds
+    with no outgoing edges, otherwise `1 + max(level(parents))`.
+    Iterates until stable (at most `len(worlds)` rounds for a DAG).
+
+    This feeds the Lean bridge theorem `snapshot_yields_acyclic_graph`.
+    The Lean side decidably re-checks the descent invariant; if any
+    edge fails `level(parent) < level(child)` the witness construction
+    fails and the theorem's hypothesis is not discharged.
+
+    Deterministic: output rows sorted by world name; a world that's
+    declared but has no edges is assigned level 0.
+    """
+    world_names = sorted({str(w["name"]) for w in worlds})
+    parents_of: dict[str, list[str]] = {w: [] for w in world_names}
+    for e in edges:
+        child = str(e["child"])
+        parent = str(e["parent"])
+        parents_of.setdefault(child, []).append(parent)
+        parents_of.setdefault(parent, parents_of.get(parent, []))
+    level: dict[str, int] = {w: 0 for w in parents_of}
+    # Iterate to fixpoint. For a DAG of N worlds, level is bounded by
+    # N so 2*N rounds is generous.
+    for _ in range(2 * len(parents_of) + 1):
+        changed = False
+        for w, ps in parents_of.items():
+            new_level = 0 if not ps else 1 + max(level.get(p, 0) for p in ps)
+            if level[w] != new_level:
+                level[w] = new_level
+                changed = True
+        if not changed:
+            break
+    return [{"world": w, "level": level[w]} for w in sorted(level)]
+
+
 def build_snapshot(*, ground: bool = True) -> dict[str, Any]:
     """Build the full snapshot.
 
@@ -423,6 +460,7 @@ def build_snapshot(*, ground: bool = True) -> dict[str, Any]:
 
     grounded = _ground_base_layer() if ground else {"available": False, "reason": "ground=False"}
     scenarios = _ground_scenario_catalog() if ground else []
+    level_assignment = _compute_level_assignment(worlds, edges)
 
     payload: dict[str, Any] = {
         "commit_sha": _commit_sha(),
@@ -436,6 +474,7 @@ def build_snapshot(*, ground: bool = True) -> dict[str, Any]:
         "madrega": madrega_rows,
         "safek_cases": safek_cases,
         "grounded": grounded,
+        "level_assignment": level_assignment,
         "scenarios": scenarios,
         "unsupported": sorted(set(unsupported)),
     }

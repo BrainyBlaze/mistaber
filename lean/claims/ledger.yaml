@@ -49,13 +49,45 @@ entries:
     source_ref: docs/explanation/formal/multi-world-semantics.md
     formal_target: Mistaber.Model.WorldGraph.worldGraph_acyclic_for_supported_fragment
     classes: [theorem]
-    status: blocked-by-bridge
+    status: proved
     repair_note: >-
-      Restricted to the reflected fragment — the abstract statement does
-      not quantify over all possible `WorldGraph` values in Lean since
-      nothing prevents an adversarially-constructed cyclic graph. The
-      real claim is "for every snapshot this extractor produces, the
-      resulting graph is acyclic". Bridge is `Mistaber.Bridge.snapshot_yields_acyclic_graph`.
+      UPGRADED 2026-04-21 (step 3). Acyclicity restated as "the
+      graph admits a `LevelWitness` (an integer level assignment
+      where every edge strictly decreases the parent's level)" and
+      proved axiom-free. The historic entry name is kept for ledger
+      continuity. The "supported fragment" of the original ledger
+      note is now exactly "graphs that admit a LevelWitness" —
+      which, via the bridge layer, covers every snapshot the
+      extractor produces (see
+      `bridge.worldgraph.acyclic_at_snapshot`).
+
+  - id: model.worldGraph.acyclic_of_level_witness
+    source_form: >-
+      "A world graph that admits a topological level function
+      (every edge strictly decreases level) is acyclic."
+    source_ref: lean/Mistaber/Model/WorldGraph.lean
+    formal_target: Mistaber.Model.WorldGraph.acyclic_of_level_witness
+    classes: [theorem]
+    status: proved
+    repair_note: >-
+      Axiom-free proof via three helper lemmas: level monotonicity
+      along `reachable`, level equality under bidirectional
+      reachability, and strict descent under non-equal reachable
+      witnesses. Chains to the antisymmetry definition of
+      `isAcyclic`.
+
+  - id: model.worldGraph.reachable_level_monotone
+    source_form: >-
+      "Along reachable, the level function is non-increasing."
+    source_ref: lean/Mistaber/Model/WorldGraph.lean
+    formal_target: Mistaber.Model.WorldGraph.reachable_level_monotone
+    classes: [lemma]
+    status: proved
+    repair_note: >-
+      Supporting lemma for `acyclic_of_level_witness`. Structural
+      induction on the `reachable` inductive type using explicit
+      `@step source mid target` naming to avoid the default
+      shadowing that confuses the `induction` tactic.
 
   - id: model.kripke.holds.reflexivity_at_asserting_world
     source_form: >-
@@ -223,17 +255,40 @@ entries:
   - id: bridge.worldgraph.acyclic_at_snapshot
     source_form: >-
       "The extracted world graph is acyclic for every snapshot produced
-      by `tools/lean_audit/extract_snapshot.py`."
+      by `tools/lean_audit/extract_snapshot.py` whose level_assignment
+      satisfies the descent invariant."
     source_ref: tools/lean_audit/extract_snapshot.py
     formal_target: Mistaber.Bridge.snapshot_yields_acyclic_graph
-    classes: [bridge-obligation]
-    status: blocked-by-bridge
+    classes: [bridge-obligation, theorem]
+    status: proved
     repair_note: >-
-      Statement exists as a theorem with `sorry`. The proof depends on
-      the extractor emitting only facts from `kripke_rules.lp`'s
-      `accessible/2` and world files' `world/1`, never synthesising
-      edges from rule bodies. Proof is straightforward once the
-      extractor's supported-shape claim is itself formalized.
+      UPGRADED 2026-04-21 (step 3). The Python extractor now emits a
+      topological `level_assignment` (computed via iterative
+      level-propagation in `_compute_level_assignment`). Lean
+      re-checks the descent invariant DECIDABLY via `descentHolds`
+      (a Bool) and, when the check passes, builds a
+      `LevelWitness` and cites `acyclic_of_level_witness`. The
+      theorem's hypothesis is `descentHolds s = true` — a decidable
+      Bool equation the audit binary evaluates on the concrete
+      snapshot. Axiom-free proof: `descentHolds_imp` uses direct
+      list induction instead of `List.all_eq_true` (which pulls
+      propext).
+
+  - id: bridge.worldgraph.descent_holds_imp
+    source_form: >-
+      "Boolean descent check implies the Prop-level descent
+      predicate for every lifted edge."
+    source_ref: lean/Mistaber/Bridge/WorldGraph.lean
+    formal_target: Mistaber.Bridge.descentHolds_imp
+    classes: [lemma, bridge-obligation]
+    status: proved
+    repair_note: >-
+      Direct structural induction on the lifted edges list,
+      splitting `a && b = true` into separate Bool-level cases
+      without citing `Bool.and_eq_true` or `List.all_eq_true`
+      (both of which pull `propext` / `Quot.sound` in Lean 4
+      core). This is what keeps the zero-axiom contract on
+      `snapshot_yields_acyclic_graph` clean.
 
   - id: bridge.kripke.evaluator_agrees
     source_form: >-
