@@ -66,7 +66,9 @@ def decodeEntry (j : Lean.Json) : Except String LedgerEntry := do
     | .error _ => pure ""
   return { id, sourceForm, sourceRef, formalTarget, classes, status, repairNote }
 
-/-- Decode the full ledger JSON (as produced by `ledger_to_json.py`). -/
+/-- Decode the full ledger JSON (shape mirrors `lean/claims/ledger.yaml`;
+if a future milestone wires Lean to read it, the Python side should
+emit a canonical JSON copy rather than introducing a Lean YAML parser). -/
 def decode (j : Lean.Json) : Except String Ledger := do
   let arr ← j.getObjVal? "entries"
   let xs  ← arr.getArr?

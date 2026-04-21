@@ -104,27 +104,41 @@ def _load_snapshot() -> dict[str, Any] | None:
 
 
 def _check_cross_reference(
-    ledger: list[dict[str, Any]], lean_rows: list[dict[str, Any]]
+    ledger: list[dict[str, Any]],
+    lean_rows: list[dict[str, Any]],
+    snapshot: dict[str, Any] | None,
 ) -> list[str]:
-    """Return a list of consistency errors (empty if all checks pass)."""
+    """Return a list of consistency errors (empty if all checks pass).
+
+    Checks:
+      1. Every ledger entry with a non-empty `formal_target` has a
+         matching row in the Lean audit summary, and vice-versa.
+      2. Every Lean row's `claim_id` appears in the ledger.
+      3. Every `proved` ledger entry has `sorry_reached=false` on the
+         Lean side.
+      4. Ledger status agrees with the Lean-side row status.
+      5. If the snapshot has non-empty `unsupported` entries, the
+         ledger must carry at least one `artifact-mismatch` row — the
+         "unsupported is a signal, not a silent drop" contract.
+    """
     errs: list[str] = []
 
     ledger_targets = {e["formal_target"]: e for e in ledger if e["formal_target"]}
     lean_by_target = {r["formal_target"]: r for r in lean_rows if r["formal_target"]}
 
-    # Every ledger entry with a target must appear on the Lean side.
+    # (1) Every ledger entry with a target must appear on the Lean side.
     for t, e in ledger_targets.items():
         if t not in lean_by_target:
             errs.append(f"ledger→lean mismatch: target '{t}' (id={e['id']}) has no Lean row")
 
-    # Every Lean row with a non-empty target must map back to the ledger.
+    # (1 reverse) Every Lean row with a non-empty target must map back to the ledger.
     for t, r in lean_by_target.items():
         if t not in ledger_targets:
             errs.append(
                 f"lean→ledger mismatch: Lean row for '{t}' (claim={r['claim_id']}) has no ledger entry"
             )
 
-    # Every Lean row's claim_id must appear in the ledger (even if formal_target is empty).
+    # (2) Every Lean row's claim_id must appear in the ledger.
     ledger_ids = {e["id"] for e in ledger}
     for r in lean_rows:
         if r["claim_id"] not in ledger_ids:
@@ -132,7 +146,7 @@ def _check_cross_reference(
                 f"lean→ledger mismatch: Lean claim_id '{r['claim_id']}' has no ledger entry"
             )
 
-    # proved → sorry_reached must be false.
+    # (3) proved → sorry_reached must be false.
     for e in ledger:
         if e["status"] == "proved" and e["formal_target"]:
             lr = lean_by_target.get(e["formal_target"])
@@ -144,7 +158,7 @@ def _check_cross_reference(
                     f"Lean row for {e['formal_target']} reports sorry_reached=true"
                 )
 
-    # Ledger status matches Lean row status (best-effort sanity).
+    # (4) Ledger status matches Lean row status.
     for e in ledger:
         if not e["formal_target"]:
             continue
@@ -156,6 +170,24 @@ def _check_cross_reference(
                 f"status disagreement on '{e['id']}': ledger says {e['status']!r}, "
                 f"Lean summary says {lr['status']!r}"
             )
+
+    # (5) Unsupported snapshot entries must be acknowledged by the ledger.
+    if snapshot is not None:
+        unsupported = snapshot.get("unsupported") or []
+        if unsupported:
+            has_mismatch_entry = any(e["status"] == "artifact-mismatch" for e in ledger)
+            if not has_mismatch_entry:
+                errs.append(
+                    f"contract violation: snapshot has {len(unsupported)} `unsupported` "
+                    "entries but ledger has no `artifact-mismatch` row. Silent drops of "
+                    "unrecognised ontology lines are forbidden — add an `artifact-mismatch` "
+                    "ledger entry (or two) that cites the unsupported-bucket shape."
+                )
+    else:
+        errs.append(
+            "snapshot not found — `--strict` cannot verify the `unsupported` contract. "
+            "Run `python tools/lean_audit/extract_snapshot.py` first."
+        )
 
     return errs
 
@@ -259,7 +291,7 @@ def main(argv: list[str] | None = None) -> int:
     ledger = _load_ledger()
     lean_rows = _load_lean_summary()
     snapshot = _load_snapshot()
-    errors = _check_cross_reference(ledger, lean_rows)
+    errors = _check_cross_reference(ledger, lean_rows, snapshot)
     grouped = _group_by_status(ledger)
     commit = _commit_sha()
 
