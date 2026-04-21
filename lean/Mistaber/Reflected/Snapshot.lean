@@ -59,9 +59,16 @@ structure ROverride where
   prov   : Prov
 deriving Repr
 
-/-- A reflected makor fact. -/
+/-- A reflected makor fact. `kind` + `ref` are the structured
+components of the source term (e.g. `sa("yd:87:1")` becomes
+`kind = "sa"`, `ref = "yd:87:1"`). `source` is the canonical round-
+trippable string `kind("ref")`, kept for convenience. `rule` may be
+either a flat rule id or a compound `interpretation(agent, rule_id)`
+— the extractor preserves it verbatim. -/
 structure RMakor where
   rule   : String
+  kind   : String
+  ref    : String
   source : String
   prov   : Prov
 deriving Repr

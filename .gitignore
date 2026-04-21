@@ -212,3 +212,11 @@ dashboard/backend/*.db
 # Lean build artifacts
 lean/.lake/
 lean/build/
+
+# Lean audit generated outputs — they embed the commit SHA and the
+# canonical snapshot hash, so they are always one commit stale when
+# tracked. Regenerate via `scripts/run-lean-audit.sh`.
+lean/snapshot/snapshot.json
+lean/audit/lean_summary.json
+lean/audit/report.json
+lean/audit/report.md
