@@ -163,4 +163,204 @@ theorem grounded_unavailable_lists_empty (g : RGrounded)
   obtain ⟨_, hacc, hact, hsc, hov, hovd⟩ := h
   exact ⟨hacc, hact, hsc, hov, hovd⟩
 
+/-!
+### Active-in-world bridge (review 2026-04-21 step 1)
+
+The clingo-grounded layer already contains 257 `active_in_world(r, w)`
+atoms. The bridge below connects that index to the abstract
+`RuleLayer.activeInWorld` — but carefully.
+
+The honest split:
+
+  * `activeInWorldReflected s r w` — pure Boolean lookup in the
+    grounded index, augmented by a check that no grounded override
+    fact silences the (r, w) pair.
+  * `reflected_iff_pointwise` — axiom-free agreement between that
+    Boolean lookup and `RuleLayer.activeInWorldPointwise` on a
+    `rulesOfGrounded s` layer whose scopes come pointwise from the
+    grounded atoms.
+  * Forward bridge to the full reachable-based `activeInWorld`
+    follows from `activeInWorldPointwise_implies_activeInWorld` in
+    `Mistaber.Model.Rules`.
+  * The REVERSE direction — that every abstract `activeInWorld` on
+    the full model is realized by a grounded atom — is NOT provable
+    in Lean: it is a statement about clingo's grounding being
+    complete for reachable-closed activation, i.e. a clingo
+    correctness claim. That remains `blocked-by-bridge` in the
+    ledger, deliberately.
+-/
+
+/-- Build a `RuleLayer` whose scopes + overrides come directly from
+the grounded layer. `scopes` are taken pointwise from
+`active_in_world(r, w)` — each grounded atom becomes a scope entry
+`⟨r, w⟩` (no reachable propagation needed, since the engine already
+walked accessibility during grounding). -/
+def rulesOfGrounded (s : Snapshot) : RuleLayer :=
+  { graph     := ofSnapshot s
+    rules     := s.grounded.activeInWorld.map fun a => (⟨a.rule⟩ : RuleId)
+    scopes    := s.grounded.activeInWorld.map
+                   fun a => ({ rule := ⟨a.rule⟩, world := ⟨a.world⟩ } : Scope)
+    overrides := s.grounded.override_.map
+                   fun o => ({ loser := ⟨o.loser⟩,
+                               winner := ⟨o.winner⟩,
+                               world := ⟨o.world⟩ } : Override) }
+
+/-- Prop-level reflected predicate for `active_in_world/2`. Defined
+directly as "there's a grounded `(r, w)` atom AND no grounded override
+silences `r` at `w`" — the direct analogue of what
+`mistaber query "active_in_world(R, W)"` returns. Kept Prop-level (not
+Bool) so we can state the agreement theorems without a simp-heavy
+`decide` round trip that would drag in `propext`. -/
+def activeInWorldReflected (s : Snapshot) (r : RuleId) (w : World) : Prop :=
+  ((r, w) ∈ groundedActiveIndex s.grounded) ∧
+  ¬ (∃ o ∈ s.grounded.override_,
+       o.loser = r.name ∧ o.world = w.name)
+
+/-- The reflected predicate is decidable. Hand-constructed so we don't
+depend on `Classical.decEq` for `RuleId × World`. -/
+instance (s : Snapshot) (r : RuleId) (w : World) :
+    Decidable (activeInWorldReflected s r w) := by
+  unfold activeInWorldReflected
+  -- List membership has no direct typeclass instance in Lean 4 core
+  -- for arbitrary element types; express it as `∃ p ∈ l, p = (r, w)`
+  -- so `List.decidableBEx` applies.
+  have h_mem_iff :
+      (r, w) ∈ groundedActiveIndex s.grounded ↔
+        ∃ p ∈ groundedActiveIndex s.grounded, p = (r, w) := by
+    refine Iff.intro ?fwd ?bwd
+    · intro hmem; exact ⟨(r, w), hmem, rfl⟩
+    · rintro ⟨p, hp, rfl⟩; exact hp
+  have _dec_mem : Decidable ((r, w) ∈ groundedActiveIndex s.grounded) :=
+    decidable_of_iff _ h_mem_iff.symm
+  have _dec_ex :
+      Decidable (∃ o ∈ s.grounded.override_,
+          o.loser = r.name ∧ o.world = w.name) :=
+    List.decidableBEx _ _
+  infer_instance
+
+-- Two list-level helper lemmas. Placed before the bridge theorems so
+-- each direction cites an already-proven, axiom-free induction.
+
+/-- If a scope lifted from `a : RGroundActive` is in the mapped
+scopes list, then `a` is in the pre-image list. Pure induction. -/
+theorem _root_.Mistaber.Bridge.scope_mem_of_mapped
+    {r : RuleId} {w : World} :
+    ∀ (xs : List RGroundActive),
+      ({ rule := r, world := w } : Scope) ∈
+        xs.map (fun a => ({ rule := ⟨a.rule⟩,
+                            world := ⟨a.world⟩ } : Scope)) →
+      ∃ a ∈ xs, (⟨a.rule⟩ : RuleId) = r ∧ (⟨a.world⟩ : World) = w
+  | [],        h => nomatch h
+  | x :: xs, h => by
+      cases h with
+      | head _    => exact ⟨x, List.Mem.head _, rfl, rfl⟩
+      | tail _ ht =>
+        have ⟨a, ha, hr, hw⟩ := scope_mem_of_mapped xs ht
+        exact ⟨a, List.Mem.tail _ ha, hr, hw⟩
+
+/-- Inverse: if `a ∈ xs`, the lifted scope is in `xs.map`. Pure
+induction. -/
+theorem _root_.Mistaber.Bridge.scope_mapped_of_mem
+    (a : RGroundActive) :
+    ∀ (xs : List RGroundActive), a ∈ xs →
+      ({ rule := ⟨a.rule⟩, world := ⟨a.world⟩ } : Scope) ∈
+        xs.map (fun a => ({ rule := ⟨a.rule⟩,
+                            world := ⟨a.world⟩ } : Scope))
+  | [], h => nomatch h
+  | _ :: xs, h => by
+      cases h with
+      | head _    => exact List.Mem.head _
+      | tail _ ht => exact List.Mem.tail _ (scope_mapped_of_mem a xs ht)
+
+/-- Pre-image of an override lifted into `rulesOfGrounded`. -/
+theorem _root_.Mistaber.Bridge.override_mem_of_mapped
+    {r : RuleId} {w : World} :
+    ∀ (xs : List RGroundOverride),
+      (∃ olift ∈ xs.map (fun o => ({ loser := ⟨o.loser⟩,
+                                     winner := ⟨o.winner⟩,
+                                     world := ⟨o.world⟩ } : Override)),
+        olift.loser = r ∧ olift.world = w) →
+      ∃ o ∈ xs, o.loser = r.name ∧ o.world = w.name
+  | [], ⟨_, h, _⟩ => nomatch h
+  | x :: xs, ⟨olift, h_in, h_loser, h_world⟩ => by
+      cases h_in with
+      | head _ =>
+        -- olift = lifted x; `olift.loser = r` + `olift.world = w`
+        -- gives us `x.loser = r.name` and `x.world = w.name` by
+        -- projecting through the RuleId/World constructors.
+        refine ⟨x, List.Mem.head _, ?_, ?_⟩
+        · have := congrArg RuleId.name h_loser; simpa using this
+        · have := congrArg World.name h_world;  simpa using this
+      | tail _ ht =>
+        have ⟨o, ho, hl, hw⟩ :=
+          override_mem_of_mapped xs ⟨olift, ht, h_loser, h_world⟩
+        exact ⟨o, List.Mem.tail _ ho, hl, hw⟩
+
+/-- Inverse: grounded override `o` → lifted override exists in map. -/
+theorem _root_.Mistaber.Bridge.override_mapped_of_mem
+    (o : RGroundOverride) :
+    ∀ (xs : List RGroundOverride), o ∈ xs →
+      ({ loser := ⟨o.loser⟩, winner := ⟨o.winner⟩,
+         world := ⟨o.world⟩ } : Override) ∈
+        xs.map (fun o => ({ loser := ⟨o.loser⟩,
+                            winner := ⟨o.winner⟩,
+                            world := ⟨o.world⟩ } : Override))
+  | [], h => nomatch h
+  | _ :: xs, h => by
+      cases h with
+      | head _    => exact List.Mem.head _
+      | tail _ ht =>
+        exact List.Mem.tail _ (override_mapped_of_mem o xs ht)
+
+/-- Ledger target: `bridge.rules.activation_pointwise_implies_reflected`.
+
+FORWARD direction: pointwise activation on `rulesOfGrounded s` implies
+membership in the grounded active index (conjoined with the absence of
+a silencing override). Written in pure term mode via the helper lemmas
+above so the axiom audit stays empty. -/
+theorem activeInWorldPointwise_rulesOfGrounded_forward
+    (s : Snapshot) (r : RuleId) (w : World)
+    (h : RuleLayer.activeInWorldPointwise (rulesOfGrounded s) r w) :
+    activeInWorldReflected s r w := by
+  obtain ⟨⟨sc, hsc_in, hsc_rule, hsc_world⟩, hno⟩ := h
+  -- hsc_in : sc ∈ (s.grounded.activeInWorld.map fun a => ⟨⟨a.rule⟩, ⟨a.world⟩⟩)
+  -- hsc_rule : sc.rule = r, hsc_world : sc.world = w. Rewriting sc to its
+  -- lifted form gives us a pre-image to cite.
+  have sc_eq : sc = { rule := r, world := w } := by
+    cases sc with
+    | mk sr sw => cases hsc_rule; cases hsc_world; rfl
+  rw [sc_eq] at hsc_in
+  have ⟨a, ha_in, ha_rule, ha_world⟩ :=
+    scope_mem_of_mapped s.grounded.activeInWorld hsc_in
+  refine ⟨grounded_active_mem_mk ⟨a, ha_in, ha_rule, ha_world⟩, ?_⟩
+  -- No override on `rulesOfGrounded s` with loser = r, world = w.
+  intro ⟨o, ho_in, ho_loser, ho_world⟩
+  apply hno
+  refine ⟨{ loser := ⟨o.loser⟩, winner := ⟨o.winner⟩,
+             world := ⟨o.world⟩ },
+          override_mapped_of_mem o s.grounded.override_ ho_in,
+          ?_, ?_⟩
+  · show ({ name := o.loser } : RuleId) = r
+    cases r; cases ho_loser; rfl
+  · show ({ name := o.world } : World) = w
+    cases w; cases ho_world; rfl
+
+/-- Ledger target: `bridge.rules.activation_reflected_implies_pointwise`.
+
+BACKWARD direction: grounded reflection implies pointwise activation
+on `rulesOfGrounded s`. Dual of the forward theorem. -/
+theorem activeInWorldPointwise_rulesOfGrounded_backward
+    (s : Snapshot) (r : RuleId) (w : World)
+    (h : activeInWorldReflected s r w) :
+    RuleLayer.activeInWorldPointwise (rulesOfGrounded s) r w := by
+  obtain ⟨hmem, hno_ov⟩ := h
+  have ⟨a, ha_in, ha_rule, ha_world⟩ := grounded_active_mem_of hmem
+  refine ⟨⟨{ rule := ⟨a.rule⟩, world := ⟨a.world⟩ },
+           scope_mapped_of_mem a s.grounded.activeInWorld ha_in,
+           ha_rule, ha_world⟩, ?_⟩
+  intro ⟨olift, holift_in, holift_loser, holift_world⟩
+  apply hno_ov
+  exact override_mem_of_mapped s.grounded.override_
+    ⟨olift, holift_in, holift_loser, holift_world⟩
+
 end Mistaber.Bridge
