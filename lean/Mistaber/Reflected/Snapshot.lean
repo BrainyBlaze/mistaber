@@ -11,6 +11,7 @@ import Mistaber.Model.WorldGraph
 import Mistaber.Model.Rules
 import Mistaber.Model.Kripke
 import Mistaber.Model.Safek
+import Mistaber.Reflected.Atom
 
 namespace Mistaber.Reflected
 
@@ -151,20 +152,25 @@ structure RLevel where
 deriving Repr
 
 /-- A reflected scenario-grounded row — the per-scenario output of
-`mistaber analyze` on the pinned catalog. Atoms are kept as raw
-strings: they carry structured content (e.g.
-`issur(achiila, m1, d_oraita)`) that's costlier to parse than to
-match string-level for the bridge theorems. -/
+`mistaber analyze` on the pinned catalog.
+
+Milestone 4: atom lists are typed, not raw strings (spec §5.1 all-
+at-once replacement; no dual Lean truth). Each of the four scenario-
+level predicate classes carries its own structured shape defined in
+`Mistaber.Reflected.Atom`. The raw string forms still exist in the
+JSON for the Python-side count-preservation strict gate, but they
+are not decoded on the Lean side — this is the load-bearing
+ambiguity boundary the milestone is removing. -/
 structure RScenario where
   id           : String
   world        : String
   path         : String
   status       : String    -- "ok" | "failed"
   durationMs   : Nat
-  holds        : List String
-  holdsVia     : List String
-  derives      : List String
-  safek        : List String
+  holds        : List RHoldsAtom
+  holdsVia     : List RHoldsViaAtom
+  derives      : List RDerivesAtom
+  safek        : List RSafekAtom
   errorKind    : String
   errorMessage : String
 deriving Repr
