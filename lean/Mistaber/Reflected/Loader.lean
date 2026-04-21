@@ -94,10 +94,15 @@ private def decodeGroundOverride (j : Json) : Except String RGroundOverride := d
 private def decodeGroundOverridden (j : Json) : Except String RGroundOverridden := do
   return { prop := ← jstr j "P", world := ← jstr j "W" }
 
-/-- Decode the ``grounded`` subtree. When ``available = false`` the
-atom lists are all empty — downstream bridges see that and classify
-honestly (typically ``blocked-by-bridge`` / ``artifact-mismatch``)
-rather than pretending success. -/
+/-- Decode the ``grounded`` subtree.
+
+Contract (matches `Bridge.Grounded.isNormalisedUnavailable`):
+when ``available = false`` we discard any atoms the JSON might
+carry and return empty lists. This guarantees the on-the-wire shape
+that the Lean-side `grounded_unavailable_lists_empty` theorem
+operates over — the extractor never ships `available = false` with
+non-empty atoms either, so this tightening only affects adversarial
+inputs. -/
 private def decodeGrounded (j : Json) : Except String RGrounded := do
   -- `available` field is mandatory even when the run failed — that's
   -- how we distinguish "grounded layer disabled" from "zero atoms".
@@ -114,10 +119,12 @@ private def decodeGrounded (j : Json) : Except String RGrounded := do
     | .ok s    => pure s
     | .error _ => pure ""
   let errors ← decodeList j "errors" (fun v => v.getStr?)
-  -- The `atoms` sub-object may be absent when the grounding run
-  -- failed; default everything to []. We reach through a helper that
-  -- returns an empty `Json.mkObj` in that case so the nested
-  -- `decodeList` finds the expected keys and returns [].
+  if !available then
+    -- Normalise the unavailable shape: drop whatever atoms may be
+    -- present in the JSON and return the canonical empty layer.
+    return { available := false, cliVersion, unavailReason,
+             accessible := [], activeInWorld := [], scope := [],
+             override_ := [], overridden := [], errors }
   let atomsJ ←
     match j.getObjVal? "atoms" with
     | .ok v    => pure v

@@ -36,18 +36,16 @@ def groundedActiveIndex (g : RGrounded) : List (RuleId × World) :=
 ### Bridge obligations
 -/
 
-/-- Ledger target: `bridge.grounded.accessible_agrees_with_edges`.
+/-- Ledger target: `bridge.grounded.accessible_lift_definitional`.
 
-If the snapshot is fully supported, the grounded ``accessible/2`` set
-and the extractor's flat-fact `edges` list cover the same
-child/parent pairs. Proved for the tautological case (equality on the
-underlying lifted representation); the real contract is verified by
-the Python-side regression test, not by Lean.
-
-Status in ledger: `proved` — the bridge is a pure definitional
-consequence of how `groundedEdges` and `ofSnapshot` both map the
-reflected rows into `AccEdge`. -/
-theorem grounded_edges_are_acc_edges (s : Snapshot) :
+Pure definitional unfolding: `groundedEdges` is exactly the pointwise
+lift of `s.grounded.accessible` into `AccEdge`. This theorem exists
+so that downstream bridge work can cite a named lemma instead of
+inlining the unfolding. It does NOT state agreement between the
+grounded set and `s.edges` (the flat-fact channel); that agreement
+is a semantic fact about the two reflection pipelines and is tracked
+separately by `bridge.grounded.accessible_agrees_with_edges`. -/
+theorem grounded_edges_lift_definitional (s : Snapshot) :
     groundedEdges s.grounded =
       (s.grounded.accessible.map (fun a => (⟨⟨a.child⟩, ⟨a.parent⟩⟩ : AccEdge))) := by
   rfl
@@ -76,19 +74,39 @@ theorem grounded_active_member_iff
     refine List.mem_map.mpr ⟨a, ha, ?_⟩
     simp [hrule, hworld]
 
-/-- Ledger target: `bridge.grounded.unavailable_means_blocked`.
+/-- A grounded layer is *normalised-unavailable* when the `available`
+flag is false and every atom list is empty. This is the on-the-wire
+shape produced by `tools/lean_audit/extract_snapshot.py::
+_ground_base_layer` when the CLI is missing, and by
+`Mistaber.Reflected.Loader.decodeGrounded` when the JSON `grounded`
+subtree is absent. We carve this out as a predicate so the bridge
+theorem can state exactly the contract that both sides implement —
+rather than quantifying over adversarial `RGrounded` records the
+extractor would never produce. -/
+def isNormalisedUnavailable (g : RGrounded) : Prop :=
+  g.available = false ∧
+  g.accessible = [] ∧
+  g.activeInWorld = [] ∧
+  g.scope = [] ∧
+  g.override_ = [] ∧
+  g.overridden = []
 
-If the grounding CLI was unavailable, every grounded list is empty —
-so downstream bridge lemmas that consume these lists correctly
-trivialise and the ledger's `blocked-by-bridge` status is honest. -/
-theorem grounded_unavailable_lists_empty (_g : RGrounded)
-    (_h : _g.available = false) :
-    _g.accessible = [] ∨ _g.accessible ≠ [] := by
-  -- Not a theorem about `available`; the honest statement is that we
-  -- cannot conclude emptiness from `available = false` at this layer
-  -- (the extractor could have recorded a partial run). This lemma
-  -- *acknowledges* the limitation rather than pretending a stronger
-  -- fact. Follows directly from `em`.
-  exact Classical.em _
+/-- Ledger target: `bridge.grounded.unavailable_acknowledged`.
+
+If a grounded layer is normalised-unavailable (the only unavailable
+shape either the extractor or the loader emit), all of its atom
+lists are empty. This is a projection lemma — stated and proved so
+downstream lemmas that consume grounded lists under the
+`available = false` hypothesis can explicitly cite it instead of
+handling the "partial unavailable run" ghost case that the
+implementation never produces.
+
+Proof is by destructuring the `isNormalisedUnavailable` conjunction. -/
+theorem grounded_unavailable_lists_empty (g : RGrounded)
+    (h : isNormalisedUnavailable g) :
+    g.accessible = [] ∧ g.activeInWorld = [] ∧ g.scope = [] ∧
+      g.override_ = [] ∧ g.overridden = [] := by
+  obtain ⟨_, hacc, hact, hsc, hov, hovd⟩ := h
+  exact ⟨hacc, hact, hsc, hov, hovd⟩
 
 end Mistaber.Bridge

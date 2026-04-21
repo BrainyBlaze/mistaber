@@ -260,21 +260,41 @@ entries:
       Requires a decidable Boolean evaluator for `activeInWorld` plus
       a theorem that it agrees with the Prop-level definition.
 
-  - id: bridge.grounded.accessible_agrees_with_edges
+  - id: bridge.grounded.accessible_lift_definitional
     source_form: >-
-      "Grounded `accessible/2` atoms produced by `mistaber query` match
-      the extractor's flat-fact `edges` pairs."
-    source_ref: tools/lean_audit/clingo_ground.py
-    formal_target: Mistaber.Bridge.grounded_edges_are_acc_edges
-    classes: [bridge-obligation, theorem]
+      "`groundedEdges s.grounded` equals the pointwise `AccEdge` lift
+      of the grounded accessibility list."
+    source_ref: lean/Mistaber/Bridge/Grounded.lean
+    formal_target: Mistaber.Bridge.grounded_edges_lift_definitional
+    classes: [lemma]
     status: proved
     repair_note: >-
-      Tautological at Lean level — `groundedEdges` is defined by the
-      same `(child, parent)` mapping as `ofSnapshot`. Real agreement
-      between the grounded set and the flat-fact set is asserted by
-      the Python regression test, not by Lean (the two sources both
-      come from the same ontology, so grounding and text-extraction
-      must produce the same 9 edge pairs).
+      Pure definitional unfolding (`rfl`). Stated as a named lemma so
+      downstream bridges can cite it rather than inlining the lift.
+
+  - id: bridge.grounded.accessible_agrees_with_edges
+    source_form: >-
+      "The grounded `accessible/2` set produced by `mistaber query`
+      covers the same `(child, parent)` pairs as the extractor's
+      flat-fact `edges` list."
+    source_ref: tools/lean_audit/tests/test_extract_snapshot.py
+    formal_target: ""
+    classes: [bridge-obligation, theorem]
+    status: blocked-by-bridge
+    repair_note: >-
+      DOWNGRADED 2026-04-21 (review follow-up, Finding 2). The
+      earlier Lean target `grounded_edges_are_acc_edges` proved only
+      `groundedEdges s.grounded = map (...) s.grounded.accessible`
+      — a self-equality on the grounded side, NOT agreement between
+      the grounded set and `s.edges` (the flat-fact channel). True
+      agreement is a semantic fact about two different reflection
+      pipelines consuming the same ontology, and can't be discharged
+      at Lean level from type information alone. Today the Python
+      test `test_grounded_accessible_matches_flat_fact_edges` pins
+      the set-equality; promoting this ledger entry to `proved`
+      requires a Lean-level theorem that quantifies over the
+      extractor's output, which a follow-on milestone can stage by
+      reading both channels as equal lists of pairs.
 
   - id: bridge.grounded.active_in_world_iff_preimage
     source_form: >-
@@ -294,21 +314,27 @@ entries:
 
   - id: bridge.grounded.unavailable_acknowledged
     source_form: >-
-      "When the grounding CLI is unavailable, downstream bridge
-      lemmas do NOT silently conclude emptiness of reflected atom
-      sets."
-    source_ref: tools/lean_audit/clingo_ground.py
+      "When the grounding layer is in its *normalised-unavailable*
+      shape — i.e. `available = false` with every atom list empty,
+      which is the only unavailable shape the extractor and loader
+      both emit — every atom list is empty."
+    source_ref: tools/lean_audit/extract_snapshot.py
     formal_target: Mistaber.Bridge.grounded_unavailable_lists_empty
     classes: [bridge-obligation, invariant]
     status: proved
     repair_note: >-
-      A deliberately weak theorem. Its content is NEGATIVE — we
-      CANNOT conclude `accessible = []` from `available = false`,
-      because the grounding run may have partially succeeded. The
-      proof is `Classical.em`. This lemma exists so that any future
-      change which tries to upgrade the statement to "unavailable →
-      empty" fails Lean rather than silently weakening the audit
-      contract.
+      REWRITTEN 2026-04-21 (review follow-up, Finding 1). The prior
+      statement proved only `em` and did NOT use the `available =
+      false` hypothesis. The implementation (on both the Python and
+      Lean-loader sides) DOES normalise unavailable runs to empty
+      lists, so the honest contract is "normalised-unavailable
+      implies empty". We carve out an explicit
+      `isNormalisedUnavailable` predicate that matches the
+      on-the-wire shape both sides produce, and prove the projection
+      lemma over that predicate. This correctly captures what the
+      implementation guarantees and rejects the earlier theorem's
+      ghost "partial unavailable run" case that the code never
+      produces.
 
   - id: bridge.safek.no_permission_under_unresolved_reflected
     source_form: >-
