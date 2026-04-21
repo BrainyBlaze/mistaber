@@ -202,25 +202,98 @@ def _check_cross_reference(
             "Run `python tools/lean_audit/extract_snapshot.py` first."
         )
 
-    # (6) Every pinned scenario in the catalog must have status=ok. A
-    # failed scenario is NOT routed to `unsupported` (different
-    # semantics: shape mismatch vs execution failure), so the check
-    # is direct on the `scenarios` section of the snapshot.
+    # (6) Pinned-catalog completeness + per-scenario success.
+    #
+    # The pinned catalog in `scenario_catalog.CATALOG` is a trust
+    # boundary (review 2026-04-21 H1): proofs that depend on
+    # scenario-grounded reflection cannot be claimed on a partial
+    # catalog. Snapshot's `scenarios` section must:
+    #
+    #   (a) carry exactly one row per pinned catalog id (no missing
+    #       IDs, no duplicate IDs, no unknown IDs),
+    #   (b) match the catalog's pinned `world` and `path` for each
+    #       row (stable metadata — IDs alone are not enough),
+    #   (c) have status = "ok" for every row.
+    #
+    # Failures under (a)/(b) are NOT routed to `unsupported` — they
+    # are catalog-integrity violations, a distinct category from
+    # reflection shape mismatch.
     if snapshot is not None:
-        scenarios = snapshot.get("scenarios") or []
-        failed = [s for s in scenarios if s.get("status") != "ok"]
-        if failed:
+        try:
+            from tools.lean_audit.scenario_catalog import CATALOG
+        except Exception as e:
             errs.append(
-                "scenario catalog failure: {} catalog scenario(s) did not ground "
-                "successfully. The pinned catalog is a trust boundary — proofs that "
-                "depend on scenario-grounded reflection cannot be claimed on a "
-                "partial catalog. Failures:".format(len(failed))
+                f"scenario catalog load error: cannot cross-check snapshot "
+                f"against pinned catalog ({e}). Abort strict gate."
             )
-            for f in failed:
+        else:
+            scenarios = snapshot.get("scenarios") or []
+            snap_ids = [s.get("id", "") for s in scenarios]
+            snap_id_set = set(snap_ids)
+            catalog_by_id = {c.id: c for c in CATALOG}
+            catalog_ids_set = set(catalog_by_id.keys())
+
+            # (a.1) Duplicate IDs in the snapshot.
+            if len(snap_ids) != len(snap_id_set):
+                from collections import Counter
+
+                dupes = [i for i, n in Counter(snap_ids).items() if n > 1]
                 errs.append(
-                    f"  - {f.get('id', '<no-id>')} (world={f.get('world', '?')}): "
-                    f"{f.get('error_kind', '?')} — {f.get('error_message', '')[:240]}"
+                    f"catalog integrity: snapshot has {len(dupes)} duplicate "
+                    f"scenario id(s): {sorted(dupes)}"
                 )
+
+            # (a.2) Missing pinned catalog IDs.
+            missing = sorted(catalog_ids_set - snap_id_set)
+            if missing:
+                errs.append(
+                    f"catalog integrity: snapshot missing {len(missing)} pinned "
+                    f"catalog scenario(s): {missing}"
+                )
+
+            # (a.3) Unknown IDs in the snapshot (not in the pinned catalog).
+            unknown = sorted(snap_id_set - catalog_ids_set)
+            if unknown:
+                errs.append(
+                    f"catalog integrity: snapshot carries {len(unknown)} "
+                    f"scenario id(s) not in the pinned catalog: {unknown}"
+                )
+
+            # (b) World / path mismatch per row.
+            for row in scenarios:
+                rid = row.get("id", "")
+                if rid not in catalog_by_id:
+                    continue  # flagged under (a.3); skip per-row checks
+                expected = catalog_by_id[rid]
+                if row.get("world", "") != expected.world:
+                    errs.append(
+                        f"catalog integrity: scenario '{rid}' world mismatch — "
+                        f"snapshot={row.get('world', '')!r} "
+                        f"catalog={expected.world!r}"
+                    )
+                if row.get("path", "") != expected.path:
+                    errs.append(
+                        f"catalog integrity: scenario '{rid}' path mismatch — "
+                        f"snapshot={row.get('path', '')!r} "
+                        f"catalog={expected.path!r}"
+                    )
+
+            # (c) Per-row status check. Runs last so catalog-integrity
+            # errors land in the log first.
+            failed = [s for s in scenarios if s.get("status") != "ok"]
+            if failed:
+                errs.append(
+                    "scenario catalog failure: {} catalog scenario(s) did not "
+                    "ground successfully. The pinned catalog is a trust boundary "
+                    "— proofs that depend on scenario-grounded reflection cannot "
+                    "be claimed on a partial catalog. Failures:".format(len(failed))
+                )
+                for f in failed:
+                    errs.append(
+                        f"  - {f.get('id', '<no-id>')} (world={f.get('world', '?')}): "
+                        f"{f.get('error_kind', '?')} — "
+                        f"{f.get('error_message', '')[:240]}"
+                    )
 
     return errs
 

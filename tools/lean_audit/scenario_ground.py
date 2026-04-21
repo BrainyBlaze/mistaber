@@ -72,6 +72,27 @@ def _which_mistaber() -> str | None:
     return shutil.which("mistaber")
 
 
+def _scrub_paths(text: str, tmp_path: Path) -> str:
+    """Strip host-filesystem paths out of CLI error output.
+
+    Motivation (review 2026-04-21 M2): the raw `stderr` from
+    `mistaber analyze` sometimes cites an absolute path to the
+    scenario temp file. Even though our tmp_path is now stable, we
+    want the serialised `error_message` to stay deterministic across
+    any future temp-path-naming changes AND free of host layout
+    leaks. Replace any occurrence of the specific tmp path (and any
+    `/tmp/mistaber-audit/...` relative) with a `<scenario-tmp>`
+    placeholder.
+    """
+    scrubbed = text.replace(str(tmp_path), "<scenario-tmp>")
+    scrubbed = re.sub(
+        r"/tmp/mistaber-audit/[^\s:]+",
+        "<scenario-tmp>",
+        scrubbed,
+    )
+    return scrubbed
+
+
 def _strip_to_asp(hll_text: str) -> str:
     """Remove HLL-only constructs so `mistaber analyze` can consume the file.
 
@@ -155,14 +176,15 @@ def ground_one(spec: ScenarioSpec, exe: str | None = None) -> ScenarioResult:
         return _fail("read-error", str(e))
 
     stripped = _strip_to_asp(hll_text)
-    # Write to a temp file so `mistaber analyze` can consume the file
-    # path (inline text is another option, but file-input preserves
-    # the CLI's own error-formatting for diagnostics).
-    import tempfile
-
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".lp", delete=False, encoding="utf-8") as tf:
-        tf.write(stripped)
-        tmp_path = tf.name
+    # Use a STABLE temp path derived from the scenario id, not a
+    # random temp name. Random paths leak into stderr on failure and
+    # break the extractor's determinism contract (review 2026-04-21
+    # M2). The stable path lives under `/tmp/mistaber-audit/` so we
+    # don't collide with other tools and can still clean up.
+    tmp_dir = Path("/tmp/mistaber-audit")
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    tmp_path = tmp_dir / f"scenario_{spec.id}.lp"
+    tmp_path.write_text(stripped, encoding="utf-8")
 
     cmd = [
         exe,
@@ -171,22 +193,26 @@ def ground_one(spec: ScenarioSpec, exe: str | None = None) -> ScenarioResult:
         "--format",
         "json",
         "analyze",
-        tmp_path,
+        str(tmp_path),
         "--world",
         spec.world,
     ]
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
     except subprocess.TimeoutExpired:
-        Path(tmp_path).unlink(missing_ok=True)
+        tmp_path.unlink(missing_ok=True)
         return _fail("timeout", "analyze timed out after 90s")
-    Path(tmp_path).unlink(missing_ok=True)
+    tmp_path.unlink(missing_ok=True)
 
     if proc.returncode != 0:
-        return _fail(
-            "analyze-exit",
-            f"exit {proc.returncode}: {(proc.stderr or '').strip()[:400]}",
-        )
+        # Scrub the stable temp path from stderr before serialising.
+        # The path itself is deterministic now, but we still want to
+        # avoid leaking host-filesystem layout into the snapshot — any
+        # `/tmp/mistaber-audit/...` reference gets collapsed to a
+        # generic placeholder.
+        stderr = (proc.stderr or "").strip()
+        stderr = _scrub_paths(stderr, tmp_path)
+        return _fail("analyze-exit", f"exit {proc.returncode}: {stderr[:400]}")
 
     try:
         parsed = json.loads(proc.stdout)

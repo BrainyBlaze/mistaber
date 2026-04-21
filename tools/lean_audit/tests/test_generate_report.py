@@ -218,3 +218,126 @@ def test_all_ok_scenarios_pass_strict_gate() -> None:
     errs = _check_cross_reference(ledger, lean_rows, snapshot)
     scenario_errs = [e for e in errs if "scenario catalog failure" in e]
     assert not scenario_errs, f"ok scenario should not trigger gate; got: {scenario_errs}"
+
+
+# --- Catalog-integrity gate (review 2026-04-21 H1) --------------------------
+
+
+def _mk_ledger(statuses: list[str] = ("deferred",)) -> list[dict]:
+    return [
+        {
+            "id": f"test.{i}",
+            "source_form": "x",
+            "source_ref": "x",
+            "formal_target": "",
+            "classes": [],
+            "status": s,
+            "repair_note": "",
+        }
+        for i, s in enumerate(statuses)
+    ]
+
+
+def _mk_ok_row(spec) -> dict:
+    return {
+        "id": spec.id,
+        "world": spec.world,
+        "path": spec.path,
+        "status": "ok",
+        "duration_ms": 0,
+        "holds": [],
+        "holds_via": [],
+        "derives": [],
+        "safek": [],
+        "error_kind": "",
+        "error_message": "",
+    }
+
+
+def test_missing_pinned_scenario_trips_strict_gate() -> None:
+    """H1 regression: dropping even one pinned catalog scenario must
+    trigger a `catalog integrity: snapshot missing` error."""
+    from tools.lean_audit.scenario_catalog import CATALOG
+
+    # Send only the first scenario of the catalog — the rest are missing.
+    snapshot = {
+        "unsupported": [],
+        "scenarios": [_mk_ok_row(CATALOG[0])],
+    }
+    errs = _check_cross_reference(_mk_ledger(), [], snapshot)
+    missing_errs = [e for e in errs if "missing" in e and "pinned" in e]
+    assert missing_errs, f"expected 'snapshot missing pinned scenario' error; got: {errs}"
+
+
+def test_duplicate_scenario_id_trips_strict_gate() -> None:
+    from tools.lean_audit.scenario_catalog import CATALOG
+
+    # Put every catalog entry in, then duplicate the first one.
+    rows = [_mk_ok_row(s) for s in CATALOG]
+    rows.append(_mk_ok_row(CATALOG[0]))
+    snapshot = {"unsupported": [], "scenarios": rows}
+    errs = _check_cross_reference(_mk_ledger(), [], snapshot)
+    dupe_errs = [e for e in errs if "duplicate" in e]
+    assert dupe_errs, f"expected duplicate-id error; got: {errs}"
+
+
+def test_unknown_scenario_id_trips_strict_gate() -> None:
+    from tools.lean_audit.scenario_catalog import CATALOG
+
+    rows = [_mk_ok_row(s) for s in CATALOG]
+    rows.append(
+        {
+            "id": "not-in-catalog",
+            "world": "mechaber",
+            "path": "tests/bogus.hll",
+            "status": "ok",
+            "duration_ms": 0,
+            "holds": [],
+            "holds_via": [],
+            "derives": [],
+            "safek": [],
+            "error_kind": "",
+            "error_message": "",
+        }
+    )
+    snapshot = {"unsupported": [], "scenarios": rows}
+    errs = _check_cross_reference(_mk_ledger(), [], snapshot)
+    unknown_errs = [e for e in errs if "not in the pinned catalog" in e]
+    assert unknown_errs, f"expected unknown-id error; got: {errs}"
+
+
+def test_world_mismatch_trips_strict_gate() -> None:
+    from tools.lean_audit.scenario_catalog import CATALOG
+
+    rows = [_mk_ok_row(s) for s in CATALOG]
+    # Rewrite the first row's world to something the catalog doesn't pin.
+    rows[0]["world"] = "wrong-world"
+    snapshot = {"unsupported": [], "scenarios": rows}
+    errs = _check_cross_reference(_mk_ledger(), [], snapshot)
+    world_errs = [e for e in errs if "world mismatch" in e]
+    assert world_errs, f"expected world-mismatch error; got: {errs}"
+
+
+def test_path_mismatch_trips_strict_gate() -> None:
+    from tools.lean_audit.scenario_catalog import CATALOG
+
+    rows = [_mk_ok_row(s) for s in CATALOG]
+    rows[0]["path"] = "tests/wrong_path.hll"
+    snapshot = {"unsupported": [], "scenarios": rows}
+    errs = _check_cross_reference(_mk_ledger(), [], snapshot)
+    path_errs = [e for e in errs if "path mismatch" in e]
+    assert path_errs, f"expected path-mismatch error; got: {errs}"
+
+
+def test_intact_catalog_passes_all_integrity_checks() -> None:
+    """Mirror: a snapshot with every catalog row intact + ok triggers
+    none of the integrity errors."""
+    from tools.lean_audit.scenario_catalog import CATALOG
+
+    rows = [_mk_ok_row(s) for s in CATALOG]
+    snapshot = {"unsupported": [], "scenarios": rows}
+    errs = _check_cross_reference(_mk_ledger(), [], snapshot)
+    integrity_errs = [e for e in errs if "catalog integrity" in e or "catalog failure" in e]
+    assert not integrity_errs, (
+        f"intact catalog should not trigger integrity errors; got: {integrity_errs}"
+    )
