@@ -461,6 +461,26 @@ def build_snapshot(*, ground: bool = True) -> dict[str, Any]:
     grounded = _ground_base_layer() if ground else {"available": False, "reason": "ground=False"}
     scenarios = _ground_scenario_catalog() if ground else []
     level_assignment = _compute_level_assignment(worlds, edges)
+    # Milestone 4: typed normalization of scenario-level grounded atoms.
+    # Adds `holds_typed`, `holds_via_typed`, `derives_typed`,
+    # `safek_typed`, `normalization_counts`, and
+    # `normalization_unsupported` to each scenario row. Raw atom lists
+    # are retained here for the count-preservation strict gate; the
+    # Lean side (milestone 4 Phase B) consumes only the typed fields.
+    from tools.lean_audit.atom_normalize import normalize_scenario
+
+    for sc in scenarios:
+        typed = normalize_scenario(
+            scenario_id=sc.get("id", ""),
+            scenario_world=sc.get("world", ""),
+            raw_holds=sc.get("holds", []),
+            raw_holds_via=sc.get("holds_via", []),
+            raw_derives=sc.get("derives", []),
+            raw_safek=sc.get("safek", []),
+            rules=rules,
+            scopes=scopes,
+        )
+        sc.update(typed)
 
     payload: dict[str, Any] = {
         "commit_sha": _commit_sha(),

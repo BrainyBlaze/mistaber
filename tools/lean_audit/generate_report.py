@@ -219,6 +219,56 @@ def _check_cross_reference(
                 f"Lean summary says {lr['status']!r}"
             )
 
+    # (4c) Milestone 4 count-preservation + witness-rule gate.
+    #
+    # Every scenario row must satisfy `typed + unsupported = raw` for
+    # each of the four normalized predicate classes, and the pinned
+    # catalog must converge to `unsupported = 0` on every class.
+    # Additionally, every accepted `derives` typed row must carry a
+    # non-empty `witness_rule` (F3 contract). A derives atom with no
+    # rule/scope witness routes to `normalization_unsupported`; this
+    # gate catches any drift where that routing fails but the typed
+    # row lands anyway.
+    if snapshot is not None:
+        scenarios = snapshot.get("scenarios") or []
+        m4_classes = ("holds", "holds_via", "derives", "safek")
+        for sc in scenarios:
+            counts = sc.get("normalization_counts") or {}
+            sid = sc.get("id", "")
+            for pc in m4_classes:
+                cc = counts.get(pc) or {}
+                raw = int(cc.get("raw", -1))
+                typed = int(cc.get("typed", -1))
+                unsup = int(cc.get("unsupported", -1))
+                if raw < 0 or typed < 0 or unsup < 0:
+                    errs.append(
+                        f"normalization counts missing on scenario '{sid}' for class '{pc}': {cc}"
+                    )
+                    continue
+                if typed + unsup != raw:
+                    errs.append(
+                        f"normalization count violation on scenario "
+                        f"'{sid}' class '{pc}': typed={typed} + "
+                        f"unsupported={unsup} != raw={raw}"
+                    )
+                if unsup != 0:
+                    errs.append(
+                        f"normalization spill on scenario '{sid}' "
+                        f"class '{pc}': {unsup} raw atom(s) failed typed "
+                        f"normalization. The pinned catalog must converge "
+                        f"to zero unsupported atoms."
+                    )
+            # Milestone 4 F3: every typed `derives` row has a witness_rule.
+            for drow in sc.get("derives_typed") or []:
+                wr = drow.get("witness_rule", "")
+                if not wr:
+                    errs.append(
+                        f"derives witness-rule violation on scenario "
+                        f"'{sid}': typed derives row has empty "
+                        f"`witness_rule`. All accepted derives rows must "
+                        f"name a reflected rule id. Row: {drow}"
+                    )
+
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #
     # Review 2026-04-21 step 4 follow-up (Finding 1): the Lean theorem

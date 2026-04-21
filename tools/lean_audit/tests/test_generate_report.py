@@ -173,6 +173,17 @@ def test_failed_scenario_triggers_strict_gate() -> None:
                 "safek": [],
                 "error_kind": "analyze-exit",
                 "error_message": "simulated failure for test",
+                "holds_typed": [],
+                "holds_via_typed": [],
+                "derives_typed": [],
+                "safek_typed": [],
+                "normalization_counts": {
+                    "holds": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "derives": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+                },
+                "normalization_unsupported": [],
             }
         ],
     }
@@ -212,6 +223,22 @@ def test_all_ok_scenarios_pass_strict_gate() -> None:
                 "safek": [],
                 "error_kind": "",
                 "error_message": "",
+                # Milestone 4 shape — the `holds` raw atoms here have
+                # whitespace, so the normalizer would route them to
+                # unsupported. But this test predates m4 and only
+                # checks the `scenario catalog failure` gate, so carry
+                # balanced 1-typed-1-raw-0-unsupported counts.
+                "holds_typed": [],
+                "holds_via_typed": [],
+                "derives_typed": [],
+                "safek_typed": [],
+                "normalization_counts": {
+                    "holds": {"raw": 1, "typed": 1, "unsupported": 0},
+                    "holds_via": {"raw": 1, "typed": 1, "unsupported": 0},
+                    "derives": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+                },
+                "normalization_unsupported": [],
             }
         ],
     }
@@ -251,6 +278,20 @@ def _mk_ok_row(spec) -> dict:
         "safek": [],
         "error_kind": "",
         "error_message": "",
+        # Milestone 4: the audit's m4 gate requires these fields on
+        # every scenario row. All-zero counts + empty typed lists is
+        # the canonical "clean empty" shape.
+        "holds_typed": [],
+        "holds_via_typed": [],
+        "derives_typed": [],
+        "safek_typed": [],
+        "normalization_counts": {
+            "holds": {"raw": 0, "typed": 0, "unsupported": 0},
+            "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
+            "derives": {"raw": 0, "typed": 0, "unsupported": 0},
+            "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+        },
+        "normalization_unsupported": [],
     }
 
 
@@ -499,6 +540,173 @@ def test_snapshot_descent_missing_level_trips_strict_gate() -> None:
     errs = _check_cross_reference(ledger, lean_rows, snapshot)
     missing_errs = [e for e in errs if "snapshot descent" in e and "no `level_assignment`" in e]
     assert missing_errs, f"expected missing-level error; got: {errs}"
+
+
+# --- Milestone 4: normalization-count + derives-witness strict gates --------
+
+
+def _mk_m4_snapshot(
+    *,
+    scenarios: list[dict] | None = None,
+    extra: dict | None = None,
+) -> dict:
+    """Minimal snapshot for milestone-4 strict-gate tests. Defaults keep
+    unrelated strict checks (descent, unsupported, catalog integrity)
+    dormant so the test targets only the m4 gates under scrutiny."""
+    base: dict = {
+        "unsupported": [],
+        "level_assignment": [],
+        "edges": [],
+        "scenarios": scenarios or [],
+    }
+    if extra:
+        base.update(extra)
+    return base
+
+
+def _m4_scenario_template(**overrides) -> dict:
+    """Minimal m4 scenario row: zero-raw-atoms, zero-unsupported,
+    count-balanced. Tests override specific fields to induce failure
+    modes."""
+    row: dict = {
+        "id": "test",
+        "world": "mechaber",
+        "path": "tests/x.hll",
+        "status": "ok",
+        "duration_ms": 0,
+        "holds": [],
+        "holds_via": [],
+        "derives": [],
+        "safek": [],
+        "error_kind": "",
+        "error_message": "",
+        "holds_typed": [],
+        "holds_via_typed": [],
+        "derives_typed": [],
+        "safek_typed": [],
+        "normalization_counts": {
+            "holds": {"raw": 0, "typed": 0, "unsupported": 0},
+            "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
+            "derives": {"raw": 0, "typed": 0, "unsupported": 0},
+            "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+        },
+        "normalization_unsupported": [],
+    }
+    row.update(overrides)
+    return row
+
+
+def test_m4_count_imbalance_trips_strict_gate() -> None:
+    """Spec invariant §4.5: `typed + unsupported = raw` must hold for
+    every predicate class on every scenario row. A sum mismatch
+    means the normalizer lost atoms silently; strict must catch it."""
+    bad_scenario = _m4_scenario_template(
+        id="yd-87-3-pos-mechaber",
+        normalization_counts={
+            "holds": {"raw": 10, "typed": 8, "unsupported": 1},  # 8+1 != 10
+            "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
+            "derives": {"raw": 0, "typed": 0, "unsupported": 0},
+            "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+        },
+    )
+    snapshot = _mk_m4_snapshot(scenarios=[bad_scenario])
+    errs = _check_cross_reference([], [], snapshot)
+    count_errs = [e for e in errs if "normalization count violation" in e]
+    assert count_errs, f"expected count-imbalance strict error; got: {errs}"
+    assert any("yd-87-3-pos-mechaber" in e for e in count_errs)
+    assert any("holds" in e for e in count_errs)
+
+
+def test_m4_unsupported_spill_trips_strict_gate() -> None:
+    """The pinned catalog must converge to zero unsupported atoms per
+    class. Any scenario row with `unsupported > 0` trips strict even
+    when the sum invariant holds."""
+    bad_scenario = _m4_scenario_template(
+        id="yd-87-1-pos-mechaber",
+        normalization_counts={
+            "holds": {"raw": 5, "typed": 4, "unsupported": 1},  # sum OK but spill
+            "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
+            "derives": {"raw": 0, "typed": 0, "unsupported": 0},
+            "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+        },
+    )
+    snapshot = _mk_m4_snapshot(scenarios=[bad_scenario])
+    errs = _check_cross_reference([], [], snapshot)
+    spill_errs = [e for e in errs if "normalization spill" in e]
+    assert spill_errs, f"expected unsupported-spill strict error; got: {errs}"
+
+
+def test_m4_missing_normalization_counts_trips_strict_gate() -> None:
+    """Scenarios missing the `normalization_counts` block entirely (a
+    pre-milestone-4 snapshot, or an extractor regression) must not
+    pass strict. The gate reports the missing class, not silently
+    skip it."""
+    bad_scenario = _m4_scenario_template()
+    del bad_scenario["normalization_counts"]
+    snapshot = _mk_m4_snapshot(scenarios=[bad_scenario])
+    errs = _check_cross_reference([], [], snapshot)
+    missing_errs = [e for e in errs if "normalization counts missing" in e]
+    assert missing_errs, f"expected missing-counts strict error; got: {errs}"
+
+
+def test_m4_derives_row_without_witness_rule_trips_strict_gate() -> None:
+    """F3 contract: every accepted typed derives row carries
+    `witness_rule`. A drift where the typed row lands but the field
+    is empty is the exact silent-lie shape this gate pins."""
+    bad_scenario = _m4_scenario_template(
+        id="yd-87-3-pos-mechaber",
+        normalization_counts={
+            "holds": {"raw": 0, "typed": 0, "unsupported": 0},
+            "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
+            "derives": {"raw": 1, "typed": 1, "unsupported": 0},
+            "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+        },
+        derives_typed=[
+            {
+                "world": "mechaber",
+                "predicate": "forbidden",
+                "args": ["a", "b", "c"],
+                "witness_rule": "",  # violation
+            }
+        ],
+    )
+    snapshot = _mk_m4_snapshot(scenarios=[bad_scenario])
+    errs = _check_cross_reference([], [], snapshot)
+    wr_errs = [e for e in errs if "derives witness-rule violation" in e]
+    assert wr_errs, f"expected witness-rule violation strict error; got: {errs}"
+
+
+def test_m4_clean_scenario_passes_strict_gate() -> None:
+    """Mirror: a count-balanced, zero-spill, witness-ruled scenario
+    row must pass all new m4 gates."""
+    good_scenario = _m4_scenario_template(
+        id="yd-87-3-pos-mechaber",
+        normalization_counts={
+            "holds": {"raw": 10, "typed": 10, "unsupported": 0},
+            "holds_via": {"raw": 12, "typed": 12, "unsupported": 0},
+            "derives": {"raw": 1, "typed": 1, "unsupported": 0},
+            "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+        },
+        derives_typed=[
+            {
+                "world": "mechaber",
+                "predicate": "forbidden",
+                "args": ["a", "b", "c"],
+                "witness_rule": "r_nontrivial",
+            }
+        ],
+    )
+    snapshot = _mk_m4_snapshot(scenarios=[good_scenario])
+    errs = _check_cross_reference([], [], snapshot)
+    m4_errs = [
+        e
+        for e in errs
+        if "normalization count violation" in e
+        or "normalization spill" in e
+        or "derives witness-rule violation" in e
+        or "normalization counts missing" in e
+    ]
+    assert not m4_errs, f"clean m4 scenario must not trip any m4 gate; got: {m4_errs}"
 
 
 def test_snapshot_descent_valid_passes() -> None:
