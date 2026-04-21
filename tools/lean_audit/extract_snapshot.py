@@ -371,6 +371,41 @@ def _ground_base_layer() -> dict[str, Any] | None:
     return result
 
 
+def _ground_scenario_catalog() -> list[dict[str, Any]]:
+    """Run the pinned scenario catalog through ``mistaber analyze``
+    and return per-scenario rows. Always returns a list — a failed
+    scenario row is ``{status: "failed", ...}``, NOT added to the
+    ``unsupported`` bucket (failure semantics are kept distinct per
+    the review 2026-04-21 contract)."""
+    try:
+        from tools.lean_audit.scenario_ground import (
+            ground_catalog,
+        )
+        from tools.lean_audit.scenario_ground import (
+            to_dict as _sc_to_dict,
+        )
+    except Exception as e:  # pragma: no cover
+        # If the scenario module can't even import, record that as a
+        # single catalog-level failure so the strict gate trips.
+        return [
+            {
+                "id": "<import-error>",
+                "world": "",
+                "path": "",
+                "status": "failed",
+                "duration_ms": 0,
+                "holds": [],
+                "holds_via": [],
+                "derives": [],
+                "safek": [],
+                "error_kind": "import-error",
+                "error_message": str(e),
+            }
+        ]
+    results = ground_catalog()
+    return [_sc_to_dict(r) for r in results]
+
+
 def build_snapshot(*, ground: bool = True) -> dict[str, Any]:
     """Build the full snapshot.
 
@@ -387,6 +422,7 @@ def build_snapshot(*, ground: bool = True) -> dict[str, Any]:
     makor_rows, madrega_rows = _extract_provenance(unsupported)
 
     grounded = _ground_base_layer() if ground else {"available": False, "reason": "ground=False"}
+    scenarios = _ground_scenario_catalog() if ground else []
 
     payload: dict[str, Any] = {
         "commit_sha": _commit_sha(),
@@ -400,6 +436,7 @@ def build_snapshot(*, ground: bool = True) -> dict[str, Any]:
         "madrega": madrega_rows,
         "safek_cases": safek_cases,
         "grounded": grounded,
+        "scenarios": scenarios,
         "unsupported": sorted(set(unsupported)),
     }
     payload["snapshot_hash"] = _compute_hash(payload)

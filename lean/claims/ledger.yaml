@@ -309,6 +309,64 @@ entries:
     repair_note: >-
       Backward direction. Axiom-free, dual of the forward theorem.
 
+  - id: bridge.scenarios.every_ok_scenario_status_ok
+    source_form: >-
+      "Every scenario row in the catalog with status=ok has a
+      well-formed status projection (tautological, but named so the
+      bridge vocabulary has a proved anchor)."
+    source_ref: lean/Mistaber/Bridge/Scenarios.lean
+    formal_target: Mistaber.Bridge.every_ok_scenario_status_ok
+    classes: [invariant, construction-invariant]
+    status: proved
+    repair_note: >-
+      CONSTRUCTION INVARIANT. The content is that the `status` field
+      of `RScenario` is a String projection we can reason about in
+      Lean; the real "every ok scenario has non-empty world"
+      invariant is enforced by the pinned catalog + the Python
+      regression test in `tools/lean_audit/tests/test_scenario_ground.py`,
+      not by Lean types.
+
+  - id: paper.sec5.soundness_reflected_scenarios
+    source_form: >-
+      "For every `holds(P, W)` atom the evaluator produces on a
+      pinned catalog scenario, there exists a matching
+      `holds_via(origin, P, W)` atom with origin ∈ {asserted,
+      endorsed, inherited(_)}."
+    source_ref: mistaber/ontology/worlds/kripke_rules.lp
+    formal_target: ""
+    classes: [theorem, bridge-obligation]
+    status: blocked-by-bridge
+    repair_note: >-
+      Blocked on Lean-side ASP AST parsing. The reflected snapshot
+      carries `holds/2` and `holds_via/3` atoms as STRING lists;
+      Lean cannot parse them into `PropTerm(name, args)` to state
+      the correspondence theorem structurally. Three paths forward:
+        (a) add a narrow Lean parser for `holds(P, W)` / `holds_via(O, P, W)`
+            that reads the first few tokens and extracts the `(P, W)`
+            projection,
+        (b) do the correspondence check on the Python side at snapshot
+            time and pin the result as a decidable snapshot invariant
+            the Lean theorem cites,
+        (c) formalise clingo's stratified fixpoint — larger scope.
+      (b) is the cleanest next step; it keeps the Lean theorem honest
+      while moving the proof to the reflection boundary.
+
+  - id: paper.sec5.completeness_reflected_scenarios
+    source_form: >-
+      "For every `(P, W)` that the abstract Kripke semantics says
+      should hold in the reflected scenario, the evaluator emits a
+      matching `holds(P, W)` atom."
+    source_ref: paper/sections/05-formal-properties.tex
+    formal_target: ""
+    classes: [theorem, bridge-obligation]
+    status: blocked-by-bridge
+    repair_note: >-
+      Blocked on a clingo-correctness formalisation. Same shape as
+      `bridge.rules.activation_reachable_completeness`: the
+      completeness direction is a claim that grounding produces ALL
+      reachable-closed `holds` atoms, which we cannot prove from
+      the reflected snapshot alone.
+
   - id: bridge.rules.activation_reachable_completeness
     source_form: >-
       "For every abstract `RuleLayer.activeInWorld r w` witnessed

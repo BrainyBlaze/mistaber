@@ -1,0 +1,269 @@
+"""Scenario-grounded reflection.
+
+For every entry in the pinned catalog (`scenario_catalog.CATALOG`),
+invoke ``mistaber analyze`` under the scenario's pinned world and
+capture the grounded ``holds/2``, ``holds_via/3``, ``derives/2``, and
+``safek/5`` atoms.
+
+Design contract (review 2026-04-21, revised):
+
+* **Pinned catalog only.** No discovery; the scenario list and the
+  world each one runs under are authoritative.
+* **Robust extraction.** A failed ``mistaber analyze`` run does NOT
+  abort the whole snapshot. Each scenario row records its own
+  ``status`` (``"ok" | "failed"``), ``error_kind``, and
+  ``error_message``. Atom lists on a failed scenario are empty but the
+  row still appears in the snapshot.
+* **Separate from `unsupported`.** `unsupported` means "reflection
+  shape mismatch we saw but could not route structurally"; a failed
+  scenario is an *execution failure*, not a shape mismatch. Mixing
+  them would destroy the audit's honest semantics.
+* **Strict gate downstream.** `generate_report.py --strict` refuses to
+  emit a report when any catalog scenario has
+  ``status == "failed"``. The report still materialises; the strict
+  exit code just signals "don't trust the proofs on a partial
+  catalog." That gives observability (JSON row is there) without
+  honesty loss (proofs can't land).
+"""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+import re
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+from tools.lean_audit.scenario_catalog import CATALOG, ScenarioSpec
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+ONTOLOGY_DIR = REPO_ROOT / "mistaber" / "ontology"
+
+# Regex to recognise atom prefixes we care about in the analyze output.
+# The CLI returns a list of strings like "holds(issur(achiila,m1,d_oraita),mechaber)";
+# we split by the outermost predicate name.
+_ATOM_PREFIX_HOLDS = "holds("
+_ATOM_PREFIX_HOLDS_VIA = "holds_via("
+_ATOM_PREFIX_DERIVES = "derives("
+_ATOM_PREFIX_SAFEK = "safek("
+
+_HLL_DIRECTIVE_RE = re.compile(r"^\s*@")
+_ASP_COMMENT_RE = re.compile(r"^\s*%")
+
+
+@dataclasses.dataclass
+class ScenarioResult:
+    id: str
+    world: str
+    path: str
+    status: str  # "ok" or "failed"
+    duration_ms: int
+    holds: list[str]
+    holds_via: list[str]
+    derives: list[str]
+    safek: list[str]
+    error_kind: str = ""
+    error_message: str = ""
+
+
+def _which_mistaber() -> str | None:
+    return shutil.which("mistaber")
+
+
+def _strip_to_asp(hll_text: str) -> str:
+    """Remove HLL-only constructs so `mistaber analyze` can consume the file.
+
+    * Lines starting with ``@`` are HLL directives (``@world``,
+      ``@rule``, ``@show``, ``@makor``, ``@madrega``, etc.). The
+      analyze command doesn't accept them — they belong in the HLL
+      compiler, not in runtime scenario injection. Strip them.
+    * Lines starting with ``%`` are ASP / HLL comments. Keep-or-strip
+      doesn't matter for correctness, but stripping keeps the temp
+      file smaller and the subprocess output cleaner.
+    * Everything else is pure ASP (facts and rules) and passes
+      through unchanged.
+    """
+    out_lines: list[str] = []
+    for line in hll_text.splitlines():
+        if _HLL_DIRECTIVE_RE.match(line):
+            continue
+        if _ASP_COMMENT_RE.match(line):
+            continue
+        out_lines.append(line)
+    return "\n".join(out_lines) + "\n"
+
+
+def _filter_atoms(atoms: list[str]) -> dict[str, list[str]]:
+    """Split the analyze atom list by the predicate prefixes we care
+    about. Each bucket is sorted for determinism."""
+    buckets: dict[str, list[str]] = {
+        "holds": [],
+        "holds_via": [],
+        "derives": [],
+        "safek": [],
+    }
+    for a in atoms:
+        if a.startswith(_ATOM_PREFIX_HOLDS_VIA):
+            buckets["holds_via"].append(a)
+        elif a.startswith(_ATOM_PREFIX_HOLDS):
+            buckets["holds"].append(a)
+        elif a.startswith(_ATOM_PREFIX_DERIVES):
+            buckets["derives"].append(a)
+        elif a.startswith(_ATOM_PREFIX_SAFEK):
+            buckets["safek"].append(a)
+    for k in buckets:
+        buckets[k].sort()
+    return buckets
+
+
+def ground_one(spec: ScenarioSpec, exe: str | None = None) -> ScenarioResult:
+    """Ground one catalog entry under its pinned world.
+
+    Never raises. Returns a `ScenarioResult` with status="failed" on
+    any error path so the snapshot can carry the failure information.
+    """
+    exe = exe or _which_mistaber()
+    path = REPO_ROOT / spec.path
+    start = time.perf_counter()
+
+    def _fail(kind: str, msg: str) -> ScenarioResult:
+        dur = int((time.perf_counter() - start) * 1000)
+        return ScenarioResult(
+            id=spec.id,
+            world=spec.world,
+            path=spec.path,
+            status="failed",
+            duration_ms=dur,
+            holds=[],
+            holds_via=[],
+            derives=[],
+            safek=[],
+            error_kind=kind,
+            error_message=msg[:500],
+        )
+
+    if exe is None:
+        return _fail("cli-missing", "mistaber CLI not on PATH")
+    if not path.exists():
+        return _fail("file-missing", f"scenario path not found: {spec.path}")
+
+    try:
+        hll_text = path.read_text(encoding="utf-8")
+    except Exception as e:  # pragma: no cover
+        return _fail("read-error", str(e))
+
+    stripped = _strip_to_asp(hll_text)
+    # Write to a temp file so `mistaber analyze` can consume the file
+    # path (inline text is another option, but file-input preserves
+    # the CLI's own error-formatting for diagnostics).
+    import tempfile
+
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".lp", delete=False, encoding="utf-8") as tf:
+        tf.write(stripped)
+        tmp_path = tf.name
+
+    cmd = [
+        exe,
+        "--ontology",
+        str(ONTOLOGY_DIR),
+        "--format",
+        "json",
+        "analyze",
+        tmp_path,
+        "--world",
+        spec.world,
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
+    except subprocess.TimeoutExpired:
+        Path(tmp_path).unlink(missing_ok=True)
+        return _fail("timeout", "analyze timed out after 90s")
+    Path(tmp_path).unlink(missing_ok=True)
+
+    if proc.returncode != 0:
+        return _fail(
+            "analyze-exit",
+            f"exit {proc.returncode}: {(proc.stderr or '').strip()[:400]}",
+        )
+
+    try:
+        parsed = json.loads(proc.stdout)
+    except json.JSONDecodeError as e:
+        return _fail("json-parse", f"{e}: stdout starts with {proc.stdout[:120]!r}")
+
+    atoms = parsed.get("atoms", [])
+    if not isinstance(atoms, list):
+        return _fail("atoms-shape", f"expected list, got {type(atoms).__name__}")
+
+    buckets = _filter_atoms([str(a) for a in atoms])
+    dur = int((time.perf_counter() - start) * 1000)
+    return ScenarioResult(
+        id=spec.id,
+        world=spec.world,
+        path=spec.path,
+        status="ok",
+        duration_ms=dur,
+        holds=buckets["holds"],
+        holds_via=buckets["holds_via"],
+        derives=buckets["derives"],
+        safek=buckets["safek"],
+    )
+
+
+def ground_catalog() -> list[ScenarioResult]:
+    """Ground every pinned scenario. Returns rows sorted by `id`."""
+    exe = _which_mistaber()
+    results: list[ScenarioResult] = []
+    for spec in CATALOG:
+        results.append(ground_one(spec, exe=exe))
+    results.sort(key=lambda r: r.id)
+    return results
+
+
+def to_dict(r: ScenarioResult) -> dict:
+    """Serialise a result row.
+
+    `duration_ms` is intentionally zeroed in the serialised form —
+    wall-clock timing varies run-to-run and would break the
+    snapshot-hash determinism contract. The actual timing is still
+    available on the dataclass (`r.duration_ms`) for human log output
+    in the CLI driver, just not in the deterministic JSON artifact.
+    """
+    return {
+        "id": r.id,
+        "world": r.world,
+        "path": r.path,
+        "status": r.status,
+        "duration_ms": 0,
+        "holds": list(r.holds),
+        "holds_via": list(r.holds_via),
+        "derives": list(r.derives),
+        "safek": list(r.safek),
+        "error_kind": r.error_kind,
+        "error_message": r.error_message,
+    }
+
+
+if __name__ == "__main__":
+    import argparse
+
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out", type=Path, default=None)
+    ns = ap.parse_args()
+    rows = ground_catalog()
+    payload = {"scenarios": [to_dict(r) for r in rows]}
+    blob = json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    if ns.out:
+        ns.out.parent.mkdir(parents=True, exist_ok=True)
+        ns.out.write_text(blob, encoding="utf-8")
+        print(f"wrote {ns.out.relative_to(REPO_ROOT)}")
+    else:
+        print(blob)
+    ok = sum(1 for r in rows if r.status == "ok")
+    failed = sum(1 for r in rows if r.status == "failed")
+    print(f"  ok={ok} failed={failed} total={len(rows)}")
+    for r in rows:
+        if r.status == "failed":
+            print(f"  ! {r.id}: {r.error_kind} — {r.error_message}")

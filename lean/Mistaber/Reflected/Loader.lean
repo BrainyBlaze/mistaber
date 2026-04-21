@@ -94,6 +94,19 @@ private def decodeGroundOverride (j : Json) : Except String RGroundOverride := d
 private def decodeGroundOverridden (j : Json) : Except String RGroundOverridden := do
   return { prop := ← jstr j "P", world := ← jstr j "W" }
 
+private def decodeScenario (j : Json) : Except String RScenario := do
+  return { id           := ← jstr j "id"
+           world        := ← jstr j "world"
+           path         := ← jstr j "path"
+           status       := ← jstr j "status"
+           durationMs   := ← jnat j "duration_ms"
+           holds        := ← decodeList j "holds"     (fun v => v.getStr?)
+           holdsVia     := ← decodeList j "holds_via" (fun v => v.getStr?)
+           derives      := ← decodeList j "derives"   (fun v => v.getStr?)
+           safek        := ← decodeList j "safek"     (fun v => v.getStr?)
+           errorKind    := ← jstr j "error_kind"
+           errorMessage := ← jstr j "error_message" }
+
 /-- Decode the ``grounded`` subtree.
 
 Contract (matches `Bridge.Grounded.isNormalisedUnavailable`):
@@ -154,9 +167,11 @@ def decodeSnapshot (j : Json) : Except String Snapshot := do
     | .ok v    => pure v
     | .error _ => pure (Json.mkObj [("available", Json.bool false)])
   let grounded     ← decodeGrounded groundedJ
+  let scenarios    ← decodeList j "scenarios" decodeScenario
   let unsupported  ← decodeList j "unsupported" (fun v => v.getStr?)
   return { commitSha, snapshotHash, worlds, edges, rules, scopes,
-           overrides, makor, madrega, safekCases, grounded, unsupported }
+           overrides, makor, madrega, safekCases, grounded,
+           scenarios, unsupported }
 
 /-- Convenience: read + parse + decode in one step. Any I/O or parse
 error is surfaced to the caller. -/

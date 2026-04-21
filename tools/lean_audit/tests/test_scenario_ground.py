@@ -1,0 +1,102 @@
+"""Regression tests for the scenario-grounded reflection layer.
+
+Pins the review 2026-04-21 step-2 contract:
+
+  * The pinned catalog is stable — `CATALOG` IDs and worlds do not
+    drift between snapshots on the same repo state.
+  * Every catalog scenario grounds successfully (`status == "ok"`)
+    on the current repo state. A regression here is a real bug,
+    not a test-infrastructure issue — clingo grounding of the
+    pinned scenarios is part of the audit's trust boundary.
+  * `holds.length ≤ holdsVia.length` on every ok scenario — every
+    `holds(P, W)` atom is covered by at least one `holds_via(O, P, W)`
+    atom at set-size level. This is the reflected structural witness
+    of paper §5 Definition 4.3.
+  * Scenario failures are NOT routed into `unsupported`.
+"""
+
+from __future__ import annotations
+
+from tools.lean_audit.extract_snapshot import build_snapshot
+from tools.lean_audit.scenario_catalog import CATALOG, catalog_ids
+from tools.lean_audit.scenario_ground import ground_catalog
+
+
+def test_catalog_is_pinned_and_nonempty() -> None:
+    """The catalog must have at least one entry and stable IDs."""
+    assert len(CATALOG) >= 1
+    ids = catalog_ids()
+    assert len(ids) == len(set(ids)), f"duplicate catalog IDs: {ids}"
+    for spec in CATALOG:
+        assert spec.id, "catalog entry missing id"
+        assert spec.path, f"catalog entry {spec.id!r} missing path"
+        assert spec.world, f"catalog entry {spec.id!r} missing world"
+        assert spec.world != "", f"catalog entry {spec.id!r} has empty world"
+
+
+def test_every_catalog_scenario_grounds_ok() -> None:
+    """Every scenario in the catalog must ground successfully on the
+    current repo. Failures here mean the pinned scenario no longer
+    compiles or the engine regressed — both are real bugs."""
+    results = ground_catalog()
+    failed = [(r.id, r.error_kind, r.error_message) for r in results if r.status != "ok"]
+    assert not failed, f"{len(failed)} catalog scenario(s) failed to ground: {failed}"
+
+
+def test_every_ok_scenario_holds_covered_by_holdsvia() -> None:
+    """Reflected §5 structural witness: every ok scenario's `holds`
+    projection is size-covered by its `holdsVia` projection."""
+    results = ground_catalog()
+    for r in results:
+        if r.status != "ok":
+            continue
+        assert len(r.holds) <= len(r.holds_via), (
+            f"{r.id}: holds={len(r.holds)} > holdsVia={len(r.holds_via)} — "
+            f"this violates the reflected §5 structural invariant"
+        )
+
+
+def test_scenario_failures_are_not_routed_to_unsupported() -> None:
+    """Contract check: snapshot's `unsupported` bucket never contains
+    scenario-shaped entries (scenario failures live in the dedicated
+    `scenarios` section with status=failed)."""
+    snap = build_snapshot()
+    for entry in snap["unsupported"]:
+        # A scenario failure would look like an id followed by
+        # "analyze-exit" or similar. None of those should appear.
+        assert "analyze-exit" not in entry, f"scenario failure leaked into unsupported: {entry!r}"
+        assert "scenario-" not in entry.lower(), f"scenario row leaked into unsupported: {entry!r}"
+
+
+def test_snapshot_scenarios_section_exists_and_is_complete() -> None:
+    """The snapshot's `scenarios` section must contain one row per
+    catalog entry, keyed by the pinned scenario id."""
+    snap = build_snapshot()
+    assert "scenarios" in snap
+    scenarios = snap["scenarios"]
+    snap_ids = {s["id"] for s in scenarios}
+    catalog_set = set(catalog_ids())
+    assert snap_ids == catalog_set, (
+        f"scenario-set drift: snapshot has {snap_ids}, catalog has {catalog_set}"
+    )
+
+
+def test_scenario_rows_have_required_fields() -> None:
+    """Every scenario row exposes the schema the Lean loader expects."""
+    snap = build_snapshot()
+    required = {
+        "id",
+        "world",
+        "path",
+        "status",
+        "duration_ms",
+        "holds",
+        "holds_via",
+        "derives",
+        "safek",
+        "error_kind",
+        "error_message",
+    }
+    for s in snap["scenarios"]:
+        missing = required - s.keys()
+        assert not missing, f"{s.get('id', '?')!r} missing fields: {missing}"
