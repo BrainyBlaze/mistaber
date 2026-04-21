@@ -85,11 +85,64 @@ The audit is deterministic: the same repo state plus the same ledger must
 produce byte-identical snapshot + report artifacts, modulo the commit SHA
 recorded at the top.
 
-## First-milestone scope
+## Milestone 3 results
 
-The first milestone delivers the *spine* — infrastructure that runs end to
-end on real repo artifacts, with honest classifications. Most claims in
-the initial ledger are expected to ship as `blocked-by-bridge` or
-`underspecified`. The job of subsequent milestones is to repair, prove, or
-refute them one by one — not to make the first build of this tree look
-more proved than it actually is.
+Milestone 3 completes the initial audit program described in the design
+doc: the spine is live, the world-graph bridge is discharged, the
+scenario catalog is pinned and strict-gated, the remaining paper claims
+have been either repaired into honest subclaims or retired as refuted
+composites, and the zero-axiom contract is enforced mechanically.
+
+At the milestone-3 completion point, the generated audit artifacts report:
+
+- snapshot counts: `worlds=9`, `edges=9`, `scenarios=7`,
+  `makor=154`, `madrega=31`, `unsupported=60`
+- audit status tally: `proved=21`, `refuted=4`,
+  `blocked-by-bridge=13`, `artifact-mismatch=3`, `deferred=2`,
+  `underspecified=0`
+- Lean-seeded proved rows: `20`
+- proved rows with non-empty `axioms_used`: `0`
+
+These numbers come from the generated artifacts under `lean/audit/` and
+`lean/snapshot/`, not from hand-maintained README prose.
+
+## What Milestone 3 established
+
+The important result is not just "more rows moved to proved". The spine
+now has the following properties:
+
+1. The codebase contains zero remaining `sorry` terms in the audit path.
+2. Every `proved` Lean target is checked for axioms by
+   `lake exe MistaberAudit`, and proved rows must report
+   `axioms_used: []`.
+3. The extracted world graph carries a concrete `level_assignment`, and
+   the strict gate checks the descent invariant against every snapshot
+   edge before the bridge is accepted.
+4. The scenario catalog is pinned and strict-gated for completeness,
+   determinism, and failure reporting.
+5. The paper-level underspecified rows were driven to `0` by either
+   proving honest repaired subclaims or retiring composite overclaims as
+   `refuted`.
+
+Concretely, milestone 3 discharged:
+
+- the world-graph acyclicity bridge,
+- the zero-axiom audit walk,
+- the grounded active-in-world bridge,
+- the scenario-grounded reflection spine,
+- and the final reconciliation pass over paper claims in section 5.
+
+## What remains blocked
+
+The remaining `blocked-by-bridge` rows are no longer audit-plumbing work.
+They are the real semantic bridge tasks left after milestone 3:
+
+- typed reflected semantics for `holds`, `holds_via`, `derives`, and
+  `safek` over the pinned scenario catalog,
+- the reflected-to-abstract Kripke bridge for scenario atoms,
+- the reflected `derives` witness bridge,
+- and the solver-correctness / completeness / confluence claims that are
+  intentionally out of scope for the current tree.
+
+That next step is specified in
+[`docs/superpowers/specs/2026-04-21-milestone-4-typed-reflected-semantics-bridge.md`](../docs/superpowers/specs/2026-04-21-milestone-4-typed-reflected-semantics-bridge.md).
