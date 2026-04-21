@@ -205,11 +205,18 @@ For EACH decision in `encoding-decisions.yaml`:
 - ☐ `cd marketplace/plugins/mistaber-skills && pytest tests/ -q` exits 0 (plugin suite)
 - ☐ `pytest tests/ -q` exits 0 (engine / repo-root suite)
 
-### Archive layout
+### Archive layout — the "session truly complete" invariant
 
-- ☐ `mistaber/corpus/yoreh_deah/siman_{N}/seif_{M}/` contains the full artifact set (corpus-report, sources, chain, encoding-decisions, encoding-report, validation-report, review-package, tests/)
-- ☐ `mistaber/corpus/corpus-manifest.yaml` updated with this seif
-- ☐ Both DSL sources (`dsl/corpus/yd_{N}/seif_{M}.hll`) and generated artifacts (`ontology/corpus/yd_{N}/seif_{M}.lp` + regenerated `base.yaml`, `meta.lp`) committed
+> A session is truly complete **only** when ALL THREE of the following items
+> have been committed together in the same commit. Any one missing and the
+> encoding is considered incomplete — regardless of test pass, PR merge, or
+> dashboard state. Verify each explicitly before approving the commit phase.
+
+- ☐ **dsl/corpus source preserved** — `mistaber/dsl/corpus/yd_{N}/seif_{M}.hll` (or siman-scoped equivalent) is staged and committed. This is the regenerable source of truth; the `.mistaber-artifacts/` copy alone does NOT count.
+- ☐ **corpus archive preserved** — `mistaber/corpus/yoreh_deah/siman_{N}/seif_{M}/` contains the full artifact set (corpus-report, sources, chain, encoding-decisions, encoding-report, validation-report, review-package, tests/).
+- ☐ **corpus-manifest.yaml updated** — `mistaber/corpus/corpus-manifest.yaml` has a row for `{N}:{M}` carrying status, commit hash, archive path, reviewer, completion date, and rule/world counts, and that row is in the same commit as the DSL + archive files above.
+
+Generated outputs should also be present: `ontology/corpus/yd_{N}/seif_{M}.lp` (regenerated via `python -m mistaber.dsl.build`), plus any updates to `base.yaml` / `meta.lp` the build emitted.
 
 ### Commit message
 
@@ -241,3 +248,4 @@ For EACH decision in `encoding-decisions.yaml`:
 - ☐ PR merged into main; `session/{user}/{seif}` branch deleted locally **and** on origin
 - ☐ Corpus archive visible in the dashboard's Corpus Coverage view
 - ☐ Opening the seif in the Ontology Browser shows the new worlds/rules you just approved
+- ☐ **Re-verify the three-part completion invariant** (§7 Archive layout): `dsl/corpus/yd_{N}/seif_{M}.hll` present, `corpus/yoreh_deah/siman_{N}/seif_{M}/` populated, and `corpus/corpus-manifest.yaml` row for this seif all landed in the same commit. Without all three, the session is NOT truly complete regardless of what else succeeded.

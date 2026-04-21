@@ -1,0 +1,60 @@
+Mistaber
+Copyright 2026 BrainyBlaze Dynamics Inc.
+
+This product includes software developed as part of the Mistaber Project,
+licensed under the Apache License, Version 2.0 (the "License"); you may not
+use this file except in compliance with the License. A copy of the License
+is available at <http://www.apache.org/licenses/LICENSE-2.0>.
+
+====================================================================
+
+ATTRIBUTION
+
+Halachic source text
+
+Mistaber consumes Hebrew and English halachic source text from Sefaria
+(https://www.sefaria.org/). Classical rabbinic sources (Torah, Talmud,
+Shulchan Aruch, classical commentators) are in the public domain. Modern
+English translations on Sefaria are licensed per-translation; each corpus
+entry records the specific translation version. Sefaria's public API and
+MCP server are the only permitted access paths.
+
+Answer Set Programming toolchain
+
+- clingo (https://potassco.org/clingo/) — MIT license. Used as the core ASP
+  solver via the mistaber CLI and MistaberEngine wrappers.
+- xclingo (https://github.com/bsaiia/xclingo) — used for derivation-tree
+  explanations in the explain subcommand. See upstream project for license
+  details.
+- asprin (https://github.com/potassco/asprin) — optional dev dependency for
+  preference-based reasoning experiments. asprin is GPL-3.0 licensed;
+  downstream users distributing builds that include asprin must comply with
+  GPL-3.0. It is NOT used at runtime by the default engine path.
+
+Third-party libraries
+
+A full transitive list of Python and npm dependency licenses can be produced
+with:
+
+    pip install pip-licenses
+    pip-licenses --format=markdown > dep-licenses.md
+    (cd dashboard/frontend && npx license-checker --production --summary)
+
+Noteworthy licenses to be aware of:
+
+- Strawberry GraphQL, FastAPI, SQLAlchemy, Alembic, asyncpg, PyJWT, bcrypt,
+  SendGrid Python SDK, mcp, clingo — MIT / Apache-2.0 / BSD (compatible with
+  Apache-2.0).
+- DOMPurify (dashboard/frontend) — MPL-2.0 (weak copyleft at file level;
+  compatible with Apache-2.0 for distribution).
+
+Name and logo
+
+The "Mistaber" name and the mem-tav (מ) logo used in the dashboard, website,
+and plugin manifest are trademarks of the Mistaber Project. Their use is
+governed by TRADEMARK.md and is NOT granted under the Apache-2.0 license.
+
+Contributors
+
+See git history (`git log`) and individual file headers where present for
+attribution.

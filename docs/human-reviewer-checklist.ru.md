@@ -205,11 +205,18 @@
 - ☐ `cd marketplace/plugins/mistaber-skills && pytest tests/ -q` — exit 0 (plugin suite)
 - ☐ `pytest tests/ -q` — exit 0 (engine / repo-root suite)
 
-### Раскладка архива
+### Раскладка архива — инвариант «сессия действительно завершена»
 
-- ☐ `mistaber/corpus/yoreh_deah/siman_{N}/seif_{M}/` содержит полный набор артефактов (corpus-report, sources, chain, encoding-decisions, encoding-report, validation-report, review-package, tests/)
-- ☐ `mistaber/corpus/corpus-manifest.yaml` обновлён записью об этом сеифе
-- ☐ Коммичены и исходники DSL (`dsl/corpus/yd_{N}/seif_{M}.hll`), и сгенерированные артефакты (`ontology/corpus/yd_{N}/seif_{M}.lp` + перегенерированные `base.yaml`, `meta.lp`)
+> Сессия считается завершённой **только** если все три пункта ниже попали в
+> один и тот же коммит. Если хотя бы одного нет — кодирование считается
+> незавершённым, независимо от прохождения тестов, мёржа PR или статуса в
+> дашборде. Явно проверяйте каждый пункт перед одобрением commit-фазы.
+
+- ☐ **Исходник в dsl/corpus сохранён** — `mistaber/dsl/corpus/yd_{N}/seif_{M}.hll` (или siman-ный эквивалент) поставлен в `git add` и закоммичен. Это источник правды, по которому можно перегенерировать всё остальное; копии в `.mistaber-artifacts/` одной недостаточно.
+- ☐ **Архив корпуса сохранён** — `mistaber/corpus/yoreh_deah/siman_{N}/seif_{M}/` содержит полный набор артефактов (corpus-report, sources, chain, encoding-decisions, encoding-report, validation-report, review-package, tests/).
+- ☐ **corpus-manifest.yaml обновлён** — в `mistaber/corpus/corpus-manifest.yaml` есть строка для `{N}:{M}` со статусом, commit-hash'ем, путём к архиву, именем ревьюера, датой завершения и количеством правил/миров; эта строка попала в тот же коммит, что и DSL-исходник и архив выше.
+
+Сгенерированные артефакты тоже должны присутствовать: `ontology/corpus/yd_{N}/seif_{M}.lp` (результат `python -m mistaber.dsl.build`), плюс любые обновления `base.yaml` / `meta.lp`, которые выдал билд.
 
 ### Сообщение коммита
 
@@ -241,3 +248,4 @@
 - ☐ PR смёржен в main; ветка `session/{user}/{seif}` удалена и локально, **и** на origin
 - ☐ Архив корпуса виден в дашборде в разделе Corpus Coverage
 - ☐ Открыв свежезакодированный сеиф в Ontology Browser, вы видите добавленные миры и правила
+- ☐ **Повторная проверка трёхчастного инварианта завершения** (§7 «Раскладка архива»): `dsl/corpus/yd_{N}/seif_{M}.hll` на месте, `corpus/yoreh_deah/siman_{N}/seif_{M}/` наполнен, строка в `corpus/corpus-manifest.yaml` для этого сеифа — всё попало в один и тот же коммит. Без трёх вместе сессия **не** считается завершённой, что бы ещё ни прошло.
