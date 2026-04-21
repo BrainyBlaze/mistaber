@@ -163,9 +163,11 @@ async def refresh_access_token(db: AsyncSession, raw_refresh_token: str) -> Tupl
     if expires_at < now:
         raise AuthError("Refresh token has expired")
 
-    # Fetch the user
-    result = await db.execute(select(User).where(User.id == token_record.user_id))
-    user = result.scalar_one_or_none()
+    # Fetch the user. Assign to a fresh local so mypy narrows `user` to
+    # `User | None` instead of inheriting the earlier `RefreshToken` row
+    # type from the reused `result` variable.
+    user_result = await db.execute(select(User).where(User.id == token_record.user_id))
+    user = user_result.scalar_one_or_none()
     if not user or user.status != "active":
         raise AuthError("Invalid refresh token")
 

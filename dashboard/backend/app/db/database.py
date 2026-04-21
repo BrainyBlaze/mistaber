@@ -6,7 +6,7 @@ from collections.abc import AsyncGenerator
 from pathlib import Path
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-from sqlalchemy.orm import declarative_base
+from sqlalchemy.orm import DeclarativeBase
 
 from app.services.git_service import get_repo_root
 
@@ -53,7 +53,17 @@ AsyncSessionLocal = async_sessionmaker(
     expire_on_commit=False,
 )
 
-Base = declarative_base()
+
+class Base(DeclarativeBase):
+    """Project-wide SQLAlchemy 2.0 declarative base.
+
+    Defined as a concrete class (rather than the legacy
+    `declarative_base()` helper) so mypy treats it as a type and
+    every model can subclass `Base` without triggering
+    `[valid-type]` / `[misc]` errors.
+    """
+
+    pass
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
