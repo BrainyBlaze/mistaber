@@ -70,7 +70,7 @@ def seeds : List Seed :=
   , ⟨"model.safek.integrity.no_permission_under_unresolved",
       "Mistaber.Model.SafekLayer.no_permitted_conclusion_under_unresolved_safek",
       .«blockedByBridge»⟩
-  , ⟨"paper.sec5.provenance",
+  , ⟨"model.provenance.three_layers_separation",
       "Mistaber.Model.ProvLayer.provenance_three_layers",
       .«underspecified»⟩
   , ⟨"bridge.worldgraph.acyclic_at_snapshot",
