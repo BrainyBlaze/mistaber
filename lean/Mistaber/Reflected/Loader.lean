@@ -55,6 +55,8 @@ private def decodeOverride (j : Json) : Except String ROverride := do
 
 private def decodeMakor (j : Json) : Except String RMakor := do
   return { rule   := ← jstr j "rule"
+           kind   := ← jstr j "kind"
+           ref    := ← jstr j "ref"
            source := ← jstr j "source"
            prov   := ← decodeProv (← j.getObjVal? "prov") }
 

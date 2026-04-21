@@ -2,13 +2,16 @@
 In-Lean view of the YAML claim ledger.
 
 The YAML at `lean/claims/ledger.yaml` is the durable source of truth.
-This module exposes a typed representation that the audit binary reads
-so it can speak the same vocabulary as the Python side.
+This module exposes a typed representation of one ledger entry plus a
+JSON decoder so that — when a future milestone wires Lean to read the
+ledger directly — the schema is already fixed.
 
-We do NOT parse YAML inside Lean — the build pipeline converts the YAML
-to JSON (via `tools/lean_audit/ledger_to_json.py`), and Lean reads the
-JSON. Keeping parsing in Python keeps the Lean dependency surface small
-and gives us one canonical place to validate the ledger schema.
+We deliberately do NOT parse YAML inside Lean. The YAML is consumed by
+`tools/lean_audit/generate_report.py` on the Python side; the Lean
+audit binary emits its own `audit/lean_summary.json` and the Python
+generator cross-checks the two. If a future milestone needs ledger
+data inside Lean, it should emit a canonical JSON copy from
+`generate_report.py` rather than introducing a Lean YAML parser.
 -/
 
 import Lean.Data.Json

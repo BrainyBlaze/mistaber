@@ -22,8 +22,17 @@ entries:
     source_ref: docs/explanation/formal/multi-world-semantics.md
     formal_target: Mistaber.Model.WorldGraph.worldGraph_finite
     classes: [definition, invariant]
-    status: proved
-    repair_note: ""
+    status: underspecified
+    repair_note: >-
+      DOWNGRADED 2026-04-21 (review M2). The current Lean target proves
+      `∃ n, g.worlds.length = n`, which is a syntactic tautology for
+      any `List` — it says nothing about edges, nothing about graph
+      finiteness beyond "the vertex-list exists as a list". The
+      source_form mentions edges *and* graph finiteness. Either
+      strengthen the theorem to something like
+      `g.worlds.length ≤ M ∧ g.edges.length ≤ N` with bounds derived
+      from the snapshot, or retire this ledger entry. Marking
+      underspecified until the theorem is rewritten to match the claim.
 
   - id: model.worldGraph.reachable.transitive
     source_form: >-
@@ -71,21 +80,30 @@ entries:
       "active_in_world/2 is defined over (rule, world), distinct from holds/2 which is defined over (prop, world)"
     source_ref: mistaber/ontology/engine/priorities.lp
     formal_target: Mistaber.Model.RuleLayer.activation_is_not_holds
-    classes: [invariant]
+    classes: [invariant, construction-invariant]
     status: proved
     repair_note: >-
-      Delivered by module structure: `activeInWorld` and `holds` have
-      disjoint signatures. The theorem is a non-statement whose content
-      is the type separation itself (spec §5.1 non-negotiable).
+      CONSTRUCTION INVARIANT, not substantive theorem progress. The
+      corresponding Lean theorem is a trivial `True` whose *content*
+      is the type separation delivered by module structure —
+      `activeInWorld : RuleId → World → Prop` vs
+      `holds : PropTerm → World → Prop`. Attempting to collapse them
+      fails at Lean's type checker, not at the theorem body. Flagged
+      this way so reviewers do not read `proved` here as a claim about
+      the paper's semantics.
 
   - id: model.derives.distinct_from_holds
     source_form: >-
       "derives/2 produces `Conclusion`, which is a different type from `PropTerm` handled by holds/2"
     source_ref: mistaber/ontology/engine/priorities.lp
     formal_target: Mistaber.Model.DerivLayer.derives_codomain_differs
-    classes: [invariant]
+    classes: [invariant, construction-invariant]
     status: proved
-    repair_note: ""
+    repair_note: >-
+      CONSTRUCTION INVARIANT. Same shape as
+      `model.rules.activation.disjoint_from_holds` — the content is
+      carried by the distinct Lean types `Conclusion` vs `PropTerm`,
+      not by the theorem body.
 
   # =========================================================================
   # Paper §5 / Appendix C — the claims this spec is auditing against.
@@ -175,8 +193,13 @@ entries:
       Spec §9.5 repair: provenance needs three distinct layers — (a)
       rule source completeness, (b) propagation of provenance through
       inheritance, (c) preservation of source traceability through
-      derived conclusions. This ledger entry covers only the statement
-      of the split; (a)/(b)/(c) land as separate follow-on entries.
+      derived conclusions. The Lean target
+      `provenance_three_layers` is currently a CONSTRUCTION INVARIANT
+      (trivial body) — the content is that three distinct Lean types
+      (`ProvLayer`, `KripkeLayer`, `DerivLayer`) exist. Real proofs
+      of (a)/(b)/(c) land as separate follow-on entries. Keep ledger
+      status `underspecified` rather than `proved` until at least one
+      of the three sub-statements is a non-trivial theorem.
 
   - id: model.safek.integrity.no_permission_under_unresolved
     source_form: >-

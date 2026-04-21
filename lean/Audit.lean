@@ -24,7 +24,10 @@ consolidator cross-checks. -/
 def seededRows : List Row :=
   [ { claimId       := "model.worldGraph.finite"
       formalTarget  := "Mistaber.Model.WorldGraph.worldGraph_finite"
-      status        := .«proved»
+      -- Downgraded 2026-04-21 (review M2). The Lean theorem proves a
+      -- list-length tautology, not graph finiteness. Keep the Lean
+      -- target alive but reflect honest ledger status here.
+      status        := .«underspecified»
       axiomsUsed    := []
       sorryReached  := false }
   , { claimId       := "model.worldGraph.acyclic_for_supported_fragment"

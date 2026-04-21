@@ -13,24 +13,27 @@ Supported artifacts (each has a targeted regex; unsupported lines that
 look like they ought to match are moved to the `unsupported` bucket so
 the audit can surface a mismatch):
 
-  - `mistaber/ontology/worlds/kripke_rules.lp`
-        `accessible(child, parent).`
+  - `mistaber/ontology/worlds/*.lp`
+        `world(W).` (declares the world)
+        `accessible(child, parent).` (Kripke accessibility — lives in
+         individual world modules, not just `kripke_rules.lp`)
   - `mistaber/ontology/engine/priorities.lp`
         `scope(rule, world).` and `override(loser, winner, world).`
-        (override mode normalised as `"override_strict"` unless a
-        `priority(...)` line carries a named mode; we keep `mode`
-        verbatim when present)
   - `mistaber/ontology/engine/safek.lp`
         `safek_case(rule, world, resolution).`
-  - `mistaber/dsl/vocabulary/base.yaml`
-        Pulls registered rule IDs (`scope.lp` targets) for cross-check;
-        if a scope line references a rule unknown to base.yaml, the
-        snapshot records it and we carry on — this is the signal the
-        audit is supposed to surface, not suppress.
+  - `mistaber/ontology/**/*.lp`
+        `madrega(rule, level).` (flat fact, single rule id)
+        `makor(rule, kind("ref")).` or `makor(interpretation(agent, rule), kind("ref")).`
+        — the source argument is a structured term `kind("ref")` such
+        as `sa("yd:87:1")`, `gemara("chullin:115b")`, `rambam(...)`. We
+        record the kind and the quoted reference verbatim; the rule
+        argument may be `interpretation(agent, rule_id)` for
+        commentator interpretation rules.
 
 No other artifact is introspected. Raw normative rules (`asserts/2`,
-`derives/2`, `makor/2`, `madrega/2`) require the full HLL compiler to
-extract reliably; that's PR-scope, not this one.
+`derives/2`, `holds/2`, `active_in_world/2`) require the full HLL
+compiler or clingo grounding to extract reliably — that's next-
+milestone scope, not this one.
 
 Usage:
     python tools/lean_audit/extract_snapshot.py
@@ -82,8 +85,22 @@ SAFEK_RE = re.compile(
     r"\s*([a-z][a-z0-9_]*)\s*,\s*([a-z_][a-z0-9_]*)\s*\)\s*\.\s*$"
 )
 
-# makor(rule, "source"). — source is a quoted string; keep verbatim
-MAKOR_RE = re.compile(r'^\s*makor\(\s*([a-z_][a-z0-9_]*)\s*,\s*"([^"]*)"\s*\)\s*\.\s*$')
+# makor(rule, kind("ref")).
+# Two shapes accepted for the rule id:
+#   (a) plain snake-case id,  e.g.  r_bb_beheima_achiila
+#   (b) interpretation(agent, rule_id), e.g. interpretation(shach, r_bb_dag_sakana)
+# Source term is structured: `kind("ref")`, e.g. sa("yd:87:1"),
+# gemara("chullin:115b"), rambam("maachalot:9:1"), bach("tur_yd:87").
+# Any starts-with-`makor(` line that doesn't match this pattern is
+# routed to `unsupported` so the audit surfaces the drop.
+_MAKOR_RULE_ID = (
+    r"(?:[a-z_][a-z0-9_]*|interpretation\(\s*[a-z_][a-z0-9_]*\s*,\s*[a-z_][a-z0-9_]*\s*\))"
+)
+MAKOR_RE = re.compile(
+    r"^\s*makor\(\s*(" + _MAKOR_RULE_ID + r")\s*,"
+    r'\s*([a-z_][a-z0-9_]*)\(\s*"([^"]*)"\s*\)\s*\)\s*\.\s*$'
+)
+MAKOR_LINE_RE = re.compile(r"^\s*makor\(")
 
 # madrega(rule, level).
 MADREGA_RE = re.compile(
@@ -129,62 +146,65 @@ def _prov(source_file: Path, line: int, phase: str) -> dict[str, Any]:
 
 
 def _extract_accessibility(unsupported: list[str]) -> tuple[list[dict], list[dict]]:
-    """Pull world declarations and accessibility edges from
-    `kripke_rules.lp` + the sibling `worlds/*.lp` files (for world
-    declarations — each world declares itself with `world(NAME).`)."""
+    """Pull world declarations and `accessible/2` edges from every
+    `mistaber/ontology/worlds/*.lp` file.
+
+    Accessibility facts live in the individual world modules, not only
+    in `kripke_rules.lp` (which in fact contains mostly rules, not
+    facts). We therefore walk every `.lp` under `worlds/` and collect:
+
+      - `world(W).`           — world declaration
+      - `accessible(C, P).`   — child C inherits from parent P
+
+    Lines in `kripke_rules.lp` that look fact-shaped but match neither
+    pattern are routed to `unsupported` — that file's rule-shaped
+    semantics (`holds/2`, `holds_via/3`, etc.) are deferred to a
+    clingo-grounding milestone.
+    """
     worlds_seen: dict[str, dict[str, Any]] = {}
-    edges: list[dict[str, Any]] = []
+    edges_by_key: dict[tuple[str, str], dict[str, Any]] = {}
 
-    # worlds: every file named worlds/<name>.lp whose first non-comment
-    # line contains `world(<name>).` is recorded.
+    world_decl_re = re.compile(r"^\s*world\(\s*([a-z][a-z0-9_]*)\s*\)\s*\.\s*$")
+
     for wf in sorted(WORLDS_DIR.glob("*.lp")):
-        decl = False
         for line_no, line in _iter_source_lines(wf):
-            m = re.match(r"^\s*world\(\s*([a-z][a-z0-9_]*)\s*\)\s*\.\s*$", line)
-            if m:
-                name = m.group(1)
-                if name not in worlds_seen:
-                    worlds_seen[name] = {
-                        "name": name,
-                        "prov": _prov(wf, line_no, "worlds_decl"),
-                    }
-                decl = True
-                break
-        if not decl and wf.name != "kripke_rules.lp":
-            # Record as unsupported: we expected a world declaration here.
-            unsupported.append(f"worlds_file_missing_world_decl:{wf.name}")
-
-    # accessibility edges from kripke_rules.lp
-    kf = WORLDS_DIR / "kripke_rules.lp"
-    for line_no, line in _iter_source_lines(kf):
-        m = ACCESSIBLE_RE.match(line)
-        if m:
-            child, parent = m.group(1), m.group(2)
-            edges.append(
-                {
-                    "child": child,
-                    "parent": parent,
-                    "prov": _prov(kf, line_no, "kripke_accessible"),
-                }
-            )
-            # Ensure both worlds are recorded (they might not all have
-            # a worlds/<name>.lp file).
-            for w in (child, parent):
+            m_world = world_decl_re.match(line)
+            if m_world:
+                name = m_world.group(1)
                 worlds_seen.setdefault(
-                    w,
+                    name,
+                    {"name": name, "prov": _prov(wf, line_no, "worlds_decl")},
+                )
+                continue
+            m_acc = ACCESSIBLE_RE.match(line)
+            if m_acc:
+                child, parent = m_acc.group(1), m_acc.group(2)
+                key = (child, parent)
+                edges_by_key.setdefault(
+                    key,
                     {
-                        "name": w,
-                        "prov": _prov(kf, line_no, "kripke_implied_world"),
+                        "child": child,
+                        "parent": parent,
+                        "prov": _prov(wf, line_no, "kripke_accessible"),
                     },
                 )
-            continue
-        if FACTLIKE_RE.match(line):
-            # Looks like a fact but didn't match — record as unsupported
-            # so the audit surfaces it.
-            unsupported.append(f"kripke_rules.lp:{line_no}:{line}")
+                # Record worlds implied by the edge even if no `world/1`
+                # declaration was found — upstream sometimes declares
+                # worlds only by the first accessibility appearance.
+                for w in (child, parent):
+                    worlds_seen.setdefault(
+                        w,
+                        {"name": w, "prov": _prov(wf, line_no, "kripke_implied_world")},
+                    )
+                continue
+            # Only kripke_rules.lp is allowed to be rule-shaped; flag any
+            # stray fact-looking line there as unsupported so the next
+            # milestone (clingo grounding) can cover it honestly.
+            if wf.name == "kripke_rules.lp" and FACTLIKE_RE.match(line):
+                unsupported.append(f"kripke_rules.lp:{line_no}:{line}")
 
     worlds = sorted(worlds_seen.values(), key=lambda w: w["name"])
-    edges.sort(key=lambda e: (e["child"], e["parent"]))
+    edges = sorted(edges_by_key.values(), key=lambda e: (e["child"], e["parent"]))
     return worlds, edges
 
 
@@ -260,21 +280,36 @@ def _extract_safek(unsupported: list[str]) -> list[dict]:
 
 
 def _extract_provenance(unsupported: list[str]) -> tuple[list[dict], list[dict]]:
-    """Scan all `mistaber/ontology/**/*.lp` for `makor/2` and `madrega/2`
-    facts. These don't live in a single canonical file, but they're
-    common across world and corpus modules."""
+    """Scan all `mistaber/ontology/**/*.lp` for `makor/2` and `madrega/2`.
+
+    `makor/2` source term is structured: `kind("ref")` where kind is
+    one of sa/gemara/torah/rambam/tur/taz/shach/rema/bach/perisha/etc.
+    We record `kind` and the quoted reference separately and preserve
+    the rule-id argument verbatim (it may be `interpretation(agent,
+    rule_id)` for commentator rules). A line starting with `makor(`
+    that fails to match our regex is routed to `unsupported` — silent
+    drop of provenance would violate the "unsupported is a signal"
+    contract (H2, review 2026-04-21).
+    """
     makor_rows: list[dict[str, Any]] = []
     madrega_rows: list[dict[str, Any]] = []
     for lp in sorted(ONTOLOGY_ROOT.rglob("*.lp")):
+        rel = lp.relative_to(REPO_ROOT)
         for line_no, line in _iter_source_lines(lp):
             if m := MAKOR_RE.match(line):
+                rule, kind, ref = m.group(1), m.group(2), m.group(3)
                 makor_rows.append(
                     {
-                        "rule": m.group(1),
-                        "source": m.group(2),
+                        "rule": rule,
+                        "kind": kind,
+                        "ref": ref,
+                        "source": f'{kind}("{ref}")',
                         "prov": _prov(lp, line_no, "makor"),
                     }
                 )
+                continue
+            if MAKOR_LINE_RE.match(line):
+                unsupported.append(f"{rel}:{line_no}:{line}")
                 continue
             if m := MADREGA_RE.match(line):
                 madrega_rows.append(
@@ -285,9 +320,8 @@ def _extract_provenance(unsupported: list[str]) -> tuple[list[dict], list[dict]]
                     }
                 )
                 continue
-    makor_rows.sort(key=lambda r: (r["rule"], r["source"]))
+    makor_rows.sort(key=lambda r: (r["rule"], r["kind"], r["ref"]))
     madrega_rows.sort(key=lambda r: (r["rule"], r["level"]))
-    _ = unsupported  # no current "unsupported" output for this phase
     return makor_rows, madrega_rows
 
 
