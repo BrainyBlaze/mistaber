@@ -20,19 +20,21 @@ entries:
     source_form: >-
       "Worlds and accessibility edges form a finite directed graph"
     source_ref: docs/explanation/formal/multi-world-semantics.md
-    formal_target: Mistaber.Model.WorldGraph.worldGraph_finite
+    formal_target: ""
     classes: [definition, invariant]
-    status: underspecified
+    status: refuted
     repair_note: >-
-      DOWNGRADED 2026-04-21 (review M2). The current Lean target proves
-      `∃ n, g.worlds.length = n`, which is a syntactic tautology for
-      any `List` — it says nothing about edges, nothing about graph
-      finiteness beyond "the vertex-list exists as a list". The
-      source_form mentions edges *and* graph finiteness. Either
-      strengthen the theorem to something like
-      `g.worlds.length ≤ M ∧ g.edges.length ≤ N` with bounds derived
-      from the snapshot, or retire this ledger entry. Marking
-      underspecified until the theorem is rewritten to match the claim.
+      RETIRED 2026-04-21 step 4. The abstract claim is a `List`-tautology
+      — `WorldGraph` is built on `worlds : List World` / `edges : List
+      AccEdge`, so finiteness is definitional, not a theorem. No abstract
+      statement can carry content beyond "these projections exist as
+      lists". The real content (concrete bounds against the actual
+      reflected snapshot) is relocated to
+      `bridge.worldgraph.bounded_by_snapshot`, where `|worlds|` and
+      `|edges|` of the lifted graph are proved equal to the snapshot's
+      own list lengths via axiom-free `List.length_map` (inlined as
+      `length_map_axfree` to avoid `propext` leak from the simp
+      infrastructure around the core lemma).
 
   - id: model.worldGraph.reachable.transitive
     source_form: >-
@@ -146,16 +148,65 @@ entries:
       "Every conclusion produced by Mistaber is derivable from the asserted base facts
       via the rule system (soundness of inheritance + derivation)."
     source_ref: paper/sections/05-formal-properties.tex
-    formal_target: Mistaber.Model.KripkeLayer.kripke_soundness_abstract
+    formal_target: ""
     classes: [theorem]
-    status: underspecified
+    status: refuted
     repair_note: >-
-      Paper's statement blurs `holds` and `derives`. The repair splits
-      it into (a) abstract Kripke soundness for `holds`, (b) abstract
-      derivation soundness for `derives`, (c) a bridge lemma connecting
-      the reflected ASP evaluator to (a) and (b). Only (a) has a
-      concrete Lean target in this milestone; (b) and (c) ship as
-      separate blocked entries.
+      RETIRED 2026-04-21 step 4. Paper's composite claim is formally
+      incoherent as a single theorem — it conflates three distinct
+      judgments (`holds`, `derives`, and reflected-ASP evaluation). The
+      ledger now carries the honest three-way split:
+        (a) `paper.sec5.soundness.holds_traces_to_assertion` — proved,
+            axiom-free, via real induction on the `holds` inductive
+            that extracts an assertion ancestor + reachability chain.
+        (b) `paper.sec5.soundness.derives_has_active_rule` —
+            blocked-by-bridge; abstractly `∃ r, active r w ∧ body r w`
+            is already the definition of `derives`, so no non-trivial
+            abstract theorem exists. Real content lives at the reflected
+            ASP evaluator.
+        (c) `paper.sec5.soundness_reflected_scenarios` — already
+            tracked separately as blocked-by-bridge.
+      Keeping a single-row "proved" target would silently weaken the
+      paper claim to whichever of the three sub-statements we happen
+      to discharge. Refuting this row makes the split audible.
+
+  - id: paper.sec5.soundness.holds_traces_to_assertion
+    source_form: >-
+      "Soundness of the Kripke holds judgment: every `holds` fact
+      traces back to an assertion along the accessibility relation."
+    source_ref: paper/sections/05-formal-properties.tex
+    formal_target: Mistaber.Model.KripkeLayer.holds_traces_to_assertion
+    classes: [theorem]
+    status: proved
+    repair_note: >-
+      REPAIR 2026-04-21 step 4. Split from the original composite
+      `paper.sec5.soundness`. The theorem states: for every
+      `h : holds layer p w`, there exists `a ∈ layer.assertions` with
+      `a.prop = p` and `reachable layer.graph w a.world`. Proved
+      axiom-free by induction on `holds`: the `asserted` case
+      contributes reflexivity; the `inherited` case extends the chain
+      by one `reachable.step`. Content-bearing in the sense of the
+      advisor-gate: the proof *extracts* the chain, not just renames
+      an existential.
+
+  - id: paper.sec5.soundness.derives_has_active_rule
+    source_form: >-
+      "Soundness for derives: every `derives c w` exposes a rule
+      whose head is `c`, which is active in `w`, and whose body is
+      satisfied."
+    source_ref: paper/sections/05-formal-properties.tex
+    formal_target: ""
+    classes: [theorem]
+    status: blocked-by-bridge
+    repair_note: >-
+      REPAIR 2026-04-21 step 4. At the abstract layer, `derives c w`
+      is definitionally `∃ r, headOf r = c ∧ activeInWorld r w ∧ ∃ b
+      ∈ body, ...`. Unfolding it back into `∃` by `exact h` adds no
+      content — it's the textbook vacuous rename the ledger contract
+      forbids. The real content is a bridge theorem connecting
+      reflected `derives` atoms (from `mistaber analyze`) to the
+      abstract `derives` Prop, which is deferred until the bridge
+      layer picks this up.
 
   - id: paper.sec5.completeness
     source_form: >-
@@ -178,14 +229,24 @@ entries:
     source_ref: paper/sections/05-formal-properties.tex
     formal_target: ""
     classes: [theorem]
-    status: underspecified
+    status: blocked-by-bridge
     repair_note: >-
-      Paper speaks in terms of classical negation (`holds(neg P, W)`)
-      that the repo does not implement. Defensible restatements per
-      spec §9.2: (i) path-insensitive inheritance of identical
-      propositions, (ii) non-duplication / idempotence, (iii) world-
-      local consistency for a corrected proposition fragment. No
-      single Lean target — this claim must be split.
+      DOWNGRADED 2026-04-21 step 4. Paper's "any two derivation orders
+      reach the same holds-set" is a claim about the ASP solver's
+      evaluation order — a bridge-layer property, not an abstract-model
+      property. Attempting to prove it abstractly as "Prop is
+      proof-irrelevant" (via `rfl` on two `holds` proofs) would
+      rename a Lean kernel rule rather than prove what the paper
+      claims. Three sub-claims from spec §9.2 remain:
+        (i)   path-insensitive inheritance — bridge-layer: reflected
+              `holds` atom set is invariant under clingo solve order.
+        (ii)  non-duplication / idempotence — bridge-layer: reflected
+              `holds` list carries no duplicates on scenarios in the
+              pinned catalog.
+        (iii) world-local consistency — bridge-layer: `asserts(W,
+              issur)` and `asserts(W, heter)` never coexist modulo
+              safek resolution.
+      All three are bridge-layer; none has an abstract-layer target.
 
   - id: paper.sec5.termination
     source_form: >-
@@ -218,20 +279,94 @@ entries:
       "Every rule carries a makor citation, and every derived conclusion
       carries a full source chain back to a Torah or Rabbinic axiom."
     source_ref: paper/sections/05-formal-properties.tex
-    formal_target: Mistaber.Model.ProvLayer.provenance_three_layers
+    formal_target: ""
     classes: [theorem]
+    status: refuted
+    repair_note: >-
+      RETIRED 2026-04-21 step 4. The composite claim is formally
+      incoherent: "every rule has a makor" is decidable on a concrete
+      layer, but "every derived conclusion carries a full source chain"
+      is a reflected-ASP bridge property. The row is retired in favor
+      of the three-way split:
+        (a) `model.provenance.rule_source_completeness_decidable` —
+            proved (decidability instance, axiom-free).
+        (b) `paper.sec5.provenance.inheritance_preserves_source` —
+            blocked-by-bridge.
+        (c) `paper.sec5.provenance.derivation_preserves_source` —
+            blocked-by-bridge.
+      The old `provenance_three_layers` target remains as an
+      architectural marker (ledger row
+      `model.provenance.three_layers_separation`) that the codebase
+      carries three distinct provenance layer types.
+
+  - id: model.provenance.three_layers_separation
+    source_form: >-
+      "Provenance claims must be asserted at three distinct layers
+      (rules, inheritance, derivation), not collapsed into one."
+    source_ref: paper/sections/05-formal-properties.tex
+    formal_target: Mistaber.Model.ProvLayer.provenance_three_layers
+    classes: [definition, invariant]
     status: underspecified
     repair_note: >-
-      Spec §9.5 repair: provenance needs three distinct layers — (a)
-      rule source completeness, (b) propagation of provenance through
-      inheritance, (c) preservation of source traceability through
-      derived conclusions. The Lean target
-      `provenance_three_layers` is currently a CONSTRUCTION INVARIANT
-      (trivial body) — the content is that three distinct Lean types
-      (`ProvLayer`, `KripkeLayer`, `DerivLayer`) exist. Real proofs
-      of (a)/(b)/(c) land as separate follow-on entries. Keep ledger
-      status `underspecified` rather than `proved` until at least one
-      of the three sub-statements is a non-trivial theorem.
+      2026-04-21 step 4. The target carries a trivial body (`True` for
+      all three layer types). The layer separation IS content-bearing
+      at the type level — three distinct `Lean.Type`s exist — but the
+      `theorem provenance_three_layers` body itself is vacuous. Kept
+      as an architectural marker rather than `proved` to avoid silent
+      weakening. Graduates to proved only once one of the three sub-
+      claims (see split below) has its bridge theorem.
+
+  - id: model.provenance.rule_source_completeness_decidable
+    source_form: >-
+      "Rule-source completeness is mechanically checkable: for any
+      `ProvLayer`, we can decide whether every rule has a makor."
+    source_ref: spec section 9.5 / paper section 05-formal-properties
+    formal_target: Mistaber.Model.ProvLayer.decEveryRuleHasMakor
+    classes: [instance, definition]
+    status: proved
+    repair_note: >-
+      REPAIR 2026-04-21 step 4. Split from `paper.sec5.provenance`.
+      The abstract content is the `Decidable (everyRuleHasMakor layer)`
+      instance — a computable procedure that walks the `ProvLayer`'s
+      rule list + makor list and answers yes/no without any axioms.
+      This is the smallest axiom-free abstract content that survives
+      the advisor's "definitional rename" test: the instance is not a
+      renaming of `everyRuleHasMakor` itself, it is the *decision
+      procedure* for it. Bridge theorem
+      `bridge.provenance.rule_source_complete_on_snapshot` (future
+      work) will use this decidability instance to prove the concrete
+      closure holds on a reflected snapshot.
+
+  - id: paper.sec5.provenance.inheritance_preserves_source
+    source_form: >-
+      "Inheritance preserves the source chain: if a proposition is
+      inherited across an edge, the source chain at the child extends
+      the parent's source chain by the edge's provenance."
+    source_ref: spec section 9.5
+    formal_target: ""
+    classes: [theorem]
+    status: blocked-by-bridge
+    repair_note: >-
+      REPAIR 2026-04-21 step 4. Bridge-layer claim: tying reflected
+      endorsement provenance to the abstract `holds`-chain extracted
+      by `holds_traces_to_assertion`. Deferred until a bridge layer
+      for provenance is opened.
+
+  - id: paper.sec5.provenance.derivation_preserves_source
+    source_form: >-
+      "Derived conclusions carry a full source chain: every `derives
+      c w` exposes a chain of `makor`s reaching Torah or Rabbinic
+      axioms."
+    source_ref: paper/sections/05-formal-properties.tex
+    formal_target: ""
+    classes: [theorem]
+    status: blocked-by-bridge
+    repair_note: >-
+      REPAIR 2026-04-21 step 4. Bridge-layer claim: the reflected
+      grounded-layer atoms `makor(R, _)` + `madrega(R, _)` together
+      certify that every derivation's head rule has a well-formed
+      source chain. Deferred until a bridge layer for provenance is
+      opened.
 
   - id: model.safek.integrity.no_permission_under_unresolved
     source_form: >-
@@ -289,6 +424,25 @@ entries:
       (both of which pull `propext` / `Quot.sound` in Lean 4
       core). This is what keeps the zero-axiom contract on
       `snapshot_yields_acyclic_graph` clean.
+
+  - id: bridge.worldgraph.bounded_by_snapshot
+    source_form: >-
+      "For every reflected snapshot `s`, the lifted abstract world
+      graph has exactly `|s.worlds|` worlds and `|s.edges|` edges."
+    source_ref: paper/sections/05-formal-properties.tex
+    formal_target: Mistaber.Bridge.worldgraph_bounded_by_snapshot
+    classes: [theorem, bridge-obligation]
+    status: proved
+    repair_note: >-
+      REPAIR 2026-04-21 step 4. Replaces the retired abstract row
+      `model.worldGraph.finite` (a `List`-tautology at the abstract
+      layer). The bridge formulation pins concrete bounds against
+      the actual snapshot data, which IS content-bearing: it
+      certifies the bridge does not drop or duplicate worlds/edges
+      during the `ofSnapshot` lift. Axiom-free via
+      `length_map_axfree` — a locally inlined version of
+      `List.length_map` that avoids `propext` leakage from the
+      core-lemma simp infrastructure.
 
   - id: bridge.kripke.evaluator_agrees
     source_form: >-
