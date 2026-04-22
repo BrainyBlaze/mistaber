@@ -828,25 +828,35 @@ entries:
     source_ref: docs/superpowers/specs/2026-04-21-milestone-4-typed-reflected-semantics-bridge.md
     formal_target: ""
     classes: [invariant, extractor-contract]
-    status: deferred
+    status: artifact-mismatch
     repair_note: >-
-      M4 PHASE F / SPEC §7.2 F4 DEFAULT LANDING (collapsed form
-      preferred over per-class rows). No Lean target by design —
-      Lean does not see raw atom strings under spec §5.1, so the
-      roundtrip identity `encode ∘ decode = id` cannot be stated on
-      the Lean side. The property is ENFORCED EXECUTABLY on the
-      Python side by the strict regex-grammar match at
-      `tools/lean_audit/atom_normalize.py` (each predicate class
+      RECLASSIFIED 2026-04-22 (M5 PHASE 7). Previously `deferred` —
+      moved to `artifact-mismatch` as the honest classification:
+      this is an extractor-boundary property whose content lives
+      outside the Lean model and will not be stated in Lean. The
+      roundtrip identity `encode ∘ decode = id` fundamentally
+      requires raw atom strings that spec §5.1 deliberately keeps
+      out of the Lean snapshot schema ("no dual Lean truth"). The
+      invariant is real and enforced, but the enforcement site is
+      EXECUTABLY at the Python grammar boundary:
+      (a) the strict regex-grammar match at
+      `tools/lean_audit/atom_normalize.py` — each predicate class
       has a regex whose accepted shape is the exact FLAT_TERM
-      grammar the typed encoder reproduces) and by the
-      `test_atom_normalize.py` grammar-positive test set, which
-      gives the round-trip faithfulness as a corollary of grammar
-      uniqueness. Per F4, a single collapsed row replaces the four
-      per-class variants (`bridge.holds.normalization_roundtrip_faithful`,
-      etc.) — those fallback row names are not added. Named here per
-      spec §7.2 "do not hide this inside extractor prose." Deferred
-      to whichever future milestone adds a Lean-side raw-atom
-      decoder that lets the roundtrip be stated structurally.
+      grammar the typed encoder reproduces, so any raw atom that
+      passes the regex roundtrips identically; and
+      (b) the grammar-positive test set at
+      `tools/lean_audit/tests/test_atom_normalize.py`, which pins
+      the round-trip faithfulness for each accepted shape. Per F4
+      the collapsed row replaces the four per-class variants
+      (`bridge.holds.normalization_roundtrip_faithful`, etc.); no
+      fallback rows added. The `artifact-mismatch` classification
+      (rather than staying `deferred`) reflects milestone-5 Phase 7
+      closure: we do NOT intend to re-ingest raw atom strings into
+      Lean; the invariant correctly lives at the reflection
+      boundary and stays Python-side-enforced. If a future
+      milestone chooses to import raw-atom strings into Lean, this
+      row can be re-classified again; until then its proper home
+      is the extractor-contract bucket.
 
   - id: paper.sec5.soundness_reflected_scenarios
     source_form: >-
