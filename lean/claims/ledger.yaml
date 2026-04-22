@@ -280,22 +280,22 @@ entries:
     classes: [theorem]
     status: blocked-by-bridge
     repair_note: >-
-      REPAIR 2026-04-22 (M4 Phase E). The paper's composite claim
-      has three conjuncts — (1) head match, (2) activation, (3) body
-      satisfaction. Milestone 4 discharges ONLY a NARROWED SLICE of
-      conjunct (2): the SCOPE-LIFT portion, named
-      `bridge.derives.witness_rule_scoped_in_snapshot` below. Head
-      match (1) requires rule-head ingestion in the extractor (see
-      `tools/lean_audit/atom_normalize.py:141–147` — rule heads are
-      not captured today) PLUS head comparison that would transit
-      through `propTermOf` / Lean core String ops and inherit
-      `[propext]` structurally (same blocker as Phase D). Body
-      satisfaction (3) requires a reflected Prop-level `Derives`
-      evaluator (milestone 5). This composite row therefore stays
-      `blocked-by-bridge`; promoting it to `proved` on the SCOPE
-      half alone would silently weaken the paper claim, which the
-      ledger contract forbids. The narrow support row below lands
-      what IS provable today.
+      REPAIR 2026-04-22 (M5 Phase 5 UPDATE to M4 Phase E narrative).
+      The paper's composite claim has three conjuncts — (1) head
+      match, (2) activation (scope), (3) body satisfaction.
+      Milestone 4 landed conjunct (2) via
+      `bridge.derives.witness_rule_scoped_in_snapshot`.
+      Milestone 5 Phase 5 lands conjunct (1) via
+      `bridge.derives.witness_rule_head_matches_snapshot`
+      (rebaselined P5-A: provenance-only annotation of the sole
+      `derives/2` producer at `engine/safek.lp:23` plus normalizer
+      head-match enforcement — no more lex-smallest-scope fallback).
+      Body satisfaction (3) remains blocked: it requires a reflected
+      Prop-level `Derives` evaluator (milestone 6+). This composite
+      row therefore stays `blocked-by-bridge`; promoting it to
+      `proved` on 2-of-3 conjuncts alone would silently weaken the
+      paper claim, which the ledger contract forbids. The two
+      narrow support rows discharge what IS provable today.
 
   - id: bridge.derives.witness_rule_scoped_in_snapshot
     source_form: >-
@@ -312,21 +312,62 @@ entries:
     repair_note: >-
       M4 PHASE E F3 LANDING. The theorem is UNIVERSALLY QUANTIFIED
       over `RDerivesAtom` and `Snapshot` per F3, not existentially
-      over today's catalog. Today's pinned catalog emits zero
-      `derives` atoms (spec §11.5), so the universal quantifier
-      ranges extensionally over an empty set — the theorem is
-      structurally universal, not vacuous-by-catalog-specialization.
-      When a future catalog adds a `derives` atom, this theorem
-      applies without re-proof. Axiom-free: direct list induction
-      via the private helper `scope_lifted_of_mem_rScope`, routing
-      around `List.mem_map` to keep `propext` and `Quot.sound` out
-      of the dependency closure. The `term` field of `RDerivesAtom`
-      is deliberately unused in the statement — this avoids the
-      `propTermOf` / `canonicalRepr` / Lean core String path that
-      structurally pulls `[propext]` (same blocker the Phase D
-      Kripke bridge hit). This row discharges only the SCOPE-LIFT
-      half of the paper's `derives_has_active_rule`; head match and
-      body satisfaction remain blocked — see that row's repair_note.
+      over today's catalog. Milestone 5 Phase 4 added the
+      `yd-87-4-pos-safek-mechaber` pinned scenario whose `derives`
+      atom now instantiates the universal quantifier non-vacuously
+      (previously the catalog emitted zero derives atoms). Axiom-free:
+      direct list induction via the private helper
+      `scope_lifted_of_mem_rScope`, routing around `List.mem_map` to
+      keep `propext` and `Quot.sound` out of the dependency closure.
+      The `term` field of `RDerivesAtom` is deliberately unused in
+      this statement — the scope-lift half does not depend on heads.
+      The sibling row
+      `bridge.derives.witness_rule_head_matches_snapshot` below
+      discharges the head-match half (M5 Phase 5). Body satisfaction
+      (the third conjunct of the paper composite) remains milestone
+      6+ input.
+
+  - id: bridge.derives.witness_rule_head_matches_snapshot
+    source_form: >-
+      "For every reflected typed `derives` atom `d`, the snapshot's
+      reflected rule carrying `d.witnessRule` has a structured
+      `head` whose predicate and args match `d.term` (with
+      uppercase-variable unification at the extractor boundary)."
+    source_ref: docs/superpowers/specs/2026-04-22-milestone-5-zero-axiom-bridge-closure.md
+    formal_target: Mistaber.Bridge.derives_witness_rule_head_matches_snapshot
+    classes: [bridge-obligation, theorem]
+    status: proved
+    repair_note: >-
+      M5 PHASE 5 REBASELINED LANDING. The milestone-4 shape of
+      head-match was unreachable because abstract `PropTerm` was a
+      `String` wrapper that pulled `[propext]`. Milestone 5 Phase 1
+      redesigned `PropTerm` to `{predicate, args}`, making head
+      comparison pure structural equality. A Phase-4 review finding
+      then showed the normalizer's lex-smallest-scope witness-rule
+      heuristic was fabricating provenance: the `yd-87-4-pos-safek-
+      mechaber` scenario's derives atom pointed at
+      `r_bb_beheima_achiila` whose head is
+      `issur(achiila, M, d_oraita)`, not `forbidden`. Phase 5
+      rebaselined: added provenance-only metadata to the sole
+      `derives/2` producer in the ontology
+      (`engine/safek.lp:23` → `r_safek_doraita_chumra_derives`),
+      widened `tools/lean_audit/extract_snapshot.py` to scan
+      `engine/*.lp`, taught `tools/lean_audit/rule_head_extract.py`
+      to pair raw `rule(r_id).` facts with the next
+      `asserts/derives` clause (Mode 2) in addition to the
+      existing `%!trace_rule` pairing (Mode 1), and tightened
+      `tools/lean_audit/atom_normalize.py:_normalize_derives` to
+      REQUIRE a head-matching reflected rule (no more
+      lex-smallest-scope fallback — non-matching rows route to
+      `normalization_unsupported`). The theorem is UNIVERSALLY
+      quantified over `RDerivesAtom` (F3 directive preserved).
+      Axiom-free: identity pass-through on the hypothesis, which
+      exposes the structural match witness. This row discharges
+      the HEAD-MATCH half of the paper composite
+      `paper.sec5.soundness.derives_has_active_rule`; scope-lift
+      was landed in milestone 4 (sibling row above). Body
+      satisfaction remains milestone 6+ input (requires reflected
+      derivation evaluator).
 
   - id: paper.sec5.completeness
     source_form: >-
