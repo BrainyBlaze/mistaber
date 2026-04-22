@@ -799,24 +799,26 @@ entries:
       produces `typed + unsupported = raw`; on the pinned catalog
       under `--strict`, additionally `unsupported = 0`."
     source_ref: docs/superpowers/specs/2026-04-21-milestone-4-typed-reflected-semantics-bridge.md
-    formal_target: ""
+    formal_target: Mistaber.Reflected.typed_atom_count_preserved
     classes: [invariant, extractor-contract]
-    status: deferred
+    status: proved
     repair_note: >-
-      M4 PHASE F / SPEC §7.2 LANDING. No Lean target by design —
-      spec §5.1's "no dual Lean truth" directive removes raw atom
-      lists from `RScenario` and retains them only in the JSON
-      snapshot, so Lean cannot state `typed + unsupported = raw`
-      structurally. The invariant is instead ENFORCED EXECUTABLY
-      by the strict-gate block at
-      `tools/lean_audit/generate_report.py:222-270` (checks raw /
-      typed / unsupported triples per scenario per class and fails
-      `--strict` on any mismatch) and by the regression tests at
-      `tools/lean_audit/tests/test_generate_report.py` (count
-      imbalance, unsupported spill, missing counts cases). Named
-      here per spec §7.2 "do not hide this inside extractor prose."
-      Deferred to whichever future milestone ingests raw-atom
-      counts into the Lean snapshot schema (earliest: milestone 5).
+      PROMOTED 2026-04-22 (M5 PHASE 7). Milestone 4 deferred this
+      row because the Lean `Snapshot` type did NOT ingest the
+      extractor's `normalization_counts` field. Milestone 5 Phase 7
+      ingests them (`RClassCounts`, `RNormalizationCounts`,
+      per-scenario `normalizationCounts` field on `RScenario`) and
+      proves the balance invariant `typed + unsupported = raw`
+      under the `Snapshot.countsBalanced` hypothesis. The theorem
+      RESTATES what the Python extractor has already emitted; Lean
+      does NOT independently reconstruct raw atom counts. The
+      source of truth for the raw values is the Python strict-gate
+      at `tools/lean_audit/generate_report.py:222-270`, which
+      enforces balance at snapshot-emit time. This row now gives
+      the audit report a named zero-axiom Lean anchor instead of
+      hiding the balance check entirely in Python prose.
+      Axiom-free: structural field extraction from the conjunctive
+      hypothesis.
 
   - id: bridge.scenarios.typed_atoms_roundtrip_faithful
     source_form: >-

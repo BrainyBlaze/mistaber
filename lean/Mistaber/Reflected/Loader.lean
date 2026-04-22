@@ -176,6 +176,28 @@ private def decodeRSafekAtom (j : Json) : Except String RSafekAtom := do
            subject := ← jstr j "subject"
            context := ← jstr j "context" }
 
+/-- Decode a per-class `{raw, typed, unsupported}` count record.
+Note: `jnat` is permissive — missing/malformed numeric fields
+default to 0. This mirrors the existing loader convention; a
+malformed snapshot becomes an all-zeros view on the Lean side, but
+the Python strict gate at
+`tools/lean_audit/generate_report.py:222-270` fails first on the
+source-of-truth side, so the honest-floor property is preserved. -/
+private def decodeRClassCounts (j : Json) : Except String RClassCounts := do
+  let raw         ← jnat j "raw"
+  let typed       ← jnat j "typed"
+  let unsupported ← jnat j "unsupported"
+  return { raw, typed, unsupported }
+
+/-- Decode the four-class `normalization_counts` JSON object. -/
+private def decodeRNormalizationCounts (j : Json) :
+    Except String RNormalizationCounts := do
+  let holds    ← decodeRClassCounts (← j.getObjVal? "holds")
+  let holdsVia ← decodeRClassCounts (← j.getObjVal? "holds_via")
+  let derives  ← decodeRClassCounts (← j.getObjVal? "derives")
+  let safek    ← decodeRClassCounts (← j.getObjVal? "safek")
+  return { holds, holdsVia, derives, safek }
+
 private def decodeScenario (j : Json) : Except String RScenario := do
   return { id           := ← jstr j "id"
            world        := ← jstr j "world"
@@ -190,6 +212,11 @@ private def decodeScenario (j : Json) : Except String RScenario := do
            holdsVia     := ← decodeList j "holds_via_typed" decodeRHoldsViaAtom
            derives      := ← decodeList j "derives_typed"   decodeRDerivesAtom
            safek        := ← decodeList j "safek_typed"     decodeRSafekAtom
+           -- Milestone 5 Phase 7: ingest per-class count triples so
+           -- `typed_atom_count_preserved` has a structural anchor.
+           normalizationCounts :=
+             ← decodeRNormalizationCounts
+                 (← j.getObjVal? "normalization_counts")
            errorKind    := ← jstr j "error_kind"
            errorMessage := ← jstr j "error_message" }
 
