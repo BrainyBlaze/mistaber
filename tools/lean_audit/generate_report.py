@@ -103,6 +103,37 @@ def _load_snapshot() -> dict[str, Any] | None:
     return json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
 
 
+def _check_catalog_nonvacuity(snapshot: dict[str, Any]) -> list[str]:
+    """Milestone 5 Phase 4: the pinned catalog must emit >=1 safek
+    and >=1 derives atom across all scenarios. Guards against silent
+    catalog regression that would revert the bridge theorems to
+    vacuous-by-empty-set landing.
+    """
+    errs: list[str] = []
+    scenarios = snapshot.get("scenarios") or []
+    safek_total = sum(
+        int(sc.get("normalization_counts", {}).get("safek", {}).get("raw", 0))
+        for sc in scenarios
+    )
+    derives_total = sum(
+        int(sc.get("normalization_counts", {}).get("derives", {}).get("raw", 0))
+        for sc in scenarios
+    )
+    if safek_total == 0:
+        errs.append(
+            "catalog non-vacuity regression: total safek raw atoms = 0 across "
+            "all scenarios. Milestone 5 requires >=1. Missing scenario: "
+            "yd-87-4-pos-safek-mechaber (or equivalent)."
+        )
+    if derives_total == 0:
+        errs.append(
+            "catalog non-vacuity regression: total derives raw atoms = 0 across "
+            "all scenarios. Milestone 5 requires >=1 (chained from safek via "
+            "safek.lp:23)."
+        )
+    return errs
+
+
 def _check_cross_reference(
     ledger: list[dict[str, Any]],
     lean_rows: list[dict[str, Any]],
@@ -268,6 +299,12 @@ def _check_cross_reference(
                         f"`witness_rule`. All accepted derives rows must "
                         f"name a reflected rule id. Row: {drow}"
                     )
+
+        # (4d) Milestone 5 Phase 4: catalog non-vacuity gate.
+        # The pinned catalog must emit >=1 safek and >=1 derives atom
+        # across all scenarios so the reflected bridge theorems have
+        # non-zero extensional witnesses.
+        errs.extend(_check_catalog_nonvacuity(snapshot))
 
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #
