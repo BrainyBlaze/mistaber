@@ -730,3 +730,50 @@ def test_snapshot_descent_valid_passes() -> None:
     errs = _check_cross_reference(ledger, lean_rows, snapshot)
     descent_errs = [e for e in errs if "snapshot descent" in e]
     assert not descent_errs, f"valid descent must not trigger; got: {descent_errs}"
+
+
+def test_strict_gate_flags_zero_safek_zero_derives_catalog_regression() -> None:
+    """Milestone 5 Phase 4: the catalog must carry >=1 safek and >=1 derives.
+
+    If a future refactor silently drops the safek-positive scenario
+    (yd-87-4-pos-safek-mechaber), the strict gate should fail.
+    """
+    from tools.lean_audit.generate_report import _check_catalog_nonvacuity
+
+    snapshot = {
+        "scenarios": [
+            {
+                "id": f"scenario-{i}",
+                "normalization_counts": {
+                    "holds": {"raw": 1, "typed": 1, "unsupported": 0},
+                    "holds_via": {"raw": 1, "typed": 1, "unsupported": 0},
+                    "derives": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+                },
+            }
+            for i in range(8)
+        ]
+    }
+    errs = _check_catalog_nonvacuity(snapshot)
+    assert any("safek" in e for e in errs), f"expected safek error, got: {errs}"
+    assert any("derives" in e for e in errs), f"expected derives error, got: {errs}"
+
+
+def test_strict_gate_accepts_catalog_with_safek_and_derives() -> None:
+    from tools.lean_audit.generate_report import _check_catalog_nonvacuity
+
+    snapshot = {
+        "scenarios": [
+            {
+                "id": "yd-87-4-pos-safek-mechaber",
+                "normalization_counts": {
+                    "holds":     {"raw": 0, "typed": 0, "unsupported": 0},
+                    "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "derives":   {"raw": 1, "typed": 1, "unsupported": 0},
+                    "safek":     {"raw": 1, "typed": 1, "unsupported": 0},
+                },
+            }
+        ]
+    }
+    errs = _check_catalog_nonvacuity(snapshot)
+    assert errs == []
