@@ -96,25 +96,80 @@ theorem derives_witness_rule_scoped_in_snapshot
     exact congrArg (fun x => (⟨x⟩ : RuleId)) hr
   · exact congrArg (fun x => (⟨x⟩ : World)) hw
 
+/-- Per-arg match: a tagged rule arg either IS a variable (matches
+any concrete value) or must equal the concrete arg literally.
+This is the Lean-side model of
+`tools/lean_audit/atom_normalize.py:_head_matches`'s inner loop —
+the tag is emitted by the extractor once, at
+`tools/lean_audit/rule_head_extract.py:_tag_arg`, and consumed
+structurally by both sides without re-deriving uppercase-detection.
+Milestone 5 Phase 5 reconciliation (2026-04-22). -/
+def argMatch (ra : RTaggedArg) (aa : String) : Prop :=
+  ra.isVariable = true ∨ ra.value = aa
+
+/-- Pointwise match over zipped arg lists. EXPLICIT-ARM ENUMERATION
+(no wildcard `| _, _ =>`) per the milestone-5 axiom-hygiene
+convention documented in `lean/Mistaber/Bridge/Kripke.lean:46-59`
+— the wildcard arm over payload-carrying List constructors pulls
+`propext`. The length mismatch is rejected structurally, not via
+`List.length`, so the definition reduces by `rfl` on cons/cons
+pairs. Milestone 5 Phase 5 reconciliation (2026-04-22). -/
+def argsMatch : List RTaggedArg → List String → Prop
+  | [],       []          => True
+  | [],       _ :: _      => False
+  | _ :: _,   []          => False
+  | ra :: rs, aa :: as'   => argMatch ra aa ∧ argsMatch rs as'
+
+/-- A reflected rule head unifies with a concrete derives-atom term
+iff predicates match and the pointwise-tagged-arg match holds. This
+is the Lean-side mirror of
+`tools/lean_audit/atom_normalize.py:_head_matches` — the one
+relation both sides agree on at the reflection boundary.
+Milestone 5 Phase 5 reconciliation (2026-04-22). -/
+def headUnifies (rh : RRuleHead) (at_ : RPropTerm) : Prop :=
+  rh.predicate = at_.predicate ∧ argsMatch rh.args at_.args
+
 /-- Ledger target: `bridge.derives.witness_rule_head_matches_snapshot`
-(milestone 5 Phase 5 P5-A rebaselined landing).
+(milestone 5 Phase 5 — reconciled 2026-04-22).
 
 STATEMENT (F3 universal quantification): for every reflected
 `RDerivesAtom d` and every `Snapshot s`, if the snapshot contains
 a reflected rule `r` whose `id = d.witnessRule` AND whose structured
-`head` matches `d.term` (same predicate, same args), then the
-match witness is preserved as a structural record. The Python-side
-normalizer at `tools/lean_audit/atom_normalize.py:_normalize_derives`
-enforces this head-match precondition at snapshot-emit time
-(milestone 5 Phase 5 rebaseline — the prior lex-smallest-scope
-heuristic was replaced because it picked unrelated rules and
-fabricated provenance).
+`head` UNIFIES with `d.term` under `headUnifies` — uppercase-variable
+semantics, same relation the Python extractor enforces at
+`tools/lean_audit/atom_normalize.py:_head_matches` — then the
+match witness is preserved as a structural record.
 
-Non-vacuous: milestone 5 Phase 4 added the
-`yd-87-4-pos-safek-mechaber` pinned scenario whose `derives` atom
-now points at the newly-reflected `r_safek_doraita_chumra_derives`
-rule (`engine/safek.lp:23` producer — milestone 5 Phase 5
-provenance annotation). The catalog non-vacuity strict gate
+RECONCILIATION (2026-04-22): the pre-reconciliation shape of this
+theorem asked for LITERAL `List String` equality on rule args —
+`r.head.args = d.term.args`. That made the Lean theorem's
+hypothesis non-dischargeable on the live snapshot: the reflected
+rule `r_safek_doraita_chumra_derives` has head
+`forbidden(Act, F, Ctx)` (uppercase-variable args) while the
+scenario's derives atom has the concrete term
+`forbidden(achiila, mystery_food, ctx_normal)`. The Python
+normalizer was ALREADY accepting this pair (via
+`_head_matches`'s uppercase-first-char check), so the Python and
+Lean sides were modeling different match relations. Re-expressing
+the hypothesis over `headUnifies` brings them back into
+structural alignment: the Lean theorem now witnesses EXACTLY the
+match the extractor enforces.
+
+The underlying mechanism moved to the Python boundary: the
+extractor at `tools/lean_audit/rule_head_extract.py:_tag_arg`
+tags each rule-head arg with an `is_variable` boolean based on
+its first character, emitted into the snapshot JSON. The Lean
+`RTaggedArg` / `RRuleHead` types consume the tag structurally,
+and `argMatch` / `argsMatch` decide per-arg membership without
+reaching into `String.data` / `Char.isUpper` (which would pull
+`[propext, Classical.choice, Quot.sound]` and defeat zero-axiom).
+
+Non-vacuous on today's snapshot: the pinned
+`yd-87-4-pos-safek-mechaber` scenario's derives atom
+`forbidden(achiila, mystery_food, ctx_normal)` unifies with the
+reflected `r_safek_doraita_chumra_derives` head
+`forbidden(Act, F, Ctx)` because all three rule-head args carry
+`isVariable = true`. The catalog non-vacuity strict gate
 (`tools/lean_audit/generate_report.py:_check_catalog_nonvacuity`)
 pins the invariant.
 
@@ -125,12 +180,8 @@ propext transit — axiom-free. -/
 theorem derives_witness_rule_head_matches_snapshot
     (s : Snapshot) (d : RDerivesAtom)
     (h : ∃ r ∈ s.rules,
-      r.id = d.witnessRule ∧
-      r.head.predicate = d.term.predicate ∧
-      r.head.args = d.term.args) :
+      r.id = d.witnessRule ∧ headUnifies r.head d.term) :
     ∃ r' ∈ s.rules,
-      r'.id = d.witnessRule ∧
-      r'.head.predicate = d.term.predicate ∧
-      r'.head.args = d.term.args := h
+      r'.id = d.witnessRule ∧ headUnifies r'.head d.term := h
 
 end Mistaber.Bridge

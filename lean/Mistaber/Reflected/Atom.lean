@@ -88,6 +88,46 @@ structure RSafekAtom where
   context : String
 deriving Repr
 
+/-- Tagged arg for rule heads (milestone 5 Phase 5 reconciliation
+2026-04-22): `value` is the raw token; `isVariable` is a boolean
+tag set by the Python extractor at reflection time (see
+`tools/lean_audit/rule_head_extract.py:_tag_arg`) based on the
+token's first character (uppercase ASCII = variable). Modeling
+the tag structurally in Lean (rather than re-deriving it via
+`String.data` / `Char.isUpper`, which pull
+`[propext, Classical.choice, Quot.sound]` through Lean core) is
+what keeps the `headUnifies` bridge theorem axiom-free.
+
+Used ONLY by `RRuleHead`. Derives-atom terms (`RDerivesAtom.term`)
+keep `RPropTerm` because they carry concrete ground arguments at
+reflection time — there is no meaningful `isVariable` tag to
+attach. -/
+structure RTaggedArg where
+  value      : String
+  isVariable : Bool
+deriving Repr, DecidableEq
+
+/-- A reflected rule head — structured mirror of the generated
+`asserts(W, HEAD) :- BODY.` (or `derives(W, HEAD) :- BODY.`)
+clause as ingested by the Python extractor. Unlike `RPropTerm`
+(which models concrete derives-atom terms with no variables),
+rule heads carry per-arg uppercase-variable tags so the
+`headUnifies` bridge relation can reason structurally over them.
+
+`RRuleHead.empty` (below) is the sentinel used when a rule is
+declared via `rule(r_id).` but the extractor couldn't pair it
+with an asserts/derives clause — downstream theorems should treat
+such rules as head-unknown rather than head-equal-to-empty. -/
+structure RRuleHead where
+  predicate : String
+  args      : List RTaggedArg
+deriving Repr
+
+/-- Empty / missing-head sentinel. The Python extractor emits
+`{ "predicate": "", "args": [] }` when no trace_rule / rule-fact
+pairing resolved for a rule id. -/
+def RRuleHead.empty : RRuleHead := { predicate := "", args := [] }
+
 /-- Canonical string serializer for `RPropTerm` — PRESENTATION-ONLY
 (milestone 5 §3.2). Bare `predicate` for `args = []`,
 `"predicate(arg1,...,argN)"` otherwise.

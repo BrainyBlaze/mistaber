@@ -4,6 +4,13 @@ Validates the %!trace_rule pairing primitive (milestone 5 §3.4):
 each rule's head is recovered from a `%!trace_rule {"r_id: ..."}`
 comment that IMMEDIATELY PRECEDES the rule's
 `asserts(WORLD, HEAD) :- BODY.` clause in a generated .lp module.
+
+Milestone 5 Phase 5 reconciliation (2026-04-22): each extracted arg
+is now a tagged dict `{"value": str, "is_variable": bool}` rather
+than a raw string, so the Lean bridge can model the uppercase-
+variable decision structurally (see
+`lean/Mistaber/Bridge/Rules.lean:argMatch/argsMatch/headUnifies`).
+These tests pin the tagged shape at the extractor boundary.
 """
 
 from __future__ import annotations
@@ -46,11 +53,18 @@ class TestExtractRuleHeads:
             'asserts(mechaber, issur(achiila, M, d_oraita)) :- body(M).\n'
         )
         result = extract_rule_heads([lp])
+        # Milestone 5 Phase 5: args are tagged dicts. `achiila` and
+        # `d_oraita` are lowercase-first (not variables); `M` is
+        # uppercase-first (a variable).
         assert result == [
             RuleHead(
                 rule_id="r_alpha",
                 predicate="issur",
-                args=["achiila", "M", "d_oraita"],
+                args=[
+                    {"value": "achiila", "is_variable": False},
+                    {"value": "M", "is_variable": True},
+                    {"value": "d_oraita", "is_variable": False},
+                ],
                 source_file=str(lp),
                 source_line=2,
             )
@@ -90,8 +104,14 @@ class TestExtractRuleHeads:
         )
         result = extract_rule_heads([lp])
         assert [r.rule_id for r in result] == ["r_one", "r_two"]
-        assert result[0].args == ["a", "M"]
-        assert result[1].args == ["b", "M"]
+        assert result[0].args == [
+            {"value": "a", "is_variable": False},
+            {"value": "M", "is_variable": True},
+        ]
+        assert result[1].args == [
+            {"value": "b", "is_variable": False},
+            {"value": "M", "is_variable": True},
+        ]
 
     def test_trace_rule_then_blank_then_asserts_tolerated(self, tmp_path):
         lp = tmp_path / "test.lp"
@@ -105,7 +125,7 @@ class TestExtractRuleHeads:
         result = extract_rule_heads([lp])
         assert len(result) == 1
         assert result[0].rule_id == "r_blank_sep"
-        assert result[0].args == ["c"]
+        assert result[0].args == [{"value": "c", "is_variable": False}]
 
     # --- Milestone 5 Phase 5: rule-fact pairing (Mode 2) ---------------
 
@@ -129,7 +149,15 @@ class TestExtractRuleHeads:
         assert len(result) == 1
         assert result[0].rule_id == "r_safek_doraita_chumra_derives"
         assert result[0].predicate == "forbidden"
-        assert result[0].args == ["Act", "F", "Ctx"]
+        # All three args are uppercase-first ASP variables and must
+        # carry `is_variable=True`. The Lean theorem
+        # `derives_witness_rule_head_matches_snapshot`'s hypothesis is
+        # discharged on the live snapshot by exactly this shape.
+        assert result[0].args == [
+            {"value": "Act", "is_variable": True},
+            {"value": "F", "is_variable": True},
+            {"value": "Ctx", "is_variable": True},
+        ]
 
     def test_rule_fact_preempted_by_trace_rule_comment(self, tmp_path):
         """Milestone 5 Phase 5: when both a rule-fact pending and a
@@ -163,4 +191,7 @@ class TestExtractRuleHeads:
         assert len(result) == 1
         assert result[0].rule_id == "r_x"
         assert result[0].predicate == "head_name"
-        assert result[0].args == ["Act", "F"]
+        assert result[0].args == [
+            {"value": "Act", "is_variable": True},
+            {"value": "F", "is_variable": True},
+        ]

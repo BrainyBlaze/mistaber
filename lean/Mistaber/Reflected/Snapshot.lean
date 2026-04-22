@@ -42,10 +42,18 @@ deriving Repr
 generated `%!trace_rule` pairing primitive (milestone 5 §3.4).
 `head.predicate = ""` means no trace_rule comment was paired with
 this rule_id in the extractor scan; downstream theorems should
-treat such rules as head-unknown rather than head-empty. -/
+treat such rules as head-unknown rather than head-empty.
+
+Milestone 5 Phase 5 reconciliation (2026-04-22): `head` is now
+`RRuleHead` (not `RPropTerm`). The two types differ in arg shape:
+`RRuleHead.args : List RTaggedArg` carries per-arg uppercase-
+variable tags emitted by the Python extractor; `RPropTerm.args :
+List String` remains the concrete-terms shape for derives-atom
+terms. See `lean/Mistaber/Bridge/Rules.lean:argsMatch` for why
+the two shapes intentionally diverge at the type level. -/
 structure RRule where
   id   : String
-  head : RPropTerm
+  head : RRuleHead
   prov : Prov
 deriving Repr
 

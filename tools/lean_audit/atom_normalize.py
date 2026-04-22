@@ -121,21 +121,32 @@ def _head_matches(rule_head: dict, head_pred: str, head_args: list[str]) -> bool
     args}`) pattern-matches the derives atom's (predicate, args) under
     uppercase-variable unification.
 
-    Matching semantics (milestone 5 Phase 5 P5-A rebaseline):
+    Matching semantics (milestone 5 Phase 5 reconciliation 2026-04-22):
       * `rule_head.predicate` must equal `head_pred` verbatim.
       * `len(rule_head.args)` must equal `len(head_args)`.
-      * For each argument position, either
-          (a) the rule-head arg is an uppercase-starting identifier
-              (it is a variable — matches any concrete value), OR
-          (b) the rule-head arg is a lowercase/numeric constant and
-              must equal the atom arg verbatim.
+      * Each rule-head arg is a tagged dict
+        ``{"value": str, "is_variable": bool}`` emitted by the
+        extractor at `tools/lean_audit/rule_head_extract.py:_tag_arg`
+        based on the raw token's first character (uppercase ASCII =
+        variable). For each argument position, either
+          (a) the rule-head arg carries `is_variable == True` (it is
+              an ASP variable and matches any concrete value), OR
+          (b) `is_variable == False` and `value` must equal the atom
+              arg verbatim.
 
-    This captures the only pattern relationship the extractor
-    currently carries: the reflected rule heads copy the source-text
-    variable names verbatim (e.g. `Act`, `F`, `Ctx` for the derives
-    producer at engine/safek.lp:23). The head-match is deliberately
-    strict — no substring / prefix / substitution-unification
-    semantics — so it stays a predictable gate.
+    The tag is set at ONE place in the pipeline (extraction), so both
+    this relation and the Lean-side `argMatch` / `argsMatch` /
+    `headUnifies` relations read the same boolean rather than each
+    re-deriving uppercase-detection independently. This is the
+    semantic anchor the zero-axiom Lean bridge theorem
+    `bridge.derives.witness_rule_head_matches_snapshot` is written
+    against — see `lean/Mistaber/Bridge/Rules.lean`.
+
+    Legacy compatibility: if a rule-head arg is a bare string rather
+    than a tagged dict (e.g. fixtures constructed prior to this
+    reconciliation), the uppercase-first-character heuristic is
+    applied on the fly. Production code paths always emit tagged
+    dicts via the extractor.
     """
     if rule_head.get("predicate", "") != head_pred:
         return False
@@ -143,8 +154,14 @@ def _head_matches(rule_head: dict, head_pred: str, head_args: list[str]) -> bool
     if len(rargs) != len(head_args):
         return False
     for ra, da in zip(rargs, head_args):
-        if ra and ra[0].isupper():
-            # Uppercase-starting arg is a variable — matches anything.
+        if isinstance(ra, dict):
+            if ra.get("is_variable") is True:
+                continue
+            if ra.get("value", "") != da:
+                return False
+            continue
+        # Legacy bare-string fallback — uppercase-first-char check.
+        if isinstance(ra, str) and ra and ra[0].isupper():
             continue
         if ra != da:
             return False
