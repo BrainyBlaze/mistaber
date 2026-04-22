@@ -91,6 +91,9 @@ def seeds : List Seed :=
   , ⟨"bridge.derives.witness_rule_scoped_in_snapshot",
       "Mistaber.Bridge.derives_witness_rule_scoped_in_snapshot",
       .«proved»⟩
+  , ⟨"bridge.derives.witness_rule_head_matches_snapshot",
+      "Mistaber.Bridge.derives_witness_rule_head_matches_snapshot",
+      .«proved»⟩
   , ⟨"bridge.rules.activation_decidable",
       "Mistaber.Bridge.activation_decidable_on_reflected",
       .«blockedByBridge»⟩

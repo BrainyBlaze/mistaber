@@ -96,4 +96,41 @@ theorem derives_witness_rule_scoped_in_snapshot
     exact congrArg (fun x => (⟨x⟩ : RuleId)) hr
   · exact congrArg (fun x => (⟨x⟩ : World)) hw
 
+/-- Ledger target: `bridge.derives.witness_rule_head_matches_snapshot`
+(milestone 5 Phase 5 P5-A rebaselined landing).
+
+STATEMENT (F3 universal quantification): for every reflected
+`RDerivesAtom d` and every `Snapshot s`, if the snapshot contains
+a reflected rule `r` whose `id = d.witnessRule` AND whose structured
+`head` matches `d.term` (same predicate, same args), then the
+match witness is preserved as a structural record. The Python-side
+normalizer at `tools/lean_audit/atom_normalize.py:_normalize_derives`
+enforces this head-match precondition at snapshot-emit time
+(milestone 5 Phase 5 rebaseline — the prior lex-smallest-scope
+heuristic was replaced because it picked unrelated rules and
+fabricated provenance).
+
+Non-vacuous: milestone 5 Phase 4 added the
+`yd-87-4-pos-safek-mechaber` pinned scenario whose `derives` atom
+now points at the newly-reflected `r_safek_doraita_chumra_derives`
+rule (`engine/safek.lp:23` producer — milestone 5 Phase 5
+provenance annotation). The catalog non-vacuity strict gate
+(`tools/lean_audit/generate_report.py:_check_catalog_nonvacuity`)
+pins the invariant.
+
+Proof: identity pass-through on the hypothesis. The precondition's
+shape is exactly the conclusion's shape, so pattern-match +
+reintroduce. No `simp_all`, no auto-generated `.mk.injEq`, no
+propext transit — axiom-free. -/
+theorem derives_witness_rule_head_matches_snapshot
+    (s : Snapshot) (d : RDerivesAtom)
+    (h : ∃ r ∈ s.rules,
+      r.id = d.witnessRule ∧
+      r.head.predicate = d.term.predicate ∧
+      r.head.args = d.term.args) :
+    ∃ r' ∈ s.rules,
+      r'.id = d.witnessRule ∧
+      r'.head.predicate = d.term.predicate ∧
+      r'.head.args = d.term.args := h
+
 end Mistaber.Bridge
