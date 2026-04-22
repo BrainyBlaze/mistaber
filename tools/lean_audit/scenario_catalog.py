@@ -85,6 +85,17 @@ CATALOG: list[ScenarioSpec] = [
         world="mechaber",
         description="YD 87:3 negative — no fish+dairy sakana when one component absent.",
     ),
+    ScenarioSpec(
+        id="yd-87-4-pos-safek-mechaber",
+        path="mistaber/corpus/yoreh_deah/siman_87/seif_4/tests/scenario_pos_safek_87_4.hll",
+        world="mechaber",
+        description=(
+            "Synthetic safek-positive scenario — unknown food_type + "
+            "potentially_forbidden/4 triggers safek(forbidden, ...); "
+            "strict policy + d_oraita madrega chains to "
+            "derives(forbidden(...)). Milestone 5 §3.5 non-vacuous catalog."
+        ),
+    ),
 ]
 
 

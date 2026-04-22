@@ -1,0 +1,44 @@
+%% scenario_pos_safek_87_4.hll -- Synthetic safek-positive scenario (milestone 5 Phase 4).
+%%
+%% Purpose: make the pinned scenario catalog non-vacuous for `safek/5`
+%% and (via safek.lp:23) `derives/2`. Milestone 5 §3.5, §7.3 require
+%% at least one extensional witness of each class so the reflected
+%% bridge theorems have non-zero weight.
+%%
+%% This scenario is SYNTHETIC — not halachic corpus content. It
+%% exercises existing rules in `mistaber/ontology/engine/safek.lp`
+%% without inventing new ontology rules. The `potentially_forbidden/4`
+%% and `madrega_of_safek/5` facts are scenario-level OWA inputs;
+%% meta.lp:428 declares `potentially_forbidden` as an OWA predicate
+%% expected to come from scenario context, which is exactly how
+%% we're using it here.
+%%
+%% Rule path (unchanged):
+%%   safek(forbidden, W, Act, F, Ctx) :-
+%%     world(W), food(F), unknown(food_type, F),
+%%     potentially_forbidden(W, Act, F, Ctx).        % engine/safek.lp:16
+%%   derives(W, forbidden(Act, F, Ctx)) :-
+%%     safek(forbidden, W, Act, F, Ctx),
+%%     policy(W, safek_issur, strict),
+%%     madrega_of_safek(W, Act, F, Ctx, d_oraita).   % engine/safek.lp:23
+%%
+%% Real halachic YD 87:4 content is out of scope for this milestone.
+%% Any future YD 87:4 encoding should add its own scenarios alongside
+%% this one, not replace it.
+
+%% Setup facts
+food(mystery_food).
+is_food(mystery_food).
+unknown(food_type, mystery_food).
+potentially_forbidden(mechaber, achiila, mystery_food, ctx_normal).
+madrega_of_safek(mechaber, achiila, mystery_food, ctx_normal, d_oraita).
+
+%% Expected:
+%% safek(forbidden, mechaber, achiila, mystery_food, ctx_normal)
+%% derives(mechaber, forbidden(achiila, mystery_food, ctx_normal))
+
+%% === Output filter ===
+@show(safek/5)
+@show(derives/2)
+@show(holds/2)
+@show(holds_via/3)
