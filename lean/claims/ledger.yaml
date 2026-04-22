@@ -362,7 +362,17 @@ entries:
       `normalization_unsupported`). The theorem is UNIVERSALLY
       quantified over `RDerivesAtom` (F3 directive preserved).
       Axiom-free: identity pass-through on the hypothesis, which
-      exposes the structural match witness. This row discharges
+      exposes the structural match witness. Honest shape note: the
+      source_form is phrased as unconditional existence ("the
+      snapshot's reflected rule ... HAS a structured head ..."); the
+      Lean theorem is conditional existence ("IF such a rule is
+      present, THEN it is structurally preserved"). The UNCONDITIONAL
+      claim is enforced Python-side by
+      `tools/lean_audit/atom_normalize.py:_normalize_derives` — atoms
+      without a head-matching reflected rule route to
+      `normalization_unsupported` and the strict gate refuses them.
+      The Lean theorem witnesses that this Python-side enforcement
+      survives the Lean-side reflection boundary. This row discharges
       the HEAD-MATCH half of the paper composite
       `paper.sec5.soundness.derives_has_active_rule`; scope-lift
       was landed in milestone 4 (sibling row above). Body
