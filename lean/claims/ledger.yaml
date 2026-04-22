@@ -599,30 +599,33 @@ entries:
       endorsed) lifts to an abstract `holds` judgment on the Kripke
       layer reconstructed from the scenario."
     source_ref: docs/superpowers/specs/2026-04-21-milestone-4-typed-reflected-semantics-bridge.md
-    formal_target: ""
+    formal_target: Mistaber.Bridge.reflected_implies_abstract
     classes: [bridge-obligation]
-    status: blocked-by-bridge
+    status: proved
     repair_note: >-
-      M4 PHASE D — reference implementation exists and compiles at
-      lean/Mistaber/Bridge/Kripke.lean:reflected_implies_abstract, but
-      `#print axioms` reports `[propext]`. The leak is STRUCTURAL, not
-      a proof-level issue: `RPropTerm.canonicalRepr` invokes
-      `String.intercalate`, Lean 4 core's String operations pull
-      `propext`, and `propTermOf` mentions `canonicalRepr`. Any
-      declaration whose statement or body transitively mentions
-      `propTermOf` — including the theorem's conclusion — inherits
-      `[propext]` at the definition level. Under the current
-      `lean/Audit.lean:trustedKernelAxioms := []` policy (zero
-      axioms, not even kernel-proper ones) and this ledger's
-      `axioms_used: []` contract on `proved` rows, this theorem is
-      therefore NOT `proved`. The theorem is kept in-tree as
-      REFERENCE-ONLY (see file docstring). The Audit.lean seed for
-      this row has no Lean target. Unblocking requires either (A) a
-      governance change admitting `propext` into
-      `trustedKernelAxioms`, or (B) a PropTerm redesign that avoids
-      String serialization in the bridge. The direct-origin fragment
-      is what would be proved; the `inherited`-origin case also needs
-      a well-founded recursion (milestone-5 input).
+      PROMOTED 2026-04-22 (M5 PHASE 2). The milestone-4 blocker
+      (propext via `propTermOf` / `canonicalRepr` / Lean core
+      String) was resolved by milestone 5's PropTerm redesign:
+      abstract `PropTerm` is now structured
+      `{predicate : String, args : List String}`, matching the
+      reflected `RPropTerm`. `propTermOf` became a pure field
+      copy (no `canonicalRepr` transit). A SECOND propext source
+      was also found and closed during Phase 1: the wildcard
+      `match a.origin with | .asserted => ... | _ => ...` over
+      `RHoldsOrigin` (which has a payload-carrying `.inherited`
+      constructor) pulled propext via Lean's default elaboration
+      of the fall-through arm. Fix: enumerate all three arms
+      explicitly in `assertionsOfHoldsVia` and
+      `endorsementsOfHoldsVia`. `#print axioms
+      Mistaber.Bridge.reflected_implies_abstract` reports "does
+      not depend on any axioms" post-migration, along with both
+      helpers (`asserted_atom_lifts_to_membership`,
+      `endorsed_atom_lifts_to_membership`), both lift functions,
+      and `propTermOf`. The direct-origin fragment (asserted +
+      endorsed) is what is discharged here; the `inherited`-origin
+      closure argument remains milestone-6 input under a separate
+      `bridge.kripke.holds.reflected_implies_abstract_inherited`
+      row (to be created when picked up).
 
   - id: bridge.kripke.holds.abstract_implies_reflected
     source_form: >-

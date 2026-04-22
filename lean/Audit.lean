@@ -86,8 +86,8 @@ def seeds : List Seed :=
   -- `bridge.kripke.holds.reflected_implies_abstract` below and a separate
   -- `bridge.kripke.holds.abstract_implies_reflected` row (Phase F).
   , ⟨"bridge.kripke.holds.reflected_implies_abstract",
-      "",
-      .«blockedByBridge»⟩
+      "Mistaber.Bridge.reflected_implies_abstract",
+      .«proved»⟩
   , ⟨"bridge.derives.witness_rule_scoped_in_snapshot",
       "Mistaber.Bridge.derives_witness_rule_scoped_in_snapshot",
       .«proved»⟩
