@@ -112,6 +112,9 @@ def seeds : List Seed :=
   , ⟨"bridge.scenarios.every_ok_scenario_status_ok",
       "Mistaber.Bridge.every_ok_scenario_status_ok",
       .«proved»⟩
+  , ⟨"bridge.scenarios.typed_atom_count_preserved",
+      "Mistaber.Reflected.typed_atom_count_preserved",
+      .«proved»⟩
   , ⟨"paper.sec5.soundness_reflected_scenarios",
       "Mistaber.Bridge.reflected_scenarios_soundness",
       .«proved»⟩

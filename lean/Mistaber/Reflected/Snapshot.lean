@@ -164,6 +164,31 @@ structure RLevel where
   level : Nat
 deriving Repr
 
+/-- Per-predicate-class normalization counts mirrored from the
+Python extractor's `normalization_counts` JSON object. The
+invariant `typed + unsupported = raw` is enforced at snapshot-
+emit time by `tools/lean_audit/generate_report.py:222-270`; the
+Lean theorem `typed_atom_count_preserved` restates that
+invariant under the hypothesis that the snapshot's counts are
+balanced (see `Snapshot.countsBalanced`). Lean does NOT
+independently recount raw atoms — it models the extractor's
+emitted integers and proves the balance relation structurally. -/
+structure RClassCounts where
+  raw         : Nat
+  typed       : Nat
+  unsupported : Nat
+deriving Repr
+
+/-- Aggregated per-scenario counts across the four predicate
+classes. Field names mirror the JSON keys (note: `holds_via`
+becomes `holdsVia` per Lean naming convention). -/
+structure RNormalizationCounts where
+  holds    : RClassCounts
+  holdsVia : RClassCounts
+  derives  : RClassCounts
+  safek    : RClassCounts
+deriving Repr
+
 /-- A reflected scenario-grounded row — the per-scenario output of
 `mistaber analyze` on the pinned catalog.
 
@@ -173,7 +198,14 @@ level predicate classes carries its own structured shape defined in
 `Mistaber.Reflected.Atom`. The raw string forms still exist in the
 JSON for the Python-side count-preservation strict gate, but they
 are not decoded on the Lean side — this is the load-bearing
-ambiguity boundary the milestone is removing. -/
+ambiguity boundary the milestone is removing.
+
+Milestone 5 Phase 7 (2026-04-22): `normalizationCounts` ingests the
+extractor's `normalization_counts` per-class triples so the Lean
+theorem `typed_atom_count_preserved` can restate the balance
+invariant structurally. Python remains the source of truth for the
+raw values (strict gate at
+`tools/lean_audit/generate_report.py:222-270`). -/
 structure RScenario where
   id           : String
   world        : String
@@ -184,6 +216,7 @@ structure RScenario where
   holdsVia     : List RHoldsViaAtom
   derives      : List RDerivesAtom
   safek        : List RSafekAtom
+  normalizationCounts : RNormalizationCounts
   errorKind    : String
   errorMessage : String
 deriving Repr
@@ -223,5 +256,63 @@ instance (s : Snapshot) : Decidable (isFullySupported s) := by
   exact inferInstance
 
 end Snapshot
+
+/-- Per-class count-balance predicate: `typed + unsupported = raw`. -/
+def RClassCounts.isBalanced (c : RClassCounts) : Prop :=
+  c.typed + c.unsupported = c.raw
+
+instance (c : RClassCounts) : Decidable c.isBalanced :=
+  inferInstanceAs (Decidable (_ = _))
+
+/-- Per-scenario count balance over all four predicate classes. -/
+def RScenario.countsBalanced (sc : RScenario) : Prop :=
+  sc.normalizationCounts.holds.isBalanced ∧
+  sc.normalizationCounts.holdsVia.isBalanced ∧
+  sc.normalizationCounts.derives.isBalanced ∧
+  sc.normalizationCounts.safek.isBalanced
+
+instance (sc : RScenario) : Decidable sc.countsBalanced :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
+
+/-- Snapshot-wide count balance — every scenario is balanced. -/
+def Snapshot.countsBalanced (s : Snapshot) : Prop :=
+  ∀ sc ∈ s.scenarios, sc.countsBalanced
+
+instance (s : Snapshot) : Decidable (Snapshot.countsBalanced s) := by
+  unfold Snapshot.countsBalanced
+  exact List.decidableBAll _ _
+
+/-- Ledger target: `bridge.scenarios.typed_atom_count_preserved`
+(milestone 5 Phase 7, closes the milestone-4 deferred row).
+
+For every scenario and every predicate class, if the snapshot-wide
+balance predicate holds, then `typed + unsupported = raw` on that
+scenario's counts. The theorem RESTATES what the Python extractor
+emits — Lean does NOT independently reconstruct raw atom counts.
+The Python strict-gate at
+`tools/lean_audit/generate_report.py:222-270` enforces the balance
+at emit time; this theorem gives the audit report a named
+zero-axiom Lean anchor for the invariant rather than hiding the
+check entirely in Python prose.
+
+Proof: structural field extraction from the conjunctive
+`countsBalanced` hypothesis. Axiom-free — no `simp_all`, no
+auto-generated `.mk.injEq`. -/
+theorem typed_atom_count_preserved
+    (s : Snapshot) (h : Snapshot.countsBalanced s)
+    (sc : RScenario) (hsc : sc ∈ s.scenarios) :
+    sc.normalizationCounts.holds.typed +
+        sc.normalizationCounts.holds.unsupported =
+      sc.normalizationCounts.holds.raw
+    ∧ sc.normalizationCounts.holdsVia.typed +
+        sc.normalizationCounts.holdsVia.unsupported =
+      sc.normalizationCounts.holdsVia.raw
+    ∧ sc.normalizationCounts.derives.typed +
+        sc.normalizationCounts.derives.unsupported =
+      sc.normalizationCounts.derives.raw
+    ∧ sc.normalizationCounts.safek.typed +
+        sc.normalizationCounts.safek.unsupported =
+      sc.normalizationCounts.safek.raw :=
+  h sc hsc
 
 end Mistaber.Reflected
