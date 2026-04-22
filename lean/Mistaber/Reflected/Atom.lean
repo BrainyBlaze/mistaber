@@ -9,21 +9,24 @@ raw clingo atoms into structured records. The Lean loader consumes
 those structured records via these types; Lean never re-parses raw
 strings.
 
-Design (spec §3.3 / §5.2):
+Design (spec §3.3 / §5.2, revised milestone 5 §3.2):
 
-* Reflected-side only. The abstract `Mistaber.Model.PropTerm` stays
-  a one-field string wrapper; milestone 4 does not refactor the
-  abstract proposition language.
-* `propTermOf` injects a typed reflected term into the abstract
-  `PropTerm` via a *canonical serializer* so two structurally
-  different typed terms cannot collide into the same abstract
-  `PropTerm` — that would be the silent-weakening shape the ledger
-  contract forbids.
-* The canonical serializer exactly matches the §4.2 grammar on the
-  Python side: bare head `"predicate"` (no parens) for zero args,
-  `"predicate(arg1,...,argN)"` otherwise. Round-trips to the raw
-  ASP form the extractor reads, which lets the count-preservation
-  gate and the roundtrip-faithful bridge theorem share one shape.
+* Milestone 5 aligned `Mistaber.Model.PropTerm` with this module's
+  `RPropTerm` shape: the abstract PropTerm is now
+  `{ predicate : String, args : List String }`, mirroring the
+  reflected record exactly. Before milestone 5 the abstract side
+  was a one-field string wrapper and `propTermOf` routed through
+  `canonicalRepr` / `String.intercalate`, which pulled `propext`
+  through Lean core and blocked the Kripke bridge under the
+  zero-axiom contract.
+* `propTermOf` is now a pure structural field-copy — no String
+  transit, no `propext` pulled at the definition level. Injectivity
+  is automatic: distinct typed terms produce distinct abstract
+  PropTerms by the constructor's structural shape.
+* `RPropTerm.canonicalRepr` (below) survives only as
+  PRESENTATION-ONLY output for debug printing and audit reports.
+  It is NOT on the path into any `proved`-row theorem statement;
+  moving it back into one would reintroduce the propext blocker.
 -/
 
 import Mistaber.Model.Kripke
@@ -85,37 +88,37 @@ structure RSafekAtom where
   context : String
 deriving Repr
 
-/-- Canonical string serializer for `RPropTerm`. Bare head when
-`args = []`, `head(arg1,...,argN)` otherwise. This shape matches the
-§4.2 FLAT_TERM grammar so the roundtrip to the raw ASP form is
-literal.
+/-- Canonical string serializer for `RPropTerm` — PRESENTATION-ONLY
+(milestone 5 §3.2). Bare `predicate` for `args = []`,
+`"predicate(arg1,...,argN)"` otherwise.
 
-Injectivity rationale: if two distinct typed terms
-`{predicate = "issur", args = ["a"]}` and
-`{predicate = "issur", args = ["b"]}` both serialized to `"issur"`,
-an abstract-layer `Assertion` carrying one could satisfy string
-equality against the other and trace a `holds` fact to the wrong
-witness — the exact silent-weakening shape the ledger contract
-forbids. Including the full arg list preserves injectivity. -/
+NOT used in any proved-row theorem statement. Before milestone 5,
+`propTermOf` routed through this serializer, which pulled `propext`
+through Lean core's `String.intercalate`. Milestone 5 removed
+`canonicalRepr` from `propTermOf`'s definition; this function
+survives only for debug printing, audit reporting, and optional
+roundtrip executable checks. Any future use that puts it in a
+`proved` row's theorem statement reintroduces the propext blocker
+and must be rejected at audit. -/
 def RPropTerm.canonicalRepr (t : RPropTerm) : String :=
   match t.args with
   | []      => t.predicate
   | _ :: _  => t.predicate ++ "(" ++ String.intercalate "," t.args ++ ")"
 
-/-- Inject a typed reflected term into the abstract `PropTerm` string
-wrapper. Defined via `canonicalRepr`; pure data, axiom-free. -/
+/-- Inject a typed reflected term into the abstract `PropTerm`
+structured record (milestone 5 §3.3). This is now a pure
+field-copy — no `canonicalRepr` / String transit — so every
+theorem statement mentioning `propTermOf` stays axiom-free. -/
 def propTermOf (t : RPropTerm) : PropTerm :=
-  { repr := t.canonicalRepr }
+  { predicate := t.predicate, args := t.args }
 
-/-- Degenerate sanity check kept close to the definition:
-`propTermOf` of a bare head produces `PropTerm{repr = "head"}`;
-`propTermOf` of a head with args produces `PropTerm{repr =
-"head(a,b,c)"}`. These are single-line `rfl`s — they exist only to
-fail the build early if `canonicalRepr` ever drifts away from the
-grammar. -/
-example : propTermOf ⟨"no_sakana", []⟩ = { repr := "no_sakana" } := rfl
-example :
-    propTermOf ⟨"issur", ["achiila", "m1", "d_oraita"]⟩ =
-      { repr := "issur(achiila,m1,d_oraita)" } := rfl
+/-- Structural sanity: `propTermOf` exposes the reflected term's
+fields verbatim. Kept as rfl-examples near the definition so any
+drift in the structured PropTerm shape fails the build
+immediately. -/
+example (p : String) (a : List String) :
+    (propTermOf { predicate := p, args := a }).predicate = p := rfl
+example (p : String) (a : List String) :
+    (propTermOf { predicate := p, args := a }).args = a := rfl
 
 end Mistaber.Reflected

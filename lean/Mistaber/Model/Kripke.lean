@@ -13,10 +13,16 @@ namespace Mistaber.Model
 
 open Mistaber.Model
 
-/-- A proposition term. Opaque at this layer — the concrete shape comes
-from the reflected snapshot (e.g. `issur(achiila, m1, d_oraita)`). -/
+/-- A proposition term. Structured shape aligned with reflected
+`RPropTerm` (milestone 5 §3.2). Before milestone 5 this was a
+`String` wrapper; the redesign removes the `String.intercalate` /
+`propext` dependency that blocked the direct Kripke bridge under
+the zero-axiom contract. The canonical string rendering survives
+only as an executable helper (`Reflected.Atom.canonicalRepr`) for
+debugging/reporting — no `proved` row depends on it. -/
 structure PropTerm where
-  repr : String
+  predicate : String
+  args      : List String
 deriving BEq, Hashable, Repr, DecidableEq
 
 /-- An assertion: world `w` explicitly asserts proposition `p` (as
