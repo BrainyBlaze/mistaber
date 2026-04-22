@@ -94,13 +94,15 @@ def _load_lean_summary() -> list[dict[str, Any]]:
             f"{LEAN_SUMMARY_PATH.relative_to(REPO_ROOT)} not found — "
             f"run `lake exe MistaberAudit` first"
         )
-    return json.loads(LEAN_SUMMARY_PATH.read_text(encoding="utf-8"))["rows"]
+    rows: list[dict[str, Any]] = json.loads(LEAN_SUMMARY_PATH.read_text(encoding="utf-8"))["rows"]
+    return rows
 
 
 def _load_snapshot() -> dict[str, Any] | None:
     if not SNAPSHOT_PATH.exists():
         return None
-    return json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+    snap: dict[str, Any] = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+    return snap
 
 
 def _check_catalog_nonvacuity(snapshot: dict[str, Any]) -> list[str]:
@@ -112,12 +114,10 @@ def _check_catalog_nonvacuity(snapshot: dict[str, Any]) -> list[str]:
     errs: list[str] = []
     scenarios = snapshot.get("scenarios") or []
     safek_total = sum(
-        int(sc.get("normalization_counts", {}).get("safek", {}).get("raw", 0))
-        for sc in scenarios
+        int(sc.get("normalization_counts", {}).get("safek", {}).get("raw", 0)) for sc in scenarios
     )
     derives_total = sum(
-        int(sc.get("normalization_counts", {}).get("derives", {}).get("raw", 0))
-        for sc in scenarios
+        int(sc.get("normalization_counts", {}).get("derives", {}).get("raw", 0)) for sc in scenarios
     )
     if safek_total == 0:
         errs.append(
@@ -190,10 +190,10 @@ def _check_cross_reference(
     for r in lean_rows:
         cid = r["claim_id"]
         rtarget = r.get("formal_target") or ""
-        e = ledger_by_id.get(cid)
-        if e is None:
+        entry = ledger_by_id.get(cid)
+        if entry is None:
             continue  # caught by (2) above
-        ltarget = e.get("formal_target") or ""
+        ltarget = entry.get("formal_target") or ""
         if rtarget != ltarget:
             errs.append(
                 f"seed/ledger target drift on '{cid}': Lean row emits "
@@ -205,11 +205,11 @@ def _check_cross_reference(
         # if the ledger row was marked `refuted` with empty target but
         # a stale seed still emits `underspecified` for the same
         # claim_id, that is the same drift class.
-        if r.get("status") and r["status"] != e.get("status"):
+        if r.get("status") and r["status"] != entry.get("status"):
             errs.append(
                 f"seed/ledger status drift on '{cid}': Lean row emits "
                 f"status={r['status']!r} but ledger declares "
-                f"status={e.get('status')!r}."
+                f"status={entry.get('status')!r}."
             )
 
     # (3a) proved → sorry_reached must be false.

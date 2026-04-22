@@ -63,9 +63,7 @@ class RuleHead:
 
 
 # %!trace_rule {"r_id: tail"}  →  rule_id = r_id
-_TRACE_RE = re.compile(
-    r'^\s*%!trace_rule\s+\{"(?P<rule_id>[a-z][a-z0-9_]*)\s*:'
-)
+_TRACE_RE = re.compile(r'^\s*%!trace_rule\s+\{"(?P<rule_id>[a-z][a-z0-9_]*)\s*:')
 
 # rule(r_id).  — flat provenance-metadata fact used by engine/safek.lp
 # (milestone 5 Phase 5 P5-A rebaseline). When a `.lp` file carries
@@ -75,14 +73,12 @@ _TRACE_RE = re.compile(
 # non-provenance-fact line is expected to be the rule's
 # `asserts/derives` head. See `extract_rule_heads` for the control
 # flow. The pairing is strict: a non-matching clause breaks the pair.
-_RULE_FACT_RE = re.compile(r'^\s*rule\(\s*(?P<rule_id>[a-z][a-z0-9_]*)\s*\)\s*\.')
+_RULE_FACT_RE = re.compile(r"^\s*rule\(\s*(?P<rule_id>[a-z][a-z0-9_]*)\s*\)\s*\.")
 
 # Other provenance facts that may appear between a `rule(r_id).`
 # declaration and the actual producer rule (scope/makor/madrega all
 # reference the same r_id and do not break the pending-rule pair).
-_PROVENANCE_FACT_RE = re.compile(
-    r'^\s*(?:scope|makor|madrega)\(\s*[a-z][a-z0-9_]*\s*,'
-)
+_PROVENANCE_FACT_RE = re.compile(r"^\s*(?:scope|makor|madrega)\(\s*[a-z][a-z0-9_]*\s*,")
 
 # asserts(WORLD, HEAD) :- BODY.  OR  derives(WORLD, HEAD) :- BODY.
 # HEAD is a flat term: `predicate` or `predicate(arg1,...,argN)`.
@@ -99,9 +95,9 @@ _ASSERTS_RE = re.compile(
     # variable (W). Milestone 5 Phase 5: the sole `derives/2` producer
     # at engine/safek.lp:23 is variable-quantified — `derives(W, ...)`
     # — so the world-constant regex (lowercase only) would not match.
-    r'^\s*(?:asserts|derives)\(\s*[A-Za-z][A-Za-z0-9_]*\s*,\s*'
-    r'(?P<head>[a-z][a-z0-9_]*(?:\([^)]*\))?)'
-    r'\s*\)'
+    r"^\s*(?:asserts|derives)\(\s*[A-Za-z][A-Za-z0-9_]*\s*,\s*"
+    r"(?P<head>[a-z][a-z0-9_]*(?:\([^)]*\))?)"
+    r"\s*\)"
 )
 
 
@@ -148,9 +144,7 @@ def _parse_flat_head(head: str) -> tuple[str, list[dict]]:
         if not re.fullmatch(r"[a-z][a-z0-9_]*", head):
             raise ValueError(f"invalid bare head: {head!r}")
         return head, []
-    m = re.fullmatch(
-        r"(?P<pred>[a-z][a-z0-9_]*)\((?P<args>[^)]*)\)", head
-    )
+    m = re.fullmatch(r"(?P<pred>[a-z][a-z0-9_]*)\((?P<args>[^)]*)\)", head)
     if m is None:
         raise ValueError(f"invalid head grammar: {head!r}")
     args_raw = m.group("args").strip()

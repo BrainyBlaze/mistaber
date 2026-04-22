@@ -15,12 +15,10 @@ These tests pin the tagged shape at the extractor boundary.
 
 from __future__ import annotations
 
-import pytest
-
 from tools.lean_audit.rule_head_extract import (
     RuleHead,
-    parse_trace_rule_comment,
     extract_rule_heads,
+    parse_trace_rule_comment,
 )
 
 
@@ -40,9 +38,10 @@ class TestTraceRuleCommentParse:
         assert parse_trace_rule_comment("") is None
 
     def test_asserts_clause_returns_none(self):
-        assert parse_trace_rule_comment(
-            "asserts(mechaber, issur(achiila, M, d_oraita)) :- body."
-        ) is None
+        assert (
+            parse_trace_rule_comment("asserts(mechaber, issur(achiila, M, d_oraita)) :- body.")
+            is None
+        )
 
 
 class TestExtractRuleHeads:
@@ -50,7 +49,7 @@ class TestExtractRuleHeads:
         lp = tmp_path / "test_world.lp"
         lp.write_text(
             '%!trace_rule {"r_alpha: asserts derived"}\n'
-            'asserts(mechaber, issur(achiila, M, d_oraita)) :- body(M).\n'
+            "asserts(mechaber, issur(achiila, M, d_oraita)) :- body(M).\n"
         )
         result = extract_rule_heads([lp])
         # Milestone 5 Phase 5: args are tagged dicts. `achiila` and
@@ -72,10 +71,7 @@ class TestExtractRuleHeads:
 
     def test_bare_head_no_args(self, tmp_path):
         lp = tmp_path / "test.lp"
-        lp.write_text(
-            '%!trace_rule {"r_bare: asserts"}\n'
-            'asserts(mechaber, mutar) :- body.\n'
-        )
+        lp.write_text('%!trace_rule {"r_bare: asserts"}\nasserts(mechaber, mutar) :- body.\n')
         result = extract_rule_heads([lp])
         assert len(result) == 1
         assert result[0].predicate == "mutar"
@@ -85,8 +81,8 @@ class TestExtractRuleHeads:
         lp = tmp_path / "test.lp"
         lp.write_text(
             '%!trace_rule {"r_orphan: asserts derived"}\n'
-            '% some unrelated comment\n'
-            'asserts(mechaber, issur(a, b)) :- body.\n'
+            "% some unrelated comment\n"
+            "asserts(mechaber, issur(a, b)) :- body.\n"
         )
         # Orphan trace_rule without immediate asserts is skipped —
         # the strict pairing requires the very next non-blank,
@@ -98,9 +94,9 @@ class TestExtractRuleHeads:
         lp = tmp_path / "test.lp"
         lp.write_text(
             '%!trace_rule {"r_one: asserts derived"}\n'
-            'asserts(mechaber, issur(a, M)) :- p1.\n'
+            "asserts(mechaber, issur(a, M)) :- p1.\n"
             '%!trace_rule {"r_two: asserts derived"}\n'
-            'asserts(mechaber, issur(b, M)) :- p2.\n'
+            "asserts(mechaber, issur(b, M)) :- p2.\n"
         )
         result = extract_rule_heads([lp])
         assert [r.rule_id for r in result] == ["r_one", "r_two"]
@@ -116,9 +112,7 @@ class TestExtractRuleHeads:
     def test_trace_rule_then_blank_then_asserts_tolerated(self, tmp_path):
         lp = tmp_path / "test.lp"
         lp.write_text(
-            '%!trace_rule {"r_blank_sep: asserts derived"}\n'
-            '\n'
-            'asserts(mechaber, issur(c)) :- p.\n'
+            '%!trace_rule {"r_blank_sep: asserts derived"}\n\nasserts(mechaber, issur(c)) :- p.\n'
         )
         # Blank lines between trace_rule and asserts are tolerated
         # (a blank is not a comment and not a non-matching clause).
@@ -138,7 +132,7 @@ class TestExtractRuleHeads:
         lp.write_text(
             "rule(r_safek_doraita_chumra_derives).\n"
             "scope(r_safek_doraita_chumra_derives, mechaber).\n"
-            "makor(r_safek_doraita_chumra_derives, gemara(\"beitza:3b\")).\n"
+            'makor(r_safek_doraita_chumra_derives, gemara("beitza:3b")).\n'
             "madrega(r_safek_doraita_chumra_derives, d_oraita).\n"
             "unknown(food_type, F) :- food(F), not known_food_type(F).\n"
             "safek(forbidden, W, Act, F, Ctx) :- world(W).\n"
@@ -167,7 +161,7 @@ class TestExtractRuleHeads:
         lp.write_text(
             "rule(r_early).\n"
             "scope(r_early, mechaber).\n"
-            "%!trace_rule {\"r_late: asserts derived\"}\n"
+            '%!trace_rule {"r_late: asserts derived"}\n'
             "asserts(mechaber, issur(a, b)) :- p.\n"
         )
         result = extract_rule_heads([lp])
@@ -183,10 +177,7 @@ class TestExtractRuleHeads:
         position. The actual `derives/2` producer uses the variable
         `W`."""
         lp = tmp_path / "variable_world.lp"
-        lp.write_text(
-            "rule(r_x).\n"
-            "derives(W, head_name(Act, F)) :- body(W, Act, F).\n"
-        )
+        lp.write_text("rule(r_x).\nderives(W, head_name(Act, F)) :- body(W, Act, F).\n")
         result = extract_rule_heads([lp])
         assert len(result) == 1
         assert result[0].rule_id == "r_x"
