@@ -59,7 +59,14 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 ONTOLOGY_ROOT = REPO_ROOT / "mistaber" / "ontology"
 WORLDS_DIR = ONTOLOGY_ROOT / "worlds"
 ENGINE_DIR = ONTOLOGY_ROOT / "engine"
+CORPUS_DIR = ONTOLOGY_ROOT / "corpus"
 BASE_YAML = REPO_ROOT / "mistaber" / "dsl" / "vocabulary" / "base.yaml"
+
+# Generated world + corpus modules carry rule(r_id)/scope(r_id, w)
+# facts alongside their asserts clauses. Milestone 5 widens the
+# narrow engine/priorities.lp scan to include these too, and emits
+# rule head information via the trace_rule pairing primitive.
+from tools.lean_audit.rule_head_extract import extract_rule_heads, RuleHead  # noqa: E402
 
 SNAPSHOT_OUT = REPO_ROOT / "lean" / "snapshot" / "snapshot.json"
 
@@ -211,45 +218,97 @@ def _extract_accessibility(unsupported: list[str]) -> tuple[list[dict], list[dic
 def _extract_priorities(
     unsupported: list[str],
 ) -> tuple[list[dict], list[dict], list[dict]]:
-    """Pull rule IDs, scope, override from priorities.lp."""
+    """Pull rule IDs, scope, override from priorities.lp + worlds + corpus.
+
+    Milestone 5 §5.2: widened from the prior narrow priorities.lp
+    scan so the snapshot's rules/scopes layers become non-empty on
+    main. The generated world/corpus modules already carry
+    `rule(r_id).` / `scope(r_id, w).` facts; they are the source
+    of truth alongside priorities.lp (which carries override/3).
+    """
     rules_seen: dict[str, dict[str, Any]] = {}
     scopes: list[dict[str, Any]] = []
     overrides: list[dict[str, Any]] = []
-    pf = ENGINE_DIR / "priorities.lp"
 
-    for line_no, line in _iter_source_lines(pf):
-        if m := SCOPE_RE.match(line):
-            rule, world = m.group(1), m.group(2)
-            rules_seen.setdefault(
-                rule, {"id": rule, "prov": _prov(pf, line_no, "priorities_scope")}
-            )
-            scopes.append(
-                {
-                    "rule": rule,
-                    "world": world,
-                    "prov": _prov(pf, line_no, "priorities_scope"),
-                }
-            )
-            continue
-        if m := OVERRIDE_RE.match(line):
-            loser, winner, world = m.group(1), m.group(2), m.group(3)
-            for r in (loser, winner):
+    lp_files: list[Path] = []
+    pf = ENGINE_DIR / "priorities.lp"
+    if pf.exists():
+        lp_files.append(pf)
+    for worlds_lp in sorted(WORLDS_DIR.glob("*.lp")):
+        lp_files.append(worlds_lp)
+    for corpus_lp in sorted(CORPUS_DIR.rglob("*.lp")):
+        lp_files.append(corpus_lp)
+
+    for lp in lp_files:
+        for line_no, raw in enumerate(lp.read_text().splitlines(), start=1):
+            line = raw.strip()
+            if not line or line.startswith("%"):
+                continue
+            # rule(r_id).
+            m_rule = re.match(r"^rule\(\s*([a-z][a-z0-9_]*)\s*\)\s*\.", line)
+            if m_rule:
+                rid = m_rule.group(1)
                 rules_seen.setdefault(
-                    r,
-                    {"id": r, "prov": _prov(pf, line_no, "priorities_override")},
+                    rid,
+                    {"id": rid, "prov": _prov(lp, line_no, "rule")},
                 )
-            overrides.append(
-                {
-                    "loser": loser,
-                    "winner": winner,
-                    "world": world,
-                    "mode": "override_strict",
-                    "prov": _prov(pf, line_no, "priorities_override"),
-                }
+                continue
+            # scope(r_id, world).
+            m_scope = re.match(
+                r"^scope\(\s*([a-z][a-z0-9_]*)\s*,\s*([a-z][a-z0-9_]*)\s*\)\s*\.",
+                line,
             )
-            continue
-        if FACTLIKE_RE.match(line):
-            unsupported.append(f"priorities.lp:{line_no}:{line}")
+            if m_scope:
+                rid, world = m_scope.group(1), m_scope.group(2)
+                scopes.append(
+                    {"rule": rid, "world": world, "prov": _prov(lp, line_no, "scope")}
+                )
+                continue
+            # override(loser, winner, world, mode).
+            m_ov = re.match(
+                r"^override\(\s*([a-z][a-z0-9_]*)\s*,\s*([a-z][a-z0-9_]*)\s*,"
+                r"\s*([a-z][a-z0-9_]*)\s*,\s*([a-z][a-z0-9_]*)\s*\)\s*\.",
+                line,
+            )
+            if m_ov:
+                overrides.append(
+                    {
+                        "loser": m_ov.group(1),
+                        "winner": m_ov.group(2),
+                        "world": m_ov.group(3),
+                        "mode": m_ov.group(4),
+                        "prov": _prov(lp, line_no, "override"),
+                    }
+                )
+                continue
+            # Every other line that looks fact-shaped (ends with `.`) is
+            # unsupported on the priorities surface ONLY for priorities.lp
+            # (worlds/corpus files intentionally contain rule bodies that
+            # don't fit the rule/scope/override trio — they aren't
+            # supposed to be flagged unsupported).
+            if lp == pf and FACTLIKE_RE.match(line):
+                unsupported.append(f"priorities.lp:{line_no}:{line}")
+
+    # Attach heads recovered from trace_rule pairing.
+    heads = extract_rule_heads(lp_files)
+    heads_by_id: dict[str, RuleHead] = {h.rule_id: h for h in heads}
+    for rid, entry in rules_seen.items():
+        h = heads_by_id.get(rid)
+        if h is None:
+            # Rule declared but no trace_rule/asserts pairing found.
+            # Emit with empty head + predicate so the Lean side can
+            # detect missing heads if it becomes important.
+            entry["head"] = {
+                "predicate": "",
+                "args": [],
+                "source": "",
+            }
+        else:
+            entry["head"] = {
+                "predicate": h.predicate,
+                "args": h.args,
+                "source": f"{h.source_file}:{h.source_line}",
+            }
 
     rules = sorted(rules_seen.values(), key=lambda r: r["id"])
     scopes.sort(key=lambda s: (s["rule"], s["world"]))
