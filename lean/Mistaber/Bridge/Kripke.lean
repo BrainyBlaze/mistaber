@@ -41,6 +41,18 @@ Scope (spec §6.1 / F1 + narrowing note, preserved for context):
   the holds_via list to chain back to a direct-origin source atom.
   That closure argument is milestone-5 input and is tracked as its
   own blocked-by-bridge row.
+
+AXIOM-HYGIENE CONVENTION (milestone 5, docs/superpowers/plans/
+2026-04-22-milestone-5-zero-axiom-bridge-closure.md):
+
+Every proof in this module (and in `Bridge/Rules.lean`) must be
+axiom-free under `#print axioms <decl>`. Never use `simp_all` or
+Lean-auto-generated `.mk.injEq` on structure equalities — both
+pull `propext` from Lean core. Use instead direct `cases`/`rfl`/
+`subst`/`congrArg` and structural list-membership induction.
+Reference patterns: `Bridge/Grounded.lean:246-273` (list induction
+helpers), `Bridge/Rules.lean:46-61` (anonymous-constructor
+mirroring).
 -/
 
 import Mistaber.Bridge.WorldGraph
