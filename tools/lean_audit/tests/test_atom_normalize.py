@@ -126,7 +126,17 @@ def test_holds_via_unknown_origin_routes_to_unsupported() -> None:
 
 
 def test_derives_accepted_when_rule_has_scope_in_world() -> None:
-    rules = [{"id": "r_bb_beheima_achiila"}]
+    """Milestone 5 Phase 5: the rule must also carry a structured head
+    matching the atom's (predicate, args) under uppercase-variable
+    unification. The reflected `derives(W, forbidden(Act,F,Ctx))`
+    producer has head `{predicate: 'forbidden', args: ['Act','F','Ctx']}`
+    which matches any concrete `forbidden(*, *, *)` atom."""
+    rules = [
+        {
+            "id": "r_bb_beheima_achiila",
+            "head": {"predicate": "forbidden", "args": ["Act", "F", "Ctx"]},
+        }
+    ]
     scopes = [{"rule": "r_bb_beheima_achiila", "world": "mechaber"}]
     r = _call(
         derives=["derives(mechaber,forbidden(achiila,m1,bb_ctx))"],
@@ -151,8 +161,13 @@ def test_derives_accepted_when_rule_has_scope_in_world() -> None:
 def test_derives_rejected_when_no_scope_in_world() -> None:
     """F3 contract: if no rule in the snapshot has a scope entry for
     the derives atom's world, the atom has no reflected witness and
-    must be routed to unsupported — the strict gate then rejects it."""
-    rules = [{"id": "r_example"}]
+    must be routed to unsupported — the strict gate then rejects it.
+
+    Milestone 5 Phase 5 (P5-A rebaseline): the error reason is now
+    `"no-rule-with-head-match-in-world"` since head-match is the
+    stronger precondition and no rule in `rules` has a matching head
+    either way."""
+    rules = [{"id": "r_example", "head": {"predicate": "forbidden", "args": ["achiila", "m1", "bb_ctx"]}}]
     scopes = [{"rule": "r_example", "world": "rema"}]  # different world
     r = _call(
         derives=["derives(mechaber,forbidden(achiila,m1,bb_ctx))"],
@@ -165,11 +180,13 @@ def test_derives_rejected_when_no_scope_in_world() -> None:
         "typed": 0,
         "unsupported": 1,
     }
-    assert r["normalization_unsupported"][0]["reason"] == "no-rule-with-scope-in-world"
+    assert r["normalization_unsupported"][0]["reason"] == "no-rule-with-head-match-in-world"
 
 
 def test_derives_grammar_violation_routes_to_unsupported() -> None:
-    rules = [{"id": "r_example"}]
+    rules = [
+        {"id": "r_example", "head": {"predicate": "forbidden", "args": ["A", "B", "C"]}}
+    ]
     scopes = [{"rule": "r_example", "world": "mechaber"}]
     r = _call(
         derives=["derives(mechaber forbidden(a,b,c))"],  # missing comma
@@ -184,7 +201,12 @@ def test_derives_witness_rule_always_present_on_accepted_row() -> None:
     """The F3 contract: every accepted typed derives row has a
     non-empty `witness_rule`. This is the Lean-side precondition for
     `paper.sec5.soundness.derives_has_active_rule`."""
-    rules = [{"id": "rA"}, {"id": "rB"}]
+    # Milestone 5 Phase 5: both candidate rules must carry matching
+    # heads for the head-match contract to accept them.
+    rules = [
+        {"id": "rA", "head": {"predicate": "forbidden", "args": ["X", "Y", "Z"]}},
+        {"id": "rB", "head": {"predicate": "forbidden", "args": ["X", "Y", "Z"]}},
+    ]
     scopes = [
         {"rule": "rA", "world": "mechaber"},
         {"rule": "rB", "world": "mechaber"},
@@ -204,7 +226,11 @@ def test_derives_witness_rule_always_present_on_accepted_row() -> None:
 def test_derives_witness_rule_is_deterministic() -> None:
     """Multiple candidate rules — the normalizer must pick
     deterministically so the snapshot hash stays stable."""
-    rules = [{"id": "rZ"}, {"id": "rA"}, {"id": "rM"}]
+    rules = [
+        {"id": "rZ", "head": {"predicate": "forbidden", "args": ["X", "Y", "Z"]}},
+        {"id": "rA", "head": {"predicate": "forbidden", "args": ["X", "Y", "Z"]}},
+        {"id": "rM", "head": {"predicate": "forbidden", "args": ["X", "Y", "Z"]}},
+    ]
     scopes = [
         {"rule": "rZ", "world": "mechaber"},
         {"rule": "rA", "world": "mechaber"},
@@ -214,6 +240,91 @@ def test_derives_witness_rule_is_deterministic() -> None:
     r2 = _call(derives=["derives(mechaber,forbidden(a,b,c))"], rules=rules, scopes=scopes)
     assert r1["derives_typed"][0]["witness_rule"] == "rA"
     assert r2["derives_typed"][0]["witness_rule"] == "rA"
+
+
+# --- milestone 5 phase 5 P5-A head-match regression contract ---------------
+
+
+def test_derives_witness_rule_requires_head_match() -> None:
+    """Milestone 5 Phase 5: reject derives normalization when no
+    reflected rule has a head matching the atom's predicate/args.
+    The prior lex-smallest heuristic silently picked an unrelated
+    rule; the new contract forbids that.
+    """
+    rules = [
+        {
+            "id": "r_unrelated",
+            "head": {"predicate": "issur", "args": ["achiila", "M", "d_oraita"]},
+        },
+    ]
+    scopes = [{"rule": "r_unrelated", "world": "mechaber"}]
+
+    r = _call(
+        derives=["derives(mechaber,forbidden(achiila,mystery_food,ctx_normal))"],
+        rules=rules,
+        scopes=scopes,
+    )
+    assert r["normalization_counts"]["derives"]["typed"] == 0
+    assert r["normalization_counts"]["derives"]["unsupported"] == 1
+    assert any(
+        u["reason"] == "no-rule-with-head-match-in-world"
+        for u in r["normalization_unsupported"]
+    )
+
+
+def test_derives_witness_rule_accepts_variable_head_match() -> None:
+    """Milestone 5 Phase 5: a reflected rule with head
+    `forbidden(Act, F, Ctx)` — all uppercase-variable args — matches
+    a concrete derives atom `forbidden(achiila, mystery_food,
+    ctx_normal)`. This is the shape of the actual
+    `r_safek_doraita_chumra_derives` producer reflected from
+    engine/safek.lp:23."""
+    rules = [
+        {
+            "id": "r_safek_doraita_chumra_derives",
+            "head": {"predicate": "forbidden", "args": ["Act", "F", "Ctx"]},
+        },
+    ]
+    scopes = [{"rule": "r_safek_doraita_chumra_derives", "world": "mechaber"}]
+
+    r = _call(
+        derives=["derives(mechaber,forbidden(achiila,mystery_food,ctx_normal))"],
+        rules=rules,
+        scopes=scopes,
+    )
+    assert r["normalization_counts"]["derives"]["typed"] == 1
+    assert (
+        r["derives_typed"][0]["witness_rule"] == "r_safek_doraita_chumra_derives"
+    )
+
+
+def test_derives_witness_rule_literal_mismatch_routes_to_unsupported() -> None:
+    """Milestone 5 Phase 5: a reflected rule with predicate
+    `forbidden` but concrete non-matching args (e.g.
+    `forbidden(achiila, beef, ctx_normal)`) does NOT match a derives
+    atom `forbidden(achiila, mystery_food, ctx_normal)`. Literal
+    equality is required at non-variable positions."""
+    rules = [
+        {
+            "id": "r_specific",
+            "head": {
+                "predicate": "forbidden",
+                "args": ["achiila", "beef", "ctx_normal"],
+            },
+        },
+    ]
+    scopes = [{"rule": "r_specific", "world": "mechaber"}]
+
+    r = _call(
+        derives=["derives(mechaber,forbidden(achiila,mystery_food,ctx_normal))"],
+        rules=rules,
+        scopes=scopes,
+    )
+    assert r["normalization_counts"]["derives"]["unsupported"] == 1
+    assert any(
+        u["reason"] == "no-rule-with-head-match-in-world"
+        for u in r["normalization_unsupported"]
+    )
 
 
 # --- safek/5 -----------------------------------------------------------------

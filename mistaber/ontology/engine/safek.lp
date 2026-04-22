@@ -2,6 +2,18 @@
 % Source: dsl/engine/safek.hll
 % Regenerate: python -m mistaber.dsl.build
 
+rule(r_safek_doraita_chumra_derives).
+scope(r_safek_doraita_chumra_derives, base).
+scope(r_safek_doraita_chumra_derives, mechaber).
+scope(r_safek_doraita_chumra_derives, rema).
+scope(r_safek_doraita_chumra_derives, gra).
+scope(r_safek_doraita_chumra_derives, ashk_ah).
+scope(r_safek_doraita_chumra_derives, ashk_mb).
+scope(r_safek_doraita_chumra_derives, bach).
+scope(r_safek_doraita_chumra_derives, minhag_ashk_fish_dairy).
+scope(r_safek_doraita_chumra_derives, sefardi_yo).
+makor(r_safek_doraita_chumra_derives, gemara("beitza:3b")).
+madrega(r_safek_doraita_chumra_derives, d_oraita).
 unknown(food_type, F) :- food(F), not known_food_type(F).
 unknown(contains, M) :- mixture(M), not known_contains(M).
 known_contains(M) :- contains(M, _).
