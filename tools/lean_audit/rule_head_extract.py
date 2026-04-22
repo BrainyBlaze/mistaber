@@ -53,14 +53,39 @@ _TRACE_RE = re.compile(
     r'^\s*%!trace_rule\s+\{"(?P<rule_id>[a-z][a-z0-9_]*)\s*:'
 )
 
-# asserts(WORLD, HEAD) :- BODY.
+# rule(r_id).  — flat provenance-metadata fact used by engine/safek.lp
+# (milestone 5 Phase 5 P5-A rebaseline). When a `.lp` file carries
+# raw ASP `rule(r_id).` provenance for a producer rule that the HLL
+# compiler did NOT emit a `%!trace_rule` comment for, we fall back on
+# the "next-clause" pairing: the very next non-blank, non-comment,
+# non-provenance-fact line is expected to be the rule's
+# `asserts/derives` head. See `extract_rule_heads` for the control
+# flow. The pairing is strict: a non-matching clause breaks the pair.
+_RULE_FACT_RE = re.compile(r'^\s*rule\(\s*(?P<rule_id>[a-z][a-z0-9_]*)\s*\)\s*\.')
+
+# Other provenance facts that may appear between a `rule(r_id).`
+# declaration and the actual producer rule (scope/makor/madrega all
+# reference the same r_id and do not break the pending-rule pair).
+_PROVENANCE_FACT_RE = re.compile(
+    r'^\s*(?:scope|makor|madrega)\(\s*[a-z][a-z0-9_]*\s*,'
+)
+
+# asserts(WORLD, HEAD) :- BODY.  OR  derives(WORLD, HEAD) :- BODY.
 # HEAD is a flat term: `predicate` or `predicate(arg1,...,argN)`.
 # Argument parsing reuses the FLAT_TERM grammar (see milestone 4
 # spec §4.2 / tools/lean_audit/atom_normalize.py). We bound the
 # predicate identifier directly so the optional arg group reliably
 # consumes the whole `(...)` rather than leaving a truncated head.
+# Milestone 5 Phase 5: generalized to match `derives(...)` as well
+# as `asserts(...)` so the `derives/2` producer at engine/safek.lp:23
+# can pair with the `rule(r_safek_doraita_chumra_derives).` fact
+# and yield a non-empty structured head on the reflected rule layer.
 _ASSERTS_RE = re.compile(
-    r'^\s*asserts\(\s*[a-z][a-z0-9_]*\s*,\s*'
+    # World arg: lowercase constant (mechaber, rema, ...) OR uppercase
+    # variable (W). Milestone 5 Phase 5: the sole `derives/2` producer
+    # at engine/safek.lp:23 is variable-quantified — `derives(W, ...)`
+    # — so the world-constant regex (lowercase only) would not match.
+    r'^\s*(?:asserts|derives)\(\s*[A-Za-z][A-Za-z0-9_]*\s*,\s*'
     r'(?P<head>[a-z][a-z0-9_]*(?:\([^)]*\))?)'
     r'\s*\)'
 )
@@ -97,41 +122,106 @@ def _parse_flat_head(head: str) -> tuple[str, list[str]]:
 
 
 def extract_rule_heads(paths: Iterable[Path]) -> list[RuleHead]:
-    """Scan the given .lp files for trace_rule / asserts pairs."""
+    """Scan the given .lp files for rule-head pairs.
+
+    Two pairing modes are supported:
+
+    1. `%!trace_rule` comment pairing (original): a trace_rule comment
+       paired with the IMMEDIATELY-following `asserts/derives` clause.
+       This mode is used by the HLL compiler's `@rule` directive, which
+       auto-emits the trace_rule comment.
+
+    2. `rule(r_id).` fact pairing (milestone 5 Phase 5 P5-A rebaseline):
+       a raw ASP `rule(r_id).` fact paired with the NEXT `asserts/derives`
+       clause in the same file. Intermediate `scope/makor/madrega` facts
+       about the SAME rule are ignored (they do not break the pair); a
+       non-matching, non-provenance clause DOES break the pair. This
+       mode covers the sole `derives/2` producer at engine/safek.lp:23
+       (annotated with `rule(r_safek_doraita_chumra_derives).`) where
+       the HLL compiler did not emit a trace_rule comment.
+
+    Mode (1) takes precedence: if both a trace_rule comment and a
+    rule(r_id). fact are pending, the `asserts/derives` clause pairs
+    with the most recent pending id (the trace_rule one, since it
+    necessarily came later if both fire). In practice the two modes
+    are used in disjoint files.
+    """
     results: list[RuleHead] = []
     for path in paths:
         lines = path.read_text().splitlines()
-        pending_rule_id: str | None = None
+        # Two pending slots track the two independent pairing modes.
+        # `pending_trace` (Mode 1) requires an IMMEDIATE follow — only
+        # a blank line may intervene before the asserts/derives clause;
+        # any comment or other clause cancels the pair (preserving the
+        # strict pre-milestone-5 contract and its regression tests).
+        # `pending_rule` (Mode 2) tolerates intervening provenance
+        # facts (scope/makor/madrega on the same r_id) and even
+        # intervening unrelated ASP rules (e.g. the `unknown/...safek/...`
+        # clauses between `rule(r_safek_doraita_chumra_derives).` and
+        # the target `derives(...)` clause in engine/safek.lp). It pairs
+        # with the FIRST `asserts/derives` clause encountered; all
+        # prior non-matching lines are silent passthroughs.
+        # Mode 1 takes precedence: if both slots are pending at the
+        # asserts/derives clause, Mode 1 wins (it is by construction
+        # the more proximate intent).
+        pending_trace: str | None = None
+        pending_rule: str | None = None
         for idx, line in enumerate(lines, start=1):
             stripped = line.strip()
             if stripped == "":
-                # blank line — pending_rule_id survives
-                continue
+                continue  # blank — both pendings survive
+            # Mode 1: %!trace_rule comment. Overwrites Mode 1 pending;
+            # Mode 2 pending is preserved but shadowed.
             rule_id = parse_trace_rule_comment(line)
             if rule_id is not None:
-                pending_rule_id = rule_id
+                pending_trace = rule_id
                 continue
-            if pending_rule_id is None:
+            # Comments break Mode 1's strict pairing (original contract)
+            # but not Mode 2's relaxed pairing.
+            if stripped.startswith("%"):
+                pending_trace = None
                 continue
-            # Any non-blank, non-trace_rule line after a pending id.
+            # Mode 2: rule(r_id). fact overwrites the Mode 2 pending.
+            m_rule_fact = _RULE_FACT_RE.match(line)
+            if m_rule_fact is not None:
+                pending_rule = m_rule_fact.group("rule_id")
+                # A rule-fact line also cancels any in-flight Mode 1
+                # pending (we wouldn't expect a trace_rule followed
+                # by a rule-fact in practice, but if it happens we
+                # treat the rule-fact as the new, canceling marker).
+                pending_trace = None
+                continue
+            # Sibling provenance facts (scope/makor/madrega) are
+            # passthrough for BOTH modes — they neither pair nor break.
+            if _PROVENANCE_FACT_RE.match(line):
+                continue
+            # Any other clause: look for the asserts/derives head.
             m = _ASSERTS_RE.match(line)
             if m is None:
-                # Non-matching clause breaks the pair — drop pending.
-                pending_rule_id = None
+                # Non-match. Under Mode 1 this breaks the pair.
+                # Under Mode 2, it's a silent passthrough.
+                pending_trace = None
                 continue
             try:
                 pred, args = _parse_flat_head(m.group("head"))
             except ValueError:
-                pending_rule_id = None
+                pending_trace = None
+                continue
+            # Mode 1 precedence.
+            rid_to_pair = pending_trace or pending_rule
+            if rid_to_pair is None:
                 continue
             results.append(
                 RuleHead(
-                    rule_id=pending_rule_id,
+                    rule_id=rid_to_pair,
                     predicate=pred,
                     args=args,
                     source_file=str(path),
                     source_line=idx,
                 )
             )
-            pending_rule_id = None
+            # Consuming the asserts clause clears BOTH pendings so the
+            # next rule starts fresh.
+            pending_trace = None
+            pending_rule = None
     return results

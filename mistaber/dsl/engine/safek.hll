@@ -12,6 +12,42 @@
 %   - Safek d'rabanan l'kula (Rabbinic doubt -> lenient)
 
 % ============================================================================
+% MILESTONE 5 PHASE 5 PROVENANCE METADATA
+% ============================================================================
+% Provenance-only annotation for the sole `derives/2` producer in the
+% current ontology (see the rule at the end of the "SAFEK RESOLUTION BASED
+% ON POLICY" section below). ANNOTATION ONLY — does not change solver
+% behavior beyond satisfying the rule-registration integrity constraints
+% in schema/constraints.lp (every `rule(R).` requires `has_makor(R)` and
+% `has_scope(R)`). The Python extractor at
+% tools/lean_audit/extract_snapshot.py reads these facts to populate the
+% reflected rule layer so that
+%   * bridge.derives.witness_rule_scoped_in_snapshot, and
+%   * bridge.derives.witness_rule_head_matches_snapshot
+% can point at the actual safek.lp:23 producer rather than an unrelated
+% world rule (the milestone 4 lex-smallest-scope heuristic fabricated
+% provenance; see docs/superpowers/specs/2026-04-22-milestone-5-zero-
+% axiom-bridge-closure.md).
+
+rule(r_safek_doraita_chumra_derives).
+scope(r_safek_doraita_chumra_derives, base).
+scope(r_safek_doraita_chumra_derives, mechaber).
+scope(r_safek_doraita_chumra_derives, rema).
+scope(r_safek_doraita_chumra_derives, gra).
+scope(r_safek_doraita_chumra_derives, ashk_ah).
+scope(r_safek_doraita_chumra_derives, ashk_mb).
+scope(r_safek_doraita_chumra_derives, bach).
+scope(r_safek_doraita_chumra_derives, minhag_ashk_fish_dairy).
+scope(r_safek_doraita_chumra_derives, sefardi_yo).
+% Makor + madrega required to satisfy schema/constraints.lp integrity
+% constraints (lines 12-13: `:- rule(R), not has_makor(R).` and
+% `:- rule(R), not has_scope(R).`). The halachic principle `safek
+% d'oraita l'chumra` is derived from Beitza 3b, and the rule's output
+% (`derives(W, forbidden(...))`) is d_oraita-level by construction.
+makor(r_safek_doraita_chumra_derives, gemara("beitza:3b")).
+madrega(r_safek_doraita_chumra_derives, d_oraita).
+
+% ============================================================================
 % PREDICATE DECLARATIONS
 % ============================================================================
 
@@ -154,7 +190,10 @@ safek_resolved(W, Act, F, Ctx) :-
     madrega_of_safek(W, Act, F, Ctx, d_rabanan).
 
 % Resolve safek d'oraita strictly (safek d'oraita l'chumra)
-% When policy is strict AND madrega is d_oraita, derive forbidden
+% When policy is strict AND madrega is d_oraita, derive forbidden.
+% Head-match provenance for bridge.derives.witness_rule_head_matches_snapshot
+% is attached via the rule(r_safek_doraita_chumra_derives). fact above +
+% rule_head_extract.py's rule-fact pairing mechanism (milestone 5 Phase 5).
 derives(W, forbidden(Act, F, Ctx)) :-
     safek(forbidden, W, Act, F, Ctx),
     policy(W, safek_issur, strict),

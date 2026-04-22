@@ -116,6 +116,41 @@ def _normalize_holds_via(raw: str) -> dict | None:
     }
 
 
+def _head_matches(rule_head: dict, head_pred: str, head_args: list[str]) -> bool:
+    """Check whether a reflected rule's structured head (`{predicate,
+    args}`) pattern-matches the derives atom's (predicate, args) under
+    uppercase-variable unification.
+
+    Matching semantics (milestone 5 Phase 5 P5-A rebaseline):
+      * `rule_head.predicate` must equal `head_pred` verbatim.
+      * `len(rule_head.args)` must equal `len(head_args)`.
+      * For each argument position, either
+          (a) the rule-head arg is an uppercase-starting identifier
+              (it is a variable — matches any concrete value), OR
+          (b) the rule-head arg is a lowercase/numeric constant and
+              must equal the atom arg verbatim.
+
+    This captures the only pattern relationship the extractor
+    currently carries: the reflected rule heads copy the source-text
+    variable names verbatim (e.g. `Act`, `F`, `Ctx` for the derives
+    producer at engine/safek.lp:23). The head-match is deliberately
+    strict — no substring / prefix / substitution-unification
+    semantics — so it stays a predictable gate.
+    """
+    if rule_head.get("predicate", "") != head_pred:
+        return False
+    rargs = rule_head.get("args", []) or []
+    if len(rargs) != len(head_args):
+        return False
+    for ra, da in zip(rargs, head_args):
+        if ra and ra[0].isupper():
+            # Uppercase-starting arg is a variable — matches anything.
+            continue
+        if ra != da:
+            return False
+    return True
+
+
 def _normalize_derives(
     raw: str,
     *,
@@ -128,6 +163,20 @@ def _normalize_derives(
     A parse success followed by a failed witness-rule join is a
     failure — the F3 contract requires `witness_rule` on every
     accepted row.
+
+    Milestone 5 Phase 5 (P5-A rebaseline): head-match is now REQUIRED.
+    The milestone-4 lex-smallest-scope heuristic picked rules whose
+    heads didn't correspond to the derives atom's predicate/args and
+    silently fabricated provenance (e.g. choosing
+    `r_bb_beheima_achiila` whose head is `issur(achiila, M,
+    d_oraita)` as the witness for a `derives(mechaber,
+    forbidden(...))` atom). The new contract requires the reflected
+    rule's structured head to pattern-match the derives atom's
+    (predicate, args) under uppercase-variable unification. Atoms
+    whose world carries no head-matching rule route to
+    `normalization_unsupported` with reason
+    `"no-rule-with-head-match-in-world"` — there is NO lex-smallest
+    fallback.
     """
     m = _DERIVES_RE.match(raw)
     if m is None:
@@ -135,26 +184,17 @@ def _normalize_derives(
     world = m.group("world")
     head = m.group("head")
     args = _split_args(m.group("args"))
-    # Witness-rule join: find a rule in the snapshot whose id matches
-    # the derives atom's conclusion head. The snapshot's rule layer is
-    # the source of truth; if no rule carries this head, the atom has
-    # no reflected witness and must be unsupported.
-    #
-    # Today's snapshot has `rules` keyed by rule id (e.g.
-    # `r_bb_beheima_achiila`). Rule heads are not captured as a
-    # separate field — they are the `asserts(W, ...)` heads in the
-    # world-normative layers, which the extractor does not ingest
-    # per spec scope. The milestone-4 contract is therefore:
-    #
-    #   witness_rule = any rule id r such that there is a scope entry
-    #                  (r, world) in the snapshot.
-    #
-    # This is the minimum honest join on the data the extractor
-    # currently carries. It may be strengthened (head matching) when
-    # the rule layer ingests heads in a later milestone.
-    candidates = [rid for rid in rules_index if (rid, world) in scopes_index]
+    # Witness-rule join: scope(rule, world) must hold AND the rule's
+    # structured head must match the atom's (predicate, args) under
+    # uppercase-variable unification.
+    candidates = [
+        rid
+        for rid, rinfo in rules_index.items()
+        if (rid, world) in scopes_index
+        and _head_matches(rinfo.get("head") or {}, head, args)
+    ]
     if not candidates:
-        return None, "no-rule-with-scope-in-world"
+        return None, "no-rule-with-head-match-in-world"
     # Deterministic pick: lexicographically smallest rule id.
     candidates.sort()
     witness_rule = candidates[0]

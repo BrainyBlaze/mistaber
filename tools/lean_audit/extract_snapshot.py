@@ -231,13 +231,27 @@ def _extract_priorities(
     overrides: list[dict[str, Any]] = []
 
     lp_files: list[Path] = []
+    seen: set[Path] = set()
     pf = ENGINE_DIR / "priorities.lp"
-    if pf.exists():
-        lp_files.append(pf)
+    # Milestone 5 Phase 5 (P5-A rebaseline): include every .lp file in
+    # the engine directory so the extractor can see the sole `derives/2`
+    # producer at engine/safek.lp:23 (annotated with
+    # `rule(r_safek_doraita_chumra_derives).` + scope/makor/madrega
+    # provenance in milestone 5 Phase 5). Before the widening, the
+    # extractor only scanned `priorities.lp` here, so the `derives`
+    # witness-rule head-match theorem had no rule to point at.
+    for engine_lp in sorted(ENGINE_DIR.glob("*.lp")):
+        if engine_lp not in seen:
+            lp_files.append(engine_lp)
+            seen.add(engine_lp)
     for worlds_lp in sorted(WORLDS_DIR.glob("*.lp")):
-        lp_files.append(worlds_lp)
+        if worlds_lp not in seen:
+            lp_files.append(worlds_lp)
+            seen.add(worlds_lp)
     for corpus_lp in sorted(CORPUS_DIR.rglob("*.lp")):
-        lp_files.append(corpus_lp)
+        if corpus_lp not in seen:
+            lp_files.append(corpus_lp)
+            seen.add(corpus_lp)
 
     for lp in lp_files:
         for line_no, raw in enumerate(lp.read_text().splitlines(), start=1):
@@ -319,6 +333,14 @@ def _extract_priorities(
 def _extract_safek(unsupported: list[str]) -> list[dict]:
     sf = ENGINE_DIR / "safek.lp"
     cases: list[dict[str, Any]] = []
+    # Milestone 5 Phase 5: facts authoritatively handled by the
+    # provenance/priorities extractors (`makor/2`, `madrega/2`,
+    # `rule/1`, `scope/2`) must NOT be double-routed here. Otherwise
+    # the `test_h2_malformed_makor_routes_to_unsupported` accounting
+    # invariant (matched + unsupported == repo_makor_lines) breaks.
+    _PROVENANCE_OWNED = re.compile(
+        r"^\s*(?:makor|madrega|rule|scope)\("
+    )
     for line_no, line in _iter_source_lines(sf):
         m = SAFEK_RE.match(line)
         if m:
@@ -331,6 +353,9 @@ def _extract_safek(unsupported: list[str]) -> list[dict]:
                     "prov": _prov(sf, line_no, "safek_case"),
                 }
             )
+            continue
+        # Provenance-owned facts are picked up elsewhere; skip.
+        if _PROVENANCE_OWNED.match(line):
             continue
         if FACTLIKE_RE.match(line):
             unsupported.append(f"safek.lp:{line_no}:{line}")

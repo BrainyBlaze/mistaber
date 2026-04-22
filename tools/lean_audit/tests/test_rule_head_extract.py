@@ -106,3 +106,61 @@ class TestExtractRuleHeads:
         assert len(result) == 1
         assert result[0].rule_id == "r_blank_sep"
         assert result[0].args == ["c"]
+
+    # --- Milestone 5 Phase 5: rule-fact pairing (Mode 2) ---------------
+
+    def test_rule_fact_pairs_with_derives_clause(self, tmp_path):
+        """Milestone 5 Phase 5 P5-A: a raw ASP `rule(r_id).` fact
+        pairs with the NEXT `derives(W, HEAD)` clause in the same
+        file, even across intervening provenance facts and unrelated
+        ASP rules. Mirrors the actual safek.lp layout."""
+        lp = tmp_path / "engine_like.lp"
+        lp.write_text(
+            "rule(r_safek_doraita_chumra_derives).\n"
+            "scope(r_safek_doraita_chumra_derives, mechaber).\n"
+            "makor(r_safek_doraita_chumra_derives, gemara(\"beitza:3b\")).\n"
+            "madrega(r_safek_doraita_chumra_derives, d_oraita).\n"
+            "unknown(food_type, F) :- food(F), not known_food_type(F).\n"
+            "safek(forbidden, W, Act, F, Ctx) :- world(W).\n"
+            "derives(W, forbidden(Act, F, Ctx)) :- "
+            "safek(forbidden, W, Act, F, Ctx).\n"
+        )
+        result = extract_rule_heads([lp])
+        assert len(result) == 1
+        assert result[0].rule_id == "r_safek_doraita_chumra_derives"
+        assert result[0].predicate == "forbidden"
+        assert result[0].args == ["Act", "F", "Ctx"]
+
+    def test_rule_fact_preempted_by_trace_rule_comment(self, tmp_path):
+        """Milestone 5 Phase 5: when both a rule-fact pending and a
+        trace_rule comment are in flight, the trace_rule (Mode 1) wins
+        because it is by construction the more proximate intent."""
+        lp = tmp_path / "mixed.lp"
+        lp.write_text(
+            "rule(r_early).\n"
+            "scope(r_early, mechaber).\n"
+            "%!trace_rule {\"r_late: asserts derived\"}\n"
+            "asserts(mechaber, issur(a, b)) :- p.\n"
+        )
+        result = extract_rule_heads([lp])
+        # The asserts clause pairs with r_late (trace_rule wins), NOT
+        # with r_early (which was the pending Mode 2 rule).
+        assert len(result) == 1
+        assert result[0].rule_id == "r_late"
+
+    def test_rule_fact_uppercase_world_arg_accepted(self, tmp_path):
+        """Milestone 5 Phase 5: the ASSERTS regex is generalized to
+        accept BOTH lowercase world constants (e.g. `mechaber`) and
+        uppercase variables (e.g. `W`) in the world argument
+        position. The actual `derives/2` producer uses the variable
+        `W`."""
+        lp = tmp_path / "variable_world.lp"
+        lp.write_text(
+            "rule(r_x).\n"
+            "derives(W, head_name(Act, F)) :- body(W, Act, F).\n"
+        )
+        result = extract_rule_heads([lp])
+        assert len(result) == 1
+        assert result[0].rule_id == "r_x"
+        assert result[0].predicate == "head_name"
+        assert result[0].args == ["Act", "F"]
