@@ -21,10 +21,11 @@ theorem on top of these decidability foundations.
 -/
 
 import Mistaber.Reflected.Snapshot
+import Mistaber.Bridge.Kripke
 
 namespace Mistaber.Bridge
 
-open Mistaber.Reflected
+open Mistaber.Reflected Mistaber.Model
 
 /-- Find the scenario row with the given id. Returns `none` when the
 row is absent OR when its status isn't "ok". Downstream theorems
@@ -82,5 +83,36 @@ theorem every_ok_scenario_status_ok
   -- prove in Lean without a clingo semantic model.
   intro _ _ h_ok
   exact h_ok
+
+/-- Ledger target: `paper.sec5.soundness_reflected_scenarios`
+(milestone 5 Phase 6 composition landing).
+
+Every typed reflected `holds_via` atom on a pinned-catalog scenario
+with a direct origin (asserted or endorsed) lifts to an abstract
+`holds` judgment on the Kripke layer reconstructed from that
+scenario. The composition routes through the Phase-2-promoted
+`reflected_implies_abstract` bridge at
+`lean/Mistaber/Bridge/Kripke.lean:reflected_implies_abstract`; the
+scenario-membership hypothesis (`sc ∈ s.scenarios`) is threaded
+through but not consumed — the bridge theorem itself is
+scenario-agnostic, so composing it under the catalog quantifier is
+pure pass-through.
+
+Scope: the direct-origin fragment (asserted + endorsed), mirroring
+the milestone-5 narrowing of the Kripke bridge. The
+`inherited`-origin closure case is tracked as separate
+milestone-6 input under
+`bridge.kripke.holds.reflected_implies_abstract_inherited`
+(to be created when picked up).
+
+Axiom-free: depends only on `reflected_implies_abstract` which is
+itself axiom-free post-milestone-5 Phase 1 (structured PropTerm
+redesign) + Phase 2 (promotion). No propext, no String transit. -/
+theorem reflected_scenarios_soundness
+    (s : Snapshot) (sc : RScenario) (_hsc : sc ∈ s.scenarios)
+    (hv : RHoldsViaAtom) (hin : hv ∈ sc.holdsVia)
+    (hdir : hv.origin = .asserted ∨ hv.origin = .endorsed) :
+    (kripkeOfScenario s sc).holds (propTermOf hv.term) ⟨hv.world⟩ :=
+  reflected_implies_abstract s sc hv hin hdir
 
 end Mistaber.Bridge
