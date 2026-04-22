@@ -206,10 +206,12 @@ entries:
             from the earlier (retired) single-disjunct row
             `paper.sec5.soundness.holds_traces_to_assertion`.
         (b) `paper.sec5.soundness.derives_has_active_rule` —
-            blocked-by-bridge; abstractly `∃ r, active r w ∧ body r w`
-            is already the definition of `derives`, so no non-trivial
-            abstract theorem exists. Real content lives at the reflected
-            ASP evaluator.
+            stays blocked-by-bridge. Milestone 4 Phase E lands the
+            narrow scope-lift half at the named support row
+            `bridge.derives.witness_rule_scoped_in_snapshot`
+            (proved, F3 universal quantification). Head match and
+            body satisfaction remain unproved for the reasons in
+            the composite row's updated repair_note.
         (c) `paper.sec5.soundness_reflected_scenarios` — already
             tracked separately as blocked-by-bridge.
       Keeping a single-row "proved" target would silently weaken the
@@ -278,14 +280,53 @@ entries:
     classes: [theorem]
     status: blocked-by-bridge
     repair_note: >-
-      REPAIR 2026-04-21 step 4. At the abstract layer, `derives c w`
-      is definitionally `∃ r, headOf r = c ∧ activeInWorld r w ∧ ∃ b
-      ∈ body, ...`. Unfolding it back into `∃` by `exact h` adds no
-      content — it's the textbook vacuous rename the ledger contract
-      forbids. The real content is a bridge theorem connecting
-      reflected `derives` atoms (from `mistaber analyze`) to the
-      abstract `derives` Prop, which is deferred until the bridge
-      layer picks this up.
+      REPAIR 2026-04-22 (M4 Phase E). The paper's composite claim
+      has three conjuncts — (1) head match, (2) activation, (3) body
+      satisfaction. Milestone 4 discharges ONLY a NARROWED SLICE of
+      conjunct (2): the SCOPE-LIFT portion, named
+      `bridge.derives.witness_rule_scoped_in_snapshot` below. Head
+      match (1) requires rule-head ingestion in the extractor (see
+      `tools/lean_audit/atom_normalize.py:141–147` — rule heads are
+      not captured today) PLUS head comparison that would transit
+      through `propTermOf` / Lean core String ops and inherit
+      `[propext]` structurally (same blocker as Phase D). Body
+      satisfaction (3) requires a reflected Prop-level `Derives`
+      evaluator (milestone 5). This composite row therefore stays
+      `blocked-by-bridge`; promoting it to `proved` on the SCOPE
+      half alone would silently weaken the paper claim, which the
+      ledger contract forbids. The narrow support row below lands
+      what IS provable today.
+
+  - id: bridge.derives.witness_rule_scoped_in_snapshot
+    source_form: >-
+      "Every reflected typed `derives` atom `d` whose `witness_rule`
+      has a matching scope entry in the snapshot (the
+      Python-extractor F3 precondition at
+      `tools/lean_audit/atom_normalize.py:_normalize_derives`) lifts
+      to a scope witness on the abstract `rulesOf s` rule layer at
+      the corresponding `(RuleId, World)`."
+    source_ref: docs/superpowers/specs/2026-04-21-milestone-4-typed-reflected-semantics-bridge.md
+    formal_target: Mistaber.Bridge.derives_witness_rule_scoped_in_snapshot
+    classes: [bridge-obligation, theorem]
+    status: proved
+    repair_note: >-
+      M4 PHASE E F3 LANDING. The theorem is UNIVERSALLY QUANTIFIED
+      over `RDerivesAtom` and `Snapshot` per F3, not existentially
+      over today's catalog. Today's pinned catalog emits zero
+      `derives` atoms (spec §11.5), so the universal quantifier
+      ranges extensionally over an empty set — the theorem is
+      structurally universal, not vacuous-by-catalog-specialization.
+      When a future catalog adds a `derives` atom, this theorem
+      applies without re-proof. Axiom-free: direct list induction
+      via the private helper `scope_lifted_of_mem_rScope`, routing
+      around `List.mem_map` to keep `propext` and `Quot.sound` out
+      of the dependency closure. The `term` field of `RDerivesAtom`
+      is deliberately unused in the statement — this avoids the
+      `propTermOf` / `canonicalRepr` / Lean core String path that
+      structurally pulls `[propext]` (same blocker the Phase D
+      Kripke bridge hit). This row discharges only the SCOPE-LIFT
+      half of the paper's `derives_has_active_rule`; head match and
+      body satisfaction remain blocked — see that row's repair_note.
 
   - id: paper.sec5.completeness
     source_form: >-
@@ -534,13 +575,72 @@ entries:
       `KripkeLayer.holds` relation for the supported proposition
       fragment."
     source_ref: docs/superpowers/specs/2026-04-21-lean-formalization-and-validation-design.md
-    formal_target: Mistaber.Bridge.reflected_holds_agrees_with_abstract
+    formal_target: ""
+    classes: [bridge-obligation]
+    status: refuted
+    repair_note: >-
+      RETIRED 2026-04-22 (M4 F1 SPLIT). Bidirectional
+      evaluator-agreement was the wrong shape for two reasons: (1) the
+      reflected evaluator has DIRECT and INHERITED origins; only the
+      direct fragment can be stated without a reachable-closure, so a
+      single biconditional conflates two different proof obligations;
+      (2) direction matters — soundness (reflected → abstract) and
+      completeness (abstract → reflected) need separate audit rows.
+      The replacement rows are
+      `bridge.kripke.holds.reflected_implies_abstract` (soundness,
+      blocked-by-bridge under current zero-axiom policy — see below)
+      and `bridge.kripke.holds.abstract_implies_reflected`
+      (completeness, added Phase F). No silent re-proof under the
+      retired name.
+
+  - id: bridge.kripke.holds.reflected_implies_abstract
+    source_form: >-
+      "Every typed `holds_via` atom with a direct origin (asserted or
+      endorsed) lifts to an abstract `holds` judgment on the Kripke
+      layer reconstructed from the scenario."
+    source_ref: docs/superpowers/specs/2026-04-21-milestone-4-typed-reflected-semantics-bridge.md
+    formal_target: ""
     classes: [bridge-obligation]
     status: blocked-by-bridge
     repair_note: >-
-      Reflected evaluator not yet written — the first spine's reflected
-      KripkeLayer is empty (no assertions/endorsements). Ledger entry
-      is blocked until the reflected evaluator exists.
+      M4 PHASE D — reference implementation exists and compiles at
+      lean/Mistaber/Bridge/Kripke.lean:reflected_implies_abstract, but
+      `#print axioms` reports `[propext]`. The leak is STRUCTURAL, not
+      a proof-level issue: `RPropTerm.canonicalRepr` invokes
+      `String.intercalate`, Lean 4 core's String operations pull
+      `propext`, and `propTermOf` mentions `canonicalRepr`. Any
+      declaration whose statement or body transitively mentions
+      `propTermOf` — including the theorem's conclusion — inherits
+      `[propext]` at the definition level. Under the current
+      `lean/Audit.lean:trustedKernelAxioms := []` policy (zero
+      axioms, not even kernel-proper ones) and this ledger's
+      `axioms_used: []` contract on `proved` rows, this theorem is
+      therefore NOT `proved`. The theorem is kept in-tree as
+      REFERENCE-ONLY (see file docstring). The Audit.lean seed for
+      this row has no Lean target. Unblocking requires either (A) a
+      governance change admitting `propext` into
+      `trustedKernelAxioms`, or (B) a PropTerm redesign that avoids
+      String serialization in the bridge. The direct-origin fragment
+      is what would be proved; the `inherited`-origin case also needs
+      a well-founded recursion (milestone-5 input).
+
+  - id: bridge.kripke.holds.abstract_implies_reflected
+    source_form: >-
+      "Every abstract `KripkeLayer.holds` judgment on the
+      reconstructed Kripke layer of a scenario corresponds to a typed
+      `holds_via` atom in that scenario (direct-origin fragment)."
+    source_ref: docs/superpowers/specs/2026-04-21-milestone-4-typed-reflected-semantics-bridge.md
+    formal_target: ""
+    classes: [bridge-obligation]
+    status: blocked-by-bridge
+    repair_note: >-
+      M4 F1 completeness half. Not implemented in Phase D. Blocked by
+      the same propext / String structural issue as the soundness
+      half, plus needs an injective-canonicalization lemma for the
+      converse direction (given an abstract `holds` witness, recover
+      the typed atom whose serialization produced it). Deferred to
+      milestone 5 or to the governance change that resolves the
+      soundness half.
 
   - id: bridge.rules.activation_decidable
     source_form: >-
@@ -619,6 +719,60 @@ entries:
       regression test in `tools/lean_audit/tests/test_scenario_ground.py`,
       not by Lean types.
 
+  - id: bridge.scenarios.typed_atom_count_preserved
+    source_form: >-
+      "For every scenario row and every targeted predicate class
+      (`holds`, `holds_via`, `derives`, `safek`), the normalizer
+      produces `typed + unsupported = raw`; on the pinned catalog
+      under `--strict`, additionally `unsupported = 0`."
+    source_ref: docs/superpowers/specs/2026-04-21-milestone-4-typed-reflected-semantics-bridge.md
+    formal_target: ""
+    classes: [invariant, extractor-contract]
+    status: deferred
+    repair_note: >-
+      M4 PHASE F / SPEC §7.2 LANDING. No Lean target by design —
+      spec §5.1's "no dual Lean truth" directive removes raw atom
+      lists from `RScenario` and retains them only in the JSON
+      snapshot, so Lean cannot state `typed + unsupported = raw`
+      structurally. The invariant is instead ENFORCED EXECUTABLY
+      by the strict-gate block at
+      `tools/lean_audit/generate_report.py:222-270` (checks raw /
+      typed / unsupported triples per scenario per class and fails
+      `--strict` on any mismatch) and by the regression tests at
+      `tools/lean_audit/tests/test_generate_report.py` (count
+      imbalance, unsupported spill, missing counts cases). Named
+      here per spec §7.2 "do not hide this inside extractor prose."
+      Deferred to whichever future milestone ingests raw-atom
+      counts into the Lean snapshot schema (earliest: milestone 5).
+
+  - id: bridge.scenarios.typed_atoms_roundtrip_faithful
+    source_form: >-
+      "For every accepted typed atom on the pinned catalog across
+      the four predicate classes, encode(decode(raw)) = raw — the
+      normalizer is a faithful identity on its accepted surface."
+    source_ref: docs/superpowers/specs/2026-04-21-milestone-4-typed-reflected-semantics-bridge.md
+    formal_target: ""
+    classes: [invariant, extractor-contract]
+    status: deferred
+    repair_note: >-
+      M4 PHASE F / SPEC §7.2 F4 DEFAULT LANDING (collapsed form
+      preferred over per-class rows). No Lean target by design —
+      Lean does not see raw atom strings under spec §5.1, so the
+      roundtrip identity `encode ∘ decode = id` cannot be stated on
+      the Lean side. The property is ENFORCED EXECUTABLY on the
+      Python side by the strict regex-grammar match at
+      `tools/lean_audit/atom_normalize.py` (each predicate class
+      has a regex whose accepted shape is the exact FLAT_TERM
+      grammar the typed encoder reproduces) and by the
+      `test_atom_normalize.py` grammar-positive test set, which
+      gives the round-trip faithfulness as a corollary of grammar
+      uniqueness. Per F4, a single collapsed row replaces the four
+      per-class variants (`bridge.holds.normalization_roundtrip_faithful`,
+      etc.) — those fallback row names are not added. Named here per
+      spec §7.2 "do not hide this inside extractor prose." Deferred
+      to whichever future milestone adds a Lean-side raw-atom
+      decoder that lets the roundtrip be stated structurally.
+
   - id: paper.sec5.soundness_reflected_scenarios
     source_form: >-
       "For every `holds(P, W)` atom the evaluator produces on a
@@ -630,19 +784,23 @@ entries:
     classes: [theorem, bridge-obligation]
     status: blocked-by-bridge
     repair_note: >-
-      Blocked on Lean-side ASP AST parsing. The reflected snapshot
-      carries `holds/2` and `holds_via/3` atoms as STRING lists;
-      Lean cannot parse them into `PropTerm(name, args)` to state
-      the correspondence theorem structurally. Three paths forward:
-        (a) add a narrow Lean parser for `holds(P, W)` / `holds_via(O, P, W)`
-            that reads the first few tokens and extracts the `(P, W)`
-            projection,
-        (b) do the correspondence check on the Python side at snapshot
-            time and pin the result as a decidable snapshot invariant
-            the Lean theorem cites,
-        (c) formalise clingo's stratified fixpoint — larger scope.
-      (b) is the cleanest next step; it keeps the Lean theorem honest
-      while moving the proof to the reflection boundary.
+      M4 PHASE D/E REBASELINE (2026-04-22). Previously this row was
+      going to be stated via the Phase D bridge theorem
+      `bridge.kripke.holds.reflected_implies_abstract`. That bridge
+      is now blocked-by-bridge itself (propext leak through
+      `propTermOf` / String — see its repair_note), so this row
+      cannot route through the abstract-layer lift under the
+      current zero-axiom kernel policy. M4 Phase A already
+      guarantees the required count-level correspondence on the
+      Python side (the `normalization_counts` + typed projections
+      pin every `holds` atom to a matching `holds_via` atom during
+      snapshot extraction, checked by the strict consolidator
+      gate). The structural Lean lift stays blocked until either
+      (A) the zero-axiom policy is relaxed to admit `propext`, or
+      (B) PropTerm is redesigned off String. Independent
+      restatement via a non-propTermOf bridge predicate is also
+      possible but duplicates Phase A's evidence without adding
+      audit strength.
 
   - id: paper.sec5.completeness_reflected_scenarios
     source_form: >-

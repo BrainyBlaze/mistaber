@@ -81,9 +81,16 @@ def seeds : List Seed :=
   , ⟨"bridge.worldgraph.descent_holds_imp",
       "Mistaber.Bridge.descentHolds_imp",
       .«proved»⟩
-  , ⟨"bridge.kripke.evaluator_agrees",
-      "Mistaber.Bridge.reflected_holds_agrees_with_abstract",
+  -- `bridge.kripke.evaluator_agrees` retired (review 2026-04-22 M4 Phase D
+  -- rebaseline, ledger F1 split). Replaced by the directional row
+  -- `bridge.kripke.holds.reflected_implies_abstract` below and a separate
+  -- `bridge.kripke.holds.abstract_implies_reflected` row (Phase F).
+  , ⟨"bridge.kripke.holds.reflected_implies_abstract",
+      "",
       .«blockedByBridge»⟩
+  , ⟨"bridge.derives.witness_rule_scoped_in_snapshot",
+      "Mistaber.Bridge.derives_witness_rule_scoped_in_snapshot",
+      .«proved»⟩
   , ⟨"bridge.rules.activation_decidable",
       "Mistaber.Bridge.activation_decidable_on_reflected",
       .«blockedByBridge»⟩

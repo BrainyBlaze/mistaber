@@ -502,6 +502,38 @@ representation. Milestone 4 does **not** replace `PropTerm` with a structured ab
 
 **Target:** add as a new `proved` row.
 
+> **Rebaseline 2026-04-22 (Phase D landing reality).** This row landed as
+> **blocked-by-bridge, not proved.** A complete reference implementation exists at
+> `lean/Mistaber/Bridge/Kripke.lean:reflected_implies_abstract` and compiles, but
+> `#print axioms` reports `[propext]` on it and on its two helper lemmas. The
+> leak is **structural**: `RPropTerm.canonicalRepr` uses `String.intercalate`;
+> Lean 4 core's String operations pull `propext`; the theorem's conclusion
+> mentions `propTermOf hv.term`, so the dependency is picked up at the
+> *definition* level (not the proof level — no proof-side restructuring
+> removes it). Under the repo's present audit contract
+> (`lean/Audit.lean:trustedKernelAxioms := []` and the ledger's
+> `axioms_used: []` gate on `proved` rows — see §2 I5 and
+> `claims/ledger.yaml` header), this theorem is therefore not `proved`.
+>
+> **Decision taken:** option C (blocked-by-bridge, document the kernel-policy
+> blocker, keep the theorem in-tree as reference material). Options A
+> (admit `propext` into the trusted set) and B (redesign the bridge off
+> String) were considered and deferred — they are policy changes, not Phase
+> D implementation work.
+>
+> **Consequences for the rest of this milestone:**
+> - `bridge.kripke.holds.reflected_implies_abstract` stays blocked-by-bridge;
+>   the Audit.lean seed carries empty `formalTarget` for this row.
+> - §6.2 (`paper.sec5.soundness_reflected_scenarios`) cannot route through
+>   this bridge and therefore also stays blocked-by-bridge. See its updated
+>   repair_note for the Python-side count-level evidence that M4 Phase A
+>   already provides.
+> - §6.3 (`paper.sec5.soundness.derives_has_active_rule`) is independent and
+>   remains the Phase E target.
+> - The `endorsed` abstract constructor (§3.3, Phase C) and the honest
+>   soundness split (`holds_traces_to_assertion_or_endorsement`) stay
+>   `proved` — they do not depend on `propTermOf`.
+
 **Ledger rename:** the existing row `bridge.kripke.evaluator_agrees` is renamed to
 `bridge.kripke.holds.reflected_implies_abstract`. The legacy name is retired because the theorem is
 directional (soundness only) and the old "agrees" framing implied an iff the milestone does not prove.
@@ -532,11 +564,35 @@ Dependencies:
 
 **Target:** move from `blocked-by-bridge` to `proved`.
 
-Statement shape:
+> **Rebaseline 2026-04-22.** Target reverts to **remains blocked-by-bridge.**
+> The planned Phase D routing (via `bridge.kripke.holds.reflected_implies_abstract`
+> → `holds_traces_to_assertion_or_endorsement`) is not available because
+> §6.1 itself is blocked-by-bridge under the current zero-axiom kernel
+> policy (see §6.1 rebaseline note for the structural propext analysis).
+>
+> What is *not* lost: M4 Phase A already delivers the required scenario-level
+> count-preservation and typed correspondence on the Python side. Every
+> `holds` atom in a pinned catalog scenario is paired with a matching
+> `holds_via` atom under `normalization_counts`, and the strict consolidator
+> gate fails if any ok-scenario shows `unsupported != 0`. That evidence is
+> real and strictly-audited — it just lives at the reflection boundary, not
+> inside Lean's abstract layer.
+>
+> Resumption conditions (either suffices):
+>
+> - **A.** Governance change: admit `propext` into
+>   `lean/Audit.lean:trustedKernelAxioms` (amend §2 I5 and the ledger
+>   header in the same change). §6.1 then proves, this row then proves.
+> - **B.** PropTerm redesign: replace the String-backed `PropTerm` with a
+>   structured datatype whose construction does not transit through Lean
+>   core's String machinery. §6.1 then proves axiom-free, this row then
+>   proves without a policy change.
+
+Statement shape (preserved for when the row resumes):
 
 Every reflected typed `holds` atom on the pinned scenario catalog has a traceable witness on the abstract side.
 
-Proof strategy:
+Proof strategy (preserved for reference):
 
 1. use `bridge.kripke.holds.reflected_implies_abstract` to convert the reflected atom into abstract `holds`,
 2. apply milestone 3's `holds_traces_to_assertion` **after it has been revalidated under the new
@@ -636,6 +692,18 @@ Minimum target set:
 1. `bridge.kripke.holds.reflected_implies_abstract` (renamed from the retired `bridge.kripke.evaluator_agrees`)
 2. `paper.sec5.soundness_reflected_scenarios`
 3. `paper.sec5.soundness.derives_has_active_rule`
+
+> **Rebaseline 2026-04-22 — landing status.** Of the three minimum targets,
+> only #3 remains on course for Phase E. Rows #1 and #2 landed as
+> **blocked-by-bridge** due to a structural propext leak through
+> `propTermOf` / Lean core's String machinery under the current zero-axiom
+> kernel policy. See §6.1 and §6.2 rebaseline notes. The retire of
+> `bridge.kripke.evaluator_agrees` still happened (its successor rows just
+> both land blocked), and the revalidation candidate
+> `paper.sec5.soundness.holds_traces_to_assertion` did split into the new
+> `paper.sec5.soundness.holds_traces_to_assertion_or_endorsement` as
+> anticipated under this section's "Revalidation candidate" clause — that
+> row is `proved`.
 
 **Renames / retires:** the existing ledger row `bridge.kripke.evaluator_agrees` is retired as part of this
 milestone. Its repair_note must point at `bridge.kripke.holds.reflected_implies_abstract` and
@@ -888,3 +956,14 @@ This sequencing maximizes leverage:
 - the typed schema is the prerequisite for everything else,
 - `holds` / `holds_via` unlock the highest-value paper row first,
 - and `derives` can then be proved without pretending that a full reflected derivation logic already exists.
+
+> **Rebaseline 2026-04-22 — Phase landing reality.** Steps 1–6 and 8 landed
+> as specified (Phases A, B, C + ledger retirement of
+> `bridge.kripke.evaluator_agrees`). Step 7 landed as a compiling reference
+> implementation but **not as a `proved` row** — see §6.1 rebaseline note
+> for the structural propext analysis. Step 9 consequently cannot discharge
+> `paper.sec5.soundness_reflected_scenarios` as a `proved` row — see §6.2
+> rebaseline note. Steps 10 and 11 are independent of the §6.1 blocker and
+> remain the Phase E targets. Both blocked rows carry repair_notes that
+> name either governance (admit `propext`) or a PropTerm redesign as the
+> resumption conditions.
