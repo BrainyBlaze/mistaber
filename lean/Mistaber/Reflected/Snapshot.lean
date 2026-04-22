@@ -38,9 +38,14 @@ structure REdge where
   prov   : Prov
 deriving Repr
 
-/-- A reflected rule ID. -/
+/-- A reflected rule — id + structured head recovered from the
+generated `%!trace_rule` pairing primitive (milestone 5 §3.4).
+`head.predicate = ""` means no trace_rule comment was paired with
+this rule_id in the extractor scan; downstream theorems should
+treat such rules as head-unknown rather than head-empty. -/
 structure RRule where
   id   : String
+  head : RPropTerm
   prov : Prov
 deriving Repr
 

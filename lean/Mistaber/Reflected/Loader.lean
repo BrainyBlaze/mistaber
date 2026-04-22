@@ -30,6 +30,20 @@ private def decodeProv (j : Json) : Except String Prov := do
   let phase      ← jstr j "phase"
   return { sourceFile, sourceLine, phase }
 
+private def decodeList (j : Json) (k : String) (f : Json → Except String α) :
+    Except String (List α) := do
+  match j.getObjVal? k with
+  | .ok jv =>
+      let arr ← jv.getArr?
+      arr.toList.mapM f
+  | .error _ => pure []
+
+/-- Decode a typed RPropTerm record. -/
+private def decodeRPropTerm (j : Json) : Except String RPropTerm := do
+  let predicate ← jstr j "predicate"
+  let args ← decodeList j "args" (fun v => v.getStr?)
+  return { predicate, args }
+
 private def decodeWorld (j : Json) : Except String RWorld := do
   return { name := ← jstr j "name", prov := ← decodeProv (← j.getObjVal? "prov") }
 
@@ -39,7 +53,10 @@ private def decodeEdge (j : Json) : Except String REdge := do
            prov   := ← decodeProv (← j.getObjVal? "prov") }
 
 private def decodeRule (j : Json) : Except String RRule := do
-  return { id := ← jstr j "id", prov := ← decodeProv (← j.getObjVal? "prov") }
+  let id ← jstr j "id"
+  let head ← decodeRPropTerm (← j.getObjVal? "head")
+  let prov ← decodeProv (← j.getObjVal? "prov")
+  return { id, head, prov }
 
 private def decodeScope (j : Json) : Except String RScope := do
   return { rule  := ← jstr j "rule"
@@ -71,14 +88,6 @@ private def decodeSafek (j : Json) : Except String RSafek := do
            resolution := ← jstr j "resolution"
            prov       := ← decodeProv (← j.getObjVal? "prov") }
 
-private def decodeList (j : Json) (k : String) (f : Json → Except String α) :
-    Except String (List α) := do
-  match j.getObjVal? k with
-  | .ok jv =>
-      let arr ← jv.getArr?
-      arr.toList.mapM f
-  | .error _ => pure []
-
 private def decodeGroundAccessible (j : Json) : Except String RGroundAccessible := do
   return { child := ← jstr j "C", parent := ← jstr j "P" }
 
@@ -97,12 +106,6 @@ private def decodeGroundOverridden (j : Json) : Except String RGroundOverridden 
 private def decodeLevel (j : Json) : Except String RLevel := do
   return { world := ← jstr j "world"
            level := ← jnat j "level" }
-
-/-- Decode a typed RPropTerm record. -/
-private def decodeRPropTerm (j : Json) : Except String RPropTerm := do
-  let predicate ← jstr j "predicate"
-  let args ← decodeList j "args" (fun v => v.getStr?)
-  return { predicate, args }
 
 /-- Decode an `RHoldsOrigin` from the JSON origin record emitted by
 `tools/lean_audit/atom_normalize.py`. The normalizer always produces
