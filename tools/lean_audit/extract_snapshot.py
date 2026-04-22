@@ -66,7 +66,7 @@ BASE_YAML = REPO_ROOT / "mistaber" / "dsl" / "vocabulary" / "base.yaml"
 # facts alongside their asserts clauses. Milestone 5 widens the
 # narrow engine/priorities.lp scan to include these too, and emits
 # rule head information via the trace_rule pairing primitive.
-from tools.lean_audit.rule_head_extract import extract_rule_heads, RuleHead  # noqa: E402
+from tools.lean_audit.rule_head_extract import RuleHead, extract_rule_heads  # noqa: E402
 
 SNAPSHOT_OUT = REPO_ROOT / "lean" / "snapshot" / "snapshot.json"
 
@@ -274,9 +274,7 @@ def _extract_priorities(
             )
             if m_scope:
                 rid, world = m_scope.group(1), m_scope.group(2)
-                scopes.append(
-                    {"rule": rid, "world": world, "prov": _prov(lp, line_no, "scope")}
-                )
+                scopes.append({"rule": rid, "world": world, "prov": _prov(lp, line_no, "scope")})
                 continue
             # override(loser, winner, world, mode).
             m_ov = re.match(
@@ -338,9 +336,7 @@ def _extract_safek(unsupported: list[str]) -> list[dict]:
     # `rule/1`, `scope/2`) must NOT be double-routed here. Otherwise
     # the `test_h2_malformed_makor_routes_to_unsupported` accounting
     # invariant (matched + unsupported == repo_makor_lines) breaks.
-    _PROVENANCE_OWNED = re.compile(
-        r"^\s*(?:makor|madrega|rule|scope)\("
-    )
+    _PROVENANCE_OWNED = re.compile(r"^\s*(?:makor|madrega|rule|scope)\(")
     for line_no, line in _iter_source_lines(sf):
         m = SAFEK_RE.match(line)
         if m:

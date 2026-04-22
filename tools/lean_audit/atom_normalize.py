@@ -207,8 +207,7 @@ def _normalize_derives(
     candidates = [
         rid
         for rid, rinfo in rules_index.items()
-        if (rid, world) in scopes_index
-        and _head_matches(rinfo.get("head") or {}, head, args)
+        if (rid, world) in scopes_index and _head_matches(rinfo.get("head") or {}, head, args)
     ]
     if not candidates:
         return None, "no-rule-with-head-match-in-world"

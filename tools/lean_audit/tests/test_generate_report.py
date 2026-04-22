@@ -59,7 +59,7 @@ def test_empty_unsupported_needs_no_mismatch_entry() -> None:
     of an artifact-mismatch ledger row is fine."""
     ledger = _make_ledger(["proved", "underspecified"])
     lean_rows: list[dict] = []
-    snapshot = {"unsupported": []}
+    snapshot: dict = {"unsupported": []}
 
     errs = _check_cross_reference(ledger, lean_rows, snapshot)
     contract_errs = [e for e in errs if "contract violation" in e]
@@ -103,7 +103,7 @@ def test_proved_with_axioms_is_reported() -> None:
             "sorry_reached": False,
         }
     ]
-    snapshot = {"unsupported": []}
+    snapshot: dict = {"unsupported": []}
 
     errs = _check_cross_reference(ledger, lean_rows, snapshot)
     axiom_errs = [e for e in errs if "zero-axiom contract violation" in e]
@@ -135,7 +135,7 @@ def test_proved_with_no_axioms_is_accepted() -> None:
             "sorry_reached": False,
         }
     ]
-    snapshot = {"unsupported": []}
+    snapshot: dict = {"unsupported": []}
 
     errs = _check_cross_reference(ledger, lean_rows, snapshot)
     axiom_errs = [e for e in errs if "zero-axiom contract violation" in e]
@@ -250,7 +250,7 @@ def test_all_ok_scenarios_pass_strict_gate() -> None:
 # --- Catalog-integrity gate (review 2026-04-21 H1) --------------------------
 
 
-def _mk_ledger(statuses: list[str] = ("deferred",)) -> list[dict]:
+def _mk_ledger(statuses: tuple[str, ...] = ("deferred",)) -> list[dict]:
     return [
         {
             "id": f"test.{i}",
@@ -767,10 +767,10 @@ def test_strict_gate_accepts_catalog_with_safek_and_derives() -> None:
             {
                 "id": "yd-87-4-pos-safek-mechaber",
                 "normalization_counts": {
-                    "holds":     {"raw": 0, "typed": 0, "unsupported": 0},
+                    "holds": {"raw": 0, "typed": 0, "unsupported": 0},
                     "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
-                    "derives":   {"raw": 1, "typed": 1, "unsupported": 0},
-                    "safek":     {"raw": 1, "typed": 1, "unsupported": 0},
+                    "derives": {"raw": 1, "typed": 1, "unsupported": 0},
+                    "safek": {"raw": 1, "typed": 1, "unsupported": 0},
                 },
             }
         ]

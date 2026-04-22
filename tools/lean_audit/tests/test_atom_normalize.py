@@ -319,8 +319,7 @@ def test_derives_witness_rule_requires_head_match() -> None:
     assert r["normalization_counts"]["derives"]["typed"] == 0
     assert r["normalization_counts"]["derives"]["unsupported"] == 1
     assert any(
-        u["reason"] == "no-rule-with-head-match-in-world"
-        for u in r["normalization_unsupported"]
+        u["reason"] == "no-rule-with-head-match-in-world" for u in r["normalization_unsupported"]
     )
 
 
@@ -352,9 +351,7 @@ def test_derives_witness_rule_accepts_variable_head_match() -> None:
         scopes=scopes,
     )
     assert r["normalization_counts"]["derives"]["typed"] == 1
-    assert (
-        r["derives_typed"][0]["witness_rule"] == "r_safek_doraita_chumra_derives"
-    )
+    assert r["derives_typed"][0]["witness_rule"] == "r_safek_doraita_chumra_derives"
 
 
 def test_derives_witness_rule_literal_mismatch_routes_to_unsupported() -> None:
@@ -385,8 +382,7 @@ def test_derives_witness_rule_literal_mismatch_routes_to_unsupported() -> None:
     )
     assert r["normalization_counts"]["derives"]["unsupported"] == 1
     assert any(
-        u["reason"] == "no-rule-with-head-match-in-world"
-        for u in r["normalization_unsupported"]
+        u["reason"] == "no-rule-with-head-match-in-world" for u in r["normalization_unsupported"]
     )
 
 
