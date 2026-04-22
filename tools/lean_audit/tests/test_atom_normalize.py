@@ -129,12 +129,25 @@ def test_derives_accepted_when_rule_has_scope_in_world() -> None:
     """Milestone 5 Phase 5: the rule must also carry a structured head
     matching the atom's (predicate, args) under uppercase-variable
     unification. The reflected `derives(W, forbidden(Act,F,Ctx))`
-    producer has head `{predicate: 'forbidden', args: ['Act','F','Ctx']}`
-    which matches any concrete `forbidden(*, *, *)` atom."""
+    producer has head `{predicate: 'forbidden', args: [tagged Act/F/Ctx
+    with is_variable=True]}` which matches any concrete
+    `forbidden(*, *, *)` atom.
+
+    Milestone 5 Phase 5 reconciliation (2026-04-22): args are tagged
+    dicts, not raw strings. Fixtures updated to emit the shape the
+    extractor emits in production.
+    """
     rules = [
         {
             "id": "r_bb_beheima_achiila",
-            "head": {"predicate": "forbidden", "args": ["Act", "F", "Ctx"]},
+            "head": {
+                "predicate": "forbidden",
+                "args": [
+                    {"value": "Act", "is_variable": True},
+                    {"value": "F", "is_variable": True},
+                    {"value": "Ctx", "is_variable": True},
+                ],
+            },
         }
     ]
     scopes = [{"rule": "r_bb_beheima_achiila", "world": "mechaber"}]
@@ -167,7 +180,19 @@ def test_derives_rejected_when_no_scope_in_world() -> None:
     `"no-rule-with-head-match-in-world"` since head-match is the
     stronger precondition and no rule in `rules` has a matching head
     either way."""
-    rules = [{"id": "r_example", "head": {"predicate": "forbidden", "args": ["achiila", "m1", "bb_ctx"]}}]
+    rules = [
+        {
+            "id": "r_example",
+            "head": {
+                "predicate": "forbidden",
+                "args": [
+                    {"value": "achiila", "is_variable": False},
+                    {"value": "m1", "is_variable": False},
+                    {"value": "bb_ctx", "is_variable": False},
+                ],
+            },
+        }
+    ]
     scopes = [{"rule": "r_example", "world": "rema"}]  # different world
     r = _call(
         derives=["derives(mechaber,forbidden(achiila,m1,bb_ctx))"],
@@ -185,7 +210,17 @@ def test_derives_rejected_when_no_scope_in_world() -> None:
 
 def test_derives_grammar_violation_routes_to_unsupported() -> None:
     rules = [
-        {"id": "r_example", "head": {"predicate": "forbidden", "args": ["A", "B", "C"]}}
+        {
+            "id": "r_example",
+            "head": {
+                "predicate": "forbidden",
+                "args": [
+                    {"value": "A", "is_variable": True},
+                    {"value": "B", "is_variable": True},
+                    {"value": "C", "is_variable": True},
+                ],
+            },
+        }
     ]
     scopes = [{"rule": "r_example", "world": "mechaber"}]
     r = _call(
@@ -203,9 +238,14 @@ def test_derives_witness_rule_always_present_on_accepted_row() -> None:
     `paper.sec5.soundness.derives_has_active_rule`."""
     # Milestone 5 Phase 5: both candidate rules must carry matching
     # heads for the head-match contract to accept them.
+    _var_xyz = [
+        {"value": "X", "is_variable": True},
+        {"value": "Y", "is_variable": True},
+        {"value": "Z", "is_variable": True},
+    ]
     rules = [
-        {"id": "rA", "head": {"predicate": "forbidden", "args": ["X", "Y", "Z"]}},
-        {"id": "rB", "head": {"predicate": "forbidden", "args": ["X", "Y", "Z"]}},
+        {"id": "rA", "head": {"predicate": "forbidden", "args": _var_xyz}},
+        {"id": "rB", "head": {"predicate": "forbidden", "args": _var_xyz}},
     ]
     scopes = [
         {"rule": "rA", "world": "mechaber"},
@@ -226,10 +266,15 @@ def test_derives_witness_rule_always_present_on_accepted_row() -> None:
 def test_derives_witness_rule_is_deterministic() -> None:
     """Multiple candidate rules — the normalizer must pick
     deterministically so the snapshot hash stays stable."""
+    _var_xyz = [
+        {"value": "X", "is_variable": True},
+        {"value": "Y", "is_variable": True},
+        {"value": "Z", "is_variable": True},
+    ]
     rules = [
-        {"id": "rZ", "head": {"predicate": "forbidden", "args": ["X", "Y", "Z"]}},
-        {"id": "rA", "head": {"predicate": "forbidden", "args": ["X", "Y", "Z"]}},
-        {"id": "rM", "head": {"predicate": "forbidden", "args": ["X", "Y", "Z"]}},
+        {"id": "rZ", "head": {"predicate": "forbidden", "args": _var_xyz}},
+        {"id": "rA", "head": {"predicate": "forbidden", "args": _var_xyz}},
+        {"id": "rM", "head": {"predicate": "forbidden", "args": _var_xyz}},
     ]
     scopes = [
         {"rule": "rZ", "world": "mechaber"},
@@ -254,7 +299,14 @@ def test_derives_witness_rule_requires_head_match() -> None:
     rules = [
         {
             "id": "r_unrelated",
-            "head": {"predicate": "issur", "args": ["achiila", "M", "d_oraita"]},
+            "head": {
+                "predicate": "issur",
+                "args": [
+                    {"value": "achiila", "is_variable": False},
+                    {"value": "M", "is_variable": True},
+                    {"value": "d_oraita", "is_variable": False},
+                ],
+            },
         },
     ]
     scopes = [{"rule": "r_unrelated", "world": "mechaber"}]
@@ -282,7 +334,14 @@ def test_derives_witness_rule_accepts_variable_head_match() -> None:
     rules = [
         {
             "id": "r_safek_doraita_chumra_derives",
-            "head": {"predicate": "forbidden", "args": ["Act", "F", "Ctx"]},
+            "head": {
+                "predicate": "forbidden",
+                "args": [
+                    {"value": "Act", "is_variable": True},
+                    {"value": "F", "is_variable": True},
+                    {"value": "Ctx", "is_variable": True},
+                ],
+            },
         },
     ]
     scopes = [{"rule": "r_safek_doraita_chumra_derives", "world": "mechaber"}]
@@ -309,7 +368,11 @@ def test_derives_witness_rule_literal_mismatch_routes_to_unsupported() -> None:
             "id": "r_specific",
             "head": {
                 "predicate": "forbidden",
-                "args": ["achiila", "beef", "ctx_normal"],
+                "args": [
+                    {"value": "achiila", "is_variable": False},
+                    {"value": "beef", "is_variable": False},
+                    {"value": "ctx_normal", "is_variable": False},
+                ],
             },
         },
     ]

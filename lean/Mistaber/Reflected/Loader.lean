@@ -44,6 +44,25 @@ private def decodeRPropTerm (j : Json) : Except String RPropTerm := do
   let args ← decodeList j "args" (fun v => v.getStr?)
   return { predicate, args }
 
+/-- Decode a tagged-arg object emitted by the Python extractor.
+Shape: `{"value": <string>, "is_variable": <bool>}`. See
+`tools/lean_audit/rule_head_extract.py:_tag_arg` for the emitter
+side. Milestone 5 Phase 5 reconciliation (2026-04-22). -/
+private def decodeRTaggedArg (j : Json) : Except String RTaggedArg := do
+  let value ← jstr j "value"
+  let isVariable ←
+    match j.getObjValAs? Bool "is_variable" with
+    | .ok b    => pure b
+    | .error e => .error s!"is_variable: {e}"
+  return { value, isVariable }
+
+/-- Decode an `RRuleHead` record — tagged-args variant used for
+`RRule.head`. Milestone 5 Phase 5 reconciliation (2026-04-22). -/
+private def decodeRRuleHead (j : Json) : Except String RRuleHead := do
+  let predicate ← jstr j "predicate"
+  let args ← decodeList j "args" decodeRTaggedArg
+  return { predicate, args }
+
 private def decodeWorld (j : Json) : Except String RWorld := do
   return { name := ← jstr j "name", prov := ← decodeProv (← j.getObjVal? "prov") }
 
@@ -54,7 +73,9 @@ private def decodeEdge (j : Json) : Except String REdge := do
 
 private def decodeRule (j : Json) : Except String RRule := do
   let id ← jstr j "id"
-  let head ← decodeRPropTerm (← j.getObjVal? "head")
+  -- Milestone 5 Phase 5 reconciliation (2026-04-22): the head field
+  -- now carries tagged args, decoded via `decodeRRuleHead`.
+  let head ← decodeRRuleHead (← j.getObjVal? "head")
   let prov ← decodeProv (← j.getObjVal? "prov")
   return { id, head, prov }
 

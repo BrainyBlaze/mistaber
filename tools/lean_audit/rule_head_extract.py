@@ -39,11 +39,25 @@ from typing import Iterable
 
 @dataclasses.dataclass(frozen=True)
 class RuleHead:
-    """One recovered (rule_id, head) pair with file provenance."""
+    """One recovered (rule_id, head) pair with file provenance.
+
+    Milestone 5 Phase 5 reconciliation (2026-04-22): `args` is a list
+    of tagged-arg dicts `{"value": str, "is_variable": bool}` rather
+    than raw strings. The `is_variable` tag is set at extraction time
+    based on the first character of the raw token — uppercase ASCII
+    means the arg is an ASP variable and pattern-matches any concrete
+    value under the Python normalizer's head-match semantics at
+    `tools/lean_audit/atom_normalize.py:_head_matches`. Moving the
+    decision to this boundary lets the Lean side model the tag
+    structurally (`RTaggedArg.isVariable : Bool`) without having to
+    reach into `String.data` / `Char.isUpper`, which pull
+    `[propext, Classical.choice, Quot.sound]` and would defeat the
+    zero-axiom bridge contract.
+    """
 
     rule_id: str
     predicate: str
-    args: list[str]
+    args: list[dict]  # each arg is {"value": str, "is_variable": bool}
     source_file: str
     source_line: int  # 1-indexed, line of the asserts clause
 
@@ -99,10 +113,35 @@ def parse_trace_rule_comment(line: str) -> str | None:
     return m.group("rule_id")
 
 
-def _parse_flat_head(head: str) -> tuple[str, list[str]]:
-    """Parse `predicate(a,b,c)` or bare `predicate` into (predicate, args).
+def _is_variable_token(token: str) -> bool:
+    """Return True iff the token is an ASP variable by uppercase-first-char.
 
-    Raises ValueError if the head doesn't match FLAT_TERM grammar.
+    Milestone 5 Phase 5 reconciliation: this is the SEMANTIC BOUNDARY
+    where the uppercase-variable decision is made. Downstream consumers
+    (both Python's `_head_matches` and the Lean-side `argMatch` /
+    `argsMatch` / `headUnifies` relations) consume the tag verbatim
+    and never re-derive it. Anchored on the same rule as the pre-
+    reconciliation `_head_matches` at `atom_normalize.py:146`
+    (`ra[0].isupper()`).
+    """
+    if not token:
+        return False
+    first = token[0]
+    return "A" <= first <= "Z"
+
+
+def _tag_arg(token: str) -> dict:
+    """Wrap a raw token into the tagged-arg shape."""
+    return {"value": token, "is_variable": _is_variable_token(token)}
+
+
+def _parse_flat_head(head: str) -> tuple[str, list[dict]]:
+    """Parse `predicate(a,b,c)` or bare `predicate` into (predicate, tagged_args).
+
+    Each arg in the returned list is a dict
+    ``{"value": str, "is_variable": bool}`` — see `_is_variable_token`
+    for the tagging rule. Raises ValueError if the head doesn't match
+    FLAT_TERM grammar.
     """
     head = head.strip()
     if "(" not in head:
@@ -117,7 +156,7 @@ def _parse_flat_head(head: str) -> tuple[str, list[str]]:
     args_raw = m.group("args").strip()
     if args_raw == "":
         return m.group("pred"), []
-    args = [a.strip() for a in args_raw.split(",")]
+    args = [_tag_arg(a.strip()) for a in args_raw.split(",")]
     return m.group("pred"), args
 
 

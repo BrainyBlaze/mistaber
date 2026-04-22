@@ -280,22 +280,33 @@ entries:
     classes: [theorem]
     status: blocked-by-bridge
     repair_note: >-
-      REPAIR 2026-04-22 (M5 Phase 5 UPDATE to M4 Phase E narrative).
+      REPAIR 2026-04-22 (M5 Phase 5 UPDATE to M4 Phase E narrative,
+      corrected for activation vs scope-lift conflation).
       The paper's composite claim has three conjuncts — (1) head
-      match, (2) activation (scope), (3) body satisfaction.
-      Milestone 4 landed conjunct (2) via
-      `bridge.derives.witness_rule_scoped_in_snapshot`.
-      Milestone 5 Phase 5 lands conjunct (1) via
-      `bridge.derives.witness_rule_head_matches_snapshot`
-      (rebaselined P5-A: provenance-only annotation of the sole
-      `derives/2` producer at `engine/safek.lp:23` plus normalizer
-      head-match enforcement — no more lex-smallest-scope fallback).
+      match, (2) active-in-world, (3) body satisfaction.
+      Milestone 4 landed a NARROW SLICE of conjunct (2): a pointwise
+      SCOPE-LIFT into `rulesOf s.scopes` via
+      `bridge.derives.witness_rule_scoped_in_snapshot`. This is NOT
+      full activation. `RuleLayer.activeInWorld` requires BOTH
+      (a) scope reachability from the query world (the lift only
+      proves pointwise scope membership, not reachable-closure),
+      AND (b) absence of an override silencing the rule at that
+      world. Neither of (a) nor (b) is proved here. For the
+      concrete safek-producer rule in today's snapshot there happen
+      to be no overrides and the scope world matches the query
+      world exactly, so the gap is not extensionally observable
+      on this one scenario — but that is contingent on the
+      snapshot, not discharged by the theorem. Milestone 5 Phase 5
+      lands conjunct (1) head match (with the unification semantics
+      the Python extractor enforces; see that row's repair_note).
       Body satisfaction (3) remains blocked: it requires a reflected
-      Prop-level `Derives` evaluator (milestone 6+). This composite
-      row therefore stays `blocked-by-bridge`; promoting it to
-      `proved` on 2-of-3 conjuncts alone would silently weaken the
-      paper claim, which the ledger contract forbids. The two
-      narrow support rows discharge what IS provable today.
+      Prop-level `Derives` evaluator (milestone 6+). Full activation
+      (the rest of conjunct 2) is also milestone 6+ input — it needs
+      a dedicated pointwise-to-reachable-scope + no-override-at-world
+      bridge theorem on top of the existing scope-lift. This
+      composite row therefore stays `blocked-by-bridge`; promoting
+      it to `proved` on partial conjuncts would silently weaken the
+      paper claim, which the ledger contract forbids.
 
   - id: bridge.derives.witness_rule_scoped_in_snapshot
     source_form: >-
@@ -331,53 +342,50 @@ entries:
     source_form: >-
       "For every reflected typed `derives` atom `d`, the snapshot's
       reflected rule carrying `d.witnessRule` has a structured
-      `head` whose predicate and args match `d.term` (with
-      uppercase-variable unification at the extractor boundary)."
+      `head` that UNIFIES with `d.term` under the Python extractor's
+      uppercase-variable semantics: predicates must match, arg lists
+      must have the same length, and at each position either the
+      rule-head arg carries the boolean tag `is_variable = true`
+      (emitted by the extractor based on the raw token's first
+      character) and matches any concrete arg, OR the tag is `false`
+      and the raw value must equal the atom arg verbatim."
     source_ref: docs/superpowers/specs/2026-04-22-milestone-5-zero-axiom-bridge-closure.md
     formal_target: Mistaber.Bridge.derives_witness_rule_head_matches_snapshot
     classes: [bridge-obligation, theorem]
     status: proved
     repair_note: >-
-      M5 PHASE 5 REBASELINED LANDING. The milestone-4 shape of
-      head-match was unreachable because abstract `PropTerm` was a
-      `String` wrapper that pulled `[propext]`. Milestone 5 Phase 1
-      redesigned `PropTerm` to `{predicate, args}`, making head
-      comparison pure structural equality. A Phase-4 review finding
-      then showed the normalizer's lex-smallest-scope witness-rule
-      heuristic was fabricating provenance: the `yd-87-4-pos-safek-
-      mechaber` scenario's derives atom pointed at
-      `r_bb_beheima_achiila` whose head is
-      `issur(achiila, M, d_oraita)`, not `forbidden`. Phase 5
-      rebaselined: added provenance-only metadata to the sole
-      `derives/2` producer in the ontology
-      (`engine/safek.lp:23` → `r_safek_doraita_chumra_derives`),
-      widened `tools/lean_audit/extract_snapshot.py` to scan
-      `engine/*.lp`, taught `tools/lean_audit/rule_head_extract.py`
-      to pair raw `rule(r_id).` facts with the next
-      `asserts/derives` clause (Mode 2) in addition to the
-      existing `%!trace_rule` pairing (Mode 1), and tightened
-      `tools/lean_audit/atom_normalize.py:_normalize_derives` to
-      REQUIRE a head-matching reflected rule (no more
-      lex-smallest-scope fallback — non-matching rows route to
-      `normalization_unsupported`). The theorem is UNIVERSALLY
-      quantified over `RDerivesAtom` (F3 directive preserved).
-      Axiom-free: identity pass-through on the hypothesis, which
-      exposes the structural match witness. Honest shape note: the
-      source_form is phrased as unconditional existence ("the
-      snapshot's reflected rule ... HAS a structured head ..."); the
-      Lean theorem is conditional existence ("IF such a rule is
-      present, THEN it is structurally preserved"). The UNCONDITIONAL
-      claim is enforced Python-side by
-      `tools/lean_audit/atom_normalize.py:_normalize_derives` — atoms
-      without a head-matching reflected rule route to
-      `normalization_unsupported` and the strict gate refuses them.
-      The Lean theorem witnesses that this Python-side enforcement
-      survives the Lean-side reflection boundary. This row discharges
-      the HEAD-MATCH half of the paper composite
-      `paper.sec5.soundness.derives_has_active_rule`; scope-lift
-      was landed in milestone 4 (sibling row above). Body
-      satisfaction remains milestone 6+ input (requires reflected
-      derivation evaluator).
+      M5 PHASE 5 RECONCILIATION (2026-04-22): the original head-match
+      theorem used literal `List String` equality
+      (`r.head.args = d.term.args`), which the live snapshot witness
+      did NOT satisfy — the reflected
+      `r_safek_doraita_chumra_derives` rule has head
+      `forbidden(Act, F, Ctx)` (uppercase-variable args) while the
+      `yd-87-4-pos-safek-mechaber` scenario's derives atom has the
+      concrete term `forbidden(achiila, mystery_food, ctx_normal)`.
+      The Python normalizer was ALREADY accepting this pair (via
+      `atom_normalize.py:_head_matches`'s uppercase-first-char
+      check), so the Python and Lean sides were modeling different
+      match relations and the "proved" status overstated what Lean
+      had shown. Reconciled by introducing `RTaggedArg` tags emitted
+      by the Python extractor at
+      `tools/lean_audit/rule_head_extract.py:_tag_arg` + an
+      `argMatch` / `argsMatch` / `headUnifies` structural relation
+      in Lean (`lean/Mistaber/Bridge/Rules.lean`) that mirrors
+      `atom_normalize.py:_head_matches` at the reflection boundary.
+      The theorem now witnesses the SAME match relation the
+      extractor enforces. Non-vacuous on today's snapshot (all three
+      rule-head args of `r_safek_doraita_chumra_derives` carry
+      `isVariable = true`, so `argMatch` is discharged via
+      `Or.inl rfl` at every position). Axiom-free: identity
+      pass-through on the hypothesis; `argMatch` / `argsMatch` use
+      explicit-arm List enumeration per the Phase-1 axiom-hygiene
+      convention (`lean/Mistaber/Bridge/Kripke.lean:46-59`) and
+      DecidableEq on `RTaggedArg` is derived without `propext`.
+      Honest scope note: this row discharges only the HEAD-MATCH
+      conjunct of the paper composite
+      `paper.sec5.soundness.derives_has_active_rule`. Full
+      activation-in-world (reachable-scope + no-override) and body
+      satisfaction remain milestone 6+ input.
 
   - id: paper.sec5.completeness
     source_form: >-
