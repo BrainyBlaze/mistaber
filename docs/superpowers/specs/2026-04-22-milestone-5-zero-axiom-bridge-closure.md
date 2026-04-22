@@ -1,6 +1,6 @@
 # Milestone 5: Zero-Axiom Kripke Bridge Closure and Non-Vacuous Reflected Semantics
 
-**Status:** Draft for user review (2026-04-22). If approved, the next step is `superpowers:writing-plans`.
+**Status:** Landed on `main` (2026-04-22). All 13 acceptance criteria met; zero-axiom contract preserved. Evidence: [2026-04-22-milestone-5-evidence.md](./2026-04-22-milestone-5-evidence.md). Implementation plan: [docs/superpowers/plans/2026-04-22-milestone-5-zero-axiom-bridge-closure.md](../plans/2026-04-22-milestone-5-zero-axiom-bridge-closure.md).
 
 **Scope:** Resolve the main blocker left by milestone 4 without relaxing the current zero-axiom audit contract.
 Milestone 5 replaces the abstract `PropTerm` string wrapper with a structured term shape, promotes the direct
