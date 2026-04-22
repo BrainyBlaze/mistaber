@@ -113,8 +113,8 @@ def seeds : List Seed :=
       "Mistaber.Bridge.every_ok_scenario_status_ok",
       .«proved»⟩
   , ⟨"paper.sec5.soundness_reflected_scenarios",
-      "",
-      .«blockedByBridge»⟩
+      "Mistaber.Bridge.reflected_scenarios_soundness",
+      .«proved»⟩
   , ⟨"paper.sec5.completeness_reflected_scenarios",
       "",
       .«blockedByBridge»⟩

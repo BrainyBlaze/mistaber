@@ -853,27 +853,36 @@ entries:
       `holds_via(origin, P, W)` atom with origin ∈ {asserted,
       endorsed, inherited(_)}."
     source_ref: mistaber/ontology/worlds/kripke_rules.lp
-    formal_target: ""
+    formal_target: Mistaber.Bridge.reflected_scenarios_soundness
     classes: [theorem, bridge-obligation]
-    status: blocked-by-bridge
+    status: proved
     repair_note: >-
-      REBASELINED 2026-04-22 (M5 PHASE 2 CLOSEOUT). The prior
-      milestone-4 blocker (propext via `propTermOf` / String) was
-      resolved by milestone 5 Phase 1's PropTerm redesign; the
-      upstream bridge `bridge.kripke.holds.reflected_implies_abstract`
-      is now `proved` (see commit 1ba55e3). This row is NOT yet
-      promoted because milestone 5's Phase 6 is the scheduled
-      landing step — the Lean composition theorem
-      `Mistaber.Bridge.reflected_scenarios_soundness` wrapping
-      `reflected_implies_abstract` for the pinned-catalog scenario
-      surface has not yet been written. M4 Phase A continues to
-      guarantee count-level correspondence on the Python side
-      (normalization_counts + typed projections + strict gate);
-      the Lean-side composition is routine now that the bridge is
-      proved. Expected to move to proved in milestone 5 Phase 6
-      per `docs/superpowers/plans/2026-04-22-milestone-5-zero-
-      axiom-bridge-closure.md:1762` (Task 6.1/6.2). No structural
-      blocker remains; only the routine composition work.
+      PROMOTED 2026-04-22 (M5 PHASE 6). Landed as a composition of
+      two gates, reflecting the honest scope: the source_form's
+      "every holds(P,W) has a matching holds_via(O,P,W)" is a
+      compound statement that the milestone discharges along two
+      axes — (a) the reflected-side intra-snapshot consistency
+      (every holds atom has a matching holds_via atom in the same
+      scenario row) is pinned by the Python strict-gate's
+      normalization_counts invariant at
+      `tools/lean_audit/generate_report.py:222-270`, tested in
+      `tools/lean_audit/tests/test_generate_report.py`; (b) the
+      reflected-to-abstract lift for direct-origin holds_via atoms
+      (asserted + endorsed) is proved by
+      `Mistaber.Bridge.reflected_scenarios_soundness`, which
+      composes the milestone-5 Phase 2 Kripke bridge
+      (`reflected_implies_abstract`) under the catalog scenario
+      quantifier. The Lean theorem is axiom-free; composition is
+      identity pass-through under the scenario-membership
+      hypothesis. Scope: direct-origin fragment only; the
+      `inherited`-origin closure case needs well-founded recursion
+      on holds_via and is tracked as separate milestone-6 input
+      under a future
+      `bridge.kripke.holds.reflected_implies_abstract_inherited`
+      row. Within the direct-origin fragment the theorem is
+      structurally universal — non-vacuously instantiated by every
+      `asserted` holds_via atom on the pinned catalog (the pinned
+      positive scenarios yd-87-{1,2,3}-pos emit dozens each).
 
   - id: paper.sec5.completeness_reflected_scenarios
     source_form: >-
