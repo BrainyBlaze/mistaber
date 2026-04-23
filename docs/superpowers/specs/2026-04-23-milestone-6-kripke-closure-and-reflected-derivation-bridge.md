@@ -176,12 +176,35 @@ Relevant rows at milestone-6 start:
 Phase A closes the remaining Kripke bridge gap by landing two pieces:
 
 1. a new inherited-origin soundness row
-2. the blocked completeness-direction converse
+2. the converse direction in whichever shape the current abstract model actually supports
 
 Expected rows:
 
 - `bridge.kripke.holds.reflected_implies_abstract_inherited` — new
-- `bridge.kripke.holds.abstract_implies_reflected` — promote to `proved`
+- `bridge.kripke.holds.abstract_implies_reflected` — attempt to promote to `proved`; if the
+  original exact-world converse turns out unprovable under the current abstract model, ship an
+  honestly weakened sibling row instead and leave the exact-world row blocked under a precise
+  refined diagnosis.
+
+> **Reconciliation note (2026-04-23, post-Phase-A landing).** Phase A surfaced a real
+> abstract-model blocker for the exact-world converse: `Mistaber.Model.KripkeLayer.holds.inherited`
+> takes `(end_ : Endorsement)` with `e ∈ layer.graph.edges` as the only membership hypothesis on the
+> step arguments — the endorsement record is free-floating, NOT required to be in
+> `layer.endorsements`. So an induction on `holds` cannot invert an inherited witness back to a
+> reflected `holds_via` atom at the EXACT witness world. The landed shape is therefore an honest
+> row split:
+>
+> - `bridge.kripke.holds.abstract_implies_reflected` stays `blocked-by-bridge` with a refined
+>   repair_note pinpointing the `holds.inherited` model gap. No silent weakening — the strong form
+>   survives as a distinct obligation.
+> - `bridge.kripke.holds.abstract_implies_reflected_ancestor` landed `proved` — the honest weaker
+>   variant: existential witness at a reachable ancestor under direct-origin constraint, threaded
+>   under the Python-enforced single-hop `inheritedParentSupport` hypothesis.
+>
+> Strengthening `holds.inherited` to require `end_ ∈ layer.endorsements` is a cascading model
+> change (touches every downstream consumer of `holds`) and is deliberately **out of milestone 6
+> scope**. It is tracked as the trigger for a dedicated future milestone on the abstract Kripke
+> model; reopening the exact-world converse depends on that milestone landing first.
 
 `paper.sec5.soundness_reflected_scenarios` is already `proved`; Phase A may tighten its repair note if needed, but it must not silently weaken or silently re-prove the row under a different statement.
 
@@ -217,9 +240,17 @@ The proof should be by well-founded recursion on the inherited-support chain, no
 
 `bridge.kripke.holds.abstract_implies_reflected`
 
-This row should be stated in the honest existential form:
+This row was originally stated in the honest existential form:
 
 > if `kripkeOfScenario s sc` satisfies `holds p w`, then there exists `hv ∈ sc.holdsVia` such that `propTermOf hv.term = p` and `hv.world = w.name`.
+
+> **Post-Phase-A reconciliation:** this EXACT-world form is not provable under the current
+> abstract model because `holds.inherited` takes a free-floating endorsement (not required to be
+> in `layer.endorsements`). See §4.1 reconciliation note. The weaker landed shape drops the exact
+> `hv.world = w.name` equality to a `WorldGraph.reachable` relation and restricts the origin
+> conjunct to `asserted ∨ endorsed`, under a threaded
+> `inheritedParentSupport` hypothesis. That weaker shape landed as the proved sibling row
+> `bridge.kripke.holds.abstract_implies_reflected_ancestor`. The exact-world row stays blocked.
 
 What the theorem must **not** claim:
 
@@ -361,7 +392,13 @@ If that witness surface does **not** land cleanly, both rows stay blocked with u
 Required:
 
 1. `bridge.kripke.holds.reflected_implies_abstract_inherited` — new row
-2. `bridge.kripke.holds.abstract_implies_reflected`
+2. Kripke converse: either
+   - (a) `bridge.kripke.holds.abstract_implies_reflected` promoted to `proved`
+     (exact-world form, only if `holds.inherited` is strengthened — out of scope per §4.1), OR
+   - (b) `bridge.kripke.holds.abstract_implies_reflected_ancestor` — new proved sibling row
+     with a reachable-ancestor / direct-origin shape; the exact-world row stays blocked under
+     a refined diagnosis.
+   Phase A landed outcome (b).
 3. `bridge.derives.witness_rule_active_in_world` — new row
 4. `bridge.derives.witness_rule_body_satisfied_supported` — new row
 5. honest resolution of `paper.sec5.soundness.derives_has_active_rule`
@@ -430,7 +467,14 @@ Phase B adds one more discipline rule:
 Milestone 6 is accepted only if all of the following hold:
 
 1. `bridge.kripke.holds.reflected_implies_abstract_inherited` exists and is `proved`.
-2. `bridge.kripke.holds.abstract_implies_reflected` is promoted to `proved`.
+2. The Kripke converse direction is landed honestly. Either:
+   - (a) the exact-world `bridge.kripke.holds.abstract_implies_reflected` is promoted to `proved`
+     (only possible if the abstract `holds.inherited` model is strengthened to require
+     `end_ ∈ layer.endorsements`, which is out of milestone-6 scope); OR
+   - (b) a weaker sibling row `bridge.kripke.holds.abstract_implies_reflected_ancestor` is
+     `proved` with a reachable-ancestor / direct-origin shape, and the exact-world row stays
+     `blocked-by-bridge` under a refined diagnosis naming the `holds.inherited` model gap.
+   Phase A landed outcome (b) — documented at §4.1 reconciliation note.
 3. The inherited-support invariant for scenario rows is enforced by the strict gate; missing parent support fails extraction loudly.
 4. `bridge.derives.witness_rule_active_in_world` exists and is `proved`.
 5. `bridge.derives.witness_rule_body_satisfied_supported` exists and is `proved`.

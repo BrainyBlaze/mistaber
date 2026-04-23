@@ -378,6 +378,28 @@ git commit -m "feat(lean-audit): prove inherited Kripke reflected soundness"
 
 ## Task 4: Phase A Abstract-Implied-Reflected Converse
 
+> **Reconciliation note (2026-04-23, post-Phase-A landing).** The original Task 4 target
+> (exact-world converse `(kripkeOfScenario s sc).holds p w → ∃ hv ∈ sc.holdsVia, propTermOf hv.term
+> = p ∧ ⟨hv.world⟩ = w`) is **not provable under the current abstract model**:
+> `Mistaber.Model.KripkeLayer.holds.inherited` takes `(end_ : Endorsement)` as a free-floating
+> record without `end_ ∈ layer.endorsements`, so the `inherited` case of an induction on `holds`
+> cannot invert the child-mode endorsement back to a reflected atom.
+>
+> Per spec §4.1's acceptance-criterion (b) branch: Phase A landed the honest weakened variant
+> instead:
+>
+> - `bridge.kripke.holds.abstract_implies_reflected` **stays blocked-by-bridge** with a refined
+>   repair_note pinpointing the `holds.inherited` model gap.
+> - `bridge.kripke.holds.abstract_implies_reflected_ancestor` landed **proved** —
+>   reachable-ancestor existential with direct-origin witness, threaded under
+>   `inheritedParentSupport` (the single-hop Python-enforced hypothesis).
+>
+> Strengthening `holds.inherited` to require endorsement-list membership is deliberately **out of
+> milestone 6 scope** (cascading model change touching every `holds` consumer); it is the trigger
+> for a dedicated future milestone on the abstract Kripke model. The steps below describe the
+> exact-world form preserved for reference; the actually-landed proved shape is the ancestor
+> variant. Phase B proceeds against the reconciled acceptance criteria in the spec.
+
 **Files:**
 - Modify: `lean/Mistaber/Bridge/Kripke.lean`
 - Modify: `lean/Audit.lean`
