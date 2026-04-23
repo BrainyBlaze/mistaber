@@ -724,30 +724,88 @@ entries:
     source_form: >-
       "Every abstract `KripkeLayer.holds` judgment on the
       reconstructed Kripke layer of a scenario corresponds to a typed
-      `holds_via` atom in that scenario (direct-origin fragment)."
+      `holds_via` atom in that scenario at the EXACT witness world
+      (strong existential, same-world conclusion)."
     source_ref: docs/superpowers/specs/2026-04-21-milestone-4-typed-reflected-semantics-bridge.md
     formal_target: ""
     classes: [bridge-obligation]
     status: blocked-by-bridge
     repair_note: >-
-      REBASELINED 2026-04-22 (M5 PHASE 2). The original milestone-4
+      SPLIT 2026-04-22 (M6 PHASE A TASK 4). The original milestone-4
       blocker (propext via PropTerm-String path) was resolved by
-      milestone 5 Phase 1 for the soundness half; that cause no
-      longer applies here. The REMAINING blocker is the converse
-      reconstruction problem itself: given an abstract
-      `KripkeLayer.holds` witness on `kripkeOfScenario s sc`,
-      recover the typed `RHoldsViaAtom` in `sc.holdsVia` whose
-      `propTermOf`-image produced it. Since the structured
-      `PropTerm = {predicate, args}` mirrors `RPropTerm` exactly
-      and `propTermOf` is now a pure field copy, the injective-
-      canonicalization argument reduces to injectivity of `propTermOf`
-      itself (which is structural, not propext-dependent). The
-      open content is the REACHABLE-CLOSURE converse on the Kripke
-      layer — abstract `holds` witnesses that came via
-      `holds.inherited` don't have a unique reflected witness in
-      a scenario's `holdsVia` list without the inherited-origin
-      closure argument. Milestone-6 input alongside
-      `bridge.kripke.holds.reflected_implies_abstract_inherited`.
+      milestone 5 Phase 1. Phase A Task 4 attempted the full exact-
+      world converse and FOUND A NEW BLOCKER in the abstract model
+      itself: `Mistaber.Model.KripkeLayer.holds.inherited` takes
+      `(e : AccEdge) (end_ : Endorsement)` with
+      `e ∈ layer.graph.edges` as the only membership hypothesis on
+      the inheritance-step arguments. The endorsement record `end_`
+      is FREE-FLOATING — the constructor does not require
+      `end_ ∈ layer.endorsements`. As a consequence the `inherited`
+      case of an induction on `holds` has NO way to invert the
+      child-mode endorsement back to a reflected atom in
+      `sc.holdsVia`: that endorsement may be any record, not
+      necessarily one our lifter produced. Strengthening the
+      abstract model to require
+      `end_ ∈ layer.endorsements` in the `inherited` constructor
+      would be a Phase B scope change (touches
+      `Mistaber.Model.KripkeLayer.holds` and every downstream
+      consumer; explicitly reserved for later). For now this row
+      stays `blocked-by-bridge` under the refined diagnosis. The
+      ACHIEVABLE Phase A converse (reachable-ancestor, direct-origin
+      witness) is tracked as a separate proved row
+      `bridge.kripke.holds.abstract_implies_reflected_ancestor`
+      below — no silent weakening; the strong form survives as a
+      distinct obligation so a future model strengthening can
+      promote it without ledger drift.
+
+  - id: bridge.kripke.holds.abstract_implies_reflected_ancestor
+    source_form: >-
+      "Every abstract `KripkeLayer.holds` judgment on the Kripke
+      layer reconstructed from a scenario is witnessed by SOME typed
+      `holds_via` atom in `sc.holdsVia` with a direct origin
+      (asserted or endorsed), at a reachable-ancestor world in the
+      lifted world graph, under the single-hop inherited parent-
+      support hypothesis the Python strict gate enforces."
+    source_ref: docs/superpowers/plans/2026-04-23-milestone-6-kripke-closure-and-reflected-derivation-bridge.md
+    formal_target: Mistaber.Bridge.abstract_implies_reflected_ancestor
+    classes: [bridge-obligation]
+    status: proved
+    repair_note: >-
+      LANDED 2026-04-22 (M6 PHASE A TASK 4, weakened honest variant).
+      The plan's original Task 4 target was the EXACT-world converse
+      (⟨hv.world⟩ = w), tracked above as
+      `bridge.kripke.holds.abstract_implies_reflected`. That form
+      cannot close under the current abstract model because
+      `holds.inherited` accepts a free-floating endorsement record
+      (not required to be in `layer.endorsements`). This row is the
+      honest Phase A deliverable: existential witness at a REACHABLE
+      ancestor, restricted to DIRECT-origin rows. Shape:
+
+        (kripkeOfScenario s sc).holds p w →
+          ∃ hv ∈ sc.holdsVia,
+            propTermOf hv.term = p ∧
+            (hv.origin = .asserted ∨ hv.origin = .endorsed) ∧
+            WorldGraph.reachable (ofSnapshot s) w ⟨hv.world⟩
+
+      Proof: direct induction on `holds`. `asserted` case uses the
+      Task 4 inverse helper + `reachable.refl`. `endorsed` case splits
+      on `end_.mode`: `"endorse_direct"` uses the direct inverse
+      helper + refl; `"endorse_inherit"` uses the inherited inverse
+      helper to recover an `.inherited src`-origin hv at w, then
+      `inheritedParentSupport` (threaded as a hypothesis, mirroring
+      Task 3) supplies the direct-origin parent + edge for a
+      reachable-step witness. The `inherited` constructor uses the
+      induction hypothesis on the parent and prepends
+      `reachable.step` via the constructor's edge. Axiom-free: every
+      helper reports "does not depend on any axioms" under
+      `#print axioms`; the literal-string inequality
+      `"endorse_direct" ≠ "endorse_inherit"` is discharged via
+      ground-`by decide`, also axiom-free.
+
+      Scope note: existential only; no origin uniqueness; no solver
+      correctness. The exact-world strong form and a transitive
+      inherited chain remain open as separately tracked ledger
+      obligations.
 
   - id: bridge.rules.activation_decidable
     source_form: >-
