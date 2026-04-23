@@ -68,6 +68,14 @@ _ATOM_PREFIX_SAFEK = "safek("
 _ATOM_PREFIX_POLICY = "policy("
 _ATOM_PREFIX_MADREGA_OF_SAFEK = "madrega_of_safek("
 _ATOM_PREFIX_UNRESOLVED_SAFEK = "unresolved_safek("
+# M7 Phase 7A: universal-producer body-witness antecedents.
+# `active_in_world/2` is live on the pinned catalog (mistaber analyze
+# emits ~266 entries per scenario); `rule_conditions_met/1` is
+# dormant (consumer-only in today's ontology). Both are captured
+# unconditionally so a future catalog that exercises the universal
+# `priorities.lp:18` producer path has its evidence channel ready.
+_ATOM_PREFIX_ACTIVE_IN_WORLD = "active_in_world("
+_ATOM_PREFIX_RULE_CONDITIONS_MET = "rule_conditions_met("
 
 _HLL_DIRECTIVE_RE = re.compile(r"^\s*@")
 _ASP_COMMENT_RE = re.compile(r"^\s*%")
@@ -91,6 +99,10 @@ class ScenarioResult:
     policy: list[str] = dataclasses.field(default_factory=list)
     madrega_of_safek: list[str] = dataclasses.field(default_factory=list)
     unresolved_safek: list[str] = dataclasses.field(default_factory=list)
+    # M7 Phase 7A: universal-producer body-witness antecedent buckets.
+    # Appended after the M6 triple for JSON-determinism stability.
+    active_in_world: list[str] = dataclasses.field(default_factory=list)
+    rule_conditions_met: list[str] = dataclasses.field(default_factory=list)
     error_kind: str = ""
     error_message: str = ""
 
@@ -165,6 +177,12 @@ def _filter_atoms(atoms: list[str]) -> dict[str, list[str]]:
     Prefix-matching ordering is load-bearing: `madrega_of_safek(`
     must be checked BEFORE the naked `safek(` prefix so those atoms
     don't fall into the safek bucket.
+
+    M7 Phase 7A: added `active_in_world` and `rule_conditions_met`
+    buckets for the universal-producer body-witness arm. On today's
+    catalog `rule_conditions_met/1` is consumer-only (empty), but the
+    bucket is reserved so any future catalog that emits the predicate
+    feeds the `.activeRuleConditions` witness path without re-plumbing.
     """
     buckets: dict[str, list[str]] = {
         "holds": [],
@@ -174,6 +192,8 @@ def _filter_atoms(atoms: list[str]) -> dict[str, list[str]]:
         "policy": [],
         "madrega_of_safek": [],
         "unresolved_safek": [],
+        "active_in_world": [],
+        "rule_conditions_met": [],
     }
     for a in atoms:
         if a.startswith(_ATOM_PREFIX_HOLDS_VIA):
@@ -191,6 +211,10 @@ def _filter_atoms(atoms: list[str]) -> dict[str, list[str]]:
             buckets["safek"].append(a)
         elif a.startswith(_ATOM_PREFIX_POLICY):
             buckets["policy"].append(a)
+        elif a.startswith(_ATOM_PREFIX_ACTIVE_IN_WORLD):
+            buckets["active_in_world"].append(a)
+        elif a.startswith(_ATOM_PREFIX_RULE_CONDITIONS_MET):
+            buckets["rule_conditions_met"].append(a)
     for k in buckets:
         buckets[k].sort()
     return buckets
@@ -221,6 +245,8 @@ def ground_one(spec: ScenarioSpec, exe: str | None = None) -> ScenarioResult:
             policy=[],
             madrega_of_safek=[],
             unresolved_safek=[],
+            active_in_world=[],
+            rule_conditions_met=[],
             error_kind=kind,
             error_message=msg[:500],
         )
@@ -299,6 +325,8 @@ def ground_one(spec: ScenarioSpec, exe: str | None = None) -> ScenarioResult:
         policy=buckets["policy"],
         madrega_of_safek=buckets["madrega_of_safek"],
         unresolved_safek=buckets["unresolved_safek"],
+        active_in_world=buckets["active_in_world"],
+        rule_conditions_met=buckets["rule_conditions_met"],
     )
 
 
@@ -325,6 +353,11 @@ def to_dict(r: ScenarioResult) -> dict:
     `unresolved_safek` body-witness antecedent buckets are emitted
     alongside the four scenario-level predicate classes. They are
     always present (possibly empty) on every row for schema stability.
+
+    M7 Phase 7A: `active_in_world` and `rule_conditions_met` are
+    appended for the universal-producer body-witness arm. Schema
+    stability is preserved — older consumers that only know the
+    four scenario-level classes still see a superset of the M6 shape.
     """
     return {
         "id": r.id,
@@ -339,6 +372,8 @@ def to_dict(r: ScenarioResult) -> dict:
         "policy": list(r.policy),
         "madrega_of_safek": list(r.madrega_of_safek),
         "unresolved_safek": list(r.unresolved_safek),
+        "active_in_world": list(r.active_in_world),
+        "rule_conditions_met": list(r.rule_conditions_met),
         "error_kind": r.error_kind,
         "error_message": r.error_message,
     }

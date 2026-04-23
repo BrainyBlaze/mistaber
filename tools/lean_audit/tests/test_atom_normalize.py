@@ -29,6 +29,8 @@ def _call(
     policy: list[str] | None = None,
     madrega_of_safek: list[str] | None = None,
     unresolved_safek: list[str] | None = None,
+    active_in_world: list[str] | None = None,
+    rule_conditions_met: list[str] | None = None,
 ) -> dict:
     return normalize_scenario(
         scenario_id=scenario_id,
@@ -42,6 +44,8 @@ def _call(
         raw_policy=policy or [],
         raw_madrega_of_safek=madrega_of_safek or [],
         raw_unresolved_safek=unresolved_safek or [],
+        raw_active_in_world=active_in_world or [],
+        raw_rule_conditions_met=rule_conditions_met or [],
     )
 
 
@@ -131,7 +135,7 @@ def test_holds_via_unknown_origin_routes_to_unsupported() -> None:
 # --- derives/2 + witness-rule join -------------------------------------------
 
 
-def test_derives_accepted_when_rule_has_scope_in_world() -> None:
+def test_derives_accepted_when_rule_has_scope_and_active_rule_witness() -> None:
     """Milestone 5 Phase 5: the rule must also carry a structured head
     matching the atom's (predicate, args) under uppercase-variable
     unification. The reflected `derives(W, forbidden(Act,F,Ctx))`
@@ -139,9 +143,12 @@ def test_derives_accepted_when_rule_has_scope_in_world() -> None:
     with is_variable=True]}` which matches any concrete
     `forbidden(*, *, *)` atom.
 
-    Milestone 5 Phase 5 reconciliation (2026-04-22): args are tagged
-    dicts, not raw strings. Fixtures updated to emit the shape the
-    extractor emits in production.
+    Milestone 7 Phase 7A (2026-04-23): the M6 `.absent` fallback is
+    retired. A non-safek producer row must supply scenario atoms
+    `active_in_world(rule, world)` AND `rule_conditions_met(rule)` to
+    land the `.activeRuleConditions` witness. Without both, the row
+    routes to `normalization_unsupported` with reason
+    `"no-active-rule-witness"`.
     """
     rules = [
         {
@@ -159,18 +166,26 @@ def test_derives_accepted_when_rule_has_scope_in_world() -> None:
     scopes = [{"rule": "r_bb_beheima_achiila", "world": "mechaber"}]
     r = _call(
         derives=["derives(mechaber,forbidden(achiila,m1,bb_ctx))"],
+        active_in_world=["active_in_world(r_bb_beheima_achiila,mechaber)"],
+        rule_conditions_met=["rule_conditions_met(r_bb_beheima_achiila)"],
         rules=rules,
         scopes=scopes,
     )
-    # M6 Phase B: accepted rows now carry a `body_witness` — for
-    # non-safek-doraita producers the witness is `.absent` by default.
+    # M7 Phase 7A: accepted non-safek rows now carry a typed
+    # `.activeRuleConditions` body-witness (replaces the retired
+    # `.absent` placeholder).
     assert r["derives_typed"] == [
         {
             "world": "mechaber",
             "predicate": "forbidden",
             "args": ["achiila", "m1", "bb_ctx"],
             "witness_rule": "r_bb_beheima_achiila",
-            "body_witness": {"kind": "absent", "rule": "r_bb_beheima_achiila"},
+            "body_witness": {
+                "kind": "active_rule_conditions",
+                "rule": "r_bb_beheima_achiila",
+                "world": "mechaber",
+                "conditions_met_flag": True,
+            },
         }
     ]
     assert r["normalization_counts"]["derives"] == {
@@ -244,7 +259,12 @@ def test_derives_grammar_violation_routes_to_unsupported() -> None:
 def test_derives_witness_rule_always_present_on_accepted_row() -> None:
     """The F3 contract: every accepted typed derives row has a
     non-empty `witness_rule`. This is the Lean-side precondition for
-    `paper.sec5.soundness.derives_has_active_rule`."""
+    `paper.sec5.soundness.derives_has_active_rule`.
+
+    M7 Phase 7A: non-safek producers now require
+    `active_in_world(rule, world)` + `rule_conditions_met(rule)` as
+    body-witness evidence — without both, the row routes to
+    unsupported with reason `no-active-rule-witness`."""
     # Milestone 5 Phase 5: both candidate rules must carry matching
     # heads for the head-match contract to accept them.
     _var_xyz = [
@@ -253,15 +273,21 @@ def test_derives_witness_rule_always_present_on_accepted_row() -> None:
         {"value": "Z", "is_variable": True},
     ]
     rules = [
-        {"id": "rA", "head": {"predicate": "forbidden", "args": _var_xyz}},
-        {"id": "rB", "head": {"predicate": "forbidden", "args": _var_xyz}},
+        {"id": "r_a", "head": {"predicate": "forbidden", "args": _var_xyz}},
+        {"id": "r_b", "head": {"predicate": "forbidden", "args": _var_xyz}},
     ]
     scopes = [
-        {"rule": "rA", "world": "mechaber"},
-        {"rule": "rB", "world": "mechaber"},
+        {"rule": "r_a", "world": "mechaber"},
+        {"rule": "r_b", "world": "mechaber"},
     ]
+    # `r_a` is the deterministic lex-smallest pick — supply its
+    # active-rule evidence to satisfy the new universal-producer
+    # body-witness arm. Rule IDs must match the `_IDENT` grammar
+    # (lowercase only) so the raw-atom regexes parse them.
     r = _call(
         derives=["derives(mechaber,forbidden(a,b,c))"],
+        active_in_world=["active_in_world(r_a,mechaber)"],
+        rule_conditions_met=["rule_conditions_met(r_a)"],
         rules=rules,
         scopes=scopes,
     )
@@ -274,26 +300,44 @@ def test_derives_witness_rule_always_present_on_accepted_row() -> None:
 
 def test_derives_witness_rule_is_deterministic() -> None:
     """Multiple candidate rules — the normalizer must pick
-    deterministically so the snapshot hash stays stable."""
+    deterministically so the snapshot hash stays stable.
+
+    M7 Phase 7A: supply active-rule witness evidence for the
+    deterministic lex-smallest pick `rA` so the universal-producer
+    arm accepts the row."""
     _var_xyz = [
         {"value": "X", "is_variable": True},
         {"value": "Y", "is_variable": True},
         {"value": "Z", "is_variable": True},
     ]
     rules = [
-        {"id": "rZ", "head": {"predicate": "forbidden", "args": _var_xyz}},
-        {"id": "rA", "head": {"predicate": "forbidden", "args": _var_xyz}},
-        {"id": "rM", "head": {"predicate": "forbidden", "args": _var_xyz}},
+        {"id": "r_z", "head": {"predicate": "forbidden", "args": _var_xyz}},
+        {"id": "r_a", "head": {"predicate": "forbidden", "args": _var_xyz}},
+        {"id": "r_m", "head": {"predicate": "forbidden", "args": _var_xyz}},
     ]
     scopes = [
-        {"rule": "rZ", "world": "mechaber"},
-        {"rule": "rA", "world": "mechaber"},
-        {"rule": "rM", "world": "mechaber"},
+        {"rule": "r_z", "world": "mechaber"},
+        {"rule": "r_a", "world": "mechaber"},
+        {"rule": "r_m", "world": "mechaber"},
     ]
-    r1 = _call(derives=["derives(mechaber,forbidden(a,b,c))"], rules=rules, scopes=scopes)
-    r2 = _call(derives=["derives(mechaber,forbidden(a,b,c))"], rules=rules, scopes=scopes)
-    assert r1["derives_typed"][0]["witness_rule"] == "rA"
-    assert r2["derives_typed"][0]["witness_rule"] == "rA"
+    active_kwargs = dict(
+        active_in_world=["active_in_world(r_a,mechaber)"],
+        rule_conditions_met=["rule_conditions_met(r_a)"],
+    )
+    r1 = _call(
+        derives=["derives(mechaber,forbidden(a,b,c))"],
+        rules=rules,
+        scopes=scopes,
+        **active_kwargs,
+    )
+    r2 = _call(
+        derives=["derives(mechaber,forbidden(a,b,c))"],
+        rules=rules,
+        scopes=scopes,
+        **active_kwargs,
+    )
+    assert r1["derives_typed"][0]["witness_rule"] == "r_a"
+    assert r2["derives_typed"][0]["witness_rule"] == "r_a"
 
 
 # --- milestone 5 phase 5 P5-A head-match regression contract ---------------
@@ -504,42 +548,109 @@ def test_derives_safek_doraita_routes_to_unsupported_without_madrega() -> None:
     )
 
 
-def test_derives_unknown_producer_rule_accepts_with_absent_body_witness() -> None:
-    """M6 Phase B Task 6: when the witness rule is NOT
-    `r_safek_doraita_chumra_derives`, the normalizer has no
-    body-witness shape to attach. Forward-compatibility path: accept
-    the row with `body_witness = {"kind": "absent", "rule": <id>}`.
-
-    Rationale: today's live catalog only contains the
-    `safek_doraita_chumra` producer, so this branch is not exercised
-    by any snapshot row in production. But the Python schema must
-    remain consistent for synthetic / fixture rows, and the Lean
-    `RDeriveBodyWitness` inductive carries an `.absent` constructor
-    (Task 7) so the decoder closes honestly on future producers."""
+def test_universal_producer_row_gets_active_rule_witness() -> None:
+    """M7 Phase 7A Task 7A.2 Step 7A.2.1: a derives atom whose producer
+    is not `r_safek_doraita_chumra_derives` but IS active in the
+    scenario's world (both `active_in_world(rule, world)` and
+    `rule_conditions_met(rule)` present in the scenario atoms) must
+    get an `.activeRuleConditions` body-witness — NOT `.absent`
+    (retired in M7) and NOT routed to unsupported."""
     rules = [
         {
-            "id": "r_mystery_derives_rule",
+            "id": "r_bb_beheima_achiila",
             "head": {
                 "predicate": "forbidden",
                 "args": [
-                    {"value": "X", "is_variable": True},
-                    {"value": "Y", "is_variable": True},
-                    {"value": "Z", "is_variable": True},
+                    {"value": "Act", "is_variable": True},
+                    {"value": "F", "is_variable": True},
+                    {"value": "Ctx", "is_variable": True},
                 ],
             },
         }
     ]
-    scopes = [{"rule": "r_mystery_derives_rule", "world": "mechaber"}]
+    scopes = [{"rule": "r_bb_beheima_achiila", "world": "mechaber"}]
     r = _call(
         derives=["derives(mechaber,forbidden(achiila,mystery_food,ctx_normal))"],
+        active_in_world=["active_in_world(r_bb_beheima_achiila,mechaber)"],
+        rule_conditions_met=["rule_conditions_met(r_bb_beheima_achiila)"],
         rules=rules,
         scopes=scopes,
     )
     assert len(r["derives_typed"]) == 1
-    assert r["derives_typed"][0]["body_witness"] == {
-        "kind": "absent",
-        "rule": "r_mystery_derives_rule",
+    bw = r["derives_typed"][0]["body_witness"]
+    assert bw == {
+        "kind": "active_rule_conditions",
+        "rule": "r_bb_beheima_achiila",
+        "world": "mechaber",
+        "conditions_met_flag": True,
     }
+
+
+def test_universal_producer_without_active_witness_routes_to_unsupported() -> None:
+    """M7 Phase 7A Task 7A.2 Step 7A.2.1: a derives atom whose producer
+    is not safek AND lacks either `active_in_world(rule, world)` or
+    `rule_conditions_met(rule)` must NOT land with `.absent` (retired
+    in M7); it routes to `normalization_unsupported` with reason
+    `"no-active-rule-witness"`."""
+    rules = [
+        {
+            "id": "r_bb_beheima_achiila",
+            "head": {
+                "predicate": "forbidden",
+                "args": [
+                    {"value": "Act", "is_variable": True},
+                    {"value": "F", "is_variable": True},
+                    {"value": "Ctx", "is_variable": True},
+                ],
+            },
+        }
+    ]
+    scopes = [{"rule": "r_bb_beheima_achiila", "world": "mechaber"}]
+    r = _call(
+        derives=["derives(mechaber,forbidden(achiila,mystery_food,ctx_normal))"],
+        # Neither `active_in_world` nor `rule_conditions_met` are
+        # present — the row must be rejected under the new contract.
+        rules=rules,
+        scopes=scopes,
+    )
+    assert r["derives_typed"] == []
+    assert r["normalization_counts"]["derives"] == {
+        "raw": 1,
+        "typed": 0,
+        "unsupported": 1,
+    }
+    assert any(u["reason"] == "no-active-rule-witness" for u in r["normalization_unsupported"])
+
+
+def test_universal_producer_without_conditions_met_routes_to_unsupported() -> None:
+    """M7 Phase 7A Task 7A.2 Step 7A.2.1: `active_in_world(rule, world)`
+    alone is not enough — the universal producer family's body includes
+    `rule_conditions_met(rule)` as an antecedent, so its absence on a
+    scenario that otherwise carries `active_in_world` must still route
+    to `no-active-rule-witness`."""
+    rules = [
+        {
+            "id": "r_bb_beheima_achiila",
+            "head": {
+                "predicate": "forbidden",
+                "args": [
+                    {"value": "Act", "is_variable": True},
+                    {"value": "F", "is_variable": True},
+                    {"value": "Ctx", "is_variable": True},
+                ],
+            },
+        }
+    ]
+    scopes = [{"rule": "r_bb_beheima_achiila", "world": "mechaber"}]
+    r = _call(
+        derives=["derives(mechaber,forbidden(achiila,mystery_food,ctx_normal))"],
+        active_in_world=["active_in_world(r_bb_beheima_achiila,mechaber)"],
+        # rule_conditions_met deliberately absent
+        rules=rules,
+        scopes=scopes,
+    )
+    assert r["derives_typed"] == []
+    assert any(u["reason"] == "no-active-rule-witness" for u in r["normalization_unsupported"])
 
 
 def test_derives_safek_doraita_antecedents_must_match_atom_args() -> None:

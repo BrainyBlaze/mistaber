@@ -565,6 +565,12 @@ def build_snapshot(*, ground: bool = True) -> dict[str, Any]:
             raw_policy=sc.get("policy", []),
             raw_madrega_of_safek=sc.get("madrega_of_safek", []),
             raw_unresolved_safek=sc.get("unresolved_safek", []),
+            # M7 Phase 7A: universal-producer body-witness evidence
+            # channel — `active_in_world/2` + `rule_conditions_met/1`
+            # on the scenario atoms feed the `.activeRuleConditions`
+            # arm in `_normalize_derives`.
+            raw_active_in_world=sc.get("active_in_world", []),
+            raw_rule_conditions_met=sc.get("rule_conditions_met", []),
         )
         sc.update(typed)
 
