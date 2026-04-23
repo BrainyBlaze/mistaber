@@ -3,146 +3,237 @@
 This directory is the machine-checked audit spine described in
 [`docs/superpowers/specs/2026-04-21-lean-formalization-and-validation-design.md`](../docs/superpowers/specs/2026-04-21-lean-formalization-and-validation-design.md).
 
-The spine is **not** a cosmetic Lean port of the paper. It exists to:
+The spine is not a cosmetic Lean port of the paper. It exists to:
 
-1. formalize a *corrected* mathematical model of Mistaber's semantics,
+1. formalize a corrected mathematical model of Mistaber's semantics,
 2. reflect real repository artifacts into Lean via a normalized snapshot,
 3. check bridges between the abstract and reflected models,
 4. classify every in-scope published / implemented claim in a durable
    ledger, and
 5. surface theory problems rather than hiding them.
 
+## Current state
+
+Post-milestone-6, the live audit on `main` reports:
+
+- `proved = 33`
+- `refuted = 7`
+- `blocked-by-bridge = 11`
+- `artifact-mismatch = 4`
+- `deferred = 2`
+- `underspecified = 0`
+- Lean-seeded proved rows = `32`
+- proved rows with non-empty `axiomsUsed` = `0`
+
+These numbers come from generated artifacts under `lean/audit/`, not
+from hand-maintained README prose. The milestone-6 closeout is
+documented in
+[`docs/superpowers/specs/2026-04-23-milestone-6-evidence.md`](../docs/superpowers/specs/2026-04-23-milestone-6-evidence.md).
+
 ## Layout
 
-```
+```text
 lean/
 ├── lakefile.toml                     # lake build config, stdlib-only
 ├── lean-toolchain                    # pinned Lean toolchain
 ├── Mistaber.lean                     # top-level library root
 ├── Mistaber/
-│   ├── Model/                        # abstract Lean model (§5 of spec)
-│   │   ├── WorldGraph.lean
-│   │   ├── Kripke.lean               # holds — proposition inheritance
-│   │   ├── Rules.lean                # activeInWorld — rule visibility
-│   │   ├── Derivation.lean           # derives — conclusion production
-│   │   ├── Provenance.lean           # makor / madrega layers
-│   │   ├── Safek.lean                # uncertainty layer
-│   │   └── Policy.lean               # policy resolution
-│   ├── Claims/
-│   │   ├── Status.lean               # ProofStatus enum + ledger schema
-│   │   └── Ledger.lean               # Lean view of ledger.yaml
-│   ├── Reflected/
-│   │   ├── Snapshot.lean             # reflected data model
-│   │   └── Loader.lean               # JSON → reflected model
-│   ├── Bridge/
+│   ├── Model/                        # abstract Lean model
 │   │   ├── WorldGraph.lean
 │   │   ├── Kripke.lean
 │   │   ├── Rules.lean
-│   │   └── Safek.lean
+│   │   ├── Derivation.lean
+│   │   ├── Provenance.lean
+│   │   ├── Safek.lean
+│   │   └── Policy.lean
+│   ├── Claims/
+│   │   ├── Status.lean
+│   │   └── Ledger.lean
+│   ├── Reflected/
+│   │   ├── Atom.lean
+│   │   ├── Snapshot.lean
+│   │   └── Loader.lean
+│   ├── Bridge/
+│   │   ├── WorldGraph.lean
+│   │   ├── Grounded.lean
+│   │   ├── Kripke.lean
+│   │   ├── Rules.lean
+│   │   ├── Derivation.lean
+│   │   ├── Safek.lean
+│   │   └── Scenarios.lean
 │   └── Report/
-│       └── Emit.lean                 # lean-side audit summary emitter
-├── Audit.lean                        # `lake exe MistaberAudit` entry point
+│       └── Emit.lean
+├── Audit.lean                        # `lake exe MistaberAudit`
 ├── claims/
 │   └── ledger.yaml                   # claim ledger (source of truth)
 ├── snapshot/
 │   └── snapshot.json                 # generated deterministic snapshot
 └── audit/
-    └── report.{json,md}              # generated audit reports
+    ├── lean_summary.json             # Lean-side audit rows + axioms used
+    └── report.{json,md}              # merged ledger/report artifacts
 ```
 
-## Non-negotiables (from the spec)
-
-These are enforced by the build or by `scripts/audit_axioms.sh`:
+## Non-negotiables
 
 1. **No semantic collapsing.** `Holds`, `ActiveInWorld`, `Derives`, and
-   `Safek` are distinct Lean types, not type synonyms. A claim that tries
-   to prove one from another without the appropriate bridge will not
-   type-check.
-2. **No fabricated theorem statements.** Every Lean declaration has a
-   corresponding ledger entry whose `source_form` is the original paper /
-   doc / code wording and whose `formal_target` is the Lean declaration
-   name. Claims with no `source_form` are rejected by the ledger linter.
-3. **No silent weakening.** If a claim's `formal_target` differs from its
-   `source_form`, the entry must carry a `repair_note` explaining the
-   change.
-4. **No hidden trust.** Any theorem proved with `sorry` has ledger status
-   `blocked-by-bridge`, `underspecified`, or `deferred` — *not* `proved`.
-   `lake env lean --run Audit.lean` walks `Lean.getAxioms` on every
-   `proved` target and fails if `sorryAx` is reachable.
-5. **No raw ASP parsing inside Lean.** The reflected model only consumes
-   the normalized JSON snapshot produced by `tools/lean_audit/extract_snapshot.py`.
+   `Safek` are distinct Lean types, not aliases.
+2. **No fabricated theorem statements.** Every Lean target used by the
+   audit has a ledger entry naming the original claim text and the Lean
+   declaration it maps to.
+3. **No silent weakening.** If a formal target is narrower than the
+   original paper / doc / code claim, the ledger entry must carry a
+   repair note explaining the split or narrowing.
+4. **No hidden trust.** `proved` rows may not depend on `sorryAx`; the
+   audit walks axiom dependencies for every proved target.
+5. **No raw ASP parsing inside Lean.** Lean consumes only the normalized
+   JSON snapshot produced by `tools/lean_audit/*`.
+6. **Zero-axiom policy stays explicit.** `trustedKernelAxioms := []`
+   remains the working policy until changed by an explicit governance
+   decision and reflected in the audit.
 
 ## Building and running the audit
 
 ```bash
-cd lean && lake build                                 # compile model + bridges
-python ../tools/lean_audit/extract_snapshot.py        # regen snapshot.json
-cd lean && lake exe MistaberAudit                     # emit audit/report.json
-python ../tools/lean_audit/generate_report.py         # merge ledger → report.md
+cd lean && lake build
+python ../tools/lean_audit/extract_snapshot.py
+cd lean && lake exe MistaberAudit
+python ../tools/lean_audit/generate_report.py --strict
+python -m pytest ../tools/lean_audit/tests/ -q
 ```
 
-The audit is deterministic: the same repo state plus the same ledger must
-produce byte-identical snapshot + report artifacts, modulo the commit SHA
-recorded at the top.
+The audit is deterministic: the same repo state plus the same ledger
+must produce byte-identical snapshot + report artifacts, modulo recorded
+commit metadata.
 
-## Milestone 3 results
+## Milestone Roadmap
 
-Milestone 3 completes the initial audit program described in the design
-doc: the spine is live, the world-graph bridge is discharged, the
-scenario catalog is pinned and strict-gated, the remaining paper claims
-have been either repaired into honest subclaims or retired as refuted
-composites, and the zero-axiom contract is enforced mechanically.
+The roadmap below is historical + future. Milestones `1–6` are shipped
+on `main`; milestones `7–13` are the current completion program needed
+to close all remaining semantic, runtime, and paper-level gaps.
 
-At the milestone-3 completion point, the generated audit artifacts report:
+### Milestones 1–6 (shipped)
 
-- snapshot counts: `worlds=9`, `edges=9`, `scenarios=7`,
-  `makor=154`, `madrega=31`, `unsupported=60`
-- audit status tally: `proved=21`, `refuted=4`,
-  `blocked-by-bridge=13`, `artifact-mismatch=3`, `deferred=2`,
-  `underspecified=0`
-- Lean-seeded proved rows: `20`
-- proved rows with non-empty `axioms_used`: `0`
+**Milestone 1 — Audit spine and claim ledger**
+- Goal: establish the Lean project, YAML ledger, abstract four-way type
+  split, and deterministic audit/report pipeline.
+- Scope: abstract model skeleton, reflected snapshot loader, first
+  ledger rows, report generation.
+- Outcome: the project gained a machine-checked claim inventory instead
+  of hand-wavy proof status prose.
 
-These numbers come from the generated artifacts under `lean/audit/` and
-`lean/snapshot/`, not from hand-maintained README prose.
+**Milestone 2 — Grounded reflection and strict snapshot contracts**
+- Goal: reflect repository artifacts honestly, especially grounded
+  clingo output, and fail loudly on unsupported shapes.
+- Scope: deterministic snapshot extraction, grounded atoms, unsupported
+  bucket, scenario catalog, strict gate foundations.
+- Outcome: the audit moved from mock reflection to real repository-fed
+  reflection.
 
-## What Milestone 3 established
+**Milestone 3 — Worldgraph closure and zero-axiom audit enforcement**
+- Goal: discharge the worldgraph bridge and make the zero-axiom policy
+  mechanically enforceable.
+- Scope: level-assignment descent witness, acyclicity bridge, axiom walk,
+  first major paper-claim reconciliation.
+- Outcome: the audit path reached zero `sorry`, and proved rows were
+  checked for `axiomsUsed = []`.
 
-The important result is not just "more rows moved to proved". The spine
-now has the following properties:
+**Milestone 4 — Typed reflected semantics over pinned scenarios**
+- Goal: move from raw-string scenario atoms to typed reflected atoms for
+  `holds`, `holds_via`, `derives`, and `safek`.
+- Scope: typed scenario normalization, scenario strict gates, typed
+  loaders, first reflected semantic bridge rows.
+- Outcome: the pinned scenario catalog became a serious semantic input,
+  not just a string dump.
 
-1. The codebase contains zero remaining `sorry` terms in the audit path.
-2. Every `proved` Lean target is checked for axioms by
-   `lake exe MistaberAudit`, and proved rows must report
-   `axioms_used: []`.
-3. The extracted world graph carries a concrete `level_assignment`, and
-   the strict gate checks the descent invariant against every snapshot
-   edge before the bridge is accepted.
-4. The scenario catalog is pinned and strict-gated for completeness,
-   determinism, and failure reporting.
-5. The paper-level underspecified rows were driven to `0` by either
-   proving honest repaired subclaims or retiring composite overclaims as
-   `refuted`.
+**Milestone 5 — Zero-axiom bridge closure on the direct/supported fragment**
+- Goal: eliminate the earlier `propext` pressure and close the direct /
+  supported bridge rows honestly.
+- Scope: structured `PropTerm`, head unification via tagged args,
+  supported-fragment derivation bridge foundations, stricter report
+  contracts.
+- Outcome: the bridge surface expanded substantially while preserving
+  `trustedKernelAxioms := []`.
 
-Concretely, milestone 3 discharged:
+**Milestone 6 — Kripke inherited closure and reflected derivation support**
+- Goal: close the inherited Kripke soundness gap, repair the abstract
+  derivation model for variable-headed rules, and resolve derives/safek
+  paper claims honestly via row splits.
+- Scope: inherited single-hop soundness, weaker ancestor converse,
+  typed derives body witnesses, support composition, supported-fragment
+  derives soundness, extensional safek successor, retirement of the
+  legacy activation placeholder.
+- Outcome: the audit now proves the supported reflected fragment
+  honestly, with explicit non-promotions where the universal statements
+  still outrun the semantics.
 
-- the world-graph acyclicity bridge,
-- the zero-axiom audit walk,
-- the grounded active-in-world bridge,
-- the scenario-grounded reflection spine,
-- and the final reconciliation pass over paper claims in section 5.
+### Milestones 7–13 (planned)
 
-## What remains blocked
+**Milestone 7 — Universal semantics bridge and first runtime-completeness layer**
+- Goal: broaden the current supported-fragment bridge into a universal
+  semantic/runtime bridge with explicit subphases `7A–7D`.
+- Scope:
+  - `7A` universal derivation semantics
+  - `7B` universal safek closure
+  - `7C` provenance bridge
+  - `7D` first runtime-completeness layer
+- Unlocks: promotion of universal derives/safek/provenance rows and the
+  first honest scenario-level completeness claims.
+- Spec: [2026-04-23-milestone-7-universal-semantics-provenance-and-first-runtime-completeness-layer.md](../docs/superpowers/specs/2026-04-23-milestone-7-universal-semantics-provenance-and-first-runtime-completeness-layer.md)
 
-The remaining `blocked-by-bridge` rows are no longer audit-plumbing work.
-They are the real semantic bridge tasks left after milestone 3:
+**Milestone 8 — Abstract Kripke model repair**
+- Goal: repair `KripkeLayer.holds.inherited` so inherited witnesses are
+  tied to actual layer endorsements.
+- Scope: exact-world converse, transitive inherited closure, downstream
+  proof updates caused by the model strengthening.
+- Unlocks: promotion of `bridge.kripke.holds.abstract_implies_reflected`
+  and removal of the main abstract-model blocker left after milestone 6.
 
-- typed reflected semantics for `holds`, `holds_via`, `derives`, and
-  `safek` over the pinned scenario catalog,
-- the reflected-to-abstract Kripke bridge for scenario atoms,
-- the reflected `derives` witness bridge,
-- and the solver-correctness / completeness / confluence claims that are
-  intentionally out of scope for the current tree.
+**Milestone 9 — Runtime completeness and solver correspondence**
+- Goal: prove that the runtime/grounded layer is complete for the
+  targeted semantic fragment, not merely sound or preimage-related.
+- Scope: reachable activation completeness, grounded accessibility
+  agreement, stronger reflected-scenario completeness, solver
+  correspondence boundaries.
+- Unlocks: the runtime side of end-to-end semantics.
 
-That next step is specified in
-[`docs/superpowers/specs/2026-04-21-milestone-4-typed-reflected-semantics-bridge.md`](../docs/superpowers/specs/2026-04-21-milestone-4-typed-reflected-semantics-bridge.md).
+**Milestone 10 — Confluence and whole-paper theorem repair**
+- Goal: rewrite the paper's remaining overly broad theorem statements
+  into the actual theorem family supported by the formalization.
+- Scope: confluence decomposition, paper soundness/completeness wording,
+  final replacement of stale composite theorem formulations.
+- Unlocks: a paper whose theorem section matches the formal model rather
+  than pre-formal intuition.
+
+**Milestone 11 — Reflection fidelity and artifact-mismatch elimination**
+- Goal: eliminate remaining artifact-mismatch trust boundaries.
+- Scope: roundtrip-faithfulness, rule-shaped artifact fidelity,
+  reflection-channel agreement, stricter loader/extractor symmetry.
+- Unlocks: smaller trusted base between runtime artifacts and Lean.
+
+**Milestone 12 — Complexity metatheory**
+- Goal: resolve the deferred complexity claims.
+- Scope: termination, decidability, and any fragment-bounded complexity
+  statements that survive paper repair.
+- Unlocks: closure of the currently deferred thesis-level claims.
+
+**Milestone 13 — Final paper/codebase reconciliation and audit freeze**
+- Goal: align the paper, codebase, ledger, and Lean audit into one final
+  coherent semantics package.
+- Scope: remove stale claims, finalize repaired theorem naming, close the
+  last review-facing gaps, regenerate final evidence artifacts.
+- Unlocks: the project’s “finished semantics” state: no stale paper
+  claims, no silent bridge gaps, and a final audit snapshot that matches
+  the shipped code and thesis text.
+
+## Reading order
+
+If you are orienting yourself now, the useful order is:
+
+1. the main design doc:
+   [`2026-04-21-lean-formalization-and-validation-design.md`](../docs/superpowers/specs/2026-04-21-lean-formalization-and-validation-design.md)
+2. milestone evidence docs for the shipped bridge work:
+   - [`2026-04-22-milestone-4-evidence.md`](../docs/superpowers/specs/2026-04-22-milestone-4-evidence.md)
+   - [`2026-04-22-milestone-5-evidence.md`](../docs/superpowers/specs/2026-04-22-milestone-5-evidence.md)
+   - [`2026-04-23-milestone-6-evidence.md`](../docs/superpowers/specs/2026-04-23-milestone-6-evidence.md)
+3. the next planned milestone spec:
+   [`2026-04-23-milestone-7-universal-semantics-provenance-and-first-runtime-completeness-layer.md`](../docs/superpowers/specs/2026-04-23-milestone-7-universal-semantics-provenance-and-first-runtime-completeness-layer.md)
