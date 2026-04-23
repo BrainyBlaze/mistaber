@@ -84,12 +84,21 @@ def assertionsOfHoldsVia : List RHoldsViaAtom → List Assertion
     | .endorsed     => assertionsOfHoldsVia as
     | .inherited _  => assertionsOfHoldsVia as
 
-/-- Analogous for `endorsed`-origin atoms. Mode is tagged
-`"endorse_direct"` to keep the abstract-layer record distinguishable
-from the `"endorse_inherit"` endorsements that license the
-`inherited` constructor (milestone 5 territory). Same explicit-arm
-discipline as `assertionsOfHoldsVia` to keep the function
-axiom-free. -/
+/-- Endorsements induced by a typed `holds_via` list.
+
+Milestone 4: only `.endorsed`-origin atoms contributed endorsements,
+tagged `"endorse_direct"`, and the `.inherited` arm dropped the atom.
+Milestone 6 Phase A (Task 2) extends the function so `.inherited`
+atoms also contribute an endorsement, tagged `"endorse_inherit"`, at
+the CHILD world (`a.world`). Rationale: the abstract
+`KripkeLayer.holds.inherited` constructor consumes an endorsement
+record whose `world = child`, `prop = p`, `mode = "endorse_inherit"`;
+emitting one here lets the inherited-soundness theorem supply that
+record directly from the scenario's reflected data instead of having
+to synthesize it out of thin air.
+
+Same explicit-arm discipline as `assertionsOfHoldsVia` — no wildcard
+matching — to keep the function axiom-free under `#print axioms`. -/
 def endorsementsOfHoldsVia : List RHoldsViaAtom → List Endorsement
   | []       => []
   | a :: as  =>
@@ -98,7 +107,9 @@ def endorsementsOfHoldsVia : List RHoldsViaAtom → List Endorsement
     | .endorsed     => { world := ⟨a.world⟩, prop := propTermOf a.term,
                          mode  := "endorse_direct" }
                         :: endorsementsOfHoldsVia as
-    | .inherited _  => endorsementsOfHoldsVia as
+    | .inherited _  => { world := ⟨a.world⟩, prop := propTermOf a.term,
+                         mode  := "endorse_inherit" }
+                        :: endorsementsOfHoldsVia as
 
 /-- Reconstruct an abstract `KripkeLayer` from the snapshot and one
 of its scenarios. Graph comes from the snapshot's lifted world graph;
@@ -162,7 +173,46 @@ theorem endorsed_atom_lifts_to_membership
       cases origin with
       | asserted => exact hin_rest
       | endorsed => exact List.Mem.tail _ hin_rest
-      | inherited _ => exact hin_rest
+      | inherited _ => exact List.Mem.tail _ hin_rest
+
+/-- Milestone 6 Phase A (Task 2): an `.inherited`-origin atom's induced
+`"endorse_inherit"` `Endorsement` is a member of
+`endorsementsOfHoldsVia` on its own list. Same shape as
+`endorsed_atom_lifts_to_membership`; destructuring on `hv.origin` uses
+an anonymous constructor pattern because `RHoldsOrigin.inherited`
+carries a `String` payload (the source world). -/
+theorem inherited_atom_lifts_to_endorsement_membership
+    (l : List RHoldsViaAtom) (hv : RHoldsViaAtom) (src : String)
+    (hin : hv ∈ l) (hinh : hv.origin = .inherited src) :
+    ({ world := ⟨hv.world⟩, prop := propTermOf hv.term,
+       mode := "endorse_inherit" } : Endorsement) ∈
+      endorsementsOfHoldsVia l := by
+  induction l with
+  | nil => cases hin
+  | cons a as ih =>
+    cases hin with
+    | head _ =>
+      obtain ⟨origin, term, world⟩ := hv
+      subst hinh
+      exact List.Mem.head _
+    | tail _ hrest =>
+      have hin_rest := ih hrest
+      obtain ⟨origin, term, world⟩ := a
+      cases origin with
+      | asserted => exact hin_rest
+      | endorsed => exact List.Mem.tail _ hin_rest
+      | inherited _ => exact List.Mem.tail _ hin_rest
+
+/-- Structural sanity: one-element inherited-origin list produces an
+`"endorse_inherit"` endorsement at the child world. Kept inline so any
+regression in the Task 2 `.inherited` arm fails here before cascading
+into the inherited-soundness theorem. -/
+example (t : RPropTerm) (child parent : String) :
+    ({ world := ⟨child⟩, prop := propTermOf t, mode := "endorse_inherit" }
+      : Endorsement)
+      ∈ endorsementsOfHoldsVia
+        [{ origin := .inherited parent, term := t, world := child }] :=
+  List.Mem.head _
 
 /-- Ledger target: `bridge.kripke.holds.reflected_implies_abstract`
 (F1 renamed from the retired `bridge.kripke.evaluator_agrees`).
