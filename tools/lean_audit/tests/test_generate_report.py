@@ -1077,16 +1077,28 @@ def test_m6_supported_fragment_with_active_no_override_passes() -> None:
 
 
 def test_m6_non_supported_derives_rows_ignored_by_activation_gate() -> None:
-    """Derives rows whose body_witness is `.absent` are not bound by
-    the supported-fragment theorem and must not be flagged."""
+    """Derives rows whose body_witness is NOT `.safekDoraitaChumra`
+    are not bound by the M6 supported-fragment activation gate — that
+    gate narrows to the safek arm by kind. M7 Phase 7A's
+    `.activeRuleConditions` arm is handled by the separate
+    `_check_derives_witness_honest` gate (below)."""
     from tools.lean_audit.generate_report import _check_supported_fragment_activation
 
+    # M7 Phase 7A: non-safek rows now carry `.activeRuleConditions`
+    # (no `.absent` placeholder). The M6 supported-fragment gate
+    # checks kind == 'safek_doraita_chumra' and returns early for
+    # anything else.
     non_supported = {
         "world": "mechaber",
         "predicate": "forbidden",
         "args": ["achiila", "beef", "ctx_normal"],
         "witness_rule": "r_bb_beheima_achiila",
-        "body_witness": {"kind": "absent", "rule": "r_bb_beheima_achiila"},
+        "body_witness": {
+            "kind": "active_rule_conditions",
+            "rule": "r_bb_beheima_achiila",
+            "world": "mechaber",
+            "conditions_met_flag": True,
+        },
     }
     snapshot = {
         "grounded": _m6_grounded(active=[]),  # no active rows at all
@@ -1182,4 +1194,178 @@ def test_m6_gates_are_wired_into_cross_reference() -> None:
     )
     assert any("safek honesty violation" in e for e in errs), (
         f"expected wired safek honesty violation; got: {errs}"
+    )
+
+
+# --- M7 Phase 7A Task 7A.5: universal derives-honesty gate -------------------
+
+
+def _m7_active_rule_row(
+    *,
+    rule: str = "r_bb_beheima_achiila",
+    world: str = "mechaber",
+    conditions_met_flag: bool = True,
+    predicate: str = "forbidden",
+) -> dict:
+    """Fixture: a derives_typed row carrying the M7 Phase 7A
+    `.activeRuleConditions` body witness. Matches the shape emitted by
+    `atom_normalize.py::_normalize_derives` on the universal arm."""
+    return {
+        "world": world,
+        "predicate": predicate,
+        "args": ["achiila", "beef", "ctx_normal"],
+        "witness_rule": rule,
+        "body_witness": {
+            "kind": "active_rule_conditions",
+            "rule": rule,
+            "world": world,
+            "conditions_met_flag": conditions_met_flag,
+        },
+    }
+
+
+def test_m7_derives_witness_honest_safek_forbidden_passes() -> None:
+    """Safek arm: body_witness.kind = 'safek_doraita_chumra' + predicate
+    = 'forbidden' → the universal-honesty gate passes cleanly."""
+    from tools.lean_audit.generate_report import _check_derives_witness_honest
+
+    snapshot = {
+        "grounded": _m6_grounded(active=[("r_safek_doraita_chumra_derives", "mechaber")]),
+        "scenarios": [
+            _m4_scenario_template(
+                id="yd-87-4-pos-safek-mechaber",
+                derives_typed=[_m6_safek_row()],
+            )
+        ],
+    }
+    errs = _check_derives_witness_honest(snapshot)
+    assert errs == [], f"clean safek row must not trigger universal-honesty gate; got: {errs}"
+
+
+def test_m7_derives_witness_honest_safek_heter_fails() -> None:
+    """Safek arm: kind = 'safek_doraita_chumra' + predicate = 'heter'
+    → the universal-honesty gate fires with a safek-arm violation."""
+    from tools.lean_audit.generate_report import _check_derives_witness_honest
+
+    snapshot = {
+        "grounded": _m6_grounded(active=[("r_safek_doraita_chumra_derives", "mechaber")]),
+        "scenarios": [
+            _m4_scenario_template(
+                id="yd-87-4-pos-safek-mechaber",
+                derives_typed=[_m6_safek_row(predicate="heter")],
+            )
+        ],
+    }
+    errs = _check_derives_witness_honest(snapshot)
+    assert any("safek arm" in e for e in errs), (
+        f"expected safek-arm violation on heter conclusion; got: {errs}"
+    )
+
+
+def test_m7_derives_witness_honest_active_rule_conditions_met_passes() -> None:
+    """Active-rule arm: kind = 'active_rule_conditions' +
+    conditions_met_flag = True + (rule, world) in grounded.active_in_world
+    → the universal-honesty gate passes cleanly."""
+    from tools.lean_audit.generate_report import _check_derives_witness_honest
+
+    snapshot = {
+        "grounded": _m6_grounded(active=[("r_bb_beheima_achiila", "mechaber")]),
+        "scenarios": [
+            _m4_scenario_template(
+                id="probe",
+                derives_typed=[_m7_active_rule_row()],
+            )
+        ],
+    }
+    errs = _check_derives_witness_honest(snapshot)
+    assert errs == [], f"clean active-rule row must not trigger; got: {errs}"
+
+
+def test_m7_derives_witness_honest_active_rule_false_flag_fails() -> None:
+    """Active-rule arm: conditions_met_flag = False must never reach
+    the gate — the extractor is supposed to route the row to
+    `no-active-rule-witness` unsupported instead. If a row DOES slip
+    through with flag = False, the universal-honesty gate fires."""
+    from tools.lean_audit.generate_report import _check_derives_witness_honest
+
+    snapshot = {
+        "grounded": _m6_grounded(active=[("r_bb_beheima_achiila", "mechaber")]),
+        "scenarios": [
+            _m4_scenario_template(
+                id="probe",
+                derives_typed=[_m7_active_rule_row(conditions_met_flag=False)],
+            )
+        ],
+    }
+    errs = _check_derives_witness_honest(snapshot)
+    assert any("conditions-met flag violation" in e for e in errs), (
+        f"expected conditions-met flag violation; got: {errs}"
+    )
+
+
+def test_m7_derives_witness_honest_unknown_kind_fails() -> None:
+    """Regression guard: any `body_witness.kind` that is not one of
+    the two M7 arms (including the retired `.absent` placeholder)
+    must trip the universal-honesty gate."""
+    from tools.lean_audit.generate_report import _check_derives_witness_honest
+
+    legacy_absent = {
+        "world": "mechaber",
+        "predicate": "forbidden",
+        "args": ["achiila", "beef", "ctx_normal"],
+        "witness_rule": "r_bb_beheima_achiila",
+        "body_witness": {"kind": "absent", "rule": "r_bb_beheima_achiila"},
+    }
+    snapshot = {
+        "grounded": _m6_grounded(active=[]),
+        "scenarios": [
+            _m4_scenario_template(id="probe", derives_typed=[legacy_absent]),
+        ],
+    }
+    errs = _check_derives_witness_honest(snapshot)
+    assert any("unknown kind" in e for e in errs), (
+        f"expected unknown-kind violation on legacy .absent payload; got: {errs}"
+    )
+
+
+def test_m7_derives_witness_honest_active_rule_missing_grounded_fails() -> None:
+    """Active-rule arm: conditions_met_flag = True but (rule, world)
+    NOT in grounded.active_in_world → the `activeInWorldReflected`
+    hypothesis on the Lean paper theorem is unsatisfiable, and the
+    gate must fire."""
+    from tools.lean_audit.generate_report import _check_derives_witness_honest
+
+    snapshot = {
+        "grounded": _m6_grounded(active=[]),  # no grounded activation
+        "scenarios": [
+            _m4_scenario_template(
+                id="probe",
+                derives_typed=[_m7_active_rule_row()],
+            )
+        ],
+    }
+    errs = _check_derives_witness_honest(snapshot)
+    assert any("missing active_in_world membership" in e for e in errs), (
+        f"expected missing-active_in_world violation; got: {errs}"
+    )
+
+
+def test_m7_derives_witness_honest_gate_is_wired_into_cross_reference() -> None:
+    """Cross-reference integration: a heter-safek row makes the
+    universal-honesty gate fire through `_check_cross_reference`."""
+    snapshot = {
+        "unsupported": [],
+        "level_assignment": [],
+        "edges": [],
+        "grounded": _m6_grounded(active=[("r_safek_doraita_chumra_derives", "mechaber")]),
+        "scenarios": [
+            _m4_scenario_template(
+                id="yd-87-4-pos-safek-mechaber",
+                derives_typed=[_m6_safek_row(predicate="heter")],
+            )
+        ],
+    }
+    errs = _check_cross_reference([], [], snapshot)
+    assert any("derives witness-honesty violation (safek arm)" in e for e in errs), (
+        f"expected wired universal-honesty violation; got: {errs}"
     )
