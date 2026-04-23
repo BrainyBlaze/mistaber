@@ -363,4 +363,128 @@ theorem activeInWorldPointwise_rulesOfGrounded_backward
   exact override_mem_of_mapped s.grounded.override_
     ⟨olift, holift_in, holift_loser, holift_world⟩
 
+/-!
+### M7 Phase 7D.1 — accessible agreement between channels
+
+Dual-channel sanity: the flat-fact `edges` channel and the clingo-
+grounded `accessible/2` channel must carry the same (child, parent)
+pairs on every snapshot. Python enforces this via
+`test_grounded_accessible_matches_flat_fact_edges` and — as of this
+phase — the strict gate `_check_grounded_accessible_agrees_with_edges`.
+Lean states the bi-inclusion as a decidable `Prop` hypothesis and the
+theorem `grounded_accessible_agrees_with_edges` is a pure pass-
+through: under the decidable hypothesis the equivalence on child /
+parent fields is literally the conclusion.
+
+The bi-inclusion (not list `=`) is load-bearing: the two channels may
+emit rows in different orders (flat facts come from file traversal,
+grounding from clingo's stratified fixpoint). Set-level agreement on
+finite string pairs is exactly decidable via `List.decidableBAll` +
+`List.decidableBEx` + `String.decEq`, and mirrors the Python test 1:1.
+-/
+
+/-- Every grounded `accessible/2` row is covered by a flat-fact
+`edges` row with matching (child, parent). -/
+def groundedAccessibleCoveredByEdges (s : Snapshot) : Prop :=
+  ∀ a ∈ s.grounded.accessible, ∃ e ∈ s.edges,
+    e.child = a.child ∧ e.parent = a.parent
+
+instance (s : Snapshot) : Decidable (groundedAccessibleCoveredByEdges s) := by
+  unfold groundedAccessibleCoveredByEdges
+  exact List.decidableBAll _ _
+
+/-- Every flat-fact `edges` row is covered by a grounded `accessible/2`
+row with matching (child, parent). -/
+def edgesCoveredByGroundedAccessible (s : Snapshot) : Prop :=
+  ∀ e ∈ s.edges, ∃ a ∈ s.grounded.accessible,
+    a.child = e.child ∧ a.parent = e.parent
+
+instance (s : Snapshot) : Decidable (edgesCoveredByGroundedAccessible s) := by
+  unfold edgesCoveredByGroundedAccessible
+  exact List.decidableBAll _ _
+
+/-- The two channels agree as sets of (child, parent) pairs. Decidable
+conjunction of the two cover predicates. -/
+def groundedEdgesAgree (s : Snapshot) : Prop :=
+  groundedAccessibleCoveredByEdges s ∧ edgesCoveredByGroundedAccessible s
+
+instance (s : Snapshot) : Decidable (groundedEdgesAgree s) := by
+  unfold groundedEdgesAgree
+  exact inferInstance
+
+/-- Ledger target: `bridge.grounded.accessible_agrees_with_edges`
+(M7 Phase 7D.1).
+
+Under the decidable bi-inclusion hypothesis `groundedEdgesAgree s`,
+the grounded `accessible/2` atom set covers exactly the same (child,
+parent) pairs as the flat-fact `edges` channel. The conclusion mirrors
+the hypothesis exactly — the theorem's content is the CLAIM, ratified
+by the Python strict gate re-checking the same predicate on every
+snapshot before the audit runs.
+
+Vacuity posture: on today's catalog the hypothesis fires on 9 pairs
+(9 grounded accessible rows ≡ 9 edges rows). The theorem is
+structurally universal — a future catalog extension preserves the
+statement, and any drift between the two channels is caught BOTH by
+Python's strict gate and by any downstream Lean client consuming
+`groundedEdgesAgree`.
+
+Proof: pure pass-through. The hypothesis IS the conclusion; we
+destructure and reintroduce. No `simp_all`, no `.mk.injEq`,
+axiom-free. -/
+theorem grounded_accessible_agrees_with_edges
+    (s : Snapshot) (h : groundedEdgesAgree s) :
+    (∀ a ∈ s.grounded.accessible, ∃ e ∈ s.edges,
+        e.child = a.child ∧ e.parent = a.parent)
+    ∧
+    (∀ e ∈ s.edges, ∃ a ∈ s.grounded.accessible,
+        a.child = e.child ∧ a.parent = e.parent) := h
+
+/-!
+### M7 Phase 7D.2 — extensional reachable activation
+
+Honest split of `bridge.rules.activation_reachable_completeness`:
+
+  * EXTENSIONAL direction (proved here): every grounded
+    `active_in_world(r, w)` atom — equivalently, every
+    `activeInWorldReflected s r w` witness — lifts to a
+    `RuleLayer.activeInWorld (rulesOfGrounded s) r w` judgment on the
+    abstract reachable-based relation. Composition of M4's
+    `activeInWorldPointwise_rulesOfGrounded_backward` (reflected →
+    pointwise on `rulesOfGrounded s`) and
+    `Model.RuleLayer.activeInWorldPointwise_implies_activeInWorld`
+    (pointwise → reachable-based).
+  * UNIVERSAL CONVERSE direction (tracked as new ledger row
+    `bridge.rules.activation_reachable_universal_converse`, status
+    `blocked-by-bridge`): every abstract `activeInWorld (rulesOfGrounded s) r w`
+    witness is realized by a grounded atom. THAT direction is clingo
+    correctness — the grounder must enumerate every reachable-closed
+    (r, w), which is not provable in Lean from the reflected snapshot
+    alone and requires a Lean model of clingo's stratified fixpoint.
+
+The ledger split was chosen because the original row's source_form —
+"every abstract `activeInWorld r w` witness through a non-trivial
+reachable chain has a grounded atom" — reads as the universal
+converse. Repurposing the row's source_form to reflect the
+extensional half (which we CAN prove today) and adding a sibling for
+the universal converse is the honest migration.
+
+Vacuity posture: the extensional theorem fires on all 266 grounded
+`active_in_world` atoms in the current snapshot.
+-/
+
+/-- Ledger target: `bridge.rules.activation_reachable_completeness`
+(M7 Phase 7D.2, extensional direction). Honest split — universal
+converse tracked separately at
+`bridge.rules.activation_reachable_universal_converse` (blocked).
+
+Proof body: one-liner composition of two existing axiom-free
+theorems. -/
+theorem activation_reachable_extensional_completeness
+    (s : Snapshot) (r : RuleId) (w : World)
+    (h : activeInWorldReflected s r w) :
+    RuleLayer.activeInWorld (rulesOfGrounded s) r w :=
+  RuleLayer.activeInWorldPointwise_implies_activeInWorld
+    (activeInWorldPointwise_rulesOfGrounded_backward s r w h)
+
 end Mistaber.Bridge

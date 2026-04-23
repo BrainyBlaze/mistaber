@@ -1652,3 +1652,204 @@ def test_m7c_derives_witness_rules_gate_is_wired_into_cross_reference() -> None:
     assert any("derivation-preserves-source violation" in e for e in errs), (
         f"expected wired derivation-preserves-source violation; got: {errs}"
     )
+
+
+# --- M7 Phase 7D.1: grounded-vs-edges bi-inclusion gate ---------------------
+
+
+def _m7d_grounded_with_accessible(
+    accessible: list[tuple[str, str]],
+) -> dict:
+    """Grounded fragment carrying an `accessible/2` list. Uses ASP-style
+    capital field names `C`/`P` mirroring the real extractor output."""
+    return {
+        "atoms": {
+            "accessible": [{"C": c, "P": p} for c, p in accessible],
+            "active_in_world": [],
+            "override": [],
+        }
+    }
+
+
+def test_m7d_grounded_accessible_agrees_with_edges_clean_passes() -> None:
+    """When grounded `accessible/2` and `s.edges` agree on (child, parent)
+    pairs, the bi-inclusion gate accepts."""
+    from tools.lean_audit.generate_report import _check_grounded_accessible_agrees_with_edges
+
+    snapshot = {
+        "edges": [
+            {"child": "ashk_ah", "parent": "gra"},
+            {"child": "rema", "parent": "mechaber"},
+        ],
+        "grounded": _m7d_grounded_with_accessible([("ashk_ah", "gra"), ("rema", "mechaber")]),
+    }
+    errs = _check_grounded_accessible_agrees_with_edges(snapshot)
+    assert errs == [], f"matching channels must pass the gate; got: {errs}"
+
+
+def test_m7d_grounded_only_row_trips_gate() -> None:
+    """A grounded `accessible/2` row with no matching `s.edges` row
+    violates `groundedAccessibleCoveredByEdges`."""
+    from tools.lean_audit.generate_report import _check_grounded_accessible_agrees_with_edges
+
+    snapshot = {
+        "edges": [],
+        "grounded": _m7d_grounded_with_accessible([("ashk_ah", "gra")]),
+    }
+    errs = _check_grounded_accessible_agrees_with_edges(snapshot)
+    assert any("groundedAccessibleCoveredByEdges" in e for e in errs), (
+        f"expected grounded-only violation; got: {errs}"
+    )
+
+
+def test_m7d_edges_only_row_trips_gate() -> None:
+    """An `s.edges` row with no matching grounded `accessible/2` row
+    violates `edgesCoveredByGroundedAccessible`."""
+    from tools.lean_audit.generate_report import _check_grounded_accessible_agrees_with_edges
+
+    snapshot = {
+        "edges": [{"child": "rema", "parent": "mechaber"}],
+        "grounded": _m7d_grounded_with_accessible([]),
+    }
+    errs = _check_grounded_accessible_agrees_with_edges(snapshot)
+    assert any("edgesCoveredByGroundedAccessible" in e for e in errs), (
+        f"expected edges-only violation; got: {errs}"
+    )
+
+
+def test_m7d_grounded_accessible_gate_is_wired_into_cross_reference() -> None:
+    """End-to-end wiring: the gate fires through `_check_cross_reference`
+    so `--strict` surfaces bi-inclusion drift."""
+    snapshot = {
+        "unsupported": [],
+        "level_assignment": [
+            {"world": "ashk_ah", "level": 2},
+            {"world": "gra", "level": 1},
+        ],
+        "edges": [{"child": "ashk_ah", "parent": "gra"}],
+        "grounded": _m7d_grounded_with_accessible(
+            []  # grounding disagrees with flat-fact edges
+        ),
+        "scenarios": [],
+        "rules": [],
+    }
+    errs = _check_cross_reference([], [], snapshot)
+    assert any("edgesCoveredByGroundedAccessible" in e for e in errs), (
+        f"expected wired grounded-vs-edges violation; got: {errs}"
+    )
+
+
+# --- M7 Phase 7D.3: holds-covered-by-holds_via gate --------------------------
+
+
+def _m7d_holds_typed_row(
+    world: str = "mechaber",
+    predicate: str = "issur",
+    args: list[str] | None = None,
+) -> dict:
+    return {"world": world, "predicate": predicate, "args": args or ["achiila", "m1", "d_oraita"]}
+
+
+def _m7d_holds_via_typed_row(
+    world: str = "mechaber",
+    predicate: str = "issur",
+    args: list[str] | None = None,
+    origin_kind: str = "asserted",
+    source_world: str | None = None,
+) -> dict:
+    origin: dict = {"kind": origin_kind}
+    if origin_kind == "inherited" and source_world is not None:
+        origin["source_world"] = source_world
+    return {
+        "world": world,
+        "predicate": predicate,
+        "args": args or ["achiila", "m1", "d_oraita"],
+        "origin": origin,
+    }
+
+
+def test_m7d_holds_covered_clean_scenario_passes() -> None:
+    """Every typed `holds` atom has a matching `holds_via` cover —
+    gate accepts."""
+    from tools.lean_audit.generate_report import _check_holds_covered_by_holds_via
+
+    scenario = _m4_scenario_template(
+        id="covered-probe",
+        holds_typed=[_m7d_holds_typed_row()],
+        holds_via_typed=[_m7d_holds_via_typed_row()],
+    )
+    errs = _check_holds_covered_by_holds_via({"scenarios": [scenario]})
+    assert errs == [], f"covered holds must pass; got: {errs}"
+
+
+def test_m7d_holds_not_covered_trips_gate() -> None:
+    """A typed `holds` atom with no matching `holds_via` cover
+    violates `holdsCoveredByHoldsVia`."""
+    from tools.lean_audit.generate_report import _check_holds_covered_by_holds_via
+
+    scenario = _m4_scenario_template(
+        id="uncovered-probe",
+        holds_typed=[_m7d_holds_typed_row(args=["achiila", "orphan_food", "d_oraita"])],
+        # Cover atom has different args — match fails.
+        holds_via_typed=[_m7d_holds_via_typed_row(args=["achiila", "m1", "d_oraita"])],
+    )
+    errs = _check_holds_covered_by_holds_via({"scenarios": [scenario]})
+    assert any("holds-cover violation" in e for e in errs), (
+        f"expected holds-cover violation; got: {errs}"
+    )
+    assert any("uncovered-probe" in e for e in errs)
+
+
+def test_m7d_holds_world_mismatch_trips_gate() -> None:
+    """A `holds` atom and candidate `holds_via` atom with mismatched
+    worlds do not count as a cover."""
+    from tools.lean_audit.generate_report import _check_holds_covered_by_holds_via
+
+    scenario = _m4_scenario_template(
+        id="world-mismatch",
+        holds_typed=[_m7d_holds_typed_row(world="mechaber")],
+        holds_via_typed=[_m7d_holds_via_typed_row(world="rema")],
+    )
+    errs = _check_holds_covered_by_holds_via({"scenarios": [scenario]})
+    assert any("holds-cover violation" in e for e in errs), (
+        f"expected world-mismatch cover violation; got: {errs}"
+    )
+
+
+def test_m7d_holds_cover_with_inherited_origin_is_accepted() -> None:
+    """An inherited-origin `holds_via` cover atom counts — the matching
+    is on (world, predicate, args); the theorem dispatches on origin
+    downstream via `reflected_implies_abstract_inherited`."""
+    from tools.lean_audit.generate_report import _check_holds_covered_by_holds_via
+
+    scenario = _m4_scenario_template(
+        id="inherited-cover",
+        holds_typed=[_m7d_holds_typed_row()],
+        holds_via_typed=[
+            _m7d_holds_via_typed_row(origin_kind="inherited", source_world="mechaber"),
+        ],
+    )
+    errs = _check_holds_covered_by_holds_via({"scenarios": [scenario]})
+    assert errs == [], f"inherited cover must count; got: {errs}"
+
+
+def test_m7d_holds_cover_gate_is_wired_into_cross_reference() -> None:
+    """End-to-end wiring: the gate fires through `_check_cross_reference`
+    so `--strict` surfaces catalog drift."""
+    scenario = _m4_scenario_template(
+        id="wired-cover-probe",
+        holds_typed=[_m7d_holds_typed_row(args=["achiila", "orphan_food", "d_oraita"])],
+        holds_via_typed=[_m7d_holds_via_typed_row(args=["achiila", "m1", "d_oraita"])],
+    )
+    snapshot = {
+        "unsupported": [],
+        "level_assignment": [],
+        "edges": [],
+        "rules": [],
+        "grounded": {"atoms": {"accessible": [], "active_in_world": [], "override": []}},
+        "scenarios": [scenario],
+    }
+    errs = _check_cross_reference([], [], snapshot)
+    assert any("holds-cover violation" in e for e in errs), (
+        f"expected wired holds-cover violation; got: {errs}"
+    )
