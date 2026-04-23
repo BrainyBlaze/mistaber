@@ -160,14 +160,8 @@ def _check_supported_fragment_activation(snapshot: dict[str, Any]) -> list[str]:
     active_rows = g_atoms.get("active_in_world") or []
     override_rows = g_atoms.get("override") or []
     # The grounded atoms use ASP-style capital field names (R, W, etc.).
-    active_set = {
-        (str(a.get("R", "")), str(a.get("W", "")))
-        for a in active_rows
-    }
-    override_set = {
-        (str(o.get("Loser", "")), str(o.get("W", "")))
-        for o in override_rows
-    }
+    active_set = {(str(a.get("R", "")), str(a.get("W", ""))) for a in active_rows}
+    override_set = {(str(o.get("Loser", "")), str(o.get("W", ""))) for o in override_rows}
     for sc in snapshot.get("scenarios") or []:
         sid = sc.get("id", "")
         for d in sc.get("derives_typed") or []:
@@ -282,16 +276,12 @@ def _check_inherited_holds_via_parent_support(snapshot: dict[str, Any]) -> list[
     """
     errs: list[str] = []
     edges = snapshot.get("edges") or []
-    edge_set = {
-        (str(e.get("child", "")), str(e.get("parent", "")))
-        for e in edges
-    }
+    edge_set = {(str(e.get("child", "")), str(e.get("parent", ""))) for e in edges}
     for sc in snapshot.get("scenarios") or []:
         sid = sc.get("id", "")
         rows = sc.get("holds_via_typed") or []
         index: dict[tuple[Any, Any, tuple[Any, ...]], dict[str, Any]] = {
-            (r.get("world"), r.get("predicate"), tuple(r.get("args") or [])): r
-            for r in rows
+            (r.get("world"), r.get("predicate"), tuple(r.get("args") or [])): r for r in rows
         }
         for r in rows:
             origin = r.get("origin") or {}

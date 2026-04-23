@@ -995,8 +995,9 @@ def _m6_safek_row(world: str = "mechaber", predicate: str = "forbidden") -> dict
     }
 
 
-def _m6_grounded(active: list[tuple[str, str]] | None = None,
-                 override_: list[tuple[str, str, str]] | None = None) -> dict:
+def _m6_grounded(
+    active: list[tuple[str, str]] | None = None, override_: list[tuple[str, str, str]] | None = None
+) -> dict:
     """Minimal grounded snapshot fragment: active_in_world + override atoms.
 
     Mirrors the real snapshot shape: `grounded.atoms.active_in_world`
@@ -1004,12 +1005,10 @@ def _m6_grounded(active: list[tuple[str, str]] | None = None,
     """
     return {
         "atoms": {
-            "active_in_world": [
-                {"R": r, "W": w} for r, w in (active or [])
-            ],
+            "active_in_world": [{"R": r, "W": w} for r, w in (active or [])],
             "override": [
-                {"Loser": l, "Winner": wn, "W": w}
-                for l, wn, w in (override_ or [])
+                {"Loser": loser, "Winner": winner, "W": world}
+                for loser, winner, world in (override_ or [])
             ],
         }
     }
@@ -1019,6 +1018,7 @@ def test_m6_supported_fragment_missing_grounded_active_is_flagged() -> None:
     """A supported-fragment derives row without a matching
     grounded.active_in_world entry must trigger the strict gate."""
     from tools.lean_audit.generate_report import _check_supported_fragment_activation
+
     snapshot = {
         "grounded": _m6_grounded(active=[]),  # no active_in_world rows
         "scenarios": [
@@ -1038,6 +1038,7 @@ def test_m6_supported_fragment_with_override_is_flagged() -> None:
     """Supported-fragment row whose (rule, world) IS in active_in_world
     but ALSO has a grounded override silencing it must still be flagged."""
     from tools.lean_audit.generate_report import _check_supported_fragment_activation
+
     snapshot = {
         "grounded": _m6_grounded(
             active=[("r_safek_doraita_chumra_derives", "mechaber")],
@@ -1051,15 +1052,14 @@ def test_m6_supported_fragment_with_override_is_flagged() -> None:
         ],
     }
     errs = _check_supported_fragment_activation(snapshot)
-    assert any("overridden" in e for e in errs), (
-        f"expected override-silencing error; got: {errs}"
-    )
+    assert any("overridden" in e for e in errs), f"expected override-silencing error; got: {errs}"
 
 
 def test_m6_supported_fragment_with_active_no_override_passes() -> None:
     """Clean supported-fragment row with grounded active support and no
     override passes the gate."""
     from tools.lean_audit.generate_report import _check_supported_fragment_activation
+
     snapshot = {
         "grounded": _m6_grounded(
             active=[("r_safek_doraita_chumra_derives", "mechaber")],
@@ -1080,6 +1080,7 @@ def test_m6_non_supported_derives_rows_ignored_by_activation_gate() -> None:
     """Derives rows whose body_witness is `.absent` are not bound by
     the supported-fragment theorem and must not be flagged."""
     from tools.lean_audit.generate_report import _check_supported_fragment_activation
+
     non_supported = {
         "world": "mechaber",
         "predicate": "forbidden",
@@ -1097,9 +1098,7 @@ def test_m6_non_supported_derives_rows_ignored_by_activation_gate() -> None:
         ],
     }
     errs = _check_supported_fragment_activation(snapshot)
-    assert errs == [], (
-        f"non-supported rows must not trigger the activation gate; got: {errs}"
-    )
+    assert errs == [], f"non-supported rows must not trigger the activation gate; got: {errs}"
 
 
 # --- M6 Task 11 closeout: safek honesty gate ---------------------------------
@@ -1109,6 +1108,7 @@ def test_m6_safek_doraita_heter_conclusion_is_flagged() -> None:
     """Safek honesty regression: if a .safekDoraitaChumra row concludes
     'heter' instead of 'forbidden', the gate must fire."""
     from tools.lean_audit.generate_report import _check_safek_doraita_forbidden
+
     row = _m6_safek_row(predicate="heter")
     snapshot = {
         "scenarios": [
@@ -1129,6 +1129,7 @@ def test_m6_safek_non_vacuity_fires_on_empty_catalog() -> None:
     non-vacuity guard — the Lean theorem would be extensionally
     vacuous otherwise."""
     from tools.lean_audit.generate_report import _check_safek_doraita_forbidden
+
     snapshot = {
         "scenarios": [
             _m4_scenario_template(id="probe-1"),
@@ -1145,6 +1146,7 @@ def test_m6_safek_clean_supported_row_passes() -> None:
     """Clean supported row — body_witness kind safek_doraita_chumra,
     predicate forbidden — passes the safek honesty gate."""
     from tools.lean_audit.generate_report import _check_safek_doraita_forbidden
+
     snapshot = {
         "scenarios": [
             _m4_scenario_template(
