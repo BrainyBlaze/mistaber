@@ -85,23 +85,38 @@ deriving Repr
 Python schema's `body_witness` field on accepted `derives_typed`
 rows.
 
-Milestone 6 Phase B (Task 7): two constructors.
+Milestone 7 Phase 7A (2026-04-23): two content-bearing constructors.
+The M6 `.absent` placeholder is RETIRED — every accepted derives row
+now carries semantically-meaningful evidence.
   * `safekDoraitaChumra` — the five-field ground witness for rows
-    backed by `r_safek_doraita_chumra_derives`.
-  * `absent` — the forward-compat constructor for rows backed by a
-    producer rule whose body shape hasn't been modelled yet. Today's
-    catalog never exercises this branch on live data, but the
-    Python `atom_normalize.py::_normalize_derives` emits it for
-    synthetic-fixture non-safek rules so the end-to-end schema
-    stays closed even as new catalog rows arrive.
+    backed by `r_safek_doraita_chumra_derives` (reflected from
+    `engine/safek.lp:23`). NON-VACUOUS on the pinned catalog today
+    (yd-87-4-pos-safek-mechaber).
+  * `activeRuleConditions` — the universal-producer witness for
+    rows backed by any other rule in the `priorities.lp:18`
+    producer family. Carries `(rule, world, conditionsMetFlag)`
+    where the Boolean flag is TRUE when the scenario carries both
+    `active_in_world(rule, world)` and `rule_conditions_met(rule)`
+    atoms. The extractor refuses to emit this constructor with a
+    FALSE flag — see `atom_normalize.py::_normalize_derives`, which
+    routes the false-flag case to `normalization_unsupported` with
+    reason `"no-active-rule-witness"`.
+
+Vacuity posture on the pinned catalog: `.activeRuleConditions` is
+structurally reachable but DORMANT today — `rule_conditions_met/1`
+is a consumer-only predicate in the current ontology, so no scenario
+emits an atom that fires this arm. The structural invariant is
+enforced by the Python strict gate for any future catalog that
+exercises the `priorities.lp:18` path.
 
 No wildcard match arms over this inductive: per the axiom-hygiene
 convention documented in `lean/Mistaber/Bridge/Kripke.lean:46-59`,
 wildcard matches over payload-carrying inductives pull `propext`.
-Downstream consumers enumerate explicitly. -/
+Downstream consumers enumerate both arms explicitly. -/
 inductive RDeriveBodyWitness
   | safekDoraitaChumra (w : RSafekDoraitaBodyWitness) : RDeriveBodyWitness
-  | absent (rule : String) : RDeriveBodyWitness
+  | activeRuleConditions (rule : String) (world : String)
+      (conditionsMetFlag : Bool) : RDeriveBodyWitness
 deriving Repr
 
 /-- Reflected `derives/2` atom. `witnessRule` is mandatory: the Python

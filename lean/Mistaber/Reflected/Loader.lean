@@ -174,15 +174,18 @@ private def decodeRSafekDoraitaBodyWitness (j : Json) :
 /-- Decode an `RDeriveBodyWitness` from the JSON `body_witness`
 field on an accepted `derives_typed` row.
 
-Schema (matches `atom_normalize.py::_normalize_derives`):
+Schema (matches `atom_normalize.py::_normalize_derives` after M7
+Phase 7A's `.absent` retirement):
   * `{kind: "safek_doraita_chumra", world, action, subject, context, madrega}`
-  * `{kind: "absent", rule}`
+  * `{kind: "active_rule_conditions", rule, world, conditions_met_flag}`
 
 Fails closed on any other `kind` — the Python strict gate already
-rejects rows with a missing body witness, and emitting a new
-`kind` without extending this inductive is a schema-drift bug we
-surface via `lake exe MistaberAudit`'s decode error rather than
-silently collapsing to `absent`. Milestone 6 Phase B (Task 7). -/
+rejects rows with a missing or non-content-bearing body witness, and
+emitting a new `kind` without extending this inductive is a
+schema-drift bug we surface via `lake exe MistaberAudit`'s decode
+error rather than silently collapsing. The legacy `"absent"` kind
+is REJECTED here as a schema-drift marker — any snapshot that still
+carries it is pre-M7 and must be re-extracted. -/
 private def decodeRDeriveBodyWitness (j : Json) :
     Except String RDeriveBodyWitness := do
   let kind ← jstr j "kind"
@@ -190,9 +193,14 @@ private def decodeRDeriveBodyWitness (j : Json) :
   | "safek_doraita_chumra" =>
       let w ← decodeRSafekDoraitaBodyWitness j
       return .safekDoraitaChumra w
-  | "absent" =>
+  | "active_rule_conditions" =>
       let rule ← jstr j "rule"
-      return .absent rule
+      let world ← jstr j "world"
+      let conditionsMetFlag ←
+        match j.getObjValAs? Bool "conditions_met_flag" with
+        | .ok b    => pure b
+        | .error e => .error s!"conditions_met_flag: {e}"
+      return .activeRuleConditions rule world conditionsMetFlag
   | other => .error s!"unknown derive body_witness kind: {other}"
 
 /-- Decode a typed RDerivesAtom row. `witness_rule` is mandatory on
