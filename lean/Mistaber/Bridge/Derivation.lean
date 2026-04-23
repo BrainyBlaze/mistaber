@@ -267,11 +267,13 @@ namespace Mistaber.Reflected
 
 /-- A reflected derives atom is safek-honest iff, whenever its body
 witness is `.safekDoraitaChumra`, its concluded predicate is
-`"forbidden"`. The `.absent` arm is trivially satisfied. -/
+`"forbidden"`. The `.activeRuleConditions` arm is trivially satisfied
+(safek honesty is a claim about the safek arm only; universal-producer
+rows carry their own honesty invariant via `Snapshot.derivesHonestAll`). -/
 def RDerivesAtom.safekHonest (d : RDerivesAtom) : Prop :=
   match d.bodyWitness with
-  | .safekDoraitaChumra _ => d.term.predicate = "forbidden"
-  | .absent _             => True
+  | .safekDoraitaChumra _      => d.term.predicate = "forbidden"
+  | .activeRuleConditions _ _ _ => True
 
 /-- Per-scenario lift of `safekHonest` over the typed derives list. -/
 def RScenario.allDerivesSafekHonest (sc : RScenario) : Prop :=
