@@ -686,6 +686,40 @@ entries:
       `bridge.kripke.holds.reflected_implies_abstract_inherited`
       row (to be created when picked up).
 
+  - id: bridge.kripke.holds.reflected_implies_abstract_inherited
+    source_form: >-
+      "Every typed `holds_via` atom with an `inherited src` origin on
+      a pinned-catalog scenario lifts to an abstract
+      `KripkeLayer.holds` judgment on the reconstructed Kripke layer
+      for that scenario, under the single-hop parent-support and
+      source-edge hypothesis that the Python strict gate enforces."
+    source_ref: docs/superpowers/plans/2026-04-23-milestone-6-kripke-closure-and-reflected-derivation-bridge.md
+    formal_target: Mistaber.Bridge.reflected_implies_abstract_inherited
+    classes: [bridge-obligation]
+    status: proved
+    repair_note: >-
+      LANDED 2026-04-22 (M6 PHASE A TASK 3). Closes the inherited-origin
+      asymmetry that M5 Phase D left open: reflected→abstract for direct
+      origins was already proved axiom-free, but `.inherited` rows had no
+      Lean-side soundness theorem. The proof scope is deliberately
+      narrowed to SINGLE-HOP inheritance — the hypothesis
+      `inheritedParentSupport` requires every inherited row to have a
+      parent row with a DIRECT origin (asserted or endorsed) and a
+      matching edge in `(ofSnapshot s).edges`. Python mirror:
+      `tools/lean_audit/generate_report.py::_check_inherited_holds_via_parent_support`
+      enforces the same single-hop shape on the real snapshot (343/343
+      inherited rows satisfy it today; 0 transitive chains). A future
+      transitive case is a separate ledger obligation — the Python gate
+      rejects transitive chains explicitly so the audit can't silently
+      drift past them. Structurally: `holds.inherited` is invoked with
+      the edge from the support hypothesis, the abstract `holds` at the
+      source world from `reflected_implies_abstract` on the direct-origin
+      parent row, and the `endorse_inherit` endorsement emitted by the
+      M6 Phase A Task 2 extension of `endorsementsOfHoldsVia`. No
+      well-founded recursion, no fuel, no cycle analysis; the proof is
+      pure `cases`/`exact`/`rfl` and reports "does not depend on any
+      axioms" under `#print axioms`.
+
   - id: bridge.kripke.holds.abstract_implies_reflected
     source_form: >-
       "Every abstract `KripkeLayer.holds` judgment on the
