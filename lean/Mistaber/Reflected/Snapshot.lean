@@ -50,11 +50,19 @@ Milestone 5 Phase 5 reconciliation (2026-04-22): `head` is now
 variable tags emitted by the Python extractor; `RPropTerm.args :
 List String` remains the concrete-terms shape for derives-atom
 terms. See `lean/Mistaber/Bridge/Rules.lean:argsMatch` for why
-the two shapes intentionally diverge at the type level. -/
+the two shapes intentionally diverge at the type level.
+
+M7 Phase 7C (2026-04-22): `sourceChain` projects the snapshot's
+top-level `makor` + `madrega` tables into a per-rule
+`RSourceChain` at extraction time. Consumed by
+`bridge.provenance.derivation_preserves_source` — the witness-rule
+lookup yields a rule whose `sourceChain` is the same chain the
+Python extractor attached. -/
 structure RRule where
-  id   : String
-  head : RRuleHead
-  prov : Prov
+  id          : String
+  head        : RRuleHead
+  sourceChain : RSourceChain
+  prov        : Prov
 deriving Repr
 
 /-- A reflected scope fact. -/

@@ -216,6 +216,28 @@ deriving Repr
 pairing resolved for a rule id. -/
 def RRuleHead.empty : RRuleHead := { predicate := "", args := [] }
 
+/-- Reflected source chain for a rule (M7 Phase 7C).
+`makor` is the sorted list of canonical `kind("ref")` serializations
+drawn from the snapshot-level flat-form makor table; `madrega` is the
+level string for this rule, or `""` when no madrega row attaches.
+
+Emitted on every rule by the Python extractor
+(`tools/lean_audit/extract_snapshot.py:_attach_source_chains`).
+Consumed by `bridge.provenance.derivation_preserves_source` via
+`RRule.sourceChain`. `DecidableEq` is required so the Lean bridge's
+decidable hypotheses can range over equality of `RSourceChain`s
+without pulling `propext`.
+
+Note: compound-rule (`interpretation(agent, rule_id)`) makor entries
+are NOT merged into flat-rule source chains — they index against a
+different rule form. If future Lean bridge work needs compound
+attribution, a separate field on `RRule` (not `sourceChain`) is the
+right place. -/
+structure RSourceChain where
+  makor   : List String
+  madrega : String
+deriving Repr, BEq, DecidableEq
+
 /-- Canonical string serializer for `RPropTerm` — PRESENTATION-ONLY
 (milestone 5 §3.2). Bare `predicate` for `args = []`,
 `"predicate(arg1,...,argN)"` otherwise.
