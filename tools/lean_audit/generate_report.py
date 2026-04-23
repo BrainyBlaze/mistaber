@@ -299,6 +299,97 @@ def _check_derives_witness_honest(snapshot: dict[str, Any]) -> list[str]:
     return errs
 
 
+def _check_no_permission_under_unresolved(snapshot: dict[str, Any]) -> list[str]:
+    """M7 Phase 7B Task 7B.2: strict-gate mirror for
+    `Snapshot.noPermittedUnderUnresolvedAll`.
+
+    The Lean bridge theorem `safek_no_permission_under_unresolved`
+    (at `lean/Mistaber/Bridge/Safek.lean`) consumes the decidable
+    hypothesis
+
+        ∀ sc ∈ s.scenarios, ∀ d ∈ sc.derives,
+          d.term.predicate = "permitted" →
+          ∀ act subj ctx, d.term.args = [act, subj, ctx] →
+          (d.world, act, subj, ctx) ∉ sc.unresolvedSafek
+
+    — i.e. no derives row with predicate `"permitted"` may share a
+    `(world, action, subject, context)` tuple with any unresolved
+    safek entry on the same scenario. This is the reflected analogue
+    of the ASP integrity constraint at
+    `mistaber/ontology/engine/safek.lp:48`:
+
+        :- derives(W, permitted(Act, F, Ctx)),
+           safek(forbidden, W, Act, F, Ctx),
+           not safek_resolved(W, Act, F, Ctx).
+
+    This gate enforces the hypothesis on the live snapshot so the
+    Lean theorem's extensional content cannot silently regress — a
+    future catalog that emits a permitted derives row while an
+    unresolved safek covers the same tuple trips the gate explicitly.
+
+    Vacuity on today's pinned catalog: the sole scenario with an
+    unresolved safek entry is `yd-87-4-pos-safek-mechaber`, which
+    emits zero derives rows with `predicate = "permitted"` (its one
+    derives atom concludes `"forbidden"` via the safek chumra
+    producer). The gate is extensionally vacuous today — the
+    hypothesis ranges universally and fires structurally in Lean
+    either way. No non-vacuity clause here: forcing a `.permitted`
+    probe row on the pinned catalog would force synthetic ASP
+    content outside M7 Phase 7B scope.
+    """
+    errs: list[str] = []
+    for sc in snapshot.get("scenarios") or []:
+        sid = sc.get("id", "")
+        unresolved_rows = sc.get("unresolved_safek_typed") or []
+        if not unresolved_rows:
+            continue
+        # Index the tuples once per scenario.
+        unresolved_set: set[tuple[str, str, str, str]] = {
+            (
+                str(u.get("world", "")),
+                str(u.get("action", "")),
+                str(u.get("subject", "")),
+                str(u.get("context", "")),
+            )
+            for u in unresolved_rows
+        }
+        for d in sc.get("derives_typed") or []:
+            pred = str(d.get("predicate", ""))
+            if pred != "permitted":
+                continue
+            args = d.get("args") or []
+            if len(args) != 3:
+                # Shape drift: a permitted(Act, F, Ctx) row must
+                # carry exactly three args (the reflected head of
+                # `engine/safek.lp`'s integrity constraint). Anything
+                # else is a new head shape and must be surfaced.
+                errs.append(
+                    f"no-permission-under-unresolved violation "
+                    f"(shape drift) on scenario '{sid}': permitted "
+                    f"derives row has {len(args)} args (expected 3). "
+                    f"The Lean theorem "
+                    f"`safek_no_permission_under_unresolved` requires "
+                    f"`args = [act, subj, ctx]`."
+                )
+                continue
+            world = str(d.get("world", ""))
+            key = (world, str(args[0]), str(args[1]), str(args[2]))
+            if key in unresolved_set:
+                errs.append(
+                    f"no-permission-under-unresolved violation on "
+                    f"scenario '{sid}': permitted derives row at "
+                    f"(world={world}, act={args[0]}, subj={args[1]}, "
+                    f"ctx={args[2]}) shares a tuple with an "
+                    f"`unresolved_safek` entry. The ASP integrity "
+                    f"constraint at `engine/safek.lp:48` forbids this "
+                    f"combination; the Lean theorem "
+                    f"`safek_no_permission_under_unresolved` mirrors "
+                    f"the constraint under "
+                    f"`Snapshot.noPermittedUnderUnresolvedAll`."
+                )
+    return errs
+
+
 def _check_safek_doraita_forbidden(snapshot: dict[str, Any]) -> list[str]:
     """Milestone 6 Task 11 (closeout follow-up): strict gate for the
     safek honesty invariant.
@@ -630,6 +721,16 @@ def _check_cross_reference(
         # enumeration on body_witness.kind, matching the Lean
         # `RDerivesAtom.witnessHonest` predicate exactly.
         errs.extend(_check_derives_witness_honest(snapshot))
+
+        # (4i) M7 Phase 7B Task 7B.2: universal safek-integrity gate.
+        # Mirrors `Snapshot.noPermittedUnderUnresolvedAll` — no
+        # derives row with predicate `"permitted"` may share a
+        # `(world, action, subject, context)` tuple with an
+        # unresolved_safek entry. This is the reflected analogue of
+        # the ASP integrity constraint at `engine/safek.lp:48` and
+        # is the decidable hypothesis the Lean theorem
+        # `safek_no_permission_under_unresolved` consumes.
+        errs.extend(_check_no_permission_under_unresolved(snapshot))
 
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #

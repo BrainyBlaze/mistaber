@@ -491,12 +491,11 @@ def normalize_scenario(
                 )
             ] = m.group("madrega")
 
-    # `raw_unresolved_safek` is ingested but not consumed by the
-    # safek-doraita body witness — it is a downstream consumer
-    # (Task 10 conditional safek bridge, coordinator-reserved). The
-    # ingest keeps the shape uniform so scenario_ground can emit all
-    # three channels from the same CLI pass.
-    _ = list(raw_unresolved_safek)
+    # `raw_unresolved_safek` is typed-emitted below after the
+    # `unsupported` list is initialized (grammar failures need to
+    # route into that bucket). Keep the raw list here and defer the
+    # typed emission.
+    raw_unresolved_safek_list = list(raw_unresolved_safek)
 
     # M7 Phase 7A: indexes for the universal-producer body-witness
     # arm (`.activeRuleConditions`). Grammar-rejected atoms are
@@ -520,6 +519,42 @@ def normalize_scenario(
     derives_typed: list[dict] = []
     safek_typed: list[dict] = []
     unsupported: list[UnsupportedAtom] = []
+
+    # M7 Phase 7B: typed emission of `unresolved_safek/4` atoms for the
+    # universal safek bridge theorem
+    # (`safek_no_permission_under_unresolved` at
+    # `lean/Mistaber/Bridge/Safek.lean`). The Lean side decodes the
+    # typed list into `List RUnresolvedSafek` on each `RScenario` so
+    # the decidable `Snapshot.noPermittedUnderUnresolvedAll` hypothesis
+    # can range over it without pulling String-parsing (and therefore
+    # propext) through Lean core. Grammar-rejected raws route to the
+    # scenario's unsupported bucket with predicate_class
+    # `unresolved_safek` so drift is surfaced instead of silently
+    # dropped. Per-class counts remain the four normalized classes
+    # (`holds`/`holds_via`/`derives`/`safek`); unresolved-safek rows
+    # are body-witness context, not a fifth counted class.
+    unresolved_safek_typed: list[dict] = []
+    for raw in raw_unresolved_safek_list:
+        m = _UNRESOLVED_SAFEK_RE.match(raw)
+        if m is None:
+            unsupported.append(
+                UnsupportedAtom(
+                    scenario_id=scenario_id,
+                    world=scenario_world,
+                    predicate_class="unresolved_safek",
+                    raw=raw,
+                    reason="grammar",
+                )
+            )
+            continue
+        unresolved_safek_typed.append(
+            {
+                "world": m.group("world"),
+                "action": m.group("action"),
+                "subject": m.group("subject"),
+                "context": m.group("context"),
+            }
+        )
 
     raw_holds_list = list(raw_holds)
     raw_holds_via_list = list(raw_holds_via)
@@ -611,6 +646,14 @@ def normalize_scenario(
         "holds_via_typed": holds_via_typed,
         "derives_typed": derives_typed,
         "safek_typed": safek_typed,
+        # M7 Phase 7B: typed unresolved-safek list ({world, action,
+        # subject, context}) consumed by the Lean `RScenario` bridge
+        # theorem `safek_no_permission_under_unresolved`. Parsed once
+        # here in Python so the Lean side never pulls `String.split`
+        # (which would transit propext). The raw `unresolved_safek`
+        # list is still preserved on the scenario (extractor copies
+        # `sc.update(typed)` on top, so original raws survive).
+        "unresolved_safek_typed": unresolved_safek_typed,
         "normalization_counts": counts,
         "normalization_unsupported": [
             {
