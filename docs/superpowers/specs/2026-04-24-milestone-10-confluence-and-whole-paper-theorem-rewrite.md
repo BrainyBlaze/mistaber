@@ -302,7 +302,7 @@ Required inventory commands:
 
 ```
 grep -En "^  - id: paper\.sec5\." lean/claims/ledger.yaml
-grep -En "^(theorem|def|lemma|instance) (holdsCoveredByHoldsVia|safekHonestAll|inheritedParentSupport)\b" lean/
+grep -rnE "^(theorem|def|lemma|instance) (holdsCoveredByHoldsVia|safekHonestAll|inheritedParentSupport)\b" lean/ --include='*.lean'
 grep -rn "List\.Nodup\|decidableBAll\|decidableBEx" lean/Mistaber/Bridge --include='*.lean'
 grep -rn "safek_no_permission_under_unresolved\|RHoldsAtom\|RHoldsViaAtom" lean/Mistaber/Reflected lean/Mistaber/Bridge --include='*.lean'
 ```
@@ -470,8 +470,8 @@ M10 is complete only if all of these are true:
 2. At least one successor row in `{path_insensitive_inheritance, no_duplicate_reflected_holds, world_local_consistency}` is `proved` (see §9.2 for partial-close honest-fallback authorization).
 3. Every newly proved successor row has empty `axiomsUsed`.
 4. Each successor that is `proved` has a Lean theorem at the exact symbol name listed in §4.2.
-5. Each successor that is `proved` has a Python strict-gate mirror at the exact name listed in §4.2, wired into `generate_report.py --strict`.
-6. Each strict gate has ≥3 pytest regressions (pass / fail / vacuous or edge cases).
+5. Every successor row (proved OR blocked-by-bridge under fallback) has a Python strict-gate mirror at the exact name listed in §4.2, wired into `generate_report.py --strict`. Rationale: the gate is what makes the predicate decidable on the live snapshot and is the load-bearing evidence behind ANY status — for proved rows, it enforces the hypothesis; for blocked-under-diagnosis rows, it documents and re-checks whether the invariant holds on the current snapshot (distinguishing "can't prove theoretically" from "false on live snapshot"). Gate-absence would mean the invariant wasn't even checked.
+6. Every strict gate (whether its row landed proved or blocked) has ≥3 pytest regressions (pass / fail / vacuous or edge cases).
 7. No theorem silently weakened from universal to scenario/extensional form.
 8. No M11 / M12 work absorbed without explicit §9.3 declaration and user authorization.
 9. No edits to `paper/sections/05-formal-properties.tex`.
@@ -528,18 +528,20 @@ If 10A.2 reveals this dependency:
 
 This is the spec §9.3 M9 precedent extended to M10 sub-claim (i).
 
-### 9.4 Honest fallback for all sub-claims is pre-authorized
+### 9.4 Honest fallback for all sub-claims is pre-authorized (with milestone-acceptance floor)
 
 Per §9.1 and §9.2 and §9.3: any sub-claim that cannot close honestly stays
 `blocked-by-bridge` under a refined diagnosis. The milestone does NOT force
 promotion. The composite retirement proceeds regardless of how many
 successors land — retirement is about composite-shape honesty.
 
-Milestone outcomes landed:
-- 3 successors = full success.
-- 2 successors = partial close; evidence doc records which row stayed blocked and why.
-- 1 successor = partial close; evidence doc records the two blocked rows and their diagnoses.
-- 0 successors = minimum close; composite retired, three blocked successor rows seeded with diagnoses. Flag for re-plan.
+Milestone acceptance (per §8.2) requires at least 1 successor `proved`.
+Possible outcomes:
+
+- 3 successors proved = milestone success (full close).
+- 2 successors proved = milestone success (partial close); evidence doc records which row stayed blocked and why.
+- 1 successor proved = milestone success (partial close); evidence doc records the two blocked rows and their diagnoses.
+- 0 successors proved = milestone BLOCKER — NOT a closeout state. The composite retirement is still honest, but the milestone's §2 Goal #2 ("prove the three successor rows honestly") is not met. Halt phase 10B before closeout; report to user with all three refined diagnoses; re-plan or re-scope before attempting closeout. This is strictly a stop-and-escalate outcome, distinct from partial-close.
 
 ### 9.5 Sweep-2 judgment calls must be reviewed
 
