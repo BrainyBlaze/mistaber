@@ -1,6 +1,6 @@
 # Milestone 9: Runtime Completeness and Solver Correspondence
 
-**Status:** Draft for review
+**Status:** Landed on `main` (2026-04-24). All 12 acceptance criteria met; zero-axiom contract preserved. Evidence: [2026-04-23-milestone-9-evidence.md](./2026-04-23-milestone-9-evidence.md).
 
 **Depends on:** milestone 8 closeout on `main`
 - Evidence: [2026-04-23-milestone-8-evidence.md](./2026-04-23-milestone-8-evidence.md)
