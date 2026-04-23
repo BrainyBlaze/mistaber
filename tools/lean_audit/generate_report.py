@@ -154,12 +154,17 @@ def _check_inherited_holds_via_parent_support(snapshot: dict[str, Any]) -> list[
 
     Notes:
 
-    * The inherited parent's own origin may itself be `.inherited` —
-      the Lean theorem's fuel recursion handles that by chasing up the
-      chain until a direct (asserted or endorsed) origin is reached.
-      The Python gate intentionally does NOT require the parent row to
-      be direct; it only requires that SOME parent row exists so the
-      recursion can land.
+    * Phase A narrows to SINGLE-HOP inheritance: the parent row must
+      itself have a direct (`asserted` or `endorsed`) origin. The real
+      snapshot has 0 transitive inherited→inherited chains (343/343
+      inherited rows have a direct parent), so this is free on current
+      data and locks the Python/Lean contracts together: the Lean
+      inherited-soundness theorem in Phase A proves soundness under
+      exactly the conditions this gate enforces. A future snapshot
+      that emits a transitive chain fails the gate explicitly rather
+      than silently breaking a Lean hypothesis the Python side doesn't
+      verify. Extending to transitive chains is deliberately deferred
+      to a separate ledger row.
     * Edge presence is checked against `snapshot.edges`. The lifted
       `(ofSnapshot s).edges` is `s.edges.map (fun e => ⟨⟨child⟩, ⟨parent⟩⟩)`
       on the Lean side, so edge presence in the snapshot carries over
@@ -174,8 +179,8 @@ def _check_inherited_holds_via_parent_support(snapshot: dict[str, Any]) -> list[
     for sc in snapshot.get("scenarios") or []:
         sid = sc.get("id", "")
         rows = sc.get("holds_via_typed") or []
-        index = {
-            (r.get("world"), r.get("predicate"), tuple(r.get("args") or []))
+        index: dict[tuple[Any, Any, tuple[Any, ...]], dict[str, Any]] = {
+            (r.get("world"), r.get("predicate"), tuple(r.get("args") or [])): r
             for r in rows
         }
         for r in rows:
@@ -185,7 +190,8 @@ def _check_inherited_holds_via_parent_support(snapshot: dict[str, Any]) -> list[
             src = origin.get("world")
             child = r.get("world")
             parent_key = (src, r.get("predicate"), tuple(r.get("args") or []))
-            if parent_key not in index:
+            parent_row = index.get(parent_key)
+            if parent_row is None:
                 errs.append(
                     f"inherited holds_via support violation on scenario "
                     f"'{sid}': {r!r} has no parent support row {parent_key!r}"
@@ -198,6 +204,18 @@ def _check_inherited_holds_via_parent_support(snapshot: dict[str, Any]) -> list[
                     f"parent={src!r}) in snapshot.edges; the Lean "
                     f"`holds.inherited` constructor requires an "
                     f"accessibility edge from the source world"
+                )
+                continue
+            parent_origin = (parent_row.get("origin") or {}).get("kind", "")
+            if parent_origin not in ("asserted", "endorsed"):
+                errs.append(
+                    f"inherited holds_via support violation on scenario "
+                    f"'{sid}': {r!r}'s parent row {parent_row!r} has "
+                    f"origin.kind={parent_origin!r}, not one of "
+                    f"{{'asserted', 'endorsed'}}. Phase A inherited "
+                    f"soundness handles single-hop inheritance only; "
+                    f"transitive inherited chains are a separate ledger "
+                    f"obligation."
                 )
     return errs
 
