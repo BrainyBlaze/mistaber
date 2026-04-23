@@ -761,31 +761,84 @@ entries:
 
   - id: paper.sec5.provenance.derivation_preserves_source
     source_form: >-
-      "Derived conclusions carry a full source chain: every `derives
-      c w` exposes a chain of `makor`s reaching Torah or Rabbinic
-      axioms."
+      "Every `derives c w` atom names a witness rule that is present in
+      the reflected rule layer with an attached (possibly empty)
+      `RSourceChain` payload — the reflected rule's `id` is
+      discoverable in `s.rules`, and its `sourceChain` field is
+      reachable from the derives atom by `witness_rule`-identity
+      lookup. Whether that source chain fully reaches Torah or
+      Rabbinic axioms (non-empty `madrega` + `makor`) is a
+      non-vacuity / ontology-completeness claim tracked separately
+      under `paper.sec5.provenance.derivation_source_chain_complete`
+      (below, blocked-by-bridge)."
     source_ref: paper/sections/05-formal-properties.tex
     formal_target: Mistaber.Bridge.derivation_preserves_source
     classes: [theorem]
     status: proved
     repair_note: >-
-      M7 PHASE 7C LANDING (2026-04-22). The theorem states: under the
-      decidable hypothesis `Snapshot.derivesWitnessRulesInRules s`,
-      every accepted `RDerivesAtom` in every scenario names a rule
-      present in `s.rules`. Once the existential produces the rule,
-      its `sourceChain` (added to `RRule` in 7C.3 as an
-      `RSourceChain` record) is read directly — no separate
-      conjunct needed. Python strict gate
-      `_check_derives_witness_rules_in_rules` in
-      `tools/lean_audit/generate_report.py` mirrors the hypothesis
-      on the live snapshot. Non-vacuity on the pinned catalog: the
-      sole derives atom's witness rule is
-      `r_safek_doraita_chumra_derives`, whose source chain is
-      `{makor: [gemara("beitza:3b")], madrega: "d_oraita"}`. Same
-      universal-form-with-decidable-hypothesis pattern as M5 Phase 7
-      `typed_atom_count_preserved`, M6 Task 10 safek honesty, M7
-      Phase 7A universal derives, M7 Phase 7B no-permit-under-
-      unresolved. Zero-axiom under `#print axioms`.
+      M7 PHASE 7C LANDING (2026-04-22), NARROWED 2026-04-23 per 7C
+      close-review. Original paper source_form claimed a full source
+      chain "reaching Torah or Rabbinic axioms"; the proved theorem
+      and strict gate only establish WITNESS-RULE-IN-RULES-WITH-
+      PAYLOAD presence, NOT payload completeness. The extractor at
+      `tools/lean_audit/extract_snapshot.py:339` explicitly allows
+      `source_chain.madrega = ""` when no madrega row exists, and
+      48/80 rules on today's snapshot carry empty madrega. Promoting
+      the original paper form against a theorem that only checks
+      id-level membership would silently weaken the paper claim —
+      the exact shape the ledger contract forbids. Row's source_form
+      and formal statement rewritten to match what Lean+Python
+      actually prove (witness-rule presence in `s.rules` with a
+      payload field that may be structurally empty), and the full-
+      chain-to-axioms claim relocated to a new blocked-by-bridge
+      sibling row `paper.sec5.provenance.derivation_source_chain_complete`.
+
+      The theorem body: under the decidable hypothesis
+      `Snapshot.derivesWitnessRulesInRules s`, every accepted
+      `RDerivesAtom` in every scenario names a rule present in
+      `s.rules` with a reachable `sourceChain` field.
+
+      Python strict gate `_check_derives_witness_rules_in_rules` in
+      `tools/lean_audit/generate_report.py` mirrors the hypothesis.
+      Non-vacuity on the pinned catalog: the sole derives atom's
+      witness rule is `r_safek_doraita_chumra_derives`, whose source
+      chain is `{makor: [gemara("beitza:3b")], madrega: "d_oraita"}`
+      (happens to be non-empty for this particular rule, but the
+      theorem does not require it). Same universal-form-with-
+      decidable-hypothesis pattern as M5 Phase 7
+      `typed_atom_count_preserved`. Zero-axiom under `#print axioms`.
+
+  - id: paper.sec5.provenance.derivation_source_chain_complete
+    source_form: >-
+      "The source chain of every witness rule behind a `derives c w`
+      atom fully reaches a Torah or Rabbinic axiom — i.e.,
+      `sourceChain.madrega ≠ \"\"` and the makor list resolves to a
+      primary-source terminus."
+    source_ref: paper/sections/05-formal-properties.tex
+    formal_target: ""
+    classes: [theorem]
+    status: blocked-by-bridge
+    repair_note: >-
+      M7 PHASE 7C CLOSEOUT (2026-04-23). Sibling to
+      `paper.sec5.provenance.derivation_preserves_source` above.
+      Captures the PAYLOAD-COMPLETENESS half of the paper's
+      "derived conclusions carry a full source chain" claim, which
+      the proved sibling deliberately does NOT discharge. The
+      extractor at `tools/lean_audit/extract_snapshot.py:339`
+      currently tolerates `source_chain.madrega = ""` when no
+      `madrega/2` fact exists for a rule (48/80 rules on today's
+      snapshot carry empty madrega). Unblocking requires EITHER
+      (a) an ontology-level completeness pass that attaches a
+      madrega and a complete makor chain to every reflected rule,
+      ending at a primary-source terminus (Torah verse or Talmudic
+      pasage), OR (b) a fragment-tightening that strictly rejects
+      rules without complete source chains and the subsequent
+      promotion of a universal theorem over the tightened fragment.
+      Route (a) is ontology-corpus work outside M7 scope; route
+      (b) is catalog/extractor work that would likely reject a
+      majority of today's rules (60% carry empty madrega).
+      Tracked for a future milestone dedicated to source-chain
+      completeness.
 
   - id: model.safek.integrity.no_permission_under_unresolved
     source_form: >-
