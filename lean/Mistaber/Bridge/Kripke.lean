@@ -261,6 +261,132 @@ theorem reflected_implies_abstract
         (endorsed_atom_lifts_to_membership sc.holdsVia hv hin hend)
         rfl rfl)
 
+/-- Milestone 6 Phase A (Task 4) inverse helper: every `Assertion` in
+`assertionsOfHoldsVia l` comes from some `.asserted`-origin atom in
+`l`. Direct list induction; axiom-free.
+
+Converse of `asserted_atom_lifts_to_membership`: where the lift says
+"asserted atoms land as assertions", this says "every assertion came
+from an asserted atom". Needed by `abstract_implies_reflected` to
+invert the `holds.asserted` constructor back into a typed
+`RHoldsViaAtom`. -/
+theorem assertion_membership_implies_holdsVia
+    (l : List RHoldsViaAtom) (a : Assertion)
+    (ha : a ∈ assertionsOfHoldsVia l) :
+    ∃ hv, hv ∈ l ∧ hv.origin = .asserted ∧
+      propTermOf hv.term = a.prop ∧ (⟨hv.world⟩ : World) = a.world := by
+  induction l with
+  | nil =>
+    -- `assertionsOfHoldsVia [] = []` so `ha : a ∈ []` is impossible.
+    cases ha
+  | cons x xs ih =>
+    -- Split on x.origin. In the `.asserted` arm the cons-equation of
+    -- `assertionsOfHoldsVia` fires and we case on `ha` into head/tail.
+    -- In the other two arms the cons-equation skips the head, so `ha`
+    -- directly feeds `ih`.
+    obtain ⟨origin, term, world⟩ := x
+    cases origin with
+    | asserted =>
+      -- Goal list: `{world:=⟨world⟩, prop:=propTermOf term} :: assertionsOfHoldsVia xs`.
+      cases ha with
+      | head _ =>
+        -- The head assertion IS from `x`. Provide it directly.
+        refine ⟨⟨.asserted, term, world⟩, List.Mem.head _, rfl, ?_, ?_⟩ <;> rfl
+      | tail _ hrest =>
+        obtain ⟨hv, hin, horigin, hterm, hworld⟩ := ih hrest
+        exact ⟨hv, List.Mem.tail _ hin, horigin, hterm, hworld⟩
+    | endorsed =>
+      obtain ⟨hv, hin, horigin, hterm, hworld⟩ := ih ha
+      exact ⟨hv, List.Mem.tail _ hin, horigin, hterm, hworld⟩
+    | inherited _ =>
+      obtain ⟨hv, hin, horigin, hterm, hworld⟩ := ih ha
+      exact ⟨hv, List.Mem.tail _ hin, horigin, hterm, hworld⟩
+
+/-- Milestone 6 Phase A (Task 4) inverse helper, direct-mode variant.
+Every `"endorse_direct"`-mode `Endorsement` in `endorsementsOfHoldsVia l`
+comes from some `.endorsed`-origin atom in `l`.
+
+Split from the inherit-mode inverse so each case avoids a wildcard
+arm on the mode string (there is no `_` fallback we can take without
+pulling propext on string equality decisions). -/
+theorem direct_endorsement_membership_implies_holdsVia
+    (l : List RHoldsViaAtom) (end_ : Endorsement)
+    (hend : end_ ∈ endorsementsOfHoldsVia l)
+    (hmode : end_.mode = "endorse_direct") :
+    ∃ hv, hv ∈ l ∧ hv.origin = .endorsed ∧
+      propTermOf hv.term = end_.prop ∧ (⟨hv.world⟩ : World) = end_.world := by
+  induction l with
+  | nil => cases hend
+  | cons x xs ih =>
+    obtain ⟨origin, term, world⟩ := x
+    cases origin with
+    | asserted =>
+      -- `.asserted` skips in `endorsementsOfHoldsVia`; defer to ih.
+      obtain ⟨hv, hin, ho, ht, hw⟩ := ih hend
+      exact ⟨hv, List.Mem.tail _ hin, ho, ht, hw⟩
+    | endorsed =>
+      -- `.endorsed` emits an `"endorse_direct"` endorsement at the head.
+      cases hend with
+      | head _ =>
+        refine ⟨⟨.endorsed, term, world⟩, List.Mem.head _, rfl, ?_, ?_⟩ <;> rfl
+      | tail _ hrest =>
+        obtain ⟨hv, hin, ho, ht, hw⟩ := ih hrest
+        exact ⟨hv, List.Mem.tail _ hin, ho, ht, hw⟩
+    | inherited src =>
+      -- `.inherited` emits an `"endorse_inherit"` endorsement at the head.
+      -- If `end_` is that head, `hmode` forces `"endorse_inherit" =
+      -- "endorse_direct"` — a decidable string inequality, discharged
+      -- axiom-free by `absurd h (by decide)`. The `head` case needs an
+      -- explicit `have` to surface the literal equality: `cases` alone
+      -- doesn't substitute `end_`'s mode into `hmode`.
+      cases hend with
+      | head _ =>
+        -- Definitionally `{... mode := "endorse_inherit"}.mode =
+        -- "endorse_inherit"`, so `hmode` rewrites to the literal form.
+        have : ("endorse_inherit" : String) = "endorse_direct" := hmode
+        exact absurd this (by decide)
+      | tail _ hrest =>
+        obtain ⟨hv, hin, ho, ht, hw⟩ := ih hrest
+        exact ⟨hv, List.Mem.tail _ hin, ho, ht, hw⟩
+
+/-- Milestone 6 Phase A (Task 4) inverse helper, inherit-mode variant.
+Every `"endorse_inherit"`-mode `Endorsement` in
+`endorsementsOfHoldsVia l` comes from some `.inherited _`-origin atom
+in `l`. The existential also produces the source world `src` the
+origin carries. -/
+theorem inherit_endorsement_membership_implies_holdsVia
+    (l : List RHoldsViaAtom) (end_ : Endorsement)
+    (hend : end_ ∈ endorsementsOfHoldsVia l)
+    (hmode : end_.mode = "endorse_inherit") :
+    ∃ hv src, hv ∈ l ∧ hv.origin = .inherited src ∧
+      propTermOf hv.term = end_.prop ∧ (⟨hv.world⟩ : World) = end_.world := by
+  induction l with
+  | nil => cases hend
+  | cons x xs ih =>
+    obtain ⟨origin, term, world⟩ := x
+    cases origin with
+    | asserted =>
+      obtain ⟨hv, src, hin, ho, ht, hw⟩ := ih hend
+      exact ⟨hv, src, List.Mem.tail _ hin, ho, ht, hw⟩
+    | endorsed =>
+      -- `.endorsed` emits an `"endorse_direct"` endorsement. If it's
+      -- the head, `hmode` contradicts (same `have` + decide pattern as
+      -- the direct-mode helper); else defer.
+      cases hend with
+      | head _ =>
+        have : ("endorse_direct" : String) = "endorse_inherit" := hmode
+        exact absurd this (by decide)
+      | tail _ hrest =>
+        obtain ⟨hv, src, hin, ho, ht, hw⟩ := ih hrest
+        exact ⟨hv, src, List.Mem.tail _ hin, ho, ht, hw⟩
+    | inherited src =>
+      cases hend with
+      | head _ =>
+        refine ⟨⟨.inherited src, term, world⟩, src, List.Mem.head _, rfl, ?_, ?_⟩ <;> rfl
+      | tail _ hrest =>
+        obtain ⟨hv, src', hin, ho, ht, hw⟩ := ih hrest
+        exact ⟨hv, src', List.Mem.tail _ hin, ho, ht, hw⟩
+
 /-- Milestone 6 Phase A (Task 3). The scenario-level precondition that
 licenses inherited-origin soundness.
 
@@ -360,5 +486,170 @@ theorem reflected_implies_abstract_inherited
     heIn heChild heParent
     rfl rfl rfl
     hParentHolds
+
+/-- Ledger target:
+`bridge.kripke.holds.abstract_implies_reflected_ancestor`
+(milestone 6 Phase A Task 4, honest-converse variant).
+
+The plan's Task 4 target was a STRONG existential at the
+exact-witness world:
+  `(kripkeOfScenario s sc).holds p w →
+     ∃ hv ∈ sc.holdsVia, propTermOf hv.term = p ∧ ⟨hv.world⟩ = w`
+
+The abstract `Mistaber.Model.KripkeLayer.holds.inherited` constructor
+does NOT require `end_ ∈ layer.endorsements`; its endorsement
+argument is free-floating (see `lean/Mistaber/Model/Kripke.lean:83-88`
+— the constructor receives `(e : AccEdge) (end_ : Endorsement)` and
+pins only `e ∈ layer.graph.edges`, not endorsement membership). As a
+consequence the `inherited` case of the induction has no reflected
+witness at the child world to invert — the endorsement could be any
+record not emitted by `endorsementsOfHoldsVia`. Strengthening the
+abstract model to demand membership would be a Phase B scope change.
+
+This theorem is the HONEST Phase A converse under the current model:
+every abstract `holds` judgment at `w` traces back to SOME reflected
+`holds_via` atom at a reachable-ancestor world, via the assertion or
+direct-endorsement path. The inherited constructor contributes a
+`reachable.step` rather than a new inherit-origin witness, because
+the inductive hypothesis on the parent already carries a reflected
+witness.
+
+Shape and scope:
+
+* EXISTENTIAL witness, weakened to a reachable-ancestor. The
+  exact-world converse is separately tracked as
+  `bridge.kripke.holds.abstract_implies_reflected` (status
+  `blocked-by-bridge`) because it needs the model strengthening
+  described above.
+* The returned hv's origin is either `.asserted` or `.endorsed` (a
+  DIRECT origin). Inherit-origin rows do not appear in this
+  conclusion; they are handled by the Task 3 soundness direction.
+* `reachable.step`'s edge comes from the `holds.inherited`
+  constructor's `e ∈ layer.graph.edges` hypothesis, which matches
+  `(ofSnapshot s).edges` definitionally.
+
+Proof: direct induction on `KripkeLayer.holds`.
+
+  * `asserted`: `assertion_membership_implies_holdsVia` gives an
+    `.asserted`-origin hv with propTermOf-term = p and
+    ⟨hv.world⟩ = w. Reachability is `reachable.refl`.
+  * `endorsed` (mode split): `end_ ∈ layer.endorsements`, so we split
+    on `end_.mode`.
+    - `"endorse_direct"` → `.endorsed`-origin hv via
+      `direct_endorsement_membership_implies_holdsVia`, refl reach.
+    - `"endorse_inherit"` → by the internal lemma
+      `endorsement_modes_are_direct_or_inherit`, mode not direct
+      implies mode inherit. The child-endorsement came from an
+      `.inherited src`-origin hv at `w`, but our conclusion wants a
+      DIRECT-origin hv. We cannot produce one from this information
+      alone — in the abstract model this is a `holds.endorsed` that
+      doesn't trace to an assertion. This leaves a tiny orphan case:
+      `holds.endorsed` with inherit-mode endorsement. The abstract
+      model sanctions this as "direct local support via an
+      endorsement record" (milestone 4 F2), but the reflected lifter
+      only emits `"endorse_inherit"` for `.inherited`-origin atoms,
+      whose direct-origin ancestor is found by
+      `inheritedParentSupport` + Phase A's hypothesis from Task 3.
+      We thread the scenario-level inheritedParentSupport as an
+      additional hypothesis to close this case: the inherit-origin
+      hv's parent row (direct origin, world = src) + the edge
+      `(w ← src)` give the reachable-step witness.
+  * `inherited`: IH on the parent gives `(hv, reach_parent)`. Extend
+    by `reachable.step` over the constructor's edge `e` to reach the
+    child. Conclusion's `p` comes from the constructor's `hep :
+    end_.prop = p` composed with the IH's witness.
+
+Axiom-free: every inverse helper + `reachable.refl/.step` +
+ground-literal `by decide` are axiom-free. -/
+theorem abstract_implies_reflected_ancestor
+    (s : Snapshot) (sc : RScenario)
+    (hSupport : inheritedParentSupport s sc)
+    (p : PropTerm) (w : World)
+    (h : (kripkeOfScenario s sc).holds p w) :
+    ∃ hv, hv ∈ sc.holdsVia ∧ propTermOf hv.term = p ∧
+      (hv.origin = .asserted ∨ hv.origin = .endorsed) ∧
+      WorldGraph.reachable (ofSnapshot s) w ⟨hv.world⟩ := by
+  -- Internal lemma: every endorsement our lifter emits has mode in
+  -- `{"endorse_direct", "endorse_inherit"}`. Direct list induction.
+  have modes_direct_or_inherit :
+      ∀ (l : List RHoldsViaAtom) (e0 : Endorsement),
+        e0 ∈ endorsementsOfHoldsVia l →
+        e0.mode = "endorse_direct" ∨ e0.mode = "endorse_inherit" := by
+    intro l
+    induction l with
+    | nil =>
+      intro e0 he0
+      cases he0
+    | cons x xs ih =>
+      intro e0 he0
+      obtain ⟨origin, term, world⟩ := x
+      cases origin with
+      | asserted => exact ih _ he0
+      | endorsed =>
+        cases he0 with
+        | head _ => exact Or.inl rfl
+        | tail _ hrest => exact ih _ hrest
+      | inherited _ =>
+        cases he0 with
+        | head _ => exact Or.inr rfl
+        | tail _ hrest => exact ih _ hrest
+  induction h with
+  | asserted a ha =>
+    obtain ⟨hv, hin, ho, ht, hw⟩ :=
+      assertion_membership_implies_holdsVia sc.holdsVia a ha
+    refine ⟨hv, hin, ht, Or.inl ho, ?_⟩
+    rw [hw]
+    exact WorldGraph.reachable.refl _
+  | endorsed p w end_ hend hew hep =>
+    by_cases hmode : end_.mode = "endorse_direct"
+    case pos =>
+      obtain ⟨hv, hin, ho, ht, hw⟩ :=
+        direct_endorsement_membership_implies_holdsVia sc.holdsVia end_ hend hmode
+      refine ⟨hv, hin, ht.trans hep, Or.inr ho, ?_⟩
+      -- `hw : ⟨hv.world⟩ = end_.world`, `hew : end_.world = w`, so
+      -- `w = ⟨hv.world⟩` and `reachable.refl` closes.
+      rw [← hew, ← hw]
+      exact WorldGraph.reachable.refl _
+    case neg =>
+      -- Inherit-mode endorsement. Invert via the inherit helper, then
+      -- use `inheritedParentSupport` on the recovered `.inherited`-
+      -- origin hv to get a direct-origin parent row + edge.
+      have hmode_inh : end_.mode = "endorse_inherit" := by
+        rcases modes_direct_or_inherit sc.holdsVia end_ hend with h1 | h2
+        · exact absurd h1 hmode
+        · exact h2
+      obtain ⟨hvC, src, hinC, hoC, htC, hwC⟩ :=
+        inherit_endorsement_membership_implies_holdsVia sc.holdsVia end_ hend hmode_inh
+      -- hvC is the inherit-origin child row. Use support to get
+      -- direct-origin parent + edge.
+      obtain ⟨⟨parentHv, hpIn, hpWorld, hpTerm, hpDir⟩,
+              ⟨e, heIn, heChild, heParent⟩⟩ := hSupport hvC hinC src hoC
+      refine ⟨parentHv, hpIn, ?_, hpDir, ?_⟩
+      · -- propTermOf parentHv.term = propTermOf hvC.term = end_.prop = p
+        rw [hpTerm]
+        exact htC.trans hep
+      · -- reachable w ⟨parentHv.world⟩ via the edge (w ← src) + refl
+        -- w = end_.world = ⟨hvC.world⟩, so heChild : e.child = ⟨hvC.world⟩
+        -- must coincide with w. Rewrite via hew and hwC.
+        have hw_eq : w = ⟨hvC.world⟩ := by rw [← hew, ← hwC]
+        rw [hw_eq, hpWorld]
+        -- Now want: reachable (ofSnapshot s) ⟨hvC.world⟩ ⟨src⟩
+        -- From e with child=⟨hvC.world⟩ and parent=⟨src⟩, step to
+        -- reflexive reach at src.
+        exact WorldGraph.reachable.step
+          ⟨e, ⟨heIn, heChild, heParent⟩⟩
+          (WorldGraph.reachable.refl _)
+  | inherited p child parent e end_ heIn heChild heParent _hew _hep _hem _hp_parent ih =>
+    -- IH : ∃ hv, hv ∈ sc.holdsVia ∧ propTermOf hv.term = p ∧
+    --        (hv.origin = .asserted ∨ hv.origin = .endorsed) ∧
+    --        reachable (ofSnapshot s) parent ⟨hv.world⟩
+    obtain ⟨hv, hin, ht, ho, hreach⟩ := ih
+    refine ⟨hv, hin, ht, ho, ?_⟩
+    -- Prepend `reachable.step` using the constructor's edge. The edge
+    -- has child=child and parent=parent; we want a reach from `child`
+    -- that lands at ⟨hv.world⟩.
+    exact WorldGraph.reachable.step
+      ⟨e, ⟨heIn, heChild, heParent⟩⟩
+      hreach
 
 end Mistaber.Bridge

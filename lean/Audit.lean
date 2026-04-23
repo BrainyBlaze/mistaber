@@ -91,6 +91,9 @@ def seeds : List Seed :=
   , ⟨"bridge.kripke.holds.reflected_implies_abstract_inherited",
       "Mistaber.Bridge.reflected_implies_abstract_inherited",
       .«proved»⟩
+  , ⟨"bridge.kripke.holds.abstract_implies_reflected_ancestor",
+      "Mistaber.Bridge.abstract_implies_reflected_ancestor",
+      .«proved»⟩
   , ⟨"bridge.derives.witness_rule_scoped_in_snapshot",
       "Mistaber.Bridge.derives_witness_rule_scoped_in_snapshot",
       .«proved»⟩
