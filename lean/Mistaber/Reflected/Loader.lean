@@ -71,13 +71,36 @@ private def decodeEdge (j : Json) : Except String REdge := do
            parent := ← jstr j "parent"
            prov   := ← decodeProv (← j.getObjVal? "prov") }
 
+/-- Decode an `RSourceChain` from the per-rule `source_chain` object
+emitted by `tools/lean_audit/extract_snapshot.py:_attach_source_chains`.
+Shape: `{makor: [str], madrega: str}`. Missing `source_chain` is
+tolerated (default empty chain) so older snapshots predating M7
+Phase 7C load as degenerate rather than decode-error, matching the
+loader's convention for optional fields introduced post-hoc. The
+Python extractor at HEAD always emits the field, so degenerate load
+only fires on pre-7C pins. -/
+private def decodeRSourceChain (j : Json) : Except String RSourceChain := do
+  let makor ← decodeList j "makor" (fun v => v.getStr?)
+  let madrega ←
+    match j.getObjValAs? String "madrega" with
+    | .ok s    => pure s
+    | .error _ => pure ""
+  return { makor, madrega }
+
 private def decodeRule (j : Json) : Except String RRule := do
   let id ← jstr j "id"
   -- Milestone 5 Phase 5 reconciliation (2026-04-22): the head field
   -- now carries tagged args, decoded via `decodeRRuleHead`.
   let head ← decodeRRuleHead (← j.getObjVal? "head")
+  -- M7 Phase 7C: optional `source_chain` subobject. Missing key →
+  -- empty chain (graceful degrade for pre-7C snapshots; HEAD
+  -- extractor always emits it).
+  let sourceChain ←
+    match j.getObjVal? "source_chain" with
+    | .ok sj   => decodeRSourceChain sj
+    | .error _ => pure ({ makor := [], madrega := "" } : RSourceChain)
   let prov ← decodeProv (← j.getObjVal? "prov")
-  return { id, head, prov }
+  return { id, head, sourceChain, prov }
 
 private def decodeScope (j : Json) : Except String RScope := do
   return { rule  := ← jstr j "rule"
