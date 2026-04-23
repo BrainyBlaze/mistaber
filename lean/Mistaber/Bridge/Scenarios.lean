@@ -22,6 +22,7 @@ theorem on top of these decidability foundations.
 
 import Mistaber.Reflected.Snapshot
 import Mistaber.Bridge.Kripke
+import Mistaber.Bridge.Grounded
 
 namespace Mistaber.Bridge
 
@@ -263,5 +264,62 @@ theorem reflected_scenarios_completeness_abstract_implies_reflected
   -- Since `(⟨hv.world⟩ : World).name` reduces to `hv.world` and
   -- `w.name` is the target, `congrArg World.name hw` closes.
   exact congrArg World.name hw
+
+/-- Ledger target: `paper.sec5.completeness` (M9 Phase 9B.1).
+
+PAPER §5 COMPLETENESS: under the pinned runtime-boundary hypothesis
+and the per-scenario holds-cover / inherited-parent-support
+hypotheses that the existing completeness-side bridge family already
+consumes, every abstract "intended conclusion" on the Kripke model of
+the pinned runtime program is realized by a reflected atom the
+`clingo` evaluator emitted into the snapshot. The claim decomposes
+cleanly into two universal reflections:
+
+  1. RULES SIDE — every abstract reachable rule activation on
+     `rulesOfGrounded s` has a grounded `active_in_world` witness
+     in `s.grounded.activeInWorld` (via
+     `activeInWorldReflected s r w`). This is M9 Phase 9A.2's
+     `activation_reachable_universal_converse` under the decidable
+     runtime-boundary predicate `runtimeActivationCompletePinned s`.
+
+  2. HOLDS SIDE — every abstract `(kripkeOfScenario s sc).holds p w`
+     judgment has a matching typed `holdsVia` atom in `sc.holdsVia`
+     with `propTermOf hv.term = p` and `hv.world = w.name`. This is
+     M8 Phase 8B.2's
+     `reflected_scenarios_completeness_abstract_implies_reflected`
+     under the per-scenario hypotheses `sc ∈ s.scenarios` +
+     `inheritedParentSupport s sc`.
+
+The whole-snapshot universal quantifier is carried through the
+conjunction: the runtime-side statement is `∀ r w, …` under `hRuntime`
+and the holds-side statement is `∀ sc ∈ s.scenarios, … ∀ p w, …`
+under the per-scenario hypothesis family. No scenario is singled out
+and no theorem is weakened to a scenario-only form.
+
+Composition is purely structural: an anonymous-constructor pair
+discharges each side by invoking the already-proved bridge theorem.
+No `simp_all`, no `.mk.injEq`, no new semantic lemma, no uniqueness
+reasoning (confluence is M10-reserved and stays out of scope).
+
+Axiom-free: both conjuncts dispatch to axiom-free bridge theorems
+(`activation_reachable_universal_converse` and
+`reflected_scenarios_completeness_abstract_implies_reflected`). -/
+theorem paper_sec5_completeness
+    (s : Snapshot)
+    (hRuntime : runtimeActivationCompletePinned s) :
+    (∀ (r : RuleId) (w : World),
+        RuleLayer.activeInWorld (rulesOfGrounded s) r w →
+        activeInWorldReflected s r w)
+    ∧
+    (∀ (sc : RScenario), sc ∈ s.scenarios →
+        inheritedParentSupport s sc →
+        ∀ (p : PropTerm) (w : World),
+          (kripkeOfScenario s sc).holds p w →
+          ∃ hv, hv ∈ sc.holdsVia ∧ propTermOf hv.term = p ∧
+            hv.world = w.name) :=
+  ⟨fun _ _ h => activation_reachable_universal_converse s hRuntime h,
+   fun sc hsc hSupport p w h =>
+     reflected_scenarios_completeness_abstract_implies_reflected
+       s sc hsc hSupport p w h⟩
 
 end Mistaber.Bridge
