@@ -1,6 +1,6 @@
 # Milestone 8: Kripke Model Repair and Exact Converse
 
-**Status:** Draft for review.
+**Status:** Landed on `main` (2026-04-23). All 13 acceptance criteria met; zero-axiom contract preserved. Evidence: [2026-04-23-milestone-8-evidence.md](./2026-04-23-milestone-8-evidence.md).
 
 **Depends on:** milestone 7 closeout on `main`
 - Evidence: [2026-04-23-milestone-7-evidence.md](./2026-04-23-milestone-7-evidence.md)
