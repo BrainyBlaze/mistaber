@@ -227,6 +227,15 @@ private def decodeRSafekAtom (j : Json) : Except String RSafekAtom := do
            subject := ← jstr j "subject"
            context := ← jstr j "context" }
 
+/-- Decode a typed RUnresolvedSafek row. Mirrors the Python emitter
+shape `{world, action, subject, context}` at
+`tools/lean_audit/atom_normalize.py` M7 Phase 7B. -/
+private def decodeRUnresolvedSafek (j : Json) : Except String RUnresolvedSafek := do
+  return { world   := ← jstr j "world"
+           action  := ← jstr j "action"
+           subject := ← jstr j "subject"
+           context := ← jstr j "context" }
+
 /-- Decode a per-class `{raw, typed, unsupported}` count record.
 Note: `jnat` is permissive — missing/malformed numeric fields
 default to 0. This mirrors the existing loader convention; a
@@ -263,6 +272,18 @@ private def decodeScenario (j : Json) : Except String RScenario := do
            holdsVia     := ← decodeList j "holds_via_typed" decodeRHoldsViaAtom
            derives      := ← decodeList j "derives_typed"   decodeRDerivesAtom
            safek        := ← decodeList j "safek_typed"     decodeRSafekAtom
+           -- M7 Phase 7B: ingest the typed `unresolved_safek_typed`
+           -- list so the universal safek bridge theorem can range
+           -- over (world, action, subject, context) tuples decidably.
+           -- Missing field tolerated (default empty list) — older
+           -- snapshots predating the Python-side typing emit no key
+           -- and must classify as "no unresolved safek" rather than
+           -- a decode error; this keeps the Lean loader's
+           -- fail-closed contract on *mandatory* fields while letting
+           -- the gate's non-vacuity posture degrade gracefully on
+           -- pre-7B extractor runs.
+           unresolvedSafek :=
+             ← decodeList j "unresolved_safek_typed" decodeRUnresolvedSafek
            -- Milestone 5 Phase 7: ingest per-class count triples so
            -- `typed_atom_count_preserved` has a structural anchor.
            normalizationCounts :=

@@ -1500,9 +1500,7 @@ def test_m7b_no_permission_under_unresolved_no_unresolved_is_trivial() -> None:
         ],
     }
     errs = _check_no_permission_under_unresolved(snapshot)
-    assert errs == [], (
-        f"no unresolved safek → gate trivially satisfied; got: {errs}"
-    )
+    assert errs == [], f"no unresolved safek → gate trivially satisfied; got: {errs}"
 
 
 def test_m7b_no_permission_under_unresolved_different_tuple_passes() -> None:
@@ -1520,9 +1518,7 @@ def test_m7b_no_permission_under_unresolved_different_tuple_passes() -> None:
         ],
     }
     errs = _check_no_permission_under_unresolved(snapshot)
-    assert errs == [], (
-        f"distinct tuples must not trigger; got: {errs}"
-    )
+    assert errs == [], f"distinct tuples must not trigger; got: {errs}"
 
 
 def test_m7b_no_permission_under_unresolved_gate_is_wired_into_cross_reference() -> None:

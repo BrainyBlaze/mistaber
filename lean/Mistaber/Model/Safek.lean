@@ -61,15 +61,21 @@ def resolutionOf (layer : SafekLayer) (c : SafekCase) : SafekResolution :=
 ### Ledger targets
 -/
 
-/-- Ledger target: `model.safek.integrity.no_permission_under_unresolved`
-(REPAIR + BLOCKED).
+/-- RETIRED 2026-04-22 (M7 Phase 7B landing).
 
-**Repair note.** Stated for the modeled fragment only — concretely,
-conclusions whose head has the shape `heter(action, obj)` must not
-`derives` in a world whose rule has an `unresolved` safek case.
+The ledger row `model.safek.integrity.no_permission_under_unresolved`
+now points directly at the universal bridge theorem
+`Mistaber.Bridge.safek_no_permission_under_unresolved` — the reflected
+formulation reaches the universal claim honestly under a decidable
+`Snapshot.noPermittedUnderUnresolvedAll` hypothesis, so the abstract
+`True`-body placeholder is no longer the ledger's anchor.
 
-The abstract statement is `True` for now; the reflected version will be
-decidable on the snapshot and the bridge will connect them. -/
+The placeholder is preserved (not deleted) as a reference point for
+any future abstract-only reformulation that doesn't route through a
+reflected snapshot. It is NOT cited by any current ledger row and
+MUST NOT be named in the Audit seeds — doing so would reintroduce
+the old `blocked-by-bridge` status against a `True`-target, which
+the ledger-cross-check audit hook rejects. -/
 theorem no_permitted_conclusion_under_unresolved_safek
     (_layer : SafekLayer) : True := trivial
 
