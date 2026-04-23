@@ -342,27 +342,29 @@ entries:
     classes: [theorem, bridge-obligation]
     status: proved
     repair_note: >-
-      M6 PHASE B TASK 9 LANDING (2026-04-23). Honest split successor
-      to the still-blocked universal paper row
-      `paper.sec5.soundness.derives_has_active_rule` above. This row
-      discharges the composite only over the SUPPORTED FRAGMENT —
-      reflected derives atoms whose Python-attached body witness is
-      `.safekDoraitaChumra` (non-safek producers get
-      `{"kind": "absent"}` at `atom_normalize.py` and their
-      body-satisfaction is NOT discharged here). On today's pinned
-      catalog the supported fragment is the single
-      `yd-87-4-pos-safek-mechaber` scenario's sole derives atom, but
-      the theorem is universally quantified over `RDerivesAtom` with
-      explicit activation + witness-shape hypotheses, so it applies
-      without re-proof to any future supported-shape derives row.
-      Axiom-free: composition of the three axiom-free conjunct
-      support rows. The universal-over-arbitrary-producer version of
-      the paper composite (full body-satisfaction coverage via a
-      reflected derivation evaluator) remains open — milestone-7+
-      input — and stays blocked on the sibling row above. No silent
-      weakening: the strong form survives as a distinct blocked
-      obligation; this row records what IS provable today and what
-      shape the future universal proof must take.
+      M6 PHASE B TASK 9 LANDING (2026-04-23), UPDATED M7 PHASE 7A
+      (2026-04-23). Originally an honest split successor to the
+      then-blocked universal paper row; milestone 7 Phase 7A has
+      since promoted that universal row to `proved` (see
+      `paper.sec5.soundness.derives_has_active_rule` above). This
+      row remains live and useful: it targets the narrower
+      supported-fragment composition theorem
+      `Mistaber.Bridge.support_composition` directly, and ranges
+      universally over `RDerivesAtom` under explicit activation +
+      body-witness-shape hypotheses. The M6 stale prose about
+      `{"kind": "absent"}` being the non-safek default is
+      OUT OF DATE: milestone 7 Phase 7A retired `.absent` entirely
+      at `tools/lean_audit/atom_normalize.py` and extended the
+      witness algebra with a typed `.activeRuleConditions` arm for
+      universal producers, so every accepted derives row now
+      carries a content-bearing witness. Axiom-free: composition of
+      the three axiom-free conjunct support rows. Retained
+      alongside the promoted universal row because the two
+      theorems have different shapes (this one takes
+      `activeInWorldReflected` explicitly per-atom; the universal
+      row threads `Snapshot.derivesHonestAll` + per-atom
+      `activeInWorldReflected`) and both are useful citation
+      anchors for downstream consumers.
 
   - id: bridge.derives.witness_rule_scoped_in_snapshot
     source_form: >-

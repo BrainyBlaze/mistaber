@@ -211,8 +211,13 @@ def _check_derives_witness_honest(snapshot: dict[str, Any]) -> list[str]:
           vocabulary for cross-reference).
       (3) `"active_rule_conditions"` arm: `conditions_met_flag = True`
           AND `(rule, world)` membership in
-          `grounded.atoms.active_in_world` (the
-          `activeInWorldReflected` hypothesis).
+          `grounded.atoms.active_in_world` AND no grounded override
+          silences `(rule, world)`. The `activeInWorldReflected`
+          definition at `lean/Mistaber/Bridge/Grounded.lean:214`
+          is `membership ∧ ¬ override`; mirroring BOTH halves is
+          load-bearing — a future catalog row could satisfy the
+          membership check while failing the Lean hypothesis via
+          an override silencer.
 
     Vacuity on today's catalog: safek arm fires on the one pinned
     `yd-87-4-pos-safek-mechaber` scenario; the active-rule arm has
@@ -227,7 +232,9 @@ def _check_derives_witness_honest(snapshot: dict[str, Any]) -> list[str]:
     grounded = snapshot.get("grounded") or {}
     g_atoms = grounded.get("atoms") or {}
     active_rows = g_atoms.get("active_in_world") or []
+    override_rows = g_atoms.get("override") or []
     active_set = {(str(a.get("R", "")), str(a.get("W", ""))) for a in active_rows}
+    override_set = {(str(o.get("Loser", "")), str(o.get("W", ""))) for o in override_rows}
     for sc in snapshot.get("scenarios") or []:
         sid = sc.get("id", "")
         for d in sc.get("derives_typed") or []:
@@ -268,6 +275,17 @@ def _check_derives_witness_honest(snapshot: dict[str, Any]) -> list[str]:
                         f"is not in `grounded.atoms.active_in_world`. "
                         f"The Lean theorem's `activeInWorldReflected` "
                         f"hypothesis is unsatisfiable for this row."
+                    )
+                if (wr, w) in override_set:
+                    errs.append(
+                        f"derives witness-honesty violation "
+                        f"(active_in_world overridden) on scenario "
+                        f"'{sid}': body_witness rule={wr!r} world={w!r} "
+                        f"is silenced by a grounded override. The Lean "
+                        f"theorem's `activeInWorldReflected` hypothesis "
+                        f"requires no-override-at-world; a future "
+                        f"catalog with this row would pass the membership "
+                        f"check but fail the Lean hypothesis."
                     )
             else:
                 errs.append(
