@@ -1328,8 +1328,12 @@ entries:
 
   - id: bridge.safek.no_permission_under_unresolved_reflected
     source_form: >-
-      "No `heter` conclusion is `derives` in any world with an unresolved
-      safek case over the same rule."
+      "No `permitted` conclusion is `derives` in any world with an
+      unresolved safek case over the same `(action, subject, context)`
+      tuple. Mirrors the ASP integrity constraint at
+      `mistaber/ontology/engine/safek.lp:48`:
+      `:- derives(W, permitted(Act, F, Ctx)), safek(forbidden, W, Act,
+      F, Ctx), not safek_resolved(W, Act, F, Ctx).`"
     source_ref: mistaber/ontology/engine/safek.lp
     formal_target: Mistaber.Bridge.safek_no_permission_under_unresolved
     classes: [bridge-obligation, invariant]

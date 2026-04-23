@@ -61,23 +61,17 @@ def resolutionOf (layer : SafekLayer) (c : SafekCase) : SafekResolution :=
 ### Ledger targets
 -/
 
-/-- RETIRED 2026-04-22 (M7 Phase 7B landing).
-
-The ledger row `model.safek.integrity.no_permission_under_unresolved`
-now points directly at the universal bridge theorem
-`Mistaber.Bridge.safek_no_permission_under_unresolved` — the reflected
-formulation reaches the universal claim honestly under a decidable
-`Snapshot.noPermittedUnderUnresolvedAll` hypothesis, so the abstract
-`True`-body placeholder is no longer the ledger's anchor.
-
-The placeholder is preserved (not deleted) as a reference point for
-any future abstract-only reformulation that doesn't route through a
-reflected snapshot. It is NOT cited by any current ledger row and
-MUST NOT be named in the Audit seeds — doing so would reintroduce
-the old `blocked-by-bridge` status against a `True`-target, which
-the ledger-cross-check audit hook rejects. -/
-theorem no_permitted_conclusion_under_unresolved_safek
-    (_layer : SafekLayer) : True := trivial
+-- `no_permitted_conclusion_under_unresolved_safek` RETIRED + DELETED
+-- 2026-04-23 (M7 Phase 7B closeout). The ledger row
+-- `model.safek.integrity.no_permission_under_unresolved` now points
+-- directly at `Mistaber.Bridge.safek_no_permission_under_unresolved`
+-- under a decidable `Snapshot.noPermittedUnderUnresolvedAll`
+-- hypothesis (M7 Phase 7B landing). The old `True`-body placeholder
+-- here was no longer cited by any ledger row and was dead-reference
+-- code; removed per declaration-level cleanliness audit at 7B close
+-- review. Any future abstract-only reformulation that doesn't route
+-- through a reflected snapshot would introduce a NEW named theorem
+-- with real content, not revive this placeholder.
 
 /-- Ledger target: `model.safek.sfek_sfeika.meikil_dominant`.
 
