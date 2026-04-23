@@ -115,4 +115,111 @@ theorem reflected_scenarios_soundness
     (kripkeOfScenario s sc).holds (propTermOf hv.term) ⟨hv.world⟩ :=
   reflected_implies_abstract s sc hv hin hdir
 
+/-!
+### M7 Phase 7D.3 — scenario-level reflected completeness
+
+HONEST DIRECTION + HARD BOUNDARY: the row
+`paper.sec5.completeness_reflected_scenarios` is the SCENARIO-LEVEL
+REFLECTED→ABSTRACT direction ("every typed `holds` atom we emit is
+witnessed by the abstract `KripkeLayer.holds` semantics"). This is
+NOT the paper's universal completeness theorem, which is
+abstract→reflected ("every abstract-Kripke-holds atom has a matching
+`holds` atom the evaluator emitted") — that stays blocked as
+`paper.sec5.completeness` (M8-reserved) and `paper.sec5.confluence`
+(out of scope).
+
+Structure:
+
+  1. Every `holds_typed` atom on a pinned scenario has a matching
+     `holds_via_typed` cover atom with the same (world, predicate,
+     args). This is the Python strict-gate mirror
+     `_check_holds_covered_by_holds_via` (added in this phase) and
+     the Lean-side decidable hypothesis `holdsCoveredByHoldsVia sc`.
+  2. Once we have the cover atom `hv`, dispatch on its origin:
+       * `.asserted` / `.endorsed` → M5/M6's `reflected_implies_abstract`
+         (direct-origin fragment).
+       * `.inherited src` → M6 Phase A's `reflected_implies_abstract_inherited`
+         (requires the second decidable hypothesis
+         `inheritedParentSupport s sc`, already mirrored by the strict
+         gate `_check_inherited_holds_via_parent_support`).
+
+Vacuity posture on today's catalog: 565 `holds_typed` atoms
+distributed across 6 non-empty scenarios; every one has a matching
+cover atom (checked in the strict gate).
+-/
+
+/-- Scenario-level: every typed `holds` atom has a matching
+`holds_via` cover atom. Decidable via `List.decidableBAll` +
+`List.decidableBEx` + `String.decEq` + `List.decEq String`.
+
+The matching is structural on `(world, predicate, args)` — `RPropTerm`
+derives `BEq` and `List String` has decidable equality, so the nested
+existential is decidable without pulling `propext`. -/
+def holdsCoveredByHoldsVia (sc : RScenario) : Prop :=
+  ∀ h ∈ sc.holds, ∃ hv ∈ sc.holdsVia,
+    hv.world = h.world ∧
+    hv.term.predicate = h.term.predicate ∧
+    hv.term.args = h.term.args
+
+instance (sc : RScenario) : Decidable (holdsCoveredByHoldsVia sc) := by
+  unfold holdsCoveredByHoldsVia
+  exact List.decidableBAll _ _
+
+/-- Ledger target: `paper.sec5.completeness_reflected_scenarios`
+(M7 Phase 7D.3).
+
+SCENARIO-LEVEL REFLECTED→ABSTRACT completeness: under the decidable
+cover hypothesis + the Phase-A inherited-parent-support hypothesis,
+every typed `holds` atom on a pinned scenario lifts to an abstract
+`KripkeLayer.holds` judgment on the reconstructed Kripke layer.
+
+Scope note — this is NOT paper completeness. The paper's universal
+completeness direction (abstract → reflected) remains blocked as
+`paper.sec5.completeness` (M8-reserved: requires the Kripke-model
+strengthening tracked by `bridge.kripke.holds.abstract_implies_reflected`).
+`paper.sec5.confluence` is likewise out of scope.
+
+Proof sketch:
+
+  1. Use `hCover` at `h` to obtain a cover atom `hv` with matching
+     (world, predicate, args).
+  2. Rewrite `propTermOf h.term = propTermOf hv.term` from the
+     predicate + args equalities (`propTermOf` is a pure field copy,
+     so this is a congrArg-level step — axiom-free).
+  3. Rewrite `⟨h.world⟩ = ⟨hv.world⟩` via `congrArg`.
+  4. Case on `hv.origin`:
+       * `.asserted` / `.endorsed` → `reflected_implies_abstract`
+         discharges at `hv`.
+       * `.inherited src` → `reflected_implies_abstract_inherited`
+         discharges at `hv`, consuming `hSupport`.
+
+Axiom-free: every helper invoked here (`reflected_implies_abstract`,
+`reflected_implies_abstract_inherited`) reports "does not depend on
+any axioms". No propext / no String transit. -/
+theorem reflected_scenarios_completeness
+    (s : Snapshot) (sc : RScenario) (_hsc : sc ∈ s.scenarios)
+    (hCover : holdsCoveredByHoldsVia sc)
+    (hSupport : inheritedParentSupport s sc)
+    (h : RHoldsAtom) (hin : h ∈ sc.holds) :
+    (kripkeOfScenario s sc).holds (propTermOf h.term) ⟨h.world⟩ := by
+  obtain ⟨hv, hv_in, hw_eq, hp_eq, ha_eq⟩ := hCover h hin
+  -- Establish propTermOf h.term = propTermOf hv.term by field equality.
+  -- `propTermOf t = { predicate := t.predicate, args := t.args }`, so
+  -- equalities on the two fields suffice structurally.
+  have hprop_eq : propTermOf h.term = propTermOf hv.term := by
+    show ({ predicate := h.term.predicate, args := h.term.args } : PropTerm) =
+          { predicate := hv.term.predicate, args := hv.term.args }
+    rw [hp_eq, ha_eq]
+  -- Establish ⟨h.world⟩ = ⟨hv.world⟩ as `World` equality.
+  have hworld_eq : (⟨h.world⟩ : World) = ⟨hv.world⟩ := by rw [hw_eq]
+  rw [hprop_eq, hworld_eq]
+  -- Dispatch on the cover atom's origin.
+  match horigin : hv.origin with
+  | .asserted =>
+    exact reflected_implies_abstract s sc hv hv_in (Or.inl horigin)
+  | .endorsed =>
+    exact reflected_implies_abstract s sc hv hv_in (Or.inr horigin)
+  | .inherited src =>
+    exact reflected_implies_abstract_inherited s sc hSupport hv hv_in src horigin
+
 end Mistaber.Bridge

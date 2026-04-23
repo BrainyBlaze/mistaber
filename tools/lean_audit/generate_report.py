@@ -494,6 +494,132 @@ def _check_derives_witness_rules_in_rules(snapshot: dict[str, Any]) -> list[str]
     return errs
 
 
+def _check_grounded_accessible_agrees_with_edges(snapshot: dict[str, Any]) -> list[str]:
+    """M7 Phase 7D.1: strict-gate mirror for
+    `bridge.grounded.accessible_agrees_with_edges`.
+
+    The Lean theorem
+    `Mistaber.Bridge.grounded_accessible_agrees_with_edges` consumes a
+    decidable bi-inclusion hypothesis
+    `Mistaber.Bridge.groundedEdgesAgree s`:
+
+      * every grounded `accessible/2` row has a matching `s.edges` row,
+        and
+      * every `s.edges` row has a matching grounded `accessible/2` row,
+
+    both on (child, parent) equality. This gate is the Python-side
+    mirror of that hypothesis — the sibling of
+    `tools/lean_audit/tests/test_extract_snapshot.py:
+     test_grounded_accessible_matches_flat_fact_edges` but wired into
+    the audit's strict-cross-reference path so the Lean row's
+    extensional content cannot silently regress.
+
+    Non-vacuity on today's catalog: 9 grounded accessible rows ≡ 9
+    edges rows; the gate fires extensionally on every pair. When the
+    grounded layer is `available = false` (no CLI), the grounded
+    accessible list is empty — the forward direction is vacuous; the
+    reverse direction fails if any `edges` row exists (which it should,
+    unless the repo has no world graph at all). That outcome is the
+    honest result: a snapshot with an unavailable grounding cannot
+    discharge the bi-inclusion, and the gate reports the mismatch.
+    """
+    errs: list[str] = []
+    edges = snapshot.get("edges") or []
+    grounded = snapshot.get("grounded") or {}
+    g_atoms = grounded.get("atoms") or {}
+    g_accessible = g_atoms.get("accessible") or []
+    edge_pairs = {(str(e.get("child", "")), str(e.get("parent", ""))) for e in edges}
+    # Grounded atoms use ASP-style capital field names (C, P).
+    grounded_pairs = {(str(a.get("C", "")), str(a.get("P", ""))) for a in g_accessible}
+    only_grounded = grounded_pairs - edge_pairs
+    only_edges = edge_pairs - grounded_pairs
+    if only_grounded:
+        errs.append(
+            f"grounded-vs-edges bi-inclusion violation: "
+            f"{len(only_grounded)} grounded `accessible/2` row(s) have "
+            f"no matching `s.edges` row: {sorted(only_grounded)[:5]}"
+            f"{' (truncated)' if len(only_grounded) > 5 else ''}. "
+            f"The Lean theorem "
+            f"`bridge.grounded.accessible_agrees_with_edges` requires "
+            f"`groundedAccessibleCoveredByEdges s`."
+        )
+    if only_edges:
+        errs.append(
+            f"grounded-vs-edges bi-inclusion violation: "
+            f"{len(only_edges)} `s.edges` row(s) have no matching "
+            f"grounded `accessible/2` row: {sorted(only_edges)[:5]}"
+            f"{' (truncated)' if len(only_edges) > 5 else ''}. "
+            f"The Lean theorem "
+            f"`bridge.grounded.accessible_agrees_with_edges` requires "
+            f"`edgesCoveredByGroundedAccessible s`."
+        )
+    return errs
+
+
+def _check_holds_covered_by_holds_via(snapshot: dict[str, Any]) -> list[str]:
+    """M7 Phase 7D.3: strict-gate mirror for
+    `paper.sec5.completeness_reflected_scenarios`.
+
+    The Lean theorem
+    `Mistaber.Bridge.reflected_scenarios_completeness` consumes a
+    decidable hypothesis `Mistaber.Bridge.holdsCoveredByHoldsVia sc`:
+
+      ∀ h ∈ sc.holds, ∃ hv ∈ sc.holdsVia,
+        hv.world = h.world ∧ hv.term.predicate = h.term.predicate ∧
+        hv.term.args = h.term.args
+
+    — every typed `holds` atom on a pinned scenario has a matching
+    `holds_via` cover atom with the same (world, predicate, args).
+    This is what lets the theorem dispatch on the cover atom's origin
+    into either the direct-origin bridge
+    (`reflected_implies_abstract`) or the inherited bridge
+    (`reflected_implies_abstract_inherited`).
+
+    Without this cover, the Lean theorem cannot close without
+    introducing an existential that the Python extractor does not
+    license. A snapshot emitting a `holds` atom without a
+    `holds_via` cover would be a catalog regression.
+
+    Hard-boundary reminder: this gate discharges the
+    REFLECTED→ABSTRACT direction only. The universal paper
+    completeness (`paper.sec5.completeness`, abstract→reflected)
+    stays blocked as M8-reserved.
+
+    Non-vacuity on today's catalog: 565 `holds_typed` atoms
+    distributed across 6 non-empty scenarios; every atom has a
+    matching cover atom at load time (pre-audit extraction).
+    """
+    errs: list[str] = []
+    for sc in snapshot.get("scenarios") or []:
+        sid = sc.get("id", "")
+        holds_rows = sc.get("holds_typed") or []
+        hv_rows = sc.get("holds_via_typed") or []
+        cover_set = {
+            (
+                str(hv.get("world", "")),
+                str(hv.get("predicate", "")),
+                tuple(str(a) for a in (hv.get("args") or [])),
+            )
+            for hv in hv_rows
+        }
+        for h in holds_rows:
+            key = (
+                str(h.get("world", "")),
+                str(h.get("predicate", "")),
+                tuple(str(a) for a in (h.get("args") or [])),
+            )
+            if key not in cover_set:
+                errs.append(
+                    f"holds-cover violation on scenario '{sid}': "
+                    f"`holds_typed` atom {key} has no matching "
+                    f"`holds_via_typed` cover row (same world + "
+                    f"predicate + args). The Lean theorem "
+                    f"`paper.sec5.completeness_reflected_scenarios` "
+                    f"requires `holdsCoveredByHoldsVia sc`."
+                )
+    return errs
+
+
 def _check_inherited_holds_via_parent_support(snapshot: dict[str, Any]) -> list[str]:
     """Milestone 6 Phase A: strict gate for inherited `holds_via` support.
 
@@ -795,6 +921,24 @@ def _check_cross_reference(
         # `derivation_preserves_source` consumes this as a decidable
         # hypothesis.
         errs.extend(_check_derives_witness_rules_in_rules(snapshot))
+
+        # (4k) M7 Phase 7D.1: grounded-vs-edges bi-inclusion gate.
+        # Mirrors `Mistaber.Bridge.groundedEdgesAgree`. The Lean
+        # theorem `grounded_accessible_agrees_with_edges` consumes
+        # this as a decidable hypothesis; without the gate a future
+        # snapshot with drift between the two channels would silently
+        # satisfy the Lean row's type without matching the claim.
+        errs.extend(_check_grounded_accessible_agrees_with_edges(snapshot))
+
+        # (4l) M7 Phase 7D.3: holds-covered-by-holds_via gate.
+        # Mirrors `Mistaber.Bridge.holdsCoveredByHoldsVia`. Every
+        # typed `holds` atom must have a matching `holds_via` cover
+        # with the same (world, predicate, args). Consumed by the
+        # Lean theorem
+        # `paper.sec5.completeness_reflected_scenarios` (scenario-
+        # level REFLECTED→ABSTRACT; the abstract→reflected universal
+        # direction stays blocked under `paper.sec5.completeness`).
+        errs.extend(_check_holds_covered_by_holds_via(snapshot))
 
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #

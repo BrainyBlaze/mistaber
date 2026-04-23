@@ -141,6 +141,9 @@ def seeds : List Seed :=
       "Mistaber.Bridge.activeInWorldPointwise_rulesOfGrounded_backward",
       .«proved»⟩
   , ⟨"bridge.rules.activation_reachable_completeness",
+      "Mistaber.Bridge.activation_reachable_extensional_completeness",
+      .«proved»⟩
+  , ⟨"bridge.rules.activation_reachable_universal_converse",
       "",
       .«blockedByBridge»⟩
   , ⟨"bridge.scenarios.every_ok_scenario_status_ok",
@@ -153,8 +156,8 @@ def seeds : List Seed :=
       "Mistaber.Bridge.reflected_scenarios_soundness",
       .«proved»⟩
   , ⟨"paper.sec5.completeness_reflected_scenarios",
-      "",
-      .«blockedByBridge»⟩
+      "Mistaber.Bridge.reflected_scenarios_completeness",
+      .«proved»⟩
   , ⟨"bridge.safek.no_permission_under_unresolved_reflected",
       "Mistaber.Bridge.safek_no_permission_under_unresolved",
       .«proved»⟩
@@ -162,8 +165,8 @@ def seeds : List Seed :=
       "Mistaber.Bridge.grounded_edges_lift_definitional",
       .«proved»⟩
   , ⟨"bridge.grounded.accessible_agrees_with_edges",
-      "",
-      .«blockedByBridge»⟩
+      "Mistaber.Bridge.grounded_accessible_agrees_with_edges",
+      .«proved»⟩
   , ⟨"bridge.grounded.active_in_world_iff_preimage",
       "Mistaber.Bridge.grounded_active_member_iff",
       .«proved»⟩

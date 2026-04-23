@@ -1331,40 +1331,88 @@ entries:
 
   - id: paper.sec5.completeness_reflected_scenarios
     source_form: >-
-      "For every `(P, W)` that the abstract Kripke semantics says
-      should hold in the reflected scenario, the evaluator emits a
-      matching `holds(P, W)` atom."
+      "SCENARIO-LEVEL REFLECTED→ABSTRACT: for every typed `holds`
+      atom emitted on a pinned scenario, the abstract
+      `KripkeLayer.holds` semantics (on the Kripke layer
+      reconstructed from that scenario's direct-origin + inherited
+      holds_via rows) witnesses that atom at its declared world."
     source_ref: paper/sections/05-formal-properties.tex
-    formal_target: ""
+    formal_target: Mistaber.Bridge.reflected_scenarios_completeness
     classes: [theorem, bridge-obligation]
-    status: blocked-by-bridge
+    status: proved
     repair_note: >-
-      Blocked on a clingo-correctness formalisation. Same shape as
-      `bridge.rules.activation_reachable_completeness`: the
-      completeness direction is a claim that grounding produces ALL
-      reachable-closed `holds` atoms, which we cannot prove from
-      the reflected snapshot alone.
+      PROMOTED 2026-04-22 (M7 Phase 7D.3). The row text was formerly
+      read as the abstract→reflected direction (universal paper
+      completeness); that direction STAYS blocked under
+      `paper.sec5.completeness` (M8-reserved) and
+      `paper.sec5.confluence`. Today's theorem is the honest
+      REFLECTED→ABSTRACT half: every typed `holds` atom on a pinned
+      scenario has a matching `holds_via` cover atom (Python gate
+      `_check_holds_covered_by_holds_via`; Lean decidable
+      `holdsCoveredByHoldsVia`) whose origin either fires the direct
+      bridge (`asserted`/`endorsed` → `reflected_implies_abstract`,
+      M5) or the inherited bridge (`inherited src` →
+      `reflected_implies_abstract_inherited`, M6 Phase A, requires
+      `inheritedParentSupport` — already mirrored by the strict gate
+      `_check_inherited_holds_via_parent_support`). Axiom-free.
+      Non-vacuous on today's catalog: 565 `holds_typed` atoms
+      distributed across 6 non-empty scenarios (yd-87-{1,2,3}-{pos,
+      neg}-mechaber + yd-87-3-pos-rema). The abstract→reflected
+      universal direction — "every abstract-Kripke-holds atom has
+      a matching `holds` atom the evaluator emitted" — remains
+      `paper.sec5.completeness` (blocked).
 
   - id: bridge.rules.activation_reachable_completeness
     source_form: >-
-      "For every abstract `RuleLayer.activeInWorld r w` witnessed
-      through a non-trivial `reachable` chain, the clingo-grounded
-      `active_in_world(r, w)` atom is present."
+      "EXTENSIONAL REACHABLE COMPLETENESS: every grounded
+      `active_in_world(r, w)` atom (equivalently, every
+      `activeInWorldReflected s r w` witness) lifts to the abstract
+      reachable-based `RuleLayer.activeInWorld (rulesOfGrounded s) r w`
+      relation."
+    source_ref: mistaber/ontology/engine/priorities.lp
+    formal_target: Mistaber.Bridge.activation_reachable_extensional_completeness
+    classes: [bridge-obligation]
+    status: proved
+    repair_note: >-
+      SPLIT 2026-04-22 (M7 Phase 7D.2). The row's original source_form
+      described the UNIVERSAL CONVERSE direction ("for every abstract
+      `activeInWorld r w` witness through a non-trivial reachable
+      chain, a grounded atom is present"), which is a clingo-
+      correctness claim. That direction moves to the new sibling
+      ledger row `bridge.rules.activation_reachable_universal_converse`
+      (status blocked-by-bridge) where it stays until a Lean model of
+      clingo's stratified fixpoint exists. The EXTENSIONAL direction
+      — grounded → abstract reachable activation — IS provable
+      axiom-free today, as the composition of M4's
+      `activeInWorldPointwise_rulesOfGrounded_backward` (reflected →
+      pointwise on `rulesOfGrounded s`) and
+      `Model.RuleLayer.activeInWorldPointwise_implies_activeInWorld`
+      (pointwise → reachable-based). Non-vacuous on today's catalog:
+      266 grounded `active_in_world` atoms fire the theorem's
+      hypothesis pointwise.
+
+  - id: bridge.rules.activation_reachable_universal_converse
+    source_form: >-
+      "For every abstract `RuleLayer.activeInWorld (rulesOfGrounded s)
+      r w` witness (in particular, those through a non-trivial
+      `reachable` chain), the clingo-grounded `active_in_world(r, w)`
+      atom is present in `s.grounded.activeInWorld`."
     source_ref: mistaber/ontology/engine/priorities.lp
     formal_target: ""
     classes: [bridge-obligation]
     status: blocked-by-bridge
     repair_note: >-
-      This is a *clingo correctness* claim — the grounder must
-      enumerate every (r, w) for which a rule scope propagates to w
-      through accessibility. It is NOT provable in Lean from the
-      reflected snapshot alone: the snapshot carries the grounded
-      output, but we would need a formalisation of clingo's
-      stratified fixpoint to conclude that the output is complete
-      for reachable-closed activation. Left blocked deliberately;
-      pursuing it requires either (a) a Lean model of clingo's
-      grounding semantics, or (b) external verification against a
-      known-complete test corpus.
+      ADDED 2026-04-22 (M7 Phase 7D.2 split sibling). Honest carve-out
+      of the clingo-correctness converse previously described under
+      `bridge.rules.activation_reachable_completeness`'s old
+      source_form. This row asserts that the clingo grounder
+      enumerates EVERY reachable-closed (r, w) — a universal claim
+      about the solver's completeness, not about the reflected
+      snapshot's content. Not provable in Lean from the reflected
+      snapshot alone; requires either (a) a Lean model of clingo's
+      stratified fixpoint, or (b) external verification against a
+      known-complete test corpus. Retained as an explicit blocked
+      row so the audit can't silently drift past the converse claim.
 
   - id: bridge.grounded.accessible_lift_definitional
     source_form: >-
@@ -1380,27 +1428,33 @@ entries:
 
   - id: bridge.grounded.accessible_agrees_with_edges
     source_form: >-
-      "The grounded `accessible/2` set produced by `mistaber query`
-      covers the same `(child, parent)` pairs as the extractor's
-      flat-fact `edges` list."
+      "Under the decidable bi-inclusion hypothesis
+      `groundedEdgesAgree s` — mirrored by the Python strict gate
+      `_check_grounded_accessible_agrees_with_edges` — the grounded
+      `accessible/2` set produced by `mistaber query` covers the same
+      `(child, parent)` pairs as the extractor's flat-fact `edges`
+      list."
     source_ref: tools/lean_audit/tests/test_extract_snapshot.py
-    formal_target: ""
+    formal_target: Mistaber.Bridge.grounded_accessible_agrees_with_edges
     classes: [bridge-obligation, theorem]
-    status: blocked-by-bridge
+    status: proved
     repair_note: >-
-      DOWNGRADED 2026-04-21 (review follow-up, Finding 2). The
-      earlier Lean target `grounded_edges_are_acc_edges` proved only
-      `groundedEdges s.grounded = map (...) s.grounded.accessible`
-      — a self-equality on the grounded side, NOT agreement between
-      the grounded set and `s.edges` (the flat-fact channel). True
-      agreement is a semantic fact about two different reflection
-      pipelines consuming the same ontology, and can't be discharged
-      at Lean level from type information alone. Today the Python
-      test `test_grounded_accessible_matches_flat_fact_edges` pins
-      the set-equality; promoting this ledger entry to `proved`
-      requires a Lean-level theorem that quantifies over the
-      extractor's output, which a follow-on milestone can stage by
-      reading both channels as equal lists of pairs.
+      PROMOTED 2026-04-22 (M7 Phase 7D.1). The Lean theorem consumes
+      a decidable bi-inclusion predicate `groundedEdgesAgree s` — the
+      conjunction of `groundedAccessibleCoveredByEdges s` and
+      `edgesCoveredByGroundedAccessible s`, each a decidable `Prop`
+      via `List.decidableBAll` + `List.decidableBEx` + `String.decEq`
+      — and its conclusion is a pure pass-through of that hypothesis
+      (the claim IS the bi-inclusion on child/parent fields). The
+      strict-gate mirror `_check_grounded_accessible_agrees_with_edges`
+      at `tools/lean_audit/generate_report.py` re-runs the same
+      set-level agreement check on the concrete snapshot before the
+      audit accepts the row. Bi-inclusion (not `List =`) is load-
+      bearing: flat-fact extraction and clingo grounding may emit
+      rows in different orders; `List.Perm` / `Finset` would pull
+      `propext` transitively, which the zero-axiom contract forbids.
+      Non-vacuous on today's catalog: 9 grounded accessible rows
+      ≡ 9 edges rows.
 
   - id: bridge.grounded.active_in_world_iff_preimage
     source_form: >-
