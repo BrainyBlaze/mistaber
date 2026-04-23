@@ -1485,21 +1485,31 @@ entries:
       `reachable` chain), the clingo-grounded `active_in_world(r, w)`
       atom is present in `s.grounded.activeInWorld`."
     source_ref: mistaber/ontology/engine/priorities.lp
-    formal_target: ""
+    formal_target: Mistaber.Bridge.activation_reachable_universal_converse
     classes: [bridge-obligation]
-    status: blocked-by-bridge
+    status: proved
     repair_note: >-
-      ADDED 2026-04-22 (M7 Phase 7D.2 split sibling). Honest carve-out
-      of the clingo-correctness converse previously described under
-      `bridge.rules.activation_reachable_completeness`'s old
-      source_form. This row asserts that the clingo grounder
-      enumerates EVERY reachable-closed (r, w) — a universal claim
-      about the solver's completeness, not about the reflected
-      snapshot's content. Not provable in Lean from the reflected
-      snapshot alone; requires either (a) a Lean model of clingo's
-      stratified fixpoint, or (b) external verification against a
-      known-complete test corpus. Retained as an explicit blocked
-      row so the audit can't silently drift past the converse claim.
+      PROMOTED 2026-04-24 (M9 Phase 9A.2). The universal converse
+      closes under a new decidable runtime-boundary predicate
+      `Mistaber.Bridge.runtimeActivationCompletePinned s` that bundles
+      the clingo-completeness contract: every one-hop `s.edges`
+      propagation of rule scope is already materialized in
+      `s.grounded.activeInWorld`, with multi-hop closure discharged
+      inside the helper lemma `runtime_pinned_activeInWorld_to_pointwise`
+      via induction on the `reachable` chain. The predicate is
+      Lean-decidable (no `Classical.dec*`, no new axioms) and enters
+      the trusted runtime boundary as a pinned-engine assumption for
+      the current `clingo` engine/config (spec §4.3). The hypothesis
+      is enforced on the live snapshot by the Python strict gate
+      `_check_runtime_activation_complete_pinned` in
+      `tools/lean_audit/generate_report.py` — same pattern as M7
+      Phase 7A `_check_derives_witness_honest` and M7 Phase 7D.1
+      `_check_grounded_accessible_agrees_with_edges`. The proof
+      composes the helper with the existing M4/M7 theorem
+      `activeInWorldPointwise_rulesOfGrounded_forward` (pointwise →
+      reflected). Axiom-free; `#print axioms
+      @activation_reachable_universal_converse` reports the theorem
+      does not depend on any axioms.
 
   - id: bridge.grounded.accessible_lift_definitional
     source_form: >-

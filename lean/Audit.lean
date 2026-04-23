@@ -147,8 +147,8 @@ def seeds : List Seed :=
       "Mistaber.Bridge.activation_reachable_extensional_completeness",
       .«proved»⟩
   , ⟨"bridge.rules.activation_reachable_universal_converse",
-      "",
-      .«blockedByBridge»⟩
+      "Mistaber.Bridge.activation_reachable_universal_converse",
+      .«proved»⟩
   , ⟨"bridge.scenarios.every_ok_scenario_status_ok",
       "Mistaber.Bridge.every_ok_scenario_status_ok",
       .«proved»⟩
