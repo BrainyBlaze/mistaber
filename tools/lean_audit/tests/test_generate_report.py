@@ -1739,6 +1739,120 @@ def test_m7d_grounded_accessible_gate_is_wired_into_cross_reference() -> None:
     )
 
 
+# --- M9 Phase 9A.6: runtime_activation_complete_pinned gate ------------------
+
+
+def _m9_grounded_with_active_in_world(
+    active: list[tuple[str, str]],
+) -> dict:
+    """Grounded fragment carrying an `active_in_world/2` list. Uses
+    ASP-style capital field names `R`/`W` mirroring the real extractor
+    output (same pattern as `_m7d_grounded_with_accessible`)."""
+    return {
+        "atoms": {
+            "accessible": [],
+            "active_in_world": [{"R": r, "W": w} for r, w in active],
+            "override": [],
+        }
+    }
+
+
+def test_m9_runtime_activation_complete_pinned_happy_path_on_live_snapshot() -> None:
+    """On the live repo snapshot, the clingo grounder has materialized
+    the one-hop closure of scope inheritance. The gate must return an
+    empty error list."""
+    import json
+    from pathlib import Path
+
+    from tools.lean_audit.generate_report import (
+        _check_runtime_activation_complete_pinned,
+    )
+
+    snapshot_path = Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
+    snapshot = json.loads(snapshot_path.read_text())
+    errs = _check_runtime_activation_complete_pinned(snapshot)
+    assert errs == [], (
+        f"live snapshot must satisfy runtimeActivationCompletePinned "
+        f"(266 active_in_world atoms x 9 edges); got {len(errs)} "
+        f"violation(s): first = {errs[:1]}"
+    )
+
+
+def test_m9_runtime_activation_missing_propagation_trips_gate() -> None:
+    """Synthetic violation: grounded atom (r1, wParent) plus an edge
+    (wChild <- wParent) but no grounded atom (r1, wChild). The gate
+    must flag the missing one-hop propagation."""
+    from tools.lean_audit.generate_report import (
+        _check_runtime_activation_complete_pinned,
+    )
+
+    snapshot = {
+        "grounded": _m9_grounded_with_active_in_world([("r1", "wParent")]),
+        "edges": [{"child": "wChild", "parent": "wParent"}],
+    }
+    errs = _check_runtime_activation_complete_pinned(snapshot)
+    assert len(errs) == 1, f"expected exactly one violation; got: {errs}"
+    assert "runtimeActivationCompletePinned violation" in errs[0]
+    assert "'r1'" in errs[0]
+    assert "'wChild'" in errs[0]
+    assert "'wParent'" in errs[0]
+
+
+def test_m9_runtime_activation_vacuous_when_no_matching_edges() -> None:
+    """When no edge has `parent` matching any grounded atom's `W`, the
+    hypothesis is vacuously satisfied. The gate must return empty."""
+    from tools.lean_audit.generate_report import (
+        _check_runtime_activation_complete_pinned,
+    )
+
+    snapshot = {
+        "grounded": _m9_grounded_with_active_in_world([("r1", "wA")]),
+        "edges": [{"child": "wB", "parent": "wC"}],
+    }
+    errs = _check_runtime_activation_complete_pinned(snapshot)
+    assert errs == [], f"vacuous case must pass; got: {errs}"
+
+
+def test_m9_runtime_activation_propagation_present_passes() -> None:
+    """Grounded (r1, wParent) + edge (wChild <- wParent) + grounded
+    (r1, wChild) — the propagation is materialized, so the gate
+    accepts."""
+    from tools.lean_audit.generate_report import (
+        _check_runtime_activation_complete_pinned,
+    )
+
+    snapshot = {
+        "grounded": _m9_grounded_with_active_in_world(
+            [("r1", "wParent"), ("r1", "wChild")]
+        ),
+        "edges": [{"child": "wChild", "parent": "wParent"}],
+    }
+    errs = _check_runtime_activation_complete_pinned(snapshot)
+    assert errs == [], f"materialized propagation must pass; got: {errs}"
+
+
+def test_m9_runtime_activation_gate_is_wired_into_cross_reference() -> None:
+    """End-to-end wiring: the gate fires through `_check_cross_reference`
+    so `--strict` surfaces clingo-propagation drift."""
+    snapshot = {
+        "unsupported": [],
+        "level_assignment": [
+            {"world": "wChild", "level": 2},
+            {"world": "wParent", "level": 1},
+        ],
+        "edges": [{"child": "wChild", "parent": "wParent"}],
+        "grounded": _m9_grounded_with_active_in_world(
+            [("r1", "wParent")]  # missing (r1, wChild) propagation
+        ),
+        "scenarios": [],
+        "rules": [],
+    }
+    errs = _check_cross_reference([], [], snapshot)
+    assert any("runtimeActivationCompletePinned violation" in e for e in errs), (
+        f"expected wired runtime-activation violation; got: {errs}"
+    )
+
+
 # --- M7 Phase 7D.3: holds-covered-by-holds_via gate --------------------------
 
 
