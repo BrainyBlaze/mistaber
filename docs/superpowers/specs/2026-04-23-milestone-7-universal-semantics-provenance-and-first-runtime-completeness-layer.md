@@ -1,6 +1,6 @@
 # Milestone 7: Universal Semantics, Provenance, and First Runtime-Completeness Layer
 
-**Status:** Draft
+**Status:** Landed on `main` (2026-04-23). All 17 acceptance criteria met; zero-axiom contract preserved; four close-review reconciliations landed inline without silent weakening. Evidence: [2026-04-23-milestone-7-evidence.md](./2026-04-23-milestone-7-evidence.md). Implementation plan: [docs/superpowers/plans/2026-04-23-milestone-7-universal-semantics-provenance-and-first-runtime-completeness-layer.md](../plans/2026-04-23-milestone-7-universal-semantics-provenance-and-first-runtime-completeness-layer.md).
 
 **Depends on:** milestone 6 closeout on `main`
 - Evidence: [2026-04-23-milestone-6-evidence.md](./2026-04-23-milestone-6-evidence.md)
