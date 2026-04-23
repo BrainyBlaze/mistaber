@@ -76,12 +76,17 @@ inductive holds : KripkeLayer → PropTerm → World → Prop
   | asserted  : ∀ (layer : KripkeLayer) (a : Assertion),
                 a ∈ layer.assertions → holds layer a.prop a.world
   /-- Inherited along a single accessibility edge, provided the child
-  world has endorsed this proposition in inherit mode. The reflected
-  snapshot records the exact mode; the abstract layer abstracts that
-  into "some inherit-compatible endorsement exists". -/
+  world has endorsed this proposition in inherit mode. The endorsement
+  record MUST be a member of `layer.endorsements` — milestone 8
+  closes the M6 Phase A asymmetry where the constructor accepted any
+  free-floating endorsement record. Requiring membership here is what
+  makes the abstract→reflected converse exact-witness provable (see
+  `bridge.kripke.holds.abstract_implies_reflected`). -/
   | inherited : ∀ (layer : KripkeLayer) (p : PropTerm)
                   (child parent : World) (e : AccEdge) (end_ : Endorsement),
-                e ∈ layer.graph.edges → e.child = child → e.parent = parent →
+                e ∈ layer.graph.edges →
+                end_ ∈ layer.endorsements →
+                e.child = child → e.parent = parent →
                 end_.world = child → end_.prop = p →
                 end_.mode = "endorse_inherit" →
                 holds layer p parent →
@@ -126,8 +131,7 @@ theorem holds_inherited_mono {layer : KripkeLayer}
     (hep : end_.prop = p)
     (hem : end_.mode = "endorse_inherit")
     (hp  : holds layer p e.parent) : holds layer p e.child := by
-  have _ := hend  -- membership currently unused here but recorded for reflection parity
-  exact holds.inherited layer p e.child e.parent e end_ he rfl rfl hew hep hem hp
+  exact holds.inherited layer p e.child e.parent e end_ he hend rfl rfl hew hep hem hp
 
 /-- Ledger target:
 `paper.sec5.soundness.holds_traces_to_assertion_or_endorsement`
@@ -174,7 +178,7 @@ theorem holds_traces_to_assertion_or_endorsement
     -- `asserted` witnesses `holds` at `a.world` with `a.prop = p`.
     -- Take the assertion itself as the Or.inl witness; refl reach.
     exact Or.inl ⟨a, ha, rfl, WorldGraph.reachable.refl _⟩
-  | inherited p' child parent e end_ he hc hp _ _ _ _ ih =>
+  | inherited p' child parent e end_ he _hend hc hp _ _ _ _ ih =>
     -- Extend ih's reach by one edge `child → parent`. Both Or
     -- branches carry `reachable ... ancestor_world`, so the same
     -- `reachable.step` closes either one.
