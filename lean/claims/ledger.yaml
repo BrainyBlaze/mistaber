@@ -308,6 +308,67 @@ entries:
       it to `proved` on partial conjuncts would silently weaken the
       paper claim, which the ledger contract forbids.
 
+      M6 PHASE B UPDATE (2026-04-23): all three conjuncts now have
+      support rows — scope-lift (M4), head match (M5 P5), activation
+      via `bridge.derives.witness_rule_active_in_world` (M6 P8),
+      body satisfaction via `bridge.derives.witness_rule_body_satisfied_supported`
+      (M6 P8), and the composed three-conjunct
+      `bridge.derives.support_composition` (M6 P8). Those support
+      rows are `proved` but each carries a narrowing: the Python
+      extractor accepts non-safek producers with
+      `body_witness = {"kind": "absent"}`
+      (`tools/lean_audit/atom_normalize.py`), so the body-satisfaction
+      shape is NOT a universal semantic-body proof for every
+      accepted derives class; it only has extensional content on
+      rows whose witness shape is `.safekDoraitaChumra`. Full
+      universal coverage requires a reflected derivation evaluator
+      that handles every derives producer semantically — milestone-7+
+      input. The honest M6 Phase B landing is therefore a SPLIT:
+      this composite row stays `blocked-by-bridge` (as the universal
+      paper claim); a separate row
+      `paper.sec5.soundness.derives_has_active_rule_supported_fragment`
+      below carries the `proved` supported-fragment successor,
+      targeted at `Mistaber.Bridge.support_composition` with its
+      activation-hypothesis explicit. No in-place promotion —
+      promoting the universal paper claim on partial coverage
+      would silently weaken what the paper states.
+
+  - id: paper.sec5.soundness.derives_has_active_rule_supported_fragment
+    source_form: >-
+      "On the reflected-derivation supported fragment (pinned
+      scenario catalog, safek-origin derives atoms with a concrete
+      `safekDoraitaChumra` body witness): every such reflected
+      derives atom exposes a rule whose head matches the conclusion,
+      which is active-in-world, and whose body is satisfied — the
+      composed three-conjunct shape of the paper §5 soundness claim
+      restricted to the supported fragment."
+    source_ref: docs/superpowers/specs/2026-04-23-milestone-6-kripke-closure-and-reflected-derivation-bridge.md
+    formal_target: Mistaber.Bridge.support_composition
+    classes: [theorem, bridge-obligation]
+    status: proved
+    repair_note: >-
+      M6 PHASE B TASK 9 LANDING (2026-04-23). Honest split successor
+      to the still-blocked universal paper row
+      `paper.sec5.soundness.derives_has_active_rule` above. This row
+      discharges the composite only over the SUPPORTED FRAGMENT —
+      reflected derives atoms whose Python-attached body witness is
+      `.safekDoraitaChumra` (non-safek producers get
+      `{"kind": "absent"}` at `atom_normalize.py` and their
+      body-satisfaction is NOT discharged here). On today's pinned
+      catalog the supported fragment is the single
+      `yd-87-4-pos-safek-mechaber` scenario's sole derives atom, but
+      the theorem is universally quantified over `RDerivesAtom` with
+      explicit activation + witness-shape hypotheses, so it applies
+      without re-proof to any future supported-shape derives row.
+      Axiom-free: composition of the three axiom-free conjunct
+      support rows. The universal-over-arbitrary-producer version of
+      the paper composite (full body-satisfaction coverage via a
+      reflected derivation evaluator) remains open — milestone-7+
+      input — and stays blocked on the sibling row above. No silent
+      weakening: the strong form survives as a distinct blocked
+      obligation; this row records what IS provable today and what
+      shape the future universal proof must take.
+
   - id: bridge.derives.witness_rule_scoped_in_snapshot
     source_form: >-
       "Every reflected typed `derives` atom `d` whose `witness_rule`
@@ -933,17 +994,35 @@ entries:
     source_form: >-
       "Rule activation is decidable on every reflected snapshot."
     source_ref: mistaber/ontology/engine/priorities.lp
-    formal_target: Mistaber.Bridge.activation_decidable_on_reflected
+    formal_target: ""
     classes: [bridge-obligation]
-    status: blocked-by-bridge
+    status: refuted
     repair_note: >-
-      LEGACY PLACEHOLDER. Kept alive as a named slot for the full
-      reachable-based `RuleLayer.activeInWorld` equivalence. The
-      concrete work has been SPLIT (2026-04-21) into four successor
-      rows below, three of which are now `proved` and one of which
-      stays `blocked-by-bridge` because it encodes a clingo
-      correctness claim (grounding is complete for reachable-closed
-      activation).
+      RETIRED 2026-04-23 (M6 closeout, case-b composite retirement
+      per ledger header `refuted` convention). The row was a
+      legacy-M3 placeholder pointing at a trivial `True` target
+      (`Mistaber.Bridge.activation_decidable_on_reflected : True :=
+      trivial`). Decidability of activation on the reflected layer
+      is not substantive content — the real paper claim is
+      delivered by the existing split successor rows:
+        (1) `bridge.rules.activation_pointwise_implies_reflected` —
+            proved, milestone 4 (pointwise→grounded forward).
+        (2) `bridge.rules.activation_reflected_implies_pointwise` —
+            proved, milestone 4 (grounded→pointwise backward).
+        (3) `model.rules.pointwise_implies_reachable_activation` —
+            proved, milestone 4 (pointwise→reachable-scope).
+        (4) `bridge.rules.activation_reachable_completeness` —
+            stays `blocked-by-bridge` (clingo grounding-completeness
+            claim; milestone 7+ input).
+        (5) `bridge.derives.witness_rule_active_in_world` —
+            proved, milestone 6 Phase B (derives-atom activation
+            composition on `rulesOfGrounded`).
+      Carrying a `True`-target row as `blocked-by-bridge` is the
+      exact shape the ledger contract forbids (no silent progress
+      on a vacuous target). No replacement row added; the activation
+      content is fully discharged by the five rows above and their
+      repair_notes, and the M3-era `True` target is unreachable as
+      a substantive `proved` row.
 
   - id: model.rules.pointwise_implies_reachable_activation
     source_form: >-
