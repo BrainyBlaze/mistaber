@@ -888,6 +888,59 @@ def test_m6_inherited_holds_via_missing_edge_trips_strict_gate() -> None:
     assert any("no edge" in e for e in errs)
 
 
+def test_m6_inherited_parent_must_be_direct_origin() -> None:
+    """Phase A narrows to single-hop inheritance: the parent row must
+    itself have a direct (`asserted` or `endorsed`) origin. A
+    transitive chain (`inherited → inherited`) trips the strict gate
+    even when parent + edge are present."""
+    from tools.lean_audit.generate_report import (
+        _check_inherited_holds_via_parent_support,
+    )
+
+    snapshot = {
+        "edges": [
+            {"child": "rema", "parent": "mechaber"},
+            {"child": "mechaber", "parent": "base"},
+        ],
+        "scenarios": [
+            {
+                "id": "test-transitive-inherited",
+                "holds_via_typed": [
+                    # root: direct at base
+                    {
+                        "origin": {"kind": "asserted"},
+                        "predicate": "issur",
+                        "args": ["a"],
+                        "world": "base",
+                    },
+                    # middle: inherited from base at mechaber — this
+                    # is itself direct-parented, so OK on its own
+                    {
+                        "origin": {"kind": "inherited", "world": "base"},
+                        "predicate": "issur",
+                        "args": ["a"],
+                        "world": "mechaber",
+                    },
+                    # leaf: inherited from mechaber at rema — parent
+                    # is an inherited row, NOT a direct row. Phase A
+                    # gate must reject.
+                    {
+                        "origin": {"kind": "inherited", "world": "mechaber"},
+                        "predicate": "issur",
+                        "args": ["a"],
+                        "world": "rema",
+                    },
+                ],
+            }
+        ],
+    }
+    errs = _check_inherited_holds_via_parent_support(snapshot)
+    assert errs, f"expected transitive-chain rejection; got: {errs}"
+    assert any("single-hop" in e for e in errs), (
+        f"error should cite Phase A's single-hop narrowing; got: {errs}"
+    )
+
+
 def test_m6_inherited_gate_is_wired_into_cross_reference() -> None:
     """The inherited-support helper must be invoked by
     `_check_cross_reference` so strict mode catches the violation."""
