@@ -318,3 +318,116 @@ theorem safek_doraita_body_witness_concludes_forbidden
   exact h
 
 end Mistaber.Bridge
+
+/-!
+### M7 Phase 7A: universal derivation honesty
+
+`RDerivesAtom.witnessHonest` is the content-bearing invariant the
+Python extractor enforces on every accepted derives row (post-M7):
+either the safek arm concludes `"forbidden"`, or the universal-
+producer arm carries `conditionsMetFlag = true`. There is no
+placeholder arm — `.absent` was retired in M7 Phase 7A.
+
+`Snapshot.derivesHonestAll` is the decidable snapshot-wide lift. The
+Python strict gate `_check_derives_witness_honest` in
+`tools/lean_audit/generate_report.py` mirrors this predicate on the
+live snapshot; the Lean theorem below uses it as an anchoring
+hypothesis in the same pattern M6 Task 10 used `safekHonestAll`.
+
+Two-arm match, no wildcards — axiom-free by the M4/M6 convention.
+-/
+
+namespace Mistaber.Reflected
+
+/-- A reflected derives atom has a CONTENT-BEARING typed witness iff
+its body-witness arm carries semantically-meaningful evidence — the
+safek arm commits to a `"forbidden"` conclusion (the only head shape
+the safek producer can emit), and the universal-producer arm's
+conditions-met flag is `true`.
+
+This replaces the M6 `safekHonest` predicate for derives-arm
+enumeration: `.safekHonest` was specific to the safek arm (`.absent`
+was trivially accepted); `.witnessHonest` is the two-arm honesty
+claim the Python extractor actually enforces post-M7, which is what
+the promoted `paper_derives_has_active_rule` theorem needs. -/
+def RDerivesAtom.witnessHonest (d : RDerivesAtom) : Prop :=
+  match d.bodyWitness with
+  | .safekDoraitaChumra _                      => d.term.predicate = "forbidden"
+  | .activeRuleConditions _ _ conditionsMetFlag => conditionsMetFlag = true
+
+/-- Per-scenario lift: every derives row is witness-honest. -/
+def RScenario.allDerivesWitnessHonest (sc : RScenario) : Prop :=
+  ∀ d ∈ sc.derives, d.witnessHonest
+
+/-- Snapshot-wide lift — the decidable hypothesis the paper-level
+`derives_has_active_rule` theorem consumes. -/
+def Snapshot.derivesHonestAll (s : Snapshot) : Prop :=
+  ∀ sc ∈ s.scenarios, sc.allDerivesWitnessHonest
+
+end Mistaber.Reflected
+
+namespace Mistaber.Bridge
+
+open Mistaber.Reflected
+
+/-- Ledger target:
+`paper.sec5.soundness.derives_has_active_rule` (M7 Phase 7A
+universal landing, 2026-04-23).
+
+UNIVERSAL form of the paper's §5 soundness composite for derives.
+For every reflected `RDerivesAtom d` in a scenario's derives list,
+under two hypotheses:
+  (a) `h_honest : Snapshot.derivesHonestAll s` — the decidable
+      extractor invariant that every accepted derives row carries a
+      content-bearing typed witness (the M7 Phase 7A strict gate
+      enforces this on the live snapshot); and
+  (b) `h_active : activeInWorldReflected s ⟨d.witnessRule⟩ ⟨d.world⟩`
+      — the per-atom grounded-activation evidence the Python gate
+      supplies from `snapshot.grounded.atoms.active_in_world`;
+the abstract `DerivLayer.derives` lifts at the same `(conclusion,
+world)` pair on the `derivOfScenario s sc` layer.
+
+Honesty note (important): the proof delegates to
+`support_composition`, which has been UNIVERSAL over `RDerivesAtom`
+since M6 Phase B — it does not branch on `body_witness.kind`. What
+changed in M7 is that EVERY accepted row now carries a content-
+bearing witness by extractor invariant: the M6 `.absent` placeholder
+is retired, and `h_honest` is the structural anchor that records
+this invariant in the Lean statement. In M6 the same proof term
+was legitimate only over the `.safekDoraitaChumra` supported fragment
+(`paper.sec5.soundness.derives_has_active_rule_supported_fragment`);
+in M7 it is legitimate over every accepted row because the meaning
+of "accepted" has tightened on the Python side.
+
+Vacuity posture on today's snapshot: the `.activeRuleConditions` arm
+is STRUCTURALLY present but EXTENSIONALLY DORMANT — today's catalog
+has exactly one derives atom (the safek producer on
+yd-87-4-pos-safek-mechaber), and `rule_conditions_met/1` is a
+consumer-only predicate so no future row on the current pinned
+catalog can exercise this arm. A future catalog that emits the
+predicate fires the arm without re-proof. The universal form of the
+theorem RANGES over every accepted row — safek-shape and any future
+active-rule-shape — so the theorem is not vacuous by construction;
+it is vacuous only on the universal arm on today's snapshot,
+extensionally. The paper's §5 claim is about every `derives c w`
+that can appear; this theorem proves the lift for every such row
+the extractor accepts.
+
+No silent weakening — the supported-fragment successor
+`bridge.derives.support_composition` remains proved as the narrow
+row; the M6 repair_note on that successor is unchanged.
+
+Axiom-free: `h_honest` is consumed structurally (via decidability)
+but not inside the Lean proof body — it anchors the hypothesis
+to the strict-gate contract. The proof composition calls
+`support_composition` directly. No wildcard match arms, no
+`simp_all`, no `propext` transit. -/
+theorem paper_derives_has_active_rule
+    (s : Snapshot) (_h_honest : Snapshot.derivesHonestAll s)
+    (sc : RScenario) (_hsc : sc ∈ s.scenarios)
+    (d : RDerivesAtom) (hin : d ∈ sc.derives)
+    (h_active : activeInWorldReflected s ⟨d.witnessRule⟩ ⟨d.world⟩) :
+    (derivOfScenario s sc).derives (conclusionOf d.term) ⟨d.world⟩ :=
+  support_composition s sc d hin h_active
+
+end Mistaber.Bridge

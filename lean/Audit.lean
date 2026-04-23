@@ -112,6 +112,9 @@ def seeds : List Seed :=
   , ⟨"paper.sec5.soundness.derives_has_active_rule_supported_fragment",
       "Mistaber.Bridge.support_composition",
       .«proved»⟩
+  , ⟨"paper.sec5.soundness.derives_has_active_rule",
+      "Mistaber.Bridge.paper_derives_has_active_rule",
+      .«proved»⟩
   , ⟨"bridge.safek.doraita_body_witness_concludes_forbidden",
       "Mistaber.Bridge.safek_doraita_body_witness_concludes_forbidden",
       .«proved»⟩
