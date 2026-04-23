@@ -261,4 +261,104 @@ theorem reflected_implies_abstract
         (endorsed_atom_lifts_to_membership sc.holdsVia hv hin hend)
         rfl rfl)
 
+/-- Milestone 6 Phase A (Task 3). The scenario-level precondition that
+licenses inherited-origin soundness.
+
+For every inherited-origin typed atom `hv` with source `src`, there
+must exist in the same scenario:
+
+  * a parent support row `parentHv` at `src` with the same proposition
+    term, carrying a DIRECT origin (asserted or endorsed), and
+  * an accessibility edge `e ∈ (ofSnapshot s).edges` with
+    `e.child = ⟨hv.world⟩` and `e.parent = ⟨src⟩`.
+
+This is the Lean mirror of the Python strict gate
+`_check_inherited_holds_via_parent_support`. Phase A narrows to
+single-hop inheritance: the real snapshot has 0 transitive
+`inherited → inherited` chains (343/343 inherited rows land on a
+direct parent), so the direct-parent formulation is free on current
+data. A future transitive case is a separate ledger obligation; the
+Python gate rejects it explicitly so the audit can't silently drift
+past it. -/
+def inheritedParentSupport (s : Snapshot) (sc : RScenario) : Prop :=
+  ∀ (hv : RHoldsViaAtom), hv ∈ sc.holdsVia →
+    ∀ (src : String), hv.origin = .inherited src →
+      (∃ (parentHv : RHoldsViaAtom), parentHv ∈ sc.holdsVia ∧
+         parentHv.world = src ∧ parentHv.term = hv.term ∧
+         (parentHv.origin = .asserted ∨ parentHv.origin = .endorsed))
+      ∧
+      (∃ (e : AccEdge), e ∈ (ofSnapshot s).edges ∧
+         e.child = ⟨hv.world⟩ ∧ e.parent = ⟨src⟩)
+
+/-- Ledger target:
+`bridge.kripke.holds.reflected_implies_abstract_inherited`
+(milestone 6 Phase A Task 3).
+
+Every typed `holds_via` atom with an `inherited src` origin lifts to
+an abstract `holds` judgment on the reconstructed Kripke layer,
+PROVIDED the scenario satisfies `inheritedParentSupport`: the inherited
+atom has a direct-origin parent row at `src` and a `(⟨hv.world⟩ ← ⟨src⟩)`
+edge is present in the lifted world graph.
+
+Under that hypothesis the proof is single-hop and purely structural:
+
+  1. `hSupport hv hin src hinh` yields the parent row + direct-origin
+     disjunction and the edge.
+  2. Apply `reflected_implies_abstract` at the parent row to get
+     abstract `holds` at `⟨src⟩` — the direct-origin bridge is the
+     entire work for the parent.
+  3. Apply `KripkeLayer.holds.inherited` with the edge + the
+     `"endorse_inherit"` endorsement produced by
+     `inherited_atom_lifts_to_endorsement_membership` from Task 2.
+
+No well-founded recursion, no fuel, no cycle analysis — the Python
+gate has already ruled out the transitive chain case. Axiom-free:
+every helper invoked here reports "does not depend on any axioms".
+
+Scope note: the theorem does NOT lift arbitrary multi-hop inherited
+chains. A transitive `inherited → inherited` row is explicitly
+rejected by the Python strict gate; extending this theorem to that
+case is future work with its own ledger row. -/
+theorem reflected_implies_abstract_inherited
+    (s : Snapshot) (sc : RScenario)
+    (hSupport : inheritedParentSupport s sc)
+    (hv : RHoldsViaAtom) (hin : hv ∈ sc.holdsVia)
+    (src : String) (hinh : hv.origin = .inherited src) :
+    (kripkeOfScenario s sc).holds (propTermOf hv.term) ⟨hv.world⟩ := by
+  -- Pull the parent row + direct-origin witness and the edge out of
+  -- the support hypothesis.
+  obtain ⟨⟨parentHv, hpIn, hpWorld, hpTerm, hpDir⟩,
+          ⟨e, heIn, heChild, heParent⟩⟩ := hSupport hv hin src hinh
+  -- Step 1: abstract `holds` at the source world via the parent row.
+  -- `reflected_implies_abstract` discharges the direct-origin case.
+  have hParentHolds :
+      (kripkeOfScenario s sc).holds (propTermOf parentHv.term) ⟨parentHv.world⟩ :=
+    reflected_implies_abstract s sc parentHv hpIn hpDir
+  -- Rewrite the parent's world / term to match what the inherited-step
+  -- constructor expects: `holds layer (propTermOf hv.term) ⟨src⟩`.
+  rw [hpWorld, hpTerm] at hParentHolds
+  -- Step 2: the inherited endorsement record licensed by Task 2's helper.
+  have hEndMem :
+      ({ world := ⟨hv.world⟩, prop := propTermOf hv.term,
+         mode := "endorse_inherit" } : Endorsement) ∈
+        (kripkeOfScenario s sc).endorsements :=
+    inherited_atom_lifts_to_endorsement_membership sc.holdsVia hv src hin hinh
+  -- Step 3: glue with `holds.inherited`. The constructor wants:
+  --   e ∈ layer.graph.edges
+  --   e.child = child, e.parent = parent
+  --   end_.world = child, end_.prop = p, end_.mode = "endorse_inherit"
+  --   holds layer p parent
+  -- All supplied above; world arguments destructure via the anonymous
+  -- constructor on `World`.
+  exact KripkeLayer.holds.inherited
+    (kripkeOfScenario s sc)
+    (propTermOf hv.term)
+    ⟨hv.world⟩ ⟨src⟩
+    e
+    ({ world := ⟨hv.world⟩, prop := propTermOf hv.term,
+       mode := "endorse_inherit" } : Endorsement)
+    heIn heChild heParent
+    rfl rfl rfl
+    hParentHolds
+
 end Mistaber.Bridge
