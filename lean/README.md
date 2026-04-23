@@ -14,21 +14,21 @@ The spine is not a cosmetic Lean port of the paper. It exists to:
 
 ## Current state
 
-Post-milestone-6, the live audit on `main` reports:
+Post-milestone-9, the live audit on `main` reports:
 
-- `proved = 33`
+- `proved = 45`
 - `refuted = 7`
-- `blocked-by-bridge = 11`
+- `blocked-by-bridge = 3`
 - `artifact-mismatch = 4`
 - `deferred = 2`
 - `underspecified = 0`
-- Lean-seeded proved rows = `32`
+- Lean-seeded proved rows = `44`
 - proved rows with non-empty `axiomsUsed` = `0`
 
 These numbers come from generated artifacts under `lean/audit/`, not
-from hand-maintained README prose. The milestone-6 closeout is
+from hand-maintained README prose. The milestone-9 closeout is
 documented in
-[`docs/superpowers/specs/2026-04-23-milestone-6-evidence.md`](../docs/superpowers/specs/2026-04-23-milestone-6-evidence.md).
+[`docs/superpowers/specs/2026-04-23-milestone-9-evidence.md`](../docs/superpowers/specs/2026-04-23-milestone-9-evidence.md).
 
 ## Layout
 
@@ -189,12 +189,18 @@ to close all remaining semantic, runtime, and paper-level gaps.
   and removal of the main abstract-model blocker left after milestone 6.
 
 **Milestone 9 — Runtime completeness and solver correspondence**
-- Goal: prove that the runtime/grounded layer is complete for the
-  targeted semantic fragment, not merely sound or preimage-related.
-- Scope: reachable activation completeness, grounded accessibility
-  agreement, stronger reflected-scenario completeness, solver
-  correspondence boundaries.
-- Unlocks: the runtime side of end-to-end semantics.
+- Goal: prove the runtime/grounded layer is complete enough to close
+  the remaining completeness-side blocker after M8 by pinning the real
+  `mistaber analyze` / `clingo` execution path as the theorem subject.
+- Scope: new decidable runtime-boundary predicate
+  `runtimeActivationCompletePinned`, universal activation-reachable
+  converse, paper §5 completeness promotion, zero-new-axiom discharge.
+- Outcome: `bridge.rules.activation_reachable_universal_converse` and
+  `paper.sec5.completeness` moved to `proved` via composition of the
+  M4/M7 activation bridge family + the M6/M8 Kripke-converse bridges +
+  the new M9 runtime-completeness predicate. `trustedKernelAxioms := []`
+  preserved.
+- Spec: [2026-04-23-milestone-9-runtime-completeness.md](../docs/superpowers/specs/2026-04-23-milestone-9-runtime-completeness.md)
 
 **Milestone 10 — Confluence and whole-paper theorem repair**
 - Goal: rewrite the paper's remaining overly broad theorem statements
