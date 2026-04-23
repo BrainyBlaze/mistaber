@@ -483,7 +483,7 @@ theorem reflected_implies_abstract_inherited
     e
     ({ world := ⟨hv.world⟩, prop := propTermOf hv.term,
        mode := "endorse_inherit" } : Endorsement)
-    heIn heChild heParent
+    heIn hEndMem heChild heParent
     rfl rfl rfl
     hParentHolds
 
@@ -496,23 +496,26 @@ exact-witness world:
   `(kripkeOfScenario s sc).holds p w →
      ∃ hv ∈ sc.holdsVia, propTermOf hv.term = p ∧ ⟨hv.world⟩ = w`
 
-The abstract `Mistaber.Model.KripkeLayer.holds.inherited` constructor
-does NOT require `end_ ∈ layer.endorsements`; its endorsement
-argument is free-floating (see `lean/Mistaber/Model/Kripke.lean:83-88`
-— the constructor receives `(e : AccEdge) (end_ : Endorsement)` and
-pins only `e ∈ layer.graph.edges`, not endorsement membership). As a
-consequence the `inherited` case of the induction has no reflected
-witness at the child world to invert — the endorsement could be any
-record not emitted by `endorsementsOfHoldsVia`. Strengthening the
-abstract model to demand membership would be a Phase B scope change.
+Historical note (M6 Phase A, superseded by M8 Phase 8A): before
+milestone 8 the abstract `Mistaber.Model.KripkeLayer.holds.inherited`
+constructor did NOT require `end_ ∈ layer.endorsements`, and the
+inherited case of the induction had no reflected witness at the
+child world to invert — leaving only the reachable-ancestor
+variant provable. M8 Phase 8A strengthens the constructor to
+require endorsement membership (see
+`lean/Mistaber/Model/Kripke.lean:82-89`), which unblocks the
+exact-witness converse `bridge.kripke.holds.abstract_implies_reflected`
+(promoted in Phase 8B).
 
-This theorem is the HONEST Phase A converse under the current model:
-every abstract `holds` judgment at `w` traces back to SOME reflected
-`holds_via` atom at a reachable-ancestor world, via the assertion or
+This theorem remains the reachable-ancestor variant and is
+preserved as a weaker helper per M8 spec §4.4: every abstract
+`holds` judgment at `w` traces back to SOME reflected `holds_via`
+atom at a reachable-ancestor world, via the assertion or
 direct-endorsement path. The inherited constructor contributes a
 `reachable.step` rather than a new inherit-origin witness, because
 the inductive hypothesis on the parent already carries a reflected
-witness.
+witness. The new endorsement-membership hypothesis is available in
+the inherited case but unused in this proof shape.
 
 Shape and scope:
 
@@ -639,7 +642,7 @@ theorem abstract_implies_reflected_ancestor
         exact WorldGraph.reachable.step
           ⟨e, ⟨heIn, heChild, heParent⟩⟩
           (WorldGraph.reachable.refl _)
-  | inherited p child parent e end_ heIn heChild heParent _hew _hep _hem _hp_parent ih =>
+  | inherited p child parent e end_ heIn _hendMem heChild heParent _hew _hep _hem _hp_parent ih =>
     -- IH : ∃ hv, hv ∈ sc.holdsVia ∧ propTermOf hv.term = p ∧
     --        (hv.origin = .asserted ∨ hv.origin = .endorsed) ∧
     --        reachable (ofSnapshot s) parent ⟨hv.world⟩
