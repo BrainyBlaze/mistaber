@@ -1398,3 +1398,151 @@ def test_m7_derives_witness_honest_gate_is_wired_into_cross_reference() -> None:
     assert any("derives witness-honesty violation (safek arm)" in e for e in errs), (
         f"expected wired universal-honesty violation; got: {errs}"
     )
+
+
+# --- M7 Phase 7B Task 7B.2: universal safek-integrity gate ------------------
+
+
+def _m7b_unresolved_tuple(
+    *,
+    world: str = "mechaber",
+    action: str = "achiila",
+    subject: str = "mystery_food",
+    context: str = "ctx_normal",
+) -> dict:
+    """Fixture: a `unresolved_safek_typed` row matching the Python
+    emitter shape (`tools/lean_audit/atom_normalize.py` M7 Phase 7B)."""
+    return {"world": world, "action": action, "subject": subject, "context": context}
+
+
+def _m7b_permitted_derives_row(
+    *,
+    world: str = "mechaber",
+    action: str = "achiila",
+    subject: str = "mystery_food",
+    context: str = "ctx_normal",
+    rule: str = "r_bb_beheima_achiila",
+) -> dict:
+    """Fixture: a hypothetical permitted derives row matching the
+    `(Act, F, Ctx)` head shape at `engine/safek.lp:48`. Today's
+    pinned catalog does NOT emit any such row — this fixture exists
+    so the gate has a failure-mode regression test."""
+    return {
+        "world": world,
+        "predicate": "permitted",
+        "args": [action, subject, context],
+        "witness_rule": rule,
+        "body_witness": {
+            "kind": "active_rule_conditions",
+            "rule": rule,
+            "world": world,
+            "conditions_met_flag": True,
+        },
+    }
+
+
+def test_m7b_no_permission_under_unresolved_clean_passes() -> None:
+    """Scenario with an unresolved safek + a forbidden-predicate
+    derives row at the same tuple passes the universal safek-integrity
+    gate — this mirrors today's pinned catalog shape
+    (yd-87-4-pos-safek-mechaber)."""
+    from tools.lean_audit.generate_report import _check_no_permission_under_unresolved
+
+    snapshot = {
+        "scenarios": [
+            _m4_scenario_template(
+                id="yd-87-4-pos-safek-mechaber",
+                unresolved_safek_typed=[_m7b_unresolved_tuple()],
+                derives_typed=[_m6_safek_row()],  # predicate = "forbidden"
+            )
+        ],
+    }
+    errs = _check_no_permission_under_unresolved(snapshot)
+    assert errs == [], f"clean safek+forbidden row must not trigger; got: {errs}"
+
+
+def test_m7b_no_permission_under_unresolved_permitted_same_tuple_fails() -> None:
+    """Regression guard: a permitted derives row at the SAME tuple as
+    an unresolved safek violates the ASP integrity constraint
+    (`engine/safek.lp:48`) and the Lean theorem's hypothesis. The
+    gate must flag this explicitly."""
+    from tools.lean_audit.generate_report import _check_no_permission_under_unresolved
+
+    snapshot = {
+        "scenarios": [
+            _m4_scenario_template(
+                id="yd-87-4-pos-safek-mechaber",
+                unresolved_safek_typed=[_m7b_unresolved_tuple()],
+                derives_typed=[_m7b_permitted_derives_row()],
+            )
+        ],
+    }
+    errs = _check_no_permission_under_unresolved(snapshot)
+    assert any("no-permission-under-unresolved violation" in e for e in errs), (
+        f"expected no-permission-under-unresolved violation; got: {errs}"
+    )
+
+
+def test_m7b_no_permission_under_unresolved_no_unresolved_is_trivial() -> None:
+    """A scenario with zero unresolved safek entries cannot violate
+    the constraint — the gate is trivially satisfied regardless of
+    what derives rows the scenario carries (including permitted
+    ones)."""
+    from tools.lean_audit.generate_report import _check_no_permission_under_unresolved
+
+    snapshot = {
+        "scenarios": [
+            _m4_scenario_template(
+                id="probe-no-unresolved",
+                unresolved_safek_typed=[],  # explicit empty
+                derives_typed=[_m7b_permitted_derives_row()],
+            )
+        ],
+    }
+    errs = _check_no_permission_under_unresolved(snapshot)
+    assert errs == [], (
+        f"no unresolved safek → gate trivially satisfied; got: {errs}"
+    )
+
+
+def test_m7b_no_permission_under_unresolved_different_tuple_passes() -> None:
+    """A permitted derives row with a DIFFERENT (world, act, subj, ctx)
+    tuple than the unresolved safek does not violate the constraint."""
+    from tools.lean_audit.generate_report import _check_no_permission_under_unresolved
+
+    snapshot = {
+        "scenarios": [
+            _m4_scenario_template(
+                id="probe-distinct-tuples",
+                unresolved_safek_typed=[_m7b_unresolved_tuple(subject="mystery_food")],
+                derives_typed=[_m7b_permitted_derives_row(subject="other_food")],
+            )
+        ],
+    }
+    errs = _check_no_permission_under_unresolved(snapshot)
+    assert errs == [], (
+        f"distinct tuples must not trigger; got: {errs}"
+    )
+
+
+def test_m7b_no_permission_under_unresolved_gate_is_wired_into_cross_reference() -> None:
+    """Cross-reference integration: a permitted derives row at the
+    same tuple as an unresolved safek fires through
+    `_check_cross_reference`."""
+    snapshot = {
+        "unsupported": [],
+        "level_assignment": [],
+        "edges": [],
+        "grounded": _m6_grounded(active=[("r_bb_beheima_achiila", "mechaber")]),
+        "scenarios": [
+            _m4_scenario_template(
+                id="yd-87-4-pos-safek-mechaber",
+                unresolved_safek_typed=[_m7b_unresolved_tuple()],
+                derives_typed=[_m7b_permitted_derives_row()],
+            )
+        ],
+    }
+    errs = _check_cross_reference([], [], snapshot)
+    assert any("no-permission-under-unresolved violation" in e for e in errs), (
+        f"expected wired safek-integrity violation; got: {errs}"
+    )
