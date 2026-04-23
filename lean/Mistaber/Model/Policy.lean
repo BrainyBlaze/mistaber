@@ -28,10 +28,15 @@ structure PolicyDecision where
 deriving Repr
 
 /-- The policy layer bundles a safek layer with a decision set.
-`Repr` not derivable due to transitive `headOf` function field. -/
+
+Milestone 6 Phase B: `DerivLayer.headOf` is gone (replaced by a list
+of ground `HeadInstance`s), so the transitive obstruction to `Repr`
+is gone too; the structure is now `Repr`-deriving across the whole
+stack. -/
 structure PolicyLayer where
   safek     : SafekLayer
   decisions : List PolicyDecision
+deriving Repr
 
 namespace PolicyLayer
 
