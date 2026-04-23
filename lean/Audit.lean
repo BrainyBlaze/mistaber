@@ -109,9 +109,22 @@ def seeds : List Seed :=
   , ⟨"bridge.derives.support_composition",
       "Mistaber.Bridge.support_composition",
       .«proved»⟩
-  , ⟨"bridge.rules.activation_decidable",
-      "Mistaber.Bridge.activation_decidable_on_reflected",
-      .«blockedByBridge»⟩
+  , ⟨"paper.sec5.soundness.derives_has_active_rule_supported_fragment",
+      "Mistaber.Bridge.support_composition",
+      .«proved»⟩
+  -- `bridge.rules.activation_decidable` retired (review 2026-04-23 M6
+  -- closeout). The row pointed at a placeholder `True` target
+  -- (`activation_decidable_on_reflected : True := trivial`) carried
+  -- forward from milestone 3. Decidability of activation on the
+  -- reflected layer is NOT a substantive theorem — the content the
+  -- paper cares about is already delivered by
+  -- `bridge.rules.activation_pointwise_implies_reflected` + its
+  -- converse (milestone 4) and `bridge.derives.witness_rule_active_in_world`
+  -- (milestone 6 Phase B). Retaining a True-target row as
+  -- `blocked-by-bridge` was dishonest; the row is retired per ledger
+  -- header convention (status: refuted, formal_target: "",
+  -- repair_note names the successor support rows). No replacement
+  -- row added — the activation content is fully discharged elsewhere.
   , ⟨"model.rules.pointwise_implies_reachable_activation",
       "Mistaber.Model.RuleLayer.activeInWorldPointwise_implies_activeInWorld",
       .«proved»⟩
