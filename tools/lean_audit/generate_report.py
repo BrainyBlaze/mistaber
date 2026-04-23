@@ -556,6 +556,85 @@ def _check_grounded_accessible_agrees_with_edges(snapshot: dict[str, Any]) -> li
     return errs
 
 
+def _check_runtime_activation_complete_pinned(snapshot: dict[str, Any]) -> list[str]:
+    """M9 Phase 9A.5: strict-gate mirror for
+    `Mistaber.Bridge.runtimeActivationCompletePinned s`.
+
+    `bridge.rules.activation_reachable_universal_converse` is proved at
+    `Mistaber.Bridge.activation_reachable_universal_converse` under the
+    decidable hypothesis `runtimeActivationCompletePinned s`. This gate
+    enforces the hypothesis on the live snapshot so the Lean theorem's
+    extensional content cannot silently regress.
+
+    Contract (mirrors the Lean definition at
+    `lean/Mistaber/Bridge/Grounded.lean` M9 Phase 9A block):
+
+        ∀ a ∈ s.grounded.activeInWorld,
+          ∀ e ∈ s.edges,
+            e.parent = a.world →
+            ∃ a' ∈ s.grounded.activeInWorld,
+              a'.rule = a.rule ∧ a'.world = e.child
+
+    Plain-English: for every grounded `active_in_world(r, parent)` atom
+    and every flat-fact edge `(child, parent)`, there must be a
+    grounded `active_in_world(r, child)` atom. Captures "the clingo
+    grounder has materialized the one-hop closure of scope inheritance
+    along the accessibility edges". Multi-hop closure is discharged in
+    the Lean helper `runtime_pinned_activeInWorld_to_pointwise` via
+    induction on `reachable`.
+
+    Snapshot schema: grounded active_in_world rows use ASP-style
+    capital field names `R`/`W` under `grounded.atoms.active_in_world`
+    (same shape as `_check_supported_fragment_activation`). Edges use
+    `child`/`parent` keys at the top level.
+
+    Vacuity posture: the contract fires on every (active_in_world
+    atom, edge) pair where edge.parent = atom.world. On today's
+    catalog this is a non-trivial finite check over 266 grounded
+    `active_in_world` atoms and 9 edges.
+    """
+    errs: list[str] = []
+    grounded = snapshot.get("grounded") or {}
+    g_atoms = grounded.get("atoms") or {}
+    active_rows = g_atoms.get("active_in_world") or []
+    edges = snapshot.get("edges") or []
+
+    # Build a set for efficient (rule, world) membership check.
+    # Grounded atoms use ASP-style capital field names R/W.
+    active_set: set[tuple[str, str]] = set()
+    for a in active_rows:
+        r = a.get("R")
+        w = a.get("W")
+        if r is not None and w is not None:
+            active_set.add((str(r), str(w)))
+
+    for a in active_rows:
+        a_rule = a.get("R")
+        a_world = a.get("W")
+        if a_rule is None or a_world is None:
+            continue
+        a_rule_s = str(a_rule)
+        a_world_s = str(a_world)
+        for e in edges:
+            e_parent = e.get("parent")
+            e_child = e.get("child")
+            if e_parent is None or e_child is None:
+                continue
+            if str(e_parent) != a_world_s:
+                continue
+            if (a_rule_s, str(e_child)) not in active_set:
+                errs.append(
+                    f"runtimeActivationCompletePinned violation: grounded "
+                    f"active_in_world atom (R={a_rule_s!r}, W={a_world_s!r}) "
+                    f"has an inbound edge (child={str(e_child)!r}, "
+                    f"parent={a_world_s!r}) but no grounded active_in_world "
+                    f"atom (R={a_rule_s!r}, W={str(e_child)!r}) exists. The "
+                    f"clingo-completeness contract requires scope "
+                    f"propagation to be materialized in the grounded layer."
+                )
+    return errs
+
+
 def _check_holds_covered_by_holds_via(snapshot: dict[str, Any]) -> list[str]:
     """M7 Phase 7D.3: strict-gate mirror for
     `paper.sec5.completeness_reflected_scenarios`.
@@ -929,6 +1008,16 @@ def _check_cross_reference(
         # snapshot with drift between the two channels would silently
         # satisfy the Lean row's type without matching the claim.
         errs.extend(_check_grounded_accessible_agrees_with_edges(snapshot))
+
+        # (4k2) M9 Phase 9A.5: runtime activation completeness gate.
+        # Mirrors `Mistaber.Bridge.runtimeActivationCompletePinned`.
+        # The Lean theorem `activation_reachable_universal_converse`
+        # consumes this as a decidable hypothesis capturing the
+        # clingo-completeness contract (one-hop closure of scope
+        # inheritance materialized in the grounded layer). Multi-hop
+        # closure is discharged inside the helper
+        # `runtime_pinned_activeInWorld_to_pointwise`.
+        errs.extend(_check_runtime_activation_complete_pinned(snapshot))
 
         # (4l) M7 Phase 7D.3: holds-covered-by-holds_via gate.
         # Mirrors `Mistaber.Bridge.holdsCoveredByHoldsVia`. Every
