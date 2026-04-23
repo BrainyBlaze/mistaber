@@ -1313,7 +1313,61 @@ entries:
     repair_note: >-
       Requires (a) a reflected `Derives` evaluator, (b) a notion of
       "permitted" at the reflected level, (c) a theorem over the
-      reflected SafekLayer.
+      reflected SafekLayer. M6 TASK 10 UPDATE (2026-04-23): the
+      narrower extensional successor row
+      `bridge.safek.doraita_body_witness_concludes_forbidden` below
+      discharges what IS provable today on the pinned catalog under
+      the supported fragment — it does NOT promote this universal
+      row. This universal claim stays blocked pending (a)-(c)
+      above; the Phase B reflected-derivation surface is
+      sufficient for the supported-fragment successor but not for
+      the universal form (clingo-completeness territory,
+      milestone 7+).
+
+  - id: bridge.safek.doraita_body_witness_concludes_forbidden
+    source_form: >-
+      "On the reflected-derivation supported fragment (pinned
+      scenario catalog, derives atoms whose Python-attached body
+      witness is `.safekDoraitaChumra`), the concluded predicate is
+      `\"forbidden\"` — never `\"heter\"`. The doraita-chumra safek
+      path cannot yield a permitted conclusion on the supported
+      fragment."
+    source_ref: docs/superpowers/specs/2026-04-23-milestone-6-kripke-closure-and-reflected-derivation-bridge.md
+    formal_target: Mistaber.Bridge.safek_doraita_body_witness_concludes_forbidden
+    classes: [theorem, bridge-obligation]
+    status: proved
+    repair_note: >-
+      M6 TASK 10 LANDING (2026-04-23). Extensional successor to the
+      still-blocked universal rows above (and to
+      `model.safek.integrity.no_permission_under_unresolved`). This
+      row is NARROW BY DESIGN: it ONLY discharges the safek-integrity
+      claim on the REFLECTED-DERIVATION SUPPORTED FRAGMENT — reflected
+      derives atoms whose Python-attached body witness is
+      `.safekDoraitaChumra` (the only producer rule today is
+      `r_safek_doraita_chumra_derives` at
+      `mistaber/ontology/engine/safek.lp:23`, whose head is
+      `forbidden(Act, F, Ctx)` per M5 Phase 5 tagged head-match
+      unification). The theorem takes a decidable
+      `Snapshot.safekHonestAll` hypothesis and concludes that every
+      matching atom's term predicate is `"forbidden"`. Lean RESTATES
+      what the Python extractor enforces — no independent
+      derivation-evaluator proof. Python is the source of truth at
+      `tools/lean_audit/atom_normalize.py:_normalize_derives`; the
+      `.safekDoraitaChumra` constructor is attached only when the
+      producer rule ID + head-match + three antecedents
+      (`safek/5`, `policy/3`, `madrega_of_safek/5`) are all present.
+      Axiom-free: explicit match arms (no wildcard — wildcards pull
+      propext per the M5 Phase 1 convention), direct `unfold + rw +
+      exact`, no `simp`. Non-vacuous on today's catalog via the
+      `yd-87-4-pos-safek-mechaber` scenario's sole derives atom (its
+      body witness IS `.safekDoraitaChumra`, so the theorem's
+      hypothesis fires extensionally). The universal-over-arbitrary-
+      producer form of safek-integrity (and its abstract sibling
+      `model.safek.integrity.no_permission_under_unresolved`) stay
+      `blocked-by-bridge` — clingo-completeness territory,
+      milestone 7+ input. No silent weakening: the universal claims
+      survive as distinct blocked obligations; this row records
+      what IS provable today on the supported fragment.
 
   # =========================================================================
   # Implementation-facing claims — artifact-mismatch findings surfaced
