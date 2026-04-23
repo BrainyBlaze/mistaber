@@ -100,6 +100,15 @@ def seeds : List Seed :=
   , ⟨"bridge.derives.witness_rule_head_matches_snapshot",
       "Mistaber.Bridge.derives_witness_rule_head_matches_snapshot",
       .«proved»⟩
+  , ⟨"bridge.derives.witness_rule_body_satisfied_supported",
+      "Mistaber.Bridge.derives_witness_rule_body_satisfied_supported",
+      .«proved»⟩
+  , ⟨"bridge.derives.witness_rule_active_in_world",
+      "Mistaber.Bridge.derives_witness_rule_active_in_world",
+      .«proved»⟩
+  , ⟨"bridge.derives.support_composition",
+      "Mistaber.Bridge.support_composition",
+      .«proved»⟩
   , ⟨"bridge.rules.activation_decidable",
       "Mistaber.Bridge.activation_decidable_on_reflected",
       .«blockedByBridge»⟩

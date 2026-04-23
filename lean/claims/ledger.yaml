@@ -387,6 +387,120 @@ entries:
       activation-in-world (reachable-scope + no-override) and body
       satisfaction remain milestone 6+ input.
 
+  - id: bridge.derives.witness_rule_body_satisfied_supported
+    source_form: >-
+      "For every reflected `derives` atom `d` in a scenario's
+      `derives` list, the abstract `BodySatisfied` record
+      `{rule := ⟨d.witnessRule⟩, world := ⟨d.world⟩}` is a member of
+      `bodyOfDerives sc` (the pointwise-mapped list of
+      `BodySatisfied` records built from `sc.derives`)."
+    source_ref: docs/superpowers/specs/2026-04-22-milestone-6-reflected-derivation-bridge.md
+    formal_target: Mistaber.Bridge.derives_witness_rule_body_satisfied_supported
+    classes: [bridge-obligation, theorem]
+    status: proved
+    repair_note: >-
+      M6 PHASE B TASK 8 LANDING (2026-04-22). Narrow structural
+      support row: witnesses the STRUCTURAL LIFT of a reflected
+      `derives` atom into the abstract `body` list on the
+      `derivOfScenario s sc` layer. Does NOT witness semantic body
+      satisfaction — the REASON the body holds (the Python-side
+      `safek_doraita_chumra` 5-tuple from
+      `safek/5` + `policy/3` + `madrega_of_safek/5`, or the `absent`
+      forward-compat witness for other producers) lives at the
+      reflection boundary exactly like the M5 Phase 7
+      `typed_atom_count_preserved` row. Python is the source of
+      truth; Lean carries the structural anchor. The
+      `RDerivesAtom.bodyWitness` field (Task 7) pins the strict-gate
+      contract at the Python side; the Lean theorem reads only the
+      `{witnessRule, world}` projection. Axiom-free: direct list
+      induction via the private helper `body_mapped_of_mem` routed
+      around `List.mem_map` to keep `propext` and `Quot.sound` out
+      of the dependency closure. Non-vacuous on today's snapshot:
+      the pinned `yd-87-4-pos-safek-mechaber` scenario's sole
+      accepted `derives` row instantiates the universal quantifier.
+
+  - id: bridge.derives.witness_rule_active_in_world
+    source_form: >-
+      "For every reflected `derives` atom `d` in a scenario's
+      derives list, if `activeInWorldReflected s ⟨d.witnessRule⟩
+      ⟨d.world⟩` holds (the grounded-pointwise reflected
+      active-in-world predicate on the snapshot's clingo layer),
+      then the abstract `RuleLayer.activeInWorld` holds on
+      `(derivOfScenario s sc).rules` at the same `(rule, world)`
+      pair."
+    source_ref: docs/superpowers/specs/2026-04-22-milestone-6-reflected-derivation-bridge.md
+    formal_target: Mistaber.Bridge.derives_witness_rule_active_in_world
+    classes: [bridge-obligation, theorem]
+    status: proved
+    repair_note: >-
+      M6 PHASE B TASK 8 LANDING (2026-04-22). Composition of two
+      previously-proved axiom-free bridges:
+        (i)   `activeInWorldPointwise_rulesOfGrounded_backward`
+              (`bridge.rules.activation_reflected_implies_pointwise`)
+              — reflected → pointwise on `rulesOfGrounded s`.
+        (ii)  `activeInWorldPointwise_implies_activeInWorld`
+              (`model.rules.pointwise_implies_reachable_activation`)
+              — pointwise → reachable-scope on any `RuleLayer`.
+      `(derivOfScenario s sc).rules` reduces definitionally to
+      `rulesOfGrounded s`, so the composition closes without any
+      propext / String transit. The scenario-membership hypothesis
+      `hin` is kept in the signature to tie the theorem to a
+      catalog-member atom; the proof body does not consume it
+      (the composition is snapshot-wide). Non-vacuous on today's
+      snapshot via the pinned safek scenario; the sole derives
+      atom's `(r_safek_doraita_chumra_derives, mechaber)` pair is
+      present in the grounded `active_in_world/2` index with no
+      silencing override. Axiom-free: pure term-mode composition.
+      Honest scope note: this discharges the ACTIVATION conjunct
+      of the paper composite
+      `paper.sec5.soundness.derives_has_active_rule` under the
+      `activeInWorldReflected` precondition. That precondition is
+      decidable on the snapshot (`rules.activation_decidable`
+      remains `blocked-by-bridge` as a clingo-completeness
+      assertion).
+
+  - id: bridge.derives.support_composition
+    source_form: >-
+      "For every reflected `derives` atom `d` in a scenario's
+      derives list, given `activeInWorldReflected` at
+      `(d.witnessRule, d.world)`, the abstract
+      `DerivLayer.derives (conclusionOf d.term) ⟨d.world⟩` holds on
+      the `derivOfScenario s sc` layer — exposing (1) a matching
+      HEAD INSTANCE from `headsOfDerives sc` whose conclusion is
+      `conclusionOf d.term` and whose world is `⟨d.world⟩`,
+      (2) the rule is active-in-world, (3) a matching
+      BODY-SATISFIED record in `bodyOfDerives sc`."
+    source_ref: docs/superpowers/specs/2026-04-22-milestone-6-reflected-derivation-bridge.md
+    formal_target: Mistaber.Bridge.support_composition
+    classes: [bridge-obligation, theorem]
+    status: proved
+    repair_note: >-
+      M6 PHASE B TASK 8 LANDING (2026-04-22). Composed
+      three-conjunct support row for the abstract `DerivLayer.derives`
+      relation on the reflected snapshot. The three conjuncts
+      correspond to the paper's §5 soundness composite:
+        (1) HEAD MATCH — witnessed by a ground `HeadInstance` in
+            `headsOfDerives sc` with `conclusion = conclusionOf
+            d.term` and `world = ⟨d.world⟩`. The M6 Phase B
+            structured `Conclusion` shape lets us carry a
+            per-instantiation ground head rather than a single
+            `headOf : RuleId → Conclusion` function (the M5 Phase
+            5 head-match theorem pins the unification semantics at
+            the reflection boundary).
+        (2) ACTIVATION — via `derives_witness_rule_active_in_world`
+            above.
+        (3) BODY SATISFACTION — via
+            `derives_witness_rule_body_satisfied_supported` above.
+      Non-vacuous on today's snapshot via the pinned safek
+      scenario's sole derives atom. Axiom-free: all three conjuncts
+      close by direct list induction and `rfl`-shaped field
+      equalities. Honest scope note: this row does NOT discharge
+      the paper composite `paper.sec5.soundness.derives_has_active_rule`
+      to `proved` — that composite's resolution is separately
+      tracked (milestone 6 Phase B Task 9, coordinator-reserved).
+      The repair_note on the paper composite row references this
+      row as the structural composition target.
+
   - id: paper.sec5.completeness
     source_form: >-
       "For every intended conclusion, there exists a derivation in the
