@@ -559,6 +559,12 @@ def build_snapshot(*, ground: bool = True) -> dict[str, Any]:
             raw_safek=sc.get("safek", []),
             rules=rules,
             scopes=scopes,
+            # Milestone 6 Phase B (Task 6): feed the derives body-
+            # witness antecedent buckets into normalization so
+            # accepted derives rows can carry a typed `body_witness`.
+            raw_policy=sc.get("policy", []),
+            raw_madrega_of_safek=sc.get("madrega_of_safek", []),
+            raw_unresolved_safek=sc.get("unresolved_safek", []),
         )
         sc.update(typed)
 

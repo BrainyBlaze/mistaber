@@ -64,6 +64,50 @@ _SAFEK_RE = re.compile(
     rf"(?P<context>{_IDENT})\)$"
 )
 
+# Milestone 6 Phase B body-witness antecedents. Each captures the
+# shape emitted by `mistaber analyze` for the three body-evaluation
+# facts that engine/safek.lp:23 reads:
+#
+#   policy(World, safek_issur, strict).
+#   madrega_of_safek(World, Action, Subject, Context, Level).
+#   unresolved_safek(World, Action, Subject, Context).  -- optional
+#
+# `policy/3` is deliberately narrow: we only care about
+# `policy(_, safek_issur, _)` for the safek-doraita chumra witness.
+# Other policy flavours (minhag_region, shiur_system, etc.) are not
+# witnesses, so they are grammar-rejected into the policy unsupported
+# bucket.
+_POLICY_RE = re.compile(
+    rf"^policy\("
+    rf"(?P<world>{_IDENT}),"
+    rf"safek_issur,"
+    rf"(?P<mode>{_IDENT})\)$"
+)
+
+_MADREGA_OF_SAFEK_RE = re.compile(
+    rf"^madrega_of_safek\("
+    rf"(?P<world>{_IDENT}),"
+    rf"(?P<action>{_IDENT}),"
+    rf"(?P<subject>{_IDENT}),"
+    rf"(?P<context>{_IDENT}),"
+    rf"(?P<madrega>{_IDENT})\)$"
+)
+
+_UNRESOLVED_SAFEK_RE = re.compile(
+    rf"^unresolved_safek\("
+    rf"(?P<world>{_IDENT}),"
+    rf"(?P<action>{_IDENT}),"
+    rf"(?P<subject>{_IDENT}),"
+    rf"(?P<context>{_IDENT})\)$"
+)
+
+# Milestone 6 Phase B: the sole derives-producing rule in today's
+# pinned catalog (engine/safek.lp:23). When this rule is the witness,
+# we require all three antecedent classes to agree with the derives
+# atom's (world, action, subject, context) tuple. Other witness rules
+# route to an `absent` body witness (forward-compat).
+_SAFEK_DORAITA_RULE_ID = "r_safek_doraita_chumra_derives"
+
 PREDICATE_CLASSES = ("holds", "holds_via", "derives", "safek")
 
 
@@ -168,20 +212,74 @@ def _head_matches(rule_head: dict, head_pred: str, head_args: list[str]) -> bool
     return True
 
 
+def _build_safek_doraita_body_witness(
+    *,
+    world: str,
+    args: list[str],
+    safek_index: set[tuple[str, str, str, str, str]],
+    policy_index: set[tuple[str, str]],  # (world, mode)
+    madrega_index: dict[tuple[str, str, str, str], str],
+) -> dict | None:
+    """Milestone 6 Phase B Task 6: assemble the typed body-witness for
+    a `r_safek_doraita_chumra_derives` derives atom by joining against
+    the three antecedents from `engine/safek.lp:23`:
+
+      safek(forbidden, W, Action, Subject, Context).
+      policy(W, safek_issur, strict).
+      madrega_of_safek(W, Action, Subject, Context, Level).
+
+    Returns the body-witness dict on full match, or `None` when any
+    antecedent is missing / disagrees with the derives atom's
+    (world, action, subject, context) tuple. The derives atom's args
+    are taken in the canonical forbidden-head order:
+    `[Action, Subject, Context]`.
+
+    The match is strict: each antecedent must carry the exact same
+    (world, action, subject, context) tuple as the atom. A
+    same-context antecedent in a different world does NOT witness
+    this atom's body.
+    """
+    if len(args) != 3:
+        return None
+    action, subject, context = args
+    # policy(W, safek_issur, strict) — the mode is authoritative.
+    if (world, "strict") not in policy_index:
+        return None
+    # safek(forbidden, W, Act, F, Ctx)
+    if ("forbidden", world, action, subject, context) not in safek_index:
+        return None
+    # madrega_of_safek(W, Act, F, Ctx, Level)
+    madrega_key = (world, action, subject, context)
+    if madrega_key not in madrega_index:
+        return None
+    return {
+        "kind": "safek_doraita_chumra",
+        "world": world,
+        "action": action,
+        "subject": subject,
+        "context": context,
+        "madrega": madrega_index[madrega_key],
+    }
+
+
 def _normalize_derives(
     raw: str,
     *,
     rules_index: dict[str, dict],
     scopes_index: dict[tuple[str, str], bool],
+    safek_index: set[tuple[str, str, str, str, str]],
+    policy_index: set[tuple[str, str]],
+    madrega_index: dict[tuple[str, str, str, str], str],
 ) -> tuple[dict | None, str | None]:
-    """Parse + join against the reflected rule/scope snapshot.
+    """Parse + join against the reflected rule/scope snapshot and
+    attach a typed body witness.
 
     Returns `(row, None)` on success or `(None, reason)` on failure.
     A parse success followed by a failed witness-rule join is a
     failure — the F3 contract requires `witness_rule` on every
     accepted row.
 
-    Milestone 5 Phase 5 (P5-A rebaseline): head-match is now REQUIRED.
+    Milestone 5 Phase 5 (P5-A rebaseline): head-match is REQUIRED.
     The milestone-4 lex-smallest-scope heuristic picked rules whose
     heads didn't correspond to the derives atom's predicate/args and
     silently fabricated provenance (e.g. choosing
@@ -194,6 +292,23 @@ def _normalize_derives(
     `normalization_unsupported` with reason
     `"no-rule-with-head-match-in-world"` — there is NO lex-smallest
     fallback.
+
+    Milestone 6 Phase B (Task 6): every accepted derives row now
+    carries a `body_witness` field.
+      * When the witness rule is `r_safek_doraita_chumra_derives`
+        (the sole derives-producer in today's catalog, reflected
+        from `engine/safek.lp:23`), the three antecedents —
+        `safek/5`, `policy/3`, `madrega_of_safek/5` — MUST be
+        present and agree on (world, action, subject, context).
+        On success the witness is
+        `{kind: "safek_doraita_chumra", ...}`.
+        On failure the row routes to `normalization_unsupported`
+        with reason `"missing-safek-doraita-body-witness"`.
+      * For any other producer rule we route through an `absent`
+        body witness `{kind: "absent", rule: <id>}`. Today's catalog
+        never exercises this branch; it exists for forward
+        compatibility and symmetry with the Lean-side
+        `RDeriveBodyWitness.absent` constructor.
     """
     m = _DERIVES_RE.match(raw)
     if m is None:
@@ -214,12 +329,30 @@ def _normalize_derives(
     # Deterministic pick: lexicographically smallest rule id.
     candidates.sort()
     witness_rule = candidates[0]
+
+    # Milestone 6 Phase B: attach a typed body witness. Known-shape
+    # producer → full safek-doraita witness (required); any other
+    # producer → forward-compat `absent` witness.
+    if witness_rule == _SAFEK_DORAITA_RULE_ID:
+        body = _build_safek_doraita_body_witness(
+            world=world,
+            args=args,
+            safek_index=safek_index,
+            policy_index=policy_index,
+            madrega_index=madrega_index,
+        )
+        if body is None:
+            return None, "missing-safek-doraita-body-witness"
+    else:
+        body = {"kind": "absent", "rule": witness_rule}
+
     return (
         {
             "world": world,
             "predicate": head,
             "args": args,
             "witness_rule": witness_rule,
+            "body_witness": body,
         },
         None,
     )
@@ -248,6 +381,9 @@ def normalize_scenario(
     raw_safek: Iterable[str],
     rules: Iterable[dict],
     scopes: Iterable[dict],
+    raw_policy: Iterable[str] = (),
+    raw_madrega_of_safek: Iterable[str] = (),
+    raw_unresolved_safek: Iterable[str] = (),
 ) -> dict:
     """Normalize one scenario's atom lists into the typed + counts shape.
 
@@ -263,10 +399,63 @@ def normalize_scenario(
     lists (as emitted by `_extract_priorities` — each rule entry has
     an `id`; each scope has `rule` + `world`). They are only
     consulted for the `derives` witness-rule join.
+
+    Milestone 6 Phase B (Task 6): new optional raw-atom inputs feed
+    the derives body-witness surface. The existing four
+    predicate classes in `normalization_counts` are UNCHANGED — the
+    body-witness antecedents (`policy/3`, `madrega_of_safek/5`,
+    `unresolved_safek/4`) are not tracked in count-balance because
+    they are scenario-level context, not first-class atom classes in
+    the reflected schema (§4.2). Adding them to count-balance would
+    force a snapshot-schema churn that buys nothing for the bridge.
     """
 
     rules_index = {r["id"]: r for r in rules}
     scopes_index = {(s["rule"], s["world"]): True for s in scopes}
+
+    # Body-witness indexes. Built once per scenario, consulted by
+    # `_normalize_derives` for each derives atom. Grammar-rejected
+    # antecedents (unlikely but possible if the CLI output drifts)
+    # simply don't contribute; they do not short-circuit the scenario.
+    policy_index: set[tuple[str, str]] = set()
+    for raw in raw_policy:
+        m = _POLICY_RE.match(raw)
+        if m is not None:
+            policy_index.add((m.group("world"), m.group("mode")))
+
+    safek_index: set[tuple[str, str, str, str, str]] = set()
+    for raw in raw_safek:
+        m = _SAFEK_RE.match(raw)
+        if m is not None:
+            safek_index.add(
+                (
+                    m.group("kind"),
+                    m.group("world"),
+                    m.group("action"),
+                    m.group("subject"),
+                    m.group("context"),
+                )
+            )
+
+    madrega_index: dict[tuple[str, str, str, str], str] = {}
+    for raw in raw_madrega_of_safek:
+        m = _MADREGA_OF_SAFEK_RE.match(raw)
+        if m is not None:
+            madrega_index[
+                (
+                    m.group("world"),
+                    m.group("action"),
+                    m.group("subject"),
+                    m.group("context"),
+                )
+            ] = m.group("madrega")
+
+    # `raw_unresolved_safek` is ingested but not consumed by the
+    # safek-doraita body witness — it is a downstream consumer
+    # (Task 10 conditional safek bridge, coordinator-reserved). The
+    # ingest keeps the shape uniform so scenario_ground can emit all
+    # three channels from the same CLI pass.
+    _ = list(raw_unresolved_safek)
 
     holds_typed: list[dict] = []
     holds_via_typed: list[dict] = []
@@ -310,7 +499,14 @@ def normalize_scenario(
             holds_via_typed.append(row)
 
     for raw in raw_derives_list:
-        row, reason = _normalize_derives(raw, rules_index=rules_index, scopes_index=scopes_index)
+        row, reason = _normalize_derives(
+            raw,
+            rules_index=rules_index,
+            scopes_index=scopes_index,
+            safek_index=safek_index,
+            policy_index=policy_index,
+            madrega_index=madrega_index,
+        )
         if row is None:
             unsupported.append(
                 UnsupportedAtom(

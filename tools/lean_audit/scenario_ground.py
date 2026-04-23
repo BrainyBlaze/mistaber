@@ -60,6 +60,14 @@ _ATOM_PREFIX_HOLDS = "holds("
 _ATOM_PREFIX_HOLDS_VIA = "holds_via("
 _ATOM_PREFIX_DERIVES = "derives("
 _ATOM_PREFIX_SAFEK = "safek("
+# Milestone 6 Phase B (Task 6): derives body-witness antecedents.
+# These ARE present in the raw `mistaber analyze` output already; the
+# original `_filter_atoms` just wasn't bucketing them. They are NOT
+# new predicate classes for count-balance purposes — they feed the
+# derives body-witness attachment in `atom_normalize.normalize_scenario`.
+_ATOM_PREFIX_POLICY = "policy("
+_ATOM_PREFIX_MADREGA_OF_SAFEK = "madrega_of_safek("
+_ATOM_PREFIX_UNRESOLVED_SAFEK = "unresolved_safek("
 
 _HLL_DIRECTIVE_RE = re.compile(r"^\s*@")
 _ASP_COMMENT_RE = re.compile(r"^\s*%")
@@ -76,6 +84,13 @@ class ScenarioResult:
     holds_via: list[str]
     derives: list[str]
     safek: list[str]
+    # Milestone 6 Phase B (Task 6): body-witness antecedent buckets.
+    # Ordering of these three fields is stable for JSON determinism;
+    # adding more antecedents in future milestones appends, never
+    # re-orders.
+    policy: list[str] = dataclasses.field(default_factory=list)
+    madrega_of_safek: list[str] = dataclasses.field(default_factory=list)
+    unresolved_safek: list[str] = dataclasses.field(default_factory=list)
     error_kind: str = ""
     error_message: str = ""
 
@@ -143,12 +158,22 @@ def _strip_to_asp(hll_text: str) -> str:
 
 def _filter_atoms(atoms: list[str]) -> dict[str, list[str]]:
     """Split the analyze atom list by the predicate prefixes we care
-    about. Each bucket is sorted for determinism."""
+    about. Each bucket is sorted for determinism.
+
+    Milestone 6 Phase B (Task 6): added `policy`, `madrega_of_safek`,
+    and `unresolved_safek` buckets for derives body-witness evidence.
+    Prefix-matching ordering is load-bearing: `madrega_of_safek(`
+    must be checked BEFORE the naked `safek(` prefix so those atoms
+    don't fall into the safek bucket.
+    """
     buckets: dict[str, list[str]] = {
         "holds": [],
         "holds_via": [],
         "derives": [],
         "safek": [],
+        "policy": [],
+        "madrega_of_safek": [],
+        "unresolved_safek": [],
     }
     for a in atoms:
         if a.startswith(_ATOM_PREFIX_HOLDS_VIA):
@@ -157,8 +182,15 @@ def _filter_atoms(atoms: list[str]) -> dict[str, list[str]]:
             buckets["holds"].append(a)
         elif a.startswith(_ATOM_PREFIX_DERIVES):
             buckets["derives"].append(a)
+        elif a.startswith(_ATOM_PREFIX_MADREGA_OF_SAFEK):
+            # Must come before the naked `safek(` check.
+            buckets["madrega_of_safek"].append(a)
+        elif a.startswith(_ATOM_PREFIX_UNRESOLVED_SAFEK):
+            buckets["unresolved_safek"].append(a)
         elif a.startswith(_ATOM_PREFIX_SAFEK):
             buckets["safek"].append(a)
+        elif a.startswith(_ATOM_PREFIX_POLICY):
+            buckets["policy"].append(a)
     for k in buckets:
         buckets[k].sort()
     return buckets
@@ -186,6 +218,9 @@ def ground_one(spec: ScenarioSpec, exe: str | None = None) -> ScenarioResult:
             holds_via=[],
             derives=[],
             safek=[],
+            policy=[],
+            madrega_of_safek=[],
+            unresolved_safek=[],
             error_kind=kind,
             error_message=msg[:500],
         )
@@ -261,6 +296,9 @@ def ground_one(spec: ScenarioSpec, exe: str | None = None) -> ScenarioResult:
         holds_via=buckets["holds_via"],
         derives=buckets["derives"],
         safek=buckets["safek"],
+        policy=buckets["policy"],
+        madrega_of_safek=buckets["madrega_of_safek"],
+        unresolved_safek=buckets["unresolved_safek"],
     )
 
 
@@ -282,6 +320,11 @@ def to_dict(r: ScenarioResult) -> dict:
     snapshot-hash determinism contract. The actual timing is still
     available on the dataclass (`r.duration_ms`) for human log output
     in the CLI driver, just not in the deterministic JSON artifact.
+
+    Milestone 6 Phase B (Task 6): `policy`, `madrega_of_safek`, and
+    `unresolved_safek` body-witness antecedent buckets are emitted
+    alongside the four scenario-level predicate classes. They are
+    always present (possibly empty) on every row for schema stability.
     """
     return {
         "id": r.id,
@@ -293,6 +336,9 @@ def to_dict(r: ScenarioResult) -> dict:
         "holds_via": list(r.holds_via),
         "derives": list(r.derives),
         "safek": list(r.safek),
+        "policy": list(r.policy),
+        "madrega_of_safek": list(r.madrega_of_safek),
+        "unresolved_safek": list(r.unresolved_safek),
         "error_kind": r.error_kind,
         "error_message": r.error_message,
     }

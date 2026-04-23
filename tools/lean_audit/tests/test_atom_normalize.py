@@ -26,6 +26,9 @@ def _call(
     safek: list[str] | None = None,
     rules: list[dict] | None = None,
     scopes: list[dict] | None = None,
+    policy: list[str] | None = None,
+    madrega_of_safek: list[str] | None = None,
+    unresolved_safek: list[str] | None = None,
 ) -> dict:
     return normalize_scenario(
         scenario_id=scenario_id,
@@ -36,6 +39,9 @@ def _call(
         raw_safek=safek or [],
         rules=rules or [],
         scopes=scopes or [],
+        raw_policy=policy or [],
+        raw_madrega_of_safek=madrega_of_safek or [],
+        raw_unresolved_safek=unresolved_safek or [],
     )
 
 
@@ -156,12 +162,15 @@ def test_derives_accepted_when_rule_has_scope_in_world() -> None:
         rules=rules,
         scopes=scopes,
     )
+    # M6 Phase B: accepted rows now carry a `body_witness` — for
+    # non-safek-doraita producers the witness is `.absent` by default.
     assert r["derives_typed"] == [
         {
             "world": "mechaber",
             "predicate": "forbidden",
             "args": ["achiila", "m1", "bb_ctx"],
             "witness_rule": "r_bb_beheima_achiila",
+            "body_witness": {"kind": "absent", "rule": "r_bb_beheima_achiila"},
         }
     ]
     assert r["normalization_counts"]["derives"] == {
@@ -329,24 +338,21 @@ def test_derives_witness_rule_accepts_variable_head_match() -> None:
     a concrete derives atom `forbidden(achiila, mystery_food,
     ctx_normal)`. This is the shape of the actual
     `r_safek_doraita_chumra_derives` producer reflected from
-    engine/safek.lp:23."""
-    rules = [
-        {
-            "id": "r_safek_doraita_chumra_derives",
-            "head": {
-                "predicate": "forbidden",
-                "args": [
-                    {"value": "Act", "is_variable": True},
-                    {"value": "F", "is_variable": True},
-                    {"value": "Ctx", "is_variable": True},
-                ],
-            },
-        },
-    ]
-    scopes = [{"rule": "r_safek_doraita_chumra_derives", "world": "mechaber"}]
+    engine/safek.lp:23.
+
+    Milestone 6 Phase B (Task 6): `r_safek_doraita_chumra_derives`
+    now also requires the three body-witness antecedents to be
+    present and agree on (world, action, subject, context). Added
+    them as inputs here so the test continues to exercise the
+    head-match contract (rather than flipping to a
+    missing-body-witness rejection)."""
+    rules, scopes = _safek_doraita_rules_scopes()
 
     r = _call(
         derives=["derives(mechaber,forbidden(achiila,mystery_food,ctx_normal))"],
+        safek=["safek(forbidden,mechaber,achiila,mystery_food,ctx_normal)"],
+        policy=["policy(mechaber,safek_issur,strict)"],
+        madrega_of_safek=["madrega_of_safek(mechaber,achiila,mystery_food,ctx_normal,d_oraita)"],
         rules=rules,
         scopes=scopes,
     )
@@ -383,6 +389,181 @@ def test_derives_witness_rule_literal_mismatch_routes_to_unsupported() -> None:
     assert r["normalization_counts"]["derives"]["unsupported"] == 1
     assert any(
         u["reason"] == "no-rule-with-head-match-in-world" for u in r["normalization_unsupported"]
+    )
+
+
+# --- milestone 6 Phase B body witness surface ------------------------------
+
+
+def _safek_doraita_rules_scopes(world: str = "mechaber") -> tuple[list[dict], list[dict]]:
+    """Fixture: the sole pinned-catalog derives producer.
+
+    The live snapshot has exactly one rule that emits `derives/2`:
+    `r_safek_doraita_chumra_derives` (reflected from
+    `mistaber/ontology/engine/safek.lp:23`). Its head is
+    `forbidden(Act, F, Ctx)` — all three args are variables."""
+    rules = [
+        {
+            "id": "r_safek_doraita_chumra_derives",
+            "head": {
+                "predicate": "forbidden",
+                "args": [
+                    {"value": "Act", "is_variable": True},
+                    {"value": "F", "is_variable": True},
+                    {"value": "Ctx", "is_variable": True},
+                ],
+            },
+        }
+    ]
+    scopes = [{"rule": "r_safek_doraita_chumra_derives", "world": world}]
+    return rules, scopes
+
+
+def test_derives_safek_doraita_carries_typed_body_witness() -> None:
+    """M6 Phase B Task 6 Step 6.1: every accepted `derives` row backed
+    by `r_safek_doraita_chumra_derives` carries a structured
+    body-witness record identifying the three engine/safek.lp:23
+    antecedents (safek + policy + madrega_of_safek) that fire the
+    rule's body."""
+    rules, scopes = _safek_doraita_rules_scopes()
+    r = _call(
+        derives=["derives(mechaber,forbidden(achiila,mystery_food,ctx_normal))"],
+        safek=["safek(forbidden,mechaber,achiila,mystery_food,ctx_normal)"],
+        policy=["policy(mechaber,safek_issur,strict)"],
+        madrega_of_safek=["madrega_of_safek(mechaber,achiila,mystery_food,ctx_normal,d_oraita)"],
+        rules=rules,
+        scopes=scopes,
+    )
+    assert len(r["derives_typed"]) == 1
+    row = r["derives_typed"][0]
+    assert row["witness_rule"] == "r_safek_doraita_chumra_derives"
+    assert row["body_witness"] == {
+        "kind": "safek_doraita_chumra",
+        "world": "mechaber",
+        "action": "achiila",
+        "subject": "mystery_food",
+        "context": "ctx_normal",
+        "madrega": "d_oraita",
+    }
+
+
+def test_derives_safek_doraita_routes_to_unsupported_without_policy() -> None:
+    """M6 Phase B Task 6 Step 6.2: removing the `policy/3` antecedent
+    leaves the rule's body under-witnessed. The derives row must NOT
+    be accepted with an empty or partial witness — it routes to
+    `normalization_unsupported` with reason
+    `missing-safek-doraita-body-witness`."""
+    rules, scopes = _safek_doraita_rules_scopes()
+    r = _call(
+        derives=["derives(mechaber,forbidden(achiila,mystery_food,ctx_normal))"],
+        safek=["safek(forbidden,mechaber,achiila,mystery_food,ctx_normal)"],
+        # policy antecedent removed
+        madrega_of_safek=["madrega_of_safek(mechaber,achiila,mystery_food,ctx_normal,d_oraita)"],
+        rules=rules,
+        scopes=scopes,
+    )
+    assert r["derives_typed"] == []
+    assert r["normalization_counts"]["derives"]["unsupported"] == 1
+    assert any(
+        u["reason"] == "missing-safek-doraita-body-witness" for u in r["normalization_unsupported"]
+    )
+
+
+def test_derives_safek_doraita_routes_to_unsupported_without_safek() -> None:
+    """M6 Phase B Task 6 Step 6.2: same as above, but with the
+    `safek/5` antecedent missing."""
+    rules, scopes = _safek_doraita_rules_scopes()
+    r = _call(
+        derives=["derives(mechaber,forbidden(achiila,mystery_food,ctx_normal))"],
+        # safek antecedent removed
+        policy=["policy(mechaber,safek_issur,strict)"],
+        madrega_of_safek=["madrega_of_safek(mechaber,achiila,mystery_food,ctx_normal,d_oraita)"],
+        rules=rules,
+        scopes=scopes,
+    )
+    assert r["derives_typed"] == []
+    assert any(
+        u["reason"] == "missing-safek-doraita-body-witness" for u in r["normalization_unsupported"]
+    )
+
+
+def test_derives_safek_doraita_routes_to_unsupported_without_madrega() -> None:
+    """M6 Phase B Task 6 Step 6.2: `madrega_of_safek/5` missing."""
+    rules, scopes = _safek_doraita_rules_scopes()
+    r = _call(
+        derives=["derives(mechaber,forbidden(achiila,mystery_food,ctx_normal))"],
+        safek=["safek(forbidden,mechaber,achiila,mystery_food,ctx_normal)"],
+        policy=["policy(mechaber,safek_issur,strict)"],
+        # madrega_of_safek antecedent removed
+        rules=rules,
+        scopes=scopes,
+    )
+    assert r["derives_typed"] == []
+    assert any(
+        u["reason"] == "missing-safek-doraita-body-witness" for u in r["normalization_unsupported"]
+    )
+
+
+def test_derives_unknown_producer_rule_accepts_with_absent_body_witness() -> None:
+    """M6 Phase B Task 6: when the witness rule is NOT
+    `r_safek_doraita_chumra_derives`, the normalizer has no
+    body-witness shape to attach. Forward-compatibility path: accept
+    the row with `body_witness = {"kind": "absent", "rule": <id>}`.
+
+    Rationale: today's live catalog only contains the
+    `safek_doraita_chumra` producer, so this branch is not exercised
+    by any snapshot row in production. But the Python schema must
+    remain consistent for synthetic / fixture rows, and the Lean
+    `RDeriveBodyWitness` inductive carries an `.absent` constructor
+    (Task 7) so the decoder closes honestly on future producers."""
+    rules = [
+        {
+            "id": "r_mystery_derives_rule",
+            "head": {
+                "predicate": "forbidden",
+                "args": [
+                    {"value": "X", "is_variable": True},
+                    {"value": "Y", "is_variable": True},
+                    {"value": "Z", "is_variable": True},
+                ],
+            },
+        }
+    ]
+    scopes = [{"rule": "r_mystery_derives_rule", "world": "mechaber"}]
+    r = _call(
+        derives=["derives(mechaber,forbidden(achiila,mystery_food,ctx_normal))"],
+        rules=rules,
+        scopes=scopes,
+    )
+    assert len(r["derives_typed"]) == 1
+    assert r["derives_typed"][0]["body_witness"] == {
+        "kind": "absent",
+        "rule": "r_mystery_derives_rule",
+    }
+
+
+def test_derives_safek_doraita_antecedents_must_match_atom_args() -> None:
+    """M6 Phase B Task 6: the three antecedents must agree with the
+    derives atom's (world, action, subject, context) tuple. If they
+    are all present but for a *different* atom, the witness is not
+    found and the row routes to unsupported.
+
+    This pins the "body evidence matches this atom" contract rather
+    than "any triple of antecedents in this scenario"."""
+    rules, scopes = _safek_doraita_rules_scopes()
+    r = _call(
+        derives=["derives(mechaber,forbidden(achiila,mystery_food,ctx_normal))"],
+        # Wrong world in antecedents — the derives atom is mechaber
+        # but these support it in rema.
+        safek=["safek(forbidden,rema,achiila,mystery_food,ctx_normal)"],
+        policy=["policy(rema,safek_issur,strict)"],
+        madrega_of_safek=["madrega_of_safek(rema,achiila,mystery_food,ctx_normal,d_oraita)"],
+        rules=rules,
+        scopes=scopes,
+    )
+    assert r["derives_typed"] == []
+    assert any(
+        u["reason"] == "missing-safek-doraita-body-witness" for u in r["normalization_unsupported"]
     )
 
 

@@ -82,7 +82,14 @@ def test_snapshot_scenarios_section_exists_and_is_complete() -> None:
 
 
 def test_scenario_rows_have_required_fields() -> None:
-    """Every scenario row exposes the schema the Lean loader expects."""
+    """Every scenario row exposes the schema the Lean loader expects.
+
+    Milestone 6 Phase B (Task 6): `policy`, `madrega_of_safek`, and
+    `unresolved_safek` are now required body-witness antecedent
+    buckets emitted alongside the four atom classes. Missing keys
+    would make the body-witness join unreachable and silently reject
+    every accepted derives row backed by `r_safek_doraita_chumra_derives`.
+    """
     snap = build_snapshot()
     required = {
         "id",
@@ -94,6 +101,10 @@ def test_scenario_rows_have_required_fields() -> None:
         "holds_via",
         "derives",
         "safek",
+        # Milestone 6 Phase B body-witness antecedent buckets.
+        "policy",
+        "madrega_of_safek",
+        "unresolved_safek",
         "error_kind",
         "error_message",
     }
@@ -103,6 +114,72 @@ def test_scenario_rows_have_required_fields() -> None:
 
 
 # --- Failed-scenario determinism (review 2026-04-21 M2) --------------------
+
+
+def test_safek_scenario_exposes_body_witness_antecedents() -> None:
+    """M6 Phase B (Task 6): the pinned safek scenario MUST ground
+    the three body-witness antecedents, or the derives row loses
+    its typed `body_witness` and the bridge theorem can't be
+    instantiated non-vacuously.
+
+    Concretely, `yd-87-4-pos-safek-mechaber` should expose:
+      * `policy(mechaber, safek_issur, strict)` in `policy`
+      * `madrega_of_safek(mechaber, achiila, mystery_food, ctx_normal, d_oraita)`
+        in `madrega_of_safek`
+    These come from the ontology's engine/safek.lp defaults + the
+    scenario's `madrega_of_safek/5` input, and `mistaber analyze`
+    already emits them — this test pins that `_filter_atoms`
+    correctly routes them into the new buckets rather than silently
+    dropping them.
+    """
+    results = ground_catalog()
+    by_id = {r.id: r for r in results}
+    sc = by_id.get("yd-87-4-pos-safek-mechaber")
+    assert sc is not None
+    assert sc.status == "ok"
+    # The policy bucket carries the safek_issur policy row for mechaber.
+    policy_for_mechaber = [p for p in sc.policy if p.startswith("policy(mechaber,safek_issur,")]
+    assert policy_for_mechaber, (
+        f"expected policy(mechaber,safek_issur,*) in bucket, got {sc.policy!r}"
+    )
+    # The madrega_of_safek bucket carries the scenario's scenario-input
+    # row with the d_oraita level.
+    expected_madrega = "madrega_of_safek(mechaber,achiila,mystery_food,ctx_normal,d_oraita)"
+    assert expected_madrega in sc.madrega_of_safek, (
+        f"expected {expected_madrega!r} in bucket, got {sc.madrega_of_safek!r}"
+    )
+
+
+def test_safek_scenario_accepted_derives_row_carries_body_witness() -> None:
+    """M6 Phase B (Task 6): after `normalize_scenario` runs with the
+    new antecedent inputs, the pinned safek scenario's sole accepted
+    derives row carries the structured `body_witness`. This is the
+    end-to-end check covering the full ingestion pipeline from raw
+    CLI atoms through to typed schema on the snapshot."""
+    from tools.lean_audit.extract_snapshot import build_snapshot
+
+    snap = build_snapshot()
+    sc = next(
+        (s for s in snap["scenarios"] if s["id"] == "yd-87-4-pos-safek-mechaber"),
+        None,
+    )
+    assert sc is not None
+    # The catalog is non-vacuous exactly on this scenario — it's the
+    # only one that emits typed derives rows on the pinned snapshot.
+    derives_typed = sc.get("derives_typed", [])
+    assert len(derives_typed) == 1, (
+        f"expected exactly one typed derives row, got {len(derives_typed)}"
+    )
+    row = derives_typed[0]
+    assert row["witness_rule"] == "r_safek_doraita_chumra_derives"
+    assert row["body_witness"] == {
+        "kind": "safek_doraita_chumra",
+        "world": "mechaber",
+        "action": "achiila",
+        "subject": "mystery_food",
+        "context": "ctx_normal",
+        "madrega": "d_oraita",
+    }
 
 
 def test_failed_scenario_serialization_is_deterministic() -> None:
