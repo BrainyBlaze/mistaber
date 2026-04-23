@@ -134,6 +134,74 @@ def _check_catalog_nonvacuity(snapshot: dict[str, Any]) -> list[str]:
     return errs
 
 
+def _check_inherited_holds_via_parent_support(snapshot: dict[str, Any]) -> list[str]:
+    """Milestone 6 Phase A: strict gate for inherited `holds_via` support.
+
+    The Lean `KripkeLayer.holds.inherited` constructor requires two
+    witnesses to license an inherited `holds` at a child world: (1) a
+    previous `holds` at the source world for the same proposition, and
+    (2) an accessibility edge `(source → child)` in the world graph.
+    The reflected analogue at the snapshot level is exactly:
+
+      (1) a parent row in `sc.holds_via_typed` at
+          `world = origin.world` carrying the same predicate/args, and
+      (2) a `{child: hv.world, parent: origin.world}` entry in
+          `snapshot.edges`.
+
+    Without both, the Lean inherited-soundness theorem in Phase A
+    cannot discharge its obligation without an existential or an
+    appeal to reachable-closure (out-of-scope for Phase A).
+
+    Notes:
+
+    * The inherited parent's own origin may itself be `.inherited` —
+      the Lean theorem's fuel recursion handles that by chasing up the
+      chain until a direct (asserted or endorsed) origin is reached.
+      The Python gate intentionally does NOT require the parent row to
+      be direct; it only requires that SOME parent row exists so the
+      recursion can land.
+    * Edge presence is checked against `snapshot.edges`. The lifted
+      `(ofSnapshot s).edges` is `s.edges.map (fun e => ⟨⟨child⟩, ⟨parent⟩⟩)`
+      on the Lean side, so edge presence in the snapshot carries over
+      verbatim to edge presence on the lifted graph.
+    """
+    errs: list[str] = []
+    edges = snapshot.get("edges") or []
+    edge_set = {
+        (str(e.get("child", "")), str(e.get("parent", "")))
+        for e in edges
+    }
+    for sc in snapshot.get("scenarios") or []:
+        sid = sc.get("id", "")
+        rows = sc.get("holds_via_typed") or []
+        index = {
+            (r.get("world"), r.get("predicate"), tuple(r.get("args") or []))
+            for r in rows
+        }
+        for r in rows:
+            origin = r.get("origin") or {}
+            if origin.get("kind") != "inherited":
+                continue
+            src = origin.get("world")
+            child = r.get("world")
+            parent_key = (src, r.get("predicate"), tuple(r.get("args") or []))
+            if parent_key not in index:
+                errs.append(
+                    f"inherited holds_via support violation on scenario "
+                    f"'{sid}': {r!r} has no parent support row {parent_key!r}"
+                )
+                continue
+            if (child, src) not in edge_set:
+                errs.append(
+                    f"inherited holds_via support violation on scenario "
+                    f"'{sid}': {r!r} has no edge (child={child!r}, "
+                    f"parent={src!r}) in snapshot.edges; the Lean "
+                    f"`holds.inherited` constructor requires an "
+                    f"accessibility edge from the source world"
+                )
+    return errs
+
+
 def _check_cross_reference(
     ledger: list[dict[str, Any]],
     lean_rows: list[dict[str, Any]],
@@ -305,6 +373,13 @@ def _check_cross_reference(
         # across all scenarios so the reflected bridge theorems have
         # non-zero extensional witnesses.
         errs.extend(_check_catalog_nonvacuity(snapshot))
+
+        # (4e) Milestone 6 Phase A: inherited holds_via must carry both
+        # parent-row support AND the accessibility edge the Lean
+        # `holds.inherited` constructor needs. See helper docstring for
+        # the full contract; violation means the Lean inherited-soundness
+        # theorem can't close without introducing an existential.
+        errs.extend(_check_inherited_holds_via_parent_support(snapshot))
 
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #
