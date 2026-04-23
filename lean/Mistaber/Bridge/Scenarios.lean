@@ -222,4 +222,46 @@ theorem reflected_scenarios_completeness
   | .inherited src =>
     exact reflected_implies_abstract_inherited s sc hSupport hv hv_in src horigin
 
+/-- Ledger target:
+`paper.sec5.completeness_reflected_scenarios.abstract_implies_reflected`
+(M8 Phase 8B.2, scenario-level abstract→reflected converse).
+
+SCENARIO-LEVEL EXACT-WORLD CONVERSE: every abstract
+`KripkeLayer.holds p w` judgment on `kripkeOfScenario s sc`
+corresponds to a typed `holds_via` atom in `sc.holdsVia` with
+`propTermOf hv.term = p` and `hv.world = w.name` (raw-String world
+equality, matching the reflected record's storage shape).
+
+This is the scenario-level sibling of
+`bridge.kripke.holds.abstract_implies_reflected` (M8 Phase 8B.1).
+The underlying bridge theorem produces `⟨hv.world⟩ = w` as `World`
+equality; this row threads it through `congrArg World.name` to
+recover the String-level equality `hv.world = w.name`, which is
+what downstream scenario consumers (Python snapshot tests) speak.
+
+Proof: pure composition. The World-equality conclusion from 8B.1
+projects to its `name` field via `congrArg`, giving `hv.world =
+w.name` because `(⟨hv.world⟩ : World).name = hv.world` reduces
+definitionally and `congrArg World.name (h : ⟨hv.world⟩ = w)` is
+`(⟨hv.world⟩ : World).name = w.name`, i.e. `hv.world = w.name`.
+
+No new invariant, no new strict gate — per spec §4.6 default this
+is a Lean-side bundling device and introduces no new snapshot-side
+obligation. Axiom-free: `abstract_implies_reflected` is axiom-free
+and `congrArg` is a kernel reduction, not an axiom. -/
+theorem reflected_scenarios_completeness_abstract_implies_reflected
+    (s : Snapshot) (sc : RScenario) (hsc : sc ∈ s.scenarios)
+    (hSupport : inheritedParentSupport s sc)
+    (p : PropTerm) (w : World)
+    (h : (kripkeOfScenario s sc).holds p w) :
+    ∃ hv, hv ∈ sc.holdsVia ∧ propTermOf hv.term = p ∧
+      hv.world = w.name := by
+  obtain ⟨hv, hin, ht, hw⟩ :=
+    abstract_implies_reflected s sc hsc hSupport p w h
+  refine ⟨hv, hin, ht, ?_⟩
+  -- `hw : (⟨hv.world⟩ : World) = w`; project to `.name`.
+  -- Since `(⟨hv.world⟩ : World).name` reduces to `hv.world` and
+  -- `w.name` is the target, `congrArg World.name hw` closes.
+  exact congrArg World.name hw
+
 end Mistaber.Bridge

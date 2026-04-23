@@ -655,4 +655,129 @@ theorem abstract_implies_reflected_ancestor
       ⟨e, ⟨heIn, heChild, heParent⟩⟩
       hreach
 
+/-- Ledger target: `bridge.kripke.holds.abstract_implies_reflected`
+(milestone 8 Phase 8B.1, exact-world converse).
+
+This is the STRONG EXACT-WORLD existential that the M6 Phase A split
+deferred. Every abstract `KripkeLayer.holds p w` judgment on
+`kripkeOfScenario s sc` corresponds to a typed `holds_via` atom
+`hv ∈ sc.holdsVia` with `propTermOf hv.term = p` AND `⟨hv.world⟩ = w`
+(exact-world witness, no reachability slack).
+
+The M6 Phase A diagnosis noted the free-floating endorsement in the
+abstract `holds.inherited` constructor as the obstruction: without
+`end_ ∈ layer.endorsements`, the inherited arm of the induction had
+no way to invert the child-mode endorsement back to a reflected
+atom. M8 Phase 8A strengthens the constructor to require endorsement
+membership (see `Mistaber.Model.KripkeLayer.holds.inherited`), which
+unblocks the inverse. The inherited arm now closes DIRECTLY: the
+endorsement-membership hypothesis `_hendMem` + the constructor's
+`hem : end_.mode = "endorse_inherit"` feed
+`inherit_endorsement_membership_implies_holdsVia` to recover an
+`.inherited`-origin `hv` at the child world. Exact-world match by
+construction — no routing through `inheritedParentSupport` needed
+in this arm.
+
+The `endorsed` arm splits on `end_.mode`:
+
+  * `"endorse_direct"` → `direct_endorsement_membership_implies_holdsVia`
+    gives hv with `⟨hv.world⟩ = end_.world = w`. Exact.
+  * `"endorse_inherit"` → `inherit_endorsement_membership_implies_holdsVia`
+    gives an `.inherited`-origin hv with `⟨hv.world⟩ = end_.world = w`.
+    Also exact — the exact-world conclusion doesn't require a
+    direct-origin witness, so the ancestor form's detour through
+    `inheritedParentSupport` is not needed here.
+
+The `inheritedParentSupport` hypothesis is threaded in the signature
+to match the M6 Phase A ancestor form + spec §5B.2 expectation, but
+the proof body does not consume it — it is preserved for
+compositional use and future-proofing. (The strict gate on the
+Python side still enforces the invariant, so this is contract
+parity, not vacuous threading.)
+
+Relation to M6 Phase A ancestor form: the weaker reachable-ancestor
+variant `abstract_implies_reflected_ancestor` stays proved alongside
+as a named helper per spec §4.4. No row is retired; both rows
+survive as distinct ledger entries.
+
+Axiom-free: every helper invoked here
+(`assertion_membership_implies_holdsVia`,
+`direct_endorsement_membership_implies_holdsVia`,
+`inherit_endorsement_membership_implies_holdsVia`) reports "does not
+depend on any axioms"; the mode-dichotomy uses the same
+`modes_direct_or_inherit` local lemma pattern as the ancestor form,
+closing via ground-literal `by decide`. -/
+theorem abstract_implies_reflected
+    (s : Snapshot) (sc : RScenario) (_hsc : sc ∈ s.scenarios)
+    (_hSupport : inheritedParentSupport s sc)
+    (p : PropTerm) (w : World)
+    (h : (kripkeOfScenario s sc).holds p w) :
+    ∃ hv, hv ∈ sc.holdsVia ∧ propTermOf hv.term = p ∧
+      (⟨hv.world⟩ : World) = w := by
+  -- Internal mode-dichotomy lemma — same shape as the ancestor form's.
+  -- Every endorsement the lifter emits has mode in
+  -- `{"endorse_direct", "endorse_inherit"}`.
+  have modes_direct_or_inherit :
+      ∀ (l : List RHoldsViaAtom) (e0 : Endorsement),
+        e0 ∈ endorsementsOfHoldsVia l →
+        e0.mode = "endorse_direct" ∨ e0.mode = "endorse_inherit" := by
+    intro l
+    induction l with
+    | nil =>
+      intro e0 he0
+      cases he0
+    | cons x xs ih =>
+      intro e0 he0
+      obtain ⟨origin, term, world⟩ := x
+      cases origin with
+      | asserted => exact ih _ he0
+      | endorsed =>
+        cases he0 with
+        | head _ => exact Or.inl rfl
+        | tail _ hrest => exact ih _ hrest
+      | inherited _ =>
+        cases he0 with
+        | head _ => exact Or.inr rfl
+        | tail _ hrest => exact ih _ hrest
+  induction h with
+  | asserted a ha =>
+    -- `ha : a ∈ (kripkeOfScenario s sc).assertions`
+    -- = `a ∈ assertionsOfHoldsVia sc.holdsVia`
+    obtain ⟨hv, hin, _ho, ht, hw⟩ :=
+      assertion_membership_implies_holdsVia sc.holdsVia a ha
+    exact ⟨hv, hin, ht, hw⟩
+  | endorsed p w end_ hend hew hep =>
+    by_cases hmode : end_.mode = "endorse_direct"
+    case pos =>
+      obtain ⟨hv, hin, _ho, ht, hw⟩ :=
+        direct_endorsement_membership_implies_holdsVia sc.holdsVia end_ hend hmode
+      refine ⟨hv, hin, ht.trans hep, ?_⟩
+      -- `hw : ⟨hv.world⟩ = end_.world`, `hew : end_.world = w`.
+      exact hw.trans hew
+    case neg =>
+      have hmode_inh : end_.mode = "endorse_inherit" := by
+        rcases modes_direct_or_inherit sc.holdsVia end_ hend with h1 | h2
+        · exact absurd h1 hmode
+        · exact h2
+      obtain ⟨hv, _src, hin, _ho, ht, hw⟩ :=
+        inherit_endorsement_membership_implies_holdsVia sc.holdsVia end_ hend hmode_inh
+      refine ⟨hv, hin, ht.trans hep, ?_⟩
+      -- Same exact-world chain: `⟨hv.world⟩ = end_.world = w`.
+      exact hw.trans hew
+  | inherited p child _parent _e end_ _heIn hendMem heChild _heParent hew hep hem _hp_parent _ih =>
+    -- Post-M8 Phase 8A, the inherited constructor now carries
+    -- `hendMem : end_ ∈ layer.endorsements`. Combined with `hem :
+    -- end_.mode = "endorse_inherit"`, the inherit-mode inverse helper
+    -- recovers an `.inherited`-origin hv at end_.world. The
+    -- constructor pins `end_.world = child` via `hew`, so the exact-
+    -- world match is `⟨hv.world⟩ = end_.world = child = w` where `w =
+    -- child` is the conclusion world of the constructor.
+    obtain ⟨hv, _src, hin, _ho, ht, hw⟩ :=
+      inherit_endorsement_membership_implies_holdsVia sc.holdsVia end_ hendMem hem
+    refine ⟨hv, hin, ht.trans hep, ?_⟩
+    -- Exact-world chain: `⟨hv.world⟩ = end_.world = child`.
+    -- `heChild : _e.child = child`, unused here; the endorsement's
+    -- `hew : end_.world = child` is what we need.
+    exact hw.trans hew
+
 end Mistaber.Bridge
