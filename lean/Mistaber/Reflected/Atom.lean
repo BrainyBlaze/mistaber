@@ -67,13 +67,59 @@ structure RHoldsViaAtom where
   world  : String
 deriving Repr
 
+/-- A typed body-witness record for the sole derives producer in
+today's pinned catalog — `r_safek_doraita_chumra_derives`, reflected
+from `mistaber/ontology/engine/safek.lp:23`. The five fields are the
+(world, action, subject, context, madrega) tuple the Python side
+joins across three rule-body antecedents (`safek/5`, `policy/3`,
+`madrega_of_safek/5`). Milestone 6 Phase B (Task 7). -/
+structure RSafekDoraitaBodyWitness where
+  world   : String
+  action  : String
+  subject : String
+  context : String
+  madrega : String
+deriving Repr
+
+/-- Reflected derive body witness — the Lean-side mirror of the
+Python schema's `body_witness` field on accepted `derives_typed`
+rows.
+
+Milestone 6 Phase B (Task 7): two constructors.
+  * `safekDoraitaChumra` — the five-field ground witness for rows
+    backed by `r_safek_doraita_chumra_derives`.
+  * `absent` — the forward-compat constructor for rows backed by a
+    producer rule whose body shape hasn't been modelled yet. Today's
+    catalog never exercises this branch on live data, but the
+    Python `atom_normalize.py::_normalize_derives` emits it for
+    synthetic-fixture non-safek rules so the end-to-end schema
+    stays closed even as new catalog rows arrive.
+
+No wildcard match arms over this inductive: per the axiom-hygiene
+convention documented in `lean/Mistaber/Bridge/Kripke.lean:46-59`,
+wildcard matches over payload-carrying inductives pull `propext`.
+Downstream consumers enumerate explicitly. -/
+inductive RDeriveBodyWitness
+  | safekDoraitaChumra (w : RSafekDoraitaBodyWitness) : RDeriveBodyWitness
+  | absent (rule : String) : RDeriveBodyWitness
+deriving Repr
+
 /-- Reflected `derives/2` atom. `witnessRule` is mandatory: the Python
 normalizer rejects any `derives` atom for which no rule with a
-matching scope entry is present in the snapshot (spec F3 / §6.3). -/
+matching scope entry and structured head-match is present in the
+snapshot (spec F3 / §6.3).
+
+Milestone 6 Phase B (Task 7): `bodyWitness` is now also mandatory
+on every accepted row. The Python `_normalize_derives` either
+attaches a structured `safekDoraitaChumra` witness (when the rule
+is `r_safek_doraita_chumra_derives` and the three antecedents
+agree) or defaults to `absent` (for other producers) — it never
+emits a `derives_typed` row with a missing body witness. -/
 structure RDerivesAtom where
   world       : String
   term        : RPropTerm
   witnessRule : String
+  bodyWitness : RDeriveBodyWitness
 deriving Repr
 
 /-- Reflected `safek/5` atom. The runtime predicate in

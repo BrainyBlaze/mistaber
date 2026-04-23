@@ -158,15 +158,58 @@ private def decodeRHoldsViaAtom (j : Json) : Except String RHoldsViaAtom := do
   let term ← decodeRPropTerm j
   return { origin, term, world }
 
+/-- Decode an `RSafekDoraitaBodyWitness` record. The Python emitter
+produces a flat object at `tools/lean_audit/atom_normalize.py::
+_build_safek_doraita_body_witness`; all five fields are mandatory.
+Milestone 6 Phase B (Task 7). -/
+private def decodeRSafekDoraitaBodyWitness (j : Json) :
+    Except String RSafekDoraitaBodyWitness := do
+  let world   ← jstr j "world"
+  let action  ← jstr j "action"
+  let subject ← jstr j "subject"
+  let context ← jstr j "context"
+  let madrega ← jstr j "madrega"
+  return { world, action, subject, context, madrega }
+
+/-- Decode an `RDeriveBodyWitness` from the JSON `body_witness`
+field on an accepted `derives_typed` row.
+
+Schema (matches `atom_normalize.py::_normalize_derives`):
+  * `{kind: "safek_doraita_chumra", world, action, subject, context, madrega}`
+  * `{kind: "absent", rule}`
+
+Fails closed on any other `kind` — the Python strict gate already
+rejects rows with a missing body witness, and emitting a new
+`kind` without extending this inductive is a schema-drift bug we
+surface via `lake exe MistaberAudit`'s decode error rather than
+silently collapsing to `absent`. Milestone 6 Phase B (Task 7). -/
+private def decodeRDeriveBodyWitness (j : Json) :
+    Except String RDeriveBodyWitness := do
+  let kind ← jstr j "kind"
+  match kind with
+  | "safek_doraita_chumra" =>
+      let w ← decodeRSafekDoraitaBodyWitness j
+      return .safekDoraitaChumra w
+  | "absent" =>
+      let rule ← jstr j "rule"
+      return .absent rule
+  | other => .error s!"unknown derive body_witness kind: {other}"
+
 /-- Decode a typed RDerivesAtom row. `witness_rule` is mandatory on
 accepted rows (spec §6.3 / F3 contract — the Python normalizer
 rejects any derives atom for which no rule with a matching scope
-entry exists). -/
+entry exists).
+
+Milestone 6 Phase B (Task 7): `body_witness` is now also mandatory.
+The Python normalizer always emits one of the two schemas above on
+accepted rows. -/
 private def decodeRDerivesAtom (j : Json) : Except String RDerivesAtom := do
   let world ← jstr j "world"
   let term ← decodeRPropTerm j
   let witnessRule ← jstr j "witness_rule"
-  return { world, term, witnessRule }
+  let bodyJ ← j.getObjVal? "body_witness"
+  let bodyWitness ← decodeRDeriveBodyWitness bodyJ
+  return { world, term, witnessRule, bodyWitness }
 
 /-- Decode a typed RSafekAtom row. -/
 private def decodeRSafekAtom (j : Json) : Except String RSafekAtom := do
