@@ -112,6 +112,9 @@ def seeds : List Seed :=
   , ⟨"paper.sec5.soundness.derives_has_active_rule_supported_fragment",
       "Mistaber.Bridge.support_composition",
       .«proved»⟩
+  , ⟨"bridge.safek.doraita_body_witness_concludes_forbidden",
+      "Mistaber.Bridge.safek_doraita_body_witness_concludes_forbidden",
+      .«proved»⟩
   -- `bridge.rules.activation_decidable` retired (review 2026-04-23 M6
   -- closeout). The row pointed at a placeholder `True` target
   -- (`activation_decidable_on_reflected : True := trivial`) carried

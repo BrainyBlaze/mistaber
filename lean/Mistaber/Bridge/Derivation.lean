@@ -235,4 +235,84 @@ theorem support_composition
   · -- Body satisfaction: reuse the body-satisfied theorem.
     exact derives_witness_rule_body_satisfied_supported sc d hin
 
+/-!
+### Task 10: Extensional safek successor row
+
+The existing `bridge.safek.no_permission_under_unresolved_reflected`
+row and its abstract sibling `model.safek.integrity.
+no_permission_under_unresolved` are UNIVERSAL claims pointing at
+`True`-target placeholders — both stay `blocked-by-bridge` pending a
+reflected derivation evaluator (clingo-completeness territory,
+milestone 7+).
+
+What we CAN state today, without the universal form, is a decidable
+structural predicate: on any reflected derives atom whose attached
+body witness is `.safekDoraitaChumra w`, the concluded predicate
+must be `"forbidden"` (never `"heter"`). This is not universal over
+arbitrary snapshots — it's the Python-extractor-enforced invariant
+that `.safekDoraitaChumra` is attached ONLY to atoms produced by
+`r_safek_doraita_chumra_derives` (whose head is
+`forbidden(Act, F, Ctx)`). The Lean theorem restates the invariant
+structurally under a `safekHonestAll` hypothesis; the Python strict
+gate is the enforcement site (same pattern as M5 Phase 7
+`typed_atom_count_preserved`).
+
+Axiom-free: explicit match arms (no wildcard), direct `rw`/`exact`,
+no `simp`, no `String.data`/`Char.isUpper` transit.
+-/
+
+end Mistaber.Bridge
+
+namespace Mistaber.Reflected
+
+/-- A reflected derives atom is safek-honest iff, whenever its body
+witness is `.safekDoraitaChumra`, its concluded predicate is
+`"forbidden"`. The `.absent` arm is trivially satisfied. -/
+def RDerivesAtom.safekHonest (d : RDerivesAtom) : Prop :=
+  match d.bodyWitness with
+  | .safekDoraitaChumra _ => d.term.predicate = "forbidden"
+  | .absent _             => True
+
+/-- Per-scenario lift of `safekHonest` over the typed derives list. -/
+def RScenario.allDerivesSafekHonest (sc : RScenario) : Prop :=
+  ∀ d ∈ sc.derives, d.safekHonest
+
+/-- Snapshot-wide lift — every scenario's derives list is
+safek-honest. Decidable precondition the Python strict gate is
+expected to enforce on the pinned catalog. -/
+def Snapshot.safekHonestAll (s : Snapshot) : Prop :=
+  ∀ sc ∈ s.scenarios, sc.allDerivesSafekHonest
+
+end Mistaber.Reflected
+
+namespace Mistaber.Bridge
+
+open Mistaber.Reflected
+
+/-- Ledger target: `bridge.safek.doraita_body_witness_concludes_forbidden`
+(M6 Task 10 — extensional safek successor).
+
+Under the decidable `Snapshot.safekHonestAll` hypothesis, every
+reflected derives atom in every pinned scenario whose body witness
+is `.safekDoraitaChumra w` has concluded predicate `"forbidden"`
+(never `"heter"`). This is structural: Lean restates the Python-
+enforced invariant; it does NOT independently prove that a doraita
+safek cannot yield `heter`. The universal form remains open
+(milestone 7+, reflected derivation completeness).
+
+Axiom-free: `unfold` of `safekHonest` + `rw` with the body-witness
+equality + `exact`. No `simp`, no wildcard match arms, no propext
+transit. -/
+theorem safek_doraita_body_witness_concludes_forbidden
+    (s : Snapshot) (hhonest : Snapshot.safekHonestAll s)
+    (sc : RScenario) (hsc : sc ∈ s.scenarios)
+    (d : RDerivesAtom) (hin : d ∈ sc.derives)
+    (w : RSafekDoraitaBodyWitness)
+    (hb : d.bodyWitness = .safekDoraitaChumra w) :
+    d.term.predicate = "forbidden" := by
+  have h : d.safekHonest := hhonest sc hsc d hin
+  unfold RDerivesAtom.safekHonest at h
+  rw [hb] at h
+  exact h
+
 end Mistaber.Bridge
