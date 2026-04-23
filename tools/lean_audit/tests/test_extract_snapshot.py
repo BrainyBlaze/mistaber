@@ -307,9 +307,7 @@ def test_every_rule_has_source_chain_field() -> None:
         assert all(isinstance(m, str) for m in sc["makor"]), (
             f"rule {r['id']!r} source_chain.makor contains non-string entries"
         )
-        assert isinstance(sc["madrega"], str), (
-            f"rule {r['id']!r} source_chain.madrega not a string"
-        )
+        assert isinstance(sc["madrega"], str), f"rule {r['id']!r} source_chain.madrega not a string"
 
 
 def test_every_rule_has_source_chain_nonempty_makor() -> None:
@@ -341,8 +339,7 @@ def test_source_chain_makor_matches_flat_makor_table() -> None:
         expected = sorted(flat_makor_by_rule.get(r["id"], []))
         actual = r["source_chain"]["makor"]
         assert actual == expected, (
-            f"rule {r['id']!r} source_chain.makor mismatch: "
-            f"expected {expected}, got {actual}"
+            f"rule {r['id']!r} source_chain.makor mismatch: expected {expected}, got {actual}"
         )
 
 
@@ -358,8 +355,7 @@ def test_source_chain_madrega_matches_madrega_table() -> None:
         expected = madrega_by_rule.get(r["id"], "")
         actual = r["source_chain"]["madrega"]
         assert actual == expected, (
-            f"rule {r['id']!r} source_chain.madrega mismatch: "
-            f"expected {expected!r}, got {actual!r}"
+            f"rule {r['id']!r} source_chain.madrega mismatch: expected {expected!r}, got {actual!r}"
         )
 
 

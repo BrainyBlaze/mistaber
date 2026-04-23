@@ -634,17 +634,21 @@ entries:
     classes: [theorem]
     status: refuted
     repair_note: >-
-      RETIRED 2026-04-21 step 4. The composite claim is formally
-      incoherent: "every rule has a makor" is decidable on a concrete
-      layer, but "every derived conclusion carries a full source chain"
-      is a reflected-ASP bridge property. The row is retired in favor
-      of the three-way split:
+      RETIRED 2026-04-21 step 4 — stays retired. The composite claim
+      is formally incoherent: "every rule has a makor" is decidable
+      on a concrete layer, but "every derived conclusion carries a
+      full source chain" is a reflected-ASP bridge property. The row
+      is retired in favor of the (now four-way) split:
         (a) `model.provenance.rule_source_completeness_decidable` —
-            proved (decidability instance, axiom-free).
+            proved (decidability instance, axiom-free; M6).
         (b) `paper.sec5.provenance.inheritance_preserves_source` —
-            blocked-by-bridge.
+            proved (M7 Phase 7C, WEAKENED structural form — rule-
+            pool-projection equality under `inheritedParentSupport`).
         (c) `paper.sec5.provenance.derivation_preserves_source` —
-            blocked-by-bridge.
+            proved (M7 Phase 7C, decidable-hypothesis instantiation).
+        (d) `paper.sec5.provenance.inheritance_preserves_rule_source_chain`
+            — blocked-by-bridge (M7 Phase 7C honest split; strong
+            form requiring per-atom rule attribution; future work).
       The old `provenance_three_layers` target has been removed
       (review 2026-04-21 step 5) — layer separation is a type-level
       guarantee, not a theorem. See the retired ledger row
@@ -667,9 +671,14 @@ entries:
       body placeholder that added no content beyond naming the split,
       so it has been removed from the Lean code and deseeded from
       Audit.lean. Real Layer-2 / Layer-3 claims continue to be tracked
-      under `paper.sec5.provenance.inheritance_preserves_source` and
-      `paper.sec5.provenance.derivation_preserves_source`, both
-      `blocked-by-bridge` until a provenance bridge module is opened.
+      under `paper.sec5.provenance.inheritance_preserves_source`
+      (M7 Phase 7C: proved in a weakened structural form) and
+      `paper.sec5.provenance.derivation_preserves_source` (M7 Phase
+      7C: proved via decidable hypothesis instantiation). A separate
+      blocked-by-bridge sibling
+      `paper.sec5.provenance.inheritance_preserves_rule_source_chain`
+      tracks the strong per-atom-attribution form of Layer-2
+      provenance.
 
   - id: model.provenance.rule_source_completeness_decidable
     source_form: >-
@@ -698,15 +707,57 @@ entries:
       inherited across an edge, the source chain at the child extends
       the parent's source chain by the edge's provenance."
     source_ref: spec section 9.5
+    formal_target: Mistaber.Bridge.inheritance_preserves_source
+    classes: [theorem]
+    status: proved
+    repair_note: >-
+      M7 PHASE 7C LANDING (2026-04-22), WEAKENED STRUCTURAL FORM.
+      Honest-split precedent: M6 Phase A Task 4's
+      `abstract_implies_reflected_ancestor`. The reflected
+      `RHoldsViaAtom` carries no per-atom rule attribution, so the
+      theorem cannot state "the inherited atom and its parent have
+      the same rule id". The weakened form proved here is the
+      rule-pool-projection equality: for every `.inherited src`-
+      origin `hv` under `inheritedParentSupport`, there exists a
+      direct-origin `parentHv` with `parentHv.term = hv.term` and
+      `hv.term.sourceChainsForPredicate s.rules =
+       parentHv.term.sourceChainsForPredicate s.rules`. This is
+      genuinely content-bearing: the projection threads through
+      `s.rules` and `RRule.sourceChain` (added in 7C.3), so a
+      future regression that made inheritance non-term-preserving
+      would fail this theorem. Not a definitional rename: the
+      `sourceChainsForPredicate` projection is a list of source
+      chains from ALL rules whose head predicate matches the term,
+      not an identity re-labelling. Strong form (per-atom unique
+      rule attribution) is tracked as
+      `paper.sec5.provenance.inheritance_preserves_rule_source_chain`
+      (blocked-by-bridge). Python mirror: `inheritedParentSupport`
+      already gated by `_check_inherited_holds_via_parent_support`
+      since M6 Phase A. Zero-axiom under `#print axioms`.
+
+  - id: paper.sec5.provenance.inheritance_preserves_rule_source_chain
+    source_form: >-
+      "Inheritance preserves the source chain (strong form): every
+      inherited atom is attributable to a unique rule id whose
+      source chain matches the parent atom's attribution."
+    source_ref: spec section 9.5 / paper section 05-formal-properties
     formal_target: ""
     classes: [theorem]
     status: blocked-by-bridge
     repair_note: >-
-      REPAIR 2026-04-21 step 4. Bridge-layer claim: tying reflected
-      endorsement provenance to the abstract `holds`-chain extracted
-      by `holds_traces_to_assertion_or_endorsement` (milestone 4
-      Phase C split). Deferred until a bridge layer for provenance
-      is opened.
+      M7 PHASE 7C (2026-04-22), spawned from the honest-split
+      weakening of `paper.sec5.provenance.inheritance_preserves_source`.
+      Blocked-by-bridge because the extractor does not emit per-atom
+      rule attribution: `RHoldsViaAtom` today is `(origin, term,
+      world)` with no `originRule` field. Landing the strong form
+      requires (1) extending `atom_normalize.py` to attribute each
+      `holds_via` atom to a unique rule id via head-predicate +
+      argument matching against structured rule heads, (2) a Lean
+      uniqueness theorem proving the attribution is well-defined on
+      today's pinned catalog, and (3) a strict-gate mirror rejecting
+      snapshots where attribution is ambiguous. Future work; the
+      weakened form lives at
+      `paper.sec5.provenance.inheritance_preserves_source` (proved).
 
   - id: paper.sec5.provenance.derivation_preserves_source
     source_form: >-
@@ -714,15 +765,27 @@ entries:
       c w` exposes a chain of `makor`s reaching Torah or Rabbinic
       axioms."
     source_ref: paper/sections/05-formal-properties.tex
-    formal_target: ""
+    formal_target: Mistaber.Bridge.derivation_preserves_source
     classes: [theorem]
-    status: blocked-by-bridge
+    status: proved
     repair_note: >-
-      REPAIR 2026-04-21 step 4. Bridge-layer claim: the reflected
-      grounded-layer atoms `makor(R, _)` + `madrega(R, _)` together
-      certify that every derivation's head rule has a well-formed
-      source chain. Deferred until a bridge layer for provenance is
-      opened.
+      M7 PHASE 7C LANDING (2026-04-22). The theorem states: under the
+      decidable hypothesis `Snapshot.derivesWitnessRulesInRules s`,
+      every accepted `RDerivesAtom` in every scenario names a rule
+      present in `s.rules`. Once the existential produces the rule,
+      its `sourceChain` (added to `RRule` in 7C.3 as an
+      `RSourceChain` record) is read directly — no separate
+      conjunct needed. Python strict gate
+      `_check_derives_witness_rules_in_rules` in
+      `tools/lean_audit/generate_report.py` mirrors the hypothesis
+      on the live snapshot. Non-vacuity on the pinned catalog: the
+      sole derives atom's witness rule is
+      `r_safek_doraita_chumra_derives`, whose source chain is
+      `{makor: [gemara("beitza:3b")], madrega: "d_oraita"}`. Same
+      universal-form-with-decidable-hypothesis pattern as M5 Phase 7
+      `typed_atom_count_preserved`, M6 Task 10 safek honesty, M7
+      Phase 7A universal derives, M7 Phase 7B no-permit-under-
+      unresolved. Zero-axiom under `#print axioms`.
 
   - id: model.safek.integrity.no_permission_under_unresolved
     source_form: >-

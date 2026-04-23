@@ -1542,3 +1542,113 @@ def test_m7b_no_permission_under_unresolved_gate_is_wired_into_cross_reference()
     assert any("no-permission-under-unresolved violation" in e for e in errs), (
         f"expected wired safek-integrity violation; got: {errs}"
     )
+
+
+# --- M7 Phase 7C: derivation-preserves-source gate (Task 7C.4 strict mirror) --
+
+
+def _m7c_derives_row(
+    *,
+    witness_rule: str = "r_safek_doraita_chumra_derives",
+    predicate: str = "forbidden",
+) -> dict:
+    """Minimal derives row for 7C gate tests. Keeps body_witness
+    shape compatible with M7 Phase 7A gates so wiring tests don't
+    regress other gates."""
+    return {
+        "world": "mechaber",
+        "predicate": predicate,
+        "args": ["achiila", "mystery_food", "ctx_normal"],
+        "witness_rule": witness_rule,
+        "body_witness": {
+            "kind": "safek_doraita_chumra",
+            "world": "mechaber",
+            "action": "achiila",
+            "subject": "mystery_food",
+            "context": "ctx_normal",
+            "madrega": "d_oraita",
+        },
+    }
+
+
+def test_m7c_derives_witness_rule_in_rules_passes() -> None:
+    """Clean case: witness_rule is present in snapshot.rules."""
+    from tools.lean_audit.generate_report import _check_derives_witness_rules_in_rules
+
+    snapshot = {
+        "rules": [{"id": "r_safek_doraita_chumra_derives"}],
+        "scenarios": [
+            _m4_scenario_template(
+                id="good",
+                derives_typed=[_m7c_derives_row()],
+            )
+        ],
+    }
+    errs = _check_derives_witness_rules_in_rules(snapshot)
+    assert errs == [], f"clean witness_rule → no errors; got: {errs}"
+
+
+def test_m7c_derives_witness_rule_missing_from_rules_fails() -> None:
+    """Witness rule NOT in snapshot.rules → strict gate fires with a
+    named violation message, pointing at the Lean theorem it backs."""
+    from tools.lean_audit.generate_report import _check_derives_witness_rules_in_rules
+
+    snapshot = {
+        "rules": [{"id": "some_other_rule"}],
+        "scenarios": [
+            _m4_scenario_template(
+                id="bad",
+                derives_typed=[_m7c_derives_row(witness_rule="nonexistent_rule")],
+            )
+        ],
+    }
+    errs = _check_derives_witness_rules_in_rules(snapshot)
+    assert errs, "expected a violation for missing witness rule"
+    assert any("derivation-preserves-source violation" in e for e in errs), (
+        f"violation message missing named tag: {errs}"
+    )
+    assert any("nonexistent_rule" in e for e in errs), (
+        f"violation message must name the missing rule: {errs}"
+    )
+
+
+def test_m7c_derives_empty_witness_rule_skipped() -> None:
+    """An empty `witness_rule` field is already caught by an earlier
+    witness-rule-present gate (milestone 5). The 7C gate skips it
+    rather than duplicating the error so error messages don't
+    double up."""
+    from tools.lean_audit.generate_report import _check_derives_witness_rules_in_rules
+
+    snapshot = {
+        "rules": [],
+        "scenarios": [
+            _m4_scenario_template(
+                id="empty-witness",
+                derives_typed=[_m7c_derives_row(witness_rule="")],
+            )
+        ],
+    }
+    errs = _check_derives_witness_rules_in_rules(snapshot)
+    assert errs == [], f"empty witness_rule should be skipped here; got: {errs}"
+
+
+def test_m7c_derives_witness_rules_gate_is_wired_into_cross_reference() -> None:
+    """Cross-reference integration: a missing witness rule propagates
+    up through `_check_cross_reference` so `--strict` surfaces it."""
+    snapshot = {
+        "unsupported": [],
+        "level_assignment": [],
+        "edges": [],
+        "rules": [{"id": "some_other_rule"}],
+        "grounded": _m6_grounded(active=[("r_bb_beheima_achiila", "mechaber")]),
+        "scenarios": [
+            _m4_scenario_template(
+                id="wired-probe",
+                derives_typed=[_m7c_derives_row(witness_rule="nonexistent_rule")],
+            )
+        ],
+    }
+    errs = _check_cross_reference([], [], snapshot)
+    assert any("derivation-preserves-source violation" in e for e in errs), (
+        f"expected wired derivation-preserves-source violation; got: {errs}"
+    )
