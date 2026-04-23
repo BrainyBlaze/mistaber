@@ -1303,6 +1303,35 @@ def test_m7_derives_witness_honest_active_rule_false_flag_fails() -> None:
     )
 
 
+def test_m7_derives_witness_honest_active_rule_overridden_fails() -> None:
+    """M7 Phase 7A closeout follow-up: active-rule arm's
+    `activeInWorldReflected` hypothesis is `membership ∧ ¬ override`
+    (see lean/Mistaber/Bridge/Grounded.lean). The universal-honesty
+    gate must mirror BOTH halves. A row with `(rule, world)` in
+    `grounded.active_in_world` AND simultaneously silenced by a
+    grounded override fails the Lean hypothesis, so the strict gate
+    must flag it explicitly — otherwise a future catalog would pass
+    the membership check while breaking the Lean theorem silently."""
+    from tools.lean_audit.generate_report import _check_derives_witness_honest
+
+    snapshot = {
+        "grounded": _m6_grounded(
+            active=[("r_bb_beheima_achiila", "mechaber")],
+            override_=[("r_bb_beheima_achiila", "r_other", "mechaber")],
+        ),
+        "scenarios": [
+            _m4_scenario_template(
+                id="probe",
+                derives_typed=[_m7_active_rule_row()],
+            )
+        ],
+    }
+    errs = _check_derives_witness_honest(snapshot)
+    assert any("active_in_world overridden" in e for e in errs), (
+        f"expected active_in_world override violation; got: {errs}"
+    )
+
+
 def test_m7_derives_witness_honest_unknown_kind_fails() -> None:
     """Regression guard: any `body_witness.kind` that is not one of
     the two M7 arms (including the retired `.absent` placeholder)

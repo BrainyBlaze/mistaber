@@ -124,12 +124,22 @@ normalizer rejects any `derives` atom for which no rule with a
 matching scope entry and structured head-match is present in the
 snapshot (spec F3 / §6.3).
 
-Milestone 6 Phase B (Task 7): `bodyWitness` is now also mandatory
-on every accepted row. The Python `_normalize_derives` either
-attaches a structured `safekDoraitaChumra` witness (when the rule
-is `r_safek_doraita_chumra_derives` and the three antecedents
-agree) or defaults to `absent` (for other producers) — it never
-emits a `derives_typed` row with a missing body witness. -/
+Milestone 6 Phase B (Task 7): `bodyWitness` is mandatory on every
+accepted row.
+
+Milestone 7 Phase 7A (2026-04-23): the `.absent` fallback was
+RETIRED. Every accepted derives row now carries one of two
+content-bearing witnesses — `.safekDoraitaChumra` (for atoms from
+`r_safek_doraita_chumra_derives`) or `.activeRuleConditions`
+(for atoms from the universal `priorities.lp:18` producer whose
+scenario supplies `active_in_world/2` + `rule_conditions_met/1`
+antecedents). Rows whose producer can't be typed with either
+constructor route to `normalization_unsupported` with reason
+`"no-active-rule-witness"` at `atom_normalize.py:_normalize_derives`
+and are rejected by the strict-gate `_check_derives_witness_honest`
+(`tools/lean_audit/generate_report.py`). This tightening is what
+the Lean theorem `paper.sec5.soundness.derives_has_active_rule`
+anchors via its `Snapshot.derivesHonestAll` hypothesis. -/
 structure RDerivesAtom where
   world       : String
   term        : RPropTerm
