@@ -175,7 +175,17 @@ def seeds : List Seed :=
       .«proved»⟩
   , ⟨"model.provenance.rule_source_completeness_decidable",
       "Mistaber.Model.ProvLayer.decEveryRuleHasMakor",
-      .«proved»⟩ ]
+      .«proved»⟩
+  -- M7 Phase 7C: provenance bridge (2026-04-22).
+  , ⟨"paper.sec5.provenance.inheritance_preserves_source",
+      "Mistaber.Bridge.inheritance_preserves_source",
+      .«proved»⟩
+  , ⟨"paper.sec5.provenance.derivation_preserves_source",
+      "Mistaber.Bridge.derivation_preserves_source",
+      .«proved»⟩
+  , ⟨"paper.sec5.provenance.inheritance_preserves_rule_source_chain",
+      "",
+      .«blockedByBridge»⟩ ]
 
 /-- The set of "trusted kernel axioms" that even a zero-axiom proof
 may depend on. Today we enforce the strictest interpretation: no

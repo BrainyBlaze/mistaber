@@ -438,6 +438,62 @@ def _check_safek_doraita_forbidden(snapshot: dict[str, Any]) -> list[str]:
     return errs
 
 
+def _check_derives_witness_rules_in_rules(snapshot: dict[str, Any]) -> list[str]:
+    """M7 Phase 7C Task 7C.4: strict-gate mirror for
+    `Snapshot.derivesWitnessRulesInRules`.
+
+    The Lean bridge theorem `derivation_preserves_source` (at
+    `lean/Mistaber/Bridge/Provenance.lean`) consumes the decidable
+    hypothesis
+
+        ∀ sc ∈ s.scenarios, ∀ d ∈ sc.derives,
+          ∃ r ∈ s.rules, r.id = d.witnessRule
+
+    — every accepted derives atom's witness rule is present in the
+    snapshot's rules list. This gate enforces the hypothesis on the
+    live snapshot so the Lean theorem's extensional content cannot
+    silently regress: a future catalog emitting a derives atom whose
+    witness rule is missing from `snapshot.rules` trips here BEFORE
+    the snapshot is accepted.
+
+    Interaction with M7 Phase 7A `_check_derives_witness_honest`: the
+    7A gate already requires witness-rule presence for its two typed
+    arms (`safek_doraita_chumra` requires `predicate = "forbidden"`;
+    `active_rule_conditions` requires grounded active_in_world
+    membership). This 7C gate is broader — it fires on ANY accepted
+    derives row, including ones whose body_witness kind is novel.
+    The two gates are complementary: 7A enforces body-witness
+    shape + grounded consistency; 7C enforces the *id-level* rule
+    table invariant that backs `derivation_preserves_source`.
+
+    Non-vacuity on today's catalog: the sole derives atom's
+    witness rule is `r_safek_doraita_chumra_derives`, which IS in
+    `snapshot.rules` (and carries source_chain =
+    `{makor: [gemara("beitza:3b")], madrega: "d_oraita"}`). The
+    gate is extensionally live today.
+    """
+    errs: list[str] = []
+    rule_ids = {str(r.get("id", "")) for r in snapshot.get("rules") or []}
+    for sc in snapshot.get("scenarios") or []:
+        sid = sc.get("id", "")
+        for d in sc.get("derives_typed") or []:
+            wr = str(d.get("witness_rule", ""))
+            if not wr:
+                # A missing witness_rule is already caught by the
+                # milestone-5 witness-rule-present gate; defensive.
+                continue
+            if wr not in rule_ids:
+                errs.append(
+                    f"derivation-preserves-source violation on "
+                    f"scenario '{sid}': derives row names "
+                    f"witness_rule={wr!r}, not present in "
+                    f"`snapshot.rules`. The Lean theorem "
+                    f"`derivation_preserves_source` requires "
+                    f"`Snapshot.derivesWitnessRulesInRules s`."
+                )
+    return errs
+
+
 def _check_inherited_holds_via_parent_support(snapshot: dict[str, Any]) -> list[str]:
     """Milestone 6 Phase A: strict gate for inherited `holds_via` support.
 
@@ -731,6 +787,14 @@ def _check_cross_reference(
         # is the decidable hypothesis the Lean theorem
         # `safek_no_permission_under_unresolved` consumes.
         errs.extend(_check_no_permission_under_unresolved(snapshot))
+
+        # (4j) M7 Phase 7C Task 7C.4: derivation-preserves-source
+        # gate. Mirrors `Snapshot.derivesWitnessRulesInRules` — every
+        # accepted derives row names a rule present in
+        # `snapshot.rules`. The Lean theorem
+        # `derivation_preserves_source` consumes this as a decidable
+        # hypothesis.
+        errs.extend(_check_derives_witness_rules_in_rules(snapshot))
 
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #

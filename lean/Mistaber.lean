@@ -24,4 +24,5 @@ import Mistaber.Bridge.Safek
 import Mistaber.Bridge.Grounded
 import Mistaber.Bridge.Scenarios
 import Mistaber.Bridge.Derivation
+import Mistaber.Bridge.Provenance
 import Mistaber.Report.Emit

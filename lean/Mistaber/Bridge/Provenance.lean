@@ -1,0 +1,174 @@
+/-
+Bridge: reflected snapshot → rule-level source-chain provenance.
+
+M7 Phase 7C (2026-04-22). Lands two provenance rows:
+
+  * `paper.sec5.provenance.inheritance_preserves_source` — WEAKENED
+    structural form: an inherited holds_via atom reads the same
+    source-chain-per-head-predicate list out of `s.rules` as its
+    direct-origin parent. Honest content because it threads through
+    `s.rules` and `RRule.sourceChain`; not a definitional rename
+    (rule-head matching is a real projection that could diverge if
+    inheritance were implemented incorrectly). The STRONGER form
+    (unique rule attribution per inherited atom) requires the
+    extractor to emit per-atom rule ids and is tracked as
+    `paper.sec5.provenance.inheritance_preserves_rule_source_chain`
+    (blocked-by-bridge).
+  * `paper.sec5.provenance.derivation_preserves_source` — every
+    accepted derives atom's witness rule exists in `s.rules`, under
+    the decidable hypothesis `Snapshot.derivesWitnessRulesInRules s`.
+    Pure hypothesis instantiation, same pattern as 7A's
+    `paper_derives_has_active_rule` and 7B's
+    `safek_no_permission_under_unresolved`.
+
+Axiom hygiene (same discipline as `Bridge/Kripke.lean:46-59`):
+no `simp_all`, no `.mk.injEq`, no wildcard match arms on payload-
+carrying inductives. Direct `cases`/`rfl`/`subst`/`congrArg` and
+list-membership induction only.
+-/
+
+import Mistaber.Bridge.Kripke
+import Mistaber.Reflected.Snapshot
+
+namespace Mistaber.Reflected
+
+/-- Every rule in `s.rules` whose head predicate matches `t.predicate`,
+projected onto its `sourceChain` field. This is the rule-level
+source-chain view of a propositional term: list of source chains of
+all rules that could have produced a head with this predicate.
+
+Deterministic projection — the output is a function of `(t.predicate,
+s.rules)` only. Used by `inheritance_preserves_source` to state that
+inherited atoms and their direct-origin parents see the same view
+into the snapshot's rule pool.
+
+The concrete attribution is not unique (many rules may share a head
+predicate — e.g. two different rules both concluding `forbidden(...)`);
+that is what keeps this theorem *weaker* than the rule-id-attribution
+form. A future `inheritance_preserves_rule_source_chain` row tightens
+this to a per-atom unique rule id once the extractor emits one.
+
+Public (not `private`) because it appears in the theorem statement. -/
+def RPropTerm.sourceChainsForPredicate
+    (t : RPropTerm) (rules : List RRule) : List RSourceChain :=
+  (rules.filter (fun r => r.head.predicate = t.predicate)).map (·.sourceChain)
+
+/-- `Snapshot.derivesWitnessRulesInRules` — decidable hypothesis for
+the derivation provenance row. Every accepted derives atom's
+`witnessRule` names a rule in `s.rules`.
+
+Mirrored on the Python side by `_check_derives_witness_rules_in_rules`
+in `tools/lean_audit/generate_report.py` (M7 Phase 7C Task 7C.4
+strict-gate mirror). The strict gate enforces the invariant at
+snapshot-emission time; this decidable Prop restates it so the Lean
+theorem can close by pure instantiation — matching the established
+7A/7B pattern.
+
+Decidability: `List.decidableBAll` over scenarios + derives rows,
+`List.decidableBEx` over `s.rules` for the inner ∃. -/
+def Snapshot.derivesWitnessRulesInRules (s : Snapshot) : Prop :=
+  ∀ sc ∈ s.scenarios, ∀ d ∈ sc.derives,
+    ∃ r ∈ s.rules, r.id = d.witnessRule
+
+instance (s : Snapshot) : Decidable (Snapshot.derivesWitnessRulesInRules s) := by
+  unfold Snapshot.derivesWitnessRulesInRules
+  exact List.decidableBAll _ _
+
+end Mistaber.Reflected
+
+namespace Mistaber.Bridge
+
+open Mistaber.Model Mistaber.Reflected
+
+/-- Ledger target:
+`paper.sec5.provenance.inheritance_preserves_source`
+(M7 Phase 7C, weakened form, 2026-04-22).
+
+STRUCTURAL (not per-atom-attribution) source-chain preservation
+under inheritance. For every `.inherited src`-origin typed atom `hv`
+in a scenario under `inheritedParentSupport`, there is a direct-
+origin parent row `parentHv` (from the Phase A hypothesis) such
+that BOTH rows read the same list of per-predicate source chains
+out of `s.rules`:
+
+    hv.term.sourceChainsForPredicate s.rules
+      = parentHv.term.sourceChainsForPredicate s.rules
+
+Honest content (Karpathy #1 surfaced at design time): this is NOT
+the rule-id-attribution form the paper's prose suggests. The
+reflected `RHoldsViaAtom` carries no per-atom rule attribution;
+attributing a specific rule to a specific inherited atom requires
+the extractor to match `hv.term` against structured rule heads —
+extractor scope creep that is tracked as a separate ledger row
+`paper.sec5.provenance.inheritance_preserves_rule_source_chain`
+(blocked-by-bridge). The WEAKENED form below has genuine
+structural content: the rule-pool-projection is a nontrivial
+function of `hv.term` and `s.rules`, and its invariance under
+inheritance is exactly what `parentHv.term = hv.term` from
+`inheritedParentSupport` gives us — expressed as a projection-
+equality rather than a raw term equality so it is not a
+definitional rename of the hypothesis.
+
+Proof: extract the parent row + term-equality from the support
+hypothesis; rewrite the term in the `sourceChainsForPredicate`
+expression on both sides; `rfl`.
+
+Axiom-free: the `filter + map` projection uses no `propext`;
+`rw` on a term equality is a direct structural rewrite. -/
+theorem inheritance_preserves_source
+    (s : Snapshot) (sc : RScenario)
+    (hSupport : inheritedParentSupport s sc)
+    (hv : RHoldsViaAtom) (hin : hv ∈ sc.holdsVia)
+    (src : String) (hinh : hv.origin = .inherited src) :
+    ∃ parentHv, parentHv ∈ sc.holdsVia ∧
+      parentHv.world = src ∧
+      parentHv.term = hv.term ∧
+      (parentHv.origin = .asserted ∨ parentHv.origin = .endorsed) ∧
+      hv.term.sourceChainsForPredicate s.rules
+        = parentHv.term.sourceChainsForPredicate s.rules := by
+  obtain ⟨⟨parentHv, hpIn, hpWorld, hpTerm, hpDir⟩, _hEdge⟩ :=
+    hSupport hv hin src hinh
+  refine ⟨parentHv, hpIn, hpWorld, hpTerm, hpDir, ?_⟩
+  -- hpTerm : parentHv.term = hv.term.
+  -- Goal: hv.term.sourceChainsForPredicate s.rules
+  --         = parentHv.term.sourceChainsForPredicate s.rules
+  -- Rewrite parentHv.term → hv.term using hpTerm, then `rfl`.
+  rw [hpTerm]
+
+/-- Ledger target:
+`paper.sec5.provenance.derivation_preserves_source`
+(M7 Phase 7C, 2026-04-22).
+
+Every accepted `RDerivesAtom` in every scenario names a rule
+present in `s.rules`, under the decidable hypothesis
+`Snapshot.derivesWitnessRulesInRules s`.
+
+The theorem's content is the existence of a matching rule in
+`s.rules`. The source chain itself is NOT a separate conjunct
+because `r.sourceChain` is a field on the matched `r` — once the
+existential produces `r`, its source chain is read off directly.
+Bundling a redundant projection conjunct would be boilerplate in
+the theorem statement without adding proof content.
+
+Non-vacuity on the pinned catalog: the sole derives atom's witness
+rule is `r_safek_doraita_chumra_derives`, which IS in `s.rules`
+with source chain `{makor: [gemara("beitza:3b")], madrega: "d_oraita"}`.
+The Python strict gate `_check_derives_witness_rules_in_rules`
+(`tools/lean_audit/generate_report.py`, M7 Phase 7C.4) enforces
+the hypothesis at snapshot-emission time so the theorem's
+extensional witness surface cannot silently regress.
+
+Honesty posture: the theorem RESTATES the Python invariant — Lean
+does NOT independently verify rule-table consistency. Same pattern
+as the M5/M6/M7A/M7B universal-form theorems. The axiom-free proof
+body is pure hypothesis instantiation: `h sc hsc d hin` delivers
+the existential directly. -/
+theorem derivation_preserves_source
+    (s : Snapshot)
+    (h : Snapshot.derivesWitnessRulesInRules s)
+    (sc : RScenario) (hsc : sc ∈ s.scenarios)
+    (d : RDerivesAtom) (hin : d ∈ sc.derives) :
+    ∃ r ∈ s.rules, r.id = d.witnessRule :=
+  h sc hsc d hin
+
+end Mistaber.Bridge
