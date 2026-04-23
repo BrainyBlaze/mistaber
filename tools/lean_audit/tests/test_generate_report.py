@@ -971,3 +971,213 @@ def test_m6_inherited_gate_is_wired_into_cross_reference() -> None:
     errs = _check_cross_reference([], [], snapshot)
     violations = [e for e in errs if "inherited holds_via support violation" in e]
     assert violations, f"expected wired-in inherited-support violation; got: {errs}"
+
+
+# --- M6 Task 11 closeout: supported-fragment activation gate -----------------
+
+
+def _m6_safek_row(world: str = "mechaber", predicate: str = "forbidden") -> dict:
+    """A minimal supported-fragment derives row — body_witness.kind =
+    safek_doraita_chumra — for exercising the M6 Task 11 gates."""
+    return {
+        "world": world,
+        "predicate": predicate,
+        "args": ["achiila", "mystery_food", "ctx_normal"],
+        "witness_rule": "r_safek_doraita_chumra_derives",
+        "body_witness": {
+            "kind": "safek_doraita_chumra",
+            "world": world,
+            "action": "achiila",
+            "subject": "mystery_food",
+            "context": "ctx_normal",
+            "madrega": "d_oraita",
+        },
+    }
+
+
+def _m6_grounded(active: list[tuple[str, str]] | None = None,
+                 override_: list[tuple[str, str, str]] | None = None) -> dict:
+    """Minimal grounded snapshot fragment: active_in_world + override atoms.
+
+    Mirrors the real snapshot shape: `grounded.atoms.active_in_world`
+    with ASP-style capitalized field names (`R`, `W`, `Loser`).
+    """
+    return {
+        "atoms": {
+            "active_in_world": [
+                {"R": r, "W": w} for r, w in (active or [])
+            ],
+            "override": [
+                {"Loser": l, "Winner": wn, "W": w}
+                for l, wn, w in (override_ or [])
+            ],
+        }
+    }
+
+
+def test_m6_supported_fragment_missing_grounded_active_is_flagged() -> None:
+    """A supported-fragment derives row without a matching
+    grounded.active_in_world entry must trigger the strict gate."""
+    from tools.lean_audit.generate_report import _check_supported_fragment_activation
+    snapshot = {
+        "grounded": _m6_grounded(active=[]),  # no active_in_world rows
+        "scenarios": [
+            _m4_scenario_template(
+                id="yd-87-4-pos-safek-mechaber",
+                derives_typed=[_m6_safek_row()],
+            )
+        ],
+    }
+    errs = _check_supported_fragment_activation(snapshot)
+    assert any("activation missing" in e for e in errs), (
+        f"expected missing-activation error; got: {errs}"
+    )
+
+
+def test_m6_supported_fragment_with_override_is_flagged() -> None:
+    """Supported-fragment row whose (rule, world) IS in active_in_world
+    but ALSO has a grounded override silencing it must still be flagged."""
+    from tools.lean_audit.generate_report import _check_supported_fragment_activation
+    snapshot = {
+        "grounded": _m6_grounded(
+            active=[("r_safek_doraita_chumra_derives", "mechaber")],
+            override_=[("r_safek_doraita_chumra_derives", "r_other", "mechaber")],
+        ),
+        "scenarios": [
+            _m4_scenario_template(
+                id="yd-87-4-pos-safek-mechaber",
+                derives_typed=[_m6_safek_row()],
+            )
+        ],
+    }
+    errs = _check_supported_fragment_activation(snapshot)
+    assert any("overridden" in e for e in errs), (
+        f"expected override-silencing error; got: {errs}"
+    )
+
+
+def test_m6_supported_fragment_with_active_no_override_passes() -> None:
+    """Clean supported-fragment row with grounded active support and no
+    override passes the gate."""
+    from tools.lean_audit.generate_report import _check_supported_fragment_activation
+    snapshot = {
+        "grounded": _m6_grounded(
+            active=[("r_safek_doraita_chumra_derives", "mechaber")],
+            override_=[],
+        ),
+        "scenarios": [
+            _m4_scenario_template(
+                id="yd-87-4-pos-safek-mechaber",
+                derives_typed=[_m6_safek_row()],
+            )
+        ],
+    }
+    errs = _check_supported_fragment_activation(snapshot)
+    assert errs == [], f"clean supported row must not trigger; got: {errs}"
+
+
+def test_m6_non_supported_derives_rows_ignored_by_activation_gate() -> None:
+    """Derives rows whose body_witness is `.absent` are not bound by
+    the supported-fragment theorem and must not be flagged."""
+    from tools.lean_audit.generate_report import _check_supported_fragment_activation
+    non_supported = {
+        "world": "mechaber",
+        "predicate": "forbidden",
+        "args": ["achiila", "beef", "ctx_normal"],
+        "witness_rule": "r_bb_beheima_achiila",
+        "body_witness": {"kind": "absent", "rule": "r_bb_beheima_achiila"},
+    }
+    snapshot = {
+        "grounded": _m6_grounded(active=[]),  # no active rows at all
+        "scenarios": [
+            _m4_scenario_template(
+                id="probe",
+                derives_typed=[non_supported],
+            )
+        ],
+    }
+    errs = _check_supported_fragment_activation(snapshot)
+    assert errs == [], (
+        f"non-supported rows must not trigger the activation gate; got: {errs}"
+    )
+
+
+# --- M6 Task 11 closeout: safek honesty gate ---------------------------------
+
+
+def test_m6_safek_doraita_heter_conclusion_is_flagged() -> None:
+    """Safek honesty regression: if a .safekDoraitaChumra row concludes
+    'heter' instead of 'forbidden', the gate must fire."""
+    from tools.lean_audit.generate_report import _check_safek_doraita_forbidden
+    row = _m6_safek_row(predicate="heter")
+    snapshot = {
+        "scenarios": [
+            _m4_scenario_template(
+                id="yd-87-4-pos-safek-mechaber",
+                derives_typed=[row],
+            )
+        ],
+    }
+    errs = _check_safek_doraita_forbidden(snapshot)
+    assert any("safek honesty violation" in e for e in errs), (
+        f"expected safek honesty violation; got: {errs}"
+    )
+
+
+def test_m6_safek_non_vacuity_fires_on_empty_catalog() -> None:
+    """Catalog with zero .safekDoraitaChumra rows must trigger the
+    non-vacuity guard — the Lean theorem would be extensionally
+    vacuous otherwise."""
+    from tools.lean_audit.generate_report import _check_safek_doraita_forbidden
+    snapshot = {
+        "scenarios": [
+            _m4_scenario_template(id="probe-1"),
+            _m4_scenario_template(id="probe-2"),
+        ],
+    }
+    errs = _check_safek_doraita_forbidden(snapshot)
+    assert any("non-vacuity regression" in e for e in errs), (
+        f"expected non-vacuity error on empty catalog; got: {errs}"
+    )
+
+
+def test_m6_safek_clean_supported_row_passes() -> None:
+    """Clean supported row — body_witness kind safek_doraita_chumra,
+    predicate forbidden — passes the safek honesty gate."""
+    from tools.lean_audit.generate_report import _check_safek_doraita_forbidden
+    snapshot = {
+        "scenarios": [
+            _m4_scenario_template(
+                id="yd-87-4-pos-safek-mechaber",
+                derives_typed=[_m6_safek_row()],
+            )
+        ],
+    }
+    errs = _check_safek_doraita_forbidden(snapshot)
+    assert errs == [], f"clean safek row must not trigger; got: {errs}"
+
+
+def test_m6_gates_are_wired_into_cross_reference() -> None:
+    """Both new gates must be invoked by `_check_cross_reference` so
+    strict mode catches the violations end-to-end."""
+    # Supported row with no grounded activation; also no safek-doraita
+    # row → both gates fire.
+    snapshot = {
+        "unsupported": [],
+        "level_assignment": [],
+        "edges": [],
+        "grounded": _m6_grounded(active=[]),
+        "scenarios": [
+            _m4_scenario_template(
+                id="yd-87-4-pos-safek-mechaber",
+                derives_typed=[_m6_safek_row(predicate="heter")],
+            )
+        ],
+    }
+    errs = _check_cross_reference([], [], snapshot)
+    assert any("activation missing" in e for e in errs), (
+        f"expected wired activation violation; got: {errs}"
+    )
+    assert any("safek honesty violation" in e for e in errs), (
+        f"expected wired safek honesty violation; got: {errs}"
+    )

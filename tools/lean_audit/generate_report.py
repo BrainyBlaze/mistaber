@@ -134,6 +134,116 @@ def _check_catalog_nonvacuity(snapshot: dict[str, Any]) -> list[str]:
     return errs
 
 
+def _check_supported_fragment_activation(snapshot: dict[str, Any]) -> list[str]:
+    """Milestone 6 Task 11 (closeout follow-up): strict gate for the
+    supported-fragment derives row.
+
+    `paper.sec5.soundness.derives_has_active_rule_supported_fragment`
+    is proved at `Mistaber.Bridge.support_composition` under an
+    explicit `activeInWorldReflected s ⟨d.witnessRule⟩ ⟨d.world⟩`
+    precondition. The Lean theorem cannot know whether that
+    precondition fires on the concrete snapshot; the strict gate must
+    check that every accepted derives row with a supported body
+    witness (`.safekDoraitaChumra`, at Python level `kind ==
+    "safek_doraita_chumra"`) has the required grounded activation
+    support:
+
+      (1) `(witness_rule, world)` is present in `snapshot.grounded.active_in_world`
+      (2) no grounded override silences `(witness_rule, world)` in the same world
+
+    This mirrors `activeInWorldReflected` in
+    `lean/Mistaber/Bridge/Grounded.lean`.
+    """
+    errs: list[str] = []
+    grounded = snapshot.get("grounded") or {}
+    g_atoms = grounded.get("atoms") or {}
+    active_rows = g_atoms.get("active_in_world") or []
+    override_rows = g_atoms.get("override") or []
+    # The grounded atoms use ASP-style capital field names (R, W, etc.).
+    active_set = {
+        (str(a.get("R", "")), str(a.get("W", "")))
+        for a in active_rows
+    }
+    override_set = {
+        (str(o.get("Loser", "")), str(o.get("W", "")))
+        for o in override_rows
+    }
+    for sc in snapshot.get("scenarios") or []:
+        sid = sc.get("id", "")
+        for d in sc.get("derives_typed") or []:
+            bw = d.get("body_witness") or {}
+            if bw.get("kind") != "safek_doraita_chumra":
+                continue  # non-supported rows are not bound by the theorem
+            wr = str(d.get("witness_rule", ""))
+            w = str(d.get("world", ""))
+            if (wr, w) not in active_set:
+                errs.append(
+                    f"supported-fragment activation missing on scenario "
+                    f"'{sid}': derives row with witness_rule={wr!r} "
+                    f"world={w!r} has no matching "
+                    f"grounded.active_in_world entry. The Lean theorem "
+                    f"`paper.sec5.soundness.derives_has_active_rule_supported_fragment` "
+                    f"requires `activeInWorldReflected` on every "
+                    f"supported row."
+                )
+            if (wr, w) in override_set:
+                errs.append(
+                    f"supported-fragment activation overridden on scenario "
+                    f"'{sid}': derives row with witness_rule={wr!r} "
+                    f"world={w!r} is silenced by a grounded override. "
+                    f"`activeInWorldReflected` requires no-override-at-world."
+                )
+    return errs
+
+
+def _check_safek_doraita_forbidden(snapshot: dict[str, Any]) -> list[str]:
+    """Milestone 6 Task 11 (closeout follow-up): strict gate for the
+    safek honesty invariant.
+
+    `bridge.safek.doraita_body_witness_concludes_forbidden` is proved
+    under the decidable `Snapshot.safekHonestAll` hypothesis on the
+    Lean side. This gate makes the hypothesis empirically true on
+    the current snapshot AND non-vacuous (≥1 `.safekDoraitaChumra`
+    row on the pinned catalog), so the theorem's extensional witness
+    surface can't silently regress either way.
+
+    Two checks:
+      (a) for every derives row whose body_witness.kind is
+          "safek_doraita_chumra", the row's predicate must be
+          "forbidden";
+      (b) across the catalog, at least one such row must exist
+          (otherwise the theorem is vacuous by construction and the
+          safek-honesty claim has no extensional witness).
+    """
+    errs: list[str] = []
+    total_doraita = 0
+    for sc in snapshot.get("scenarios") or []:
+        sid = sc.get("id", "")
+        for d in sc.get("derives_typed") or []:
+            bw = d.get("body_witness") or {}
+            if bw.get("kind") != "safek_doraita_chumra":
+                continue
+            total_doraita += 1
+            pred = str(d.get("predicate", ""))
+            if pred != "forbidden":
+                errs.append(
+                    f"safek honesty violation on scenario '{sid}': "
+                    f"derives row with body_witness.kind = "
+                    f"'safek_doraita_chumra' has predicate={pred!r}, "
+                    f"expected 'forbidden'. The Lean theorem "
+                    f"`bridge.safek.doraita_body_witness_concludes_forbidden` "
+                    f"requires this invariant."
+                )
+    if total_doraita == 0:
+        errs.append(
+            "safek honesty non-vacuity regression: catalog carries 0 "
+            "derives rows with body_witness.kind = 'safek_doraita_chumra'. "
+            "Milestone 6 Task 10 requires ≥1 (yd-87-4-pos-safek-mechaber "
+            "is the pinned source)."
+        )
+    return errs
+
+
 def _check_inherited_holds_via_parent_support(snapshot: dict[str, Any]) -> list[str]:
     """Milestone 6 Phase A: strict gate for inherited `holds_via` support.
 
@@ -398,6 +508,21 @@ def _check_cross_reference(
         # the full contract; violation means the Lean inherited-soundness
         # theorem can't close without introducing an existential.
         errs.extend(_check_inherited_holds_via_parent_support(snapshot))
+
+        # (4f) Milestone 6 Task 11 closeout: supported-fragment
+        # derives rows must satisfy the `activeInWorldReflected`
+        # precondition the Lean support_composition theorem consumes.
+        # The Python check mirrors the Lean `activeInWorldReflected`
+        # definition: grounded active_in_world membership + no
+        # grounded override at the same (rule, world).
+        errs.extend(_check_supported_fragment_activation(snapshot))
+
+        # (4g) Milestone 6 Task 11 closeout: safek honesty invariant.
+        # Every derives row with body_witness.kind ==
+        # "safek_doraita_chumra" must conclude "forbidden" (never
+        # "heter"), AND the catalog must carry ≥1 such row so the
+        # extensional theorem has a non-vacuous witness.
+        errs.extend(_check_safek_doraita_forbidden(snapshot))
 
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #
