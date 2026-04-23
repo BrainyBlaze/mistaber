@@ -1,6 +1,6 @@
 # Milestone 6: Kripke Closure and Reflected Derivation/Safek Bridge
 
-**Status:** Draft for user review (2026-04-23). If approved, the next step is `superpowers:writing-plans`.
+**Status:** Landed on `main` (2026-04-23). All 12 acceptance criteria met; zero-axiom contract preserved; three close-review reconciliations landed inline. Evidence: [2026-04-23-milestone-6-evidence.md](./2026-04-23-milestone-6-evidence.md). Implementation plan: [docs/superpowers/plans/2026-04-23-milestone-6-kripke-closure-and-reflected-derivation-bridge.md](../plans/2026-04-23-milestone-6-kripke-closure-and-reflected-derivation-bridge.md).
 
 **Scope:** Close the remaining Kripke bridge gap under the hard zero-axiom audit contract, then advance the derives/safek side from partial support rows to a supported reflected derivation bridge over the pinned scenario catalog. This is one umbrella milestone with two gated phases:
 
