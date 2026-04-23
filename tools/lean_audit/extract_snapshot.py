@@ -328,6 +328,62 @@ def _extract_priorities(
     return rules, scopes, overrides
 
 
+def _attach_source_chains(
+    rules: list[dict[str, Any]],
+    makor_rows: list[dict[str, Any]],
+    madrega_rows: list[dict[str, Any]],
+) -> None:
+    """M7 Phase 7C Task 7C.2: attach a `source_chain` field to every
+    rule entry, indexed from the top-level `makor` + `madrega` tables.
+
+    Shape: `source_chain = {makor: [str], madrega: str}` where
+      * `makor` is the sorted list of canonical `kind("ref")` serializations
+        for every flat-form makor row that points at this rule id;
+      * `madrega` is the single level string for this rule, or ``""``
+        (empty-string sentinel) when no madrega entry covers it.
+
+    Compound-rule (``interpretation(agent, rule_id)``) makor rows are
+    intentionally excluded from the flat-rule source_chain: they index
+    against a different rule form (commentator interpretation rules)
+    and flowing them into the flat rule's chain would silently merge
+    two attribution surfaces. If we later want to surface compound
+    attribution in the Lean bridge, we add a separate field; the
+    accounting invariant here is that every flat rule's chain draws
+    only from flat-form makor rows.
+
+    Deterministic: makor list is sorted by canonical `source` string;
+    identical snapshot emits identical source_chains by construction.
+
+    Invariant: every rule in today's snapshot has ≥1 flat-form makor
+    entry (regression-pinned by
+    `test_every_rule_has_source_chain_nonempty_makor`). If this floor
+    regresses, the test loudens before anything downstream breaks.
+    """
+    flat_makor_by_rule: dict[str, list[str]] = {}
+    for m in makor_rows:
+        rule_id = str(m.get("rule", ""))
+        # Skip compound-rule forms — flat-rule source_chain does not
+        # absorb them. See docstring rationale.
+        if rule_id.startswith("interpretation("):
+            continue
+        source = str(m.get("source", ""))
+        flat_makor_by_rule.setdefault(rule_id, []).append(source)
+
+    madrega_by_rule: dict[str, str] = {}
+    for m in madrega_rows:
+        rid = str(m.get("rule", ""))
+        # First-write-wins if a rule carries multiple madrega entries
+        # (shouldn't happen in current repo; defensive).
+        madrega_by_rule.setdefault(rid, str(m.get("level", "")))
+
+    for entry in rules:
+        rid = entry["id"]
+        entry["source_chain"] = {
+            "makor": sorted(flat_makor_by_rule.get(rid, [])),
+            "madrega": madrega_by_rule.get(rid, ""),
+        }
+
+
 def _extract_safek(unsupported: list[str]) -> list[dict]:
     sf = ENGINE_DIR / "safek.lp"
     cases: list[dict[str, Any]] = []
@@ -537,6 +593,11 @@ def build_snapshot(*, ground: bool = True) -> dict[str, Any]:
     rules, scopes, overrides = _extract_priorities(unsupported)
     safek_cases = _extract_safek(unsupported)
     makor_rows, madrega_rows = _extract_provenance(unsupported)
+    # M7 Phase 7C Task 7C.2: attach per-rule `source_chain` projections
+    # from the top-level makor + madrega tables. The Lean bridge's
+    # `derivation_preserves_source` theorem consumes these fields via
+    # `RRule.sourceChain`.
+    _attach_source_chains(rules, makor_rows, madrega_rows)
 
     grounded = _ground_base_layer() if ground else {"available": False, "reason": "ground=False"}
     scenarios = _ground_scenario_catalog() if ground else []

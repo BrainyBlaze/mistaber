@@ -283,3 +283,111 @@ def test_level_assignment_is_deterministic() -> None:
     assert s1["level_assignment"] == s2["level_assignment"], (
         "level_assignment not deterministic across runs"
     )
+
+
+# --- M7 Phase 7C Task 7C.2: per-rule source_chain projection ---------------
+
+
+def test_every_rule_has_source_chain_field() -> None:
+    """M7 Phase 7C regression: every rule entry must carry a
+    `source_chain` object with `makor` (list[str]) and `madrega`
+    (str). The Lean `RRule.sourceChain` decoder will fail loudly on a
+    missing key; we pin the contract here at the emit boundary."""
+    s = build_snapshot()
+    assert s["rules"], "rules list regressed to empty — upstream failure"
+    for r in s["rules"]:
+        assert "source_chain" in r, f"rule {r['id']!r} missing source_chain"
+        sc = r["source_chain"]
+        assert isinstance(sc, dict), f"rule {r['id']!r} source_chain not an object"
+        assert "makor" in sc, f"rule {r['id']!r} source_chain missing makor"
+        assert "madrega" in sc, f"rule {r['id']!r} source_chain missing madrega"
+        assert isinstance(sc["makor"], list), (
+            f"rule {r['id']!r} source_chain.makor not a list: {type(sc['makor'])}"
+        )
+        assert all(isinstance(m, str) for m in sc["makor"]), (
+            f"rule {r['id']!r} source_chain.makor contains non-string entries"
+        )
+        assert isinstance(sc["madrega"], str), (
+            f"rule {r['id']!r} source_chain.madrega not a string"
+        )
+
+
+def test_every_rule_has_source_chain_nonempty_makor() -> None:
+    """M7 Phase 7C non-vacuity floor: every rule in today's snapshot
+    has at least one flat-form makor entry. If this regresses (a rule
+    gets declared without a makor) the audit's derivation-preserves-
+    source strict gate will surface the missing attribution, but this
+    test catches it at the source before the audit even runs."""
+    s = build_snapshot()
+    for r in s["rules"]:
+        assert r["source_chain"]["makor"], (
+            f"rule {r['id']!r} has empty source_chain.makor — every rule "
+            f"in the ontology should carry ≥1 flat-form makor entry"
+        )
+
+
+def test_source_chain_makor_matches_flat_makor_table() -> None:
+    """For every rule id, `source_chain.makor` must be exactly the
+    sorted list of `source` values from flat-form makor rows whose
+    `rule` field equals the rule id. Compound-rule
+    `interpretation(...)` makor entries are EXCLUDED by contract."""
+    s = build_snapshot()
+    flat_makor_by_rule: dict[str, list[str]] = {}
+    for m in s["makor"]:
+        if m["rule"].startswith("interpretation("):
+            continue
+        flat_makor_by_rule.setdefault(m["rule"], []).append(m["source"])
+    for r in s["rules"]:
+        expected = sorted(flat_makor_by_rule.get(r["id"], []))
+        actual = r["source_chain"]["makor"]
+        assert actual == expected, (
+            f"rule {r['id']!r} source_chain.makor mismatch: "
+            f"expected {expected}, got {actual}"
+        )
+
+
+def test_source_chain_madrega_matches_madrega_table() -> None:
+    """For every rule id, `source_chain.madrega` must equal the
+    `level` of the first madrega row pointing at that rule, or
+    `""` when no madrega row exists."""
+    s = build_snapshot()
+    madrega_by_rule: dict[str, str] = {}
+    for m in s["madrega"]:
+        madrega_by_rule.setdefault(m["rule"], m["level"])
+    for r in s["rules"]:
+        expected = madrega_by_rule.get(r["id"], "")
+        actual = r["source_chain"]["madrega"]
+        assert actual == expected, (
+            f"rule {r['id']!r} source_chain.madrega mismatch: "
+            f"expected {expected!r}, got {actual!r}"
+        )
+
+
+def test_derives_witness_rule_has_full_source_chain() -> None:
+    """Regression spot: the sole derives witness rule on today's
+    catalog (`r_safek_doraita_chumra_derives`) must carry a non-empty
+    source_chain with both makor and madrega populated. Drives the
+    `paper.sec5.provenance.derivation_preserves_source` Lean
+    theorem's non-vacuity; if this regresses the derivation
+    provenance row loses its extensional witness."""
+    s = build_snapshot()
+    witness_rid = "r_safek_doraita_chumra_derives"
+    matches = [r for r in s["rules"] if r["id"] == witness_rid]
+    assert matches, f"witness rule {witness_rid!r} missing from rules table"
+    sc = matches[0]["source_chain"]
+    assert sc["makor"] == ['gemara("beitza:3b")'], (
+        f"{witness_rid} source_chain.makor regressed: {sc['makor']}"
+    )
+    assert sc["madrega"] == "d_oraita", (
+        f"{witness_rid} source_chain.madrega regressed: {sc['madrega']!r}"
+    )
+
+
+def test_source_chain_attachment_is_deterministic() -> None:
+    """Source-chain attachment must not drift between runs."""
+    s1 = build_snapshot()
+    s2 = build_snapshot()
+    for r1, r2 in zip(s1["rules"], s2["rules"], strict=True):
+        assert r1["source_chain"] == r2["source_chain"], (
+            f"rule {r1['id']!r} source_chain drifted between runs"
+        )
