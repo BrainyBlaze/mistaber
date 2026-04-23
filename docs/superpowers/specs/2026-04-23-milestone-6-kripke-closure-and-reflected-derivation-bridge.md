@@ -309,6 +309,8 @@ The abstract layer already gives a bounded target:
 - `Mistaber.Model.DerivLayer.derives`
   requires `∃ b : BodySatisfied, b ∈ layer.body ∧ b.rule = r ∧ b.world = w`
 
+But Phase B must first check whether the current abstract shape is strong enough. Today `DerivLayer.headOf : RuleId → Conclusion` assumes one conclusion per rule id. That is too narrow for variable-headed rules like `derives(W, forbidden(Act, F, Ctx))`: the same rule id can produce many concrete conclusions under different substitutions. If implementation confirms this mismatch, the milestone must repair `DerivLayer` to use a relation/list of concrete head instances rather than a function before any composite derives row can be promoted.
+
 So the milestone does **not** need a generic Prop-level parser for arbitrary rule-body syntax.
 It needs a reflected witness that can be lifted into that `BodySatisfied` membership judgment on the supported fragment.
 
@@ -471,6 +473,10 @@ What it must not do is infer the invariant from the current absence of a bad ato
 ### 9.4 Phase B must not smuggle solver correctness back in
 
 The moment a theorem starts claiming that the grounded engine produced *all* intended derivations or *all* intended inherited witnesses, it has crossed into solver correctness and left milestone 6 scope.
+
+### 9.5 `DerivLayer.headOf` may need theory repair
+
+The current abstract derivation model maps `RuleId` to a single `Conclusion`. That may be a genuine theory bug for reflected variable-headed rules, because a single rule can derive multiple ground conclusions in different scenarios or even in one scenario under different substitutions. Milestone 6 should treat this as expected Phase B repair work, not as an implementation surprise.
 
 ---
 
