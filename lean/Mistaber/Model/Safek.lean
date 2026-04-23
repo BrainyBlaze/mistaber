@@ -38,12 +38,16 @@ structure SafekAssign where
 deriving Repr
 
 /-- The safek layer bundles the derivation layer it operates over plus
-the set of safek cases and their resolutions. `Repr` is not derivable
-because `DerivLayer.headOf` is a function. -/
+the set of safek cases and their resolutions.
+
+Milestone 6 Phase B: `DerivLayer.headOf` was replaced with a ground
+`List HeadInstance`, so the transitive `Repr` obstruction is gone and
+the structure derives `Repr` cleanly. -/
 structure SafekLayer where
   deriv       : DerivLayer
   cases       : List SafekCase
   assignments : List SafekAssign
+deriving Repr
 
 namespace SafekLayer
 

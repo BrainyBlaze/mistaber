@@ -10,13 +10,17 @@ namespace Mistaber.Bridge
 
 open Mistaber.Model Mistaber.Reflected
 
-/-- A trivial derivation layer derived from a snapshot. Concrete
-`headOf` and `body` are deferred — the first spine stops at rule
-activation and doesn't yet walk rule bodies. -/
+/-- A trivial derivation layer derived from a snapshot.
+
+Milestone 6 Phase B: `heads` and `body` are both empty lists here —
+this sketch is used by the safek bridge only to carry a `rules`
+layer forward. The *populated* derivation layer lives in
+`Bridge/Derivation.lean:derivOfScenario`, which ferries reflected
+`RDerivesAtom`s into concrete `HeadInstance`s. -/
 def derivOf (s : Snapshot) : DerivLayer :=
   { rules  := rulesOf s
     kripke := { graph := ofSnapshot s, assertions := [], endorsements := [] }
-    headOf := fun _ => ⟨""⟩
+    heads  := []
     body   := [] }
 
 private def resolutionOfString : String → SafekResolution
