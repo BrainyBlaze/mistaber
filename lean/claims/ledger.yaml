@@ -807,6 +807,14 @@ entries:
       inherited chain remain open as separately tracked ledger
       obligations.
 
+      Hypothesis verifier: `inheritedParentSupport s sc` is the Lean
+      mirror of the Python strict gate
+      `tools/lean_audit/generate_report.py::_check_inherited_holds_via_parent_support`,
+      which enforces the same single-hop parent + edge shape on the
+      real snapshot. A future snapshot that violates either condition
+      fails the strict gate loudly; this theorem's hypothesis is
+      discharged on any snapshot that passes `--strict`.
+
   - id: bridge.rules.activation_decidable
     source_form: >-
       "Rule activation is decidable on every reflected snapshot."
