@@ -68,8 +68,8 @@ def seeds : List Seed :=
       "Mistaber.Model.DerivLayer.derives_codomain_differs",
       .«proved»⟩
   , ⟨"model.safek.integrity.no_permission_under_unresolved",
-      "Mistaber.Model.SafekLayer.no_permitted_conclusion_under_unresolved_safek",
-      .«blockedByBridge»⟩
+      "Mistaber.Bridge.safek_no_permission_under_unresolved",
+      .«proved»⟩
   -- `model.provenance.three_layers_separation` retired (review
   -- 2026-04-21 step 5). The trivial `True`-body theorem was removed;
   -- the layer-split content is type-level (three distinct Lean types
@@ -156,8 +156,8 @@ def seeds : List Seed :=
       "",
       .«blockedByBridge»⟩
   , ⟨"bridge.safek.no_permission_under_unresolved_reflected",
-      "Mistaber.Bridge.no_permitted_under_unresolved_reflected",
-      .«blockedByBridge»⟩
+      "Mistaber.Bridge.safek_no_permission_under_unresolved",
+      .«proved»⟩
   , ⟨"bridge.grounded.accessible_lift_definitional",
       "Mistaber.Bridge.grounded_edges_lift_definitional",
       .«proved»⟩

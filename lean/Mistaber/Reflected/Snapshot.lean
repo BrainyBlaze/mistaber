@@ -216,6 +216,17 @@ structure RScenario where
   holdsVia     : List RHoldsViaAtom
   derives      : List RDerivesAtom
   safek        : List RSafekAtom
+  /-- M7 Phase 7B: typed `unresolved_safek/4` atoms (the per-scenario
+  set of `(world, action, subject, context)` tuples for which the
+  engine's safek-resolution policy did not fire). Parsed once on
+  the Python side in `atom_normalize.py`; consumed by the decidable
+  `Snapshot.noPermittedUnderUnresolvedAll` hypothesis in the
+  universal safek bridge theorem at
+  `lean/Mistaber/Bridge/Safek.lean`. Keeping the parsing Python-side
+  is what lets the Lean theorem's hypothesis be decidable via
+  `List.decidableBAll` + String equality without pulling
+  `String.split` (and therefore `propext`) through Lean core. -/
+  unresolvedSafek : List RUnresolvedSafek
   normalizationCounts : RNormalizationCounts
   errorKind    : String
   errorMessage : String

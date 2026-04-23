@@ -159,6 +159,23 @@ structure RSafekAtom where
   context : String
 deriving Repr
 
+/-- Reflected `unresolved_safek/4` atom. Emitted per scenario by
+`mistaber analyze` when the engine's safek-resolution policy (meikil,
+machmir, sfek-sfeika, or explicit `safek_resolved/4`) does NOT
+discharge a particular `(world, action, subject, context)` tuple
+covered by a `safek/5` atom with `kind = forbidden`. M7 Phase 7B:
+typed on the Python side in `tools/lean_audit/atom_normalize.py`
+(one structured record per raw `unresolved_safek(W,A,F,C)` atom)
+so the Lean bridge theorem `safek_no_permission_under_unresolved`
+can range over it decidably without pulling `String.split` through
+Lean core. -/
+structure RUnresolvedSafek where
+  world   : String
+  action  : String
+  subject : String
+  context : String
+deriving Repr, DecidableEq
+
 /-- Tagged arg for rule heads (milestone 5 Phase 5 reconciliation
 2026-04-22): `value` is the raw token; `isVariable` is a boolean
 tag set by the Python extractor at reflection time (see

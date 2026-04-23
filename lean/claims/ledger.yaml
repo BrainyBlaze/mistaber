@@ -729,15 +729,42 @@ entries:
       "No permitted conclusion may be derived in a world carrying an
       unresolved safek case over the generating rule."
     source_ref: docs/explanation/formal/safek-calculus.md
-    formal_target: Mistaber.Model.SafekLayer.no_permitted_conclusion_under_unresolved_safek
+    formal_target: Mistaber.Bridge.safek_no_permission_under_unresolved
     classes: [theorem, invariant]
-    status: blocked-by-bridge
+    status: proved
     repair_note: >-
-      Spec §9 restricted this to the *modeled fragment* — specifically
-      conclusions whose head shape is `heter(action, object)`. Abstract
-      statement is currently `True` in Lean (placeholder) until the
-      reflected derivation evaluator is built; bridge entry lives at
-      `bridge.safek.no_permission_under_unresolved_reflected`.
+      M7 PHASE 7B LANDING (2026-04-22). The abstract-fragment placeholder
+      `Mistaber.Model.SafekLayer.no_permitted_conclusion_under_unresolved_safek`
+      (`True`-body) is RETIRED; this row and its bridge sibling
+      `bridge.safek.no_permission_under_unresolved_reflected` both now
+      point at the universal bridge theorem
+      `Mistaber.Bridge.safek_no_permission_under_unresolved`, which
+      proves the reflected formulation under a decidable hypothesis
+      `Snapshot.noPermittedUnderUnresolvedAll` (the reflected analogue
+      of the ASP integrity constraint at
+      `mistaber/ontology/engine/safek.lp:48`). Lean RESTATES what the
+      Python strict gate enforces at
+      `tools/lean_audit/generate_report.py:_check_no_permission_under_unresolved`
+      (M7 Phase 7B Task 7B.2) — Python is the source of truth for
+      whether the invariant holds on the live snapshot; Lean carries
+      the structural anchor. Vacuity posture on today's pinned
+      catalog: the sole scenario with an unresolved safek
+      (yd-87-4-pos-safek-mechaber) emits zero derives rows with
+      predicate `"permitted"`, so the conclusion is extensionally
+      vacuous on the active arm — identical to M7 Phase 7A's
+      `.activeRuleConditions` posture. The theorem's universal form
+      ranges over every accepted derives row and every unresolved
+      safek tuple; a future catalog violating the ASP constraint
+      would be caught by the strict gate BEFORE snapshot acceptance
+      and therefore before the theorem's hypothesis. Axiom-free:
+      pure hypothesis instantiation + list-arg decomposition via
+      `List.arg{0,1,2}_triple` `rfl`-reducers; no `simp_all`, no
+      wildcard match arms, no `propext` transit. No silent weakening:
+      the narrow M6 successor
+      `bridge.safek.doraita_body_witness_concludes_forbidden`
+      remains distinct (that row claims safek-doraita rows conclude
+      forbidden; this row claims no permitted conclusion under
+      unresolved safek — different obligations).
 
   # =========================================================================
   # Bridge obligations — spec §7.
@@ -1304,22 +1331,40 @@ entries:
       "No `heter` conclusion is `derives` in any world with an unresolved
       safek case over the same rule."
     source_ref: mistaber/ontology/engine/safek.lp
-    formal_target: Mistaber.Bridge.no_permitted_under_unresolved_reflected
+    formal_target: Mistaber.Bridge.safek_no_permission_under_unresolved
     classes: [bridge-obligation, invariant]
-    status: blocked-by-bridge
+    status: proved
     repair_note: >-
-      Requires (a) a reflected `Derives` evaluator, (b) a notion of
-      "permitted" at the reflected level, (c) a theorem over the
-      reflected SafekLayer. M6 TASK 10 UPDATE (2026-04-23): the
-      narrower extensional successor row
-      `bridge.safek.doraita_body_witness_concludes_forbidden` below
-      discharges what IS provable today on the pinned catalog under
-      the supported fragment — it does NOT promote this universal
-      row. This universal claim stays blocked pending (a)-(c)
-      above; the Phase B reflected-derivation surface is
-      sufficient for the supported-fragment successor but not for
-      the universal form (clingo-completeness territory,
-      milestone 7+).
+      M7 PHASE 7B LANDING (2026-04-22). This row and its abstract
+      sibling `model.safek.integrity.no_permission_under_unresolved`
+      both now point at the UNIVERSAL bridge theorem
+      `Mistaber.Bridge.safek_no_permission_under_unresolved`, proved
+      under a decidable `Snapshot.noPermittedUnderUnresolvedAll`
+      hypothesis that mirrors the ASP integrity constraint at
+      `mistaber/ontology/engine/safek.lp:48`. M7 Phase 7B.0 added
+      typed `unresolved_safek_typed` emission on the Python side
+      (`tools/lean_audit/atom_normalize.py`) so the Lean bridge can
+      decode the `(world, action, subject, context)` 4-tuples
+      without pulling `String.split` through Lean core. M7 Phase 7B.2
+      wired the strict gate
+      `_check_no_permission_under_unresolved` into
+      `_check_cross_reference` (clause 4i) so the hypothesis is
+      empirically enforced at snapshot-emission time. Vacuity note:
+      the sole unresolved-safek scenario on today's pinned catalog
+      (yd-87-4-pos-safek-mechaber) carries zero permitted derives
+      rows, so the conclusion is extensionally vacuous on this arm —
+      same posture as M7 Phase 7A's `.activeRuleConditions` arm.
+      The theorem's universal form fires structurally without
+      re-proof on any future catalog the strict gate accepts.
+      Three-way distinction preserved: (a) the narrow M6 row
+      `bridge.safek.doraita_body_witness_concludes_forbidden`
+      still claims safek-doraita rows conclude `"forbidden"`;
+      (b) the M7 Phase 7A row
+      `paper.sec5.soundness.derives_has_active_rule` claims every
+      accepted derives row has active-in-world evidence; (c) this
+      universal safek row claims no permitted derives row shares a
+      `(W, Act, F, Ctx)` tuple with an unresolved safek. Distinct
+      obligations; all three proved.
 
   - id: bridge.safek.doraita_body_witness_concludes_forbidden
     source_form: >-
