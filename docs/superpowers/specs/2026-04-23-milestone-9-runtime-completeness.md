@@ -188,7 +188,25 @@ The pinned runtime contract includes:
 Executable drift checks across nearby versions are allowed, but the proof target
 is the pinned runtime first.
 
-### 4.3 Runtime bugs are in scope
+### 4.3 Runtime trust boundary: pinned engine assumption, not generic solver verification
+
+M9 does **not** attempt a fully generic Lean proof of `clingo` internals.
+That would be a different class of milestone.
+
+Instead, M9 chooses this trust-boundary split:
+
+- Lean proves correspondence between the repaired semantics and a pinned
+  runtime-completeness contract for the current runtime program on `main`
+- the exact `clingo` engine/version/configuration used by that path enters the
+  trusted runtime boundary as a documented pinned-engine assumption
+- executable drift checks may regression-pin nearby engine versions/configs, but
+  they are not the theorem target
+
+So M9 closes the open rows with real Lean theorems over a decidable
+runtime-boundary predicate; it does not claim to have formally verified a
+general-purpose ASP solver.
+
+### 4.4 Runtime bugs are in scope
 
 If runtime completeness fails because current solver/extraction/ontology
 behavior is wrong, M9 is allowed to change:
@@ -201,7 +219,38 @@ behavior is wrong, M9 is allowed to change:
 What M9 may **not** do is "solve" the issue by shrinking to a new supported
 fragment or by moving the remaining runtime blocker into M10/M11.
 
-### 4.4 No new strict gate unless there is a genuinely new runtime hypothesis
+### 4.5 Existing theorem routing is part of the design, not an implementation detail
+
+The universal converse is expected to route through the existing grounded/bridge
+surface rather than bypass it with a brand-new semantic stack.
+
+Existing proved theorems/definitions M9 is expected to build on directly:
+
+- `grounded_accessible_agrees_with_edges`
+- `grounded_active_member_iff`
+- `activeInWorldReflected`
+- `activeInWorldPointwise_rulesOfGrounded_forward`
+- `activeInWorldPointwise_rulesOfGrounded_backward`
+- `RuleLayer.activeInWorldPointwise_implies_activeInWorld`
+
+The missing step after milestones 7 and 8 is the converse direction:
+
+- abstract reachable activation on `rulesOfGrounded s`
+- back to pointwise/runtime emission
+- then back to `activeInWorldReflected s r w`
+
+Paper completeness promotion is expected to route through the existing
+completeness-side bridge family:
+
+- `paper.sec5.completeness_reflected_scenarios`
+- `paper.sec5.completeness_reflected_scenarios.abstract_implies_reflected`
+- `bridge.kripke.holds.reflected_implies_abstract`
+- `bridge.kripke.holds.abstract_implies_reflected`
+
+plus the new M9 runtime converse. If the final proof does **not** route through
+that surface, the plan must explain why.
+
+### 4.6 No new strict gate unless there is a genuinely new runtime hypothesis
 
 M9 follows the same rule as milestones 7 and 8:
 
@@ -210,7 +259,7 @@ M9 follows the same rule as milestones 7 and 8:
 - if a fact is already structural in the rebuilt layer, do not invent a Python
   gate just to look thorough
 
-### 4.5 M9 does not rewrite the roadmap
+### 4.7 M9 does not rewrite the roadmap
 
 This spec intentionally keeps the post-M8 roadmap structure:
 
@@ -221,11 +270,27 @@ This spec intentionally keeps the post-M8 roadmap structure:
 If a prerequisite exception forces one M10/M11 row to move during M9, the spec,
 ledger, and closeout evidence must say so explicitly.
 
+### 4.8 M9 is closure work, not speculative pre-staging
+
+Unlike the M4→M8 chain, M9 is not expected to spend time pre-staging generic
+helpers for later milestones. Helper lemmas are allowed only when they directly
+serve:
+
+- `bridge.rules.activation_reachable_universal_converse`
+- `paper.sec5.completeness`
+
+Speculative scaffolding for M10/M11 is out of scope.
+
 ---
 
-## 5. Phase structure
+## 5. Execution shape
 
-### 5A. Runtime inventory and solver semantics boundary
+### 5.1 Task 0 — runtime inventory and solver semantics boundary (inline)
+
+This is an inline read-only Task 0, not a subagent-owned theorem phase.
+It exists for the same reason as milestone 8's inventory/circuit-breaker work:
+it shapes the rest of the plan and should be reviewed before parallelized
+execution starts.
 
 Purpose:
 
@@ -242,11 +307,25 @@ Required outputs:
 
 Hard rule:
 
-- if 5A finds a real mismatch between intended semantics and current runtime
+- if Task 0 finds a real mismatch between intended semantics and current runtime
   behavior, M9 fixes it in-scope
-- 5A may not answer by carving out a smaller fragment
+- Task 0 may not answer by carving out a smaller fragment
 
-### 5B. Universal converse and solver correspondence
+Required inventory commands:
+
+- `grep -rn "analyze\\(|clingo\\.Control\\|subprocess.run" mistaber/engine mistaber/cli tools/lean_audit --include='*.py'`
+- `grep -rn "active_in_world\\|accessible\\|scope\\|override\\|holds\\|holds_via" mistaber/ontology tools/lean_audit --include='*.lp' --include='*.py'`
+- `grep -rn "activation_reachable_universal_converse\\|paper\\.sec5\\.completeness" lean/ --include='*.lean'`
+- `grep -rn "id: \\(paper\\.sec5\\.completeness\\|bridge\\.rules\\.activation_reachable_universal_converse\\)" lean/claims/ledger.yaml`
+
+Circuit-breaker:
+
+- if Task 0 identifies more than `3` modules requiring non-trivial semantic
+  edits, or simultaneous non-trivial edits across both runtime engine code and
+  more than `2` audit/extractor modules, stop and split theorem work further
+  before implementation
+
+### 5.2 Phase 9A — universal converse and solver correspondence
 
 Purpose:
 
@@ -256,6 +335,28 @@ Purpose:
 Required theorem outcome:
 
 - `bridge.rules.activation_reachable_universal_converse` → `proved`
+
+Pinned statement shape:
+
+```lean
+theorem activation_reachable_universal_converse
+    (s : Snapshot)
+    (hRuntime : runtimeActivationCompletePinned s)
+    {r : RuleId} {w : World}
+    (h : RuleLayer.activeInWorld (rulesOfGrounded s) r w) :
+    activeInWorldReflected s r w
+```
+
+Where:
+
+- `runtimeActivationCompletePinned s` is the new decidable
+  runtime-boundary predicate introduced by M9
+- it may bundle already-proved channel-agreement facts such as
+  `groundedEdgesAgree s`, but the theorem target remains
+  `RuleLayer.activeInWorld (rulesOfGrounded s) r w → activeInWorldReflected s r w`
+- the RHS is the existing reflected predicate, not a new ad hoc runtime wrapper
+
+This keeps the M9 theorem exactly aligned with the still-blocked ledger row.
 
 Allowed support rows:
 
@@ -270,7 +371,7 @@ Not allowed:
 - proving a theorem about a hand-picked subprogram without an explicit
   milestone rescope
 
-### 5C. Paper completeness promotion and closeout
+### 5.3 Phase 9B — paper completeness promotion and closeout
 
 Purpose:
 
@@ -288,6 +389,9 @@ Required hygiene:
 - if M9 uncovers that full paper completeness still depends on a narrower,
   already-roadmapped theorem-family outside runtime completeness, the milestone
   must stop and say so explicitly rather than silently promoting a weaker row
+- README closeout is part of the milestone: the roadmap/state summary must be
+  updated to reflect that `paper.sec5.completeness` is no longer blocked if 9B
+  lands
 
 ---
 
@@ -300,6 +404,23 @@ Starting state:
 Expected minimum honest M9 close:
 
 - `45 proved / 7 refuted / 3 blocked / 4 artifact / 2 deferred`
+
+Expected maximum planned close:
+
+- if one explicit M11 prerequisite exception is touched and resolved during M9
+  (most likely `bridge.scenarios.typed_atoms_roundtrip_faithful`), then the
+  milestone may close at at least
+  `46 proved / 7 refuted / 3 blocked / 3 artifact / 2 deferred`
+  plus any new support rows
+
+Expected mixed non-close case:
+
+- if `bridge.rules.activation_reachable_universal_converse` lands but
+  `paper.sec5.completeness` remains blocked under a refined post-runtime
+  diagnosis, the tally becomes at least
+  `44 proved / 7 refuted / 4 blocked / 4 artifact / 2 deferred`
+  plus any new support rows
+- this is an honest intermediate outcome, not milestone success
 
 Rows expected to move:
 
@@ -342,6 +463,12 @@ Additional M9 rule:
 
 - executable checks may witness or pin runtime behavior, but they may not become
   the theorem itself
+- Example:
+  - acceptable witness: a pytest/integration regression pinning pinned-`clingo`
+    emission for a concrete runtime scenario
+  - required theorem: still quantifies over all `RuleLayer` / `Snapshot`
+    instances satisfying `runtimeActivationCompletePinned`, not just the one
+    test scenario
 
 ---
 
@@ -365,6 +492,7 @@ M9 is complete only if all of these are true:
 9. `lake exe MistaberAudit` passes
 10. `python3 -m tools.lean_audit.generate_report --strict` passes
 11. `pytest tools/lean_audit/tests -q` passes
+12. if M9 lands, `lean/README.md` is updated to reflect the post-M9 blocked set
 
 ---
 
@@ -378,17 +506,18 @@ does not actually realize the repaired semantics at universal scope.
 That is not a reason to weaken the milestone. It is the thing the milestone is
 supposed to detect.
 
-### 9.2 The strongest remaining ambiguity is the exact solver-correctness layer
+### 9.2 Honest fallback if paper completeness still cannot move
 
-The open converse row already names "clingo completeness" as the missing gap.
-M9 will need to decide how much of that correspondence lives as:
+If M9 proves the universal converse but `paper.sec5.completeness` still does not
+close under a genuinely refined diagnosis, the pre-authorized honest fallback is:
 
-- Lean-level semantic/correspondence theorems
-- runtime-side executable checks/regressions
-- pinned-engine assumptions recorded as part of the trusted runtime boundary
+- keep `paper.sec5.completeness` blocked
+- rewrite its `repair_note` to name the post-M9 blocker precisely
+- do not silently weaken or retire the row
+- stop and re-plan before implementation continues
 
-The milestone may use executable evidence, but the promoted rows still need real
-semantic theorem targets.
+That outcome is allowed as an honest stopping point. It is not allowed as
+milestone success.
 
 ### 9.3 If a prerequisite exception appears, it must be explicit
 
