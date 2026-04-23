@@ -101,11 +101,26 @@ _UNRESOLVED_SAFEK_RE = re.compile(
     rf"(?P<context>{_IDENT})\)$"
 )
 
+# M7 Phase 7A: universal-producer body-witness antecedents. The
+# `priorities.lp:18` family emits `derives(W, Conclusion)` from a body
+# that mentions `active_in_world(R, W), rule_concludes(R, Conclusion),
+# rule_conditions_met(R)`. The Python normalizer uses
+# `active_in_world(R, W)` + `rule_conditions_met(R)` as the reflected
+# evidence channel for the `.activeRuleConditions` body witness (the
+# `rule_concludes/2` fact is head-match-equivalent to the extractor's
+# existing `_head_matches` check and isn't re-checked here). See
+# `/tmp/m7_phase_7a_decision.md` for the route decision.
+_ACTIVE_IN_WORLD_RE = re.compile(rf"^active_in_world\((?P<rule>{_IDENT}),(?P<world>{_IDENT})\)$")
+
+_RULE_CONDITIONS_MET_RE = re.compile(rf"^rule_conditions_met\((?P<rule>{_IDENT})\)$")
+
 # Milestone 6 Phase B: the sole derives-producing rule in today's
 # pinned catalog (engine/safek.lp:23). When this rule is the witness,
 # we require all three antecedent classes to agree with the derives
 # atom's (world, action, subject, context) tuple. Other witness rules
-# route to an `absent` body witness (forward-compat).
+# are handled by the M7 Phase 7A universal-producer arm (requires
+# `active_in_world(rule, world)` + `rule_conditions_met(rule)` as
+# body evidence); there is NO `.absent` fallback.
 _SAFEK_DORAITA_RULE_ID = "r_safek_doraita_chumra_derives"
 
 PREDICATE_CLASSES = ("holds", "holds_via", "derives", "safek")
@@ -270,6 +285,8 @@ def _normalize_derives(
     safek_index: set[tuple[str, str, str, str, str]],
     policy_index: set[tuple[str, str]],
     madrega_index: dict[tuple[str, str, str, str], str],
+    active_in_world_index: set[tuple[str, str]],
+    rule_conditions_met_index: set[str],
 ) -> tuple[dict | None, str | None]:
     """Parse + join against the reflected rule/scope snapshot and
     attach a typed body witness.
@@ -293,22 +310,29 @@ def _normalize_derives(
     `"no-rule-with-head-match-in-world"` — there is NO lex-smallest
     fallback.
 
-    Milestone 6 Phase B (Task 6): every accepted derives row now
-    carries a `body_witness` field.
+    Milestone 7 Phase 7A (2026-04-23): every accepted derives row now
+    carries a content-bearing typed body witness. The M6 `.absent`
+    placeholder is RETIRED.
       * When the witness rule is `r_safek_doraita_chumra_derives`
-        (the sole derives-producer in today's catalog, reflected
-        from `engine/safek.lp:23`), the three antecedents —
-        `safek/5`, `policy/3`, `madrega_of_safek/5` — MUST be
-        present and agree on (world, action, subject, context).
+        (reflected from `engine/safek.lp:23`), the three antecedents
+        `safek/5`, `policy/3`, `madrega_of_safek/5` MUST be present
+        and agree on (world, action, subject, context). On success
+        the witness is `{kind: "safek_doraita_chumra", ...}`.
+      * For any other producer rule (the universal `priorities.lp:18`
+        family), the scenario MUST carry both
+        `active_in_world(rule, world)` AND `rule_conditions_met(rule)`.
         On success the witness is
-        `{kind: "safek_doraita_chumra", ...}`.
-        On failure the row routes to `normalization_unsupported`
-        with reason `"missing-safek-doraita-body-witness"`.
-      * For any other producer rule we route through an `absent`
-        body witness `{kind: "absent", rule: <id>}`. Today's catalog
-        never exercises this branch; it exists for forward
-        compatibility and symmetry with the Lean-side
-        `RDeriveBodyWitness.absent` constructor.
+        `{kind: "active_rule_conditions", rule, world,
+          conditions_met_flag: True}`.
+      * Rows that satisfy head-match but lack the body evidence for
+        their producer route to `normalization_unsupported` with
+        reason `"missing-safek-doraita-body-witness"` (safek arm)
+        or `"no-active-rule-witness"` (universal arm).
+
+    This is the load-bearing contract behind
+    `paper.sec5.soundness.derives_has_active_rule` — the Lean side's
+    `Snapshot.derivesHonestAll` predicate enforces exactly the shape
+    this function emits.
     """
     m = _DERIVES_RE.match(raw)
     if m is None:
@@ -330,9 +354,9 @@ def _normalize_derives(
     candidates.sort()
     witness_rule = candidates[0]
 
-    # Milestone 6 Phase B: attach a typed body witness. Known-shape
-    # producer → full safek-doraita witness (required); any other
-    # producer → forward-compat `absent` witness.
+    # M7 Phase 7A: attach a content-bearing typed body witness. Two
+    # arms — safek-doraita (M6) and universal active-rule (new) —
+    # enumerated explicitly, with no `.absent` fallback.
     if witness_rule == _SAFEK_DORAITA_RULE_ID:
         body = _build_safek_doraita_body_witness(
             world=world,
@@ -344,7 +368,22 @@ def _normalize_derives(
         if body is None:
             return None, "missing-safek-doraita-body-witness"
     else:
-        body = {"kind": "absent", "rule": witness_rule}
+        # Universal-producer arm: require both `active_in_world(rule,
+        # world)` and `rule_conditions_met(rule)` to be present in the
+        # scenario. On today's catalog `rule_conditions_met` is
+        # emitted by no rule, so this arm is dormant — but structurally
+        # reachable under any future catalog that emits either of
+        # the consumer-only predicates.
+        if (witness_rule, world) not in active_in_world_index:
+            return None, "no-active-rule-witness"
+        if witness_rule not in rule_conditions_met_index:
+            return None, "no-active-rule-witness"
+        body = {
+            "kind": "active_rule_conditions",
+            "rule": witness_rule,
+            "world": world,
+            "conditions_met_flag": True,
+        }
 
     return (
         {
@@ -384,6 +423,8 @@ def normalize_scenario(
     raw_policy: Iterable[str] = (),
     raw_madrega_of_safek: Iterable[str] = (),
     raw_unresolved_safek: Iterable[str] = (),
+    raw_active_in_world: Iterable[str] = (),
+    raw_rule_conditions_met: Iterable[str] = (),
 ) -> dict:
     """Normalize one scenario's atom lists into the typed + counts shape.
 
@@ -457,6 +498,23 @@ def normalize_scenario(
     # three channels from the same CLI pass.
     _ = list(raw_unresolved_safek)
 
+    # M7 Phase 7A: indexes for the universal-producer body-witness
+    # arm (`.activeRuleConditions`). Grammar-rejected atoms are
+    # silently dropped — the universal arm's absence is the signal,
+    # and the derives-row routing already emits
+    # `no-active-rule-witness` when the required evidence is missing.
+    active_in_world_index: set[tuple[str, str]] = set()
+    for raw in raw_active_in_world:
+        m = _ACTIVE_IN_WORLD_RE.match(raw)
+        if m is not None:
+            active_in_world_index.add((m.group("rule"), m.group("world")))
+
+    rule_conditions_met_index: set[str] = set()
+    for raw in raw_rule_conditions_met:
+        m = _RULE_CONDITIONS_MET_RE.match(raw)
+        if m is not None:
+            rule_conditions_met_index.add(m.group("rule"))
+
     holds_typed: list[dict] = []
     holds_via_typed: list[dict] = []
     derives_typed: list[dict] = []
@@ -506,6 +564,8 @@ def normalize_scenario(
             safek_index=safek_index,
             policy_index=policy_index,
             madrega_index=madrega_index,
+            active_in_world_index=active_in_world_index,
+            rule_conditions_met_index=rule_conditions_met_index,
         )
         if row is None:
             unsupported.append(
