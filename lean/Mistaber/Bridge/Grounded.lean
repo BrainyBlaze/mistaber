@@ -659,4 +659,27 @@ theorem runtime_pinned_activeInWorld_to_pointwise
     show ({ name := aFinal.world } : World) = w
     cases w; cases haFinal_world; rfl
 
+/-- Ledger target: `bridge.rules.activation_reachable_universal_converse`
+(M9 Phase 9A.2). Universal converse of
+`activation_reachable_extensional_completeness` under the decidable
+runtime-boundary hypothesis `runtimeActivationCompletePinned s`.
+
+The hypothesis bundles the clingo-completeness contract: every one-hop
+`s.edges` propagation of rule scope is already materialized in
+`s.grounded.activeInWorld`. Multi-hop closure is discharged inside the
+helper `runtime_pinned_activeInWorld_to_pointwise` via induction on the
+`reachable` chain. The Python strict gate
+`_check_runtime_activation_complete_pinned` in
+`tools/lean_audit/generate_report.py` enforces the hypothesis on the
+live snapshot (M7 Phase 7A / 7D.1 pattern). Axiom-free composition of
+the helper with `activeInWorldPointwise_rulesOfGrounded_forward`. -/
+theorem activation_reachable_universal_converse
+    (s : Snapshot)
+    (hRuntime : runtimeActivationCompletePinned s)
+    {r : RuleId} {w : World}
+    (h : RuleLayer.activeInWorld (rulesOfGrounded s) r w) :
+    activeInWorldReflected s r w :=
+  activeInWorldPointwise_rulesOfGrounded_forward s r w
+    (runtime_pinned_activeInWorld_to_pointwise hRuntime h)
+
 end Mistaber.Bridge
