@@ -525,4 +525,138 @@ instance (s : Snapshot) : Decidable (runtimeActivationCompletePinned s) := by
   unfold runtimeActivationCompletePinned
   exact List.decidableBAll _ _
 
+/-- Under the pinned runtime predicate, every reachable-based
+`activeInWorld` witness on `rulesOfGrounded s` collapses to a
+pointwise witness. Multi-hop `reachable` closure is discharged by
+induction on the chain: the reflexive case uses the scope's
+pre-image atom directly, and each `step` consumes one application
+of `runtimeActivationCompletePinned` to walk the active-atom
+backward along the edge.
+
+The no-override clause is extensional in `(r, w)` and stays fixed
+across the induction — it is carried through from the outer
+context unchanged. Axiom-free. -/
+theorem runtime_pinned_activeInWorld_to_pointwise
+    {s : Snapshot} (hPinned : runtimeActivationCompletePinned s)
+    {r : RuleId} {w : World}
+    (h : RuleLayer.activeInWorld (rulesOfGrounded s) r w) :
+    RuleLayer.activeInWorldPointwise (rulesOfGrounded s) r w := by
+  obtain ⟨⟨sc, hsc_in, hsc_rule, hreach⟩, hno_override⟩ := h
+  -- Step 1: extract the pre-image grounded atom for the scope.
+  -- `hsc_in : sc ∈ ... .scopes` i.e. in the map over
+  -- `s.grounded.activeInWorld`. Use `scope_mem_of_mapped`.
+  have ⟨aSc, haSc_in, haSc_rule, haSc_world⟩ :=
+    scope_mem_of_mapped s.grounded.activeInWorld hsc_in
+  -- `haSc_rule : (⟨aSc.rule⟩ : RuleId) = sc.rule` and
+  -- `haSc_world : (⟨aSc.world⟩ : World) = sc.world`. Project to
+  -- .name equalities.
+  have hSc_rule_name : aSc.rule = sc.rule.name := by
+    have := congrArg RuleId.name haSc_rule; simpa using this
+  have hSc_world_name : aSc.world = sc.world.name := by
+    have := congrArg World.name haSc_world; simpa using this
+  -- Step 2: use induction on `hreach : reachable g w sc.world` to
+  -- produce a grounded atom at (r.name, w.name). We prove the
+  -- auxiliary `aux : ∃ a ∈ s.grounded.activeInWorld,
+  --                      a.rule = r.name ∧ a.world = w.name`
+  -- by induction on the chain. The OUTER no-override clause is
+  -- stable across the induction so we'll reintroduce it at the end.
+  have hsc_rule_name : sc.rule.name = r.name := congrArg RuleId.name hsc_rule
+  -- Fold: aSc witnesses at (r.name, sc.world.name), propagate back
+  -- along the reachable chain to (r.name, w.name) using hPinned.
+  -- We generalize over BOTH endpoints of the `reachable` chain. The
+  -- auxiliary statement is: for any chain `wCur ~> wEnd`, if a
+  -- grounded atom sits at `wEnd` (with rule `r.name`), there is a
+  -- grounded atom at `wCur` (with rule `r.name`). The outer `hreach`
+  -- is then applied at (wCur := w, wEnd := sc.world) with the
+  -- scope-pre-image `aSc` as the atom-at-wEnd witness.
+  have aux :
+      ∀ {wCur wEnd : World},
+        WorldGraph.reachable (ofSnapshot s) wCur wEnd →
+        ∀ aEnd ∈ s.grounded.activeInWorld,
+          aEnd.rule = r.name → aEnd.world = wEnd.name →
+          ∃ a ∈ s.grounded.activeInWorld,
+            a.rule = r.name ∧ a.world = wCur.name := by
+    intro wCur wEnd hR
+    induction hR with
+    | refl wRefl =>
+      -- wRefl = wEnd. aEnd witnesses directly.
+      intro aEnd haEnd_in haEnd_rule haEnd_world
+      exact ⟨aEnd, haEnd_in, haEnd_rule, haEnd_world⟩
+    | @step c m a hedge _ ih =>
+      -- After induction:
+      --   hedge : { e // e ∈ (ofSnapshot s).edges ∧ e.child = c ∧ e.parent = m }
+      --   ih (the induction hypothesis of the tail reachable m ~> a):
+      --     ∀ aEnd ∈ activeInWorld, aEnd.rule = r.name →
+      --       aEnd.world = a.name → ∃ a' ∈ activeInWorld,
+      --         a'.rule = r.name ∧ a'.world = m.name
+      -- Goal:
+      --   ∀ aEnd ∈ activeInWorld, aEnd.rule = r.name →
+      --     aEnd.world = a.name → ∃ a' ∈ activeInWorld,
+      --       a'.rule = r.name ∧ a'.world = c.name
+      intro aEnd haEnd_in haEnd_rule haEnd_world
+      -- Apply ih to get a grounded atom at m (the intermediate world).
+      obtain ⟨aM, haM_in, haM_rule, haM_world⟩ :=
+        ih aEnd haEnd_in haEnd_rule haEnd_world
+      -- Now walk one step back along `hedge` from m to c using
+      -- `hPinned`. First pull the pre-image REdge from `s.edges`.
+      obtain ⟨eLift, heLift_in, heLift_child, heLift_parent⟩ := hedge
+      have ⟨eOrig, heOrig_in, heOrig_lift⟩ :
+          ∃ eOrig ∈ s.edges,
+            ({ child := ⟨eOrig.child⟩, parent := ⟨eOrig.parent⟩ }
+                : Mistaber.Model.AccEdge) = eLift := by
+        have aux_edge :
+            ∀ (xs : List Mistaber.Reflected.REdge),
+              eLift ∈ xs.map (fun e =>
+                ({ child := ⟨e.child⟩, parent := ⟨e.parent⟩ }
+                  : Mistaber.Model.AccEdge)) →
+              ∃ eOrig ∈ xs,
+                ({ child := ⟨eOrig.child⟩, parent := ⟨eOrig.parent⟩ }
+                    : Mistaber.Model.AccEdge) = eLift := by
+          intro xs hxs
+          induction xs with
+          | nil => nomatch hxs
+          | cons x xs' ih' =>
+            cases hxs with
+            | head _ => exact ⟨x, List.Mem.head _, rfl⟩
+            | tail _ ht =>
+              obtain ⟨eOrig, he_in, he_eq⟩ := ih' ht
+              exact ⟨eOrig, List.Mem.tail _ he_in, he_eq⟩
+        exact aux_edge s.edges heLift_in
+      have heChildEq : (⟨eOrig.child⟩ : World) = c := by
+        have := congrArg Mistaber.Model.AccEdge.child heOrig_lift
+        rw [← heLift_child]; exact this
+      have heParentEq : (⟨eOrig.parent⟩ : World) = m := by
+        have := congrArg Mistaber.Model.AccEdge.parent heOrig_lift
+        rw [← heLift_parent]; exact this
+      have heChild_name : eOrig.child = c.name :=
+        (congrArg World.name heChildEq).trans rfl
+      have heParent_name : eOrig.parent = m.name :=
+        (congrArg World.name heParentEq).trans rfl
+      -- aM at (r.name, m.name) = (r.name, aM.world); edge has parent =
+      -- m.name = aM.world, child = c.name.
+      have hParent_eq_aMworld : eOrig.parent = aM.world := by
+        rw [heParent_name, ← haM_world]
+      obtain ⟨aN, haN_in, haN_rule, haN_world⟩ :=
+        hPinned aM haM_in eOrig heOrig_in hParent_eq_aMworld
+      refine ⟨aN, haN_in, ?_, ?_⟩
+      · rw [haN_rule]; exact haM_rule
+      · rw [haN_world]; exact heChild_name
+  -- Step 3: apply aux at (wCur := w, wEnd := sc.world) feeding aSc
+  -- as the atom-at-wEnd witness.
+  have hsc_rule_name' : aSc.rule = r.name := by
+    rw [hSc_rule_name]; exact hsc_rule_name
+  obtain ⟨aFinal, haFinal_in, haFinal_rule, haFinal_world⟩ :=
+    aux hreach aSc haSc_in hsc_rule_name' hSc_world_name
+  -- Step 4: construct the pointwise witness.
+  -- Scope at w lifted from aFinal.
+  refine ⟨⟨⟨⟨aFinal.rule⟩, ⟨aFinal.world⟩⟩,
+           scope_mapped_of_mem aFinal s.grounded.activeInWorld haFinal_in,
+           ?_, ?_⟩, hno_override⟩
+  · -- `(⟨aFinal.rule⟩ : RuleId) = r`; aFinal.rule = r.name.
+    show ({ name := aFinal.rule } : RuleId) = r
+    cases r; cases haFinal_rule; rfl
+  · -- `(⟨aFinal.world⟩ : World) = w`; aFinal.world = w.name.
+    show ({ name := aFinal.world } : World) = w
+    cases w; cases haFinal_world; rfl
+
 end Mistaber.Bridge
