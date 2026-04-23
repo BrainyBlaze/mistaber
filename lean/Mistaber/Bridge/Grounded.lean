@@ -487,4 +487,42 @@ theorem activation_reachable_extensional_completeness
   RuleLayer.activeInWorldPointwise_implies_activeInWorld
     (activeInWorldPointwise_rulesOfGrounded_backward s r w h)
 
+/-!
+### M9 Phase 9A — runtime completeness / solver correspondence
+
+Pinned runtime-boundary predicate for the clingo-completeness converse to
+`activation_reachable_extensional_completeness`. Decidable on finite
+lists; enforced on the live snapshot via the Python strict gate
+`_check_runtime_activation_complete_pinned` in
+`tools/lean_audit/generate_report.py` — same pattern as M7 Phase 7A
+`Snapshot.derivesHonestAll` and M7 Phase 7D.1 `groundedEdgesAgree`.
+NO new axiom.
+-/
+
+/-- Pinned runtime-boundary predicate: for every grounded
+`active_in_world(r, w_parent)` atom and every flat-fact edge
+`(child, w_parent)`, there is a grounded `active_in_world(r, child)`.
+Captures "the clingo grounder has materialized the one-hop closure of
+scope inheritance along the accessibility edges". Multi-hop `reachable`
+closure is discharged INSIDE the helper
+`runtime_pinned_activeInWorld_to_pointwise` by induction on the
+`reachable` chain — each `reachable.step` consumes one application of
+this pinned predicate plus the inductive hypothesis.
+
+Decidable on finite lists via `List.decidableBAll` +
+`List.decidableBEx` + `String.decEq`. No `Classical.dec*`, no new
+axiom. Enforced on the live snapshot by the Python strict gate
+`_check_runtime_activation_complete_pinned` in
+`tools/lean_audit/generate_report.py`. -/
+def runtimeActivationCompletePinned (s : Snapshot) : Prop :=
+  ∀ a ∈ s.grounded.activeInWorld,
+    ∀ e ∈ s.edges,
+      e.parent = a.world →
+      ∃ a' ∈ s.grounded.activeInWorld,
+        a'.rule = a.rule ∧ a'.world = e.child
+
+instance (s : Snapshot) : Decidable (runtimeActivationCompletePinned s) := by
+  unfold runtimeActivationCompletePinned
+  exact List.decidableBAll _ _
+
 end Mistaber.Bridge
