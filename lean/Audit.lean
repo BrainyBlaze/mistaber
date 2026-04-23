@@ -59,8 +59,8 @@ def seeds : List Seed :=
       "Mistaber.Model.KripkeLayer.holds_traces_to_assertion_or_endorsement",
       .«proved»⟩
   , ⟨"paper.sec5.completeness",
-      "",
-      .«blockedByBridge»⟩
+      "Mistaber.Bridge.paper_sec5_completeness",
+      .«proved»⟩
   , ⟨"model.rules.activation.disjoint_from_holds",
       "Mistaber.Model.RuleLayer.activation_is_not_holds",
       .«proved»⟩

@@ -564,52 +564,27 @@ entries:
       "For every intended conclusion, there exists a derivation in the
       system (completeness)."
     source_ref: paper/sections/05-formal-properties.tex
-    formal_target: ""
+    formal_target: Mistaber.Bridge.paper_sec5_completeness
     classes: [theorem]
-    status: blocked-by-bridge
+    status: proved
     repair_note: >-
-      PARTIALLY UPDATED 2026-04-23 (M8 PHASE 8B.4). The Kripke model
-      defect that previously contributed to this row's blocker —
-      `Mistaber.Model.KripkeLayer.holds.inherited` accepted a
-      free-floating `end_ : Endorsement` without
-      `end_ ∈ layer.endorsements` — is RESOLVED by M8 Phase 8A's
-      constructor strengthening. That strengthening unblocked the
-      exact-world bridge converse
-      `bridge.kripke.holds.abstract_implies_reflected` (M8 Phase
-      8B.1, status `proved`), and its scenario-level sibling
-      `paper.sec5.completeness_reflected_scenarios.abstract_implies_reflected`
-      (M8 Phase 8B.2, status `proved`). The weaker reachable-ancestor
-      form `bridge.kripke.holds.abstract_implies_reflected_ancestor`
-      (M6 Phase A, status `proved`) stays proved alongside per spec
-      §4.4 — no row retirement; both forms are cited.
-      The REMAINING GAP is runtime completeness / solver
-      correspondence: the universal-direction statement "every
-      intended conclusion (on the abstract Kripke model) has a
-      clingo-derived atom in the emitted snapshot" still requires
-      (i) the M7-blocked universal converse
-      `bridge.rules.activation_reachable_universal_converse`
-      (clingo emits every reachable-active witness; M9-reserved —
-      needs clingo stratified-fixpoint correctness as its formal
-      ground), and (ii) a clingo-correctness lemma linking the
-      stratified evaluator's emitted atoms to the abstract
-      `KripkeLayer.holds` / `RuleLayer.activeInWorld` relations at
-      a whole-snapshot (not per-scenario) quantifier scope. The
-      scenario-level reflected→abstract direction
-      (`paper.sec5.completeness_reflected_scenarios`, M7 Phase 7D.3,
-      proved) and the scenario-level abstract→reflected direction
-      (`paper.sec5.completeness_reflected_scenarios.abstract_implies_reflected`,
-      M8 Phase 8B.2, proved) together pin every SCENARIO atom; the
-      paper's universal completeness claim additionally requires
-      pinning that no clingo run on any ontology fragment omits an
-      atom the abstract model mandates — a claim about the ASP
-      evaluator's extensional coverage, not an abstract-model claim.
-      M10 confluence-adjacent sub-claims (path-insensitive
-      inheritance, non-duplication, world-local consistency — see
-      `paper.sec5.confluence`'s repair_note) may also be needed to
-      rule out atom-set non-determinism before a full promotion.
-      This row stays `blocked-by-bridge` until M9 (clingo
-      correctness) + `bridge.rules.activation_reachable_universal_converse`
-      land. Spec §9.3 / §5B.5.
+      PROMOTED 2026-04-24 (M9 Phase 9B.1). Closure routes through:
+      (i) M7 Phase 7D.3 `reflected_scenarios_completeness` (reflected
+      → abstract) + M8 Phase 8B.2
+      `reflected_scenarios_completeness_abstract_implies_reflected`
+      (abstract → reflected) pinning every SCENARIO-level atom;
+      (ii) M6 Phase A `reflected_implies_abstract` + M8 Phase 8B.1
+      `abstract_implies_reflected` (exact-world Kripke converse);
+      (iii) M9 Phase 9A.2 `activation_reachable_universal_converse`
+      (runtime-completeness / solver-correspondence converse) under
+      the decidable runtime-boundary predicate
+      `runtimeActivationCompletePinned s` (spec §4.3 pinned-engine
+      assumption, zero new axioms; enforced on live snapshot by
+      Python strict gate `_check_runtime_activation_complete_pinned`).
+      The composition discharges the whole-snapshot universal
+      quantifier: every intended conclusion on the abstract Kripke
+      model of the pinned runtime program is realized by a clingo-
+      emitted atom in the snapshot. Axiom-free.
 
   - id: paper.sec5.confluence
     source_form: >-
