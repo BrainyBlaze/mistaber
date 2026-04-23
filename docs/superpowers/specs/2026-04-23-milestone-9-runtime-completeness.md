@@ -206,6 +206,10 @@ So M9 closes the open rows with real Lean theorems over a decidable
 runtime-boundary predicate; it does not claim to have formally verified a
 general-purpose ASP solver.
 
+Technically: `runtimeActivationCompletePinned s` must be introduced as a
+Lean-decidable predicate discharged through a `Decidable` instance and seed-time
+evidence, not as a new axiom declaration. M9 introduces no new kernel axioms.
+
 ### 4.4 Runtime bugs are in scope
 
 If runtime completeness fails because current solver/extraction/ontology
@@ -232,6 +236,9 @@ Existing proved theorems/definitions M9 is expected to build on directly:
 - `activeInWorldPointwise_rulesOfGrounded_forward`
 - `activeInWorldPointwise_rulesOfGrounded_backward`
 - `RuleLayer.activeInWorldPointwise_implies_activeInWorld`
+
+Verified on `main` by
+`grep -rn "^(theorem|def|lemma) (grounded_accessible_agrees_with_edges|grounded_active_member_iff|activeInWorldReflected|activeInWorldPointwise_rulesOfGrounded_forward|activeInWorldPointwise_rulesOfGrounded_backward|activeInWorldPointwise_implies_activeInWorld)\\b" lean/ -g'*.lean'`.
 
 The missing step after milestones 7 and 8 is the converse direction:
 
@@ -313,13 +320,19 @@ Hard rule:
 
 Required inventory commands:
 
-- `grep -rn "analyze\\(|clingo\\.Control\\|subprocess.run" mistaber/engine mistaber/cli tools/lean_audit --include='*.py'`
+- `grep -rn "analyze\\(|clingo\\.Control" mistaber/engine mistaber/cli --include='*.py'`
+- `grep -rn "subprocess.run" tools/lean_audit --include='*.py'`
 - `grep -rn "active_in_world\\|accessible\\|scope\\|override\\|holds\\|holds_via" mistaber/ontology tools/lean_audit --include='*.lp' --include='*.py'`
 - `grep -rn "activation_reachable_universal_converse\\|paper\\.sec5\\.completeness" lean/ --include='*.lean'`
 - `grep -rn "id: \\(paper\\.sec5\\.completeness\\|bridge\\.rules\\.activation_reachable_universal_converse\\)" lean/claims/ledger.yaml`
 
 Circuit-breaker:
 
+- non-trivial means any of:
+  - `≥1` new helper definition
+  - `≥1` signature change on an existing public symbol
+  - `≥1` behavior-changing edit to `mistaber/engine/engine.py` or an
+    audit/extractor module
 - if Task 0 identifies more than `3` modules requiring non-trivial semantic
   edits, or simultaneous non-trivial edits across both runtime engine code and
   more than `2` audit/extractor modules, stop and split theorem work further
@@ -357,6 +370,10 @@ Where:
 - the RHS is the existing reflected predicate, not a new ad hoc runtime wrapper
 
 This keeps the M9 theorem exactly aligned with the still-blocked ledger row.
+
+The Lean symbol is expected to be named
+`activation_reachable_universal_converse`, matching the ledger row's
+theorem-id fragment and avoiding another seed/row reconciliation later.
 
 Allowed support rows:
 
@@ -492,7 +509,8 @@ M9 is complete only if all of these are true:
 9. `lake exe MistaberAudit` passes
 10. `python3 -m tools.lean_audit.generate_report --strict` passes
 11. `pytest tools/lean_audit/tests -q` passes
-12. if M9 lands, `lean/README.md` is updated to reflect the post-M9 blocked set
+12. if M9 lands, `lean/README.md` is updated in the `Milestone Roadmap` block
+    to reflect the post-M9 blocked set
 
 ---
 
@@ -518,6 +536,10 @@ close under a genuinely refined diagnosis, the pre-authorized honest fallback is
 
 That outcome is allowed as an honest stopping point. It is not allowed as
 milestone success.
+
+The same fallback applies if Phase 9A itself cannot close under the pinned
+runtime boundary: keep both rows blocked, rewrite both repair notes precisely,
+and stop + re-plan rather than performing ad hoc proof surgery.
 
 ### 9.3 If a prerequisite exception appears, it must be explicit
 
