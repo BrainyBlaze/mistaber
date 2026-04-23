@@ -747,3 +747,51 @@ def test_unsupported_atom_carries_scenario_and_class_context() -> None:
     assert u["predicate_class"] == "holds"
     assert u["raw"] == "garbled( )"
     assert u["reason"] == "grammar"
+
+
+# --- M7 Phase 7B: unresolved_safek_typed emission ----------------------------
+
+
+def test_unresolved_safek_typed_emits_4tuple() -> None:
+    """M7 Phase 7B (Task 7B.0): `unresolved_safek/4` raw atoms are
+    parsed into typed {world, action, subject, context} records and
+    emitted on the scenario's `unresolved_safek_typed` field. The
+    Lean bridge theorem `safek_no_permission_under_unresolved`
+    consumes this typed list directly via `List.decidableBAll`;
+    losing the emission silently would collapse the theorem's
+    extensional witness surface."""
+    r = _call(
+        unresolved_safek=["unresolved_safek(mechaber,achiila,mystery_food,ctx_normal)"],
+    )
+    assert r["unresolved_safek_typed"] == [
+        {
+            "world": "mechaber",
+            "action": "achiila",
+            "subject": "mystery_food",
+            "context": "ctx_normal",
+        }
+    ]
+
+
+def test_unresolved_safek_typed_grammar_violation_routes_to_unsupported() -> None:
+    """Malformed `unresolved_safek/*` atoms route to the scenario's
+    unsupported bucket with predicate_class `unresolved_safek` —
+    never silently dropped."""
+    r = _call(
+        unresolved_safek=[
+            "unresolved_safek(mechaber,achiila,mystery_food)",  # arity 3
+            "unresolved_safek(Mechaber,achiila,food,ctx)",  # uppercase ident
+        ],
+    )
+    assert r["unresolved_safek_typed"] == []
+    unsupported_kinds = {u["predicate_class"] for u in r["normalization_unsupported"]}
+    assert "unresolved_safek" in unsupported_kinds, (
+        f"expected 'unresolved_safek' to surface in unsupported; got: {unsupported_kinds}"
+    )
+
+
+def test_unresolved_safek_typed_empty_when_no_raw() -> None:
+    """No raw unresolved_safek atoms → empty typed list. This is the
+    common case for scenarios without safek uncertainty."""
+    r = _call()
+    assert r["unresolved_safek_typed"] == []
