@@ -777,3 +777,144 @@ def test_strict_gate_accepts_catalog_with_safek_and_derives() -> None:
     }
     errs = _check_catalog_nonvacuity(snapshot)
     assert errs == []
+
+
+# --- Milestone 6 Phase A: inherited `holds_via` parent + edge support -------
+
+
+def test_m6_inherited_holds_via_missing_parent_trips_strict_gate() -> None:
+    """Phase A gate (plan Task 1): a typed `holds_via` row with
+    `origin.kind = "inherited"` must have a parent support row at the
+    source world carrying the same predicate/args. This mirrors what
+    the Lean `holds.inherited` constructor requires (a previous `holds`
+    judgment at the source world) and lets the Lean inherited-soundness
+    theorem discharge its obligation without an existential."""
+    from tools.lean_audit.generate_report import (
+        _check_inherited_holds_via_parent_support,
+    )
+
+    snapshot = {
+        "edges": [{"child": "rema", "parent": "mechaber"}],
+        "scenarios": [
+            {
+                "id": "test-inherited-no-parent",
+                "holds_via_typed": [
+                    {
+                        "origin": {"kind": "inherited", "world": "mechaber"},
+                        "predicate": "issur",
+                        "args": ["achiila", "m1", "d_oraita"],
+                        "world": "rema",
+                    }
+                ],
+            }
+        ],
+    }
+    errs = _check_inherited_holds_via_parent_support(snapshot)
+    assert errs, f"expected a parent-support violation; got: {errs}"
+    assert any("test-inherited-no-parent" in e for e in errs)
+    assert any("no parent support row" in e for e in errs)
+
+
+def test_m6_inherited_holds_via_with_parent_and_edge_passes() -> None:
+    """Mirror: a scenario where every inherited row has a parent row
+    AND the (source_world, child_world) edge is in `snapshot.edges`
+    passes the Phase A gate."""
+    from tools.lean_audit.generate_report import (
+        _check_inherited_holds_via_parent_support,
+    )
+
+    snapshot = {
+        "edges": [{"child": "rema", "parent": "mechaber"}],
+        "scenarios": [
+            {
+                "id": "test-inherited-clean",
+                "holds_via_typed": [
+                    {
+                        "origin": {"kind": "asserted"},
+                        "predicate": "issur",
+                        "args": ["achiila"],
+                        "world": "mechaber",
+                    },
+                    {
+                        "origin": {"kind": "inherited", "world": "mechaber"},
+                        "predicate": "issur",
+                        "args": ["achiila"],
+                        "world": "rema",
+                    },
+                ],
+            }
+        ],
+    }
+    errs = _check_inherited_holds_via_parent_support(snapshot)
+    assert errs == [], f"clean parent+edge scenario must pass; got: {errs}"
+
+
+def test_m6_inherited_holds_via_missing_edge_trips_strict_gate() -> None:
+    """Plan deviation (surfaced to caller): even when a parent row
+    exists, the inherited row is insufficient support for the Lean
+    `holds.inherited` constructor unless the `(source → child)` edge
+    is present in the snapshot's edge set. Phase A strengthens the
+    gate to require edge presence too; the Lean `inheritedParentSupport`
+    relation (Task 3) mirrors this by demanding an `AccEdge` in
+    `(ofSnapshot s).edges`."""
+    from tools.lean_audit.generate_report import (
+        _check_inherited_holds_via_parent_support,
+    )
+
+    snapshot = {
+        "edges": [{"child": "rema", "parent": "base"}],  # wrong parent edge
+        "scenarios": [
+            {
+                "id": "test-inherited-no-edge",
+                "holds_via_typed": [
+                    {
+                        "origin": {"kind": "asserted"},
+                        "predicate": "issur",
+                        "args": ["achiila"],
+                        "world": "mechaber",
+                    },
+                    {
+                        "origin": {"kind": "inherited", "world": "mechaber"},
+                        "predicate": "issur",
+                        "args": ["achiila"],
+                        "world": "rema",
+                    },
+                ],
+            }
+        ],
+    }
+    errs = _check_inherited_holds_via_parent_support(snapshot)
+    assert errs, f"expected an edge-support violation; got: {errs}"
+    assert any("no edge" in e for e in errs)
+
+
+def test_m6_inherited_gate_is_wired_into_cross_reference() -> None:
+    """The inherited-support helper must be invoked by
+    `_check_cross_reference` so strict mode catches the violation."""
+    snapshot = {
+        "unsupported": [],
+        "level_assignment": [],
+        "edges": [],
+        "scenarios": [
+            _m4_scenario_template(
+                id="yd-87-1-pos-mechaber",
+                normalization_counts={
+                    "holds": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "holds_via": {"raw": 1, "typed": 1, "unsupported": 0},
+                    "derives": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+                },
+                holds_via_typed=[
+                    {
+                        "origin": {"kind": "inherited", "world": "gra"},
+                        "predicate": "issur",
+                        "args": ["achiila"],
+                        "world": "ashk_ah",
+                    }
+                ],
+            )
+        ],
+    }
+    errs = _check_cross_reference([], [], snapshot)
+    violations = [e for e in errs if "inherited holds_via support violation" in e]
+    assert violations, f"expected wired-in inherited-support violation; got: {errs}"
