@@ -190,6 +190,97 @@ def _check_supported_fragment_activation(snapshot: dict[str, Any]) -> list[str]:
     return errs
 
 
+def _check_derives_witness_honest(snapshot: dict[str, Any]) -> list[str]:
+    """M7 Phase 7A Task 7A.5: strict-gate mirror for
+    `Snapshot.derivesHonestAll` + the per-atom
+    `activeInWorldReflected` hypothesis on the universal arm.
+
+    `paper.sec5.soundness.derives_has_active_rule` is proved at
+    `Mistaber.Bridge.paper_derives_has_active_rule` under two
+    decidable hypotheses. This gate enforces them on the live
+    snapshot so the Lean theorem's extensional content cannot
+    silently regress.
+
+    Checks (mirrors `RDerivesAtom.witnessHonest` two-arm enumeration):
+      (1) every derives row's `body_witness.kind` is one of
+          `"safek_doraita_chumra"` or `"active_rule_conditions"`
+          — the M6 `"absent"` placeholder is REJECTED post-M7.
+      (2) `"safek_doraita_chumra"` arm: `predicate = "forbidden"`
+          (same content as the M6 `_check_safek_doraita_forbidden`
+          gate; this gate re-states it in the universal-honesty
+          vocabulary for cross-reference).
+      (3) `"active_rule_conditions"` arm: `conditions_met_flag = True`
+          AND `(rule, world)` membership in
+          `grounded.atoms.active_in_world` (the
+          `activeInWorldReflected` hypothesis).
+
+    Vacuity on today's catalog: safek arm fires on the one pinned
+    `yd-87-4-pos-safek-mechaber` scenario; the active-rule arm has
+    no live extensional content because `rule_conditions_met/1` is
+    consumer-only in the current ontology. The gate does NOT
+    require a ≥1 non-vacuity clause on the active-rule arm —
+    adding one would force synthetic corpus extensions outside M7
+    Phase 7A scope. The gate FIRES if any future catalog emits a
+    row that violates the shape invariant.
+    """
+    errs: list[str] = []
+    grounded = snapshot.get("grounded") or {}
+    g_atoms = grounded.get("atoms") or {}
+    active_rows = g_atoms.get("active_in_world") or []
+    active_set = {(str(a.get("R", "")), str(a.get("W", ""))) for a in active_rows}
+    for sc in snapshot.get("scenarios") or []:
+        sid = sc.get("id", "")
+        for d in sc.get("derives_typed") or []:
+            bw = d.get("body_witness") or {}
+            kind = bw.get("kind", "")
+            if kind == "safek_doraita_chumra":
+                pred = str(d.get("predicate", ""))
+                if pred != "forbidden":
+                    errs.append(
+                        f"derives witness-honesty violation (safek arm) "
+                        f"on scenario '{sid}': body_witness.kind = "
+                        f"'safek_doraita_chumra' has predicate={pred!r}, "
+                        f"expected 'forbidden'. The Lean theorem "
+                        f"`paper.sec5.soundness.derives_has_active_rule` "
+                        f"requires `Snapshot.derivesHonestAll`."
+                    )
+            elif kind == "active_rule_conditions":
+                flag = bw.get("conditions_met_flag")
+                if flag is not True:
+                    errs.append(
+                        f"derives witness-honesty violation "
+                        f"(conditions-met flag violation) on scenario "
+                        f"'{sid}': body_witness.kind = "
+                        f"'active_rule_conditions' has "
+                        f"conditions_met_flag={flag!r}, expected True. "
+                        f"The extractor must never emit this arm with "
+                        f"a false flag — route to "
+                        f"`no-active-rule-witness` unsupported instead."
+                    )
+                    continue
+                wr = str(bw.get("rule", ""))
+                w = str(bw.get("world", ""))
+                if (wr, w) not in active_set:
+                    errs.append(
+                        f"derives witness-honesty violation "
+                        f"(missing active_in_world membership) on scenario "
+                        f"'{sid}': body_witness rule={wr!r} world={w!r} "
+                        f"is not in `grounded.atoms.active_in_world`. "
+                        f"The Lean theorem's `activeInWorldReflected` "
+                        f"hypothesis is unsatisfiable for this row."
+                    )
+            else:
+                errs.append(
+                    f"derives witness-honesty violation (unknown kind) "
+                    f"on scenario '{sid}': body_witness.kind={kind!r} "
+                    f"is not one of "
+                    f"{{'safek_doraita_chumra', 'active_rule_conditions'}}. "
+                    f"The M6 '.absent' placeholder is retired in M7 "
+                    f"Phase 7A."
+                )
+    return errs
+
+
 def _check_safek_doraita_forbidden(snapshot: dict[str, Any]) -> list[str]:
     """Milestone 6 Task 11 (closeout follow-up): strict gate for the
     safek honesty invariant.
@@ -513,6 +604,14 @@ def _check_cross_reference(
         # "heter"), AND the catalog must carry ≥1 such row so the
         # extensional theorem has a non-vacuous witness.
         errs.extend(_check_safek_doraita_forbidden(snapshot))
+
+        # (4h) M7 Phase 7A Task 7A.5: universal derives-honesty gate.
+        # Mirrors `Snapshot.derivesHonestAll` + the per-atom
+        # `activeInWorldReflected` hypothesis on
+        # `paper.sec5.soundness.derives_has_active_rule`. Two-arm
+        # enumeration on body_witness.kind, matching the Lean
+        # `RDerivesAtom.witnessHonest` predicate exactly.
+        errs.extend(_check_derives_witness_honest(snapshot))
 
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #
