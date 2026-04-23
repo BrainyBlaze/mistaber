@@ -94,6 +94,9 @@ def seeds : List Seed :=
   , ⟨"bridge.kripke.holds.abstract_implies_reflected_ancestor",
       "Mistaber.Bridge.abstract_implies_reflected_ancestor",
       .«proved»⟩
+  , ⟨"bridge.kripke.holds.abstract_implies_reflected",
+      "Mistaber.Bridge.abstract_implies_reflected",
+      .«proved»⟩
   , ⟨"bridge.derives.witness_rule_scoped_in_snapshot",
       "Mistaber.Bridge.derives_witness_rule_scoped_in_snapshot",
       .«proved»⟩
@@ -157,6 +160,9 @@ def seeds : List Seed :=
       .«proved»⟩
   , ⟨"paper.sec5.completeness_reflected_scenarios",
       "Mistaber.Bridge.reflected_scenarios_completeness",
+      .«proved»⟩
+  , ⟨"paper.sec5.completeness_reflected_scenarios.abstract_implies_reflected",
+      "Mistaber.Bridge.reflected_scenarios_completeness_abstract_implies_reflected",
       .«proved»⟩
   , ⟨"bridge.safek.no_permission_under_unresolved_reflected",
       "Mistaber.Bridge.safek_no_permission_under_unresolved",
