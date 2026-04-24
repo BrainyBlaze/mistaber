@@ -2171,3 +2171,65 @@ def test_m10a2_path_insensitive_inheritance_vacuous_empty_scenarios() -> None:
     assert _check_path_insensitive_inheritance({}) == []
     scenario = _m4_scenario_template(id="empty-scenario", holds_typed=[], holds_via_typed=[])
     assert _check_path_insensitive_inheritance({"scenarios": [scenario]}) == []
+
+
+# --- M11 Phase 11A.0: typed-atoms-roundtrip-faithful gate ---------------------
+
+
+def test_m11a0_typed_atoms_roundtrip_faithful_happy_path_on_live_snapshot() -> None:
+    """On the live repo snapshot, every scenario's `normalization_counts`
+    satisfies `raw == typed` AND `unsupported == 0` per predicate class.
+    The gate must return an empty error list."""
+    import json
+    from pathlib import Path
+
+    from tools.lean_audit.generate_report import _check_typed_atoms_roundtrip_faithful
+
+    snapshot_path = Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
+    snapshot = json.loads(snapshot_path.read_text())
+    errs = _check_typed_atoms_roundtrip_faithful(snapshot)
+    assert errs == [], f"expected empty but got: {errs}"
+
+
+def test_m11a0_typed_atoms_roundtrip_faithful_detects_raw_typed_mismatch() -> None:
+    """A scenario whose `normalization_counts` has raw != typed must
+    trip the gate with a message naming the scenario id and predicate
+    class — silent atom loss between raw parsing and typed
+    normalization."""
+    from tools.lean_audit.generate_report import _check_typed_atoms_roundtrip_faithful
+
+    snapshot = {
+        "scenarios": [
+            {
+                "id": "sc_bad",
+                "normalization_counts": {
+                    "holds": {"raw": 10, "typed": 8, "unsupported": 0},
+                },
+            },
+        ],
+    }
+    errs = _check_typed_atoms_roundtrip_faithful(snapshot)
+    assert len(errs) == 1, f"expected 1 error, got {len(errs)}: {errs}"
+    assert "sc_bad" in errs[0]
+    assert "holds" in errs[0]
+
+
+def test_m11a0_typed_atoms_roundtrip_faithful_detects_unsupported_nonzero() -> None:
+    """A non-empty `unsupported` bucket must trip the gate — the typed
+    grammar should accept every raw atom on the pinned catalog."""
+    from tools.lean_audit.generate_report import _check_typed_atoms_roundtrip_faithful
+
+    snapshot = {
+        "scenarios": [
+            {
+                "id": "sc_unsupp",
+                "normalization_counts": {
+                    "safek": {"raw": 5, "typed": 5, "unsupported": 2},
+                },
+            },
+        ],
+    }
+    errs = _check_typed_atoms_roundtrip_faithful(snapshot)
+    assert len(errs) == 1, f"expected 1 error, got {len(errs)}: {errs}"
+    assert "sc_unsupp" in errs[0]
+    assert "safek" in errs[0]

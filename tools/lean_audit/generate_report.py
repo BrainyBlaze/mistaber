@@ -970,6 +970,146 @@ def _check_inherited_holds_via_parent_support(snapshot: dict[str, Any]) -> list[
     return errs
 
 
+def _check_typed_atoms_roundtrip_faithful(snapshot: dict[str, Any]) -> list[str]:
+    """M11 Phase 11A.0: strict-gate mirror for
+    `bridge.scenarios.typed_atoms_roundtrip_faithful`.
+
+    Verifies per-scenario typed-atom normalization on the live
+    snapshot: for each scenario, for each predicate class
+    {holds, holds_via, derives, safek}, the `normalization_counts`
+    must report `raw == typed` (no silent atom loss) AND
+    `unsupported == 0` (no rejected atoms in the bucket).
+
+    The row's content lives at the Python grammar boundary per
+    spec §4.3 + M5 decision — raw atom strings stay out of the
+    Lean snapshot schema. This gate enforces the extractor-contract
+    on every audit run.
+    """
+    errs: list[str] = []
+    scenarios = snapshot.get("scenarios") or []
+    for sc in scenarios:
+        sid = sc.get("id", "<unknown>")
+        nc = sc.get("normalization_counts") or {}
+        for pred_class, breakdown in nc.items():
+            if not isinstance(breakdown, dict):
+                continue
+            raw = int(breakdown.get("raw", 0))
+            typed = int(breakdown.get("typed", 0))
+            unsupported = int(breakdown.get("unsupported", 0))
+            if raw != typed:
+                errs.append(
+                    f"typed_atoms_roundtrip_faithful violation in "
+                    f"scenario {sid!r}: predicate class "
+                    f"{pred_class!r} has raw={raw} != typed={typed}. "
+                    f"Silent atom loss between raw parsing and typed "
+                    f"normalization."
+                )
+            if unsupported > 0:
+                errs.append(
+                    f"typed_atoms_roundtrip_faithful violation in "
+                    f"scenario {sid!r}: predicate class "
+                    f"{pred_class!r} has unsupported={unsupported}. "
+                    f"The typed-atom grammar should accept every raw "
+                    f"atom on the pinned catalog; non-empty bucket "
+                    f"signals grammar gap or unsupported raw atom."
+                )
+    return errs
+
+
+def _check_priorities_grounded_output_reflected(snapshot: dict[str, Any]) -> list[str]:
+    """M11 Phase 11A.1: grounded-output reflection contract for
+    `mistaber/ontology/engine/priorities.lp`.
+
+    `priorities.lp` defines `active_in_world/2`, `override/3`, and
+    scope/override resolution via ASP rules. Per spec §4.4, the
+    source file stays rule-shaped; the audit surface is the
+    evaluated output reflected into `snapshot.grounded.atoms`.
+
+    This gate verifies the snapshot carries each expected grounded
+    channel as a non-None list. Emptiness is not an error;
+    missing-key is — it signals the extractor never ran grounded
+    reflection for this family.
+    """
+    errs: list[str] = []
+    grounded = (snapshot.get("grounded") or {}).get("atoms") or {}
+    required_channels = ("active_in_world", "override", "overridden", "scope")
+    for channel in required_channels:
+        if channel not in grounded:
+            errs.append(
+                f"priorities_grounded_output_reflected violation: "
+                f"`snapshot.grounded.atoms` lacks the {channel!r} "
+                f"channel. The extractor must reflect the evaluated "
+                f"output of `priorities.lp` into this channel."
+            )
+    return errs
+
+
+def _check_kripke_rules_grounded_output_reflected(snapshot: dict[str, Any]) -> list[str]:
+    """M11 Phase 11A.2: grounded-output reflection contract for
+    `mistaber/ontology/worlds/kripke_rules.lp`.
+
+    `kripke_rules.lp` emits `holds/2`, `holds_via/3`,
+    `holding_strength/3`, `inheritance_source/3`, `overridden/2`
+    via ASP rules. Per spec §4.4, the source file stays rule-shaped;
+    the audit surface is the evaluated output reflected into
+    scenario-typed lists at `scenarios[*].holds_typed` and
+    `scenarios[*].holds_via_typed`.
+
+    This gate verifies every scenario carries the scenario-typed
+    holds/holds_via channels. Emptiness allowed (error scenarios);
+    missing-key is the violation.
+    """
+    errs: list[str] = []
+    scenarios = snapshot.get("scenarios") or []
+    required_keys = ("holds_typed", "holds_via_typed")
+    for sc in scenarios:
+        sid = sc.get("id", "<unknown>")
+        for key in required_keys:
+            if key not in sc:
+                errs.append(
+                    f"kripke_rules_grounded_output_reflected violation: "
+                    f"scenario {sid!r} lacks the {key!r} field. The "
+                    f"extractor must reflect the evaluated output of "
+                    f"`kripke_rules.lp` into this scenario-typed channel."
+                )
+    return errs
+
+
+def _check_safek_grounded_output_reflected(snapshot: dict[str, Any]) -> list[str]:
+    """M11 Phase 11A.3: grounded-output reflection contract for
+    `mistaber/ontology/engine/safek.lp`.
+
+    `safek.lp` defines safek propagation and sfek_sfeika rules.
+    Per spec §4.4, the source file stays rule-shaped; the audit
+    surface is the evaluated output reflected into scenario-typed
+    lists: `safek_typed`, `unresolved_safek_typed`,
+    `madrega_of_safek`, `rule_conditions_met`.
+
+    This gate verifies every scenario carries the scenario-typed
+    safek-family channels. Emptiness allowed; missing-key is the
+    violation.
+    """
+    errs: list[str] = []
+    scenarios = snapshot.get("scenarios") or []
+    required_keys = (
+        "safek_typed",
+        "unresolved_safek_typed",
+        "madrega_of_safek",
+        "rule_conditions_met",
+    )
+    for sc in scenarios:
+        sid = sc.get("id", "<unknown>")
+        for key in required_keys:
+            if key not in sc:
+                errs.append(
+                    f"safek_grounded_output_reflected violation: "
+                    f"scenario {sid!r} lacks the {key!r} field. The "
+                    f"extractor must reflect the evaluated output of "
+                    f"`safek.lp` into this scenario-typed channel."
+                )
+    return errs
+
+
 def _check_cross_reference(
     ledger: list[dict[str, Any]],
     lean_rows: list[dict[str, Any]],
@@ -1244,6 +1384,14 @@ def _check_cross_reference(
         # level REFLECTED→ABSTRACT; the abstract→reflected universal
         # direction stays blocked under `paper.sec5.completeness`).
         errs.extend(_check_holds_covered_by_holds_via(snapshot))
+
+        # (4m) M11 Phase 11A.0: typed-atoms-roundtrip-faithful gate.
+        # Mirrors the extractor-contract row
+        # `bridge.scenarios.typed_atoms_roundtrip_faithful`. Per
+        # spec §4.3 + M5 decision, raw atom strings stay out of
+        # Lean; the invariant is enforced at the Python grammar
+        # boundary via per-scenario `normalization_counts`.
+        errs.extend(_check_typed_atoms_roundtrip_faithful(snapshot))
 
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #
