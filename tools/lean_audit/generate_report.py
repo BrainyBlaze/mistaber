@@ -1409,6 +1409,14 @@ def _check_cross_reference(
         # `holds_via_typed`.
         errs.extend(_check_kripke_rules_grounded_output_reflected(snapshot))
 
+        # (4p) M11 Phase 11A.3: safek grounded-output reflection
+        # gate. Mirrors the row
+        # `artifact.safek.rule_shape_not_fact`. Per spec §4.4,
+        # `safek.lp` stays rule-shaped; the audit surface is
+        # scenario-typed `safek_typed` + `unresolved_safek_typed`
+        # and plain lists `madrega_of_safek` + `rule_conditions_met`.
+        errs.extend(_check_safek_grounded_output_reflected(snapshot))
+
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #
     # Review 2026-04-21 step 4 follow-up (Finding 1): the Lean theorem

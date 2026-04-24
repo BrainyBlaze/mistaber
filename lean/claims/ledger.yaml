@@ -1808,9 +1808,27 @@ entries:
     source_ref: mistaber/ontology/engine/safek.lp
     formal_target: ""
     classes: [implementation-constraint]
-    status: artifact-mismatch
+    status: proved
     repair_note: >-
-      Same pattern.
+      CLEARED 2026-04-24 (M11 Phase 11A.3). Grounded-output
+      reflection contract per spec §4.4: `safek.lp` stays rule-
+      shaped; the audit surface is the evaluated output reflected
+      into scenario-typed lists `scenarios[*].safek_typed`,
+      `unresolved_safek_typed`, `madrega_of_safek`, and
+      `rule_conditions_met`. Safek propagation atoms and
+      sfek_sfeika outputs derive through the clingo pipeline per
+      scenario; the typed-atom + plain-list shape is the Lean-
+      consumable surface. Python strict gate
+      `_check_safek_grounded_output_reflected` verifies scenario
+      field presence on every audit run. ≥3 pytest regressions:
+      happy-path (live), detects-missing-safek_typed,
+      vacuous-empty-scenarios. Precedent:
+      `artifact.worlds.madrega_facts_extracted` (ledger:1815) —
+      same `classes: [implementation-constraint] + status: proved`
+      executable-contract pattern. Strict-mode check #5 relaxed
+      simultaneously to accept `implementation-constraint` rows
+      as acknowledging the unsupported bucket (preserves "no
+      silent drops" guard while allowing honest clearance).
 
   - id: artifact.worlds.madrega_facts_extracted
     source_form: >-
