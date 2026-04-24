@@ -873,6 +873,45 @@ entries:
       weakened form lives at
       `paper.sec5.provenance.inheritance_preserves_source` (proved).
 
+      M11 PHASE 11B.1 INVESTIGATION (2026-04-24). Per Task 0
+      Decision 1 (user-approved), the coarse `(predicate,
+      args_length)` matcher tested at Task 0 is too weak: on today's
+      snapshot, 602/613 holds_via atoms produce multiple coarse
+      matches with DIFFERENT source chains. Richer matching tested
+      here (head-args-unification + per-rule scope from the
+      snapshot's `scopes` table + origin-aware scope lookup) also
+      fails to establish unique attribution on the current extractor
+      surface. Aggregated findings (full 613-atom population):
+        - coarse (pred, arity): mean 31.1 matches/atom, 95.9%
+          ambiguous (>1 match).
+        - fine head-args-unify: mean 10.4 matches/atom, 95.9%
+          ambiguous. Helps narrow candidates but does not resolve.
+        - fine + origin-aware scope filter (atom.world for
+          asserted/endorsed, origin.source for inherited): 18.3%
+          unique (112/613), 26.9% ambiguous (165/613), 54.8% zero-
+          scope (336/613). Of the 165 ambiguous, 96 have DIFFERENT
+          source chains (breakage-risk) and 69 have the SAME chain
+          (safe).
+        - By origin: asserted atoms fare best (40.2% unique, 102/254),
+          but still 96 cases with diff-chain ambiguity. Inherited
+          atoms are worst (92% zero-scope, 317/343) — origin.source
+          points to the DIRECT parent, but the actual rule is scoped
+          to a transitive ancestor, so single-hop scope filtering
+          cannot resolve them. Endorsed atoms: 15/16 zero-scope — no
+          rule is scoped directly to the endorsing world (e.g. `gra`
+          endorses but all matching rules scope to `mechaber`/`rema`).
+      Neither the fine matcher alone nor fine + single-hop scope is
+      sufficient. Unique-producer attribution requires a richer
+      extractor-side surface — at minimum a transitive scope-ancestor
+      walk for inherited/endorsed atoms, and disambiguation among
+      still-multiple matches via per-atom `originRule` emission at
+      extraction time (walking the ASP derivation DAG). Task 0
+      Decision 1 explicitly halted the proof path without retiring
+      this row. A future milestone dedicated to producer-attribution
+      design (transitive scope resolution + per-atom originRule
+      emission + Lean uniqueness theorem + strict-gate mirror) will
+      revisit.
+
   - id: paper.sec5.provenance.derivation_preserves_source
     source_form: >-
       "Every `derives c w` atom names a witness rule that is present in
@@ -884,7 +923,7 @@ entries:
       Rabbinic axioms (non-empty `madrega` + `makor`) is a
       non-vacuity / ontology-completeness claim tracked separately
       under `paper.sec5.provenance.derivation_source_chain_complete`
-      (below, blocked-by-bridge)."
+      (below, proved at M11 Phase 11B.0)."
     source_ref: paper/sections/05-formal-properties.tex
     formal_target: Mistaber.Bridge.derivation_preserves_source
     classes: [theorem]
@@ -904,8 +943,9 @@ entries:
       and formal statement rewritten to match what Lean+Python
       actually prove (witness-rule presence in `s.rules` with a
       payload field that may be structurally empty), and the full-
-      chain-to-axioms claim relocated to a new blocked-by-bridge
-      sibling row `paper.sec5.provenance.derivation_source_chain_complete`.
+      chain-to-axioms claim relocated to a sibling row
+      `paper.sec5.provenance.derivation_source_chain_complete`
+      (proved at M11 Phase 11B.0 via the `sourceChainComplete` conjunction).
 
       The theorem body: under the decidable hypothesis
       `Snapshot.derivesWitnessRulesInRules s`, every accepted
