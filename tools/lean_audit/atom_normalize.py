@@ -50,6 +50,19 @@ _HOLDS_VIA_RE = re.compile(
     rf"(?P<world>{_IDENT})\)$"
 )
 
+# M12 Phase 12B.1: runtime provenance companion atom.
+# `holds_via_rule(Origin, Prop, World, ImmediateRule, SourceRule)` where
+# ImmediateRule and SourceRule are bare identifiers (rule-id terms).
+# Emitted by `mistaber/dsl/worlds/kripke_rules.hll` producer rules.
+_HOLDS_VIA_RULE_RE = re.compile(
+    rf"^holds_via_rule\("
+    rf"(?P<origin>asserted|endorsed|inherited\((?P<inh_world>{_IDENT})\)),"
+    rf"(?P<head>{_IDENT})(?:\((?P<args>{_ARG}(?:,{_ARG})*)\))?,"
+    rf"(?P<world>{_IDENT}),"
+    rf"(?P<immediate_rule>{_IDENT}),"
+    rf"(?P<source_rule>{_IDENT})\)$"
+)
+
 _DERIVES_RE = re.compile(
     rf"^derives\((?P<world>{_IDENT}),"
     rf"(?P<head>{_IDENT})(?:\((?P<args>{_ARG}(?:,{_ARG})*)\))?\)$"
@@ -172,6 +185,53 @@ def _normalize_holds_via(raw: str) -> dict | None:
         "predicate": m.group("head"),
         "args": _split_args(m.group("args")),
         "world": m.group("world"),
+    }
+
+
+def _origin_key(origin: dict) -> tuple[str, str]:
+    """Hashable origin key for matching holds_via_typed ↔ holds_via_rule atoms.
+
+    Mirrors `_normalize_holds_via`'s origin dict shape:
+      - ``{"kind": "asserted"}`` → ``("asserted", "")``
+      - ``{"kind": "endorsed"}`` → ``("endorsed", "")``
+      - ``{"kind": "inherited", "world": W}`` → ``("inherited", W)``
+    """
+    kind = origin.get("kind", "")
+    if kind == "inherited":
+        return ("inherited", str(origin.get("world", "")))
+    return (kind, "")
+
+
+def _parse_holds_via_rule(raw: str) -> dict | None:
+    """Parse a `holds_via_rule/5` companion atom into its keyed shape.
+
+    M12 Phase 12B.1: emitted by `mistaber/dsl/worlds/kripke_rules.hll`
+    producer rules alongside every `holds_via/3` atom. Provides runtime
+    provenance attribution for the Lean audit spine (spec §3.3).
+
+    Returns ``None`` on grammar failure (caller decides whether to track
+    as unsupported; the current implementation tolerates silent skip
+    because `holds_via_rule` is an attribution augmentation — if we fail
+    to parse one, the paired `holds_via_typed` row simply gets empty
+    rule strings, which the Lean side handles without crashing).
+    """
+    m = _HOLDS_VIA_RULE_RE.match(raw)
+    if m is None:
+        return None
+    origin_label = m.group("origin")
+    if origin_label == "asserted":
+        origin: dict[str, str] = {"kind": "asserted"}
+    elif origin_label == "endorsed":
+        origin = {"kind": "endorsed"}
+    else:
+        origin = {"kind": "inherited", "world": m.group("inh_world")}
+    return {
+        "origin": origin,
+        "predicate": m.group("head"),
+        "args": _split_args(m.group("args")),
+        "world": m.group("world"),
+        "immediate_rule": m.group("immediate_rule"),
+        "source_rule": m.group("source_rule"),
     }
 
 
@@ -425,6 +485,7 @@ def normalize_scenario(
     raw_unresolved_safek: Iterable[str] = (),
     raw_active_in_world: Iterable[str] = (),
     raw_rule_conditions_met: Iterable[str] = (),
+    raw_holds_via_rule: Iterable[str] = (),
 ) -> dict:
     """Normalize one scenario's atom lists into the typed + counts shape.
 
@@ -576,6 +637,22 @@ def normalize_scenario(
         else:
             holds_typed.append(row)
 
+    # M12 Phase 12B.1: build a (origin_key, predicate, args_tuple, world)
+    # index of holds_via_rule/5 companion atoms so each holds_via_typed
+    # row can be decorated with its immediate_rule + source_rule.
+    hv_rule_index: dict[tuple[tuple[str, str], str, tuple[str, ...], str], tuple[str, str]] = {}
+    for raw in raw_holds_via_rule:
+        parsed = _parse_holds_via_rule(raw)
+        if parsed is None:
+            continue
+        key = (
+            _origin_key(parsed["origin"]),
+            parsed["predicate"],
+            tuple(parsed["args"]),
+            parsed["world"],
+        )
+        hv_rule_index[key] = (parsed["immediate_rule"], parsed["source_rule"])
+
     for raw in raw_holds_via_list:
         row = _normalize_holds_via(raw)
         if row is None:
@@ -589,6 +666,19 @@ def normalize_scenario(
                 )
             )
         else:
+            # Attach runtime provenance attribution if a companion atom
+            # is present. Empty strings are reserved for the (hopefully
+            # unreachable) case where the kripke_rules producer failed
+            # to emit a pairing — Lean consumers treat empty as absent.
+            key = (
+                _origin_key(row["origin"]),
+                row["predicate"],
+                tuple(row["args"]),
+                row["world"],
+            )
+            immediate, source = hv_rule_index.get(key, ("", ""))
+            row["immediate_rule"] = immediate
+            row["source_rule"] = source
             holds_via_typed.append(row)
 
     for raw in raw_derives_list:
