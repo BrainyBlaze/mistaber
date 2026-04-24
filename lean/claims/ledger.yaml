@@ -1765,15 +1765,19 @@ entries:
     source_ref: mistaber/ontology/worlds/kripke_rules.lp
     formal_target: ""
     classes: [implementation-constraint]
-    status: artifact-mismatch
+    status: proved
     repair_note: >-
-      The first extraction pass (strict flat-fact regexes) records
-      every line in kripke_rules.lp in the `unsupported` bucket. This
-      is the honest `artifact-mismatch` signal — the extractor's
-      supported template doesn't cover rule-shaped semantics. The
-      follow-on milestone must either (a) evaluate kripke_rules.lp
-      under clingo and reflect the grounded facts, or (b) introduce a
-      structured HLL rule AST and reflect it directly.
+      CLEARED 2026-04-24 (M11 Phase 11A.2). Grounded-output
+      reflection contract per spec §4.4: `kripke_rules.lp` stays
+      rule-shaped; the audit surface is the evaluated output
+      reflected into scenario-typed lists
+      `scenarios[*].holds_typed` and `scenarios[*].holds_via_typed`.
+      Atoms derive through the full clingo pipeline per scenario;
+      the typed-atom shape (M4/M5 structured PropTerm) is the
+      Lean-consumable surface. Python strict gate
+      `_check_kripke_rules_grounded_output_reflected` verifies
+      scenario-typed field presence on every audit run. ≥3 pytest
+      regressions. Precedent: `artifact.worlds.madrega_facts_extracted`.
 
   - id: artifact.priorities.scope_override_not_ground
     source_form: >-

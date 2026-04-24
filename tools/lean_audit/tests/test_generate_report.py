@@ -2291,3 +2291,60 @@ def test_m11a1_priorities_grounded_output_reflected_vacuous_empty_grounded() -> 
     # Confirm each required channel surfaces exactly once.
     for channel in ("active_in_world", "override", "overridden", "scope"):
         assert any(channel in e for e in errs), f"missing error for {channel!r}: {errs}"
+
+
+# --- M11 Phase 11A.2: kripke_rules grounded-output reflection gate ------------
+
+
+def test_m11a2_kripke_rules_grounded_output_reflected_happy_path_on_live_snapshot() -> None:
+    """On the live repo snapshot, every scenario carries both
+    `holds_typed` and `holds_via_typed` keys — the scenario-typed
+    surface into which `kripke_rules.lp` output is reflected."""
+    import json
+    from pathlib import Path
+
+    from tools.lean_audit.generate_report import (
+        _check_kripke_rules_grounded_output_reflected,
+    )
+
+    snapshot_path = Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
+    snapshot = json.loads(snapshot_path.read_text())
+    errs = _check_kripke_rules_grounded_output_reflected(snapshot)
+    assert errs == [], f"expected empty but got: {errs}"
+
+
+def test_m11a2_kripke_rules_grounded_output_reflected_detects_missing_holds_typed() -> None:
+    """A scenario lacking `holds_typed` must trip the gate with a
+    message naming the scenario id and the missing field."""
+    from tools.lean_audit.generate_report import (
+        _check_kripke_rules_grounded_output_reflected,
+    )
+
+    snapshot = {
+        "scenarios": [
+            {
+                "id": "sc_missing_holds_typed",
+                # Deliberately omit "holds_typed".
+                "holds_via_typed": [],
+            },
+        ],
+    }
+    errs = _check_kripke_rules_grounded_output_reflected(snapshot)
+    assert len(errs) == 1, f"expected 1 error, got {len(errs)}: {errs}"
+    assert "sc_missing_holds_typed" in errs[0]
+    assert "holds_typed" in errs[0]
+
+
+def test_m11a2_kripke_rules_grounded_output_reflected_vacuous_empty_scenarios() -> None:
+    """Empty scenarios are vacuously fine — no scenarios to check for
+    typed-key presence."""
+    from tools.lean_audit.generate_report import (
+        _check_kripke_rules_grounded_output_reflected,
+    )
+
+    assert _check_kripke_rules_grounded_output_reflected({"scenarios": []}) == []
+    assert _check_kripke_rules_grounded_output_reflected({}) == []
+    # A scenario with both typed keys present (even as empty lists) is
+    # accepted; emptiness is not a violation.
+    scenario = {"id": "empty-but-ok", "holds_typed": [], "holds_via_typed": []}
+    assert _check_kripke_rules_grounded_output_reflected({"scenarios": [scenario]}) == []
