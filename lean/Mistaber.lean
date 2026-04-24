@@ -9,6 +9,7 @@ the bottom, abstract model in the middle, reflected + bridge on top.
 import Mistaber.Claims.Status
 import Mistaber.Claims.Ledger
 import Mistaber.Model.WorldGraph
+import Mistaber.Model.StratifiedFragment
 import Mistaber.Model.Kripke
 import Mistaber.Model.Rules
 import Mistaber.Model.Derivation
