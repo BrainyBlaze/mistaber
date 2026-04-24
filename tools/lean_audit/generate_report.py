@@ -1152,6 +1152,156 @@ def _check_derivation_source_chain_complete(snapshot: dict[str, Any]) -> list[st
     return errs
 
 
+def _check_inheritance_rule_attribution(snapshot: dict[str, Any]) -> list[str]:
+    """M12 Phase 12C.0: strict-gate mirror for
+    `Mistaber.Bridge.inheritanceRuleAttributionConsistent`.
+
+    Enforces full origin-aware consistency per spec §3.6:
+      (a) every holds_via_typed atom has non-empty `immediate_rule`
+          and `source_rule` fields;
+      (b) both referenced rules exist in `s.rules` (or immediate_rule
+          is the allowlisted symbolic constant `r_kripke_inherit`);
+      (c) both referenced rules satisfy M11 `sourceChainComplete`
+          (non-empty makor; non-empty madrega if head.predicate in
+          {issur, chumra, forbidden});
+      (d) asserted / endorsed atoms satisfy `immediate_rule = source_rule`;
+      (e) inherited atoms satisfy: parent atom exists at origin's
+          source_world with matching (predicate, args); child
+          `source_rule` equals parent's `source_rule`.
+
+    Python equivalent of the Lean decidable hypothesis
+    `inheritanceRuleAttributionConsistent s` consumed by the two
+    successor theorems.
+    """
+    errs: list[str] = []
+    severity_preds = {"issur", "chumra", "forbidden"}
+    inherit_constants = {"r_kripke_inherit"}
+    rules_by_id: dict[str, dict] = {}
+    for r in snapshot.get("rules") or []:
+        rid = r.get("id")
+        if rid:
+            rules_by_id[rid] = r
+
+    def _rule_source_chain_complete(rule: dict) -> bool:
+        sc = rule.get("source_chain") or {}
+        makor = sc.get("makor") or []
+        madrega = sc.get("madrega") or ""
+        head = rule.get("head") or {}
+        pred = head.get("predicate") or ""
+        if not makor:
+            return False
+        if pred in severity_preds and not madrega:
+            return False
+        return True
+
+    for sc_obj in snapshot.get("scenarios") or []:
+        sid = sc_obj.get("id", "<unknown>")
+        hv_list = sc_obj.get("holds_via_typed") or []
+        # Index for parent lookup (inherited case).
+        by_pred_args_world: dict[tuple, dict] = {}
+        for hv in hv_list:
+            key = (
+                hv.get("predicate") or "",
+                tuple(hv.get("args") or []),
+                hv.get("world") or "",
+            )
+            by_pred_args_world[key] = hv
+
+        for hv in hv_list:
+            origin = hv.get("origin") or {}
+            kind = origin.get("kind") or ""
+            immediate = hv.get("immediate_rule") or ""
+            source = hv.get("source_rule") or ""
+            pred = hv.get("predicate") or ""
+            args = tuple(hv.get("args") or [])
+            world = hv.get("world") or ""
+
+            # (a) non-empty fields.
+            if not immediate:
+                errs.append(
+                    f"inheritance_rule_attribution violation in scenario "
+                    f"{sid!r}: holds_via atom (kind={kind!r}, "
+                    f"predicate={pred!r}, world={world!r}) has empty immediate_rule."
+                )
+                continue
+            if not source:
+                errs.append(
+                    f"inheritance_rule_attribution violation in scenario "
+                    f"{sid!r}: holds_via atom (kind={kind!r}, "
+                    f"predicate={pred!r}, world={world!r}) has empty source_rule."
+                )
+                continue
+
+            # (b) rule membership (with inherit_constants allowlist for immediate).
+            immediate_rule = rules_by_id.get(immediate)
+            source_rule = rules_by_id.get(source)
+            if not immediate_rule and immediate not in inherit_constants:
+                errs.append(
+                    f"inheritance_rule_attribution violation in scenario "
+                    f"{sid!r}: immediate_rule {immediate!r} on holds_via "
+                    f"atom (kind={kind!r}) is not present in s.rules."
+                )
+                continue
+            if not source_rule:
+                errs.append(
+                    f"inheritance_rule_attribution violation in scenario "
+                    f"{sid!r}: source_rule {source!r} on holds_via "
+                    f"atom (kind={kind!r}) is not present in s.rules."
+                )
+                continue
+
+            # (c) source-chain completeness on both referenced rules.
+            if immediate_rule and not _rule_source_chain_complete(immediate_rule):
+                errs.append(
+                    f"inheritance_rule_attribution violation in scenario "
+                    f"{sid!r}: immediate_rule {immediate!r} fails M11 "
+                    f"sourceChainComplete (empty makor or severity-predicate "
+                    f"without madrega)."
+                )
+            if not _rule_source_chain_complete(source_rule):
+                errs.append(
+                    f"inheritance_rule_attribution violation in scenario "
+                    f"{sid!r}: source_rule {source!r} fails M11 "
+                    f"sourceChainComplete."
+                )
+
+            # (d) asserted/endorsed: immediate == source.
+            if kind in ("asserted", "endorsed"):
+                if immediate != source:
+                    errs.append(
+                        f"inheritance_rule_attribution violation in scenario "
+                        f"{sid!r}: {kind!r} atom (predicate={pred!r}) has "
+                        f"immediate_rule {immediate!r} != source_rule {source!r}; "
+                        f"first-hop atoms require equality."
+                    )
+
+            # (e) inherited: parent atom exists + source_rule propagated.
+            if kind == "inherited":
+                # Snapshot key for the parent world is `world` within
+                # the origin object (see extractor). Keep a fallback to
+                # `source_world` for forward-compat.
+                parent_world = origin.get("world") or origin.get("source_world") or ""
+                parent_key = (pred, args, parent_world)
+                parent_hv = by_pred_args_world.get(parent_key)
+                if not parent_hv:
+                    errs.append(
+                        f"inheritance_rule_attribution violation in scenario "
+                        f"{sid!r}: inherited atom (predicate={pred!r}, "
+                        f"world={world!r}, source_world={parent_world!r}) has "
+                        f"no parent holds_via atom at source world."
+                    )
+                    continue
+                parent_source = parent_hv.get("source_rule") or ""
+                if source != parent_source:
+                    errs.append(
+                        f"inheritance_rule_attribution violation in scenario "
+                        f"{sid!r}: inherited atom source_rule {source!r} does "
+                        f"not match parent source_rule {parent_source!r} "
+                        f"(predicate={pred!r}, world={world!r})."
+                    )
+    return errs
+
+
 def _check_cross_reference(
     ledger: list[dict[str, Any]],
     lean_rows: list[dict[str, Any]],
@@ -1468,6 +1618,18 @@ def _check_cross_reference(
         # `sourceChainComplete s`: every rule has non-empty makor,
         # every prohibition-severity rule has non-empty madrega.
         errs.extend(_check_derivation_source_chain_complete(snapshot))
+
+        # (4r) M12 Phase 12C.0: inheritance-rule-attribution gate.
+        # Mirrors the row
+        # `paper.sec5.provenance.inheritance_immediate_rule_sound`
+        # + `paper.sec5.provenance.inheritance_source_rule_preserved`
+        # and the shared Lean decidable hypothesis
+        # `Mistaber.Bridge.inheritanceRuleAttributionConsistent`.
+        # Enforces spec §3.6 six-condition origin-aware consistency:
+        # non-empty immediate/source rules, membership in s.rules,
+        # M11 sourceChainComplete on both, asserted/endorsed equality,
+        # inherited parent existence + source_rule propagation.
+        errs.extend(_check_inheritance_rule_attribution(snapshot))
 
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #
