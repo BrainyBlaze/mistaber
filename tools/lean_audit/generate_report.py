@@ -1401,6 +1401,14 @@ def _check_cross_reference(
         # {active_in_world, override, overridden, scope}.
         errs.extend(_check_priorities_grounded_output_reflected(snapshot))
 
+        # (4o) M11 Phase 11A.2: kripke_rules grounded-output
+        # reflection gate. Mirrors the row
+        # `artifact.kripke_rules.rule_shape_not_fact`. Per spec
+        # §4.4, `kripke_rules.lp` stays rule-shaped; the audit
+        # surface is scenario-typed `holds_typed` +
+        # `holds_via_typed`.
+        errs.extend(_check_kripke_rules_grounded_output_reflected(snapshot))
+
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #
     # Review 2026-04-21 step 4 follow-up (Finding 1): the Lean theorem
