@@ -42,7 +42,7 @@ terms — the §4.2 grammar only accepts `IDENT(ARG,...,ARG)` or bare
 structure RPropTerm where
   predicate : String
   args      : List String
-deriving Repr, BEq
+deriving Repr, BEq, DecidableEq
 
 /-- The three origin tags the ASP program emits in `holds_via/3`.
 `asserted` and `endorsed` are both direct local supports at the
