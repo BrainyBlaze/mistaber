@@ -302,7 +302,7 @@ Required inventory commands:
 
 ```
 grep -En "^  - id: paper\.sec5\." lean/claims/ledger.yaml
-grep -rnE "^(theorem|def|lemma|instance) (holdsCoveredByHoldsVia|safekHonestAll|inheritedParentSupport)\b" lean/ --include='*.lean'
+grep -rnE "^(theorem|def|lemma|instance) (holdsCoveredByHoldsVia|(Snapshot\.)?safekHonestAll|inheritedParentSupport)\b" lean/ --include='*.lean'
 grep -rn "List\.Nodup\|decidableBAll\|decidableBEx" lean/Mistaber/Bridge --include='*.lean'
 grep -rn "safek_no_permission_under_unresolved\|RHoldsAtom\|RHoldsViaAtom" lean/Mistaber/Reflected lean/Mistaber/Bridge --include='*.lean'
 ```
@@ -467,7 +467,7 @@ Post-phase regression:
 M10 is complete only if all of these are true:
 
 1. `paper.sec5.confluence` is `refuted` (composite retired) with repair_note naming successors + solver-vs-semantic distinction.
-2. At least one successor row in `{path_insensitive_inheritance, no_duplicate_reflected_holds, world_local_consistency}` is `proved` (see §9.2 for partial-close honest-fallback authorization).
+2. At least one successor row in `{path_insensitive_inheritance, no_duplicate_reflected_holds, world_local_consistency}` is `proved` (see §9.4 for the partial-close / milestone-blocker exit rules; §9.1–§9.3 cover per-sub-claim risks).
 3. Every newly proved successor row has empty `axiomsUsed`.
 4. Each successor that is `proved` has a Lean theorem at the exact symbol name listed in §4.2.
 5. Every successor row (proved OR blocked-by-bridge under fallback) has a Python strict-gate mirror at the exact name listed in §4.2, wired into `generate_report.py --strict`. Rationale: the gate is what makes the predicate decidable on the live snapshot and is the load-bearing evidence behind ANY status — for proved rows, it enforces the hypothesis; for blocked-under-diagnosis rows, it documents and re-checks whether the invariant holds on the current snapshot (distinguishing "can't prove theoretically" from "false on live snapshot"). Gate-absence would mean the invariant wasn't even checked.
