@@ -2461,3 +2461,200 @@ def test_check_derivation_source_chain_complete_detects_missing_severity_madrega
     assert "r_bad_issur_no_mad" in errs[0]
     assert "madrega" in errs[0]
     assert "issur" in errs[0]
+
+
+def test_check_inheritance_rule_attribution_happy_path() -> None:
+    """M12 Phase 12C.1: on the live repo snapshot, every holds_via
+    atom has populated immediate/source rules with correct origin-
+    aware attribution (asserted/endorsed equality, inherited parent
+    propagation)."""
+    import json
+    from pathlib import Path
+
+    from tools.lean_audit.generate_report import (
+        _check_inheritance_rule_attribution,
+    )
+
+    snapshot_path = (
+        Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
+    )
+    snapshot = json.loads(snapshot_path.read_text())
+    errs = _check_inheritance_rule_attribution(snapshot)
+    assert errs == [], f"expected empty but got: {errs}"
+
+
+def test_check_inheritance_rule_attribution_detects_missing_immediate_rule() -> None:
+    """An atom with empty immediate_rule must trip the gate with a
+    message citing the scenario id and the `immediate_rule` field."""
+    from tools.lean_audit.generate_report import (
+        _check_inheritance_rule_attribution,
+    )
+
+    snapshot = {
+        "rules": [
+            {
+                "id": "r_a",
+                "head": {"predicate": "issur", "args": []},
+                "source_chain": {
+                    "makor": ["torah('shemot:23:19')"],
+                    "madrega": "d_oraita",
+                },
+            }
+        ],
+        "scenarios": [
+            {
+                "id": "sc_bad",
+                "holds_via_typed": [
+                    {
+                        "origin": {"kind": "asserted"},
+                        "predicate": "issur",
+                        "args": [],
+                        "world": "mechaber",
+                        "immediate_rule": "",
+                        "source_rule": "r_a",
+                    }
+                ],
+            }
+        ],
+    }
+    errs = _check_inheritance_rule_attribution(snapshot)
+    assert len(errs) >= 1
+    assert "immediate_rule" in errs[0] and "sc_bad" in errs[0]
+
+
+def test_check_inheritance_rule_attribution_detects_asserted_mismatch() -> None:
+    """An asserted atom whose immediate_rule differs from source_rule
+    must trip the gate (first-hop atoms require equality)."""
+    from tools.lean_audit.generate_report import (
+        _check_inheritance_rule_attribution,
+    )
+
+    snapshot = {
+        "rules": [
+            {
+                "id": "r_a",
+                "head": {"predicate": "issur", "args": []},
+                "source_chain": {
+                    "makor": ["torah('shemot:23:19')"],
+                    "madrega": "d_oraita",
+                },
+            },
+            {
+                "id": "r_b",
+                "head": {"predicate": "issur", "args": []},
+                "source_chain": {
+                    "makor": ["sa('yd:87:1')"],
+                    "madrega": "d_oraita",
+                },
+            },
+        ],
+        "scenarios": [
+            {
+                "id": "sc_mismatch",
+                "holds_via_typed": [
+                    {
+                        "origin": {"kind": "asserted"},
+                        "predicate": "issur",
+                        "args": [],
+                        "world": "mechaber",
+                        "immediate_rule": "r_a",
+                        "source_rule": "r_b",
+                    }
+                ],
+            }
+        ],
+    }
+    errs = _check_inheritance_rule_attribution(snapshot)
+    assert any("asserted" in e and "r_a" in e and "r_b" in e for e in errs)
+
+
+def test_check_inheritance_rule_attribution_detects_inherited_parent_missing() -> None:
+    """An inherited atom with no parent atom at source_world must
+    trip the gate with a message citing the parent absence."""
+    from tools.lean_audit.generate_report import (
+        _check_inheritance_rule_attribution,
+    )
+
+    snapshot = {
+        "rules": [
+            {
+                "id": "r_a",
+                "head": {"predicate": "issur", "args": []},
+                "source_chain": {
+                    "makor": ["torah('shemot:23:19')"],
+                    "madrega": "d_oraita",
+                },
+            }
+        ],
+        "scenarios": [
+            {
+                "id": "sc_orphan",
+                "holds_via_typed": [
+                    {
+                        "origin": {"kind": "inherited", "world": "mechaber"},
+                        "predicate": "issur",
+                        "args": [],
+                        "world": "rema",
+                        "immediate_rule": "r_kripke_inherit",
+                        "source_rule": "r_a",
+                    }
+                ],
+            }
+        ],
+    }
+    errs = _check_inheritance_rule_attribution(snapshot)
+    assert any("parent" in e or "no parent" in e for e in errs)
+
+
+def test_check_inheritance_rule_attribution_detects_inherited_source_mismatch() -> None:
+    """An inherited atom whose source_rule does not match its parent's
+    source_rule must trip the gate (provenance-preservation break)."""
+    from tools.lean_audit.generate_report import (
+        _check_inheritance_rule_attribution,
+    )
+
+    snapshot = {
+        "rules": [
+            {
+                "id": "r_a",
+                "head": {"predicate": "issur", "args": []},
+                "source_chain": {
+                    "makor": ["torah('shemot:23:19')"],
+                    "madrega": "d_oraita",
+                },
+            },
+            {
+                "id": "r_b",
+                "head": {"predicate": "issur", "args": []},
+                "source_chain": {
+                    "makor": ["sa('yd:87:1')"],
+                    "madrega": "d_oraita",
+                },
+            },
+        ],
+        "scenarios": [
+            {
+                "id": "sc_propagation_broken",
+                "holds_via_typed": [
+                    {
+                        "origin": {"kind": "asserted"},
+                        "predicate": "issur",
+                        "args": [],
+                        "world": "mechaber",
+                        "immediate_rule": "r_a",
+                        "source_rule": "r_a",
+                    },
+                    {
+                        "origin": {"kind": "inherited", "world": "mechaber"},
+                        "predicate": "issur",
+                        "args": [],
+                        "world": "rema",
+                        "immediate_rule": "r_kripke_inherit",
+                        "source_rule": "r_b",
+                    },
+                ],
+            }
+        ],
+    }
+    errs = _check_inheritance_rule_attribution(snapshot)
+    assert any("inherited" in e and "r_a" in e and "r_b" in e for e in errs)
