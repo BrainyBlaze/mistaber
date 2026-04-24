@@ -61,6 +61,9 @@ def seeds : List Seed :=
   , ⟨"paper.sec5.completeness",
       "Mistaber.Bridge.paper_sec5_completeness",
       .«proved»⟩
+  , ⟨"paper.sec5.confluence.no_duplicate_reflected_holds",
+      "Mistaber.Bridge.paper_sec5_confluence_no_duplicate_reflected_holds",
+      .«proved»⟩
   , ⟨"model.rules.activation.disjoint_from_holds",
       "Mistaber.Model.RuleLayer.activation_is_not_holds",
       .«proved»⟩

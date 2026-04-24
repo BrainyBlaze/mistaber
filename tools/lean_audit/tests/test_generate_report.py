@@ -1967,3 +1967,53 @@ def test_m7d_holds_cover_gate_is_wired_into_cross_reference() -> None:
     assert any("holds-cover violation" in e for e in errs), (
         f"expected wired holds-cover violation; got: {errs}"
     )
+
+
+# --- M10 Phase 10A.0: no-duplicate-reflected-holds gate -----------------------
+
+
+def test_m10a0_no_duplicate_reflected_holds_happy_path_on_live_snapshot() -> None:
+    """On the live repo snapshot, every scenario's `holds_typed` list is
+    Nodup on the `(world, predicate, args)` projection. The gate must
+    return an empty error list."""
+    import json
+    from pathlib import Path
+
+    from tools.lean_audit.generate_report import _check_no_duplicate_reflected_holds
+
+    snapshot_path = Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
+    snapshot = json.loads(snapshot_path.read_text())
+    errs = _check_no_duplicate_reflected_holds(snapshot)
+    assert errs == [], (
+        f"live snapshot must satisfy noDuplicateReflectedHolds "
+        f"(every holds_typed projection is Nodup); got {len(errs)} "
+        f"violation(s): first = {errs[:1]}"
+    )
+
+
+def test_m10a0_no_duplicate_reflected_holds_detects_duplicate() -> None:
+    """Synthetic violation: a scenario with two identical `holds_typed`
+    rows must trip the gate."""
+    from tools.lean_audit.generate_report import _check_no_duplicate_reflected_holds
+
+    dup_row = {"world": "mechaber", "predicate": "issur", "args": ["achiila", "m1", "d_oraita"]}
+    scenario = _m4_scenario_template(
+        id="dup-probe",
+        holds_typed=[dup_row, dup_row],
+    )
+    errs = _check_no_duplicate_reflected_holds({"scenarios": [scenario]})
+    assert any("noDuplicateReflectedHolds violation" in e for e in errs), (
+        f"expected noDuplicateReflectedHolds violation; got: {errs}"
+    )
+    assert any("dup-probe" in e for e in errs)
+
+
+def test_m10a0_no_duplicate_reflected_holds_vacuous_empty_scenarios() -> None:
+    """Empty or absent scenarios are vacuously Nodup — gate accepts."""
+    from tools.lean_audit.generate_report import _check_no_duplicate_reflected_holds
+
+    assert _check_no_duplicate_reflected_holds({"scenarios": []}) == []
+    assert _check_no_duplicate_reflected_holds({}) == []
+    # Also accept scenarios whose holds_typed is empty.
+    scenario = _m4_scenario_template(id="empty-holds", holds_typed=[])
+    assert _check_no_duplicate_reflected_holds({"scenarios": [scenario]}) == []

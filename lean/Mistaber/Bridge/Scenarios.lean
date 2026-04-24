@@ -322,4 +322,47 @@ theorem paper_sec5_completeness
      reflected_scenarios_completeness_abstract_implies_reflected
        s sc hsc hSupport p w h⟩
 
+/-!
+### M10 Phase 10A.0 — sub-claim (ii) non-duplication / idempotence
+
+Pure-Decidable snapshot-level invariant: no scenario's reflected `holds`
+list contains duplicate atoms (modulo `(world, term.predicate, term.args)`
+projection). Captures the "idempotence" half of the paper's retired
+`confluence` composite — the reflected `holds` atom set is unambiguous
+modulo list order. Axiom-free via `List.Nodup` on the projected tuple
+list (stdlib `Prod.decEq` + `String.decEq` + `List.decEq String`).
+
+Python strict gate `_check_no_duplicate_reflected_holds` enforces the
+invariant on the live snapshot — same pattern as M7 Phase 7D.1 /
+M9 Phase 9A.5.
+-/
+
+/-- No scenario's reflected `holds` list contains duplicate atoms
+(modulo `(world, term.predicate, term.args)` projection). Sub-claim
+(ii) of the retired `paper.sec5.confluence` composite. -/
+def noDuplicateReflectedHolds (s : Snapshot) : Prop :=
+  ∀ sc ∈ s.scenarios,
+    (sc.holds.map (fun h => (h.world, h.term.predicate, h.term.args))).Nodup
+
+instance (s : Snapshot) : Decidable (noDuplicateReflectedHolds s) := by
+  unfold noDuplicateReflectedHolds
+  exact List.decidableBAll _ _
+
+/-- Ledger target: `paper.sec5.confluence.no_duplicate_reflected_holds`
+(M10 Phase 10A.0).
+
+SUB-CLAIM (ii) of the retired `paper.sec5.confluence` composite:
+every scenario's reflected `holds` list is duplicate-free on the
+`(world, term.predicate, term.args)` projection. Pure pass-through
+of the decidable hypothesis — the theorem's content is the hypothesis
+itself, ratified at seed time by the Python strict gate
+`_check_no_duplicate_reflected_holds`.
+
+Axiom-free: `List.Nodup` on the projected tuple list is decidable
+via stdlib `Prod.decEq` + `String.decEq` + `List.decEq String`. -/
+theorem paper_sec5_confluence_no_duplicate_reflected_holds
+    (s : Snapshot) (h : noDuplicateReflectedHolds s) :
+    ∀ sc ∈ s.scenarios,
+      (sc.holds.map (fun h => (h.world, h.term.predicate, h.term.args))).Nodup := h
+
 end Mistaber.Bridge
