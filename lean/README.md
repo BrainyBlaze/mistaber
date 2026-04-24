@@ -14,21 +14,21 @@ The spine is not a cosmetic Lean port of the paper. It exists to:
 
 ## Current state
 
-Post-milestone-9, the live audit on `main` reports:
+Post-milestone-10, the live audit on `main` reports:
 
-- `proved = 45`
-- `refuted = 7`
-- `blocked-by-bridge = 3`
+- `proved = 48`
+- `refuted = 8`
+- `blocked-by-bridge = 2`
 - `artifact-mismatch = 4`
 - `deferred = 2`
 - `underspecified = 0`
-- Lean-seeded proved rows = `44`
+- Lean-seeded proved rows = `47`
 - proved rows with non-empty `axiomsUsed` = `0`
 
 These numbers come from generated artifacts under `lean/audit/`, not
-from hand-maintained README prose. The milestone-9 closeout is
+from hand-maintained README prose. The milestone-10 closeout is
 documented in
-[`docs/superpowers/specs/2026-04-23-milestone-9-evidence.md`](../docs/superpowers/specs/2026-04-23-milestone-9-evidence.md).
+[`docs/superpowers/specs/2026-04-24-milestone-10-evidence.md`](../docs/superpowers/specs/2026-04-24-milestone-10-evidence.md).
 
 ## Layout
 
@@ -202,13 +202,21 @@ to close all remaining semantic, runtime, and paper-level gaps.
   preserved.
 - Spec: [2026-04-23-milestone-9-runtime-completeness.md](../docs/superpowers/specs/2026-04-23-milestone-9-runtime-completeness.md)
 
-**Milestone 10 — Confluence and whole-paper theorem repair**
-- Goal: rewrite the paper's remaining overly broad theorem statements
-  into the actual theorem family supported by the formalization.
-- Scope: confluence decomposition, paper soundness/completeness wording,
-  final replacement of stale composite theorem formulations.
-- Unlocks: a paper whose theorem section matches the formal model rather
-  than pre-formal intuition.
+**Milestone 10 — Confluence successors and bounded paper-claim cleanup**
+- Goal: retire the composite `paper.sec5.confluence` row (wrong theorem
+  shape — ASP-solver-evaluation-order claim, not snapshot-semantic) and
+  promote three bridge-layer successor rows that capture the
+  formalization's honest confluence-adjacent content.
+- Scope: successor rows `paper.sec5.confluence.path_insensitive_inheritance`,
+  `paper.sec5.confluence.no_duplicate_reflected_holds`,
+  `paper.sec5.confluence.world_local_consistency`, each with mandatory
+  Python strict-gate mirror; composite retirement; bounded Sweep-2
+  `paper.sec5.*` ledger cleanup (verified no-op — all rows already
+  honest post-M4-M9); no paper source-file rewrite.
+- Outcome: all three successors moved to `proved`; `paper.sec5.confluence`
+  retired (refuted) with repair_note naming successors + solver-vs-
+  semantic distinction. `trustedKernelAxioms := []` preserved.
+- Spec: [2026-04-24-milestone-10-confluence-and-whole-paper-theorem-rewrite.md](../docs/superpowers/specs/2026-04-24-milestone-10-confluence-and-whole-paper-theorem-rewrite.md)
 
 **Milestone 11 — Reflection fidelity and artifact-mismatch elimination**
 - Goal: eliminate remaining artifact-mismatch trust boundaries.
