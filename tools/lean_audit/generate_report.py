@@ -635,6 +635,58 @@ def _check_runtime_activation_complete_pinned(snapshot: dict[str, Any]) -> list[
     return errs
 
 
+def _check_no_duplicate_reflected_holds(snapshot: dict[str, Any]) -> list[str]:
+    """M10 Phase 10A.0: strict-gate mirror for
+    `paper.sec5.confluence.no_duplicate_reflected_holds`.
+
+    The Lean theorem
+    `Mistaber.Bridge.paper_sec5_confluence_no_duplicate_reflected_holds`
+    consumes a decidable hypothesis
+    `Mistaber.Bridge.noDuplicateReflectedHolds s`:
+
+      ∀ sc ∈ s.scenarios,
+        (sc.holds.map (fun h => (h.world, h.term.predicate, h.term.args))).Nodup
+
+    — every scenario's reflected `holds` list is duplicate-free modulo
+    the `(world, predicate, args)` projection. This is sub-claim (ii)
+    of the retired `paper.sec5.confluence` composite: the reflected
+    `holds` atom set is unambiguous modulo list order, capturing the
+    idempotence half of the paper's confluence claim at the bridge
+    layer.
+
+    Snapshot schema: each scenario's `holds_typed` is a list of rows
+    with keys `world`, `predicate`, `args`. The gate projects each row
+    to a canonical tuple and flags any scenario whose projected list
+    has duplicates.
+
+    Non-vacuity on today's catalog: 565 `holds_typed` atoms across 6
+    non-empty scenarios; every projected list is Nodup at load time
+    (pre-audit extraction).
+    """
+    errs: list[str] = []
+    for sc in snapshot.get("scenarios") or []:
+        sid = sc.get("id", "")
+        holds_rows = sc.get("holds_typed") or []
+        seen: set[tuple[str, str, tuple[str, ...]]] = set()
+        for h in holds_rows:
+            key = (
+                str(h.get("world", "")),
+                str(h.get("predicate", "")),
+                tuple(str(a) for a in (h.get("args") or [])),
+            )
+            if key in seen:
+                errs.append(
+                    f"noDuplicateReflectedHolds violation on scenario '{sid}': "
+                    f"duplicate `holds_typed` atom {key} (projection on "
+                    f"world + predicate + args). The Lean theorem "
+                    f"`paper.sec5.confluence.no_duplicate_reflected_holds` "
+                    f"requires `noDuplicateReflectedHolds s`."
+                )
+            else:
+                seen.add(key)
+    return errs
+
+
 def _check_holds_covered_by_holds_via(snapshot: dict[str, Any]) -> list[str]:
     """M7 Phase 7D.3: strict-gate mirror for
     `paper.sec5.completeness_reflected_scenarios`.
@@ -1018,6 +1070,16 @@ def _check_cross_reference(
         # closure is discharged inside the helper
         # `runtime_pinned_activeInWorld_to_pointwise`.
         errs.extend(_check_runtime_activation_complete_pinned(snapshot))
+
+        # (4k3) M10 Phase 10A.0: no-duplicate-reflected-holds gate.
+        # Mirrors `Mistaber.Bridge.noDuplicateReflectedHolds`. The
+        # Lean theorem
+        # `paper_sec5_confluence_no_duplicate_reflected_holds`
+        # consumes this as a decidable hypothesis — sub-claim (ii) of
+        # the retired `paper.sec5.confluence` composite (bridge-layer
+        # idempotence: reflected `holds` atom set is Nodup modulo the
+        # `(world, predicate, args)` projection).
+        errs.extend(_check_no_duplicate_reflected_holds(snapshot))
 
         # (4l) M7 Phase 7D.3: holds-covered-by-holds_via gate.
         # Mirrors `Mistaber.Bridge.holdsCoveredByHoldsVia`. Every
