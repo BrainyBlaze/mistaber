@@ -14,21 +14,23 @@ The spine is not a cosmetic Lean port of the paper. It exists to:
 
 ## Current state
 
-Post-milestone-11, the live audit on `main` reports:
+Post-milestone-12, the live audit on `main` reports:
 
-- `proved = 53`
+- `proved = 56`
 - `refuted = 8`
-- `blocked-by-bridge = 1`
+- `blocked-by-bridge = 0`
 - `artifact-mismatch = 0`
 - `deferred = 2`
 - `underspecified = 0`
-- Lean-seeded proved rows = `48`
+- Lean-seeded proved rows = `51`
 - proved rows with non-empty `axiomsUsed` = `0`
 
 These numbers come from generated artifacts under `lean/audit/`, not
-from hand-maintained README prose. The milestone-11 closeout is
+from hand-maintained README prose. The milestone-12 closeout is
 documented in
-[`docs/superpowers/specs/2026-04-24-milestone-11-evidence.md`](../docs/superpowers/specs/2026-04-24-milestone-11-evidence.md).
+[`docs/superpowers/specs/2026-04-24-milestone-12-evidence.md`](../docs/superpowers/specs/2026-04-24-milestone-12-evidence.md)
+(local-only per the gitignored docs/superpowers/ path; last pushed
+milestone evidence is M11).
 
 ## Layout
 
@@ -244,13 +246,38 @@ to close all remaining semantic, runtime, and paper-level gaps.
   as unsupported-bucket acknowledgment. `trustedKernelAxioms := []`
   preserved.
 
-**Milestone 12 — Complexity metatheory**
+**Milestone 12 — Provenance attribution design**
+- Goal: resolve the final `blocked-by-bridge` row
+  `paper.sec5.provenance.inheritance_preserves_rule_source_chain`
+  by emitting first-class runtime provenance for every `holds_via/3`
+  atom and proving the strong-form attribution theorem axiom-free.
+- Scope: HLL-compiler-threaded companion ASP predicate emission
+  (`asserts_rule/3` + `endorses_rule/3` in world files;
+  `holds_via_rule/5` in `kripke_rules.hll`) with direct ASP
+  propagation for inherited `sourceRule`; `@endorses` directive
+  schema extension with structured `makor=[...]` / `madrega=...`
+  (4 gra.hll directives transcribed from existing encoding_note
+  prose); `RHoldsViaAtom` schema extension with
+  `immediateRule : String` + `sourceRule : String` (additive,
+  non-breaking, cascaded through Kripke bridge); origin-aware
+  consistency strict gate `_check_inheritance_rule_attribution`
+  enforcing six conditions (non-empty fields, rule membership,
+  sourceChainComplete per M11, asserted/endorsed equality,
+  inherited parent propagation); two successor Lean theorems
+  (`inheritance_immediate_rule_sound` + `inheritance_source_rule_preserved`)
+  + thin composition theorem for the original strong-form row.
+- Outcome: all three theorems proved axiom-free via pass-through
+  of decidable hypothesis `inheritanceRuleAttributionConsistent s`;
+  original row promoted via thin composition per spec §7.2;
+  `blocked-by-bridge = 0`; `trustedKernelAxioms := []` preserved.
+
+**Milestone 13 — Complexity metatheory**
 - Goal: resolve the deferred complexity claims.
 - Scope: termination, decidability, and any fragment-bounded complexity
   statements that survive paper repair.
 - Unlocks: closure of the currently deferred thesis-level claims.
 
-**Milestone 13 — Final paper/codebase reconciliation and audit freeze**
+**Milestone 14 — Final paper/codebase reconciliation and audit freeze**
 - Goal: align the paper, codebase, ledger, and Lean audit into one final
   coherent semantics package.
 - Scope: remove stale claims, finalize repaired theorem naming, close the
