@@ -1467,13 +1467,19 @@ def _check_cross_reference(
     if snapshot is not None:
         unsupported = snapshot.get("unsupported") or []
         if unsupported:
-            has_mismatch_entry = any(e["status"] == "artifact-mismatch" for e in ledger)
-            if not has_mismatch_entry:
+            has_unsupported_ack = any(
+                e["status"] == "artifact-mismatch"
+                or "implementation-constraint" in (e.get("classes") or [])
+                for e in ledger
+            )
+            if not has_unsupported_ack:
                 errs.append(
                     f"contract violation: snapshot has {len(unsupported)} `unsupported` "
-                    "entries but ledger has no `artifact-mismatch` row. Silent drops of "
+                    "entries but ledger has no `artifact-mismatch` or "
+                    "`implementation-constraint` row acknowledging them. Silent drops of "
                     "unrecognised ontology lines are forbidden — add an `artifact-mismatch` "
-                    "ledger entry (or two) that cites the unsupported-bucket shape."
+                    "or `implementation-constraint` ledger entry (or two) that cites the "
+                    "unsupported-bucket shape."
                 )
     else:
         errs.append(
