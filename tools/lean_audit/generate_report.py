@@ -1393,6 +1393,14 @@ def _check_cross_reference(
         # boundary via per-scenario `normalization_counts`.
         errs.extend(_check_typed_atoms_roundtrip_faithful(snapshot))
 
+        # (4n) M11 Phase 11A.1: priorities grounded-output
+        # reflection gate. Mirrors the row
+        # `artifact.priorities.scope_override_not_ground`. Per spec
+        # §4.4, `priorities.lp` stays rule-shaped; the audit
+        # surface is `snapshot.grounded.atoms` channels
+        # {active_in_world, override, overridden, scope}.
+        errs.extend(_check_priorities_grounded_output_reflected(snapshot))
+
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #
     # Review 2026-04-21 step 4 follow-up (Finding 1): the Lean theorem
