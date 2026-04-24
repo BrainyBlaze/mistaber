@@ -117,6 +117,10 @@ theorem finite_stratified_fixpoint_terminates
 `memAtom q (fixpointCandidate f) = true` rather than `q ∈ ...` so the
 `Decidable` instance reduces on `Bool` structure and avoids pulling
 `propext` / `Quot.sound` via the core `List.Mem` decidability. -/
+-- `@[reducible]` is load-bearing: it lets `inferInstance` reduce
+-- `Decidable (queryDecidable f q)` to the `Bool` equality instance.
+-- Removing it drags a `Decidable (q ∈ ...)` instance that pulls
+-- `propext` into the axiom closure, breaking the zero-axiom contract.
 @[reducible] def queryDecidable (f : Fragment) (q : Atom) : Prop :=
   memAtom q (fixpointCandidate f) = true
 
