@@ -214,6 +214,16 @@ def seeds : List Seed :=
       .«proved»⟩
   , ⟨"paper.sec5.provenance.inheritance_source_rule_preserved",
       "Mistaber.Bridge.paper_sec5_provenance_inheritance_source_rule_preserved",
+      .«proved»⟩
+  -- M13 Phase 13C: supported-fragment complexity metatheory (2026-04-24).
+  , ⟨"paper.sec5.termination",
+      "Mistaber.Bridge.paper_sec5_termination",
+      .«proved»⟩
+  , ⟨"paper.sec5.decidability",
+      "Mistaber.Bridge.paper_sec5_decidability",
+      .«proved»⟩
+  , ⟨"paper.sec5.decidability.polynomial_ground_fragment",
+      "Mistaber.Bridge.paper_sec5_decidability_polynomial_ground_fragment",
       .«proved»⟩ ]
 
 /-- The set of "trusted kernel axioms" that even a zero-axiom proof

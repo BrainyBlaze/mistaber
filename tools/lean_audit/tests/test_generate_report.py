@@ -2658,3 +2658,128 @@ def test_check_inheritance_rule_attribution_detects_inherited_source_mismatch() 
     }
     errs = _check_inheritance_rule_attribution(snapshot)
     assert any("inherited" in e and "r_a" in e and "r_b" in e for e in errs)
+
+
+def test_check_supported_fragment_happy_path_on_live_snapshot() -> None:
+    """M13 Phase 13C: on the live repo snapshot, the 10-conjunct
+    supported-fragment composite must hold (this is the gate that
+    the three Lean bridge theorems `paper_sec5_termination`,
+    `paper_sec5_decidability`, and
+    `paper_sec5_decidability_polynomial_ground_fragment` consume)."""
+    import json
+    from pathlib import Path
+
+    from tools.lean_audit.generate_report import _check_supported_fragment
+
+    snapshot_path = (
+        Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
+    )
+    snapshot = json.loads(snapshot_path.read_text())
+    errs = _check_supported_fragment(snapshot)
+    assert errs == [], f"expected empty but got: {errs}"
+
+
+def test_check_supported_fragment_rejects_missing_immediate_rule() -> None:
+    """A snapshot that violates the `inheritanceRuleAttributionConsistent`
+    conjunct (holds_via atom with empty immediate_rule) must be
+    flagged by the supported-fragment composite."""
+    from tools.lean_audit.generate_report import _check_supported_fragment
+
+    snapshot = {
+        "rules": [
+            {
+                "id": "r_a",
+                "head": {"predicate": "issur", "args": []},
+                "source_chain": {
+                    "makor": ["torah('shemot:23:19')"],
+                    "madrega": "d_oraita",
+                },
+            }
+        ],
+        "scenarios": [
+            {
+                "id": "sc_bad",
+                "normalization_counts": {
+                    "holds": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "holds_via": {"raw": 1, "typed": 1, "unsupported": 0},
+                    "derives": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+                },
+                "holds_via_typed": [
+                    {
+                        "origin": {"kind": "asserted"},
+                        "predicate": "issur",
+                        "args": [],
+                        "world": "mechaber",
+                        "immediate_rule": "",
+                        "source_rule": "r_a",
+                    }
+                ],
+            }
+        ],
+    }
+    errs = _check_supported_fragment(snapshot)
+    assert any("immediate_rule" in e for e in errs), (
+        f"expected immediate_rule violation, got: {errs}"
+    )
+
+
+def test_check_supported_fragment_rejects_empty_makor_severity_rule() -> None:
+    """A snapshot that violates the `sourceChainComplete` conjunct
+    (severity-head rule with empty makor) must be flagged by the
+    supported-fragment composite."""
+    from tools.lean_audit.generate_report import _check_supported_fragment
+
+    snapshot = {
+        "rules": [
+            {
+                "id": "r_no_makor",
+                "head": {"predicate": "issur", "args": []},
+                "source_chain": {"makor": [], "madrega": "d_oraita"},
+            },
+        ],
+        "scenarios": [],
+    }
+    errs = _check_supported_fragment(snapshot)
+    assert any("makor" in e for e in errs), (
+        f"expected makor violation, got: {errs}"
+    )
+
+
+def test_check_supported_fragment_rejects_duplicate_reflected_holds() -> None:
+    """A snapshot that violates the `noDuplicateReflectedHolds`
+    conjunct (two `holds_typed` atoms with the same
+    (world, predicate, args) projection in one scenario) must be
+    flagged by the supported-fragment composite."""
+    from tools.lean_audit.generate_report import _check_supported_fragment
+
+    snapshot = {
+        "rules": [],
+        "scenarios": [
+            {
+                "id": "sc_dup",
+                "normalization_counts": {
+                    "holds": {"raw": 2, "typed": 2, "unsupported": 0},
+                    "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "derives": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+                },
+                "holds_typed": [
+                    {
+                        "predicate": "issur",
+                        "args": ["fish_dairy"],
+                        "world": "mechaber",
+                    },
+                    {
+                        "predicate": "issur",
+                        "args": ["fish_dairy"],
+                        "world": "mechaber",
+                    },
+                ],
+            }
+        ],
+    }
+    errs = _check_supported_fragment(snapshot)
+    assert any("duplicate" in e.lower() for e in errs), (
+        f"expected duplicate-holds violation, got: {errs}"
+    )

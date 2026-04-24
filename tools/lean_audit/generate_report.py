@@ -1302,6 +1302,111 @@ def _check_inheritance_rule_attribution(snapshot: dict[str, Any]) -> list[str]:
     return errs
 
 
+def _check_counts_balanced_total(snapshot: dict[str, Any]) -> list[str]:
+    """M13 Phase 13C: strict-gate mirror for the Lean decidable
+    predicate `Mistaber.Reflected.Snapshot.countsBalanced`.
+
+    Per-scenario, per-class: `typed + unsupported = raw`. This is
+    the first conjunct of `Snapshot.supportedFragment` and is the
+    structural-honesty invariant on `normalization_counts`.
+
+    NOTE: this helper does NOT enforce `unsupported == 0` — that
+    is the separate normalization-spill gate enforced inline at
+    the strict-dispatch site (convergence of the pinned catalog).
+    """
+    errs: list[str] = []
+    classes = ("holds", "holds_via", "derives", "safek")
+    for sc in snapshot.get("scenarios") or []:
+        sid = sc.get("id", "<unknown>")
+        counts = sc.get("normalization_counts") or {}
+        for pc in classes:
+            cc = counts.get(pc) or {}
+            raw = int(cc.get("raw", -1))
+            typed = int(cc.get("typed", -1))
+            unsup = int(cc.get("unsupported", -1))
+            if raw < 0 or typed < 0 or unsup < 0:
+                errs.append(
+                    f"countsBalanced violation on scenario '{sid}' "
+                    f"class '{pc}': missing/invalid counts {cc}"
+                )
+                continue
+            if typed + unsup != raw:
+                errs.append(
+                    f"countsBalanced violation on scenario '{sid}' "
+                    f"class '{pc}': typed={typed} + unsupported={unsup} "
+                    f"!= raw={raw}"
+                )
+    return errs
+
+
+def _check_supported_fragment(snapshot: dict[str, Any]) -> list[str]:
+    """M13 Phase 13C: strict-gate mirror for the Lean decidable
+    hypothesis `Mistaber.Bridge.Snapshot.supportedFragment`.
+
+    Named conjunction of ten existing live-passing bridge/reflected
+    gates carrying the cumulative M7/M9/M10/M11/M12 contract. The
+    three Lean theorems `paper_sec5_termination`,
+    `paper_sec5_decidability`, and
+    `paper_sec5_decidability_polynomial_ground_fragment` consume
+    this composite as their decidable hypothesis.
+
+    Does NOT require `unsupported == 0` (the separate normalization-
+    spill gate handles that convergence contract; the steady-state
+    `unsupported: 66` at snapshot-level is engine-definition lines
+    acknowledged via the existing cross-reference rule).
+
+    Does NOT enforce a predicate-vocabulary whitelist on
+    `atom.predicate` (the reflection-layer classification is
+    implicit in which typed-atom bucket the atom lives in, and the
+    extractor schema already guarantees that).
+
+    The 10 conjuncts (matching the Lean definition in
+    `lean/Mistaber/Bridge/StratifiedFragment.lean`):
+      1. countsBalanced                     — typed + unsup = raw
+      2. groundedEdgesAgree                 — grounded <-> edges
+      3. runtimeActivationCompletePinned    — pinned activation
+      4. noDuplicateReflectedHolds          — no dup (world,pred,args)
+      5. derivesWitnessRulesInRules         — witness_rule in s.rules
+      6. sourceChainComplete                — makor + severity madrega
+      7. inheritanceRuleAttributionConsistent — §3.6 six-condition
+      8. derivesHonestAll                   — two-arm content honest
+      9. safekHonestAll                     — safek arm -> forbidden
+     10. noPermittedUnderUnresolvedAll      — no heter under unresolved
+    """
+    errs: list[str] = []
+    # (1) countsBalanced.
+    errs.extend(_check_counts_balanced_total(snapshot))
+    # (2) groundedEdgesAgree.
+    errs.extend(_check_grounded_accessible_agrees_with_edges(snapshot))
+    # (3) runtimeActivationCompletePinned.
+    errs.extend(_check_runtime_activation_complete_pinned(snapshot))
+    # (4) noDuplicateReflectedHolds.
+    errs.extend(_check_no_duplicate_reflected_holds(snapshot))
+    # (5) derivesWitnessRulesInRules.
+    errs.extend(_check_derives_witness_rules_in_rules(snapshot))
+    # (6) sourceChainComplete.
+    errs.extend(_check_derivation_source_chain_complete(snapshot))
+    # (7) inheritanceRuleAttributionConsistent.
+    errs.extend(_check_inheritance_rule_attribution(snapshot))
+    # (8) derivesHonestAll.
+    errs.extend(_check_derives_witness_honest(snapshot))
+    # (9) safekHonestAll.
+    errs.extend(_check_safek_doraita_forbidden(snapshot))
+    # (10) noPermittedUnderUnresolvedAll.
+    errs.extend(_check_no_permission_under_unresolved(snapshot))
+
+    # Deduplicate while preserving order (sub-gates may overlap on
+    # a single violation, e.g. a rule missing both makor and
+    # madrega; surface the same message once).
+    seen: set[str] = set()
+    out: list[str] = []
+    for e in errs:
+        if e not in seen:
+            seen.add(e)
+            out.append(e)
+    return out
+
+
 def _check_cross_reference(
     ledger: list[dict[str, Any]],
     lean_rows: list[dict[str, Any]],
@@ -1630,6 +1735,15 @@ def _check_cross_reference(
         # M11 sourceChainComplete on both, asserted/endorsed equality,
         # inherited parent existence + source_rule propagation.
         errs.extend(_check_inheritance_rule_attribution(snapshot))
+
+        # (4s) M13 Phase 13C.0: supported-fragment gate.
+        # Mirrors `Mistaber.Bridge.Snapshot.supportedFragment`. The Lean
+        # theorems `paper_sec5_termination`, `paper_sec5_decidability`,
+        # and `paper_sec5_decidability_polynomial_ground_fragment` consume
+        # this as the decidable hypothesis carrying the cumulative
+        # M7/M9/M10/M11/M12 contract family. 10-conjunct composition;
+        # violations dedup across sub-gate overlap.
+        errs.extend(_check_supported_fragment(snapshot))
 
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #
