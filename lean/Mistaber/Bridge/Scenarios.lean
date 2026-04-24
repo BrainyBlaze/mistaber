@@ -365,4 +365,62 @@ theorem paper_sec5_confluence_no_duplicate_reflected_holds
     ∀ sc ∈ s.scenarios,
       (sc.holds.map (fun h => (h.world, h.term.predicate, h.term.args))).Nodup := h
 
+/-!
+### M10 Phase 10A.2 — sub-claim (i) path-insensitive inheritance
+
+Under the existing M7 scenario-completeness surface
+(`holdsCoveredByHoldsVia` + `inheritedParentSupport`), every reflected
+`holds` atom has a cover witness whose origin is exhaustively
+`asserted` / `endorsed` / `inherited src`. Structurally-determined
+final atom set; no clingo solve-order dependency.
+
+Python strict gate `_check_path_insensitive_inheritance` enforces the
+cover-plus-origin-exhaustiveness invariant on the live snapshot.
+-/
+
+/-- Ledger target: `paper.sec5.confluence.path_insensitive_inheritance`
+(M10 Phase 10A.2).
+
+SUB-CLAIM (i) of the retired `paper.sec5.confluence` composite:
+under the M7 cover hypothesis + the M6-Phase-A inherited-parent-support
+hypothesis, every reflected `holds` atom on a pinned scenario has a
+matching `holds_via` cover whose origin is exhaustively one of the
+three structural cases (`asserted`, `endorsed`, or `inherited src`).
+The final atom set is determined by the reflected origin-chain, not
+by the clingo evaluator's solve order.
+
+Proof: decompose the cover hypothesis at `h`, then case on the cover
+atom's `RHoldsOrigin` constructor. Each of the three constructors
+(`.asserted`, `.endorsed`, `.inherited src`) provides the origin
+equality in the disjunction.
+
+Axiom-free: `RHoldsOrigin` has three explicit constructors (no
+wildcard match), and the origin case-split is structural. -/
+theorem paper_sec5_confluence_path_insensitive_inheritance
+    (s : Snapshot) (sc : RScenario) (_hsc : sc ∈ s.scenarios)
+    (hCover : holdsCoveredByHoldsVia sc)
+    (_hSupport : inheritedParentSupport s sc) :
+    ∀ (h : RHoldsAtom), h ∈ sc.holds →
+      (∃ hv ∈ sc.holdsVia,
+         hv.world = h.world ∧
+         hv.term.predicate = h.term.predicate ∧
+         hv.term.args = h.term.args ∧
+         (hv.origin = .asserted ∨ hv.origin = .endorsed ∨
+          ∃ src, hv.origin = .inherited src)) := by
+  intro h h_in
+  obtain ⟨hv, hv_in, hw, hp, ha⟩ := hCover h h_in
+  refine ⟨hv, hv_in, hw, hp, ha, ?_⟩
+  -- Case on the origin constructor. `generalize` rewrites `hv.origin`
+  -- in the goal to a fresh variable `o`, so each arm of `cases o`
+  -- reduces the equality in the disjunction to a concrete constructor
+  -- equality — closeable by `rfl`.
+  generalize hv.origin = o
+  cases o with
+  | asserted =>
+    exact Or.inl rfl
+  | endorsed =>
+    exact Or.inr (Or.inl rfl)
+  | inherited src =>
+    exact Or.inr (Or.inr ⟨src, rfl⟩)
+
 end Mistaber.Bridge

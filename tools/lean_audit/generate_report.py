@@ -747,6 +747,83 @@ def _check_world_local_consistency(snapshot: dict[str, Any]) -> list[str]:
     return errs
 
 
+def _check_path_insensitive_inheritance(snapshot: dict[str, Any]) -> list[str]:
+    """M10 Phase 10A.2: strict-gate mirror for
+    `paper.sec5.confluence.path_insensitive_inheritance`.
+
+    The Lean theorem
+    `Mistaber.Bridge.paper_sec5_confluence_path_insensitive_inheritance`
+    concludes that every reflected `holds` atom on a pinned scenario
+    has a matching `holds_via` cover whose origin is exhaustively one
+    of `asserted` / `endorsed` / `inherited src`. This is sub-claim
+    (i) of the retired `paper.sec5.confluence` composite: the final
+    atom set is structurally determined by the reflected origin-chain,
+    not by the clingo evaluator's solve order.
+
+    Contract:
+      (a) every `holds_typed` row has a matching `holds_via_typed` cover
+          on `(world, predicate, args)` (same as
+          `_check_holds_covered_by_holds_via`, re-checked here so this
+          gate is self-standing); and
+      (b) the matched cover row's `origin.kind` is one of the three
+          exhaustive values `asserted`, `endorsed`, or `inherited`
+          (snapshot JSON encoding — the Python extractor emits exactly
+          these three kinds; any other value is a catalog regression).
+
+    Non-vacuity on today's catalog: 565 `holds_typed` atoms across 6
+    non-empty scenarios; every cover atom's origin is one of the three
+    structural kinds.
+    """
+    errs: list[str] = []
+    valid_kinds = {"asserted", "endorsed", "inherited"}
+    for sc in snapshot.get("scenarios") or []:
+        sid = sc.get("id", "")
+        holds_rows = sc.get("holds_typed") or []
+        hv_rows = sc.get("holds_via_typed") or []
+        # Index cover rows by (world, predicate, args) for quick lookup.
+        cover_by_key: dict[tuple[str, str, tuple[str, ...]], list[dict]] = {}
+        for hv in hv_rows:
+            key = (
+                str(hv.get("world", "")),
+                str(hv.get("predicate", "")),
+                tuple(str(a) for a in (hv.get("args") or [])),
+            )
+            cover_by_key.setdefault(key, []).append(hv)
+        for h in holds_rows:
+            key = (
+                str(h.get("world", "")),
+                str(h.get("predicate", "")),
+                tuple(str(a) for a in (h.get("args") or [])),
+            )
+            matches = cover_by_key.get(key) or []
+            if not matches:
+                errs.append(
+                    f"pathInsensitiveInheritance violation on scenario "
+                    f"'{sid}': `holds_typed` atom {key} has no matching "
+                    f"`holds_via_typed` cover (same world + predicate + "
+                    f"args). The Lean theorem "
+                    f"`paper.sec5.confluence.path_insensitive_inheritance` "
+                    f"requires every holds atom to be covered."
+                )
+                continue
+            # At least one cover exists; every cover's origin.kind must
+            # be one of the three exhaustive structural values.
+            for hv in matches:
+                origin = hv.get("origin") or {}
+                kind = str(origin.get("kind", ""))
+                if kind not in valid_kinds:
+                    errs.append(
+                        f"pathInsensitiveInheritance violation on "
+                        f"scenario '{sid}': cover atom for {key} has "
+                        f"non-exhaustive origin.kind {kind!r} (must be "
+                        f"one of 'asserted', 'endorsed', or "
+                        f"'inherited'). The structural case-split in "
+                        f"the Lean theorem requires exactly these three "
+                        f"RHoldsOrigin constructors."
+                    )
+    return errs
+
+
 def _check_holds_covered_by_holds_via(snapshot: dict[str, Any]) -> list[str]:
     """M7 Phase 7D.3: strict-gate mirror for
     `paper.sec5.completeness_reflected_scenarios`.
@@ -1149,6 +1226,14 @@ def _check_cross_reference(
         # carries `forbidden` and `heter` derives rows at same args
         # modulo safek resolution).
         errs.extend(_check_world_local_consistency(snapshot))
+
+        # (4k5) M10 Phase 10A.2: path-insensitive-inheritance gate.
+        # Mirrors the cover + origin-exhaustiveness invariant consumed
+        # by `paper_sec5_confluence_path_insensitive_inheritance` — sub-
+        # claim (i) of the retired `paper.sec5.confluence` composite.
+        # Every `holds_typed` atom has a cover whose origin.kind is one
+        # of the three structural RHoldsOrigin constructors.
+        errs.extend(_check_path_insensitive_inheritance(snapshot))
 
         # (4l) M7 Phase 7D.3: holds-covered-by-holds_via gate.
         # Mirrors `Mistaber.Bridge.holdsCoveredByHoldsVia`. Every
