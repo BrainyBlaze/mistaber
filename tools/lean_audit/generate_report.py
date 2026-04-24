@@ -687,6 +687,66 @@ def _check_no_duplicate_reflected_holds(snapshot: dict[str, Any]) -> list[str]:
     return errs
 
 
+def _check_world_local_consistency(snapshot: dict[str, Any]) -> list[str]:
+    """M10 Phase 10A.1: strict-gate mirror for
+    `paper.sec5.confluence.world_local_consistency`.
+
+    The Lean theorem
+    `Mistaber.Bridge.paper_sec5_confluence_world_local_consistency`
+    consumes a decidable hypothesis
+    `Mistaber.Bridge.worldLocalIssurHeterDisjoint s`:
+
+      ∀ sc ∈ s.scenarios,
+        ∀ d₁ ∈ sc.derives, ∀ d₂ ∈ sc.derives,
+          d₁.term.args = d₂.term.args →
+          ¬ (d₁.term.predicate = "forbidden" ∧
+             d₂.term.predicate = "heter")
+
+    — no scenario carries both a `"forbidden"` and a `"heter"`
+    derives row at the same subject (same `args` tuple). Sub-claim
+    (iii) of the retired `paper.sec5.confluence` composite: captures
+    the world-local-consistency half of the paper's confluence claim
+    at the bridge layer under the M6 `safekHonestAll` surface.
+
+    Snapshot schema: `derives_typed` rows are flat — `{predicate, args,
+    world, witness_rule, body_witness}`.
+
+    Non-vacuity: on today's catalog the single derives row is a safek
+    `forbidden`; no scenario carries a `heter` derives row, so the
+    disjointness holds vacuously on the `heter` side. The gate fires
+    the full quadratic scan regardless — any future catalog that adds
+    a `heter` producer will be checked structurally.
+    """
+    errs: list[str] = []
+    for sc in snapshot.get("scenarios") or []:
+        sid = sc.get("id", "")
+        derives_rows = sc.get("derives_typed") or []
+        # Partition into forbidden / heter buckets by args-tuple for an
+        # O(n) scan with set membership (the Lean predicate is universal
+        # over both d1 and d2, but structurally it only fires on the
+        # forbidden × heter cross-product at matching args).
+        forbidden_args: set[tuple[str, ...]] = set()
+        heter_args: set[tuple[str, ...]] = set()
+        for d in derives_rows:
+            pred = str(d.get("predicate", ""))
+            key = tuple(str(a) for a in (d.get("args") or []))
+            if pred == "forbidden":
+                forbidden_args.add(key)
+            elif pred == "heter":
+                heter_args.add(key)
+        collisions = forbidden_args & heter_args
+        for args_key in sorted(collisions):
+            errs.append(
+                f"worldLocalIssurHeterDisjoint violation on scenario "
+                f"'{sid}': both `forbidden` and `heter` derives_typed "
+                f"rows present at same subject args {args_key}. The "
+                f"Lean theorem "
+                f"`paper.sec5.confluence.world_local_consistency` "
+                f"requires `worldLocalIssurHeterDisjoint s`."
+            )
+    return errs
+
+
 def _check_holds_covered_by_holds_via(snapshot: dict[str, Any]) -> list[str]:
     """M7 Phase 7D.3: strict-gate mirror for
     `paper.sec5.completeness_reflected_scenarios`.
@@ -1080,6 +1140,15 @@ def _check_cross_reference(
         # idempotence: reflected `holds` atom set is Nodup modulo the
         # `(world, predicate, args)` projection).
         errs.extend(_check_no_duplicate_reflected_holds(snapshot))
+
+        # (4k4) M10 Phase 10A.1: world-local-consistency gate.
+        # Mirrors `Mistaber.Bridge.worldLocalIssurHeterDisjoint`. The
+        # Lean theorem `paper_sec5_confluence_world_local_consistency`
+        # consumes this as a decidable hypothesis — sub-claim (iii) of
+        # the retired `paper.sec5.confluence` composite (no scenario
+        # carries `forbidden` and `heter` derives rows at same args
+        # modulo safek resolution).
+        errs.extend(_check_world_local_consistency(snapshot))
 
         # (4l) M7 Phase 7D.3: holds-covered-by-holds_via gate.
         # Mirrors `Mistaber.Bridge.holdsCoveredByHoldsVia`. Every

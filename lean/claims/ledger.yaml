@@ -635,6 +635,34 @@ entries:
       `holds_typed` atoms across 6 non-empty scenarios; every projected
       list is Nodup at load time. Axiom-free.
 
+  - id: paper.sec5.confluence.world_local_consistency
+    source_form: >-
+      "Sub-claim (iii) of paper.sec5.confluence: under safek honesty,
+      `asserts(W, issur)` and `asserts(W, heter)` never coexist modulo
+      safek resolution — no scenario carries a `forbidden` and a
+      `heter` derives row at the same subject."
+    source_ref: paper/sections/05-formal-properties.tex
+    formal_target: Mistaber.Bridge.paper_sec5_confluence_world_local_consistency
+    classes: [theorem]
+    status: proved
+    repair_note: >-
+      LANDED 2026-04-24 (M10 Phase 10A.1). Sub-claim (iii) of the
+      retired `paper.sec5.confluence` composite — world-local
+      consistency under the existing M6 `Snapshot.safekHonestAll`
+      surface. The Lean theorem
+      `paper_sec5_confluence_world_local_consistency` takes two
+      decidable hypotheses (`safekHonestAll` anchoring the safek arm's
+      `forbidden`-only conclusion from M6 Task 10, and
+      `worldLocalIssurHeterDisjoint` asserting no scenario carries
+      `forbidden` + `heter` derives rows at the same args) and passes
+      through the structural disjointness. Decidable via `inferInstance`
+      on nested `List.decidableBAll` + `String.decEq` + `List.decEq
+      String`; no `Classical`. The Python strict gate
+      `_check_world_local_consistency` enforces the disjointness on the
+      live snapshot (vacuous on today's catalog's `heter` side — only
+      one `forbidden` derives atom exists — but the quadratic scan is
+      structural and future-proof). Axiom-free.
+
   - id: paper.sec5.termination
     source_form: >-
       "Clingo terminates on every Mistaber ontology."
