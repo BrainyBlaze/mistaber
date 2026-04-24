@@ -2017,3 +2017,91 @@ def test_m10a0_no_duplicate_reflected_holds_vacuous_empty_scenarios() -> None:
     # Also accept scenarios whose holds_typed is empty.
     scenario = _m4_scenario_template(id="empty-holds", holds_typed=[])
     assert _check_no_duplicate_reflected_holds({"scenarios": [scenario]}) == []
+
+
+# --- M10 Phase 10A.1: world-local-consistency gate ----------------------------
+
+
+def _m10a1_derives_typed_row(
+    predicate: str = "forbidden",
+    args: list[str] | None = None,
+    world: str = "mechaber",
+) -> dict:
+    return {
+        "world": world,
+        "predicate": predicate,
+        "args": args or ["achiila", "m1", "ctx_normal"],
+        "witness_rule": "r_safek_doraita_chumra_derives",
+        "body_witness": {
+            "kind": "safek_doraita_chumra",
+            "world": world,
+            "action": "achiila",
+            "subject": args[1] if args and len(args) > 1 else "m1",
+            "context": args[2] if args and len(args) > 2 else "ctx_normal",
+            "madrega": "d_oraita",
+        },
+    }
+
+
+def test_m10a1_world_local_consistency_happy_path_on_live_snapshot() -> None:
+    """On the live repo snapshot, no scenario carries both `forbidden`
+    and `heter` derives at the same subject. The gate must return an
+    empty error list."""
+    import json
+    from pathlib import Path
+
+    from tools.lean_audit.generate_report import _check_world_local_consistency
+
+    snapshot_path = Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
+    snapshot = json.loads(snapshot_path.read_text())
+    errs = _check_world_local_consistency(snapshot)
+    assert errs == [], (
+        f"live snapshot must satisfy worldLocalIssurHeterDisjoint "
+        f"(no scenario carries forbidden + heter at same args); got "
+        f"{len(errs)} violation(s): first = {errs[:1]}"
+    )
+
+
+def test_m10a1_world_local_consistency_detects_conflict() -> None:
+    """Synthetic violation: a scenario with both a `forbidden` and a
+    `heter` derives row at the same args tuple must trip the gate."""
+    from tools.lean_audit.generate_report import _check_world_local_consistency
+
+    args = ["achiila", "m1", "ctx_normal"]
+    scenario = _m4_scenario_template(
+        id="conflict-probe",
+        derives_typed=[
+            _m10a1_derives_typed_row(predicate="forbidden", args=args),
+            _m10a1_derives_typed_row(predicate="heter", args=args),
+        ],
+    )
+    errs = _check_world_local_consistency({"scenarios": [scenario]})
+    assert any("worldLocalIssurHeterDisjoint violation" in e for e in errs), (
+        f"expected worldLocalIssurHeterDisjoint violation; got: {errs}"
+    )
+    assert any("conflict-probe" in e for e in errs)
+
+
+def test_m10a1_world_local_consistency_vacuous_different_subjects() -> None:
+    """Two derives rows at different args tuples — one forbidden, one
+    heter — do not trip the gate (the disjointness is per-subject)."""
+    from tools.lean_audit.generate_report import _check_world_local_consistency
+
+    scenario = _m4_scenario_template(
+        id="different-subjects",
+        derives_typed=[
+            _m10a1_derives_typed_row(
+                predicate="forbidden", args=["achiila", "m1", "ctx_normal"]
+            ),
+            _m10a1_derives_typed_row(
+                predicate="heter", args=["achiila", "m2", "ctx_normal"]
+            ),
+        ],
+    )
+    errs = _check_world_local_consistency({"scenarios": [scenario]})
+    assert errs == [], (
+        f"different-subject forbidden/heter must pass; got: {errs}"
+    )
+    # Also: empty-scenarios vacuous path.
+    assert _check_world_local_consistency({"scenarios": []}) == []
+    assert _check_world_local_consistency({}) == []

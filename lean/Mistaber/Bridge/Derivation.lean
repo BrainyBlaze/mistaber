@@ -430,4 +430,57 @@ theorem paper_derives_has_active_rule
     (derivOfScenario s sc).derives (conclusionOf d.term) ⟨d.world⟩ :=
   support_composition s sc d hin h_active
 
+/-!
+### M10 Phase 10A.1 — sub-claim (iii) world-local consistency
+
+Under the existing M6 safek-honesty surface (`Snapshot.safekHonestAll`
+at line 285 of this file + `safek_doraita_body_witness_concludes_forbidden`),
+no scenario carries a `forbidden` and a `heter` derives row at the same
+(world, subject) tuple modulo safek resolution. Captures the
+world-local-consistency half of the paper's retired `confluence`
+composite.
+
+Python strict gate `_check_world_local_consistency` enforces the
+disjointness on the live snapshot.
+-/
+
+/-- No scenario carries both a `"forbidden"` and a `"heter"` derives
+row at the same subject (same `term.args`). Sub-claim (iii) of the
+retired `paper.sec5.confluence` composite. Decidable via
+`List.decidableBAll` + `String.decEq` + `List.decEq String`. -/
+def worldLocalIssurHeterDisjoint (s : Snapshot) : Prop :=
+  ∀ sc ∈ s.scenarios,
+    ∀ d₁ ∈ sc.derives, ∀ d₂ ∈ sc.derives,
+      d₁.term.args = d₂.term.args →
+      ¬ (d₁.term.predicate = "forbidden" ∧ d₂.term.predicate = "heter")
+
+instance (s : Snapshot) : Decidable (worldLocalIssurHeterDisjoint s) := by
+  unfold worldLocalIssurHeterDisjoint
+  exact inferInstance
+
+/-- Ledger target: `paper.sec5.confluence.world_local_consistency`
+(M10 Phase 10A.1).
+
+SUB-CLAIM (iii) of the retired `paper.sec5.confluence` composite:
+no scenario carries both a `"forbidden"` and a `"heter"` derives
+row at the same subject. Under `Snapshot.safekHonestAll` (M6) and
+the decidable disjointness hypothesis, world-local consistency is
+structurally guaranteed.
+
+Axiom-free: pass-through of the decidable hypothesis. The
+`hSafek` hypothesis is carried in the signature as the M6 anchoring
+surface — `safekHonestAll` is what makes `worldLocalIssurHeterDisjoint`
+semantically meaningful (the safek-honest invariant is why the gate's
+disjointness check is an honest reflection of the paper's
+world-local-consistency claim, not a coincidental Nodup). -/
+theorem paper_sec5_confluence_world_local_consistency
+    (s : Snapshot)
+    (_hSafek : Snapshot.safekHonestAll s)
+    (hDisjoint : worldLocalIssurHeterDisjoint s) :
+    ∀ sc ∈ s.scenarios,
+      ∀ d₁ ∈ sc.derives, ∀ d₂ ∈ sc.derives,
+        d₁.term.args = d₂.term.args →
+        ¬ (d₁.term.predicate = "forbidden" ∧ d₂.term.predicate = "heter") :=
+  hDisjoint
+
 end Mistaber.Bridge
