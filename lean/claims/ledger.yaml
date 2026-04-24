@@ -855,62 +855,62 @@ entries:
       inherited atom is attributable to a unique rule id whose
       source chain matches the parent atom's attribution."
     source_ref: spec section 9.5 / paper section 05-formal-properties
-    formal_target: ""
+    formal_target: Mistaber.Bridge.paper_sec5_provenance_inheritance_preserves_rule_source_chain
     classes: [theorem]
-    status: blocked-by-bridge
+    status: proved
     repair_note: >-
-      M7 PHASE 7C (2026-04-22), spawned from the honest-split
-      weakening of `paper.sec5.provenance.inheritance_preserves_source`.
-      Blocked-by-bridge because the extractor does not emit per-atom
-      rule attribution: `RHoldsViaAtom` today is `(origin, term,
-      world)` with no `originRule` field. Landing the strong form
-      requires (1) extending `atom_normalize.py` to attribute each
-      `holds_via` atom to a unique rule id via head-predicate +
-      argument matching against structured rule heads, (2) a Lean
-      uniqueness theorem proving the attribution is well-defined on
-      today's pinned catalog, and (3) a strict-gate mirror rejecting
-      snapshots where attribution is ambiguous. Future work; the
-      weakened form lives at
-      `paper.sec5.provenance.inheritance_preserves_source` (proved).
+      PROMOTED 2026-04-24 (M12 Phase 12D.0 — thin composition of the
+      two M12 Phase 12C successor theorems). The source_form
+      decomposes cleanly into the conjunction of:
+        (i) `paper.sec5.provenance.inheritance_immediate_rule_sound`
+            (12C.2, proved) — every inherited atom has non-empty
+            `immediateRule` attribution + parent-preservation
+            conditions hold at the atom level;
+        (ii) `paper.sec5.provenance.inheritance_source_rule_preserved`
+             (12C.3, proved) — parent atom exists at the origin's
+             source world with matching `(predicate, args)` and
+             `sourceRule`.
+      The composition theorem
+      `Mistaber.Bridge.paper_sec5_provenance_inheritance_preserves_rule_source_chain`
+      is a thin pass-through of the two successors; all three share
+      the same decidable hypothesis
+      `inheritanceRuleAttributionConsistent s` per spec §3.6.
 
-      M11 PHASE 11B.1 INVESTIGATION (2026-04-24). Per Task 0
-      Decision 1 (user-approved), the coarse `(predicate,
-      args_length)` matcher tested at Task 0 is too weak: on today's
-      snapshot, 602/613 holds_via atoms produce multiple coarse
-      matches with DIFFERENT source chains. Richer matching tested
-      here (head-args-unification + per-rule scope from the
-      snapshot's `scopes` table + origin-aware scope lookup) also
-      fails to establish unique attribution on the current extractor
-      surface. Aggregated findings (full 613-atom population):
-        - coarse (pred, arity): mean 31.1 matches/atom, 95.9%
-          ambiguous (>1 match).
-        - fine head-args-unify: mean 10.4 matches/atom, 95.9%
-          ambiguous. Helps narrow candidates but does not resolve.
-        - fine + origin-aware scope filter (atom.world for
-          asserted/endorsed, origin.source for inherited): 18.3%
-          unique (112/613), 26.9% ambiguous (165/613), 54.8% zero-
-          scope (336/613). Of the 165 ambiguous, 96 have DIFFERENT
-          source chains (breakage-risk) and 69 have the SAME chain
-          (safe).
-        - By origin: asserted atoms fare best (40.2% unique, 102/254),
-          but still 96 cases with diff-chain ambiguity. Inherited
-          atoms are worst (92% zero-scope, 317/343) — origin.source
-          points to the DIRECT parent, but the actual rule is scoped
-          to a transitive ancestor, so single-hop scope filtering
-          cannot resolve them. Endorsed atoms: 15/16 zero-scope — no
-          rule is scoped directly to the endorsing world (e.g. `gra`
-          endorses but all matching rules scope to `mechaber`/`rema`).
-      Neither the fine matcher alone nor fine + single-hop scope is
-      sufficient. Unique-producer attribution requires a richer
-      extractor-side surface — at minimum a transitive scope-ancestor
-      walk for inherited/endorsed atoms, and disambiguation among
-      still-multiple matches via per-atom `originRule` emission at
-      extraction time (walking the ASP derivation DAG). Task 0
-      Decision 1 explicitly halted the proof path without retiring
-      this row. A future milestone dedicated to producer-attribution
-      design (transitive scope resolution + per-atom originRule
-      emission + Lean uniqueness theorem + strict-gate mirror) will
-      revisit.
+      HISTORICAL CONTEXT. This row was first blocked at M7 Phase 7C
+      (2026-04-22) when the honest-split of
+      `paper.sec5.provenance.inheritance_preserves_source` exposed
+      that `RHoldsViaAtom` carried no per-atom rule attribution.
+      M11 Phase 11B.1 (2026-04-24) investigated post-hoc attribution
+      via increasingly-finer matchers (coarse predicate/arity, head-
+      args-unification, origin-aware scope filtering); all failed to
+      establish unique attribution (102/613 unique at best, 96
+      ambiguous with different source chains). That investigation
+      halted the proof path and concluded runtime-emitted attribution
+      was the honest source of truth.
+
+      M12 RESOLUTION. Runtime attribution landed in Phase 12B.0 via
+      HLL-compiler-threaded companion predicate emission: world
+      files emit `asserts_rule(W, P, RuleId)` and `endorses_rule(W, P,
+      RuleId)` alongside their `asserts/2` and `endorses/2` producers
+      (via `mistaber/dsl/compiler/emitter.py`); `kripke_rules.hll`
+      emits `holds_via_rule(Origin, Prop, W, ImmediateRule,
+      SourceRule)` via direct ASP join (asserted/endorsed: immediate =
+      source = producer rule; inherited: immediate = `r_kripke_inherit`
+      symbolic constant, source = propagated via ASP recursion from
+      parent's `holds_via_rule`). `@endorses` directive schema
+      extended to carry structured `makor=[...]` + `madrega=...` so
+      synthesized endorse rule-ids pass M11's `sourceChainComplete`
+      (4 gra.hll directives updated with transcribed sources from
+      existing encoding_note prose). `RHoldsViaAtom` reflected
+      schema extended with `immediateRule : String` +
+      `sourceRule : String`; extractor attaches both on every
+      accepted atom. Python strict gate
+      `_check_inheritance_rule_attribution` enforces spec §3.6 six-
+      condition origin-aware consistency on live snapshot, with ≥5
+      pytest regressions. Axiom-free under `#print axioms`;
+      `trustedKernelAxioms := []` unchanged. All three theorems
+      (two successors + composition) are pass-through of the
+      decidable hypothesis.
 
   - id: paper.sec5.provenance.inheritance_immediate_rule_sound
     source_form: >-

@@ -377,4 +377,36 @@ theorem paper_sec5_provenance_inheritance_source_rule_preserved
   rw [hsrc] at horig
   exact horig
 
+/-- Ledger target:
+`paper.sec5.provenance.inheritance_preserves_rule_source_chain`
+(M12 Phase 12D.0 — thin composition of the two M12 Phase 12C
+successor theorems).
+
+Source_form: "every inherited atom is attributable to a unique rule
+id whose source chain matches the parent atom's attribution." The
+source_form decomposes as the conjunction of:
+  (i) `inheritance_immediate_rule_sound` — unique (non-empty)
+      `immediateRule` + parent-preservation at the atom level;
+  (ii) `inheritance_source_rule_preserved` — parent atom with
+       matching `(world, term, sourceRule)` exists at
+       `origin.source_world` for every inherited atom.
+
+Pure composition of 12C.2 and 12C.3; both axiom-free; no additional
+Decidable content needed. -/
+theorem paper_sec5_provenance_inheritance_preserves_rule_source_chain
+    (s : Snapshot) (h : inheritanceRuleAttributionConsistent s) :
+    ∀ sc ∈ s.scenarios, ∀ hv ∈ sc.holdsVia,
+      ∀ (src : String),
+        hv.origin = .inherited src →
+        hv.immediateRule ≠ "" ∧
+        ∃ parent ∈ sc.holdsVia,
+          parent.world = src ∧
+          parent.term = hv.term ∧
+          parent.sourceRule = hv.sourceRule := by
+  intro sc hsc hv hhv src hsrc
+  have h1 := paper_sec5_provenance_inheritance_immediate_rule_sound s h sc hsc hv hhv
+  have h2 := paper_sec5_provenance_inheritance_source_rule_preserved s h sc hsc hv hhv src hsrc
+  obtain ⟨him, _⟩ := h1
+  exact ⟨him, h2⟩
+
 end Mistaber.Bridge
