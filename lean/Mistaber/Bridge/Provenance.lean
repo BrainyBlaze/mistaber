@@ -348,4 +348,33 @@ theorem paper_sec5_provenance_inheritance_immediate_rule_sound
       exact horig
   | inherited _  => trivial
 
+/-- Ledger target: `paper.sec5.provenance.inheritance_source_rule_preserved`
+(M12 Phase 12C.3).
+
+Provenance preservation: every inherited `holds_via` atom has a
+parent atom at the origin's source world with matching `term` whose
+`sourceRule` matches the child's `sourceRule`. Pass-through of the
+decidable hypothesis `inheritanceRuleAttributionConsistent s`;
+same Decidable instance as theorem #1.
+
+Axiom-free; structural `cases` on `hv.origin` (no wildcards) +
+direct `exact horig` on the inherited branch after rewriting the
+hypothesis `hsrc : hv.origin = .inherited src`. -/
+theorem paper_sec5_provenance_inheritance_source_rule_preserved
+    (s : Snapshot) (h : inheritanceRuleAttributionConsistent s) :
+    ∀ sc ∈ s.scenarios, ∀ hv ∈ sc.holdsVia,
+      ∀ (src : String),
+        hv.origin = .inherited src →
+        ∃ parent ∈ sc.holdsVia,
+          parent.world = src ∧
+          parent.term = hv.term ∧
+          parent.sourceRule = hv.sourceRule := by
+  intro sc hsc hv hhv src hsrc
+  have hcons := h sc hsc hv hhv
+  -- `hcons : inheritanceRuleAttributionAtomOk sc.holdsVia hv`.
+  unfold inheritanceRuleAttributionAtomOk at hcons
+  obtain ⟨_him, _hsrc_ne, horig⟩ := hcons
+  rw [hsrc] at horig
+  exact horig
+
 end Mistaber.Bridge
