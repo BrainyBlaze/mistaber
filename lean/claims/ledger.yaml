@@ -663,6 +663,35 @@ entries:
       one `forbidden` derives atom exists — but the quadratic scan is
       structural and future-proof). Axiom-free.
 
+  - id: paper.sec5.confluence.path_insensitive_inheritance
+    source_form: >-
+      "Sub-claim (i) of paper.sec5.confluence: the final reflected
+      `holds` atom set is structurally determined by the reflected
+      origin-chain, not by the clingo evaluator's solve order — every
+      holds atom has a cover whose origin is exhaustively asserted /
+      endorsed / inherited."
+    source_ref: paper/sections/05-formal-properties.tex
+    formal_target: Mistaber.Bridge.paper_sec5_confluence_path_insensitive_inheritance
+    classes: [theorem]
+    status: proved
+    repair_note: >-
+      LANDED 2026-04-24 (M10 Phase 10A.2). Sub-claim (i) of the
+      retired `paper.sec5.confluence` composite — path-insensitive
+      inheritance at the bridge layer. Under the M7
+      `holdsCoveredByHoldsVia` cover hypothesis + the M6-Phase-A
+      `inheritedParentSupport` hypothesis, every reflected `holds` atom
+      has a cover whose origin is exhaustively one of the three
+      `RHoldsOrigin` constructors (`.asserted`, `.endorsed`,
+      `.inherited src`). Proof is a structural case-split on the cover
+      atom's origin via `generalize` + `cases` followed by three
+      constructor `rfl` closures; no `Classical`, no wildcard match, no
+      `propext` transit. The Python strict gate
+      `_check_path_insensitive_inheritance` enforces both (a) cover
+      completeness and (b) origin-kind exhaustiveness on the live
+      snapshot. Non-vacuous on today's catalog: 565 `holds_typed` atoms
+      across 6 non-empty scenarios; every cover atom's origin is one
+      of the three structural kinds. Axiom-free.
+
   - id: paper.sec5.termination
     source_form: >-
       "Clingo terminates on every Mistaber ontology."

@@ -67,6 +67,9 @@ def seeds : List Seed :=
   , ⟨"paper.sec5.confluence.world_local_consistency",
       "Mistaber.Bridge.paper_sec5_confluence_world_local_consistency",
       .«proved»⟩
+  , ⟨"paper.sec5.confluence.path_insensitive_inheritance",
+      "Mistaber.Bridge.paper_sec5_confluence_path_insensitive_inheritance",
+      .«proved»⟩
   , ⟨"model.rules.activation.disjoint_from_holds",
       "Mistaber.Model.RuleLayer.activation_is_not_holds",
       .«proved»⟩

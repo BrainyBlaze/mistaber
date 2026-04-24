@@ -2105,3 +2105,77 @@ def test_m10a1_world_local_consistency_vacuous_different_subjects() -> None:
     # Also: empty-scenarios vacuous path.
     assert _check_world_local_consistency({"scenarios": []}) == []
     assert _check_world_local_consistency({}) == []
+
+
+# --- M10 Phase 10A.2: path-insensitive-inheritance gate -----------------------
+
+
+def test_m10a2_path_insensitive_inheritance_happy_path_on_live_snapshot() -> None:
+    """On the live repo snapshot, every `holds_typed` atom has a cover
+    with one of the three structural origin kinds. The gate must
+    return an empty error list."""
+    import json
+    from pathlib import Path
+
+    from tools.lean_audit.generate_report import _check_path_insensitive_inheritance
+
+    snapshot_path = Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
+    snapshot = json.loads(snapshot_path.read_text())
+    errs = _check_path_insensitive_inheritance(snapshot)
+    assert errs == [], (
+        f"live snapshot must satisfy pathInsensitiveInheritance "
+        f"(every holds_typed atom has a cover with a structural origin "
+        f"kind); got {len(errs)} violation(s): first = {errs[:1]}"
+    )
+
+
+def test_m10a2_path_insensitive_inheritance_missing_cover_trips_gate() -> None:
+    """Synthetic violation: a holds atom with no matching cover must
+    trip the gate."""
+    from tools.lean_audit.generate_report import _check_path_insensitive_inheritance
+
+    scenario = _m4_scenario_template(
+        id="missing-cover-probe",
+        holds_typed=[_m7d_holds_typed_row(args=["achiila", "orphan_food", "d_oraita"])],
+        holds_via_typed=[_m7d_holds_via_typed_row(args=["achiila", "m1", "d_oraita"])],
+    )
+    errs = _check_path_insensitive_inheritance({"scenarios": [scenario]})
+    assert any("pathInsensitiveInheritance violation" in e for e in errs), (
+        f"expected pathInsensitiveInheritance violation; got: {errs}"
+    )
+    assert any("missing-cover-probe" in e for e in errs)
+    assert any("no matching" in e for e in errs)
+
+
+def test_m10a2_path_insensitive_inheritance_non_exhaustive_origin_trips_gate() -> None:
+    """Synthetic violation: a cover atom with an origin.kind outside
+    {asserted, endorsed, inherited} must trip the gate — the Lean
+    case-split is exhaustive over the three RHoldsOrigin constructors."""
+    from tools.lean_audit.generate_report import _check_path_insensitive_inheritance
+
+    bad_cover = {
+        "world": "mechaber",
+        "predicate": "issur",
+        "args": ["achiila", "m1", "d_oraita"],
+        "origin": {"kind": "unknown-kind"},
+    }
+    scenario = _m4_scenario_template(
+        id="bad-origin-probe",
+        holds_typed=[_m7d_holds_typed_row()],
+        holds_via_typed=[bad_cover],
+    )
+    errs = _check_path_insensitive_inheritance({"scenarios": [scenario]})
+    assert any("non-exhaustive origin.kind" in e for e in errs), (
+        f"expected non-exhaustive origin.kind violation; got: {errs}"
+    )
+    assert any("bad-origin-probe" in e for e in errs)
+
+
+def test_m10a2_path_insensitive_inheritance_vacuous_empty_scenarios() -> None:
+    """Empty scenarios are vacuously fine — no holds atoms to cover."""
+    from tools.lean_audit.generate_report import _check_path_insensitive_inheritance
+
+    assert _check_path_insensitive_inheritance({"scenarios": []}) == []
+    assert _check_path_insensitive_inheritance({}) == []
+    scenario = _m4_scenario_template(id="empty-scenario", holds_typed=[], holds_via_typed=[])
+    assert _check_path_insensitive_inheritance({"scenarios": [scenario]}) == []
