@@ -912,6 +912,55 @@ entries:
       emission + Lean uniqueness theorem + strict-gate mirror) will
       revisit.
 
+  - id: paper.sec5.provenance.inheritance_immediate_rule_sound
+    source_form: >-
+      "Every accepted `holds_via` atom carries a non-empty
+      `immediateRule` identifying the local rule that produced the
+      step. For asserted / endorsed atoms, `immediateRule` equals
+      `sourceRule`; for inherited atoms, a parent atom exists at
+      the origin's source world with matching (predicate, args)."
+    source_ref: paper/sections/05-formal-properties.tex
+    formal_target: Mistaber.Bridge.paper_sec5_provenance_inheritance_immediate_rule_sound
+    classes: [bridge-obligation, theorem]
+    status: proved
+    repair_note: >-
+      PROVED 2026-04-24 (M12 Phase 12C.2). Successor of the blocked
+      `paper.sec5.provenance.inheritance_preserves_rule_source_chain`
+      row per spec §3.5. Runtime-emitted companion predicate
+      `holds_via_rule/5` (via `asserts_rule/3` and `endorses_rule/3`
+      compiler-threaded companions at
+      `mistaber/dsl/compiler/emitter.py`, and direct ASP propagation
+      for inherited atoms at `mistaber/dsl/worlds/kripke_rules.hll`)
+      attaches immediate/source-rule attribution to every
+      `holds_via/3` atom. Python strict gate
+      `_check_inheritance_rule_attribution` enforces six-condition
+      origin-aware consistency on live snapshot. Theorem consumes
+      decidable hypothesis `inheritanceRuleAttributionConsistent s`
+      and extracts the runtime-step soundness conjunct. Axiom-free.
+
+  - id: paper.sec5.provenance.inheritance_source_rule_preserved
+    source_form: >-
+      "Every inherited `holds_via` atom has a parent atom at the
+      origin's source world with matching `(predicate, args)` whose
+      `sourceRule` matches the child's `sourceRule`. Provenance
+      preservation under inheritance."
+    source_ref: paper/sections/05-formal-properties.tex
+    formal_target: Mistaber.Bridge.paper_sec5_provenance_inheritance_source_rule_preserved
+    classes: [bridge-obligation, theorem]
+    status: proved
+    repair_note: >-
+      PROVED 2026-04-24 (M12 Phase 12C.3). Successor of the blocked
+      `paper.sec5.provenance.inheritance_preserves_rule_source_chain`
+      row per spec §3.5. Runtime-emitted `holds_via_rule/5`
+      companion predicate propagates parent's `sourceRule` into
+      inherited atoms via direct ASP join (per spec §3.3 inherited
+      producer rule at `mistaber/dsl/worlds/kripke_rules.hll`).
+      Python strict gate `_check_inheritance_rule_attribution`
+      enforces parent existence + sourceRule equality on live
+      snapshot. Theorem consumes decidable hypothesis
+      `inheritanceRuleAttributionConsistent s` and extracts the
+      source-preservation conjunct. Axiom-free.
+
   - id: paper.sec5.provenance.derivation_preserves_source
     source_form: >-
       "Every `derives c w` atom names a witness rule that is present in
