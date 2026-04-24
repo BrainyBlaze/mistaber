@@ -246,4 +246,106 @@ theorem paper_sec5_provenance_derivation_source_chain_complete
       r.head.predicate ∈ ["issur", "chumra", "forbidden"] →
       r.sourceChain.madrega ≠ "") := h
 
+/-!
+### M12 Phase 12C — inheritance rule attribution (dual-field)
+
+Per M12 Task 0 decisions: every accepted `RHoldsViaAtom` carries
+`immediateRule` (local producer rule) and `sourceRule` (semantic
+source rule whose source chain the atom inherits). Both are runtime-
+emitted via the companion `holds_via_rule/5` predicate per spec §3.2.
+
+Successor rows split per spec §3.5:
+- `paper.sec5.provenance.inheritance_immediate_rule_sound` —
+  runtime-step soundness.
+- `paper.sec5.provenance.inheritance_source_rule_preserved` —
+  provenance preservation.
+
+Decidable hypothesis `inheritanceRuleAttributionConsistent s`
+enforces the shape-level conjunct of spec §3.6 (non-empty fields,
+asserted/endorsed equality, inherited parent existence +
+source_rule propagation). The broader snapshot-level conditions
+(rule membership, M11 `sourceChainComplete` on both referenced
+rules) are enforced by the Python strict gate
+`_check_inheritance_rule_attribution` — same pass-through pattern
+as M7/M9/M11.
+-/
+
+/-- Origin-aware consistency check on a single `holds_via` atom,
+given its enclosing scenario's `holdsVia` list (needed for the
+inherited-parent lookup). Lifted out of the toplevel predicate so
+the `match hv.origin` discriminant is decidable per-branch via
+`instOrigin`. Closed-world: all three `RHoldsOrigin` constructors
+handled explicitly; no wildcard arms. -/
+def inheritanceRuleAttributionAtomOk
+    (holdsVia : List RHoldsViaAtom) (hv : RHoldsViaAtom) : Prop :=
+  hv.immediateRule ≠ "" ∧
+  hv.sourceRule ≠ "" ∧
+  (match hv.origin with
+   | .asserted     => hv.immediateRule = hv.sourceRule
+   | .endorsed     => hv.immediateRule = hv.sourceRule
+   | .inherited src =>
+       ∃ parent ∈ holdsVia,
+         parent.world = src ∧
+         parent.term = hv.term ∧
+         parent.sourceRule = hv.sourceRule)
+
+/-- Decidable discriminant on the origin constructor. Handles each
+`RHoldsOrigin` branch with its own decidable witness so `inferInstance`
+at the toplevel has a local per-case Decidable to pick up. -/
+instance (holdsVia : List RHoldsViaAtom) (hv : RHoldsViaAtom) :
+    Decidable (inheritanceRuleAttributionAtomOk holdsVia hv) := by
+  unfold inheritanceRuleAttributionAtomOk
+  cases hv.origin with
+  | asserted     => exact inferInstance
+  | endorsed     => exact inferInstance
+  | inherited _  => exact inferInstance
+
+/-- Toplevel shape-level consistency predicate: every `holds_via`
+atom in every scenario satisfies `inheritanceRuleAttributionAtomOk`. -/
+def inheritanceRuleAttributionConsistent (s : Snapshot) : Prop :=
+  ∀ sc ∈ s.scenarios, ∀ hv ∈ sc.holdsVia,
+    inheritanceRuleAttributionAtomOk sc.holdsVia hv
+
+instance (s : Snapshot) : Decidable (inheritanceRuleAttributionConsistent s) := by
+  unfold inheritanceRuleAttributionConsistent
+  exact inferInstance
+
+/-- Ledger target: `paper.sec5.provenance.inheritance_immediate_rule_sound`
+(M12 Phase 12C.2).
+
+Runtime-step soundness: every accepted `holds_via` atom carries a
+non-empty `immediateRule` that (for asserted / endorsed atoms)
+matches the sourceRule, or (for inherited atoms) is trivially
+accepted at shape level (the source-preservation content lives in
+theorem #2). Pass-through of the decidable hypothesis
+`inheritanceRuleAttributionConsistent s`.
+
+Axiom-free; the hypothesis is Lean-decidable via structural match
+on `RHoldsOrigin` + `List.decidableBAll` / `List.decidableBEx`
+chains + `String.decEq` + derived `RPropTerm.decEq`. Python strict
+gate `_check_inheritance_rule_attribution` enforces the hypothesis
+on the live snapshot. -/
+theorem paper_sec5_provenance_inheritance_immediate_rule_sound
+    (s : Snapshot) (h : inheritanceRuleAttributionConsistent s) :
+    ∀ sc ∈ s.scenarios, ∀ hv ∈ sc.holdsVia,
+      hv.immediateRule ≠ "" ∧
+      (match hv.origin with
+       | .asserted     => hv.immediateRule = hv.sourceRule
+       | .endorsed     => hv.immediateRule = hv.sourceRule
+       | .inherited _  => True) := by
+  intro sc hsc hv hhv
+  have hcons := h sc hsc hv hhv
+  -- `hcons : inheritanceRuleAttributionAtomOk sc.holdsVia hv`.
+  unfold inheritanceRuleAttributionAtomOk at hcons
+  obtain ⟨him, _hsrc, horig⟩ := hcons
+  refine ⟨him, ?_⟩
+  cases horigin : hv.origin with
+  | asserted     =>
+      rw [horigin] at horig
+      exact horig
+  | endorsed     =>
+      rw [horigin] at horig
+      exact horig
+  | inherited _  => trivial
+
 end Mistaber.Bridge
