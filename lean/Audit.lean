@@ -207,6 +207,13 @@ def seeds : List Seed :=
   -- M11 Phase 11B.0: derivation source-chain completeness (2026-04-24).
   , ⟨"paper.sec5.provenance.derivation_source_chain_complete",
       "Mistaber.Bridge.paper_sec5_provenance_derivation_source_chain_complete",
+      .«proved»⟩
+  -- M12 Phase 12C: dual-field inheritance rule attribution (2026-04-24).
+  , ⟨"paper.sec5.provenance.inheritance_immediate_rule_sound",
+      "Mistaber.Bridge.paper_sec5_provenance_inheritance_immediate_rule_sound",
+      .«proved»⟩
+  , ⟨"paper.sec5.provenance.inheritance_source_rule_preserved",
+      "Mistaber.Bridge.paper_sec5_provenance_inheritance_source_rule_preserved",
       .«proved»⟩ ]
 
 /-- The set of "trusted kernel axioms" that even a zero-axiom proof
