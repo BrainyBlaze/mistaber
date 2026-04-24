@@ -207,8 +207,21 @@ def _extract_accessibility(unsupported: list[str]) -> tuple[list[dict], list[dic
             # Only kripke_rules.lp is allowed to be rule-shaped; flag any
             # stray fact-looking line there as unsupported so the next
             # milestone (clingo grounding) can cover it honestly.
+            #
+            # M12 Phase 12B.0 addendum: kripke_rules.lp now carries
+            # rule/1, scope/2, and makor/2 facts for the symbolic
+            # `r_kripke_inherit` meta-rule. Those are fully extracted by
+            # `_extract_priorities` (rule/scope) and `_extract_provenance`
+            # (makor), so we skip them here instead of double-counting
+            # as unsupported.
             if wf.name == "kripke_rules.lp" and FACTLIKE_RE.match(line):
-                unsupported.append(f"kripke_rules.lp:{line_no}:{line}")
+                if not (
+                    line.startswith("rule(")
+                    or line.startswith("scope(")
+                    or line.startswith("makor(")
+                    or line.startswith("madrega(")
+                ):
+                    unsupported.append(f"kripke_rules.lp:{line_no}:{line}")
 
     worlds = sorted(worlds_seen.values(), key=lambda w: w["name"])
     edges = sorted(edges_by_key.values(), key=lambda e: (e["child"], e["parent"]))

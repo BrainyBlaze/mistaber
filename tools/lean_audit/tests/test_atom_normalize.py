@@ -91,12 +91,18 @@ def test_holds_grammar_violation_routes_to_unsupported() -> None:
 
 def test_holds_via_asserted() -> None:
     r = _call(holds_via=["holds_via(asserted,issur(achiila,m1,d_oraita),mechaber)"])
+    # M12 Phase 12B.3: holds_via_typed rows carry runtime provenance
+    # attribution fields. With no `raw_holds_via_rule` companion atoms
+    # fed, the two fields default to empty string (the unreachable
+    # unpaired case reserved for producer failure).
     assert r["holds_via_typed"] == [
         {
             "origin": {"kind": "asserted"},
             "predicate": "issur",
             "args": ["achiila", "m1", "d_oraita"],
             "world": "mechaber",
+            "immediate_rule": "",
+            "source_rule": "",
         }
     ]
 
@@ -109,6 +115,8 @@ def test_holds_via_endorsed() -> None:
             "predicate": "no_sakana",
             "args": [],
             "world": "gra",
+            "immediate_rule": "",
+            "source_rule": "",
         }
     ]
 
@@ -121,6 +129,8 @@ def test_holds_via_inherited_carries_source_world() -> None:
             "predicate": "issur",
             "args": ["achiila", "m1", "d_oraita"],
             "world": "ashk_ah",
+            "immediate_rule": "",
+            "source_rule": "",
         }
     ]
 
