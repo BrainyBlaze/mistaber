@@ -58,6 +58,13 @@ _TMP_BASE = Path(os.environ.get("TMPDIR", "/tmp")) / _TMP_NAMESPACE
 # we split by the outermost predicate name.
 _ATOM_PREFIX_HOLDS = "holds("
 _ATOM_PREFIX_HOLDS_VIA = "holds_via("
+# M12 Phase 12B.1: runtime provenance companion for holds_via/3.
+# Pairs with a holds_via_typed atom to attach immediate_rule + source_rule
+# (first-hop / source-chain attribution). Parsed separately because the
+# `holds_via(` prefix-match ordering must check this prefix FIRST (longer
+# prefix wins) so `holds_via_rule(` does not fall into the `holds_via`
+# bucket.
+_ATOM_PREFIX_HOLDS_VIA_RULE = "holds_via_rule("
 _ATOM_PREFIX_DERIVES = "derives("
 _ATOM_PREFIX_SAFEK = "safek("
 # Milestone 6 Phase B (Task 6): derives body-witness antecedents.
@@ -90,6 +97,9 @@ class ScenarioResult:
     duration_ms: int
     holds: list[str]
     holds_via: list[str]
+    # M12 Phase 12B.1: runtime provenance companion — one atom per
+    # holds_via row attaching (immediate_rule, source_rule).
+    holds_via_rule: list[str]
     derives: list[str]
     safek: list[str]
     # Milestone 6 Phase B (Task 6): body-witness antecedent buckets.
@@ -187,6 +197,7 @@ def _filter_atoms(atoms: list[str]) -> dict[str, list[str]]:
     buckets: dict[str, list[str]] = {
         "holds": [],
         "holds_via": [],
+        "holds_via_rule": [],
         "derives": [],
         "safek": [],
         "policy": [],
@@ -196,7 +207,11 @@ def _filter_atoms(atoms: list[str]) -> dict[str, list[str]]:
         "rule_conditions_met": [],
     }
     for a in atoms:
-        if a.startswith(_ATOM_PREFIX_HOLDS_VIA):
+        # Longer prefix check first so `holds_via_rule(` never falls
+        # into the `holds_via` bucket.
+        if a.startswith(_ATOM_PREFIX_HOLDS_VIA_RULE):
+            buckets["holds_via_rule"].append(a)
+        elif a.startswith(_ATOM_PREFIX_HOLDS_VIA):
             buckets["holds_via"].append(a)
         elif a.startswith(_ATOM_PREFIX_HOLDS):
             buckets["holds"].append(a)
@@ -240,6 +255,7 @@ def ground_one(spec: ScenarioSpec, exe: str | None = None) -> ScenarioResult:
             duration_ms=dur,
             holds=[],
             holds_via=[],
+            holds_via_rule=[],
             derives=[],
             safek=[],
             policy=[],
@@ -320,6 +336,7 @@ def ground_one(spec: ScenarioSpec, exe: str | None = None) -> ScenarioResult:
         duration_ms=dur,
         holds=buckets["holds"],
         holds_via=buckets["holds_via"],
+        holds_via_rule=buckets["holds_via_rule"],
         derives=buckets["derives"],
         safek=buckets["safek"],
         policy=buckets["policy"],
@@ -367,6 +384,7 @@ def to_dict(r: ScenarioResult) -> dict:
         "duration_ms": 0,
         "holds": list(r.holds),
         "holds_via": list(r.holds_via),
+        "holds_via_rule": list(r.holds_via_rule),
         "derives": list(r.derives),
         "safek": list(r.safek),
         "policy": list(r.policy),
