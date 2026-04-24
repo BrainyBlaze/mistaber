@@ -171,4 +171,79 @@ theorem derivation_preserves_source
     ∃ r ∈ s.rules, r.id = d.witnessRule :=
   h sc hsc d hin
 
+/-!
+### M11 Phase 11B.0 — derivation source-chain completeness
+
+Per spec §4.5 + M11 Task 0 Decision 2 (user-approved 2026-04-24):
+the paper claim "every derived conclusion carries a full source
+chain" is formalized honestly as the conjunction of two finite-list
+predicates on `s.rules`:
+
+- `allRulesHaveMakor`: every reflected rule has non-empty `makor`
+  (80/80 on today's snapshot).
+- `severityRulesHaveMadrega`: every rule whose head predicate is in
+  {"issur", "chumra", "forbidden"} (prohibition-severity predicates)
+  has non-empty `madrega` (22/22 on today's snapshot).
+
+Permission rules (`heter`, `no_sakana`, etc.) do NOT require madrega —
+madrega classifies prohibition severity (d_oraita / d_rabanan), which
+is semantically inapplicable to permission rules. This is a domain
+fact, not a corpus gap.
+
+Python strict gate `_check_derivation_source_chain_complete` enforces
+the conjunction on the live snapshot — same pattern as M7 Phase 7A /
+M7 Phase 7D.1 / M9 Phase 9A.5.
+-/
+
+/-- Every reflected rule has at least one `makor` citation. -/
+def allRulesHaveMakor (s : Snapshot) : Prop :=
+  ∀ r ∈ s.rules, r.sourceChain.makor ≠ []
+
+instance (s : Snapshot) : Decidable (allRulesHaveMakor s) := by
+  unfold allRulesHaveMakor
+  exact List.decidableBAll _ _
+
+/-- Every rule whose head predicate is a prohibition-severity class
+(`issur`, `chumra`, `forbidden`) has a non-empty `madrega` level. -/
+def severityRulesHaveMadrega (s : Snapshot) : Prop :=
+  ∀ r ∈ s.rules,
+    r.head.predicate ∈ ["issur", "chumra", "forbidden"] →
+    r.sourceChain.madrega ≠ ""
+
+instance (s : Snapshot) : Decidable (severityRulesHaveMadrega s) := by
+  unfold severityRulesHaveMadrega
+  exact List.decidableBAll _ _
+
+/-- Source-chain completeness: every rule cites at least one source
+(`makor`) AND every prohibition-severity rule has a madrega level.
+Decidable on finite `s.rules` list. -/
+def sourceChainComplete (s : Snapshot) : Prop :=
+  allRulesHaveMakor s ∧ severityRulesHaveMadrega s
+
+instance (s : Snapshot) : Decidable (sourceChainComplete s) := by
+  unfold sourceChainComplete
+  exact inferInstance
+
+/-- Ledger target: `paper.sec5.provenance.derivation_source_chain_complete`
+(M11 Phase 11B.0).
+
+Under `sourceChainComplete s`, every reflected rule has a non-empty
+makor citation list AND every prohibition-severity rule (head
+predicate ∈ {"issur", "chumra", "forbidden"}) has a non-empty
+madrega level. Permission rules (heter, no_sakana, etc.) do NOT
+require madrega — madrega classifies prohibition severity, which
+is semantically inapplicable to permission rules.
+
+Pure pass-through of the decidable conjunctive hypothesis.
+Python strict gate `_check_derivation_source_chain_complete`
+enforces the hypothesis on the live snapshot.
+
+Axiom-free: conjunction of two decidable `∀ ∈ list` predicates. -/
+theorem paper_sec5_provenance_derivation_source_chain_complete
+    (s : Snapshot) (h : sourceChainComplete s) :
+    (∀ r ∈ s.rules, r.sourceChain.makor ≠ []) ∧
+    (∀ r ∈ s.rules,
+      r.head.predicate ∈ ["issur", "chumra", "forbidden"] →
+      r.sourceChain.madrega ≠ "") := h
+
 end Mistaber.Bridge

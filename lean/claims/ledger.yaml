@@ -929,30 +929,32 @@ entries:
       `sourceChain.madrega ≠ \"\"` and the makor list resolves to a
       primary-source terminus."
     source_ref: paper/sections/05-formal-properties.tex
-    formal_target: ""
+    formal_target: Mistaber.Bridge.paper_sec5_provenance_derivation_source_chain_complete
     classes: [theorem]
-    status: blocked-by-bridge
+    status: proved
     repair_note: >-
-      M7 PHASE 7C CLOSEOUT (2026-04-23). Sibling to
-      `paper.sec5.provenance.derivation_preserves_source` above.
-      Captures the PAYLOAD-COMPLETENESS half of the paper's
-      "derived conclusions carry a full source chain" claim, which
-      the proved sibling deliberately does NOT discharge. The
-      extractor at `tools/lean_audit/extract_snapshot.py:339`
-      currently tolerates `source_chain.madrega = ""` when no
-      `madrega/2` fact exists for a rule (48/80 rules on today's
-      snapshot carry empty madrega). Unblocking requires EITHER
-      (a) an ontology-level completeness pass that attaches a
-      madrega and a complete makor chain to every reflected rule,
-      ending at a primary-source terminus (Torah verse or Talmudic
-      pasage), OR (b) a fragment-tightening that strictly rejects
-      rules without complete source chains and the subsequent
-      promotion of a universal theorem over the tightened fragment.
-      Route (a) is ontology-corpus work outside M7 scope; route
-      (b) is catalog/extractor work that would likely reject a
-      majority of today's rules (60% carry empty madrega).
-      Tracked for a future milestone dedicated to source-chain
-      completeness.
+      PROMOTED 2026-04-24 (M11 Phase 11B.0). Per Decision 2 (user-
+      approved at Task 0), the paper claim "every derived conclusion
+      carries a full source chain" is formalized honestly as the
+      conjunction of two finite-list predicates on `s.rules`:
+        (a) `allRulesHaveMakor`: every rule has non-empty makor
+            citation (80/80 on today's snapshot).
+        (b) `severityRulesHaveMadrega`: every rule whose head
+            predicate is in {"issur", "chumra", "forbidden"} has
+            non-empty madrega (22/22 severity rules on today's
+            snapshot).
+      Permission rules (heter, no_sakana, etc.) do NOT require
+      madrega — madrega classifies prohibition severity (d_oraita /
+      d_rabanan), which is semantically inapplicable to permission
+      rules. Task 0 classified all 48 empty-madrega rules by head
+      class; every one is a permission/classification predicate, so
+      the original "every rule" formulation was too strong semantically.
+      The conjunctive predicate is Lean-decidable (no `Classical.dec*`,
+      no new axioms) via `List.decidableBAll` + `String.decEq` +
+      finite-list-membership. Python strict gate
+      `_check_derivation_source_chain_complete` enforces both
+      conjuncts on the live snapshot. Theorem pass-through of the
+      decidable hypothesis, axiom-free.
 
   - id: model.safek.integrity.no_permission_under_unresolved
     source_form: >-

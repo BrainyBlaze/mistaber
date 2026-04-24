@@ -203,7 +203,11 @@ def seeds : List Seed :=
       .«proved»⟩
   , ⟨"paper.sec5.provenance.inheritance_preserves_rule_source_chain",
       "",
-      .«blockedByBridge»⟩ ]
+      .«blockedByBridge»⟩
+  -- M11 Phase 11B.0: derivation source-chain completeness (2026-04-24).
+  , ⟨"paper.sec5.provenance.derivation_source_chain_complete",
+      "Mistaber.Bridge.paper_sec5_provenance_derivation_source_chain_complete",
+      .«proved»⟩ ]
 
 /-- The set of "trusted kernel axioms" that even a zero-axiom proof
 may depend on. Today we enforce the strictest interpretation: no

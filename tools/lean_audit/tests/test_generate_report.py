@@ -2399,3 +2399,65 @@ def test_check_safek_grounded_output_reflected_vacuous_empty_scenarios() -> None
     )
 
     assert _check_safek_grounded_output_reflected({"scenarios": []}) == []
+
+
+def test_check_derivation_source_chain_complete_happy_path() -> None:
+    """M11 Phase 11B.0: on the live repo snapshot, every rule has
+    non-empty makor and every severity rule has non-empty madrega."""
+    import json
+    from pathlib import Path
+
+    from tools.lean_audit.generate_report import (
+        _check_derivation_source_chain_complete,
+    )
+
+    snapshot_path = Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
+    snapshot = json.loads(snapshot_path.read_text())
+    errs = _check_derivation_source_chain_complete(snapshot)
+    assert errs == [], f"expected empty but got: {errs}"
+
+
+def test_check_derivation_source_chain_complete_detects_empty_makor() -> None:
+    """A rule with empty makor must trip the gate with a message
+    naming the rule id and citing `makor`."""
+    from tools.lean_audit.generate_report import (
+        _check_derivation_source_chain_complete,
+    )
+
+    snapshot = {
+        "rules": [
+            {
+                "id": "r_bad_nomakor",
+                "head": {"predicate": "heter", "args": []},
+                "source_chain": {"makor": [], "madrega": ""},
+            },
+        ],
+    }
+    errs = _check_derivation_source_chain_complete(snapshot)
+    assert len(errs) == 1, f"expected 1 error, got {len(errs)}: {errs}"
+    assert "r_bad_nomakor" in errs[0]
+    assert "makor" in errs[0]
+
+
+def test_check_derivation_source_chain_complete_detects_missing_severity_madrega() -> None:
+    """A prohibition-severity rule (head predicate in issur/chumra/forbidden)
+    with empty madrega must trip the gate with a message naming the
+    rule id, the severity head predicate, and citing `madrega`."""
+    from tools.lean_audit.generate_report import (
+        _check_derivation_source_chain_complete,
+    )
+
+    snapshot = {
+        "rules": [
+            {
+                "id": "r_bad_issur_no_mad",
+                "head": {"predicate": "issur", "args": []},
+                "source_chain": {"makor": ["torah('shemot:23:19')"], "madrega": ""},
+            },
+        ],
+    }
+    errs = _check_derivation_source_chain_complete(snapshot)
+    assert len(errs) == 1, f"expected 1 error, got {len(errs)}: {errs}"
+    assert "r_bad_issur_no_mad" in errs[0]
+    assert "madrega" in errs[0]
+    assert "issur" in errs[0]
