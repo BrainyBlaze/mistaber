@@ -1822,9 +1822,7 @@ def test_m9_runtime_activation_propagation_present_passes() -> None:
     )
 
     snapshot = {
-        "grounded": _m9_grounded_with_active_in_world(
-            [("r1", "wParent"), ("r1", "wChild")]
-        ),
+        "grounded": _m9_grounded_with_active_in_world([("r1", "wParent"), ("r1", "wChild")]),
         "edges": [{"child": "wChild", "parent": "wParent"}],
     }
     errs = _check_runtime_activation_complete_pinned(snapshot)
@@ -2090,18 +2088,12 @@ def test_m10a1_world_local_consistency_vacuous_different_subjects() -> None:
     scenario = _m4_scenario_template(
         id="different-subjects",
         derives_typed=[
-            _m10a1_derives_typed_row(
-                predicate="forbidden", args=["achiila", "m1", "ctx_normal"]
-            ),
-            _m10a1_derives_typed_row(
-                predicate="heter", args=["achiila", "m2", "ctx_normal"]
-            ),
+            _m10a1_derives_typed_row(predicate="forbidden", args=["achiila", "m1", "ctx_normal"]),
+            _m10a1_derives_typed_row(predicate="heter", args=["achiila", "m2", "ctx_normal"]),
         ],
     )
     errs = _check_world_local_consistency({"scenarios": [scenario]})
-    assert errs == [], (
-        f"different-subject forbidden/heter must pass; got: {errs}"
-    )
+    assert errs == [], f"different-subject forbidden/heter must pass; got: {errs}"
     # Also: empty-scenarios vacuous path.
     assert _check_world_local_consistency({"scenarios": []}) == []
     assert _check_world_local_consistency({}) == []
