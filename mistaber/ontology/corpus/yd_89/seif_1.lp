@@ -105,12 +105,16 @@ commentary_support(r_yd89_1_mechaber_wait_6, taz("yd:89:1")).
 commentary_support(r_yd89_1_mechaber_wait_6, shach("yd:89:1-8")).
 %!trace_rule {"r_yd89_1_mechaber_wait_6: asserts derived"}
 asserts(mechaber, may_eat_dairy(P, T)) :- base_may_eat_dairy(mechaber, P, T).
+asserts_rule(mechaber, may_eat_dairy(P, T), r_yd89_1_mechaber_wait_6) :- base_may_eat_dairy(mechaber, P, T).
 %!trace_rule {"r_yd89_1_mechaber_issur_before_wait: asserts derived"}
 asserts(mechaber, issur(achiila_dairy, P, d_rabanan)) :- person(P), time_point(T), ate_meat(P, T_meat), T > T_meat, not waiting_period_satisfied(mechaber, P, T).
+asserts_rule(mechaber, issur(achiila_dairy, P, d_rabanan), r_yd89_1_mechaber_issur_before_wait) :- person(P), time_point(T), ate_meat(P, T_meat), T > T_meat, not waiting_period_satisfied(mechaber, P, T).
 %!trace_rule {"r_yd89_1_rema_nachon_6hr: asserts derived"}
 asserts(rema, may_eat_dairy(P, T)) :- base_may_eat_dairy(rema, P, T).
+asserts_rule(rema, may_eat_dairy(P, T), r_yd89_1_rema_nachon_6hr) :- base_may_eat_dairy(rema, P, T).
 %!trace_rule {"r_yd89_1_rema_issur_before_wait: asserts derived"}
 asserts(rema, issur(achiila_dairy, P, d_rabanan)) :- person(P), time_point(T), ate_meat(P, T_meat), T > T_meat, not waiting_period_satisfied(rema, P, T).
+asserts_rule(rema, issur(achiila_dairy, P, d_rabanan), r_yd89_1_rema_issur_before_wait) :- person(P), time_point(T), ate_meat(P, T_meat), T > T_meat, not waiting_period_satisfied(rema, P, T).
 %!trace_rule {"r_yd89_1_rema_teeth_rinse: rema_teeth_resolved derived"}
 rema_teeth_resolved(P, T) :- person(P), time_point(T), not has_meat_between_teeth(P, T).
 %!trace_rule {"r_yd89_1_rema_teeth_rinse: rema_teeth_resolved derived"}

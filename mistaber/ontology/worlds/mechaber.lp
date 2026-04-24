@@ -106,38 +106,55 @@ makor(r_bb_tamei_tahor_heter_hanaah_mechaber, shach("yd:87:3:1")).
 
 %!trace_rule {"r_bb_beheima_achiila: asserts derived"}
 asserts(mechaber, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
+asserts_rule(mechaber, issur(achiila, M, d_oraita), r_bb_beheima_achiila) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_bb_beheima_bishul: asserts derived"}
 asserts(mechaber, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
+asserts_rule(mechaber, issur(bishul, M, d_oraita), r_bb_beheima_bishul) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_bb_beheima_hanaah: asserts derived"}
 asserts(mechaber, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
+asserts_rule(mechaber, issur(hanaah, M, d_oraita), r_bb_beheima_hanaah) :- is_beheima_chalav_mixture(M), is_derech_bishul(M), not is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_bb_of_achiila: asserts derived"}
 asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_of_chalav_mixture(M).
+asserts_rule(mechaber, issur(achiila, M, d_rabanan), r_bb_of_achiila) :- is_of_chalav_mixture(M).
 %!trace_rule {"r_bb_of_bishul_mutar: asserts derived"}
 asserts(mechaber, heter(bishul, M)) :- is_of_chalav_mixture(M).
+asserts_rule(mechaber, heter(bishul, M), r_bb_of_bishul_mutar) :- is_of_chalav_mixture(M).
 %!trace_rule {"r_bb_of_hanaah_mutar: asserts derived"}
 asserts(mechaber, heter(hanaah, M)) :- is_of_chalav_mixture(M).
+asserts_rule(mechaber, heter(hanaah, M), r_bb_of_hanaah_mutar) :- is_of_chalav_mixture(M).
 %!trace_rule {"r_bb_chaya_achiila: asserts derived"}
 asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_chaya_chalav_mixture(M).
+asserts_rule(mechaber, issur(achiila, M, d_rabanan), r_bb_chaya_achiila) :- is_chaya_chalav_mixture(M).
 %!trace_rule {"r_bb_chaya_bishul_mutar: asserts derived"}
 asserts(mechaber, heter(bishul, M)) :- is_chaya_chalav_mixture(M).
+asserts_rule(mechaber, heter(bishul, M), r_bb_chaya_bishul_mutar) :- is_chaya_chalav_mixture(M).
 %!trace_rule {"r_bb_chaya_hanaah_mutar: asserts derived"}
 asserts(mechaber, heter(hanaah, M)) :- is_chaya_chalav_mixture(M).
+asserts_rule(mechaber, heter(hanaah, M), r_bb_chaya_hanaah_mutar) :- is_chaya_chalav_mixture(M).
 %!trace_rule {"r_bb_dag_full_heter_mechaber_achiila: asserts derived"}
 asserts(mechaber, heter(achiila, M)) :- is_dag_chalav_mixture(M).
+asserts_rule(mechaber, heter(achiila, M), r_bb_dag_full_heter_mechaber_achiila) :- is_dag_chalav_mixture(M).
 %!trace_rule {"r_bb_dag_full_heter_mechaber_bishul: asserts derived"}
 asserts(mechaber, heter(bishul, M)) :- is_dag_chalav_mixture(M).
+asserts_rule(mechaber, heter(bishul, M), r_bb_dag_full_heter_mechaber_bishul) :- is_dag_chalav_mixture(M).
 %!trace_rule {"r_bb_dag_full_heter_mechaber_hanaah: asserts derived"}
 asserts(mechaber, heter(hanaah, M)) :- is_dag_chalav_mixture(M).
+asserts_rule(mechaber, heter(hanaah, M), r_bb_dag_full_heter_mechaber_hanaah) :- is_dag_chalav_mixture(M).
 %!trace_rule {"r_bb_chagav_full_heter_mechaber_achiila: asserts derived"}
 asserts(mechaber, heter(achiila, M)) :- is_chagav_chalav_mixture(M).
+asserts_rule(mechaber, heter(achiila, M), r_bb_chagav_full_heter_mechaber_achiila) :- is_chagav_chalav_mixture(M).
 %!trace_rule {"r_bb_chagav_full_heter_mechaber_bishul: asserts derived"}
 asserts(mechaber, heter(bishul, M)) :- is_chagav_chalav_mixture(M).
+asserts_rule(mechaber, heter(bishul, M), r_bb_chagav_full_heter_mechaber_bishul) :- is_chagav_chalav_mixture(M).
 %!trace_rule {"r_bb_chagav_full_heter_mechaber_hanaah: asserts derived"}
 asserts(mechaber, heter(hanaah, M)) :- is_chagav_chalav_mixture(M).
+asserts_rule(mechaber, heter(hanaah, M), r_bb_chagav_full_heter_mechaber_hanaah) :- is_chagav_chalav_mixture(M).
 %!trace_rule {"r_bb_tamei_tahor_heter_bishul_mechaber: asserts derived"}
 asserts(mechaber, heter(bishul, M)) :- is_tamei_tahor_cross_mixture(M).
+asserts_rule(mechaber, heter(bishul, M), r_bb_tamei_tahor_heter_bishul_mechaber) :- is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_bb_tamei_tahor_heter_hanaah_mechaber: asserts derived"}
 asserts(mechaber, heter(hanaah, M)) :- is_tamei_tahor_cross_mixture(M).
+asserts_rule(mechaber, heter(hanaah, M), r_bb_tamei_tahor_heter_hanaah_mechaber) :- is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_bb_tamei_tahor_heter_hanaah_mechaber: requires_shishim_bitul derived"}
 requires_shishim_bitul(M) :- is_beheima_chalav_mixture(M), not is_tamei_tahor_cross_mixture(M).
 #show world/1.

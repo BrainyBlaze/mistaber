@@ -148,10 +148,19 @@ class WorldDefDirective:
 
 @dataclass
 class EndorsesDirective:
-    """@endorses(world, proposition, key=value, ...)."""
+    """@endorses(world, proposition, makor=[...], madrega=..., when=..., encoding_note=...).
+
+    M12 Phase 12B.0: `sources` and `madrega` are first-class fields so the
+    emitter can synthesize deterministic stable rule-ids and emit companion
+    `endorses_rule/3` + `rule/1` + `scope/2` + `makor/2` + `madrega/2` facts
+    for runtime provenance attribution. Remaining kwargs (``when``,
+    ``encoding_note``) stay in the free-form ``kwargs`` dict.
+    """
 
     world: str
     proposition: Atom
+    sources: List[Tuple[str, str]] = field(default_factory=list)
+    madrega: str = ""
     kwargs: Dict[str, Any] = field(default_factory=dict)
 
 
@@ -428,13 +437,36 @@ class HLLTransformer(Transformer):
         return None
 
     def endorses_directive(self, items):
-        """Process @endorses(world, proposition, key=value, ...)."""
+        """Process @endorses(world, proposition, key=value, ...).
+
+        M12 Phase 12B.0: extract ``makor`` (list of ``(source_type, source_ref)``
+        tuples) and ``madrega`` (identifier string) into dedicated
+        ``EndorsesDirective`` fields so the emitter can synthesize companion
+        rule-ids. Remaining kwargs stay in ``kwargs`` dict.
+        """
         world = str(items[0])
         proposition = items[1]  # Atom
         kv_pairs = [item for item in items[2:] if isinstance(item, tuple)]
+        kwargs = _kv_pairs_to_dict(kv_pairs)
+        sources_raw = kwargs.pop("makor", [])
+        madrega = kwargs.pop("madrega", "")
+        # Normalize makor to list-of-tuples shape. Grammar path yields a
+        # list of source_call tuples when `makor=[...]`. Guard against a
+        # single bare source_call being passed (rare but legal via the
+        # grammar since source_call is an alternative in kv_value).
+        if isinstance(sources_raw, tuple) and len(sources_raw) == 2:
+            sources: List[Tuple[str, str]] = [sources_raw]
+        elif isinstance(sources_raw, list):
+            sources = [s for s in sources_raw if isinstance(s, tuple) and len(s) == 2]
+        else:
+            sources = []
         self.endorsements.append(
             EndorsesDirective(
-                world=world, proposition=proposition, kwargs=_kv_pairs_to_dict(kv_pairs)
+                world=world,
+                proposition=proposition,
+                sources=sources,
+                madrega=str(madrega) if madrega else "",
+                kwargs=kwargs,
             )
         )
         return None
@@ -560,6 +592,18 @@ class HLLTransformer(Transformer):
     def kv_list(self, items):
         """Process a list of keyword values."""
         return list(items)
+
+    def source_call(self, items):
+        """Process an IDENTIFIER("STRING") term inside a kv_value.
+
+        Used to allow @endorses (and future directives) to carry
+        structured `makor=[biur_hagra("yd:87:1"), ...]` arguments with
+        the same (source_type, source_ref) shape as the top-level
+        `@makor(source_list)` directive.
+        """
+        source_type = str(items[0])
+        source_ref = str(items[1]).strip('"')
+        return (source_type, source_ref)
 
     def constraint(self, items):
         """Process an integrity constraint: :- body."""

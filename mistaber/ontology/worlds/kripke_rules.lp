@@ -2,6 +2,9 @@
 % Source: dsl/worlds/kripke_rules.hll
 % Regenerate: python -m mistaber.dsl.build
 
+rule(r_kripke_inherit).
+scope(r_kripke_inherit, base).
+makor(r_kripke_inherit, kripke_meta("inheritance_propagation")).
 holds_via(asserted, Prop, W) :- asserts(W, Prop), world(W).
 holds_via(endorsed, Prop, W) :- endorses(W, Prop), world(W).
 holds_via(inherited(W_parent), Prop, W_child) :- accessible(W_child, W_parent), holds(Prop, W_parent), not overridden(Prop, W_child), not asserts(W_child, Prop), not endorses(W_child, Prop).
@@ -19,8 +22,12 @@ inheritance_source(Prop, W_child, W_origin) :- holds_via(inherited(W_parent), Pr
 overridden(Prop, W) :- override(W, Prop, _).
 accessible_transitive(W1, W2) :- accessible(W1, W2).
 accessible_transitive(W1, W3) :- accessible(W1, W2), accessible_transitive(W2, W3).
+holds_via_rule(asserted, Prop, W, Rule, Rule) :- asserts_rule(W, Prop, Rule), world(W).
+holds_via_rule(endorsed, Prop, W, Rule, Rule) :- endorses_rule(W, Prop, Rule), world(W).
+holds_via_rule(inherited(W_parent), Prop, W_child, r_kripke_inherit, SourceRule) :- holds_via(inherited(W_parent), Prop, W_child), holds_via_rule(_, Prop, W_parent, _, SourceRule).
 #show holds/2.
 #show holds_via/3.
+#show holds_via_rule/5.
 #show holding_strength/3.
 #show inheritance_source/3.
 #show overridden/2.
