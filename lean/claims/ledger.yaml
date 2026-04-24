@@ -196,7 +196,8 @@ entries:
     classes: [theorem]
     status: refuted
     repair_note: >-
-      RETIRED 2026-04-21 step 4. Paper's composite claim is formally
+      RETIRED 2026-04-21 step 4 (successor statuses refreshed
+      2026-04-24 M10 Phase 10B.2). Paper's composite claim is formally
       incoherent as a single theorem — it conflates three distinct
       judgments (`holds`, `derives`, and reflected-ASP evaluation). The
       ledger now carries the honest three-way split:
@@ -205,18 +206,22 @@ entries:
             three-constructor `holds` inductive; milestone-4 split
             from the earlier (retired) single-disjunct row
             `paper.sec5.soundness.holds_traces_to_assertion`.
-        (b) `paper.sec5.soundness.derives_has_active_rule` —
-            stays blocked-by-bridge. Milestone 4 Phase E lands the
-            narrow scope-lift half at the named support row
-            `bridge.derives.witness_rule_scoped_in_snapshot`
-            (proved, F3 universal quantification). Head match and
-            body satisfaction remain unproved for the reasons in
-            the composite row's updated repair_note.
-        (c) `paper.sec5.soundness_reflected_scenarios` — already
-            tracked separately as blocked-by-bridge.
+        (b) `paper.sec5.soundness.derives_has_active_rule` — proved
+            2026-04-23 (M7 Phase 7A, universal derivation honesty).
+            Proved at `Mistaber.Bridge.paper_derives_has_active_rule`
+            under `Snapshot.derivesHonestAll s` (decidable hypothesis
+            enforced live by strict-gate `_check_derives_witness_honest`).
+            The earlier blocked narrow-scope-lift support row
+            `bridge.derives.witness_rule_scoped_in_snapshot` is
+            subsumed by the M7 universal form.
+        (c) `paper.sec5.soundness_reflected_scenarios` — proved
+            (earlier milestone, axiom-free). Tracked at
+            `Mistaber.Bridge.reflected_scenarios_soundness`.
       Keeping a single-row "proved" target would silently weaken the
       paper claim to whichever of the three sub-statements we happen
-      to discharge. Refuting this row makes the split audible.
+      to discharge. Refuting this row makes the split audible; the
+      three successors have since all moved to proved on their own
+      ledger rows.
 
   - id: paper.sec5.soundness.holds_traces_to_assertion
     source_form: >-
