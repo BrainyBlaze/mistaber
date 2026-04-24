@@ -1,6 +1,6 @@
 # Milestone 10: Confluence Successors and Bounded Paper-Claim Cleanup
 
-**Status:** Draft for review
+**Status:** Landed on `main` (2026-04-24). All 15 acceptance criteria met; three successors proved; composite retired; zero-axiom contract preserved. Evidence: [2026-04-24-milestone-10-evidence.md](./2026-04-24-milestone-10-evidence.md).
 
 **Depends on:** milestone 9 closeout on `main`
 - Evidence: [2026-04-23-milestone-9-evidence.md](./2026-04-23-milestone-9-evidence.md)
