@@ -14,21 +14,21 @@ The spine is not a cosmetic Lean port of the paper. It exists to:
 
 ## Current state
 
-Post-milestone-12, the live audit on `main` reports:
+Post-milestone-13, the live audit on `main` reports:
 
-- `proved = 56`
+- `proved = 59`
 - `refuted = 8`
 - `blocked-by-bridge = 0`
 - `artifact-mismatch = 0`
-- `deferred = 2`
+- `deferred = 0`
 - `underspecified = 0`
-- Lean-seeded proved rows = `51`
+- Lean-seeded proved rows = `54`
 - proved rows with non-empty `axiomsUsed` = `0`
 
 These numbers come from generated artifacts under `lean/audit/`, not
-from hand-maintained README prose. The milestone-12 closeout is
+from hand-maintained README prose. The milestone-13 closeout is
 documented in
-[`docs/superpowers/specs/2026-04-24-milestone-12-evidence.md`](../docs/superpowers/specs/2026-04-24-milestone-12-evidence.md)
+[`docs/superpowers/specs/2026-04-24-milestone-13-evidence.md`](../docs/superpowers/specs/2026-04-24-milestone-13-evidence.md)
 (local-only per the gitignored docs/superpowers/ path; last pushed
 milestone evidence is M11).
 
@@ -42,6 +42,7 @@ lean/
 ├── Mistaber/
 │   ├── Model/                        # abstract Lean model
 │   │   ├── WorldGraph.lean
+│   │   ├── StratifiedFragment.lean
 │   │   ├── Kripke.lean
 │   │   ├── Rules.lean
 │   │   ├── Derivation.lean
@@ -61,8 +62,10 @@ lean/
 │   │   ├── Kripke.lean
 │   │   ├── Rules.lean
 │   │   ├── Derivation.lean
+│   │   ├── Provenance.lean
 │   │   ├── Safek.lean
-│   │   └── Scenarios.lean
+│   │   ├── Scenarios.lean
+│   │   └── StratifiedFragment.lean
 │   └── Report/
 │       └── Emit.lean
 ├── Audit.lean                        # `lake exe MistaberAudit`
@@ -109,9 +112,9 @@ commit metadata.
 
 ## Milestone Roadmap
 
-The roadmap below is historical + future. Milestones `1–6` are shipped
-on `main`; milestones `7–13` are the current completion program needed
-to close all remaining semantic, runtime, and paper-level gaps.
+The roadmap below is historical + future. Milestones `1–13` are shipped
+on `main`; milestone `14` is the remaining audit-freeze work needed to
+close the final paper/codebase reconciliation.
 
 ### Milestones 1–6 (shipped)
 
@@ -168,7 +171,7 @@ to close all remaining semantic, runtime, and paper-level gaps.
   honestly, with explicit non-promotions where the universal statements
   still outrun the semantics.
 
-### Milestones 7–13 (planned)
+### Milestones 7–13 (shipped)
 
 **Milestone 7 — Universal semantics bridge and first runtime-completeness layer**
 - Goal: broaden the current supported-fragment bridge into a universal
@@ -272,10 +275,44 @@ to close all remaining semantic, runtime, and paper-level gaps.
   `blocked-by-bridge = 0`; `trustedKernelAxioms := []` preserved.
 
 **Milestone 13 — Complexity metatheory**
-- Goal: resolve the deferred complexity claims.
-- Scope: termination, decidability, and any fragment-bounded complexity
-  statements that survive paper repair.
-- Unlocks: closure of the currently deferred thesis-level claims.
+- Goal: resolve the two inherited `deferred` complexity rows
+  (`paper.sec5.termination`, `paper.sec5.decidability`) for the
+  supported stratified fragment without weakening the zero-axiom
+  contract or absorbing clingo-internal verification.
+- Scope: abstract stratified-fragment model
+  (`Mistaber.Model.StratifiedFragment`) with finite atoms / rules /
+  strata, bounded-iteration `fixpointCandidate` via finite fuel,
+  bounded-iteration termination theorem, decidable query membership
+  (Decidable-as-`def` since `Decidable` is `Type`), bounded-iteration
+  `ground_fragment_iteration_bound` witness for the P-clause;
+  thin bridge module (`Mistaber.Bridge.StratifiedFragment`) lifting
+  the reflected snapshot to an abstract `Fragment` under the
+  decidable hypothesis `Snapshot.supportedFragment`; the hypothesis
+  is a 10-conjunct composition of existing live-passing bridge/reflected
+  predicates carrying the cumulative M7/M9/M10/M11/M12 contract family
+  (`countsBalanced`, `groundedEdgesAgree`,
+  `runtimeActivationCompletePinned`, `noDuplicateReflectedHolds`,
+  `derivesWitnessRulesInRules`, `sourceChainComplete`,
+  `inheritanceRuleAttributionConsistent`, `derivesHonestAll`,
+  `safekHonestAll`, `noPermittedUnderUnresolvedAll`); Python strict
+  gate `_check_supported_fragment` mirrors the 10-conjunct composition
+  and delegates to existing sub-gates (no predicate-vocabulary
+  whitelist, no `unsupported == 0` requirement — engine-definition
+  unsupported lines stay acknowledged via the existing
+  cross-reference implementation-constraint rule); honest
+  source-form for the P-clause successor row
+  (`paper.sec5.decidability.polynomial_ground_fragment`) as a
+  bounded-iteration witness, NOT an asymptotic "in P" / PTIME claim.
+- Outcome: three paper rows proved axiom-free:
+  `paper.sec5.termination` (bounded-iteration termination witness),
+  `paper.sec5.decidability` (decidable query membership),
+  `paper.sec5.decidability.polynomial_ground_fragment` (bounded-
+  iteration witness successor; a full asymptotic-complexity "in P"
+  theorem would require a cost model M13 deliberately does not
+  formalize). Zero deferred rows remaining. `trustedKernelAxioms := []`
+  preserved; no new `axiom` declarations.
+
+### Milestone 14 (planned)
 
 **Milestone 14 — Final paper/codebase reconciliation and audit freeze**
 - Goal: align the paper, codebase, ledger, and Lean audit into one final
