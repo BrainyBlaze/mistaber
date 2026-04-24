@@ -218,7 +218,7 @@ class TestEmitterNewDirectives:
         assert "adds_condition(shach, r_bb_dag_sakana, cooked_together)." in asp
 
     def test_emit_endorsement(self):
-        source = "@endorses(gra, issur(achiila))"
+        source = '@endorses(gra, issur(achiila), makor=[sa("yd:87:1")], madrega=d_oraita)'
         asp = compile_hll(source)
         assert "endorses(gra, issur(achiila))." in asp
 
@@ -256,12 +256,15 @@ class TestEmitterNewDirectives:
         assert 'world_era(mechaber, "16th_century").' in asp
 
     def test_emit_endorsement_with_when(self):
-        source = "@endorses(gra, issur(achiila), when=is_beheima_chalav)"
+        source = (
+            '@endorses(gra, issur(achiila), when=is_beheima_chalav, '
+            'makor=[sa("yd:87:1")], madrega=d_oraita)'
+        )
         asp = compile_hll(source)
         assert "endorses(gra, issur(achiila)) :- is_beheima_chalav." in asp
 
     def test_emit_endorsement_unconditional(self):
-        source = "@endorses(gra, issur(achiila))"
+        source = '@endorses(gra, issur(achiila), makor=[sa("yd:87:1")], madrega=d_oraita)'
         asp = compile_hll(source)
         assert "endorses(gra, issur(achiila))." in asp
         assert ":-" not in asp.split("endorses")[1].split("\n")[0]
