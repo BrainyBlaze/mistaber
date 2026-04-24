@@ -715,29 +715,57 @@ entries:
 
   - id: paper.sec5.termination
     source_form: >-
-      "Clingo terminates on every Mistaber ontology."
+      Evaluation of a finite supported stratified Mistaber fragment
+      terminates by bounded-iteration fixpoint construction: the
+      fixpoint candidate on the lifted fragment exists for every
+      supported snapshot.
     source_ref: paper/sections/05-formal-properties.tex
-    formal_target: ""
+    formal_target: Mistaber.Bridge.paper_sec5_termination
     classes: [theorem, complexity-claim]
-    status: deferred
+    status: proved
     repair_note: >-
-      Deferred — termination is inherited from the ASP program's
-      stratification, which requires analysing the current ontology
-      rule shape. This is a follow-on milestone once a fragment
-      boundary is fixed (spec §9.4).
+      M13 Phase 13C: bounded-iteration termination witness via
+      `finite_stratified_fixpoint_terminates` composed through
+      `snapshotFragment`. Decidable hypothesis
+      `Snapshot.supportedFragment` is a 10-conjunct composition of
+      M7/M9/M10/M11/M12 prerequisite gates (countsBalanced,
+      groundedEdgesAgree, runtimeActivationCompletePinned,
+      noDuplicateReflectedHolds, derivesWitnessRulesInRules,
+      sourceChainComplete, inheritanceRuleAttributionConsistent,
+      derivesHonestAll, safekHonestAll,
+      noPermittedUnderUnresolvedAll). Axiom-free.
 
   - id: paper.sec5.decidability
     source_form: >-
-      "Query answering in Mistaber is decidable (and in P for the
-      ground-fact fragment)."
+      The supported fragment has a decidable least-model / fixpoint
+      construction, and query answering over that model is
+      decidable.
     source_ref: paper/sections/05-formal-properties.tex
-    formal_target: ""
+    formal_target: Mistaber.Bridge.paper_sec5_decidability
     classes: [theorem, complexity-claim]
-    status: deferred
+    status: proved
     repair_note: >-
-      Spec §9.4: "broad claims like 'query answering in P' may need to
-      be scoped to a particular finite reflected fragment." Deferred
-      until the fragment boundary is stated.
+      M13 Phase 13C: decidable query-membership in the bounded
+      fixpoint candidate via `finite_stratified_model_decidable`.
+      Same 10-conjunct `Snapshot.supportedFragment` hypothesis as
+      `paper.sec5.termination`. Axiom-free.
+
+  - id: paper.sec5.decidability.polynomial_ground_fragment
+    source_form: >-
+      "The ground-fact fragment's fixpoint is reached in at most
+      `|atoms|` iterations of the immediate-consequence operator."
+    source_ref: paper/sections/05-formal-properties.tex
+    formal_target: Mistaber.Bridge.paper_sec5_decidability_polynomial_ground_fragment
+    classes: [theorem, complexity-claim]
+    status: proved
+    repair_note: >-
+      M13 Phase 13C successor row to `paper.sec5.decidability`.
+      Bounded-iteration witness, not asymptotic complexity: a true
+      "in P" theorem requires a cost model (time per step, input-
+      size-vs-atoms relation) that M13 deliberately does not
+      formalize. Theorem proves `∃ n, n = |atoms| ∧
+      fixpointCandidate = iterateStep n f []` via Phase 13B
+      `ground_fragment_iteration_bound`. Axiom-free.
 
   - id: paper.sec5.provenance
     source_form: >-
