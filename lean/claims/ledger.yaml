@@ -593,24 +593,40 @@ entries:
     source_ref: paper/sections/05-formal-properties.tex
     formal_target: ""
     classes: [theorem]
-    status: blocked-by-bridge
+    status: refuted
     repair_note: >-
-      DOWNGRADED 2026-04-21 step 4. Paper's "any two derivation orders
-      reach the same holds-set" is a claim about the ASP solver's
-      evaluation order — a bridge-layer property, not an abstract-model
-      property. Attempting to prove it abstractly as "Prop is
-      proof-irrelevant" (via `rfl` on two `holds` proofs) would
-      rename a Lean kernel rule rather than prove what the paper
-      claims. Three sub-claims from spec §9.2 remain:
-        (i)   path-insensitive inheritance — bridge-layer: reflected
-              `holds` atom set is invariant under clingo solve order.
-        (ii)  non-duplication / idempotence — bridge-layer: reflected
-              `holds` list carries no duplicates on scenarios in the
-              pinned catalog.
-        (iii) world-local consistency — bridge-layer: `asserts(W,
-              issur)` and `asserts(W, heter)` never coexist modulo
-              safek resolution.
-      All three are bridge-layer; none has an abstract-layer target.
+      RETIRED 2026-04-24 (M10 Phase 10B.1). The paper's
+      "confluence" claim is phrased as an ASP-solver-evaluation-order
+      property: "any two derivation orders reach the same holds-set."
+      That is a claim about solver correctness, not about the
+      formalization's semantic content. Attempting to prove it
+      abstractly as "Prop is proof-irrelevant" (via `rfl` on two
+      `holds` proofs) would rename a Lean kernel rule rather than
+      prove what the paper claims. Forcing a Lean conjunction of
+      semantic sub-claims would silently rename a solver-correctness
+      claim as a trio of snapshot invariants — the exact dishonesty
+      already corrected for `paper.sec5.provenance` on 2026-04-21
+      step 4. M10 retires the composite and promotes three
+      first-class successor rows that capture the formalization's
+      actual confluence-adjacent semantic content:
+        (i)   `paper.sec5.confluence.path_insensitive_inheritance`
+              — bridge-layer (proved 10A.2): every reflected `holds`
+              atom has a cover witness with exhaustive origin tag
+              (`asserted` / `endorsed` / `inherited src`).
+        (ii)  `paper.sec5.confluence.no_duplicate_reflected_holds`
+              — bridge-layer (proved 10A.0): no scenario's reflected
+              `holds` list carries duplicates on the pinned catalog
+              (projected to `(world, term.predicate, term.args)`).
+        (iii) `paper.sec5.confluence.world_local_consistency`
+              — bridge-layer (proved 10A.1): no scenario carries a
+              `forbidden` and a `heter` derives row at the same
+              (world, subject) tuple modulo safek resolution.
+      All three successors are new ledger rows (M10 Phase 10A) with
+      mandatory Python strict-gate mirrors in
+      `tools/lean_audit/generate_report.py`. The original paper
+      framing was solver/evaluation-order phrased; the proved
+      successors are the formal semantic invariants the project can
+      honestly support.
 
   - id: paper.sec5.confluence.no_duplicate_reflected_holds
     source_form: >-
