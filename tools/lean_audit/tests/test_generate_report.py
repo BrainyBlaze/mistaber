@@ -2233,3 +2233,61 @@ def test_m11a0_typed_atoms_roundtrip_faithful_detects_unsupported_nonzero() -> N
     assert len(errs) == 1, f"expected 1 error, got {len(errs)}: {errs}"
     assert "sc_unsupp" in errs[0]
     assert "safek" in errs[0]
+
+
+# --- M11 Phase 11A.1: priorities grounded-output reflection gate --------------
+
+
+def test_m11a1_priorities_grounded_output_reflected_happy_path_on_live_snapshot() -> None:
+    """On the live repo snapshot, `snapshot.grounded.atoms` carries
+    all four channels {active_in_world, override, overridden, scope}
+    produced by `priorities.lp`. Emptiness of any channel is OK;
+    presence as a key is required."""
+    import json
+    from pathlib import Path
+
+    from tools.lean_audit.generate_report import (
+        _check_priorities_grounded_output_reflected,
+    )
+
+    snapshot_path = Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
+    snapshot = json.loads(snapshot_path.read_text())
+    errs = _check_priorities_grounded_output_reflected(snapshot)
+    assert errs == [], f"expected empty but got: {errs}"
+
+
+def test_m11a1_priorities_grounded_output_reflected_detects_missing_channel() -> None:
+    """A synthetic snapshot lacking the `active_in_world` channel must
+    trip the gate with a message naming the missing channel."""
+    from tools.lean_audit.generate_report import (
+        _check_priorities_grounded_output_reflected,
+    )
+
+    snapshot = {
+        "grounded": {
+            "atoms": {
+                # Deliberately omit "active_in_world".
+                "override": [],
+                "overridden": [],
+                "scope": [],
+            },
+        },
+    }
+    errs = _check_priorities_grounded_output_reflected(snapshot)
+    assert len(errs) == 1, f"expected 1 error, got {len(errs)}: {errs}"
+    assert "active_in_world" in errs[0]
+
+
+def test_m11a1_priorities_grounded_output_reflected_vacuous_empty_grounded() -> None:
+    """A snapshot with an empty `grounded.atoms` (or missing entirely)
+    trips the gate once per required channel — the gate treats absent
+    keys as violations of the reflection contract."""
+    from tools.lean_audit.generate_report import (
+        _check_priorities_grounded_output_reflected,
+    )
+
+    errs = _check_priorities_grounded_output_reflected({})
+    assert len(errs) == 4, f"expected 4 errors (one per required channel), got {len(errs)}: {errs}"
+    # Confirm each required channel surfaces exactly once.
+    for channel in ("active_in_world", "override", "overridden", "scope"):
+        assert any(channel in e for e in errs), f"missing error for {channel!r}: {errs}"

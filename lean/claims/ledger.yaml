@@ -1783,11 +1783,19 @@ entries:
     source_ref: mistaber/ontology/engine/priorities.lp
     formal_target: ""
     classes: [implementation-constraint]
-    status: artifact-mismatch
+    status: proved
     repair_note: >-
-      Same pattern as kripke_rules: the first spine's extractor
-      surfaces every priorities.lp line as `unsupported`. Reflection
-      needs evaluator output, not source text.
+      CLEARED 2026-04-24 (M11 Phase 11A.1). Grounded-output
+      reflection contract per spec §4.4: `priorities.lp` stays
+      rule-shaped; the audit surface is the evaluated output
+      reflected into `snapshot.grounded.atoms` channels
+      `active_in_world` (266 atoms today), `override` (0 today,
+      non-vacuous on catalogs with overrides), `overridden` (0
+      today), `scope` (88 today). Python strict gate
+      `_check_priorities_grounded_output_reflected` verifies
+      channel presence on every audit run. ≥3 pytest regressions.
+      Precedent: `artifact.worlds.madrega_facts_extracted`
+      (ledger:1809+).
 
   - id: artifact.safek.rule_shape_not_fact
     source_form: >-
