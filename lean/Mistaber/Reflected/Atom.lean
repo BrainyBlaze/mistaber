@@ -60,11 +60,27 @@ structure RHoldsAtom where
   world : String
 deriving Repr
 
-/-- Reflected `holds_via/3` atom. -/
+/-- Reflected `holds_via/3` atom.
+
+    M12 Phase 12B.2 extends the schema with runtime-emitted provenance
+    attribution: `immediateRule` is the local rule producing this
+    `holds_via` step (for `asserted`/`endorsed` origins this is the
+    first-hop source rule itself; for `inherited` origins this is the
+    symbolic meta-rule identifier `r_kripke_inherit`). `sourceRule` is
+    the semantic source rule whose source chain this atom inherits —
+    first-hop atoms have `immediateRule = sourceRule`; inherited atoms
+    propagate `sourceRule` from the parent world's companion
+    `holds_via_rule/5` atom.
+
+    Empty strings are reserved for the unreachable case where the
+    kripke_rules producer failed to emit a pairing; consumers treat
+    empty as absent. -/
 structure RHoldsViaAtom where
-  origin : RHoldsOrigin
-  term   : RPropTerm
-  world  : String
+  origin        : RHoldsOrigin
+  term          : RPropTerm
+  world         : String
+  immediateRule : String
+  sourceRule    : String
 deriving Repr
 
 /-- A typed body-witness record for the sole derives producer in

@@ -135,7 +135,7 @@ theorem asserted_atom_lifts_to_membership
       -- Cons binder `a` unified with `hv`. Destructure `hv` into
       -- its fields, substitute via `hass` to make the origin a
       -- literal `.asserted`, then reduce by `rfl`.
-      obtain ⟨origin, term, world⟩ := hv
+      obtain ⟨origin, term, world, immediateRule, sourceRule⟩ := hv
       -- `hass : origin = .asserted` now.
       subst hass
       -- After subst, the goal's `assertionsOfHoldsVia (⟨.asserted, ...⟩ :: as)`
@@ -144,7 +144,7 @@ theorem asserted_atom_lifts_to_membership
     | tail _ hrest =>
       -- Case on a.origin via destructuring into fields + subst.
       have hin_rest := ih hrest
-      obtain ⟨origin, term, world⟩ := a
+      obtain ⟨origin, term, world, immediateRule, sourceRule⟩ := a
       cases origin with
       | asserted => exact List.Mem.tail _ hin_rest
       | endorsed => exact hin_rest
@@ -164,12 +164,12 @@ theorem endorsed_atom_lifts_to_membership
   | cons a as ih =>
     cases hin with
     | head _ =>
-      obtain ⟨origin, term, world⟩ := hv
+      obtain ⟨origin, term, world, immediateRule, sourceRule⟩ := hv
       subst hend
       exact List.Mem.head _
     | tail _ hrest =>
       have hin_rest := ih hrest
-      obtain ⟨origin, term, world⟩ := a
+      obtain ⟨origin, term, world, immediateRule, sourceRule⟩ := a
       cases origin with
       | asserted => exact hin_rest
       | endorsed => exact List.Mem.tail _ hin_rest
@@ -192,12 +192,12 @@ theorem inherited_atom_lifts_to_endorsement_membership
   | cons a as ih =>
     cases hin with
     | head _ =>
-      obtain ⟨origin, term, world⟩ := hv
+      obtain ⟨origin, term, world, immediateRule, sourceRule⟩ := hv
       subst hinh
       exact List.Mem.head _
     | tail _ hrest =>
       have hin_rest := ih hrest
-      obtain ⟨origin, term, world⟩ := a
+      obtain ⟨origin, term, world, immediateRule, sourceRule⟩ := a
       cases origin with
       | asserted => exact hin_rest
       | endorsed => exact List.Mem.tail _ hin_rest
@@ -211,7 +211,8 @@ example (t : RPropTerm) (child parent : String) :
     ({ world := ⟨child⟩, prop := propTermOf t, mode := "endorse_inherit" }
       : Endorsement)
       ∈ endorsementsOfHoldsVia
-        [{ origin := .inherited parent, term := t, world := child }] :=
+        [{ origin := .inherited parent, term := t, world := child,
+           immediateRule := "", sourceRule := "" }] :=
   List.Mem.head _
 
 /-- Ledger target: `bridge.kripke.holds.reflected_implies_abstract`
@@ -284,14 +285,15 @@ theorem assertion_membership_implies_holdsVia
     -- `assertionsOfHoldsVia` fires and we case on `ha` into head/tail.
     -- In the other two arms the cons-equation skips the head, so `ha`
     -- directly feeds `ih`.
-    obtain ⟨origin, term, world⟩ := x
+    obtain ⟨origin, term, world, immediateRule, sourceRule⟩ := x
     cases origin with
     | asserted =>
       -- Goal list: `{world:=⟨world⟩, prop:=propTermOf term} :: assertionsOfHoldsVia xs`.
       cases ha with
       | head _ =>
         -- The head assertion IS from `x`. Provide it directly.
-        refine ⟨⟨.asserted, term, world⟩, List.Mem.head _, rfl, ?_, ?_⟩ <;> rfl
+        refine ⟨⟨.asserted, term, world, immediateRule, sourceRule⟩,
+          List.Mem.head _, rfl, ?_, ?_⟩ <;> rfl
       | tail _ hrest =>
         obtain ⟨hv, hin, horigin, hterm, hworld⟩ := ih hrest
         exact ⟨hv, List.Mem.tail _ hin, horigin, hterm, hworld⟩
@@ -318,7 +320,7 @@ theorem direct_endorsement_membership_implies_holdsVia
   induction l with
   | nil => cases hend
   | cons x xs ih =>
-    obtain ⟨origin, term, world⟩ := x
+    obtain ⟨origin, term, world, immediateRule, sourceRule⟩ := x
     cases origin with
     | asserted =>
       -- `.asserted` skips in `endorsementsOfHoldsVia`; defer to ih.
@@ -328,7 +330,8 @@ theorem direct_endorsement_membership_implies_holdsVia
       -- `.endorsed` emits an `"endorse_direct"` endorsement at the head.
       cases hend with
       | head _ =>
-        refine ⟨⟨.endorsed, term, world⟩, List.Mem.head _, rfl, ?_, ?_⟩ <;> rfl
+        refine ⟨⟨.endorsed, term, world, immediateRule, sourceRule⟩,
+          List.Mem.head _, rfl, ?_, ?_⟩ <;> rfl
       | tail _ hrest =>
         obtain ⟨hv, hin, ho, ht, hw⟩ := ih hrest
         exact ⟨hv, List.Mem.tail _ hin, ho, ht, hw⟩
@@ -363,7 +366,7 @@ theorem inherit_endorsement_membership_implies_holdsVia
   induction l with
   | nil => cases hend
   | cons x xs ih =>
-    obtain ⟨origin, term, world⟩ := x
+    obtain ⟨origin, term, world, immediateRule, sourceRule⟩ := x
     cases origin with
     | asserted =>
       obtain ⟨hv, src, hin, ho, ht, hw⟩ := ih hend
@@ -382,7 +385,8 @@ theorem inherit_endorsement_membership_implies_holdsVia
     | inherited src =>
       cases hend with
       | head _ =>
-        refine ⟨⟨.inherited src, term, world⟩, src, List.Mem.head _, rfl, ?_, ?_⟩ <;> rfl
+        refine ⟨⟨.inherited src, term, world, immediateRule, sourceRule⟩,
+          src, List.Mem.head _, rfl, ?_, ?_⟩ <;> rfl
       | tail _ hrest =>
         obtain ⟨hv, src', hin, ho, ht, hw⟩ := ih hrest
         exact ⟨hv, src', List.Mem.tail _ hin, ho, ht, hw⟩
@@ -585,7 +589,7 @@ theorem abstract_implies_reflected_ancestor
       cases he0
     | cons x xs ih =>
       intro e0 he0
-      obtain ⟨origin, term, world⟩ := x
+      obtain ⟨origin, term, world, immediateRule, sourceRule⟩ := x
       cases origin with
       | asserted => exact ih _ he0
       | endorsed =>
@@ -728,7 +732,7 @@ theorem abstract_implies_reflected
       cases he0
     | cons x xs ih =>
       intro e0 he0
-      obtain ⟨origin, term, world⟩ := x
+      obtain ⟨origin, term, world, immediateRule, sourceRule⟩ := x
       cases origin with
       | asserted => exact ih _ he0
       | endorsed =>
