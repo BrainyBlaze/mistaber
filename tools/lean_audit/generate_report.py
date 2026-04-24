@@ -1110,6 +1110,48 @@ def _check_safek_grounded_output_reflected(snapshot: dict[str, Any]) -> list[str
     return errs
 
 
+def _check_derivation_source_chain_complete(snapshot: dict[str, Any]) -> list[str]:
+    """M11 Phase 11B.0: strict-gate mirror for
+    `Mistaber.Bridge.paper_sec5_provenance_derivation_source_chain_complete`.
+
+    Enforces the two-conjunct decidable hypothesis
+    `sourceChainComplete s`:
+      (a) every rule has at least one `makor` citation;
+      (b) every rule whose head predicate is in
+          {"issur", "chumra", "forbidden"} has a non-empty
+          `madrega` level.
+
+    Permission rules (heter, no_sakana, etc.) are not required to
+    have madrega — madrega classifies prohibition severity, which
+    is semantically inapplicable to permission rules. This is a
+    domain fact per spec §4.5 + M11 Task 0 Decision 2.
+    """
+    errs: list[str] = []
+    severity_preds = {"issur", "chumra", "forbidden"}
+    for r in snapshot.get("rules") or []:
+        rid = r.get("id", "<unknown>")
+        sc = r.get("source_chain") or {}
+        makor = sc.get("makor") or []
+        madrega = sc.get("madrega") or ""
+        head = r.get("head") or {}
+        pred = head.get("predicate") or ""
+        if not makor:
+            errs.append(
+                f"derivation_source_chain_complete violation: "
+                f"rule {rid!r} has empty `makor` list. Every rule "
+                f"must cite at least one source."
+            )
+        if pred in severity_preds and not madrega:
+            errs.append(
+                f"derivation_source_chain_complete violation: "
+                f"rule {rid!r} is a prohibition-severity rule "
+                f"(head={pred!r}) but has empty `madrega` level. "
+                f"Every issur/chumra/forbidden rule must classify "
+                f"severity (d_oraita / d_rabanan)."
+            )
+    return errs
+
+
 def _check_cross_reference(
     ledger: list[dict[str, Any]],
     lean_rows: list[dict[str, Any]],
@@ -1416,6 +1458,16 @@ def _check_cross_reference(
         # scenario-typed `safek_typed` + `unresolved_safek_typed`
         # and plain lists `madrega_of_safek` + `rule_conditions_met`.
         errs.extend(_check_safek_grounded_output_reflected(snapshot))
+
+        # (4q) M11 Phase 11B.0: derivation source-chain completeness
+        # gate. Mirrors the row
+        # `paper.sec5.provenance.derivation_source_chain_complete`
+        # and the Lean theorem
+        # `Mistaber.Bridge.paper_sec5_provenance_derivation_source_chain_complete`.
+        # Enforces the two-conjunct decidable hypothesis
+        # `sourceChainComplete s`: every rule has non-empty makor,
+        # every prohibition-severity rule has non-empty madrega.
+        errs.extend(_check_derivation_source_chain_complete(snapshot))
 
     # (4b) Snapshot-side bridge-theorem hypothesis check: `descentHolds`.
     #
