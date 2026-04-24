@@ -1525,14 +1525,22 @@ def _check_cross_reference(
 
     # (4c) Milestone 4 count-preservation + witness-rule gate.
     #
-    # Every scenario row must satisfy `typed + unsupported = raw` for
-    # each of the four normalized predicate classes, and the pinned
-    # catalog must converge to `unsupported = 0` on every class.
-    # Additionally, every accepted `derives` typed row must carry a
-    # non-empty `witness_rule` (F3 contract). A derives atom with no
-    # rule/scope witness routes to `normalization_unsupported`; this
-    # gate catches any drift where that routing fails but the typed
-    # row lands anyway.
+    # The `typed + unsupported = raw` per-class check AND the missing/
+    # invalid counts check are BOTH handled by the M13-Phase-13C
+    # supported-fragment composite gate at (4s) below, which calls
+    # `_check_counts_balanced_total` as its `countsBalanced` conjunct.
+    # Deliberately NOT duplicated here to keep a single emission per
+    # imbalanced-counts violation (one `"countsBalanced violation..."`
+    # string per scenario/class).
+    #
+    # Kept INLINE here (NOT in the `countsBalanced` helper, NOT part of
+    # the supported-fragment composite):
+    #   • the normalization-spill convergence gate (`unsupported == 0`
+    #     on every class — the pinned catalog convergence contract);
+    #   • the Milestone 4 F3 witness-rule gate (every typed `derives`
+    #     row must carry a non-empty `witness_rule`; a derives atom
+    #     with no rule/scope witness must route to
+    #     `normalization_unsupported`).
     if snapshot is not None:
         scenarios = snapshot.get("scenarios") or []
         m4_classes = ("holds", "holds_via", "derives", "safek")
@@ -1545,16 +1553,9 @@ def _check_cross_reference(
                 typed = int(cc.get("typed", -1))
                 unsup = int(cc.get("unsupported", -1))
                 if raw < 0 or typed < 0 or unsup < 0:
-                    errs.append(
-                        f"normalization counts missing on scenario '{sid}' for class '{pc}': {cc}"
-                    )
+                    # Invalid/missing counts already reported by
+                    # `_check_counts_balanced_total`; skip spill check.
                     continue
-                if typed + unsup != raw:
-                    errs.append(
-                        f"normalization count violation on scenario "
-                        f"'{sid}' class '{pc}': typed={typed} + "
-                        f"unsupported={unsup} != raw={raw}"
-                    )
                 if unsup != 0:
                     errs.append(
                         f"normalization spill on scenario '{sid}' "

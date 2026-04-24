@@ -611,7 +611,12 @@ def test_m4_count_imbalance_trips_strict_gate() -> None:
     )
     snapshot = _mk_m4_snapshot(scenarios=[bad_scenario])
     errs = _check_cross_reference([], [], snapshot)
-    count_errs = [e for e in errs if "normalization count violation" in e]
+    # M13 Phase 13C review follow-up: the inline (4c) block now delegates
+    # the typed+unsupported==raw check to `_check_counts_balanced_total`
+    # (the same helper the supported-fragment composite consumes as its
+    # `countsBalanced` conjunct); wording became "countsBalanced
+    # violation" in place of the old "normalization count violation".
+    count_errs = [e for e in errs if "countsBalanced violation" in e]
     assert count_errs, f"expected count-imbalance strict error; got: {errs}"
     assert any("yd-87-3-pos-mechaber" in e for e in count_errs)
     assert any("holds" in e for e in count_errs)
@@ -645,7 +650,12 @@ def test_m4_missing_normalization_counts_trips_strict_gate() -> None:
     del bad_scenario["normalization_counts"]
     snapshot = _mk_m4_snapshot(scenarios=[bad_scenario])
     errs = _check_cross_reference([], [], snapshot)
-    missing_errs = [e for e in errs if "normalization counts missing" in e]
+    # M13 Phase 13C review follow-up: the inline (4c) block now delegates
+    # the missing/invalid counts check to `_check_counts_balanced_total`,
+    # which reports "countsBalanced violation ... missing/invalid counts".
+    missing_errs = [
+        e for e in errs if "countsBalanced violation" in e and "missing/invalid counts" in e
+    ]
     assert missing_errs, f"expected missing-counts strict error; got: {errs}"
 
 
@@ -2782,4 +2792,299 @@ def test_check_supported_fragment_rejects_duplicate_reflected_holds() -> None:
     errs = _check_supported_fragment(snapshot)
     assert any("duplicate" in e.lower() for e in errs), (
         f"expected duplicate-holds violation, got: {errs}"
+    )
+
+
+# --- M13 Phase 13C review follow-up: regression pins for the 7 -------------
+# previously-untested conjuncts of `_check_supported_fragment`. Together
+# with the 3 existing `test_check_supported_fragment_rejects_*` tests
+# (immediate_rule, makor, duplicate_reflected_holds) these cover all 10
+# conjuncts of the composite gate — a future silent removal of any
+# `errs.extend(sub_gate)` call from `_check_supported_fragment` is now
+# caught by at least one regression. Fixtures are minimal; cascading
+# violations into other conjuncts are acceptable (the assertion checks a
+# substring unique to the targeted conjunct).
+
+
+def test_check_supported_fragment_rejects_counts_balanced_violation() -> None:
+    """Conjunct (1) `countsBalanced`: a scenario with `typed + unsupported
+    != raw` for some class must be flagged by the composite."""
+    from tools.lean_audit.generate_report import _check_supported_fragment
+
+    snapshot = {
+        "rules": [],
+        "scenarios": [
+            {
+                "id": "sc_imbalanced",
+                "normalization_counts": {
+                    # 2 + 0 != 3 on holds — typed + unsupported missing one row.
+                    "holds": {"raw": 3, "typed": 2, "unsupported": 0},
+                    "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "derives": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+                },
+            }
+        ],
+    }
+    errs = _check_supported_fragment(snapshot)
+    assert any("countsBalanced violation" in e for e in errs), (
+        f"expected countsBalanced violation, got: {errs}"
+    )
+
+
+def test_check_supported_fragment_rejects_grounded_edges_disagreement() -> None:
+    """Conjunct (2) `groundedEdgesAgree`: edges carrying a `(child, parent)`
+    pair with no matching grounded `accessible/2` row (and vice-versa)
+    must be flagged by the composite."""
+    from tools.lean_audit.generate_report import _check_supported_fragment
+
+    snapshot = {
+        "rules": [],
+        "edges": [{"child": "wChild", "parent": "wParent"}],
+        "grounded": {
+            "atoms": {
+                "accessible": [],  # edge has no grounded counterpart
+                "active_in_world": [],
+                "override": [],
+            }
+        },
+        "scenarios": [],
+    }
+    errs = _check_supported_fragment(snapshot)
+    assert any("grounded-vs-edges bi-inclusion violation" in e for e in errs), (
+        f"expected grounded-vs-edges violation, got: {errs}"
+    )
+
+
+def test_check_supported_fragment_rejects_runtime_activation_missing() -> None:
+    """Conjunct (3) `runtimeActivationCompletePinned`: grounded
+    `active_in_world(r, parent)` with an inbound edge `(child, parent)`
+    but no `active_in_world(r, child)` must be flagged by the composite.
+
+    Note: grounded.accessible is seeded to match edges so conjunct (2)
+    passes; the only fired conjunct is (3)."""
+    from tools.lean_audit.generate_report import _check_supported_fragment
+
+    snapshot = {
+        "rules": [],
+        "edges": [{"child": "wChild", "parent": "wParent"}],
+        "grounded": {
+            "atoms": {
+                "accessible": [{"C": "wChild", "P": "wParent"}],
+                # r1 active at parent but NOT propagated to child — the
+                # clingo-completeness contract violation.
+                "active_in_world": [{"R": "r1", "W": "wParent"}],
+                "override": [],
+            }
+        },
+        "scenarios": [],
+    }
+    errs = _check_supported_fragment(snapshot)
+    assert any("runtimeActivationCompletePinned violation" in e for e in errs), (
+        f"expected runtimeActivationCompletePinned violation, got: {errs}"
+    )
+
+
+def test_check_supported_fragment_rejects_derives_witness_rule_missing() -> None:
+    """Conjunct (5) `derivesWitnessRulesInRules`: a derives row naming a
+    `witness_rule` that is not present in `snapshot.rules` must be
+    flagged by the composite."""
+    from tools.lean_audit.generate_report import _check_supported_fragment
+
+    snapshot = {
+        # Empty rules list — the witness_rule below points nowhere.
+        "rules": [],
+        "scenarios": [
+            {
+                "id": "sc_missing_wr",
+                "normalization_counts": {
+                    "holds": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "derives": {"raw": 1, "typed": 1, "unsupported": 0},
+                    "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+                },
+                "derives_typed": [
+                    {
+                        "predicate": "forbidden",
+                        "args": ["a", "b", "c"],
+                        "world": "mechaber",
+                        "witness_rule": "r_does_not_exist",
+                        "body_witness": {"kind": "safek_doraita_chumra"},
+                    }
+                ],
+            }
+        ],
+    }
+    errs = _check_supported_fragment(snapshot)
+    assert any("derivation-preserves-source violation" in e for e in errs), (
+        f"expected derivation-preserves-source violation, got: {errs}"
+    )
+
+
+def test_check_supported_fragment_rejects_derives_honesty_violation() -> None:
+    """Conjunct (8) `derivesHonestAll`: a derives row with an
+    `active_rule_conditions` body_witness whose `conditions_met_flag`
+    is False must be flagged by the composite (the extractor must never
+    emit this arm with a false flag)."""
+    from tools.lean_audit.generate_report import _check_supported_fragment
+
+    snapshot = {
+        "rules": [
+            {
+                "id": "r_active",
+                "head": {"predicate": "heter", "args": []},
+                "source_chain": {"makor": ["sa('yd:87:1')"], "madrega": ""},
+            },
+        ],
+        "scenarios": [
+            {
+                "id": "sc_dishonest_active",
+                "normalization_counts": {
+                    "holds": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "derives": {"raw": 1, "typed": 1, "unsupported": 0},
+                    "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+                },
+                "derives_typed": [
+                    {
+                        "predicate": "heter",
+                        "args": [],
+                        "world": "mechaber",
+                        "witness_rule": "r_active",
+                        "body_witness": {
+                            "kind": "active_rule_conditions",
+                            "rule": "r_active",
+                            "world": "mechaber",
+                            "conditions_met_flag": False,  # dishonest
+                        },
+                    }
+                ],
+            }
+        ],
+    }
+    errs = _check_supported_fragment(snapshot)
+    assert any("derives witness-honesty violation" in e for e in errs), (
+        f"expected derives witness-honesty violation, got: {errs}"
+    )
+
+
+def test_check_supported_fragment_rejects_safek_honesty_violation() -> None:
+    """Conjunct (9) `safekHonestAll`: a derives row whose
+    `body_witness.kind == "safek_doraita_chumra"` but whose predicate
+    is NOT `"forbidden"` must be flagged by the composite."""
+    from tools.lean_audit.generate_report import _check_supported_fragment
+
+    snapshot = {
+        "rules": [
+            {
+                "id": "r_safek",
+                "head": {"predicate": "forbidden", "args": []},
+                "source_chain": {
+                    "makor": ["gemara('beitza:3b')"],
+                    "madrega": "d_oraita",
+                },
+            },
+        ],
+        "scenarios": [
+            {
+                "id": "sc_safek_dishonest",
+                "normalization_counts": {
+                    "holds": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "derives": {"raw": 1, "typed": 1, "unsupported": 0},
+                    "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+                },
+                "derives_typed": [
+                    {
+                        # Safek chumra arm must conclude "forbidden" — emitting
+                        # "heter" here is the dishonesty contract violation.
+                        "predicate": "heter",
+                        "args": ["a", "b", "c"],
+                        "world": "mechaber",
+                        "witness_rule": "r_safek",
+                        "body_witness": {"kind": "safek_doraita_chumra"},
+                    }
+                ],
+            }
+        ],
+    }
+    errs = _check_supported_fragment(snapshot)
+    assert any("safek honesty violation" in e for e in errs), (
+        f"expected safek honesty violation, got: {errs}"
+    )
+
+
+def test_check_supported_fragment_rejects_permission_under_unresolved_safek() -> None:
+    """Conjunct (10) `noPermittedUnderUnresolvedAll`: a derives row with
+    `predicate = "permitted"` sharing a `(world, act, subj, ctx)` tuple
+    with an `unresolved_safek_typed` entry on the same scenario must be
+    flagged by the composite."""
+    from tools.lean_audit.generate_report import _check_supported_fragment
+
+    snapshot = {
+        "rules": [
+            {
+                "id": "r_perm",
+                "head": {"predicate": "heter", "args": []},
+                "source_chain": {"makor": ["sa('yd:87:1')"], "madrega": ""},
+            },
+            {
+                "id": "r_safek_nonvacuity",
+                "head": {"predicate": "forbidden", "args": []},
+                "source_chain": {
+                    "makor": ["gemara('beitza:3b')"],
+                    "madrega": "d_oraita",
+                },
+            },
+        ],
+        "scenarios": [
+            {
+                "id": "sc_perm_vs_unresolved",
+                "normalization_counts": {
+                    "holds": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "holds_via": {"raw": 0, "typed": 0, "unsupported": 0},
+                    "derives": {"raw": 2, "typed": 2, "unsupported": 0},
+                    "safek": {"raw": 0, "typed": 0, "unsupported": 0},
+                },
+                "unresolved_safek_typed": [
+                    {
+                        "world": "mechaber",
+                        "action": "achiila",
+                        "subject": "fish_dairy",
+                        "context": "ctx_normal",
+                    }
+                ],
+                "derives_typed": [
+                    {
+                        # Shares the (world, act, subj, ctx) tuple with the
+                        # unresolved safek entry above — the ASP integrity
+                        # constraint mirror trips.
+                        "predicate": "permitted",
+                        "args": ["achiila", "fish_dairy", "ctx_normal"],
+                        "world": "mechaber",
+                        "witness_rule": "r_perm",
+                        "body_witness": {
+                            "kind": "active_rule_conditions",
+                            "rule": "r_perm",
+                            "world": "mechaber",
+                            "conditions_met_flag": True,
+                        },
+                    },
+                    # Non-vacuity filler: a valid safek_doraita_chumra row so
+                    # conjunct (9) `safekHonestAll` non-vacuity does not
+                    # double-fire on this fixture.
+                    {
+                        "predicate": "forbidden",
+                        "args": ["x", "y", "z"],
+                        "world": "mechaber",
+                        "witness_rule": "r_safek_nonvacuity",
+                        "body_witness": {"kind": "safek_doraita_chumra"},
+                    },
+                ],
+            }
+        ],
+    }
+    errs = _check_supported_fragment(snapshot)
+    assert any("no-permission-under-unresolved violation" in e for e in errs), (
+        f"expected no-permission-under-unresolved violation, got: {errs}"
     )
