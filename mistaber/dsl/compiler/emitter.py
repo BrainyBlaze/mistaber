@@ -181,15 +181,58 @@ class ASPEmitter:
                     f"% Interpretation note: {self._ascii_safe_comment(interpretation.encoding_note)}"
                 )
 
-        # Emit endorsements
-        for endorse in ast.endorsements:
+        # Emit endorsements with M12 Phase 12B.0 runtime provenance attribution.
+        # Each @endorses synthesizes a deterministic stable rule-id and emits
+        # rule/scope/makor/madrega facts plus a companion endorses_rule/3 atom
+        # so holds_via_rule/5 can attribute inheritance chains to a first-hop
+        # rule. Severity predicates ({issur, chumra, forbidden}) MUST carry a
+        # `madrega`; all @endorses MUST carry `makor`. Empty-source attribution
+        # is forbidden (user-approved M12 Phase 12B constraint — recreates M11
+        # attribution gap otherwise).
+        severity_preds = {"issur", "chumra", "forbidden"}
+        for idx, endorse in enumerate(ast.endorsements):
             self._validate_identifier(endorse.world, "World")
             prop_str = self._emit_atom(endorse.proposition)
+            rule_id = f"r_endorse_{endorse.world}_{idx}"
+            self._validate_identifier(rule_id, "Synthesized endorse rule ID")
+
+            head_pred = endorse.proposition.predicate
+            if head_pred in severity_preds and not endorse.madrega:
+                raise EmitterError(
+                    f"@endorses directive at world {endorse.world!r} emits severity "
+                    f"predicate {head_pred!r} but has no `madrega=` kwarg. Structured "
+                    f"severity metadata required (M12 Phase 12B.0 constraint)."
+                )
+            if not endorse.sources:
+                raise EmitterError(
+                    f"@endorses directive at world {endorse.world!r} with proposition "
+                    f"{prop_str!r} has no `makor=` kwarg. Structured source metadata "
+                    f"required; empty-source attribution forbidden "
+                    f"(M12 Phase 12B.0 constraint)."
+                )
+
+            # Emit rule metadata block.
+            lines.append(f"rule({rule_id}).")
+            lines.append(f"scope({rule_id}, {endorse.world}).")
+            for source_type, source_ref in endorse.sources:
+                self._validate_identifier(source_type, "Source type")
+                self._sanitize_argument(source_ref)
+                lines.append(f'makor({rule_id}, {source_type}("{source_ref}")).')
+            if endorse.madrega:
+                self._validate_identifier(endorse.madrega, "Madrega value")
+                lines.append(f"madrega({rule_id}, {endorse.madrega}).")
+
+            # Emit endorses body + companion endorses_rule/3 with rule-id.
             when = endorse.kwargs.get("when")
             if when:
                 lines.append(f"endorses({endorse.world}, {prop_str}) :- {when}.")
+                lines.append(
+                    f"endorses_rule({endorse.world}, {prop_str}, {rule_id}) :- {when}."
+                )
             else:
                 lines.append(f"endorses({endorse.world}, {prop_str}).")
+                lines.append(f"endorses_rule({endorse.world}, {prop_str}, {rule_id}).")
+
             enc_note = endorse.kwargs.get("encoding_note")
             if enc_note:
                 lines.append(f"% Endorsement note: {self._ascii_safe_comment(enc_note)}")
@@ -229,13 +272,42 @@ class ASPEmitter:
         for fact in ast.facts:
             lines.append(self._emit_fact(fact))
 
-        # Emit rules with per-block trace annotations
+        # Emit rules with per-block trace annotations.
+        #
+        # M12 Phase 12B.0: when an @rule-block-owned rule has head predicate
+        # `asserts` or `endorses`, emit a companion `asserts_rule/3` or
+        # `endorses_rule/3` rule with the block's rule-id as the attribution
+        # argument. These companion atoms feed holds_via_rule/5 in the kripke
+        # layer for runtime source-chain provenance.
+        companion_heads = {"asserts", "endorses"}
         for i, rule in enumerate(ast.rules):
             owner = self._get_block_for_rule(i, ast.rule_blocks)
             if owner:
                 trace_msg = self._generate_trace_message(rule, owner.rule_id)
                 lines.append(f'%!trace_rule {{"{trace_msg}"}}')
             lines.append(self._emit_rule(rule))
+
+            if owner and rule.head.predicate in companion_heads:
+                if len(rule.head.args) != 2:
+                    raise EmitterError(
+                        f"Expected {rule.head.predicate}/2 head with 2 args "
+                        f"(world, proposition) for companion emission; got "
+                        f"{len(rule.head.args)} args on rule owned by "
+                        f"{owner.rule_id!r}."
+                    )
+                companion_pred = f"{rule.head.predicate}_rule"
+                w_arg = self._sanitize_argument(rule.head.args[0])
+                p_arg = self._sanitize_argument(rule.head.args[1])
+                if rule.body:
+                    body_parts = [self._emit_body_literal(lit) for lit in rule.body]
+                    body = ", ".join(body_parts)
+                    lines.append(
+                        f"{companion_pred}({w_arg}, {p_arg}, {owner.rule_id}) :- {body}."
+                    )
+                else:
+                    lines.append(
+                        f"{companion_pred}({w_arg}, {p_arg}, {owner.rule_id})."
+                    )
 
         # Emit constraints
         for constraint in ast.constraints:

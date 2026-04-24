@@ -26,6 +26,9 @@
 @declare(inheritance_source, [food, world, world], hebrew="מקור_ירושה", english="Traces a proposition back to the world that originated it", cwa=false, derived=true, note="First arg is proposition compound term")
 @declare(overridden, [food, world], hebrew="נדחה", english="Proposition is overridden in a world", cwa=true, derived=true, note="First arg is proposition compound term")
 @declare(accessible_transitive, [world, world], hebrew="נגיש_טרנזיטיבי", english="Transitive closure of world accessibility", cwa=false, derived=true)
+@declare(asserts_rule, [world, food, food], hebrew="טוען_כלל", english="Provenance companion for asserts/2: attributes assertion to producing @rule id", cwa=false, safe_negation=true, derived=true, note="M12 Phase 12B.0 — third arg is rule-id compound term")
+@declare(endorses_rule, [world, food, food], hebrew="מאמץ_כלל", english="Provenance companion for endorses/2: attributes endorsement to synthesized rule id", cwa=false, safe_negation=true, derived=true, note="M12 Phase 12B.0 — third arg is rule-id compound term")
+@declare(holds_via_rule, [food, food, world, food, food], hebrew="מחזיק_דרך_כלל", english="Provenance companion for holds_via/3: (origin, prop, world, immediate_rule, source_rule)", cwa=false, derived=true, note="M12 Phase 12B.0 runtime-emitted attribution per spec §3.3")
 
 % ============================================================================
 % RULES
@@ -125,11 +128,44 @@ accessible_transitive(W1, W3) :-
     accessible_transitive(W2, W3).
 
 % =============================================================================
+% M12 PHASE 12B.0 — RUNTIME PROVENANCE COMPANIONS
+% =============================================================================
+%
+% Companion producer rules thread rule-id attribution through the holding
+% modes. First-hop (asserted/endorsed) atoms have immediate_rule == source_rule.
+% Inherited atoms use the symbolic r_kripke_inherit rule-id as immediate, and
+% propagate source_rule from the parent world's holds_via_rule/5 atom.
+
+% Asserted/endorsed: immediate_rule = source_rule = the local producer rule.
+holds_via_rule(asserted, Prop, W, Rule, Rule) :-
+    asserts_rule(W, Prop, Rule),
+    world(W).
+
+holds_via_rule(endorsed, Prop, W, Rule, Rule) :-
+    endorses_rule(W, Prop, Rule),
+    world(W).
+
+% Inherited: immediate is the symbolic r_kripke_inherit meta-rule; source
+% propagates from the parent's holds_via_rule chain. Stratified over the
+% finite world-accessibility relation.
+holds_via_rule(inherited(W_parent), Prop, W_child, r_kripke_inherit, SourceRule) :-
+    holds_via(inherited(W_parent), Prop, W_child),
+    holds_via_rule(_, Prop, W_parent, _, SourceRule).
+
+% Register the symbolic inheritance rule-id as a first-class rule with scope
+% and makor. No madrega — this is a meta-rule describing the Kripke frame's
+% inheritance behavior, not a halakhic prohibition.
+rule(r_kripke_inherit).
+scope(r_kripke_inherit, base).
+makor(r_kripke_inherit, kripke_meta("inheritance_propagation")).
+
+% =============================================================================
 % SHOW DIRECTIVES
 % =============================================================================
 
 @show(holds/2)
 @show(holds_via/3)
+@show(holds_via_rule/5)
 @show(holding_strength/3)
 @show(inheritance_source/3)
 @show(overridden/2)

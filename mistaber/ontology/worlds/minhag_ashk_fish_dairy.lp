@@ -43,8 +43,10 @@ chumra_basis(chumra_beit_din).
 chumra_basis(chumra_rav).
 %!trace_rule {"r_minhag_ashk_fish_dairy_avoid_achiila: asserts derived"}
 asserts(minhag_ashk_fish_dairy, chumra(achiila, M, minhag_maris)) :- is_dag_chalav_mixture(M).
+asserts_rule(minhag_ashk_fish_dairy, chumra(achiila, M, minhag_maris), r_minhag_ashk_fish_dairy_avoid_achiila) :- is_dag_chalav_mixture(M).
 %!trace_rule {"r_minhag_ashk_fish_dairy_avoid_bishul: asserts derived"}
 asserts(minhag_ashk_fish_dairy, chumra(bishul, M, minhag_maris)) :- is_dag_chalav_mixture(M).
+asserts_rule(minhag_ashk_fish_dairy, chumra(bishul, M, minhag_maris), r_minhag_ashk_fish_dairy_avoid_bishul) :- is_dag_chalav_mixture(M).
 %!trace_rule {"r_minhag_ashk_fish_dairy_avoid_bishul: machloket derived"}
 machloket(fish_dairy_avoidance, mechaber, minhag_ashk_fish_dairy, M) :- is_dag_chalav_mixture(M).
 #show world/1.

@@ -2629,6 +2629,46 @@ predicates:
   hebrew: חוץ_מתחום_בב_דאורייתא
   english: Food category explicitly outside d_oraita BB scope (deferred to 87:3)
   cwa: true
+- name: asserts_rule
+  arity: 3
+  signature:
+  - world
+  - food
+  - food
+  hebrew: טוען_כלל
+  english: 'Provenance companion for asserts/2: attributes assertion to producing
+    @rule id'
+  cwa: false
+  derived: true
+  note: M12 Phase 12B.0 — third arg is rule-id compound term
+  safe_negation: true
+- name: endorses_rule
+  arity: 3
+  signature:
+  - world
+  - food
+  - food
+  hebrew: מאמץ_כלל
+  english: 'Provenance companion for endorses/2: attributes endorsement to synthesized
+    rule id'
+  cwa: false
+  derived: true
+  note: M12 Phase 12B.0 — third arg is rule-id compound term
+  safe_negation: true
+- name: holds_via_rule
+  arity: 5
+  signature:
+  - food
+  - food
+  - world
+  - food
+  - food
+  hebrew: מחזיק_דרך_כלל
+  english: 'Provenance companion for holds_via/3: (origin, prop, world, immediate_rule,
+    source_rule)'
+  cwa: false
+  derived: true
+  note: M12 Phase 12B.0 runtime-emitted attribution per spec §3.3
 enumerations:
   food_category:
   - maakhal

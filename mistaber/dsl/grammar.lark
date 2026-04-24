@@ -48,7 +48,8 @@ sort_list: (IDENTIFIER ("," IDENTIFIER)*)?
 id_list: IDENTIFIER ("," IDENTIFIER)*
 parent_spec: IDENTIFIER | "[" id_list "]"
 kv_pair: IDENTIFIER "=" kv_value
-kv_value: STRING | IDENTIFIER | NUMBER | TRUE | FALSE | "[" kv_list "]"
+kv_value: STRING | source_call | IDENTIFIER | NUMBER | TRUE | FALSE | "[" kv_list "]"
+source_call: IDENTIFIER "(" STRING ")"
 TRUE: "true"
 FALSE: "false"
 kv_list: (kv_value ("," kv_value)*)?

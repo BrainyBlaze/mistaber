@@ -525,6 +525,9 @@ predicate_def(scope_expansion_source, 2, true, "Source attesting a scope-expansi
 predicate_def(bb_d_oraita_basar_scope, 1, true, "Food category inside d_oraita basar scope of BB (87:2)").
 predicate_def(bb_d_oraita_chalav_scope, 1, true, "Food category inside d_oraita chalav scope of BB (87:2)").
 predicate_def(bb_d_oraita_excludes, 1, true, "Food category explicitly outside d_oraita BB scope (deferred to 87:3)").
+predicate_def(asserts_rule, 3, false, "Provenance companion for asserts/2: attributes assertion to producing @rule id").
+predicate_def(endorses_rule, 3, false, "Provenance companion for endorses/2: attributes endorsement to synthesized rule id").
+predicate_def(holds_via_rule, 5, false, "Provenance companion for holds_via/3: (origin, prop, world, immediate_rule, source_rule)").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -1086,6 +1089,17 @@ predicate_arg(scope_expansion_source, 2, source_ref).
 predicate_arg(bb_d_oraita_basar_scope, 1, food_category).
 predicate_arg(bb_d_oraita_chalav_scope, 1, food_category).
 predicate_arg(bb_d_oraita_excludes, 1, food_category).
+predicate_arg(asserts_rule, 1, world).
+predicate_arg(asserts_rule, 2, food).
+predicate_arg(asserts_rule, 3, food).
+predicate_arg(endorses_rule, 1, world).
+predicate_arg(endorses_rule, 2, food).
+predicate_arg(endorses_rule, 3, food).
+predicate_arg(holds_via_rule, 1, food).
+predicate_arg(holds_via_rule, 2, food).
+predicate_arg(holds_via_rule, 3, world).
+predicate_arg(holds_via_rule, 4, food).
+predicate_arg(holds_via_rule, 5, food).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1387,6 +1401,9 @@ predicate_hebrew(scope_expansion_source, "מקור_הרחבת_תחום").
 predicate_hebrew(bb_d_oraita_basar_scope, "תחום_בשר_בב_דאורייתא").
 predicate_hebrew(bb_d_oraita_chalav_scope, "תחום_חלב_בב_דאורייתא").
 predicate_hebrew(bb_d_oraita_excludes, "חוץ_מתחום_בב_דאורייתא").
+predicate_hebrew(asserts_rule, "טוען_כלל").
+predicate_hebrew(endorses_rule, "מאמץ_כלל").
+predicate_hebrew(holds_via_rule, "מחזיק_דרך_כלל").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1500,6 +1517,9 @@ predicate_derived(is_beheima_substitute_mixture).
 predicate_derived(is_of_substitute_mixture).
 predicate_derived(requires_maras_ayin_marker).
 predicate_derived(maras_ayin_precedent).
+predicate_derived(asserts_rule).
+predicate_derived(endorses_rule).
+predicate_derived(holds_via_rule).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)
@@ -1534,6 +1554,9 @@ predicate_encoding_note(source, "Second arg is source identifier").
 predicate_encoding_note(potentially_forbidden_unknown, "Fifth arg is attribute name").
 predicate_encoding_note(historical_basis, "Meta-fact tracing the epistemic origin of a minhag; NOT a normative assertion").
 predicate_encoding_note(disputed_basis, "Meta-fact recording disputes against a minhag's textual foundation").
+predicate_encoding_note(asserts_rule, "M12 Phase 12B.0 — third arg is rule-id compound term").
+predicate_encoding_note(endorses_rule, "M12 Phase 12B.0 — third arg is rule-id compound term").
+predicate_encoding_note(holds_via_rule, "M12 Phase 12B.0 runtime-emitted attribution per spec §3.3").
 
 %% Ordering definitions
 %% ordering_def(SortName, OrderingLabel)

@@ -66,12 +66,16 @@ bb_doraita(M) :- is_beheima_chalav_mixture(M), is_derech_bishul(M).
 bb_derabanan_method(M) :- is_beheima_chalav_mixture(M), is_not_derech_bishul(M).
 %!trace_rule {"r_bb_beheima_sheria_achiila: asserts derived"}
 asserts(base, issur(achiila, M, d_rabanan)) :- bb_derabanan_method(M).
+asserts_rule(base, issur(achiila, M, d_rabanan), r_bb_beheima_sheria_achiila) :- bb_derabanan_method(M).
 %!trace_rule {"r_bb_beheima_sheria_bishul: asserts derived"}
 asserts(base, issur(bishul, M, d_rabanan)) :- bb_derabanan_method(M).
+asserts_rule(base, issur(bishul, M, d_rabanan), r_bb_beheima_sheria_bishul) :- bb_derabanan_method(M).
 %!trace_rule {"r_bb_beheima_sheria_hanaah: asserts derived"}
 asserts(base, issur(hanaah, M, d_rabanan)) :- bb_derabanan_method(M).
+asserts_rule(base, issur(hanaah, M, d_rabanan), r_bb_beheima_sheria_hanaah) :- bb_derabanan_method(M).
 %!trace_rule {"r_bb_beheima_sheria_hanaah: asserts derived"}
 asserts(rema, heter(hanaah, M)) :- bb_derabanan_method(M).
+asserts_rule(rema, heter(hanaah, M), r_bb_beheima_sheria_hanaah) :- bb_derabanan_method(M).
 #show is_derech_bishul/1.
 #show is_not_derech_bishul/1.
 #show bb_doraita/1.

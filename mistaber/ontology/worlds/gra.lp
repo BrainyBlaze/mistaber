@@ -9,13 +9,37 @@
 world(gra).
 accessible(gra, base).
 
+rule(r_endorse_gra_0).
+scope(r_endorse_gra_0, gra).
+makor(r_endorse_gra_0, biur_hagra("yd:87:1")).
+makor(r_endorse_gra_0, chullin("104b-115a")).
+madrega(r_endorse_gra_0, d_oraita).
 endorses(gra, issur(achiila, M, d_oraita)) :- is_beheima_chalav_mixture(M), not is_tamei_tahor_cross_mixture(M).
+endorses_rule(gra, issur(achiila, M, d_oraita), r_endorse_gra_0) :- is_beheima_chalav_mixture(M), not is_tamei_tahor_cross_mixture(M).
 % Endorsement note: Biur HaGra YD 87:1 cites Chullin 104b-115a directly; NAF guard per SA 87:3 tahor-only scope
+rule(r_endorse_gra_1).
+scope(r_endorse_gra_1, gra).
+makor(r_endorse_gra_1, biur_hagra("yd:87:1")).
+makor(r_endorse_gra_1, chullin("104b-115a")).
+madrega(r_endorse_gra_1, d_oraita).
 endorses(gra, issur(bishul, M, d_oraita)) :- is_beheima_chalav_mixture(M), not is_tamei_tahor_cross_mixture(M).
+endorses_rule(gra, issur(bishul, M, d_oraita), r_endorse_gra_1) :- is_beheima_chalav_mixture(M), not is_tamei_tahor_cross_mixture(M).
 % Endorsement note: Biur HaGra YD 87:1 independent derivation from Torah sources; NAF guard per SA 87:3
+rule(r_endorse_gra_2).
+scope(r_endorse_gra_2, gra).
+makor(r_endorse_gra_2, biur_hagra("yd:87:1")).
+makor(r_endorse_gra_2, torah("devarim:14:21")).
+madrega(r_endorse_gra_2, d_oraita).
 endorses(gra, issur(hanaah, M, d_oraita)) :- is_beheima_chalav_mixture(M), not is_tamei_tahor_cross_mixture(M).
+endorses_rule(gra, issur(hanaah, M, d_oraita), r_endorse_gra_2) :- is_beheima_chalav_mixture(M), not is_tamei_tahor_cross_mixture(M).
 % Endorsement note: Biur HaGra YD 87:1 independent derivation from Devarim 14:21; NAF guard per SA 87:3
+rule(r_endorse_gra_3).
+scope(r_endorse_gra_3, gra).
+makor(r_endorse_gra_3, biur_hagra("yd:87:3")).
+makor(r_endorse_gra_3, chullin("104a")).
+madrega(r_endorse_gra_3, d_rabanan).
 endorses(gra, issur(achiila, M, d_rabanan)) :- is_of_chalav_mixture(M).
+endorses_rule(gra, issur(achiila, M, d_rabanan), r_endorse_gra_3) :- is_of_chalav_mixture(M).
 % Endorsement note: Biur HaGra YD 87:3 affirms d'rabanan status from Chullin 104a
 
 rule(r_gra_bb_of_bishul_mutar).
@@ -60,22 +84,31 @@ safek_policy(gra, d_rabanan, l_chumra).
 minhag_region(gra, ashkenaz_litvish).
 %!trace_rule {"r_gra_bb_of_bishul_mutar: asserts derived"}
 asserts(gra, heter(bishul, M)) :- is_of_chalav_mixture(M).
+asserts_rule(gra, heter(bishul, M), r_gra_bb_of_bishul_mutar) :- is_of_chalav_mixture(M).
 %!trace_rule {"r_gra_bb_of_hanaah_mutar: asserts derived"}
 asserts(gra, heter(hanaah, M)) :- is_of_chalav_mixture(M).
+asserts_rule(gra, heter(hanaah, M), r_gra_bb_of_hanaah_mutar) :- is_of_chalav_mixture(M).
 %!trace_rule {"r_gra_bb_chaya_achiila: asserts derived"}
 asserts(gra, issur(achiila, M, d_rabanan)) :- is_chaya_chalav_mixture(M).
+asserts_rule(gra, issur(achiila, M, d_rabanan), r_gra_bb_chaya_achiila) :- is_chaya_chalav_mixture(M).
 %!trace_rule {"r_gra_bb_chaya_bishul_mutar: asserts derived"}
 asserts(gra, heter(bishul, M)) :- is_chaya_chalav_mixture(M).
+asserts_rule(gra, heter(bishul, M), r_gra_bb_chaya_bishul_mutar) :- is_chaya_chalav_mixture(M).
 %!trace_rule {"r_gra_bb_chaya_hanaah_mutar: asserts derived"}
 asserts(gra, heter(hanaah, M)) :- is_chaya_chalav_mixture(M).
+asserts_rule(gra, heter(hanaah, M), r_gra_bb_chaya_hanaah_mutar) :- is_chaya_chalav_mixture(M).
 %!trace_rule {"r_gra_dag_chalav_achiila: asserts derived"}
 asserts(gra, heter(achiila, M)) :- is_dag_chalav_mixture(M).
+asserts_rule(gra, heter(achiila, M), r_gra_dag_chalav_achiila) :- is_dag_chalav_mixture(M).
 %!trace_rule {"r_gra_dag_chalav_bishul: asserts derived"}
 asserts(gra, heter(bishul, M)) :- is_dag_chalav_mixture(M).
+asserts_rule(gra, heter(bishul, M), r_gra_dag_chalav_bishul) :- is_dag_chalav_mixture(M).
 %!trace_rule {"r_gra_dag_chalav_hanaah: asserts derived"}
 asserts(gra, heter(hanaah, M)) :- is_dag_chalav_mixture(M).
+asserts_rule(gra, heter(hanaah, M), r_gra_dag_chalav_hanaah) :- is_dag_chalav_mixture(M).
 %!trace_rule {"r_gra_dag_chalav_no_sakana: asserts derived"}
 asserts(gra, no_sakana(M)) :- is_dag_chalav_mixture(M).
+asserts_rule(gra, no_sakana(M), r_gra_dag_chalav_no_sakana) :- is_dag_chalav_mixture(M).
 #show world/1.
 #show accessible/2.
 #show asserts/2.

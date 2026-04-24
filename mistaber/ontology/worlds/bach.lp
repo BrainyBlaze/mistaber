@@ -27,8 +27,10 @@ makor(r_bach_tamei_tahor_chanan, perisha("yd:87")).
 
 %!trace_rule {"r_bach_tamei_tahor_drabbanan_bb: asserts derived"}
 asserts(bach, issur(achiila, M, d_rabanan)) :- is_tamei_tahor_cross_mixture(M).
+asserts_rule(bach, issur(achiila, M, d_rabanan), r_bach_tamei_tahor_drabbanan_bb) :- is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_bach_tamei_tahor_chanan: asserts derived"}
 asserts(bach, has_bb_dimension(M)) :- is_tamei_tahor_cross_mixture(M).
+asserts_rule(bach, has_bb_dimension(M), r_bach_tamei_tahor_chanan) :- is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_bach_tamei_tahor_chanan: machloket derived"}
 machloket(tamei_tahor_drabbanan_bb, shach, bach, M) :- is_tamei_tahor_cross_mixture(M).
 #show world/1.
