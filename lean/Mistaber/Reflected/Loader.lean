@@ -173,13 +173,22 @@ private def decodeRHoldsAtom (j : Json) : Except String RHoldsAtom := do
   return { term, world }
 
 /-- Decode a typed RHoldsViaAtom row. Expected JSON shape:
-    `{origin:{kind,...}, predicate, args, world}`. -/
+    `{origin:{kind,...}, predicate, args, world, immediate_rule, source_rule}`.
+
+    M12 Phase 12B.2: `immediate_rule` and `source_rule` are mandatory in
+    the snapshot emitted by `tools/lean_audit/atom_normalize.py`; the
+    extractor guarantees every `holds_via_typed` row is decorated (even
+    if the producer emitted an empty string for the unreachable
+    unpaired case). The Lean side relies on the string presence, not
+    the value itself, for schema stability. -/
 private def decodeRHoldsViaAtom (j : Json) : Except String RHoldsViaAtom := do
   let originJ ← j.getObjVal? "origin"
   let origin ← decodeRHoldsOrigin originJ
   let world ← jstr j "world"
   let term ← decodeRPropTerm j
-  return { origin, term, world }
+  let immediateRule ← jstr j "immediate_rule"
+  let sourceRule ← jstr j "source_rule"
+  return { origin, term, world, immediateRule, sourceRule }
 
 /-- Decode an `RSafekDoraitaBodyWitness` record. The Python emitter
 produces a flat object at `tools/lean_audit/atom_normalize.py::
