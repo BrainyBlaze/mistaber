@@ -14,21 +14,21 @@ The spine is not a cosmetic Lean port of the paper. It exists to:
 
 ## Current state
 
-Post-milestone-10, the live audit on `main` reports:
+Post-milestone-11, the live audit on `main` reports:
 
-- `proved = 48`
+- `proved = 53`
 - `refuted = 8`
-- `blocked-by-bridge = 2`
-- `artifact-mismatch = 4`
+- `blocked-by-bridge = 1`
+- `artifact-mismatch = 0`
 - `deferred = 2`
 - `underspecified = 0`
-- Lean-seeded proved rows = `47`
+- Lean-seeded proved rows = `48`
 - proved rows with non-empty `axiomsUsed` = `0`
 
 These numbers come from generated artifacts under `lean/audit/`, not
-from hand-maintained README prose. The milestone-10 closeout is
+from hand-maintained README prose. The milestone-11 closeout is
 documented in
-[`docs/superpowers/specs/2026-04-24-milestone-10-evidence.md`](../docs/superpowers/specs/2026-04-24-milestone-10-evidence.md).
+[`docs/superpowers/specs/2026-04-24-milestone-11-evidence.md`](../docs/superpowers/specs/2026-04-24-milestone-11-evidence.md).
 
 ## Layout
 
@@ -218,11 +218,31 @@ to close all remaining semantic, runtime, and paper-level gaps.
   semantic distinction. `trustedKernelAxioms := []` preserved.
 - Spec: [2026-04-24-milestone-10-confluence-and-whole-paper-theorem-rewrite.md](../docs/superpowers/specs/2026-04-24-milestone-10-confluence-and-whole-paper-theorem-rewrite.md)
 
-**Milestone 11 — Reflection fidelity and artifact-mismatch elimination**
-- Goal: eliminate remaining artifact-mismatch trust boundaries.
-- Scope: roundtrip-faithfulness, rule-shaped artifact fidelity,
-  reflection-channel agreement, stricter loader/extractor symmetry.
-- Unlocks: smaller trusted base between runtime artifacts and Lean.
+**Milestone 11 — Reflection fidelity and artifact closure**
+- Goal: clear the remaining `artifact-mismatch` rows and the two
+  provenance completeness rows through honest-clearance — Lean theorems
+  where content belongs in Lean, executable-contract closures where
+  content lives at the raw runtime boundary.
+- Scope: typed-atom roundtrip executable contract via per-scenario
+  normalization counts, grounded-output reflection contracts for
+  `priorities.lp` (top-level grounded channels) / `kripke_rules.lp`
+  and `safek.lp` (scenario-typed surfaces), source-chain completeness
+  as `allRulesHaveMakor ∧ severityRulesHaveMadrega`
+  (predicate-conditioned — madrega required only for
+  `{issur, chumra, forbidden}` severity predicates), and an
+  attribution-design investigation for per-atom rule attribution.
+- Outcome: all four `artifact-mismatch` rows cleared as
+  implementation-constraint proved rows with Python strict gates.
+  `paper.sec5.provenance.derivation_source_chain_complete` promoted
+  to `proved` via `sourceChainComplete` conjunction.
+  `paper.sec5.provenance.inheritance_preserves_rule_source_chain`
+  stays `blocked-by-bridge` under a refined post-11B diagnosis:
+  coarse predicate-arity matching insufficient; empirical sampling
+  shows transitive scope-ancestor walk + per-atom `originRule`
+  emission needed; deferred to a future attribution-design milestone.
+  Strict check #5 relaxed to accept `implementation-constraint` rows
+  as unsupported-bucket acknowledgment. `trustedKernelAxioms := []`
+  preserved.
 
 **Milestone 12 — Complexity metatheory**
 - Goal: resolve the deferred complexity claims.
