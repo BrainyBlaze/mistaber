@@ -115,9 +115,31 @@ Ashk-AH = Ashkenazi tradition following the Aruch HaShulchan
 R.~Ovadia Yosef. While the Mishna Berura primarily comments on Orach
 Chaim, ``Ashk-MB'' here represents the broader stringent Ashkenazi
 approach that the Chofetz Chaim's methodology exemplifies, applied to
-Yoreh De'ah matters through associated rulings.}
+Yoreh De'ah matters through associated rulings. The figure shows the
+seven worlds used to illustrate the inheritance pattern; the live
+\mistaber{} registry contains nine worlds (see below).}
 \label{fig:world-hierarchy}
 \end{figure}
+
+\paragraph{The Live World Registry}
+The figure above presents the seven worlds most useful for explaining
+inheritance and machloket. The world registry is open-ended in
+principle, and the implementation evaluated in
+\Cref{sec:evaluation} contains nine worlds:
+the seven illustrated above plus two specialized acharonim worlds that
+inherit from the Mechaber---the \emph{Bach}
+(R.~Yoel Sirkis, a stringent Ashkenazi posek treated as a
+Mechaber-descendant for our basar-bechalav fragment) and a focused
+\texttt{minhag\_ashk\_fish\_dairy} world that isolates the Ashkenazi
+custom around fish-and-dairy.
+Both are tagged \texttt{era="acharonim"} and
+\texttt{endorsement=machmir} in the world definition; both descend
+from \texttt{mechaber} in the accessibility relation.
+The complete world registry is enumerated under
+\texttt{mistaber/dsl/worlds/} in the repository, and the formal world
+graph (nine vertices, nine direct edges, fourteen
+\texttt{accessible\_transitive} pairs) is the structure analyzed in
+\Cref{app:proofs-dag,app:proofs-transitive}.
 
 \paragraph{Normative Levels (Madrega)}
 Halachic obligations vary in their binding force:
