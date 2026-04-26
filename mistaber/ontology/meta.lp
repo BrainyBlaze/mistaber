@@ -54,6 +54,7 @@ domain(chumra_basis, classification).
 domain(kashrut_status_type, classification).
 domain(beheima_species, classification).
 domain(hermeneutic_principle_type, meta).
+domain(issur_reason_type, classification).
 
 %% Sort descriptions
 %% sort_info(SortName, DomainType, Description)
@@ -102,6 +103,7 @@ sort_info(chumra_basis, classification, "Basis class for a chumra (minhag vs rul
 sort_info(kashrut_status_type, classification, "Kashrut purity of an animal species or food").
 sort_info(beheima_species, classification, "Kosher beheima species covered by the Torah term גדי per SA YD 87:2").
 sort_info(hermeneutic_principle_type, meta, "Classical hermeneutic principles justifying non-literal reading of Torah").
+sort_info(issur_reason_type, classification, "Normative reason underlying a halachic prohibition").
 
 %% Enumeration types
 %% enum_type(TypeName)
@@ -125,6 +127,7 @@ enum_type(chumra_basis).
 enum_type(kashrut_status_type).
 enum_type(beheima_species).
 enum_type(hermeneutic_principle_type).
+enum_type(issur_reason_type).
 
 %% Enumeration values
 %% enum_value(TypeName, Value)
@@ -144,6 +147,7 @@ enum_value(food_category, yerek).
 enum_value(food_category, peri).
 enum_value(food_category, ofeh).
 enum_value(food_category, chagav).
+enum_value(food_category, chalav_isha).
 enum_value(action_type, achiila).
 enum_value(action_type, bishul).
 enum_value(action_type, hanaah).
@@ -224,6 +228,9 @@ enum_value(beheima_species, cow).
 enum_value(beheima_species, sheep).
 enum_value(beheima_species, goat).
 enum_value(hermeneutic_principle_type, dibber_hakatuv_bahoveh).
+enum_value(issur_reason_type, marit_ayin).
+enum_value(issur_reason_type, gzeirat_hakatuv).
+enum_value(issur_reason_type, sakana_refuit).
 
 %% Predicate definitions
 %% predicate_def(Name, Arity, CWA, Description)
@@ -538,6 +545,12 @@ predicate_def(beitza_qualifies_as_basar, 1, true, "Egg treated as basar ha'of fo
 predicate_def(is_gmurah_egg_mixture, 1, true, "Mixture contains a complete egg (white+yolk) with dairy — mutar").
 predicate_def(is_yolk_only_egg_mixture, 1, true, "Mixture contains a yolk-only egg with dairy — assur d'rabbanan").
 predicate_def(no_basar_waiting_restriction, 1, true, "Yolk-only egg eaten alone: no meat-meal restriction — dairy permitted immediately after").
+predicate_def(issur_reason, 2, true, "Normative reason for the issur (e.g. marit ayin)").
+predicate_def(rule_bitul_shiur, 2, true, "Shiur threshold type for a given nullification rule").
+predicate_def(bitul, 2, true, "Mixture is batel at given shiur threshold").
+predicate_def(issur_reason_type, 1, true, "Issur reason type enum member").
+predicate_def(mixture_has_chalav_isha, 1, true, "Mixture contains chalav isha (human milk) component").
+predicate_def(is_isha_chalav_mixture, 1, true, "Mixture of meat and human milk (chalav isha) — mara'it ayin prohibition").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -1120,6 +1133,15 @@ predicate_arg(beitza_qualifies_as_basar, 1, food).
 predicate_arg(is_gmurah_egg_mixture, 1, mixture).
 predicate_arg(is_yolk_only_egg_mixture, 1, mixture).
 predicate_arg(no_basar_waiting_restriction, 1, food).
+predicate_arg(issur_reason, 1, rule_id).
+predicate_arg(issur_reason, 2, issur_reason_type).
+predicate_arg(rule_bitul_shiur, 1, rule_id).
+predicate_arg(rule_bitul_shiur, 2, shiur_type).
+predicate_arg(bitul, 1, mixture).
+predicate_arg(bitul, 2, shiur_type).
+predicate_arg(issur_reason_type, 1, issur_reason_type).
+predicate_arg(mixture_has_chalav_isha, 1, mixture).
+predicate_arg(is_isha_chalav_mixture, 1, mixture).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1434,6 +1456,12 @@ predicate_hebrew(beitza_qualifies_as_basar, "ביצה_נחשבת_כבשר").
 predicate_hebrew(is_gmurah_egg_mixture, "תערובת_ביצה_גמורה_וחלב").
 predicate_hebrew(is_yolk_only_egg_mixture, "תערובת_ביצה_חלמון_וחלב").
 predicate_hebrew(no_basar_waiting_restriction, "אין_הגבלת_המתנה_אחרי_ביצה").
+predicate_hebrew(issur_reason, "טעם_האיסור").
+predicate_hebrew(rule_bitul_shiur, "שיעור_ביטול_לכלל").
+predicate_hebrew(bitul, "ביטול").
+predicate_hebrew(issur_reason_type, "סוג_טעם_איסור").
+predicate_hebrew(mixture_has_chalav_isha, "יש_חלב_אשה").
+predicate_hebrew(is_isha_chalav_mixture, "תערובת_חלב_אשה").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1555,6 +1583,9 @@ predicate_derived(beitza_qualifies_as_basar).
 predicate_derived(is_gmurah_egg_mixture).
 predicate_derived(is_yolk_only_egg_mixture).
 predicate_derived(no_basar_waiting_restriction).
+predicate_derived(bitul).
+predicate_derived(mixture_has_chalav_isha).
+predicate_derived(is_isha_chalav_mixture).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)
@@ -1604,6 +1635,7 @@ ordering_def(stringency_level, "stringency_level_order").
 world_def(ashk_ah).
 world_parent(ashk_ah, rema).
 world_parent(ashk_ah, gra).
+world_parent(ashk_ah, levush).
 world_def(ashk_mb).
 world_parent(ashk_mb, rema).
 world_def(bach).
@@ -1613,12 +1645,16 @@ world_endorsement_mode(bach, machmir).
 world_def(base).
 world_def(gra).
 world_parent(gra, base).
+world_def(levush).
+world_parent(levush, rema).
 world_def(mechaber).
 world_parent(mechaber, base).
 world_def(minhag_ashk_fish_dairy).
 world_parent(minhag_ashk_fish_dairy, mechaber).
 world_era(minhag_ashk_fish_dairy, "acharonim").
 world_endorsement_mode(minhag_ashk_fish_dairy, machmir).
+world_def(peri_toar).
+world_parent(peri_toar, mechaber).
 world_def(rema).
 world_parent(rema, base).
 world_def(sefardi_yo).
@@ -1628,8 +1664,10 @@ world_parent(sefardi_yo, mechaber).
 %% interpretation_source(Commentator, RuleId, SourceFile)
 interpretation_source(shach, r_bb_dag_sakana, "mistaber/dsl/interpretations/shach.hll").
 interpretation_source(shach, r_bitul_shishim, "mistaber/dsl/interpretations/shach.hll").
+interpretation_source(shach, r_of_rema_marit_exempt, "mistaber/dsl/interpretations/shach.hll").
 interpretation_source(taz, r_bb_dag_sakana, "mistaber/dsl/interpretations/taz.hll").
 interpretation_source(taz, r_bitul_shishim, "mistaber/dsl/interpretations/taz.hll").
+interpretation_source(taz, r_tamei_rema_beheima, "mistaber/dsl/interpretations/taz.hll").
 
 %% Constraint definitions (manual -- see ontology/schema/)
 %% constraint_def/3 facts should be added to ontology/schema/constraints.lp
@@ -1681,3 +1719,4 @@ viz_hint(chumra_basis, sort, color, "#ffc").
 viz_hint(kashrut_status_type, sort, color, "#ffc").
 viz_hint(beheima_species, sort, color, "#ffc").
 viz_hint(hermeneutic_principle_type, sort, color, "#eee").
+viz_hint(issur_reason_type, sort, color, "#ffc").

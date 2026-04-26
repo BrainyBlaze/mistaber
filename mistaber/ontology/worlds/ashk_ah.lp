@@ -2,15 +2,20 @@
 % Source: dsl/worlds/ashk_ah.hll
 % Regenerate: python -m mistaber.dsl.build
 
+% Encoding note: ED-87-4-005: machloket_internal_option registers both Ashkenazi positions explicitly. rov_via_levush is the formal holding (inherited). mashehu_via_rema_silence reflects annotation(rema, r_isha_bitul, silent_probably_follows_peri_toar) -- not a holds() assertion but a live discourse position for engine_query.
+
 % World definition: ashk_ah
 world(ashk_ah).
 accessible(ashk_ah, rema).
 accessible(ashk_ah, gra).
+accessible(ashk_ah, levush).
 
 
 safek_policy(ashk_ah, d_oraita, l_chumra).
 safek_policy(ashk_ah, d_rabanan, l_kula).
 minhag_region(ashk_ah, ashkenaz_russian).
+machloket_internal_option(ashk_ah, isha_chalav_bitul_shiur, rov_via_levush).
+machloket_internal_option(ashk_ah, isha_chalav_bitul_shiur, mashehu_via_rema_silence).
 #show world/1.
 #show accessible/2.
 #show safek_policy/3.
@@ -20,3 +25,4 @@ minhag_region(ashk_ah, ashkenaz_russian).
 #show scope/2.
 #show madrega/2.
 #show asserts/2.
+#show machloket_internal_option/3.

@@ -1,0 +1,36 @@
+% scenario_neg_87_4.hll — Negative scenarios for YD 87:4
+% Tests: chalav isha does NOT trigger d'oraita; of+chalav NOT tamei mara'it ayin
+
+% === Scenario: beef + chalav isha (should NOT trigger d'oraita) ===
+is_food(human_milk).
+food_cat(human_milk, chalav_isha).
+food(human_milk).
+food_type(human_milk, chalav_isha).
+
+is_food(beef_steak).
+food_cat(beef_steak, beheima).
+food(beef_steak).
+food_type(beef_steak, beheima).
+
+mixture(m_isha_beef).
+contains(m_isha_beef, human_milk).
+contains(m_isha_beef, beef_steak).
+
+% === Scenario: chicken + kosher milk (Rema: heter, not mara'it ayin for of) ===
+is_food(chicken_piece).
+food_cat(chicken_piece, of).
+food(chicken_piece).
+food_type(chicken_piece, of).
+
+is_food(cow_milk).
+food_cat(cow_milk, chalav).
+food(cow_milk).
+food_type(cow_milk, chalav).
+
+mixture(m_of_chalav).
+contains(m_of_chalav, chicken_piece).
+contains(m_of_chalav, cow_milk).
+
+@show(is_beheima_chalav_mixture/1)
+@show(asserts/2)
+@show(holds/2)
