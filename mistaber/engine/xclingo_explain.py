@@ -48,8 +48,12 @@ class DerivationNode:
     label: str = ""
     rule_id: str = ""
     world: str = ""
+    inherited_from: str = ""
     madrega: str = ""
     makor: List[str] = field(default_factory=list)
+    immediate_rule: str = ""
+    source_rule: str = ""
+    metadata_matches: List[Dict[str, str]] = field(default_factory=list)
     certainty: str = "vadai"
     children: List["DerivationNode"] = field(default_factory=list)
     depth: int = 0
@@ -67,8 +71,12 @@ class DerivationNode:
             "label": self.label,
             "rule_id": self.rule_id,
             "world": self.world,
+            "inherited_from": self.inherited_from,
             "madrega": self.madrega,
             "makor": self.makor,
+            "immediate_rule": self.immediate_rule,
+            "source_rule": self.source_rule,
+            "metadata_matches": self.metadata_matches,
             "certainty": self.certainty,
             "children": [child.to_dict() for child in self.children],
             "depth": self.depth,
@@ -101,7 +109,17 @@ class DerivationNode:
 
         # Metadata lines
         child_prefix = prefix if is_root else (prefix + ("    " if is_last else "│   "))
-        if self.rule_id:
+        if self.world:
+            lines.append(f"{child_prefix}    World: {self.world}")
+        if self.inherited_from:
+            lines.append(f"{child_prefix}    Inherited from: {self.inherited_from}")
+        if self.madrega:
+            lines.append(f"{child_prefix}    Madrega: {self.madrega}")
+        if self.immediate_rule:
+            lines.append(f"{child_prefix}    Immediate rule: {self.immediate_rule}")
+        if self.source_rule:
+            lines.append(f"{child_prefix}    Source rule: {self.source_rule}")
+        if self.rule_id and not (self.immediate_rule or self.source_rule):
             lines.append(f"{child_prefix}    Rule: {self.rule_id}")
         if self.makor:
             lines.append(f"{child_prefix}    Sources: {', '.join(self.makor)}")
@@ -304,6 +322,7 @@ class XclingoExplainer:
         raw_output = ""
         tree_text = ""
         derivation = None
+        metadata_source = "none"
 
         try:
             with tempfile.NamedTemporaryFile(mode="w", suffix=".lp", delete=False) as f:
@@ -319,6 +338,7 @@ class XclingoExplainer:
                     "mistaber.engine._xclingo_runner",
                     "--auto-tracing=all",
                     "--output=ascii-trees",
+                    "--print-models",
                     "-n",
                     "1",
                     "3",  # 1 model, up to 3 explanations
@@ -343,6 +363,12 @@ class XclingoExplainer:
 
             # Parse the output into a derivation tree
             derivation = self._parse_xclingo_output(raw_output, atom)
+            metadata_atoms = self._metadata_atoms_from_xclingo_output(raw_output)
+            metadata_index = self._build_metadata_index(metadata_atoms)
+            if metadata_atoms:
+                metadata_source = "xclingo_output"
+            if derivation:
+                self._enrich_derivation_tree(derivation, metadata_index)
             if derivation:
                 tree_text = derivation.to_text()
 
@@ -361,7 +387,298 @@ class XclingoExplainer:
             "derivation": derivation.to_dict() if derivation else None,
             "tree": tree_text,
             "raw_output": raw_output,
+            "metadata_source": metadata_source,
         }
+
+    @staticmethod
+    def _split_top_level_args(arg_text: str) -> List[str]:
+        """Split a comma-separated ASP argument list without splitting nested terms."""
+        args: List[str] = []
+        current: List[str] = []
+        depth = 0
+        in_string = False
+        escape = False
+
+        for char in arg_text:
+            if in_string:
+                current.append(char)
+                if escape:
+                    escape = False
+                elif char == "\\":
+                    escape = True
+                elif char == '"':
+                    in_string = False
+                continue
+
+            if char == '"':
+                in_string = True
+                current.append(char)
+                continue
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth = max(0, depth - 1)
+            elif char == "," and depth == 0:
+                args.append("".join(current).strip())
+                current = []
+                continue
+            current.append(char)
+
+        if current or arg_text.strip():
+            args.append("".join(current).strip())
+        return args
+
+    @classmethod
+    def _parse_atom(cls, atom: str) -> Tuple[str, List[str]]:
+        """Parse a ground atom into predicate and top-level arguments."""
+        atom = atom.strip()
+        match = re.match(r"^([a-z][A-Za-z0-9_]*)\((.*)\)$", atom)
+        if not match:
+            return atom, []
+        return match.group(1), cls._split_top_level_args(match.group(2))
+
+    @classmethod
+    def _metadata_atoms_from_xclingo_output(cls, output: str) -> List[str]:
+        """Extract relevant metadata atoms from xclingo's printed answer set only."""
+        model_chunks: List[str] = []
+        in_answer = False
+        for line in output.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("Answer:"):
+                in_answer = True
+                continue
+            if not in_answer:
+                continue
+            if (
+                stripped.startswith("##Explanation:")
+                or stripped.startswith("##Total")
+                or stripped.startswith("Models:")
+            ):
+                break
+            # xclingo may interleave diagnostics after Answer. They are not model atoms.
+            if (
+                not stripped
+                or stripped.startswith("<")
+                or stripped.startswith("info:")
+                or stripped.startswith("warning:")
+                or stripped.startswith("error:")
+            ):
+                continue
+            model_chunks.append(stripped)
+        return cls._metadata_atoms_from_text(" ".join(model_chunks))
+
+    @classmethod
+    def _metadata_atoms_from_text(cls, text: str) -> List[str]:
+        """Extract relevant metadata atoms from known model text."""
+        prefixes = (
+            "rule(",
+            "makor(",
+            "madrega(",
+            "scope(",
+            "asserts_rule(",
+            "endorses_rule(",
+            "holds_via_rule(",
+        )
+        atoms: List[str] = []
+        for match in re.finditer(
+            r"\b(?:rule|makor|madrega|scope|asserts_rule|endorses_rule|holds_via_rule)\(",
+            text,
+        ):
+            atom = cls._read_balanced_atom(text, match.start())
+            if atom and atom.startswith(prefixes):
+                atoms.append(atom)
+        return sorted(set(atoms))
+
+    @staticmethod
+    def _read_balanced_atom(text: str, start: int) -> str:
+        """Read one balanced function-style atom from text starting at predicate."""
+        depth = 0
+        in_string = False
+        escape = False
+        saw_open = False
+        for idx in range(start, len(text)):
+            char = text[idx]
+            if in_string:
+                if escape:
+                    escape = False
+                elif char == "\\":
+                    escape = True
+                elif char == '"':
+                    in_string = False
+                continue
+            if char == '"':
+                in_string = True
+                continue
+            if char == "(":
+                depth += 1
+                saw_open = True
+            elif char == ")":
+                depth -= 1
+                if saw_open and depth == 0:
+                    return text[start : idx + 1]
+        return ""
+
+    @classmethod
+    def _build_metadata_index(cls, atoms: List[str]) -> Dict[str, Any]:
+        """Build deterministic indexes for M12 provenance and rule metadata atoms."""
+        index: Dict[str, Any] = {
+            "makor": {},
+            "madrega": {},
+            "scope": {},
+            "asserts_rule": {},
+            "endorses_rule": {},
+            "holds_via_rule": {},
+        }
+
+        for atom in sorted(set(atoms)):
+            pred, args = cls._parse_atom(atom)
+            if pred == "makor" and len(args) == 2:
+                index["makor"].setdefault(args[0], []).append(args[1])
+            elif pred == "madrega" and len(args) == 2:
+                index["madrega"][args[0]] = args[1]
+            elif pred == "scope" and len(args) == 2:
+                index["scope"][args[0]] = args[1]
+            elif pred in {"asserts_rule", "endorses_rule"} and len(args) == 3:
+                key = (args[0], args[1])
+                index[pred].setdefault(key, []).append(args[2])
+            elif pred == "holds_via_rule" and len(args) == 5:
+                origin, prop, world, immediate, source = args
+                match = {
+                    "origin": origin,
+                    "prop": prop,
+                    "world": world,
+                    "immediate_rule": immediate,
+                    "source_rule": source,
+                }
+                index[pred].setdefault((prop, world), []).append(match)
+
+        for sources in index["makor"].values():
+            sources.sort()
+        for pred in ("asserts_rule", "endorses_rule", "holds_via_rule"):
+            for matches in index[pred].values():
+                matches.sort(key=lambda value: str(value))
+        return index
+
+    def _enrich_derivation_tree(self, node: DerivationNode, metadata_index: Dict[str, Any]) -> None:
+        """Attach rule/source/world metadata to parsed xclingo derivation nodes."""
+        match = self._select_metadata_match(node, metadata_index)
+        if match:
+            self._apply_metadata_match(node, match, metadata_index)
+        for child in node.children:
+            self._enrich_derivation_tree(child, metadata_index)
+
+    def _select_metadata_match(
+        self, node: DerivationNode, metadata_index: Dict[str, Any]
+    ) -> Optional[Dict[str, str]]:
+        pred, args = self._parse_atom(node.atom)
+        if pred in {"asserts", "endorses"} and len(args) == 2:
+            rules = metadata_index[f"{pred}_rule"].get((args[0], args[1]), [])
+            if len(rules) != 1:
+                return None
+            rule = rules[0]
+            return {
+                "origin": pred[:-1] + "ed" if pred == "asserts" else "endorsed",
+                "prop": args[1],
+                "world": args[0],
+                "immediate_rule": rule,
+                "source_rule": rule,
+            }
+
+        if pred in {"asserts_rule", "endorses_rule"} and len(args) == 3:
+            return {
+                "origin": pred.removesuffix("_rule")[:-1] + "ed"
+                if pred == "asserts_rule"
+                else "endorsed",
+                "prop": args[1],
+                "world": args[0],
+                "immediate_rule": args[2],
+                "source_rule": args[2],
+            }
+
+        if pred == "holds_via_rule" and len(args) == 5:
+            return {
+                "origin": args[0],
+                "prop": args[1],
+                "world": args[2],
+                "immediate_rule": args[3],
+                "source_rule": args[4],
+            }
+
+        if pred == "holds_via" and len(args) == 3:
+            origin, prop, world = args
+            matches = metadata_index["holds_via_rule"].get((prop, world), [])
+            exact = [m for m in matches if m["origin"] == origin]
+            return exact[0] if len(exact) == 1 else None
+
+        if pred == "holds" and len(args) == 2:
+            prop, world = args
+            child_match = self._select_holds_child_match(node, prop, world, metadata_index)
+            if child_match:
+                return child_match
+            matches = metadata_index["holds_via_rule"].get((prop, world), [])
+            return matches[0] if len(matches) == 1 else None
+
+        return None
+
+    def _select_holds_child_match(
+        self,
+        node: DerivationNode,
+        prop: str,
+        world: str,
+        metadata_index: Dict[str, Any],
+    ) -> Optional[Dict[str, str]]:
+        """Use the xclingo-selected holds_via child to choose matching metadata."""
+        matches = metadata_index["holds_via_rule"].get((prop, world), [])
+        for child in node.children:
+            child_pred, child_args = self._parse_atom(child.atom)
+            if child_pred != "holds_via" or len(child_args) != 3:
+                continue
+            origin, child_prop, child_world = child_args
+            if child_prop != prop or child_world != world:
+                continue
+            exact = [m for m in matches if m["origin"] == origin]
+            if len(exact) == 1:
+                return dict(exact[0])
+        return None
+
+    def _apply_metadata_match(
+        self,
+        node: DerivationNode,
+        match: Dict[str, str],
+        metadata_index: Dict[str, Any],
+    ) -> None:
+        immediate_rule = match["immediate_rule"]
+        source_rule = match["source_rule"]
+        node.world = match["world"]
+        node.immediate_rule = immediate_rule
+        node.source_rule = source_rule
+        node.rule_id = immediate_rule
+        node.metadata_matches = [
+            {
+                "origin": m["origin"],
+                "immediate_rule": m["immediate_rule"],
+                "source_rule": m["source_rule"],
+            }
+            for m in metadata_index["holds_via_rule"].get((match["prop"], match["world"]), [])
+        ]
+
+        inherited_from = self._inherited_parent(match["origin"])
+        if inherited_from:
+            node.inherited_from = inherited_from
+
+        metadata_rule = source_rule or immediate_rule
+        node.madrega = metadata_index["madrega"].get(metadata_rule, "") or metadata_index[
+            "madrega"
+        ].get(immediate_rule, "")
+        sources = metadata_index["makor"].get(metadata_rule, []) or metadata_index["makor"].get(
+            immediate_rule, []
+        )
+        node.makor = list(sources)
+
+    @staticmethod
+    def _inherited_parent(origin: str) -> str:
+        match = re.match(r"^inherited\((.*)\)$", origin)
+        return match.group(1) if match else ""
 
     def _parse_xclingo_output(self, output: str, atom: str) -> Optional[DerivationNode]:
         """
@@ -444,13 +761,12 @@ class XclingoExplainer:
                 indent = len(line) - len(stripped)
                 depth = max(1, indent // 3)
 
-            # Extract atom and metadata from label if possible
-            atom, rule_id, makor = self._parse_label_metadata(label)
+            # Extract only the atom shape from the label. Provenance metadata
+            # must come from answer-set atoms, not from trace-label text.
+            atom = self._parse_label_atom(label)
 
             # Create new node
-            new_node = DerivationNode(
-                atom=atom or label, label=label, rule_id=rule_id, makor=makor, depth=depth
-            )
+            new_node = DerivationNode(atom=atom or label, label=label, depth=depth)
 
             # Find parent node by backtracking stack to appropriate depth
             while node_stack and node_stack[-1][0] >= depth:
@@ -483,54 +799,42 @@ class XclingoExplainer:
         Returns:
             The extracted trace content, or empty string if not found
         """
-        # Pattern matches quoted content after |__
-        match = re.search(r'\|__"([^"]*)"', line)
-        if match:
-            return match.group(1)
+        marker = "|__"
+        marker_index = line.find(marker)
+        if marker_index == -1:
+            return ""
+
+        content = line[marker_index + len(marker) :].lstrip()
+        if content.startswith('"'):
+            chars: List[str] = []
+            escape = False
+            for char in content[1:]:
+                if escape:
+                    chars.append(char)
+                    escape = False
+                    continue
+                if char == "\\":
+                    escape = True
+                    continue
+                if char == '"':
+                    return "".join(chars)
+                chars.append(char)
+            return "".join(chars)
 
         # Also try without quotes for auto-traced atoms
-        match = re.search(r"\|__(\S+)", line)
+        match = re.match(r"(\S+)", content)
         if match:
             return match.group(1)
 
         return ""
 
-    def _parse_label_metadata(self, label: str) -> Tuple[str, str, List[str]]:
-        """
-        Extract structured metadata from a trace label.
-
-        Labels may contain encoded information like:
-        - Atom representation
-        - Rule IDs (r_rule_name)
-        - Source citations (sa(X:Y:Z))
-
-        Args:
-            label: The trace label string
-
-        Returns:
-            Tuple of (atom, rule_id, makor_list)
-        """
+    def _parse_label_atom(self, label: str) -> str:
+        """Extract the atom from a trace label without trusting label metadata."""
         atom = label
-        rule_id = ""
-        makor: List[str] = []
-
-        # Try to extract rule ID (pattern: r_something or rule_something)
-        rule_match = re.search(r"\b(r_\w+|rule_\w+)\b", label)
-        if rule_match:
-            rule_id = rule_match.group(1)
-
-        # Try to extract source citations (pattern: sa(X:Y:Z) or makor(...))
-        source_pattern = r"(?:sa|makor)\([^)]+\)"
-        sources = re.findall(source_pattern, label, re.IGNORECASE)
-        if sources:
-            makor = sources
-
-        # Try to extract atom if it looks like a predicate
-        atom_match = re.match(r"^(\w+\([^)]*\))", label)
+        atom_match = re.match(r"^\w+\(", label)
         if atom_match:
-            atom = atom_match.group(1)
-
-        return atom, rule_id, makor
+            atom = self._read_balanced_atom(label, 0) or atom
+        return atom
 
     def _fallback_explanation(self, atom: str, world: str, additional_facts: str) -> Dict[str, Any]:
         """

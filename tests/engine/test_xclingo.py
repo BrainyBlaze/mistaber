@@ -29,6 +29,31 @@ except ImportError:
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
 
+BEHEIMA_CHALAV_FACTS = """
+food(basar_item). food_type(basar_item, beheima).
+food(chalav_item). food_type(chalav_item, chalav).
+mixture(m). contains(m, basar_item). contains(m, chalav_item).
+"""
+
+DAG_CHALAV_FACTS = """
+food(fish_item). food_type(fish_item, dag).
+food(chalav_item). food_type(chalav_item, chalav).
+mixture(m). contains(m, fish_item). contains(m, chalav_item).
+"""
+
+
+def _find_node(node, atom):
+    """Find a derivation node by atom in a serialized DerivationNode tree."""
+    if node is None:
+        return None
+    if node.get("atom") == atom:
+        return node
+    for child in node.get("children", []):
+        found = _find_node(child, atom)
+        if found is not None:
+            return found
+    return None
+
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
 class TestXclingoExplain:
@@ -216,6 +241,218 @@ class TestXclingoIntegration:
         line = '  |__"this is a trace label"'
         content = explainer._extract_trace_content(line)
         assert content == "this is a trace label"
+
+    def test_extract_trace_content_handles_escaped_quotes(self):
+        """Quoted xclingo labels may contain escaped quoted source terms."""
+        from mistaber.engine.xclingo_explain import XclingoExplainer
+
+        explainer = XclingoExplainer(ONTOLOGY_PATH)
+        line = '  |__"makor(r_real,sa(\\"yd:87:1\\"))"'
+
+        content = explainer._extract_trace_content(line)
+
+        assert content == 'makor(r_real,sa("yd:87:1"))'
+
+    def test_trace_label_metadata_is_not_trusted(self):
+        """Trace labels may mention rules/sources, but metadata must come from model atoms."""
+        from mistaber.engine.xclingo_explain import XclingoExplainer
+
+        explainer = XclingoExplainer(ONTOLOGY_PATH)
+        tree = explainer._parse_xclingo_output(
+            '##Explanation: 1.1\n  *\n  |__"holds(p,w) r_fake sa(\\"fake\\")"\n',
+            "holds(p,w)",
+        )
+
+        assert tree is not None
+        assert tree.rule_id == ""
+        assert tree.makor == []
+
+    def test_metadata_extraction_reads_only_answer_block(self):
+        """Metadata-like trace text before Answer must not be treated as model metadata."""
+        from mistaber.engine.xclingo_explain import XclingoExplainer
+
+        output = """##Explanation: 1.1
+  *
+  |__"makor(r_fake,sa(\\"fake\\"))"
+Answer: 1
+holds(p,w) makor(r_real,sa("real")) madrega(r_real,d_oraita)
+##Explanation: 1.2
+  *
+"""
+
+        atoms = XclingoExplainer._metadata_atoms_from_xclingo_output(output)
+
+        assert atoms == ["madrega(r_real,d_oraita)", 'makor(r_real,sa("real"))']
+
+    def test_holds_metadata_uses_selected_holds_via_child(self):
+        """holds/2 metadata follows the xclingo-selected child, not first sorted match."""
+        from mistaber.engine.xclingo_explain import DerivationNode, XclingoExplainer
+
+        explainer = XclingoExplainer(ONTOLOGY_PATH)
+        root = DerivationNode(
+            atom="holds(p,w)",
+            children=[DerivationNode(atom="holds_via(inherited(parent),p,w)")],
+        )
+        metadata_index = explainer._build_metadata_index(
+            [
+                "holds_via_rule(asserted,p,w,r_assert,r_assert)",
+                "holds_via_rule(inherited(parent),p,w,r_kripke_inherit,r_assert)",
+                'makor(r_assert,sa("source"))',
+            ]
+        )
+
+        explainer._enrich_derivation_tree(root, metadata_index)
+
+        assert root.immediate_rule == "r_kripke_inherit"
+        assert root.source_rule == "r_assert"
+        assert root.inherited_from == "parent"
+        assert root.makor == ['sa("source")']
+
+    def test_ambiguous_asserts_rule_does_not_pick_arbitrarily(self):
+        """Ambiguous direct-rule attribution should remain unenriched."""
+        from mistaber.engine.xclingo_explain import DerivationNode, XclingoExplainer
+
+        explainer = XclingoExplainer(ONTOLOGY_PATH)
+        node = DerivationNode(atom="asserts(w,p)")
+        metadata_index = explainer._build_metadata_index(
+            ["asserts_rule(w,p,r_a)", "asserts_rule(w,p,r_b)"]
+        )
+
+        explainer._enrich_derivation_tree(node, metadata_index)
+
+        assert node.immediate_rule == ""
+        assert node.source_rule == ""
+
+    def test_duplicate_exact_holds_via_rule_does_not_pick_arbitrarily(self):
+        """Duplicate exact origin matches should remain unenriched."""
+        from mistaber.engine.xclingo_explain import DerivationNode, XclingoExplainer
+
+        explainer = XclingoExplainer(ONTOLOGY_PATH)
+        node = DerivationNode(atom="holds_via(asserted,p,w)")
+        metadata_index = explainer._build_metadata_index(
+            [
+                "holds_via_rule(asserted,p,w,r_a,r_a)",
+                "holds_via_rule(asserted,p,w,r_b,r_b)",
+            ]
+        )
+
+        explainer._enrich_derivation_tree(node, metadata_index)
+
+        assert node.immediate_rule == ""
+        assert node.source_rule == ""
+
+    def test_holds_without_selected_child_and_multiple_matches_remains_unenriched(self):
+        """A bare holds/2 node with multiple possible origins must not guess."""
+        from mistaber.engine.xclingo_explain import DerivationNode, XclingoExplainer
+
+        explainer = XclingoExplainer(ONTOLOGY_PATH)
+        node = DerivationNode(atom="holds(p,w)")
+        metadata_index = explainer._build_metadata_index(
+            [
+                "holds_via_rule(asserted,p,w,r_a,r_a)",
+                "holds_via_rule(endorsed,p,w,r_b,r_b)",
+            ]
+        )
+
+        explainer._enrich_derivation_tree(node, metadata_index)
+
+        assert node.immediate_rule == ""
+        assert node.source_rule == ""
+
+    def test_direct_assertion_explain_includes_model_metadata(self):
+        """Direct assertions should render rule provenance from model metadata."""
+        from mistaber.engine.engine import MistaberEngine
+
+        engine = MistaberEngine(ONTOLOGY_PATH)
+        result = engine.explain(
+            "holds(issur(achiila,m,d_oraita),mechaber)",
+            world="mechaber",
+            additional_facts=BEHEIMA_CHALAV_FACTS,
+        )
+
+        tree = result.get("tree") or ""
+        derivation = result.get("derivation")
+        assert derivation["atom"] == "holds(issur(achiila,m,d_oraita),mechaber)"
+        assert derivation["world"] == "mechaber"
+        assert derivation["immediate_rule"] == "r_bb_beheima_achiila"
+        assert derivation["source_rule"] == "r_bb_beheima_achiila"
+        assert derivation["madrega"] == "d_oraita"
+        assert 'sa("yd:87:1")' in derivation["makor"]
+        assert result.get("metadata_source") == "xclingo_output"
+        assert "World: mechaber" in tree
+        assert "Immediate rule: r_bb_beheima_achiila" in tree
+        assert "Source rule: r_bb_beheima_achiila" in tree
+        assert "Madrega: d_oraita" in tree
+        assert "Sources:" in tree
+        assert 'sa("yd:87:1")' in tree
+
+    def test_heter_explain_includes_rule_and_source_metadata(self):
+        """Heter explanations should include the heter-producing rule metadata."""
+        from mistaber.engine.engine import MistaberEngine
+
+        engine = MistaberEngine(ONTOLOGY_PATH)
+        result = engine.explain(
+            "holds(heter(achiila,m),mechaber)",
+            world="mechaber",
+            additional_facts=DAG_CHALAV_FACTS,
+        )
+
+        tree = result.get("tree") or ""
+        derivation = result.get("derivation")
+        assert derivation["world"] == "mechaber"
+        assert derivation["immediate_rule"] == "r_bb_dag_full_heter_mechaber_achiila"
+        assert derivation["source_rule"] == "r_bb_dag_full_heter_mechaber_achiila"
+        assert "Immediate rule: r_bb_dag_full_heter_mechaber_achiila" in tree
+        assert "Source rule: r_bb_dag_full_heter_mechaber_achiila" in tree
+        assert 'sa("yd:87:3")' in tree
+        assert 'taz("yd:87:3")' in tree
+
+    def test_machloket_explain_includes_contrasting_world_metadata(self):
+        """A contrasting minhag world should render its own rule/source metadata."""
+        from mistaber.engine.engine import MistaberEngine
+
+        engine = MistaberEngine(ONTOLOGY_PATH)
+        result = engine.explain(
+            "holds(chumra(achiila,m,minhag_maris),minhag_ashk_fish_dairy)",
+            world="minhag_ashk_fish_dairy",
+            additional_facts=DAG_CHALAV_FACTS,
+        )
+
+        derivation = result.get("derivation")
+        tree = result.get("tree") or ""
+        assert derivation["world"] == "minhag_ashk_fish_dairy"
+        assert derivation["madrega"] == "minhag"
+        assert derivation["immediate_rule"] == "r_minhag_ashk_fish_dairy_avoid_achiila"
+        assert derivation["source_rule"] == "r_minhag_ashk_fish_dairy_avoid_achiila"
+        assert 'beit_yosef("yd:87")' in derivation["makor"]
+        assert "World: minhag_ashk_fish_dairy" in tree
+        assert "Madrega: minhag" in tree
+        assert "Immediate rule: r_minhag_ashk_fish_dairy_avoid_achiila" in tree
+        assert "Source rule: r_minhag_ashk_fish_dairy_avoid_achiila" in tree
+        assert 'kaf_hachayim("yd:87:28")' in tree
+
+    def test_tier3_inherited_holds_explain_includes_inheritance_metadata(self):
+        """Tier-3 inherited holds/2 should trace and render inherited provenance."""
+        from mistaber.engine.engine import MistaberEngine
+
+        engine = MistaberEngine(ONTOLOGY_PATH)
+        result = engine.explain(
+            "holds(issur(achiila,m,d_oraita),bach)",
+            world="bach",
+            additional_facts=BEHEIMA_CHALAV_FACTS,
+        )
+
+        tree = result.get("tree") or ""
+        derivation = result.get("derivation")
+        assert derivation["world"] == "bach"
+        assert derivation["inherited_from"] == "mechaber"
+        assert derivation["immediate_rule"] == "r_kripke_inherit"
+        assert derivation["source_rule"] == "r_bb_beheima_achiila"
+        assert 'sa("yd:87:1")' in derivation["makor"]
+        assert "No derivation trace available" not in tree
+        assert "Inherited from: mechaber" in tree
+        assert "Immediate rule: r_kripke_inherit" in tree
+        assert "Source rule: r_bb_beheima_achiila" in tree
 
 
 @pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")

@@ -99,6 +99,26 @@ class TestCompletenessModuleExists:
 class TestCompletenessCheckerWithAllFacts:
     """Tests for check_completeness when all required facts are present."""
 
+    def test_known_fact_extraction_tolerates_shown_metadata_atoms(self):
+        """Expanded #show metadata should not mask missing OWA values."""
+        from mistaber.engine.completeness import CompletenessChecker
+        from mistaber.engine.engine import MistaberEngine
+
+        engine = MistaberEngine(ONTOLOGY_PATH)
+        checker = CompletenessChecker(engine)
+
+        facts = checker._extract_known_facts()
+        assert any(fact.startswith("rule(") for fact in facts)
+        assert any(fact.startswith("makor(") for fact in facts)
+        assert any(fact.startswith("scope(") for fact in facts)
+
+        facts_with_entity = set(facts)
+        facts_with_entity.add("is_food(chicken).")
+        is_complete, missing = checker.check_completeness("is_kosher(chicken)", facts_with_entity)
+
+        assert is_complete is False
+        assert any(mf.predicate == "is_kosher" and mf.entity == "chicken" for mf in missing)
+
     def test_check_completeness_with_all_facts_returns_true(self):
         """When all OWA predicates have values, check_completeness returns True."""
         from mistaber.engine.completeness import CompletenessChecker

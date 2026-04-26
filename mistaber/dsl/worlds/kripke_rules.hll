@@ -71,7 +71,7 @@ holds_via(inherited(W_parent), Prop, W_child) :-
 
 holds(Prop, W) :- holds_via(asserted, Prop, W).
 holds(Prop, W) :- holds_via(endorsed, Prop, W).
-holds(Prop, W) :- holds_via(inherited(_), Prop, W).
+holds(Prop, W) :- holds_via(inherited(W_parent), Prop, W).
 
 % =============================================================================
 % HOLDING STRENGTH -- how authoritative is this holding?
@@ -166,6 +166,12 @@ makor(r_kripke_inherit, kripke_meta("inheritance_propagation")).
 @show(holds/2)
 @show(holds_via/3)
 @show(holds_via_rule/5)
+@show(rule/1)
+@show(makor/2)
+@show(madrega/2)
+@show(scope/2)
+@show(asserts_rule/3)
+@show(endorses_rule/3)
 @show(holding_strength/3)
 @show(inheritance_source/3)
 @show(overridden/2)
