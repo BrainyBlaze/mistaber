@@ -444,68 +444,149 @@ entries:
       Module docstring listing the `???` regex pattern the gate
       enforces.
   - file: tools/lean_audit/tests/test_stale_status_freeze.py
-    line: 165
+    line: 174
     pattern: "???"
     reason: >-
       Internal docstring on `_is_mkdocs_admonition_question` describing
       the mkdocs-material admonition syntax.
   - file: tools/lean_audit/tests/test_stale_status_freeze.py
-    line: 172
+    line: 181
     pattern: "???"
     reason: >-
       Inline code-comment explaining the optional `+` / `!` modifier
       after the mkdocs admonition `???` prefix.
   - file: tools/lean_audit/tests/test_stale_status_freeze.py
-    line: 337
-    pattern: "deferred"
-    reason: >-
-      Inline code-comment in the allowlist matcher explaining how the
-      bare-word "deferred" pattern label matches.
-  - file: tools/lean_audit/tests/test_stale_status_freeze.py
-    line: 534
+    line: 551
     pattern: "blocked-by-bridge"
     reason: >-
       Test docstring for `test_forbidden_prose_fails_freeze_gate` —
       load-bearing literal mention used to assert the gate fires.
   - file: tools/lean_audit/tests/test_stale_status_freeze.py
-    line: 534
+    line: 551
     pattern: "future work"
     reason: >-
       Test docstring for `test_forbidden_prose_fails_freeze_gate` —
       load-bearing literal mention used to assert the gate fires.
   - file: tools/lean_audit/tests/test_stale_status_freeze.py
-    line: 606
+    line: 623
     pattern: "blocked-by-bridge"
     reason: >-
       Test docstring for `test_comments_only_scan_ignores_code_
       identifiers_but_catches_comments` — load-bearing literal mention.
   - file: tools/lean_audit/tests/test_stale_status_freeze.py
-    line: 625
+    line: 642
     pattern: "???"
     reason: >-
       Test docstring for `test_mkdocs_admonition_question_marks_are_
       ignored` — load-bearing literal mention of the mkdocs syntax.
   - file: tools/lean_audit/tests/test_stale_status_freeze.py
-    line: 643
+    line: 660
     pattern: "deferred"
     reason: >-
       Test docstring for `test_contextual_deferred_filter_passes_
       workflow_vocabulary` — load-bearing literal mention.
   - file: tools/lean_audit/tests/test_stale_status_freeze.py
-    line: 661
+    line: 678
     pattern: "deferred"
     reason: >-
       Test docstring for `test_bare_deferred_still_caught` —
       load-bearing literal mention.
   - file: tools/lean_audit/tests/test_stale_status_freeze.py
-    line: 689
+    line: 351
     pattern: "TBD"
     reason: >-
-      Test docstring for `test_other_forbidden_patterns_caught` —
-      load-bearing literal mention listing patterns under test.
+      Inline comment in `_allowlist_entry_matches` enumerating the
+      acceptable label values for entry.pattern (M14 Phase 14C
+      review fix #5). Documents the strict-equality contract.
   - file: tools/lean_audit/tests/test_stale_status_freeze.py
-    line: 690
+    line: 351
+    pattern: "deferred"
+    reason: >-
+      Inline comment in `_allowlist_entry_matches` enumerating
+      acceptable label values. Same line as TBD/??? above.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 351
+    pattern: "???"
+    reason: >-
+      Inline comment in `_allowlist_entry_matches` enumerating
+      acceptable label values.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 352
     pattern: "planned/pending milestone/phase"
     reason: >-
-      Test docstring for `test_other_forbidden_patterns_caught` —
-      load-bearing literal mention of the pattern label.
+      Inline comment in `_allowlist_entry_matches` enumerating
+      acceptable label values.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 706
+    pattern: "TBD"
+    reason: >-
+      Test docstring listing patterns under test in
+      `test_other_forbidden_patterns_caught`.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 707
+    pattern: "planned/pending milestone/phase"
+    reason: >-
+      Test docstring listing patterns under test (continued).
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 166
+    pattern: "deferred"
+    reason: >-
+      Comment in CONTEXTUAL_DEFERRED_EXCLUSIONS Note: block (M14
+      Phase 14C review fix #1) explaining what "deferred to ..."
+      patterns are now caught vs suppressed.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 350
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Inline comment in `_allowlist_entry_matches` enumerating the
+      acceptable label values for entry.pattern (M14 Phase 14C
+      review fix #5).
+
+  # ===========================================================================
+  # `deferred to <X>` hits surfaced by M14 Phase 14C review fix #1
+  # (over-broad contextual filter tightened). Each is a legitimate
+  # historical or design-rationale mention; per "no Lean source edits
+  # in 14C" rule + audit-trail-preservation principle, allowlisted
+  # with explicit reasons.
+  # ===========================================================================
+  - file: lean/README.md
+    line: 247
+    pattern: "deferred"
+    reason: >-
+      M11 milestone narrative: "deferred to a future attribution-design
+      milestone" — the M12 section immediately following IS that
+      attribution-design milestone. Past M11 outcome documented in
+      present tense within the historical milestone narrative.
+  - file: lean/Mistaber/Model/Safek.lean
+    line: 79
+    pattern: "deferred"
+    reason: >-
+      Lean docstring on a fragment-specific statement: "another
+      fragment-specific statement deferred to reflected eval".
+      Documents which abstract statements are intentionally deferred
+      to the reflected/snapshot layer per the Mistaber.Reflected
+      contract. Lean source untouched in Phase 14C per scope rule.
+  - file: lean/Mistaber/Model/WorldGraph.lean
+    line: 49
+    pattern: "deferred"
+    reason: >-
+      Lean docstring: "This is the statement side; proof is deferred
+      to a specific ledger" — design-rationale comment explaining the
+      statement-vs-proof split in the WorldGraph model. Lean source
+      untouched in Phase 14C per scope rule.
+  - file: tools/lean_audit/extract_snapshot.py
+    line: 168
+    pattern: "deferred"
+    reason: >-
+      Extractor docstring: "semantics (`holds/2`, `holds_via/3`,
+      etc.) are deferred to a" — design-rationale comment about which
+      ASP semantics the extractor explicitly does not interpret
+      (deferred to the Lean Model layer).
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 164
+    pattern: "deferred"
+    reason: >-
+      Comment in CONTEXTUAL_DEFERRED_EXCLUSIONS Note: block
+      (M14 Phase 14C review fix #1) explaining what was REMOVED
+      from the bare "deferred to ..." over-suppression. Same
+      Note: as line 166 entry above.

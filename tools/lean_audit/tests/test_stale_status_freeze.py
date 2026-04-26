@@ -134,7 +134,7 @@ FORBIDDEN_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bfuture work\b", re.IGNORECASE), "future work"),
     (re.compile(r"\bM1[1-9] will\b", re.IGNORECASE), "M1X will"),
     (re.compile(r"\bmilestone 1[1-9] will\b", re.IGNORECASE), "milestone 1X will"),
-    (re.compile(r"\bTBD\b"), "TBD"),
+    (re.compile(r"\bTBD\b", re.IGNORECASE), "TBD"),
     (re.compile(r"\?\?\?"), "???"),
     (
         re.compile(r"\b(planned|pending) (milestone|phase)\b", re.IGNORECASE),
@@ -154,9 +154,18 @@ CONTEXTUAL_DEFERRED_EXCLUSIONS: tuple[str, ...] = (
     "deferred attribute",
     "deferred call",
     "deferred execution",
-    "deferred to ",  # "deferred to build time", "deferred to interpretation layer", etc.
-    "deferred pending ",  # "Deferred pending expert consultation"
+    "deferred to build time",
+    "deferred to interpretation layer",
+    "deferred to runtime",
+    "deferred to compile time",
+    "deferred pending expert",  # "Deferred pending expert consultation"
+    "deferred pending review",
     "if deferred",  # "workaround if deferred"
+    # Note: bare "deferred to ..." was REMOVED 2026-04-26 (M14 Phase 14C
+    # review fix #1) because it silently suppressed real stale-status
+    # mentions like "deferred to milestone N" or "deferred to a future
+    # X". Each legitimate workflow-vocabulary use must now appear in
+    # the enumeration above OR be explicitly allowlisted with a reason.
 )
 
 
@@ -331,11 +340,19 @@ def _allowlist_entry_matches(
         if entry_line != line_no:
             return False
     pattern = entry.get("pattern", "")
-    # Pattern matches by exact label OR if the label literal is a
-    # substring of the entry's pattern field (allows entries to use
-    # the literal forbidden phrase as the pattern, e.g. the bare
-    # word "deferred" matches the "deferred" label).
-    return pattern == label or label in pattern or pattern in label
+    if not pattern:
+        # Empty `pattern` would silently match every label at the
+        # entry's (file, line). Reject — allowlist entries MUST
+        # specify a non-empty pattern. (M14 Phase 14C review fix #5.)
+        return False
+    # Strict equality between entry.pattern and the violation label.
+    # Acceptable label values are the second tuple element of each
+    # FORBIDDEN_PATTERNS row (e.g., "blocked-by-bridge", "future
+    # work", "deferred", "TBD", "???", "M1X will", "milestone 1X
+    # will", "planned/pending milestone/phase"). Substring fallback
+    # was REMOVED 2026-04-26 (M14 Phase 14C review fix #5) to
+    # eliminate the over-permissive matcher hole.
+    return pattern == label
 
 
 # ---------------------------------------------------------------------------
