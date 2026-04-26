@@ -1,0 +1,25 @@
+% scenario_pos_87_5.hll
+% Positive test: complete egg (white+yolk) with milk = mutar in mechaber world
+%
+% Tests R1: SA YD 87:5 — gmurah egg (chalbon + chalmon) with dairy is permitted.
+% Even when egg is embedded in sinews, result is still mutar.
+
+% --- Egg found in slaughtered chicken ---
+is_beitza_of(beitza_gmurah).
+egg_has_white(beitza_gmurah).
+egg_has_yolk(beitza_gmurah).
+is_embedded_beitza(beitza_gmurah).   % explicitly embedded — should still be mutar
+
+% --- Dairy component ---
+food(cow_milk).
+food_type(cow_milk, chalav).
+
+% --- Mixture: gmurah egg + dairy ---
+mixture(m_gmurah_chalav).
+contains(m_gmurah_chalav, beitza_gmurah).
+contains(m_gmurah_chalav, cow_milk).
+
+@show(gmurah/1)
+@show(is_gmurah_egg_mixture/1)
+@show(asserts/2)
+@show(beitza_qualifies_as_basar/1)

@@ -1,0 +1,131 @@
+% Yoreh Deah Siman 87 Seif 5: Eggs Found in Slaughtered Poultry — Status with Dairy
+%
+% Encoded: 2026-04-26
+% Corpus: corpus-sources-YD-87-5.yaml
+%
+% SA Text:
+%   ביצים הנמצאים בעופות אם הם גמורות, דהיינו שיש להם חלבון וחלמון,
+%   אע"פ שהיא מעורה בגידים הרי זה גמורה ומותר לאכלה בחלב.
+%   אבל אם אין לה אלא חלמון, אסור לבשלם בחלב.
+%   אבל אם אכלם בפני עצמם מותר לאכול אחריהם גבינה או חלב.
+%
+% Three rules:
+%   R1: Complete egg (white+yolk) + dairy = MUTAR, even if embedded in sinews
+%   R2: Yolk-only egg + dairy = ASSUR (d'rabbanan achiila; bishul itself permitted)
+%   R3: Yolk-only egg eaten alone → dairy permitted afterward (no meat-meal restriction)
+%
+% Sources: SA YD 87:5; Shach 87:9-11; Taz 87:6; GRA 87:11; Rambam MA 9:5
+
+@world(mechaber)
+
+@encoding_note("ED-87-5-001: Forbidden event is achiila — eating egg+dairy after joint preparation. Cooking itself is permitted even for actual poultry flesh (SA 86:3). Shach 87:11 clarifies the SA's language: 'assur levashlem' means 'assur le'echol achareihem', not a bishul prohibition.")
+@encoding_note("ED-87-5-002: Features: egg_has_white + egg_has_yolk determine gmurah status. is_embedded_beitza is declared but does not affect the gmurah ruling (SA explicit: 'af al pi shhi meurah'). eaten_beitza_alone triggers the after-dairy heter. Qualifier-predicate beitza_qualifies_as_basar used without changing food_category.")
+@encoding_note("ED-87-5-003: Yolk-only egg + dairy = d_rabbanan, consistent with the base poultry-milk level (SA YD 87:3). Egg receives qualifier beitza_qualifies_as_basar; no source elevates this to d_oraita. Egg is not true basar — hence qualifier pattern, not food_type change.")
+@encoding_note("ED-87-5-004: gmurah defined per Rashba: requires BOTH chalbon (white) AND chalmon (yolk). SA explicitly adopts this, rejecting Rashi's lenient view (yolk alone sufficient). Aruch HaShulchan 87:19 confirms. Embedding in sinews does not affect gmurah for basar-bechalav purposes.")
+
+% ============================================================================
+% VOCABULARY REGISTRATION
+% ============================================================================
+
+% --- Input predicates: physical properties of the egg ---
+
+@declare(is_beitza_of, [food], hebrew="ביצת_עוף", english="Food is an egg found inside a slaughtered bird (not yet laid)", cwa=true)
+@declare(egg_has_white, [food], hebrew="יש_חלבון", english="Egg has developed white (chalbon)", cwa=true)
+@declare(egg_has_yolk, [food], hebrew="יש_חלמון", english="Egg has developed yolk (chalmon)", cwa=true)
+@declare(is_embedded_beitza, [food], hebrew="מעורה_בגידים", english="Egg is still embedded in sinews (does not affect gmurah ruling for basar-bechalav)", cwa=true)
+@declare(eaten_beitza_alone, [food], hebrew="אכלם_בפני_עצמם", english="Egg was eaten alone — not together with dairy", cwa=true)
+
+% --- Derived: development and status classification ---
+
+@declare(gmurah, [food], hebrew="גמורה", english="Complete egg: has both white and yolk (Rashba; SA YD 87:5)", cwa=true, derived=true)
+@declare(beitza_qualifies_as_basar, [food], hebrew="ביצה_נחשבת_כבשר", english="Egg treated as basar ha'of for dairy prohibition (yolk-only; not true basar)", cwa=true, derived=true)
+
+% --- Derived: mixture and context detection ---
+
+@declare(is_gmurah_egg_mixture, [mixture], hebrew="תערובת_ביצה_גמורה_וחלב", english="Mixture contains a complete egg (white+yolk) with dairy — mutar", cwa=true, derived=true)
+@declare(is_yolk_only_egg_mixture, [mixture], hebrew="תערובת_ביצה_חלמון_וחלב", english="Mixture contains a yolk-only egg with dairy — assur d'rabbanan", cwa=true, derived=true)
+@declare(no_basar_waiting_restriction, [food], hebrew="אין_הגבלת_המתנה_אחרי_ביצה", english="Yolk-only egg eaten alone: no meat-meal restriction — dairy permitted immediately after", cwa=true, derived=true)
+
+% ============================================================================
+% HELPER RULES
+% ============================================================================
+
+% ED-87-5-004: Complete egg requires BOTH components (Rashba definition, SA follows)
+gmurah(E) :-
+    is_beitza_of(E),
+    egg_has_white(E),
+    egg_has_yolk(E).
+
+% ED-87-5-002/003: Yolk-only egg → qualifier predicate (not food_type change)
+% Note: is_embedded_beitza does NOT appear here — embedding is irrelevant for gmurah
+beitza_qualifies_as_basar(E) :-
+    is_beitza_of(E),
+    not gmurah(E).
+
+% Mixture detection: complete egg + dairy component
+is_gmurah_egg_mixture(M) :-
+    mixture(M),
+    contains(M, E),
+    is_beitza_of(E),
+    gmurah(E),
+    mixture_has_chalav(M).
+
+% Mixture detection: yolk-only egg + dairy component
+is_yolk_only_egg_mixture(M) :-
+    mixture(M),
+    contains(M, E),
+    is_beitza_of(E),
+    beitza_qualifies_as_basar(E),
+    mixture_has_chalav(M).
+
+% After-context: yolk-only egg eaten alone → no meat-meal restriction
+no_basar_waiting_restriction(E) :-
+    is_beitza_of(E),
+    beitza_qualifies_as_basar(E),
+    eaten_beitza_alone(E).
+
+% ============================================================================
+% NORMATIVE RULES — MECHABER
+% ============================================================================
+
+% R1: Complete egg (white+yolk) with dairy = MUTAR
+% Applies even if embedded in sinews (SA explicit; Shach 87:9 explains leniency).
+% This is an exception to the general poultry-dairy issur: eggs with gmurah status
+% are parve in effect, not basar.
+@rule(r_bb_seif5_gmurah_heter)
+@makor([sa("yd:87:5"), rambam("maachalot_asurot:9:5"), gemara("beitzah:6b")])
+@madrega(d_rabanan)
+asserts(mechaber, heter(achiila, M)) :- is_gmurah_egg_mixture(M).
+
+% R2: Yolk-only egg + dairy = ASSUR (achiila; bishul itself remains permitted)
+% SA text "assur levashlem" = assur le'echol after cooking (Shach 87:11).
+% ED-87-5-001: forbidden event is achiila, not bishul.
+% ED-87-5-003: madrega = d_rabanan (poultry-milk level).
+@rule(r_bb_seif5_yolkonly_issur)
+@makor([sa("yd:87:5")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_yolk_only_egg_mixture(M).
+
+% R3: Yolk-only egg eaten alone → dairy immediately permitted afterward.
+% No waiting period; the egg's quasi-basar status does not create a meat-meal.
+% Shach 87:12: applies even if egg was still embedded in the cluster.
+@rule(r_bb_seif5_after_alone_heter)
+@makor([sa("yd:87:5")])
+@madrega(d_rabanan)
+asserts(mechaber, heter(achiila, E)) :- no_basar_waiting_restriction(E).
+
+% ============================================================================
+% SHOW DIRECTIVES
+% ============================================================================
+
+@show(is_beitza_of/1)
+@show(egg_has_white/1)
+@show(egg_has_yolk/1)
+@show(is_embedded_beitza/1)
+@show(eaten_beitza_alone/1)
+@show(gmurah/1)
+@show(beitza_qualifies_as_basar/1)
+@show(is_gmurah_egg_mixture/1)
+@show(is_yolk_only_egg_mixture/1)
+@show(no_basar_waiting_restriction/1)
+@show(asserts/2)
