@@ -1,8 +1,11 @@
 \section{HLL Grammar Specification}
 \label{app:grammar}
 
-This appendix provides the formal grammar for the Halachic Logic Language (\hll{})
-in Extended Backus-Naur Form (EBNF).
+This appendix provides the formal grammar for the Halachic Logic
+Language (\hll{}) in Extended Backus-Naur Form (EBNF). The grammar
+covers the 15 directives currently recognised by the parser at
+\texttt{mistaber/dsl/grammar.lark}, including the M12 structured
+form of \texttt{@endorses}.
 
 \subsection{Lexical Elements}
 
@@ -19,18 +22,128 @@ quantified within rule scope.
 
 \subsection{Syntax Rules}
 
+The HLL surface syntax is the union of standard ASP (rules and
+facts) plus 15 \emph{directives} that drive vocabulary registration,
+world definitions, source provenance, and emitter behaviour. The
+directive set is:
+
 \begin{verbatim}
 <program>          ::= (<directive> | <rule> | <fact>)*
 
-<directive>        ::= <world_decl> | <rule_decl>
-                     | <makor_decl> | <madrega_decl>
+<directive>        ::= <world_decl> | <world_def_decl>
+                     | <rule_decl> | <makor_decl> | <madrega_decl>
+                     | <sort_decl> | <subsort_decl> | <enum_decl>
+                     | <declare_decl>
+                     | <interprets_decl> | <interpretation_decl>
+                     | <endorses_decl>
+                     | <encoding_note_decl>
+                     | <constraint_decl> | <show_decl>
+\end{verbatim}
+
+\paragraph{World Directives}
+
+\begin{verbatim}
 <world_decl>       ::= '@world' '(' <identifier> ')'
+<world_def_decl>   ::= '@world_def' '(' <identifier>
+                          (',' <parents>)?
+                          (',' <kwarg>)* ')'
+<parents>          ::= <identifier> | '[' <id_list> ']'
+<id_list>          ::= <identifier> (',' <identifier>)*
+\end{verbatim}
+
+\texttt{@world} is file-level (one per file) and sets the world
+scope for subsequent rules. \texttt{@world\_def} declares a world,
+optionally with parent(s) (single identifier or bracketed list for
+diamond inheritance) and kwargs such as \texttt{era="acharonim"} or
+\texttt{endorsement=machmir}.
+
+\paragraph{Rule-Block Directives (block-scoped)}
+
+\begin{verbatim}
 <rule_decl>        ::= '@rule' '(' <identifier> ')'
 <makor_decl>       ::= '@makor' '(' '[' <source_list> ']' ')'
 <madrega_decl>     ::= '@madrega' '(' <identifier> ')'
 <source_list>      ::= <source> (',' <source>)*
 <source>           ::= <identifier> '(' <string> ')'
+\end{verbatim}
 
+\texttt{@rule} opens a metadata block. Subsequent
+\texttt{@makor}/\texttt{@madrega} attach to that block. Multiple
+\texttt{@rule} blocks per file are supported. \texttt{@madrega}
+takes one of \texttt{d\_oraita}, \texttt{d\_rabanan},
+\texttt{minhag}, or \texttt{chumra}.
+
+\paragraph{Vocabulary Directives}
+
+\begin{verbatim}
+<sort_decl>        ::= '@sort' '(' <identifier> ',' <domain>
+                          ',' <string> ')'
+<domain>           ::= 'physical' | 'normative'
+                     | 'classification' | 'temporal' | 'meta'
+<subsort_decl>     ::= '@subsort' '(' <identifier> ',' <identifier> ')'
+<enum_decl>        ::= '@enum' '(' <identifier> ','
+                          '[' <id_list> ']' ')'
+<declare_decl>     ::= '@declare' '(' <identifier> ','
+                          '[' <id_list> ']'
+                          (',' <kwarg>)* ')'
+\end{verbatim}
+
+\texttt{@declare} kwargs include \texttt{hebrew=}, \texttt{english=},
+\texttt{cwa=}, \texttt{mandatory=}, \texttt{derived=},
+\texttt{note=}, and \texttt{safe\_negation=}; \texttt{hebrew=} and
+\texttt{english=} are required.
+
+\paragraph{Interpretation-Layer Directives}
+
+\begin{verbatim}
+<interprets_decl>  ::= '@interprets' '(' <identifier>
+                          ',' <identifier> ')'
+<interpretation_decl> ::= '@interpretation' '(' <identifier>
+                          ',' <identifier>
+                          ',' <interp_action>
+                          ',' <identifier> ')'
+<interp_action>    ::= 'adds_condition' | 'removes_condition'
+                     | 'restricts_scope' | 'expands_scope'
+\end{verbatim}
+
+\paragraph{Endorsement Directive (M12 Structured Form)}
+
+\begin{verbatim}
+<endorses_decl>    ::= '@endorses' '(' <world> ',' <prop>
+                          (',' <kwarg>)* ')'
+<kwarg>            ::= 'makor=' '[' <source_list> ']'
+                     | 'madrega=' <identifier>
+                     | 'when=' <atom>
+                     | 'encoding_note=' <string>
+\end{verbatim}
+
+When the head predicate of \texttt{<prop>} is one of
+\texttt{issur}, \texttt{chumra}, or \texttt{forbidden}, the M12
+emitter constraint requires \texttt{madrega=} to be present;
+endorsements without a normative level on a severity-bearing
+predicate are rejected by the type checker. The three optional
+kwargs provide structured attribution that the M12 dual-field
+provenance machinery (\Cref{sec:proofs-provenance}) consumes.
+
+\paragraph{Documentation, Constraint, and Output Directives}
+
+\begin{verbatim}
+<encoding_note_decl> ::= '@encoding_note' '(' <string> ')'
+<constraint_decl>    ::= '@constraint' '(' <identifier>
+                            ',' <identifier> ',' <string> ')'
+<show_decl>          ::= '@show' <identifier> '/' <number>
+\end{verbatim}
+
+\texttt{@encoding\_note} emits an ASP comment recording the
+encoder's rationale; new corpus files cross-reference structured
+encoding-decision records by ID (format
+\texttt{ED-\{siman\}-\{seif\}-\{NNN\}}). \texttt{@constraint}
+declares a named integrity-constraint category. \texttt{@show}
+filters solver output (e.g., \texttt{@show holds/2}).
+
+\paragraph{ASP Body}
+
+\begin{verbatim}
 <rule>             ::= <head> ':-' <body> '.'
 <fact>             ::= <head> '.'
 <head>             ::= <atom>
@@ -44,21 +157,30 @@ quantified within rule scope.
                      | <string> | <number>
 \end{verbatim}
 
-The \texttt{@world} directive declares a possible world (halachic authority).
-The \texttt{@makor} directive cites sources (e.g., \texttt{sa("yd:87:1")}).
-The \texttt{@madrega} directive specifies normative level: \texttt{d\_oraita},
-\texttt{d\_rabanan}, \texttt{minhag}, or \texttt{chumra}.
-The \texttt{not} operator implements negation-as-failure for default reasoning.
+The \texttt{not} operator implements negation-as-failure for
+default reasoning.
 
 \subsection{Reserved Predicates}
 
+The following predicate names are reserved for the framework's
+infrastructure and may not be redeclared by user code. The list
+below covers the 21 reserved predicates surfaced by the parser plus
+the three M12 attribution predicates introduced for the dual-field
+provenance schema.
+
 \begin{verbatim}
 <world_pred>       ::= 'world' | 'accessible' | 'asserts'
-                     | 'holds' | 'override'
-<rule_pred>        ::= 'rule' | 'makor' | 'madrega' | 'scope'
+                     | 'holds' | 'override' | 'overridden'
+                     | 'derives' | 'active_in_world'
+                     | 'ancestor' | 'scope'
+<rule_pred>        ::= 'rule' | 'makor' | 'madrega'
+<safek_pred>       ::= 'safek' | 'sfek_sfeika' | 'unresolved_safek'
 <interp_pred>      ::= 'adds_condition' | 'removes_condition'
-                     | 'expands_scope'
-<status_pred>      ::= 'issur' | 'heter' | 'sakana'
+                     | 'restricts_scope' | 'expands_scope'
+                     | 'interpretation' | 'interprets'
+                     | 'endorses'
+<m12_attribution>  ::= 'asserts_rule' | 'endorses_rule'
+                     | 'holds_via_rule'
 \end{verbatim}
 
 \subsection{Example}
