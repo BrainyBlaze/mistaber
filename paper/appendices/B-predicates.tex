@@ -1,12 +1,20 @@
-\section{Predicate Registry}
+\section{Predicate Registry (Representative Subset)}
 \label{app:predicates}
 
 \small
 
-This appendix provides a comprehensive registry of all predicates in the \mistaber{} ontology.
-The system employs 69 core domain predicates plus additional derived and helper predicates, organized across 12 functional categories.
-Each predicate is documented with its arity and a brief description.
-All predicates use Closed World Assumption (CWA) for facts unless noted as Open World (OWA).
+This appendix presents a representative subset of \mistaber{}'s
+predicate registry, organised by functional category for human
+reference. The complete predicate registry --- auto-generated from
+the \texttt{@declare}, \texttt{@sort}, and \texttt{@enum} directives
+in the \texttt{.hll} sources and emitted to
+\texttt{mistaber/dsl/vocabulary/base.yaml} --- is the authoritative
+source. The categories below illustrate the ontology's coverage and
+the kinds of predicates each functional area carries; specific
+predicates may have been added or refined since this snapshot was
+written. Each predicate is documented with its arity and a brief
+description; CWA / OWA classifications follow each entry's
+\texttt{@declare} directive in the source.
 
 \subsection{Core Status Predicates}
 
@@ -168,6 +176,9 @@ Predicates for Kripke semantics and multi-world reasoning.
 \texttt{overridden/2} & 2 & Proposition overridden in world \\
 \texttt{derives/2} & 2 & World derives conclusion \\
 \texttt{derives\_in\_world/2} & 2 & Derivation in specific world \\
+\texttt{asserts\_rule/3} & 3 & Per-rule attribution on \texttt{asserts/2} (M12) \\
+\texttt{endorses\_rule/3} & 3 & Per-rule attribution on \texttt{endorses/2} (M12) \\
+\texttt{holds\_via\_rule/5} & 5 & Dual-field reflected holds: world, atom, immediate rule, source rule, kind (M12) \\
 \bottomrule
 \end{tabular}
 
