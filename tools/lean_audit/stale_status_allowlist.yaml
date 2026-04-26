@@ -20,6 +20,492 @@
 # The gate fails if an allowlist entry's `pattern` is no longer present
 # at `file:line` (protects against silent drift if the line is moved
 # or deleted but the allowlist entry survives).
-#
-# Populated during M14 sweep — empty until then.
-entries: []
+
+entries:
+
+  # ===========================================================================
+  # Paper §06 (evaluation) and §08 (Future Work Roadmap) — academic
+  # future-work prose. Papers conventionally have future-work sections;
+  # the gate's "future work" pattern is for codebase / docs stale-status,
+  # not academic forward-looking research direction.
+  # ===========================================================================
+  - file: paper/sections/06-evaluation.tex
+    line: 48
+    pattern: "future work"
+    reason: >-
+      Academic paper §6 evaluation prose noting that blind expert
+      review validation is planned future work. Honest paper-side
+      forward-looking research direction, not a codebase audit gap.
+  - file: paper/sections/06-evaluation.tex
+    line: 66
+    pattern: "future work"
+    reason: >-
+      Academic paper §6 evaluation prose tracking remaining items
+      as future work. Honest paper-side forward-looking research.
+  - file: paper/sections/06-evaluation.tex
+    line: 327
+    pattern: "future work"
+    reason: >-
+      Academic paper §6 cross-reference to the §8 Future Work
+      Roadmap section.
+  - file: paper/sections/08-future-work.tex
+    line: 1
+    pattern: "future work"
+    reason: >-
+      Literal LaTeX section title \section{Future Work Roadmap} —
+      the paper's canonical future-work section header.
+  - file: paper/sections/08-future-work.tex
+    line: 58
+    pattern: "future work"
+    reason: >-
+      Academic §8 prose describing concrete future-work direction
+      on machloket dimensional analysis.
+
+  # ===========================================================================
+  # docs/guidelines/halachic-accuracy.md — workflow-vocabulary use
+  # of "Deferred" as a review-outcome status name. Captured implicitly
+  # by the bare-`deferred` pattern outside the contextual exclusions.
+  # ===========================================================================
+  - file: docs/guidelines/halachic-accuracy.md
+    line: 273
+    pattern: "deferred"
+    reason: >-
+      Workflow-vocabulary table cell: "**Deferred** | Requires
+      additional research or consultation". Defines a review-outcome
+      status name; not a stale-status mention.
+
+  # ===========================================================================
+  # docs/plans/* — historical plan documents preserving original
+  # narrative state. None of these plans are LIVE work-tracking; all
+  # have been superseded by shipped implementation.
+  # ===========================================================================
+  - file: docs/plans/2026-02-10-dsl-first-architecture-design.md
+    line: 40
+    pattern: "future work"
+    reason: >-
+      Historical plan document quoting paper §8.6's then-future-work
+      framing of "formal protocols for ontology extension". The next
+      line (line 42) explains how the DSL-first refactoring delivered
+      this work — past-tense narrative cross-reference.
+  - file: docs/plans/2026-02-10-dsl-first-architecture-design.md
+    line: 42
+    pattern: "future work"
+    reason: >-
+      Historical plan document explaining "this refactoring delivers
+      this future work" — past-tense narrative referencing the
+      preceding line's quote of paper §8.6.
+  - file: docs/plans/2026-02-12-docs-alignment-rev2-rev3.md
+    line: 157
+    pattern: "future work"
+    reason: >-
+      Historical plan document containing the same machloket-analysis
+      forward-looking research framing as scientific-contributions.md.
+      The plan has shipped; the prose preserves the original planning
+      narrative.
+  - file: docs/plans/2026-02-15-security-hardening.md
+    line: 1377
+    pattern: "deferred"
+    reason: >-
+      Historical security-hardening plan document with a "Deferred
+      (documented)" section header — workflow-vocabulary section name,
+      not stale-status mention.
+
+  # ===========================================================================
+  # ROADMAP.md — audit-tally column reference written by Phase 14C.2.
+  # ===========================================================================
+  - file: ROADMAP.md
+    line: 278
+    pattern: "deferred"
+    reason: >-
+      Lean-audit-spine completed-item bullet citing the post-M13
+      ledger tally "59 proved / 8 refuted / 0 blocked / 0 artifact /
+      0 deferred / 0 underspecified". Field-name reference with
+      current zero value.
+
+  # ===========================================================================
+  # lean/README.md — audit-tally column labels with current zero
+  # values + M11/M12/M13 milestone narratives in roadmap (per Phase
+  # 14A inventory; documents historical state per shipped milestone).
+  # ===========================================================================
+  - file: lean/README.md
+    line: 21
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Audit-tally column label "blocked-by-bridge = 0" — field-name
+      reference with current zero value.
+  - file: lean/README.md
+    line: 23
+    pattern: "deferred"
+    reason: >-
+      Audit-tally column label "deferred = 0" — field-name reference
+      with current zero value.
+  - file: lean/README.md
+    line: 244
+    pattern: "blocked-by-bridge"
+    reason: >-
+      M11 milestone roadmap narrative: "stays `blocked-by-bridge`
+      under a refined post-11B diagnosis ... deferred to a future
+      attribution-design milestone". Documents M11's historical
+      outcome (M12 became that attribution-design milestone).
+  - file: lean/README.md
+    line: 253
+    pattern: "blocked-by-bridge"
+    reason: >-
+      M12 milestone roadmap narrative: "Goal: resolve the final
+      `blocked-by-bridge` row ...". Documents M12's historical
+      goal — the blocked row was discharged in M12 Phase 12D.0.
+  - file: lean/README.md
+    line: 275
+    pattern: "blocked-by-bridge"
+    reason: >-
+      M12 milestone roadmap narrative outcome line: "blocked-by-bridge
+      = 0; trustedKernelAxioms := [] preserved". Audit-tally outcome
+      reference for the milestone.
+  - file: lean/README.md
+    line: 278
+    pattern: "deferred"
+    reason: >-
+      M13 milestone roadmap narrative goal: "resolve the two inherited
+      `deferred` complexity rows" — documents M13's historical goal.
+  - file: lean/README.md
+    line: 312
+    pattern: "deferred"
+    reason: >-
+      M13 milestone roadmap narrative outcome: "Zero deferred rows
+      remaining. trustedKernelAxioms := [] preserved" — audit-tally
+      outcome reference.
+
+  # ===========================================================================
+  # lean/claims/ledger.yaml — schema-vocabulary definitions and
+  # past-tense historical narratives in retired-row repair_notes.
+  # ===========================================================================
+  - file: lean/claims/ledger.yaml
+    line: 7
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Ledger schema header listing the canonical status vocabulary:
+      "proved | refuted | underspecified | artifact-mismatch |
+      blocked-by-bridge | deferred". Defines the status-name vocabulary,
+      not a live-status claim.
+  - file: lean/claims/ledger.yaml
+    line: 7
+    pattern: "deferred"
+    reason: >-
+      Ledger schema header listing the canonical status vocabulary
+      (same line as above; covers the "deferred" pattern label).
+  - file: lean/claims/ledger.yaml
+    line: 42
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Ledger status-vocabulary definition block: "blocked-by-bridge
+      — A bridge theorem connecting the abstract Lean model to the
+      reflected snapshot is required."
+  - file: lean/claims/ledger.yaml
+    line: 48
+    pattern: "deferred"
+    reason: >-
+      Ledger status-vocabulary definition block: "deferred — Claim
+      is out of scope for the current milestone."
+  - file: lean/claims/ledger.yaml
+    line: 289
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Past-tense historical narrative in proved-row repair_note:
+      "Previously `blocked-by-bridge` with a partial-coverage
+      narrowing" — documents prior status of paper-soundness row
+      now PROMOTED 2026-04-23 (M7 Phase 7A).
+  - file: lean/claims/ledger.yaml
+    line: 1425
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Ledger-contract documentation referencing status vocabulary:
+      "Carrying a `True`-target row as `blocked-by-bridge` is the
+      exact shape the ledger contract forbids" — explains why the
+      M3-era activation_decidable row was retired.
+  - file: lean/claims/ledger.yaml
+    line: 1504
+    pattern: "deferred"
+    reason: >-
+      Past-tense historical narrative in proved-row repair_note:
+      "PROMOTED 2026-04-22 (M5 PHASE 7). Milestone 4 deferred this
+      row because..." — documents WHY M5 promoted the
+      counts_balance_on_grounded_layer row from prior M4 deferred
+      status.
+  - file: lean/claims/ledger.yaml
+    line: 1682
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Past-tense historical narrative in proved-row repair_note:
+      "originally blocked-by-bridge pending a Lean model of clingo's
+      stratified fixpoint; promoted to `proved` in M9 Phase 9A.2"
+      — documents WHY the M9 universal converse row was promoted.
+
+  # ===========================================================================
+  # Lean source files — past-tense historical narratives in
+  # docstrings + scope-notes referring to prior ledger states. Per
+  # M14 brief, NO Lean source edits in Phase 14C; these mentions
+  # are preserved verbatim and surfaced via this allowlist.
+  # ===========================================================================
+  - file: lean/Audit.lean
+    line: 142
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Past-tense Lean source comment: "`blocked-by-bridge` was
+      dishonest; the row is retired per ledger" — documents WHY
+      the Audit.lean seed list omits the retired row.
+  - file: lean/Mistaber/Bridge/Derivation.lean
+    line: 244
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean source docstring narrative documenting M6-era state of
+      universal safek-integrity rows. Both rows have since been
+      promoted (M7 Phase 7B universal bridge); per M14 brief no Lean
+      source edits — historical comment preserved. The successor
+      universal theorem `bridge.safek.no_permission_under_unresolved`
+      is now the live anchor.
+  - file: lean/Mistaber/Bridge/Grounded.lean
+    line: 12
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean module docstring narrative documenting the bridge module's
+      original M3-era design intent. Historical scope description; the
+      universal converse for `activeInWorld` was discharged M9 Phase
+      9A.2. Per M14 brief no Lean source edits.
+  - file: lean/Mistaber/Bridge/Grounded.lean
+    line: 59
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean source docstring referring to the same now-discharged
+      `activeInWorld` blocker (see line 12). Historical narrative;
+      the M9 promotion is tracked in the ledger row repair_note.
+  - file: lean/Mistaber/Bridge/Grounded.lean
+    line: 189
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean source docstring noting "That remains `blocked-by-bridge`
+      in the ..." — past-state narrative referring to the universal
+      converse that has since been discharged M9 Phase 9A.2.
+  - file: lean/Mistaber/Bridge/Grounded.lean
+    line: 459
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean source docstring referring to the M3-era status of the
+      activation universal converse — discharged M9 Phase 9A.2.
+      Historical narrative.
+  - file: lean/Mistaber/Bridge/Kripke.lean
+    line: 451
+    pattern: "future work"
+    reason: >-
+      Lean source scope-note on `reflected_implies_abstract_inherited`:
+      "extending to ... transitive `inherited → inherited` ... is future
+      work with its own ledger row." Honest single-hop scope note —
+      the strict gate `inheritedParentSupport` already rules out
+      transitive chains, so this is a legitimate forward-looking
+      research direction (not a stale-status mention).
+  - file: lean/Mistaber/Bridge/Kripke.lean
+    line: 529
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean source docstring documenting milestone-4-era state of the
+      Kripke abstract→reflected direction (now discharged M8 Phase
+      8B.1). Past-state narrative.
+  - file: lean/Mistaber/Bridge/Kripke.lean
+    line: 666
+    pattern: "deferred"
+    reason: >-
+      Lean source theorem-statement narrative: "Every abstract
+      `KripkeLayer.holds p w` judgment on ... [historical scope was]
+      deferred." Past-state narrative; the abstract→reflected
+      direction was discharged M8 Phase 8B.1.
+  - file: lean/Mistaber/Bridge/Provenance.lean
+    line: 16
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean source docstring at module header documenting the M7-era
+      blocker for the strong-form attribution row — discharged M12
+      Phase 12D.0. Per M14 brief no Lean source edits.
+  - file: lean/Mistaber/Bridge/Provenance.lean
+    line: 104
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean source docstring documenting the historical M7-Phase-7C
+      narrowing posture — superseded M12 Phase 12D.0. Past-state
+      narrative.
+  - file: lean/Mistaber/Bridge/Rules.lean
+    line: 26
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean source theorem docstring documenting the original
+      milestone-3-era status of the abstract `activeInWorld` rule
+      layer connection — discharged M9 Phase 9A.2 universal converse.
+      Past-state narrative.
+  - file: lean/Mistaber/Bridge/Rules.lean
+    line: 69
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean source theorem docstring documenting NARROW vs UNIVERSAL
+      scope distinction at the M4 landing of the activation bridges —
+      the universal direction has since been discharged M9 Phase 9A.2.
+      Past-state narrative.
+  - file: lean/Mistaber/Bridge/Safek.lean
+    line: 51
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean source narrative: "stayed `blocked-by-bridge` against
+      `True`-target placeholders. With ..." — past-state narrative
+      explaining WHY the M7 Phase 7B universal safek bridge promoted
+      its prior placeholder rows.
+  - file: lean/Mistaber/Model/Derivation.lean
+    line: 130
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean source module docstring documenting the architectural
+      decision to leave the abstract derivation layer as `blocked-by-
+      bridge` while the Bridge layer carries the real semantic content
+      — design-rationale comment, not a stale-status claim.
+  - file: lean/Mistaber/Model/Provenance.lean
+    line: 98
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean source docstring documenting the architectural pattern of
+      keeping abstract Model rows as `blocked-by-bridge` placeholders
+      that the Bridge layer discharges — design-rationale comment.
+  - file: lean/Mistaber/Model/WorldGraph.lean
+    line: 13
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Lean source docstring documenting the audit-spine convention
+      that abstract Model declarations are "linked to a ledger entry
+      with status `blocked-by-bridge` until discharged" — vocabulary
+      reference describing the audit-spine architecture.
+  - file: lean/Mistaber/Reflected/Snapshot.lean
+    line: 305
+    pattern: "deferred"
+    reason: >-
+      Past-tense Lean source comment: "(milestone 5 Phase 7, closes
+      the milestone-4 deferred row)" — documents WHY the M5 Phase 7
+      addition closed the prior M4 deferral.
+
+  # ===========================================================================
+  # tools/lean_audit/generate_report.py — code-design narrative.
+  # ===========================================================================
+  - file: tools/lean_audit/generate_report.py
+    line: 920
+    pattern: "deferred"
+    reason: >-
+      Code-design comment in the strict-gate `_check_inheritance_rule
+      _attribution` helper: "Extending to transitive chains is
+      deliberately deferred" — honest scope-note documenting that the
+      single-hop check is by-design, with multi-hop closure handled
+      elsewhere. Not a stale-status mention.
+
+  # ===========================================================================
+  # tools/lean_audit/tests/test_stale_status_freeze.py — META-USAGE:
+  # the freeze-gate test file documents the patterns it enforces. Every
+  # forbidden phrase appears in this file as a literal pattern reference,
+  # docstring example, or test fixture. These are load-bearing — without
+  # them the gate cannot self-document or self-test.
+  # ===========================================================================
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 5
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Module docstring listing forbidden patterns the gate enforces.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 5
+    pattern: "deferred"
+    reason: >-
+      Module docstring listing forbidden patterns the gate enforces
+      (same line as the blocked-by-bridge mention).
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 6
+    pattern: "future work"
+    reason: >-
+      Module docstring listing forbidden patterns the gate enforces.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 6
+    pattern: "TBD"
+    reason: >-
+      Module docstring listing forbidden patterns the gate enforces.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 13
+    pattern: "???"
+    reason: >-
+      Module docstring describing the mkdocs admonition exclusion.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 13
+    pattern: "deferred"
+    reason: >-
+      Module docstring describing the contextual deferred filter.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 27
+    pattern: "???"
+    reason: >-
+      Module docstring listing the `???` regex pattern the gate
+      enforces.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 165
+    pattern: "???"
+    reason: >-
+      Internal docstring on `_is_mkdocs_admonition_question` describing
+      the mkdocs-material admonition syntax.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 172
+    pattern: "???"
+    reason: >-
+      Inline code-comment explaining the optional `+` / `!` modifier
+      after the mkdocs admonition `???` prefix.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 337
+    pattern: "deferred"
+    reason: >-
+      Inline code-comment in the allowlist matcher explaining how the
+      bare-word "deferred" pattern label matches.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 534
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Test docstring for `test_forbidden_prose_fails_freeze_gate` —
+      load-bearing literal mention used to assert the gate fires.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 534
+    pattern: "future work"
+    reason: >-
+      Test docstring for `test_forbidden_prose_fails_freeze_gate` —
+      load-bearing literal mention used to assert the gate fires.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 606
+    pattern: "blocked-by-bridge"
+    reason: >-
+      Test docstring for `test_comments_only_scan_ignores_code_
+      identifiers_but_catches_comments` — load-bearing literal mention.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 625
+    pattern: "???"
+    reason: >-
+      Test docstring for `test_mkdocs_admonition_question_marks_are_
+      ignored` — load-bearing literal mention of the mkdocs syntax.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 643
+    pattern: "deferred"
+    reason: >-
+      Test docstring for `test_contextual_deferred_filter_passes_
+      workflow_vocabulary` — load-bearing literal mention.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 661
+    pattern: "deferred"
+    reason: >-
+      Test docstring for `test_bare_deferred_still_caught` —
+      load-bearing literal mention.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 689
+    pattern: "TBD"
+    reason: >-
+      Test docstring for `test_other_forbidden_patterns_caught` —
+      load-bearing literal mention listing patterns under test.
+  - file: tools/lean_audit/tests/test_stale_status_freeze.py
+    line: 690
+    pattern: "planned/pending milestone/phase"
+    reason: >-
+      Test docstring for `test_other_forbidden_patterns_caught` —
+      load-bearing literal mention of the pattern label.
