@@ -61,7 +61,6 @@ from typing import Optional
 import pytest
 import yaml
 
-
 REPO_ROOT = Path(__file__).resolve().parents[3]
 ALLOWLIST_PATH = REPO_ROOT / "tools" / "lean_audit" / "stale_status_allowlist.yaml"
 
@@ -325,9 +324,7 @@ def _load_allowlist(allowlist_path: Optional[Path] = None) -> list[dict]:
     return parsed.get("entries") or []
 
 
-def _allowlist_entry_matches(
-    entry: dict, file_rel: str, line_no: int, label: str
-) -> bool:
+def _allowlist_entry_matches(entry: dict, file_rel: str, line_no: int, label: str) -> bool:
     """Return True iff the allowlist entry matches the violation
     coordinates (file, line, pattern label)."""
     if entry.get("file") != file_rel:
@@ -421,9 +418,7 @@ def run_freeze_gate(
             if target.comments_only:
                 lines = _strip_to_comments(path, text)
             else:
-                lines = {
-                    idx: line for idx, line in enumerate(text.splitlines(), start=1)
-                }
+                lines = {idx: line for idx, line in enumerate(text.splitlines(), start=1)}
             for line_no, line in lines.items():
                 for pattern, label in FORBIDDEN_PATTERNS:
                     if not pattern.search(line):
@@ -441,10 +436,7 @@ def run_freeze_gate(
                         snippet = line.strip()
                         if len(snippet) > 200:
                             snippet = snippet[:200] + "..."
-                        errors.append(
-                            f"{rel}:{line_no}: forbidden pattern "
-                            f"{label!r}: {snippet}"
-                        )
+                        errors.append(f"{rel}:{line_no}: forbidden pattern {label!r}: {snippet}")
 
     # Stale-allowlist-entry check: every entry must have matched at
     # least one violation. If the line was edited / the pattern was
@@ -480,9 +472,7 @@ def test_allowlist_file_parses() -> None:
     parsed = yaml.safe_load(raw)
     if parsed is None:
         return
-    assert isinstance(parsed, dict), (
-        f"allowlist must parse to a dict, got {type(parsed).__name__}"
-    )
+    assert isinstance(parsed, dict), f"allowlist must parse to a dict, got {type(parsed).__name__}"
     entries = parsed.get("entries")
     if entries is None:
         return
@@ -536,14 +526,11 @@ def test_clean_file_passes_freeze_gate(tmp_path: Path) -> None:
     """A clean fixture file with no forbidden patterns produces an
     empty error list."""
     (tmp_path / "clean.md").write_text(
-        "# Clean Document\n\nThis document is fully audited; "
-        "no stale claims here.\n"
+        "# Clean Document\n\nThis document is fully audited; no stale claims here.\n"
     )
     _write_allowlist(tmp_path / "allowlist.yaml", [])
     target = ScanTarget(glob="clean.md", comments_only=False)
-    errors = run_freeze_gate(
-        tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target]
-    )
+    errors = run_freeze_gate(tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target])
     assert errors == []
 
 
@@ -551,14 +538,11 @@ def test_forbidden_prose_fails_freeze_gate(tmp_path: Path) -> None:
     """A fixture file containing `blocked-by-bridge` and `future work`
     produces at least one error."""
     (tmp_path / "stale.md").write_text(
-        "# Doc\n\nThis row stays blocked-by-bridge.\n"
-        "More future work is needed here.\n"
+        "# Doc\n\nThis row stays blocked-by-bridge.\nMore future work is needed here.\n"
     )
     _write_allowlist(tmp_path / "allowlist.yaml", [])
     target = ScanTarget(glob="stale.md", comments_only=False)
-    errors = run_freeze_gate(
-        tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target]
-    )
+    errors = run_freeze_gate(tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target])
     assert len(errors) >= 2, errors
     joined = "\n".join(errors)
     assert "blocked-by-bridge" in joined
@@ -569,8 +553,7 @@ def test_allowlisted_historical_mention_passes_freeze_gate(tmp_path: Path) -> No
     """A forbidden phrase + matching allowlist entry suppresses the
     violation."""
     (tmp_path / "historical.md").write_text(
-        "# History\n\n"
-        "Originally the row was blocked-by-bridge under M3.\n"
+        "# History\n\nOriginally the row was blocked-by-bridge under M3.\n"
     )
     _write_allowlist(
         tmp_path / "allowlist.yaml",
@@ -584,9 +567,7 @@ def test_allowlisted_historical_mention_passes_freeze_gate(tmp_path: Path) -> No
         ],
     )
     target = ScanTarget(glob="historical.md", comments_only=False)
-    errors = run_freeze_gate(
-        tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target]
-    )
+    errors = run_freeze_gate(tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target])
     assert errors == [], errors
 
 
@@ -609,9 +590,7 @@ def test_stale_allowlist_entry_fails_freeze_gate(tmp_path: Path) -> None:
         ],
     )
     target = ScanTarget(glob="edited.md", comments_only=False)
-    errors = run_freeze_gate(
-        tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target]
-    )
+    errors = run_freeze_gate(tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target])
     assert any("stale allowlist entry" in e for e in errors), errors
 
 
@@ -630,9 +609,7 @@ def test_comments_only_scan_ignores_code_identifiers_but_catches_comments(
     )
     _write_allowlist(tmp_path / "allowlist.yaml", [])
     target = ScanTarget(glob="src.py", comments_only=True)
-    errors = run_freeze_gate(
-        tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target]
-    )
+    errors = run_freeze_gate(tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target])
     assert len(errors) == 1, errors
     assert "blocked-by-bridge" in errors[0]
     assert ":5:" in errors[0], errors  # line 5 = the comment
@@ -642,15 +619,11 @@ def test_mkdocs_admonition_question_marks_are_ignored(tmp_path: Path) -> None:
     """Lines starting with `??? ` (mkdocs-material admonition syntax)
     are NOT treated as stale-status placeholders."""
     (tmp_path / "tutorial.md").write_text(
-        "# Tutorial\n\n"
-        "??? example \"Click to expand\"\n"
-        "    Hidden content here.\n"
+        '# Tutorial\n\n??? example "Click to expand"\n    Hidden content here.\n'
     )
     _write_allowlist(tmp_path / "allowlist.yaml", [])
     target = ScanTarget(glob="tutorial.md", comments_only=False)
-    errors = run_freeze_gate(
-        tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target]
-    )
+    errors = run_freeze_gate(tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target])
     assert errors == [], errors
 
 
@@ -668,9 +641,7 @@ def test_contextual_deferred_filter_passes_workflow_vocabulary(
     )
     _write_allowlist(tmp_path / "allowlist.yaml", [])
     target = ScanTarget(glob="workflow.md", comments_only=False)
-    errors = run_freeze_gate(
-        tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target]
-    )
+    errors = run_freeze_gate(tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target])
     assert errors == [], errors
 
 
@@ -678,15 +649,10 @@ def test_bare_deferred_still_caught(tmp_path: Path) -> None:
     """Bare `deferred` (without a workflow-context phrase) still trips
     the gate — the contextual filter is a whitelist of legit-usage
     forms, not a blanket suppression."""
-    (tmp_path / "bare.md").write_text(
-        "# Doc\n\n"
-        "This claim is deferred until a future milestone.\n"
-    )
+    (tmp_path / "bare.md").write_text("# Doc\n\nThis claim is deferred until a future milestone.\n")
     _write_allowlist(tmp_path / "allowlist.yaml", [])
     target = ScanTarget(glob="bare.md", comments_only=False)
-    errors = run_freeze_gate(
-        tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target]
-    )
+    errors = run_freeze_gate(tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target])
     assert any("deferred" in e for e in errors), errors
 
 
@@ -700,15 +666,11 @@ def test_bare_deferred_still_caught(tmp_path: Path) -> None:
         ("pending phase work here.", "planned/pending milestone/phase"),
     ],
 )
-def test_other_forbidden_patterns_caught(
-    tmp_path: Path, phrase: str, label_substring: str
-) -> None:
+def test_other_forbidden_patterns_caught(tmp_path: Path, phrase: str, label_substring: str) -> None:
     """The remaining forbidden patterns (TBD, M1X will, milestone
     1X will, planned/pending milestone/phase) all trip the gate."""
     (tmp_path / "doc.md").write_text(f"# Doc\n\n{phrase}\n")
     _write_allowlist(tmp_path / "allowlist.yaml", [])
     target = ScanTarget(glob="doc.md", comments_only=False)
-    errors = run_freeze_gate(
-        tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target]
-    )
+    errors = run_freeze_gate(tmp_path, allowlist_path=tmp_path / "allowlist.yaml", targets=[target])
     assert any(label_substring in e for e in errors), (errors, label_substring)

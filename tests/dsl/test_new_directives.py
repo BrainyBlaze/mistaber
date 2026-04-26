@@ -257,7 +257,7 @@ class TestEmitterNewDirectives:
 
     def test_emit_endorsement_with_when(self):
         source = (
-            '@endorses(gra, issur(achiila), when=is_beheima_chalav, '
+            "@endorses(gra, issur(achiila), when=is_beheima_chalav, "
             'makor=[sa("yd:87:1")], madrega=d_oraita)'
         )
         asp = compile_hll(source)
