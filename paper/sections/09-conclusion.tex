@@ -29,8 +29,9 @@ makes seven contributions:
         and distinguishing \mistaber{} from opaque reasoning systems.
 
   \item \textbf{Comprehensive evaluation}: We demonstrated the system on
-        Yoreh De'ah 87, the foundational \textit{siman} of \textit{basar b'chalav},
-        achieving a 99.6\% pass rate across 495 test cases spanning 7 worlds and 2 commentators.
+        Yoreh De'ah 87 seifim 1--4, the opening cluster of the foundational
+        \textit{siman} of \textit{basar b'chalav}, with a comprehensive
+        test suite spanning 9 Kripke worlds and 2 commentators.
 
   \item \textbf{Jurisprudential self-awareness}: An explicit methodological
     framework distinguishing between \emph{formalized halacha} (the knowledge
@@ -41,11 +42,27 @@ makes seven contributions:
 \end{enumerate}
 
 \begin{sloppypar}
-We established formal guarantees essential for normative reasoning: soundness
-and completeness ensure fidelity to encoded Kripke semantics; termination
-and decidability guarantee computational tractability; confluence prevents
-contradictory derivations within worlds; and provenance preservation
-maintains source chains throughout inference.
+We established formal guarantees essential for normative reasoning,
+each pinned to its supported-fragment or decidable-hypothesis carrier
+and discharged axiom-free in Lean~4 (\Cref{sec:proofs}; ledger
+correspondence in \Cref{tab:audit-correspondence}):
+\emph{soundness}, delivered as a three-successor family
+(holds traces to assertion-or-endorsement, derives witnesses an
+active rule, reflected scenarios sound), ensures fidelity to encoded
+Kripke semantics; \emph{completeness}, in its honest runtime-pinned
+form under \texttt{runtimeActivationCompletePinned}, ensures no
+expressible conclusion is missed; \emph{termination and
+decidability}, under \texttt{Snapshot.\allowbreak supportedFragment}, give a
+bounded-iteration witness and a genuine \texttt{Decidable} instance
+(not an asymptotic ``in $\mathsf{P}$'' claim); the \emph{semantic
+invariants} that replace the older monolithic ``confluence''
+(path-insensitive inheritance, no duplicate reflected holds,
+world-local consistency) prevent contradictory derivations within
+worlds; and \emph{provenance preservation}, in the M12 dual-field
+attribution form (immediate rule plus source rule on every
+\texttt{holds\_via\_rule} atom), maintains source chains throughout
+inference under
+\texttt{inheritance\-Rule\-Attribution\-Consistent}.
 \end{sloppypar}
 
 While developed for halacha, the \mistaber{} architecture generalizes to other
