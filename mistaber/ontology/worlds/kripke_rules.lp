@@ -10,7 +10,7 @@ holds_via(endorsed, Prop, W) :- endorses(W, Prop), world(W).
 holds_via(inherited(W_parent), Prop, W_child) :- accessible(W_child, W_parent), holds(Prop, W_parent), not overridden(Prop, W_child), not asserts(W_child, Prop), not endorses(W_child, Prop).
 holds(Prop, W) :- holds_via(asserted, Prop, W).
 holds(Prop, W) :- holds_via(endorsed, Prop, W).
-holds(Prop, W) :- holds_via(inherited(_), Prop, W).
+holds(Prop, W) :- holds_via(inherited(W_parent), Prop, W).
 holding_strength(strong, Prop, W) :- holds_via(asserted, Prop, W).
 holding_strength(strong, Prop, W) :- holds_via(endorsed, Prop, W).
 holding_strength(moderate, Prop, W) :- holds_via(inherited(W_parent), Prop, W), accessible(W, W_parent), holds_via(asserted, Prop, W_parent).
@@ -28,6 +28,12 @@ holds_via_rule(inherited(W_parent), Prop, W_child, r_kripke_inherit, SourceRule)
 #show holds/2.
 #show holds_via/3.
 #show holds_via_rule/5.
+#show rule/1.
+#show makor/2.
+#show madrega/2.
+#show scope/2.
+#show asserts_rule/3.
+#show endorses_rule/3.
 #show holding_strength/3.
 #show inheritance_source/3.
 #show overridden/2.
