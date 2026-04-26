@@ -567,7 +567,7 @@ Mistaber's Kripke multi-world architecture is a formal implementation of the fou
 
 Any computational system that resolves halachic disagreement by selecting a single "correct" answer misrepresents the tradition. Mistaber preserves plurality structurally: each authority occupies its own world where its rulings hold, and the system presents *all* positions rather than adjudicating between them.
 
-The tradition understands this plurality not as a defect but as reflecting the multi-dimensionality of the legal object itself. Future work on **enriched machloket analysis** aims to classify disagreements by dimension:
+The tradition understands this plurality not as a defect but as reflecting the multi-dimensionality of the legal object itself. A continuing research direction on **enriched machloket analysis** aims to classify disagreements by dimension:
 
 - **Feature-based**: Authorities agree on the principle but disagree on which physical features trigger it (e.g., Mechaber vs Shach on whether cooking is necessary for fish-dairy sakana)
 - **Level-based**: Authorities agree on the ideal ruling (lechatchila) but disagree on post-facto application (bediavad)
