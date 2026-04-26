@@ -8,11 +8,18 @@ makor(interpretation(taz, r_bb_dag_sakana), taz("yd:87:3")).
 % Interpretation note: Taz argues this is a scribal error - original text said meat, not dairy
 expands_scope(taz, r_bitul_shishim, hefsed_merubeh).
 makor(interpretation(taz, r_bitul_shishim), taz("yd:92")).
+removes_condition(taz, r_tamei_rema_beheima, marit_ayin_applies).
+makor(interpretation(taz, r_tamei_rema_beheima), taz("yd:87:5")).
+% Interpretation note: ED-87-4-004: Taz disputes Rema's kal vachomer -- mara'it ayin requires both ingredients to be individually kosher; tamei ingredient eliminates the visual resemblance to d'oraita BB.
 
 annotation(taz, r_bb_dag_sakana, scribal_error_argument).
 annotation(taz, r_bb_dag_sakana, original_text_said_meat).
+annotation(taz, r_tamei_rema_beheima, disputes_rema_kal_vachomer).
+annotation(taz, r_tamei_rema_beheima, marit_ayin_requires_kosher_ingredients).
 dispute(taz, shach, fish_dairy_sakana).
 dispute(taz, shach, bitul_calculation).
+dispute(taz, rema, chalav_temei_marit_ayin).
+asserts(taz, heter(bishul, M)) :- is_tamei_tahor_cross_mixture(M), mixture_has_basar(M, beheima).
 #show removes_condition/3.
 #show expands_scope/3.
 #show annotation/3.

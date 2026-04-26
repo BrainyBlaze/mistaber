@@ -1,0 +1,54 @@
+flowchart TD
+    Torah["Torah: Shemot 23:19 / 34:26 / Devarim 14:21<br/>Lo tevashel gedi bachalev imo × 3"]
+    Chullin["Chullin 113b (Shmuel)<br/>Excludes: chalav tamei, chalav zachar,<br/>chalav shechuta — all d'oraita-exempt"]
+    Mishna["Mishna Chullin 8:1<br/>Basar bechalav scope: beheima only d'oraita;<br/>of+chalav d'rabanan; dag+chalav mutar"]
+
+    Torah --> Chullin
+    Torah --> Mishna
+
+    Rambam["Rambam, Ma'achalot Asurot 9:3-5<br/>Chalav isha: mutar once separated;<br/>Chalav temei'ah: mutar for cooking"]
+    Rashba["Rashba (Torat HaBayit)<br/>Mara'it ayin applies to chalav isha;<br/>No distinction between beheima and of"]
+
+    Chullin --> Rambam
+    Mishna --> Rambam
+
+    Tur["Tur YD 87<br/>Codifies chalav isha prohibition;<br/>Transmits Rashba on mara'it ayin"]
+    Rambam --> Tur
+    Rashba --> Tur
+
+    BeitYosef["Beit Yosef on Tur YD 87<br/>Analyzes chalav isha sources;<br/>Prepares for Shulchan Aruch"]
+    Tur --> BeitYosef
+
+    SA["SA YD 87:4 — Mechaber<br/>Chalav isha → assur (mara'it ayin, d'rabanan)<br/>Batel without shiur if fell in"]
+    BeitYosef --> SA
+
+    Rema["Rema gloss on SA YD 87:4<br/>A fortiori: chalav temei'ah + basar tamei → assur<br/>Scope: beheima only, not of (d'rabanan)"]
+    SA --> Rema
+
+    Taz["Taz on YD 87:5<br/>Disputes Rema's kal vachomer:<br/>No mara'it ayin when ingredient non-kosher<br/>AZ 35b: visual distinction of tamei milk"]
+    ShachN7["Shach on YD 87:7<br/>Agrees with Taz logic on tamei;<br/>Leniency possible when medical need"]
+    ShachN8["Shach on YD 87:8<br/>Disputes Rema's of/beheima limit:<br/>Mara'it ayin applies to of too (SA 100:6)"]
+    GRA["Beur HaGra on YD 87:9<br/>Bitul without shiur: cross-ref YD 66:10"]
+
+    Rema --> Taz
+    Rema --> ShachN7
+    Rema --> ShachN8
+    SA --> GRA
+
+    PeriToar["Peri Toar on YD 87<br/>Bitul without any shiur —<br/>even if chalav isha is majority of mixture<br/>(supports Mechaber)"]
+    AhS["Aruch HaShulchan YD 87 + Levush YD 87:4<br/>Requires rov (majority of food vs. chalav isha)<br/>Not noticeable in mixture; no 60× needed"]
+    KafHaChayim["Kaf HaChayim 87:29-30<br/>Summarizes both positions;<br/>cites Peri Toar (note 16) and AhS (note 15)"]
+
+    SA --> PeriToar
+    SA --> AhS
+    PeriToar --> KafHaChayim
+    AhS --> KafHaChayim
+
+    Encoding["ENCODING: seif_4.hll<br/>ED-87-4-001: Two @rule blocks (Mechaber + Rema)<br/>ED-87-4-002: chalav_isha as food_category enum value<br/>ED-87-4-003: d_rabanan + issur_reason(R, marit_ayin)<br/>ED-87-4-004: Taz-Rema + Shach-Rema machloketim<br/>ED-87-4-005: bitul_threshold — Peri Toar (mashehu) vs AhS+Levush (rov)"]
+
+    SA --> Encoding
+    Rema --> Encoding
+    Taz --> Encoding
+    ShachN7 --> Encoding
+    ShachN8 --> Encoding
+    KafHaChayim --> Encoding

@@ -5,6 +5,7 @@
 food_category(maakhal).
 food_category(basar).
 food_category(chalav).
+food_category(chalav_isha).
 food_category(parve).
 food_category(beheima).
 food_category(chaya).
@@ -15,6 +16,7 @@ food_category(mashkeh).
 food_category(tavlin).
 subcategory(basar, maakhal).
 subcategory(chalav, maakhal).
+subcategory(chalav_isha, chalav).
 subcategory(parve, maakhal).
 subcategory(beheima, basar).
 subcategory(chaya, basar).

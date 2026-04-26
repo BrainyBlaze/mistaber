@@ -33,6 +33,8 @@
 @declare(basar_chalav_is_dag, [mixture], hebrew="בב_דג", english="Identifies fish-dairy mixtures", cwa=true, derived=true)
 @declare(requires_bb_evaluation, [mixture], hebrew="טעון_בדיקת_בב", english="Mixture needs basar bechalav evaluation", cwa=true, derived=true)
 @declare(requires_bishul_manner, [mixture, temp_status], hebrew="טעון_אופן_בישול", english="Mixture requires cooking method check", cwa=true, derived=true)
+@declare(mixture_has_chalav_isha, [mixture], hebrew="יש_חלב_אשה", english="Mixture contains chalav isha (human milk) component", cwa=true, derived=true)
+@declare(is_isha_chalav_mixture, [mixture], hebrew="תערובת_חלב_אשה", english="Mixture of meat and human milk (chalav isha) — mara'it ayin prohibition", cwa=true, derived=true)
 
 % === Basar Bechalav Specific Categories ===
 
@@ -60,12 +62,14 @@ mixture_has_basar(M, BType) :-
     food_type(F, BType),
     is_basar_type(BType).
 
-% A mixture contains chalav if any component is dairy
+% A mixture contains chalav if any component is dairy (kosher animal milk).
+@encoding_note("ED-87-4-002: chalav_isha excluded from mixture_has_chalav via not food_type(F, chalav_isha). subcategory(chalav_isha, chalav) is retained for taxonomy integrity, but Chullin 113b exempts chalav isha from d'oraita basar bechalav. The guard prevents transitive food_type propagation from triggering is_beheima_chalav_mixture.")
 mixture_has_chalav(M) :-
     mixture(M),
     contains(M, F),
     food(F),
-    food_type(F, chalav).
+    food_type(F, chalav),
+    not food_type(F, chalav_isha).
 
 % General detection: mixture has some kind of basar
 mixture_has_any_basar(M) :- mixture_has_basar(M, _).
@@ -139,8 +143,20 @@ bishul_manner(tzonen).
 requires_bishul_manner(M, roteiach) :-
     is_beheima_chalav_mixture(M).
 
+mixture_has_chalav_isha(M) :-
+    mixture(M),
+    contains(M, F),
+    food(F),
+    food_type(F, chalav_isha).
+
+is_isha_chalav_mixture(M) :-
+    mixture_has_any_basar(M),
+    mixture_has_chalav_isha(M).
+
 @show(mixture_has_basar/2)
 @show(mixture_has_chalav/1)
+@show(mixture_has_chalav_isha/1)
+@show(is_isha_chalav_mixture/1)
 @show(is_beheima_chalav_mixture/1)
 @show(is_chaya_chalav_mixture/1)
 @show(is_of_chalav_mixture/1)

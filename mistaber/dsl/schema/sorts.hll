@@ -47,12 +47,14 @@
 % ENUMERATION DECLARATIONS (12 enums)
 % ============================================================================
 
-@enum(food_category, [maakhal, basar, chalav, parve, beheima, chaya, of, dag, chagav, mashkeh, tavlin, yayin, dagan, yerek, peri, ofeh])
+@enum(food_category, [maakhal, basar, chalav, chalav_isha, parve, beheima, chaya, of, dag, chagav, mashkeh, tavlin, yayin, dagan, yerek, peri, ofeh])
 @enum(action_type, [achiila, bishul, hanaah, melicha, kavush, netila])
 @enum(issur_type, [achiila, hanaah, bishul, taarovet, kli])
 @enum(temp_status, [tzonen, cham, roteiach])
 @enum(kli_status, [kli_rishon, kli_sheni, kli_shlishi, iruy])
 @enum(madrega_type, [d_oraita, d_rabanan, minhag, chumra])
+@sort(issur_reason_type, classification, "Normative reason underlying a halachic prohibition")
+@enum(issur_reason_type, [marit_ayin, gzeirat_hakatuv, sakana_refuit])
 @enum(status_type, [assur, mutar, chiyuv, reshut, mitzvah, sakanah, forbidden])
 @enum(stringency_level, [lechatchila, bediavad])
 @enum(shiur_type, [k_zayit, k_beitza, shishim, mashehu, rov, noten_taam])
@@ -96,6 +98,10 @@
 % ENUM MEMBERSHIP PREDICATES (arity-1 declarations for sort-membership facts)
 % ============================================================================
 
+@declare(issur_reason, [rule_id, issur_reason_type], hebrew="טעם_האיסור", english="Normative reason for the issur (e.g. marit ayin)", cwa=true)
+@declare(rule_bitul_shiur, [rule_id, shiur_type], hebrew="שיעור_ביטול_לכלל", english="Shiur threshold type for a given nullification rule", cwa=true)
+@declare(bitul, [mixture, shiur_type], hebrew="ביטול", english="Mixture is batel at given shiur threshold", cwa=true, derived=true)
+@declare(issur_reason_type, [issur_reason_type], hebrew="סוג_טעם_איסור", english="Issur reason type enum member", cwa=true)
 @declare(action_type, [action_type], hebrew="סוג_פעולה", english="Action type enum member", cwa=true)
 @declare(issur_type, [issur_type], hebrew="סוג_איסור", english="Issur type enum member", cwa=true)
 @declare(temp_status, [temp_status], hebrew="מעמד_חום", english="Temperature status enum member", cwa=true)
@@ -122,6 +128,7 @@
 food_category(maakhal).
 food_category(basar).
 food_category(chalav).
+food_category(chalav_isha).
 food_category(parve).
 food_category(beheima).
 food_category(chaya).
@@ -134,6 +141,7 @@ food_category(tavlin).
 % Hierarchy
 subcategory(basar, maakhal).
 subcategory(chalav, maakhal).
+subcategory(chalav_isha, chalav).
 subcategory(parve, maakhal).
 subcategory(beheima, basar).
 subcategory(chaya, basar).
