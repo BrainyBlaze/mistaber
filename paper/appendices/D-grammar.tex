@@ -3,9 +3,8 @@
 
 This appendix provides the formal grammar for the Halachic Logic
 Language (\hll{}) in Extended Backus-Naur Form (EBNF). The grammar
-covers the 15 directives currently recognised by the parser at
-\texttt{mistaber/dsl/grammar.lark}, including the M12 structured
-form of \texttt{@endorses}.
+covers the 15 directives currently recognised by the parser, including the
+structured source-attributed form of \texttt{@endorses}.
 
 \subsection{Lexical Elements}
 
@@ -80,7 +79,8 @@ takes one of \texttt{d\_oraita}, \texttt{d\_rabanan},
                           ',' <string> ')'
 <domain>           ::= 'physical' | 'normative'
                      | 'classification' | 'temporal' | 'meta'
-<subsort_decl>     ::= '@subsort' '(' <identifier> ',' <identifier> ')'
+<subsort_decl>     ::= '@subsort' '(' <identifier>
+                          ',' <identifier> ')'
 <enum_decl>        ::= '@enum' '(' <identifier> ','
                           '[' <id_list> ']' ')'
 <declare_decl>     ::= '@declare' '(' <identifier> ','
@@ -106,7 +106,7 @@ takes one of \texttt{d\_oraita}, \texttt{d\_rabanan},
                      | 'restricts_scope' | 'expands_scope'
 \end{verbatim}
 
-\paragraph{Endorsement Directive (M12 Structured Form)}
+\paragraph{Endorsement Directive (Structured Form)}
 
 \begin{verbatim}
 <endorses_decl>    ::= '@endorses' '(' <world> ',' <prop>
@@ -118,11 +118,11 @@ takes one of \texttt{d\_oraita}, \texttt{d\_rabanan},
 \end{verbatim}
 
 When the head predicate of \texttt{<prop>} is one of
-\texttt{issur}, \texttt{chumra}, or \texttt{forbidden}, the M12
+\texttt{issur}, \texttt{chumra}, or \texttt{forbidden}, the
 emitter constraint requires \texttt{madrega=} to be present;
 endorsements without a normative level on a severity-bearing
 predicate are rejected by the type checker. The three optional
-kwargs provide structured attribution that the M12 dual-field
+kwargs provide structured attribution that the dual-field
 provenance machinery (\Cref{sec:proofs-provenance}) consumes.
 
 \paragraph{Documentation, Constraint, and Output Directives}
@@ -165,7 +165,7 @@ default reasoning.
 The following predicate names are reserved for the framework's
 infrastructure and may not be redeclared by user code. The list
 below covers the 21 reserved predicates surfaced by the parser plus
-the three M12 attribution predicates introduced for the dual-field
+the three attribution predicates used for the dual-field
 provenance schema.
 
 \begin{verbatim}

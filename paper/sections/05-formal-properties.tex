@@ -1,123 +1,65 @@
 \section{Formal Properties \& Proofs}
 \label{sec:proofs}
 
-This section establishes the core metatheoretic guarantees of \mistaber{}: soundness,
-completeness, termination, decidability, semantic invariants on inheritance
-(``confluence'' in the older nomenclature), and provenance preservation. Each
-guarantee is stated in the precise form that is delivered by an axiom-free
-Lean~4 proof in the companion formalization, and is keyed to a row of the
-audit ledger so the reader can trace the paper-facing claim back to its
-verified target. The full machine-checkable correspondence is summarised in
-\Cref{tab:audit-correspondence} at the end of the section.
+This section states the formal guarantees established for \mistaber{} in the
+companion Lean~4 development. The guarantees are intentionally phrased at the
+same level as the executable system: they apply to the encoded, supported
+fragment of the ontology and to snapshots that satisfy the runtime consistency
+checks described in earlier sections. They do not claim that the encoding itself
+is the unique or final halachic interpretation of the sources.
 
 \paragraph{Scope of Guarantees}
-An important caveat: these properties establish that \mistaber{}'s
-\emph{reasoning} is faithful to its \emph{encoding}. They guarantee that
-if the ontology correctly captures halachic positions, then derivations
-will be sound, complete, and traceable. They do not---and cannot---guarantee
-that the encoding itself is a faithful representation of the source texts,
-which is an irreducibly interpretive judgment subject to scholarly review
-(\Cref{sec:system-encoding-act}). The formal properties thus serve as one
-layer of assurance within a larger epistemological framework that includes
-human encoding, expert review, and provenance tracking.
+The formal results certify a conditional statement: if the ontology faithfully
+captures a halachic position, then the reasoner preserves the corresponding
+encoded semantics. Human encoding, source selection, and expert review remain
+interpretive work. The machine-checked layer verifies inheritance, activation,
+provenance, and bounded fixed-point behaviour inside the formal language.
 
-\paragraph{Reading Guide}
-Several theorems below are stated as families of successor sub-claims
-rather than as single composites. This is deliberate, and reflects the
-audit history: earlier monolithic forms (single-statement soundness, a
-single ``confluence'' theorem, a single provenance-preservation theorem)
-turned out to be either too strong to hold of the actual encoding or to
-conflate semantically distinct guarantees. The retired monolithic
-statements are listed in \Cref{tab:audit-correspondence} alongside the
-successor sub-claims that replaced them.
+\paragraph{Composite Claims}
+Several informal claims that are natural in prose separate into multiple formal
+sub-claims. Soundness has separate carries for inherited holds, derivation
+witnesses, and reflected scenarios. Confluence separates into path
+insensitivity, duplicate suppression, and world-local consistency. Provenance
+separates immediate-rule soundness from source-rule preservation. Stating these
+components separately avoids hiding assumptions in a single broad theorem.
 
 \subsection{Soundness}
 \label{sec:proofs-sound}
 
-Soundness in \mistaber{} is delivered as a \emph{family of three
-co-equal sub-claims}, each tracking a distinct way that an atom can
-arrive in a world's reflected ``holds'' set. The original monolithic
-form (every derived $\mathit{holds}(P, W)$ traces back to a local
-assertion) is too strong: an atom may also enter via the
-\texttt{@endorses} mechanism, or via the reflected scenario evaluator
-on a fresh fact-base. Treating the three carriers separately is what
-makes each statement provable.
+Let $\mathcal{M} = \langle W, R, V \rangle$ be the Kripke model induced by the
+world graph, where $R$ is the accessibility relation and $V$ assigns each world
+its locally asserted or endorsed propositions.
 
-Let $\mathcal{M} = \langle W, R, V \rangle$ be the Kripke model where $W$ is
-the set of worlds, $R \subseteq W \times W$ is the accessibility relation
-(encoded by \texttt{accessible/2}), and $V: W \to 2^{\mathcal{P}}$
-assigns propositions to worlds.
-
-\begin{theorem}[Soundness — Three-Successor Family]
+\begin{theorem}[Soundness --- Three-Successor Family]
 \label{thm:soundness}
-The soundness of \mistaber{}'s reflected reasoning is established by
-three independent sub-claims, all axiom-free in Lean~4:
+The soundness of \mistaber{}'s reflected reasoning is established by three
+machine-checked sub-claims:
 \begin{enumerate}[label=(\alph*)]
-  \item \textbf{Holds traces to assertion or endorsement.} For every
-    reflected $\mathit{holds}(P, W)$, the derivation traces back to a
-    local \texttt{asserts/2} fact in some world reachable from $W$
-    \emph{or} to a local \texttt{endorses} record in such a world,
-    after accounting for the inheritance and override structure
-    (Lean: \verb|Mistaber.Model.KripkeLayer.holds_traces_to_assertion_or_endorsement|;
-    ledger: \texttt{paper.sec5.soundness.\allowbreak holds\_traces\_to\_assertion\_or\_endorsement}).
-  \item \textbf{Derivations witness an active rule.} Whenever the
-    derives layer concludes that some atom is derived in $W$, there
-    exists a rule $r$ such that $r$ is scoped to a world reachable
-    from $W$, $r$'s head matches the atom, $r$'s body is satisfied
-    on the supported fragment, and $r$ is \emph{active} in $W$
-    (Lean: \verb|Mistaber.Bridge.paper_derives_has_active_rule|;
-    ledger: \texttt{paper.sec5.soundness.derives\_has\_active\_rule}).
-  \item \textbf{Reflected scenarios are sound on the supported
-    fragment.} For every scenario consumed by the reflected
-    evaluator, the atoms it materialises agree with the abstract
-    Kripke semantics on the same fact-base
-    (Lean: \verb|Mistaber.Bridge.reflected_scenarios_soundness|;
-    ledger: \texttt{paper.sec5.soundness\_reflected\_scenarios}).
+  \item every reflected $\mathit{holds}(P,W)$ traces to an assertion or
+        endorsement in $W$ or one of its ancestors, after accounting for
+        inheritance and overrides;
+  \item every reflected derivation witness has a scoped, active rule whose head
+        matches the derived atom and whose body is satisfied on the supported
+        fragment;
+  \item reflected scenario evaluation agrees with the corresponding abstract
+        Kripke semantics on the same fact base.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
-\textbf{(a) Holds traces to assertion or endorsement.}
-By induction on the derivation of $\mathit{holds}(P, W)$.
-The base case fires when $\mathit{asserts}(W, P)$ is local to $W$ or
-$\mathit{endorses}(W, P)$ is recorded in $W$; in both cases the
-witness is at hand. The inductive case uses the inheritance rule
-$\mathit{holds}(P, W_{\mathit{child}}) \leftarrow
-\mathit{accessible}(W_{\mathit{child}}, W_{\mathit{parent}}),
-\mathit{holds}(P, W_{\mathit{parent}}),
-\lnot\,\mathit{overridden}(P, W_{\mathit{child}})$;
-by the inductive hypothesis the parent witness is itself an
-assertion-or-endorsement in some ancestor, and the
-no-override premise transports it through the inheritance step.
-The retired statement \emph{``holds traces to assertion''}
-(\texttt{paper.sec5.soundness.\allowbreak holds\_traces\_to\_assertion},
-status \texttt{refuted}) was the same proof minus the
-\emph{or-endorsement} disjunct; since endorsements legitimately
-introduce atoms without an originating \texttt{asserts}, that form
-cannot be proved. The corrected disjunctive statement is what Lean
-discharges.
+For (a), induction on the derivation of $\mathit{holds}(P,W)$ gives the local
+assertion/endorsement case immediately. The inherited case follows the parent
+world and uses the no-override premise to transport the witness down the
+accessibility edge. The endorsement case is essential: without it, a legitimate
+endorsed proposition would have no assertion witness.
 
-\textbf{(b) Derivations witness an active rule.}
-The derives layer is a separate reflected predicate from
-\texttt{holds}: it tracks rule-fired conclusions on the
-\emph{supported fragment} (cf.\ \Cref{sec:proofs-decide}). The Lean
-proof composes four prior bridge lemmas:
-\texttt{derives\_witness\_rule\_scoped\_in\_snapshot},
-\texttt{derives\_witness\_rule\_head\_matches\_snapshot},
-\texttt{derives\_witness\_rule\_body\_satisfied\_supported}, and
-\texttt{derives\_witness\_rule\_active\_in\_world}.
-Each is itself axiom-free; their composition into
-\texttt{paper\_derives\_has\_active\_rule} discharges the
-paper-facing claim.
+For (b), the reflected derivation layer records enough structure to identify the
+rule that fired: scope, head unification, body satisfaction, and activation in
+the target world. The proof composes these four bridge facts.
 
-\textbf{(c) Reflected scenarios are sound.}
-The reflected scenario evaluator
-\texttt{Mistaber.Reflected.Scenario.evaluate} runs on a fresh
-fact-base injected through \texttt{analyze}; the proof shows that
-the produced atoms satisfy the corresponding abstract semantics on
-the same fact-base. The companion completeness sub-claim for
-scenarios is
-\texttt{paper.sec5.completeness\_reflected\_scenarios} (also proved).
+For (c), scenario evaluation is checked against a fresh fact base. The proof
+shows that every reflected atom materialised by that evaluator is also present
+in the abstract model generated from the same facts.
 \end{proof}
 
 \subsection{Completeness}
@@ -125,404 +67,219 @@ scenarios is
 
 \begin{theorem}[Completeness, Runtime-Pinned Form]
 \label{thm:completeness}
-Under the decidable hypothesis
-\texttt{runtimeActivationCompletePinned} (M9 runtime-completeness
-composition: every rule whose body is satisfied at runtime is
-recognised as active in the snapshot), if the abstract Kripke
-semantics has $\mathcal{M}, W \models P$ for an atom $P$ in the
-ontology fragment, then \mistaber{} derives $\mathit{holds}(P, W)$.
+For snapshots satisfying the runtime activation-completeness check, if the
+abstract Kripke semantics has $\mathcal{M},W \models P$ for an atom in the
+supported ontology fragment, then \mistaber{} derives $\mathit{holds}(P,W)$.
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
-The Lean target is
-\texttt{Mistaber.Bridge.paper\_sec5\_completeness} (ledger:
-\texttt{paper.sec5.completeness}). The proof is a thin composition
-over the runtime-completeness lemma chain delivered in
-M8--M9: starting from $\mathcal{M}, W \models P$, the proof
-identifies the rule responsible (using
-\texttt{runtimeActivationCompletePinned} to lift body satisfaction
-to snapshot activation), then steps along the inheritance DAG using
-\texttt{abstract\_implies\_reflected\_ancestor} to land the atom in
-$W$'s reflected \texttt{holds} set. The pinned form is the honest
-statement: completeness without the decidable activation hypothesis
-overstates what the implementation guarantees. The hypothesis is
-discharged automatically for any concrete snapshot the dashboard or
-test harness builds.
+The proof composes two directions. First, the runtime layer certifies that every
+grounded rule whose body is satisfied is reflected as active in the appropriate
+world. Second, the Kripke bridge converts abstract truth in a world into a
+reflected \texttt{holds} atom, including inherited cases. The runtime
+activation check is a concrete, decidable hypothesis discharged on generated
+snapshots; without it the completeness statement would overstate the
+implementation boundary.
 \end{proof}
 
 \subsection{Termination and Decidability}
 \label{sec:proofs-decide}
 
-We replace the prior asymptotic-complexity claims with the
-\emph{bounded-iteration metatheory} delivered in M13. The earlier
-$O(n^k \cdot |W|)$ grounding bound and $O(n^{10})$ overall
-``in $\mathsf{P}$'' corollary are not honest descriptions of what
-the formalization proves: Lean has no cost model, and the actual
-guarantee is that a fixed-point iteration over the supported
-fragment terminates in at most as many steps as there are reachable
-ground atoms.
+The paper states termination and decidability as supported-fragment results.
+The formalization does not prove a full asymptotic cost theorem for Clingo.
+Instead, it proves that the reflected immediate-consequence operator reaches a
+fixed point over a finite atom set, and that membership in that fixed point is
+decidable.
 
 \begin{theorem}[Termination on the Supported Fragment]
 \label{thm:termination}
-For any \mistaber{} snapshot satisfying
-\texttt{Snapshot.supportedFragment} --- the ten-conjunct hypothesis
-collected in M9--M12 covering rule-set finiteness, world-graph
-acyclicity, decidable activation, body-satisfaction stability, and
-inheritance attribution consistency --- the immediate-consequence
-operator on reflected \texttt{holds} reaches its fixed point in at
-most $|\mathit{atoms}|$ iterations.
+For any \mistaber{} snapshot satisfying the supported-fragment checks, the
+immediate-consequence operator on reflected \texttt{holds} reaches its fixed
+point in at most $|\mathit{atoms}|$ iterations.
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
-The Lean target is
-\texttt{Mistaber.Bridge.paper\_sec5\_termination} (ledger:
-\texttt{paper.sec5.termination}). The proof exhibits a strictly
-monotonically increasing sequence of finite reflected-atom sets
-bounded by the snapshot's ground-atom population, and applies the
-generic \emph{bounded-iteration} lemma
-(\texttt{iterateStep} / \texttt{fixpointCandidate}) from
-\texttt{Mistaber.Model.StratifiedFragment}. This is a
-\emph{bounded-iteration witness} on the supported fragment, not an
-asymptotic complexity result; a true ``in $\mathsf{P}$'' theorem
-would require a cost model the formalization deliberately does not
-include.
+Each iteration adds atoms monotonically to a finite reflected atom set. Since no
+iteration removes atoms and the carrier has size $|\mathit{atoms}|$, a strictly
+increasing chain can last at most $|\mathit{atoms}|$ steps before stabilising.
+The supported-fragment checks rule out the constructs that would invalidate this
+finite fixed-point argument: unbounded term generation, recursive aggregates, and
+disjunctive heads.
 \end{proof}
 
 \begin{theorem}[Decidability]
 \label{thm:decidability}
-For any snapshot in \texttt{Snapshot.supportedFragment} and any
-ground atom $P$ in any world $W$, membership of
-$\mathit{holds}(P, W)$ in the bounded fixed point is decidable.
-The Lean form is a genuine \texttt{Decidable} instance, not a meta
-``decidable in principle'' remark.
+For any supported snapshot and any ground atom $P$ in any world $W$, membership
+of $\mathit{holds}(P,W)$ in the bounded fixed point is decidable.
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
-The Lean target is
-\texttt{Mistaber.Bridge.paper\_sec5\_decidability} (ledger:
-\texttt{paper.sec5.decidability}). The proof composes
-\Cref{thm:termination} with pointwise decidability of the
-immediate-consequence step (each conjunct in
-\texttt{supportedFragment} is itself decidable, and the conjunction
-inherits decidability), packaging the result as a
-\texttt{Decidable} instance over the bounded fixed point. No
-features that would compromise decidability appear in the
-supported fragment: no function symbols (preventing infinite
-terms), no recursive aggregates, and no disjunctive heads.
+The bounded fixed point is represented by a finite list of reflected atoms.
+Pointwise equality on reflected atoms is decidable, and the fixed-point
+construction terminates by \Cref{thm:termination}. Therefore membership of any
+query atom is decidable.
 \end{proof}
 
-\begin{corollary}[Bounded-Iteration Witness for the Ground-Fact
-Fragment]
+\begin{corollary}[Bounded-Iteration Witness for the Ground-Fact Fragment]
 \label{cor:complexity}
-The ground-fact fragment's fixpoint is reached in at most
-$|\mathit{atoms}|$ iterations of the immediate-consequence
-operator. This is a bounded-iteration witness, not a
-computational-complexity result; a true asymptotic ``in
-$\mathsf{P}$'' theorem requires a cost model the formalization
-deliberately does not include.
+The ground-fact fragment reaches its fixed point in at most
+$|\mathit{atoms}|$ iterations.
 \end{corollary}
 
-The Lean target is
-\texttt{Mistaber.Bridge.paper\_sec5\_decidability\_\allowbreak polynomial\_ground\_fragment}
-(ledger:
-\texttt{paper.sec5.decidability.polynomial\_ground\_fragment}). The
-M13 successor row replaces the retired ``in $\mathsf{P}$'' corollary
-with a faithful bounded-iteration successor.
+This corollary is deliberately weaker than an asymptotic ``in
+$\mathsf{P}$'' theorem. Establishing a true complexity-class bound would require
+a cost model for rule-body evaluation and input-size measurement; the current
+formal result is the finite-iteration witness above.
 
-\subsection{Semantic Invariants on Inheritance (``Confluence'')}
+\subsection{Semantic Invariants on Inheritance}
 \label{sec:proofs-confluence}
 
-The original \emph{Confluence} theorem
-(``any two derivation orders reach the same holds-set'') is a
-solver-evaluation-order claim, not what the formalization proves.
-That row is retired (ledger \texttt{paper.sec5.confluence}, status
-\texttt{refuted}); in its place we prove three semantic invariants
-on inheritance, each axiom-free in Lean.
+The informal term ``confluence'' can suggest a claim about solver evaluation
+order. The formalized result is more precise: inheritance satisfies three
+semantic invariants that together rule out the practical inconsistencies the
+informal claim was meant to exclude.
 
-\begin{theorem}[Inheritance Semantic Invariants — Three-Successor
-Family]
+\begin{theorem}[Inheritance Semantic Invariants]
 \label{thm:confluence}
-For every snapshot, the reflected \texttt{holds} relation satisfies:
+For every supported snapshot, the reflected \texttt{holds} relation satisfies:
 \begin{enumerate}[label=(\roman*)]
-  \item \textbf{Path-insensitive inheritance.} If
-    $\mathit{holds}(P, W_{\mathit{child}})$ is reached via two
-    distinct accessibility paths through ancestors $W_1$ and $W_2$,
-    the resulting reflected atom is identical
-    (Lean: \verb|Mistaber.Bridge.paper_sec5_confluence_path_insensitive_inheritance|).
-  \item \textbf{No duplicate reflected holds.} For each scenario,
-    the reflected \texttt{holds} multiset contains at most one
-    occurrence of each atom-world pair
-    (Lean: \verb|Mistaber.Bridge.paper_sec5_confluence_no_duplicate_reflected_holds|).
-  \item \textbf{World-local consistency under safek honesty.} Within
-    a single world, no atom and its negation can both be derived
-    once the safek-honesty obligation is discharged
-    (Lean: \verb|Mistaber.Bridge.paper_sec5_confluence_world_local_consistency|).
+  \item \textbf{Path-insensitive inheritance:} if the same proposition reaches a
+        child world along multiple accessibility paths, the reflected atom is
+        identical;
+  \item \textbf{No duplicate reflected holds:} each scenario contains at most
+        one reflected \texttt{holds} atom for a given proposition/world pair;
+  \item \textbf{World-local consistency:} once safek honesty is enforced, a
+        single world cannot contain both an atom and its contradiction.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
-All three are proved in M10. (i) follows from the join behaviour of
-the reflected \texttt{holds} insertion and the idempotence of
-inheritance under \texttt{accessible\_transitive}; the multiset that
-the inheritance step produces does not depend on path order because
-duplicate insertions are suppressed by the same mechanism that
-underpins (ii). (iii) takes two further hypotheses (safek honesty
-plus the supported-fragment hypothesis) and shows that an atom and
-its negation cannot co-occupy a single world without violating
-safek honesty. Each statement is what the formalization actually
-proves; the union of the three covers the practical content the
-retired composite was intended to express, without overstating the
-solver-evaluation-order guarantee.
+Path-insensitivity follows from the fact that inheritance inserts the same
+proposition/world atom regardless of which ancestor path supplied the evidence.
+Duplicate suppression is a finite-list invariant on the reflected scenario
+surface. World-local consistency uses the safek-honesty check: if an unresolved
+doubt forbids permission, the reflected state cannot simultaneously carry the
+permission atom in that world.
 \end{proof}
 
 \begin{corollary}[Leaf World Determinacy]
 \label{cor:leaf-determinacy}
-For any leaf world $W$ (i.e., no world $W'$ satisfies
-$\mathit{accessible}(W', W)$) and ground proposition $P$, exactly
-one of the following holds:
-(1) $\mathit{holds}(P, W)$ is derivable, or
-(2) $\mathit{holds}(P, W)$ is not derivable.
+For any leaf world $W$ and ground proposition $P$, membership of
+$\mathit{holds}(P,W)$ is answerable in the supported fragment, and contradictory
+answers cannot coexist in $W$.
 \end{corollary}
-
-This corollary follows from \Cref{thm:confluence}~(ii) and~(iii): no
-duplicate reflected holds gives ``at most one,'' world-local
-consistency rules out the simultaneous-negation case, and decidable
-membership in the bounded fixed point gives ``at least the
-question is answerable.'' It ensures that practical queries in
-specific halachic traditions (e.g., \texttt{ashk\_mb} for
-Ashkenazi-Mishnah Berurah rulings) yield definite answers.
 
 \subsection{Provenance Preservation: Dual-Field Attribution}
 \label{sec:proofs-provenance}
 
-A distinguishing feature of \mistaber{} is its commitment to
-\emph{provenance}: every derived ruling maintains a complete chain of
-halachic sources (\emph{makor}) tracing back to primary texts. The
-original monolithic statement (``every derived $\mathit{holds}(P, W)$
-has a complete makor chain'') was retired because it conflated three
-distinct attribution carriers under one informal claim
-(ledger \texttt{paper.sec5.provenance}, status \texttt{refuted}). The
-M12 dual-field schema --- where every reflected
-\texttt{holds\_via\_rule} atom carries both an \emph{immediate} rule
-$R_{\mathit{imm}}$ (the rule that fired in the world where the atom
-landed, often the inheritance rule) and a \emph{source} rule
-$R_{\mathit{src}}$ (the original assertion-layer rule in some
-ancestor) --- replaces it with a precise pair of theorems.
+Provenance is represented with two rule fields on every reflected inherited
+atom. The \emph{immediate rule} is the rule that fired in the world where the
+atom lands, while the \emph{source rule} is the original assertion or
+endorsement rule whose source citation explains the atom. The two fields agree
+for first-hop atoms and may diverge along inheritance chains.
 
 \begin{theorem}[Provenance --- Dual-Field Attribution]
 \label{thm:provenance}
-For every reflected \texttt{holds\_via\_rule}-attributed atom on a
-snapshot satisfying the
-\texttt{inheritanceRuleAttributionConsistent} decidable hypothesis,
-the inheritance step preserves both attribution fields:
+For every reflected inherited atom satisfying the attribution-consistency
+check:
 \begin{enumerate}[label=(\roman*)]
-  \item \textbf{Immediate-rule soundness.} The immediate rule
-    $R_{\mathit{imm}}$ is itself a witness for the head atom in the
-    landing world (Lean:
-    \verb|Mistaber.Bridge.paper_sec5_provenance_inheritance_immediate_rule_sound|;
-    ledger:
-    \texttt{paper.sec5.provenance.\allowbreak inheritance\_immediate\_rule\_sound}).
-  \item \textbf{Source-rule preservation.} The source rule
-    $R_{\mathit{src}}$ recorded on the inherited atom equals the
-    source rule recorded on the parent atom; the inheritance step
-    transports the source-rule field unchanged (Lean:
-    \verb|Mistaber.Bridge.paper_sec5_provenance_inheritance_source_rule_preserved|;
-    ledger:
-    \texttt{paper.sec5.provenance.\allowbreak inheritance\_source\_rule\_preserved}).
+  \item the immediate rule is a valid witness for the local inheritance step;
+  \item the source rule is preserved from the parent atom to the inherited atom.
 \end{enumerate}
-The thin-composition theorem
-\texttt{paper\_sec5\_provenance\_\allowbreak inheritance\_preserves\_rule\_source\_chain}
-(ledger:
-\texttt{paper.sec5.provenance.\allowbreak inheritance\_preserves\_rule\_source\_chain})
-combines (i) and (ii) into the original informal ``rule source chain
-preserved by inheritance'' guarantee, but in the precise form the
-dual-field schema makes provable.
+Together these imply that inherited conclusions retain both their local
+inheritance justification and their source-chain origin.
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
-Both sub-claims are M12 thin compositions over earlier bridge
-lemmas. (i) recovers the immediate rule from the inheritance-rule
-attribution recorded on the landing atom and shows it satisfies the
-\texttt{active\_in\_world}, \texttt{scope}, \texttt{head\_matches},
-and \texttt{body\_satisfied\_supported} predicates in the landing
-world. (ii) is a one-step structural lemma on the dual-field
-\texttt{RHoldsViaAtom} schema: the inheritance rule does not
-overwrite the source-rule field. The companion derivation-side
-theorem
-\texttt{paper.sec5.provenance.\allowbreak derivation\_source\_chain\_complete}
-(M11 Phase 11B.0) handles the corresponding chain on the
-derives layer. The two together discharge the retired informal
-``provenance completeness'' theorem in the dual-field form the
-runtime actually realises.
+Immediate-rule soundness follows from the reflected rule witness attached to the
+landing atom: the rule is scoped to the landing world, active there, and its head
+matches the atom. Source-rule preservation is structural: the inheritance rule
+propagates the source-rule field from the parent atom unchanged. The result is a
+rule-level provenance chain that records both the current step and the original
+source-bearing rule.
 \end{proof}
 
 \medskip
+\Needspace{17\baselineskip}
 
-The provenance extraction mechanism provides programmatic access to
-source chains. Listing~\ref{lst:explain} illustrates the conceptual
-structure of the extraction (the actual implementation walks the
-dual-field schema rather than the simplified single-field chain
-shown here):
+The provenance extraction mechanism exposes the same two-field structure. The
+following pseudocode shows the conceptual shape; the implementation carries both
+fields explicitly on the reflected atom.
 
 \begin{lstlisting}[
-  caption={Conceptual provenance extraction (pseudocode; the runtime
-  carries both an immediate and a source rule on every attributed
-  atom)},
+  caption={Conceptual provenance extraction with immediate and source rules},
   label={lst:explain},
   language=Prolog,
   basicstyle=\ttfamily\small,
   frame=single
 ]
-% Provenance chain construction (single-field gloss)
 explain(holds(P, W), Chain) :-
-    asserts(W, P),
-    rule(R), scope(R, W),
-    makor(R, Source),
-    Chain = [local(W, R, Source)].
+    holds_via_rule(Origin, P, W, ImmediateRule, SourceRule),
+    makor(SourceRule, Source),
+    Chain = [step(W, ImmediateRule), source(SourceRule, Source)].
 
 explain(holds(P, W_child), Chain) :-
     accessible(W_child, W_parent),
-    not overridden(P, W_child),
+    holds_via_rule(inherited(W_parent), P, W_child, ImmediateRule, SourceRule),
     explain(holds(P, W_parent), ParentChain),
-    Chain = [inherited(W_child, W_parent) | ParentChain].
+    Chain = [step(W_child, ImmediateRule), source(SourceRule) | ParentChain].
 \end{lstlisting}
 
-\begin{example}[Provenance for beef+milk in ashk\_mb]
+\begin{example}[Provenance for beef+milk in \texttt{ashk\_mb}]
 \label{ex:provenance-chain}
-Consider querying the prohibition on eating a beef-milk mixture in the
-Ashkenazi Mishnah Berurah tradition. The dual-field provenance chain
-records both the immediate rule (the inheritance step that lands the
-atom in \texttt{ashk\_mb}) and the source rule (the original
-Mechaber-layer assertion):
-\begin{align*}
-&\mathit{holds\_via\_rule}(\mathit{ashk\_mb},\,
-   \mathit{issur}(\mathit{achiila}, M, \mathit{d\_oraita}),\,
-   R_{\mathit{imm}},\, R_{\mathit{src}},\, \mathit{kind}) \\
-&\quad R_{\mathit{src}} = r\_bb\_beheima\_achiila \\
-&\quad\leftarrow \mathit{makor}(r\_bb\_beheima\_achiila,
-   \mathit{sa}(\text{``yd:87:1''})) \\
-&\quad\leftarrow \mathit{madrega}(r\_bb\_beheima\_achiila,
-   \mathit{d\_oraita})
-\end{align*}
-The system reports: the prohibition is d'oraita (Biblical), with
-source rule \texttt{r\_bb\_beheima\_achiila} sourced to Shulchan
-Aruch Yoreh Deah 87:1 in the Mechaber world, transported to
-\texttt{ashk\_mb} by the inheritance step recorded as the immediate
-rule.
+Querying a beef-milk mixture in the Ashkenazi Mishnah Berurah world records an
+immediate inheritance step into \texttt{ashk\_mb} and a source rule from the
+Mechaber layer. The source rule cites Shulchan Aruch Yoreh Deah 87:1 and carries
+the Biblical prohibition level. Thus the answer reports both the local
+inheritance path and the source-bearing rule that explains the ruling.
 \end{example}
 
-Provenance completeness serves multiple functions: it enables scholarly
-verification of encoded rulings, supports pedagogical exploration of halachic
-reasoning, and ensures that the system's outputs can be traced to authoritative
-sources rather than opaque computational processes.
-
-\subsection{Audit Correspondence Table}
+\subsection{Formalization Correspondence}
 \label{sec:proofs-audit}
 
-\Cref{tab:audit-correspondence} maps every theorem and corollary in
-this section to its corresponding ledger row(s) and Lean target(s),
-including the four paper-facing rows that were retired during the
-audit and the successor sub-claims that replaced them. The strict
-``zero-axiom'' contract (every \texttt{proved} row carries an empty
-transitive-axiom set, verified by \texttt{lake exe MistaberAudit})
-is enforced by the Python consolidator in
-\texttt{tools/lean\_audit/generate\_report.py}.
+\Cref{tab:audit-correspondence} summarises how the prose theorems in this
+section correspond to the machine-checked theorem family. The table omits
+internal symbol names; the repository audit report contains the exact Lean
+declaration names and dependency checks.
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
-\caption{Audit correspondence between paper-facing claims, ledger
-rows, and Lean targets. ``Retired'' rows are listed for transparency;
-each is succeeded by one or more proved sub-claims listed
-immediately below it.}
+\caption{Publication-facing correspondence between paper claims and formal
+support. Superseded composites are shown only to explain why the paper now
+states successor families.}
 \label{tab:audit-correspondence}
-\footnotesize
-\begin{tabular}{@{}p{3.0cm}p{4.0cm}p{5.6cm}p{1.2cm}@{}}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}Yp{1.8cm}@{}}
 \toprule
-\textbf{Paper claim} & \textbf{Ledger row} & \textbf{Lean target} & \textbf{Status} \\
+\textbf{Paper claim} & \textbf{Formal support} & \textbf{Result} \\
 \midrule
-\Cref{thm:soundness} (composite) &
-\texttt{paper.sec5.soundness} &
---- (retired; succeeded by (a)--(c) below) &
-retired \\
-\quad (retired form) &
-\texttt{paper.sec5.\allowbreak soundness.\allowbreak holds\_traces\_to\_assertion} &
---- (retired; informal form too strong) &
-retired \\
-\quad (a) holds traces to assertion-or-endorsement &
-\texttt{paper.sec5.\allowbreak soundness.\allowbreak holds\_traces\_to\_\allowbreak assertion\_or\_endorsement} &
-\texttt{Mistaber.Model.KripkeLayer.\allowbreak holds\_traces\_to\_\allowbreak assertion\_or\_endorsement} &
+Soundness & Three successors: holds traces to assertion or endorsement;
+derivations witness active rules; reflected scenarios are sound. & proved \\
+Completeness & Runtime-pinned completeness over the supported reflected
+fragment. & proved \\
+Termination & Bounded fixed-point iteration over a finite reflected atom set. &
 proved \\
-\quad (b) derives has active rule &
-\texttt{paper.sec5.\allowbreak soundness.\allowbreak derives\_has\_active\_rule} &
-\texttt{Mistaber.Bridge.\allowbreak paper\_derives\_has\_active\_rule} &
-proved \\
-\quad (c) reflected scenarios soundness &
-\texttt{paper.sec5.\allowbreak soundness\_\allowbreak reflected\_scenarios} &
-\texttt{Mistaber.Bridge.\allowbreak reflected\_scenarios\_\allowbreak soundness} &
-proved \\
+Decidability & Decidable membership in the bounded fixed point. & proved \\
+Iteration bound & Finite-iteration witness for the ground-fact
+fragment. & proved \\
+Inheritance & Path-insensitive inheritance, no duplicate reflected
+holds, and world-local consistency. & proved \\
+Provenance & Immediate-rule soundness, source-rule preservation, and
+derivation-side source-chain completeness. & proved \\
 \midrule
-\Cref{thm:completeness} &
-\texttt{paper.sec5.\allowbreak completeness} &
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_completeness} &
-proved \\
-\midrule
-\Cref{thm:termination} &
-\texttt{paper.sec5.\allowbreak termination} &
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_termination} &
-proved \\
-\Cref{thm:decidability} &
-\texttt{paper.sec5.\allowbreak decidability} &
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_decidability} &
-proved \\
-\Cref{cor:complexity} (bounded-iteration successor) &
-\texttt{paper.sec5.\allowbreak decidability.\allowbreak polynomial\_ground\_fragment} &
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_decidability\_\allowbreak polynomial\_ground\_fragment} &
-proved \\
-\midrule
-\Cref{thm:confluence} (composite) &
-\texttt{paper.sec5.confluence} &
---- (retired; succeeded by (i)--(iii) below) &
-retired \\
-\quad (i) path-insensitive inheritance &
-\texttt{paper.sec5.\allowbreak confluence.\allowbreak path\_insensitive\_\allowbreak inheritance} &
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_confluence\_\allowbreak path\_insensitive\_\allowbreak inheritance} &
-proved \\
-\quad (ii) no duplicate reflected holds &
-\texttt{paper.sec5.\allowbreak confluence.\allowbreak no\_duplicate\_\allowbreak reflected\_holds} &
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_confluence\_\allowbreak no\_duplicate\_\allowbreak reflected\_holds} &
-proved \\
-\quad (iii) world-local consistency &
-\texttt{paper.sec5.\allowbreak confluence.\allowbreak world\_local\_consistency} &
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_confluence\_\allowbreak world\_local\_consistency} &
-proved \\
-\midrule
-\Cref{thm:provenance} (composite) &
-\texttt{paper.sec5.provenance} &
---- (retired; succeeded by (i)--(ii) below + thin composition) &
-retired \\
-\quad (i) immediate-rule soundness &
-\texttt{paper.sec5.\allowbreak provenance.\allowbreak inheritance\_\allowbreak immediate\_rule\_sound} &
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_provenance\_\allowbreak inheritance\_\allowbreak immediate\_rule\_sound} &
-proved \\
-\quad (ii) source-rule preservation &
-\texttt{paper.sec5.\allowbreak provenance.\allowbreak inheritance\_\allowbreak source\_rule\_preserved} &
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_provenance\_\allowbreak inheritance\_\allowbreak source\_rule\_preserved} &
-proved \\
-\quad thin composition &
-\texttt{paper.sec5.\allowbreak provenance.\allowbreak inheritance\_\allowbreak preserves\_\allowbreak rule\_source\_chain} &
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_provenance\_\allowbreak inheritance\_\allowbreak preserves\_\allowbreak rule\_source\_chain} &
-proved \\
-\quad derivation source-chain complete &
-\texttt{paper.sec5.\allowbreak provenance.\allowbreak derivation\_\allowbreak source\_chain\_complete} &
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_provenance\_\allowbreak derivation\_\allowbreak source\_chain\_complete} &
-proved \\
+Soundness composite & Superseded by the three soundness
+successors above. & superseded \\
+Assertion-only trace & Superseded by assertion-or-endorsement
+tracing. & superseded \\
+Confluence wording & Superseded by the three inheritance invariants
+above. & superseded \\
+Provenance composite & Superseded by the dual-field attribution
+family above. & superseded \\
 \bottomrule
-\end{tabular}
-\end{table*}
+\end{tabularx}
+\end{table}
 
-The four \texttt{retired} rows are kept in the ledger with explicit
-\texttt{repair\_note} pointers to their successors, so the audit
-trail of why each composite was split is permanent and recoverable.
-The proofs presented in this section establish the core guarantees
-that make \mistaber{} suitable for halachic reasoning under the
-honest qualifications each guarantee carries.
+The theorem family above is the paper-level view of the formalization: every
+proved claim is axiom-free in the Lean kernel, while superseded composites remain
+only as historical context for why the final paper states the more precise
+successor forms.

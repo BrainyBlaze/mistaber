@@ -5,7 +5,7 @@ This appendix provides detailed proofs for the structural and
 metatheoretic properties of the world graph and the bounded-iteration
 fixpoint analysis stated in \Cref{sec:proofs}. The world-graph proofs
 are enumerative and self-contained; the
-termination/decidability proofs are pointers into the M13 supported-fragment
+termination/decidability proofs are pointers into the supported-fragment
 metatheory and replace the prior asymptotic-complexity arguments
 (which were not honest descriptions of what the formalization
 proves).
@@ -87,7 +87,7 @@ Every path in $\mathcal{G}$ has length at most
 $\max_{w \in W} \ell(w) = 2$.
 \end{corollary}
 
-\subsection{Termination and Decidability — Pointer to M13 Supported-Fragment Metatheory}
+\subsection{Termination and Decidability --- Supported-Fragment Metatheory}
 \label{app:proofs-complexity}
 
 The original draft of this section gave asymptotic
@@ -98,7 +98,7 @@ Lean has no cost model, the maximum predicate arity in the live
 ontology is~$k = 6$ (one arity-6 predicate plus nine arity-5
 predicates), and the actual guarantee is a \emph{bounded-iteration
 witness} on the supported fragment, not an asymptotic complexity
-bound. This appendix reflects the M13 metatheory that replaces those
+bound. This appendix reflects the supported-fragment metatheory that replaces those
 prior arguments.
 
 \begin{lemma}[Bounded-Iteration Termination of the
@@ -113,12 +113,10 @@ snapshot.
 \end{lemma}
 
 \begin{proof}
-The Lean target is
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_termination} (ledger:
-\texttt{paper.sec5.termination}). The supported-fragment hypothesis
-is the ten-conjunct property collected in M9--M12 covering rule-set
-finiteness, world-graph acyclicity, decidable activation, body-
-satisfaction stability, and inheritance attribution consistency.
+The supported-fragment hypothesis collects the runtime and reflection checks
+needed by the fixed-point proof: rule-set finiteness, world-graph acyclicity,
+decidable activation, body-satisfaction stability, and inheritance attribution
+consistency.
 On any snapshot satisfying the conjunction, the immediate-consequence
 operator on reflected \texttt{holds} produces a strictly monotone
 sequence of finite reflected-atom subsets of the snapshot's
@@ -142,10 +140,7 @@ $\mathit{holds}(P, W)$ in the bounded fixed point produced by
 \end{lemma}
 
 \begin{proof}
-The Lean target is
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_decidability} (ledger:
-\texttt{paper.sec5.decidability}). The proof composes
-\Cref{lem:grounding} with pointwise decidability of the
+The proof composes \Cref{lem:grounding} with pointwise decidability of the
 immediate-consequence step: each conjunct in the supported-fragment
 hypothesis is itself decidable, the conjunction inherits
 decidability, and finite-set membership is trivially decidable.
@@ -169,12 +164,8 @@ cost model the formalization deliberately does not include.
 \end{theorem}
 
 \begin{proof}
-The Lean target is
-\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_decidability\_\allowbreak polynomial\_ground\_fragment}
-(ledger:
-\texttt{paper.sec5.decidability.\allowbreak polynomial\_ground\_fragment}).
-The proof is the M13 Phase~13C successor row: it is a faithful
-bounded-iteration restatement of what the prior ``in $\mathsf{P}$''
+The proof is a faithful bounded-iteration restatement of what the prior
+``in $\mathsf{P}$''
 corollary intended, dropping the cost-model claim that Lean cannot
 discharge. The witness composes \Cref{lem:grounding,lem:solving}
 restricted to the ground-fact fragment and packages the iteration

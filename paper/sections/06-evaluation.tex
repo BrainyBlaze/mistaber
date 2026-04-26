@@ -27,7 +27,7 @@ The encoded corpus includes:
           Mechaber's and Rema's foundational basar-bechalav rulings
     \item \textbf{Worlds:} Nine Kripke worlds representing major decisor
           positions (base, mechaber, rema, gra, ashk\_mb, ashk\_ah,
-          sefardi\_yo, plus the M9/M11 acharonim worlds bach and
+          sefardi\_yo, plus the specialized acharonim worlds bach and
           minhag\_ashk\_fish\_dairy)
     \item \textbf{Commentators:} Two major Acharonim---Shach and Taz---whose
           interpretations are modeled as epistemic overlays
@@ -37,11 +37,9 @@ The encoded corpus includes:
 We employ a comprehensive test suite to validate encoding correctness and
 cross-world consistency. Each test case specifies a scenario (food items, mixtures,
 world context) and expected normative status, derived from our encoding of primary
-sources. The test suite is organised across three trees --- the Lean audit
-suite (\texttt{lake exe MistaberAudit} plus Python consolidator), the
-Python integration tests (\texttt{tests/}), and the per-seif corpus
-scenario tests (\texttt{mistaber/corpus/yoreh\_deah/.../tests/}) ---
-all of which are required to pass for the M14 audit freeze.
+sources. The test suite is organised across three trees: the formal audit
+suite, the Python integration tests, and the per-seif corpus scenario tests,
+all of which are required to pass for the current release.
 
 \textbf{Note:} This is \emph{internal consistency validation}---tests verify that our
 encoding produces results matching our interpretation of the sources. External
@@ -50,15 +48,12 @@ validation (e.g., blind expert review) is planned for future work.
 The qualitative coverage of the test suite spans every encoded world,
 both commentators, and every encoded seif; exact scenario counts are
 not pinned in the paper because they are a moving target as the
-corpus grows. The reproducible run is
-\texttt{python3 -m tools.lean\_audit.generate\_report --strict} for
-the audit-ledger gate plus \texttt{pytest} for the Python and corpus
-trees.
+corpus grows. Reproducibility is provided by the formal audit gate and the
+Python test suite.
 
 \paragraph{Encoding Status by Se'if}
 Table~\ref{tab:encoding-status} details the seifim of Yoreh De'ah 87
-that have been encoded and archived under
-\texttt{mistaber/corpus/yoreh\_deah/siman\_87/}. Each archived seif
+that have been encoded and archived in the corpus tree. Each archived seif
 includes a corpus report, encoding decisions YAML, validation report,
 review package, and pytest scenario suite (per the five-phase
 encoding pipeline documented in
@@ -69,7 +64,7 @@ are tracked as future work
 \begin{table}[htbp]
 \centering
 \caption{Encoding status for the YD 87 seifim archived in the
-\texttt{corpus/} tree at the time of M14 audit freeze.}
+\texttt{corpus/} tree at the time of the current release.}
 \label{tab:encoding-status}
 \begin{tabular}{ccc}
 \toprule
@@ -87,8 +82,7 @@ are tracked as future work
 The \mistaber{} ontology provides the formal vocabulary for encoding
 halachic concepts. The predicate registry --- auto-generated from the
 \texttt{@declare} / \texttt{@sort} / \texttt{@enum} directives in the
-\texttt{.hll} sources and emitted to
-\texttt{mistaber/dsl/vocabulary/base.yaml} --- captures
+\texttt{.hll} sources --- captures
 domain-specific concepts including mixture types, cooking methods,
 nullification ratios, and prohibition statuses, alongside their
 sort signatures and CWA/OWA classifications. The sort hierarchy
@@ -99,8 +93,8 @@ types (\textit{meat}, \textit{dairy}, \textit{pareve}), mixture
 modes (\textit{cooking}, \textit{soaking}, \textit{salting}), and
 taste-transfer mechanisms. Because the registry grows as new seifim
 are encoded, exact counts are not pinned in the paper; the live
-counts at the time of an audit freeze are reproducible by inspecting
-\texttt{base.yaml} directly. \Cref{app:predicates} presents a
+counts at the time of a release are reproducible from the generated
+vocabulary registry. \Cref{app:predicates} presents a
 representative subset of predicates organised by functional category
 for readability.
 
@@ -120,6 +114,7 @@ The most fundamental case involves cooking domesticated animal meat (\textit{beh
 with milk (\textit{chalav})---the paradigmatic \textit{basar b'chalav} prohibition.
 We query: \emph{Is a mixture of beef and milk permitted for eating?}
 
+\Needspace{10\baselineskip}
 \begin{lstlisting}[language=ASP, caption={Query scenario for beheima + chalav}]
 is_food(beef_portion).  is_food(cow_milk).
 food_type(beef_portion, beheima).
@@ -164,6 +159,7 @@ minhag\_ashk\_fish\_dairy  & assur & d\_oraita \\
 Fish (\textit{dag}) with dairy presents the key machloket demonstrating cross-authority
 disagreement. We query: \emph{Is a mixture of salmon and cream permitted?}
 
+\Needspace{10\baselineskip}
 \begin{lstlisting}[language=ASP, caption={Query scenario for dag + chalav}]
 is_food(salmon_fillet).  is_food(cream).
 food_type(salmon_fillet, dag).
@@ -179,6 +175,7 @@ The Mechaber (YD 87:3) rules that fish cooked with dairy is forbidden due to
 overrides this ruling, asserting a \textit{heter} (permission). This override blocks
 inheritance of the Mechaber's prohibition into Ashkenazi worlds.
 
+\Needspace{6\baselineskip}
 The system correctly derives:
 \begin{itemize}
     \item \texttt{holds(issur(achiila, fish\_dairy\_mix, sakana), mechaber)}
@@ -195,21 +192,22 @@ inherits the prohibition from its Mechaber ancestor. The system enables querying
 \centering
 \caption{Dag + Chalav: Machloket across traditions}
 \label{tab:case2-results}
-\begin{tabular}{lll}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.1cm}p{1.4cm}Y@{}}
 \toprule
 \textbf{World} & \textbf{Status} & \textbf{Rationale} \\
 \midrule
-base                      & mutar  & no prohibition at base level \\
-mechaber                  & assur  & sakana (health danger) \\
-rema                      & mutar  & override (no sakana concern) \\
-gra                       & mutar  & follows Rema \\
-ashk\_mb                  & mutar  & inherited from Rema \\
-ashk\_ah                  & mutar  & inherited from Rema/Gra \\
-sefardi\_yo               & assur  & inherited from Mechaber \\
-bach                      & assur  & inherited from Mechaber (machmir) \\
-minhag\_ashk\_fish\_dairy & assur  & inherited from Mechaber (machmir) \\
+Base                      & mutar  & no prohibition at base level \\
+Mechaber                  & assur  & sakana (health danger) \\
+Rema                      & mutar  & override (no sakana concern) \\
+Gra                       & mutar  & follows Rema \\
+Ashkenazi MB              & mutar  & inherited from Rema \\
+Ashkenazi AH              & mutar  & inherited from Rema/Gra \\
+Sefardi YO                & assur  & inherited from Mechaber \\
+Bach                      & assur  & inherited from Mechaber (machmir) \\
+Fish-dairy minhag         & assur  & inherited from Mechaber (machmir) \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \paragraph{Case Study 3: Safek Resolution}
@@ -218,6 +216,7 @@ Consider a scenario with uncertain provenance: a packaged food item with an uncl
 dairy ingredient. The ingredient might be actual milk or might be a pareve substitute.
 This generates a \textit{safek}---is the mixture prohibited?
 
+\Needspace{10\baselineskip}
 \begin{lstlisting}[language=ASP, caption={Safek scenario with uncertain ingredient}]
 is_food(meat_dish).  is_food(unknown_white).
 food_type(meat_dish, beheima).
@@ -237,6 +236,7 @@ Had the meat been poultry (\textit{of})---where the prohibition is only d'rabana
 safek would resolve leniently (\textit{l'kula}), permitting consumption.
 
 The system correctly encodes this asymmetry:
+\Needspace{10\baselineskip}
 \begin{lstlisting}[language=ASP, caption={Safek resolution rules}]
 resolved_status(W, Act, F, assur) :-
     safek(issur, W, Act, F, Ctx),
@@ -272,6 +272,7 @@ The Shach (Sifsei Kohen) adds a condition to the Mechaber's fish-dairy prohibiti
 the \textit{sakana} applies only when fish and dairy are \emph{cooked together},
 not when consumed cold or merely in sequence.
 
+\Needspace{8\baselineskip}
 \begin{lstlisting}[language=ASP, caption={Shach interpretation on dag + chalav}]
 % Shach adds condition: sakana only when cooked together
 adds_condition(shach, r_bb_dag_sakana, cooked_together).
@@ -302,6 +303,7 @@ Cold lox + cream cheese & assur (sakana) & mutar (cold) & mutar \\
 \bottomrule
 \end{tabular}
 \end{table}
+\FloatBarrier
 
 \paragraph{Performance Characteristics}
 
@@ -314,13 +316,12 @@ manifest, or scenario-set definition. Reporting plausible-looking
 unverifiable numbers would mislead readers about what the
 formalization guarantees.
 
-What \emph{is} formalized about runtime cost is the
-\emph{bounded-iteration} metatheory of \Cref{thm:termination,thm:decidability,cor:complexity}:
-on any snapshot in \texttt{Snapshot.supportedFragment}, the
+What \emph{is} formalized about runtime cost is the bounded-iteration
+metatheory of \Cref{thm:termination,thm:decidability,cor:complexity}: on any
+supported snapshot, the
 immediate-consequence operator on reflected \texttt{holds} reaches
 its fixed point in at most $|\mathit{atoms}|$ iterations, and
-membership of a query atom in the bounded fixed point is
-\texttt{Decidable}. Practical Clingo grounding-and-solving
+membership of a query atom in the bounded fixed point is decidable. Practical Clingo grounding-and-solving
 performance on the four encoded seifim is interactive on commodity
 hardware (queries return in well under a second in routine use), but
 quantifying that with a reproducible benchmark harness is left for

@@ -108,13 +108,14 @@ are extracted from stable model atoms.
 
 \begin{definition}[Ontology Domains]
 \begin{itemize}
-  \item \textbf{Physical Domain}: Substances, vessels, mixtures, temperatures
-  \item \textbf{Normative Domain}: Rules, worlds, statuses, levels, sources
-  \item \textbf{Classification Domain}: Categories, hierarchies, relationships
+  \item \textbf{Physical}: substances, vessels, mixtures, temperatures
+  \item \textbf{Normative}: rules, worlds, statuses, levels, sources
+  \item \textbf{Classification}: categories, hierarchies, relationships
 \end{itemize}
 \end{definition}
 
-\begin{figure}[htbp]
+\FloatBarrier
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[
     % Venn diagram circles with transparency
@@ -161,12 +162,12 @@ are extracted from stable model atoms.
 \caption{The three ontology domains as a Venn diagram showing interactions. Predicates span domains: \texttt{issur} connects physical substances to normative statuses.}
 \label{fig:ontology-domains}
 \end{figure}
+\FloatBarrier
 
 \paragraph{Sort Hierarchy}
 The ontology defines a layered sort hierarchy with subsumption
-relationships. The complete sort registry is enumerated in
-\texttt{mistaber/dsl/vocabulary/base.yaml}; the food-category fragment
-below is illustrative:
+relationships. The complete registry is generated from the ontology
+sources; the food-category fragment below is illustrative:
 
 \begin{lstlisting}[language=ASP, caption={Food category hierarchy}]
 food_category(maakhal).  % General food
@@ -186,9 +187,8 @@ The \texttt{subcategory\_of/2} predicate provides transitive closure.
 \paragraph{Predicate Registry}
 The ontology defines a registry of several hundred predicates across
 the three domains; \Cref{tab:predicates} summarises a representative
-breakdown by functional category. The authoritative registry is
-\texttt{mistaber/dsl/vocabulary/base.yaml}, auto-generated from the
-\texttt{@declare} / \texttt{@sort} / \texttt{@enum} directives in the
+breakdown by functional category. The authoritative registry is generated
+from the \texttt{@declare} / \texttt{@sort} / \texttt{@enum} directives in the
 \texttt{.hll} sources, and \Cref{app:predicates} lists a curated
 subset organised by functional category. Each predicate is classified
 as CWA or OWA:
@@ -209,8 +209,8 @@ unknown.
 \begin{table}[htbp]
 \centering
 \caption{Representative predicate-category breakdown (illustrative
-subset; see \Cref{app:predicates} for the curated list and
-\texttt{mistaber/dsl/vocabulary/base.yaml} for the live registry).}
+subset; see \Cref{app:predicates} for the curated list and the generated
+registry for the live vocabulary).}
 \label{tab:predicates}
 \begin{tabular}{@{}llr@{}}
 \toprule
@@ -252,7 +252,7 @@ asserts(mechaber, issur(achiila, M, d_oraita)) :-
 \begin{itemize}
   \item \texttt{@world(id)}: Declares a possible world (authority)
   \item \texttt{@rule(id)}: Names a rule with mandatory metadata
-  \item \texttt{@makor([sources])}: Source citations as typed list, e.g., \texttt{sa("yd:87:1")}
+  \item \texttt{@makor([...])}: Typed source citations, such as Shulchan Aruch locations
   \item \texttt{@madrega(level)}: Normative level (d\_oraita, d\_rabanan, minhag, chumra)
 \end{itemize}
 
@@ -477,7 +477,7 @@ attribution at the assertion and endorsement layers. The two fields
 agree at the point of original assertion ($R_{\mathit{imm}} =
 R_{\mathit{src}}$) and may diverge along inheritance chains; both are
 preserved by the inheritance step. This dual-field schema is the
-runtime mechanism behind the M12 provenance theorems
+runtime mechanism behind the dual-field provenance theorems
 (\Cref{sec:proofs-provenance}).
 
 \subsection{Interpretation Layer}
@@ -568,6 +568,7 @@ a \emph{safek calculus} operating under Open World Assumption semantics.
 \paragraph{The safek/5 Predicate}
 We represent doubt with a five-argument predicate capturing the uncertainty's full context:
 
+\Needspace{11\baselineskip}
 \begin{lstlisting}[language=ASP, caption={Safek predicate signature}]
 safek(Status, World, Action, Food, Context)
 % Status:  forbidden (the doubtful status)
@@ -609,6 +610,7 @@ Gra, Ashk-MB          & l\_chumra & l\_chumra \\
 \end{table}
 The resolution process is illustrated in \Cref{fig:safek-flow}.
 
+\Needspace{16\baselineskip}
 \paragraph{Sfek Sfeika (Double Doubt)}
 When two \emph{independent} doubts apply to a single case, halachic tradition generally
 permits leniency even for Biblical matters. The \texttt{sfek\_sfeika/4} predicate
