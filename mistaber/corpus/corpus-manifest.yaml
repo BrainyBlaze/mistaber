@@ -23,9 +23,9 @@ encoded_seifim:
         description: "Base definitions for basar bechalav categories"
         encoded_date: "2026-01-15"
       seif_1:
-        file: yd_87/seif_1.lp
-        base_file: yd_87/base.lp
-        description: Three Torah prohibitions (bishul, achiila, hanaah) with derech bishul distinction
+        file: "yd_87/seif_1.lp"
+        base_file: "yd_87/base.lp"
+        description: "Three Torah prohibitions (bishul, achiila, hanaah) with derech bishul distinction"
         rules_count: 9
         makor_count: 20
         worlds:
@@ -37,7 +37,7 @@ encoded_seifim:
         tests_passed: 7
         tests_total: 7
         encoded_date: "2026-03-29"
-        session_id: 687d3b39-20f1-487b-afec-b18588f75241
+        session_id: "687d3b39-20f1-487b-afec-b18588f75241"
         key_rulings:
           - "D'oraita triple prohibition: bishul, achiila, hanaah (derech bishul only)"
           - "D'rabanan for non-cooking methods (sheria, kavush, maliach)"
@@ -45,11 +45,11 @@ encoded_seifim:
           - "Default: assume derech bishul when method unspecified"
         machloket: []
         artifacts:
-          - mistaber/corpus/yoreh_deah/siman_87/seif_1/corpus-report.md
-          - mistaber/corpus/yoreh_deah/siman_87/seif_1/encoding-report.md
-          - mistaber/corpus/yoreh_deah/siman_87/seif_1/validation-report.md
-          - mistaber/corpus/yoreh_deah/siman_87/seif_1/review-package.md
-          - mistaber/corpus/yoreh_deah/siman_87/seif_1/encoding-decisions.yaml
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_1/corpus-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_1/encoding-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_1/validation-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_1/review-package.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_1/encoding-decisions.yaml"
       seif_2:
         file: "yd_87/seif_2.lp"
         base_file: "yd_87/base.lp"
@@ -64,10 +64,10 @@ encoded_seifim:
         encoded_date: "2026-04-14"
         session_id: "687d3b39-20f1-487b-afec-b18588f75241"
         key_rulings:
-          - "'gadi' expands to any kosher beheima (cow, sheep, goat)"
-          - "'chalav imo' expands to any chalav (no species-match / no mother-relation)"
-          - "Justified by 'dibber hakatuv bahoveh' — the verse speaks of the common case"
-          - "chaya/of/dag are OUTSIDE d_oraita BB scope (-> 87:3 d_rabanan regime)"
+          - "'גדי' expands to any kosher beheima (cow, sheep, goat)"
+          - "'חלב אמו' expands to any chalav (no species-match / no mother-relation)"
+          - "Justified by 'דבר הכתוב בהווה' — the verse speaks of the common case"
+          - "chaya/of/dag are OUTSIDE d_oraita BB scope (→ 87:3 d_rabanan regime)"
         machloket: []
         encoding_decisions:
           total: 4
@@ -82,8 +82,8 @@ encoded_seifim:
           - "mistaber/corpus/yoreh_deah/siman_87/seif_2/review-package.md"
           - "mistaber/corpus/yoreh_deah/siman_87/seif_2/encoding-decisions.yaml"
       seif_3:
-        file: yd_87/seif_3.lp
-        base_file: yd_87/base.lp
+        file: "yd_87/seif_3.lp"
+        base_file: "yd_87/base.lp"
         description: "Scope of BB: species classification, tamei+tahor, almond-milk maras-ayin"
         rules_count: 32
         worlds:
@@ -96,9 +96,76 @@ encoded_seifim:
         tests_passed: 730
         tests_total: 730
         encoded_date: "2026-04-20"
-        makor_count: 14
         encoding_decisions: 5
         revisions: 3
+        artifacts:
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_3/corpus-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_3/encoding-decisions.yaml"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_3/review-package.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_3/validation-report.md"
+      seif_4:
+        file: "yd_87/seif_4.lp"
+        base_file: "yd_87/base.lp"
+        description: "Chalav Isha and Tamei Mixtures — Mara'it Ayin"
+        rules_count: 6
+        makor_count: 12
+        worlds:
+          - base
+          - mechaber
+          - rema
+          - peri_toar
+          - levush
+          - ashk_ah
+        interpretations:
+          - shach
+          - taz
+        validation_status: passed
+        tests_passed: 18
+        tests_total: 18
+        encoded_date: "2026-04-26"
+        session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+        commit: "717fb36"
+        key_rulings:
+          - "Chalav isha bishul with meat: issur d'rabanan (Mechaber, mara'it ayin)"
+          - "Chalav isha: batel without shiur — mashehu (Mechaber + Peri Toar)"
+          - "Chalav isha bitul: rov required (Levush, Aruch HaShulchan)"
+          - "Chalav temei'ah + meat: issur d'rabanan (Rema, kal vachomer); Taz: heter"
+          - "Of + chalav: heter (Rema); Shach: issur d'rabanan"
+        machloket:
+          - id: isha_chalav_bitul_shiur
+            dispute: levush vs peri_toar
+            levush: rov
+            peri_toar: mashehu
+            ashk_ah_positions:
+              - rov_via_levush
+              - mashehu_via_rema_silence
+          - id: chalav_temei_ah_bishul
+            dispute: rema vs taz
+            rema: issur_d_rabanan
+            taz: heter
+          - id: of_chalav_bishul
+            dispute: rema vs shach
+            rema: heter
+            shach: issur_d_rabanan
+        encoding_decisions:
+          total: 5
+          definitive: 3
+          probable: 2
+          debatable: 0
+        sources_rejected:
+          - ref: "Ketubot 60a"
+            reason: "Architecturally redundant — d'oraita exclusion already anchored at Chullin 113b"
+          - ref: "SA YD 81:7"
+            reason: "Mutar status implicit in marit_ayin + d_rabanan classification; adds no new predicates"
+        artifacts:
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/corpus-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/corpus-sources.yaml"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/encoding-decisions.yaml"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/review-package.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/validation-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/tests/scenario_pos_87_4.hll"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/tests/scenario_neg_87_4.hll"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/tests/test_yd_87_4.py"
       seif_5:
         file: yd_87/seif_5.lp
         base_file: yd_87/base.lp
@@ -156,9 +223,9 @@ encoded_seifim:
     status: in_progress
     seifim:
       seif_1:
-        file: yd_89/seif_1.lp
-        base_file: yd_89/base.lp
-        description: Waiting period requirement - 6 hours
+        file: "yd_89/seif_1.lp"
+        base_file: "yd_89/base.lp"
+        description: "Waiting period requirement - 6 hours"
         rules_count: 12
         makor_count: 25
         worlds:
@@ -168,44 +235,41 @@ encoded_seifim:
         tests_passed: 12
         tests_total: 12
         encoded_date: "2026-01-28"
-        session_id: yd-89-1-20260128
+        session_id: "yd-89-1-20260128"
         key_rulings:
-          - Six-hour waiting (mechaber and rema default)
-          - Applies to beheima, chaya, of
-          - Meat between teeth must be removed
-          - Chewing for child requires waiting
+          - "Six-hour waiting (mechaber and rema default)"
+          - "Applies to beheima, chaya, of"
+          - "Meat between teeth must be removed"
+          - "Chewing for child requires waiting"
         machloket:
           - id: waiting_time
             mechaber: 6 hours
-            rema_default: 6 hours (nachon la'asos)
+            rema_default: "6 hours (nachon la'asos)"
             rema_alternatives:
               - "yesh_omrim: immediate with conditions"
               - "minhag: 1 hour with birkat hamazon"
         artifacts:
-          - .mistaber-artifacts/corpus-report-YD-89-1.md
-          - .mistaber-artifacts/encoding-report-YD-89-1.md
-          - .mistaber-artifacts/validation-report-YD-89-1.md
-          - .mistaber-artifacts/review-package-YD-89-1.md
+          - ".mistaber-artifacts/corpus-report-YD-89-1.md"
+          - ".mistaber-artifacts/encoding-report-YD-89-1.md"
+          - ".mistaber-artifacts/validation-report-YD-89-1.md"
+          - ".mistaber-artifacts/review-package-YD-89-1.md"
 
 progress:
   total_simanim_started: 2
-  total_seifim_encoded: 6  # YD 87:1 + YD 87:2 + YD 87:3 + YD 87:5 + YD 87:base + YD 89:1
-  total_rules: 75  # YD 87:1 (9) + YD 87:2 (19) + YD 87:3 (32) + YD 87:5 (3) + YD 89:1 (12)
-  total_makor: 73  # YD 87:1 (20) + YD 87:2 (9) + YD 87:3 (14) + YD 87:5 (5) + YD 89:1 (25)
+  total_seifim_encoded: 6  # YD 87:1 + YD 87:2 + YD 87:3 + YD 87:4 + YD 87:5 + YD 89:1
+  total_rules: 81  # 9 + 19 + 32 + 6 + 3 + 12
+  total_makor: 71  # 20 + 9 + 12 + 5 + 25 (seif_3 makor not tracked)
 
-# Next targets (suggested)
 next_targets:
+  - ref: "YD 87:5"
+    topic: "Bishul akum and related prohibitions"
+    priority: medium
+    notes: "Natural continuation of YD 87 series"
   - ref: "YD 89:2"
     topic: "Eating meat after dairy (reverse direction)"
     priority: high
     notes: "Natural continuation of YD 89:1"
-
   - ref: "YD 89:3"
     topic: "Hard cheese requiring waiting"
     priority: medium
     notes: "Machloket about aged cheese"
-
-  - ref: "YD 87:4"
-    topic: "Details of bishul akum / ben yomo vessels"
-    priority: medium
-    notes: "Extends 87:1-3 scope"
