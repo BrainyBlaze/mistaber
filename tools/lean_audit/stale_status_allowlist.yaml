@@ -1,0 +1,25 @@
+# Stale-Status Allowlist
+#
+# Each entry permits a specific occurrence of a stale-status phrase
+# (e.g., "blocked-by-bridge", "deferred", "future work") that the
+# `tests/test_stale_status_freeze.py` gate would otherwise flag.
+#
+# Entries are intentionally costly to add: every entry requires a
+# one-line `reason` explaining why the historical mention is
+# load-bearing (typically: it documents WHY a refuted ledger row was
+# retired, or it is an audit-table column header referring to historical
+# state). The default for a freshly-flagged occurrence is "rewrite the
+# prose," not "allowlist it."
+#
+# Schema per entry:
+#   - file:    repo-relative path
+#     line:    1-indexed line number (or [start, end] inclusive range)
+#     pattern: literal substring expected at the line
+#     reason:  one-line justification
+#
+# The gate fails if an allowlist entry's `pattern` is no longer present
+# at `file:line` (protects against silent drift if the line is moved
+# or deleted but the allowlist entry survives).
+#
+# Populated during M14 sweep — empty until then.
+entries: []
