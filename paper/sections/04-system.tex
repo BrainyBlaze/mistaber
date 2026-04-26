@@ -163,7 +163,10 @@ are extracted from stable model atoms.
 \end{figure}
 
 \paragraph{Sort Hierarchy}
-The ontology defines 29 sorts with subsumption relationships:
+The ontology defines a layered sort hierarchy with subsumption
+relationships. The complete sort registry is enumerated in
+\texttt{mistaber/dsl/vocabulary/base.yaml}; the food-category fragment
+below is illustrative:
 
 \begin{lstlisting}[language=ASP, caption={Food category hierarchy}]
 food_category(maakhal).  % General food
@@ -181,8 +184,14 @@ subcategory(dag, basar).      % Fish (debated)
 The \texttt{subcategory\_of/2} predicate provides transitive closure.
 
 \paragraph{Predicate Registry}
-We define 69 predicates across domains (\Cref{tab:predicates}).
-Each predicate is classified as CWA or OWA:
+The ontology defines a registry of several hundred predicates across
+the three domains; \Cref{tab:predicates} summarises a representative
+breakdown by functional category. The authoritative registry is
+\texttt{mistaber/dsl/vocabulary/base.yaml}, auto-generated from the
+\texttt{@declare} / \texttt{@sort} / \texttt{@enum} directives in the
+\texttt{.hll} sources, and \Cref{app:predicates} lists a curated
+subset organised by functional category. Each predicate is classified
+as CWA or OWA:
 
 \begin{itemize}
   \item \textbf{CWA predicates}: If not derivable, false. Used for:
@@ -199,7 +208,9 @@ unknown.
 
 \begin{table}[htbp]
 \centering
-\caption{Predicate categories (counts)}
+\caption{Representative predicate-category breakdown (illustrative
+subset; see \Cref{app:predicates} for the curated list and
+\texttt{mistaber/dsl/vocabulary/base.yaml} for the live registry).}
 \label{tab:predicates}
 \begin{tabular}{@{}llr@{}}
 \toprule
@@ -291,14 +302,22 @@ We model halachic authorities as possible worlds in a Kripke structure,
 with accessibility representing inheritance.
 
 \begin{definition}[Authority World Graph]
-The \mistaber{} world graph is a DAG $\mathcal{G} = \langle W, \rightarrow \rangle$ where:
-\begin{itemize}
-  \item $W = \{\text{base}, \text{mechaber}, \text{rema}, \text{gra}, \text{ashk\_mb}, \text{ashk\_ah}, \text{sefardi\_yo}\}$
-  \item $\rightarrow$ is the ``inherits from'' relation
-\end{itemize}
+The \mistaber{} world graph is a DAG $\mathcal{G} = \langle W, \rightarrow \rangle$. In the implementation evaluated here,
+\begin{align*}
+W = \{ &\text{base}, \text{mechaber}, \text{rema}, \text{gra}, \\
+       &\text{ashk\_mb}, \text{ashk\_ah}, \text{sefardi\_yo}, \text{bach}, \text{minhag\_ashk\_fish\_dairy}\}
+\end{align*}
+and $\rightarrow$ is the ``inherits from'' relation
+(\texttt{accessible/2} in the encoding).
+The figure below illustrates the seven primary worlds; the two
+specialized acharonim worlds (\texttt{bach} and
+\texttt{minhag\_ashk\_fish\_dairy}, both descending from
+\texttt{mechaber}) are described in \Cref{sec:background-halacha}.
+The full graph has nine vertices and nine direct edges; its
+structural properties are analyzed in \Cref{app:proofs-dag}.
 \end{definition}
 
-The 7-world DAG captures major halachic traditions:
+The illustrative 7-world DAG captures the major halachic traditions:
 
 \begin{figure}[htbp]
 \centering
@@ -436,6 +455,30 @@ from different principles, or address different practical contexts. The
 formal system preserves all of these positions and their provenance,
 enabling users to explore the \emph{full topology of disagreement}
 rather than being presented with a single flattened answer.
+
+\paragraph{Dual-Field Rule Attribution on Inherited Atoms}
+A subtle issue arises with inheritance and provenance: when an atom
+$P$ holds in a child world $W_{\mathit{child}}$ purely by inheritance
+from $W_{\mathit{parent}}$, the rule that justifies it is not local
+to $W_{\mathit{child}}$. Naively attributing $P$ to whichever rule
+first asserted it loses the inheritance step; attributing it only to
+the local
+inheritance machinery loses the source rule.
+\mistaber{} resolves this with a dual-field attribution schema on
+every reflected ``holds via rule'' atom:
+\texttt{holds\_via\_rule(W, A, R\textsubscript{imm}, R\textsubscript{src}, K)}
+records both the \emph{immediate} rule that fired in
+$W$
+($R_{\mathit{imm}}$, often the inheritance rule) and the
+\emph{source} rule that originally produced the atom in some ancestor
+world ($R_{\mathit{src}}$). The companion predicates
+\texttt{asserts\_rule/3} and \texttt{endorses\_rule/3} expose the same
+attribution at the assertion and endorsement layers. The two fields
+agree at the point of original assertion ($R_{\mathit{imm}} =
+R_{\mathit{src}}$) and may diverge along inheritance chains; both are
+preserved by the inheritance step. This dual-field schema is the
+runtime mechanism behind the M12 provenance theorems
+(\Cref{sec:proofs-provenance}).
 
 \subsection{Interpretation Layer}
 \label{sec:system-interp}
