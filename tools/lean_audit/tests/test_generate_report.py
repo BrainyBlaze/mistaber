@@ -2485,9 +2485,7 @@ def test_check_inheritance_rule_attribution_happy_path() -> None:
         _check_inheritance_rule_attribution,
     )
 
-    snapshot_path = (
-        Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
-    )
+    snapshot_path = Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
     snapshot = json.loads(snapshot_path.read_text())
     errs = _check_inheritance_rule_attribution(snapshot)
     assert errs == [], f"expected empty but got: {errs}"
@@ -2681,9 +2679,7 @@ def test_check_supported_fragment_happy_path_on_live_snapshot() -> None:
 
     from tools.lean_audit.generate_report import _check_supported_fragment
 
-    snapshot_path = (
-        Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
-    )
+    snapshot_path = Path(__file__).resolve().parents[3] / "lean" / "snapshot" / "snapshot.json"
     snapshot = json.loads(snapshot_path.read_text())
     errs = _check_supported_fragment(snapshot)
     assert errs == [], f"expected empty but got: {errs}"
@@ -2751,9 +2747,7 @@ def test_check_supported_fragment_rejects_empty_makor_severity_rule() -> None:
         "scenarios": [],
     }
     errs = _check_supported_fragment(snapshot)
-    assert any("makor" in e for e in errs), (
-        f"expected makor violation, got: {errs}"
-    )
+    assert any("makor" in e for e in errs), f"expected makor violation, got: {errs}"
 
 
 def test_check_supported_fragment_rejects_duplicate_reflected_holds() -> None:

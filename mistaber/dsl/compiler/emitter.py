@@ -226,9 +226,7 @@ class ASPEmitter:
             when = endorse.kwargs.get("when")
             if when:
                 lines.append(f"endorses({endorse.world}, {prop_str}) :- {when}.")
-                lines.append(
-                    f"endorses_rule({endorse.world}, {prop_str}, {rule_id}) :- {when}."
-                )
+                lines.append(f"endorses_rule({endorse.world}, {prop_str}, {rule_id}) :- {when}.")
             else:
                 lines.append(f"endorses({endorse.world}, {prop_str}).")
                 lines.append(f"endorses_rule({endorse.world}, {prop_str}, {rule_id}).")
@@ -301,13 +299,9 @@ class ASPEmitter:
                 if rule.body:
                     body_parts = [self._emit_body_literal(lit) for lit in rule.body]
                     body = ", ".join(body_parts)
-                    lines.append(
-                        f"{companion_pred}({w_arg}, {p_arg}, {owner.rule_id}) :- {body}."
-                    )
+                    lines.append(f"{companion_pred}({w_arg}, {p_arg}, {owner.rule_id}) :- {body}.")
                 else:
-                    lines.append(
-                        f"{companion_pred}({w_arg}, {p_arg}, {owner.rule_id})."
-                    )
+                    lines.append(f"{companion_pred}({w_arg}, {p_arg}, {owner.rule_id}).")
 
         # Emit constraints
         for constraint in ast.constraints:
