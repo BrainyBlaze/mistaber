@@ -1,33 +1,49 @@
 \section{Extended Proofs}
 \label{app:proofs}
 
-This appendix provides detailed proofs for the formal properties stated in
-Section~\ref{sec:proofs}. We establish the DAG structure of the world graph,
-derive the complexity bounds, and prove correctness of transitive closure.
+This appendix provides detailed proofs for the structural and
+metatheoretic properties of the world graph and the bounded-iteration
+fixpoint analysis stated in \Cref{sec:proofs}. The world-graph proofs
+are enumerative and self-contained; the
+termination/decidability proofs are pointers into the M13 supported-fragment
+metatheory and replace the prior asymptotic-complexity arguments
+(which were not honest descriptions of what the formalization
+proves).
 
 \subsection{DAG Properties}
 \label{app:proofs-dag}
 
 \begin{lemma}[World Graph Structure]
 \label{lem:world-graph}
-The \mistaber{} world graph $\mathcal{G} = (W, E)$ where $W$ is the set of worlds
-and $E = \{(w_1, w_2) \mid \mathit{accessible}(w_1, w_2)\}$ consists of exactly
-7 vertices and 7 edges:
+The \mistaber{} world graph $\mathcal{G} = (W, E)$ where $W$ is the
+set of worlds and $E = \{(w_1, w_2) \mid \mathit{accessible}(w_1,
+w_2)\}$ consists of exactly 9 vertices and 9 direct edges:
 \begin{align*}
-W &= \{\mathit{base}, \mathit{mechaber}, \mathit{rema}, \mathit{gra},
-       \mathit{ashk\_mb}, \mathit{ashk\_ah}, \mathit{sefardi\_yo}\} \\
-E &= \{(\mathit{mechaber}, \mathit{base}), (\mathit{rema}, \mathit{base}),
+W = \{ &\mathit{base}, \mathit{mechaber}, \mathit{rema}, \mathit{gra}, \\
+       &\mathit{ashk\_mb}, \mathit{ashk\_ah}, \mathit{sefardi\_yo}, \\
+       &\mathit{bach}, \mathit{minhag\_ashk\_fish\_dairy} \} \\
+E = \{ &(\mathit{mechaber}, \mathit{base}), (\mathit{rema}, \mathit{base}),
        (\mathit{gra}, \mathit{base}), \\
-  &\quad\; (\mathit{ashk\_mb}, \mathit{rema}), (\mathit{ashk\_ah}, \mathit{rema}),
+       &(\mathit{ashk\_mb}, \mathit{rema}),
+       (\mathit{ashk\_ah}, \mathit{rema}),
        (\mathit{ashk\_ah}, \mathit{gra}), \\
-  &\quad\; (\mathit{sefardi\_yo}, \mathit{mechaber})\}
+       &(\mathit{sefardi\_yo}, \mathit{mechaber}), \\
+       &(\mathit{bach}, \mathit{mechaber}),
+       (\mathit{minhag\_ashk\_fish\_dairy}, \mathit{mechaber}) \}
 \end{align*}
 \end{lemma}
 
 \begin{proof}
-By enumeration of \texttt{world/1} and \texttt{accessible/2} facts in the ontology.
-Each world file declares exactly one \texttt{world/1} fact and zero or more
-\texttt{accessible/2} facts. The union yields $|W| = 7$ and $|E| = 7$.
+By enumeration of \texttt{@world\_def} directives in
+\texttt{mistaber/dsl/worlds/} (one \texttt{@world\_def} per world
+file; \texttt{kripke\_rules.hll} is infrastructure and contributes
+no world). Each world declares zero or more parents in its
+\texttt{@world\_def}; the union yields $|W| = 9$ direct
+\texttt{accessible/2} facts and the edge set above. The two
+acharonim worlds \texttt{bach} and
+\texttt{minhag\_ashk\_fish\_dairy} are tagged
+\texttt{era="acharonim"} and \texttt{endorsement=machmir} in their
+\texttt{@world\_def}; both descend from \texttt{mechaber}.
 \end{proof}
 
 \begin{lemma}[Acyclicity]
@@ -36,111 +52,133 @@ The world graph $\mathcal{G}$ is a directed acyclic graph (DAG).
 \end{lemma}
 
 \begin{proof}
-We prove acyclicity by exhibiting a topological ordering. Define the level function
-$\ell: W \to \mathbb{N}$ as follows:
+We prove acyclicity by exhibiting a topological ordering. Define the
+level function $\ell: W \to \mathbb{N}$ as follows:
 \begin{align*}
 \ell(\mathit{base}) &= 0 \\
 \ell(\mathit{mechaber}) = \ell(\mathit{rema}) = \ell(\mathit{gra}) &= 1 \\
-\ell(\mathit{ashk\_mb}) = \ell(\mathit{ashk\_ah}) = \ell(\mathit{sefardi\_yo}) &= 2
+\ell(\mathit{ashk\_mb}) = \ell(\mathit{ashk\_ah}) = \ell(\mathit{sefardi\_yo}) &= 2 \\
+\ell(\mathit{bach}) = \ell(\mathit{minhag\_ashk\_fish\_dairy}) &= 2
 \end{align*}
 
-We verify that for every edge $(w_1, w_2) \in E$: $\ell(w_1) > \ell(w_2)$.
+We verify that for every edge $(w_1, w_2) \in E$:
+$\ell(w_1) > \ell(w_2)$.
 \begin{itemize}
-  \item $(\mathit{mechaber}, \mathit{base})$: $\ell(\mathit{mechaber}) = 1 > 0 = \ell(\mathit{base})$ \checkmark
-  \item $(\mathit{rema}, \mathit{base})$: $\ell(\mathit{rema}) = 1 > 0 = \ell(\mathit{base})$ \checkmark
-  \item $(\mathit{gra}, \mathit{base})$: $\ell(\mathit{gra}) = 1 > 0 = \ell(\mathit{base})$ \checkmark
-  \item $(\mathit{ashk\_mb}, \mathit{rema})$: $\ell(\mathit{ashk\_mb}) = 2 > 1 = \ell(\mathit{rema})$ \checkmark
-  \item $(\mathit{ashk\_ah}, \mathit{rema})$: $\ell(\mathit{ashk\_ah}) = 2 > 1 = \ell(\mathit{rema})$ \checkmark
-  \item $(\mathit{ashk\_ah}, \mathit{gra})$: $\ell(\mathit{ashk\_ah}) = 2 > 1 = \ell(\mathit{gra})$ \checkmark
-  \item $(\mathit{sefardi\_yo}, \mathit{mechaber})$: $\ell(\mathit{sefardi\_yo}) = 2 > 1 = \ell(\mathit{mechaber})$ \checkmark
+  \item $(\mathit{mechaber}, \mathit{base})$: $1 > 0$ \checkmark
+  \item $(\mathit{rema}, \mathit{base})$: $1 > 0$ \checkmark
+  \item $(\mathit{gra}, \mathit{base})$: $1 > 0$ \checkmark
+  \item $(\mathit{ashk\_mb}, \mathit{rema})$: $2 > 1$ \checkmark
+  \item $(\mathit{ashk\_ah}, \mathit{rema})$: $2 > 1$ \checkmark
+  \item $(\mathit{ashk\_ah}, \mathit{gra})$: $2 > 1$ \checkmark
+  \item $(\mathit{sefardi\_yo}, \mathit{mechaber})$: $2 > 1$ \checkmark
+  \item $(\mathit{bach}, \mathit{mechaber})$: $2 > 1$ \checkmark
+  \item $(\mathit{minhag\_ashk\_fish\_dairy}, \mathit{mechaber})$:
+        $2 > 1$ \checkmark
 \end{itemize}
 
-Since every edge strictly decreases the level, no cycle can exist: a cycle would
-require returning to a vertex, implying $\ell(w) > \ell(w)$, a contradiction.
+Since every edge strictly decreases the level, no cycle can exist:
+a cycle would require returning to a vertex, implying $\ell(w) >
+\ell(w)$, a contradiction.
 \end{proof}
 
 \begin{corollary}[Bounded Path Length]
 \label{cor:path-length}
-Every path in $\mathcal{G}$ has length at most $\max_{w \in W} \ell(w) = 2$.
+Every path in $\mathcal{G}$ has length at most
+$\max_{w \in W} \ell(w) = 2$.
 \end{corollary}
 
-\subsection{Complexity Analysis}
+\subsection{Termination and Decidability — Pointer to M13 Supported-Fragment Metatheory}
 \label{app:proofs-complexity}
 
-\begin{lemma}[Grounding Complexity]
+The original draft of this section gave asymptotic
+complexity bounds ($O(n^k \cdot |W|)$ grounding,
+$O(n^{10})$ overall, ``in $\mathsf{P}$'' corollary). Those bounds
+are not honest descriptions of what the Lean formalization proves:
+Lean has no cost model, the maximum predicate arity in the live
+ontology is~$k = 6$ (one arity-6 predicate plus nine arity-5
+predicates), and the actual guarantee is a \emph{bounded-iteration
+witness} on the supported fragment, not an asymptotic complexity
+bound. This appendix reflects the M13 metatheory that replaces those
+prior arguments.
+
+\begin{lemma}[Bounded-Iteration Termination of the
+Immediate-Consequence Operator]
 \label{lem:grounding}
-Let $\Pi$ be a \mistaber{} program with maximum predicate arity $k$ and let $n$
-be the maximum domain size across all sorts. The grounding phase produces
-$O(n^k \cdot |W|)$ ground atoms.
+For any \mistaber{} snapshot satisfying
+\texttt{Snapshot.\allowbreak supportedFragment}, the immediate-consequence
+operator on reflected \texttt{holds} reaches its fixed point in at
+most $|\mathit{atoms}|$ iterations of \texttt{iterateStep}, where
+$|\mathit{atoms}|$ is the number of distinct ground atoms in the
+snapshot.
 \end{lemma}
 
 \begin{proof}
-A predicate $p/k$ with arguments from domains of size at most $n$ has at most
-$n^k$ ground instantiations. For world-indexed predicates like $\mathit{holds}(P, W)$,
-the world argument contributes factor $|W|$.
-
-In \mistaber{}, the maximum arity is $k = 5$ (e.g., \texttt{issur/5} with
-action, mixture, reason, source, world). Thus:
-\[
-|\text{ground atoms}| \leq |\text{predicates}| \cdot n^5 \cdot |W| = O(n^5 \cdot |W|)
-\]
-
-Since $|W| = 7$ is constant, this simplifies to $O(n^5)$ for fixed ontology schema.
+The Lean target is
+\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_termination} (ledger:
+\texttt{paper.sec5.termination}). The supported-fragment hypothesis
+is the ten-conjunct property collected in M9--M12 covering rule-set
+finiteness, world-graph acyclicity, decidable activation, body-
+satisfaction stability, and inheritance attribution consistency.
+On any snapshot satisfying the conjunction, the immediate-consequence
+operator on reflected \texttt{holds} produces a strictly monotone
+sequence of finite reflected-atom subsets of the snapshot's
+ground-atom population. Bounded-iteration termination follows from
+the generic \texttt{iterateStep} / \texttt{fixpointCandidate} lemma
+in \texttt{Mistaber.Model.\allowbreak StratifiedFragment}: a strictly increasing
+chain in a finite set must stabilise, and the bound is
+$|\mathit{atoms}|$. This is a bounded-iteration witness, not an
+asymptotic complexity result; quantifying the per-iteration cost
+requires a cost model the formalization deliberately does not
+include.
 \end{proof}
 
-\begin{lemma}[Solving Complexity for Stratified Programs]
+\begin{lemma}[Decidability of Membership in the Bounded Fixed Point]
 \label{lem:solving}
-Computing the stable model of a stratified normal logic program is polynomial
-in the size of the ground program.
+For any snapshot satisfying \texttt{Snapshot.\allowbreak supportedFragment} and
+any ground atom $P$ in any world $W$, membership of
+$\mathit{holds}(P, W)$ in the bounded fixed point produced by
+\Cref{lem:grounding} is decidable. The Lean form is a genuine
+\texttt{Decidable} instance.
 \end{lemma}
 
 \begin{proof}
-A stratified program admits a unique stable model computable by iterative
-fixpoint. Partition the ground program into strata $\Pi_0, \Pi_1, \ldots, \Pi_m$
-where stratum $\Pi_i$ may use negation only on predicates defined in strata $< i$.
-
-For each stratum $\Pi_i$, compute the minimal model via bottom-up evaluation:
-\begin{enumerate}
-  \item Initialize $M_i := M_{i-1}$ (previous stratum's model)
-  \item Repeatedly apply rules in $\Pi_i$ until fixpoint
-  \item Each rule application adds at most one atom to $M_i$
-\end{enumerate}
-
-The fixpoint for stratum $\Pi_i$ is reached in $O(|\Pi_i|)$ iterations, each
-requiring $O(|\Pi_i|)$ rule evaluations. Total: $O(|\Pi|^2)$ where $|\Pi|$
-is the ground program size.
-
-The \mistaber{} program is stratified with two strata:
-{\sloppy
-\begin{itemize}
-  \item Stratum~0: \texttt{asserts/2}, \texttt{override/3},
-        \texttt{accessible/2}, \acctrans{}\texttt{/2},
-        \texttt{overridden/2}
-  \item Stratum~1: \texttt{holds/2} (uses \texttt{not overridden/2})
-\end{itemize}
-}
+The Lean target is
+\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_decidability} (ledger:
+\texttt{paper.sec5.decidability}). The proof composes
+\Cref{lem:grounding} with pointwise decidability of the
+immediate-consequence step: each conjunct in the supported-fragment
+hypothesis is itself decidable, the conjunction inherits
+decidability, and finite-set membership is trivially decidable.
+The \texttt{Decidable} instance is then packaged over the bounded
+fixed point. No features that would compromise decidability appear
+in the supported fragment: no function symbols (preventing
+infinite terms), no recursive aggregates (preventing
+non-terminating fixpoints), and no disjunctive heads (ensuring
+unique stable models).
 \end{proof}
 
-\begin{theorem}[Query Complexity]
+\begin{theorem}[Bounded-Iteration Witness for the Ground-Fact
+Fragment]
 \label{thm:query-complexity}
-Given a fixed \mistaber{} ontology schema, answering a ground query
-$\mathit{holds}(P, W)$ is in $\mathsf{P}$ with respect to instance data size.
+For any snapshot satisfying \texttt{Snapshot.\allowbreak supportedFragment}, the
+ground-fact fragment's fixed point is reached in at most
+$|\mathit{atoms}|$ iterations of the immediate-consequence operator.
+This is a bounded-iteration witness, not a computational-complexity
+result; a true asymptotic ``in $\mathsf{P}$'' theorem requires a
+cost model the formalization deliberately does not include.
 \end{theorem}
 
 \begin{proof}
-Combining Lemmas~\ref{lem:grounding} and~\ref{lem:solving}:
-
-Let $n$ be the instance data size (number of ground facts for foods, mixtures,
-rules, etc.). The grounding phase produces $O(n^5)$ ground atoms (Lemma~\ref{lem:grounding}).
-The solving phase runs in $O(n^{10})$ time (Lemma~\ref{lem:solving}, squaring the
-ground program size). Query answering is set membership in the computed model: $O(1)$.
-
-Total complexity: $O(n^5) + O(n^{10}) + O(1) = O(n^{10})$.
-
-While the exponent is large, for typical halachic knowledge bases where $n$
-is small (dozens to hundreds of instances), this is tractable. Moreover, the
-$n^5$ bound is pessimistic; actual predicates rarely use all 5 argument positions
-with large domains simultaneously.
+The Lean target is
+\texttt{Mistaber.Bridge.\allowbreak paper\_sec5\_decidability\_\allowbreak polynomial\_ground\_fragment}
+(ledger:
+\texttt{paper.sec5.decidability.\allowbreak polynomial\_ground\_fragment}).
+The proof is the M13 Phase~13C successor row: it is a faithful
+bounded-iteration restatement of what the prior ``in $\mathsf{P}$''
+corollary intended, dropping the cost-model claim that Lean cannot
+discharge. The witness composes \Cref{lem:grounding,lem:solving}
+restricted to the ground-fact fragment and packages the iteration
+bound explicitly.
 \end{proof}
 
 \subsection{Transitive Closure Correctness}
@@ -205,26 +243,34 @@ The computation of \acctrans{}\texttt{/2} terminates.
 Termination follows from two properties:
 
 \textbf{(1) Finite output:} The predicate $\mathit{acc\_trans}(W_1, W_2)$
-ranges over $W \times W$, which has $|W|^2 = 49$ possible ground instances.
+ranges over $W \times W$, which has $|W|^2 = 81$ possible ground
+instances.
 
-\textbf{(2) Monotonic progress:} Bottom-up evaluation adds atoms monotonically.
-Each iteration either adds a new atom or reaches fixpoint. Since at most 49
-atoms can be added, termination occurs within 49 iterations.
+\textbf{(2) Monotonic progress:} Bottom-up evaluation adds atoms
+monotonically. Each iteration either adds a new atom or reaches
+fixpoint. Since at most 81 atoms can be added, termination occurs
+within 81 iterations.
 
-\textbf{(3) DAG structure (alternative argument):} By Lemma~\ref{lem:acyclicity},
-$\mathcal{G}$ is acyclic. The recursive rule follows edges backward in the DAG,
-strictly decreasing the level function $\ell$. Since $\ell$ is bounded below by 0,
-recursion depth is at most $\max \ell(w) = 2$. Each derivation path terminates.
+\textbf{(3) DAG structure (alternative argument):} By
+\Cref{lem:acyclicity}, $\mathcal{G}$ is acyclic. The recursive rule
+follows edges backward in the DAG, strictly decreasing the level
+function $\ell$. Since $\ell$ is bounded below by 0, recursion depth
+is at most $\max \ell(w) = 2$. Each derivation path terminates.
 \end{proof}
 
 \begin{corollary}[Transitive Closure Size]
 \label{cor:tc-size}
 For the \mistaber{} world graph, the set
-$\mathit{accessible\_transitive}$ has size~$10$.
+$\mathit{accessible\_transitive}$ has size~$14$.
 \end{corollary}
 
 \begin{proof}
-By enumeration. Direct edges (7) plus transitive edges:
-$(\mathit{ashk\_mb}, \mathit{base})$, $(\mathit{ashk\_ah}, \mathit{base})$,
-$(\mathit{sefardi\_yo}, \mathit{base})$. Total: $7 + 3 = 10$.
+By enumeration. Direct edges (9) plus transitive edges that bridge
+the two-tier inheritance:
+$(\mathit{ashk\_mb}, \mathit{base})$,
+$(\mathit{ashk\_ah}, \mathit{base})$,
+$(\mathit{sefardi\_yo}, \mathit{base})$,
+$(\mathit{bach}, \mathit{base})$,
+$(\mathit{minhag\_ashk\_fish\_dairy}, \mathit{base})$.
+Total: $9 + 5 = 14$.
 \end{proof}
