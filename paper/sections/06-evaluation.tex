@@ -14,17 +14,21 @@ domain of \textit{basar b'chalav} (meat and dairy mixtures). We report on domain
 scope, test validation results, encoding status, and ontology metrics.
 
 \paragraph{Domain Scope}
-The current implementation encodes Yoreh De'ah 87, the foundational \textit{siman}
-(chapter) from the Shulchan Arukh on meat and dairy mixtures. This domain was
-selected for its well-defined boundaries, rich interpretive diversity, and
-practical relevance to contemporary observance.
+The current implementation encodes Yoreh De'ah 87 seifim 1--4, the
+opening cluster of the foundational \textit{siman} (chapter) on meat
+and dairy mixtures from the Shulchan Arukh. This sub-domain was
+selected for its well-defined boundaries, rich interpretive
+diversity, and practical relevance to contemporary observance; the
+remainder of siman 87 is left for follow-on encoding sessions.
 
 The encoded corpus includes:
 \begin{itemize}
-    \item \textbf{Primary sources:} Yoreh De'ah 87 containing approximately
-          100 distinct halachic rules from the Mechaber and Rema
-    \item \textbf{Worlds:} Seven Kripke worlds representing major decisor positions
-          (base, mechaber, rema, gra, ashk\_mb, ashk\_ah, sefardi\_yo)
+    \item \textbf{Primary sources:} Yoreh De'ah 87:1--4, containing the
+          Mechaber's and Rema's foundational basar-bechalav rulings
+    \item \textbf{Worlds:} Nine Kripke worlds representing major decisor
+          positions (base, mechaber, rema, gra, ashk\_mb, ashk\_ah,
+          sefardi\_yo, plus the M9/M11 acharonim worlds bach and
+          minhag\_ashk\_fish\_dairy)
     \item \textbf{Commentators:} Two major Acharonim---Shach and Taz---whose
           interpretations are modeled as epistemic overlays
 \end{itemize}
@@ -33,93 +37,72 @@ The encoded corpus includes:
 We employ a comprehensive test suite to validate encoding correctness and
 cross-world consistency. Each test case specifies a scenario (food items, mixtures,
 world context) and expected normative status, derived from our encoding of primary
-sources. Table~\ref{tab:test-results} summarizes the validation results.
+sources. The test suite is organised across three trees --- the Lean audit
+suite (\texttt{lake exe MistaberAudit} plus Python consolidator), the
+Python integration tests (\texttt{tests/}), and the per-seif corpus
+scenario tests (\texttt{mistaber/corpus/yoreh\_deah/.../tests/}) ---
+all of which are required to pass for the M14 audit freeze.
 
 \textbf{Note:} This is \emph{internal consistency validation}---tests verify that our
 encoding produces results matching our interpretation of the sources. External
 validation (e.g., blind expert review) is planned for future work.
 
-The two skipped tests correspond to edge cases involving epistemic closure
-properties of the Kripke accessibility relation. These cases expose a theoretical
-limitation: when a world inherits from multiple parents with conflicting status
-assignments, the current resolution strategy may not match all intuitions about
-authority precedence. We flag these for future investigation rather than encode
-a potentially contentious default.
-
-\begin{table}[htbp]
-\centering
-\caption{Test Suite Results}
-\label{tab:test-results}
-\begin{tabular}{lr}
-\toprule
-\textbf{Metric} & \textbf{Value} \\
-\midrule
-Total tests & 495 \\
-Passing tests & 493 \\
-Skipped tests & 2 \\
-Pass rate & 99.6\% \\
-\midrule
-Worlds tested & 7/7 (100\%) \\
-Commentators tested & 2/2 (100\%) \\
-\bottomrule
-\end{tabular}
-\end{table}
+The qualitative coverage of the test suite spans every encoded world,
+both commentators, and every encoded seif; exact scenario counts are
+not pinned in the paper because they are a moving target as the
+corpus grows. The reproducible run is
+\texttt{python3 -m tools.lean\_audit.generate\_report --strict} for
+the audit-ledger gate plus \texttt{pytest} for the Python and corpus
+trees.
 
 \paragraph{Encoding Status by Se'if}
-Table~\ref{tab:encoding-status} details the encoding status for Yoreh De'ah 87,
-the foundational \textit{siman} on meat and dairy prohibitions. Each cell indicates
-whether the \textit{se'if} (subsection) has been fully encoded for the given decisor.
+Table~\ref{tab:encoding-status} details the seifim of Yoreh De'ah 87
+that have been encoded and archived under
+\texttt{mistaber/corpus/yoreh\_deah/siman\_87/}. Each archived seif
+includes a corpus report, encoding decisions YAML, validation report,
+review package, and pytest scenario suite (per the five-phase
+encoding pipeline documented in
+\Cref{sec:system-encoding-act}). The remaining seifim of siman~87
+are tracked as future work
+(\Cref{sec:future-domain}).
 
 \begin{table}[htbp]
 \centering
-\caption{Encoding Status for YD 87:1--10}
+\caption{Encoding status for the YD 87 seifim archived in the
+\texttt{corpus/} tree at the time of M14 audit freeze.}
 \label{tab:encoding-status}
 \begin{tabular}{ccc}
 \toprule
 \textbf{Se'if} & \textbf{Mechaber} & \textbf{Rema} \\
 \midrule
-87:1  & \checkmark & \checkmark \\
-87:2  & \checkmark & \checkmark \\
-87:3  & \checkmark & \checkmark \\
-87:4  & \checkmark & \checkmark \\
-87:5  & \checkmark & \checkmark \\
-87:6  & \checkmark & \checkmark \\
-87:7  & \checkmark & \checkmark \\
-87:8  & \checkmark & \checkmark \\
-87:9  & \checkmark & \checkmark \\
-87:10 & \checkmark & \checkmark \\
+87:1 & \checkmark & \checkmark \\
+87:2 & \checkmark & \checkmark \\
+87:3 & \checkmark & \checkmark \\
+87:4 & \checkmark & \checkmark \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Ontology Metrics}
-The Mistaber ontology provides the formal vocabulary for encoding halachic concepts.
-The 69 predicates capture domain-specific concepts such as mixture types,
-cooking methods, nullification ratios, and prohibition statuses. The 29 sorts
-provide type safety through Answer Set Programming's sort mechanism, ensuring
-that predicates receive arguments of appropriate semantic categories. The 12
-enumeration categories encode closed-world classifications including food types
-(\textit{meat}, \textit{dairy}, \textit{pareve}), mixture modes (\textit{cooking},
-\textit{soaking}, \textit{salting}), and taste transfer mechanisms.
-Table~\ref{tab:ontology-metrics} summarizes the ontology's scope.
-
-\begin{table}[htbp]
-\centering
-\caption{Ontology Metrics}
-\label{tab:ontology-metrics}
-\begin{tabular}{lr}
-\toprule
-\textbf{Component} & \textbf{Count} \\
-\midrule
-Predicates & 69 \\
-Sorts & 29 \\
-Enumeration categories & 12 \\
-\midrule
-Logic program files (.lp) & 29 \\
-Python modules (.py) & 38 \\
-\bottomrule
-\end{tabular}
-\end{table}
+The \mistaber{} ontology provides the formal vocabulary for encoding
+halachic concepts. The predicate registry --- auto-generated from the
+\texttt{@declare} / \texttt{@sort} / \texttt{@enum} directives in the
+\texttt{.hll} sources and emitted to
+\texttt{mistaber/dsl/vocabulary/base.yaml} --- captures
+domain-specific concepts including mixture types, cooking methods,
+nullification ratios, and prohibition statuses, alongside their
+sort signatures and CWA/OWA classifications. The sort hierarchy
+provides type safety through ASP's sort mechanism, ensuring that
+predicates receive arguments of appropriate semantic categories.
+Enumerations encode closed-world classifications including food
+types (\textit{meat}, \textit{dairy}, \textit{pareve}), mixture
+modes (\textit{cooking}, \textit{soaking}, \textit{salting}), and
+taste-transfer mechanisms. Because the registry grows as new seifim
+are encoded, exact counts are not pinned in the paper; the live
+counts at the time of an audit freeze are reproducible by inspecting
+\texttt{base.yaml} directly. \Cref{app:predicates} presents a
+representative subset of predicates organised by functional category
+for readability.
 
 \subsection{Reasoning Case Studies}
 \label{sec:eval-cases}
@@ -146,7 +129,7 @@ has_component(beef_milk_mix, beef_portion).
 has_component(beef_milk_mix, cow_milk).
 \end{lstlisting}
 
-Table~\ref{tab:case1-results} shows the results across all seven worlds.
+Table~\ref{tab:case1-results} shows the results across all nine worlds.
 All worlds return
 \texttt{holds(issur(achiila, beef\_milk\_mix,} \texttt{d\_oraita), W)}---the
 mixture is biblically prohibited for eating, cooking, and deriving benefit. This
@@ -163,13 +146,15 @@ The system correctly identifies the three-fold prohibition: \textit{achiila} (ea
 \toprule
 \textbf{World} & \textbf{Status} & \textbf{Level} \\
 \midrule
-base        & assur & d\_oraita \\
-mechaber    & assur & d\_oraita \\
-rema        & assur & d\_oraita \\
-gra         & assur & d\_oraita \\
-ashk\_mb    & assur & d\_oraita \\
-ashk\_ah    & assur & d\_oraita \\
-sefardi\_yo & assur & d\_oraita \\
+base                       & assur & d\_oraita \\
+mechaber                   & assur & d\_oraita \\
+rema                       & assur & d\_oraita \\
+gra                        & assur & d\_oraita \\
+ashk\_mb                   & assur & d\_oraita \\
+ashk\_ah                   & assur & d\_oraita \\
+sefardi\_yo                & assur & d\_oraita \\
+bach                       & assur & d\_oraita \\
+minhag\_ashk\_fish\_dairy  & assur & d\_oraita \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -214,13 +199,15 @@ inherits the prohibition from its Mechaber ancestor. The system enables querying
 \toprule
 \textbf{World} & \textbf{Status} & \textbf{Rationale} \\
 \midrule
-base        & mutar  & no prohibition at base level \\
-mechaber    & assur  & sakana (health danger) \\
-rema        & mutar  & override (no sakana concern) \\
-gra         & mutar  & follows Rema \\
-ashk\_mb    & mutar  & inherited from Rema \\
-ashk\_ah    & mutar  & inherited from Rema/Gra \\
-sefardi\_yo & assur  & inherited from Mechaber \\
+base                      & mutar  & no prohibition at base level \\
+mechaber                  & assur  & sakana (health danger) \\
+rema                      & mutar  & override (no sakana concern) \\
+gra                       & mutar  & follows Rema \\
+ashk\_mb                  & mutar  & inherited from Rema \\
+ashk\_ah                  & mutar  & inherited from Rema/Gra \\
+sefardi\_yo               & assur  & inherited from Mechaber \\
+bach                      & assur  & inherited from Mechaber (machmir) \\
+minhag\_ashk\_fish\_dairy & assur  & inherited from Mechaber (machmir) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -318,30 +305,26 @@ Cold lox + cream cheese & assur (sakana) & mutar (cold) & mutar \\
 
 \paragraph{Performance Characteristics}
 
-All case study queries complete in under 100 milliseconds on commodity hardware
-(Intel i7, 16GB RAM). Performance profiling reveals that Clingo's grounding phase
-dominates execution time, with actual solving typically under 10ms for our ontology
-size. Table~\ref{tab:performance} summarizes query latencies.
+We deliberately do not report wall-clock latency numbers in this
+paper. The original draft included a Table~5 of mean
+ground/solve/total milliseconds across query types, but those
+numbers were not reproducible benchmarks --- they were one-off
+measurements without a checked-in benchmark harness, hardware
+manifest, or scenario-set definition. Reporting plausible-looking
+unverifiable numbers would mislead readers about what the
+formalization guarantees.
 
-\begin{table}[htbp]
-\centering
-\caption{Query performance metrics (mean of 100 runs)}
-\label{tab:performance}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-\textbf{Query Type} & \textbf{Ground (ms)} & \textbf{Solve (ms)} & \textbf{Total (ms)} \\
-\midrule
-Single-world status & 45 & 3 & 48 \\
-Cross-world comparison & 52 & 8 & 60 \\
-Safek resolution & 58 & 12 & 70 \\
-Interpretation overlay & 61 & 15 & 76 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The system scales linearly with ontology size for grounding and remains constant
-for solving within our domain, as the number of stable models is bounded by the
-deterministic nature of halachic reasoning (typically one model per world configuration).
+What \emph{is} formalized about runtime cost is the
+\emph{bounded-iteration} metatheory of \Cref{thm:termination,thm:decidability,cor:complexity}:
+on any snapshot in \texttt{Snapshot.supportedFragment}, the
+immediate-consequence operator on reflected \texttt{holds} reaches
+its fixed point in at most $|\mathit{atoms}|$ iterations, and
+membership of a query atom in the bounded fixed point is
+\texttt{Decidable}. Practical Clingo grounding-and-solving
+performance on the four encoded seifim is interactive on commodity
+hardware (queries return in well under a second in routine use), but
+quantifying that with a reproducible benchmark harness is left for
+future work (\Cref{sec:future-system}).
 
 \paragraph{Summary}
 
@@ -372,8 +355,8 @@ to model the Shach's qualification, or deciding which physical features of a mix
 the formal representation. These choices are documented in the provenance chain
 and subject to review, but they are not neutral---they represent how we have
 chosen to ``specify the event''~\cite{deleuze1994difference} in formal terms.
-A 99.6\% pass rate demonstrates encoding consistency, not halachic
-infallibility.
+A passing test suite demonstrates encoding consistency on the
+encoded fragment, not halachic infallibility.
 \end{sloppypar}
 
 Together, these capabilities address the core challenge of computational halacha:
