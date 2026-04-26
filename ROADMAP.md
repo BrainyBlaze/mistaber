@@ -1,6 +1,6 @@
 # Mistaber Roadmap
 
-> **Living Document** — Last updated: 2026-02-12
+> **Living Document** — Last updated: 2026-04-26
 > This roadmap evolves with the project. Version milestones are targets, not commitments.
 
 ---
@@ -19,7 +19,7 @@ Mistaber aims to be the **definitive formal reasoning system for computational h
 
 ### Completed
 - [x] HLL compiler pipeline (parser, normalizer, type checker, emitter)
-- [x] 7-world Kripke DAG with 3-tier inheritance
+- [x] 9-world Kripke DAG with 3-tier inheritance
 - [x] Safek calculus with OWA handling
 - [x] Machloket detection and comparison
 - [x] XClingo-based explanation engine
@@ -64,6 +64,24 @@ Mistaber aims to be the **definitive formal reasoning system for computational h
 - [x] **HLL syntax highlighting** in Monaco editor
   - Custom Monarch tokenizer with `@directive` annotation tokens
   - `vs-dark-hll` theme with bold magenta directives
+- [x] **Lean 4 audit spine** (`lean/` + `tools/lean_audit/`, M1–M13
+  shipped; M14 audit-freeze in flight)
+  - Abstract Lean model of Kripke / rules / derivation / safek /
+    provenance with semantic-layer separation
+  - Reflected snapshot via deterministic JSON extractor
+    (`tools/lean_audit/extract_snapshot.py`)
+  - Bridge theorems closed axiom-free: `paper.sec5.soundness.*`,
+    `paper.sec5.completeness`, `paper.sec5.confluence` successors
+    (M10), `paper.sec5.provenance.*` strong-form (M12),
+    `paper.sec5.termination` / `paper.sec5.decidability` (M13)
+  - Strict-gate Python mirror (`generate_report.py --strict`)
+    enforces ten-conjunct supported-fragment hypothesis on every
+    live snapshot
+  - Zero-axiom contract `trustedKernelAxioms := []` mechanically
+    enforced: `#print axioms` returns `[]` for every proved row
+  - Stale-status freeze gate
+    (`tools/lean_audit/tests/test_stale_status_freeze.py`,
+    activated M14 Phase 14C) blocks drift in user-facing prose
 
 ---
 
@@ -255,7 +273,11 @@ constraint(integrity, food_classification).
 ## Research Track (Parallel)
 
 ### Formal Verification
-- [ ] Coq/Lean formalization of core semantics
+- [x] Lean 4 formalization of core semantics (M1–M13 shipped; audit
+  spine at `lean/`; ledger 59 proved / 8 refuted / 0 blocked / 0
+  artifact / 0 deferred / 0 underspecified post-M13; zero-axiom
+  contract `trustedKernelAxioms := []` preserved). M14 finalizes
+  the paper/codebase reconciliation and freezes the audit.
 - [ ] Verified HLL-to-ASP compiler
 - [ ] Proof-carrying explanations
 

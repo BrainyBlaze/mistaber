@@ -329,9 +329,17 @@ If you are orienting yourself now, the useful order is:
 
 1. the main design doc:
    [`2026-04-21-lean-formalization-and-validation-design.md`](../docs/superpowers/specs/2026-04-21-lean-formalization-and-validation-design.md)
-2. milestone evidence docs for the shipped bridge work:
+2. milestone evidence docs for the shipped bridge work (M4–M13 ship
+   on `main`; spec/evidence files under `docs/superpowers/` are
+   gitignored, so the most-recent pushed evidence is M11):
    - [`2026-04-22-milestone-4-evidence.md`](../docs/superpowers/specs/2026-04-22-milestone-4-evidence.md)
    - [`2026-04-22-milestone-5-evidence.md`](../docs/superpowers/specs/2026-04-22-milestone-5-evidence.md)
    - [`2026-04-23-milestone-6-evidence.md`](../docs/superpowers/specs/2026-04-23-milestone-6-evidence.md)
-3. the next planned milestone spec:
-   [`2026-04-23-milestone-7-universal-semantics-provenance-and-first-runtime-completeness-layer.md`](../docs/superpowers/specs/2026-04-23-milestone-7-universal-semantics-provenance-and-first-runtime-completeness-layer.md)
+   - subsequent milestone evidence (M7–M13) lives under the same
+     directory but is local-only per the gitignore policy
+3. the live ledger and audit:
+   - [`claims/ledger.yaml`](claims/ledger.yaml) — source of truth
+     for every claim's status + repair_note
+   - regenerate via the build/audit commands above; the
+     `--strict` report tally must match the "Current state"
+     numbers above
