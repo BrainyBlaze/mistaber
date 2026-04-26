@@ -1,0 +1,61 @@
+{
+  "_about": "M14 audit-freeze manifest. Self-contained byte-hash receipts of the frozen state. Generated, not hand-maintained.",
+  "milestone": "M14",
+  "commit_sha": "336c9a5e9e2e3e04911cc5748609016285ae8da8",
+  "date": "2026-04-26",
+  "tool_versions": {
+    "lean": "Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+    "lake": "Lake version 5.0.0-src+3dc1a08 (Lean version 4.30.0-rc2)",
+    "python": "Python 3.10.12",
+    "pytest": "pytest 8.4.2"
+  },
+  "audit_tally": {
+    "proved": 59,
+    "refuted": 8,
+    "blocked-by-bridge": 0,
+    "artifact-mismatch": 0,
+    "deferred": 0,
+    "underspecified": 0
+  },
+  "lean_seeded_proved": 54,
+  "non_empty_axioms_used": 0,
+  "pytest_count_full_repo": 768,
+  "paper_build": {
+    "command": "cd paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex",
+    "pages": 72,
+    "result": "passed"
+  },
+  "frozen_artifact_hashes": {
+    "lean/audit/lean_summary.json": {
+      "sha256": "457030c6e4f53df4727fbe5acc83e788e62bf57242245a6d2fea022c5bbeea4c",
+      "size_bytes": 12407
+    },
+    "lean/audit/report.json": {
+      "sha256": "a28e3bd0d5be5e444765d504792ea6f19f7b243ad9d9cccde121b85354099a88",
+      "size_bytes": 101216
+    },
+    "lean/audit/report.md": {
+      "sha256": "cc253a0150090cc3258051d7cf5297a733d290891b7e7b02993f760a2cc06c09",
+      "size_bytes": 95491
+    },
+    "lean/snapshot/snapshot.json": {
+      "sha256": "3bc5da69e300c637ba704c9c2515c012649f1b1ee8e7fe66e99db136bfba1262",
+      "size_bytes": 783193
+    },
+    "paper/main.pdf": {
+      "sha256": "615037af985d43e4b81b888c90d9038c0b282e634359d4ced45fb5160d93ce19",
+      "size_bytes": 938702
+    }
+  },
+  "stale_status_gate": {
+    "test_file": "tools/lean_audit/tests/test_stale_status_freeze.py",
+    "allowlist_file": "tools/lean_audit/stale_status_allowlist.yaml",
+    "tests_passed": 16,
+    "live_repo_violations": 0,
+    "result": "passed"
+  },
+  "notes": [
+    "lean/audit/* and lean/snapshot/snapshot.json are gitignored per .gitignore:222-225; this manifest carries SHA256 receipts of their frozen state for deterministic reproduction.",
+    "paper/main.pdf is build output; SHA256 included for reproducibility checking."
+  ]
+}
