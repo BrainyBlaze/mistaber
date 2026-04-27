@@ -58,6 +58,33 @@ def validate_worktree(worktree: str) -> list[str]:
     if not corpus_dir.exists():
         issues.append(f"Missing corpus directory: {corpus_dir}")
 
+    # Detached HEAD detection. After a container restart, restored
+    # worktrees can land in detached HEAD (issue #11). `git push`
+    # silently fails or pushes to the wrong ref in that state.
+    # Surface a visible warning so the agent sees it at session start
+    # rather than hours later during the commit phase.
+    import subprocess  # local import to keep top-level imports unchanged
+
+    try:
+        result = subprocess.run(
+            ["git", "symbolic-ref", "--quiet", "HEAD"],
+            cwd=str(wt),
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        # Exit code 1 (with empty output) means detached HEAD.
+        if result.returncode != 0:
+            issues.append(
+                f"Worktree is in detached HEAD state: {worktree}\n"
+                f"  Fix: cd {worktree} && git checkout -b <session-branch-name>\n"
+                f"  See: https://github.com/BrainyBlaze/mistaber/issues/11"
+            )
+    except (subprocess.TimeoutExpired, FileNotFoundError, OSError):
+        # Best-effort check — don't block session init if git is
+        # unavailable or the call hangs.
+        pass
+
     return issues
 
 
