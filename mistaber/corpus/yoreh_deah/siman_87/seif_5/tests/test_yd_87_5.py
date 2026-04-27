@@ -9,9 +9,10 @@ Three rules:
 Encoding decisions: ED-87-5-001 through ED-87-5-004.
 """
 from pathlib import Path
-import pytest
-from mistaber.engine import MistaberEngine
 
+import pytest
+
+from mistaber.engine import MistaberEngine
 
 ONTOLOGY = Path("mistaber/ontology")
 
@@ -161,3 +162,25 @@ def test_egg_without_yolk_also_not_gmurah(engine):
     assert not any("gmurah(undeveloped_egg)" in a for a in atoms)
     assert any("beitza_qualifies_as_basar(undeveloped_egg)" in a for a in atoms), \
         "Undeveloped egg (no yolk, no white) also treated as basar"
+
+
+# ---------------------------------------------------------------------------
+# Derivation trace (engine.explain)
+# ---------------------------------------------------------------------------
+
+def test_r2_issur_derivation_trace(engine):
+    """engine.explain() for R2 issur should return a non-empty derivation tree."""
+    facts = (
+        "is_beitza_of(beitza_exp). "
+        "egg_has_yolk(beitza_exp). "
+        "food(milk_exp). food_type(milk_exp, chalav). "
+        "mixture(m_exp). contains(m_exp, beitza_exp). contains(m_exp, milk_exp)."
+    )
+    result = engine.explain(
+        "asserts(mechaber,issur(achiila,m_exp,d_rabanan))",
+        world="mechaber",
+        additional_facts=facts,
+    )
+    assert result is not None, "explain() should return a result"
+    derivation = result.get("derivation") or result.get("tree") or result.get("raw_output")
+    assert derivation, "Derivation tree must be non-empty for R2 issur atom"

@@ -1,9 +1,8 @@
-encoding_session:
-  siman: 87
-  seif: 5
-  date: "2026-04-26"
-  source: "Shulchan Arukh, Yoreh De'ah 87:5"
-  topic: "Eggs found inside slaughtered poultry — status with dairy"
+reference: "YD 87:5"
+session_id: "4b335148-7916-4f1a-b292-98195ffe62a8"
+encoder: "Mistaber Code"
+reviewer: "user"
+date: "2026-04-26"
 
 known_limitations:
 
@@ -72,20 +71,21 @@ decisions:
       applies at the point of consumption. Coding as issur(achiila) captures the legal event
       accurately without overstating the prohibition.
     alternatives:
-      - label: "Code as issur on bishul (cooking)"
+      - approach: "Code as issur on bishul (cooking)"
         not_chosen_because: >
           Directly contradicted by Shach 87:11 and SA 86:3. Cooking an egg with milk is not
           forbidden even for actual poultry meat. Modeling bishul as the issur would produce
           incorrect results when testing cooking scenarios.
-      - label: "Code both bishul and achiila as assur"
+      - approach: "Code both bishul and achiila as assur"
         not_chosen_because: >
           Overly broad. The Shach is unambiguous that only the eating is forbidden.
-    hll_cross_ref: "ED-87-5-001: issur(achiila) for yolk-only egg mixture"
     sources:
-      - ref: "Shulchan Arukh, Yoreh De'ah 87:5"
-        role: primary
-      - ref: "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:11:1"
-        role: clarification
+      - "sa:yd:87:5"
+      - "shach:yd:87:11"
+    hll_refs:
+      - "dsl/corpus/yd_87/seif_5.hll (@encoding_note ED-87-5-001)"
+      - "dsl/corpus/yd_87/seif_5.hll (r_bb_seif5_yolkonly_issur — issur(achiila,M,d_rabanan))"
+      - "dsl/corpus/yd_87/seif_5.hll (r_bb_seif5_gmurah_heter — heter(achiila,M))"
 
   - id: ED-87-5-002
     type: feature_selection
@@ -104,53 +104,53 @@ decisions:
       The qualifier-predicate approach (beitza_qualifies_as_basar) avoids polluting food_category
       with a new type while semantically reflecting the sources' language («נחשבת כבשר»).
     alternatives:
-      - label: "egg_stage only"
+      - approach: "egg_stage only"
         not_chosen_because: >
           Loses the embedding and prior-eating conditions explicitly ruled on in the seif.
-      - label: "Add shell_status (soft/hard) for Shach's lechatchila"
+      - approach: "Add shell_status (soft/hard) for Shach's lechatchila"
         not_chosen_because: >
           Beyond the literal SA text. Shach's lechatchila chumra for soft-shell complete eggs
           (87:10) is a commentator addition — encode in hll-encode phase if desired, not as
           a primary feature of the SA ruling.
-    hll_cross_ref: "ED-87-5-002: egg_stage, is_embedded_beitza, eaten_beitza_alone predicates"
     sources:
-      - ref: "Shulchan Arukh, Yoreh De'ah 87:5"
-        role: primary
-      - ref: "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:9:1"
-        role: commentary
-      - ref: "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:10:1"
-        role: commentary
+      - "sa:yd:87:5"
+      - "shach:yd:87:9"
+      - "shach:yd:87:10"
+    hll_refs:
+      - "dsl/corpus/yd_87/seif_5.hll (@encoding_note ED-87-5-002)"
+      - "dsl/corpus/yd_87/seif_5.hll (@declare egg_has_white, egg_has_yolk, is_embedded_beitza, eaten_beitza_alone)"
+      - "dsl/corpus/yd_87/seif_5.hll (@declare beitza_qualifies_as_basar)"
 
   - id: ED-87-5-003
     type: category_assignment
     confidence: definitive
     practical_impact: medium
     question: "What normative level (madrega) is the prohibition of yolk-only egg + dairy?"
-    choice: "d_rabbanan — with qualifier beitza_qualifies_as_basar(E) alongside the asserts"
+    choice: "d_rabanan — with qualifier beitza_qualifies_as_basar(E) alongside the asserts"
     rationale: >
       The entire poultry-meat+dairy prohibition is rabbinic (SA YD 87:3). The yolk-only egg
       is treated as basar ha'of for the purposes of this prohibition, but it is not actual
       meat. Using beitza_qualifies_as_basar as a separate qualifier (not as food_cat)
       preserves the distinction between «true basar» and «egg treated as basar», enabling
-      future rules to distinguish the two. The d_rabbanan madrega is the correct level —
+      future rules to distinguish the two. The d_rabanan madrega is the correct level —
       no source elevates this to d'oraita.
     alternatives:
-      - label: "d_rabbanan without any 'treated as basar' marker"
+      - approach: "d_rabanan without any 'treated as basar' marker"
         not_chosen_because: >
           Loses semantic information needed to explain WHY the prohibition applies and to
           correctly handle contrast cases (e.g., complete egg = no qualifier = mutar).
-      - label: "d_oraita"
+      - approach: "d_oraita"
         not_chosen_because: >
           Factually incorrect. Poultry+milk is never d'oraita. Only beheima (cattle/domesticated
           animals) +milk reaches d'oraita level.
-    hll_cross_ref: "ED-87-5-003: madrega d_rabbanan in issur asserts for yolk-only mixture"
     sources:
-      - ref: "Shulchan Arukh, Yoreh De'ah 87:3"
-        role: basis_for_level
-      - ref: "Shulchan Arukh, Yoreh De'ah 87:5"
-        role: primary
-      - ref: "Mishneh Torah, Forbidden Foods 9:5"
-        role: parallel
+      - "sa:yd:87:3"
+      - "sa:yd:87:5"
+      - "rambam:maachalot_asurot:9:5"
+    hll_refs:
+      - "dsl/corpus/yd_87/seif_5.hll (@encoding_note ED-87-5-003)"
+      - "dsl/corpus/yd_87/seif_5.hll (@madrega d_rabanan on r_bb_seif5_yolkonly_issur)"
+      - "dsl/corpus/yd_87/seif_5.hll (issur(achiila,M,d_rabanan))"
 
   - id: ED-87-5-004
     type: boundary_case
@@ -169,19 +169,19 @@ decisions:
       Shach's lechatchila restriction (soft shell) is beyond the SA's text and will be
       handled as a commentator addition in Phase 2 if needed.
     alternatives:
-      - label: "Rashi standard: yolk complete alone is sufficient"
+      - approach: "Rashi standard: yolk alone is sufficient for gmurah"
         not_chosen_because: >
           SA explicitly rejects this. The text defines gmurah as requiring BOTH components.
           Encoding Rashi's view would misrepresent the mechaber world's ruling.
-      - label: "Add has_hard_shell condition for full mutar status (Shach)"
+      - approach: "Add has_hard_shell condition for full mutar status (Shach)"
         not_chosen_because: >
           Shach's lechatchila chumra for soft-shell eggs is a commentator layer beyond SA's
           explicit text. Phase 2 can add this as an optional Shach-world condition.
-    hll_cross_ref: "ED-87-5-004: gmurah predicate definition using egg_has_white + egg_has_yolk"
     sources:
-      - ref: "Shulchan Arukh, Yoreh De'ah 87:5"
-        role: primary
-      - ref: "Arukh HaShulchan, Yoreh De'ah 87:19"
-        role: confirms_rashba_standard
-      - ref: "Beur HaGra on Shulchan Arukh, Yoreh De'ah 87:11"
-        role: concurs
+      - "sa:yd:87:5"
+      - "aruch_hashulchan:yd:87:19"
+      - "gra:yd:87:11"
+    hll_refs:
+      - "dsl/corpus/yd_87/seif_5.hll (@encoding_note ED-87-5-004)"
+      - "dsl/corpus/yd_87/seif_5.hll (gmurah(E) :- is_beitza_of(E), egg_has_white(E), egg_has_yolk(E))"
+      - "dsl/corpus/yd_87/seif_5.hll (@declare gmurah)"
