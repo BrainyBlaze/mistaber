@@ -2,6 +2,8 @@ session: yd_87-4
 siman: 87
 seif: 4
 encoding_date: "2026-04-23"
+reviewed: true
+reviewed_at: "2026-04-26"
 source_text: "Shulchan Arukh, Yoreh De'ah 87:4"
 topic: "Chalav Isha and Tamei Mixtures — Mara'it Ayin Prohibition"
 
@@ -10,6 +12,8 @@ decisions:
     type: event_identification
     confidence: definitive
     practical_impact: high
+    reviewed: true
+    reviewed_at: "2026-04-26"
     choice: >
       Model YD 87:4 as two rule blocks in a single seif_4.hll:
       (A) Mechaber: cooking meat with chalav isha (human breast milk) is forbidden
@@ -23,13 +27,15 @@ decisions:
       are structurally parallel enough to belong in one file. Splitting would obscure
       the logical relationship. The bitul rule is modeled as a separate @rule block
       within the same file.
-    hll_cross_ref: seif_4.hll @rule blocks r_isha_bishul, r_isha_bitul, r_tamei_rema_beheima, r_of_rema_exempt
+    hll_cross_ref: seif_4.hll @rule blocks r_isha_bishul, r_isha_bitul, r_tamei_rema_beheima, r_of_rema_marit_exempt
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_4.hll"
     alternatives:
-      - label: Mechaber only
+      - choice: Mechaber only
         not_chosen_because: >
           Loses the Rema gloss which is a key machloket source (Taz dispute).
           The bitul rule also needs encoding alongside the primary prohibition.
-      - label: Split into two files
+      - choice: Split into two files
         not_chosen_because: >
           Artificial split — both rulings appear in the same seif, share the
           mara'it ayin mechanism, and cross-reference each other in commentary.
@@ -41,6 +47,8 @@ decisions:
     type: feature_selection
     confidence: definitive
     practical_impact: medium
+    reviewed: true
+    reviewed_at: "2026-04-26"
     choice: >
       Extend the food_category enum with a new value: chalav_isha.
       This makes chalav isha a first-class category alongside chalav (kosher animal
@@ -58,13 +66,16 @@ decisions:
     hll_cross_ref: >
       dsl/schema/sorts.hll @enum(food_category) — add chalav_isha;
       dsl/corpus/yd_87/base.hll — add is_isha_chalav_mixture predicate and helper rules
+    hll_refs:
+      - "mistaber/dsl/schema/sorts.hll"
+      - "mistaber/dsl/corpus/yd_87/base.hll"
     alternatives:
-      - label: New milk_source(M, isha) predicate
+      - choice: New milk_source(M, isha) predicate
         not_chosen_because: >
           Adds a new predicate dimension without clear reuse in the existing
           mixture-detection pipeline (which operates on food_type/food_cat).
           Would require parallel lookup in every rule that touches chalav.
-      - label: "@subsort chalav_isha under chalav_type"
+      - choice: "@subsort chalav_isha under chalav_type"
         not_chosen_because: >
           No chalav_type sort currently exists; would require schema additions
           beyond what this seif warrants. Enum extension is simpler and consistent
@@ -78,6 +89,8 @@ decisions:
     type: category_assignment
     confidence: definitive
     practical_impact: high
+    reviewed: true
+    reviewed_at: "2026-04-26"
     choice: >
       Classify the prohibition as madrega = d_rabanan with an additional predicate
       issur_reason(R, marit_ayin) per rule. A new enum issur_reason_type is declared
@@ -94,14 +107,17 @@ decisions:
     hll_cross_ref: >
       dsl/schema/sorts.hll — add @enum(issur_reason_type, [marit_ayin, gzeirat_hakatuv, ...]);
       seif_4.hll — issur_reason(r_isha_bishul, marit_ayin).
+    hll_refs:
+      - "mistaber/dsl/schema/sorts.hll"
+      - "mistaber/dsl/corpus/yd_87/seif_4.hll"
     alternatives:
-      - label: New madrega value marit_ayin
+      - choice: New madrega value marit_ayin
         not_chosen_because: >
           The madrega enum currently maps to stringency levels (d_oraita > d_rabanan > minhag).
           Mara'it ayin is a reason, not a madrega level — adding it to madrega conflates
           two distinct dimensions. It would also break existing madrega-based queries
           that assume d_rabanan is the weakest binding level.
-      - label: d_rabanan only (no reason)
+      - choice: d_rabanan only (no reason)
         not_chosen_because: >
           Loses the critical semantic that drives both the bitul leniency and the
           machloket with Taz. Future queries about mara'it ayin scope would be
@@ -115,6 +131,8 @@ decisions:
     type: boundary_case
     confidence: probable
     practical_impact: high
+    reviewed: true
+    reviewed_at: "2026-04-26"
     choice: >
       Encode both machloketim as competing world-level assertions:
       (1) Taz vs Rema on chalav temei'ah: Rema (rema world) asserts issur(bishul, M, d_rabanan)
@@ -131,20 +149,23 @@ decisions:
       gloss itself and directly contested by Shach 87:8. Both are suitable for multi-world
       encoding using existing world infrastructure (rema, shach interpretation layer).
     hll_cross_ref: >
-      seif_4.hll — Rema rules;
-      dsl/interpretations/shach.hll — Shach on of/beheima (new @interpretation block);
-      Taz shita modeled as heter assertion in a taz interpretation layer or as
-      asserts(taz, heter(bishul, M)) in interpretations/taz.hll
+      seif_4.hll — r_tamei_rema_beheima (Rema), r_of_rema_marit_exempt (Rema);
+      dsl/interpretations/taz.hll — removes_condition(taz, r_tamei_rema_beheima, marit_ayin_applies);
+      dsl/interpretations/shach.hll — removes_condition(shach, r_of_rema_marit_exempt, of_exempt_from_marit_ayin)
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_4.hll"
+      - "mistaber/dsl/interpretations/taz.hll"
+      - "mistaber/dsl/interpretations/shach.hll"
     alternatives:
-      - label: Taz-Rema dispute only
+      - choice: Taz-Rema dispute only
         not_chosen_because: >
           The Shach-Rema of/beheima dispute is directly in the text of seif 4's
           Rema gloss and should not be deferred. It is simpler and well-defined.
-      - label: Shach-Rema dispute only
+      - choice: Shach-Rema dispute only
         not_chosen_because: >
           The Taz dispute is the central machloket of this seif — omitting it
           would leave the most significant halachic tension unencoded.
-      - label: No machloket
+      - choice: No machloket
         not_chosen_because: >
           Both disputes are source-backed, clearly defined, and use existing
           world infrastructure. Skipping them loses core halachic content.
@@ -157,6 +178,8 @@ decisions:
     type: boundary_case
     confidence: probable
     practical_impact: medium
+    reviewed: true
+    reviewed_at: "2026-04-26"
     choice: >
       Encode the Peri Toar vs Aruch HaShulchan machloket on the bitul shiur of chalav
       isha as a separate bitul_threshold assertion. Peri Toar holds with the Mechaber
@@ -176,15 +199,21 @@ decisions:
       as a minimum detectability standard, even without 60×. Encoding both positions
       allows the engine to correctly model leniencies and stringencies in bitul scenarios.
     hll_cross_ref: >
-      seif_4.hll — @rule r_isha_bitul with bitul_threshold predicate;
-      ashk_ah world or interpretations layer for Aruch HaShulchan position.
+      seif_4.hll — r_isha_bitul (mashehu), r_isha_bitul_peri_toar (mashehu), r_isha_bitul_levush (rov);
+      dispute(levush, peri_toar, isha_chalav_bitul_shiur);
+      dsl/worlds/ashk_ah.hll — machloket_internal_option(ashk_ah, isha_chalav_bitul_shiur, rov_via_levush)
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_4.hll"
+      - "mistaber/dsl/worlds/levush.hll"
+      - "mistaber/dsl/worlds/peri_toar.hll"
+      - "mistaber/dsl/worlds/ashk_ah.hll"
     alternatives:
-      - label: Mechaber only (no shiur at all)
+      - choice: Mechaber only (no shiur at all)
         not_chosen_because: >
           The Aruch HaShulchan dispute is substantive — requiring rov is a meaningful
           practical difference. Leaving it unencoded misses a real machloket that
           affects bediavad rulings.
-      - label: Require 60× (most stringent)
+      - choice: Require 60× (most stringent)
         not_chosen_because: >
           Neither the Mechaber, Peri Toar, nor Aruch HaShulchan require 60×. That
           shiur applies only to d'oraita. Encoding 60× would be a fabricated chumra
