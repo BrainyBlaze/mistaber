@@ -38,11 +38,33 @@ annotation(taz, r_bb_dag_sakana, original_text_said_meat).
     @makor([taz("yd:92")])
 
 % ============================================================================
+% YD 87:4 - CHALAV TEMEI'AH: TAZ DISPUTES REMA'S KAL VACHOMER
+% ============================================================================
+% Rema: forbidden a-fortiori (from chalav isha) to cook with chalav temei'ah/basar tamei.
+% Taz (87:5): Mara'it ayin applies ONLY when each ingredient is individually kosher —
+%   the mixture then resembles a d'oraita BB violation. When one ingredient is inherently
+%   forbidden (chalav temei'ah, basar tamei), no observer assumes a standard BB mixture;
+%   hence no mara'it ayin. Also: non-kosher milk is visually distinct (AZ 35b).
+%   Taz conclusion: heter for cooking chalav temei'ah + kosher meat (no mara'it ayin).
+
+@interpretation(taz, r_tamei_rema_beheima, removes_condition, marit_ayin_applies)
+    @makor([taz("yd:87:5")])
+    @encoding_note("ED-87-4-004: Taz disputes Rema's kal vachomer — mara'it ayin requires both ingredients to be individually kosher; tamei ingredient eliminates the visual resemblance to d'oraita BB.")
+
+asserts(taz, heter(bishul, M)) :-
+    is_tamei_tahor_cross_mixture(M),
+    mixture_has_basar(M, beheima).
+
+annotation(taz, r_tamei_rema_beheima, disputes_rema_kal_vachomer).
+annotation(taz, r_tamei_rema_beheima, marit_ayin_requires_kosher_ingredients).
+
+% ============================================================================
 % TAZ-SHACH DISPUTES
 % ============================================================================
 
 dispute(taz, shach, fish_dairy_sakana).
 dispute(taz, shach, bitul_calculation).
+dispute(taz, rema, chalav_temei_marit_ayin).
 
 @show(removes_condition/3)
 @show(expands_scope/3)

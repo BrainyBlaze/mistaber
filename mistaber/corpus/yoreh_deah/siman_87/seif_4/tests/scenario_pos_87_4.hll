@@ -1,0 +1,25 @@
+% scenario_pos_87_4.hll — Positive scenarios for YD 87:4
+% Tests: chalav isha triggers mara'it ayin issur + bitul machloket
+
+% === Scenario: beef + chalav isha mixture ===
+is_food(human_milk).
+food_cat(human_milk, chalav_isha).
+food(human_milk).
+food_type(human_milk, chalav_isha).
+
+is_food(beef_steak).
+food_cat(beef_steak, beheima).
+food(beef_steak).
+food_type(beef_steak, beheima).
+
+mixture(m_isha_beef).
+contains(m_isha_beef, human_milk).
+contains(m_isha_beef, beef_steak).
+
+@show(is_isha_chalav_mixture/1)
+@show(mixture_has_chalav_isha/1)
+@show(asserts/2)
+@show(holds/2)
+@show(holds_via/3)
+@show(dispute/3)
+@show(annotation/3)

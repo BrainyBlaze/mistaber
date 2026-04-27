@@ -8,6 +8,17 @@ makor(interpretation(shach, r_bb_dag_sakana), shach("yd:87:5")).
 % Interpretation note: Shach clarifies sakana applies specifically when cooked together
 adds_condition(shach, r_bitul_shishim, not_noten_taam_lifgam).
 makor(interpretation(shach, r_bitul_shishim), shach("yd:98:1")).
+removes_condition(shach, r_of_rema_marit_exempt, of_exempt_from_marit_ayin).
+makor(interpretation(shach, r_of_rema_marit_exempt), shach("yd:87:8")).
+makor(interpretation(shach, r_of_rema_marit_exempt), sa("yd:100:6")).
+% Interpretation note: ED-87-4-004: Shach disputes Rema's of/beheima distinction -- cites SA YD 100:6 and Rashba. No difference between beheima and of for mara'it ayin.
 
+annotation(shach, r_of_rema_marit_exempt, disputes_rema_of_beheima_scope).
+annotation(shach, r_of_rema_marit_exempt, cites_sa_yd_100_6).
+dispute(shach, rema, of_beheima_marit_ayin_scope).
+asserts(shach, issur(bishul, M, d_rabanan)) :- is_of_chalav_mixture(M), not is_isha_chalav_mixture(M).
 #show adds_condition/3.
+#show removes_condition/3.
+#show annotation/3.
+#show dispute/3.
 #show makor/2.
