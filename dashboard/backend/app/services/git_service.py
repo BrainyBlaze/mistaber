@@ -360,8 +360,21 @@ def commit_and_push_worktree(worktree_path: str, message: str) -> Tuple[bool, Op
     if not success and "nothing to commit" not in stderr:
         return False, f"Commit failed: {stderr}"
 
-    # Push
-    success, _, stderr = _run_git_command(["push", "-u", "origin", "HEAD"], wt)
+    # Push. Resolve the branch name before pushing so we never push from
+    # detached HEAD (which silently falls back to a synthetic ref). Refuse
+    # to push if the worktree is detached — caller must repair the
+    # worktree before retrying. See issue #11.
+    ok_branch, branch_out, branch_err = _run_git_command(["rev-parse", "--abbrev-ref", "HEAD"], wt)
+    if not ok_branch:
+        return False, f"Failed to resolve branch name: {branch_err}"
+    branch_name = branch_out.strip()
+    if not branch_name or branch_name == "HEAD":
+        return False, (
+            "Cannot push: worktree is in detached HEAD state. "
+            "Run `git checkout -b <branch>` in the worktree first."
+        )
+
+    success, _, stderr = _run_git_command(["push", "-u", "origin", branch_name], wt)
     if not success:
         return False, f"Push failed: {stderr}"
 
@@ -480,9 +493,14 @@ def restore_worktree_from_remote(session) -> bool:
     # Create parent directories
     worktree_path.parent.mkdir(parents=True, exist_ok=True)
 
-    # Create worktree from remote branch
+    # Create worktree with a local branch tracking the remote ref. The `-b`
+    # flag is REQUIRED — `git worktree add <path> origin/<branch>` checks
+    # out the remote-tracking ref directly, which always produces detached
+    # HEAD. Mirrors the initial creation path at lines 165–168.
+    # See issue #11 (https://github.com/BrainyBlaze/mistaber/issues/11).
     success, _, stderr = _run_git_command(
-        ["worktree", "add", str(worktree_path), remote_ref], repo_root
+        ["worktree", "add", "-b", session.branch_name, str(worktree_path), remote_ref],
+        repo_root,
     )
     if not success:
         return False

@@ -106,3 +106,43 @@ class TestRestoreWorktreeFromRemote:
                 result = restore_worktree_from_remote(mock_session)
 
                 assert result is False
+
+    def test_restore_creates_local_branch_not_detached_head(self, mock_session, tmp_path):
+        """Restored worktree must be attached to a local branch via `-b`,
+        never to a remote-tracking ref directly (which produces detached HEAD).
+
+        Regression test for issue #11
+        (https://github.com/BrainyBlaze/mistaber/issues/11)."""
+        mock_session.worktree_path = str(
+            tmp_path / ".worktrees" / "sessions" / "user123" / "yd_87_3"
+        )
+        with patch("app.services.git_service._find_repo_root", return_value=tmp_path):
+            with patch("app.services.git_service._run_git_command") as mock_git:
+                mock_git.side_effect = [
+                    (True, "", ""),  # fetch
+                    (True, "abc123\n", ""),  # rev-parse remote ref
+                    (True, "", ""),  # worktree add
+                ]
+
+                result = restore_worktree_from_remote(mock_session)
+
+                assert result is True
+                # The third call is the worktree-add invocation. Verify it
+                # passes `-b <session.branch_name>` so HEAD is attached to
+                # a local branch rather than checking out the remote ref
+                # directly (which always produces detached HEAD).
+                worktree_add_args = mock_git.call_args_list[2].args[0]
+                assert "-b" in worktree_add_args, (
+                    f"worktree add must include `-b` flag to avoid detached HEAD; "
+                    f"got args: {worktree_add_args}"
+                )
+                assert mock_session.branch_name in worktree_add_args, (
+                    f"local branch name must follow `-b`; got args: {worktree_add_args}"
+                )
+                # Sanity: the remote ref must still be the commit-ish so the
+                # local branch starts from the right tip.
+                expected_remote_ref = f"origin/{mock_session.branch_name}"
+                assert expected_remote_ref in worktree_add_args, (
+                    f"remote ref must be the start-point for the new local "
+                    f"branch; got args: {worktree_add_args}"
+                )
