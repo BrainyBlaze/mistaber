@@ -26,5 +26,29 @@
 % Shach affirms the d'rabanan nature of of+chalav
 % No modification to base rule - just clarification
 
+% ============================================================================
+% YD 87:4 - OF/BEHEIMA SCOPE FOR MARA'IT AYIN: SHACH DISPUTES REMA
+% ============================================================================
+% Rema (87:4): no mara'it ayin for of (poultry) + chalav — only beheima triggers it.
+% Shach (87:8): disputes this distinction. Cites SA YD 100:6 and Rashba:
+%   mara'it ayin applies to of+chalav just as it does to beheima+chalav.
+%   The d'rabanan level of of+chalav does not reduce mara'it ayin concern.
+
+@interpretation(shach, r_of_rema_marit_exempt, removes_condition, of_exempt_from_marit_ayin)
+    @makor([shach("yd:87:8"), sa("yd:100:6")])
+    @encoding_note("ED-87-4-004: Shach disputes Rema's of/beheima distinction — cites SA YD 100:6 and Rashba. No difference between beheima and of for mara'it ayin.")
+
+asserts(shach, issur(bishul, M, d_rabanan)) :-
+    is_of_chalav_mixture(M),
+    not is_isha_chalav_mixture(M).
+
+annotation(shach, r_of_rema_marit_exempt, disputes_rema_of_beheima_scope).
+annotation(shach, r_of_rema_marit_exempt, cites_sa_yd_100_6).
+
+dispute(shach, rema, of_beheima_marit_ayin_scope).
+
 @show(adds_condition/3)
+@show(removes_condition/3)
+@show(annotation/3)
+@show(dispute/3)
 @show(makor/2)

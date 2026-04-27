@@ -135,6 +135,9 @@ sorts:
   domain: meta
   description: Classical hermeneutic principles justifying non-literal reading of
     Torah
+- name: issur_reason_type
+  domain: classification
+  description: Normative reason underlying a halachic prohibition
 predicates:
 - name: has_contents
   arity: 1
@@ -2745,6 +2748,54 @@ predicates:
     immediately after'
   cwa: true
   derived: true
+- name: issur_reason
+  arity: 2
+  signature:
+  - rule_id
+  - issur_reason_type
+  hebrew: טעם_האיסור
+  english: Normative reason for the issur (e.g. marit ayin)
+  cwa: true
+- name: rule_bitul_shiur
+  arity: 2
+  signature:
+  - rule_id
+  - shiur_type
+  hebrew: שיעור_ביטול_לכלל
+  english: Shiur threshold type for a given nullification rule
+  cwa: true
+- name: bitul
+  arity: 2
+  signature:
+  - mixture
+  - shiur_type
+  hebrew: ביטול
+  english: Mixture is batel at given shiur threshold
+  cwa: true
+  derived: true
+- name: issur_reason_type
+  arity: 1
+  signature:
+  - issur_reason_type
+  hebrew: סוג_טעם_איסור
+  english: Issur reason type enum member
+  cwa: true
+- name: mixture_has_chalav_isha
+  arity: 1
+  signature:
+  - mixture
+  hebrew: יש_חלב_אשה
+  english: Mixture contains chalav isha (human milk) component
+  cwa: true
+  derived: true
+- name: is_isha_chalav_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_חלב_אשה
+  english: Mixture of meat and human milk (chalav isha) — mara'it ayin prohibition
+  cwa: true
+  derived: true
 enumerations:
   food_category:
   - maakhal
@@ -2763,6 +2814,7 @@ enumerations:
   - peri
   - ofeh
   - chagav
+  - chalav_isha
   action_type:
   - achiila
   - bishul
@@ -2862,12 +2914,17 @@ enumerations:
   - goat
   hermeneutic_principle_type:
   - dibber_hakatuv_bahoveh
+  issur_reason_type:
+  - marit_ayin
+  - gzeirat_hakatuv
+  - sakana_refuit
 metadata: {}
 worlds:
 - name: ashk_ah
   parents:
   - rema
   - gra
+  - levush
 - name: ashk_mb
   parents:
   - rema
@@ -2881,6 +2938,9 @@ worlds:
 - name: gra
   parents:
   - base
+- name: levush
+  parents:
+  - rema
 - name: mechaber
   parents:
   - base
@@ -2889,6 +2949,9 @@ worlds:
   - mechaber
   era: acharonim
   endorsement: machmir
+- name: peri_toar
+  parents:
+  - mechaber
 - name: rema
   parents:
   - base
@@ -2907,6 +2970,10 @@ interpretations:
     type: adds_condition
     condition: not_noten_taam_lifgam
     source_file: mistaber/dsl/interpretations/shach.hll
+  - rule: r_of_rema_marit_exempt
+    type: removes_condition
+    condition: of_exempt_from_marit_ayin
+    source_file: mistaber/dsl/interpretations/shach.hll
 - commentator: taz
   interprets: mechaber
   rules:
@@ -2917,4 +2984,8 @@ interpretations:
   - rule: r_bitul_shishim
     type: expands_scope
     condition: hefsed_merubeh
+    source_file: mistaber/dsl/interpretations/taz.hll
+  - rule: r_tamei_rema_beheima
+    type: removes_condition
+    condition: marit_ayin_applies
     source_file: mistaber/dsl/interpretations/taz.hll

@@ -4,6 +4,8 @@
 
 % Encoding note: YD 87 base: foundational predicates for basar bechalav classification and mixture detection
 
+% Encoding note: ED-87-4-002: chalav_isha excluded from mixture_has_chalav via not food_type(F, chalav_isha). subcategory(chalav_isha, chalav) is retained for taxonomy integrity, but Chullin 113b exempts chalav isha from d'oraita basar bechalav. The guard prevents transitive food_type propagation from triggering is_beheima_chalav_mixture.
+
 basar_type(beheima).
 basar_type(chaya).
 basar_type(of).
@@ -19,7 +21,7 @@ bishul_manner(roteiach).
 bishul_manner(tzonen).
 is_basar_type(T) :- basar_type(T).
 mixture_has_basar(M, BType) :- mixture(M), contains(M, F), food(F), food_type(F, BType), is_basar_type(BType).
-mixture_has_chalav(M) :- mixture(M), contains(M, F), food(F), food_type(F, chalav).
+mixture_has_chalav(M) :- mixture(M), contains(M, F), food(F), food_type(F, chalav), not food_type(F, chalav_isha).
 mixture_has_any_basar(M) :- mixture_has_basar(M, _).
 is_beheima_chalav_mixture(M) :- mixture_has_basar(M, beheima), mixture_has_chalav(M).
 is_chaya_chalav_mixture(M) :- mixture_has_basar(M, chaya), mixture_has_chalav(M).
@@ -31,8 +33,12 @@ basar_chalav_madrega(M, d_rabanan) :- is_of_chalav_mixture(M).
 basar_chalav_is_dag(M) :- is_dag_chalav_mixture(M).
 requires_bb_evaluation(M) :- mixture(M), mixture_has_any_basar(M), mixture_has_chalav(M).
 requires_bishul_manner(M, roteiach) :- is_beheima_chalav_mixture(M).
+mixture_has_chalav_isha(M) :- mixture(M), contains(M, F), food(F), food_type(F, chalav_isha).
+is_isha_chalav_mixture(M) :- mixture_has_any_basar(M), mixture_has_chalav_isha(M).
 #show mixture_has_basar/2.
 #show mixture_has_chalav/1.
+#show mixture_has_chalav_isha/1.
+#show is_isha_chalav_mixture/1.
 #show is_beheima_chalav_mixture/1.
 #show is_chaya_chalav_mixture/1.
 #show is_of_chalav_mixture/1.
