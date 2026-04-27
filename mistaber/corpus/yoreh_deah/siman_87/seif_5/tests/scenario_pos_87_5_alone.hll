@@ -1,0 +1,17 @@
+% scenario_pos_87_5_alone.hll
+% Positive test: yolk-only egg eaten alone → dairy permitted afterward
+%
+% Tests R3: SA YD 87:5 — after eating yolk-only egg alone,
+% one may eat cheese or milk (no meat-meal restriction).
+
+% --- Yolk-only egg, eaten alone ---
+is_beitza_of(beitza_chalmon_levad).
+egg_has_yolk(beitza_chalmon_levad).
+% egg_has_white NOT asserted
+eaten_beitza_alone(beitza_chalmon_levad).   % eaten without dairy
+
+@show(holds/2)
+@show(holds_via/3)
+@show(beitza_qualifies_as_basar/1)
+@show(no_basar_waiting_restriction/1)
+@show(asserts/2)

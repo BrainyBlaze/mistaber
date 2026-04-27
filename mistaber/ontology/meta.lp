@@ -528,6 +528,16 @@ predicate_def(bb_d_oraita_excludes, 1, true, "Food category explicitly outside d
 predicate_def(asserts_rule, 3, false, "Provenance companion for asserts/2: attributes assertion to producing @rule id").
 predicate_def(endorses_rule, 3, false, "Provenance companion for endorses/2: attributes endorsement to synthesized rule id").
 predicate_def(holds_via_rule, 5, false, "Provenance companion for holds_via/3: (origin, prop, world, immediate_rule, source_rule)").
+predicate_def(is_beitza_of, 1, true, "Food is an egg found inside a slaughtered bird (not yet laid)").
+predicate_def(egg_has_white, 1, true, "Egg has developed white (chalbon)").
+predicate_def(egg_has_yolk, 1, true, "Egg has developed yolk (chalmon)").
+predicate_def(is_embedded_beitza, 1, true, "Egg is still embedded in sinews (does not affect gmurah ruling for basar-bechalav)").
+predicate_def(eaten_beitza_alone, 1, true, "Egg was eaten alone — not together with dairy").
+predicate_def(gmurah, 1, true, "Complete egg: has both white and yolk (Rashba; SA YD 87:5)").
+predicate_def(beitza_qualifies_as_basar, 1, true, "Egg treated as basar ha'of for dairy prohibition (yolk-only; not true basar)").
+predicate_def(is_gmurah_egg_mixture, 1, true, "Mixture contains a complete egg (white+yolk) with dairy — mutar").
+predicate_def(is_yolk_only_egg_mixture, 1, true, "Mixture contains a yolk-only egg with dairy — assur d'rabbanan").
+predicate_def(no_basar_waiting_restriction, 1, true, "Yolk-only egg eaten alone: no meat-meal restriction — dairy permitted immediately after").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -1100,6 +1110,16 @@ predicate_arg(holds_via_rule, 2, food).
 predicate_arg(holds_via_rule, 3, world).
 predicate_arg(holds_via_rule, 4, food).
 predicate_arg(holds_via_rule, 5, food).
+predicate_arg(is_beitza_of, 1, food).
+predicate_arg(egg_has_white, 1, food).
+predicate_arg(egg_has_yolk, 1, food).
+predicate_arg(is_embedded_beitza, 1, food).
+predicate_arg(eaten_beitza_alone, 1, food).
+predicate_arg(gmurah, 1, food).
+predicate_arg(beitza_qualifies_as_basar, 1, food).
+predicate_arg(is_gmurah_egg_mixture, 1, mixture).
+predicate_arg(is_yolk_only_egg_mixture, 1, mixture).
+predicate_arg(no_basar_waiting_restriction, 1, food).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1404,6 +1424,16 @@ predicate_hebrew(bb_d_oraita_excludes, "חוץ_מתחום_בב_דאורייתא"
 predicate_hebrew(asserts_rule, "טוען_כלל").
 predicate_hebrew(endorses_rule, "מאמץ_כלל").
 predicate_hebrew(holds_via_rule, "מחזיק_דרך_כלל").
+predicate_hebrew(is_beitza_of, "ביצת_עוף").
+predicate_hebrew(egg_has_white, "יש_חלבון").
+predicate_hebrew(egg_has_yolk, "יש_חלמון").
+predicate_hebrew(is_embedded_beitza, "מעורה_בגידים").
+predicate_hebrew(eaten_beitza_alone, "אכלם_בפני_עצמם").
+predicate_hebrew(gmurah, "גמורה").
+predicate_hebrew(beitza_qualifies_as_basar, "ביצה_נחשבת_כבשר").
+predicate_hebrew(is_gmurah_egg_mixture, "תערובת_ביצה_גמורה_וחלב").
+predicate_hebrew(is_yolk_only_egg_mixture, "תערובת_ביצה_חלמון_וחלב").
+predicate_hebrew(no_basar_waiting_restriction, "אין_הגבלת_המתנה_אחרי_ביצה").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1520,6 +1550,11 @@ predicate_derived(maras_ayin_precedent).
 predicate_derived(asserts_rule).
 predicate_derived(endorses_rule).
 predicate_derived(holds_via_rule).
+predicate_derived(gmurah).
+predicate_derived(beitza_qualifies_as_basar).
+predicate_derived(is_gmurah_egg_mixture).
+predicate_derived(is_yolk_only_egg_mixture).
+predicate_derived(no_basar_waiting_restriction).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)
