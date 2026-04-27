@@ -9,6 +9,7 @@ Covers:
 - d'oraita NOT triggered for chalav isha (Chullin 113b exemption)
 - World inheritance: peri_toar←mechaber, ashk_ah←levush
 """
+
 from pathlib import Path
 
 import pytest
@@ -47,19 +48,22 @@ OF_CHALAV_FACTS = (
 
 # ─── 1. Mixture detection ─────────────────────────────────────────────────────
 
+
 class TestMixtureDetection:
     def test_is_isha_chalav_mixture_detected(self, engine):
         result = engine.analyze(ISHA_BEEF_FACTS, world="mechaber")
         atoms = [str(a) for a in result["atoms"]]
-        assert any("is_isha_chalav_mixture(m_isha)" in a for a in atoms), \
+        assert any("is_isha_chalav_mixture(m_isha)" in a for a in atoms), (
             "is_isha_chalav_mixture should fire for beef + chalav_isha"
+        )
 
     def test_is_beheima_chalav_not_fired_for_chalav_isha(self, engine):
         """Chullin 113b: chalav isha is d'oraita exempt."""
         result = engine.analyze(ISHA_BEEF_FACTS, world="mechaber")
         atoms = [str(a) for a in result["atoms"]]
-        assert not any("is_beheima_chalav_mixture(m_isha)" in a for a in atoms), \
+        assert not any("is_beheima_chalav_mixture(m_isha)" in a for a in atoms), (
             "is_beheima_chalav_mixture must NOT fire for chalav_isha (d'oraita exempt)"
+        )
 
     def test_is_of_chalav_mixture_detected(self, engine):
         result = engine.analyze(OF_CHALAV_FACTS, world="rema")
@@ -69,19 +73,21 @@ class TestMixtureDetection:
 
 # ─── 2. Mechaber — issur bishul via mara'it ayin ─────────────────────────────
 
+
 class TestMecharberIsurBishul:
     def test_mechaber_asserts_issur_bishul_d_rabanan(self, engine):
         result = engine.analyze(ISHA_BEEF_FACTS, world="mechaber")
         atoms = [str(a) for a in result["atoms"]]
-        assert any("asserts(mechaber,issur(bishul,m_isha,d_rabanan))" in a for a in atoms), \
+        assert any("asserts(mechaber,issur(bishul,m_isha,d_rabanan))" in a for a in atoms), (
             "Mechaber should assert d_rabanan issur(bishul) for chalav isha"
+        )
 
     def test_no_doraita_issur_for_chalav_isha(self, engine):
         result = engine.analyze(ISHA_BEEF_FACTS, world="mechaber")
         atoms = [str(a) for a in result["atoms"]]
-        assert not any(
-            "holds(issur(bishul,m_isha,d_oraita)" in a for a in atoms
-        ), "d_oraita issur must NOT hold for chalav_isha mixture (Chullin 113b)"
+        assert not any("holds(issur(bishul,m_isha,d_oraita)" in a for a in atoms), (
+            "d_oraita issur must NOT hold for chalav_isha mixture (Chullin 113b)"
+        )
 
     def test_issur_reason_is_marit_ayin(self, engine):
         result = engine.analyze(ISHA_BEEF_FACTS, world="mechaber")
@@ -91,32 +97,36 @@ class TestMecharberIsurBishul:
 
 # ─── 3. Bitul machloket: mashehu vs rov ──────────────────────────────────────
 
+
 class TestBitulMachloket:
     def test_mechaber_bitul_mashehu(self, engine):
         result = engine.analyze(ISHA_BEEF_FACTS, world="mechaber")
         atoms = [str(a) for a in result["atoms"]]
-        assert any("holds(bitul(m_isha,mashehu),mechaber)" in a for a in atoms), \
+        assert any("holds(bitul(m_isha,mashehu),mechaber)" in a for a in atoms), (
             "Mechaber: bitul without shiur (mashehu)"
+        )
 
     def test_peri_toar_bitul_mashehu(self, engine):
         result = engine.analyze(ISHA_BEEF_FACTS, world="peri_toar")
         atoms = [str(a) for a in result["atoms"]]
-        assert any("holds(bitul(m_isha,mashehu),peri_toar)" in a for a in atoms), \
+        assert any("holds(bitul(m_isha,mashehu),peri_toar)" in a for a in atoms), (
             "Peri Toar endorses mashehu"
+        )
 
     def test_levush_bitul_rov(self, engine):
         result = engine.analyze(ISHA_BEEF_FACTS, world="levush")
         atoms = [str(a) for a in result["atoms"]]
-        assert any("holds(bitul(m_isha,rov),levush)" in a for a in atoms), \
-            "Levush requires rov"
+        assert any("holds(bitul(m_isha,rov),levush)" in a for a in atoms), "Levush requires rov"
 
     def test_ashk_ah_inherits_rov_from_levush(self, engine):
         result = engine.analyze(ISHA_BEEF_FACTS, world="ashk_ah")
         atoms = [str(a) for a in result["atoms"]]
-        assert any("holds(bitul(m_isha,rov),ashk_ah)" in a for a in atoms), \
+        assert any("holds(bitul(m_isha,rov),ashk_ah)" in a for a in atoms), (
             "Aruch HaShulchan inherits rov from Levush"
-        assert any("inherited(levush)" in a and "bitul(m_isha,rov)" in a and "ashk_ah" in a
-                   for a in atoms), "Inheritance path must be via levush"
+        )
+        assert any(
+            "inherited(levush)" in a and "bitul(m_isha,rov)" in a and "ashk_ah" in a for a in atoms
+        ), "Inheritance path must be via levush"
 
     def test_no_bitul_conflict_in_any_world(self, engine):
         result = engine.analyze(ISHA_BEEF_FACTS, world="mechaber")
@@ -134,12 +144,14 @@ class TestBitulMachloket:
 
 # ─── 4. Rema: of+chalav exempt from mara'it ayin ─────────────────────────────
 
+
 class TestRemaOfExemption:
     def test_rema_heter_for_of_chalav(self, engine):
         result = engine.analyze(OF_CHALAV_FACTS, world="rema")
         atoms = [str(a) for a in result["atoms"]]
-        assert any("asserts(rema,heter(bishul,m_of))" in a for a in atoms), \
+        assert any("asserts(rema,heter(bishul,m_of))" in a for a in atoms), (
             "Rema: heter for of+chalav (not mara'it ayin)"
+        )
 
     def test_shach_disputes_rema_of_exemption(self, engine):
         result = engine.analyze(OF_CHALAV_FACTS, world="mechaber")
@@ -148,6 +160,7 @@ class TestRemaOfExemption:
 
 
 # ─── 5. Taz: heter for tamei-tahor cross mixture ─────────────────────────────
+
 
 class TestTazTameiHeter:
     def test_taz_disputes_rema_on_tamei(self, engine):
@@ -158,21 +171,25 @@ class TestTazTameiHeter:
     def test_rema_asserts_issur_tamei_beheima(self, engine):
         result = engine.analyze(TAMEI_BEEF_FACTS, world="rema")
         atoms = [str(a) for a in result["atoms"]]
-        assert any("asserts(rema,issur(bishul,m_tamei,d_rabanan))" in a for a in atoms), \
+        assert any("asserts(rema,issur(bishul,m_tamei,d_rabanan))" in a for a in atoms), (
             "Rema: issur bishul for tamei-tahor beheima cross-mixture"
+        )
 
 
 # ─── 6. World inheritance sanity ─────────────────────────────────────────────
+
 
 class TestWorldInheritance:
     def test_peri_toar_inherits_mechaber_issur(self, engine):
         result = engine.analyze(ISHA_BEEF_FACTS, world="peri_toar")
         atoms = [str(a) for a in result["atoms"]]
-        assert any("holds(issur(bishul,m_isha,d_rabanan),peri_toar)" in a for a in atoms), \
+        assert any("holds(issur(bishul,m_isha,d_rabanan),peri_toar)" in a for a in atoms), (
             "Peri Toar inherits d_rabanan issur from Mechaber"
+        )
 
     def test_rema_silence_annotation(self, engine):
         result = engine.analyze(ISHA_BEEF_FACTS, world="mechaber")
         atoms = [str(a) for a in result["atoms"]]
-        assert any("annotation(rema,r_isha_bitul,silent_probably_follows_peri_toar)" in a
-                   for a in atoms)
+        assert any(
+            "annotation(rema,r_isha_bitul,silent_probably_follows_peri_toar)" in a for a in atoms
+        )
