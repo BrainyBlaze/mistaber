@@ -2669,6 +2669,82 @@ predicates:
   cwa: false
   derived: true
   note: M12 Phase 12B.0 runtime-emitted attribution per spec §3.3
+- name: is_beitza_of
+  arity: 1
+  signature:
+  - food
+  hebrew: ביצת_עוף
+  english: Food is an egg found inside a slaughtered bird (not yet laid)
+  cwa: true
+- name: egg_has_white
+  arity: 1
+  signature:
+  - food
+  hebrew: יש_חלבון
+  english: Egg has developed white (chalbon)
+  cwa: true
+- name: egg_has_yolk
+  arity: 1
+  signature:
+  - food
+  hebrew: יש_חלמון
+  english: Egg has developed yolk (chalmon)
+  cwa: true
+- name: is_embedded_beitza
+  arity: 1
+  signature:
+  - food
+  hebrew: מעורה_בגידים
+  english: Egg is still embedded in sinews (does not affect gmurah ruling for basar-bechalav)
+  cwa: true
+- name: eaten_beitza_alone
+  arity: 1
+  signature:
+  - food
+  hebrew: אכלם_בפני_עצמם
+  english: Egg was eaten alone — not together with dairy
+  cwa: true
+- name: gmurah
+  arity: 1
+  signature:
+  - food
+  hebrew: גמורה
+  english: 'Complete egg: has both white and yolk (Rashba; SA YD 87:5)'
+  cwa: true
+  derived: true
+- name: beitza_qualifies_as_basar
+  arity: 1
+  signature:
+  - food
+  hebrew: ביצה_נחשבת_כבשר
+  english: Egg treated as basar ha'of for dairy prohibition (yolk-only; not true basar)
+  cwa: true
+  derived: true
+- name: is_gmurah_egg_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_ביצה_גמורה_וחלב
+  english: Mixture contains a complete egg (white+yolk) with dairy — mutar
+  cwa: true
+  derived: true
+- name: is_yolk_only_egg_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_ביצה_חלמון_וחלב
+  english: Mixture contains a yolk-only egg with dairy — assur d'rabbanan
+  cwa: true
+  derived: true
+- name: no_basar_waiting_restriction
+  arity: 1
+  signature:
+  - food
+  hebrew: אין_הגבלת_המתנה_אחרי_ביצה
+  english: 'Yolk-only egg eaten alone: no meat-meal restriction — dairy permitted
+    immediately after'
+  cwa: true
+  derived: true
 enumerations:
   food_category:
   - maakhal
