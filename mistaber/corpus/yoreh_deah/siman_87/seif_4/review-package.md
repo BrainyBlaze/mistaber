@@ -10,7 +10,7 @@ timestamp: 2026-04-23T10:30:00Z
 
 ## Encoding Summary
 
-**5 rules encoded** across 4 rule blocks (seif_4.hll) + 2 interpretation blocks (shach.hll, taz.hll).  
+**6 rules encoded** across 4 rule blocks (seif_4.hll) + 2 interpretation blocks (shach.hll, taz.hll).  
 **Worlds involved:** base, mechaber, rema, peri_toar (new), levush (new), ashk_ah (extended), shach, taz.  
 **Tests:** 18/18 passed. 720/720 regression tests passed.
 
@@ -62,7 +62,7 @@ timestamp: 2026-04-23T10:30:00Z
 
 ## Artifacts
 
-- `seif_4.hll` — 4 rule blocks
+- `seif_4.hll` — 6 rules across 4 rule blocks
 - `dsl/schema/sorts.hll` — chalav_isha enum, issur_reason_type enum
 - `dsl/corpus/yd_87/base.hll` — is_isha_chalav_mixture predicates
 - `dsl/interpretations/taz.hll` — Taz on chalav temei'ah

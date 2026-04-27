@@ -96,7 +96,8 @@ References YD 66:10 for the bitul-without-shiur principle. The GRA links the len
 | `issur_reason_type` | new @enum | dsl/schema/sorts.hll |
 | `issur_reason` | @declare predicate | dsl/schema/sorts.hll |
 | `is_isha_chalav_mixture` | @declare predicate | dsl/corpus/yd_87/base.hll |
-| `bitul_belo_shiur` | @declare predicate | dsl/corpus/yd_87/seif_4.hll |
+| `bitul/2` | @declare predicate | dsl/corpus/yd_87/seif_4.hll |
+| `rule_bitul_shiur/2` | @declare predicate | dsl/corpus/yd_87/seif_4.hll |
 
 ---
 
