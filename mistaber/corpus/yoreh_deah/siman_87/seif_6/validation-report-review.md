@@ -119,4 +119,4 @@ Two new tests added: `test_smoked_is_safek_bishul_method` + `test_thermal_not_sa
 
 - Gra world seif_6 file (vadai d'oraita override for smoking) — deferred to dsl/worlds/gra.hll
 - Shach interpretations layer (§16 zachar reconciliation) — deferred to dsl/interpretations/shach.hll
-- Corpus manifest row for 87:6 — **required at commit phase** (BLOCKING for commit)
+- Corpus manifest row for 87:6 — added in this PR; no longer an open/blocking item for commit

@@ -11,7 +11,7 @@ Seven mixture predicates (ED-87-6-002).
 Yesh omrim: 4 Rema chumrot; mix_wash_waters conditional on hot_rinse.
 is_non_qualifying_bishul_method: explicit marker for non-qualifying cooking method.
 
-Encoding decisions: ED-87-6-001 through ED-87-6-004.
+Encoding decisions: ED-87-6-001 through ED-87-6-005.
 """
 
 from pathlib import Path
