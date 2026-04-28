@@ -2,8 +2,11 @@ session: yd_87-6
 siman: 87
 seif: 6
 title: "Exempt Cases from Basar BeChalav — Non-Qualifying Components and Methods"
-generated: "2026-04-27"
-revised: "2026-04-28"
+encoding_date: "2026-04-27"
+reviewed: true
+reviewed_at: "2026-04-28"
+source_text: "Shulchan Arukh, Yoreh De'ah 87:6"
+topic: "Exempt Cases from Basar BeChalav — Non-Qualifying Components and Methods"
 revision_notes: |
   Rev 1: Shach §13–21 analysis: ED-87-6-002 splits chalav_zachar behema/adam; ED-87-6-004 hot_rinse condition + Shach §20 head_wash leniency.
   Rev 2: Level 4 corrected from patur_only → derabanan (per SA 87:6 text + Shach §13).
@@ -15,178 +18,209 @@ decisions:
     type: event_identification
     confidence: definitive
     practical_impact: high
+    reviewed: true
+    reviewed_at: "2026-04-28"
     question: "What is the legally salient event triggering exemption from the d'oraita basar bechalav prohibition?"
-    choice: "Two independent patur grounds: (A) non_qualifying_chalav — the dairy component does not meet the Torah definition of 'chalav' (zachar/meitah/mei_chalav_thin); (B) non_qualifying_bishul — the cooking method does not meet the Torah definition of 'bishul' (smoked/thermal_water); plus blood_not_basar as a separate exclusion."
-    rationale: "The Talmud (Chullin 113b) derives three separate exclusions from 'in its mother's milk' (zachar/shechutah/non-kosher) and separate exclusions from 'kid' derivations for blood. The SA follows this structure. Collapsing all into a single patur predicate would lose the mechanistic distinction that drives different normative consequences (zachar_adam=heter vs. meitah=derabanan vs. zachar_behema=derabanan)."
+    choice: >
+      Two independent patur grounds: (A) non_qualifying_chalav — the dairy component does not
+      meet the Torah definition of 'chalav' (zachar/meitah/mei_chalav_thin); (B) non_qualifying_bishul
+      — the cooking method does not meet the Torah definition of 'bishul' (smoked/thermal_water);
+      plus blood_not_basar as a separate exclusion.
+    rationale: >
+      The Talmud (Chullin 113b) derives three separate exclusions from 'in its mother's milk'
+      (zachar/shechutah/non-kosher) and separate exclusions from 'kid' derivations for blood.
+      The SA follows this structure. Collapsing all into a single patur predicate would lose the
+      mechanistic distinction that drives different normative consequences (zachar_adam=heter vs.
+      meitah=derabanan vs. zachar_behema=derabanan).
+    hll_cross_ref: >
+      is_safek_bishul_method, is_non_qualifying_bishul_method, is_dam_chalav_mixture;
+      non_qualifying_chalav types via distinct food_category values
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_6.hll"
     alternatives:
-      - label: "Single patur_doraita predicate for all cases"
-        not_chosen_because: "Loses the mechanism of exemption — crucial since zachar_adam (not milk at all) and meitah/zachar_behema (derabanan) have different downstream normative statuses."
-      - label: "Only model dairy component type as enum"
-        not_chosen_because: "Does not separately represent the bishul-method axis (smoked/thermal), which is an independent ground per the Rambam."
-    sources:
-      - "Chullin 113b — three 'in its mother's milk' exclusions"
-      - "Chullin 114a — whey exclusion"
+      - choice: Single patur_doraita predicate for all cases
+        not_chosen_because: >
+          Loses the mechanism of exemption — crucial since zachar_adam (not milk at all)
+          and meitah/zachar_behema (derabanan) have different downstream normative statuses.
+      - choice: Only model dairy component type as enum
+        not_chosen_because: >
+          Does not separately represent the bishul-method axis (smoked/thermal), which is
+          an independent ground per the Rambam.
+    sefaria_refs:
+      - "Chullin 113b"
+      - "Chullin 114a"
       - "Mishneh Torah, Forbidden Foods 9:6"
-      - "SA YD 87:6 (Mechaber)"
-    hll_cross_reference: "is_safek_bishul_method, is_non_qualifying_bishul_method, is_dam_chalav_mixture; non_qualifying_chalav types via distinct food_category values"
-    reviewer_status: approved
-    reviewer_date: "2026-04-28"
+      - "Shulchan Arukh, Yoreh De'ah 87:6"
 
   - id: ED-87-6-002
     type: feature_selection
     confidence: definitive
     practical_impact: high
+    reviewed: true
+    reviewed_at: "2026-04-28"
     question: "Which physical features of the mixture enter the formal representation?"
-    choice: |
+    choice: >
       Seven individual predicates (revised from six after Shach §16 analysis):
-      1. is_chalav_zachar_behema_mixture  — male ANIMAL milk (derabanan per Shach/Maggid Mishneh)
-      2. is_chalav_zachar_adam_mixture    — male HUMAN milk (heter per Rema 'lo mikri chalav')
-      3. is_chalav_meitah_mixture         — milk of dead animal (incl. post-shechita, per Shach §14)
-      4. is_mei_chalav_mixture            — thin whey only, NOT nesiuvei (boundary with 87:8)
-      5. is_smoked_mixture               — smoked meat+milk
-      6. is_thermal_water_mixture        — cooked in hot springs of Tiberias
-      7. is_dam_chalav_mixture           — blood cooked with milk
-    rationale: "Shach §16 draws a crucial distinction within chalav zachar: 'lo mikri chalav' of Rema refers to male HUMAN milk (adam); male ANIMAL milk (behema) is rabbinically prohibited per Maggid Mishneh reading Rambam. Shach reconciles Rema and SA — they do not disagree, they address different sub-types. The reconciliation logic (behema vs. adam) goes in the interpretations/shach layer as @interprets(shach, rema). The seif-layer predicates simply represent the two physical sub-types."
-    boundary_note: "is_mei_chalav_mixture covers only the fully-diluted whey (food_cat mei_chalav_thin). The intermediate nesiuvei dechalba (cheese-press liquid, 87:8) is explicitly excluded — it falls under d'oraita issur per yesh omrim in 87:8."
-    shach_interpretation_layer_note: "Shach §16 reconciliation belongs in dsl/interpretations/shach.hll as @interprets(shach, rema) + @interpretation(shach, r_chalav_zachar, restricts_scope, animal_male_only), not in the base corpus file."
+      (1) is_chalav_zachar_behema_mixture — male ANIMAL milk (derabanan per Shach/Maggid Mishneh);
+      (2) is_chalav_zachar_adam_mixture — male HUMAN milk (heter per Rema 'lo mikri chalav');
+      (3) is_chalav_meitah_mixture — milk of dead animal (incl. post-shechita, per Shach §14);
+      (4) is_mei_chalav_mixture — thin whey only, NOT nesiuvei (boundary with 87:8);
+      (5) is_smoked_mixture — smoked meat+milk;
+      (6) is_thermal_water_mixture — cooked in hot springs of Tiberias;
+      (7) is_dam_chalav_mixture — blood cooked with milk.
+    rationale: >
+      Shach §16 draws a crucial distinction within chalav zachar: 'lo mikri chalav' of Rema
+      refers to male HUMAN milk (adam); male ANIMAL milk (behema) is rabbinically prohibited
+      per Maggid Mishneh reading Rambam. Shach reconciles Rema and SA — they do not disagree,
+      they address different sub-types. The reconciliation logic (behema vs. adam) goes in the
+      interpretations/shach layer. The seif-layer predicates simply represent the two physical sub-types.
+    boundary_note: >
+      is_mei_chalav_mixture covers only the fully-diluted whey (food_cat mei_chalav_thin).
+      The intermediate nesiuvei dechalba (cheese-press liquid, 87:8) is explicitly excluded —
+      it falls under d'oraita issur per yesh omrim in 87:8.
+    hll_cross_ref: >
+      is_chalav_zachar_behema_mixture, is_chalav_zachar_adam_mixture, is_chalav_meitah_mixture,
+      is_mei_chalav_mixture, is_smoked_mixture, is_thermal_water_mixture, is_dam_chalav_mixture
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_6.hll"
     alternatives:
-      - label: "Single is_chalav_zachar_mixture predicate"
-        not_chosen_because: "Would merge the behema (derabanan) and adam (heter) sub-types, preventing correct normative assignment and losing Shach's authoritative reconciliation."
-      - label: "Two group predicates (non_qualifying_chalav + non_qualifying_bishul)"
-        not_chosen_because: "Would merge zachar and meitah into one predicate, losing the three-level normative structure."
-    sources:
-      - "SA YD 87:6 (Mechaber and Rema)"
-      - "SA YD 87:8 — nesiuvei boundary"
-      - "Siftei Kohen YD 87:14 — chalav meitah scope (no diff natural/shechita)"
-      - "Siftei Kohen YD 87:16 — zachar behema vs. adam distinction"
-    hll_cross_reference: "is_chalav_zachar_behema_mixture, is_chalav_zachar_adam_mixture, is_chalav_meitah_mixture, is_mei_chalav_mixture, is_smoked_mixture, is_thermal_water_mixture, is_dam_chalav_mixture"
-    reviewer_status: approved
-    reviewer_date: "2026-04-28"
+      - choice: Single is_chalav_zachar_mixture predicate
+        not_chosen_because: >
+          Would merge the behema (derabanan) and adam (heter) sub-types, preventing correct
+          normative assignment and losing Shach's authoritative reconciliation.
+      - choice: Two group predicates (non_qualifying_chalav + non_qualifying_bishul)
+        not_chosen_because: >
+          Would merge zachar and meitah into one predicate, losing the three-level normative structure.
+    sefaria_refs:
+      - "Shulchan Arukh, Yoreh De'ah 87:6"
+      - "Shulchan Arukh, Yoreh De'ah 87:8"
+      - "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:14"
+      - "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:16"
 
   - id: ED-87-6-003
     type: category_assignment
     confidence: definitive
     practical_impact: high
-    question: "How to classify the normative status of each category?"
-    choice: |
+    reviewed: true
+    reviewed_at: "2026-04-28"
+    question: "How to classify the normative status of each exempt mixture category?"
+    choice: >
       Four-level normative assignment (revised from three after Shach §16):
-      Level 1 — chalav_zachar_adam   → asserts(rema, heter(achiila, M))
-                                        fully permitted per Rema, does not forbid the pot
-      Level 2 — chalav_zachar_behema → patur_doraita + asserts(mechaber, issur(achiila, M, derabanan))
-                                        SA language implies derabanan (Rambam → Shach/Maggid Mishneh)
-      Level 3 — chalav_meitah + mei_chalav → patur_doraita + asserts(mechaber, issur(achiila, M, derabanan))
-                                             + asserts(rema, issur(achiila, M, derabanan))
-                                             forbid food like real milk
-      Level 4 (FINAL CORRECTED ENCODING per Maggid Mishneh on Rambam 9:6):
-        Smoked + thermal — mechaber + rema + ashk_ah:
-          issur(achiila+bishul+hanaah, d_oraita) — safek Torah (beit d'lo ifshita Yerushalmi Nedarim 6)
-          Patur min hamelakot (safek = no lashes)
-        Blood + milk — mechaber + rema:
-          issur(achiila, d_oraita) — from issur DAM, NOT basar bechalav
-          heter(bishul) — no basar bechalav bishul issur (dam ≠ basar)
-          heter(hanaah) — blood has no hanaah issur
-          Shach §15 MACHLOKET: says derabanan — encoded as annotation only
-    rationale: |
-      Shach §16 reconciliation: chalav_zachar_behema = derabanan (Maggid Mishneh reading Rambam);
-      chalav_zachar_adam = Rema's 'lo mikri chalav' = no issur.
-      Level 4 FINAL correction (Rev 3): Maggid Mishneh on Rambam 9:6 comment 1 explicitly says:
-        'המעושן בעיא דלא איפשיטא בירושלמי בנדרים — וידוע שספק תורה להחמיר ואין לוקין עליו.
-         והמבושל בחמי טבריא — שהוא שוה למעושן.'
-      Smoked + thermal = safek Torah, not derabanan. Shach §13 states the patur-aval-assur
-      principle for the OTHER cases (mei chalav/meitah/zachar/dam) — he agrees smoked/thermal
-      are safek Torah. SA text 'ואסורין מדרבנן' was previously read as covering all cases; this
-      was incorrect for smoked/thermal. Safek Torah l'chumra → all three prohibitions at d_oraita
-      level. Hanaah also assur (safek extends to all uses).
-      Dam+milk: Maggid Mishneh comment 2 says 'פטור אבל אסור' for mei chalav/meitah/zachar/dam.
-      The 'assur' for dam comes from issur DAM d'oraita (Chullin 113b: blood ≠ basar in gedi
-      derivation). Basar bechalav framework does not apply → no bishul issur from basar bechalav.
-      Blood has no hanaah issur (unlike chelev). Shach §15 disagrees (derabanan as basar bechalav)
-      — encoded as machloket annotation, not as the mechaber ruling.
+      Level 1 — chalav_zachar_adam: asserts(rema, heter(achiila, M)) — fully permitted per Rema.
+      Level 2 — chalav_zachar_behema: patur_doraita + asserts(mechaber, issur(achiila/bishul, M, d_rabanan)).
+      Level 3 — chalav_meitah + mei_chalav: patur_doraita + asserts(mechaber/rema, issur(achiila/bishul, M, d_rabanan)).
+      Level 4 smoked/thermal: asserts(mechaber/rema/ashk_ah, issur(achiila/bishul/hanaah, M, d_oraita)) — safek Torah.
+      Level 4 dam+milk: asserts(mechaber/rema, issur(achiila, M, d_oraita)) + heter(bishul) + heter(hanaah).
+    rationale: >
+      Level 4 FINAL correction (Rev 3): Maggid Mishneh on Rambam 9:6 explicitly says smoked +
+      thermal are safek Torah (beit d'lo ifshita Yerushalmi Nedarim 6). Safek d'oraita l'chumra
+      → all three prohibitions at d_oraita level. Dam+milk: issur achiila from issur DAM d'oraita
+      (Chullin 113b); basar bechalav framework does not apply → no bishul issur; blood has no
+      hanaah issur. Shach §15 disagrees (derabanan) — encoded as machloket annotation only.
+    hll_cross_ref: >
+      Level 1: asserts(rema, heter(achiila/bishul/hanaah, M));
+      Level 2-3: asserts(mechaber/rema, issur(achiila/bishul, M, d_rabanan));
+      Level 4 smoked/thermal: asserts(mechaber/rema, issur(achiila/bishul/hanaah, M, d_oraita));
+      Level 4 dam: asserts(mechaber/rema, issur(achiila, M, d_oraita)) + heter(bishul) + heter(hanaah)
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_6.hll"
     alternatives:
-      - label: "Original three levels (zachar undifferentiated = heter)"
-        not_chosen_because: "Loses Shach's ruling that behema-zachar is derabanan, which is the practical halakha."
-      - label: "Single machloket block for all zachar"
-        not_chosen_because: "Shach does not disagree with Rema — he reconciles them. A machloket block would misrepresent the relationship."
-    sources:
-      - "SA YD 87:6 Rema gloss"
-      - "Siftei Kohen YD 87:13 — 'there is still a prohibition'"
-      - "Siftei Kohen YD 87:16 — full zachar analysis + reconciliation"
-      - "Rambam MT 9:6 footnote 18 — derabanan exists"
-    hll_cross_reference: "Level 1: asserts(rema, heter(achiila/bishul/hanaah, M)); Level 2-3: asserts(mechaber/rema, issur(achiila/bishul, M, d_rabanan)); Level 4 smoked/thermal: asserts(mechaber/rema, issur(achiila/bishul/hanaah, M, d_oraita)); Level 4 dam: asserts(mechaber/rema, issur(achiila, M, d_oraita)) + heter(bishul) + heter(hanaah)"
-    reviewer_status: approved
-    reviewer_date: "2026-04-28"
+      - choice: Original three levels (zachar undifferentiated = heter)
+        not_chosen_because: >
+          Loses Shach's ruling that behema-zachar is derabanan, which is the practical halakha.
+      - choice: Single machloket block for all zachar
+        not_chosen_because: >
+          Shach does not disagree with Rema — he reconciles them. A machloket block would
+          misrepresent the relationship.
+    sefaria_refs:
+      - "Shulchan Arukh, Yoreh De'ah 87:6"
+      - "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:13"
+      - "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:16"
+      - "Mishneh Torah, Forbidden Foods 9:6"
 
   - id: ED-87-6-004
     type: boundary_case
     confidence: probable
     practical_impact: medium
+    reviewed: true
+    reviewed_at: "2026-04-28"
     question: "What is included/excluded in this seif's encoding scope?"
-    choice: |
-      Include all, with three precision refinements from Shach:
-      (1) chalav_meitah scope: includes milk after kosher shechita — Shach §14 'no difference'
-      (2) mei_chalav boundary: only thin watery fraction (mei_chalav_thin), NOT nesiuvei — Shach §17 +
-          boundary with 87:8
-      (3) chumra(mix_wash_waters): CONDITIONAL — applies only when rinse water was boiling and
-          mixing occurred while hot; cold mixing = no issur at all (not even chumra), because
-          derabanan b.b. requires bishul and cold mixing ≠ bishul (Shach §19)
-      (4) chumra(head_wash_vessel): Shach §20 explicitly permits head-washing — washing hair is
-          not hana'ah from the forbidden substance; encode Rema's chumra with @encoding_note
-          that Shach rules mutar outright
-      (5) chumra(stoke_goy_pot): Shach §18 extends to all foods (not just meat), confirms chumra_only
-      (6) chumra(winter_oven_pots): chumra_only, bedieved=mutar
-    rationale: "Shach §19 hot-condition is critical: it means mix_wash_waters chumra is not a blanket practical concern but requires a specific condition (hot boiling rinse). Without this condition, no issur applies — not even chumra. Shach §20 head_wash_vessel leniency further attenuates this as the weakest of the four chumrot. Both refinements must be captured to avoid over-restricting the encoding."
+    choice: >
+      Include all yesh omrim cases with three Shach precision refinements:
+      (1) chalav_meitah scope: includes milk after kosher shechita (Shach §14 'no difference');
+      (2) mei_chalav boundary: only thin watery fraction (mei_chalav_thin), NOT nesiuvei (87:8);
+      (3) chumra(mix_wash_waters): CONDITIONAL on hot_rinse_condition — applies only when rinse
+      water was boiling and mixing occurred while hot; cold mixing = no issur at all (Shach §19);
+      (4) chumra(head_wash_vessel): Rema chumra encoded with @encoding_note that Shach §20 rules mutar;
+      (5) chumra(stoke_goy_pot): Shach §18 extends to all foods, chumra_only;
+      (6) chumra(winter_oven_pots): chumra_only, bedieved=mutar.
+    rationale: >
+      Shach §19 hot-condition is critical: mix_wash_waters chumra requires a specific condition
+      (hot boiling rinse). Without this condition, no issur applies — not even chumra. Shach §20
+      head_wash leniency further attenuates this as the weakest of the four chumrot.
+    hll_cross_ref: >
+      @encoding_note ED-87-6-004 in is_mei_chalav_mixture; chumra_only predicates; hot_rinse_condition
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_6.hll"
     alternatives:
-      - label: "Blanket chumra for all four yesh omrim without conditions"
-        not_chosen_because: "Shach §19 explicitly conditions mix_wash_waters on hot boiling rinse — a blanket chumra would misstate the law."
-      - label: "Exclude yesh omrim entirely"
-        not_chosen_because: "Rema's bedieved leniency is itself a normative ruling worth encoding."
-    sources:
-      - "SA YD 87:6 Rema (yesh omrim + bedieved ruling)"
-      - "SA YD 87:8 (nesiuvei boundary)"
-      - "Siftei Kohen YD 87:14 (chalav meitah post-shechita)"
-      - "Siftei Kohen YD 87:17 (mei_chalav from cheese also derabanan)"
-      - "Siftei Kohen YD 87:18 (stoke fire: extends to all foods, chumra only)"
-      - "Siftei Kohen YD 87:19 (wash waters: only if hot)"
-      - "Siftei Kohen YD 87:20 (head-wash vessel: Shach permits, not hana'ah)"
-      - "Arukh HaShulchan YD 87:30"
-    hll_cross_reference: "@encoding_note ED-87-6-004 in is_mei_chalav_mixture; chumra_only predicates; hot_rinse_condition"
-    reviewer_status: approved
-    reviewer_date: "2026-04-28"
+      - choice: Blanket chumra for all four yesh omrim without conditions
+        not_chosen_because: >
+          Shach §19 explicitly conditions mix_wash_waters on hot boiling rinse — a blanket
+          chumra would misstate the law.
+      - choice: Exclude yesh omrim entirely
+        not_chosen_because: >
+          Rema's bedieved leniency is itself a normative ruling worth encoding.
+    sefaria_refs:
+      - "Shulchan Arukh, Yoreh De'ah 87:6"
+      - "Shulchan Arukh, Yoreh De'ah 87:8"
+      - "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:14"
+      - "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:17"
+      - "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:18"
+      - "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:19"
+      - "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:20"
+      - "Arukh HaShulchan, Yoreh De'ah 87:30"
 
   - id: ED-87-6-005
     type: category_assignment
     confidence: probable
     practical_impact: high
-    question: "How should the Arukh HaShulchan's unique position on smoked and thermal water mixtures be encoded in the ashk_ah world?"
-    choice: |
+    reviewed: true
+    reviewed_at: "2026-04-28"
+    question: "How should the Arukh HaShulchan's position on smoked/thermal mixtures be encoded in the ashk_ah world?"
+    choice: >
       Encode as d_oraita in ashk_ah world (safek d'oraita l'chumra).
-      Rules: asserts(ashk_ah, issur(achiila/bishul/hanaah, M, d_oraita)) for is_smoked_mixture and is_thermal_water_mixture.
-      Annotations: safek_doraita_no_lashes_yeru_nedarim_6 and arhas_87_25_safek_doraita_hanaah_assur_yeru_nedarim_6.
-      Patur min hamelakot preserved (safek = doubt removes lashes; annotation documents this, not a formal rule).
-    rationale: |
-      ArHaSh §87:25 explicitly rejects two prior positions: (1) Shach §13/Levush: 'derabanan only'
-      — ArHaSh writes 'ואינו כן'. (2) Pri Chadash: 'd'oraita with lashes' — rejects Yerushalmi
-      Shabbat 7 proof (applies to Shabbat only). ArHaSh's position: safek Torah per Yerushalmi
-      Nedarim 6:1. This is consistent with mechaber/rema encoding (both also safek Torah per
-      Maggid Mishneh on Rambam 9:6). Note: the previous description 'unlike mechaber/rema where
-      hanaah is mutar' was WRONG — mechaber/rema also have hanaah assur (safek Torah extends to
-      hanaah). ArHaSh rules are preserved for explicit makor provenance (§87:25 Yerushalmi Nedarim
-      reasoning) not because they differ from mechaber in practical outcome.
-      Confidence 'probable': Yerushalmi Nedarim 6 proof for safek is itself debatable; encoding
-      safek as d_oraita madrega is pragmatic (engine does not model probabilistic levels).
+      Rules: asserts(ashk_ah, issur(achiila/bishul/hanaah, M, d_oraita)) for is_smoked_mixture
+      and is_thermal_water_mixture. Annotations document Yerushalmi Nedarim 6 provenance and
+      patur min hamelakot (safek = no lashes).
+    rationale: >
+      ArHaSh §87:25 explicitly rejects two prior positions: (1) Shach §13/Levush 'derabanan only'
+      — ArHaSh writes 'ואינו כן'; (2) Pri Chadash 'd'oraita with lashes' — rejects Yerushalmi
+      Shabbat 7 proof (Shabbat only). ArHaSh's position: safek Torah per Yerushalmi Nedarim 6:1,
+      consistent with mechaber/rema (both safek Torah per Maggid Mishneh on Rambam 9:6).
+      ArHaSh rules preserved for explicit makor provenance (§87:25 reasoning), not because they
+      differ from mechaber in practical outcome.
+    hll_cross_ref: >
+      @encoding_note ED-87-6-005 in seif_6.hll ashk_ah section;
+      r_smoked_issur_achiila_ashk_ah, r_smoked_issur_bishul_ashk_ah, r_smoked_issur_hanaah_ashk_ah,
+      r_thermal_issur_achiila_ashk_ah, r_thermal_issur_bishul_ashk_ah, r_thermal_issur_hanaah_ashk_ah
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_6.hll"
     alternatives:
-      - label: "Encode as derabanan in ashk_ah (same as mechaber/rema)"
-        not_chosen_because: "ArHaSh explicitly rejects this: 'ואינו כן'. Encoding as derabanan would erase the third distinct position and misrepresent ArHaSh."
-      - label: "Add a new 'safek_doraita' madrega level"
-        not_chosen_because: "Requires schema change (new enum value). Safek d'oraita l'chumra is functionally equivalent to d_oraita for practical ruling; d_oraita is the correct practical madrega for the ashk_ah world. The annotation documents the safek nature for scholarly provenance without requiring engine schema extension."
-      - label: "Encode only in a separate 'safek' world, not ashk_ah"
-        not_chosen_because: "ArHaSh §87:25 IS the ashk_ah position — it is his ruling in his own sefer, not a separate opinion. ashk_ah world must reflect this."
-    sources:
-      - "Arukh HaShulchan, Yoreh De'ah 87:25 — safek Torah, rejects Shach+Pri Chadash"
-      - "Yerushalmi Nedarim 6:1 — question on smoked mixture status"
-      - "Siftei Kohen YD 87:13 — derabanan position (rejected by ArHaSh)"
-      - "Pri Chadash YD 87 — d'oraita with lashes (rejected by ArHaSh)"
-      - "SA YD 87:1 — baseline heter hanaah for patur cases (overridden in ashk_ah for smoked/thermal)"
-    hll_cross_reference: "@encoding_note ED-87-6-005 in seif_6.hll ashk_ah section; r_smoked/thermal_issur_achiila/bishul/hanaah_ashk_ah"
-    reviewer_status: approved
-    reviewer_date: "2026-04-28"
+      - choice: Encode as derabanan in ashk_ah (same as mechaber/rema)
+        not_chosen_because: >
+          ArHaSh explicitly rejects this: 'ואינו כן'. Encoding as derabanan would erase the
+          third distinct position and misrepresent ArHaSh.
+      - choice: Add a new 'safek_doraita' madrega level
+        not_chosen_because: >
+          Requires schema change (new enum value). Safek d'oraita l'chumra is functionally
+          equivalent to d_oraita for practical ruling. The annotation documents the safek nature
+          for scholarly provenance without requiring engine schema extension.
+      - choice: Encode only in a separate 'safek' world, not ashk_ah
+        not_chosen_because: >
+          ArHaSh §87:25 IS the ashk_ah position — it is his ruling in his own sefer, not a
+          separate opinion. ashk_ah world must reflect this.
+    sefaria_refs:
+      - "Arukh HaShulchan, Yoreh De'ah 87:25"
+      - "Yerushalmi Nedarim 6:1"
+      - "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 87:13"
+      - "Shulchan Arukh, Yoreh De'ah 87:1"
