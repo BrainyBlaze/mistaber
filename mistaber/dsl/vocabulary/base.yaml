@@ -138,6 +138,10 @@ sorts:
 - name: issur_reason_type
   domain: classification
   description: Normative reason underlying a halachic prohibition
+- name: yesh_omrim_chumra_type
+  domain: classification
+  description: Rema's four practical chumrot from Hagahot Mordechai / Mahariv / Maharil
+    in SA YD 87:6
 predicates:
 - name: has_contents
   arity: 1
@@ -2796,6 +2800,162 @@ predicates:
   english: Mixture of meat and human milk (chalav isha) — mara'it ayin prohibition
   cwa: true
   derived: true
+- name: mixture_has_chalav_zachar_behema
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_חלב_זכר_בהמה
+  english: Mixture contains milk from a male kosher animal
+  cwa: true
+  derived: true
+- name: mixture_has_chalav_zachar_adam
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_חלב_זכר_אדם
+  english: Mixture contains milk from a human male (lo mikri chalav per Rema)
+  cwa: true
+  derived: true
+- name: mixture_has_chalav_meitah
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_חלב_מתה
+  english: Mixture contains milk from a dead or slaughtered animal (incl. post-shechita,
+    Shach §14)
+  cwa: true
+  derived: true
+- name: mixture_has_mei_chalav_thin
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_מי_חלב_דק
+  english: Mixture contains thin whey (mei_chalav_thin) — NOT nesiuvei dechalba (SA
+    87:8 boundary)
+  cwa: true
+  derived: true
+- name: mixture_has_dam
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_דם
+  english: Mixture contains blood (dam) — not 'basar' for d'oraita BB (Chullin 113b)
+  cwa: true
+  derived: true
+- name: is_chalav_zachar_behema_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_בשר_חלב_זכר_בהמה
+  english: Meat with male-animal milk — patur d'oraita; derabanan per SA (Rambam/Maggid
+    Mishneh)
+  cwa: true
+  derived: true
+- name: is_chalav_zachar_adam_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_בשר_חלב_זכר_אדם
+  english: Meat with human male milk — lo mikri chalav (Rema heter; Gra via Makhshirin
+    6:5)
+  cwa: true
+  derived: true
+- name: is_chalav_meitah_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_בשר_חלב_מתה
+  english: Meat with milk of dead/slaughtered animal — patur d'oraita; derabanan
+  cwa: true
+  derived: true
+- name: is_mei_chalav_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_בשר_מי_חלב
+  english: 'Meat with thin whey — patur d''oraita; derabanan. Boundary: NOT nesiuvei
+    dechalba (d''oraita, SA 87:8)'
+  cwa: true
+  derived: true
+- name: is_smoked_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_מעושן
+  english: 'Beheima+chalav smoked — patur. Gra dispute via Pri Chadash + Yerushalmi
+    Shabbat 7: smoking may = bishul = assur in Gra world'
+  cwa: true
+  derived: true
+- name: is_thermal_water_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_חמי_טבריה
+  english: Beheima+chalav cooked in thermal spring waters — patur (Shabbat 40b; Pesachim
+    41a)
+  cwa: true
+  derived: true
+- name: is_dam_chalav_mixture
+  arity: 1
+  signature:
+  - mixture
+  hebrew: תערובת_דם_חלב
+  english: Blood cooked with milk — patur; blood excluded from 'gedi' (Chullin 113b
+    derivation)
+  cwa: true
+  derived: true
+- name: is_yesh_omrim_chumra_context
+  arity: 1
+  signature:
+  - yesh_omrim_chumra_type
+  hebrew: הקשר_יש_אומרים
+  english: Context subject to one of Rema's four yesh omrim chumrot (SA YD 87:6)
+  cwa: true
+- name: hot_rinse_condition
+  arity: 1
+  signature:
+  - yesh_omrim_chumra_type
+  hebrew: תנאי_שטיפה_חמה
+  english: Rinse water was boiling at rinse time AND mixing occurred while hot (required
+    for mix_wash_waters; Shach §19)
+  cwa: true
+- name: yesh_omrim_chumra_only
+  arity: 1
+  signature:
+  - yesh_omrim_chumra_type
+  hebrew: יש_אומרים_חומרא_בלבד
+  english: Chumra-only ruling per yesh omrim; bedieved mutar (Rema YD 87:6)
+  cwa: false
+  derived: true
+- name: bedieved_heter
+  arity: 1
+  signature:
+  - yesh_omrim_chumra_type
+  hebrew: בדיעבד_מותר
+  english: 'Bedieved permitted — Rema: ''ein lachush''; no issur even if one of the
+    four chumrot was violated'
+  cwa: false
+  derived: true
+- name: is_non_qualifying_bishul_method
+  arity: 1
+  signature:
+  - mixture
+  hebrew: שיטת_בישול_לא_מוסמכת
+  english: Mixture was prepared by a method that does not qualify as 'bishul' for
+    d'oraita basar bechalav (mechaber/rema world). Explicit queryable marker; override
+    point for Gra world where smoking may = qualifying bishul.
+  cwa: false
+  derived: true
+- name: is_safek_bishul_method
+  arity: 1
+  signature:
+  - mixture
+  hebrew: בישול_ספק
+  english: 'Mixture cooking method has uncertain bishul status (safek -- Yerushalmi
+    Nedarim 6 left open). L''chumra treated as non-qualifying in mechaber/rema world.
+    Gra world resolves: smoking = vadai bishul (Pri Chadash + Yerushalmi Shabbat 7).'
+  cwa: false
+  derived: true
 enumerations:
   food_category:
   - maakhal
@@ -2815,6 +2975,11 @@ enumerations:
   - ofeh
   - chagav
   - chalav_isha
+  - chalav_zachar_behema
+  - chalav_zachar_adam
+  - chalav_meitah
+  - mei_chalav_thin
+  - dam
   action_type:
   - achiila
   - bishul
@@ -2900,6 +3065,8 @@ enumerations:
   - sheria
   - kavush
   - maliach
+  - itan
+  - chamei_tiberya
   chumra_basis:
   - minhag_maris
   - minhag_regional
@@ -2918,6 +3085,11 @@ enumerations:
   - marit_ayin
   - gzeirat_hakatuv
   - sakana_refuit
+  yesh_omrim_chumra_type:
+  - stoke_goy_pot
+  - mix_wash_waters
+  - head_wash_vessel
+  - winter_oven_pots
 metadata: {}
 worlds:
 - name: ashk_ah

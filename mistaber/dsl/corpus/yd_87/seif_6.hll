@@ -1,0 +1,568 @@
+% Yoreh Deah Siman 87 Seif 6: Exempt Cases from Basar BeChalav
+%
+% Encoded: 2026-04-27
+% Corpus: corpus-sources-YD-87-6.yaml
+%
+% SA Text (Mechaber):
+%   "המבשל בשר בחלב... עישן... פטור. בישל בחמי טבריה... פטור.
+%    בישל בשר בחלב המתה... פטור. בשר בחלב זכר... פטור.
+%    דם שבישלו בחלב... פטור. מי חלב עם הבשר... פטור"
+%
+% Six cases patur from lashes: smoked / thermal-waters / chalav-meitah /
+% chalav-zachar / blood+milk / mei-chalav.
+%
+% Rema Gloss (three-level normative distinction):
+%   Level 1 — chalav zachar adam: "לא מיקרי חלב כלל" → heter, does not forbid pot
+%   Level 2 — chalav meitah + mei chalav: "אוסרים המאכל כחלב ממש" → derabanan
+%   Level 3 — Yesh omrim (×4 from Hagahot Mordechai / Mahariv / Maharil): chumra only
+%   Bedieved: "ובדיעבד אין לחוש" — lenient does not transgress
+%
+% Shach §16 revision: chalav zachar splits into:
+%   - zachar behema (male animal milk): derabanan per Maggid Mishneh reading Rambam
+%   - zachar adam  (human male milk):  heter per Rema "lo mikri chalav"
+%   Shach reconciliation (Rema + SA address different sub-types, no machloket)
+%   → encoded in dsl/interpretations/shach.hll, NOT in this seif file.
+%
+% Gra dispute §13: Pri Chadash from Yerushalmi Shabbat 7 holds smoking = bishul → assur.
+%   SA/Mechaber/Rema world = patur. Gra world may differ (annotated below).
+%
+% Primary sources: SA YD 87:6, Chullin 113b–114a, Rambam MT 9:6
+% Commentaries: Shach 87:13–21, Beur HaGra 87:13–19
+% Talmudic makorot: per corpus-sources-YD-87-6.yaml makor_map
+
+@world(base)
+
+% ============================================================================
+% ENCODING DECISION NOTES
+% ============================================================================
+
+@encoding_note("ED-87-6-001: Two independent patur grounds: (A) non_qualifying_chalav — dairy does not meet Torah 'chalav' definition (zachar/meitah/mei_chalav_thin); (B) non_qualifying_bishul — method does not count as qualifying bishul, represented by is_non_qualifying_bishul_method(M); (C) blood_not_basar — blood excluded from 'gedi' derivation (Chullin 113b). SEMANTIC PRECISION: for itan (smoking), the reason is SAFEK (is_safek_bishul_method(M)) — Yerushalmi Nedarim 6 left open; l'chumra treated as non-qualifying. For chamei_tiberya: confirmed non-bishul (Gra §14, no dispute). is_non_qualifying_bishul_method is derived from both. Gra override point: Gra resolves itan safek as vadai bishul (Yerushalmi Shabbat 7 via Pri Chadash, cited Beur HaGra 87:13).")
+
+@encoding_note("ED-87-6-002: Seven mixture predicates after Shach §16 split of chalav_zachar into behema/adam. New food_category values (chalav_zachar_behema, chalav_zachar_adam, chalav_meitah, mei_chalav_thin, dam) are distinct from 'chalav' — mixture_has_chalav does NOT fire for them, preventing spurious d'oraita activation from mechaber.hll. Smoked/thermal-water use cooking_method_of(M, itan/chamei_tiberya) which is absent from seif_1's is_not_derech_bishul list, so bb_derabanan_method also does not fire.")
+
+@encoding_note("ED-87-6-003: Four-level normative assignment: Level 1=zachar_adam→heter(rema); Level 2=zachar_behema→derabanan(mechaber); Level 3=meitah+mei_chalav→derabanan(mechaber+rema); Level 4=smoked/thermal/dam→derabanan_issur(achiila+bishul)+heter_hanaah (SA 87:6 explicit: ואסורין מדרבנן; Shach §13: patur b'malkot but issur remains for all cases). Hanaah mutar for all derabanan cases per Rema YD 87:1. TEXTUAL PRECISION for Level 2 (zachar_behema): SA 87:6 text says only 'patur min hamelakot' — NO explicit 'derabanan assur'. The derabanan in mechaber world is INFERRED via: SA follows Rambam (MT 9:6, also 'patur' only) → Maggid Mishneh reads Rambam as implying derabanan for zachar → Shach §16 applies this reading specifically to zachar-behema. By contrast, Level 3 (meitah/mei_chalav) derabanan IS explicit in Rema's text ('mi'makom she'omrim'). This distinction is annotated per-rule via annotation(mechaber, r_chalav_zachar_behema_issur_*, patur_explicit_derabanan_inferred_via_maggid_mishneh_shach16).")
+
+@encoding_note("ED-87-6-004: Boundary — is_mei_chalav_mixture covers food_cat(F, mei_chalav_thin) ONLY. Nesiuvei dechalba (cheese-press liquid, SA 87:8) is excluded from this seif — it falls under d'oraita per yesh omrim in 87:8. mix_wash_waters chumra CONDITIONAL: only when rinse water was boiling AND mixing occurred while hot (Shach §19). head_wash_vessel: Shach §20 permits outright — washing hair is not hana'ah from forbidden substance.")
+
+% ============================================================================
+% NEW FOOD CATEGORIES — Non-qualifying chalav and blood
+% These are DISTINCT from food_category 'chalav', so mixture_has_chalav
+% (which requires food_type(F, chalav)) does NOT fire for these types.
+% Therefore is_beheima_chalav_mixture does not fire, and no d'oraita rules
+% from mechaber.hll are triggered. Seif 6 rules apply instead.
+% ============================================================================
+
+food_category(chalav_zachar_behema).  % male kosher-animal milk — derabanan (Shach/Maggid Mishneh)
+food_category(chalav_zachar_adam).    % human male milk — lo mikri chalav (Rema heter; Gra+Makhshirin 6:5)
+food_category(chalav_meitah).         % milk of dead/slaughtered animal — derabanan (Shabbat 97b; Chullin 111a)
+food_category(mei_chalav_thin).       % fully-diluted whey, NOT nesiuvei — derabanan (Chullin 114a; Pesachim 43a)
+food_category(dam).                   % blood — excluded from 'gedi' prohibition (Chullin 113b)
+
+% Taxonomy for ontology graph
+subcategory(chalav_zachar_behema, chalav).
+subcategory(chalav_zachar_adam,   chalav).
+subcategory(chalav_meitah,        chalav).
+subcategory(mei_chalav_thin,      chalav).
+% dam is neither basar nor chalav; treated as parve for the trichotomy constraint
+% (blood is not 'gedi' — Chullin 113b — so the basar-bechalav prohibition does not apply)
+subcategory(dam, parve).
+
+% ============================================================================
+% COOKING METHOD EXTENSIONS — Non-qualifying bishul methods
+% itan (smoking) and chamei_tiberya are absent from seif_1's is_not_derech_bishul
+% rules (which only enumerate sheria/kavush/maliach). Therefore bb_derabanan_method
+% does not fire for these. D'oraita also does not fire: cooking_method_of(M, itan/
+% chamei_tiberya) sets has_cooking_method(M)=true, suppressing seif_1's default
+% is_derech_bishul rule. Seif 6 adds explicit heter AND explicit is_non_qualifying_bishul_method
+% marker, making the patur reason queryable and providing a clean override point for Gra world.
+%
+% GRA DISPUTE (itan only): Beur HaGra YD 87:13 cites (1) Yerushalmi Nedarim 6 — question
+% raised but LEFT OPEN; (2) Pri Chadash from Yerushalmi Shabbat 7 — explicit ruling that
+% roasting/frying/boiling/smoking are ALL bishul → smoking = bishul → assur. The Gra cites
+% the Pri Chadash approvingly; Gra world may hold is_non_qualifying_bishul_method(M) = FALSE
+% for is_smoked_mixture, i.e., smoking IS qualifying bishul. Encoded as annotation.
+% No Gra dispute for chamei_tiberya (Gra §14 confirms thermal waters = not bishul).
+% ============================================================================
+
+% itan and chamei_tiberya are valid cooking_method_type values via @enum in seif_1.hll.
+% No separate membership facts needed; type checker validates via enum registry.
+
+% ============================================================================
+% VOCABULARY REGISTRATION
+% ============================================================================
+
+@declare(mixture_has_chalav_zachar_behema, [mixture], hebrew="תערובת_חלב_זכר_בהמה", english="Mixture contains milk from a male kosher animal", cwa=true, derived=true)
+@declare(mixture_has_chalav_zachar_adam, [mixture], hebrew="תערובת_חלב_זכר_אדם", english="Mixture contains milk from a human male (lo mikri chalav per Rema)", cwa=true, derived=true)
+@declare(mixture_has_chalav_meitah, [mixture], hebrew="תערובת_חלב_מתה", english="Mixture contains milk from a dead or slaughtered animal (incl. post-shechita, Shach §14)", cwa=true, derived=true)
+@declare(mixture_has_mei_chalav_thin, [mixture], hebrew="תערובת_מי_חלב_דק", english="Mixture contains thin whey (mei_chalav_thin) — NOT nesiuvei dechalba (SA 87:8 boundary)", cwa=true, derived=true)
+@declare(mixture_has_dam, [mixture], hebrew="תערובת_דם", english="Mixture contains blood (dam) — not 'basar' for d'oraita BB (Chullin 113b)", cwa=true, derived=true)
+
+@declare(is_chalav_zachar_behema_mixture, [mixture], hebrew="תערובת_בשר_חלב_זכר_בהמה", english="Meat with male-animal milk — patur d'oraita; derabanan per SA (Rambam/Maggid Mishneh)", cwa=true, derived=true)
+@declare(is_chalav_zachar_adam_mixture, [mixture], hebrew="תערובת_בשר_חלב_זכר_אדם", english="Meat with human male milk — lo mikri chalav (Rema heter; Gra via Makhshirin 6:5)", cwa=true, derived=true)
+@declare(is_chalav_meitah_mixture, [mixture], hebrew="תערובת_בשר_חלב_מתה", english="Meat with milk of dead/slaughtered animal — patur d'oraita; derabanan", cwa=true, derived=true)
+@declare(is_mei_chalav_mixture, [mixture], hebrew="תערובת_בשר_מי_חלב", english="Meat with thin whey — patur d'oraita; derabanan. Boundary: NOT nesiuvei dechalba (d'oraita, SA 87:8)", cwa=true, derived=true)
+@declare(is_smoked_mixture, [mixture], hebrew="תערובת_מעושן", english="Beheima+chalav smoked — patur in mechaber world. Gra dispute (Beur HaGra 87:13 via Pri Chadash + Yerushalmi Shabbat 7): smoking may = bishul = assur in Gra world", cwa=true, derived=true)
+@declare(is_thermal_water_mixture, [mixture], hebrew="תערובת_חמי_טבריה", english="Beheima+chalav cooked in thermal spring waters — patur (Shabbat 40b; Pesachim 41a). No Gra dispute: Gra §14 confirms thermal waters = not bishul.", cwa=true, derived=true)
+@declare(is_dam_chalav_mixture, [mixture], hebrew="תערובת_דם_חלב", english="Blood cooked with milk — patur; blood excluded from 'gedi' (Chullin 113b derivation)", cwa=true, derived=true)
+@declare(is_safek_bishul_method, [mixture], hebrew="בישול_ספק", english="Mixture cooking method has uncertain bishul status (safek -- Yerushalmi Nedarim 6 left open). L'chumra treated as non-qualifying in mechaber/rema world. Gra world resolves: smoking = vadai bishul (Pri Chadash + Yerushalmi Shabbat 7).", cwa=false, derived=true)
+@declare(is_non_qualifying_bishul_method, [mixture], hebrew="שיטת_בישול_לא_מוסמכת", english="Method does not count as qualifying bishul for d'oraita basar bechalav in mechaber/rema world. Derived from: is_safek_bishul_method (itan -- safek l'chumra) and is_thermal_water_mixture (chamei_tiberya -- confirmed non-bishul per Gra §14). Override point for Gra world.", cwa=false, derived=true)
+
+@sort(yesh_omrim_chumra_type, classification, "Rema's four practical chumrot from Hagahot Mordechai / Mahariv / Maharil in SA YD 87:6")
+@enum(yesh_omrim_chumra_type, [stoke_goy_pot, mix_wash_waters, head_wash_vessel, winter_oven_pots])
+
+@declare(is_yesh_omrim_chumra_context, [yesh_omrim_chumra_type], hebrew="הקשר_יש_אומרים", english="Context subject to one of Rema's four yesh omrim chumrot (SA YD 87:6)", cwa=true)
+@declare(hot_rinse_condition, [yesh_omrim_chumra_type], hebrew="תנאי_שטיפה_חמה", english="Rinse water was boiling at rinse time AND mixing occurred while hot (required for mix_wash_waters; Shach §19)", cwa=true)
+@declare(yesh_omrim_chumra_only, [yesh_omrim_chumra_type], hebrew="יש_אומרים_חומרא_בלבד", english="Chumra-only ruling per yesh omrim; bedieved mutar (Rema YD 87:6)", cwa=false, derived=true)
+@declare(bedieved_heter, [yesh_omrim_chumra_type], hebrew="בדיעבד_מותר", english="Bedieved permitted — Rema: 'ein lachush'; no issur even if one of the four chumrot was violated", cwa=false, derived=true)
+
+% ============================================================================
+% HELPER RULES — MIXTURE DETECTION
+% ============================================================================
+
+mixture_has_chalav_zachar_behema(M) :-
+    mixture(M), contains(M, F), food(F), food_type(F, chalav_zachar_behema).
+
+mixture_has_chalav_zachar_adam(M) :-
+    mixture(M), contains(M, F), food(F), food_type(F, chalav_zachar_adam).
+
+mixture_has_chalav_meitah(M) :-
+    mixture(M), contains(M, F), food(F), food_type(F, chalav_meitah).
+
+mixture_has_mei_chalav_thin(M) :-
+    mixture(M), contains(M, F), food(F), food_type(F, mei_chalav_thin).
+
+mixture_has_dam(M) :-
+    mixture(M), contains(M, F), food(F), food_type(F, dam).
+
+% Type 1: Male animal milk + any basar
+is_chalav_zachar_behema_mixture(M) :-
+    mixture_has_any_basar(M),
+    mixture_has_chalav_zachar_behema(M).
+
+% Type 2: Human male milk — any food context (lo mikri chalav at all)
+is_chalav_zachar_adam_mixture(M) :-
+    mixture(M),
+    mixture_has_chalav_zachar_adam(M).
+
+% Type 3: Dead-animal milk + basar (Shach §14: no diff between natural death and shechita)
+is_chalav_meitah_mixture(M) :-
+    mixture_has_any_basar(M),
+    mixture_has_chalav_meitah(M).
+
+% Type 4: Thin whey + basar — BOUNDARY: mei_chalav_thin only, NOT nesiuvei (SA 87:8)
+is_mei_chalav_mixture(M) :-
+    mixture_has_any_basar(M),
+    mixture_has_mei_chalav_thin(M).
+
+% Type 5: Regular beheima+chalav prepared by smoking
+% cooking_method_of(M, itan) suppresses seif_1 default is_derech_bishul;
+% itan is absent from seif_1's is_not_derech_bishul → bb_derabanan_method=false.
+is_smoked_mixture(M) :-
+    is_beheima_chalav_mixture(M),
+    cooking_method_of(M, itan).
+
+% Type 6: Regular beheima+chalav cooked in thermal spring waters
+is_thermal_water_mixture(M) :-
+    is_beheima_chalav_mixture(M),
+    cooking_method_of(M, chamei_tiberya).
+
+% Type 7: Blood + milk (blood is food_type dam, not beheima → is_beheima_chalav_mixture=false)
+is_dam_chalav_mixture(M) :-
+    mixture_has_dam(M),
+    mixture_has_chalav(M).
+
+% Safek bishul method (itan only):
+% The Yerushalmi Nedarim 6 question on smoking was left OPEN (beit d'lo ifshita).
+% This is why it is safek Torah — we don't know if smoking = bishul for basar bechalav.
+% In Gra world: Pri Chadash + Yerushalmi Shabbat 7 resolve the safek as vadai = bishul.
+is_safek_bishul_method(M) :- is_smoked_mixture(M).
+
+% Non-qualifying bishul method (Analysis 1):
+% Derived from: (a) is_safek_bishul_method — l'chumra applied in mechaber/rema world;
+%               (b) is_thermal_water_mixture — chamei_tiberya confirmed non-bishul (Gra §14).
+% Gra override point: in gra world, is_safek_bishul_method is resolved as qualifying bishul,
+% so is_non_qualifying_bishul_method would not fire for smoked mixtures in gra world.
+is_non_qualifying_bishul_method(M) :- is_safek_bishul_method(M).
+is_non_qualifying_bishul_method(M) :- is_thermal_water_mixture(M).
+
+% Yesh omrim context members
+is_yesh_omrim_chumra_context(stoke_goy_pot).
+is_yesh_omrim_chumra_context(mix_wash_waters).
+is_yesh_omrim_chumra_context(head_wash_vessel).
+is_yesh_omrim_chumra_context(winter_oven_pots).
+
+% ============================================================================
+% NORMATIVE RULES — LEVEL 4: SMOKED / THERMAL WATER / BLOOD+MILK
+%
+% SMOKED + THERMAL: safek Torah (Maggid Mishneh on Rambam 9:6, comment 1).
+%   Maggid Mishneh: "המעושן בעיא דלא איפשיטא בירושלמי בנדרים — וידוע שספק תורה להחמיר
+%   ואין לוקין עליו. והמבושל בחמי טבריא — שהוא שוה למעושן."
+%   Practical ruling: safek d’oraita l’chumra = d_oraita madrega; patur min hamelakot (safek).
+%   Hanaah: also assur (safek Torah extends to hanaah).
+%   Shach §13: does NOT say derabanan for smoked/thermal — he states the general patur-aval-assur
+%   principle for the other cases (mei chalav/meitah/zachar/dam). Smoked/thermal = safek Torah per
+%   all authorities including Shach (who cites the same Yerushalmi Nedarim beit).
+%
+% BLOOD+MILK: d’oraita issur achiila — from BLOOD prohibition, NOT from basar bechalav.
+%   Rambam 9:6: patur [from basar bechalav lashes]. Maggid Mishneh comment 2: "פטור אבל אסור".
+%   The eating prohibition is d’oraita (issur dam). No basar bechalav bishul issur (dam ≠ basar).
+%   Hanaah: mutar (blood has no issur hanaah unlike chelev).
+%   Shach §15: holds dam+milk = derabanan (as basar bechalav category) — MACHLOKET with Mechaber.
+% ============================================================================
+
+@encoding_note("ED-87-6-003: CORRECTED 2026-04-28. Level 4 smoked/thermal: NOT derabanan but safek Torah per Maggid Mishneh on Rambam 9:6 comment 1 — beit d’lo ifshita in Yerushalmi Nedarim 6. Safek d’oraita l’chumra encoded as d_oraita with annotation. Hanaah also assur. Dam+milk: d’oraita achiila from issur dam (not basar bechalav); no bishul issur (basar bechalav framework inapplicable); heter hanaah (dam has no hanaah issur). Shach §15 machloket on dam encoded via annotation.")
+
+% --- Smoked: safek Torah — d_oraita; hanaah also assur ---
+% Maggid Mishneh on Rambam 9:6: beit d’lo ifshita in Yerushalmi Nedarim 6 → safek Torah.
+% Patur min hamelakot because safek = doubt removes lashes.
+
+@rule(r_smoked_issur_achiila)
+@makor([sa("yd:87:6"), maggid_mishneh("maachalot_asurot:9:6"), yeru("nedarim:6"), rambam("maachalot_asurot:9:6")])
+@madrega(d_oraita)
+asserts(mechaber, issur(achiila, M, d_oraita)) :- is_smoked_mixture(M).
+annotation(mechaber, r_smoked_issur_achiila, safek_doraita_patur_malkot_yeru_nedarim_6).
+
+@rule(r_smoked_issur_bishul)
+@makor([sa("yd:87:6"), maggid_mishneh("maachalot_asurot:9:6"), yeru("nedarim:6")])
+@madrega(d_oraita)
+asserts(mechaber, issur(bishul, M, d_oraita)) :- is_smoked_mixture(M).
+annotation(mechaber, r_smoked_issur_bishul, safek_doraita_patur_malkot).
+
+@rule(r_smoked_issur_hanaah)
+@makor([sa("yd:87:6"), maggid_mishneh("maachalot_asurot:9:6"), yeru("nedarim:6")])
+@madrega(d_oraita)
+asserts(mechaber, issur(hanaah, M, d_oraita)) :- is_smoked_mixture(M).
+annotation(mechaber, r_smoked_issur_hanaah, safek_doraita_extends_to_hanaah).
+
+% Rema: same safek Torah for smoked (Rema’s gloss does not dispute Mechaber on smoked/thermal)
+@rule(r_smoked_issur_achiila_rema)
+@makor([sa("yd:87:6"), maggid_mishneh("maachalot_asurot:9:6")])
+@madrega(d_oraita)
+asserts(rema, issur(achiila, M, d_oraita)) :- is_smoked_mixture(M).
+annotation(rema, r_smoked_issur_achiila_rema, safek_doraita_patur_malkot).
+
+@rule(r_smoked_issur_bishul_rema)
+@makor([sa("yd:87:6")])
+@madrega(d_oraita)
+asserts(rema, issur(bishul, M, d_oraita)) :- is_smoked_mixture(M).
+
+@rule(r_smoked_issur_hanaah_rema)
+@makor([sa("yd:87:6"), maggid_mishneh("maachalot_asurot:9:6")])
+@madrega(d_oraita)
+asserts(rema, issur(hanaah, M, d_oraita)) :- is_smoked_mixture(M).
+annotation(rema, r_smoked_issur_hanaah_rema, safek_doraita_extends_to_hanaah).
+
+% Gra world: Pri Chadash + Yerushalmi Shabbat 7 → smoked = vadai d’oraita (certain, not safek).
+% Distinction from mechaber: mechaber = safek (no lashes), Gra/Pri Chadash = vadai (lashes).
+annotation(gra, r_smoked_issur_achiila, vadai_doraita_with_lashes_yeru_shabbat_7_pri_chadash).
+
+% --- Thermal water: safek Torah — d_oraita; hanaah also assur ---
+% Maggid Mishneh: thermal water = same status as smoked (both beit d’lo ifshita in Yerushalmi Nedarim).
+% Shabbat 40b + Pesachim 41a establish thermal ≠ bishul in context of Shabbat.
+% No Gra dispute for thermal: Gra §14 confirms thermal waters = not bishul.
+
+@rule(r_thermal_issur_achiila)
+@makor([sa("yd:87:6"), maggid_mishneh("maachalot_asurot:9:6"), yeru("nedarim:6"), bab("shabbat:40b"), bab("pesachim:41a"), rambam("maachalot_asurot:9:6")])
+@madrega(d_oraita)
+asserts(mechaber, issur(achiila, M, d_oraita)) :- is_thermal_water_mixture(M).
+annotation(mechaber, r_thermal_issur_achiila, safek_doraita_patur_malkot_yeru_nedarim_6).
+
+@rule(r_thermal_issur_bishul)
+@makor([sa("yd:87:6"), maggid_mishneh("maachalot_asurot:9:6"), bab("shabbat:40b"), bab("pesachim:41a")])
+@madrega(d_oraita)
+asserts(mechaber, issur(bishul, M, d_oraita)) :- is_thermal_water_mixture(M).
+annotation(mechaber, r_thermal_issur_bishul, safek_doraita_patur_malkot).
+
+@rule(r_thermal_issur_hanaah)
+@makor([sa("yd:87:6"), maggid_mishneh("maachalot_asurot:9:6"), yeru("nedarim:6")])
+@madrega(d_oraita)
+asserts(mechaber, issur(hanaah, M, d_oraita)) :- is_thermal_water_mixture(M).
+annotation(mechaber, r_thermal_issur_hanaah, safek_doraita_extends_to_hanaah).
+
+% Rema: same safek Torah for thermal water
+@rule(r_thermal_issur_achiila_rema)
+@makor([sa("yd:87:6"), maggid_mishneh("maachalot_asurot:9:6")])
+@madrega(d_oraita)
+asserts(rema, issur(achiila, M, d_oraita)) :- is_thermal_water_mixture(M).
+annotation(rema, r_thermal_issur_achiila_rema, safek_doraita_patur_malkot).
+
+@rule(r_thermal_issur_bishul_rema)
+@makor([sa("yd:87:6")])
+@madrega(d_oraita)
+asserts(rema, issur(bishul, M, d_oraita)) :- is_thermal_water_mixture(M).
+
+@rule(r_thermal_issur_hanaah_rema)
+@makor([sa("yd:87:6"), maggid_mishneh("maachalot_asurot:9:6")])
+@madrega(d_oraita)
+asserts(rema, issur(hanaah, M, d_oraita)) :- is_thermal_water_mixture(M).
+annotation(rema, r_thermal_issur_hanaah_rema, safek_doraita_extends_to_hanaah).
+
+% --- Blood + milk: d’oraita issur achiila (from dam, NOT basar bechalav); heter bishul + hanaah ---
+% Rambam 9:6: "שבשל דם בחלב פטור" — patur from basar bechalav; but eating is d’oraita from issur dam.
+% Maggid Mishneh comment 2: "פטור אבל אסור" — the issur is d’oraita (dam), not derabanan.
+% No basar bechalav bishul issur: dam ≠ basar in the gedi b’chalav immo derivation (Chullin 113b).
+% Hanaah: mutar — blood has no issur hanaah (unlike chelev).
+% Shach §15 MACHLOKET: holds dam+milk = derabanan as basar bechalav. Mechaber follows Rambam.
+
+@rule(r_dam_chalav_issur_achiila)
+@makor([sa("yd:87:6"), maggid_mishneh("maachalot_asurot:9:6"), bab("chullin:113b"), bab("chullin:114a"), rambam("maachalot_asurot:9:6")])
+@madrega(d_oraita)
+asserts(mechaber, issur(achiila, M, d_oraita)) :- is_dam_chalav_mixture(M).
+annotation(mechaber, r_dam_chalav_issur_achiila, issur_dam_doraita_not_basar_bechalav).
+
+@rule(r_dam_chalav_heter_bishul)
+@makor([sa("yd:87:6"), bab("chullin:113b")])
+asserts(mechaber, heter(bishul, M)) :- is_dam_chalav_mixture(M).
+annotation(mechaber, r_dam_chalav_heter_bishul, dam_not_basar_no_bishul_issur_from_basar_bechalav).
+
+@rule(r_dam_chalav_heter_hanaah)
+@makor([sa("yd:87:1"), sa("yd:87:6"), bab("chullin:113b")])
+asserts(mechaber, heter(hanaah, M)) :- is_dam_chalav_mixture(M).
+
+% Shach §15 machloket: Shach holds dam+milk = derabanan (basar bechalav framework).
+annotation(shach, r_dam_chalav_issur_achiila, machloket_shach_says_derabanan_yd87_15).
+
+% Rema: same as Mechaber — d’oraita achiila from issur dam; heter bishul + hanaah
+@rule(r_dam_chalav_issur_achiila_rema)
+@makor([sa("yd:87:6"), maggid_mishneh("maachalot_asurot:9:6"), bab("chullin:113b")])
+@madrega(d_oraita)
+asserts(rema, issur(achiila, M, d_oraita)) :- is_dam_chalav_mixture(M).
+annotation(rema, r_dam_chalav_issur_achiila_rema, issur_dam_doraita_not_basar_bechalav).
+
+@rule(r_dam_chalav_heter_bishul_rema)
+@makor([sa("yd:87:6")])
+asserts(rema, heter(bishul, M)) :- is_dam_chalav_mixture(M).
+
+@rule(r_dam_chalav_heter_hanaah_rema)
+@makor([sa("yd:87:1"), sa("yd:87:6")])
+asserts(rema, heter(hanaah, M)) :- is_dam_chalav_mixture(M).
+
+% ============================================================================
+% NORMATIVE RULES — LEVEL 3: CHALAV MEITAH + MEI CHALAV (MECHABER WORLD)
+% Patur d'oraita; derabanan issur achiila + bishul.
+% Hanaah: mutar (per Rema 87:1 — all non-d'oraita BB mutar b'hanaah).
+% ============================================================================
+
+@rule(r_chalav_meitah_issur_achiila)
+@makor([sa("yd:87:6"), bab("chullin:113b"), bab("shabbat:97b"), bab("chullin:111a")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_chalav_meitah_mixture(M).
+
+@rule(r_chalav_meitah_issur_bishul)
+@makor([sa("yd:87:6"), bab("chullin:113b")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(bishul, M, d_rabanan)) :- is_chalav_meitah_mixture(M).
+
+@rule(r_chalav_meitah_heter_hanaah)
+@makor([sa("yd:87:1"), sa("yd:87:6")])
+asserts(mechaber, heter(hanaah, M)) :- is_chalav_meitah_mixture(M).
+
+@rule(r_mei_chalav_issur_achiila)
+@makor([sa("yd:87:6"), bab("chullin:114a"), bab("pesachim:43a"), bab("pesachim:111b")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_mei_chalav_mixture(M).
+
+@rule(r_mei_chalav_issur_bishul)
+@makor([sa("yd:87:6"), bab("chullin:114a")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(bishul, M, d_rabanan)) :- is_mei_chalav_mixture(M).
+
+@rule(r_mei_chalav_heter_hanaah)
+@makor([sa("yd:87:1"), sa("yd:87:6")])
+asserts(mechaber, heter(hanaah, M)) :- is_mei_chalav_mixture(M).
+
+% ============================================================================
+% NORMATIVE RULES — LEVEL 3: CHALAV MEITAH + MEI CHALAV (REMA WORLD)
+% Rema: "אוסרים המאכל כחלב ממש" — same derabanan as mechaber for Level 3.
+% ============================================================================
+
+@rule(r_chalav_meitah_issur_achiila_rema)
+@makor([sa("yd:87:6")])
+@madrega(d_rabanan)
+asserts(rema, issur(achiila, M, d_rabanan)) :- is_chalav_meitah_mixture(M).
+
+@rule(r_chalav_meitah_issur_bishul_rema)
+@makor([sa("yd:87:6")])
+@madrega(d_rabanan)
+asserts(rema, issur(bishul, M, d_rabanan)) :- is_chalav_meitah_mixture(M).
+
+@rule(r_chalav_meitah_heter_hanaah_rema)
+@makor([sa("yd:87:1"), sa("yd:87:6")])
+asserts(rema, heter(hanaah, M)) :- is_chalav_meitah_mixture(M).
+
+@rule(r_mei_chalav_issur_achiila_rema)
+@makor([sa("yd:87:6"), bab("chullin:114a")])
+@madrega(d_rabanan)
+asserts(rema, issur(achiila, M, d_rabanan)) :- is_mei_chalav_mixture(M).
+
+@rule(r_mei_chalav_issur_bishul_rema)
+@makor([sa("yd:87:6"), bab("chullin:114a")])
+@madrega(d_rabanan)
+asserts(rema, issur(bishul, M, d_rabanan)) :- is_mei_chalav_mixture(M).
+
+@rule(r_mei_chalav_heter_hanaah_rema)
+@makor([sa("yd:87:1"), sa("yd:87:6")])
+asserts(rema, heter(hanaah, M)) :- is_mei_chalav_mixture(M).
+
+% ============================================================================
+% NORMATIVE RULES — LEVEL 2: CHALAV ZACHAR BEHEMA (MECHABER WORLD)
+% Patur d'oraita; derabanan issur per SA language → Rambam → Maggid Mishneh → Shach §16.
+% Rema: his "lo mikri chalav" applies to adam-zachar, not behema-zachar.
+%   (Shach §16 reconciliation in dsl/interpretations/shach.hll)
+%
+% TEXTUAL PRECISION (Analysis 2 — per user review 2026-04-28):
+% SA 87:6 says only "פטורין מן המלקות" for chalav zachar — NOT "אסור מדרבנן".
+% Rambam MT 9:6 likewise says only "פטור" — not "derabanan".
+% The derabanan assertion in mechaber world is INFERRED, not explicit:
+%   Rambam MT 9:6 (patur) → Maggid Mishneh ad loc. (implies derabanan remains)
+%   → SA follows Rambam → Shach §16 applies specifically to behema-zachar sub-type.
+% Contrast Level 3 (meitah/mei_chalav): Rema EXPLICITLY writes "אוסרים המאכל כחלב ממש".
+% Marked via annotation(mechaber, rule_id, patur_explicit_derabanan_inferred_maggid_mishneh_shach16).
+% ============================================================================
+
+@rule(r_chalav_zachar_behema_issur_achiila)
+@makor([sa("yd:87:6"), bab("chullin:113b"), rambam("maachalot_asurot:9:6")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_chalav_zachar_behema_mixture(M).
+% SA text: "patur" only. Derabanan inferred via Maggid Mishneh on Rambam + Shach §16.
+annotation(mechaber, r_chalav_zachar_behema_issur_achiila, patur_explicit_derabanan_inferred_maggid_mishneh_shach16).
+
+@rule(r_chalav_zachar_behema_issur_bishul)
+@makor([sa("yd:87:6"), bab("chullin:113b")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(bishul, M, d_rabanan)) :- is_chalav_zachar_behema_mixture(M).
+annotation(mechaber, r_chalav_zachar_behema_issur_bishul, patur_explicit_derabanan_inferred_maggid_mishneh_shach16).
+
+@rule(r_chalav_zachar_behema_heter_hanaah)
+@makor([sa("yd:87:1"), sa("yd:87:6")])
+asserts(mechaber, heter(hanaah, M)) :- is_chalav_zachar_behema_mixture(M).
+
+% ============================================================================
+% NORMATIVE RULES — LEVEL 1: CHALAV ZACHAR ADAM (REMA WORLD)
+% Rema: "חלב זכר לא מיקרי חלב כלל" — human male milk is not 'milk' at all.
+% Full heter: achiila + bishul + hanaah. Does not forbid the pot.
+% Gra §17 supports: Makhshirin 6:5 (male milk not even a liquid for tumah).
+% ============================================================================
+
+@rule(r_chalav_zachar_adam_heter_achiila)
+@makor([sa("yd:87:6"), mish("makhshirin:6:5"), bab("chullin:114a")])
+asserts(rema, heter(achiila, M)) :- is_chalav_zachar_adam_mixture(M).
+
+@rule(r_chalav_zachar_adam_heter_bishul)
+@makor([sa("yd:87:6"), mish("makhshirin:6:5")])
+asserts(rema, heter(bishul, M)) :- is_chalav_zachar_adam_mixture(M).
+
+@rule(r_chalav_zachar_adam_heter_hanaah)
+@makor([sa("yd:87:6"), mish("makhshirin:6:5")])
+asserts(rema, heter(hanaah, M)) :- is_chalav_zachar_adam_mixture(M).
+
+% ============================================================================
+% NORMATIVE RULES — YESH OMRIM (REMA — FOUR PRACTICAL CHUMROT)
+% Encoded as chumra_only predicates in rema world.
+% Conditions per Shach analysis (corpus-sources-YD-87-6.yaml ED-87-6-004):
+%   - mix_wash_waters: ONLY if hot_rinse_condition holds (Shach §19)
+%   - head_wash_vessel: Shach §20 permits outright; encoded as weakest chumra
+%   - stoke_goy_pot: extends to all foods (not just meat, Shach §18); chumra_only
+%   - winter_oven_pots: bedieved mutar
+% ============================================================================
+
+@rule(r_yesh_omrim_stoke_goy_pot)
+@makor([sa("yd:87:6")])
+yesh_omrim_chumra_only(stoke_goy_pot) :- is_yesh_omrim_chumra_context(stoke_goy_pot).
+asserts(rema, yesh_omrim_chumra_only(stoke_goy_pot)) :- is_yesh_omrim_chumra_context(stoke_goy_pot).
+
+@rule(r_yesh_omrim_mix_wash_waters)
+@makor([sa("yd:87:6")])
+yesh_omrim_chumra_only(mix_wash_waters) :-
+    is_yesh_omrim_chumra_context(mix_wash_waters),
+    hot_rinse_condition(mix_wash_waters).
+asserts(rema, yesh_omrim_chumra_only(mix_wash_waters)) :-
+    is_yesh_omrim_chumra_context(mix_wash_waters),
+    hot_rinse_condition(mix_wash_waters).
+
+@rule(r_yesh_omrim_head_wash_vessel)
+@makor([sa("yd:87:6")])
+yesh_omrim_chumra_only(head_wash_vessel) :- is_yesh_omrim_chumra_context(head_wash_vessel).
+asserts(rema, yesh_omrim_chumra_only(head_wash_vessel)) :- is_yesh_omrim_chumra_context(head_wash_vessel).
+
+% Shach §20 annotation: Shach permits head_wash_vessel outright — washing hair
+% is not hana'ah from a forbidden substance. Encoded as weakest chumra in rema world.
+annotation(shach, r_yesh_omrim_head_wash_vessel, mutar_outright_washing_not_hanaah).
+
+@rule(r_yesh_omrim_winter_oven_pots)
+@makor([sa("yd:87:6")])
+yesh_omrim_chumra_only(winter_oven_pots) :- is_yesh_omrim_chumra_context(winter_oven_pots).
+asserts(rema, yesh_omrim_chumra_only(winter_oven_pots)) :- is_yesh_omrim_chumra_context(winter_oven_pots).
+
+% Rema's bedieved leniency: all four yesh omrim — even l'chatchila mere chumrot
+@rule(r_yesh_omrim_bedieved_heter)
+@makor([sa("yd:87:6")])
+bedieved_heter(C) :- is_yesh_omrim_chumra_context(C).
+asserts(rema, bedieved_heter(C)) :- is_yesh_omrim_chumra_context(C).
+
+% ============================================================================
+% NORMATIVE RULES — LEVEL 4: SMOKED / THERMAL WATER — ASHK_AH WORLD
+% Arukh HaShulchan 87:25: explicit safek Torah reasoning for smoked+thermal.
+% Ashk_ah rules are consistent with mechaber/rema (both also safek Torah per
+% Maggid Mishneh). Ashk_ah adds: (1) explicit Yerushalmi Nedarim 6 makor;
+% (2) explicit rejection of Shach/Levush and Pri Chadash readings; (3) ashk_ah
+% provenance via §87:25. Patur min hamelakot preserved (safek = no lashes).
+% ============================================================================
+
+@encoding_note("ED-87-6-005: Arukh HaShulchan §87:25 explicitly reasons: smoked+thermal = safek Torah per Yerushalmi Nedarim 6:1. Rejects derabanan reading (ואינו כן) and full d'oraita with lashes (rejects Pri Chadash). Consistent with mechaber/rema encoding (both safek Torah per Maggid Mishneh). Ashk_ah rules preserved for explicit provenance and makor annotation.")
+
+@rule(r_smoked_issur_achiila_ashk_ah)
+@makor([ashk_ah("yd:87:25"), yeru("nedarim:6")])
+@madrega(d_oraita)
+asserts(ashk_ah, issur(achiila, M, d_oraita)) :- is_smoked_mixture(M).
+annotation(ashk_ah, r_smoked_issur_achiila_ashk_ah, safek_doraita_no_lashes_yeru_nedarim_6).
+
+@rule(r_smoked_issur_bishul_ashk_ah)
+@makor([ashk_ah("yd:87:25")])
+@madrega(d_oraita)
+asserts(ashk_ah, issur(bishul, M, d_oraita)) :- is_smoked_mixture(M).
+
+@rule(r_smoked_issur_hanaah_ashk_ah)
+@makor([ashk_ah("yd:87:25")])
+@madrega(d_oraita)
+asserts(ashk_ah, issur(hanaah, M, d_oraita)) :- is_smoked_mixture(M).
+annotation(ashk_ah, r_smoked_issur_hanaah_ashk_ah, arhas_87_25_safek_doraita_hanaah_assur_yeru_nedarim_6).
+
+@rule(r_thermal_issur_achiila_ashk_ah)
+@makor([ashk_ah("yd:87:25"), yeru("nedarim:6")])
+@madrega(d_oraita)
+asserts(ashk_ah, issur(achiila, M, d_oraita)) :- is_thermal_water_mixture(M).
+annotation(ashk_ah, r_thermal_issur_achiila_ashk_ah, safek_doraita_no_lashes_yeru_nedarim_6).
+
+@rule(r_thermal_issur_bishul_ashk_ah)
+@makor([ashk_ah("yd:87:25")])
+@madrega(d_oraita)
+asserts(ashk_ah, issur(bishul, M, d_oraita)) :- is_thermal_water_mixture(M).
+
+@rule(r_thermal_issur_hanaah_ashk_ah)
+@makor([ashk_ah("yd:87:25")])
+@madrega(d_oraita)
+asserts(ashk_ah, issur(hanaah, M, d_oraita)) :- is_thermal_water_mixture(M).
+annotation(ashk_ah, r_thermal_issur_hanaah_ashk_ah, arhas_87_25_safek_doraita_hanaah_assur_yeru_nedarim_6).
+
+% ============================================================================
+% SHOW DIRECTIVES
+% ============================================================================
+
+@show(is_chalav_zachar_behema_mixture/1)
+@show(is_chalav_zachar_adam_mixture/1)
+@show(is_chalav_meitah_mixture/1)
+@show(is_mei_chalav_mixture/1)
+@show(is_smoked_mixture/1)
+@show(is_thermal_water_mixture/1)
+@show(is_dam_chalav_mixture/1)
+@show(mixture_has_chalav_zachar_behema/1)
+@show(mixture_has_chalav_zachar_adam/1)
+@show(mixture_has_chalav_meitah/1)
+@show(mixture_has_mei_chalav_thin/1)
+@show(mixture_has_dam/1)
+@show(is_safek_bishul_method/1)
+@show(is_non_qualifying_bishul_method/1)
+@show(yesh_omrim_chumra_only/1)
+@show(bedieved_heter/1)
+@show(asserts/2)
