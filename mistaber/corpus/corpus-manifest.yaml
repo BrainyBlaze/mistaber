@@ -10,7 +10,7 @@
 # - Encoding date
 
 version: "1.0"
-last_updated: "2026-04-26"
+last_updated: "2026-04-28"
 
 encoded_seifim:
   yd_87:
@@ -215,6 +215,67 @@ encoded_seifim:
           - mistaber/corpus/yoreh_deah/siman_87/seif_5/validation-report.md
           - mistaber/corpus/yoreh_deah/siman_87/seif_5/review-package.md
           - mistaber/corpus/yoreh_deah/siman_87/seif_5/tests/test_yd_87_5.py
+      seif_6:
+        file: yd_87/seif_6.lp
+        base_file: yd_87/base.lp
+        description: "Exempt Cases from Basar BeChalav — Non-Qualifying Components and Methods"
+        rules_count: 46
+        makor_count: 26
+        worlds:
+          - base
+          - mechaber
+          - rema
+          - ashk_ah
+        validation_status: passed
+        tests_passed: 46
+        tests_total: 46
+        encoded_date: "2026-04-28"
+        session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+        reviewer: human
+        key_rulings:
+          - "Level 4 (smoked + thermal): safek Torah d_oraita, patur min hamelakot (Maggid Mishneh on Rambam 9:6)"
+          - "Level 4 (dam + chalav): d_oraita from issur dam; heter bishul + heter hanaah"
+          - "Level 3 (chalav meitah + mei chalav): issur derabanan achiila+bishul; heter hanaah"
+          - "Level 2 (chalav zachar behema): issur derabanan (inferred via Maggid Mishneh/Shach §16)"
+          - "Level 1 (chalav zachar adam): lo mikri chalav — full heter (Rema)"
+          - "Yesh omrim: 4 chumrot, mix_wash_waters conditional on hot_rinse_condition (Shach §19)"
+          - "is_safek_bishul_method: itan bishul status uncertain (Yerushalmi Nedarim 6 left open)"
+        machloket:
+          - id: dam_chalav_madrega
+            dispute: mechaber vs shach
+            mechaber: d_oraita_from_issur_dam
+            shach: derabanan_as_basar_bechalav_category
+            encoded_as: annotation_only
+        encoding_decisions:
+          total: 5
+          definitive: 3
+          probable: 2
+          debatable: 0
+          ids: [ED-87-6-001, ED-87-6-002, ED-87-6-003, ED-87-6-004, ED-87-6-005]
+        new_predicates:
+          - is_safek_bishul_method
+          - is_non_qualifying_bishul_method
+          - is_smoked_mixture
+          - is_thermal_water_mixture
+          - is_dam_chalav_mixture
+          - is_chalav_meitah_mixture
+          - is_mei_chalav_mixture
+          - is_chalav_zachar_behema_mixture
+          - is_chalav_zachar_adam_mixture
+          - hot_rinse_condition
+          - yesh_omrim_chumra_only
+          - bedieved_heter
+        artifacts:
+          - mistaber/corpus/yoreh_deah/siman_87/seif_6/corpus-report.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_6/corpus-sources.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_6/corpus-chain.mermaid
+          - mistaber/corpus/yoreh_deah/siman_87/seif_6/encoding-decisions.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_6/encoding-report.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_6/validation-report-validate.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_6/review-package.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_6/tests/scenario_pos_87_6.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_6/tests/scenario_neg_87_6.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_6/tests/test_yd_87_6.py
 
   # Yoreh De'ah Siman 89: Waiting Between Meat and Dairy
   yd_89:
@@ -256,13 +317,13 @@ encoded_seifim:
 
 progress:
   total_simanim_started: 2
-  total_seifim_encoded: 6  # YD 87:1 + YD 87:2 + YD 87:3 + YD 87:4 + YD 87:5 + YD 89:1
-  total_rules: 81  # 9 + 19 + 32 + 6 + 3 + 12
-  total_makor: 71  # 20 + 9 + 12 + 5 + 25 (seif_3 makor not tracked)
+  total_seifim_encoded: 7  # YD 87:1 + YD 87:2 + YD 87:3 + YD 87:4 + YD 87:5 + YD 87:6 + YD 89:1
+  total_rules: 127  # 9 + 19 + 32 + 6 + 3 + 46 + 12
+  total_makor: 97  # 20 + 9 + 12 + 5 + 25 + 26 (seif_3 makor not tracked)
 
 next_targets:
-  - ref: "YD 87:5"
-    topic: "Bishul akum and related prohibitions"
+  - ref: "YD 87:7"
+    topic: "Basar bechalav — additional details"
     priority: medium
     notes: "Natural continuation of YD 87 series"
   - ref: "YD 89:2"

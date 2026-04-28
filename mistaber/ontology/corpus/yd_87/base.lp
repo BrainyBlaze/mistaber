@@ -6,6 +6,8 @@
 
 % Encoding note: ED-87-4-002: chalav_isha excluded from mixture_has_chalav via not food_type(F, chalav_isha). subcategory(chalav_isha, chalav) is retained for taxonomy integrity, but Chullin 113b exempts chalav isha from d'oraita basar bechalav. The guard prevents transitive food_type propagation from triggering is_beheima_chalav_mixture.
 
+% Encoding note: ED-87-6-002 (guard extension): chalav_zachar_behema, chalav_zachar_adam, chalav_meitah, mei_chalav_thin are subcategories of chalav (taxonomy), but seif 6 assigns them independent normative rules. Guards here prevent transitive food_type(F, chalav) propagation from triggering d'oraita is_beheima_chalav_mixture for these non-qualifying types.
+
 basar_type(beheima).
 basar_type(chaya).
 basar_type(of).
@@ -21,7 +23,7 @@ bishul_manner(roteiach).
 bishul_manner(tzonen).
 is_basar_type(T) :- basar_type(T).
 mixture_has_basar(M, BType) :- mixture(M), contains(M, F), food(F), food_type(F, BType), is_basar_type(BType).
-mixture_has_chalav(M) :- mixture(M), contains(M, F), food(F), food_type(F, chalav), not food_type(F, chalav_isha).
+mixture_has_chalav(M) :- mixture(M), contains(M, F), food(F), food_type(F, chalav), not food_type(F, chalav_isha), not food_type(F, chalav_zachar_behema), not food_type(F, chalav_zachar_adam), not food_type(F, chalav_meitah), not food_type(F, mei_chalav_thin).
 mixture_has_any_basar(M) :- mixture_has_basar(M, _).
 is_beheima_chalav_mixture(M) :- mixture_has_basar(M, beheima), mixture_has_chalav(M).
 is_chaya_chalav_mixture(M) :- mixture_has_basar(M, chaya), mixture_has_chalav(M).

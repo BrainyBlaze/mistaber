@@ -55,6 +55,7 @@ domain(kashrut_status_type, classification).
 domain(beheima_species, classification).
 domain(hermeneutic_principle_type, meta).
 domain(issur_reason_type, classification).
+domain(yesh_omrim_chumra_type, classification).
 
 %% Sort descriptions
 %% sort_info(SortName, DomainType, Description)
@@ -104,6 +105,7 @@ sort_info(kashrut_status_type, classification, "Kashrut purity of an animal spec
 sort_info(beheima_species, classification, "Kosher beheima species covered by the Torah term גדי per SA YD 87:2").
 sort_info(hermeneutic_principle_type, meta, "Classical hermeneutic principles justifying non-literal reading of Torah").
 sort_info(issur_reason_type, classification, "Normative reason underlying a halachic prohibition").
+sort_info(yesh_omrim_chumra_type, classification, "Rema's four practical chumrot from Hagahot Mordechai / Mahariv / Maharil in SA YD 87:6").
 
 %% Enumeration types
 %% enum_type(TypeName)
@@ -128,6 +130,7 @@ enum_type(kashrut_status_type).
 enum_type(beheima_species).
 enum_type(hermeneutic_principle_type).
 enum_type(issur_reason_type).
+enum_type(yesh_omrim_chumra_type).
 
 %% Enumeration values
 %% enum_value(TypeName, Value)
@@ -148,6 +151,11 @@ enum_value(food_category, peri).
 enum_value(food_category, ofeh).
 enum_value(food_category, chagav).
 enum_value(food_category, chalav_isha).
+enum_value(food_category, chalav_zachar_behema).
+enum_value(food_category, chalav_zachar_adam).
+enum_value(food_category, chalav_meitah).
+enum_value(food_category, mei_chalav_thin).
+enum_value(food_category, dam).
 enum_value(action_type, achiila).
 enum_value(action_type, bishul).
 enum_value(action_type, hanaah).
@@ -218,6 +226,8 @@ enum_value(cooking_method_type, derech_bishul).
 enum_value(cooking_method_type, sheria).
 enum_value(cooking_method_type, kavush).
 enum_value(cooking_method_type, maliach).
+enum_value(cooking_method_type, itan).
+enum_value(cooking_method_type, chamei_tiberya).
 enum_value(chumra_basis, minhag_maris).
 enum_value(chumra_basis, minhag_regional).
 enum_value(chumra_basis, chumra_beit_din).
@@ -231,6 +241,10 @@ enum_value(hermeneutic_principle_type, dibber_hakatuv_bahoveh).
 enum_value(issur_reason_type, marit_ayin).
 enum_value(issur_reason_type, gzeirat_hakatuv).
 enum_value(issur_reason_type, sakana_refuit).
+enum_value(yesh_omrim_chumra_type, stoke_goy_pot).
+enum_value(yesh_omrim_chumra_type, mix_wash_waters).
+enum_value(yesh_omrim_chumra_type, head_wash_vessel).
+enum_value(yesh_omrim_chumra_type, winter_oven_pots).
 
 %% Predicate definitions
 %% predicate_def(Name, Arity, CWA, Description)
@@ -551,6 +565,24 @@ predicate_def(bitul, 2, true, "Mixture is batel at given shiur threshold").
 predicate_def(issur_reason_type, 1, true, "Issur reason type enum member").
 predicate_def(mixture_has_chalav_isha, 1, true, "Mixture contains chalav isha (human milk) component").
 predicate_def(is_isha_chalav_mixture, 1, true, "Mixture of meat and human milk (chalav isha) — mara'it ayin prohibition").
+predicate_def(mixture_has_chalav_zachar_behema, 1, true, "Mixture contains milk from a male kosher animal").
+predicate_def(mixture_has_chalav_zachar_adam, 1, true, "Mixture contains milk from a human male (lo mikri chalav per Rema)").
+predicate_def(mixture_has_chalav_meitah, 1, true, "Mixture contains milk from a dead or slaughtered animal (incl. post-shechita, Shach §14)").
+predicate_def(mixture_has_mei_chalav_thin, 1, true, "Mixture contains thin whey (mei_chalav_thin) — NOT nesiuvei dechalba (SA 87:8 boundary)").
+predicate_def(mixture_has_dam, 1, true, "Mixture contains blood (dam) — not 'basar' for d'oraita BB (Chullin 113b)").
+predicate_def(is_chalav_zachar_behema_mixture, 1, true, "Meat with male-animal milk — patur d'oraita; derabanan per SA (Rambam/Maggid Mishneh)").
+predicate_def(is_chalav_zachar_adam_mixture, 1, true, "Meat with human male milk — lo mikri chalav (Rema heter; Gra via Makhshirin 6:5)").
+predicate_def(is_chalav_meitah_mixture, 1, true, "Meat with milk of dead/slaughtered animal — patur d'oraita; derabanan").
+predicate_def(is_mei_chalav_mixture, 1, true, "Meat with thin whey — patur d'oraita; derabanan. Boundary: NOT nesiuvei dechalba (d'oraita, SA 87:8)").
+predicate_def(is_smoked_mixture, 1, true, "Beheima+chalav smoked — patur. Gra dispute via Pri Chadash + Yerushalmi Shabbat 7: smoking may = bishul = assur in Gra world").
+predicate_def(is_thermal_water_mixture, 1, true, "Beheima+chalav cooked in thermal spring waters — patur (Shabbat 40b; Pesachim 41a)").
+predicate_def(is_dam_chalav_mixture, 1, true, "Blood cooked with milk — patur; blood excluded from 'gedi' (Chullin 113b derivation)").
+predicate_def(is_yesh_omrim_chumra_context, 1, true, "Context subject to one of Rema's four yesh omrim chumrot (SA YD 87:6)").
+predicate_def(hot_rinse_condition, 1, true, "Rinse water was boiling at rinse time AND mixing occurred while hot (required for mix_wash_waters; Shach §19)").
+predicate_def(yesh_omrim_chumra_only, 1, false, "Chumra-only ruling per yesh omrim; bedieved mutar (Rema YD 87:6)").
+predicate_def(bedieved_heter, 1, false, "Bedieved permitted — Rema: 'ein lachush'; no issur even if one of the four chumrot was violated").
+predicate_def(is_non_qualifying_bishul_method, 1, false, "Mixture was prepared by a method that does not qualify as 'bishul' for d'oraita basar bechalav (mechaber/rema world). Explicit queryable marker; override point for Gra world where smoking may = qualifying bishul.").
+predicate_def(is_safek_bishul_method, 1, false, "Mixture cooking method has uncertain bishul status (safek -- Yerushalmi Nedarim 6 left open). L'chumra treated as non-qualifying in mechaber/rema world. Gra world resolves: smoking = vadai bishul (Pri Chadash + Yerushalmi Shabbat 7).").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -1142,6 +1174,24 @@ predicate_arg(bitul, 2, shiur_type).
 predicate_arg(issur_reason_type, 1, issur_reason_type).
 predicate_arg(mixture_has_chalav_isha, 1, mixture).
 predicate_arg(is_isha_chalav_mixture, 1, mixture).
+predicate_arg(mixture_has_chalav_zachar_behema, 1, mixture).
+predicate_arg(mixture_has_chalav_zachar_adam, 1, mixture).
+predicate_arg(mixture_has_chalav_meitah, 1, mixture).
+predicate_arg(mixture_has_mei_chalav_thin, 1, mixture).
+predicate_arg(mixture_has_dam, 1, mixture).
+predicate_arg(is_chalav_zachar_behema_mixture, 1, mixture).
+predicate_arg(is_chalav_zachar_adam_mixture, 1, mixture).
+predicate_arg(is_chalav_meitah_mixture, 1, mixture).
+predicate_arg(is_mei_chalav_mixture, 1, mixture).
+predicate_arg(is_smoked_mixture, 1, mixture).
+predicate_arg(is_thermal_water_mixture, 1, mixture).
+predicate_arg(is_dam_chalav_mixture, 1, mixture).
+predicate_arg(is_yesh_omrim_chumra_context, 1, yesh_omrim_chumra_type).
+predicate_arg(hot_rinse_condition, 1, yesh_omrim_chumra_type).
+predicate_arg(yesh_omrim_chumra_only, 1, yesh_omrim_chumra_type).
+predicate_arg(bedieved_heter, 1, yesh_omrim_chumra_type).
+predicate_arg(is_non_qualifying_bishul_method, 1, mixture).
+predicate_arg(is_safek_bishul_method, 1, mixture).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1462,6 +1512,24 @@ predicate_hebrew(bitul, "ביטול").
 predicate_hebrew(issur_reason_type, "סוג_טעם_איסור").
 predicate_hebrew(mixture_has_chalav_isha, "יש_חלב_אשה").
 predicate_hebrew(is_isha_chalav_mixture, "תערובת_חלב_אשה").
+predicate_hebrew(mixture_has_chalav_zachar_behema, "תערובת_חלב_זכר_בהמה").
+predicate_hebrew(mixture_has_chalav_zachar_adam, "תערובת_חלב_זכר_אדם").
+predicate_hebrew(mixture_has_chalav_meitah, "תערובת_חלב_מתה").
+predicate_hebrew(mixture_has_mei_chalav_thin, "תערובת_מי_חלב_דק").
+predicate_hebrew(mixture_has_dam, "תערובת_דם").
+predicate_hebrew(is_chalav_zachar_behema_mixture, "תערובת_בשר_חלב_זכר_בהמה").
+predicate_hebrew(is_chalav_zachar_adam_mixture, "תערובת_בשר_חלב_זכר_אדם").
+predicate_hebrew(is_chalav_meitah_mixture, "תערובת_בשר_חלב_מתה").
+predicate_hebrew(is_mei_chalav_mixture, "תערובת_בשר_מי_חלב").
+predicate_hebrew(is_smoked_mixture, "תערובת_מעושן").
+predicate_hebrew(is_thermal_water_mixture, "תערובת_חמי_טבריה").
+predicate_hebrew(is_dam_chalav_mixture, "תערובת_דם_חלב").
+predicate_hebrew(is_yesh_omrim_chumra_context, "הקשר_יש_אומרים").
+predicate_hebrew(hot_rinse_condition, "תנאי_שטיפה_חמה").
+predicate_hebrew(yesh_omrim_chumra_only, "יש_אומרים_חומרא_בלבד").
+predicate_hebrew(bedieved_heter, "בדיעבד_מותר").
+predicate_hebrew(is_non_qualifying_bishul_method, "שיטת_בישול_לא_מוסמכת").
+predicate_hebrew(is_safek_bishul_method, "בישול_ספק").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1586,6 +1654,22 @@ predicate_derived(no_basar_waiting_restriction).
 predicate_derived(bitul).
 predicate_derived(mixture_has_chalav_isha).
 predicate_derived(is_isha_chalav_mixture).
+predicate_derived(mixture_has_chalav_zachar_behema).
+predicate_derived(mixture_has_chalav_zachar_adam).
+predicate_derived(mixture_has_chalav_meitah).
+predicate_derived(mixture_has_mei_chalav_thin).
+predicate_derived(mixture_has_dam).
+predicate_derived(is_chalav_zachar_behema_mixture).
+predicate_derived(is_chalav_zachar_adam_mixture).
+predicate_derived(is_chalav_meitah_mixture).
+predicate_derived(is_mei_chalav_mixture).
+predicate_derived(is_smoked_mixture).
+predicate_derived(is_thermal_water_mixture).
+predicate_derived(is_dam_chalav_mixture).
+predicate_derived(yesh_omrim_chumra_only).
+predicate_derived(bedieved_heter).
+predicate_derived(is_non_qualifying_bishul_method).
+predicate_derived(is_safek_bishul_method).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)
@@ -1720,3 +1804,4 @@ viz_hint(kashrut_status_type, sort, color, "#ffc").
 viz_hint(beheima_species, sort, color, "#ffc").
 viz_hint(hermeneutic_principle_type, sort, color, "#eee").
 viz_hint(issur_reason_type, sort, color, "#ffc").
+viz_hint(yesh_omrim_chumra_type, sort, color, "#ffc").
