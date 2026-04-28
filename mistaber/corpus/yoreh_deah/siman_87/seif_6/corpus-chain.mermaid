@@ -1,0 +1,48 @@
+graph TD
+    Torah["Torah: Lo tevashel gedi\nbehalav imo × 3\n(Shemot 23:19, 34:26; Devarim 14:21)"]
+
+    YeruNedarim["Yerushalmi Nedarim 6:1\nQuestion on smoked food left OPEN\n(beit d'lo ifshita)"]
+    YeruShabbat["Yerushalmi Shabbat 7\n'Roasting, frying, boiling, smoking\n— ALL included in bishul'\n(Pri Chadash + Gra)"]
+
+    Gemara["Chullin 113b–114a\nThree 'behalav imo' exclusions:\n• chalav zachar\n• chalav meitah (shechutah)\n• chalav non-kosher\nGedi exclusion: blood ≠ basar\nWhey excluded (114a; Reish Lakish)"]
+    Shabbat40["Shabbat 40b / Pesachim 41a\nThermal waters ≠ bishul\n(Shabbat leniency basis)"]
+    Makhshirin["Makhshirin 6:5\nMale milk: not even a liquid\nfor tumah susceptibility\n→ supports Rema heter\n(Gra §17)"]
+
+    Rambam["Mishneh Torah 9:6\n'מעושן...פטור; דם...פטור'\nAll cases: patur from lashes only\nNo explicit 'derabanan assur'"]
+    MaggidMishneh["Maggid Mishneh on MT 9:6\nComment 1 (smoked + thermal):\n'בעיא דלא איפשיטא — ספק תורה\nלהחמיר ואין לוקין'\n→ SAFEK TORAH (not derabanan)\nComment 2 (whey/meitah/zachar/dam):\n'פטור אבל אסור' → derabanan"]
+
+    SA_86["SA YD 87:6 — Mechaber\nSix patur cases:\n1. Smoked — safek Torah (d_oraita)\n2. Thermal — safek Torah (d_oraita)\n3. Mei chalav — derabanan\n4. Chalav meitah — derabanan\n5. Chalav zachar — derabanan (behema)\n6. Dam+chalav — d_oraita from issur dam"]
+
+    Rema["Rema Gloss\n4-level distinction:\n• Zachar adam = lo mikri chalav → heter\n• Zachar behema = derabanan (Shach §16)\n• Meitah + mei chalav = derabanan\n• Yesh omrim (×4) = chumra_only\n• Bedieved: ein lachush"]
+
+    Shach["Siftei Kohen 87:13–21\n§13: patur-aval-assur principle\n  (applies to whey/meitah/zachar/dam;\n  smoked/thermal = safek Torah)\n§14: chalav meitah = no diff shechita\n§15: dam MACHLOKET (Shach: derabanan;\n  Mechaber: d_oraita from issur dam)\n§16: zachar behema (derabanan) vs\n  zachar adam (Rema heter) — split\n§18: stoke_goy_pot → all foods\n§19: wash waters — ONLY if hot\n§20: head_wash_vessel — mutar outright"]
+
+    Gra["Beur HaGra 87:13–19\n§13: cites Yerushalmi Nedarim 6\n  + Pri Chadash (Yerushalmi Shabbat 7)\n  → smoked = vadai d_oraita + lashes\n§14: thermal = not bishul (no dispute)\n§17: Makhshirin 6:5 → zachar = heter\n  (aligns with Rema on adam)"]
+
+    AHS_25["Arukh HaShulchan 87:25\nSmoked + thermal = safek Torah\nper Yerushalmi Nedarim 6:1\nRejects Shach/Levush: ואינו כן\nRejects Pri Chadash (no lashes)\n→ issur achiila/bishul/hanaah d_oraita\nPatur min hamelakot (safek)"]
+
+    AHS_26["Arukh HaShulchan 87:26\nChalav meitah/zachar/dam = derabanan\nBishul + hanaah: mutar\nL'chatchila avoid bishul\n(follows Rema on these sub-types)"]
+
+    AHS_30["Arukh HaShulchan 87:30\nYesh omrim = mere chumrot\nMany not careful about them"]
+
+    SA_87_8["SA YD 87:8\nNesiuvei dechalba ≠ mei chalav\nd'oraita issur per yesh omrim\n→ SETS UPPER BOUNDARY for\nmei_chalav_thin in 87:6"]
+
+    Torah --> Gemara
+    YeruNedarim --> MaggidMishneh
+    YeruShabbat -->|"Pri Chadash reads:\nsmoking = bishul"| Gra
+    Gemara --> Rambam
+    Shabbat40 --> Gra
+    Makhshirin --> Rema
+    Makhshirin --> Gra
+    Rambam --> MaggidMishneh
+    MaggidMishneh -->|"SA follows Rambam\n+ Maggid Mishneh"| SA_86
+    Gemara --> SA_86
+    SA_86 --> Rema
+    Rema --> Shach
+    Shach -->|"§16 reconciles\nRema + SA"| Rema
+    YeruNedarim -->|"open question\n= safek Torah"| AHS_25
+    MaggidMishneh -->|"same safek Torah\nreasoning"| AHS_25
+    Rema --> AHS_26
+    Rema --> AHS_30
+    Gra -->|"cites for\ndispute"| YeruShabbat
+    SA_87_8 -.->|"sets upper boundary\nfor mei_chalav_thin"| SA_86
