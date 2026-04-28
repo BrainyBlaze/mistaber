@@ -1,0 +1,66 @@
+% Positive scenario — SA Yoreh De'ah 87:6
+% Tests that all seven exempt mixture types are correctly detected and
+% assigned the right normative status.
+%
+% SA 87:6 + Maggid Mishneh on Rambam 9:6:
+% Level 4 smoked/thermal: safek Torah → d_oraita issur achiila+bishul+hanaah; patur malkot.
+% Level 4 dam+milk: d_oraita issur achiila (issur dam); heter bishul + heter hanaah.
+% Level 3 (meitah/mei_chalav): derabanan issur achiila+bishul; heter hanaah.
+% Level 2 (zachar_behema): derabanan; heter hanaah.
+% Level 1 (zachar_adam/rema): full heter.
+%
+% NOTE: Each food requires BOTH is_food/food_cat (corpus helpers) AND
+%       food/food_type (engine mixture-detection rules). Both are needed.
+
+% ── Level 4: Smoked mixture (beheima + chalav, method = itan) ──
+is_food(beef). food_cat(beef, beheima). food(beef). food_type(beef, beheima).
+is_food(milk). food_cat(milk, chalav).  food(milk). food_type(milk, chalav).
+mixture(m_smoked). contains(m_smoked, beef). contains(m_smoked, milk).
+cooking_method_of(m_smoked, itan).
+
+% ── Level 4: Thermal water mixture (chamei Tiberya) ──
+is_food(meat_t). food_cat(meat_t, beheima). food(meat_t). food_type(meat_t, beheima).
+is_food(milk_t). food_cat(milk_t, chalav).  food(milk_t). food_type(milk_t, chalav).
+mixture(m_thermal). contains(m_thermal, meat_t). contains(m_thermal, milk_t).
+cooking_method_of(m_thermal, chamei_tiberya).
+
+% ── Level 4: Blood + milk ──
+is_food(blood). food_cat(blood, dam). food(blood). food_type(blood, dam).
+is_food(milk_d). food_cat(milk_d, chalav). food(milk_d). food_type(milk_d, chalav).
+mixture(m_dam). contains(m_dam, blood). contains(m_dam, milk_d).
+
+% ── Level 3: Chalav meitah + basar ──
+is_food(lamb). food_cat(lamb, beheima).          food(lamb). food_type(lamb, beheima).
+is_food(meitah_milk). food_cat(meitah_milk, chalav_meitah). food(meitah_milk). food_type(meitah_milk, chalav_meitah).
+mixture(m_meitah). contains(m_meitah, lamb). contains(m_meitah, meitah_milk).
+
+% ── Level 3: Mei chalav (thin whey) + basar ──
+is_food(beef2). food_cat(beef2, beheima).  food(beef2). food_type(beef2, beheima).
+is_food(whey).  food_cat(whey, mei_chalav_thin). food(whey). food_type(whey, mei_chalav_thin).
+mixture(m_mei). contains(m_mei, beef2). contains(m_mei, whey).
+
+% ── Level 2: Chalav zachar behema + basar ──
+is_food(beef3). food_cat(beef3, beheima).              food(beef3). food_type(beef3, beheima).
+is_food(zachar_milk). food_cat(zachar_milk, chalav_zachar_behema). food(zachar_milk). food_type(zachar_milk, chalav_zachar_behema).
+mixture(m_zachar_b). contains(m_zachar_b, beef3). contains(m_zachar_b, zachar_milk).
+
+% ── Level 1: Chalav zachar adam (lo mikri chalav — Rema full heter) ──
+is_food(human_milk). food_cat(human_milk, chalav_zachar_adam). food(human_milk). food_type(human_milk, chalav_zachar_adam).
+mixture(m_zachar_a). contains(m_zachar_a, human_milk).
+
+% ── Yesh omrim: mix_wash_waters WITH hot_rinse (conditional chumra fires) ──
+hot_rinse_condition(mix_wash_waters).
+
+@show(is_smoked_mixture/1)
+@show(is_thermal_water_mixture/1)
+@show(is_dam_chalav_mixture/1)
+@show(is_chalav_meitah_mixture/1)
+@show(is_mei_chalav_mixture/1)
+@show(is_chalav_zachar_behema_mixture/1)
+@show(is_chalav_zachar_adam_mixture/1)
+@show(is_safek_bishul_method/1)
+@show(is_non_qualifying_bishul_method/1)
+@show(yesh_omrim_chumra_only/1)
+@show(bedieved_heter/1)
+@show(asserts/2)
+@show(holds/2)
