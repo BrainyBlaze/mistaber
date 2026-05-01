@@ -1,0 +1,40 @@
+graph TD
+    TORAH["Torah: לא תבשל גדי בחלב אמו (×3)\n(Shemot 23:19, 34:26; Devarim 14:21)"]
+    CHULIN["Chullin 113b — Shmuel\nגדי ×3: לרבות / להוציא"]
+    RAMBAM_9["Rambam MA 9:7\nShlil = chayav; Shilya/or/... = patur"]
+    RAMBAM_4["Rambam MA 4:21\nOr hashlil / or tachat ha'aliya /\nor beit haboshet = basar d'oraita"]
+    SA["SA YD 87:7 (Mechaber)\nShlil = חייב; Exempt list = פטור\n[no Rema gloss]"]
+    SHACH["Shach §22\nפטור — אבל איסורא מיהא איכא\n(d'rabanan for all exempt parts)"]
+    PMG["Pri Megadim SD 87:22\n§1: Hard bones = d'rabanan\nHollow bone dispute M\"Y vs Bl\"Y\n§2: Special skins = safek d'oraita (צ\"ע)"]
+    PT["Pitchei Teshuva §15\nConfirms PMG on both issues"]
+    AH28["Arukh HaShulchan §28\nBen pekua = d'oraita (AH)\nvs. patur (opposing view)"]
+    AH29["Arukh HaShulchan §29\nHard bones: d'rabanan ✓\nMarrow = basar d'oraita\nHollow bone: usually_has_marrow → safek\nSpecial skins: יש לדונם כבשר, צ\"ע"]
+    MeY["Minchat Yaakov §16\nHollow bone → safek d'oraita\n(machmir)"]
+    BlY["Belei Yosef §99\nHollow bone → mutar\n(lo machzikinun issura)"]
+
+    TIER1["TIER 1 — D'ORAITA\nשליל + בן פקועה (AH)"]
+    TIER2["TIER 2 — D'RABANAN\nShilya, or, gidin, atzamot,\nikrei karnayim, tlafayim rakhim"]
+    SAFEK["SAFEK D'ORAITA\n(1) Special skins (עורותיהן כבשרן)\n(2) Hollow bone + usually_has_marrow"]
+
+    TORAH --> CHULIN
+    CHULIN --> RAMBAM_9
+    RAMBAM_4 --> PMG
+    RAMBAM_9 --> SA
+    SA --> SHACH
+    SA --> AH28
+    SA --> AH29
+    SHACH --> PMG
+    SHACH --> PT
+    PMG --> MeY
+    PMG --> BlY
+    PMG --> PT
+    AH29 --> MeY
+    RAMBAM_4 --> AH29
+
+    SA --> TIER1
+    SA --> TIER2
+    SHACH --> TIER2
+    TIER1 --> AH28
+    PMG --> SAFEK
+    PT --> SAFEK
+    AH29 --> SAFEK

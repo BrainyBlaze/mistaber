@@ -1,0 +1,22 @@
+% Negative test: shilya (placenta) + chalav = d'rabanan only in mechaber world
+% Expected: asserts(mechaber, issur(achiila, m2, d_rabanan))
+%           asserts(mechaber, issur(bishul, m2, d_rabanan))
+%           asserts(mechaber, heter(hanaah, m2))
+%           NOT: asserts(mechaber, issur(achiila, m2, d_oraita))  [no d'oraita for shilya]
+
+food(shilya_item).
+food_type(shilya_item, non_basar_behema_part).
+food_part_type(shilya_item, shilya).
+
+food(goat_milk).
+food_type(goat_milk, chalav).
+
+mixture(m2).
+contains(m2, shilya_item).
+contains(m2, goat_milk).
+
+@show(is_non_basar_part/1)
+@show(is_non_basar_part_chalav_mixture/1)
+@show(asserts/2)
+@show(holds/2)
+@show(holds_via/3)

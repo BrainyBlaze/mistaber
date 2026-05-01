@@ -56,6 +56,8 @@ domain(beheima_species, classification).
 domain(hermeneutic_principle_type, meta).
 domain(issur_reason_type, classification).
 domain(yesh_omrim_chumra_type, classification).
+domain(food_part_type, classification).
+domain(bone_texture, classification).
 
 %% Sort descriptions
 %% sort_info(SortName, DomainType, Description)
@@ -106,6 +108,8 @@ sort_info(beheima_species, classification, "Kosher beheima species covered by th
 sort_info(hermeneutic_principle_type, meta, "Classical hermeneutic principles justifying non-literal reading of Torah").
 sort_info(issur_reason_type, classification, "Normative reason underlying a halachic prohibition").
 sort_info(yesh_omrim_chumra_type, classification, "Rema's four practical chumrot from Hagahot Mordechai / Mahariv / Maharil in SA YD 87:6").
+sort_info(food_part_type, classification, "Specific animal part subtype for seif 7 basar bechalav reasoning").
+sort_info(bone_texture, classification, "Hardness of bone for bitul purposes: kashim (hard) or rakhim (soft)").
 
 %% Enumeration types
 %% enum_type(TypeName)
@@ -131,6 +135,8 @@ enum_type(beheima_species).
 enum_type(hermeneutic_principle_type).
 enum_type(issur_reason_type).
 enum_type(yesh_omrim_chumra_type).
+enum_type(food_part_type).
+enum_type(bone_texture).
 
 %% Enumeration values
 %% enum_value(TypeName, Value)
@@ -156,6 +162,7 @@ enum_value(food_category, chalav_zachar_adam).
 enum_value(food_category, chalav_meitah).
 enum_value(food_category, mei_chalav_thin).
 enum_value(food_category, dam).
+enum_value(food_category, non_basar_behema_part).
 enum_value(action_type, achiila).
 enum_value(action_type, bishul).
 enum_value(action_type, hanaah).
@@ -245,6 +252,20 @@ enum_value(yesh_omrim_chumra_type, stoke_goy_pot).
 enum_value(yesh_omrim_chumra_type, mix_wash_waters).
 enum_value(yesh_omrim_chumra_type, head_wash_vessel).
 enum_value(yesh_omrim_chumra_type, winter_oven_pots).
+enum_value(food_part_type, shlil).
+enum_value(food_part_type, ben_pekua).
+enum_value(food_part_type, shilya).
+enum_value(food_part_type, or_behema).
+enum_value(food_part_type, gidin).
+enum_value(food_part_type, atzamot).
+enum_value(food_part_type, ikrei_karnayim).
+enum_value(food_part_type, tlafayim_rakhim).
+enum_value(food_part_type, or_shlil).
+enum_value(food_part_type, or_tachat_alya).
+enum_value(food_part_type, or_beit_haboshet).
+enum_value(food_part_type, moach).
+enum_value(bone_texture, kashim).
+enum_value(bone_texture, rakhim).
 
 %% Predicate definitions
 %% predicate_def(Name, Arity, CWA, Description)
@@ -583,6 +604,21 @@ predicate_def(yesh_omrim_chumra_only, 1, false, "Chumra-only ruling per yesh omr
 predicate_def(bedieved_heter, 1, false, "Bedieved permitted — Rema: 'ein lachush'; no issur even if one of the four chumrot was violated").
 predicate_def(is_non_qualifying_bishul_method, 1, false, "Mixture was prepared by a method that does not qualify as 'bishul' for d'oraita basar bechalav (mechaber/rema world). Explicit queryable marker; override point for Gra world where smoking may = qualifying bishul.").
 predicate_def(is_safek_bishul_method, 1, false, "Mixture cooking method has uncertain bishul status (safek -- Yerushalmi Nedarim 6 left open). L'chumra treated as non-qualifying in mechaber/rema world. Gra world resolves: smoking = vadai bishul (Pri Chadash + Yerushalmi Shabbat 7).").
+predicate_def(food_part_type, 2, true, "Specific animal part subtype (shlil, shilya, atzamot, etc.) for seif 7 reasoning").
+predicate_def(is_shlil, 1, true, "Food is fetal tissue (shlil or ben_pekua) — d'oraita for basar bechalav. Source: Chullin 113b gedi l'rabbot et hashhlil").
+predicate_def(is_basar_for_bb, 1, false, "Food counts as basar for d'oraita basar bechalav. True for beheima (incl. shlil), false for non_basar_behema_part. Encodes Chullin 113b gedi binary").
+predicate_def(is_non_basar_part, 1, false, "Food is a beheima part not counted as basar for d'oraita BB (shilya, or, gidin, atzamot, ikrei karnayim, tlafayim rakhim). Source: Rambam MA 4:18").
+predicate_def(is_special_skin, 1, false, "One of the three skins considered like meat d'oraita per Rambam MA 4:21: or_shlil, or_tachat_alya, or_beit_haboshet. Safek d'oraita for BB per PMG/PT/AH").
+predicate_def(usually_has_marrow, 1, true, "This bone type usually contains marrow (moach). Marrow = basar mamash = d'oraita. Relevant for hollow bone safek per AH §29").
+predicate_def(mixture_has_non_basar_part, 1, true, "Mixture contains a non-basar beheima part (food_type non_basar_behema_part)").
+predicate_def(is_non_basar_part_chalav_mixture, 1, true, "Non-basar beheima part cooked or mixed with dairy. Patur d'oraita; assur d'rabanan for bishul and achila per Shach §22. Hanaah mutar per Rema 87:1").
+predicate_def(is_special_skin_chalav_mixture, 1, true, "One of the three special skins (Rambam MA 4:21) mixed with dairy. Safek d'oraita for achila and hanaah per PMG SD 87:22:2, PT §15, AH §29. All three poskim end tzarich iyun").
+predicate_def(is_hollow_bone_mixture, 1, true, "Hollow bone (atzamot) cooked in a dairy dish. If usually_has_marrow: safek d'oraita (AH §29)").
+predicate_def(is_marrow_safek_doraita, 1, true, "Hollow bone in dairy dish where usually_has_marrow is true. Safek whether marrow dissolved = safek d'oraita l'chumra per AH §29 and Minchat Yaakov responsa 16").
+predicate_def(is_moach, 1, true, "Food is marrow (moach) — basar mamash d'oraita per AH YD 87:29. When explicitly present as a food entity, triggers d'oraita basar bechalav via beheima classification. Distinct from usually_has_marrow which marks the safek case (bone may contain dissolved marrow)").
+predicate_def(bone_texture, 2, true, "Hardness of bone: kashim (hard) or rakhim (soft). Determines shishim bitul requirement per AH YD 87:29: soft bone needs 60x bitul bedieved; hard bone alone does not").
+predicate_def(mixture_has_soft_bone, 1, true, "Mixture contains a soft bone (atzamot with bone_texture rakhim) cooked in milk. Soft bone requires shishim bitul bedieved per AH YD 87:29").
+predicate_def(is_hollow_bone, 1, true, "Bone is explicitly hollow (has a marrow cavity). Required for is_hollow_bone_mixture. Non-hollow (solid) bones do not trigger hollow bone reasoning. AH YD 87:29: 'עצם חלול שנתבשל בחלב' — the hollow bone case").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -1192,6 +1228,23 @@ predicate_arg(yesh_omrim_chumra_only, 1, yesh_omrim_chumra_type).
 predicate_arg(bedieved_heter, 1, yesh_omrim_chumra_type).
 predicate_arg(is_non_qualifying_bishul_method, 1, mixture).
 predicate_arg(is_safek_bishul_method, 1, mixture).
+predicate_arg(food_part_type, 1, food).
+predicate_arg(food_part_type, 2, food_part_type).
+predicate_arg(is_shlil, 1, food).
+predicate_arg(is_basar_for_bb, 1, food).
+predicate_arg(is_non_basar_part, 1, food).
+predicate_arg(is_special_skin, 1, food).
+predicate_arg(usually_has_marrow, 1, food).
+predicate_arg(mixture_has_non_basar_part, 1, mixture).
+predicate_arg(is_non_basar_part_chalav_mixture, 1, mixture).
+predicate_arg(is_special_skin_chalav_mixture, 1, mixture).
+predicate_arg(is_hollow_bone_mixture, 1, mixture).
+predicate_arg(is_marrow_safek_doraita, 1, mixture).
+predicate_arg(is_moach, 1, food).
+predicate_arg(bone_texture, 1, food).
+predicate_arg(bone_texture, 2, bone_texture).
+predicate_arg(mixture_has_soft_bone, 1, mixture).
+predicate_arg(is_hollow_bone, 1, food).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1530,6 +1583,21 @@ predicate_hebrew(yesh_omrim_chumra_only, "יש_אומרים_חומרא_בלבד"
 predicate_hebrew(bedieved_heter, "בדיעבד_מותר").
 predicate_hebrew(is_non_qualifying_bishul_method, "שיטת_בישול_לא_מוסמכת").
 predicate_hebrew(is_safek_bishul_method, "בישול_ספק").
+predicate_hebrew(food_part_type, "סוג_חלק_מאכל").
+predicate_hebrew(is_shlil, "שליל").
+predicate_hebrew(is_basar_for_bb, "בשר_לענין_בב").
+predicate_hebrew(is_non_basar_part, "חלק_לא_בשר").
+predicate_hebrew(is_special_skin, "עור_כבשרו").
+predicate_hebrew(usually_has_marrow, "רגיל_מוח").
+predicate_hebrew(mixture_has_non_basar_part, "תערובת_חלק_לא_בשר").
+predicate_hebrew(is_non_basar_part_chalav_mixture, "תערובת_חלק_לא_בשר_חלב").
+predicate_hebrew(is_special_skin_chalav_mixture, "תערובת_עור_כבשרו_חלב").
+predicate_hebrew(is_hollow_bone_mixture, "תערובת_עצם_חלולה_חלב").
+predicate_hebrew(is_marrow_safek_doraita, "ספק_מוח_דאורייתא").
+predicate_hebrew(is_moach, "מוח").
+predicate_hebrew(bone_texture, "קשיות_עצם").
+predicate_hebrew(mixture_has_soft_bone, "תערובת_עצם_רכה").
+predicate_hebrew(is_hollow_bone, "עצם_חלול").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1670,6 +1738,16 @@ predicate_derived(yesh_omrim_chumra_only).
 predicate_derived(bedieved_heter).
 predicate_derived(is_non_qualifying_bishul_method).
 predicate_derived(is_safek_bishul_method).
+predicate_derived(is_basar_for_bb).
+predicate_derived(is_non_basar_part).
+predicate_derived(is_special_skin).
+predicate_derived(mixture_has_non_basar_part).
+predicate_derived(is_non_basar_part_chalav_mixture).
+predicate_derived(is_special_skin_chalav_mixture).
+predicate_derived(is_hollow_bone_mixture).
+predicate_derived(is_marrow_safek_doraita).
+predicate_derived(is_moach).
+predicate_derived(mixture_has_soft_bone).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)
@@ -1805,3 +1883,5 @@ viz_hint(beheima_species, sort, color, "#ffc").
 viz_hint(hermeneutic_principle_type, sort, color, "#eee").
 viz_hint(issur_reason_type, sort, color, "#ffc").
 viz_hint(yesh_omrim_chumra_type, sort, color, "#ffc").
+viz_hint(food_part_type, sort, color, "#ffc").
+viz_hint(bone_texture, sort, color, "#ffc").
