@@ -1,0 +1,32 @@
+% Positive moach test: explicit moach (מוח) + chalav = d'oraita (mechaber world)
+% ED-87-7-005: Moach encoded as food_part_type moach → food_type beheima → d'oraita (AH 87:29)
+%
+% Expected:
+%   is_moach(moach_item)
+%   is_basar_for_bb(moach_item)
+%   is_beheima_chalav_mixture(m_moach)
+%   asserts(mechaber, issur(achiila, m_moach, d_oraita))
+%   holds(issur(achiila, m_moach, d_oraita), mechaber)
+%   holds_via(asserted, issur(achiila, m_moach, d_oraita), mechaber)
+%   holds_via(inherited(mechaber), issur(achiila, m_moach, d_oraita), sefardi_yo)
+%
+% Two encoding paths (ED-87-7-005):
+%   1. food_part_type(F, moach) → is_moach(F) → food_type(F, beheima) → d'oraita (no safek)
+%   2. usually_has_marrow(B) → is_marrow_safek_doraita(M) → d'oraita l'chumra (safek path)
+
+food(moach_item).
+food_part_type(moach_item, moach).
+
+food(dairy_item).
+food_type(dairy_item, chalav).
+
+mixture(m_moach).
+contains(m_moach, moach_item).
+contains(m_moach, dairy_item).
+
+@show(is_moach/1)
+@show(is_basar_for_bb/1)
+@show(is_beheima_chalav_mixture/1)
+@show(asserts/2)
+@show(holds/2)
+@show(holds_via/3)

@@ -1,0 +1,31 @@
+% Negative moach test: atzamot (no moach food_part_type) + chalav = d'rabanan ONLY
+% ED-87-7-005: bone WITHOUT explicit moach → NOT is_moach → NOT is_beheima_chalav_mixture → no d'oraita
+%
+% Expected:
+%   is_non_basar_part(hard_bone_item)
+%   is_non_basar_part_chalav_mixture(m_neg_moach)
+%   asserts(mechaber, issur(achiila, m_neg_moach, d_rabanan))
+%   NOT: is_moach(hard_bone_item)
+%   NOT: is_beheima_chalav_mixture(m_neg_moach)
+%   NOT: asserts(mechaber, issur(achiila, m_neg_moach, d_oraita))
+%
+% Contrast with scenario_moach_87_7.hll where food_part_type(F, moach) triggers d'oraita.
+
+food(hard_bone_item).
+food_type(hard_bone_item, non_basar_behema_part).
+food_part_type(hard_bone_item, atzamot).
+
+food(milk_neg).
+food_type(milk_neg, chalav).
+
+mixture(m_neg_moach).
+contains(m_neg_moach, hard_bone_item).
+contains(m_neg_moach, milk_neg).
+
+@show(is_moach/1)
+@show(is_non_basar_part/1)
+@show(is_beheima_chalav_mixture/1)
+@show(is_non_basar_part_chalav_mixture/1)
+@show(asserts/2)
+@show(holds/2)
+@show(holds_via/3)
