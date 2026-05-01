@@ -1,0 +1,396 @@
+% Yoreh Deah Siman 87 Seif 7: Shlil and Exempt Animal Parts
+%
+% Encoded: 2026-04-30
+% Corpus: corpus-sources-YD-87-7.yaml
+%
+% SA Text (Mechaber):
+%   "המבשל שליל בחלב חייב וכן האוכלו. אבל המבשל שיליא או עור
+%    וגידים ועצמות ועיקרי קרנים וטלפים הרכים פטור וכן האוכלם פטור"
+%
+% Core rule: shlil (fetus) = d'oraita for bishul + achila + hanaah.
+%   Shilya, or, gidin, atzamot, ikrei karnayim, tlafayim rakhim = patur
+%   min hatorah; assur m'd'rabanan for bishul + achila (Shach §22).
+%   Hanaah: mutar for all d'rabanan cases (Rema YD 87:1).
+%   No Rema gloss on SA 87:7.
+%
+% Source chain: Chullin 113b (Shmuel) → Rambam MA 9:7 → SA 87:7 → Shach §22
+% Boundary cases (nosei kelim only, not in SA text):
+%   B1: Ben pekua (live fetus in slaughtered mother) — d'oraita in AH world
+%       (AH §28 citing Nodeh BiYehuda Tinyana §36); machloket annotated.
+%   B2: Special skins (עורותיהן כבשרן per Rambam MA 4:21) — safek d'oraita
+%       (PMG SD 87:22:2, PT §15, AH §29; all end tzarich iyun).
+%   B3: Hollow bone + usually_has_marrow — safek d'oraita (AH §29).
+%       Machloket: Minchat Yaakov §16 (machmir) vs Belei Yosef §99 (meikel).
+
+@world(base)
+
+% ============================================================================
+% ENCODING DECISION NOTES
+% ============================================================================
+
+@encoding_note("ED-87-7-001: Shlil inherits from beheima via food_type(F, beheima) + is_shlil(F). Chullin 113b: gedi l'rabbot et hashhlil — shlil IS basar for basar bechalav. D'oraita rules from mechaber.hll fire automatically when is_beheima_chalav_mixture(M) detects shlil+chalav. is_shlil(F) serves as provenance marker and boundary hook (ben_pekua extends to it via is_shlil). Alternative rejected: separate shlil food_type duplicates existing d'oraita rules unnecessarily.")
+
+@encoding_note("ED-87-7-002: is_basar_for_bb(F) encodes Chullin 113b binary: beheima (incl. shlil) = true (d'oraita fires), non_basar_behema_part = false (d'rabanan only). Derived: is_basar_for_bb(F) :- food_type(F, beheima). Rambam MA 4:18: exempt parts not fit for eating — excluded from gedi derivation. Alternative rejected: food_part_type enum alone is verbose and insufficient for querying.")
+
+@encoding_note("ED-87-7-003: Exempt parts (shilya, or_behema, gidin, atzamot, ikrei_karnayim, tlafayim_rakhim) as food_type(F, non_basar_behema_part). Shach §22: patur — aval issura miha ika — d'rabanan for bishul + achila. Hanaah mutar (Rema 87:1). New food category prevents is_beheima_chalav_mixture from firing; is_non_basar_part_chalav_mixture triggers dedicated d'rabanan rules. Alternative rejected: annotation-only not queryable.")
+
+@encoding_note("ED-87-7-004a: Ben pekua (live fetus extracted from slaughtered mother) is_shlil(F) :- food_part_type(F, ben_pekua). D'oraita in ashk_ah world per AH §28 (Nodeh BiYehuda Tinyana §36): b'chalav imo applies since mother was alive when milk was produced. Opposing view not encoded separately. Machloket annotated on r_ben_pekua_doraita_ashk_ah.")
+
+@encoding_note("ED-87-7-004b: Special skins (or_shlil, or_tachat_alya, or_beit_haboshet) per Rambam MA 4:21 are basar d'oraita for eating. PMG SD 87:22:2, PT §15, AH §29 all raise: same d'oraita status for basar bechalav? Encoded as safek_doraita (tzarich iyun in all three poskim). is_special_skin(F) → is_special_skin_chalav_mixture(M) → safek d_oraita asserts with annotation. D'rabanan baseline also fires (via non_basar_behema_part); engine resolves to stricter madrega.")
+
+@encoding_note("ED-87-7-004c: Hollow bone + marrow: moach (marrow) = basar mamash = d'oraita (AH §29). If bone usually_has_marrow(B) in dairy dish, safek whether marrow dissolved. AH: safek d'oraita l'chumra. Machloket: Minchat Yaakov responsa 16 (machmir) vs Belei Yosef responsa 99 (meikel, lo machzikinun issura). PMG sides with machmir. Encoded via usually_has_marrow(F) to is_marrow_safek_doraita(M) to asserts with safek annotation.")
+
+% ============================================================================
+% NEW SORT — FOOD PART TYPE
+% Enumerates specific animal part subtypes for seif 7 reasoning.
+% shlil/ben_pekua: basar d'oraita (food_type beheima + is_shlil marker)
+% shilya/or_behema/gidin/atzamot/ikrei_karnayim/tlafayim_rakhim: non-basar
+% or_shlil/or_tachat_alya/or_beit_haboshet: special skins (Rambam MA 4:21)
+% moach: marrow — basar mamash d'oraita per AH 87:29 (when explicitly present)
+% ============================================================================
+
+@sort(food_part_type, classification, "Specific animal part subtype for seif 7 basar bechalav reasoning")
+@enum(food_part_type, [shlil, ben_pekua, shilya, or_behema, gidin, atzamot, ikrei_karnayim, tlafayim_rakhim, or_shlil, or_tachat_alya, or_beit_haboshet, moach])
+
+% Bone hardness — determines bitul/shishim requirement per AH YD 87:29
+@sort(bone_texture, classification, "Hardness of bone for bitul purposes: kashim (hard) or rakhim (soft)")
+@enum(bone_texture, [kashim, rakhim])
+
+% ============================================================================
+% NEW FOOD CATEGORY — NON_BASAR_BEHEMA_PART
+% Animal parts that are NOT counted as basar for d'oraita basar bechalav.
+% D'rabanan issur applies for both cooking and eating per Shach §22.
+% This category is DISTINCT from beheima — mixture_has_basar(M, beheima)
+% does NOT fire for these parts, so no d'oraita rules from mechaber.hll apply.
+% ============================================================================
+
+food_category(non_basar_behema_part).
+subcategory(non_basar_behema_part, basar).
+
+% ============================================================================
+% VOCABULARY REGISTRATION
+% ============================================================================
+
+@declare(food_part_type, [food, food_part_type], hebrew="סוג_חלק_מאכל", english="Specific animal part subtype (shlil, shilya, atzamot, etc.) for seif 7 reasoning", cwa=true)
+
+@declare(is_shlil, [food], hebrew="שליל", english="Food is fetal tissue (shlil or ben_pekua) — d'oraita for basar bechalav. Source: Chullin 113b gedi l'rabbot et hashhlil", cwa=true)
+
+@declare(is_basar_for_bb, [food], hebrew="בשר_לענין_בב", english="Food counts as basar for d'oraita basar bechalav. True for beheima (incl. shlil), false for non_basar_behema_part. Encodes Chullin 113b gedi binary", cwa=false, derived=true)
+
+@declare(is_non_basar_part, [food], hebrew="חלק_לא_בשר", english="Food is a beheima part not counted as basar for d'oraita BB (shilya, or, gidin, atzamot, ikrei karnayim, tlafayim rakhim). Source: Rambam MA 4:18", cwa=false, derived=true)
+
+@declare(is_special_skin, [food], hebrew="עור_כבשרו", english="One of the three skins considered like meat d'oraita per Rambam MA 4:21: or_shlil, or_tachat_alya, or_beit_haboshet. Safek d'oraita for BB per PMG/PT/AH", cwa=false, derived=true)
+
+@declare(is_moach, [food], hebrew="מוח", english="Food is marrow (moach) — basar mamash d'oraita per AH YD 87:29. When explicitly present as a food entity, triggers d'oraita basar bechalav via beheima classification. Distinct from usually_has_marrow which marks the safek case (bone may contain dissolved marrow)", cwa=true, derived=true)
+
+@declare(usually_has_marrow, [food], hebrew="רגיל_מוח", english="This bone type usually contains marrow (moach). Marrow = basar mamash = d'oraita. Relevant for hollow bone safek per AH §29", cwa=true)
+
+@declare(mixture_has_non_basar_part, [mixture], hebrew="תערובת_חלק_לא_בשר", english="Mixture contains a non-basar beheima part (food_type non_basar_behema_part)", cwa=true, derived=true)
+
+@declare(is_non_basar_part_chalav_mixture, [mixture], hebrew="תערובת_חלק_לא_בשר_חלב", english="Non-basar beheima part cooked or mixed with dairy. Patur d'oraita; assur d'rabanan for bishul and achila per Shach §22. Hanaah mutar per Rema 87:1", cwa=true, derived=true)
+
+@declare(is_special_skin_chalav_mixture, [mixture], hebrew="תערובת_עור_כבשרו_חלב", english="One of the three special skins (Rambam MA 4:21) mixed with dairy. Safek d'oraita for achila and hanaah per PMG SD 87:22:2, PT §15, AH §29. All three poskim end tzarich iyun", cwa=true, derived=true)
+
+@declare(is_hollow_bone, [food], hebrew="עצם_חלול", english="Bone is explicitly hollow (has a marrow cavity). Required for is_hollow_bone_mixture. Non-hollow (solid) bones do not trigger hollow bone reasoning. AH YD 87:29: 'עצם חלול שנתבשל בחלב' — the hollow bone case", cwa=true)
+
+@declare(is_hollow_bone_mixture, [mixture], hebrew="תערובת_עצם_חלולה_חלב", english="Hollow bone (atzamot with is_hollow_bone marker) cooked in a dairy dish. If usually_has_marrow: safek d'oraita (AH §29). Solid/non-hollow bones do NOT trigger this predicate", cwa=true, derived=true)
+
+@declare(is_marrow_safek_doraita, [mixture], hebrew="ספק_מוח_דאורייתא", english="Hollow bone in dairy dish where usually_has_marrow is true. Safek whether marrow dissolved = safek d'oraita l'chumra per AH §29 and Minchat Yaakov responsa 16", cwa=true, derived=true)
+
+@declare(bone_texture, [food, bone_texture], hebrew="קשיות_עצם", english="Hardness of bone: kashim (hard) or rakhim (soft). Determines shishim bitul requirement per AH YD 87:29: soft bone needs 60x bitul bedieved; hard bone alone does not", cwa=true)
+
+@declare(mixture_has_soft_bone, [mixture], hebrew="תערובת_עצם_רכה", english="Mixture contains a soft bone (atzamot with bone_texture rakhim) cooked in milk. Soft bone requires shishim bitul bedieved per AH YD 87:29", cwa=true, derived=true)
+
+@declare(requires_shishim_bitul, [mixture], hebrew="צריך_שישים_ביטול", english="Mixture requires 60x bitul bedieved. AH YD 87:29: soft bone in dairy requires shishim; hard bone alone does not. Issur level remains d'rabanan for all bones", cwa=false, derived=true)
+
+% ============================================================================
+% HELPER PREDICATES — SHLIL MARKER
+% ============================================================================
+
+% is_shlil fires for shlil and ben_pekua (both count as fetal tissue for BB)
+is_shlil(F) :- food(F), food_part_type(F, shlil).
+is_shlil(F) :- food(F), food_part_type(F, ben_pekua).
+
+% ============================================================================
+% HELPER PREDICATES — BASAR STATUS
+% ============================================================================
+
+% is_basar_for_bb: food counts as basar for d'oraita BB (Chullin 113b logic)
+% True for all beheima foods (incl. shlil). Not derived for non_basar_behema_part.
+is_basar_for_bb(F) :- food(F), food_type(F, beheima).
+
+% is_non_basar_part: food is in the exempt list from SA 87:7
+is_non_basar_part(F) :- food(F), food_type(F, non_basar_behema_part).
+
+% ============================================================================
+% HELPER PREDICATES — SPECIAL SKINS (Rambam MA 4:21)
+% Three skins considered like meat d'oraita: or_shlil, or_tachat_alya, or_beit_haboshet
+% ============================================================================
+
+is_special_skin(F) :- food(F), food_part_type(F, or_shlil).
+is_special_skin(F) :- food(F), food_part_type(F, or_tachat_alya).
+is_special_skin(F) :- food(F), food_part_type(F, or_beit_haboshet).
+
+% ============================================================================
+% HELPER PREDICATES — MOACH (מוח, MARROW)
+%
+% Moach = basar mamash d'oraita per AH YD 87:29 (Beitza 3a parallel).
+% When moach is EXPLICITLY declared as a food entity (food_part_type moach),
+% it is classified as beheima (full d'oraita basar bechalav).
+%
+% The is_marrow_safek_doraita mechanism (below) handles the DISTINCT case:
+% when a hollow bone USUALLY contains marrow but we don't know if it dissolved.
+% Two cases:
+%   1. Explicit moach: food_part_type(F, moach) → food_type(F, beheima) → d'oraita (no safek)
+%   2. Hollow bone + usually_has_marrow: safek whether dissolved → safek d'oraita l'chumra
+% ============================================================================
+
+% ED-87-7-005: Moach explicitly declared as food_part_type → beheima d'oraita
+is_moach(F) :- food(F), food_part_type(F, moach).
+
+% Moach = basar mamash → food_type beheima → triggers is_beheima_chalav_mixture → d'oraita
+food_type(F, beheima) :- is_moach(F).
+
+% Moach is basar for basar bechalav (explicit, not derived via is_basar_for_bb)
+is_basar_for_bb(F) :- is_moach(F).
+
+% ============================================================================
+% MIXTURE DETECTION
+% ============================================================================
+
+% Mixture contains a non-basar part
+mixture_has_non_basar_part(M) :-
+    mixture(M),
+    contains(M, F),
+    food(F),
+    food_type(F, non_basar_behema_part).
+
+% Non-basar part + chalav = d'rabanan mixture
+is_non_basar_part_chalav_mixture(M) :-
+    mixture_has_non_basar_part(M),
+    mixture_has_chalav(M).
+
+% Special skin + chalav = safek d'oraita mixture
+is_special_skin_chalav_mixture(M) :-
+    mixture(M),
+    contains(M, F),
+    food(F),
+    is_special_skin(F),
+    mixture_has_chalav(M).
+
+% Hollow bone in a dairy dish — only fires for explicitly hollow bones (is_hollow_bone marker)
+% AH §29: "עצם חלול שנתבשל בחלב" — hollow bone cooked in milk.
+% Solid/hard non-hollow bones do NOT trigger this predicate.
+is_hollow_bone_mixture(M) :-
+    mixture(M),
+    contains(M, B),
+    food(B),
+    food_part_type(B, atzamot),
+    is_hollow_bone(B),
+    mixture_has_chalav(M).
+
+% Hollow bone + usually_has_marrow → safek d'oraita (AH §29)
+is_marrow_safek_doraita(M) :-
+    is_hollow_bone_mixture(M),
+    contains(M, B),
+    food(B),
+    food_part_type(B, atzamot),
+    usually_has_marrow(B).
+
+% Soft bone in dairy dish (requires shishim bedieved per AH §29)
+% "ובעצם רך נראה דצריך שישים" — hard bone alone: "אין צריך שישים בדיעבד"
+mixture_has_soft_bone(M) :-
+    mixture(M),
+    contains(M, B),
+    food(B),
+    food_part_type(B, atzamot),
+    bone_texture(B, rakhim),
+    mixture_has_chalav(M).
+
+% ============================================================================
+% NORMATIVE RULES — MECHABER WORLD
+%
+% SHLIL: No separate rules needed.
+% food_type(F, beheima) + is_shlil(F) → mixture_has_basar(M, beheima)
+% → is_beheima_chalav_mixture(M) → d'oraita rules from mechaber.hll fire.
+% D'oraita for bishul, achila, and hanaah is already encoded there.
+% ============================================================================
+
+% ---- Exempt list: d'rabanan (Shach §22) ----
+
+@rule(r_non_basar_part_issur_achiila)
+@makor([sa("yd:87:7"), shach("yd:87:22"), bab("chullin:113b"), bab("chullin:114a"), rambam("maachalot_asurot:9:7")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_non_basar_part_chalav_mixture(M).
+annotation(mechaber, r_non_basar_part_issur_achiila, patur_doraita_assur_derabanan_shach_22_bishulaim_veochlaim).
+
+@rule(r_non_basar_part_issur_bishul)
+@makor([sa("yd:87:7"), shach("yd:87:22"), bab("chullin:114a")])
+@madrega(d_rabanan)
+asserts(mechaber, issur(bishul, M, d_rabanan)) :- is_non_basar_part_chalav_mixture(M).
+annotation(mechaber, r_non_basar_part_issur_bishul, patur_doraita_assur_derabanan_shach_22).
+
+@rule(r_non_basar_part_heter_hanaah)
+@makor([sa("yd:87:1"), sa("yd:87:7")])
+asserts(mechaber, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M).
+
+% ---- Special skins: safek d'oraita (PMG/PT/AH — all end tzarich iyun) ----
+% D'rabanan baseline also fires (non_basar_behema_part). Safek d'oraita is additional.
+% PMG SD 87:22:2: "יש להסתפק... ה"ה לענין בב"ח אפשר שאסור באכילה ובהנאה"
+
+@rule(r_special_skin_issur_achiila)
+@makor([sa("yd:87:7"), rambam("maachalot_asurot:4:21"), shach("yd:87:22"), pmg("sd:87:22:2"), pt("yd:87:15"), ah("yd:87:29")])
+@madrega(d_oraita)
+asserts(mechaber, issur(achiila, M, d_oraita)) :- is_special_skin_chalav_mixture(M).
+annotation(mechaber, r_special_skin_issur_achiila, safek_doraita_tzarich_iyun_pmg_22_2_pt_15_ah_29).
+
+@rule(r_special_skin_issur_hanaah)
+@makor([sa("yd:87:7"), rambam("maachalot_asurot:4:21"), pmg("sd:87:22:2"), pt("yd:87:15")])
+@madrega(d_oraita)
+asserts(mechaber, issur(hanaah, M, d_oraita)) :- is_special_skin_chalav_mixture(M).
+annotation(mechaber, r_special_skin_issur_hanaah, safek_doraita_extends_hanaah_pmg_afshar_assur_behanaah_uvhanaah).
+
+% ---- Hollow bone + marrow: safek d'oraita ----
+% AH §29: moach = basar mamash = d'oraita. usually_has_marrow → safek whether dissolved.
+% M"Y (machmir) + PMG side with stringent; Bl"Y §99 = meikel (lo machzikinun issura).
+
+@rule(r_marrow_safek_issur_achiila)
+@makor([ah("yd:87:29"), pmg("sd:87:22:1"), pt("yd:87:15"), mei_yaakov("responsa:16")])
+@madrega(d_oraita)
+asserts(mechaber, issur(achiila, M, d_oraita)) :- is_marrow_safek_doraita(M).
+annotation(mechaber, r_marrow_safek_issur_achiila, safek_doraita_usually_has_marrow_mei_yaakov_machmir).
+annotation(belei_yosef, r_marrow_safek_issur_achiila, meikel_lo_machzikinun_issura_bly_99_mutar).
+
+% ============================================================================
+% NORMATIVE RULES — REMA WORLD
+% Rema has no gloss on SA 87:7 (no machloket on core rule).
+% Shlil d'oraita: inherited from beheima rules in mechaber.hll (rema world extends base).
+% Rema YD 87:1: all d'rabanan BB = mutar b'hanaah (applies to exempt list).
+% ============================================================================
+
+@rule(r_non_basar_part_issur_achiila_rema)
+@makor([sa("yd:87:7"), shach("yd:87:22"), bab("chullin:114a")])
+@madrega(d_rabanan)
+asserts(rema, issur(achiila, M, d_rabanan)) :- is_non_basar_part_chalav_mixture(M).
+
+@rule(r_non_basar_part_issur_bishul_rema)
+@makor([sa("yd:87:7"), shach("yd:87:22")])
+@madrega(d_rabanan)
+asserts(rema, issur(bishul, M, d_rabanan)) :- is_non_basar_part_chalav_mixture(M).
+
+@rule(r_non_basar_part_heter_hanaah_rema)
+@makor([sa("yd:87:1"), sa("yd:87:7")])
+asserts(rema, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M).
+
+% Special skins: same safek d'oraita (Rema has no gloss, SA ruling stands)
+@rule(r_special_skin_issur_achiila_rema)
+@makor([sa("yd:87:7"), rambam("maachalot_asurot:4:21"), pmg("sd:87:22:2"), pt("yd:87:15")])
+@madrega(d_oraita)
+asserts(rema, issur(achiila, M, d_oraita)) :- is_special_skin_chalav_mixture(M).
+annotation(rema, r_special_skin_issur_achiila_rema, safek_doraita_tzarich_iyun_no_rema_gloss).
+
+@rule(r_special_skin_issur_hanaah_rema)
+@makor([sa("yd:87:7"), rambam("maachalot_asurot:4:21"), pmg("sd:87:22:2")])
+@madrega(d_oraita)
+asserts(rema, issur(hanaah, M, d_oraita)) :- is_special_skin_chalav_mixture(M).
+annotation(rema, r_special_skin_issur_hanaah_rema, safek_doraita_extends_hanaah_pmg_22_2).
+
+% Hollow bone: rema follows mechaber (no gloss)
+@rule(r_marrow_safek_issur_achiila_rema)
+@makor([ah("yd:87:29"), pmg("sd:87:22:1")])
+@madrega(d_oraita)
+asserts(rema, issur(achiila, M, d_oraita)) :- is_marrow_safek_doraita(M).
+annotation(rema, r_marrow_safek_issur_achiila_rema, safek_doraita_usually_has_marrow_no_rema_gloss).
+
+% ============================================================================
+% NORMATIVE RULES — ASHK_AH WORLD (Arukh HaShulchan §28-29)
+% ============================================================================
+
+% ---- Ben pekua: explicit d'oraita (AH §28, Nodeh BiYehuda Tinyana §36) ----
+% is_shlil(F) is already derived from food_part_type(F, ben_pekua) above.
+% food_type(F, beheima) + is_shlil(F) → is_beheima_chalav_mixture fires → d'oraita.
+% This explicit rule adds provenance and makes the machloket annotatable.
+
+@rule(r_ben_pekua_doraita_ashk_ah)
+@makor([ah("yd:87:28"), nodeh_biyehuda("tinyana:36")])
+@madrega(d_oraita)
+asserts(ashk_ah, issur(achiila, M, d_oraita)) :-
+    mixture(M),
+    contains(M, F),
+    food(F),
+    is_shlil(F),
+    food_part_type(F, ben_pekua),
+    mixture_has_chalav(M).
+annotation(ashk_ah, r_ben_pekua_doraita_ashk_ah, ben_pekua_shlil_doraita_ah_28_nodeh_biyehuda_tinyana_36).
+annotation(ashk_ah, r_ben_pekua_doraita_ashk_ah, machloket_opposing_view_like_chalav_shchuta_patur).
+
+% ---- AH: exempt parts — confirms d'rabanan per SA + Shach (AH §29) ----
+
+@rule(r_non_basar_part_issur_achiila_ashk_ah)
+@makor([ah("yd:87:29"), shach("yd:87:22")])
+@madrega(d_rabanan)
+asserts(ashk_ah, issur(achiila, M, d_rabanan)) :- is_non_basar_part_chalav_mixture(M).
+annotation(ashk_ah, r_non_basar_part_issur_achiila_ashk_ah, ah_29_confirms_shach_22_derabanan_including_hard_bones).
+
+@rule(r_non_basar_part_issur_bishul_ashk_ah)
+@makor([ah("yd:87:29"), shach("yd:87:22")])
+@madrega(d_rabanan)
+asserts(ashk_ah, issur(bishul, M, d_rabanan)) :- is_non_basar_part_chalav_mixture(M).
+
+@rule(r_non_basar_part_heter_hanaah_ashk_ah)
+@makor([sa("yd:87:1"), ah("yd:87:29")])
+asserts(ashk_ah, heter(hanaah, M)) :- is_non_basar_part_chalav_mixture(M).
+
+% ---- AH: special skins — yesh ladonam kevasar, tzarich iyun (AH §29) ----
+
+@rule(r_special_skin_issur_achiila_ashk_ah)
+@makor([ah("yd:87:29"), rambam("maachalot_asurot:4:21"), pmg("sd:87:22:2")])
+@madrega(d_oraita)
+asserts(ashk_ah, issur(achiila, M, d_oraita)) :- is_special_skin_chalav_mixture(M).
+annotation(ashk_ah, r_special_skin_issur_achiila_ashk_ah, yesh_ladonam_kevasar_tzarich_iyun_ah_29).
+
+% ---- AH: hollow bone + usually_has_marrow → safek d'oraita (AH §29 explicit) ----
+
+@rule(r_marrow_safek_issur_achiila_ashk_ah)
+@makor([ah("yd:87:29"), mei_yaakov("responsa:16")])
+@madrega(d_oraita)
+asserts(ashk_ah, issur(achiila, M, d_oraita)) :- is_marrow_safek_doraita(M).
+annotation(ashk_ah, r_marrow_safek_issur_achiila_ashk_ah, safek_doraita_usually_has_marrow_ah_29_explicit).
+
+% ---- AH: soft bone requires shishim bitul bedieved; hard bone does not ----
+% ED-87-7-006: AH YD 87:29 distinguishes bitul requirements for bone hardness.
+% Soft bone (rakhim): "ובעצם רך נראה דצריך שישים" — needs 60x bitul bedieved.
+% Hard bone (kashim): "דמשום העצם בלבד אם היא קשה נראה דאין צריך שישים בדיעבד"
+% Both remain d'rabanan for issur; only bitul threshold differs.
+% CWA: if bone_texture not declared → requires_shishim_bitul NOT derived (neutral, not strict).
+
+@rule(r_soft_bone_requires_shishim_ashk_ah)
+@makor([ah("yd:87:29")])
+@madrega(d_rabanan)
+asserts(ashk_ah, requires_shishim_bitul(M)) :- mixture_has_soft_bone(M).
+annotation(ashk_ah, r_soft_bone_requires_shishim_ashk_ah, soft_bone_shishim_ah_29_ken_nire_li).
+annotation(ashk_ah, r_soft_bone_requires_shishim_ashk_ah, hard_bone_no_shishim_bedieved_ah_29).
+
+% ============================================================================
+% SHOW DIRECTIVES
+% ============================================================================
+
+@encoding_note("ED-87-7-006: Bone hardness distinction for bitul (shishim). AH YD 87:29: soft bone (rakhim) in dairy requires 60x bitul bedieved; hard bone (kashim) alone does not require shishim bedieved. Both bone types have d'rabanan issur (no distinction in issur level). Encoded via bone_texture sort (kashim/rakhim), mixture_has_soft_bone helper, and requires_shishim_bitul predicate asserted in ashk_ah world. SA 87:7 does not address bitul — this is AH's own ruling (ken nire li). Not encoded in mechaber/rema as neither addresses bitul for bones. Alternative rejected: splitting atzamot enum into atzamot_kashim/atzamot_rakhim would break existing tests and conflate issur-level and bitul-level distinctions.")
+
+@encoding_note("ED-87-7-005: Moach (מוח) as explicit food_part_type. AH YD 87:29: moach = basar mamash = d'oraita for basar bechalav. When moach is explicitly declared as food entity (food_part_type moach), food_type(F, beheima) is derived → d'oraita via is_beheima_chalav_mixture. Distinct from usually_has_marrow (safek case — bone may contain dissolved moach). Two separate encoding paths: explicit moach → direct d'oraita; hollow bone → safek d'oraita via is_marrow_safek_doraita. Alternative rejected: OWA-based derives() would create inconsistency with rest of corpus using asserts() pattern.")
+
+@show(is_shlil/1)
+@show(is_basar_for_bb/1)
+@show(is_non_basar_part/1)
+@show(is_special_skin/1)
+@show(is_moach/1)
+@show(usually_has_marrow/1)
+@show(mixture_has_non_basar_part/1)
+@show(is_non_basar_part_chalav_mixture/1)
+@show(is_special_skin_chalav_mixture/1)
+@show(is_hollow_bone/1)
+@show(is_hollow_bone_mixture/1)
+@show(is_marrow_safek_doraita/1)
+@show(mixture_has_soft_bone/1)
+@show(requires_shishim_bitul/1)
+@show(asserts/2)

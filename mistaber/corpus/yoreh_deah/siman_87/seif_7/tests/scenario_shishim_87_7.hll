@@ -1,0 +1,25 @@
+% scenario_shishim_87_7.hll — ED-87-7-006: bone_texture and requires_shishim_bitul
+% AH YD 87:29: soft bone in dairy requires shishim (60x bitul) bedieved;
+%              hard bone does NOT require shishim bedieved.
+% Both remain d'rabanan for issur. Encoded in ashk_ah world.
+%
+% Positive test: soft bone (rakhim) in dairy dish
+
+food(soft_bone_s).
+food_type(soft_bone_s, non_basar_behema_part).
+food_part_type(soft_bone_s, atzamot).
+bone_texture(soft_bone_s, rakhim).
+
+food(dairy_s).
+food_type(dairy_s, chalav).
+
+mixture(m_shishim_pos).
+contains(m_shishim_pos, soft_bone_s).
+contains(m_shishim_pos, dairy_s).
+
+@show(mixture_has_soft_bone/1)
+@show(requires_shishim_bitul/1)
+@show(is_non_basar_part_chalav_mixture/1)
+@show(asserts/2)
+@show(holds/2)
+@show(holds_via/3)

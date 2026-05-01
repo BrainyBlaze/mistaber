@@ -1,0 +1,22 @@
+% Positive test: shlil (fetus) + chalav = d'oraita in mechaber world
+% Expected: asserts(mechaber, issur(achiila, m1, d_oraita))
+%           asserts(mechaber, issur(bishul, m1, d_oraita))
+%           asserts(mechaber, issur(hanaah, m1, d_oraita))
+
+% Shlil food item — has food_type beheima (inherits d'oraita) + is_shlil marker
+food(shlil_veal).
+food_type(shlil_veal, beheima).
+food_part_type(shlil_veal, shlil).
+
+food(cow_milk).
+food_type(cow_milk, chalav).
+
+mixture(m1).
+contains(m1, shlil_veal).
+contains(m1, cow_milk).
+
+@show(is_shlil/1)
+@show(is_beheima_chalav_mixture/1)
+@show(asserts/2)
+@show(holds/2)
+@show(holds_via/3)

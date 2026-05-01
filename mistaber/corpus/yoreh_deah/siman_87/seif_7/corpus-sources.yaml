@@ -1,0 +1,127 @@
+---
+session: yd_87-7
+siman: 87
+seif: 7
+
+sources:
+  primary:
+    - ref: "Shulchan Arukh, Yoreh De'ah 87:7"
+      role: primary_text
+      language: he
+      version: "Ashlei Ravrevei, Lemberg 1888"
+      content_summary: >
+        Core rule: shlil = d'oraita (chayav). Shilya, or, gidin, atzamot,
+        ikrei karnayim, tlafayim rakhim = patur (exempt from d'oraita).
+        No Rema gloss on this seif.
+
+  talmud:
+    - ref: "Chullin 113b:5"
+      role: talmudic_source
+      content_summary: >
+        Shmuel's three inclusions via 'gedi': chelev, meita, shlil.
+        'גדי — לרבות את השליל' — shlil included in prohibition.
+    - ref: "Chullin 113b:6"
+      role: talmudic_source
+      content_summary: >
+        Three exclusions: dam (blood), shilya (placenta), treifa (non-kosher).
+        'גדי — להוציא את השיליא' — shilya excluded from prohibition.
+    - ref: "Chullin 113b:7"
+      role: talmudic_source
+      content_summary: >
+        'b'chalav imo' exclusions: chalav zachar, chalav shchuta, chalav temeia.
+
+  rishonim:
+    - ref: "Mishneh Torah, Maakhalot Asurot 9:7"
+      role: rishon
+      content_summary: >
+        Verbatim source of SA 87:7. Shlil = chayav; shilya/or/gidin/atzamot/
+        ikrei karnayim/tlafayim rakhim = patur.
+    - ref: "Mishneh Torah, Maakhalot Asurot 4:18"
+      role: rishon
+      content_summary: >
+        These parts are 'not fit for eating' — reason for their exclusion
+        from basar bechalav d'oraita.
+    - ref: "Mishneh Torah, Maakhalot Asurot 4:21"
+      role: rishon
+      content_summary: >
+        Three skins considered 'like meat' d'oraita: or hashlil, or tachat
+        ha'aliya, or beit haboshet. Basis for ED-87-7-004b safek.
+
+  commentaries:
+    - ref: "Siftei Kohen on SA YD 87:22:1"
+      role: commentary
+      content_summary: >
+        'פטור וכן האוכלם כו'. ה"נ איסורא מיהא איכא' — patur from d'oraita
+        but issur d'rabanan applies for both cooking and eating.
+
+    - ref: "Peri Megadim on YD, Siftei Da'at 87:22:1-3"
+      role: commentary
+      content_summary: >
+        §22:1 — Confirms Shach; notes hard bones are also d'rabanan per Hullin 114.
+        Hollow bone with marrow dispute (M"Y vs Bl"Y).
+        §22:2 — Safek re special skins (עורותיהן כבשרן) — possibly d'oraita for BB.
+        §22:3 — Honey in animal skins (less relevant to seif 7).
+
+    - ref: "Pitchei Teshuva on SA YD 87:15"
+      role: commentary
+      content_summary: >
+        Reports M"Y (machmir on hollow bone) vs Bl"Y (meikel, lo machzikinun).
+        Confirms PMG safek re special skins (עורותיהן כבשרן).
+
+    - ref: "Arukh HaShulchan, Yoreh De'ah 87:28"
+      role: commentary
+      content_summary: >
+        New boundary: בן פקועה (live fetus in slaughtered mother) = d'oraita
+        per AH (citing Nodeh BiYehuda Tinyana §36). Opposing view: like chalav
+        shchuta (exempt). Machloket.
+
+    - ref: "Arukh HaShulchan, Yoreh De'ah 87:29"
+      role: commentary
+      content_summary: >
+        Confirms d'rabanan even for hard bones (citing PMG §22). Moach
+        (marrow) = basar mamash = d'oraita. Hollow bone: if usually has marrow
+        → safek d'oraita. Special skins: יש לדונם כבשר, צ"ע.
+
+    - ref: "Ba'er Hetev on SA YD 87:19"
+      role: commentary
+      content_summary: >
+        'פטור. אבל איסורא איכא במבשל ובאוכל' — confirms d'rabanan for cooking
+        and eating.
+
+    - ref: "Beur HaGra on SA YD 87:20-21"
+      role: commentary
+      content_summary: >
+        §20: or (skin) excluded like shilya per gemara Avoda Zara 2b.
+        §21: gidin excluded per Hullin 114a.
+
+makor_map:
+  shlil_doraita:
+    primary: "Chullin 113b:5 (Shmuel — l'rabbot)"
+    rambam: "MA 9:7"
+    sa: "YD 87:7"
+  shilya_patur:
+    primary: "Chullin 113b:6 (Shmuel — l'hotzi)"
+    rambam: "MA 9:7 + MA 4:18"
+    sa: "YD 87:7"
+  drabanan_issur:
+    primary: "Shach YD 87:22"
+    secondary: "Ba'er Hetev 87:19; AH 87:29"
+  ben_pekua_machloket:
+    primary: "AH YD 87:28"
+    nodeh_biyehuda: "Tinyana §36"
+  special_skins_safek:
+    primary: "PMG SD 87:22:2"
+    secondary: "PT 87:15; AH 87:29"
+    rambam_basis: "MA 4:21"
+  hollow_bone_machloket:
+    mei_yaakov: "responsa §16 (machmir)"
+    belei_yosef: "responsa §99 (meikel)"
+    peri_megadim: "sides with M\"Y"
+    arukh_hashulchan: "AH 87:29 (is_hollow_bone + usually_has_marrow → safek d'oraita)"
+    encoding_note: "is_hollow_bone(B) CWA marker required (ED-87-7-006); solid bones do not trigger hollow-bone reasoning"
+  bone_texture_bitul:
+    primary: "AH YD 87:29 (ken nire li)"
+    ruling_soft: "'ובעצם רך נראה דצריך שישים' — soft bone requires 60x bitul bedieved"
+    ruling_hard: "'דמשום העצם בלבד אם היא קשה נראה דאין צריך שישים בדיעבד' — no shishim for hard bone"
+    encoding: "bone_texture(F, rakhim/kashim) + requires_shishim_bitul(M) in ashk_ah world (ED-87-7-006)"
+    scope: "ashk_ah world only — AH personal ruling, not SA or Rema position"

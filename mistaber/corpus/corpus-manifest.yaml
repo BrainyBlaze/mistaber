@@ -276,6 +276,84 @@ encoded_seifim:
           - mistaber/corpus/yoreh_deah/siman_87/seif_6/tests/scenario_pos_87_6.hll
           - mistaber/corpus/yoreh_deah/siman_87/seif_6/tests/scenario_neg_87_6.hll
           - mistaber/corpus/yoreh_deah/siman_87/seif_6/tests/test_yd_87_6.py
+      seif_7:
+        file: yd_87/seif_7.lp
+        base_file: yd_87/base.lp
+        description: "Shlil, Shilya, and Non-Meat Parts — D'oraita vs D'rabanan classification"
+        rules_count: 20
+        makor_count: 18
+        worlds:
+          - base
+          - mechaber
+          - rema
+          - ashk_ah
+        validation_status: passed
+        tests_passed: 33
+        tests_total: 33
+        encoded_date: "2026-05-01"
+        session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+        reviewer: human
+        key_rulings:
+          - "Shlil (fetus) + chalav = d'oraita for bishul and achiila (Mechaber, Chullin 113b)"
+          - "Shilya, or, gidin, atzamot, ikrei karnayim, tlafayim rakhim = patur min d'oraita"
+          - "All exempt parts: issur d'rabanan remains for bishul and achiila (Shach §22)"
+          - "Hanaah permitted for all d'rabanan items (Rema YD 87:1)"
+          - "Moach (marrow) = basar mamash = d'oraita (AH 87:29)"
+          - "Hollow bone (is_hollow_bone CWA marker) + usually_has_marrow = safek d'oraita (AH)"
+          - "Ben pekuah = d'oraita per AH (machloket, opposing: like chalav shchuta)"
+          - "Special skins (or hashil, or tachat ha'aliya, or beit haboshet) = safek d'oraita (PMG + AH)"
+          - "Soft bone + chalav requires 60x bitul bedieved (AH 87:29, ashk_ah world only)"
+          - "Hard bone + chalav: no shishim required bedieved (AH 87:29)"
+        machloket:
+          - id: ben_pekuah_doraita
+            dispute: ashk_ah vs opposing_view
+            ashk_ah: d_oraita
+            opposing: like_chalav_shchuta_exempt
+            primary: "AH YD 87:28 (citing Nodeh BiYehuda Tinyana §36)"
+          - id: hollow_bone_marrow_safek
+            dispute: minchat_yaakov vs belei_yosef
+            minchat_yaakov: machmir
+            belei_yosef: meikel_lo_machzikinun
+            peri_megadim: sides_with_minchat_yaakov
+            arukh_hashulchan: "usually_has_marrow → safek d'oraita"
+        encoding_decisions:
+          total: 8
+          definitive: 4
+          probable: 2
+          debatable: 2
+          ids: [ED-87-7-001, ED-87-7-002, ED-87-7-003, ED-87-7-004a, ED-87-7-004b, ED-87-7-004c, ED-87-7-005, ED-87-7-006]
+        new_predicates:
+          - is_shlil
+          - is_shilya
+          - is_ben_pekuah
+          - is_special_skin
+          - is_special_skin_chalav_mixture
+          - is_shlil_chalav_mixture
+          - is_non_basar_bechalav_part
+          - non_basar_behema_part_in_mixture
+          - food_part_type
+          - is_hollow_bone
+          - is_hollow_bone_mixture
+          - usually_has_marrow
+          - is_marrow_safek_doraita
+          - is_moach
+          - bone_texture
+          - requires_shishim_bitul
+        artifacts:
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/corpus-report.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/corpus-sources.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/corpus-chain.mermaid
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/encoding-decisions.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/encoding-report.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/validation-report.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/review-package.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenario_pos_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenario_neg_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenario_boundary_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenario_neg_atzamot_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenario_neg_hardbone_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/scenario_shishim_87_7.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_7/tests/test_yd_87_7.py
 
   # Yoreh De'ah Siman 89: Waiting Between Meat and Dairy
   yd_89:
@@ -317,13 +395,14 @@ encoded_seifim:
 
 progress:
   total_simanim_started: 2
-  total_seifim_encoded: 7  # YD 87:1 + YD 87:2 + YD 87:3 + YD 87:4 + YD 87:5 + YD 87:6 + YD 89:1
-  total_rules: 127  # 9 + 19 + 32 + 6 + 3 + 46 + 12
-  total_makor: 97  # 20 + 9 + 12 + 5 + 25 + 26 (seif_3 makor not tracked)
+  total_seifim_encoded: 8  # YD 87:1-7 + YD 89:1
+  total_rules: 147  # 9 + 19 + 32 + 6 + 3 + 46 + 20 + 12
+  total_makor: 115  # 20 + 9 + 12 + 5 + 18 + 25 + 26 (seif_3 makor not tracked)
+  last_updated: "2026-05-01"
 
 next_targets:
-  - ref: "YD 87:7"
-    topic: "Basar bechalav — additional details"
+  - ref: "YD 87:8"
+    topic: "Basar bechalav — additional details (seif 8)"
     priority: medium
     notes: "Natural continuation of YD 87 series"
   - ref: "YD 89:2"
