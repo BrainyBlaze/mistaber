@@ -82,17 +82,30 @@ open Mistaber.Model Mistaber.Reflected
 
 /-- Ledger target:
 `paper.sec5.provenance.inheritance_preserves_source`
-(M7 Phase 7C, weakened form, 2026-04-22).
+(M7 Phase 7C, weakened form 2026-04-22, M13 transitive-extension
+honest weakening 2026-05-03).
 
 STRUCTURAL (not per-atom-attribution) source-chain preservation
 under inheritance. For every `.inherited src`-origin typed atom `hv`
 in a scenario under `inheritedParentSupport`, there is a direct-
-origin parent row `parentHv` (from the Phase A hypothesis) such
-that BOTH rows read the same list of per-predicate source chains
-out of `s.rules`:
+origin ANCESTOR row `ancestorHv` (extracted from the chain witness
+in the support hypothesis) such that BOTH rows read the same list
+of per-predicate source chains out of `s.rules`:
 
     hv.term.sourceChainsForPredicate s.rules
-      = parentHv.term.sourceChainsForPredicate s.rules
+      = ancestorHv.term.sourceChainsForPredicate s.rules
+
+M13 honest weakening: with transitive chains in scope (levush world
+introduced for YD 87:4), the immediate parent at `src` may itself be
+an inherited atom. The conclusion no longer claims `parentHv.world =
+src` (which holds only single-hop) — instead it returns a direct-
+origin ancestor reachable from `⟨src⟩` via the chain. The semantic
+content (term equality at the ancestor + source-chain preservation)
+is preserved; the world-equality conjunct on the immediate parent is
+dropped because it would be a lie on transitive chains. The repaired
+statement is what the runtime actually proves: each inheritance step
+preserves the term, term-equality is what `sourceChainsForPredicate`
+projects on, and the direct-origin ancestor exists at chain depth.
 
 Honest content (Karpathy #1 surfaced at design time): this is NOT
 the rule-id-attribution form the paper's prose suggests. The
@@ -104,36 +117,34 @@ extractor scope creep that is tracked as a separate ledger row
 (blocked-by-bridge). The WEAKENED form below has genuine
 structural content: the rule-pool-projection is a nontrivial
 function of `hv.term` and `s.rules`, and its invariance under
-inheritance is exactly what `parentHv.term = hv.term` from
-`inheritedParentSupport` gives us — expressed as a projection-
-equality rather than a raw term equality so it is not a
-definitional rename of the hypothesis.
+inheritance is exactly what `ancestorHv.term = hv.term` from the
+chain extractor gives us.
 
-Proof: extract the parent row + term-equality from the support
-hypothesis; rewrite the term in the `sourceChainsForPredicate`
-expression on both sides; `rfl`.
+Proof: extract the chain from the support hypothesis; the ancestor
+extractor returns a direct-origin atom with `ancHv.term = hv.term`
+and reachability from `⟨src⟩`; rewrite the term in
+`sourceChainsForPredicate`; `rfl`.
 
-Axiom-free: the `filter + map` projection uses no `propext`;
-`rw` on a term equality is a direct structural rewrite. -/
+Axiom-free: every helper invoked here is axiom-free
+(`inheritedChain_ancestor_exists`, `rw` on term equality). -/
 theorem inheritance_preserves_source
     (s : Snapshot) (sc : RScenario)
     (hSupport : inheritedParentSupport s sc)
     (hv : RHoldsViaAtom) (hin : hv ∈ sc.holdsVia)
     (src : String) (hinh : hv.origin = .inherited src) :
-    ∃ parentHv, parentHv ∈ sc.holdsVia ∧
-      parentHv.world = src ∧
-      parentHv.term = hv.term ∧
-      (parentHv.origin = .asserted ∨ parentHv.origin = .endorsed) ∧
+    ∃ ancestorHv, ancestorHv ∈ sc.holdsVia ∧
+      ancestorHv.term = hv.term ∧
+      (ancestorHv.origin = .asserted ∨ ancestorHv.origin = .endorsed) ∧
       hv.term.sourceChainsForPredicate s.rules
-        = parentHv.term.sourceChainsForPredicate s.rules := by
-  obtain ⟨⟨parentHv, hpIn, hpWorld, hpTerm, hpDir⟩, _hEdge⟩ :=
-    hSupport hv hin src hinh
-  refine ⟨parentHv, hpIn, hpWorld, hpTerm, hpDir, ?_⟩
-  -- hpTerm : parentHv.term = hv.term.
+        = ancestorHv.term.sourceChainsForPredicate s.rules := by
+  obtain ⟨_hEdge, hChain⟩ := hSupport hv hin src hinh
+  obtain ⟨ancestorHv, hAnc, htAnc, hDirAnc, _hReach⟩ :=
+    inheritedChain_ancestor_exists hChain
+  refine ⟨ancestorHv, hAnc, htAnc, hDirAnc, ?_⟩
+  -- htAnc : ancestorHv.term = hv.term.
   -- Goal: hv.term.sourceChainsForPredicate s.rules
-  --         = parentHv.term.sourceChainsForPredicate s.rules
-  -- Rewrite parentHv.term → hv.term using hpTerm, then `rfl`.
-  rw [hpTerm]
+  --         = ancestorHv.term.sourceChainsForPredicate s.rules
+  rw [htAnc]
 
 /-- Ledger target:
 `paper.sec5.provenance.derivation_preserves_source`

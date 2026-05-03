@@ -391,95 +391,205 @@ theorem inherit_endorsement_membership_implies_holdsVia
         obtain ⟨hv, src', hin, ho, ht, hw⟩ := ih hrest
         exact ⟨hv, src', List.Mem.tail _ hin, ho, ht, hw⟩
 
-/-- Milestone 6 Phase A (Task 3). The scenario-level precondition that
-licenses inherited-origin soundness.
+/-- M6 Phase A + M13 transitive extension. A chain witness from world
+`w` for proposition `prop`, asserting that `sc.holdsVia` carries an
+atom at `w` matching `prop` whose chain bottoms out at a direct-origin
+ancestor (asserted/endorsed) with valid accessibility edges along
+every hop.
+
+Two constructors:
+
+  * `direct` — base case. The atom at `w` is itself directly asserted
+    or endorsed; no further hops needed.
+  * `step` — inductive case. The atom at `w` has `inherited parentSrc`
+    origin, with an accessibility edge `(w, parentSrc)` in the lifted
+    world graph and a recursive chain witness from `parentSrc`.
+
+The structure mirrors the runtime: `kripke_rules.hll:61-66` emits one
+`inherited(W_parent)` step per single hop; M12 propagates `sourceRule`
+transitively; the chain unfolds the runtime steps into a Lean-proven
+inductive witness. -/
+inductive InheritedChain (s : Snapshot) (sc : RScenario) (prop : RPropTerm) :
+    String → Prop where
+  | direct (w : String)
+      (atomHv : RHoldsViaAtom)
+      (hAtom : atomHv ∈ sc.holdsVia)
+      (hWorld : atomHv.world = w)
+      (hTerm : atomHv.term = prop)
+      (hDir : atomHv.origin = .asserted ∨ atomHv.origin = .endorsed) :
+      InheritedChain s sc prop w
+  | step (w parentSrc : String)
+      (atomHv : RHoldsViaAtom)
+      (hAtom : atomHv ∈ sc.holdsVia)
+      (hWorld : atomHv.world = w)
+      (hTerm : atomHv.term = prop)
+      (hInh : atomHv.origin = .inherited parentSrc)
+      (e : AccEdge) (heIn : e ∈ (ofSnapshot s).edges)
+      (heChild : e.child = ⟨w⟩) (heParent : e.parent = ⟨parentSrc⟩)
+      (hRec : InheritedChain s sc prop parentSrc) :
+      InheritedChain s sc prop w
+
+/-- M6 Phase A + M13 transitive extension. The scenario-level
+precondition that licenses inherited-origin soundness.
 
 For every inherited-origin typed atom `hv` with source `src`, there
-must exist in the same scenario:
+must exist:
 
-  * a parent support row `parentHv` at `src` with the same proposition
-    term, carrying a DIRECT origin (asserted or endorsed), and
   * an accessibility edge `e ∈ (ofSnapshot s).edges` with
-    `e.child = ⟨hv.world⟩` and `e.parent = ⟨src⟩`.
+    `e.child = ⟨hv.world⟩` and `e.parent = ⟨src⟩` (immediate hop), and
+  * an `InheritedChain` from `src` for `hv.term` (the chain from the
+    immediate parent world bottoms out at a direct-origin ancestor).
 
-This is the Lean mirror of the Python strict gate
-`_check_inherited_holds_via_parent_support`. Phase A narrows to
-single-hop inheritance: the real snapshot has 0 transitive
-`inherited → inherited` chains (343/343 inherited rows land on a
-direct parent), so the direct-parent formulation is free on current
-data. A future transitive case is a separate ledger obligation; the
-Python gate rejects it explicitly so the audit can't silently drift
-past it. -/
+M13 generalizes the original Phase A single-hop formulation. With the
+levush world (`ashk_ah → levush → rema → mechaber`) introduced for
+YD 87:4 bitul machloket, transitive chains are empirically present in
+the snapshot (~126 atoms), so the gate must accept them. The Python
+strict gate `_check_inherited_holds_via_parent_support` is the
+operational mirror; both sides validate the chain bottoms out cleanly
+with valid per-hop edges. -/
 def inheritedParentSupport (s : Snapshot) (sc : RScenario) : Prop :=
   ∀ (hv : RHoldsViaAtom), hv ∈ sc.holdsVia →
     ∀ (src : String), hv.origin = .inherited src →
-      (∃ (parentHv : RHoldsViaAtom), parentHv ∈ sc.holdsVia ∧
-         parentHv.world = src ∧ parentHv.term = hv.term ∧
-         (parentHv.origin = .asserted ∨ parentHv.origin = .endorsed))
-      ∧
       (∃ (e : AccEdge), e ∈ (ofSnapshot s).edges ∧
          e.child = ⟨hv.world⟩ ∧ e.parent = ⟨src⟩)
+      ∧
+      InheritedChain s sc hv.term src
+
+/-- Soundness of the chain witness for `holds`. Given a chain from `w`
+for `prop`, the abstract `(kripkeOfScenario s sc).holds` judgment
+holds at `⟨w⟩`. Proof: structural induction on the chain. The `direct`
+arm dispatches to `reflected_implies_abstract`; the `step` arm applies
+`KripkeLayer.holds.inherited` once per hop, with the endorsement
+membership supplied by `inherited_atom_lifts_to_endorsement_membership`
+on the inherit-origin atom at the current world.
+
+Axiom-free: every helper invoked here
+(`reflected_implies_abstract`, `inherited_atom_lifts_to_endorsement_membership`,
+`KripkeLayer.holds.inherited`) is axiom-free. -/
+theorem inheritedChain_holds_sound
+    {s : Snapshot} {sc : RScenario} {prop : RPropTerm} {w : String}
+    (hChain : InheritedChain s sc prop w) :
+    (kripkeOfScenario s sc).holds (propTermOf prop) ⟨w⟩ := by
+  induction hChain with
+  | direct w atomHv hAtom hWorld hTerm hDir =>
+    have h := reflected_implies_abstract s sc atomHv hAtom hDir
+    -- `h : (kripkeOfScenario s sc).holds (propTermOf atomHv.term) ⟨atomHv.world⟩`
+    -- Goal: `... (propTermOf prop) ⟨w⟩`
+    rw [hTerm] at h
+    rw [hWorld] at h
+    exact h
+  | step w parentSrc atomHv hAtom hWorld hTerm hInh e heIn heChild heParent _hRec ih =>
+    -- `ih : (kripkeOfScenario s sc).holds (propTermOf prop) ⟨parentSrc⟩`
+    -- Build the endorsement at child world `w` from the inherit-origin
+    -- atom membership lemma, then rewrite to match `propTermOf prop`.
+    have hEndMem :
+        ({ world := ⟨w⟩, prop := propTermOf prop,
+           mode := "endorse_inherit" } : Endorsement) ∈
+          (kripkeOfScenario s sc).endorsements := by
+      have h := inherited_atom_lifts_to_endorsement_membership
+                  sc.holdsVia atomHv parentSrc hAtom hInh
+      rw [hTerm] at h
+      rw [hWorld] at h
+      exact h
+    exact KripkeLayer.holds.inherited
+      (kripkeOfScenario s sc) (propTermOf prop) ⟨w⟩ ⟨parentSrc⟩ e
+      ({ world := ⟨w⟩, prop := propTermOf prop,
+         mode := "endorse_inherit" } : Endorsement)
+      heIn hEndMem heChild heParent rfl rfl rfl ih
+
+/-- Ancestor extractor. Given a chain from `w`, produces a direct-
+origin ancestor atom in `sc.holdsVia` whose term equals `prop` and
+whose world is reachable from `⟨w⟩` in the lifted world graph.
+
+Used by `abstract_implies_reflected_ancestor` and
+`inheritance_preserves_source` to recover a direct-origin witness for
+transitive chains. The reachable-ancestor formulation matches the
+existing M6 Phase A ancestor-form theorem.
+
+Proof: structural induction on the chain. The `direct` arm returns
+the atom itself with `reachable.refl`; the `step` arm prepends the
+hop's edge to the IH's reachable witness via `reachable.step`. -/
+theorem inheritedChain_ancestor_exists
+    {s : Snapshot} {sc : RScenario} {prop : RPropTerm} {w : String}
+    (hChain : InheritedChain s sc prop w) :
+    ∃ ancestorHv, ancestorHv ∈ sc.holdsVia ∧
+      ancestorHv.term = prop ∧
+      (ancestorHv.origin = .asserted ∨ ancestorHv.origin = .endorsed) ∧
+      WorldGraph.reachable (ofSnapshot s) ⟨w⟩ ⟨ancestorHv.world⟩ := by
+  induction hChain with
+  | direct w atomHv hAtom hWorld hTerm hDir =>
+    refine ⟨atomHv, hAtom, hTerm, hDir, ?_⟩
+    -- Goal: reachable (ofSnapshot s) ⟨w⟩ ⟨atomHv.world⟩
+    -- `hWorld : atomHv.world = w` so `⟨atomHv.world⟩ = ⟨w⟩`, and
+    -- `reachable.refl` discharges.
+    rw [hWorld]
+    exact WorldGraph.reachable.refl _
+  | step w parentSrc atomHv hAtom hWorld hTerm hInh e heIn heChild heParent _hRec ih =>
+    obtain ⟨ancHv, hAnc, htAnc, hDirAnc, hReach⟩ := ih
+    refine ⟨ancHv, hAnc, htAnc, hDirAnc, ?_⟩
+    -- Prepend `reachable.step` using the hop's edge.
+    -- Goal: reachable (ofSnapshot s) ⟨w⟩ ⟨ancHv.world⟩
+    -- IH gives reachable from ⟨parentSrc⟩; edge has child=⟨w⟩, parent=⟨parentSrc⟩.
+    exact WorldGraph.reachable.step
+      ⟨e, ⟨heIn, heChild, heParent⟩⟩
+      hReach
 
 /-- Ledger target:
 `bridge.kripke.holds.reflected_implies_abstract_inherited`
-(milestone 6 Phase A Task 3).
+(milestone 6 Phase A Task 3, M13 transitive extension).
 
 Every typed `holds_via` atom with an `inherited src` origin lifts to
 an abstract `holds` judgment on the reconstructed Kripke layer,
-PROVIDED the scenario satisfies `inheritedParentSupport`: the inherited
-atom has a direct-origin parent row at `src` and a `(⟨hv.world⟩ ← ⟨src⟩)`
-edge is present in the lifted world graph.
+PROVIDED the scenario satisfies `inheritedParentSupport`: the
+inherited atom has an immediate-hop edge `(⟨hv.world⟩ ← ⟨src⟩)` AND
+an `InheritedChain` from `src` for `hv.term` that bottoms out at a
+direct-origin ancestor.
 
-Under that hypothesis the proof is single-hop and purely structural:
+Proof structure:
 
-  1. `hSupport hv hin src hinh` yields the parent row + direct-origin
-     disjunction and the edge.
-  2. Apply `reflected_implies_abstract` at the parent row to get
-     abstract `holds` at `⟨src⟩` — the direct-origin bridge is the
-     entire work for the parent.
-  3. Apply `KripkeLayer.holds.inherited` with the edge + the
-     `"endorse_inherit"` endorsement produced by
-     `inherited_atom_lifts_to_endorsement_membership` from Task 2.
+  1. `hSupport hv hin src hinh` yields the immediate edge AND a chain
+     witness rooted at `src`.
+  2. `inheritedChain_holds_sound` discharges abstract `holds` at
+     `⟨src⟩` by induction on the chain — the chain may have arbitrary
+     length, with each step applying `KripkeLayer.holds.inherited`
+     once per hop.
+  3. Apply `KripkeLayer.holds.inherited` once more with the immediate
+     edge + the `"endorse_inherit"` endorsement at `⟨hv.world⟩`
+     produced by `inherited_atom_lifts_to_endorsement_membership` from
+     Task 2. This closes the final hop from `src` back to `hv.world`.
 
-No well-founded recursion, no fuel, no cycle analysis — the Python
-gate has already ruled out the transitive chain case. Axiom-free:
-every helper invoked here reports "does not depend on any axioms".
+M13 generalizes the M6 Phase A single-hop formulation. The runtime
+emits per-hop inherited atoms (`kripke_rules.hll:61-66`), and the
+chain-based hypothesis lets the theorem cover arbitrary depth without
+sacrificing axiom-freedom or pulling well-founded recursion.
 
-Scope note: the theorem does NOT lift arbitrary multi-hop inherited
-chains. A transitive `inherited → inherited` row is explicitly
-rejected by the Python strict gate; extending this theorem to that
-case is future work with its own ledger row. -/
+Axiom-free: every helper invoked here
+(`inheritedChain_holds_sound`,
+`inherited_atom_lifts_to_endorsement_membership`,
+`KripkeLayer.holds.inherited`) is axiom-free. -/
 theorem reflected_implies_abstract_inherited
     (s : Snapshot) (sc : RScenario)
     (hSupport : inheritedParentSupport s sc)
     (hv : RHoldsViaAtom) (hin : hv ∈ sc.holdsVia)
     (src : String) (hinh : hv.origin = .inherited src) :
     (kripkeOfScenario s sc).holds (propTermOf hv.term) ⟨hv.world⟩ := by
-  -- Pull the parent row + direct-origin witness and the edge out of
-  -- the support hypothesis.
-  obtain ⟨⟨parentHv, hpIn, hpWorld, hpTerm, hpDir⟩,
-          ⟨e, heIn, heChild, heParent⟩⟩ := hSupport hv hin src hinh
-  -- Step 1: abstract `holds` at the source world via the parent row.
-  -- `reflected_implies_abstract` discharges the direct-origin case.
+  -- Pull the immediate edge AND the chain witness out of the support
+  -- hypothesis. The chain rooted at `src` witnesses that the parent
+  -- side bottoms out at a direct-origin ancestor.
+  obtain ⟨⟨e, heIn, heChild, heParent⟩, hChain⟩ := hSupport hv hin src hinh
+  -- Step 1: abstract `holds` at the source world via the chain
+  -- soundness lemma (induction on the chain handles arbitrary depth).
   have hParentHolds :
-      (kripkeOfScenario s sc).holds (propTermOf parentHv.term) ⟨parentHv.world⟩ :=
-    reflected_implies_abstract s sc parentHv hpIn hpDir
-  -- Rewrite the parent's world / term to match what the inherited-step
-  -- constructor expects: `holds layer (propTermOf hv.term) ⟨src⟩`.
-  rw [hpWorld, hpTerm] at hParentHolds
-  -- Step 2: the inherited endorsement record licensed by Task 2's helper.
+      (kripkeOfScenario s sc).holds (propTermOf hv.term) ⟨src⟩ :=
+    inheritedChain_holds_sound hChain
+  -- Step 2: the inherited endorsement record at `⟨hv.world⟩` licensed
+  -- by Task 2's helper.
   have hEndMem :
       ({ world := ⟨hv.world⟩, prop := propTermOf hv.term,
          mode := "endorse_inherit" } : Endorsement) ∈
         (kripkeOfScenario s sc).endorsements :=
     inherited_atom_lifts_to_endorsement_membership sc.holdsVia hv src hin hinh
-  -- Step 3: glue with `holds.inherited`. The constructor wants:
-  --   e ∈ layer.graph.edges
-  --   e.child = child, e.parent = parent
-  --   end_.world = child, end_.prop = p, end_.mode = "endorse_inherit"
-  --   holds layer p parent
-  -- All supplied above; world arguments destructure via the anonymous
-  -- constructor on `World`.
+  -- Step 3: glue with `holds.inherited` for the immediate hop.
   exact KripkeLayer.holds.inherited
     (kripkeOfScenario s sc)
     (propTermOf hv.term)
@@ -620,7 +730,10 @@ theorem abstract_implies_reflected_ancestor
     case neg =>
       -- Inherit-mode endorsement. Invert via the inherit helper, then
       -- use `inheritedParentSupport` on the recovered `.inherited`-
-      -- origin hv to get a direct-origin parent row + edge.
+      -- origin hv to get a chain witness + edge. M13 transitive
+      -- extension: chain may have arbitrary depth; the ancestor
+      -- extractor produces a direct-origin atom with reachable
+      -- witness from the source world.
       have hmode_inh : end_.mode = "endorse_inherit" := by
         rcases modes_direct_or_inherit sc.holdsVia end_ hend with h1 | h2
         · exact absurd h1 hmode
@@ -628,24 +741,27 @@ theorem abstract_implies_reflected_ancestor
       obtain ⟨hvC, src, hinC, hoC, htC, hwC⟩ :=
         inherit_endorsement_membership_implies_holdsVia sc.holdsVia end_ hend hmode_inh
       -- hvC is the inherit-origin child row. Use support to get
-      -- direct-origin parent + edge.
-      obtain ⟨⟨parentHv, hpIn, hpWorld, hpTerm, hpDir⟩,
-              ⟨e, heIn, heChild, heParent⟩⟩ := hSupport hvC hinC src hoC
-      refine ⟨parentHv, hpIn, ?_, hpDir, ?_⟩
-      · -- propTermOf parentHv.term = propTermOf hvC.term = end_.prop = p
-        rw [hpTerm]
+      -- the immediate edge + chain rooted at src.
+      obtain ⟨⟨e, heIn, heChild, heParent⟩, hChain⟩ := hSupport hvC hinC src hoC
+      -- Extract the direct-origin ancestor with reachable witness from src.
+      obtain ⟨ancHv, hAnc, htAnc, hDirAnc, hReachAnc⟩ :=
+        inheritedChain_ancestor_exists hChain
+      refine ⟨ancHv, hAnc, ?_, hDirAnc, ?_⟩
+      · -- propTermOf ancHv.term = propTermOf hvC.term = end_.prop = p
+        -- (term equality preserved through every chain step)
+        rw [htAnc]
         exact htC.trans hep
-      · -- reachable w ⟨parentHv.world⟩ via the edge (w ← src) + refl
-        -- w = end_.world = ⟨hvC.world⟩, so heChild : e.child = ⟨hvC.world⟩
-        -- must coincide with w. Rewrite via hew and hwC.
+      · -- reachable w ⟨ancHv.world⟩ via:
+        --   step (w ← src) + IH-reachable (src → ancHv.world)
+        -- where w = end_.world = ⟨hvC.world⟩ via hew + hwC.
         have hw_eq : w = ⟨hvC.world⟩ := by rw [← hew, ← hwC]
-        rw [hw_eq, hpWorld]
-        -- Now want: reachable (ofSnapshot s) ⟨hvC.world⟩ ⟨src⟩
+        rw [hw_eq]
+        -- Now want: reachable (ofSnapshot s) ⟨hvC.world⟩ ⟨ancHv.world⟩
         -- From e with child=⟨hvC.world⟩ and parent=⟨src⟩, step to
-        -- reflexive reach at src.
+        -- reachable from ⟨src⟩ to ⟨ancHv.world⟩ (the chain's reach).
         exact WorldGraph.reachable.step
           ⟨e, ⟨heIn, heChild, heParent⟩⟩
-          (WorldGraph.reachable.refl _)
+          hReachAnc
   | inherited p child parent e end_ heIn _hendMem heChild heParent _hew _hep _hem _hp_parent ih =>
     -- IH : ∃ hv, hv ∈ sc.holdsVia ∧ propTermOf hv.term = p ∧
     --        (hv.origin = .asserted ∨ hv.origin = .endorsed) ∧

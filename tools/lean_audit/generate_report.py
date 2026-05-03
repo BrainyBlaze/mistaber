@@ -889,40 +889,37 @@ def _check_holds_covered_by_holds_via(snapshot: dict[str, Any]) -> list[str]:
 
 
 def _check_inherited_holds_via_parent_support(snapshot: dict[str, Any]) -> list[str]:
-    """Milestone 6 Phase A: strict gate for inherited `holds_via` support.
+    """Milestone 6 Phase A + M13 transitive extension: strict gate for
+    inherited `holds_via` support.
 
     The Lean `KripkeLayer.holds.inherited` constructor requires two
-    witnesses to license an inherited `holds` at a child world: (1) a
-    previous `holds` at the source world for the same proposition, and
-    (2) an accessibility edge `(source → child)` in the world graph.
-    The reflected analogue at the snapshot level is exactly:
+    witnesses per hop to license an inherited `holds` at a child world:
+    (1) a previous `holds` at the source world for the same proposition,
+    and (2) an accessibility edge `(source → child)` in the world graph.
 
-      (1) a parent row in `sc.holds_via_typed` at
-          `world = origin.world` carrying the same predicate/args, and
-      (2) a `{child: hv.world, parent: origin.world}` entry in
-          `snapshot.edges`.
+    For TRANSITIVE inheritance chains (e.g.,
+    `mechaber → rema → levush → ashk_ah` after the levush world was
+    introduced for YD 87:4 bitul machloket), the immediate parent at
+    `origin.world` may itself have an `inherited` origin. The chain is
+    valid iff it bottoms out at a direct (`asserted` / `endorsed`)
+    ancestor with valid edges along every hop.
 
-    Without both, the Lean inherited-soundness theorem in Phase A
-    cannot discharge its obligation without an existential or an
-    appeal to reachable-closure (out-of-scope for Phase A).
+    The Lean mirror is `hasDirectAncestor s sc prop w fuel = true` where
+    `fuel = sc.holdsVia.length`; this Python walker is its operational
+    twin. The fuel bound prevents infinite loops on (illegal) cyclic
+    chains — a chain longer than the scenario's row count must revisit.
 
-    Notes:
+    Per-hop checks:
 
-    * Phase A narrows to SINGLE-HOP inheritance: the parent row must
-      itself have a direct (`asserted` or `endorsed`) origin. The real
-      snapshot has 0 transitive inherited→inherited chains (343/343
-      inherited rows have a direct parent), so this is free on current
-      data and locks the Python/Lean contracts together: the Lean
-      inherited-soundness theorem in Phase A proves soundness under
-      exactly the conditions this gate enforces. A future snapshot
-      that emits a transitive chain fails the gate explicitly rather
-      than silently breaking a Lean hypothesis the Python side doesn't
-      verify. Extending to transitive chains is deliberately deferred
-      to a separate ledger row.
-    * Edge presence is checked against `snapshot.edges`. The lifted
-      `(ofSnapshot s).edges` is `s.edges.map (fun e => ⟨⟨child⟩, ⟨parent⟩⟩)`
-      on the Lean side, so edge presence in the snapshot carries over
-      verbatim to edge presence on the lifted graph.
+      * parent row exists at `(origin.world, predicate, args)`
+      * accessibility edge `(child, origin.world)` is in `snapshot.edges`
+
+    Chain terminates with `passed=true` on direct ancestor; with
+    `passed=false` on missing parent / missing edge / fuel exhaustion
+    (cycle). The Lean theorems `reflected_implies_abstract_inherited`
+    and `abstract_implies_reflected_ancestor` discharge the chain via
+    induction on fuel + iterated `holds.inherited` constructor
+    applications — see `lean/Mistaber/Bridge/Kripke.lean`.
     """
     errs: list[str] = []
     edges = snapshot.get("edges") or []
@@ -933,41 +930,79 @@ def _check_inherited_holds_via_parent_support(snapshot: dict[str, Any]) -> list[
         index: dict[tuple[Any, Any, tuple[Any, ...]], dict[str, Any]] = {
             (r.get("world"), r.get("predicate"), tuple(r.get("args") or [])): r for r in rows
         }
+        max_depth = len(rows)
         for r in rows:
             origin = r.get("origin") or {}
             if origin.get("kind") != "inherited":
                 continue
-            src = origin.get("world")
-            child = r.get("world")
-            parent_key = (src, r.get("predicate"), tuple(r.get("args") or []))
-            parent_row = index.get(parent_key)
-            if parent_row is None:
-                errs.append(
-                    f"inherited holds_via support violation on scenario "
-                    f"'{sid}': {r!r} has no parent support row {parent_key!r}"
-                )
-                continue
-            if (child, src) not in edge_set:
-                errs.append(
-                    f"inherited holds_via support violation on scenario "
-                    f"'{sid}': {r!r} has no edge (child={child!r}, "
-                    f"parent={src!r}) in snapshot.edges; the Lean "
-                    f"`holds.inherited` constructor requires an "
-                    f"accessibility edge from the source world"
-                )
-                continue
-            parent_origin = (parent_row.get("origin") or {}).get("kind", "")
-            if parent_origin not in ("asserted", "endorsed"):
-                errs.append(
-                    f"inherited holds_via support violation on scenario "
-                    f"'{sid}': {r!r}'s parent row {parent_row!r} has "
-                    f"origin.kind={parent_origin!r}, not one of "
-                    f"{{'asserted', 'endorsed'}}. Phase A inherited "
-                    f"soundness handles single-hop inheritance only; "
-                    f"transitive inherited chains are a separate ledger "
-                    f"obligation."
-                )
+            err = _walk_inherited_chain(r, sid, index, edge_set, max_depth)
+            if err is not None:
+                errs.append(err)
     return errs
+
+
+def _walk_inherited_chain(
+    leaf: dict[str, Any],
+    sid: str,
+    index: dict[tuple[Any, Any, tuple[Any, ...]], dict[str, Any]],
+    edge_set: set[tuple[str, str]],
+    max_depth: int,
+) -> str | None:
+    """Walk the parent chain from `leaf` until a direct-origin atom is
+    reached or a per-hop check fails.
+
+    Returns None on success, an error message on failure. Visits each
+    `(world, predicate, args)` key at most once; revisiting signals a
+    cycle (fuel exhausted), which fails honestly rather than looping.
+    """
+    visited: set[tuple[Any, Any, tuple[Any, ...]]] = set()
+    current = leaf
+    for _ in range(max_depth + 1):
+        origin = current.get("origin") or {}
+        kind = origin.get("kind")
+        if kind in ("asserted", "endorsed"):
+            return None
+        if kind != "inherited":
+            return (
+                f"inherited holds_via support violation on scenario '{sid}': "
+                f"chain step {current!r} has unexpected origin.kind={kind!r}; "
+                f"expected one of {{'asserted', 'endorsed', 'inherited'}}."
+            )
+        src = origin.get("world")
+        child = current.get("world")
+        if (child, src) not in edge_set:
+            return (
+                f"inherited holds_via support violation on scenario '{sid}': "
+                f"chain step {current!r} (rooted at leaf {leaf!r}) has no "
+                f"edge (child={child!r}, parent={src!r}) in snapshot.edges; "
+                f"the Lean `holds.inherited` constructor requires an "
+                f"accessibility edge per hop."
+            )
+        parent_key = (src, current.get("predicate"), tuple(current.get("args") or []))
+        parent_row = index.get(parent_key)
+        if parent_row is None:
+            return (
+                f"inherited holds_via support violation on scenario '{sid}': "
+                f"chain step {current!r} (rooted at leaf {leaf!r}) has no "
+                f"parent support row {parent_key!r}"
+            )
+        cur_key = (current.get("world"), current.get("predicate"),
+                   tuple(current.get("args") or []))
+        if cur_key in visited:
+            return (
+                f"inherited holds_via support violation on scenario '{sid}': "
+                f"chain rooted at leaf {leaf!r} revisits {cur_key!r} — cyclic "
+                f"chain detected; the Lean fuel-bounded walker rejects this."
+            )
+        visited.add(cur_key)
+        current = parent_row
+    # Fuel exhausted without finding a direct ancestor — fail-safe path.
+    return (
+        f"inherited holds_via support violation on scenario '{sid}': "
+        f"chain rooted at leaf {leaf!r} exceeded depth {max_depth} without "
+        f"reaching a direct (`asserted`/`endorsed`) ancestor; cycle or "
+        f"corrupted chain."
+    )
 
 
 def _check_typed_atoms_roundtrip_faithful(snapshot: dict[str, Any]) -> list[str]:

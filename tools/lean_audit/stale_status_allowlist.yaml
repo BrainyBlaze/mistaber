@@ -292,25 +292,21 @@ entries:
       Lean source docstring referring to the M3-era status of the
       activation universal converse — discharged M9 Phase 9A.2.
       Historical narrative.
+  # M13 transitive-inherited closure (2026-05-03) shifted line numbers
+  # in this file. Allowlist entries below cite POST-M13 line numbers.
+  # The pre-M13 "future work — extending to transitive chains" entry
+  # (Kripke.lean:451) was DELETED by the M13 refactor: transitive
+  # chains are no longer future work; they are now proven by the
+  # `InheritedChain` inductive + `inheritedChain_holds_sound`.
   - file: lean/Mistaber/Bridge/Kripke.lean
-    line: 451
-    pattern: "future work"
-    reason: >-
-      Lean source scope-note on `reflected_implies_abstract_inherited`:
-      "extending to ... transitive `inherited → inherited` ... is future
-      work with its own ledger row." Honest single-hop scope note —
-      the strict gate `inheritedParentSupport` already rules out
-      transitive chains, so this is a legitimate forward-looking
-      research direction (not a stale-status mention).
-  - file: lean/Mistaber/Bridge/Kripke.lean
-    line: 529
+    line: 639
     pattern: "blocked-by-bridge"
     reason: >-
       Lean source docstring documenting milestone-4-era state of the
       Kripke abstract→reflected direction (now discharged M8 Phase
       8B.1). Past-state narrative.
   - file: lean/Mistaber/Bridge/Kripke.lean
-    line: 666
+    line: 782
     pattern: "deferred"
     reason: >-
       Lean source theorem-statement narrative: "Every abstract
@@ -325,12 +321,13 @@ entries:
       blocker for the strong-form attribution row — discharged M12
       Phase 12D.0. Per M14 brief no Lean source edits.
   - file: lean/Mistaber/Bridge/Provenance.lean
-    line: 104
+    line: 117
     pattern: "blocked-by-bridge"
     reason: >-
       Lean source docstring documenting the historical M7-Phase-7C
       narrowing posture — superseded M12 Phase 12D.0. Past-state
-      narrative.
+      narrative. (Line shifted from 104 by M13 transitive-inherited
+      closure 2026-05-03.)
   - file: lean/Mistaber/Bridge/Rules.lean
     line: 26
     pattern: "blocked-by-bridge"
@@ -385,19 +382,6 @@ entries:
       Past-tense Lean source comment: "(milestone 5 Phase 7, closes
       the milestone-4 deferred row)" — documents WHY the M5 Phase 7
       addition closed the prior M4 deferral.
-
-  # ===========================================================================
-  # tools/lean_audit/generate_report.py — code-design narrative.
-  # ===========================================================================
-  - file: tools/lean_audit/generate_report.py
-    line: 920
-    pattern: "deferred"
-    reason: >-
-      Code-design comment in the strict-gate `_check_inheritance_rule
-      _attribution` helper: "Extending to transitive chains is
-      deliberately deferred" — honest scope-note documenting that the
-      single-hop check is by-design, with multi-hop closure handled
-      elsewhere. Not a stale-status mention.
 
   # ===========================================================================
   # tools/lean_audit/tests/test_stale_status_freeze.py — META-USAGE:

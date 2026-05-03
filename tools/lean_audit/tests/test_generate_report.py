@@ -898,11 +898,16 @@ def test_m6_inherited_holds_via_missing_edge_trips_strict_gate() -> None:
     assert any("no edge" in e for e in errs)
 
 
-def test_m6_inherited_parent_must_be_direct_origin() -> None:
-    """Phase A narrows to single-hop inheritance: the parent row must
-    itself have a direct (`asserted` or `endorsed`) origin. A
-    transitive chain (`inherited → inherited`) trips the strict gate
-    even when parent + edge are present."""
+def test_transitive_inherited_chain_passes_when_bottoms_out() -> None:
+    """M13 transitive extension: a multi-hop inherited chain
+    (`inherited → inherited → ... → asserted/endorsed`) passes the
+    strict gate iff every hop has a valid parent row + edge AND the
+    chain bottoms out at a direct-origin ancestor.
+
+    This was deliberately rejected pre-M13 (single-hop only). The
+    levush world (`ashk_ah → levush → rema → mechaber`) introduced for
+    YD 87:4 made this case empirically unavoidable, motivating the
+    extension."""
     from tools.lean_audit.generate_report import (
         _check_inherited_holds_via_parent_support,
     )
@@ -910,32 +915,179 @@ def test_m6_inherited_parent_must_be_direct_origin() -> None:
     snapshot = {
         "edges": [
             {"child": "rema", "parent": "mechaber"},
-            {"child": "mechaber", "parent": "base"},
+            {"child": "levush", "parent": "rema"},
+            {"child": "ashk_ah", "parent": "levush"},
         ],
         "scenarios": [
             {
-                "id": "test-transitive-inherited",
+                "id": "test-transitive-bottoms-out",
                 "holds_via_typed": [
-                    # root: direct at base
+                    # root: direct at mechaber
+                    {
+                        "origin": {"kind": "asserted"},
+                        "predicate": "bedieved_heter",
+                        "args": ["wash_vessel"],
+                        "world": "mechaber",
+                    },
+                    # hop 1: inherited from mechaber at rema
+                    {
+                        "origin": {"kind": "inherited", "world": "mechaber"},
+                        "predicate": "bedieved_heter",
+                        "args": ["wash_vessel"],
+                        "world": "rema",
+                    },
+                    # hop 2: inherited from rema at levush
+                    {
+                        "origin": {"kind": "inherited", "world": "rema"},
+                        "predicate": "bedieved_heter",
+                        "args": ["wash_vessel"],
+                        "world": "levush",
+                    },
+                    # hop 3 (leaf): inherited from levush at ashk_ah
+                    {
+                        "origin": {"kind": "inherited", "world": "levush"},
+                        "predicate": "bedieved_heter",
+                        "args": ["wash_vessel"],
+                        "world": "ashk_ah",
+                    },
+                ],
+            }
+        ],
+    }
+    errs = _check_inherited_holds_via_parent_support(snapshot)
+    assert errs == [], (
+        f"transitive chain bottoming out at direct ancestor must pass; got: {errs}"
+    )
+
+
+def test_transitive_chain_fails_on_broken_intermediate_parent() -> None:
+    """If a chain has a missing parent row at an intermediate hop, the
+    walker must fail at that hop with a specific error citing the
+    missing key."""
+    from tools.lean_audit.generate_report import (
+        _check_inherited_holds_via_parent_support,
+    )
+
+    snapshot = {
+        "edges": [
+            {"child": "rema", "parent": "mechaber"},
+            {"child": "levush", "parent": "rema"},
+            {"child": "ashk_ah", "parent": "levush"},
+        ],
+        "scenarios": [
+            {
+                "id": "test-broken-mid-chain",
+                "holds_via_typed": [
+                    # root: direct at mechaber
                     {
                         "origin": {"kind": "asserted"},
                         "predicate": "issur",
                         "args": ["a"],
-                        "world": "base",
+                        "world": "mechaber",
                     },
-                    # middle: inherited from base at mechaber — this
-                    # is itself direct-parented, so OK on its own
+                    # hop 1: MISSING — rema row deliberately omitted
+                    # hop 2: inherited from rema at levush
                     {
-                        "origin": {"kind": "inherited", "world": "base"},
+                        "origin": {"kind": "inherited", "world": "rema"},
+                        "predicate": "issur",
+                        "args": ["a"],
+                        "world": "levush",
+                    },
+                    # hop 3 (leaf): inherited from levush at ashk_ah
+                    {
+                        "origin": {"kind": "inherited", "world": "levush"},
+                        "predicate": "issur",
+                        "args": ["a"],
+                        "world": "ashk_ah",
+                    },
+                ],
+            }
+        ],
+    }
+    errs = _check_inherited_holds_via_parent_support(snapshot)
+    assert errs, f"expected missing-parent failure; got: {errs}"
+    assert any("no parent support row" in e for e in errs)
+    assert any("'rema'" in e for e in errs), (
+        f"error should cite the missing intermediate world 'rema'; got: {errs}"
+    )
+
+
+def test_transitive_chain_fails_on_missing_intermediate_edge() -> None:
+    """If a chain hop is missing its accessibility edge in
+    `snapshot.edges`, the walker must reject at that hop."""
+    from tools.lean_audit.generate_report import (
+        _check_inherited_holds_via_parent_support,
+    )
+
+    snapshot = {
+        "edges": [
+            {"child": "rema", "parent": "mechaber"},
+            # MISSING edge: levush ← rema
+            {"child": "ashk_ah", "parent": "levush"},
+        ],
+        "scenarios": [
+            {
+                "id": "test-missing-mid-edge",
+                "holds_via_typed": [
+                    {
+                        "origin": {"kind": "asserted"},
                         "predicate": "issur",
                         "args": ["a"],
                         "world": "mechaber",
                     },
-                    # leaf: inherited from mechaber at rema — parent
-                    # is an inherited row, NOT a direct row. Phase A
-                    # gate must reject.
                     {
                         "origin": {"kind": "inherited", "world": "mechaber"},
+                        "predicate": "issur",
+                        "args": ["a"],
+                        "world": "rema",
+                    },
+                    {
+                        "origin": {"kind": "inherited", "world": "rema"},
+                        "predicate": "issur",
+                        "args": ["a"],
+                        "world": "levush",
+                    },
+                    {
+                        "origin": {"kind": "inherited", "world": "levush"},
+                        "predicate": "issur",
+                        "args": ["a"],
+                        "world": "ashk_ah",
+                    },
+                ],
+            }
+        ],
+    }
+    errs = _check_inherited_holds_via_parent_support(snapshot)
+    assert errs, f"expected missing-edge failure; got: {errs}"
+    assert any("no edge" in e for e in errs)
+
+
+def test_transitive_chain_fails_on_cycle() -> None:
+    """A cyclic chain (e.g., `levush ← rema ← levush ← ...`) must be
+    rejected by either the explicit cycle check or fuel exhaustion.
+    Without this guard the walker would loop forever."""
+    from tools.lean_audit.generate_report import (
+        _check_inherited_holds_via_parent_support,
+    )
+
+    snapshot = {
+        "edges": [
+            # Pathological mutual edges
+            {"child": "levush", "parent": "rema"},
+            {"child": "rema", "parent": "levush"},
+        ],
+        "scenarios": [
+            {
+                "id": "test-cyclic-chain",
+                "holds_via_typed": [
+                    {
+                        "origin": {"kind": "inherited", "world": "rema"},
+                        "predicate": "issur",
+                        "args": ["a"],
+                        "world": "levush",
+                    },
+                    {
+                        "origin": {"kind": "inherited", "world": "levush"},
                         "predicate": "issur",
                         "args": ["a"],
                         "world": "rema",
@@ -945,9 +1097,9 @@ def test_m6_inherited_parent_must_be_direct_origin() -> None:
         ],
     }
     errs = _check_inherited_holds_via_parent_support(snapshot)
-    assert errs, f"expected transitive-chain rejection; got: {errs}"
-    assert any("single-hop" in e for e in errs), (
-        f"error should cite Phase A's single-hop narrowing; got: {errs}"
+    assert errs, f"expected cycle rejection; got: {errs}"
+    assert any("cyclic" in e or "exceeded depth" in e for e in errs), (
+        f"error should cite cyclic / fuel-exhaustion; got: {errs}"
     )
 
 
