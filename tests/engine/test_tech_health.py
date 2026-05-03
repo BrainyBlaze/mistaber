@@ -30,7 +30,6 @@ from mistaber.cli.main import cli as cli_group
 from mistaber.engine.engine import MistaberEngine
 from mistaber.engine.external_tools import find_tool
 
-
 pytestmark = pytest.mark.skipif(not CLINGO_AVAILABLE, reason="clingo not installed")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -232,9 +231,7 @@ class TestEngineDeterministicLoad:
 
 
 class TestEngineAPISurface:
-    def test_public_methods_are_callable_on_known_good_inputs(
-        self, engine: MistaberEngine
-    ) -> None:
+    def test_public_methods_are_callable_on_known_good_inputs(self, engine: MistaberEngine) -> None:
         assert engine.ask("world(base)") is True
         assert engine.query("world(W)")
         compared = engine.compare("issur(A,F,L)", worlds=["mechaber", "rema"])
@@ -379,7 +376,9 @@ class TestRegistryHealth:
                 errors.append(f"{name}: drift fields not globally allowed {sorted(unknown_drift)}")
             unlisted_drift = drift_keys - allowed_by_pred[name]
             if unlisted_drift:
-                errors.append(f"{name}: drift fields not listed for predicate {sorted(unlisted_drift)}")
+                errors.append(
+                    f"{name}: drift fields not listed for predicate {sorted(unlisted_drift)}"
+                )
 
         assert errors == []
 
@@ -436,7 +435,9 @@ class TestWorldGraphIntegrity:
             child, parent = atom.args
             parents[child].add(parent)
         assert "base" in worlds
-        assert all(child in worlds and parent in worlds for child, ps in parents.items() for parent in ps)
+        assert all(
+            child in worlds and parent in worlds for child, ps in parents.items() for parent in ps
+        )
 
         visiting: set[str] = set()
         visited: set[str] = set()
@@ -506,9 +507,7 @@ class TestM12AttributionExists:
                 continue
             immediate_rule, source_rule = rules
             if immediate_rule not in rule_atoms or source_rule not in rule_atoms:
-                unresolved_rules.append(
-                    f"{key}: immediate={immediate_rule} source={source_rule}"
-                )
+                unresolved_rules.append(f"{key}: immediate={immediate_rule} source={source_rule}")
             if atom.args[0] in {"asserted", "endorsed"} and immediate_rule != source_rule:
                 bad_first_hop.append(f"{key}: {immediate_rule} != {source_rule}")
 

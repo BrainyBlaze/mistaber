@@ -986,8 +986,7 @@ def _walk_inherited_chain(
                 f"chain step {current!r} (rooted at leaf {leaf!r}) has no "
                 f"parent support row {parent_key!r}"
             )
-        cur_key = (current.get("world"), current.get("predicate"),
-                   tuple(current.get("args") or []))
+        cur_key = (current.get("world"), current.get("predicate"), tuple(current.get("args") or []))
         if cur_key in visited:
             return (
                 f"inherited holds_via support violation on scenario '{sid}': "

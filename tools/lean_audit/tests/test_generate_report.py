@@ -955,9 +955,7 @@ def test_transitive_inherited_chain_passes_when_bottoms_out() -> None:
         ],
     }
     errs = _check_inherited_holds_via_parent_support(snapshot)
-    assert errs == [], (
-        f"transitive chain bottoming out at direct ancestor must pass; got: {errs}"
-    )
+    assert errs == [], f"transitive chain bottoming out at direct ancestor must pass; got: {errs}"
 
 
 def test_transitive_chain_fails_on_broken_intermediate_parent() -> None:
