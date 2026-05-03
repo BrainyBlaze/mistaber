@@ -322,12 +322,20 @@ Hard requirements:
 
 ### Step 2: Run Via the Canonical Native-HLL CLI
 
-Run every scenario with the canonical command:
+Run every scenario with the canonical command. Pick the atoms you want
+xclingo trace explanations for via `--explain-atom` (one flag per atom,
+repeated). Without explicit `--explain-atom`, the engine selects the
+top 5 atoms automatically — that fallback is fine for happy-path
+questions but explicit `--explain-atom` is required for questions
+whose verdict depends on a specific named atom (machloket / boundary /
+safek cases).
 
 ```bash
 mistaber --ontology mistaber/ontology --format json analyze \
   .mistaber-artifacts/tests/scenario_q{NNN}_{siman}_{seif}.hll \
-  --world <W>
+  --world <W> \
+  --explain-atom "<atom1>" --explain-atom "<atom2>" \
+  > .mistaber-artifacts/qa-runs/q{NNN}_full.json
 ```
 
 Click global options (`--ontology`, `--format`) come BEFORE `analyze`.
@@ -338,9 +346,43 @@ Forbidden modes:
 - Do NOT manually combine `compile_hll()` + `engine.analyze()` in the validate skill.
 - Do NOT use pytest to decide halachic correctness.
 
-Persist raw run metadata to `.mistaber-artifacts/qa-run-YD-{siman}-{seif}.yaml`
-using `templates/qa-run.yaml`. Store full atom and trace sidecars under
-`.mistaber-artifacts/qa-runs/`.
+**Capture every JSON field — empty `selected_traces` is a skill bug,
+not a runtime bug.** The engine emits xclingo trace `tree_text` for
+the top-N atoms (or the explicitly-selected atoms) under
+`explain_traces`, and a top-level `metadata_source` field that should
+read `xclingo_output` on success. Persist all of:
+
+  1. **Atom sidecar** —
+     `.mistaber-artifacts/qa-runs/q{NNN}_atoms.json`: write the JSON
+     object's full `atoms` array. Use this for any later
+     re-translation pass without re-running the engine.
+
+  2. **Trace sidecar** —
+     `.mistaber-artifacts/qa-runs/q{NNN}_traces.txt`: write each
+     `explain_traces[i].tree_text` block separated by blank lines.
+     Empty `tree_text` for a target atom (text reads "No derivation
+     trace available for ...") is itself a finding — record it
+     verbatim and surface it in the translation step.
+
+  3. **Run record** —
+     `.mistaber-artifacts/qa-run-YD-{siman}-{seif}.yaml` using
+     `templates/qa-run.yaml`. Populate:
+       * `selected_atoms`: the subset of `atoms` you used to ground
+         the translation in Step 3. Typically the explicitly-traced
+         atoms plus structurally-relevant siblings.
+       * `selected_traces`: one entry per atom you actually traced —
+         each entry is the FULL `tree_text` block (multi-line YAML
+         block scalar `|-` is appropriate). Do NOT leave this empty
+         if `explain_traces` was non-empty in the JSON; copy the
+         strings verbatim.
+       * `elapsed_ms`: from the JSON's top-level `elapsed_ms` field.
+
+If `metadata_source != "xclingo_output"` on a run that should have
+produced traces (i.e., the target atom is in `atoms` but `tree_text`
+says "No derivation trace available"), record the degradation in
+`qa-run.yaml` with `xclingo_failure: true` on that run entry. Do not
+mask it as a clean run — the user needs to know the trace machinery
+degraded.
 
 ### Step 3: Translate Output to Natural Language
 
@@ -679,6 +721,9 @@ check below has been run and recorded.
 - [ ] `qa_set_decisions_covered_referenced` — `coverage_intent.decisions_covered` has at least one `ED-*` reference
 - [ ] `per_question_scenario_files_exist` — every question ID has a matching `scenario_q{NNN}_*.hll`
 - [ ] `qa_run_yaml_exists` — `.mistaber-artifacts/qa-run-YD-{siman}-{seif}.yaml` has one run entry per question
+- [ ] `qa_run_traces_populated` — every run entry has non-empty `selected_traces` (each entry's `tree_text` is the actual xclingo derivation block, NOT empty string and NOT "No derivation trace available"). Empty `selected_traces` is a skill bug; investigate by re-running with `--explain-atom <atom>` and check `metadata_source == "xclingo_output"` in the JSON output.
+- [ ] `qa_run_xclingo_failure_acknowledged` — any run with `xclingo_failure: true` has a corresponding `follow_up_required` flag and is surfaced to the user in `qa-review.yaml`. Silent xclingo degradation forbidden.
+- [ ] `qa_run_sidecars_exist` — for every run entry: `atoms_path` and `trace_path` files exist and contain non-empty content. Missing sidecars indicate Step 2 was skipped.
 - [ ] `qa_translation_yaml_exists` — `.mistaber-artifacts/qa-translation-YD-{siman}-{seif}.yaml` has one translation entry per question
 - [ ] `qa_review_yaml_exists` — `.mistaber-artifacts/qa-review-YD-{siman}-{seif}.yaml` has one verdict entry per question
 - [ ] `qa_review_no_blocking` — `qa-review` summary reports zero follow-up-required items

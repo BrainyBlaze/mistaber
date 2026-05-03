@@ -1,6 +1,10 @@
 reference: "YD {siman}:{seif}"
 ran_at: "{iso_timestamp}"
 
+# One entry per question in qa-set. NEVER leave selected_traces empty
+# when the engine returned non-empty explain_traces — that field is the
+# raw xclingo derivation tree the user reads when grading the verdict.
+# Schema enforced by the validate skill (Phase C Step 2).
 runs:
   - question_id: "Q-{siman}-{seif}-001"
     scenario_path: ".mistaber-artifacts/tests/scenario_q001_{siman}_{seif}.hll"
@@ -8,8 +12,33 @@ runs:
     command: >-
       mistaber --ontology mistaber/ontology --format json analyze
       .mistaber-artifacts/tests/scenario_q001_{siman}_{seif}.hll --world base
+      --explain-atom "<atom-of-interest>"
     elapsed_ms: 0
+    # Sidecar paths. The agent MUST write these files alongside the qa-run
+    # entry. Cross-reference: tools/validate/SKILL.md Phase C Step 2.
     atoms_path: ".mistaber-artifacts/qa-runs/q001_atoms.json"
     trace_path: ".mistaber-artifacts/qa-runs/q001_traces.txt"
-    selected_atoms: []
-    selected_traces: []
+    # The atoms used to ground the translation. Subset of the full atoms
+    # array (which lives in atoms_path).
+    selected_atoms:
+      - "<atom>"
+    # One entry per atom traced. Each entry is the FULL tree_text block
+    # from explain_traces[i].tree_text. YAML block scalar `|-` keeps the
+    # multi-line indentation faithful. Empty list ONLY if metadata_source
+    # was not xclingo_output AND xclingo_failure is recorded below.
+    selected_traces:
+      - atom: "<atom>"
+        tree_text: |-
+          <atom>
+              World: <w>
+              Immediate rule: <rule_id>
+              Source rule: <source_rule_id>
+              Madrega: <madrega>
+              Makor: <makor refs>
+              <derivation tree>
+    # Set true ONLY when the engine ran successfully (atoms returned) but
+    # xclingo failed to produce trace text (metadata_source != "xclingo_output"
+    # OR every selected tree_text reads "No derivation trace available").
+    # Default false; presence of this key with true value blocks the user
+    # verdict loop until the cause is investigated.
+    xclingo_failure: false
