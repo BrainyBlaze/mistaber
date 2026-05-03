@@ -3,6 +3,9 @@ session: yd_87-7
 siman: 87
 seif: 7
 date: "2026-04-30"
+reviewed: true
+reviewed_at: "2026-05-01"
+reviewer: human
 sources_primary:
   - "SA YD 87:7"
   - "Chullin 113b (Shmuel derivation)"
@@ -29,9 +32,12 @@ decisions:
       inherit all d'oraita rules from mechaber.hll automatically. is_shlil(F)
       serves as a provenance marker and boundary-case hook (e.g. ben pekua).
     alternatives:
-      - label: "Separate shlil type"
+      - choice: "Separate shlil type"
         not_chosen_because: "Duplicates d'oraita rules already in mechaber.hll; unnecessary complexity."
     hll_cross_reference: "ED-87-7-001: shlil encoded as food_type(F, beheima) + is_shlil(F)"
+    hll_refs: ["dsl/corpus/yd_87/seif_7.hll"]
+    reviewed: true
+    reviewed_at: "2026-05-01"
     sources:
       - "Chullin 113b: 'גדי — לרבות את השליל' (Shmuel)"
       - "Rambam MA 9:7"
@@ -48,9 +54,12 @@ decisions:
       shilya explicitly ('gedi l'hotzi et hashilya'). is_basar_for_bb(F) encodes
       this binary: shlil → true (d'oraita fires); exempt list → false (d'rabanan only).
     alternatives:
-      - label: "food_part_type enum with 7 values"
+      - choice: "food_part_type enum with 7 values"
         not_chosen_because: "Verbose; is_basar_for_bb is cleaner and directly maps the talmudic logic."
     hll_cross_reference: "ED-87-7-002: is_basar_for_bb(F) := food_type(F,beheima) and not is_non_basar_part(F)"
+    hll_refs: ["dsl/corpus/yd_87/seif_7.hll"]
+    reviewed: true
+    reviewed_at: "2026-05-01"
     sources:
       - "Chullin 113b: 'גדי — להוציא את השיליא'"
       - "Rambam MA 4:18 (not fit for eating)"
@@ -67,9 +76,12 @@ decisions:
       new food category triggers dedicated asserts() rules. Hanaah: mutar per
       Rema 87:1 (all d'rabanan BB = mutar b'hanaah).
     alternatives:
-      - label: "Annotation only without new food_type"
+      - choice: "Annotation only without new food_type"
         not_chosen_because: "Not queryable; engine cannot reason about which mixtures have d'rabanan issur."
     hll_cross_reference: "ED-87-7-003: food_type(F, non_basar_behema_part) → is_non_basar_part_chalav_mixture(M) → d_rabanan"
+    hll_refs: ["dsl/corpus/yd_87/seif_7.hll"]
+    reviewed: true
+    reviewed_at: "2026-05-01"
     sources:
       - "Shach YD 87:22: 'איסורא מיהא איכא'"
       - "Ba'er Hetev 87:19: same"
@@ -88,9 +100,12 @@ decisions:
       (mother was alive when her milk was produced). Encoded in ashk_ah world
       with machloket annotation. is_shlil(F) covers ben_pekua.
     alternatives:
-      - label: "Not encode — outside scope of SA 87:7"
+      - choice: "Not encode — outside scope of SA 87:7"
         not_chosen_because: "AH §28 directly addresses the shlil seif; omitting it loses the boundary."
     hll_cross_reference: "ED-87-7-004a: is_shlil(F) :- food_part_type(F, ben_pekua); d'oraita in ashk_ah"
+    hll_refs: ["dsl/corpus/yd_87/seif_7.hll"]
+    reviewed: true
+    reviewed_at: "2026-05-01"
     sources:
       - "Arukh HaShulchan YD 87:28"
       - "Nodeh BiYehuda Tinyana §36"
@@ -109,11 +124,14 @@ decisions:
       also d'oraita for basar bechalav (including hanaah). All end with tzarich
       iyun / tzarich iyun. Encoded as safek_doraita with annotation.
     alternatives:
-      - label: "Annotation only"
+      - choice: "Annotation only"
         not_chosen_because: "The question is queryable and practically significant; needs explicit representation."
-      - label: "Not encode"
+      - choice: "Not encode"
         not_chosen_because: "Three major poskim raise it; encoding the safek reflects psak reality."
     hll_cross_reference: "ED-87-7-004b: is_special_skin(F) → is_special_skin_chalav_mixture(M) → safek_issur d_oraita"
+    hll_refs: ["dsl/corpus/yd_87/seif_7.hll"]
+    reviewed: true
+    reviewed_at: "2026-05-01"
     sources:
       - "Peri Megadim SD 87:22:2"
       - "Pitchei Teshuva YD 87:15"
@@ -134,9 +152,12 @@ decisions:
       is meikel (lo machzikinun issura). Pri Megadim sides with M"Y.
       Encoded via usually_has_marrow(F) fact in scenario + safek_issur rule.
     alternatives:
-      - label: "Encode only marrow (not hollow bone case)"
+      - choice: "Encode only marrow (not hollow bone case)"
         not_chosen_because: "The hollow bone case is the practical question; marrow alone is straightforward."
     hll_cross_reference: "ED-87-7-004c: usually_has_marrow(B) → is_marrow_safek_doraita(M) → safek d_oraita"
+    hll_refs: ["dsl/corpus/yd_87/seif_7.hll"]
+    reviewed: true
+    reviewed_at: "2026-05-01"
     sources:
       - "Arukh HaShulchan YD 87:29"
       - "Peri Megadim SD 87:22:1"
@@ -166,16 +187,19 @@ decisions:
       holds(issur(...), W)/asserts(W, issur(...)) and would require refactoring all cross-session
       tests. Variant A+ is consistent with the entire corpus encoding pattern.
     alternatives:
-      - label: "Variant B — OWA mechanism via safek.hll unknown(food_type, F)"
+      - choice: "Variant B — OWA mechanism via safek.hll unknown(food_type, F)"
         not_chosen_because: >
           safek.hll produces derives(W, forbidden(...)) not holds(issur(...), W). Changing to OWA
           would require updating all tests across all merged sessions for the safek path.
           Architectural inconsistency with the rest of the corpus.
-      - label: "No separate encoding — moach covered by usually_has_marrow safek path"
+      - choice: "No separate encoding — moach covered by usually_has_marrow safek path"
         not_chosen_because: >
           AH 87:29 distinguishes: explicit moach = basar mamash (no safek, d'oraita); hollow bone
           with marrow = safek. Two halakhically distinct cases require two distinct encoding paths.
     hll_cross_reference: "ED-87-7-005: is_moach(F) :- food(F), food_part_type(F, moach). food_type(F, beheima) :- is_moach(F). is_basar_for_bb(F) :- is_moach(F)."
+    hll_refs: ["dsl/corpus/yd_87/seif_7.hll"]
+    reviewed: true
+    reviewed_at: "2026-05-01"
     sources:
       - "Arukh HaShulchan YD 87:29"
       - "Shulchan Aruch YD 87:7"
@@ -199,12 +223,12 @@ decisions:
       Encoded as: bone_texture attribute + mixture_has_soft_bone helper + requires_shishim_bitul asserted
       by ashk_ah world. Discovered during Phase 4 review via AH 87:29 source fetch.
     alternatives:
-      - label: "Split atzamot enum into atzamot_kashim / atzamot_rakhim"
+      - choice: "Split atzamot enum into atzamot_kashim / atzamot_rakhim"
         not_chosen_because: >
           Would conflate issur-level (both have same d'rabanan) with bitul-level (different shishim).
           Breaks existing tests using food_part_type(F, atzamot) generically. bone_texture as a
           separate attribute cleanly separates the two halachic dimensions.
-      - label: "Document as open_question without encoding"
+      - choice: "Document as open_question without encoding"
         not_chosen_because: >
           AH's ruling is explicit and practical. requires_shishim_bitul is queryable and relevant
           to real kitchen questions. Adding it is warranted even though SA doesn't address it.
@@ -212,6 +236,9 @@ decisions:
       ED-87-7-006: bone_texture sort; @enum(bone_texture, [kashim, rakhim]);
       mixture_has_soft_bone(M) :- contains bone with food_part_type(atzamot) + bone_texture(rakhim) + chalav;
       asserts(ashk_ah, requires_shishim_bitul(M)) :- mixture_has_soft_bone(M) [r_soft_bone_requires_shishim_ashk_ah].
+    hll_refs: ["dsl/corpus/yd_87/seif_7.hll", "dsl/schema/sorts.hll"]
+    reviewed: true
+    reviewed_at: "2026-05-01"
     sources:
       - "Arukh HaShulchan YD 87:29 (ken nire li)"
       - "Peri Megadim SD 87:22:1 (cited in AH)"

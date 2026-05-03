@@ -102,7 +102,7 @@ File found at `.mistaber-artifacts/tests/test_yd_87_7.py`. Contains **33 test fu
 ### Check 3: python -m pytest .mistaber-artifacts/tests/test_yd_87_7.py -v — PASS
 
 ```
-collected 23 items
+collected 33 items
 
 test_yd_87_7.py::test_shlil_doraita_mechaber                    PASSED [  4%]
 test_yd_87_7.py::test_ben_pekua_is_shlil                        PASSED [  8%]
