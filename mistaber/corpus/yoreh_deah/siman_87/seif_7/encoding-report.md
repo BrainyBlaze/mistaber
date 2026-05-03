@@ -19,7 +19,7 @@
 |----------|----------|------|
 | `non_basar_behema_part` | `food_category` enum in sorts.hll | Exempt animal parts (SA 87:7 patur list) — d'rabanan only |
 
-### Declared Predicates (12 new)
+### Declared Predicates (16 new)
 | Predicate | Arity | Role |
 |-----------|-------|------|
 | `food_part_type` | 2 | Part subtype marker |
@@ -28,6 +28,7 @@
 | `is_non_basar_part` | 1 | Exempt part marker |
 | `is_special_skin` | 1 | Rambam MA 4:21 three special skins |
 | `usually_has_marrow` | 1 | Bone type usually contains marrow |
+| `is_hollow_bone` | 1 | CWA marker: bone is hollow (has marrow cavity) — required for hollow-bone reasoning (ED-87-7-006) |
 | `mixture_has_non_basar_part` | 1 | Mixture detection |
 | `is_non_basar_part_chalav_mixture` | 1 | Mixture type → d'rabanan |
 | `is_special_skin_chalav_mixture` | 1 | Mixture type → safek d'oraita |
