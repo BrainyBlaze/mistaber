@@ -68,6 +68,72 @@ mcp__mistaber__session_add_note(phase='validate', note='Query verification: {N} 
 mcp__mistaber__session_add_note(phase='validate', note='Validation report generated with {total_checks} total checks')
 ```
 
+## Phase A0: QA-Set Elicitation (Human Semantic Exam)
+
+This phase creates the user-approved natural-language exam for the seif.
+It is the source of truth for semantic validation. It is NOT an atom-level
+oracle and MUST NOT contain machine assertions, ASP atoms, predicate names, or
+rule IDs in `expected_answer`.
+
+### Step 1: Research Before Asking
+
+Read the current session artifacts and source:
+
+- `corpus-report-YD-{siman}-{seif}.md`
+- `encoding-decisions-YD-{siman}-{seif}.yaml`
+- Current session HLL source files
+- Relevant source notes and `@encoding_note` entries
+
+Draft 10-25 exam-style natural-language questions covering the seif's
+halachic question space:
+
+- positive cases
+- negative cases
+- machloket cases
+- safek cases
+- boundary cases
+- cross-world / authority comparison cases
+- edge cases raised by encoding decisions
+
+### Step 2: Batch User Review
+
+Present questions to the user in batches of 5-10. Each entry must include:
+
+- question text
+- proposed natural-language expected answer
+- sources / decision IDs used for drafting
+- why this question belongs in the exam set
+
+The user may approve, edit, drop, or add questions. Continue until the user
+approves the full set.
+
+### Step 3: User Completeness Attestation
+
+After the question list is approved, ask the user for a free-text completeness
+attestation. This is load-bearing. It must state, in natural language, what the
+user verified about coverage.
+
+### Step 4: Save QA Set
+
+Write `.mistaber-artifacts/qa-set-YD-{siman}-{seif}.yaml` using
+`marketplace/plugins/mistaber-skills/templates/qa-set.yaml`.
+
+Hard requirements:
+
+- `questions[*].expected_answer` is pure natural language.
+- No atoms, predicates, or rule IDs appear in `expected_answer`.
+- `coverage_intent.user_completeness_attestation` is non-empty.
+- `approved_by`, `approved_at`, `attested_by`, and `attested_at` are present.
+
+Log a note:
+
+```
+mcp__mistaber__session_add_note(
+    phase='validate',
+    note='QA set approved: {N} questions across {categories}'
+)
+```
+
 ## Phase A: Compilation Validation
 
 ### Step 1: HLL Compilation
@@ -233,253 +299,114 @@ have corresponding registration directives:
 - @encoding_note with `ED-` prefix referencing non-existent decision ID → FAIL (current session files only)
 - Decision ID with zero hll_refs → FAIL
 
-## Phase C: Behavioral Testing
+## Phase C: Per-Question Encode + Run + Translate + Review
 
-### Step 1: Generate Test Scenarios from Corpus
+This phase executes the user-approved natural-language exam. The agent, not
+pytest, performs the semantic translation and user-review loop.
 
-Based on the corpus statements, generate test cases:
+### Step 1: Encode One Scenario Per Question
 
-```yaml
-# test-scenarios-YD-87-3.yaml
-scenarios:
-  - id: test_dag_chalav_mechaber
-    description: "Fish + dairy mixture should trigger sakana in mechaber world"
-    setup: |
-      food(salmon). food_type(salmon, dag).
-      food(cream). food_type(cream, chalav).
-      mixture(m1). contains(m1, salmon). contains(m1, cream).
-    expected:
-      mechaber:
-        - holds(sakana(m1), mechaber)
-        - holds(issur(achiila, m1, sakana), mechaber)
-      rema:
-        - holds(heter(achiila, m1), rema)
-        - holds(no_sakana(m1), rema)
-```
+For each approved question in `qa-set-YD-{siman}-{seif}.yaml`, write one HLL
+scenario file:
 
-### Step 2: Positive Tests
+`.mistaber-artifacts/tests/scenario_q{NNN}_{siman}_{seif}.hll`
 
-Test that expected conclusions hold:
+Use `marketplace/plugins/mistaber-skills/templates/scenario-q.hll`.
 
-```python
-def run_positive_test(scenario, world):
-    # Setup scenario
-    result = engine.analyze(scenario['setup'], world=world)
+Hard requirements:
 
-    # Check expected atoms
-    for expected in scenario['expected'][world]:
-        assert expected in result['atoms'], \
-            f"Expected {expected} not found in {world}"
-```
+- The scenario contains setup facts only, derived from the natural-language question.
+- It includes `@show(holds/2)` and any additional `@show` needed to make the answer readable.
+- It does NOT encode the expected answer as assertions.
+- It is not a pytest oracle and does not contain machine expected atoms.
 
-### Step 3: Negative Tests
+### Step 2: Run Via the Canonical Native-HLL CLI
 
-Test that incorrect conclusions do NOT hold:
-
-```python
-def run_negative_test(scenario, world):
-    result = engine.analyze(scenario['setup'], world=world)
-
-    for unexpected in scenario.get('unexpected', {}).get(world, []):
-        assert unexpected not in result['atoms'], \
-            f"Unexpected {unexpected} found in {world}"
-```
-
-### Step 4: Edge Cases
-
-Test boundary conditions:
-
-```yaml
-edge_cases:
-  - id: empty_mixture
-    description: "Empty mixture should not trigger rules"
-    setup: "mixture(m_empty)."
-    expected:
-      base:
-        - not holds(issur(achiila, m_empty, _), base)
-
-  - id: single_component
-    description: "Single component mixture"
-    setup: |
-      food(beef). food_type(beef, beheima).
-      mixture(m_single). contains(m_single, beef).
-    expected:
-      base:
-        - not holds(issur(achiila, m_single, _), base)
-```
-
-### Step 5: Machloket Verification
-
-Verify both positions are derivable:
-
-```python
-def verify_machloket(machloket_entry):
-    topic = machloket_entry['topic']
-    auth_a = machloket_entry['position_a']['authority']
-    auth_b = machloket_entry['position_b']['authority']
-
-    # Check position A holds in world A
-    result_a = engine.query(f"holds({auth_a}_position, {auth_a})")
-    assert result_a, f"Position A not derivable in {auth_a}"
-
-    # Check position B holds in world B
-    result_b = engine.query(f"holds({auth_b}_position, {auth_b})")
-    assert result_b, f"Position B not derivable in {auth_b}"
-
-    # Check machloket marker exists
-    marker = engine.query(f"machloket({topic}, {auth_a}, {auth_b}, _)")
-    assert marker, f"Machloket marker missing for {topic}"
-```
-
-### Step 6: Regression Testing
-
-Run all existing tests to ensure no regressions:
+Run every scenario with the canonical command:
 
 ```bash
-pytest tests/ontology/ -v
+mistaber --ontology mistaber/ontology --format json analyze \
+  .mistaber-artifacts/tests/scenario_q{NNN}_{siman}_{seif}.hll \
+  --world <W>
 ```
 
-Parse results:
-```python
-def parse_pytest_results(output):
-    passed = int(re.search(r'(\d+) passed', output).group(1))
-    failed = int(re.search(r'(\d+) failed', output).group(1) or 0)
-    skipped = int(re.search(r'(\d+) skipped', output).group(1) or 0)
+Click global options (`--ontology`, `--format`) come BEFORE `analyze`.
 
-    return {
-        'passed': passed,
-        'failed': failed,
-        'skipped': skipped,
-        'total': passed + failed + skipped,
-        'success': failed == 0
-    }
-```
+Forbidden modes:
 
-### Step 7: Context Sensitivity Testing
+- Do NOT pass raw `.hll` text to `engine.analyze()`.
+- Do NOT manually combine `compile_hll()` + `engine.analyze()` in the validate skill.
+- Do NOT use pytest to decide halachic correctness.
 
-Test lechatchila/bedieved distinctions:
+Persist raw run metadata to `.mistaber-artifacts/qa-run-YD-{siman}-{seif}.yaml`
+using `templates/qa-run.yaml`. Store full atom and trace sidecars under
+`.mistaber-artifacts/qa-runs/`.
 
-```yaml
-context_tests:
-  - id: test_lechatchila
-    context: lechatchila
-    setup: "..."
-    expected: "strict ruling"
+### Step 3: Translate Output to Natural Language
 
-  - id: test_bedieved
-    context: bedieved
-    setup: "..."
-    expected: "lenient ruling"
-```
+Read the atoms and xclingo derivation traces. Translate them into a
+natural-language answer for the user.
 
-## Phase D: Generate Runnable Test Files
+Write `.mistaber-artifacts/qa-translation-YD-{siman}-{seif}.yaml` using
+`templates/qa-translation.yaml`.
 
-After defining test scenarios in the YAML spec, generate runnable files in `.mistaber-artifacts/tests/` for dashboard integration:
+Boundary discipline:
 
-**MANDATORY:** You MUST create at least one `.hll` scenario file and one `test_*.py` pytest file in `.mistaber-artifacts/tests/` before requesting checkpoint approval. The checkpoint-enforcement hook will block if these files are missing.
+- `qa-set.expected_answer` remains pure natural language.
+- `qa-translation.engine_answer_natural` may mention predicates / atoms as grounding receipts.
+- `grounded_in_atoms` and `grounded_in_traces` enumerate the receipts separately.
 
-### .hll Scenario Files
+### Step 4: User Verdict Loop
 
-For each test group (positive, negative, machloket), generate a standalone `.hll` file:
+Present each expected answer next to the engine translation. The user selects
+one verdict:
 
-**Naming:** `scenario_<group>_<siman>_<seif>.hll`
+| Verdict | Meaning | Required action |
+|---|---|---|
+| `pass` | Engine answer matches the expected answer | none |
+| `scenario_wrong` | The HLL setup did not represent the question | regenerate scenario, rerun, retranslate |
+| `encoding_wrong` | The ontology / rule encoding is wrong | return to hll-encode; fix source before validate can pass |
+| `expected_answer_wrong` | The approved answer key needs correction | user edits QA set; rerun the question |
+| `translation_wrong` | Atoms/traces are right, agent summary is wrong | regenerate translation only |
 
-#### MANDATORY: `@show` Directives
+Write verdicts to `.mistaber-artifacts/qa-review-YD-{siman}-{seif}.yaml`
+using `templates/qa-review.yaml`.
 
-Every `.hll` scenario file **MUST** include `@show` directives to filter output to only the relevant derived atoms. Without `@show`, the solver dumps **all** 700+ atoms from the full ontology, making output unreadable.
+Each non-pass verdict gets at most three fix iterations. After three
+iterations, mark `follow_up_required: true`; validate cannot pass until the
+follow-up is resolved.
 
-**Rules for `@show` directives:**
-1. Always include `@show(holds/2)` — this is the primary conclusion predicate
-2. Add `@show` for any domain-specific derived predicates being tested (e.g., `@show(is_beheima_chalav_mixture/1)`, `@show(sakana/1)`)
-3. Add `@show(machloket/4)` if testing machloket scenarios
-4. Do NOT show base facts like `food/1`, `food_type/2`, `mixture/1`, `contains/2` — these are inputs, not conclusions
-5. Place `@show` directives at the **end** of the file, after all facts and rules
+### Step 5: Checkpoint Compatibility Smoke Pytest
 
-```hll
-%% scenario_pos_87_3.hll — Positive tests for YD 87:3
-%% Auto-generated from test-scenarios-YD-87-3.yaml
+The existing checkpoint-enforcement hook still requires at least one
+`.mistaber-artifacts/tests/test_*.py` file with a real test function. Generate
+a small smoke file named `test_yd_{siman}_{seif}.py` that calls
+`MistaberEngine.analyze_hll()` on one generated scenario and asserts the run
+returns atoms and traces.
 
-%% Setup facts
-is_food(beef_steak).
-food_cat(beef_steak, beheima).
-is_food(cow_milk).
-food_cat(cow_milk, chalav).
-mixture(beef_milk_mix).
-contains(beef_milk_mix, beef_steak).
-contains(beef_milk_mix, cow_milk).
+This smoke file exists only to satisfy checkpoint compatibility and exercise
+the native-HLL path. It is NOT the semantic oracle and MUST NOT parse the QA
+set or grade halachic correctness.
 
-%% Expected: holds(issur(achiila,beef_milk_mix,d_oraita),mechaber) should be derivable
+## Phase D: Tech Health Suite
 
-%% === Output filter — show only derived conclusions ===
-@show(holds/2)
-@show(is_beheima_chalav_mixture/1)
-@show(machloket/4)
-```
+Run the committed technical validation suite. These tests are independent from
+the natural-language QA workflow and never inspect `.mistaber-artifacts/`.
 
-**Expected clean output (~20 atoms instead of 700+):**
-```
-holds(issur(achiila,beef_milk_mix,d_oraita),mechaber)
-holds(issur(achiila,beef_milk_mix,basar_bechalav),base)
-is_beheima_chalav_mixture(beef_milk_mix)
-```
-
-The dashboard test runner will:
-1. Compile `.hll` → `.lp` via the DSL compiler
-2. Run the compiled `.lp` via `mistaber analyze`
-3. Apply `@show` filtering to limit output
-4. Automatically append **xclingo derivation traces** for key `holds/2` and `asserts/2` atoms
-
-#### MANDATORY: xclingo Derivation Traces
-
-Every scenario file's output MUST include derivation traces showing HOW conclusions were derived. The dashboard test runner appends these automatically. When running manually, use:
+Required commands:
 
 ```bash
-mistaber --ontology mistaber/ontology explain "holds(issur(achiila,m1,d_oraita),mechaber)" \
-  --world mechaber --facts "is_food(beef). food_cat(beef, beheima). ..."
+python3 -m pytest tests/engine/test_tech_health.py -m "not perf" -q
+python3 -m pytest tests/engine/test_path_discipline.py -q
+python3 -m pytest tests/engine/test_tech_health_yd_{siman}_{seif}.py -q
 ```
 
-### Pytest Files
+If the per-seif overlay file does not exist yet, generate it from
+`marketplace/plugins/mistaber-skills/templates/test_tech_health_yd_seif.py.template`.
 
-Generate a single pytest file per seif. **Use `analyze()` for scenario testing, not `ask()`:**
-
-**Naming:** `test_yd_<siman>_<seif>.py`
-
-```python
-"""Integration tests for YD {siman}:{seif} encoding."""
-from pathlib import Path
-from mistaber.engine import MistaberEngine
-
-ONTOLOGY = Path("mistaber/ontology")
-
-def test_positive_basar_bechalav():
-    engine = MistaberEngine(ONTOLOGY, default_world="base")
-    facts = (
-        "is_food(beef). food_cat(beef, beheima). "
-        "is_food(milk). food_cat(milk, chalav). "
-        "mixture(m). contains(m, beef). contains(m, milk)."
-    )
-    result = engine.analyze(facts, world="mechaber")
-    atoms = [str(a) for a in result.get("atoms", [])]
-    assert any("issur" in a for a in atoms), "Expected issur for basar bechalav"
-
-def test_derivation_trace():
-    engine = MistaberEngine(ONTOLOGY, default_world="base")
-    facts = "is_food(beef). food_cat(beef, beheima). is_food(milk). food_cat(milk, chalav). mixture(m). contains(m, beef). contains(m, milk)."
-    result = engine.explain(
-        "holds(issur(achiila, m, d_oraita), mechaber)",
-        world="mechaber",
-        additional_facts=facts,
-    )
-    assert result.get("tree"), "Derivation trace should not be empty"
-```
-
-### Result Persistence
-
-After running tests (via dashboard or manually), results are saved as JSON sidecars:
-- `scenario_pos_87_3.json` — last run output, pass/fail, atoms
-- `test_yd_87_3.json` — last pytest output, pass/fail, duration
-
-The agent can read these `.json` files to check previous results without re-running.
+The tech-health suite verifies engine API health, ontology registry health,
+rule metadata, world graph integrity, M12 attribution, xclingo trace metadata,
+safek/policy invariants, and path discipline.
 
 ## Phase E: Query Verification
 
@@ -673,43 +600,60 @@ Before requesting human approval, verify:
 - [ ] Performance acceptable (<100ms avg query)
 - [ ] Decision completeness validation passed (all 4 types, cross-refs valid)
 
-## Validation (hard gate — run this before marking checkpoint pending_review)
+## Validation Gate — Self-Attested for `phase=validate`
 
-Before calling `mcp__mistaber__session_update_checkpoint(phase="validate", status="pending_review", ...)`, invoke the encoding-validator subagent:
+The validate phase does NOT dispatch the `encoding-validator` subagent.
+Before calling `mcp__mistaber__session_update_checkpoint(phase="validate",
+status="pending_review", ...)`, complete the self-DoD below and write
+`.mistaber-artifacts/validation-report-validate.md` with YAML frontmatter:
 
-    Agent(
-      subagent_type="encoding-validator",
-      prompt="Validate phase=validate for session=${MISTABER_SESSION_ID}, siman=<N>, seif=<M>"
-    )
+```markdown
+---
+phase: validate
+passed: true
+validated_at: "{ISO-8601 timestamp}"
+validator: "validate-skill-self-check"
+items:
+  - key: qa_set_yaml_exists
+    passed: true
+    detail: ".mistaber-artifacts/qa-set-YD-{siman}-{seif}.yaml present"
+findings_summary: >-
+  All validate-stage self-DoD items passed. QA workflow produced the
+  required artifacts, tech-health pytest passed, and no blocking user
+  verdicts remain.
+---
 
-The subagent will write `.mistaber-artifacts/validation-report-validate.md`. Read it.
+# Validation Report — validate (self-attested) — YD {siman}:{seif}
 
-If the frontmatter declares `passed: true`: proceed to the checkpoint transition. The validator-gate.py hook will verify the artifact and allow the call.
+Summarize the commands run, artifacts produced, user verdict totals, and any
+non-blocking observations.
+```
 
-If `passed: false`: the `findings_summary` block lists exactly which items failed with `detail` strings. Address every one, then re-invoke the validator. Do NOT attempt to bypass — the gate will reject the transition with the same failure detail.
-
-The validator is read-only. You are the only writer to source code.
+The existing `validator-gate.py` hook verifies only the frontmatter
+`phase: validate` and `passed: true`. Do not write this report until every
+check below has been run and recorded.
 
 ## MANDATORY: Definition of Done — Self-Validation Checklist
 
 **You MUST verify ALL items below BEFORE calling `update_checkpoint` with `pending_review`.** Do NOT skip any item.
 
-### Protocol Compliance
+### Existing Protocol Compliance
 - [ ] Called `update_checkpoint("validate", status="in_progress")` at the very start
 - [ ] Added notes at each milestone via `add_note()`
-- [ ] Did NOT skip any phase (A through F)
+- [ ] Did NOT skip any phase (A0 through F)
 - [ ] Did NOT use raw `import clingo` or `clingo.Control()` — used `mistaber` CLI or `MistaberEngine` only
-- [ ] Generated at least one `.hll` scenario file AND one `test_*.py` pytest file in `.mistaber-artifacts/tests/`
+- [ ] Generated at least one `.hll` scenario file and one checkpoint-compatibility `test_*.py` smoke file in `.mistaber-artifacts/tests/`
 - [ ] All `.hll` scenario outputs include xclingo derivation traces for key derived atoms
 
-### Artifacts
+### Existing Artifact Checks
 - [ ] `validation-report-YD-{siman}-{seif}.md` in `.mistaber-artifacts/`
+- [ ] `.mistaber-artifacts/validation-report-validate.md` exists with `phase: validate` and `passed: true`
 - [ ] At least one `.hll` scenario file in `.mistaber-artifacts/tests/`
-- [ ] At least one `test_*.py` file in `.mistaber-artifacts/tests/`
+- [ ] At least one `test_*.py` smoke file in `.mistaber-artifacts/tests/`
 - [ ] All `.hll` test files include `@show` directives (at minimum `@show(holds/2)`)
 - [ ] All test files are syntactically valid and runnable
 
-### Test Results
+### Existing Test Results
 - [ ] Compilation succeeded (SAT on base ontology + new rules)
 - [ ] All semantic checks passed
 - [ ] All generated tests passed
@@ -728,6 +672,27 @@ The validator is read-only. You are the only writer to source code.
 - [ ] Notes have entries covering each validation sub-phase
 - [ ] At least 4 notes logged during this phase
 
+### QA-Set Track — Human Semantic Validation
+- [ ] `qa_set_yaml_exists` — `.mistaber-artifacts/qa-set-YD-{siman}-{seif}.yaml` exists
+- [ ] `qa_set_user_completeness_attestation` — `coverage_intent.user_completeness_attestation`, `attested_by`, and `attested_at` are non-empty
+- [ ] `qa_set_topics_covered_non_empty` — `coverage_intent.topics_covered` has at least one item
+- [ ] `qa_set_decisions_covered_referenced` — `coverage_intent.decisions_covered` has at least one `ED-*` reference
+- [ ] `per_question_scenario_files_exist` — every question ID has a matching `scenario_q{NNN}_*.hll`
+- [ ] `qa_run_yaml_exists` — `.mistaber-artifacts/qa-run-YD-{siman}-{seif}.yaml` has one run entry per question
+- [ ] `qa_translation_yaml_exists` — `.mistaber-artifacts/qa-translation-YD-{siman}-{seif}.yaml` has one translation entry per question
+- [ ] `qa_review_yaml_exists` — `.mistaber-artifacts/qa-review-YD-{siman}-{seif}.yaml` has one verdict entry per question
+- [ ] `qa_review_no_blocking` — `qa-review` summary reports zero follow-up-required items
+
+### Tech-Health Track — Automated Infrastructure Validation
+- [ ] `tech_health_pytest_passes` — `python3 -m pytest tests/engine/test_tech_health.py -m "not perf" -q` passes
+- [ ] `per_seif_tech_overlay_passes` — `python3 -m pytest tests/engine/test_tech_health_yd_{siman}_{seif}.py -q` passes
+- [ ] `pytest_does_not_touch_artifacts` — `python3 -m pytest tests/engine/test_path_discipline.py -q` passes
+
+### Foundational Native-HLL Track
+- [ ] `cli_hll_native_works` — `mistaber --ontology mistaber/ontology --format json analyze <scenario.hll> --world <W>` returns valid JSON with atoms and traces
+- [ ] `dashboard_hll_runner_uses_engine_path` — dashboard HLL runner is backed by `MistaberEngine.analyze_hll()`
+- [ ] `hll_execution_path_documented` — this skill names the canonical CLI command and the forbidden modes
+
 ## Session State Update
 
 After verifying ALL items above, update state. **Include test_results and compile_results** so the dashboard CurrentPhaseCard renders correctly:
@@ -738,8 +703,13 @@ mcp__mistaber__session_update_checkpoint(
     phase='validate',
     status='pending_review',
     artifacts=[
+        {'path': '.mistaber-artifacts/validation-report-validate.md', 'type': 'markdown', 'size': 0},
         {'path': '.mistaber-artifacts/validation-report-YD-{siman}-{seif}.md', 'type': 'markdown', 'size': 0},
-        {'path': '.mistaber-artifacts/tests/scenario_pos_{siman}_{seif}.hll', 'type': 'hll', 'size': 0},
+        {'path': '.mistaber-artifacts/qa-set-YD-{siman}-{seif}.yaml', 'type': 'yaml', 'size': 0},
+        {'path': '.mistaber-artifacts/qa-run-YD-{siman}-{seif}.yaml', 'type': 'yaml', 'size': 0},
+        {'path': '.mistaber-artifacts/qa-translation-YD-{siman}-{seif}.yaml', 'type': 'yaml', 'size': 0},
+        {'path': '.mistaber-artifacts/qa-review-YD-{siman}-{seif}.yaml', 'type': 'yaml', 'size': 0},
+        {'path': '.mistaber-artifacts/tests/scenario_q001_{siman}_{seif}.hll', 'type': 'hll', 'size': 0},
         {'path': '.mistaber-artifacts/tests/test_yd_{siman}_{seif}.py', 'type': 'python', 'size': 0},
     ],
     test_results={

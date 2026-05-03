@@ -1,0 +1,15 @@
+reference: "YD {siman}:{seif}"
+ran_at: "{iso_timestamp}"
+
+runs:
+  - question_id: "Q-{siman}-{seif}-001"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q001_{siman}_{seif}.hll"
+    world: "base"
+    command: >-
+      mistaber --ontology mistaber/ontology --format json analyze
+      .mistaber-artifacts/tests/scenario_q001_{siman}_{seif}.hll --world base
+    elapsed_ms: 0
+    atoms_path: ".mistaber-artifacts/qa-runs/q001_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q001_traces.txt"
+    selected_atoms: []
+    selected_traces: []

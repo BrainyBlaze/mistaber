@@ -1,0 +1,23 @@
+%% scenario_q{NNN}_{SIMAN}_{SEIF}.hll
+%% Encoded from question Q-{SIMAN}-{SEIF}-{NNN}.
+%% Question text: paste the natural-language question from qa-set.yaml.
+%% Expected answer: paste the natural-language expected answer from qa-set.yaml.
+%%
+%% This file contains setup facts only. Do not encode expected conclusions as
+%% facts. The engine output and derivation traces are reviewed by the user.
+
+%% === Setup facts derived from the question ===
+food(example_food).
+food_type(example_food, beheima).
+food(example_liquid).
+food_type(example_liquid, chalav).
+mixture(example_mixture).
+contains(example_mixture, example_food).
+contains(example_mixture, example_liquid).
+cooking_method_of(example_mixture, derech_bishul).
+
+%% === Output filter ===
+@show(holds/2)
+@show(asserts/2)
+@show(holds_via/3)
+@show(holds_via_rule/5)

@@ -1,0 +1,45 @@
+reference: "YD {siman}:{seif}"
+session_id: "{session_id}"
+generated_at: "{iso_timestamp}"
+approved_by: "{user}"
+approved_at: "{iso_timestamp}"
+attested_by: "{user}"
+attested_at: "{iso_timestamp}"
+
+coverage_intent:
+  topics_covered:
+    - "Describe the halachic topic covered by this exam question set."
+  decisions_covered:
+    - "ED-{siman}-{seif}-001"
+  worlds_exercised:
+    - "mechaber"
+  boundary_cases_covered:
+    - "Describe a boundary case approved by the user."
+  machloket_covered:
+    - "Describe any dispute covered by the question set."
+  safek_covered:
+    - "Describe any uncertainty case covered by the question set."
+  helper_rule_exemptions:
+    - "Describe any internal helper mechanics intentionally left to tech-health tests."
+  user_completeness_attestation: >-
+    The reviewer confirms this exam covers the halachically relevant question
+    space for this seif, including the named authorities, disputes, uncertainty
+    cases, and boundary cases discussed during encoding.
+
+questions:
+  - id: "Q-{siman}-{seif}-001"
+    category: "positive"
+    question: >-
+      Write the user-approved natural-language question here.
+    expected_answer: >-
+      Write the user-approved natural-language answer here. Do not include ASP
+      atoms, predicate names, rule identifiers, or machine assertions.
+    sources:
+      - "sa:yd:{siman}:{seif}"
+    covers_decisions:
+      - "ED-{siman}-{seif}-001"
+    covers_topics:
+      - "Describe the topic this question covers."
+    user_approved: true
+    user_edited: false
+    edit_history: []
