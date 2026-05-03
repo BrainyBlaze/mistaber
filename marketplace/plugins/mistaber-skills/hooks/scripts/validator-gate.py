@@ -92,9 +92,12 @@ def main() -> None:
     if not report_path.exists():
         _respond(
             False,
-            f"validator-gate: {report_path} missing. Invoke the encoding-validator "
-            f"subagent with phase={phase!r} BEFORE marking this checkpoint "
-            f"pending_review.",
+            f"validator-gate: {report_path} missing. Create a valid "
+            f"validation-report-{phase}.md (with YAML frontmatter declaring "
+            f"phase: {phase!r} and passed: true) before marking this checkpoint "
+            f"pending_review. The artifact may be produced by the encoding-validator "
+            f"subagent (phases that dispatch it) or written directly by the agent "
+            f"as a self-attestation (phases that own their own DoD).",
         )
 
     meta = _parse_frontmatter(report_path.read_text(encoding="utf-8"))
