@@ -533,56 +533,79 @@ def _run_lp_file(
 def _run_hll_file(
     file_path: Path, ontology_path: Path, ran_at: str, timeout: int = 30
 ) -> SessionTestResult:
-    """Run an .hll file by compiling to .lp then running via mistaber analyze."""
+    """Run an .hll file via MistaberEngine.analyze_hll() — the canonical engine path.
+
+    Phase ii.1 conservative wrapper (per spec 2026-05-03 §4.5 + F3): replaces the
+    inline compile-then-execute pipeline with a direct call to the engine method
+    introduced in Phase i (commit f3b9c62 / fe003f6). Helpers
+    `_compile_hll_to_lp`, `_parse_show_directives_hll`, `_extract_scenario_facts_hll`,
+    `_atom_matches_show`, and the HLL-fallback branch in `_explain_key_atoms`
+    remain in place this commit; deletion is a follow-up commit AFTER green tests
+    confirm no caller still needs them.
+
+    Output shape preserved: SessionTestResult.output is JSON (matching what
+    `mistaber analyze --format json` produces) followed by `--- Derivation Traces ---`
+    section. SessionTestResult fields (passed/output/duration_ms/atoms/error/ran_at)
+    unchanged.
+
+    `timeout` parameter is retained for signature compatibility; the engine method
+    is in-process and does not honor it (engine.analyze_hll has its own internal
+    xclingo subprocess timeouts via the explain layer).
+    """
+    del timeout  # Reserved for signature compatibility; engine has internal timeouts.
     try:
-        # Step 1: Compile .hll → .lp ASP string
+        from mistaber.engine.engine import MistaberEngine
+
         try:
-            compiled_lp = _compile_hll_to_lp(file_path)
+            engine = MistaberEngine(ontology_path=ontology_path, default_world="base")
+            result_dict = engine.analyze_hll(file_path, world="base")
         except Exception as e:
             return SessionTestResult(
                 passed=False,
                 output="",
                 duration_ms=0,
-                error=f"HLL compilation failed: {e}",
+                error=f"HLL execution failed: {type(e).__name__}: {e}",
                 ran_at=ran_at,
             )
 
-        # Step 2: Write compiled .lp to temp file alongside .hll
-        lp_path = file_path.with_suffix(".compiled.lp")
-        lp_path.write_text(compiled_lp, encoding="utf-8")
+        # Build the JSON block — matches what `mistaber analyze --format json`
+        # produces for the dashboard UI to consume.
+        atoms = result_dict.get("atoms", [])
+        json_payload = {
+            "world": result_dict.get("world", "base"),
+            "atoms": atoms,
+            "scenario": result_dict.get("scenario", ""),
+        }
+        output = json.dumps(json_payload, indent=2, ensure_ascii=False)
 
-        # Step 3: Run through existing .lp pipeline
-        result = _run_lp_file(lp_path, ontology_path, ran_at, timeout)
+        # Append derivation traces matching the existing
+        # `--- Derivation Traces ---` shape consumed by the dashboard UI.
+        traces = result_dict.get("explain_traces") or []
+        if traces:
+            trace_lines = ["", "", "--- Derivation Traces ---", ""]
+            for trace in traces:
+                trace_lines.append(trace.get("atom", ""))
+                tree_text = trace.get("tree_text") or ""
+                if tree_text:
+                    trace_lines.append(tree_text)
+                trace_lines.append("")
+            output = output + "\n".join(trace_lines)
 
-        # Step 4: Apply @show filtering from the .hll source
-        show_directives = _parse_show_directives_hll(file_path)
-        if show_directives and result.atoms:
-            result.atoms = [a for a in result.atoms if _atom_matches_show(a, show_directives)]
-
-        # Step 5: Append explain traces with .hll-extracted facts if needed
-        if result.passed and result.atoms:
-            scenario_facts = _extract_scenario_facts_hll(file_path)
-            if scenario_facts:
-                explain_text = _explain_key_atoms(result.atoms, ontology_path, file_path)
-                if explain_text and "Derivation Traces" not in (result.output or ""):
-                    result.output = (
-                        (result.output or "") + "\n\n--- Derivation Traces ---\n\n" + explain_text
-                    )
-
-        # Clean up temp file
-        try:
-            lp_path.unlink()
-        except Exception:
-            pass
-
-        return result
+        return SessionTestResult(
+            passed=True,
+            output=output,
+            duration_ms=float(result_dict.get("elapsed_ms", 0)),
+            atoms=atoms if atoms else None,
+            error=None,
+            ran_at=ran_at,
+        )
 
     except Exception as e:
         return SessionTestResult(
             passed=False,
             output="",
             duration_ms=0,
-            error=str(e),
+            error=f"{type(e).__name__}: {e}",
             ran_at=ran_at,
         )
 
