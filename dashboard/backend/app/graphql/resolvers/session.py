@@ -486,8 +486,13 @@ async def create_session(info: Info, name: str) -> Optional[Session]:
         session_name = name
         seif = name.replace(" ", "_").replace(":", "_")
 
-        # Create git worktree for user isolation
-        worktree_info = create_session_worktree(session_name, user.id)
+        # Create git worktree for user isolation. Pass username (not user.id)
+        # so session branches read as `session/<username>/<seif>` instead of
+        # `session/<uuid>/<seif>` — easier to identify owner at a glance on
+        # GitHub and in `git log`. Removal/restoration paths use the stored
+        # `worktree_path` from the DB, so existing UUID-based sessions
+        # continue to work unchanged.
+        worktree_info = create_session_worktree(session_name, user.username)
 
         service = SessionService(db)
         session = await service.create_session(

@@ -110,16 +110,20 @@ def _run_git_command(args: list[str], cwd: Path) -> Tuple[bool, str, str]:
 
 
 @audit_git_op("create_session_worktree")
-def create_session_worktree(session_name: str, user_id: str) -> WorktreeInfo:
+def create_session_worktree(session_name: str, user_label: str) -> WorktreeInfo:
     """Create a new git branch and worktree for a session.
 
     Args:
         session_name: Human-readable session name (e.g., "YD 87:3")
-        user_id: User ID for isolation
+        user_label: Identifier used in branch + worktree paths. Callers
+            should pass the human-readable username (not the UUID), so
+            session branches read as `session/levi/yd_87_8` rather than
+            `session/687d3b39-…/yd_87_8`. The label is sanitized to
+            git-safe characters before use.
 
     Creates:
-        - Git branch: session/{user_id}/{sanitized_name}
-        - Worktree at: .worktrees/sessions/{user_id}/{sanitized_name}/
+        - Git branch: session/{sanitized_user_label}/{sanitized_name}
+        - Worktree at: .worktrees/sessions/{sanitized_user_label}/{sanitized_name}/
 
     Returns:
         WorktreeInfo with branch name, worktree path, and status
@@ -134,11 +138,13 @@ def create_session_worktree(session_name: str, user_id: str) -> WorktreeInfo:
             error=str(e),
         )
 
-    # Sanitize session name for git branch
-    branch_name = f"session/{user_id}/{_sanitize_branch_name(session_name)}"
+    user_segment = _sanitize_branch_name(user_label)
 
-    # Worktree path under .worktrees/sessions/{user_id} directory
-    sessions_dir = repo_root / ".worktrees" / "sessions" / user_id
+    # Sanitize session name for git branch
+    branch_name = f"session/{user_segment}/{_sanitize_branch_name(session_name)}"
+
+    # Worktree path under .worktrees/sessions/{user_segment} directory
+    sessions_dir = repo_root / ".worktrees" / "sessions" / user_segment
     worktree_path = sessions_dir / _sanitize_branch_name(session_name)
 
     # Create sessions directory if needed
@@ -181,6 +187,28 @@ def create_session_worktree(session_name: str, user_id: str) -> WorktreeInfo:
         import shutil
 
         shutil.copy2(str(mcp_source), str(worktree_path / ".mcp.json"))
+
+    # Publish the new branch to origin so it's visible on GitHub from
+    # session creation. Without this, the branch only appears on the
+    # remote at commit phase (commit_and_push_worktree) or via the
+    # explicit publish_session GraphQL mutation — leading to the user-
+    # observed "session in dashboard but not in git" symptom.
+    # If the push fails (no network, no remote, branch protection),
+    # the worktree is still usable locally and the user can retry via
+    # publish_session; do not fail the creation.
+    push_ok, _, push_stderr = _run_git_command(["push", "-u", "origin", branch_name], worktree_path)
+    if not push_ok:
+        # Best-effort logging. The audit row written by @audit_git_op
+        # only captures the outermost call; this push step is internal,
+        # so its failure has to surface elsewhere. Stderr-only here so
+        # tests can still parse stdout.
+        import sys
+
+        print(
+            f"create_session_worktree: push for {branch_name} failed (worktree "
+            f"created, branch local-only): {push_stderr.strip()}",
+            file=sys.stderr,
+        )
 
     return WorktreeInfo(
         branch_name=branch_name,
