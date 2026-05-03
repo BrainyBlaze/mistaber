@@ -95,20 +95,34 @@ def test_report_json_matches_known_status_keys() -> None:
 
 
 def test_h1_accessibility_edges_extracted_from_world_modules() -> None:
-    """REGRESSION for H1: the 9 real `accessible/2` facts live in
-    individual `worlds/*.lp` modules, not only in kripke_rules.lp. A
-    narrow extractor that only scans kripke_rules.lp returns edges=0;
-    this test pins the exact set so regression is loud."""
+    """REGRESSION for H1: real `accessible/2` facts live in individual
+    `worlds/*.lp` modules, not only in kripke_rules.lp. A narrow
+    extractor that only scans kripke_rules.lp returns edges=0; this
+    test pins the exact set so regression is loud.
+
+    World additions update the expected set:
+      * 2026-04-22 (M5): peri_toar (parent: mechaber) for YD 87:4 bitul.
+      * 2026-04-23: levush (parent: rema) for YD 87:4 bitul machloket;
+        ashk_ah edge added (parent: levush) reflecting the chain
+        `ashk_ah → levush → rema`.
+
+    The transitive edge `ashk_ah → levush` is what motivates the M13
+    transitive-inherited closure (`InheritedChain` inductive +
+    `inheritedChain_holds_sound` in `lean/Mistaber/Bridge/Kripke.lean`).
+    """
     s = build_snapshot()
     edge_pairs = {(e["child"], e["parent"]) for e in s["edges"]}
     expected = {
         ("ashk_ah", "gra"),
+        ("ashk_ah", "levush"),
         ("ashk_ah", "rema"),
         ("ashk_mb", "rema"),
         ("bach", "mechaber"),
         ("gra", "base"),
+        ("levush", "rema"),
         ("mechaber", "base"),
         ("minhag_ashk_fish_dairy", "mechaber"),
+        ("peri_toar", "mechaber"),
         ("rema", "base"),
         ("sefardi_yo", "mechaber"),
     }
@@ -210,7 +224,10 @@ def test_grounded_layer_present_and_available() -> None:
     g = s["grounded"]
     assert g["available"] is True, f"grounded layer not available: {g.get('reason', '<no reason>')}"
     atoms = g["atoms"]
-    assert len(atoms["accessible"]) == 9, (
+    # Count tracks the H1 expected-set above. World additions
+    # (peri_toar, levush + the ashk_ah→levush transitive edge) bumped
+    # the count from 9 (M5 baseline) to 12.
+    assert len(atoms["accessible"]) == 12, (
         f"grounded accessible count regressed: {len(atoms['accessible'])}"
     )
     assert len(atoms["active_in_world"]) >= 200, (
