@@ -1,0 +1,18 @@
+%% Canonical test scenario for tests/engine/test_tech_health.py::TestAnalyzeHllCanonical
+%% AND tests/engine/test_analyze_hll.py.
+%% Synthetic basar-bechalav case: beheima + chalav + cooking method = d_oraita issur.
+%% Authored 2026-05-03 for the technical-health pytest suite.
+%% NOT derived from any session's QA artifacts. NOT a production seif rule file.
+
+%% Setup facts
+food(beef). food_type(beef, beheima).
+food(milk). food_type(milk, chalav).
+mixture(m1). contains(m1, beef). contains(m1, milk).
+cooking_method_of(m1, derech_bishul).
+
+%% === Output filter ===
+@show(holds/2)
+@show(asserts/2)
+@show(holds_via/3)
+@show(holds_via_rule/5)
+@show(is_beheima_chalav_mixture/1)

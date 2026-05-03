@@ -546,6 +546,170 @@ class MistaberEngine:
         explainer = XclingoExplainer(self.ontology_path)
         return explainer.explain(atom, world, additional_facts)
 
+    def analyze_hll(
+        self,
+        hll_source: Union[str, Path],
+        *,
+        world: Optional[str] = None,
+        explain_atoms: Optional[List[str]] = None,
+        explain_top_n: int = 5,
+        apply_show_filter: bool = True,
+        save_compiled: Optional[Union[str, Path]] = None,
+    ) -> Dict[str, Any]:
+        """Compile-then-execute an HLL scenario; return atoms + scenario echo + traces.
+
+        Lifts the dashboard's compile-then-execute pipeline into the engine so
+        any consumer (agent, dashboard, CI, scripts) can run an ``.hll`` scenario
+        through one canonical command. Pure orchestration over ``compile_hll``,
+        :meth:`analyze`, and :meth:`explain`; no new ASP semantics, no new
+        compiler features, no new explain logic.
+
+        The canonical CLI command equivalent is::
+
+            mistaber --ontology <ont> --format <fmt> analyze <scenario.hll> --world <W>
+
+        Args:
+            hll_source: Either raw HLL text (``str`` without an existing
+                ``.hll`` file at that path) OR a :class:`pathlib.Path` to an
+                ``.hll`` file. Detection: ``Path`` instance → read file; ``str``
+                ending in ``.hll`` and pointing at an existing file → read file;
+                otherwise → treated as raw HLL text.
+            world: Target world for :meth:`analyze`; defaults to
+                ``self.default_world``.
+            explain_atoms: Explicit atom strings to render derivation traces
+                for. If ``None``, top-N key atoms are auto-selected from the
+                solver's atoms (filtered by ``@show`` predicates if
+                ``apply_show_filter`` is True) using the priority
+                ``holds_via_rule/5`` > ``holds_via/3`` > ``asserts/2`` >
+                ``holds/2``.
+            explain_top_n: When ``explain_atoms`` is None, how many auto-selected
+                atoms to trace (default 5).
+            apply_show_filter: If True (default), restricts the returned
+                ``atoms`` list to atoms whose head predicate matches a
+                ``@show predicate/arity`` directive in the source. If False,
+                returns every atom from the solver model.
+            save_compiled: If a path is provided, write the compiled ``.lp``
+                text to that path AND set ``compiled_lp_path`` in the return
+                dict to ``str(Path(save_compiled).resolve())``. If ``None``
+                (default, F1), no sidecar file is written and
+                ``compiled_lp_path`` is ``None`` — the contract deliberately
+                avoids returning a temp path that the caller would have to
+                delete.
+
+        Returns:
+            Dict with the following keys:
+
+            - ``world`` (str): the world the scenario was analyzed in
+            - ``atoms`` (List[str]): atoms from the solver model, optionally
+              ``@show``-filtered per ``apply_show_filter``
+            - ``scenario`` (str): the compiled ASP fact text (echo)
+            - ``show_predicates`` (List[str]): ``predicate/arity`` strings
+              extracted from ``@show`` directives in the source
+            - ``explain_traces`` (List[Dict]): one entry per traced atom with
+              keys ``atom``, ``tree_text``, ``world``, ``immediate_rule``,
+              ``source_rule``, ``madrega``, ``makor``
+            - ``compiled_lp_path`` (Optional[str]): resolved path the compiled
+              LP was written to, or ``None`` (F1)
+            - ``metadata_source`` (str): ``"xclingo_output"`` when xclingo
+              produced the M14-enriched trace metadata, else ``"none"``
+            - ``elapsed_ms`` (int): wall-clock duration of the pipeline
+        """
+        import time
+
+        from mistaber.dsl.compiler import compile_hll, parse_hll
+
+        # 1. Resolve hll_source to raw HLL text.
+        if isinstance(hll_source, Path):
+            hll_text = hll_source.read_text(encoding="utf-8")
+        elif (
+            isinstance(hll_source, str)
+            and hll_source.endswith(".hll")
+            and Path(hll_source).is_file()
+        ):
+            hll_text = Path(hll_source).read_text(encoding="utf-8")
+        else:
+            hll_text = str(hll_source)
+
+        # 2. Start the pipeline timer.
+        t0 = time.monotonic()
+
+        # 3. Compile HLL → ASP fact text.
+        compiled_lp = str(compile_hll(hll_text))
+
+        # 4. Extract @show directives via the compiler's clean side channel.
+        parse_result = parse_hll(hll_text)
+        show_predicates: List[str] = [f"{sd.predicate}/{sd.arity}" for sd in parse_result.shows]
+        show_arity_map: Dict[str, Set[int]] = {}
+        for sd in parse_result.shows:
+            show_arity_map.setdefault(sd.predicate, set()).add(sd.arity)
+
+        # 5. Run the analyze pipeline against the compiled LP.
+        target_world = world or self.default_world
+        analyze_result = self.analyze(compiled_lp, world=target_world)
+        raw_atoms: List[str] = list(analyze_result.get("atoms", []))
+
+        # 6. Apply @show filter (clingo's #show is for solver output, not the
+        #    Python API which returns model.symbols(atoms=True) unfiltered).
+        if apply_show_filter and show_arity_map:
+            filtered_atoms = [a for a in raw_atoms if _atom_matches_show_arity(a, show_arity_map)]
+        else:
+            filtered_atoms = raw_atoms
+
+        # 7. Determine the atoms to trace.
+        if explain_atoms is not None:
+            target_atoms = list(explain_atoms)
+        else:
+            target_atoms = _select_top_n_atoms(filtered_atoms, explain_top_n)
+
+        # 8. Render explain trace per target atom.
+        explain_traces: List[Dict[str, Any]] = []
+        metadata_source = "none"
+        for atom in target_atoms:
+            try:
+                explain_result = self.explain(
+                    atom, world=target_world, additional_facts=compiled_lp
+                )
+            except Exception:
+                continue
+            derivation = explain_result.get("derivation") or {}
+            if explain_result.get("metadata_source") == "xclingo_output":
+                metadata_source = "xclingo_output"
+            explain_traces.append(
+                {
+                    "atom": atom,
+                    "tree_text": explain_result.get("tree", ""),
+                    "world": derivation.get("world", "") or explain_result.get("world", ""),
+                    "immediate_rule": derivation.get("immediate_rule", ""),
+                    "source_rule": derivation.get("source_rule", ""),
+                    "madrega": derivation.get("madrega", ""),
+                    "makor": list(derivation.get("makor", []) or []),
+                }
+            )
+
+        # 9. Sidecar write — F1: only when save_compiled is explicitly set.
+        compiled_lp_path: Optional[str]
+        if save_compiled is not None:
+            target_path = Path(save_compiled)
+            target_path.write_text(compiled_lp, encoding="utf-8")
+            compiled_lp_path = str(target_path.resolve())
+        else:
+            compiled_lp_path = None
+
+        # 10. Stop the timer.
+        elapsed_ms = int((time.monotonic() - t0) * 1000)
+
+        # 11. Return the structured dict per spec §4.2.
+        return {
+            "world": target_world,
+            "atoms": filtered_atoms,
+            "scenario": compiled_lp,
+            "show_predicates": show_predicates,
+            "explain_traces": explain_traces,
+            "compiled_lp_path": compiled_lp_path,
+            "metadata_source": metadata_source,
+            "elapsed_ms": elapsed_ms,
+        }
+
     def _get_completeness_checker(self) -> CompletenessChecker:
         """Get or create the completeness checker instance.
 
@@ -729,3 +893,69 @@ class MistaberEngine:
                     continue
 
         return results
+
+
+# ---------------------------------------------------------------------------
+# Module-level helpers for analyze_hll. Kept private; exposed only via the
+# public method's documented contract.
+# ---------------------------------------------------------------------------
+
+
+def _atom_matches_show_arity(atom: str, show_arity_map: Dict[str, Set[int]]) -> bool:
+    """Return True if ``atom`` matches any (predicate, arity) in the @show map.
+
+    Mirrors the dashboard resolver's filter semantics so output shape is
+    preserved when the dashboard later switches to ``analyze_hll``.
+    """
+    paren = atom.find("(")
+    if paren < 0:
+        # 0-ary atom like 'foo' matches show 'foo/0'.
+        arities = show_arity_map.get(atom)
+        return bool(arities and 0 in arities)
+    pred = atom[:paren]
+    arities = show_arity_map.get(pred)
+    if not arities:
+        return False
+    if not atom.endswith(")"):
+        return False
+    args_str = atom[paren + 1 : -1]
+    if not args_str.strip():
+        return 0 in arities
+    depth = 0
+    arg_count = 1
+    for ch in args_str:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            arg_count += 1
+    return arg_count in arities
+
+
+def _select_top_n_atoms(atoms: List[str], top_n: int) -> List[str]:
+    """Select up to ``top_n`` atoms ordered by explain-priority predicates.
+
+    Priority: ``holds_via_rule/5`` > ``holds_via/3`` > ``asserts/2`` >
+    ``holds/2`` > everything else (preserved input order within each tier).
+    """
+    if top_n <= 0:
+        return []
+    tiers: List[List[str]] = [[], [], [], [], []]
+    for atom in atoms:
+        if atom.startswith("holds_via_rule("):
+            tiers[0].append(atom)
+        elif atom.startswith("holds_via("):
+            tiers[1].append(atom)
+        elif atom.startswith("asserts("):
+            tiers[2].append(atom)
+        elif atom.startswith("holds("):
+            tiers[3].append(atom)
+        else:
+            tiers[4].append(atom)
+    ordered: List[str] = []
+    for tier in tiers:
+        ordered.extend(tier)
+        if len(ordered) >= top_n:
+            break
+    return ordered[:top_n]

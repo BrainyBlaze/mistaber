@@ -457,22 +457,67 @@ def compare(ctx: click.Context, pattern: str, worlds: Optional[str], facts: str)
     default=None,
     help="World context for analysis (default: engine's default world).",
 )
+@click.option(
+    "--explain-atom",
+    "explain_atoms",
+    multiple=True,
+    help=(
+        "Atom to render derivation trace for (HLL inputs only). Repeatable. "
+        "If unset, top-N relevant atoms are auto-selected."
+    ),
+)
+@click.option(
+    "--explain-top-n",
+    "explain_top_n",
+    default=5,
+    type=int,
+    show_default=True,
+    help="When --explain-atom is unset, how many key atoms to trace (HLL inputs only).",
+)
+@click.option(
+    "--no-show-filter",
+    "no_show_filter",
+    is_flag=True,
+    default=False,
+    help="Bypass the scenario's @show filter; return all derived atoms (HLL inputs only).",
+)
+@click.option(
+    "--save-compiled",
+    "save_compiled",
+    default=None,
+    type=click.Path(),
+    help="Write the compiled .lp sidecar to this path (HLL inputs only).",
+)
 @click.pass_context
-def analyze(ctx: click.Context, scenario: str, world: Optional[str]) -> None:
+def analyze(
+    ctx: click.Context,
+    scenario: str,
+    world: Optional[str],
+    explain_atoms: tuple,
+    explain_top_n: int,
+    no_show_filter: bool,
+    save_compiled: Optional[str],
+) -> None:
     """Analyze a scenario (push mode).
 
     SCENARIO can be either:
-    - A file path to an ASP/LP file containing the scenario
-    - Inline ASP code describing the scenario
+    - A file path to an HLL scenario (.hll) — compiled transparently
+      via the DSL pipeline, then analyzed; derivation traces are appended.
+    - A file path to an ASP/LP file (.lp) — analyzed as-is.
+    - Inline ASP code describing the scenario.
 
     The scenario facts are added to the engine and solved to determine
     all derivable conclusions.
 
     \b
     Examples:
-        mistaber analyze scenario.lp --world base
-        mistaber analyze "is_food(chicken). food_cat(chicken, basar)."
-        mistaber analyze my_case.lp -w mechaber
+        mistaber --ontology mistaber/ontology --format text analyze scenario.hll --world mechaber
+        mistaber --ontology mistaber/ontology --format json analyze scenario.lp --world base
+        mistaber --ontology mistaber/ontology analyze "is_food(chicken). food_cat(chicken, basar)."
+
+    Note: Click global options (--ontology, --format) come BEFORE the
+    'analyze' subcommand. HLL-only flags (--explain-atom, --explain-top-n,
+    --no-show-filter, --save-compiled) are ignored for .lp inputs.
 
     This is useful for "what if" analysis - given these facts, what
     conclusions can be derived according to halachic rules?
@@ -480,18 +525,36 @@ def analyze(ctx: click.Context, scenario: str, world: Optional[str]) -> None:
     cli_ctx: CLIContext = ctx.obj
     engine = cli_ctx.engine
 
-    # Determine if scenario is a file path or inline code
-    scenario_content: str
     scenario_path = Path(scenario)
+    is_existing_file = scenario_path.exists() and scenario_path.is_file()
 
-    if scenario_path.exists() and scenario_path.is_file():
-        # Read scenario from file
+    if is_existing_file and scenario_path.suffix == ".hll":
+        # Native HLL path — delegates to MistaberEngine.analyze_hll.
+        try:
+            result = engine.analyze_hll(
+                scenario_path,
+                world=world,
+                explain_atoms=list(explain_atoms) if explain_atoms else None,
+                explain_top_n=explain_top_n,
+                apply_show_filter=not no_show_filter,
+                save_compiled=save_compiled,
+            )
+        except Exception as e:
+            raise click.ClickException(f"HLL analysis failed: {e}")
+
+        if cli_ctx.format == "json":
+            _output_json(result)
+        else:
+            _output_analyze_hll_text(result, scenario_path)
+        return
+
+    # Existing .lp / inline path — preserved unchanged.
+    if is_existing_file:
         try:
             scenario_content = scenario_path.read_text(encoding="utf-8")
         except Exception as e:
             raise click.ClickException(f"Failed to read scenario file: {e}")
     else:
-        # Treat as inline scenario code
         scenario_content = scenario
 
     try:
@@ -500,6 +563,48 @@ def analyze(ctx: click.Context, scenario: str, world: Optional[str]) -> None:
 
     except Exception as e:
         raise click.ClickException(f"Analysis failed: {e}")
+
+
+def _output_analyze_hll_text(result: Dict[str, Any], scenario_path: Path) -> None:
+    """Render an analyze_hll() result dict as a dashboard [TEST]-block-shaped text.
+
+    Mirrors the dashboard resolver's text output (atoms list + scenario echo +
+    --- Derivation Traces --- block) so consumers parsing the dashboard's
+    output can also parse the CLI's output.
+    """
+    title = f"[TEST] {scenario_path.name}"
+    click.echo(title)
+    click.echo("=" * len(title))
+    click.echo(f"World: {result.get('world', '')}")
+    click.echo(f"Elapsed (ms): {result.get('elapsed_ms', 0)}")
+    click.echo(f"Metadata source: {result.get('metadata_source', 'none')}")
+    show_predicates = result.get("show_predicates") or []
+    if show_predicates:
+        click.echo("Show filter: " + ", ".join(show_predicates))
+    atoms = result.get("atoms") or []
+    click.echo(f"\nAtoms ({len(atoms)}):")
+    for atom in atoms:
+        click.echo(f"  {atom}")
+
+    scenario_text = result.get("scenario", "")
+    if scenario_text:
+        click.echo("\nScenario (compiled):")
+        for line in scenario_text.splitlines():
+            click.echo(f"  {line}")
+
+    traces = result.get("explain_traces") or []
+    if traces:
+        click.echo("\n--- Derivation Traces ---\n")
+        for trace in traces:
+            click.echo(f"Atom: {trace.get('atom', '')}")
+            tree_text = trace.get("tree_text", "")
+            if tree_text:
+                click.echo(tree_text)
+            click.echo("")
+
+    compiled_lp_path = result.get("compiled_lp_path")
+    if compiled_lp_path:
+        click.echo(f"Compiled LP written to: {compiled_lp_path}")
 
 
 # ============================================================================
