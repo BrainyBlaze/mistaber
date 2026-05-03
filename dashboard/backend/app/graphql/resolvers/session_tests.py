@@ -398,49 +398,6 @@ def _explain_key_atoms(
         return ""
 
 
-def _compile_hll_to_lp(hll_path: Path) -> str:
-    """Compile an .hll file to ASP string via the DSL compiler."""
-    from mistaber.dsl.compiler.compiler import compile_hll
-
-    source = hll_path.read_text(encoding="utf-8")
-    return str(compile_hll(source))
-
-
-def _parse_show_directives_hll(file_path: Path) -> List[Tuple[str, int]]:
-    """Parse @show(pred/arity) directives from an .hll file."""
-    try:
-        content = file_path.read_text(encoding="utf-8")
-        return [
-            (m.group(1), int(m.group(2))) for m in re.finditer(r"@show\((\w+)/(\d+)\)", content)
-        ]
-    except Exception:
-        return []
-
-
-def _extract_scenario_facts_hll(file_path: Path) -> str:
-    """Extract user-defined facts from an .hll file for use with explain().
-
-    Strips comments (%%), @show directives, and @-directives.
-    Returns only plain HLL/ASP facts.
-    """
-    try:
-        lines: List[str] = []
-        for raw in file_path.read_text(encoding="utf-8").splitlines():
-            stripped = raw.split("%%", 1)[0].strip()
-            if not stripped:
-                continue
-            if stripped.startswith("@"):
-                continue
-            if stripped.startswith("%"):
-                stripped = raw.split("%", 1)[0].strip()
-                if not stripped:
-                    continue
-            lines.append(stripped)
-        return "\n".join(lines)
-    except Exception:
-        return ""
-
-
 def _run_lp_file(
     file_path: Path, ontology_path: Path, ran_at: str, timeout: int = 30
 ) -> SessionTestResult:
@@ -535,13 +492,12 @@ def _run_hll_file(
 ) -> SessionTestResult:
     """Run an .hll file via MistaberEngine.analyze_hll() — the canonical engine path.
 
-    Phase ii.1 conservative wrapper (per spec 2026-05-03 §4.5 + F3): replaces the
-    inline compile-then-execute pipeline with a direct call to the engine method
-    introduced in Phase i (commit f3b9c62 / fe003f6). Helpers
-    `_compile_hll_to_lp`, `_parse_show_directives_hll`, `_extract_scenario_facts_hll`,
-    `_atom_matches_show`, and the HLL-fallback branch in `_explain_key_atoms`
-    remain in place this commit; deletion is a follow-up commit AFTER green tests
-    confirm no caller still needs them.
+    Phase ii.2 (per spec 2026-05-03 §4.5 + F3): wrapper-replaced in commit
+    6ccb6c2 (Phase ii.1); HLL-only helpers (_compile_hll_to_lp,
+    _parse_show_directives_hll, _extract_scenario_facts_hll) deleted in this
+    commit after green tests confirmed no caller still needed them.
+    _atom_matches_show + _explain_key_atoms are PRESERVED — the LP path
+    (_run_lp_file) still uses them for non-HLL scenarios.
 
     Output shape preserved: SessionTestResult.output is JSON (matching what
     `mistaber analyze --format json` produces) followed by `--- Derivation Traces ---`
