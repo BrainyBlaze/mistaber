@@ -1,0 +1,33 @@
+allowed_metadata_drift:
+  - cwa
+  - hebrew
+  - english
+  - derived
+  - mandatory
+  - note
+  - safe_negation
+
+allowed_compatible_duplicates:
+  - predicate: safek_policy
+    allowed_metadata_drift: []
+    reason: "World-level safek policy declarations repeat with identical signatures and metadata."
+  - predicate: minhag_region
+    allowed_metadata_drift: []
+    reason: "Regional minhag declarations repeat across authority worlds with identical signatures and metadata."
+  - predicate: policy
+    allowed_metadata_drift:
+      - cwa
+      - english
+      - note
+    reason: "Engine policy has one effective-policy declaration and one safek-facing world-policy declaration; signature is identical."
+  - predicate: bitul_threshold
+    allowed_metadata_drift:
+      - cwa
+      - english
+    reason: "Bitul threshold appears in policy and safek modules with the same signature but different ontology-layer wording."
+  - predicate: requires_shishim_bitul
+    allowed_metadata_drift:
+      - cwa
+      - hebrew
+      - english
+    reason: "Repeated in Mechaber and YD 87:7 bitul contexts with the same signature and compatible derived status."
