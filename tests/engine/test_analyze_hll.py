@@ -25,6 +25,13 @@ from click.testing import CliRunner
 
 from mistaber.cli.main import cli as cli_group
 from mistaber.engine.engine import MistaberEngine
+from mistaber.engine.external_tools import find_tool
+
+XCLINGO_AVAILABLE = find_tool("xclingo") is not None
+requires_xclingo = pytest.mark.skipif(
+    not XCLINGO_AVAILABLE,
+    reason="xclingo binary not on PATH; cannot verify metadata_source=xclingo_output",
+)
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 ONTOLOGY_PATH = PROJECT_ROOT / "mistaber" / "ontology"
@@ -178,10 +185,15 @@ class TestAnalyzeHllPipeline:
         )
         assert len(unfiltered["atoms"]) > len(filtered["atoms"])
 
+    @requires_xclingo
     def test_metadata_source_is_xclingo_output(self, hll_result: dict) -> None:
-        """M14 enrichment: traces come from xclingo's --print-models, not fallback."""
+        """M14 enrichment: traces come from xclingo's --print-models, not fallback.
+
+        Skipped when xclingo binary is not on PATH (clingo-only environments
+        return metadata_source='none' by design)."""
         assert hll_result["metadata_source"] == "xclingo_output"
 
+    @requires_xclingo
     def test_explain_traces_have_m14_metadata(self, hll_result: dict) -> None:
         """Every trace entry should carry the M14-enriched metadata fields."""
         traces = hll_result["explain_traces"]

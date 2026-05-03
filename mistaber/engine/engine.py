@@ -574,6 +574,14 @@ class MistaberEngine:
                 ``.hll`` file. Detection: ``Path`` instance → read file; ``str``
                 ending in ``.hll`` and pointing at an existing file → read file;
                 otherwise → treated as raw HLL text.
+
+                CAVEAT: a ``str`` ending in ``.hll`` that does NOT point at an
+                existing file is silently interpreted as raw HLL text. A
+                typo'd path like ``"scenarrio.hll"`` therefore parses as a
+                tiny HLL program containing the literal text and produces a
+                confusing :class:`compile_hll` parse error rather than a
+                ``FileNotFoundError``. Pass a :class:`pathlib.Path` instance
+                to ensure file-not-found surfaces as the expected exception.
             world: Target world for :meth:`analyze`; defaults to
                 ``self.default_world``.
             explain_atoms: Explicit atom strings to render derivation traces
@@ -662,6 +670,9 @@ class MistaberEngine:
             target_atoms = _select_top_n_atoms(filtered_atoms, explain_top_n)
 
         # 8. Render explain trace per target atom.
+        # If self.explain raises (xclingo crash, OS error, etc.) we surface a
+        # degraded trace entry rather than silently dropping the atom — callers
+        # need to distinguish "no derivation" from "explain crashed".
         explain_traces: List[Dict[str, Any]] = []
         metadata_source = "none"
         for atom in target_atoms:
@@ -669,7 +680,19 @@ class MistaberEngine:
                 explain_result = self.explain(
                     atom, world=target_world, additional_facts=compiled_lp
                 )
-            except Exception:
+            except Exception as e:
+                explain_traces.append(
+                    {
+                        "atom": atom,
+                        "tree_text": "",
+                        "world": target_world,
+                        "immediate_rule": "",
+                        "source_rule": "",
+                        "madrega": "",
+                        "makor": [],
+                        "error": f"{type(e).__name__}: {e}",
+                    }
+                )
                 continue
             derivation = explain_result.get("derivation") or {}
             if explain_result.get("metadata_source") == "xclingo_output":
