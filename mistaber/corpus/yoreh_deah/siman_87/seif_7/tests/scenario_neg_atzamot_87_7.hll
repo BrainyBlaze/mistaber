@@ -1,0 +1,32 @@
+% Negative atzamot test: SOLID bone (no is_hollow_bone) WITHOUT usually_has_marrow + chalav = d'rabanan ONLY
+% YD 87:7 / AH 87:29: only hollow bones (עצם חלול) enter hollow-bone reasoning.
+% A solid dry bone has no is_hollow_bone marker → is_hollow_bone_mixture does NOT fire.
+% Belei Yosef §99: lo machzikinun issura — no usually_has_marrow → no safek d'oraita.
+%
+% Expected:
+%   is_non_basar_part_chalav_mixture(m_neg_atz)  — fires (non_basar_behema_part + chalav)
+%   NOT: is_hollow_bone_mixture(m_neg_atz)   — no is_hollow_bone marker on dry_bone_item
+%   asserts(mechaber, issur(achiila, m_neg_atz, d_rabanan))
+%   NOT: is_marrow_safek_doraita(m_neg_atz)  — requires usually_has_marrow (BeleiYosef §99)
+%   NOT: asserts(mechaber, issur(achiila, m_neg_atz, d_oraita))
+%
+% Contrast with scenario_boundary_87_7.hll where is_hollow_bone + usually_has_marrow triggers safek d'oraita.
+
+food(dry_bone_item).
+food_type(dry_bone_item, non_basar_behema_part).
+food_part_type(dry_bone_item, atzamot).
+% No is_hollow_bone(dry_bone_item) — solid bone, hollow-bone reasoning does not apply
+
+food(milk_atz).
+food_type(milk_atz, chalav).
+
+mixture(m_neg_atz).
+contains(m_neg_atz, dry_bone_item).
+contains(m_neg_atz, milk_atz).
+
+@show(is_hollow_bone_mixture/1)
+@show(is_marrow_safek_doraita/1)
+@show(is_non_basar_part_chalav_mixture/1)
+@show(asserts/2)
+@show(holds/2)
+@show(holds_via/3)
