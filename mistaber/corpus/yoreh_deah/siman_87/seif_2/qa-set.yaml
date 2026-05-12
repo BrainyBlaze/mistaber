@@ -1,0 +1,348 @@
+reference: "YD 87:2"
+session_id: "35a28240-c7f5-44d8-8341-cb67d610c518"
+generated_at: "2026-05-12T19:30:00+00:00"
+approved_by: "RNekhoda"
+approved_at: "2026-05-12T19:35:00+00:00"
+attested_by: "RNekhoda"
+attested_at: "2026-05-12T19:36:00+00:00"
+
+coverage_intent:
+  topics_covered:
+    - "s1: Expansion of 'גדי' to all kosher beheima species (cow, sheep, goat)"
+    - "s2: Expansion of 'חלב אמו' to any chalav regardless of source or mother-relation"
+    - "s3: Hermeneutic principle 'דבר הכתוב בהווה' as justification"
+    - "Boundary: chaya (wild animals) excluded from d'oraita scope"
+    - "Boundary: of (poultry) excluded from d'oraita scope"
+    - "Boundary: dag (fish) excluded from d'oraita scope"
+    - "Boundary: tamei-animal milk excluded from d'oraita BB scope"
+    - "Meta-rule: 87:2 is scope-expansion only, adds no new prohibitions beyond 87:1"
+    - "Absence of machloket: universal agreement on 87:2"
+    - "Provenance chain from Torah through Gemara Chullin 113b/114a to SA"
+  decisions_covered:
+    - "ED-87-2-001"
+    - "ED-87-2-002"
+    - "ED-87-2-003"
+    - "ED-87-2-004"
+  worlds_exercised:
+    - "base"
+    - "mechaber"
+  boundary_cases_covered:
+    - "Chaya + chalav: NOT d'oraita BB (governed by 87:3 d'rabanan)"
+    - "Of + chalav: NOT d'oraita BB (governed by 87:3 d'rabanan)"
+    - "Dag + chalav: NOT d'oraita BB (separate topic in 87:3)"
+    - "Tamei-animal milk: NOT chalav for d'oraita BB purposes (Rambam MA 9:3)"
+    - "Mother-relation not required for chalav side"
+  machloket_covered:
+    - "None — SA YD 87:2 is universally accepted, no dispute documented"
+  safek_covered:
+    - "No safek cases in 87:2 — all boundaries are definitional"
+  helper_rule_exemptions:
+    - "Internal mixture-detection predicates (is_beheima_chalav_mixture, mixture_has_basar, etc.) are tested in tech-health suite, not in QA semantic exam"
+    - "World-inheritance mechanics (holds/2 derivation from asserts/2) are tested in tech-health suite"
+  user_completeness_attestation: >-
+    The reviewer (RNekhoda) confirms that these 13 questions fully cover the
+    halachically relevant question space for SA YD 87:2, including: positive cases
+    for all three beheima species (cow, sheep, goat), s2-parity (milk from
+    cross-species / non-mother source), boundary cases (chaya, of, dag, tamei milk),
+    the hermeneutic principle 'דבר הכתוב בהווה', the absence of machloket,
+    the provenance chain, and the meta-level encoding decision (scope-expansion vs.
+    new prohibition). Internal helper-rule mechanics are intentionally left to the
+    tech-health pytest suite.
+
+questions:
+  - id: "Q-87-2-001"
+    category: "positive"
+    question: >-
+      If someone cooks beef (from a cow) in milk, does SA YD 87:2 apply,
+      and what is the halachic status?
+    expected_answer: >-
+      Yes. SA 87:2 explicitly rules that the Torah term "גדי" (kid) extends to
+      the offspring of any kosher domesticated animal (beheima), including cattle.
+      Therefore, beef cooked in milk is the full d'oraita prohibition of basar
+      bechalav — identical to goat meat. 87:2 makes this explicit by listing
+      שור (ox/cow), שה (sheep), and עז (goat).
+    sources:
+      - "sa:yd:87:2"
+      - "gemara:chullin:113b:2"
+    covers_decisions:
+      - "ED-87-2-001"
+      - "ED-87-2-002"
+    covers_topics:
+      - "s1 expansion — cow as prototypical beheima case"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-2-002"
+    category: "positive"
+    question: >-
+      Does cooking lamb in milk violate the basar bechalav prohibition
+      at the d'oraita level?
+    expected_answer: >-
+      Yes. SA 87:2 lists sheep (שה) explicitly as one of the three beheima
+      species included in the Torah-level prohibition. Lamb is a kosher beheima
+      offspring, so lamb cooked in milk is a full d'oraita violation of basar
+      bechalav.
+    sources:
+      - "sa:yd:87:2"
+      - "gemara:chullin:113b:2"
+    covers_decisions:
+      - "ED-87-2-002"
+    covers_topics:
+      - "s1 expansion — sheep species"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-2-003"
+    category: "positive"
+    question: >-
+      If someone cooks a piece of beef in goat's milk — not cow's milk —
+      does the prohibition still apply?
+    expected_answer: >-
+      Yes. SA 87:2 rules that "חלב אמו" (its mother's milk) is not meant
+      literally — the mother-animal restriction and species-match restriction are
+      both waived. The prohibition requires kosher beheima chalav, but imposes no
+      further restriction on which kosher beheima the milk came from or whether it
+      is from the mother of the specific animal. Beef cooked in goat milk is
+      therefore d'oraita basar bechalav.
+    sources:
+      - "sa:yd:87:2"
+      - "gemara:chullin:114a"
+    covers_decisions:
+      - "ED-87-2-002"
+      - "ED-87-2-004"
+    covers_topics:
+      - "s2 expansion — cross-species milk"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-2-004"
+    category: "meta"
+    question: >-
+      Does SA 87:2 add any new prohibitions that did not exist under 87:1,
+      or does it only clarify the scope of 87:1's rules?
+    expected_answer: >-
+      SA 87:2 introduces no new prohibitions. It is purely a scope clarification:
+      it explains that the Torah terms "kid" and "mother's milk" cover all kosher
+      beheima categories, not only goats. The three prohibitions (cooking, eating,
+      deriving benefit) were already established in 87:1; 87:2 only widens which
+      food combinations trigger them.
+    sources:
+      - "sa:yd:87:2"
+      - "sa:yd:87:1"
+    covers_decisions:
+      - "ED-87-2-001"
+      - "ED-87-2-003"
+    covers_topics:
+      - "Meta-rule: 87:2 as scope-expansion, not new prohibition"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-2-005"
+    category: "boundary"
+    question: >-
+      If someone cooks deer meat (a kosher but wild animal — chaya) in milk,
+      is this the d'oraita prohibition of basar bechalav described in 87:1–2?
+    expected_answer: >-
+      No, not at the d'oraita level. Deer is a chaya (wild kosher animal),
+      not a beheima (domesticated animal). SA 87:2's expansion of "גדי" covers
+      only kosher beheima offspring; chaya animals fall outside this category.
+      Deer + milk is forbidden rabbinically (d'rabanan), governed by SA 87:3,
+      not by the d'oraita rule of 87:2.
+    sources:
+      - "sa:yd:87:2"
+      - "sa:yd:87:3"
+      - "mishnah:chullin:8:1"
+    covers_decisions:
+      - "ED-87-2-004"
+    covers_topics:
+      - "Boundary: chaya excluded from d'oraita BB scope"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-2-006"
+    category: "boundary"
+    question: >-
+      Is chicken cooked in milk subject to the d'oraita basar bechalav
+      prohibition of 87:1–2?
+    expected_answer: >-
+      No. Chicken is poultry (of), not a kosher beheima. The d'oraita prohibition
+      discussed in 87:1 and scoped in 87:2 applies exclusively to kosher
+      domesticated-animal meat. Chicken in milk is forbidden rabbinically
+      (d'rabanan), treated in SA 87:3.
+    sources:
+      - "sa:yd:87:2"
+      - "sa:yd:87:3"
+      - "mishnah:chullin:8:1"
+    covers_decisions:
+      - "ED-87-2-004"
+    covers_topics:
+      - "Boundary: of (poultry) excluded from d'oraita BB scope"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-2-007"
+    category: "boundary"
+    question: >-
+      Is fish cooked in milk covered by the d'oraita prohibition of 87:2?
+    expected_answer: >-
+      No. Fish (dag) is explicitly excluded from the d'oraita scope of 87:2.
+      The Mishnah Chullin 8:1 explicitly excludes fish and locusts from the basar
+      bechalav prohibition. Fish + milk is addressed separately in 87:3, where the
+      Mechaber rules it is a sakana (danger) and the Rema disagrees — but this is
+      not the d'oraita issur of 87:2.
+    sources:
+      - "sa:yd:87:2"
+      - "sa:yd:87:3"
+      - "mishnah:chullin:8:1"
+    covers_decisions:
+      - "ED-87-2-004"
+    covers_topics:
+      - "Boundary: dag (fish) excluded from d'oraita BB scope"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-2-008"
+    category: "hermeneutic"
+    question: >-
+      What hermeneutic principle does SA 87:2 cite to justify reading
+      "גדי" and "חלב אמו" non-literally?
+    expected_answer: >-
+      SA 87:2 cites "דבר הכתוב בהווה" — the principle that the Torah speaks of
+      the common case. The Torah used "kid" because that was the typical animal and
+      "mother's milk" because that was the typical milk, but the legal principle is
+      broader. This hermeneutic principle is used to support extending the d'oraita
+      prohibition to all kosher beheima and to any chalav.
+    sources:
+      - "sa:yd:87:2"
+      - "rambam:maachalot_asurot:9:3"
+    covers_decisions:
+      - "ED-87-2-001"
+    covers_topics:
+      - "Hermeneutic principle: דבר הכתוב בהווה"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-2-009"
+    category: "provenance"
+    question: >-
+      Which Talmudic source does the Shulchan Aruch rely on for expanding
+      "גדי" to include ox and sheep?
+    expected_answer: >-
+      The expansion is derived from Gemara Chullin 113b, which states that wherever
+      the Torah says "גדי" without qualification, it includes even ox (פרה) and
+      sheep/ewe (רחל). The proof is from Bereishit 27:16 — "גדיי העזים" explicitly
+      adds "of the goats," which implies that unqualified "גדי" by itself is broader.
+      This is cited in the Be'er HaGolah on SA 87:2.
+    sources:
+      - "gemara:chullin:113b:2"
+      - "sa:yd:87:2"
+    covers_decisions:
+      - "ED-87-2-001"
+    covers_topics:
+      - "Talmudic provenance for s1 expansion"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-2-010"
+    category: "machloket"
+    question: >-
+      Is there any dispute among halachic authorities about the scope expansion
+      described in SA 87:2 — i.e., does any Rishon or Acharon argue that "גדי"
+      should be taken literally?
+    expected_answer: >-
+      No. The scope expansion described in 87:2 is universally accepted — there is
+      no machloket. The hermeneutic principle "דבר הכתוב בהווה" and the Talmudic
+      derivation from Chullin 113b/114a are standard and undisputed. Even the Rema
+      adds no gloss to 87:2, reflecting complete agreement between Sefardi and
+      Ashkenazi traditions on this point.
+    sources:
+      - "sa:yd:87:2"
+      - "gemara:chullin:113b:2"
+    covers_decisions:
+      - "ED-87-2-001"
+    covers_topics:
+      - "Absence of machloket on 87:2"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-2-011"
+    category: "meta_consistency"
+    question: >-
+      If we know only that a mixture contains meat of the beheima category and milk
+      of the chalav category — without knowing the specific species — is that
+      sufficient to establish the d'oraita basar bechalav prohibition per 87:2?
+      Or is the specific species required?
+    expected_answer: >-
+      The general category is sufficient. SA 87:2 establishes that the prohibition
+      applies to anything that falls under the beheima category (kosher domesticated
+      animal) × chalav (any milk). No specific species identification is needed.
+      This is precisely the point of the expansion — the prohibition attaches to the
+      food category, not to species identity.
+    sources:
+      - "sa:yd:87:2"
+    covers_decisions:
+      - "ED-87-2-002"
+      - "ED-87-2-003"
+    covers_topics:
+      - "Category-level sufficiency for d'oraita BB"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-2-012"
+    category: "boundary"
+    question: >-
+      Does SA 87:2 apply to milk from a non-kosher (tamei) animal? Is such
+      milk considered "chalav" for the d'oraita basar bechalav prohibition?
+    expected_answer: >-
+      No. Rambam in Maachalot Asurot 9:3 explicitly limits the d'oraita BB scope
+      to kosher beheima meat × kosher beheima milk. Milk from a non-kosher (tamei)
+      animal does not count as "chalav" for this prohibition. Important: this does
+      not mean that tamei milk is permitted — it is forbidden under a different
+      prohibition (tuma/maachalot asurot). SA 87:2 draws only the boundary of the
+      basar bechalav issur-family; it does not adjudicate what other issur families
+      apply to items outside that boundary.
+    sources:
+      - "rambam:maachalot_asurot:9:3"
+      - "sa:yd:87:2"
+    covers_decisions:
+      - "ED-87-2-004"
+    covers_topics:
+      - "Boundary: tamei-animal milk excluded from d'oraita BB chalav scope"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-2-013"
+    category: "positive"
+    question: >-
+      Does the d'oraita basar bechalav prohibition require the milk to come
+      specifically from the mother of the animal whose meat is being cooked?
+    expected_answer: >-
+      No. SA 87:2 explicitly rules that "חלב אמו" (its mother's milk) is not meant
+      literally — the words "its mother's" describe only the common case. Any kosher
+      chalav triggers the prohibition regardless of whether it comes from the actual
+      mother animal, from the same species, or from any other kosher beheima source.
+      The mother–offspring relationship is completely irrelevant under d'oraita law.
+      This directly follows from the principle "דבר הכתוב בהווה."
+    sources:
+      - "sa:yd:87:2"
+      - "gemara:chullin:114a"
+    covers_decisions:
+      - "ED-87-2-002"
+      - "ED-87-2-004"
+    covers_topics:
+      - "s2: mother-relation not required for chalav"
+    user_approved: true
+    user_edited: false
+    edit_history: []

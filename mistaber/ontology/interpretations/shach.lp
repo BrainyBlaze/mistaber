@@ -16,7 +16,6 @@ makor(interpretation(shach, r_of_rema_marit_exempt), sa("yd:100:6")).
 annotation(shach, r_of_rema_marit_exempt, disputes_rema_of_beheima_scope).
 annotation(shach, r_of_rema_marit_exempt, cites_sa_yd_100_6).
 dispute(shach, rema, of_beheima_marit_ayin_scope).
-asserts(shach, issur(bishul, M, d_rabanan)) :- is_of_chalav_mixture(M), not is_isha_chalav_mixture(M).
 #show adds_condition/3.
 #show removes_condition/3.
 #show annotation/3.

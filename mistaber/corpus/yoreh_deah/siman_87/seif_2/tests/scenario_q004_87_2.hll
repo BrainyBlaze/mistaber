@@ -1,0 +1,18 @@
+%% scenario_q004_87_2.hll
+%% Q-87-2-004: Does 87:2 add new prohibitions, or only clarify 87:1 scope?
+%% Setup shows both the d'oraita issur (from 87:1 rules) and the 87:2 scope metadata.
+%% Expected: issur comes from 87:1 rules; 87:2 metadata (scope_expansion_source,
+%% hermeneutic_principle_applied) visible alongside but adds no new asserts().
+
+food(beheima_meat).
+food_type(beheima_meat, beheima).
+food(chalav_item).
+food_type(chalav_item, chalav).
+mixture(m1).
+contains(m1, beheima_meat).
+contains(m1, chalav_item).
+
+@show(asserts/2)
+@show(is_beheima_chalav_mixture/1)
+@show(scope_expansion_source/2)
+@show(hermeneutic_principle_applied/2)

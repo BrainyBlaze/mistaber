@@ -1,0 +1,16 @@
+%% scenario_q013_87_2.hll
+%% Q-87-2-013: Is mother-relation required for d'oraita BB?
+%% Scenario: beheima meat + chalav from an unrelated source animal.
+%% Expected: No — mother-relation is irrelevant per 87:2. Full d'oraita applies.
+
+food(beef_meat).
+food_type(beef_meat, beheima).
+food(unrelated_chalav).
+food_type(unrelated_chalav, chalav).
+mixture(m1).
+contains(m1, beef_meat).
+contains(m1, unrelated_chalav).
+
+@show(is_beheima_chalav_mixture/1)
+@show(basar_chalav_madrega/2)
+@show(chalav_source_unrestricted/1)

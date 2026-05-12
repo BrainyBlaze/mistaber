@@ -1,0 +1,15 @@
+%% scenario_q011_87_2.hll
+%% Q-87-2-011: Is the beheima category alone (without species info) sufficient for d'oraita BB?
+%% Expected: Yes — category-level food_type(X, beheima) + food_type(Y, chalav) is enough.
+
+food(basar_item).
+food_type(basar_item, beheima).
+food(chalav_item).
+food_type(chalav_item, chalav).
+mixture(m1).
+contains(m1, basar_item).
+contains(m1, chalav_item).
+
+@show(is_beheima_chalav_mixture/1)
+@show(basar_chalav_madrega/2)
+@show(bb_d_oraita_basar_scope/1)

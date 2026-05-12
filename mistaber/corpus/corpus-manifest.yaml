@@ -10,7 +10,7 @@
 # - Encoding date
 
 version: "1.0"
-last_updated: "2026-05-03"
+last_updated: "2026-05-12"
 
 encoded_seifim:
   yd_87:
@@ -80,28 +80,43 @@ encoded_seifim:
         worlds:
           - base
         validation_status: passed
-        tests_passed: 15
-        tests_total: 15
+        tests_passed: 32
+        tests_total: 32
         encoded_date: "2026-04-14"
-        session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+        status: encoded
+        completion_date: "2026-05-12"
+        review_date: "2026-05-12"
+        reviewer: "RNekhoda"
+        session_id: "35a28240-c7f5-44d8-8341-cb67d610c518"
+        prior_encoding_session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+        artifact_path: "mistaber/corpus/yoreh_deah/siman_87/seif_2/"
+        encoding_fix: "shach.hll orphan asserts(shach, issur(bishul, M, d_rabanan)) removed; Shach/Rema mara'it ayin dispute correctly encoded in interpretation layer via removes_condition/dispute predicates"
         key_rulings:
           - "'גדי' expands to any kosher beheima (cow, sheep, goat)"
           - "'חלב אמו' expands to any chalav (no species-match / no mother-relation)"
           - "Justified by 'דבר הכתוב בהווה' — the verse speaks of the common case"
           - "chaya/of/dag are OUTSIDE d_oraita BB scope (→ 87:3 d_rabanan regime)"
+          - "Tamei milk excluded from chalav for BB d_oraita (separate ma'achalot asurot issur)"
         machloket: []
+        semantic_role: "metadata-only; no new asserts() atoms. base.hll absorbs the scope widening; seif_2.hll provides auditable provenance and scope declarations"
         encoding_decisions:
           total: 4
           definitive: 4
           probable: 0
           debatable: 0
-        semantic_role: "metadata-only (Option A per Phase 3 review); base.hll absorbs the widening, seif_2 provides auditable provenance and scope declarations"
+          ids: [ED-87-2-001, ED-87-2-002, ED-87-2-003, ED-87-2-004]
         artifacts:
           - "mistaber/corpus/yoreh_deah/siman_87/seif_2/corpus-report.md"
           - "mistaber/corpus/yoreh_deah/siman_87/seif_2/encoding-report.md"
           - "mistaber/corpus/yoreh_deah/siman_87/seif_2/validation-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_2/validation-report-review.md"
           - "mistaber/corpus/yoreh_deah/siman_87/seif_2/review-package.md"
           - "mistaber/corpus/yoreh_deah/siman_87/seif_2/encoding-decisions.yaml"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_2/qa-set.yaml"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_2/qa-translation.yaml"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_2/tests/test_yd_87_2.py"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_2/tests/scenario_q001_87_2.hll"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_2/tests/scenario_q013_87_2.hll"
       seif_3:
         file: "yd_87/seif_3.lp"
         base_file: "yd_87/base.lp"

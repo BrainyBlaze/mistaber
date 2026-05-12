@@ -1,0 +1,15 @@
+%% scenario_q003_87_2.hll
+%% Q-87-2-003: beef cooked in goat's milk (cross-species, s2 parity).
+%% Expected: Yes — SA 87:2 says milk source doesn't matter. d'oraita BB applies.
+
+food(beef).
+food_type(beef, beheima).
+food(goat_milk).
+food_type(goat_milk, chalav).
+mixture(m1).
+contains(m1, beef).
+contains(m1, goat_milk).
+
+@show(is_beheima_chalav_mixture/1)
+@show(basar_chalav_madrega/2)
+@show(chalav_source_unrestricted/1)

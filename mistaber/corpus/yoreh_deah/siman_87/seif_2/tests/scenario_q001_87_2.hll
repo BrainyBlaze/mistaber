@@ -1,0 +1,14 @@
+%% scenario_q001_87_2.hll
+%% Q-87-2-001: If someone cooks beef (from a cow) in milk, does SA YD 87:2 apply?
+%% Expected: Yes — beef+milk is full d'oraita basar bechalav in mechaber world.
+
+food(cow_beef).
+food_type(cow_beef, beheima).
+food(cow_milk).
+food_type(cow_milk, chalav).
+mixture(m1).
+contains(m1, cow_beef).
+contains(m1, cow_milk).
+
+@show(is_beheima_chalav_mixture/1)
+@show(basar_chalav_madrega/2)
