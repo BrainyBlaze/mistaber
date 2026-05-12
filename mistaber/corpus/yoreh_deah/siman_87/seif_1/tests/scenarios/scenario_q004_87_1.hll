@@ -1,0 +1,16 @@
+% Q-87-1-004: Boundary — sheria (soaking), no heat → d'rabanan bishul+achiila, mutar hanaah
+% Question: Мясо коровы вымочили в коровьем молоке (шерия) без нагрева.
+
+food(beef).
+food_type(beef, beheima).
+food(milk).
+food_type(milk, chalav).
+mixture(m1).
+contains(m1, beef).
+contains(m1, milk).
+cooking_method_of(m1, sheria).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_not_derech_bishul/1)
+@show(bb_derabanan_method/1)

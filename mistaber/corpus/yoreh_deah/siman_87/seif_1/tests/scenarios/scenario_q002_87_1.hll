@@ -1,0 +1,14 @@
+% Q-87-1-002: Positive — sheep+milk on fire → d'oraita (beheima includes sheep)
+food(lamb).
+food_type(lamb, beheima).
+food(sheep_milk).
+food_type(sheep_milk, chalav).
+mixture(m1).
+contains(m1, lamb).
+contains(m1, sheep_milk).
+cooking_method_of(m1, derech_bishul).
+
+@show(holds/2)
+@show(is_beheima_chalav_mixture/1)
+@show(is_derech_bishul/1)
+@show(bb_doraita/1)

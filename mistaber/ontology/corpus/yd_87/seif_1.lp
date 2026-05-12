@@ -3,7 +3,7 @@
 % Regenerate: python -m mistaber.dsl.build
 
 % World: base
-% Rule IDs: r_bb_beheima_sheria_achiila, r_bb_beheima_sheria_bishul, r_bb_beheima_sheria_hanaah
+% Rule IDs: r_bb_beheima_sheria_achiila, r_bb_beheima_sheria_bishul, r_bb_derabanan_hanaah_mutar
 
 % Encoding note: ED-87-1-002: Cooking method included as feature - SA explicitly distinguishes derech bishul (d'oraita) from other methods (d'rabanan)
 
@@ -12,6 +12,8 @@
 % Encoding note: ED-87-1-003: Two-level classification - d'oraita for derech_bishul, d'rabanan for other methods. This is the central teaching of seif 1.
 
 % Encoding note: ED-87-1-001: Triple prohibition modeled as three separate rules, each with own Torah source chain. D'rabanan variant mirrors d'oraita structure.
+
+% Encoding note: ED-87-1-003: Shach sk2 explicitly rules that non-d'oraita basar bechalav is mutar b'hanaah, citing Mechaber seif 3, Tur, Rambam. Issur hanaah at d'rabanan level was REMOVED -- both Mechaber and Rema agree on heter hanaah for non-cooking methods.
 
 rule(r_bb_beheima_sheria_achiila).
 scope(r_bb_beheima_sheria_achiila, base).
@@ -23,10 +25,14 @@ scope(r_bb_beheima_sheria_bishul, base).
 makor(r_bb_beheima_sheria_bishul, sa("yd:87:1")).
 madrega(r_bb_beheima_sheria_bishul, d_rabanan).
 
-rule(r_bb_beheima_sheria_hanaah).
-scope(r_bb_beheima_sheria_hanaah, base).
-makor(r_bb_beheima_sheria_hanaah, sa("yd:87:1")).
-madrega(r_bb_beheima_sheria_hanaah, d_rabanan).
+rule(r_bb_derabanan_hanaah_mutar).
+scope(r_bb_derabanan_hanaah_mutar, base).
+makor(r_bb_derabanan_hanaah_mutar, sa("yd:87:3")).
+makor(r_bb_derabanan_hanaah_mutar, rema("yd:87:1")).
+makor(r_bb_derabanan_hanaah_mutar, shach("yd:87:1:2")).
+makor(r_bb_derabanan_hanaah_mutar, tur("yd:87")).
+makor(r_bb_derabanan_hanaah_mutar, gra("yd:87:1:1")).
+makor(r_bb_derabanan_hanaah_mutar, gemara("pesachim:44b")).
 
 makor(r_bb_beheima_sheria_achiila, gemara("chullin:115b")).
 makor(r_bb_beheima_sheria_achiila, gemara("kiddushin:57b")).
@@ -70,12 +76,12 @@ asserts_rule(base, issur(achiila, M, d_rabanan), r_bb_beheima_sheria_achiila) :-
 %!trace_rule {"r_bb_beheima_sheria_bishul: asserts derived"}
 asserts(base, issur(bishul, M, d_rabanan)) :- bb_derabanan_method(M).
 asserts_rule(base, issur(bishul, M, d_rabanan), r_bb_beheima_sheria_bishul) :- bb_derabanan_method(M).
-%!trace_rule {"r_bb_beheima_sheria_hanaah: asserts derived"}
-asserts(base, issur(hanaah, M, d_rabanan)) :- bb_derabanan_method(M).
-asserts_rule(base, issur(hanaah, M, d_rabanan), r_bb_beheima_sheria_hanaah) :- bb_derabanan_method(M).
-%!trace_rule {"r_bb_beheima_sheria_hanaah: asserts derived"}
+%!trace_rule {"r_bb_derabanan_hanaah_mutar: asserts derived"}
+asserts(mechaber, heter(hanaah, M)) :- bb_derabanan_method(M).
+asserts_rule(mechaber, heter(hanaah, M), r_bb_derabanan_hanaah_mutar) :- bb_derabanan_method(M).
+%!trace_rule {"r_bb_derabanan_hanaah_mutar: asserts derived"}
 asserts(rema, heter(hanaah, M)) :- bb_derabanan_method(M).
-asserts_rule(rema, heter(hanaah, M), r_bb_beheima_sheria_hanaah) :- bb_derabanan_method(M).
+asserts_rule(rema, heter(hanaah, M), r_bb_derabanan_hanaah_mutar) :- bb_derabanan_method(M).
 #show is_derech_bishul/1.
 #show is_not_derech_bishul/1.
 #show bb_doraita/1.

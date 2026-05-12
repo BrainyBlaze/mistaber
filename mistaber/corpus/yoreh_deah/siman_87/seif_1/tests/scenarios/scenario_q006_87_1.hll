@@ -1,0 +1,14 @@
+% Q-87-1-006: Default case — no method specified → defaults to derech bishul → d'oraita
+food(beef).
+food_type(beef, beheima).
+food(milk).
+food_type(milk, chalav).
+mixture(m1).
+contains(m1, beef).
+contains(m1, milk).
+% No cooking_method_of — CWA default derech_bishul applies
+
+@show(holds/2)
+@show(is_derech_bishul/1)
+@show(has_cooking_method/1)
+@show(bb_doraita/1)
