@@ -8,7 +8,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+def _find_project_root() -> Path:
+    for p in Path(__file__).resolve().parents:
+        if (p / "pyproject.toml").exists():
+            return p
+    raise FileNotFoundError("Could not find project root (no pyproject.toml found)")
+
+
+PROJECT_ROOT = _find_project_root()
 SOURCE_HLL = PROJECT_ROOT / "mistaber" / "dsl" / "corpus" / "yd_87" / "seif_1.hll"
 COMPILED_LP = PROJECT_ROOT / "mistaber" / "ontology" / "corpus" / "yd_87" / "seif_1.lp"
 
