@@ -59,6 +59,15 @@ is_not_derech_bishul(M) :-
     cooking_method_of(M, sheria),
     not cooking_method_of(M, derech_bishul).
 
+% KAVUSH (pickling/soaking in liquid):
+% Excluded from derech bishul by Shach sk1 and GRA sk1 (both cite Pesachim 44b).
+% GRA sk1 (YD 87:1:1) and Pri Megadim (Mishbetzot Zahav 87:1) reference Pesachim 44b
+% ("kavush k'mevushal") to explain the d'rabanan issur basis: kavush is not full
+% mevushal (cooking) but has a quasi-cooking effect warranting d'rabanan treatment.
+% Hanaah: accepted halacha (Mechaber seif 3, Rema, Taz sk1) is mutar b'hanaah.
+% MACHLOKET NOTE: Maharshal (Rashal) holds kavush is ASSUR b'hanaah — cited in Taz
+% sk1 who rejects this stringency. Maharshal position not accepted l'halacha.
+% See also: encoding-decisions.yaml ED-87-1-004 (boundary_case update).
 is_not_derech_bishul(M) :-
     mixture(M),
     cooking_method_of(M, kavush),
@@ -106,11 +115,9 @@ asserts(base, issur(achiila, M, d_rabanan)) :-
 asserts(base, issur(bishul, M, d_rabanan)) :-
     bb_derabanan_method(M).
 
-@rule(r_bb_beheima_sheria_hanaah)
-@makor([sa("yd:87:1")])
-@madrega(d_rabanan)
-asserts(base, issur(hanaah, M, d_rabanan)) :-
-    bb_derabanan_method(M).
+@encoding_note("ED-87-1-003: Shach sk2 explicitly rules that non-d'oraita basar bechalav is mutar b'hanaah, citing Mechaber seif 3, Tur, Rambam. Issur hanaah at d'rabanan level was REMOVED — both Mechaber and Rema agree on heter hanaah for non-cooking methods.")
+% r_bb_beheima_sheria_hanaah removed: Shach sk2 rules that hanaah is MUTAR for non-d'oraita b'b.
+% See r_bb_derabanan_hanaah_mutar below.
 
 % ============================================================================
 % EXTENDED MAKOR CHAINS (Seif 1 derivation)
@@ -172,11 +179,25 @@ makor(r_rema_bb_hanaah_non_doraita, tur("yd:87:1")).
 makor(r_rema_bb_hanaah_non_doraita, aruch("klal:30")).
 
 % ============================================================================
-% REMA GLOSS: Non-cooking beheima+chalav is mutar b'hanaah
+% HETER HANAAH: Non-cooking beheima+chalav — both Mechaber and Rema agree
 % ============================================================================
-% Rema (YD 87:1): any B"B not d'oraita is mutar b'hanaah.
-% rema.hll covers chaya/of via basar_chalav_madrega(M, d_rabanan).
-% This rule extends it to beheima+chalav created via non-cooking methods.
+% Shach sk2 (YD 87:1:2): «כל בשר בחלב שאינו אסור מן התורה מותר בהנאה»
+% Sources cited by Shach: Tur, Rambam, Mechaber seif 3, Sefer HaChinuch.
+% The SA seif 1 «מדרבנן אסור בכל ענין» means «in all combination METHODS»,
+% not «all prohibition types». Hanaah is mutar — consensus of all authorities.
+% basar_chalav_madrega covers chaya/of but NOT bb_derabanan_method (seif 1),
+% so mechaber and rema are asserted explicitly here.
+
+% Hanaah ruling for non-d'oraita b'b (sheria, kavush, maliach):
+% Accepted halacha: mutar b'hanaah (Mechaber seif 3, Rema, Shach sk2, Taz sk1).
+% DISSENT: Maharshal (Rashal) is assur b'hanaah even for kavush — Taz sk1 rejects
+% this stringency and rules with the Rishonim. Maharshal not encoded as separate
+% world rule; flagged here as minority position. Source: Pesachim 44b (kavush basis),
+% GRA sk1 (YD 87:1:1), Pri Megadim Mishbetzot Zahav 87:1.
+@rule(r_bb_derabanan_hanaah_mutar)
+@makor([sa("yd:87:3"), rema("yd:87:1"), shach("yd:87:1:2"), tur("yd:87"), gra("yd:87:1:1"), gemara("pesachim:44b")])
+asserts(mechaber, heter(hanaah, M)) :-
+    bb_derabanan_method(M).
 
 asserts(rema, heter(hanaah, M)) :-
     bb_derabanan_method(M).

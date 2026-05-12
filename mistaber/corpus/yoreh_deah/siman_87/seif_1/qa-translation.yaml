@@ -1,0 +1,155 @@
+reference: "YD 87:1"
+session_id: "dbffdaff-1b14-414a-aa46-2e03b1974170"
+generated_at: "2026-05-10T00:00:00Z"
+
+translations:
+  - question_id: "Q-87-1-001"
+    engine_answer_natural: >-
+      Для смеси m1 (говядина + молоко, дерех бишул по умолчанию) в мире
+      mechaber движок выводит три отдельных д'орайта запрета:
+      holds(issur(achiila,m1,d_oraita),mechaber),
+      holds(issur(bishul,m1,d_oraita),mechaber),
+      holds(issur(hanaah,m1,d_oraita),mechaber).
+      Деривационные трейсы указывают на правила r_bb_beheima_achiila,
+      r_bb_beheima_bishul, r_bb_beheima_hanaah с makor SA YD 87:1.
+    grounded_in_atoms:
+      - "holds(issur(achiila,m1,d_oraita),mechaber)"
+      - "holds(issur(bishul,m1,d_oraita),mechaber)"
+      - "holds(issur(hanaah,m1,d_oraita),mechaber)"
+      - "is_beheima_chalav_mixture(m1)"
+      - "is_derech_bishul(m1)"
+    grounded_in_traces:
+      - "r_bb_beheima_achiila / d_oraita / SA YD 87:1"
+      - "r_bb_beheima_bishul / d_oraita / SA YD 87:1"
+      - "r_bb_beheima_hanaah / d_oraita / SA YD 87:1"
+    matches_expected: true
+
+  - question_id: "Q-87-1-002"
+    engine_answer_natural: >-
+      Для смеси m1 (ягнёнок + овечье молоко, дерех бишул) в mechaber:
+      три д'орайта запрета — аналогично Q001. Ягнёнок корректно классифицирован
+      как beheima через food_type(lamb, beheima), что активирует
+      is_beheima_chalav_mixture(m1).
+    grounded_in_atoms:
+      - "holds(issur(achiila,m1,d_oraita),mechaber)"
+      - "holds(issur(bishul,m1,d_oraita),mechaber)"
+      - "holds(issur(hanaah,m1,d_oraita),mechaber)"
+      - "is_beheima_chalav_mixture(m1)"
+    grounded_in_traces:
+      - "r_bb_beheima_achiila / d_oraita"
+    matches_expected: true
+
+  - question_id: "Q-87-1-003"
+    engine_answer_natural: >-
+      asserts(mechaber, issur(achiila/bishul/hanaah, m1, d_oraita)) —
+      все три правила присутствуют как независимые asserts(), каждое
+      с собственным makor-ом на Torah через цепочку SA → Gemara → Torah.
+    grounded_in_atoms:
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
+      - "asserts(mechaber,issur(bishul,m1,d_oraita))"
+      - "asserts(mechaber,issur(hanaah,m1,d_oraita))"
+    grounded_in_traces:
+      - "r_bb_beheima_achiila, r_bb_beheima_bishul, r_bb_beheima_hanaah"
+    matches_expected: true
+
+  - question_id: "Q-87-1-004"
+    engine_answer_natural: >-
+      Для шерия (cooking_method_of(m1,sheria)): is_not_derech_bishul(m1),
+      bb_derabanan_method(m1). В mechaber:
+      holds(issur(achiila,m1,d_rabanan),mechaber),
+      holds(issur(bishul,m1,d_rabanan),mechaber),
+      holds(heter(hanaah,m1),mechaber) — от правила r_bb_derabanan_hanaah_mutar
+      (makor: SA 87:3, Rema 87:1, Shach sk2, Tur YD 87).
+      Нет issur(hanaah) в mechaber.
+    grounded_in_atoms:
+      - "holds(issur(achiila,m1,d_rabanan),mechaber)"
+      - "holds(issur(bishul,m1,d_rabanan),mechaber)"
+      - "holds(heter(hanaah,m1),mechaber)"
+      - "holds(heter(hanaah,m1),rema)"
+      - "bb_derabanan_method(m1)"
+    grounded_in_traces:
+      - "r_bb_derabanan_hanaah_mutar / Shach sk2 / SA 87:3 / Rema 87:1"
+      - "r_bb_beheima_sheria_achiila / d_rabanan / SA 87:1"
+    matches_expected: true
+
+  - question_id: "Q-87-1-005"
+    engine_answer_natural: >-
+      Аналогично Q004, метод maliach: is_not_derech_bishul(m1),
+      bb_derabanan_method(m1). Д'рабанан по аchiila/bishul, heter hanaah
+      в mechaber и rema.
+    grounded_in_atoms:
+      - "holds(issur(achiila,m1,d_rabanan),mechaber)"
+      - "holds(issur(bishul,m1,d_rabanan),mechaber)"
+      - "holds(heter(hanaah,m1),mechaber)"
+      - "is_not_derech_bishul(m1)"
+    grounded_in_traces:
+      - "r_bb_derabanan_hanaah_mutar / Shach sk2"
+    matches_expected: true
+
+  - question_id: "Q-87-1-006"
+    engine_answer_natural: >-
+      Без явного cooking_method_of: has_cooking_method(m1) отсутствует,
+      дефолтное правило is_derech_bishul срабатывает через NAF.
+      Результат: holds(issur(...,d_oraita),mechaber) — три д'орайта запрета.
+    grounded_in_atoms:
+      - "holds(issur(achiila,m1,d_oraita),mechaber)"
+      - "holds(issur(bishul,m1,d_oraita),mechaber)"
+      - "holds(issur(hanaah,m1,d_oraita),mechaber)"
+      - "is_derech_bishul(m1)"
+    grounded_in_traces:
+      - "default is_derech_bishul via NAF over has_cooking_method"
+    matches_expected: true
+
+  - question_id: "Q-87-1-007"
+    engine_answer_natural: >-
+      Без молочного компонента: mixture_has_chalav(m1) отсутствует,
+      is_beheima_chalav_mixture(m1) не выводится. Ни одного
+      holds(issur(...),mechaber) для m1. Только 28 фоновых атомов.
+    grounded_in_atoms: []
+    grounded_in_traces: []
+    matches_expected: true
+
+  - question_id: "Q-87-1-008"
+    engine_answer_natural: >-
+      asserts(mechaber, issur(achiila/bishul/hanaah, m1, d_oraita)) и
+      asserts(rema, issur(achiila/bishul/hanaah, m1, d_oraita)) —
+      оба мира независимо утверждают все три д'орайта запрета.
+      Нет machloket атомов для m1.
+    grounded_in_atoms:
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
+      - "asserts(rema,issur(achiila,m1,d_oraita))"
+      - "asserts(mechaber,issur(hanaah,m1,d_oraita))"
+      - "asserts(rema,issur(hanaah,m1,d_oraita))"
+    grounded_in_traces:
+      - "r_bb_beheima_achiila (mechaber), r_rema_bb_beheima_achiila (rema)"
+    matches_expected: true
+
+  - question_id: "Q-87-1-009"
+    engine_answer_natural: >-
+      Для kavush: is_not_derech_bishul(m1), bb_derabanan_method(m1).
+      Д'рабанан по аchiila/bishul, heter hanaah в mechaber и rema.
+      Наблюдение: holds(issur(achiila,m1,d_oraita),gra) присутствует —
+      GRA endorses d'oraita для beheima+chalav вне зависимости от метода.
+      Не блокирует валидацию сейф 1 (вопрос GRA-кодировки).
+    grounded_in_atoms:
+      - "holds(issur(achiila,m1,d_rabanan),mechaber)"
+      - "holds(issur(bishul,m1,d_rabanan),mechaber)"
+      - "holds(heter(hanaah,m1),mechaber)"
+      - "holds(heter(hanaah,m1),rema)"
+      - "is_not_derech_bishul(m1)"
+    grounded_in_traces:
+      - "r_bb_derabanan_hanaah_mutar / Shach sk2"
+    matches_expected: true
+
+  - question_id: "Q-87-1-010"
+    engine_answer_natural: >-
+      Сафек о методе: без cooking_method_of → дефолт is_derech_bishul
+      через NAF. Результат идентичен Q006: три д'орайта запрета в mechaber.
+    grounded_in_atoms:
+      - "holds(issur(achiila,m1,d_oraita),mechaber)"
+      - "holds(issur(bishul,m1,d_oraita),mechaber)"
+      - "holds(issur(hanaah,m1,d_oraita),mechaber)"
+      - "is_derech_bishul(m1)"
+    grounded_in_traces:
+      - "default is_derech_bishul via NAF"
+    matches_expected: true

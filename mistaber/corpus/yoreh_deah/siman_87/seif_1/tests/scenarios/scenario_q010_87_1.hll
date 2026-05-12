@@ -1,0 +1,15 @@
+% Q-87-1-010: Safek — unknown method → CWA default derech bishul → d'oraita
+% Same as Q006 — no cooking_method_of specified (the safek scenario)
+food(beef).
+food_type(beef, beheima).
+food(milk).
+food_type(milk, chalav).
+mixture(m1).
+contains(m1, beef).
+contains(m1, milk).
+% No cooking method specified — models the safek case
+
+@show(holds/2)
+@show(is_derech_bishul/1)
+@show(has_cooking_method/1)
+@show(bb_doraita/1)

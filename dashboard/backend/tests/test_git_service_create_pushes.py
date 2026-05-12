@@ -16,14 +16,15 @@ def test_create_session_worktree_pushes_new_branch(tmp_path):
     immediately after session creation."""
     with patch("app.services.git_service._find_repo_root", return_value=tmp_path):
         with patch("app.services.git_service._run_git_command") as mock_git:
-            # Sequence: rev-parse --verify (branch missing) → worktree add → push
-            mock_git.side_effect = [
-                (False, "", "fatal: not a valid ref"),  # rev-parse: branch missing
-                (True, "", ""),  # worktree add -b
-                (True, "", ""),  # push -u origin
-            ]
+            with patch("shutil.copy2"):
+                # Sequence: rev-parse --verify (branch missing) → worktree add → push
+                mock_git.side_effect = [
+                    (False, "", "fatal: not a valid ref"),  # rev-parse: branch missing
+                    (True, "", ""),  # worktree add -b
+                    (True, "", ""),  # push -u origin
+                ]
 
-            result = create_session_worktree("YD 87:3", "user123")
+                result = create_session_worktree("YD 87:3", "user123")
 
             assert result.success is True
             assert result.branch_name == "session/user123/YD_87_3"
@@ -44,13 +45,14 @@ def test_create_session_worktree_succeeds_when_push_fails(tmp_path):
     publish_session can retry the push later."""
     with patch("app.services.git_service._find_repo_root", return_value=tmp_path):
         with patch("app.services.git_service._run_git_command") as mock_git:
-            mock_git.side_effect = [
-                (False, "", "fatal: not a valid ref"),  # rev-parse: branch missing
-                (True, "", ""),  # worktree add -b
-                (False, "", "fatal: unable to access remote"),  # push fails
-            ]
+            with patch("shutil.copy2"):
+                mock_git.side_effect = [
+                    (False, "", "fatal: not a valid ref"),  # rev-parse: branch missing
+                    (True, "", ""),  # worktree add -b
+                    (False, "", "fatal: unable to access remote"),  # push fails
+                ]
 
-            result = create_session_worktree("YD 87:3", "user123")
+                result = create_session_worktree("YD 87:3", "user123")
 
             # Worktree creation still reports success; user can retry push
             # via publish_session. The push failure is logged to stderr.

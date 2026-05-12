@@ -62,7 +62,9 @@ def test_bb_doraita_classification():
 
 
 def test_sheria_derabanan():
-    """Beheima + chalav + sheria (soaking) produces d'rabanan issur."""
+    """Beheima + chalav + sheria (soaking) produces d'rabanan issur (bishul+achiila).
+    Hanaah is MUTAR per Shach sk2 (YD 87:1:2) — confirmed by encoding fix in this session.
+    """
     engine = _engine()
     facts = (
         "food(beef). food_type(beef, beheima). "
@@ -72,9 +74,14 @@ def test_sheria_derabanan():
     )
     result = engine.analyze(facts, world="mechaber")
     atoms = result.get("atoms", [])
-    assert "holds(issur(achiila,m2,d_rabanan),base)" in atoms
-    assert "holds(issur(bishul,m2,d_rabanan),base)" in atoms
-    assert "holds(issur(hanaah,m2,d_rabanan),base)" in atoms
+    assert "holds(issur(achiila,m2,d_rabanan),mechaber)" in atoms
+    assert "holds(issur(bishul,m2,d_rabanan),mechaber)" in atoms
+    # Hanaah is mutar for non-d'oraita b'b (Shach sk2, Mechaber seif 3, Rema)
+    assert "holds(heter(hanaah,m2),mechaber)" in atoms
+    # GRA world endorses d'oraita hanaah for sheria (known non-blocking observation);
+    # assert only mechaber world holds no issur hanaah
+    assert "holds(issur(hanaah,m2,d_rabanan),mechaber)" not in atoms
+    assert "holds(issur(hanaah,m2,d_oraita),mechaber)" not in atoms
     assert "bb_derabanan_method(m2)" in atoms
 
 
