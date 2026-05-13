@@ -8,9 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-PROJECT_ROOT = next(
-    p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").exists()
-)
+PROJECT_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").exists())
 ONTOLOGY = PROJECT_ROOT / "mistaber" / "ontology"
 SCENARIO = Path(__file__).parent / "scenario_q011_87_2.hll"
 

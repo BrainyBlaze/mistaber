@@ -121,7 +121,8 @@ def test_seif_2_no_spurious_asserts_in_compiled() -> None:
     text = COMPILED_LP.read_text(encoding="utf-8")
     # Only assert-related lines should be the @encoding_note comments, not actual facts
     non_comment_lines = [
-        line for line in text.splitlines()
+        line
+        for line in text.splitlines()
         if "asserts(" in line and not line.strip().startswith("%")
     ]
     assert not non_comment_lines, (
