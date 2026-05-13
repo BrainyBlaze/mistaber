@@ -38,10 +38,16 @@ if [ -z "$branches" ]; then
 fi
 
 # Fetch origin/main so the merged-branch check below sees the current state.
-# Failure is non-fatal: if the fetch fails we fall through and push everything
-# (conservative: better to push a merged branch than lose an unmerged one).
+# Failure is non-fatal — we fall through and push everything, which is the
+# conservative direction (better to push a merged branch than lose an unmerged
+# one).  But we MUST surface the failure so operators can correlate unexpected
+# zombie-branch pushes with a stale origin/main view.
 echo "drain: fetching origin/main to check for merged branches"
-git -C "$REPO" fetch origin main 2>/dev/null || true
+if ! _fetch_err=$(git -C "$REPO" fetch origin main 2>&1); then
+  echo "drain: WARNING — fetch origin/main failed; merged-branch guard is disabled for this run, pushing all branches" >&2
+  echo "drain:   fetch error: $_fetch_err" >&2
+fi
+unset _fetch_err
 
 while IFS= read -r branch; do
   # Skip branches whose tip is already reachable from origin/main — those
