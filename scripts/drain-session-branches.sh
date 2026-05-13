@@ -37,7 +37,24 @@ if [ -z "$branches" ]; then
   exit 0
 fi
 
+# Fetch origin/main so the merged-branch check below sees the current state.
+# Failure is non-fatal: if the fetch fails we fall through and push everything
+# (conservative: better to push a merged branch than lose an unmerged one).
+echo "drain: fetching origin/main to check for merged branches"
+git -C "$REPO" fetch origin main 2>/dev/null || true
+
 while IFS= read -r branch; do
+  # Skip branches whose tip is already reachable from origin/main — those
+  # were merged via a --no-ff PR merge and intentionally deleted from GitHub.
+  # Re-pushing them would resurrect zombie branches on every deploy.
+  # Note: this check passes for --no-ff merges (branch tip becomes an ancestor
+  # of the merge commit on main).  Squash-merged branches still get pushed
+  # (squash creates a new commit, so the original tip is not an ancestor).
+  if git -C "$REPO" merge-base --is-ancestor "$branch" "origin/main" 2>/dev/null; then
+    echo "drain: $branch is merged into origin/main — skipping push"
+    continue
+  fi
+
   echo "drain: pushing $branch"
   attempt=1
   pushed=0

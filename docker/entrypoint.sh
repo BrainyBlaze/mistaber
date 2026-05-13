@@ -150,11 +150,11 @@ restore_worktrees() {
     #   working-tree contents stay untouched; any uncommitted user work is
     #   preserved.
     #
-    #   Fallback (when origin doesn't have the branch or the admin id
-    #   collides): tar the dir to a backup so nothing is destroyed silently,
-    #   then remove it so the restore loop below can recreate it fresh.
-    local backup_root="$worktrees_base/.backup/$(date +%Y%m%d-%H%M%S)"
-    local backed_up=0
+    #   Fallback (when origin no longer has the branch, e.g. merged+deleted):
+    #   remove only the stale .git pointer and leave all working-tree files
+    #   intact.  Python reconciliation sets health="missing_branch" so the
+    #   session stays visible and clickable in the UI rather than becoming
+    #   "unrecoverable" (disabled/grayed-out).
     local reconstructed=0
     for dir in "$worktrees_base"/*/*/; do
         [ -d "$dir" ] || continue
@@ -196,21 +196,23 @@ restore_worktrees() {
             continue
         fi
 
-        # Fallback: tar + remove so the main restore loop recreates fresh.
-        mkdir -p "$backup_root"
-        local safe
-        safe=$(echo "$wt" | sed "s|^$worktrees_base/||" | tr '/' '_')
-        tar -czf "$backup_root/${safe}.tar.gz" -C "$(dirname "$wt")" \
-            "$(basename "$wt")" 2>/dev/null || true
-        rm -rf "$wt"
-        backed_up=$((backed_up + 1))
-        echo "  Backed up stale worktree: $wt -> $backup_root/${safe}.tar.gz"
+        # Branch no longer exists on origin (most likely merged+deleted via PR).
+        # Do NOT rm -rf the worktree: the persistent volume holds the user's
+        # work files.  Destroying them here would make the session permanently
+        # unrecoverable in the UI — the exact bug this change fixes.
+        #
+        # Instead, remove only the stale .git pointer so git doesn't error on
+        # subsequent git -C "$wt" calls.  The working-tree files stay intact.
+        # Python startup reconciliation will see: worktree dir exists, remote
+        # branch absent → health="missing_branch" (visible + clickable in UI,
+        # not the disabled "unrecoverable" state).
+        if [ -f "$gitfile" ]; then
+            rm -f "$gitfile"
+        fi
+        echo "  Branch $branch_name not on origin — kept worktree files, removed stale .git pointer (health will be missing_branch)"
     done
     if [ "$reconstructed" -gt 0 ]; then
         echo "  Reconstructed $reconstructed worktree(s) in place"
-    fi
-    if [ "$backed_up" -gt 0 ]; then
-        echo "  $backed_up stale worktree(s) backed up; main loop will re-add from origin"
     fi
 
     local restored=0
