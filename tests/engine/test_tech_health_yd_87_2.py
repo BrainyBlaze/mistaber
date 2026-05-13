@@ -9,8 +9,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SOURCE_HLL = PROJECT_ROOT / "mistaber" / "dsl" / "corpus" / "yd_87" / "seif_2.hll"
 COMPILED_LP = PROJECT_ROOT / "mistaber" / "ontology" / "corpus" / "yd_87" / "seif_2.lp"
