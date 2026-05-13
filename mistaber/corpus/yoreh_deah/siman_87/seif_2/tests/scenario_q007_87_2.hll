@@ -1,0 +1,18 @@
+%% scenario_q007_87_2.hll
+%% Q-87-2-007: Fish (dag) + milk — is this d'oraita BB per 87:2?
+%% Expected: No. Fish is excluded per Mishnah Chullin 8:1. is_dag_chalav_mixture
+%% fires. No d'oraita BB issur in mechaber world at the 87:2 level.
+%% (87:3 mechaber: sakana — separate from d'oraita BB family.)
+
+food(fish).
+food_type(fish, dag).
+food(cow_milk).
+food_type(cow_milk, chalav).
+mixture(m1).
+contains(m1, fish).
+contains(m1, cow_milk).
+
+@show(asserts/2)
+@show(is_dag_chalav_mixture/1)
+@show(is_beheima_chalav_mixture/1)
+@show(basar_chalav_madrega/2)

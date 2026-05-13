@@ -1,13 +1,18 @@
 reference: "YD 87:2"
-session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+session_id: "35a28240-c7f5-44d8-8341-cb67d610c518"
+prior_encoding_session_id: "687d3b39-20f1-487b-afec-b18588f75241"
 encoder: "agent"
-reviewer: "levi770"
+reviewer: "RNekhoda"
 date: "2026-04-14"
+review_date: "2026-05-12"
 
 decisions:
   - id: "ED-87-2-001"
     type: event_identification
     confidence: definitive
+    reviewed: true
+    reviewer: "RNekhoda"
+    reviewed_at: "2026-05-12"
     practical_impact: >-
       Seif 87:2 does not create new asserts() rules for forbidden/permitted;
       instead it specifies the semantic scope of 'kid' and 'mother's milk'
@@ -36,11 +41,16 @@ decisions:
       - "sa:yd:87:2"
       - "gemara:chullin:113b:2"
       - "rambam:maachalot_asurot:9:3"
-    hll_refs: []
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_2.hll:26"
+      - "mistaber/dsl/corpus/yd_87/seif_2.hll:79"
 
   - id: "ED-87-2-002"
     type: feature_selection
     confidence: definitive
+    reviewed: true
+    reviewer: "RNekhoda"
+    reviewed_at: "2026-05-12"
     practical_impact: >-
       Explicit enum of beheima species and explicit non-matching-source milk
       predicate make the scope auditable: downstream encodings can cite
@@ -71,11 +81,16 @@ decisions:
     sources:
       - "sa:yd:87:2"
       - "rambam:maachalot_asurot:9:3"
-    hll_refs: []
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_2.hll:54"
+      - "mistaber/dsl/corpus/yd_87/seif_2.hll:70"
 
   - id: "ED-87-2-003"
     type: category_assignment
     confidence: definitive
+    reviewed: true
+    reviewer: "RNekhoda"
+    reviewed_at: "2026-05-12"
     practical_impact: >-
       Because 87:2 does not create a new issur atom, it receives no madrega
       of its own. Its content is absorbed into the d_oraita classification
@@ -103,11 +118,15 @@ decisions:
     sources:
       - "sa:yd:87:2"
       - "gemara:chullin:113b:2"
-    hll_refs: []
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_2.hll:27"
 
   - id: "ED-87-2-004"
     type: boundary_case
     confidence: definitive
+    reviewed: true
+    reviewer: "RNekhoda"
+    reviewed_at: "2026-05-12"
     reviewer_note: |
       Accepted (Phase 4) with clarification: tamei-milk (and tamei-meat)
       being outside 87:2's BB d_oraita scope does NOT mean they are
@@ -157,4 +176,6 @@ decisions:
       - "rambam:maachalot_asurot:9:4"
       - "gemara:chullin:113b:2"
       - "gemara:chullin:114a"
-    hll_refs: []
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_2.hll:54"
+      - "mistaber/dsl/corpus/yd_87/seif_2.hll:70"

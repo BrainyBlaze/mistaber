@@ -1,0 +1,14 @@
+%% scenario_q002_87_2.hll
+%% Q-87-2-002: Does cooking lamb in milk violate basar bechalav at d'oraita level?
+%% Expected: Yes — sheep (שה) is explicitly listed in 87:2. Lamb+milk = d'oraita.
+
+food(lamb).
+food_type(lamb, beheima).
+food(sheep_milk).
+food_type(sheep_milk, chalav).
+mixture(m1).
+contains(m1, lamb).
+contains(m1, sheep_milk).
+
+@show(is_beheima_chalav_mixture/1)
+@show(basar_chalav_madrega/2)

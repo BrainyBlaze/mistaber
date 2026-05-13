@@ -1,0 +1,17 @@
+%% scenario_q010_87_2.hll
+%% Q-87-2-010: Is there any machloket on 87:2's scope expansion?
+%% Expected: No. Rema adds no gloss. Both mechaber and rema produce identical
+%% d'oraita BB issur for beheima+chalav mixture.
+%% Run this scenario in mechaber world; same result expected in rema.
+
+food(beheima_meat).
+food_type(beheima_meat, beheima).
+food(chalav_item).
+food_type(chalav_item, chalav).
+mixture(m1).
+contains(m1, beheima_meat).
+contains(m1, chalav_item).
+
+@show(is_beheima_chalav_mixture/1)
+@show(basar_chalav_madrega/2)
+@show(asserts/2)

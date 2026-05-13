@@ -1,0 +1,17 @@
+%% scenario_q006_87_2.hll
+%% Q-87-2-006: Chicken (of) + milk — is this d'oraita BB per 87:1-2?
+%% Expected: No. Poultry is outside 87:2's d'oraita scope. is_of_chalav_mixture
+%% fires but NO d'oraita issur. Rabbinic (d'rabanan) per 87:3.
+
+food(chicken).
+food_type(chicken, of).
+food(cow_milk).
+food_type(cow_milk, chalav).
+mixture(m1).
+contains(m1, chicken).
+contains(m1, cow_milk).
+
+@show(asserts/2)
+@show(is_of_chalav_mixture/1)
+@show(is_beheima_chalav_mixture/1)
+@show(basar_chalav_madrega/2)

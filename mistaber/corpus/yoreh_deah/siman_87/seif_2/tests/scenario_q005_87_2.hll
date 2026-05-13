@@ -1,0 +1,17 @@
+%% scenario_q005_87_2.hll
+%% Q-87-2-005: Deer meat (chaya) + milk — is this d'oraita BB per 87:2?
+%% Expected: No. Chaya is outside 87:2's d'oraita scope. is_chaya_chalav_mixture
+%% fires but NO d'oraita issur asserts for mechaber on this type.
+
+food(deer_meat).
+food_type(deer_meat, chaya).
+food(cow_milk).
+food_type(cow_milk, chalav).
+mixture(m1).
+contains(m1, deer_meat).
+contains(m1, cow_milk).
+
+@show(asserts/2)
+@show(is_chaya_chalav_mixture/1)
+@show(is_beheima_chalav_mixture/1)
+@show(basar_chalav_madrega/2)

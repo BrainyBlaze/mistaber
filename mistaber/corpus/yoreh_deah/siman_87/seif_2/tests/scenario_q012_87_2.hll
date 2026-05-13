@@ -1,0 +1,19 @@
+%% scenario_q012_87_2.hll
+%% Q-87-2-012: Does milk from a tamei animal count as chalav for d'oraita BB?
+%% Modeled as: basar (beheima) + mashkeh (NOT chalav) — representing tamei-source milk
+%% that is outside the halachic chalav category.
+%% Expected: No is_beheima_chalav_mixture — the liquid is not food_type(X, chalav).
+%% Per Rambam MA 9:3: d'oraita BB requires tahor beheima chalav.
+
+food(beheima_meat).
+food_type(beheima_meat, beheima).
+food(tamei_milk_modeled_as_mashkeh).
+food_type(tamei_milk_modeled_as_mashkeh, mashkeh).
+mixture(m1).
+contains(m1, beheima_meat).
+contains(m1, tamei_milk_modeled_as_mashkeh).
+
+@show(asserts/2)
+@show(is_beheima_chalav_mixture/1)
+@show(mixture_has_chalav/1)
+@show(bb_d_oraita_chalav_scope/1)

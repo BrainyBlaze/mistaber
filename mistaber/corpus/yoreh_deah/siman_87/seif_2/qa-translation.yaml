@@ -1,0 +1,253 @@
+reference: "YD 87:2"
+translated_at: "2026-05-12T20:05:00+00:00"
+
+translations:
+  - question_id: "Q-87-2-001"
+    engine_answer_natural: >-
+      The engine shows is_beheima_chalav_mixture(m1) and basar_chalav_madrega(m1,d_oraita).
+      The @show filter is purposely narrow (no asserts/2) to suppress unrelated background
+      facts from other seifim. The derivation trace (via --explain-atom) confirms
+      asserts(mechaber,issur(achiila,m1,d_oraita)) with rule r_bb_beheima_achiila,
+      madrega d_oraita, makor sa("yd:87:1"). Beef + milk = d'oraita BB confirmed.
+    grounded_in_atoms:
+      - "is_beheima_chalav_mixture(m1)"
+      - "basar_chalav_madrega(m1,d_oraita)"
+    grounded_in_traces:
+      - "r_bb_beheima_achiila → d_oraita, makor sa(yd:87:1)"
+    translator_notes:
+      - "Trace confirms rule originates in 87:1, not 87:2 — consistent with ED-87-2-001."
+      - "@show(asserts/2) removed; unrelated seif_6 background facts (yesh_omrim, bedieved_heter) suppressed."
+
+  - question_id: "Q-87-2-002"
+    engine_answer_natural: >-
+      The engine shows is_beheima_chalav_mixture(m1) and basar_chalav_madrega(m1,d_oraita).
+      Sheep (שה) collapses to the beheima category exactly like cow — species identity is
+      irrelevant in the formal model. Derivation trace confirms r_bb_beheima_achiila →
+      d_oraita. Lamb in milk = full d'oraita BB.
+    grounded_in_atoms:
+      - "is_beheima_chalav_mixture(m1)"
+      - "basar_chalav_madrega(m1,d_oraita)"
+    grounded_in_traces:
+      - "r_bb_beheima_achiila → d_oraita"
+    translator_notes:
+      - "Species-level distinction (cow vs sheep vs goat) collapses to beheima category in formal model."
+      - "@show(asserts/2) removed; only mixture-specific atoms shown."
+
+  - question_id: "Q-87-2-003"
+    engine_answer_natural: >-
+      The engine confirms cross-species parity: beef + goat_milk (different species, no
+      mother-relation) produces exactly the same d'oraita BB result as same-species or
+      'mother's milk' scenarios. is_beheima_chalav_mixture(m1) fires based only on the
+      beheima category of the meat and the chalav category of the milk — no species-match
+      or mother-relation is checked. The atom chalav_source_unrestricted(chalav) is also
+      visible, formally encoding that within the chalav category the mother/source
+      restriction is waived. Note: the chalav category itself still requires kosher beheima
+      milk — chalav_source_unrestricted relaxes the mother/species sub-restriction only,
+      not the kosher-beheima requirement (cf. Q012 where tamei milk, modeled outside the
+      chalav category, produces no BB issur).
+    grounded_in_atoms:
+      - "is_beheima_chalav_mixture(m1)"
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
+      - "chalav_source_unrestricted(chalav)"
+      - "basar_chalav_madrega(m1,d_oraita)"
+    grounded_in_traces:
+      - "r_bb_beheima_achiila → d_oraita"
+    translator_notes:
+      - "chalav_source_unrestricted(chalav) is the formal encoding of 87:2's s2 claim."
+
+  - question_id: "Q-87-2-004"
+    engine_answer_natural: >-
+      The engine output for this scenario shows two layers: (1) operational layer —
+      asserts(mechaber,issur(achiila/bishul/hanaah,m1,d_oraita)) driven by rules in 87:1
+      (r_bb_beheima_achiila, etc.); (2) metadata layer from 87:2 — scope_expansion_source
+      atoms (9 sources: Torah, Mishnah, Gemara, Rambam, Tur, SA) and
+      hermeneutic_principle_applied(r_yd87_2_scope_expansion, dibber_hakatuv_bahoveh).
+      Critically, there are NO new asserts() atoms originating from seif_2.hll predicates.
+      The prohibition comes from 87:1; 87:2 adds only scope documentation and provenance metadata.
+    grounded_in_atoms:
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
+      - "hermeneutic_principle_applied(r_yd87_2_scope_expansion,dibber_hakatuv_bahoveh)"
+      - "scope_expansion_source(r_yd87_2_scope_expansion,sa(\"yd:87:2\"))"
+    grounded_in_traces:
+      - "Auto-selected traces show 87:1 rule derivation alongside 87:2 metadata"
+    translator_notes:
+      - "Confirms ED-87-2-001: 87:2 is scope-expansion metadata, not new normative asserts."
+
+  - question_id: "Q-87-2-005"
+    engine_answer_natural: >-
+      Deer meat (chaya category) + milk: the engine fires is_chaya_chalav_mixture(m1) but
+      does NOT fire is_beheima_chalav_mixture(m1) and does NOT produce
+      asserts(mechaber,issur(achiila,m1,d_oraita)). There is no basar_chalav_madrega(m1,d_oraita).
+      The chaya category is correctly classified into the chaya+chalav mixture type, not the
+      beheima+chalav type. The derivation trace for is_chaya_chalav_mixture(m1) confirms this
+      is a different classification path. Deer+milk has no d'oraita BB prohibition per 87:2.
+    grounded_in_atoms:
+      - "is_chaya_chalav_mixture(m1)"
+      - "(is_beheima_chalav_mixture: absent)"
+      - "(asserts issur d_oraita: absent)"
+    grounded_in_traces:
+      - "is_chaya_chalav_mixture(m1) trace confirms chaya classification"
+    translator_notes:
+      - "Engine correctly routes chaya to its own mixture class, not beheima class."
+
+  - question_id: "Q-87-2-006"
+    engine_answer_natural: >-
+      Chicken (of category) + milk: the engine fires is_of_chalav_mixture(m1), NOT
+      is_beheima_chalav_mixture(m1). Mechaber asserts: issur(achiila,m1,d_rabanan),
+      heter(bishul,m1), heter(hanaah,m1) — d'rabanan achiila only, bishul and hanaah
+      permitted. No d'oraita issur. basar_chalav_madrega(m1,d_rabanan) confirmed.
+      Poultry is correctly separated from beheima — mixture classification checks
+      food_type(X, beheima) specifically; of category routes to of_chalav_mixture.
+      After encoding fix (removed spurious asserts(shach,issur(bishul,...)) orphan rule),
+      no shach-world atoms appear. The Shach/Rema dispute on mara'it ayin scope is
+      correctly encoded only as removes_condition + dispute metadata atoms.
+    grounded_in_atoms:
+      - "is_of_chalav_mixture(m1)"
+      - "(is_beheima_chalav_mixture: absent)"
+      - "asserts(mechaber,issur(achiila,m1,d_rabanan))"
+      - "asserts(mechaber,heter(bishul,m1))"
+      - "asserts(mechaber,heter(hanaah,m1))"
+      - "basar_chalav_madrega(m1,d_rabanan)"
+      - "(asserts(shach,...): absent after fix)"
+    grounded_in_traces:
+      - "is_of_chalav_mixture(m1) trace confirms of routing"
+    translator_notes:
+      - "encoding_wrong resolved: removed asserts(shach,issur(bishul,M,d_rabanan)) orphan rule from shach.hll lines 41-43."
+      - "Shach's mara'it ayin dispute encoded via removes_condition/3 + dispute/3 — no asserts() needed."
+      - "Rema seif_6 background atoms (yesh_omrim, bedieved_heter for stoke_goy_pot etc.) visible in atoms list — unrelated to m1, sourced from global seif_6 ground facts."
+
+  - question_id: "Q-87-2-007"
+    engine_answer_natural: >-
+      Fish (dag category) + milk: the engine fires is_dag_chalav_mixture(m1). No
+      is_beheima_chalav_mixture and no d'oraita issur. Additionally, the mechaber world
+      shows asserts(mechaber,sakana(m1)) and asserts(mechaber,issur(achiila,m1,sakana))
+      — but this is the sakana issur from 87:3, NOT the d'oraita BB issur from 87:2.
+      Fish is excluded from 87:2's scope. The danger-based issur from 87:3 appears but
+      is a separate prohibition family.
+    grounded_in_atoms:
+      - "is_dag_chalav_mixture(m1)"
+      - "(is_beheima_chalav_mixture: absent)"
+      - "asserts(mechaber,sakana(m1)) — from 87:3, NOT 87:2"
+    grounded_in_traces:
+      - "is_dag_chalav_mixture(m1) trace"
+    translator_notes:
+      - "sakana issur visible — from 87:3 (separate encoding), not from 87:2's d'oraita scope."
+
+  - question_id: "Q-87-2-008"
+    engine_answer_natural: >-
+      The engine returns hermeneutic_principle_applied(r_yd87_2_scope_expansion,
+      dibber_hakatuv_bahoveh) as a ground fact. Also visible: is_beheima_species(cow),
+      is_beheima_species(sheep), is_beheima_species(goat) — the three-species enumeration
+      that results from applying this principle to 'גדי'. And all 9 scope_expansion_source
+      atoms (Torah x3, Mishnah x1, Gemara x2, Rambam x1, Tur x1, SA x1). The engine
+      formally confirms that the principle 'Torah speaks of the common case' (דבר הכתוב בהווה)
+      is recorded as the justification for the scope expansion rule r_yd87_2_scope_expansion.
+    grounded_in_atoms:
+      - "hermeneutic_principle_applied(r_yd87_2_scope_expansion,dibber_hakatuv_bahoveh)"
+      - "is_beheima_species(cow)"
+      - "is_beheima_species(sheep)"
+      - "is_beheima_species(goat)"
+    grounded_in_traces:
+      - "Auto-selected traces on is_beheima_species facts"
+    translator_notes:
+      - "Placeholder fact 'is_beheima_species(placeholder_query)' visible — ignore, added for file parsing."
+
+  - question_id: "Q-87-2-009"
+    engine_answer_natural: >-
+      The engine returns all 9 scope_expansion_source atoms for r_yd87_2_scope_expansion:
+      torah(shemot:23:19), torah(shemot:34:26), torah(devarim:14:21), mishnah(chullin:8:1),
+      gemara(chullin:113b), gemara(chullin:114a), rambam(ma:9:3), tur(yd:87), sa(yd:87:2).
+      The Talmudic source for the beheima-expansion is gemara(chullin:113b) — the Gemara that
+      states "wherever the Torah says גדי without qualification, it includes ox and ewe."
+      The milk-side expansion is attested by gemara(chullin:114a). The complete derivation
+      chain from Torah to SA is formally encoded and queryable.
+    grounded_in_atoms:
+      - "scope_expansion_source(r_yd87_2_scope_expansion,gemara(\"chullin:113b\"))"
+      - "scope_expansion_source(r_yd87_2_scope_expansion,gemara(\"chullin:114a\"))"
+      - "scope_expansion_source(r_yd87_2_scope_expansion,sa(\"yd:87:2\"))"
+    grounded_in_traces:
+      - "is_beheima_species facts as proxy (scope_expansion_source are ground facts, no derivation)"
+    translator_notes:
+      - "scope_expansion_source atoms are ground facts (no derivation chain), so xclingo traces show proxy atoms."
+      - "Placeholder scope_expansion_source(r_yd87_2_scope_expansion, placeholder_query) visible — ignore."
+
+  - question_id: "Q-87-2-010"
+    engine_answer_natural: >-
+      Single run (--world mechaber) with @show(asserts/2) reveals both worlds simultaneously.
+      Mechaber asserts: issur(achiila,m1,d_oraita), issur(bishul,m1,d_oraita),
+      issur(hanaah,m1,d_oraita). Rema asserts: IDENTICAL — issur(achiila,m1,d_oraita),
+      issur(bishul,m1,d_oraita), issur(hanaah,m1,d_oraita). Both worlds produce exactly
+      the same three d'oraita issur atoms. Also visible: ashk_mb asserts the same three.
+      No machloket on 87:2's scope expansion — all poskim agree beheima+chalav = full d'oraita BB.
+    grounded_in_atoms:
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
+      - "asserts(mechaber,issur(bishul,m1,d_oraita))"
+      - "asserts(mechaber,issur(hanaah,m1,d_oraita))"
+      - "asserts(rema,issur(achiila,m1,d_oraita)) — identical to mechaber"
+      - "asserts(rema,issur(bishul,m1,d_oraita)) — identical to mechaber"
+      - "asserts(rema,issur(hanaah,m1,d_oraita)) — identical to mechaber"
+      - "is_beheima_chalav_mixture(m1)"
+      - "basar_chalav_madrega(m1,d_oraita)"
+    grounded_in_traces:
+      - "r_bb_beheima_achiila derivation (mechaber world)"
+    translator_notes:
+      - "@show(asserts/2) added to Q010 scenario — both mechaber and rema atoms visible in single run."
+      - "mechaber set == rema set for m1: confirms no machloket on 87:2 scope."
+      - "ashk_mb also produces the same three atoms — full consensus."
+      - "Rema seif_6 background atoms (yesh_omrim/bedieved_heter for stoke_goy_pot etc.) visible but unrelated to m1."
+
+  - question_id: "Q-87-2-011"
+    engine_answer_natural: >-
+      Category-level inputs (food_type(basar_item, beheima) + food_type(chalav_item, chalav),
+      no species information) are sufficient: is_beheima_chalav_mixture(m1) fires,
+      basar_chalav_madrega(m1,d_oraita) is derived, and all three d'oraita issur atoms
+      appear in mechaber. The engine does not require any species-level predicate.
+      Also visible: bb_d_oraita_basar_scope(beheima) — the metadata atom from 87:2 that
+      formally declares beheima as the in-scope category. Category sufficiency is confirmed.
+    grounded_in_atoms:
+      - "is_beheima_chalav_mixture(m1)"
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
+      - "bb_d_oraita_basar_scope(beheima)"
+    grounded_in_traces:
+      - "r_bb_beheima_achiila derivation"
+    translator_notes:
+      - "bb_d_oraita_basar_scope(beheima) from seif_2.hll visible alongside the issur — good cross-reference."
+
+  - question_id: "Q-87-2-012"
+    engine_answer_natural: >-
+      The engine returns ZERO atoms for the tamei-milk boundary scenario. The liquid is
+      modeled as food_type(tamei_milk_modeled_as_mashkeh, mashkeh) — not as chalav.
+      Without a food_type(X, chalav) component, mixture_has_chalav(m1) does not fire,
+      is_beheima_chalav_mixture(m1) does not fire, and no d'oraita issur is asserted.
+      This correctly represents Rambam MA 9:3's boundary: d'oraita BB requires tahor beheima
+      chalav specifically. Non-chalav liquids (here representing tamei-animal milk) do not
+      trigger the BB issur. Note: this models the BB-scope boundary only; other prohibitions
+      (tuma/maachalot) would apply to tamei milk under a different encoding.
+    grounded_in_atoms:
+      - "(atoms: empty — expected)"
+      - "(is_beheima_chalav_mixture: absent)"
+      - "(asserts issur d_oraita: absent)"
+    grounded_in_traces:
+      - "(no traces — empty atoms expected)"
+    translator_notes:
+      - "xclingo_failure=true is expected behavior, not an engine error."
+      - "Tamei milk modeled as mashkeh category. A richer model could add a tamei_chalav sort."
+      - "The ABSENCE of issur is the answer: tamei milk is outside the d'oraita BB scope."
+
+  - question_id: "Q-87-2-013"
+    engine_answer_natural: >-
+      Beef_meat + unrelated_chalav (labeled to emphasize no mother-relation): the engine
+      produces is_beheima_chalav_mixture(m1), basar_chalav_madrega(m1,d_oraita), and all
+      three d'oraita issur assertions. chalav_source_unrestricted(chalav) is visible.
+      The derivation trace for the issur atom does not include any check for mother-relation
+      or source-species — these are simply not part of the rule conditions. The model
+      correctly ignores mother-relationship entirely. Full d'oraita BB applies.
+    grounded_in_atoms:
+      - "is_beheima_chalav_mixture(m1)"
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
+      - "chalav_source_unrestricted(chalav)"
+      - "basar_chalav_madrega(m1,d_oraita)"
+    grounded_in_traces:
+      - "r_bb_beheima_achiila derivation — no mother-relation condition"
+    translator_notes:
+      - "chalav_source_unrestricted(chalav) is the 87:2 s2 formal encoding confirming mother-irrelevance."
