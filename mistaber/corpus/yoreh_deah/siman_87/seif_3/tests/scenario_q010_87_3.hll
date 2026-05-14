@@ -1,0 +1,12 @@
+% Q-87-3-010: Dag + chalav in minhag_ashk_fish_dairy world -- chumra(achiila, M, minhag_maris)
+% Kaf HaChayim / Chochmat Adam position
+@world(minhag_ashk_fish_dairy)
+@show(holds/2)
+@show(asserts/2)
+@show(is_dag_chalav_mixture/1)
+@show(machloket/4)
+@show(historical_basis/3)
+
+food(tuna). is_food(tuna). food_type(tuna,dag). food_cat(tuna,dag). kashrut_status(tuna,tahor).
+food(cow_milk). is_food(cow_milk). food_type(cow_milk,chalav). food_cat(cow_milk,chalav). kashrut_status(cow_milk,tahor).
+mixture(m1). is_mixture(m1). contains(m1,tuna). contains(m1,cow_milk).

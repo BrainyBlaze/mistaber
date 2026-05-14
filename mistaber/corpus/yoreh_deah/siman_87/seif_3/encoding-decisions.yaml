@@ -1,13 +1,17 @@
 reference: "YD 87:3"
 session_id: "687d3b39-20f1-487b-afec-b18588f75241"
 encoder: "agent"
-reviewer: "pending"
+reviewer: "RNekhoda"
 date: "2026-04-15"
+reviewed_at: "2026-05-14"
 
 decisions:
   - id: "ED-87-3-001"
     type: event_identification
     confidence: definitive
+    reviewed: true
+    reviewed_by: RNekhoda
+    reviewed_at: "2026-05-14"
     practical_impact: >
       Determines how every scenario is classified. Mixture-centric predicates
       allow the rule base to scale across basar bechalav types (beheima/chaya/of/dag)
@@ -34,11 +38,15 @@ decisions:
       - "rambam:maachalot_asurot:9:4"
       - "rambam:maachalot_asurot:9:5"
       - "shach:yd:87:3:1"
-    hll_refs: []
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_3.hll:@encoding_note(ED-87-3-001)"
 
   - id: "ED-87-3-002"
     type: feature_selection
     confidence: definitive
+    reviewed: true
+    reviewed_by: RNekhoda
+    reviewed_at: "2026-05-14"
     practical_impact: >
       Узкий feature-set (species × kashrut × action) даёт минимальную ontology,
       достаточную для всех правил 87:3. Nevela/terefa хранится как interpretation
@@ -64,11 +72,15 @@ decisions:
       - "rambam:maachalot_asurot:9:3"
       - "rambam:maachalot_asurot:9:4"
       - "ben_ish_hai:behaalotcha:5:1"
-    hll_refs: []
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_3.hll:@encoding_note(ED-87-3-002)"
 
   - id: "ED-87-3-003"
     type: category_assignment
     confidence: probable
+    reviewed: true
+    reviewed_by: RNekhoda
+    reviewed_at: "2026-05-14"
     practical_impact: >
       Разделяет canonical Mechaber ruling (используется в default query)
       от chumra-layer (Bach для chanan, Ben Ish Hai для maras ayin). Позволяет engine
@@ -104,11 +116,15 @@ decisions:
       - "taz:yd:87:3"
       - "baer_hetev:yd:87:3"
       - "ben_ish_hai:behaalotcha:5:1"
-    hll_refs: []
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_3.hll:@encoding_note(ED-87-3-003)"
 
   - id: "ED-87-3-004"
     type: boundary_case
     confidence: probable
+    reviewed: true
+    reviewed_by: RNekhoda
+    reviewed_at: "2026-05-14"
     practical_impact: >
       Определяет extensional scope каждого сорта. Прямо влияет на ответы engine
       на scenario queries ('is buffalo+milk d_oraita?', 'is shrimp+milk forbidden?').
@@ -144,11 +160,15 @@ decisions:
       - "rambam:maachalot_asurot:9:5"
       - "chullin:103b:16"
       - "ben_ish_hai:behaalotcha:5:1"
-    hll_refs: []
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_3.hll:@encoding_note(ED-87-3-004)"
 
   - id: "ED-87-3-005"
     type: category_assignment
     confidence: definitive
+    reviewed: true
+    reviewed_by: RNekhoda
+    reviewed_at: "2026-05-14"
     practical_impact: >
       Определяет семантику requires_maras_ayin_marker/2 в engine:
       как warning atom, а не integrity constraint. Heter остаётся в силе независимо
@@ -175,4 +195,5 @@ decisions:
       - "rema:yd:87:3"
       - "sa:yd:66 (precedent pattern)"
       - "ben_ish_hai:behaalotcha:5:1"
-    hll_refs: []
+    hll_refs:
+      - "mistaber/dsl/corpus/yd_87/seif_3.hll:@encoding_note(ED-87-3-005)"

@@ -118,6 +118,14 @@ asserts(mechaber, heter(hanaah, M)) :-
 % === YD 87:3 - TAMEI+TAHOR CROSS-MIXTURE: MUTAR B'VISHUL U'V'HANAAH ===
 @encoding_note("ED-87-3-003: Mechaber canonical -- tamei+tahor cross mixture has no BB dimension; Shach explicitly rejects Bach's d'rabbanan-BB chumra. Achiila prohibition arises from tamei per se, not BB.")
 
+% Achiila issur: eating the tamei component is forbidden d'oraita regardless of BB.
+% Seif_2 encoding_note documents: 'tamei issur is a different family (ma'achalot asurot)'.
+@rule(r_bb_tamei_tahor_issur_achiila_mechaber)
+@makor([sa("yd:87:3"), rambam("maachalot_asurot:2:1"), torah("vayikra:11:4")])
+@madrega(d_oraita)
+asserts(mechaber, issur(achiila, M, d_oraita)) :-
+    is_tamei_tahor_cross_mixture(M).
+
 @rule(r_bb_tamei_tahor_heter_bishul_mechaber)
 @makor([sa("yd:87:3"), rambam("maachalot_asurot:9:3"), shach("yd:87:3:1")])
 asserts(mechaber, heter(bishul, M)) :-

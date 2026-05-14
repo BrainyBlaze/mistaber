@@ -145,8 +145,8 @@ asserts_rule(rema, heter(hanaah, M), r_rema_bb_dag_full_heter_hanaah) :- is_dag_
 asserts(rema, heter(achiila, M)) :- is_chagav_chalav_mixture(M).
 asserts_rule(rema, heter(achiila, M), r_rema_bb_chagav_full_heter_achiila) :- is_chagav_chalav_mixture(M).
 %!trace_rule {"r_rema_bb_tamei_tahor_heter_bishul: asserts derived"}
-asserts(rema, heter(bishul, M)) :- is_tamei_tahor_cross_mixture(M).
-asserts_rule(rema, heter(bishul, M), r_rema_bb_tamei_tahor_heter_bishul) :- is_tamei_tahor_cross_mixture(M).
+asserts(rema, heter(bishul, M)) :- is_tamei_tahor_cross_mixture(M), not mixture_has_basar(M, beheima).
+asserts_rule(rema, heter(bishul, M), r_rema_bb_tamei_tahor_heter_bishul) :- is_tamei_tahor_cross_mixture(M), not mixture_has_basar(M, beheima).
 %!trace_rule {"r_rema_bb_tamei_tahor_heter_hanaah: asserts derived"}
 asserts(rema, heter(hanaah, M)) :- is_tamei_tahor_cross_mixture(M).
 asserts_rule(rema, heter(hanaah, M), r_rema_bb_tamei_tahor_heter_hanaah) :- is_tamei_tahor_cross_mixture(M).
