@@ -48,12 +48,13 @@
 - Fix: Added `not mixture_has_basar(M,beheima)` condition to `r_rema_bb_tamei_tahor_heter_bishul` so Rema YD 87:4 override is respected. Rema world now correctly shows only issur(bishul,d_rabanan) for beheima cases.
 - Taz world correctly disputes r_tamei_rema_beheima and shows heter(bishul).
 
-### Follow-Up Finding (Q014)
-**Q014 gap** (mixture_has_chalav, yd_87/base.hll):
-- Problem: mixture_has_chalav fires for pig_milk because food_type(pig_milk,chalav) is set without kashrut_status guard. is_chaya_chalav_mixture then triggers r_bb_chaya_achiila, producing issur(achiila) via BB ground rather than tamei-per-se ground.
-- Practical result (achiila issur, bishul/hanaah heter) is correct.
-- Root cause: No tamei-per-se issur rule exists for achiila when mixture contains tamei chalav. Seif_2 encoding comment acknowledges this gap ("tamei issur is a different family").
-- Required fix: (1) Add kashrut_status(F,tahor) guard to mixture_has_chalav; (2) Add issur(achiila,M,tamei_per_se) rule for has_tamei_chalav mixtures in seif_3.hll. Both require hll-encode iteration.
+### Q014 — RESOLVED in validate phase
+
+**Q014 fix** (applied during validate phase, iteration 2):
+- Fix 1: `kashrut_status(F, tahor)` guard added to `mixture_has_chalav` in `yd_87/base.hll`. Pig_milk with explicit `kashrut_status(pig_milk, tamei)` no longer triggers `is_chaya_chalav_mixture`.
+- Fix 2: New rule `r_bb_tamei_tahor_issur_achiila_mechaber` added to `mechaber.hll`: `asserts(mechaber, issur(achiila, M, d_oraita)) :- is_tamei_tahor_cross_mixture(M)`. Makor: Vayikra 11:4 + Rambam MA 2:1.
+- CWA default: `kashrut_status(F, tahor) :- food(F), food_type(F, chalav), not kashrut_status(F, tamei).` added to `base.hll` so scenarios without explicit kashrut_status still work.
+- Q014 verdict: pass on iteration 2 (reviewed by RNekhoda).
 
 ## Tech Health Suite (Phase D)
 - test_tech_health.py (non-perf): 19/19 passed
@@ -73,5 +74,5 @@
 ### RESOLVED
 1. **Q004 rema-world dual-state (encoding_wrong)**: r_rema_bb_tamei_tahor_heter_bishul fired alongside r_tamei_rema_beheima for beheima+tamei_chalav, causing both holds(heter(bishul)) and holds(issur(bishul)) in rema world. Fixed by adding beheima exclusion condition.
 
-### OPEN (follow_up_required)
-1. **Q014 tamei-per-se issur gap**: mixture_has_chalav fires for tamei chalav, triggering BB chaya rule instead of tamei-per-se rule. Practical result correct; ground incorrect. Fix deferred to next hll-encode iteration (see details above).
+### OPEN
+(none — all issues resolved)

@@ -36,8 +36,8 @@ qa_exam:
   encoding_wrong: 0
   expected_answer_wrong: 0
   translation_wrong: 0
-  follow_up_required: 1
-  encoding_fixes_applied: 1
+  follow_up_required: 0
+  encoding_fixes_applied: 2
 
 tech_health:
   test_tech_health_nonperf: "19/19"
@@ -52,15 +52,7 @@ query_verification:
   compare_api: passed
   performance_avg_ms: 250
 
-follow_up_items:
-  - id: "FU-87-3-001"
-    question_id: "Q-87-3-014"
-    description: >-
-      Add kashrut_status(F,tahor) guard to mixture_has_chalav in yd_87/base.hll
-      and add issur(achiila,M,tamei_per_se) rule for has_tamei_chalav mixtures
-      in seif_3.hll. Requires hll-encode iteration.
-    severity: minor
-    practical_impact: Practical result (achiila issur) is correct; ground is wrong.
+follow_up_items: []
 
 encoding_fixes:
   - question_id: "Q-87-3-004"
@@ -71,3 +63,14 @@ encoding_fixes:
       Rema YD 87:4 kal-vachomer rule (r_tamei_rema_beheima) overrides the general
       tamei-tahor heter for beheima specifically. The general rule was incorrectly
       firing alongside the override, creating dual-state contradiction in rema world.
+
+  - question_id: "Q-87-3-014"
+    file: "mistaber/dsl/corpus/yd_87/base.hll"
+    rule: "mixture_has_chalav"
+    change: "Added kashrut_status(F,tahor) guard + CWA default rule"
+    rationale: >-
+      Pig_milk (food_type=chalav, kashrut_status=tamei) was triggering is_chaya_chalav_mixture,
+      grounding achiila issur in BB-chaya d_rabanan instead of tamei per se d_oraita.
+      Fix: (1) kashrut_status(F,tahor) guard in mixture_has_chalav; (2) CWA default
+      kashrut_status(F,tahor) for chalav without explicit tamei; (3) new rule
+      r_bb_tamei_tahor_issur_achiila_mechaber in mechaber.hll (Vayikra 11:4, Rambam MA 2:1).

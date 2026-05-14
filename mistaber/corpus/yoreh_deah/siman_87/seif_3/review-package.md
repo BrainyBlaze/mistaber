@@ -1,6 +1,6 @@
 # Review Package — YD 87:3 (Basar Bechalav — Species Classification)
 
-**Session:** 687d3b39-20f1-487b-afec-b18588f75241  
+**Session:** 30b54ffd-84ba-4d53-aec4-19fb578b48f1  
 **Siman/Seif:** Yoreh Deah 87, Seif 3  
 **Branch:** session/RNekhoda/yd_87-3_validation  
 **Generated:** 2026-05-14
@@ -9,7 +9,7 @@
 
 ## Summary
 
-Seif 87:3 classifies the basar bechalav prohibition by species type: beheima (d'oraita), chaya/of (d'rabanan), dag/chagav (fully mutar per Mechaber). The encoding encodes 5 decisions (2 definitive, 3 probable), 3 machloket positions (Bach, minhag_ashk_fish_dairy, Rema maras-ayin), and applies 2 encoding fixes discovered during validate phase.
+Seif 87:3 classifies the basar bechalav prohibition by species type: beheima (d'oraita), chaya/of (d'rabanan), dag/chagav (fully mutar per Mechaber). The encoding encodes 5 decisions (3 definitive, 2 probable), 3 machloket positions (Bach, minhag_ashk_fish_dairy, Rema maras-ayin), and applies 2 encoding fixes discovered during validate phase.
 
 ### Encoding Fixes Applied During Validate
 

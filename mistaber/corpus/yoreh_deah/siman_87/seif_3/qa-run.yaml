@@ -821,47 +821,39 @@ runs:
     atoms_path: ".mistaber-artifacts/qa-runs/q014_atoms.json"
     trace_path: ".mistaber-artifacts/qa-runs/q014_traces.txt"
     selected_atoms:
-      - "asserts(mechaber,issur(achiila,m1,d_rabanan))"
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
       - "asserts(mechaber,heter(bishul,m1))"
+      - "asserts(mechaber,heter(hanaah,m1))"
+      - "is_tamei_tahor_cross_mixture(m1)"
     selected_traces:
-      - atom: "asserts(mechaber,issur(achiila,m1,d_rabanan))"
+      - atom: "asserts(mechaber,issur(achiila,m1,d_oraita))"
         tree_text: |-
-          asserts(mechaber,issur(achiila,m1,d_rabanan))
+          asserts(mechaber,issur(achiila,m1,d_oraita))
               World: mechaber
-              Madrega: d_rabanan
-              Immediate rule: r_bb_chaya_achiila
-              Source rule: r_bb_chaya_achiila
-              Sources: sa("yd:87:3")
-          └── is_chaya_chalav_mixture(m1)
-              ├── mixture_has_basar(m1,chaya)
+              Madrega: d_oraita
+              Immediate rule: r_bb_tamei_tahor_issur_achiila_mechaber
+              Source rule: r_bb_tamei_tahor_issur_achiila_mechaber
+              Sources: rambam("maachalot_asurot:2:1"), sa("yd:87:3"), torah("vayikra:11:4")
+          └── is_tamei_tahor_cross_mixture(m1)
+              ├── has_tahor_basar(m1)
               │   ├── mixture(m1)
               │   ├── contains(m1,venison)
               │   ├── food(venison)
               │   ├── food_type(venison,chaya)
-              │   └── is_basar_type(chaya)
-              │       └── basar_type(chaya)
-              └── mixture_has_chalav(m1)
+              │   ├── is_basar_type(chaya)
+              │   │   └── basar_type(chaya)
+              │   └── kashrut_status(venison,tahor)
+              └── has_tamei_chalav(m1)
                   ├── mixture(m1)
                   ├── contains(m1,pig_milk)
                   ├── food(pig_milk)
-                  └── food_type(pig_milk,chalav)
-      - atom: "asserts(mechaber,heter(bishul,m1))"
-        tree_text: |-
-          asserts(mechaber,heter(bishul,m1))
-          └── is_chaya_chalav_mixture(m1)
-              ├── mixture_has_basar(m1,chaya)
-              │   ├── mixture(m1)
-              │   ├── contains(m1,venison)
-              │   ├── food(venison)
-              │   ├── food_type(venison,chaya)
-              │   └── is_basar_type(chaya)
-              │       └── basar_type(chaya)
-              └── mixture_has_chalav(m1)
-                  ├── mixture(m1)
-                  ├── contains(m1,pig_milk)
-                  ├── food(pig_milk)
-                  └── food_type(pig_milk,chalav)
+                  ├── food_type(pig_milk,chalav)
+                  └── kashrut_status(pig_milk,tamei)
     xclingo_failure: false
+    iteration_note: >-
+      Iteration 2 (post-fix): kashrut_status guard added to mixture_has_chalav;
+      is_chaya_chalav_mixture no longer fires for pig_milk. Issur now grounded in
+      tamei per se via r_bb_tamei_tahor_issur_achiila_mechaber (d_oraita).
 
   - question_id: "Q-87-3-015"
     scenario_path: ".mistaber-artifacts/tests/scenario_q015_87_3.hll"
@@ -876,7 +868,7 @@ runs:
     selected_atoms:
       - "asserts(rema,requires_maras_ayin_marker(m1,beheima))"
       - "requires_maras_ayin_marker(m1,beheima)"
-      - "maras_ayin_precedent(m1,sa("yd:66"))"
+      - 'maras_ayin_precedent(m1,sa("yd:66"))'
     selected_traces:
       - atom: "asserts(rema,requires_maras_ayin_marker(m1,beheima))"
         tree_text: |-

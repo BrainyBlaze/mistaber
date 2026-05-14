@@ -265,27 +265,24 @@ translations:
     engine_answer_natural: >-
       In the mechaber world, venison (tahor chaya) + pig milk (tamei chalav) triggers two
       detection predicates: is_chaya_chalav_mixture (chaya+chalav = d'rabanan BB) and
-      is_tamei_tahor_cross_mixture. The issur on achiila comes from r_bb_chaya_achiila via
-      the chaya-chalav classification (SA YD 87:3, d'rabanan), NOT from the tamei status
-      per se. Bishul and hanaah are permitted by the chaya-chalav heter rules.
-      IMPORTANT: the user's expected answer attributed achiila issur to "tamei per se",
-      but the engine trace shows it fires from the d'rabanan BB chaya rule (chaya+chalav
-      regardless of tamei status). The user's phrasing and the engine's derivation path
-      diverge — this should be raised for verdict review.
+      is_tamei_tahor_cross_mixture(m1) fires. The achiila issur comes from
+      r_bb_tamei_tahor_issur_achiila_mechaber (d_oraita, ground: Vayikra 11:4 + Rambam MA 2:1),
+      NOT from the BB chaya rule. Bishul and hanaah are permitted (heter) via the tamei+tahor
+      cross-mixture heter rules. Encoding fix applied in validate phase (iteration 2): the
+      kashrut_status guard prevents pig_milk from triggering is_chaya_chalav_mixture.
     grounded_in_atoms:
       - "is_tamei_tahor_cross_mixture(m1)"
-      - "asserts(mechaber,issur(achiila,m1,d_rabanan))"
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
       - "asserts(mechaber,heter(bishul,m1))"
       - "asserts(mechaber,heter(hanaah,m1))"
-      - "holds(issur(achiila,m1,d_rabanan),mechaber)"
+      - "holds(issur(achiila,m1,d_oraita),mechaber)"
       - "holds(heter(bishul,m1),mechaber)"
     grounded_in_traces:
-      - "r_bb_chaya_achiila via is_chaya_chalav_mixture(m1) — sources: sa(yd:87:3)"
-      - "heter(bishul) via is_chaya_chalav_mixture(m1) — no independent rule id in trace (rule fires implicitly)"
+      - "r_bb_tamei_tahor_issur_achiila_mechaber via is_tamei_tahor_cross_mixture(m1) — sources: sa(yd:87:3), rambam(maachalot_asurot:2:1), torah(vayikra:11:4)"
+      - "heter(bishul) via r_bb_tamei_tahor_heter_bishul_mechaber"
     translator_notes:
-      - "DERIVATION DISCREPANCY: issur comes from chaya-chalav BB rule, not tamei per se."
-      - "is_tamei_tahor_cross_mixture also fires, but the chaya+chalav d_rabanan rule is the primary issur path."
-      - "User should review: is the expected answer 'tamei per se' or 'chaya BB d_rabanan'?"
+      - "Post-fix (iteration 2): issur correctly grounded in tamei per se d_oraita, not BB chaya d_rabanan."
+      - "is_chaya_chalav_mixture does NOT fire (pig_milk blocked by kashrut_status guard)."
 
   - question_id: "Q-87-3-015"
     engine_answer_natural: >-
