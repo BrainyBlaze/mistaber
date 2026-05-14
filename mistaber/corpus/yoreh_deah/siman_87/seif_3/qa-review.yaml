@@ -1,0 +1,126 @@
+reference: "YD 87:3"
+reviewed_at: "2026-05-14T00:00:00Z"
+reviewer: "RNekhoda"
+
+verdicts:
+  - question_id: "Q-87-3-001"
+    verdict: "pass"
+    note: "Engine correctly derives d'oraita issur for achiila/bishul/hanaah via three BB rules."
+    follow_up_required: false
+    iteration: 1
+
+  - question_id: "Q-87-3-002"
+    verdict: "pass"
+    note: "issur(achiila,d_rabanan) + heter(bishul) + heter(hanaah) via is_of_chalav_mixture. Matches expected."
+    follow_up_required: false
+    iteration: 1
+
+  - question_id: "Q-87-3-003"
+    verdict: "pass"
+    note: "Mechaber full heter + no_sakana + minhag_ashk_fish_dairy chumra. Taz scribal-error correction confirmed."
+    follow_up_required: false
+    iteration: 1
+
+  - question_id: "Q-87-3-004"
+    verdict: "pass"
+    note: >-
+      Encoding_wrong on iteration 1: rema world had spurious heter(bishul) for beheima+tamei_chalav
+      (from general r_rema_bb_tamei_tahor_heter_bishul) alongside issur(bishul,d_rabanan)
+      from r_tamei_rema_beheima (Rema YD 87:4). Fix: added 'not mixture_has_basar(M,beheima)'
+      condition to r_rema_bb_tamei_tahor_heter_bishul in rema.hll. After fix: rema world
+      correctly shows only issur(bishul,d_rabanan) + heter(hanaah). Mechaber: heter(bishul/hanaah).
+      Taz: heter(bishul) (disputes r_tamei_rema_beheima). Pass on iteration 2.
+    follow_up_required: false
+    iteration: 2
+    fix_applied: "Added not mixture_has_basar(M,beheima) to r_rema_bb_tamei_tahor_heter_bishul in mistaber/dsl/worlds/rema.hll"
+
+  - question_id: "Q-87-3-005"
+    verdict: "pass"
+    note: "heter(bishul/hanaah) + requires_maras_ayin_marker in rema. Both hold simultaneously. Matches expected."
+    follow_up_required: false
+    iteration: 1
+
+  - question_id: "Q-87-3-006"
+    verdict: "pass"
+    note: "Bach adds issur(achiila,d_rabanan) via r_bach_tamei_tahor_drabbanan_bb. Mechaber heter(bishul/hanaah) correct. Rema anomaly present but Q006 tests bach world verdict — correct."
+    follow_up_required: false
+    iteration: 1
+
+  - question_id: "Q-87-3-007"
+    verdict: "pass"
+    note: "Rema heter(achiila) for of+almond_milk via r_rema_bb_of_substitute_heter. No maras-ayin marker required. Matches expected."
+    follow_up_required: false
+    iteration: 1
+
+  - question_id: "Q-87-3-008"
+    verdict: "pass"
+    note: "Full heter for chagav (kosher locust) + chalav. is_chagav_chalav_mixture. Matches expected."
+    follow_up_required: false
+    iteration: 1
+
+  - question_id: "Q-87-3-009"
+    verdict: "pass"
+    note: "Mechaber full heter for dag+chalav + no_sakana. Taz scribal-error correction confirmed. Matches expected."
+    follow_up_required: false
+    iteration: 1
+
+  - question_id: "Q-87-3-010"
+    verdict: "pass"
+    note: "minhag_ashk_fish_dairy world asserts chumra(achiila/bishul,minhag_maris). Mechaber/rema full heter. Correctly models Kaf HaChayim position at minhag level. Matches expected."
+    follow_up_required: false
+    iteration: 1
+
+  - question_id: "Q-87-3-011"
+    verdict: "pass"
+    note: "Heter(bishul/hanaah) holds even without marker_visible in scenario. requires_maras_ayin_marker fires as warning atom. Matches expected (heter preserved)."
+    follow_up_required: false
+    iteration: 1
+
+  - question_id: "Q-87-3-012"
+    verdict: "pass"
+    note: "Buffalo classified as beheima by caller → d'oraita issur fires. Engine is data-driven. Matches expected."
+    follow_up_required: false
+    iteration: 1
+
+  - question_id: "Q-87-3-013"
+    verdict: "pass"
+    note: "Both heter(bishul) and requires_maras_ayin_marker coexist in rema answer set. Warning atom is advisory signal, not blocking constraint. Matches expected."
+    follow_up_required: false
+    iteration: 1
+
+  - question_id: "Q-87-3-014"
+    verdict: "pass"
+    note: >-
+      Encoding_wrong on iteration 1: pig_milk (tamei chalav) triggered is_chaya_chalav_mixture via
+      missing kashrut_status guard in mixture_has_chalav → issur(achiila,d_rabanan) via BB chaya
+      rule (wrong ground). Fix applied in session: (1) kashrut_status(F,tahor) guard added to
+      mixture_has_chalav in yd_87/base.hll; (2) new rule r_bb_tamei_tahor_issur_achiila_mechaber
+      added to mechaber.hll: asserts(mechaber,issur(achiila,M,d_oraita)) :- is_tamei_tahor_cross_mixture(M)
+      (makor: sa("yd:87:3"), rambam("maachalot_asurot:2:1"), torah("vayikra:11:4")).
+      After fix: is_chaya_chalav_mixture(m1) does not fire; issur(achiila,m1,d_oraita) via
+      tamei-per-se rule; heter(bishul/hanaah) present. Engine answer matches expected. Pass on iteration 2.
+    follow_up_required: false
+    iteration: 2
+    fix_applied: >-
+      (1) kashrut_status(F,tahor) guard added to mixture_has_chalav in mistaber/dsl/corpus/yd_87/base.hll.
+      (2) r_bb_tamei_tahor_issur_achiila_mechaber added to mistaber/dsl/worlds/mechaber.hll.
+
+  - question_id: "Q-87-3-015"
+    verdict: "pass"
+    note: "requires_maras_ayin_marker + maras_ayin_precedent(m1,sa(yd:66)) both present. Trace cites rema yd:87:3 + sa yd:66. Makor traceability confirmed. Matches expected."
+    follow_up_required: false
+    iteration: 1
+
+summary:
+  total_questions: 15
+  pass: 15
+  scenario_wrong: 0
+  encoding_wrong: 0
+  expected_answer_wrong: 0
+  translation_wrong: 0
+  follow_up_required: 0
+  ready_for_checkpoint: true
+  notes: >-
+    Q004 encoding_wrong resolved in iteration 2 (fix applied to rema.hll).
+    Q014 encoding_wrong resolved in iteration 2 (kashrut_status guard + tamei-per-se rule).
+    All 15 questions pass.

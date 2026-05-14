@@ -3,7 +3,7 @@
 % Regenerate: python -m mistaber.dsl.build
 
 % World: mechaber
-% Rule IDs: r_bb_beheima_achiila, r_bb_beheima_bishul, r_bb_beheima_hanaah, r_bb_of_achiila, r_bb_of_bishul_mutar, r_bb_of_hanaah_mutar, r_bb_chaya_achiila, r_bb_chaya_bishul_mutar, r_bb_chaya_hanaah_mutar, r_bb_dag_full_heter_mechaber_achiila, r_bb_dag_full_heter_mechaber_bishul, r_bb_dag_full_heter_mechaber_hanaah, r_bb_chagav_full_heter_mechaber_achiila, r_bb_chagav_full_heter_mechaber_bishul, r_bb_chagav_full_heter_mechaber_hanaah, r_bb_tamei_tahor_heter_bishul_mechaber, r_bb_tamei_tahor_heter_hanaah_mechaber
+% Rule IDs: r_bb_beheima_achiila, r_bb_beheima_bishul, r_bb_beheima_hanaah, r_bb_of_achiila, r_bb_of_bishul_mutar, r_bb_of_hanaah_mutar, r_bb_chaya_achiila, r_bb_chaya_bishul_mutar, r_bb_chaya_hanaah_mutar, r_bb_dag_full_heter_mechaber_achiila, r_bb_dag_full_heter_mechaber_bishul, r_bb_dag_full_heter_mechaber_hanaah, r_bb_chagav_full_heter_mechaber_achiila, r_bb_chagav_full_heter_mechaber_bishul, r_bb_chagav_full_heter_mechaber_hanaah, r_bb_tamei_tahor_issur_achiila_mechaber, r_bb_tamei_tahor_heter_bishul_mechaber, r_bb_tamei_tahor_heter_hanaah_mechaber
 
 % Encoding note: ED-87-3-003: Mechaber canonical pesak on fish+dairy is full heter. The prior r_bb_dag_sakana encoding was based on BY's scribal error and is replaced per Taz 87:3.
 
@@ -92,6 +92,13 @@ scope(r_bb_chagav_full_heter_mechaber_hanaah, mechaber).
 makor(r_bb_chagav_full_heter_mechaber_hanaah, sa("yd:87:3")).
 makor(r_bb_chagav_full_heter_mechaber_hanaah, rambam("maachalot_asurot:9:5")).
 
+rule(r_bb_tamei_tahor_issur_achiila_mechaber).
+scope(r_bb_tamei_tahor_issur_achiila_mechaber, mechaber).
+makor(r_bb_tamei_tahor_issur_achiila_mechaber, sa("yd:87:3")).
+makor(r_bb_tamei_tahor_issur_achiila_mechaber, rambam("maachalot_asurot:2:1")).
+makor(r_bb_tamei_tahor_issur_achiila_mechaber, torah("vayikra:11:4")).
+madrega(r_bb_tamei_tahor_issur_achiila_mechaber, d_oraita).
+
 rule(r_bb_tamei_tahor_heter_bishul_mechaber).
 scope(r_bb_tamei_tahor_heter_bishul_mechaber, mechaber).
 makor(r_bb_tamei_tahor_heter_bishul_mechaber, sa("yd:87:3")).
@@ -149,6 +156,9 @@ asserts_rule(mechaber, heter(bishul, M), r_bb_chagav_full_heter_mechaber_bishul)
 %!trace_rule {"r_bb_chagav_full_heter_mechaber_hanaah: asserts derived"}
 asserts(mechaber, heter(hanaah, M)) :- is_chagav_chalav_mixture(M).
 asserts_rule(mechaber, heter(hanaah, M), r_bb_chagav_full_heter_mechaber_hanaah) :- is_chagav_chalav_mixture(M).
+%!trace_rule {"r_bb_tamei_tahor_issur_achiila_mechaber: asserts derived"}
+asserts(mechaber, issur(achiila, M, d_oraita)) :- is_tamei_tahor_cross_mixture(M).
+asserts_rule(mechaber, issur(achiila, M, d_oraita), r_bb_tamei_tahor_issur_achiila_mechaber) :- is_tamei_tahor_cross_mixture(M).
 %!trace_rule {"r_bb_tamei_tahor_heter_bishul_mechaber: asserts derived"}
 asserts(mechaber, heter(bishul, M)) :- is_tamei_tahor_cross_mixture(M).
 asserts_rule(mechaber, heter(bishul, M), r_bb_tamei_tahor_heter_bishul_mechaber) :- is_tamei_tahor_cross_mixture(M).

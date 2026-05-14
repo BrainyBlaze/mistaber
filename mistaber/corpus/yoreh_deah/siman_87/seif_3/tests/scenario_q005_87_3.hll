@@ -1,0 +1,11 @@
+% Q-87-3-005: Beheima + almond milk in rema -- heter bishul, maras-ayin warning emitted
+@world(rema)
+@show(holds/2)
+@show(asserts/2)
+@show(is_beheima_substitute_mixture/1)
+@show(requires_maras_ayin_marker/2)
+@show(mixture_has_chalav_substitute/1)
+
+food(beef). is_food(beef). food_type(beef,beheima). food_cat(beef,beheima). kashrut_status(beef,tahor).
+food(almond_milk). is_food(almond_milk). food_type(almond_milk,parve). food_cat(almond_milk,parve). is_chalav_substitute(almond_milk).
+mixture(m1). is_mixture(m1). contains(m1,beef). contains(m1,almond_milk).

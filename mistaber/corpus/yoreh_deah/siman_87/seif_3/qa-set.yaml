@@ -1,0 +1,389 @@
+reference: "YD 87:3"
+session_id: "30b54ffd-84ba-4d53-aec4-19fb578b48f1"
+generated_at: "2026-05-14T00:00:00Z"
+approved_by: "RNekhoda"
+approved_at: "2026-05-14T00:00:00Z"
+attested_by: "RNekhoda"
+attested_at: "2026-05-14T00:00:00Z"
+
+coverage_intent:
+  topics_covered:
+    - "D'oraita basar bechalav scope limited to beheima+beheima pairing"
+    - "Of/chaya + chalav: d'rabbanan only for achiila, mutar for bishul+hanaah"
+    - "Dag and chagav fully mutar — no issur even d'rabbanan"
+    - "Tamei+tahor cross-mixture: mutar bishul+hanaah (no additional BB layer)"
+    - "Rema almond-milk maras-ayin: beheima requires visible marker, of does not"
+    - "Bach minority opinion: tamei+tahor triggers d'rabbanan BB"
+    - "Minhag Ashkenaz fish-dairy avoidance: encoded as separate Kripke world"
+    - "Boundary case: beheima = {shor, seh, ez} per Rambam MA 9:3"
+    - "Maras-ayin semantics: requires_maras_ayin_marker is warning atom, not constraint"
+    - "Makor traceability: maras-ayin rule cites SA YD 66 as precedent"
+  decisions_covered:
+    - "ED-87-3-001"
+    - "ED-87-3-002"
+    - "ED-87-3-003"
+    - "ED-87-3-004"
+    - "ED-87-3-005"
+  worlds_exercised:
+    - "mechaber"
+    - "rema"
+    - "bach"
+    - "minhag_ashk_fish_dairy"
+  boundary_cases_covered:
+    - "Buffalo not in beheima set (Rambam 9:3 minimal scope)"
+    - "Almond milk is parve substance, not chalav"
+    - "Chagav treated identically to dag (fully mutar) per Mishna Chullin 103b"
+    - "Maras-ayin: heter valid even when marker not visible externally (b'dieved)"
+  machloket_covered:
+    - "M1: Mechaber/Shach reject Bach's d'rabbanan-BB for tamei+tahor"
+    - "M2: Fish+dairy sakana (BY scribal error per Taz) vs Ashkenazi minhag"
+    - "M3: Mechaber silent on almond-milk; Rema adds maras-ayin requirement for beheima"
+  safek_covered: []
+  helper_rule_exemptions:
+    - "Internal helper predicates (mixture_has_basar, has_tamei_basar, etc.) tested via tech-health suite, not exam QA"
+  user_completeness_attestation: >-
+    The reviewer confirms this exam covers the halachically relevant question
+    space for YD 87:3, including all 6 atomic statements of the seif,
+    all 3 identified machloket (M1 tamei+tahor, M2 fish+dairy, M3 almond-milk),
+    boundary cases for beheima scope and chalav-substitute classification,
+    and the maras-ayin warning-atom semantics.
+
+questions:
+  - id: "Q-87-3-001"
+    category: "positive"
+    question: >-
+      В мире Mechaber: есть ли запрет (и если да — какого уровня) на варку
+      бычьего мяса в коровьем молоке?
+    expected_answer: >-
+      Запрещено д'орайта — для варки, поедания и ашпузы (hanaah). Три
+      запрета из трёх стихов Торы. Только беhема+беhема попадает под
+      д'орайта баsar беhалав.
+    sources:
+      - "sa:yd:87:3"
+      - "rambam:maachalot_asurot:9:3"
+      - "torah:shemot:23:19"
+    covers_decisions:
+      - "ED-87-3-001"
+      - "ED-87-3-003"
+    covers_topics:
+      - "D'oraita basar bechalav scope — positive case"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-3-002"
+    category: "positive_rabbanan"
+    question: >-
+      В мире Mechaber: есть ли запрет на варку мяса оленя (олень = хая;
+      а также мяса птицы — оф) в кошерном молоке? Если да — какой уровень
+      и на какие действия?
+    expected_answer: >-
+      Д'раббанан только на поедание (аhила); варка (бишуль) и ашпуза
+      (hanaah) — разрешены. Хая и оф не входят в д'орайта-категорию,
+      но запрещены д'раббанан для аhилы по гзерат хаkhамим.
+    sources:
+      - "sa:yd:87:3"
+      - "rambam:maachalot_asurot:9:4"
+    covers_decisions:
+      - "ED-87-3-003"
+    covers_topics:
+      - "Chaya/of + chalav: d'rabbanan achiila, mutar bishul+hanaah"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-3-003"
+    category: "negative"
+    question: >-
+      В мире Mechaber: есть ли какой-либо запрет (хоть д'раббанан) на
+      поедание рыбы (даг) в молоке?
+    expected_answer: >-
+      В мире Мехабера — никакого запрета, полностью разрешено. Фраза
+      «сакана» в тексте Бейт Йосеф — описка; Таз 87:3 доказывает, что
+      имелось в виду «рыба+МЯСО» (ОЦ 173), а не рыба+молоко. Шах
+      и Баэр Гетев подтверждают. Примечание: существует отдельный
+      Kripke-мир (minhag_ashk_fish_dairy), где позиция Каф аХаим
+      и Хохмат Адам отражена как ашкеназийская хумра-мнhаг, —
+      но это не канонический запрет Мехабера.
+    sources:
+      - "sa:yd:87:3"
+      - "taz:yd:87:3"
+      - "shach:yd:87:3:1"
+    covers_decisions:
+      - "ED-87-3-003"
+    covers_topics:
+      - "Dag + chalav fully mutar; Taz scribal-error correction"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Updated to include minhag_ashk_fish_dairy note per user Q9/Q10 discussion"
+
+  - id: "Q-87-3-004"
+    category: "negative"
+    question: >-
+      В мире Mechaber: что происходит, если сварить кошерное (тагор) мясо
+      быка с некошерным (тамей) молоком?
+    expected_answer: >-
+      Варка и ашпуза — разрешены (баsар беhалав hетер для тамей+тагор).
+      Поедание запрещено, но не из-за запрета баsар беhалав — а потому что
+      тамейное молоко само по себе запрещено. Шах 87:3:1 явно указывает:
+      никакого дополнительного запрета ББ нет.
+    sources:
+      - "sa:yd:87:3"
+      - "shach:yd:87:3:1"
+      - "rambam:maachalot_asurot:9:3"
+    covers_decisions:
+      - "ED-87-3-002"
+      - "ED-87-3-003"
+    covers_topics:
+      - "Tamei+tahor cross-mixture: heter bishul+hanaah"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-3-005"
+    category: "positive_minhag"
+    question: >-
+      В мирах Mechaber И Rema: есть ли какой-либо запрет баsар беhалав
+      на миндальное молоко (алмондовое)?
+    expected_answer: >-
+      Разрешено — миндальное молоко не является халав, это parve по
+      субстанции. В мире Мехабера тема не затрагивается. Рема в глоссе
+      явно разрешает курицу в миндальном молоке без маркера. Для
+      беhемы с миндальным молоком Рема требует видимых миндалей
+      как маркер мараит аин — но hетер сохраняется независимо.
+    sources:
+      - "rema:yd:87:3"
+      - "sa:yd:66"
+    covers_decisions:
+      - "ED-87-3-004"
+      - "ED-87-3-005"
+    covers_topics:
+      - "Almond-milk as chalav-substitute; Rema maras-ayin"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-3-006"
+    category: "machloket"
+    question: >-
+      Чем позиция мира Bach отличается от Mechaber в отношении смеси
+      кошерного мяса быка с некошерным (тамей) молоком?
+    expected_answer: >-
+      Бах добавляет запрет д'раббанан баsар беhалав на эту смесь
+      (тамей+тагор), приводя нафка-мину для глав 92 (хаьн) и 110
+      (чатиха hаруйа лехиткабед). Мехабер, Шах и Баэр Гетев отвергают:
+      позиция Баха одиночная, не поддержанная другими поскеним.
+      Канонический мир Мехабера не содержит этот запрет.
+    sources:
+      - "sa:yd:87:3"
+      - "shach:yd:87:3:1"
+    covers_decisions:
+      - "ED-87-3-003"
+    covers_topics:
+      - "Machloket M1: Bach vs Mechaber/Shach on tamei+tahor"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-3-007"
+    category: "cross_world"
+    question: >-
+      Что Rema добавляет по сравнению с Mechaber для смеси мяса курицы
+      и алмондового молока?
+    expected_answer: >-
+      Мехабер эту тему не затрагивает (молчит). Рема прямо разрешает
+      и явно указывает: маркер не нужен — алмондовое молоко parve,
+      запрет только д'раббанан для курицы, и мараит аин не применяется
+      к смеси оф+алмонд.
+    sources:
+      - "rema:yd:87:3"
+    covers_decisions:
+      - "ED-87-3-003"
+      - "ED-87-3-005"
+    covers_topics:
+      - "Rema gloss on of+almond milk; cross-world comparison"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-3-008"
+    category: "negative"
+    question: >-
+      В мирах Mechaber И Rema: есть ли запрет на варку саранчи (хагав,
+      кошерный пружок) в кошерном молоке?
+    expected_answer: >-
+      Нет, полностью разрешено — даже не д'раббанан, в точности как рыба.
+      Мишна Хуллин 8:1 / 103б:16 перечисляет даг и хагав вместе как
+      полностью муtaр. Рамбам 9:5 подтверждает.
+    sources:
+      - "sa:yd:87:3"
+      - "rambam:maachalot_asurot:9:5"
+      - "chullin:103b:16"
+    covers_decisions:
+      - "ED-87-3-004"
+    covers_topics:
+      - "Chagav = dag (fully mutar, no issur)"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-3-009"
+    category: "machloket"
+    question: >-
+      Почему в кодировке мир mechaber больше НЕ содержит правило
+      «рыба+молоко = сакана», хотя такое прочтение встречается в
+      некоторых источниках?
+    expected_answer: >-
+      Таз 87:3 доказал, что фраза «сакана» в тексте Бейт Йосеф —
+      описка: нужно читать «рыба+МЯСО» (ОЦ 173), а не «рыба+молоко».
+      Шах и Баэр Гетев подтверждают. Поэтому в каноническом мире
+      Мехабера правило r_bb_dag_sakana удалено. Позиция аhаронов
+      (Каф аХаим, Хохмат Адам), сохраняющих практику воздержания,
+      смоделирована как отдельный minhag_ashk_fish_dairy мир
+      на уровне хумры-мнhаga, а не как исур.
+    sources:
+      - "taz:yd:87:3"
+      - "shach:yd:87:3:1"
+      - "baer_hetev:yd:87:3"
+    covers_decisions:
+      - "ED-87-3-003"
+    covers_topics:
+      - "Scribal error correction; Mechaber vs minhag world"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Updated to include minhag_ashk_fish_dairy explanation per user discussion"
+
+  - id: "Q-87-3-010"
+    category: "cross_world"
+    question: >-
+      Как отражается позиция Каф аХаим и Хохмат Адам о рыба+молоко
+      в нашей кодировке?
+    expected_answer: >-
+      Их позиция смоделирована в отдельном Kripke-мире minhag_ashk_fish_dairy
+      как хумра уровня мнhаg (chumra(achiila/bishul, M, minhag_maris)),
+      а не как исур или сакана. Этот мир наследует от Мехабера, но добавляет
+      хумру на основе: (а) принципа «аль ташлих 'ацмехa б'сакана» даже при
+      спорном текстуальном основании; (б) независимого ашкеназийского обычая.
+    sources:
+      - "kaf_hachayim:yd:87:28"
+      - "chochmas_adam:68:1"
+    covers_decisions:
+      - "ED-87-3-003"
+    covers_topics:
+      - "Minhag_ashk_fish_dairy world; Kaf HaChayim position"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "New question added per user Q10 request during Phase A0"
+
+  - id: "Q-87-3-011"
+    category: "boundary"
+    question: >-
+      В мире Rema: требуется ли видимый маркер (миндальные орехи) при
+      подаче беhемы в алмондовом молоке, если орехи уже положены в блюдо,
+      но не видны снаружи? (Граничный случай мараит аин)
+    expected_answer: >-
+      Маркер рекомендуется только ль'хатхила (изначально); без него
+      hетер сохраняется (бдиевед). Требование видимых миндалей — это
+      мараит аин, а не условие для hетера. Сцена без видимого маркера
+      остаётся разрешённой по существу.
+    sources:
+      - "rema:yd:87:3"
+      - "sa:yd:66"
+    covers_decisions:
+      - "ED-87-3-005"
+    covers_topics:
+      - "Maras-ayin: heter valid b'dieved without visible marker"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-3-012"
+    category: "boundary"
+    question: >-
+      Выпадает ли бувол (buffalo) в категорию беhема для целей
+      баsар беhалав в нашей кодировке?
+    expected_answer: >-
+      Нет. Беhема в нашей онтологии определена как {shор (бык/корова),
+      сеh (овца), эз (коза)} по Рамбам 9:3 («гиди» включает только этих
+      трёх). Буйвол не входит в базовые факты. При необходимости может
+      быть добавлен через слой интерпретации, но не в base facts.
+    sources:
+      - "rambam:maachalot_asurot:9:3"
+      - "sa:yd:87:3"
+    covers_decisions:
+      - "ED-87-3-004"
+    covers_topics:
+      - "Boundary case: beheima = {shor, seh, ez}"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-3-013"
+    category: "engine_semantics"
+    question: >-
+      Что верно относительно семантики requires_maras_ayin_marker
+      в нашем engine? Как он себя ведёт: как запрет (нарушение делает
+      сценарий недопустимым) или как предупреждение?
+    expected_answer: >-
+      Это предупреждение (обсервабельный сигнал), а не ограничение
+      (constraint). hетер остаётся в силе независимо от наличия маркера.
+      requires_maras_ayin_marker эмитируется параллельно heter-атомам
+      для UI/explain — чтобы dashboard мог показать сигнал «требуется
+      маркер» без изменения нормативного вывода.
+    sources:
+      - "rema:yd:87:3"
+    covers_decisions:
+      - "ED-87-3-005"
+    covers_topics:
+      - "Warning-atom semantics vs integrity constraint"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-3-014"
+    category: "negative"
+    question: >-
+      В мире Mechaber: запрещено ли поедание кошерного мяса оленя (хая)
+      с некошерным (тамей) молоком?
+    expected_answer: >-
+      Поедание запрещено бдиевед, но не из-за баsар беhалав. Тамейное
+      молоко само по себе запрещено — поэтому аhила невозможна. Варка
+      и ашпуза — разрешены (это тамей+тагор кросс-смесь с hетером ББ).
+      Запрет ББ д'раббанан для хая применяется только когда молоко
+      тагор; с тамей-молоком это другой запрет.
+    sources:
+      - "sa:yd:87:3"
+      - "shach:yd:87:3:1"
+    covers_decisions:
+      - "ED-87-3-002"
+      - "ED-87-3-003"
+    covers_topics:
+      - "Chaya + tamei milk: intersection of tamei+tahor heter and d'rabbanan BB"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-3-015"
+    category: "makor_chain"
+    question: >-
+      Каким источником документирует engine основание правила о мараит
+      аин для алмонд+беhема в мире Rema?
+    expected_answer: >-
+      SA YD 66 — трецедент мараит аин для крови. Рема ссылается
+      именно на него в глоссе к 87:3 («кмо шенитбаер леил симан
+      сsamех-вав ль'иньян дам»). Предикат maras_ayin_precedent/2
+      хранит эту ссылку в engine.
+    sources:
+      - "rema:yd:87:3"
+      - "sa:yd:66"
+    covers_decisions:
+      - "ED-87-3-001"
+      - "ED-87-3-005"
+    covers_topics:
+      - "Makor chain traceability for maras-ayin rule"
+    user_approved: true
+    user_edited: false
+    edit_history: []

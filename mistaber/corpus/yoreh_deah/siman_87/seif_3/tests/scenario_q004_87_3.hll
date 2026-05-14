@@ -1,0 +1,11 @@
+% Q-87-3-004: Tahor beheima + tamei chalav in mechaber -- heter bishul+hanaah (tamei+tahor cross)
+@world(mechaber)
+@show(holds/2)
+@show(asserts/2)
+@show(is_tamei_tahor_cross_mixture/1)
+@show(has_tahor_basar/1)
+@show(has_tamei_chalav/1)
+
+food(beef). is_food(beef). food_type(beef,beheima). food_cat(beef,beheima). kashrut_status(beef,tahor).
+food(pig_milk). is_food(pig_milk). food_type(pig_milk,chalav). food_cat(pig_milk,chalav). kashrut_status(pig_milk,tamei).
+mixture(m1). is_mixture(m1). contains(m1,beef). contains(m1,pig_milk).

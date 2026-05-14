@@ -65,11 +65,23 @@ mixture_has_basar(M, BType) :-
 % A mixture contains chalav if any component is dairy (kosher animal milk).
 @encoding_note("ED-87-4-002: chalav_isha excluded from mixture_has_chalav via not food_type(F, chalav_isha). subcategory(chalav_isha, chalav) is retained for taxonomy integrity, but Chullin 113b exempts chalav isha from d'oraita basar bechalav. The guard prevents transitive food_type propagation from triggering is_beheima_chalav_mixture.")
 @encoding_note("ED-87-6-002 (guard extension): chalav_zachar_behema, chalav_zachar_adam, chalav_meitah, mei_chalav_thin are subcategories of chalav (taxonomy), but seif 6 assigns them independent normative rules. Guards here prevent transitive food_type(F, chalav) propagation from triggering d'oraita is_beheima_chalav_mixture for these non-qualifying types.")
+% CWA default: chalav is assumed tahor unless explicitly asserted tamei.
+% Scenario facts that omit kashrut_status get this derived fact so mixture_has_chalav
+% still fires for ordinary test fixtures. Explicit kashrut_status(F,tamei) overrides.
+kashrut_status(F, tahor) :-
+    food(F),
+    food_type(F, chalav),
+    not kashrut_status(F, tamei).
+
+% kashrut_status(F, tahor) guard: tamei milk (e.g. pig milk) must not trigger BB
+% classification rules. Tamei-source milk is outside BB scope per Rambam MA 9:3;
+% its achiila issur comes from tamei-per-se (see r_bb_tamei_tahor_issur_achiila_mechaber).
 mixture_has_chalav(M) :-
     mixture(M),
     contains(M, F),
     food(F),
     food_type(F, chalav),
+    kashrut_status(F, tahor),
     not food_type(F, chalav_isha),
     not food_type(F, chalav_zachar_behema),
     not food_type(F, chalav_zachar_adam),

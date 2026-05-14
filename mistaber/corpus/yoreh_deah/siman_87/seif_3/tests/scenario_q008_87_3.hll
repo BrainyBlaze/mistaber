@@ -1,0 +1,10 @@
+% Q-87-3-008: Chagav (locust) + tahor chalav in mechaber -- fully mutar (like dag)
+@world(mechaber)
+@show(holds/2)
+@show(asserts/2)
+@show(is_chagav_chalav_mixture/1)
+@show(mixture_has_chagav/1)
+
+food(kosher_locust). is_food(kosher_locust). food_type(kosher_locust,chagav). food_cat(kosher_locust,chagav). kashrut_status(kosher_locust,tahor). chagav_type(kosher_locust).
+food(cow_milk). is_food(cow_milk). food_type(cow_milk,chalav). food_cat(cow_milk,chalav). kashrut_status(cow_milk,tahor).
+mixture(m1). is_mixture(m1). contains(m1,kosher_locust). contains(m1,cow_milk).

@@ -1,0 +1,10 @@
+% Q-87-3-007: Chicken + almond milk in rema -- heter, NO maras-ayin marker needed (of, not beheima)
+@world(rema)
+@show(holds/2)
+@show(asserts/2)
+@show(is_of_substitute_mixture/1)
+@show(requires_maras_ayin_marker/2)
+
+food(chicken). is_food(chicken). food_type(chicken,of). food_cat(chicken,of). kashrut_status(chicken,tahor).
+food(almond_milk). is_food(almond_milk). food_type(almond_milk,parve). food_cat(almond_milk,parve). is_chalav_substitute(almond_milk).
+mixture(m1). is_mixture(m1). contains(m1,chicken). contains(m1,almond_milk).

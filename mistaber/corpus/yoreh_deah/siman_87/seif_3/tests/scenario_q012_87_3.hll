@@ -1,0 +1,12 @@
+% Q-87-3-012: Buffalo + chalav -- IF food_type(buffalo, beheima) asserted, d'oraita fires
+% Tests that the engine is data-driven; boundary is that buffalo is NOT in base facts
+@world(mechaber)
+@show(holds/2)
+@show(asserts/2)
+@show(is_beheima_chalav_mixture/1)
+
+% Buffalo not in ontology -- caller MUST assert food_type explicitly
+food(buffalo). is_food(buffalo). food_type(buffalo,beheima). food_cat(buffalo,beheima). kashrut_status(buffalo,tahor).
+food(cow_milk). is_food(cow_milk). food_type(cow_milk,chalav). food_cat(cow_milk,chalav). kashrut_status(cow_milk,tahor).
+mixture(m1). is_mixture(m1). contains(m1,buffalo). contains(m1,cow_milk).
+% Expected: if classified as beheima, d'oraita issur fires; boundary is classification

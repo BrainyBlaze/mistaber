@@ -1,0 +1,10 @@
+% Q-87-3-009: Dag + chalav in mechaber -- NO sakana (Taz scribal error correction)
+% Expected: heter(bishul), heter(achiila), heter(hanaah) -- no issur, no sakana
+@world(mechaber)
+@show(holds/2)
+@show(asserts/2)
+@show(is_dag_chalav_mixture/1)
+
+food(tuna). is_food(tuna). food_type(tuna,dag). food_cat(tuna,dag). kashrut_status(tuna,tahor).
+food(cow_milk). is_food(cow_milk). food_type(cow_milk,chalav). food_cat(cow_milk,chalav). kashrut_status(cow_milk,tahor).
+mixture(m1). is_mixture(m1). contains(m1,tuna). contains(m1,cow_milk).

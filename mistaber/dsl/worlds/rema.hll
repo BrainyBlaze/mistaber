@@ -92,10 +92,12 @@ asserts(rema, heter(achiila, M)) :-
     is_chagav_chalav_mixture(M).
 
 % === YD 87:3 - TAMEI+TAHOR CROSS-MIXTURE: MUTAR (AGREED) ===
+% Beheima excluded: Rema YD 87:4 overrides via kal-vachomer (r_tamei_rema_beheima).
 @rule(r_rema_bb_tamei_tahor_heter_bishul)
 @makor([sa("yd:87:3"), rambam("maachalot_asurot:9:3")])
 asserts(rema, heter(bishul, M)) :-
-    is_tamei_tahor_cross_mixture(M).
+    is_tamei_tahor_cross_mixture(M),
+    not mixture_has_basar(M, beheima).
 
 @rule(r_rema_bb_tamei_tahor_heter_hanaah)
 @makor([sa("yd:87:3"), rambam("maachalot_asurot:9:3")])

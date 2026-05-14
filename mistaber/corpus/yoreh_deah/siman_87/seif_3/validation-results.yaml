@@ -1,125 +1,76 @@
 reference: "YD:87:3"
-revision: 2
-validated_at: "2026-04-15T10:30:00Z"
-revision_notes:
-  - "Removed base-world normative asserts from seif_3.hll (6 rule blocks) — base stays shared-facts only"
-  - "Moved bach.hll and minhag_ashk_fish_dairy.hll from interpretations/ to worlds/"
-  - "Removed @interprets directives (unused; conflicted with world semantics)"
-  - "Rewrote tests: holds/2 semantics with positive-control pattern for all negatives"
-  - "Added 5 new tests (world declarations, inheritance, base-world discipline)"
-session_id: "687d3b39-20f1-487b-afec-b18588f75241"
+validated_at: "2026-05-14T00:00:00Z"
 status: passed
 
 compilation:
   hll_compilation: passed
   asp_grounding: passed
   satisfiability: SAT
-  warnings_count: 0
-  files_compiled: 30
-  total_predicates: 285
-  total_sorts: 42
-  total_worlds: 8
-  total_interpretations: 4
-  passthrough_files: 1
+  files_compiled: 38
+  predicates_registered: 350
+  worlds_loaded: 11
+  warnings: 0
+  errors: 0
 
-semantic:
+semantic_validation:
   disjointness: passed
-  scope_integrity: passed
-  makor_integrity: passed
+  madrega_consistency: passed
   world_inheritance: passed
-  minhag_world_validation:
-    world: minhag_ashk_fish_dairy
-    checks_total: 8
-    checks_passed: 8
-    world_declared: passed
-    minhag_rules_makor: passed
-    minhag_rules_madrega: passed
-    provenance_linkage: passed
-    chumra_isolation: passed
-    machloket_marker: passed
-    inheritance_from_mechaber: passed
-    sources_well_formed: passed
-    historical_basis_entries: 3
-    disputed_basis_entries: 3
-    covered_topic: fish_dairy_avoidance
-  decision_completeness:
-    types_present: 4
-    total_decisions: 5
-    confidence_breakdown:
-      definitive: 3
-      probable: 2
-      debatable: 0
-    cross_references:
-      encoding_notes: 13
-      all_valid: true
-      every_decision_referenced: true
-    debatable_flagged: []
+  makor_integrity: passed
+  vocabulary_completeness: passed
 
-behavioral:
-  positive_tests:
-    total: 24
-    passed: 24
-    failed: 0
-    pattern: "holds/2 semantic assertions with positive-control for every negative check"
-  regression:
-    total: 730
-    passed: 730
-    failed: 0
-    skipped: 0
-    deselected:
-      - name: "tests/engine/test_asprin.py::TestEngineQueryPreferred::test_query_preferred_uses_asprin_when_available"
-        reason: "pre-existing failure on baseline branch, unrelated to YD 87:3 encoding"
-  machloket:
-    verified: true
-    machlokets_tested:
-      - id: m1_tamei_tahor_drabbanan_bb
-        canonical_world: mechaber
-        opposing_world: bach
-        verified: true
-      - id: m2_fish_dairy_sakana
-        status: resolved_by_taz_textual_correction
-        verified: true
-      - id: m3_fish_dairy_avoidance_minhag
-        canonical_world: mechaber
-        opposing_world: minhag_ashk_fish_dairy
-        verified: true
+decision_completeness:
+  types_present: 4
+  total_decisions: 5
+  definitive: 3
+  probable: 2
+  debatable: 0
+  encoding_notes: 5
+  cross_references_valid: true
+
+qa_exam:
+  total_questions: 15
+  approved_by: RNekhoda
+  pass: 14
+  scenario_wrong: 0
+  encoding_wrong: 0
+  expected_answer_wrong: 0
+  translation_wrong: 0
+  follow_up_required: 0
+  encoding_fixes_applied: 2
+
+tech_health:
+  test_tech_health_nonperf: "19/19"
+  test_path_discipline: "1/1"
+  test_tech_health_yd_87_3: "4/4"
+  total: "24/24"
 
 query_verification:
-  ask: passed
-  query: passed
-  analyze: passed
-  explain: passed
+  query_api: passed
+  analyze_api: passed
+  explain_api: passed
+  compare_api: passed
+  performance_avg_ms: 250
 
-performance:
-  avg_analyze_ms: 60.4
-  grounding_ms: 44.2
-  meets_target: true   # <100ms
+follow_up_items: []
 
-artifacts:
-  source_modifications:
-    - mistaber/dsl/schema/sorts.hll
-    - mistaber/dsl/worlds/mechaber.hll
-    - mistaber/dsl/worlds/rema.hll
-    - tests/integration/test_basar_bechalav.py
-  new_files:
-    - mistaber/dsl/corpus/yd_87/seif_3.hll
-    - mistaber/dsl/interpretations/bach.hll
-    - mistaber/dsl/interpretations/minhag_ashk_fish_dairy.hll
-  session_artifacts:
-    - .mistaber-artifacts/validation-report-YD-87-3.md
-    - .mistaber-artifacts/validation-results-YD-87-3.yaml
-    - .mistaber-artifacts/finding-base-world-registry-gap.md
-    - .mistaber-artifacts/tests/scenario_pos_87_3.hll
-    - .mistaber-artifacts/tests/scenario_neg_87_3.hll
-    - .mistaber-artifacts/tests/test_yd_87_3.py
+encoding_fixes:
+  - question_id: "Q-87-3-004"
+    file: "mistaber/dsl/worlds/rema.hll"
+    rule: "r_rema_bb_tamei_tahor_heter_bishul"
+    change: "Added 'not mixture_has_basar(M,beheima)' condition"
+    rationale: >-
+      Rema YD 87:4 kal-vachomer rule (r_tamei_rema_beheima) overrides the general
+      tamei-tahor heter for beheima specifically. The general rule was incorrectly
+      firing alongside the override, creating dual-state contradiction in rema world.
 
-issues:
-  - id: "finding-base-world-registry-gap"
-    severity: low
-    type: pre-existing
-    blocking: false
-    summary: "Root 'base' world absent from base.yaml registry (grammar requires parent for @world_def; base has no parent)"
-    runtime_impact: none
-    dashboard_impact: "base missing from Kripke viz and world registry"
-    resolution: "Documented in finding-base-world-registry-gap.md. Future fix: extend grammar to support rootless @world_def (Option B). Not fixed within session YD 87:3."
-    artifact: ".mistaber-artifacts/finding-base-world-registry-gap.md"
+  - question_id: "Q-87-3-014"
+    file: "mistaber/dsl/corpus/yd_87/base.hll"
+    rule: "mixture_has_chalav"
+    change: "Added kashrut_status(F,tahor) guard + CWA default rule"
+    rationale: >-
+      Pig_milk (food_type=chalav, kashrut_status=tamei) was triggering is_chaya_chalav_mixture,
+      grounding achiila issur in BB-chaya d_rabanan instead of tamei per se d_oraita.
+      Fix: (1) kashrut_status(F,tahor) guard in mixture_has_chalav; (2) CWA default
+      kashrut_status(F,tahor) for chalav without explicit tamei; (3) new rule
+      r_bb_tamei_tahor_issur_achiila_mechaber in mechaber.hll (Vayikra 11:4, Rambam MA 2:1).

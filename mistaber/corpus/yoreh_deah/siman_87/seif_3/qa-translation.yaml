@@ -1,0 +1,302 @@
+reference: "YD 87:3"
+translated_at: "2026-05-14T00:00:00Z"
+
+translations:
+  - question_id: "Q-87-3-001"
+    engine_answer_natural: >-
+      In the mechaber world, a mixture of beef (beheima) and cow's milk triggers the
+      full d'oraita basar-bechalav prohibition across all three actions: eating (achiila),
+      cooking (bishul), and benefit (hanaah). Three separate Torah prohibitions are derived
+      from Shemot 23:19, Shemot 34:26, and Devarim 14:21, each grounding a distinct issur
+      at d'oraita level. The xclingo traces confirm three independent rule firings:
+      r_bb_beheima_achiila, r_bb_beheima_bishul, and r_bb_beheima_hanaah — all citing
+      Gemara Chullin 115b, Rambam Maachalot Asurot 9:1, and SA YD 87:1.
+    grounded_in_atoms:
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
+      - "asserts(mechaber,issur(bishul,m1,d_oraita))"
+      - "asserts(mechaber,issur(hanaah,m1,d_oraita))"
+      - "is_beheima_chalav_mixture(m1)"
+    grounded_in_traces:
+      - "r_bb_beheima_achiila via is_beheima_chalav_mixture(m1)"
+      - "r_bb_beheima_bishul via is_beheima_chalav_mixture(m1)"
+      - "r_bb_beheima_hanaah via is_beheima_chalav_mixture(m1)"
+    translator_notes: []
+
+  - question_id: "Q-87-3-002"
+    engine_answer_natural: >-
+      In the mechaber world, a mixture of chicken (of) and cow's milk triggers only a
+      d'rabanan prohibition on eating (achiila). Cooking (bishul) and benefit (hanaah) are
+      explicitly permitted by separate heter rules (r_bb_of_bishul_mutar, r_bb_of_hanaah_mutar),
+      both citing SA YD 87:3. The eating prohibition comes from r_bb_of_achiila at d'rabanan
+      level (SA YD 87:3). The engine correctly separates the three actions for the of category.
+    grounded_in_atoms:
+      - "asserts(mechaber,issur(achiila,m1,d_rabanan))"
+      - "asserts(mechaber,heter(bishul,m1))"
+      - "asserts(mechaber,heter(hanaah,m1))"
+      - "is_of_chalav_mixture(m1)"
+    grounded_in_traces:
+      - "r_bb_of_achiila via is_of_chalav_mixture(m1) — sources: sa(yd:87:3)"
+      - "r_bb_of_bishul_mutar via is_of_chalav_mixture(m1) — sources: sa(yd:87:3)"
+      - "r_bb_of_hanaah_mutar via is_of_chalav_mixture(m1) — sources: sa(yd:87:3)"
+    translator_notes: []
+
+  - question_id: "Q-87-3-003"
+    engine_answer_natural: >-
+      In the mechaber world, salmon (dag) + cow's milk receives a full heter for all
+      three actions. The rule r_bb_dag_full_heter_mechaber_achiila fires, citing Rambam MA 9:5,
+      SA YD 87:3, Shach 87:3:1, and Taz 87:3 — confirming that the sakana reading was
+      removed (Taz's scribal-error correction). The atom asserts(mechaber,no_sakana(m1))
+      appears alongside the heter. In the minhag_ashk_fish_dairy world,
+      chumra(achiila,m1,minhag_maris) and chumra(bishul,m1,minhag_maris) are asserted —
+      reflecting the Kaf HaChayim/Chochmat Adam Ashkenazi custom-level practice without
+      elevating it to issur.
+    grounded_in_atoms:
+      - "asserts(mechaber,heter(achiila,m1))"
+      - "asserts(mechaber,no_sakana(m1))"
+      - "asserts(minhag_ashk_fish_dairy,chumra(achiila,m1,minhag_maris))"
+      - "asserts(minhag_ashk_fish_dairy,chumra(bishul,m1,minhag_maris))"
+      - "is_dag_chalav_mixture(m1)"
+    grounded_in_traces:
+      - "r_bb_dag_full_heter_mechaber_achiila via is_dag_chalav_mixture(m1)"
+    translator_notes:
+      - "minhag_ashk_fish_dairy chumra trace not in top-10 auto-selected; minhag world fact is present in atoms."
+
+  - question_id: "Q-87-3-004"
+    engine_answer_natural: >-
+      In the mechaber world, beef (tahor beheima) + pig milk (tamei chalav) is detected
+      as a tahor-basar / tamei-chalav cross-mixture (is_tamei_tahor_cross_mixture). Mechaber
+      permits bishul and hanaah (r_bb_tamei_tahor_heter_bishul_mechaber, citing Rambam MA 9:3,
+      SA YD 87:3, Shach 87:3:1). Eating is not explicitly permitted by a heter in mechaber
+      for this cross-mixture — the achiila dimension is absent from mechaber's heter list.
+      ANOMALY: The rema world simultaneously holds both heter(bishul,m1) (inherited from
+      the tamei-tahor base rule) and issur(bishul,m1,d_rabanan) from rule r_tamei_rema_beheima
+      (sources: rema yd:87:4, taz yd:87:5). Both atoms hold in the rema world without
+      conflict resolution. This coexistence of heter and issur for the same action in the
+      same world is flagged for user review — it may represent an encoding gap where a
+      priority rule should override the inherited heter.
+    grounded_in_atoms:
+      - "is_tamei_tahor_cross_mixture(m1)"
+      - "asserts(mechaber,heter(bishul,m1))"
+      - "asserts(mechaber,heter(hanaah,m1))"
+      - "asserts(rema,heter(bishul,m1))"
+      - "asserts(rema,issur(bishul,m1,d_rabanan))"
+      - "holds(heter(bishul,m1),mechaber)"
+      - "holds(heter(bishul,m1),rema)"
+      - "holds(issur(bishul,m1,d_rabanan),rema)"
+    grounded_in_traces:
+      - "r_bb_tamei_tahor_heter_bishul_mechaber via is_tamei_tahor_cross_mixture(m1) — sources: rambam MA 9:3, sa yd:87:3, shach yd:87:3:1"
+      - "r_tamei_rema_beheima via is_tamei_tahor_cross_mixture(m1) — sources: rema yd:87:4, taz yd:87:5 [ANOMALY: fires alongside heter in rema world]"
+    translator_notes:
+      - "ANOMALY: holds(heter(bishul,m1),rema) and holds(issur(bishul,m1,d_rabanan),rema) coexist — priority rules may need a case for beheima+tamei_chalav in rema world."
+      - "r_tamei_rema_beheima is a seif-4 rule that fires here because the scenario is both is_tamei_tahor_cross_mixture and has tahor beheima. User verdict required."
+
+  - question_id: "Q-87-3-005"
+    engine_answer_natural: >-
+      In the rema world, beef + almond milk triggers is_beheima_substitute_mixture. Rema
+      permits bishul and hanaah (r_rema_bb_beheima_substitute_heter, citing rema yd:87:3)
+      and emits the maras-ayin warning atom requires_maras_ayin_marker(m1,beheima)
+      (r_rema_bb_beheima_substitute_maras_ayin, citing rema yd:87:3 and sa yd:66). The
+      marker requirement co-exists with the heter — it is not a blocking constraint. Both
+      holds(heter(bishul,m1),rema) and holds(requires_maras_ayin_marker(m1,beheima),rema)
+      appear simultaneously in the output.
+    grounded_in_atoms:
+      - "asserts(rema,heter(bishul,m1))"
+      - "asserts(rema,heter(hanaah,m1))"
+      - "asserts(rema,requires_maras_ayin_marker(m1,beheima))"
+      - "holds(heter(bishul,m1),rema)"
+      - "holds(heter(hanaah,m1),rema)"
+      - "holds(requires_maras_ayin_marker(m1,beheima),rema)"
+    grounded_in_traces:
+      - "r_rema_bb_beheima_substitute_heter via is_beheima_substitute_mixture(m1) — sources: rema yd:87:3"
+      - "r_rema_bb_beheima_substitute_maras_ayin via is_beheima_substitute_mixture(m1) — sources: rema yd:87:3, sa yd:66"
+    translator_notes: []
+
+  - question_id: "Q-87-3-006"
+    engine_answer_natural: >-
+      In the bach world, beef (tahor beheima) + pig milk (tamei chalav) is detected as a
+      tamei-tahor cross-mixture. Bach adds a d'rabanan issur on eating
+      (r_bach_tamei_tahor_drabbanan_bb, citing Bach on Tur YD 87 and Perisha YD 87),
+      assigning has_bb_dimension to the mixture. Mechaber and Rema permit bishul and
+      hanaah (from the tamei-tahor heter rules). The Bach rule uniquely adds a d'rabanan
+      eating prohibition not present in mechaber or rema. Note: the rema-world anomaly
+      from Q004 (asserts(rema,issur(bishul,m1,d_rabanan)) from r_tamei_rema_beheima) also
+      fires here as a background assertion — see Q004 notes.
+    grounded_in_atoms:
+      - "is_tamei_tahor_cross_mixture(m1)"
+      - "asserts(bach,issur(achiila,m1,d_rabanan))"
+      - "asserts(bach,has_bb_dimension(m1))"
+      - "asserts(mechaber,heter(bishul,m1))"
+      - "asserts(mechaber,heter(hanaah,m1))"
+      - "holds(issur(achiila,m1,d_rabanan),bach)"
+      - "holds(heter(bishul,m1),mechaber)"
+    grounded_in_traces:
+      - "r_bach_tamei_tahor_drabbanan_bb via is_tamei_tahor_cross_mixture(m1) — sources: bach tur_yd:87, perisha yd:87"
+      - "r_bb_tamei_tahor_heter_bishul_mechaber via is_tamei_tahor_cross_mixture(m1) — sources: rambam MA 9:3, sa yd:87:3, shach yd:87:3:1"
+    translator_notes:
+      - "Rema anomaly also fires here (r_tamei_rema_beheima). Q004 anomaly note applies."
+
+  - question_id: "Q-87-3-007"
+    engine_answer_natural: >-
+      In the rema world, chicken (of) + almond milk (chalav substitute) triggers
+      is_of_substitute_mixture. Rema permits eating (achiila) via r_rema_bb_of_substitute_heter
+      (citing rema yd:87:3). No maras-ayin marker is required for the of+substitute case —
+      the marker requirement only applies to beheima+substitute mixtures. The atom
+      asserts(rema,heter(achiila,m1)) holds. No issur or warning atom is present.
+    grounded_in_atoms:
+      - "asserts(rema,heter(achiila,m1))"
+      - "holds(heter(achiila,m1),rema)"
+    grounded_in_traces:
+      - "r_rema_bb_of_substitute_heter via is_of_substitute_mixture(m1) — sources: rema yd:87:3"
+    translator_notes: []
+
+  - question_id: "Q-87-3-008"
+    engine_answer_natural: >-
+      In the mechaber world, kosher locust (chagav) + milk triggers is_chagav_chalav_mixture,
+      and the engine emits a full heter for achiila, bishul, and hanaah. Rules
+      r_bb_chagav_full_heter_mechaber_achiila and r_bb_chagav_full_heter_mechaber_bishul
+      both fire, citing Mishnah Chullin 8:1, Rambam MA 9:5, and SA YD 87:3. Chagav is
+      not subject to basar-bechalav in any form — not d'oraita (not beheima) and not
+      d'rabanan (not of/chaya). All three actions are fully permitted.
+    grounded_in_atoms:
+      - "asserts(mechaber,heter(achiila,m1))"
+      - "asserts(mechaber,heter(bishul,m1))"
+      - "asserts(mechaber,heter(hanaah,m1))"
+      - "is_chagav_chalav_mixture(m1)"
+    grounded_in_traces:
+      - "r_bb_chagav_full_heter_mechaber_achiila via is_chagav_chalav_mixture(m1) — sources: mishnah chullin:8:1, rambam MA 9:5, sa yd:87:3"
+      - "r_bb_chagav_full_heter_mechaber_bishul via is_chagav_chalav_mixture(m1)"
+    translator_notes: []
+
+  - question_id: "Q-87-3-009"
+    engine_answer_natural: >-
+      In the mechaber world, tuna (dag) + cow's milk produces the same full heter as Q003.
+      Rule r_bb_dag_full_heter_mechaber_achiila fires, citing Rambam MA 9:5, SA YD 87:3,
+      Shach 87:3:1, and Taz 87:3 — Taz's correction removes sakana from the mechaber world.
+      asserts(mechaber,no_sakana(m1)) is present. Mechaber, Rema, GRA, and ashk_mb all
+      hold a full heter for all three actions. The minhag_ashk_fish_dairy world still adds
+      chumra-level practice (as in Q003/Q010).
+    grounded_in_atoms:
+      - "asserts(mechaber,heter(achiila,m1))"
+      - "asserts(mechaber,no_sakana(m1))"
+      - "asserts(minhag_ashk_fish_dairy,chumra(achiila,m1,minhag_maris))"
+    grounded_in_traces:
+      - "r_bb_dag_full_heter_mechaber_achiila via is_dag_chalav_mixture(m1) — sources: rambam MA 9:5, sa yd:87:3, shach yd:87:3:1, taz yd:87:3"
+    translator_notes:
+      - "rema and ashk_mb traces are top-auto-selected; mechaber trace confirmed present."
+
+  - question_id: "Q-87-3-010"
+    engine_answer_natural: >-
+      In the minhag_ashk_fish_dairy world, tuna + cow's milk produces
+      chumra(achiila,m1,minhag_maris) and chumra(bishul,m1,minhag_maris) — a minhag-level
+      practice of avoidance, not an issur. The mechaber, rema, GRA, and ashk_mb base all
+      hold full heter for dag+chalav. The dedicated Kripke world minhag_ashk_fish_dairy
+      models the Kaf HaChayim (YD 87:28) / Chochmat Adam (68:1) Ashkenazi custom as a
+      chumra at minhag_maris level, preserving it without elevating it to halachic issur
+      and without distorting the mechaber/rema consensus.
+    grounded_in_atoms:
+      - "asserts(minhag_ashk_fish_dairy,chumra(achiila,m1,minhag_maris))"
+      - "asserts(minhag_ashk_fish_dairy,chumra(bishul,m1,minhag_maris))"
+      - "asserts(mechaber,heter(achiila,m1))"
+      - "asserts(mechaber,no_sakana(m1))"
+    grounded_in_traces:
+      - "minhag_ashk_fish_dairy chumra atoms present in atoms array; trace not in top-10 auto-selected"
+      - "r_bb_dag_full_heter_mechaber_achiila via is_dag_chalav_mixture(m1) — mechaber heter trace present"
+    translator_notes:
+      - "This world was explicitly run as the primary world. chumra atom is the key result."
+
+  - question_id: "Q-87-3-011"
+    engine_answer_natural: >-
+      In the rema world, beef + almond milk (no marker_visible asserted in scenario) still
+      produces heter(bishul,m1) and heter(hanaah,m1). The maras-ayin marker warning atom
+      requires_maras_ayin_marker(m1,beheima) fires regardless of whether the marker is
+      visible — the warning is emitted based on mixture type alone. The absence of
+      marker_visible in scenario facts does NOT block the heter. Both holds(heter(bishul,m1),rema)
+      and holds(requires_maras_ayin_marker(m1,beheima),rema) appear.
+    grounded_in_atoms:
+      - "asserts(rema,heter(bishul,m1))"
+      - "asserts(rema,heter(hanaah,m1))"
+      - "asserts(rema,requires_maras_ayin_marker(m1,beheima))"
+      - "holds(heter(bishul,m1),rema)"
+      - "holds(requires_maras_ayin_marker(m1,beheima),rema)"
+    grounded_in_traces:
+      - "r_rema_bb_beheima_substitute_heter via is_beheima_substitute_mixture(m1)"
+      - "r_rema_bb_beheima_substitute_maras_ayin via is_beheima_substitute_mixture(m1)"
+    translator_notes:
+      - "marker_visible not asserted in scenario — confirms heter is not conditioned on it."
+
+  - question_id: "Q-87-3-012"
+    engine_answer_natural: >-
+      When buffalo is explicitly classified as beheima in the scenario facts
+      (food_type(buffalo,beheima)), the engine treats it identically to beef and fires
+      d'oraita issur for all three actions via is_beheima_chalav_mixture. The engine is
+      purely data-driven: buffalo is not in the base ontology, but the caller-provided
+      food_type assertion makes it behave as beheima. Rule r_bb_beheima_achiila fires via
+      the same chain as Q001.
+    grounded_in_atoms:
+      - "is_beheima_chalav_mixture(m1)"
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
+      - "asserts(mechaber,issur(bishul,m1,d_oraita))"
+      - "asserts(mechaber,issur(hanaah,m1,d_oraita))"
+    grounded_in_traces:
+      - "r_bb_beheima_achiila via is_beheima_chalav_mixture(m1) — same chain as Q001"
+    translator_notes:
+      - "Confirms data-driven boundary: classification is what triggers d'oraita, not animal identity."
+
+  - question_id: "Q-87-3-013"
+    engine_answer_natural: >-
+      In the rema world (identical setup to Q011/Q005), both heter(bishul) and
+      requires_maras_ayin_marker(m1,beheima) are present simultaneously in the answer set.
+      The warning atom is an observable signal only — it does not negate or override the
+      heter. holds(heter(bishul,m1),rema) and holds(requires_maras_ayin_marker(m1,beheima),rema)
+      both hold. This confirms the encoding intent: the marker atom is advisory, not a
+      blocking constraint.
+    grounded_in_atoms:
+      - "asserts(rema,heter(bishul,m1))"
+      - "asserts(rema,heter(hanaah,m1))"
+      - "asserts(rema,requires_maras_ayin_marker(m1,beheima))"
+      - "holds(heter(bishul,m1),rema)"
+      - "holds(requires_maras_ayin_marker(m1,beheima),rema)"
+    grounded_in_traces:
+      - "r_rema_bb_beheima_substitute_heter — heter holds"
+      - "r_rema_bb_beheima_substitute_maras_ayin — warning atom emitted"
+    translator_notes: []
+
+  - question_id: "Q-87-3-014"
+    engine_answer_natural: >-
+      In the mechaber world, venison (tahor chaya) + pig milk (tamei chalav) triggers two
+      detection predicates: is_chaya_chalav_mixture (chaya+chalav = d'rabanan BB) and
+      is_tamei_tahor_cross_mixture(m1) fires. The achiila issur comes from
+      r_bb_tamei_tahor_issur_achiila_mechaber (d_oraita, ground: Vayikra 11:4 + Rambam MA 2:1),
+      NOT from the BB chaya rule. Bishul and hanaah are permitted (heter) via the tamei+tahor
+      cross-mixture heter rules. Encoding fix applied in validate phase (iteration 2): the
+      kashrut_status guard prevents pig_milk from triggering is_chaya_chalav_mixture.
+    grounded_in_atoms:
+      - "is_tamei_tahor_cross_mixture(m1)"
+      - "asserts(mechaber,issur(achiila,m1,d_oraita))"
+      - "asserts(mechaber,heter(bishul,m1))"
+      - "asserts(mechaber,heter(hanaah,m1))"
+      - "holds(issur(achiila,m1,d_oraita),mechaber)"
+      - "holds(heter(bishul,m1),mechaber)"
+    grounded_in_traces:
+      - "r_bb_tamei_tahor_issur_achiila_mechaber via is_tamei_tahor_cross_mixture(m1) — sources: sa(yd:87:3), rambam(maachalot_asurot:2:1), torah(vayikra:11:4)"
+      - "heter(bishul) via r_bb_tamei_tahor_heter_bishul_mechaber"
+    translator_notes:
+      - "Post-fix (iteration 2): issur correctly grounded in tamei per se d_oraita, not BB chaya d_rabanan."
+      - "is_chaya_chalav_mixture does NOT fire (pig_milk blocked by kashrut_status guard)."
+
+  - question_id: "Q-87-3-015"
+    engine_answer_natural: >-
+      In the rema world, beef + almond milk produces requires_maras_ayin_marker(m1,beheima)
+      and also emits maras_ayin_precedent(m1,sa("yd:66")). The precedent atom traces the
+      marker rule back to SA YD 66 as the source precedent for maras-ayin in non-actual-dairy
+      contexts. The trace for r_rema_bb_beheima_substitute_maras_ayin explicitly cites both
+      rema("yd:87:3") and sa("yd:66") as makor. This confirms the xclingo trace links the
+      marker requirement to the SA YD 66 precedent.
+    grounded_in_atoms:
+      - "asserts(rema,requires_maras_ayin_marker(m1,beheima))"
+      - "maras_ayin_precedent(m1,sa(\"yd:66\"))"
+      - "holds(requires_maras_ayin_marker(m1,beheima),rema)"
+    grounded_in_traces:
+      - "r_rema_bb_beheima_substitute_maras_ayin via is_beheima_substitute_mixture(m1) — sources: rema yd:87:3, sa yd:66"
+    translator_notes:
+      - "maras_ayin_precedent atom appears in atoms array but was not top-traced; the citation appears in the rule's makor list in the trace."
