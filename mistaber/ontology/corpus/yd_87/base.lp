@@ -23,6 +23,7 @@ bishul_manner(roteiach).
 bishul_manner(tzonen).
 is_basar_type(T) :- basar_type(T).
 mixture_has_basar(M, BType) :- mixture(M), contains(M, F), food(F), food_type(F, BType), is_basar_type(BType).
+kashrut_status(F, tahor) :- food(F), food_type(F, chalav), not kashrut_status(F, tamei).
 mixture_has_chalav(M) :- mixture(M), contains(M, F), food(F), food_type(F, chalav), kashrut_status(F, tahor), not food_type(F, chalav_isha), not food_type(F, chalav_zachar_behema), not food_type(F, chalav_zachar_adam), not food_type(F, chalav_meitah), not food_type(F, mei_chalav_thin).
 mixture_has_any_basar(M) :- mixture_has_basar(M, _).
 is_beheima_chalav_mixture(M) :- mixture_has_basar(M, beheima), mixture_has_chalav(M).
