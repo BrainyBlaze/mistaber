@@ -80,8 +80,8 @@ asserts_rule(levush, bitul(M, rov), r_isha_bitul_levush) :- is_isha_chalav_mixtu
 asserts(rema, issur(bishul, M, d_rabanan)) :- is_tamei_tahor_cross_mixture(M), mixture_has_basar(M, beheima).
 asserts_rule(rema, issur(bishul, M, d_rabanan), r_tamei_rema_beheima) :- is_tamei_tahor_cross_mixture(M), mixture_has_basar(M, beheima).
 %!trace_rule {"r_of_rema_marit_exempt: asserts derived"}
-asserts(rema, rema_of_exempt_seif4(M)) :- is_of_chalav_mixture(M).
-asserts_rule(rema, rema_of_exempt_seif4(M), r_of_rema_marit_exempt) :- is_of_chalav_mixture(M).
+asserts(rema, rema_of_exempt_seif4(M)) :- is_tamei_tahor_cross_mixture(M), mixture_has_basar(M, of).
+asserts_rule(rema, rema_of_exempt_seif4(M), r_of_rema_marit_exempt) :- is_tamei_tahor_cross_mixture(M), mixture_has_basar(M, of).
 #show is_isha_chalav_mixture/1.
 #show mixture_has_chalav_isha/1.
 #show issur_reason/2.

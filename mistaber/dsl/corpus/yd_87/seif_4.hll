@@ -116,10 +116,14 @@ issur_reason(r_tamei_rema_beheima, marit_ayin).
 @rule(r_of_rema_marit_exempt)
 @makor([rema("yd:87:4"), shach("yd:87:8")])
 @madrega(d_rabanan)
-% Rema: seif 4 mara'it ayin extension applies to beheima only, not of.
-% Asserts rema_of_exempt_seif4(M) so Shach's removes_condition interpretation is not a no-op.
-% heter(bishul) for of+chalav is inherited from seif 3, not re-asserted here.
-asserts(rema, rema_of_exempt_seif4(M)) :- is_of_chalav_mixture(M).
+% Rema: seif 4 kal vachomer extension applies to beheima only, not of.
+% Condition mirrors r_tamei_rema_beheima (beheima) but for of — same seif 4 scenario.
+% is_of_chalav_mixture requires tahor chalav and cannot co-occur with
+% is_tamei_tahor_cross_mixture, so was semantically wrong (fired on seif 3 scenarios).
+% Shach (r_shach_of_marit_ayin) uses identical body — machloket is now computationally active.
+asserts(rema, rema_of_exempt_seif4(M)) :-
+    is_tamei_tahor_cross_mixture(M),
+    mixture_has_basar(M, of).
 annotation(rema, r_tamei_rema_beheima, of_excluded_from_marit_ayin_extension).
 
 @show(is_isha_chalav_mixture/1)
