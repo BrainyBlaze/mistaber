@@ -5,7 +5,7 @@ Covers:
 - Bitul machloket: mashehu (mechaber/peri_toar) vs rov (levush/ashk_ah)
 - Taz: heter for tamei-tahor beheima mixture (removes mara'it ayin)
 - Shach: issur for of+chalav (disputes Rema's exemption)
-- Rema: heter for of+chalav (not mara'it ayin)
+- Rema: of+chalav NOT subject to seif 4 mara'it ayin extension; issur achiila d'rabanan (87:3) still applies, bishul/hanaah heter
 - d'oraita NOT triggered for chalav isha (Chullin 113b exemption)
 - World inheritance: peri_toar←mechaber, ashk_ah←levush
 """
@@ -96,9 +96,41 @@ class TestMecharberIsurBishul:
 
 
 # ─── 3. Bitul machloket: mashehu vs rov ──────────────────────────────────────
+#
+# Engine models bitul RULES, not APPLICATION.
+#
+# The engine emits:
+#   rule_bitul_shiur(r_isha_bitul,        mashehu)  — Mechaber/Peri Toar position
+#   rule_bitul_shiur(r_isha_bitul_levush, rov)       — Levush/Aruch HaShulchan position
+#   asserts(mechaber, bitul(m_isha, mashehu))
+#   asserts(levush,   bitul(m_isha, rov))
+#
+# Interpretation-layer distinction (Q011 vs Q012):
+#   Q011 (50/50 mixture): rov NOT satisfied → genuine dispute — Levush forbids, Mechaber permits
+#   Q012 (clear minority): rov IS satisfied → universal agreement — even Levush permits
+# The engine provides identical output for both; a human reviewer applies rule_bitul_shiur
+# to the known ratio and determines the practical outcome.
 
 
 class TestBitulMachloket:
+    # ── 3a. Rule declarations (Q011 + Q012: engine output is identical for both) ──
+
+    def test_rule_bitul_shiur_mashehu(self, engine):
+        result = engine.analyze(ISHA_BEEF_FACTS, world="mechaber")
+        atoms = [str(a) for a in result["atoms"]]
+        assert any("rule_bitul_shiur(r_isha_bitul,mashehu)" in a for a in atoms), (
+            "Mechaber bitul rule: no shiur required (mashehu)"
+        )
+
+    def test_rule_bitul_shiur_rov(self, engine):
+        result = engine.analyze(ISHA_BEEF_FACTS, world="mechaber")
+        atoms = [str(a) for a in result["atoms"]]
+        assert any("rule_bitul_shiur(r_isha_bitul_levush,rov)" in a for a in atoms), (
+            "Levush bitul rule: rov majority required"
+        )
+
+    # ── 3b. World-level bitul assertions ──────────────────────────────────────
+
     def test_mechaber_bitul_mashehu(self, engine):
         result = engine.analyze(ISHA_BEEF_FACTS, world="mechaber")
         atoms = [str(a) for a in result["atoms"]]
@@ -146,11 +178,16 @@ class TestBitulMachloket:
 
 
 class TestRemaOfExemption:
-    def test_rema_heter_for_of_chalav(self, engine):
+    def test_rema_of_not_seif4_marit_ayin(self, engine):
         result = engine.analyze(OF_CHALAV_FACTS, world="rema")
         atoms = [str(a) for a in result["atoms"]]
+        # issur achiila d'rabanan (SA 87:3) still applies — of+milk is NOT a heter
+        assert any("asserts(rema,issur(achiila,m_of,d_rabanan))" in a for a in atoms), (
+            "Rema: of+chalav still has issur achiila d'rabanan from SA 87:3"
+        )
+        # bishul and hanaah are heter (seif 4 mara'it ayin extension does NOT apply)
         assert any("asserts(rema,heter(bishul,m_of))" in a for a in atoms), (
-            "Rema: heter for of+chalav (not mara'it ayin)"
+            "Rema: bishul heter for of+chalav (not subject to seif 4 mara'it ayin)"
         )
 
     def test_shach_disputes_rema_of_exemption(self, engine):

@@ -38,7 +38,9 @@ madrega_of_safek(mechaber, achiila, mystery_food, ctx_normal, d_oraita).
 %% derives(mechaber, forbidden(achiila, mystery_food, ctx_normal))
 
 %% === Output filter ===
+%% Only show the two targeted atoms; holds/2 and holds_via/3 are intentionally
+%% omitted — they would pull in unrelated ground facts (Rema cooking-practice
+%% rules: stoke_goy_pot, head_wash_vessel, etc.) that fire unconditionally and
+%% are not part of this safek witness.
 @show(safek/5)
 @show(derives/2)
-@show(holds/2)
-@show(holds_via/3)

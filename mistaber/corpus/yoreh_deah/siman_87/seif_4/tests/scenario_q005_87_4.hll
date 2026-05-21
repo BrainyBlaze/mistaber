@@ -1,0 +1,9 @@
+%% scenario_q005_87_4.hll — Q-87-4-005 (machloket Taz/Rema)
+%% Говядина + чалав тамей: Рема запрещает, Таз разрешает?
+food(beef1). food_type(beef1, beheima). kashrut_status(beef1, tahor).
+food(tamei_milk1). food_type(tamei_milk1, chalav). kashrut_status(tamei_milk1, tamei).
+mixture(m_q005). contains(m_q005, beef1). contains(m_q005, tamei_milk1).
+@show(asserts/2)
+@show(is_tamei_tahor_cross_mixture/1)
+@show(dispute/3)
+@show(annotation/3)

@@ -15,7 +15,7 @@
 
 % Encoding note: ED-87-4-004: Rema's kal vachomer -- if chalav isha (permissible item) triggers mara'it ayin, then chalav temei'ah/basar tamei (inherently forbidden) a fortiori does too. Scope: beheima only. Taz disputes the entire reasoning -- see dsl/interpretations/taz.hll.
 
-% Encoding note: ED-87-4-004: Rema: no mara'it ayin for of (poultry) with chalav because of-chalav is only d'rabanan -- mara'it ayin applies only where mixture resembles a d'oraita violation. Shach (87:8) disputes -- cites SA YD 100:6 and Rashba. Shach's position encoded in dsl/interpretations/shach.hll.
+% Encoding note: ED-87-4-004: Rema: of is excluded from the seif 4 mara'it ayin extension (r_tamei_rema_beheima scope: beheima only). This is a NEGATIVE SCOPE LIMITATION, not a new positive heter. heter(bishul) for of+chalav comes from seif 3 (r_rema_bb_of_achiila) via inheritance -- asserting it again here would be duplicate attribution with wrong makor. Shach (87:8) disputes the of-exemption -- cites SA YD 100:6 and Rashba. Shach's position encoded in dsl/interpretations/shach.hll.
 
 rule(r_isha_bishul).
 scope(r_isha_bishul, base).
@@ -63,6 +63,7 @@ annotation(taz, r_isha_bitul, silent_probably_follows_peri_toar).
 rule_bitul_shiur(r_isha_bitul_levush, rov).
 dispute(levush, peri_toar, isha_chalav_bitul_shiur).
 issur_reason(r_tamei_rema_beheima, marit_ayin).
+annotation(rema, r_tamei_rema_beheima, of_excluded_from_marit_ayin_extension).
 %!trace_rule {"r_isha_bishul: asserts derived"}
 asserts(mechaber, issur(bishul, M, d_rabanan)) :- is_isha_chalav_mixture(M).
 asserts_rule(mechaber, issur(bishul, M, d_rabanan), r_isha_bishul) :- is_isha_chalav_mixture(M).
@@ -78,9 +79,6 @@ asserts_rule(levush, bitul(M, rov), r_isha_bitul_levush) :- is_isha_chalav_mixtu
 %!trace_rule {"r_tamei_rema_beheima: asserts derived"}
 asserts(rema, issur(bishul, M, d_rabanan)) :- is_tamei_tahor_cross_mixture(M), mixture_has_basar(M, beheima).
 asserts_rule(rema, issur(bishul, M, d_rabanan), r_tamei_rema_beheima) :- is_tamei_tahor_cross_mixture(M), mixture_has_basar(M, beheima).
-%!trace_rule {"r_of_rema_marit_exempt: asserts derived"}
-asserts(rema, heter(bishul, M)) :- is_of_chalav_mixture(M), not is_isha_chalav_mixture(M), not is_tamei_tahor_cross_mixture(M).
-asserts_rule(rema, heter(bishul, M), r_of_rema_marit_exempt) :- is_of_chalav_mixture(M), not is_isha_chalav_mixture(M), not is_tamei_tahor_cross_mixture(M).
 #show is_isha_chalav_mixture/1.
 #show mixture_has_chalav_isha/1.
 #show issur_reason/2.

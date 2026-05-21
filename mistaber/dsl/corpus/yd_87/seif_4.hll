@@ -108,15 +108,14 @@ issur_reason(r_tamei_rema_beheima, marit_ayin).
 % RULE BLOCK 4: REMA — OF (POULTRY) EXEMPTION FROM MARA'IT AYIN EXTENSION
 % ============================================================================
 
-@encoding_note("ED-87-4-004: Rema: no mara'it ayin for of (poultry) with chalav because of-chalav is only d'rabanan — mara'it ayin applies only where mixture resembles a d'oraita violation. Shach (87:8) disputes — cites SA YD 100:6 and Rashba. Shach's position encoded in dsl/interpretations/shach.hll.")
+@encoding_note("ED-87-4-004: Rema: of is excluded from the seif 4 mara'it ayin extension (r_tamei_rema_beheima scope: beheima only). This is a NEGATIVE SCOPE LIMITATION, not a new positive heter. heter(bishul) for of+chalav comes from seif 3 (r_rema_bb_of_achiila) via inheritance — asserting it again here would be duplicate attribution with wrong makor. Shach (87:8) disputes the of-exemption — cites SA YD 100:6 and Rashba. Shach's position encoded in dsl/interpretations/shach.hll.")
 
 @rule(r_of_rema_marit_exempt)
 @makor([rema("yd:87:4"), shach("yd:87:8")])
 @madrega(d_rabanan)
-asserts(rema, heter(bishul, M)) :-
-    is_of_chalav_mixture(M),
-    not is_isha_chalav_mixture(M),
-    not is_tamei_tahor_cross_mixture(M).
+% Scope limitation: Rema's seif 4 extension does NOT apply to of.
+% heter(bishul) for of+chalav is inherited from seif 3, not re-asserted here.
+annotation(rema, r_tamei_rema_beheima, of_excluded_from_marit_ayin_extension).
 
 @show(is_isha_chalav_mixture/1)
 @show(mixture_has_chalav_isha/1)

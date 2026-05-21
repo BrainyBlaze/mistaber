@@ -1,0 +1,9 @@
+%% scenario_q003_87_4.hll — Q-87-4-003 (negative — not d_oraita)
+%% Говядина + чалав иша = д'ораита?
+food(beef1). food_type(beef1, beheima).
+food(isha_milk1). food_type(isha_milk1, chalav_isha).
+mixture(m_q003). contains(m_q003, beef1). contains(m_q003, isha_milk1).
+@show(asserts/2)
+@show(issur_reason/2)
+@show(is_isha_chalav_mixture/1)
+@show(is_beheima_chalav_mixture/1)

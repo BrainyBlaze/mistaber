@@ -175,11 +175,13 @@ encoded_seifim:
           - shach
           - taz
         validation_status: passed
-        tests_passed: 18
-        tests_total: 18
+        tests_passed: 20
+        tests_total: 20
         encoded_date: "2026-04-26"
-        session_id: "687d3b39-20f1-487b-afec-b18588f75241"
-        commit: "717fb36"
+        reviewed_date: "2026-05-21"
+        reviewer: "RNekhoda"
+        session_id: "ebf6ed65-a352-4ed7-b985-a915be57555e"
+        commit: pending
         key_rulings:
           - "Chalav isha bishul with meat: issur d'rabanan (Mechaber, mara'it ayin)"
           - "Chalav isha: batel without shiur — mashehu (Mechaber + Peri Toar)"
@@ -212,14 +214,24 @@ encoded_seifim:
             reason: "Architecturally redundant — d'oraita exclusion already anchored at Chullin 113b"
           - ref: "SA YD 81:7"
             reason: "Mutar status implicit in marit_ayin + d_rabanan classification; adds no new predicates"
+        fixes_applied:
+          - "r_of_rema_marit_exempt: changed from positive heter to negative scope annotation (annotation atom)"
+          - "has_tahor_chalav in seif_3.hll: added 5 not food_type guards for chalav subtypes (chalav_isha, chalav_zachar_behema, etc.) to prevent subsort contamination"
         artifacts:
           - "mistaber/corpus/yoreh_deah/siman_87/seif_4/corpus-report.md"
           - "mistaber/corpus/yoreh_deah/siman_87/seif_4/corpus-sources.yaml"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/corpus-chain.mermaid"
           - "mistaber/corpus/yoreh_deah/siman_87/seif_4/encoding-decisions.yaml"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/encoding-report.md"
           - "mistaber/corpus/yoreh_deah/siman_87/seif_4/review-package.md"
-          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/validation-report.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/validation-report-validate.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/validation-report-review.md"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/qa-set.yaml"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/qa-review.yaml"
           - "mistaber/corpus/yoreh_deah/siman_87/seif_4/tests/scenario_pos_87_4.hll"
           - "mistaber/corpus/yoreh_deah/siman_87/seif_4/tests/scenario_neg_87_4.hll"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/tests/scenario_q011_87_4.hll"
+          - "mistaber/corpus/yoreh_deah/siman_87/seif_4/tests/scenario_q012_87_4.hll"
           - "mistaber/corpus/yoreh_deah/siman_87/seif_4/tests/test_yd_87_4.py"
       seif_5:
         file: yd_87/seif_5.lp

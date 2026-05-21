@@ -1,0 +1,9 @@
+%% scenario_q001_87_4.hll — Q-87-4-001 (positive)
+%% Если варят говядину в чалав иша — запрещено ли? Уровень?
+food(beef1). food_type(beef1, beheima).
+food(isha_milk1). food_type(isha_milk1, chalav_isha).
+mixture(m_q001). contains(m_q001, beef1). contains(m_q001, isha_milk1).
+@show(holds/2)
+@show(asserts/2)
+@show(is_isha_chalav_mixture/1)
+@show(issur_reason/2)

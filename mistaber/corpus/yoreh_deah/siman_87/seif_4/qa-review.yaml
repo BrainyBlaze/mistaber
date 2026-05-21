@@ -1,0 +1,54 @@
+session_id: "ebf6ed65-a352-4ed7-b985-a915be57555e"
+phase: validate
+sub_phase: C
+reviewed_by: "RNekhoda"
+reviewed_at: "2026-05-19"
+
+summary:
+  total_questions: 13
+  pass: 13
+  scenario_wrong: 2
+  encoding_wrong: 1
+  expected_answer_wrong: 1
+  translation_wrong: 0
+  all_resolved: true
+
+fixes_applied:
+  - id: fix-q004-scenario
+    file: ".mistaber-artifacts/tests/scenario_q004_87_4.hll"
+    change: "Added kashrut_status(chicken1, tahor) — CWA only covers chalav, not of/beheima"
+    verdict_before: scenario_wrong
+    verdict_after: pass
+
+  - id: fix-q005-scenario
+    file: ".mistaber-artifacts/tests/scenario_q005_87_4.hll"
+    change: "Added kashrut_status(beef1, tahor) + @show(annotation/3)"
+    verdict_before: scenario_wrong
+    verdict_after: pass
+
+  - id: fix-q005-encoding
+    file: "mistaber/dsl/interpretations/taz.hll"
+    change: "Added annotation(taz, r_tamei_rema_beheima, visual_distinction_az35b) — AZ 35b argument was comment-only"
+    verdict_before: encoding_wrong
+    verdict_after: pass
+
+  - id: fix-q008-expected-answer
+    file: ".mistaber-artifacts/qa-set-YD-87-4.yaml"
+    change: "Q008 expected_answer: removed 'Rema agrees on bitul'; Rema is silent (annotation silent_probably_follows_peri_toar)"
+    verdict_before: expected_answer_wrong
+    verdict_after: pass
+
+verdicts:
+  Q-87-4-001: pass
+  Q-87-4-002: pass
+  Q-87-4-003: pass
+  Q-87-4-004: pass
+  Q-87-4-005: pass
+  Q-87-4-006: pass
+  Q-87-4-007: pass
+  Q-87-4-008: pass
+  Q-87-4-009: pass
+  Q-87-4-010: pass
+  Q-87-4-011: pass
+  Q-87-4-012: pass
+  Q-87-4-013: pass
