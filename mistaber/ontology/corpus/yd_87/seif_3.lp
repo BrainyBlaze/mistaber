@@ -26,7 +26,7 @@ scope(r_bb_beheima_species_scope, base).
 has_tamei_basar(M) :- mixture(M), contains(M, F), food(F), mixture_has_any_basar(M), food_type(F, BType), is_basar_type(BType), kashrut_status(F, tamei).
 has_tahor_basar(M) :- mixture(M), contains(M, F), food(F), food_type(F, BType), is_basar_type(BType), kashrut_status(F, tahor).
 has_tamei_chalav(M) :- mixture(M), contains(M, F), food(F), food_type(F, chalav), kashrut_status(F, tamei).
-has_tahor_chalav(M) :- mixture(M), contains(M, F), food(F), food_type(F, chalav), kashrut_status(F, tahor).
+has_tahor_chalav(M) :- mixture(M), contains(M, F), food(F), food_type(F, chalav), kashrut_status(F, tahor), not food_type(F, chalav_isha), not food_type(F, chalav_zachar_behema), not food_type(F, chalav_zachar_adam), not food_type(F, chalav_meitah), not food_type(F, mei_chalav_thin).
 is_tamei_tahor_cross_mixture(M) :- has_tahor_basar(M), has_tamei_chalav(M).
 is_tamei_tahor_cross_mixture(M) :- has_tamei_basar(M), has_tahor_chalav(M).
 mixture_has_chagav(M) :- mixture(M), contains(M, F), food(F), chagav_type(F).

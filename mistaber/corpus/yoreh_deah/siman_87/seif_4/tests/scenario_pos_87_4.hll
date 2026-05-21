@@ -1,7 +1,20 @@
-% scenario_pos_87_4.hll — Positive scenarios for YD 87:4
-% Tests: chalav isha triggers mara'it ayin issur + bitul machloket
+%% scenario_pos_87_4.hll — Positive scenario for YD 87:4
+%% Говядина + чалав иша: основной позитивный тест сефа 4.
+%%
+%% EXPECT:
+%%   is_isha_chalav_mixture(m_isha_beef)
+%%   mixture_has_chalav_isha(m_isha_beef)
+%%   asserts(mechaber, issur(bishul, m_isha_beef, d_rabanan))   %% мараит айн
+%%   asserts(mechaber, bitul(m_isha_beef, mashehu))             %% Мехабер: машеhу
+%%   asserts(levush,   bitul(m_isha_beef, rov))                 %% Левуш: ров
+%%   rule_bitul_shiur(r_isha_bitul,        mashehu)
+%%   rule_bitul_shiur(r_isha_bitul_levush, rov)
+%%   dispute(levush, peri_toar, isha_chalav_bitul_shiur)
+%%
+%% NOT EXPECT:
+%%   asserts(mechaber, issur(bishul, m_isha_beef, d_oraita))    %% Хулин 113б — исключение
+%%   asserts(rema,     bitul(m_isha_beef, ...))                 %% Рема молчит по битулю
 
-% === Scenario: beef + chalav isha mixture ===
 is_food(human_milk).
 food_cat(human_milk, chalav_isha).
 food(human_milk).
@@ -16,10 +29,10 @@ mixture(m_isha_beef).
 contains(m_isha_beef, human_milk).
 contains(m_isha_beef, beef_steak).
 
+@show(holds/2)
 @show(is_isha_chalav_mixture/1)
 @show(mixture_has_chalav_isha/1)
+@show(rule_bitul_shiur/2)
 @show(asserts/2)
-@show(holds/2)
-@show(holds_via/3)
 @show(dispute/3)
 @show(annotation/3)

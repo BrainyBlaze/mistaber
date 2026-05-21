@@ -96,12 +96,20 @@ has_tamei_chalav(M) :-
     food_type(F, chalav),
     kashrut_status(F, tamei).
 
+% chalav_isha excluded: it is a separate halachic category (seif 4 rules apply),
+% not "tahor chalav" for purposes of tamei/tahor cross-mixture detection.
+% Pattern mirrors mixture_has_chalav guards in base.hll (ED-87-4-002).
 has_tahor_chalav(M) :-
     mixture(M),
     contains(M, F),
     food(F),
     food_type(F, chalav),
-    kashrut_status(F, tahor).
+    kashrut_status(F, tahor),
+    not food_type(F, chalav_isha),
+    not food_type(F, chalav_zachar_behema),
+    not food_type(F, chalav_zachar_adam),
+    not food_type(F, chalav_meitah),
+    not food_type(F, mei_chalav_thin).
 
 % Cross-mixture: tahor basar + tamei chalav
 is_tamei_tahor_cross_mixture(M) :-

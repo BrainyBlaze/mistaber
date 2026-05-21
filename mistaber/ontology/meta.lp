@@ -619,6 +619,7 @@ predicate_def(is_moach, 1, true, "Food is marrow (moach) — basar mamash d'orai
 predicate_def(bone_texture, 2, true, "Hardness of bone: kashim (hard) or rakhim (soft). Determines shishim bitul requirement per AH YD 87:29: soft bone needs 60x bitul bedieved; hard bone alone does not").
 predicate_def(mixture_has_soft_bone, 1, true, "Mixture contains a soft bone (atzamot with bone_texture rakhim) cooked in milk. Soft bone requires shishim bitul bedieved per AH YD 87:29").
 predicate_def(is_hollow_bone, 1, true, "Bone is explicitly hollow (has a marrow cavity). Required for is_hollow_bone_mixture. Non-hollow (solid) bones do not trigger hollow bone reasoning. AH YD 87:29: 'עצם חלול שנתבשל בחלב' — the hollow bone case").
+predicate_def(rema_of_exempt_seif4, 1, true, "Of mixture is exempt from Rema's seif 4 mara'it ayin extension (Rema 87:4; Shach 87:8 disputes)").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -1245,6 +1246,7 @@ predicate_arg(bone_texture, 1, food).
 predicate_arg(bone_texture, 2, bone_texture).
 predicate_arg(mixture_has_soft_bone, 1, mixture).
 predicate_arg(is_hollow_bone, 1, food).
+predicate_arg(rema_of_exempt_seif4, 1, mixture).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1598,6 +1600,7 @@ predicate_hebrew(is_moach, "מוח").
 predicate_hebrew(bone_texture, "קשיות_עצם").
 predicate_hebrew(mixture_has_soft_bone, "תערובת_עצם_רכה").
 predicate_hebrew(is_hollow_bone, "עצם_חלול").
+predicate_hebrew(rema_of_exempt_seif4, "פטור_עוף_מסיף_ד").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1748,6 +1751,7 @@ predicate_derived(is_hollow_bone_mixture).
 predicate_derived(is_marrow_safek_doraita).
 predicate_derived(is_moach).
 predicate_derived(mixture_has_soft_bone).
+predicate_derived(rema_of_exempt_seif4).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)

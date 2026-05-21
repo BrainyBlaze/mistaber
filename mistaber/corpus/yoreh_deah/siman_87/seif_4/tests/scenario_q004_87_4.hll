@@ -1,0 +1,9 @@
+%% scenario_q004_87_4.hll — Q-87-4-004 (negative-of)
+%% Курица + чалав тамей → расширение Рема применяется?
+food(chicken1). food_type(chicken1, of). kashrut_status(chicken1, tahor).
+food(tamei_milk1). food_type(tamei_milk1, chalav). kashrut_status(tamei_milk1, tamei).
+mixture(m_q004). contains(m_q004, chicken1). contains(m_q004, tamei_milk1).
+@show(asserts/2)
+@show(is_tamei_tahor_cross_mixture/1)
+@show(is_of_chalav_mixture/1)
+@show(mixture_has_basar/2)

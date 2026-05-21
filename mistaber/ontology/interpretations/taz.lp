@@ -16,6 +16,7 @@ annotation(taz, r_bb_dag_sakana, scribal_error_argument).
 annotation(taz, r_bb_dag_sakana, original_text_said_meat).
 annotation(taz, r_tamei_rema_beheima, disputes_rema_kal_vachomer).
 annotation(taz, r_tamei_rema_beheima, marit_ayin_requires_kosher_ingredients).
+annotation(taz, r_tamei_rema_beheima, visual_distinction_az35b).
 dispute(taz, shach, fish_dairy_sakana).
 dispute(taz, shach, bitul_calculation).
 dispute(taz, rema, chalav_temei_marit_ayin).

@@ -1,0 +1,28 @@
+%% scenario_q008_87_4.hll — Q-87-4-008 (cross-world comparison)
+%% Где Мехабер и Рема согласны/расходятся по сефу 4
+%%
+%% Case A: говядина + чалав иша — СОГЛАСИЕ
+%%   EXPECT:   asserts(mechaber, issur(bishul, m_q008_isha, d_rabanan))
+%%             asserts(mechaber, bitul(m_q008_isha, mashehu))
+%%             annotation(rema, r_isha_bitul, silent_probably_follows_peri_toar)
+%%   NOT EXPECT: asserts(rema, bitul(m_q008_isha, ...))     %% Рема молчит по битулю
+%%
+%% Case B: говядина + чалав тамей — РАСХОЖДЕНИЕ
+%%   EXPECT:   asserts(rema, issur(bishul, m_q008_tamei, d_rabanan))   %% каль-вахомер Рема
+%%             asserts(mechaber, heter(bishul, m_q008_tamei))           %% Мехабер: не запрещает
+%%   NOT EXPECT: asserts(mechaber, issur(bishul, m_q008_tamei, d_rabanan))
+
+% Case A: beef + chalav isha
+food(beef_a). food_type(beef_a, beheima).
+food(isha_milk). food_type(isha_milk, chalav_isha).
+mixture(m_q008_isha). contains(m_q008_isha, beef_a). contains(m_q008_isha, isha_milk).
+
+% Case B: beef + tamei milk (kashrut_status tahor required — CWA covers chalav only, not basar)
+food(beef_b). food_type(beef_b, beheima). kashrut_status(beef_b, tahor).
+food(tamei_milk). food_type(tamei_milk, chalav). kashrut_status(tamei_milk, tamei).
+mixture(m_q008_tamei). contains(m_q008_tamei, beef_b). contains(m_q008_tamei, tamei_milk).
+
+@show(asserts/2)
+@show(is_isha_chalav_mixture/1)
+@show(is_tamei_tahor_cross_mixture/1)
+@show(annotation/3)

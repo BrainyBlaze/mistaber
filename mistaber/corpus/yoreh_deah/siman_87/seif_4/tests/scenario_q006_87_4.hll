@@ -1,0 +1,19 @@
+%% scenario_q006_87_4.hll — Q-87-4-006 (machloket Shach/Rema on of)
+%% Курица + чалав тамей: Рема освобождает оф (r_tamei_rema_beheima требует beheima),
+%% Шах оспаривает — утверждает хашаш мараит айн есть и у оф.
+%%
+%% EXPECT:   is_tamei_tahor_cross_mixture(m_q006)
+%%           mixture_has_basar(m_q006, of)
+%%           asserts(mechaber, issur(achiila, m_q006, d_oraita))
+%%           annotation(shach, r_of_rema_marit_exempt, disputes_rema_of_beheima_scope)
+%%           annotation(shach, r_of_rema_marit_exempt, cites_sa_yd_100_6)
+%%           dispute(shach, rema, of_beheima_marit_ayin_scope)
+%% NOT EXPECT: asserts(rema, issur(bishul, m_q006, d_rabanan))   %% seif 4 only for beheima
+food(chicken1). food_type(chicken1, of). kashrut_status(chicken1, tahor).
+food(tamei_milk1). food_type(tamei_milk1, chalav). kashrut_status(tamei_milk1, tamei).
+mixture(m_q006). contains(m_q006, chicken1). contains(m_q006, tamei_milk1).
+@show(asserts/2)
+@show(is_tamei_tahor_cross_mixture/1)
+@show(mixture_has_basar/2)
+@show(dispute/3)
+@show(annotation/3)

@@ -1,0 +1,9 @@
+%% scenario_q009_87_4.hll — Q-87-4-009 (positive-rema)
+%% Басар тамей (беhема) + кошерное молоко: Рема запрещает?
+food(tamei_beef1). food_type(tamei_beef1, beheima). kashrut_status(tamei_beef1, tamei).
+food(kosher_milk1). food_type(kosher_milk1, chalav).
+mixture(m_q009). contains(m_q009, tamei_beef1). contains(m_q009, kosher_milk1).
+@show(asserts/2)
+@show(is_tamei_tahor_cross_mixture/1)
+@show(has_tamei_basar/1)
+@show(has_tahor_chalav/1)

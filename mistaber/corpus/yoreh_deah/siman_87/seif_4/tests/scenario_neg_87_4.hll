@@ -1,37 +1,37 @@
-% scenario_neg_87_4.hll — Negative scenarios for YD 87:4
-% Tests: chalav isha does NOT trigger d'oraita; of+chalav NOT tamei mara'it ayin
+%% scenario_neg_87_4.hll — Negative scenarios for YD 87:4
+%%
+%% Scenario 1: beef + chalav isha
+%%   EXPECT:   is_isha_chalav_mixture(m_isha_beef)
+%%             asserts(mechaber, issur(bishul, m_isha_beef, d_rabanan))
+%%   NOT EXPECT: asserts(_, issur(bishul, m_isha_beef, d_oraita))
+%%
+%% Scenario 2: chicken + kosher milk (of + chalav)
+%%   This is ordinary עוף בחלב דרבנן (SA 87:3), NOT a seif 4 mara'it ayin case.
+%%   EXPECT:   is_of_chalav_mixture(m_of_chalav)
+%%             asserts(mechaber, issur(achiila, m_of_chalav, d_rabanan))
+%%             asserts(mechaber, heter(bishul, m_of_chalav))
+%%             asserts(mechaber, heter(hanaah, m_of_chalav))
+%%   NOT EXPECT: is_tamei_tahor_cross_mixture(m_of_chalav)
+%%              is_beheima_chalav_mixture(m_of_chalav)
+%%              asserts(rema, issur(bishul, m_of_chalav, d_rabanan))   %% seif 4 extension — NOT for regular of+chalav
 
-% === Scenario: beef + chalav isha (should NOT trigger d'oraita) ===
-is_food(human_milk).
-food_cat(human_milk, chalav_isha).
-food(human_milk).
-food_type(human_milk, chalav_isha).
-
-is_food(beef_steak).
-food_cat(beef_steak, beheima).
-food(beef_steak).
-food_type(beef_steak, beheima).
-
+% === Scenario 1: beef + chalav isha — d'rabanan only, NOT d'oraita ===
+food(human_milk). food_type(human_milk, chalav_isha).
+food(beef_steak). food_type(beef_steak, beheima).
 mixture(m_isha_beef).
 contains(m_isha_beef, human_milk).
 contains(m_isha_beef, beef_steak).
 
-% === Scenario: chicken + kosher milk (Rema: heter, not mara'it ayin for of) ===
-is_food(chicken_piece).
-food_cat(chicken_piece, of).
-food(chicken_piece).
-food_type(chicken_piece, of).
-
-is_food(cow_milk).
-food_cat(cow_milk, chalav).
-food(cow_milk).
-food_type(cow_milk, chalav).
-
+% === Scenario 2: chicken + kosher milk — issur achiila d'rabanan (87:3); NOT seif 4 mara'it ayin ===
+food(chicken_piece). food_type(chicken_piece, of).
+food(cow_milk). food_type(cow_milk, chalav).
 mixture(m_of_chalav).
 contains(m_of_chalav, chicken_piece).
 contains(m_of_chalav, cow_milk).
 
-@show(is_beheima_chalav_mixture/1)
-@show(asserts/2)
 @show(holds/2)
-@show(holds_via/3)
+@show(is_isha_chalav_mixture/1)
+@show(is_of_chalav_mixture/1)
+@show(is_beheima_chalav_mixture/1)
+@show(is_tamei_tahor_cross_mixture/1)
+@show(asserts/2)
