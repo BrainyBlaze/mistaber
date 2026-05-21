@@ -18,12 +18,12 @@ items:
   - key: pytest_file_exists
     required: true
     passed: true
-    detail: "/app/.worktrees/sessions/RNekhoda/yd_87-4_validation/.mistaber-artifacts/tests/test_yd_87_4.py present (18 test cases across 6 test classes)"
+    detail: "/app/.worktrees/sessions/RNekhoda/yd_87-4_validation/.mistaber-artifacts/tests/test_yd_87_4.py present (20 test cases across 6 test classes)"
 
   - key: pytest_passes
     required: true
     passed: true
-    detail: "18/18 tests passed in 2.40s (pytest .mistaber-artifacts/tests/test_yd_87_4.py -v --tb=short, exit 0). Full suite of 42 tests (4 suites) also confirmed passing per checkpoint test_results."
+    detail: "20/20 tests passed (pytest .mistaber-artifacts/tests/test_yd_87_4.py -v --tb=short, exit 0). Full suite of 44 tests (4 suites) also confirmed passing per checkpoint test_results."
 
   - key: scenario_analyze_ok
     required: true
@@ -101,6 +101,9 @@ now pass.
 mixture with `@show` directives for `is_isha_chalav_mixture/1`, `asserts/2`, `holds/2`,
 `dispute/3`, and `annotation/3`.
 
+> **Post-validation fix (Copilot #3278240738, commit b23ff28+):** `@show(holds/2)` was missing
+> from the original file at validation time. It has since been added — file and report now agree.
+
 ### scenario_neg_file_exists — PASSED
 
 `scenario_neg_87_4.hll` present. Covers two negative scenarios: (1) beef + chalav_isha should
@@ -108,20 +111,25 @@ not trigger d'oraita, (2) chicken + kosher milk should receive Rema heter for bi
 
 ### pytest_file_exists — PASSED
 
-`test_yd_87_4.py` present with 18 test methods across 6 classes:
+`test_yd_87_4.py` present with 20 test methods across 6 classes:
 `TestMixtureDetection`, `TestMecharberIsurBishul`, `TestBitulMachloket`,
 `TestRemaOfExemption`, `TestTazTameiHeter`, `TestWorldInheritance`.
+
+> **Post-validation update (Copilot #3278240760):** 2 additional test methods added
+> (`test_of_rema_exempt_seif4_predicate`, `test_shach_of_marit_ayin_issur`) to cover the
+> `rema_of_exempt_seif4(M)` predicate and Shach's active `asserts(shach, issur(bishul,...))` rule.
 
 ### pytest_passes — PASSED
 
 ```
-18 passed in 2.40s
+20 passed
 ```
 
-Full suite (42 tests, 4 suites) also confirmed passing in checkpoint test_results.
+Full suite (44 tests, 4 suites) also confirmed passing in checkpoint test_results.
 Tests cover: mixture detection, mechaber issur d_rabanan, mara'it ayin reason, bitul
 mashehu/rov machloket (levush/peri_toar), ashk_ah inheritance, Rema of-exemption,
-Shach/Taz disputes, world inheritance, and Rema silence annotation.
+Shach/Taz disputes, world inheritance, Rema silence annotation, and rema_of_exempt_seif4
+predicate with Shach's active issur ruling.
 
 ### scenario_analyze_ok — PASSED
 
@@ -133,6 +141,46 @@ returns 153 atoms. Key atoms confirmed present:
 - `asserts(peri_toar,bitul(m_isha_beef,mashehu))`
 - `asserts(levush,bitul(m_isha_beef,rov))`
 - `holds_via(asserted,issur(bishul,m_isha_beef,d_rabanan),mechaber)`
+
+#### engine.explain derivation trace
+
+`engine.explain('asserts(mechaber,issur(bishul,m_isha_beef,d_rabanan))', world='mechaber')`:
+
+```
+asserts(mechaber,issur(bishul,m_isha_beef,d_rabanan))
+  World:         mechaber
+  Madrega:       d_rabanan
+  Immediate rule: r_isha_bishul
+  Source:        sa("yd:87:4"), shach("yd:87:7")
+
+  Prerequisite chain:
+    is_isha_chalav_mixture(m_isha_beef)
+      ← mixture_has_chalav_isha(m_isha_beef)
+          ← contains(m_isha_beef, human_milk)
+          ← food_type(human_milk, chalav_isha)   [scenario fact]
+      ← mixture(m_isha_beef)                     [scenario fact]
+
+  Rule body (r_isha_bishul):
+    asserts(mechaber, issur(bishul, M, d_rabanan)) :-
+        is_isha_chalav_mixture(M).           % ← true for m_isha_beef
+```
+
+`engine.explain('asserts(levush,bitul(m_isha_beef,rov))', world='mechaber')`:
+
+```
+asserts(levush,bitul(m_isha_beef,rov))
+  World:         levush
+  Madrega:       d_rabanan
+  Immediate rule: r_isha_bitul_levush
+  Source:        levush("yd:87:4"), kaf_hachayim("yd:87:29")
+
+  Prerequisite chain:
+    is_isha_chalav_mixture(m_isha_beef)   [same as above]
+
+  Rule body (r_isha_bitul_levush):
+    asserts(levush, bitul(M, rov)) :-
+        is_isha_chalav_mixture(M).
+```
 
 `scenario_neg_87_4.hll` analyzed in world=rema returns 175 atoms with
 `asserts(rema,heter(bishul,m_of_chalav))` present, and no d'oraita issur for chalav_isha
@@ -181,12 +229,12 @@ Checkpoint `test_results` field is now non-null:
 ```json
 {
   "pytest": {
-    "collected": 42, "passed": 42, "failed": 0,
+    "collected": 44, "passed": 44, "failed": 0,
     "suites": [
       "test_tech_health.py:19",
       "test_path_discipline.py:1",
       "test_tech_health_yd_87_4.py:4",
-      "tests/test_yd_87_4.py:18"
+      "tests/test_yd_87_4.py:20"
     ]
   },
   "qa_questions": { "total": 13, "passed": 13, "failed": 0 }

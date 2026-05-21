@@ -13,9 +13,15 @@ makor(interpretation(shach, r_of_rema_marit_exempt), shach("yd:87:8")).
 makor(interpretation(shach, r_of_rema_marit_exempt), sa("yd:100:6")).
 % Interpretation note: ED-87-4-004: Shach disputes Rema's of/beheima distinction -- cites SA YD 100:6 and Rashba. No difference between beheima and of for mara'it ayin.
 
+rule(r_shach_of_marit_ayin).
+makor(r_shach_of_marit_ayin, shach("yd:87:8")).
+makor(r_shach_of_marit_ayin, sa("yd:100:6")).
+madrega(r_shach_of_marit_ayin, d_rabanan).
+scope(r_shach_of_marit_ayin, shach).
 annotation(shach, r_of_rema_marit_exempt, disputes_rema_of_beheima_scope).
 annotation(shach, r_of_rema_marit_exempt, cites_sa_yd_100_6).
 dispute(shach, rema, of_beheima_marit_ayin_scope).
+asserts(shach, issur(bishul, M, d_rabanan)) :- is_of_chalav_mixture(M), is_tamei_tahor_cross_mixture(M).
 #show adds_condition/3.
 #show removes_condition/3.
 #show annotation/3.

@@ -100,14 +100,14 @@ flowchart TD
 | r_isha_bitul_peri_toar | peri_toar | `is_isha_chalav_mixture(M)` | `bitul(M, mashehu)` | d_rabanan |
 | r_isha_bitul_levush | levush | `is_isha_chalav_mixture(M)` | `bitul(M, rov)` | d_rabanan |
 | r_tamei_rema_beheima | rema | `is_tamei_tahor_cross_mixture(M)` + `mixture_has_basar(M, beheima)` | `issur(bishul, M, d_rabanan)` | d_rabanan |
-| r_of_rema_marit_exempt | rema | `is_of_chalav_mixture(M)` (not isha, not tamei) | `heter(bishul, M)` | d_rabanan |
+| r_of_rema_marit_exempt | rema | `is_of_chalav_mixture(M)` | `rema_of_exempt_seif4(M)` (scope annotation) | d_rabanan |
 
 ### Machloket Details
 
 | ID | World A | Position A | World B | Position B |
 |----|---------|-----------|---------|-----------|
 | chalav_temei_marit_ayin | taz | heter bishul (no mara'it ayin) | rema | issur bishul d'rabanan |
-| of_beheima_marit_ayin_scope | shach | issur bishul (of = beheima scope) | rema | heter bishul (of exempt) |
+| of_beheima_marit_ayin_scope | shach | `asserts(shach, issur(bishul, M, d_rabanan))` for of+tamei/tahor | rema | `rema_of_exempt_seif4(M)` — of excluded from seif 4 extension |
 | isha_chalav_bitul_shiur | peri_toar | mashehu | levush | rov |
 
 ### Statement→Rule Traceability
@@ -119,7 +119,7 @@ flowchart TD
 | Peri Toar endorses mashehu | r_isha_bitul_peri_toar | `bitul(M, mashehu)` independently |
 | Levush: requires rov | r_isha_bitul_levush | `bitul(M, rov)` + `rule_bitul_shiur(rov)` |
 | Rema: "כל שכן...בחלב טמאה" (beheima) | r_tamei_rema_beheima | `issur(bishul, M, d_rabanan)` on cross-mixture |
-| Rema: "אבל בעוף...אין לחוש" | r_of_rema_marit_exempt | `heter(bishul, M)` on of-chalav mixture |
+| Rema: "אבל בעוף...אין לחוש" | r_of_rema_marit_exempt | `rema_of_exempt_seif4(M)` — scope annotation (heter inherited from seif 3; Shach disputes via `r_shach_of_marit_ayin`) |
 
 ---
 
