@@ -8,14 +8,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-SOURCE_HLL = (
-    PROJECT_ROOT / "mistaber" / "dsl" / "corpus" / "yd_87" / "seif_4.hll"
-)
-COMPILED_LP = (
-    PROJECT_ROOT / "mistaber" / "ontology" / "corpus" / "yd_87" / "seif_4.lp"
-)
+SOURCE_HLL = PROJECT_ROOT / "mistaber" / "dsl" / "corpus" / "yd_87" / "seif_4.hll"
+COMPILED_LP = PROJECT_ROOT / "mistaber" / "ontology" / "corpus" / "yd_87" / "seif_4.lp"
 
 
 def test_production_hll_source_exists() -> None:
