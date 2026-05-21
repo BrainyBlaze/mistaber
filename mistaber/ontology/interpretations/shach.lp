@@ -21,7 +21,7 @@ scope(r_shach_of_marit_ayin, shach).
 annotation(shach, r_of_rema_marit_exempt, disputes_rema_of_beheima_scope).
 annotation(shach, r_of_rema_marit_exempt, cites_sa_yd_100_6).
 dispute(shach, rema, of_beheima_marit_ayin_scope).
-asserts(shach, issur(bishul, M, d_rabanan)) :- is_of_chalav_mixture(M), is_tamei_tahor_cross_mixture(M).
+asserts(shach, issur(bishul, M, d_rabanan)) :- is_tamei_tahor_cross_mixture(M), mixture_has_basar(M, of).
 #show adds_condition/3.
 #show removes_condition/3.
 #show annotation/3.

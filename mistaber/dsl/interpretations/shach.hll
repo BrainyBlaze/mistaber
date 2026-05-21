@@ -47,9 +47,12 @@ makor(r_shach_of_marit_ayin, shach("yd:87:8")).
 makor(r_shach_of_marit_ayin, sa("yd:100:6")).
 madrega(r_shach_of_marit_ayin, d_rabanan).
 scope(r_shach_of_marit_ayin, shach).
+% Shach: of+tamei/tahor cross-mixture triggers mara'it ayin just like beheima (Rema).
+% Body mirrors r_tamei_rema_beheima but with of instead of beheima.
+% is_of_chalav_mixture requires tahor chalav and cannot co-occur with is_tamei_tahor_cross_mixture.
 asserts(shach, issur(bishul, M, d_rabanan)) :-
-    is_of_chalav_mixture(M),
-    is_tamei_tahor_cross_mixture(M).
+    is_tamei_tahor_cross_mixture(M),
+    mixture_has_basar(M, of).
 
 annotation(shach, r_of_rema_marit_exempt, disputes_rema_of_beheima_scope).
 annotation(shach, r_of_rema_marit_exempt, cites_sa_yd_100_6).
