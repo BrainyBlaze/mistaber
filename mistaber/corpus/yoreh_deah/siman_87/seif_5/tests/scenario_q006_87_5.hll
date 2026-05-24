@@ -1,0 +1,12 @@
+%% scenario_q006_87_5.hll
+%% Q-87-5-006: Yolk-only egg eaten alone — no waiting before dairy
+%% Expected: no_basar_waiting_restriction(beitza_alone); heter(achiila, beitza_alone)
+
+is_beitza_of(beitza_alone).
+egg_has_yolk(beitza_alone).
+eaten_beitza_alone(beitza_alone).
+
+@show(holds/2)
+@show(asserts/2)
+@show(beitza_qualifies_as_basar/1)
+@show(no_basar_waiting_restriction/1)

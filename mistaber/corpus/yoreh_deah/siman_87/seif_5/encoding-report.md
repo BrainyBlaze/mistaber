@@ -4,29 +4,39 @@
 
 | Metric | Value |
 |--------|-------|
-| Total rules | 3 |
-| Worlds | mechaber |
-| New predicates | 10 |
+| Total rules | 5 (3 mechaber + 2 rema/shach minhag) |
+| Worlds | mechaber, rema, shach (minhag layer) |
+| New predicates | 13 |
 | New sorts | 0 |
-| Makor attributions | 5 |
-| Build status | Success (0 errors, 33 files) |
+| Makor attributions | 7 |
+| Build status | Success (0 errors, 38 files) |
 
-## Files Created
+> **Extension session 2026-05-24:** Shach minhag layer added (ED-87-5-005..008).
+> Adds `egg_has_hard_shell` input predicate + 2 derived detector predicates,
+> narrows rema heter to hard-shell, adds soft-shell `chumra(minhag_regional)` in rema+shach.
+
+## Files Created / Modified
 
 | File | Action | Content |
 |------|--------|---------|
-| `dsl/corpus/yd_87/seif_5.hll` | **Created** | 3 rule blocks, 10 `@declare`, 4 `@encoding_note` |
+| `dsl/corpus/yd_87/seif_5.hll` | **Created + Extended** | 3 rule blocks, 13 `@declare`, 6 `@encoding_note` |
+| `dsl/worlds/rema.hll` | **Modified** | Narrowed heter + new softshell minhag rule |
+| `dsl/interpretations/shach.hll` | **Modified** | Parallel softshell minhag rule for shach world |
 | `ontology/corpus/yd_87/seif_5.lp` | **Generated** | Compiled ASP output |
-| `dsl/vocabulary/base.yaml` | **Updated** | 10 new predicates registered |
+| `dsl/vocabulary/base.yaml` | **Updated** | 13 new predicates registered |
 | `ontology/meta.lp` | **Regenerated** | Updated predicate metadata |
 
 ## Rule Inventory
 
 | Rule ID | World | Head predicate | Condition | Madrega |
 |---------|-------|----------------|-----------|---------|
-| `r_bb_seif5_gmurah_heter` | mechaber | `heter(achiila, M)` | `is_gmurah_egg_mixture(M)` | d_rabanan |
-| `r_bb_seif5_yolkonly_issur` | mechaber | `issur(achiila, M, d_rabanan)` | `is_yolk_only_egg_mixture(M)` | d_rabanan |
-| `r_bb_seif5_after_alone_heter` | mechaber | `heter(achiila, E)` | `no_basar_waiting_restriction(E)` | d_rabanan |
+| `r_bb_seif5_gmurah_heter` | mechaber | `heter(achiila, M)` | `is_gmurah_egg_mixture(M)` | — |
+| `r_bb_seif5_yolkonly_issur` | mechaber | `issur(achiila, M, d_rabanan)` | `is_non_gmurah_egg_mixture(M)` | d_rabanan |
+| `r_bb_seif5_after_alone_heter` | mechaber | `heter(achiila, E)` | `no_basar_waiting_restriction(E)` | — |
+| `r_rema_seif5_gmurah_heter` | rema | `heter(achiila, M)` | `is_hard_shell_gmurah_egg_mixture(M)` | — |
+| `r_rema_seif5_softshell_minhag` | rema | `chumra(achiila, M, minhag_regional)` | `is_soft_shell_gmurah_egg_mixture(M)` | minhag |
+
+> Note: `heter` rules carry no `@madrega` — madrega is a property of prohibitions, not permissions.
 
 ## New Predicates
 
@@ -37,10 +47,13 @@
 | `egg_has_yolk` | 1 | CWA input | Egg has developed yolk (chalmon) |
 | `is_embedded_beitza` | 1 | CWA input | Egg is still embedded in sinews |
 | `eaten_beitza_alone` | 1 | CWA input | Egg was eaten alone (without dairy) |
+| `egg_has_hard_shell` | 1 | CWA input | Hard calcified shell (absence = soft shell, CWA; ED-87-5-005) |
 | `gmurah` | 1 | CWA derived | Complete egg: has both white and yolk |
 | `beitza_qualifies_as_basar` | 1 | CWA derived | Egg treated as basar ha'of for dairy prohibition |
-| `is_gmurah_egg_mixture` | 1 | CWA derived | Mixture contains a gmurah egg + dairy |
-| `is_yolk_only_egg_mixture` | 1 | CWA derived | Mixture contains a yolk-only egg + dairy |
+| `is_gmurah_egg_mixture` | 1 | CWA derived | Mixture contains a gmurah egg + dairy (any shell) |
+| `is_hard_shell_gmurah_egg_mixture` | 1 | CWA derived | Hard-shell gmurah egg + dairy (ED-87-5-005) |
+| `is_soft_shell_gmurah_egg_mixture` | 1 | CWA derived | Soft-shell gmurah egg + dairy — minhag applies (ED-87-5-005) |
+| `is_non_gmurah_egg_mixture` | 1 | CWA derived | Mixture contains a yolk-only egg + dairy |
 | `no_basar_waiting_restriction` | 1 | CWA derived | No meat-meal waiting restriction applies |
 
 ## Key Design Decisions
@@ -88,11 +101,15 @@ The SA's phrase «אסור לבשלם בחלב» is imprecise (Shach 87:11). The
 
 ## Encoding Decisions
 
-| ID | Type | Confidence |
-|----|------|-----------|
-| ED-87-5-001 | event_identification | definitive |
-| ED-87-5-002 | feature_selection | definitive |
-| ED-87-5-003 | category_assignment | definitive |
-| ED-87-5-004 | boundary_case | definitive |
+| ID | Type | Confidence | Session |
+|----|------|-----------|---------|
+| ED-87-5-001 | event_identification | definitive | original |
+| ED-87-5-002 | feature_selection | definitive | original |
+| ED-87-5-003 | category_assignment | definitive | original |
+| ED-87-5-004 | boundary_case | definitive | original |
+| ED-87-5-005 | feature_selection | definitive | 2026-05-24 (minhag layer) |
+| ED-87-5-006 | category_assignment | probable | 2026-05-24 (minhag layer) |
+| ED-87-5-007 | boundary_case | definitive | 2026-05-24 (minhag layer) |
+| ED-87-5-008 | event_identification | definitive | 2026-05-24 (minhag layer) |
 
 Full records in `encoding-decisions.yaml`.

@@ -236,43 +236,72 @@ encoded_seifim:
       seif_5:
         file: yd_87/seif_5.lp
         base_file: yd_87/base.lp
-        description: "Eggs found inside slaughtered poultry — status with dairy"
-        rules_count: 3
-        makor_count: 5
+        description: "Eggs found inside slaughtered poultry — status with dairy (mechaber + Shach minhag layer)"
+        rules_count: 5
+        makor_count: 7
         worlds:
           - mechaber
+          - rema
+        interpretations:
+          - shach
         validation_status: passed
-        tests_passed: 8
-        tests_total: 8
+        tests_passed: 34
+        tests_total: 34
+        qa_scenarios_passed: 19
+        qa_scenarios_total: 19
         encoded_date: "2026-04-26"
-        session_id: "4b335148-7916-4f1a-b292-98195ffe62a8"
-        commit_hash: "3784e9b"
+        minhag_layer_date: "2026-05-24"
+        reviewer: "RNekhoda"
+        session_id: "3a4dec19-d7fe-4ec4-a05e-256914710d3d"
+        prior_session_id: "4b335148-7916-4f1a-b292-98195ffe62a8"
+        commit_hash: "TBD"
+        status: encoded
+        completion_date: "2026-05-24"
+        artifact_path: "mistaber/corpus/yoreh_deah/siman_87/seif_5/"
         key_rulings:
-          - "Complete egg (white+yolk) with dairy = mutar, even if embedded in sinews"
-          - "Yolk-only egg with dairy = issur achiila d'rabanan (not bishul)"
+          - "Complete egg (white+yolk) with dairy = mutar, even if embedded in sinews (SA)"
+          - "Yolk-only egg with dairy = issur achiila d'rabanan (not bishul; Shach 87:11)"
           - "Yolk-only egg eaten alone: no meat-meal waiting — dairy permitted immediately after"
+          - "Hard-shell gmurah egg + dairy = unconditional heter in all worlds (Shach 87:9)"
+          - "Soft-shell gmurah egg + dairy = chumra(minhag_regional) lechatchila in Ashkenazi worlds (Shach 87:10)"
         encoding_decisions:
-          total: 4
-          definitive: 4
-          probable: 0
+          total: 8
+          definitive: 7
+          probable: 1
           debatable: 0
-          ids: [ED-87-5-001, ED-87-5-002, ED-87-5-003, ED-87-5-004]
+          ids: [ED-87-5-001, ED-87-5-002, ED-87-5-003, ED-87-5-004, ED-87-5-005, ED-87-5-006, ED-87-5-007, ED-87-5-008]
         known_limitations:
-          - KL-87-5-001
-          - KL-87-5-002
-          - KL-87-5-003
+          - id: KL-87-5-001
+            area: "Makor chain depth (R2 — Rashba)"
+            severity: minor
+            status: open
+          - id: KL-87-5-002
+            area: "Makor chain depth (R3 — Shach 87:12)"
+            severity: minor
+            status: open
+          - id: KL-87-5-003
+            area: "Shach lechatchila restriction"
+            severity: minor
+            status: resolved
+          - id: KL-87-5-004
+            area: "world(shach) promotion risk — architecture warning added to shach.hll"
+            severity: minor
+            status: documented
         machloket: []
         new_predicates:
-          - gmurah
-          - beitza_qualifies_as_basar
-          - is_gmurah_egg_mixture
-          - is_yolk_only_egg_mixture
-          - no_basar_waiting_restriction
           - is_beitza_of
           - egg_has_white
           - egg_has_yolk
           - is_embedded_beitza
           - eaten_beitza_alone
+          - egg_has_hard_shell
+          - gmurah
+          - beitza_qualifies_as_basar
+          - is_gmurah_egg_mixture
+          - is_hard_shell_gmurah_egg_mixture
+          - is_soft_shell_gmurah_egg_mixture
+          - is_non_gmurah_egg_mixture
+          - no_basar_waiting_restriction
         artifacts:
           - mistaber/corpus/yoreh_deah/siman_87/seif_5/corpus-report.md
           - mistaber/corpus/yoreh_deah/siman_87/seif_5/corpus-sources.yaml
@@ -280,8 +309,17 @@ encoded_seifim:
           - mistaber/corpus/yoreh_deah/siman_87/seif_5/encoding-decisions.yaml
           - mistaber/corpus/yoreh_deah/siman_87/seif_5/encoding-report.md
           - mistaber/corpus/yoreh_deah/siman_87/seif_5/validation-report.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_5/validation-report-validate.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_5/validation-report-review.md
           - mistaber/corpus/yoreh_deah/siman_87/seif_5/review-package.md
+          - mistaber/corpus/yoreh_deah/siman_87/seif_5/qa-set.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_5/qa-run.yaml
+          - mistaber/corpus/yoreh_deah/siman_87/seif_5/qa-translation.yaml
           - mistaber/corpus/yoreh_deah/siman_87/seif_5/tests/test_yd_87_5.py
+          - mistaber/corpus/yoreh_deah/siman_87/seif_5/tests/scenario_pos_87_5.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_5/tests/scenario_neg_87_5.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_5/tests/scenario_minhag_hardshell_87_5.hll
+          - mistaber/corpus/yoreh_deah/siman_87/seif_5/tests/scenario_minhag_softshell_87_5.hll
       seif_6:
         file: yd_87/seif_6.lp
         base_file: yd_87/base.lp
@@ -467,9 +505,9 @@ encoded_seifim:
 progress:
   total_simanim_started: 2
   total_seifim_encoded: 8  # YD 87:1-7 + YD 89:1
-  total_rules: 147  # 9 + 19 + 32 + 6 + 3 + 46 + 20 + 12
-  total_makor: 115  # 20 + 9 + 12 + 5 + 18 + 25 + 26 (seif_3 makor not tracked)
-  last_updated: "2026-05-01"
+  total_rules: 149  # 9 + 19 + 32 + 6 + 5 + 46 + 20 + 12 (seif_5 updated: 3→5 with minhag layer)
+  total_makor: 117  # 20 + 9 + 12 + 5 + 7 + 18 + 25 + 26 (seif_5: 5→7)
+  last_updated: "2026-05-24"
 
 next_targets:
   - ref: "YD 87:8"

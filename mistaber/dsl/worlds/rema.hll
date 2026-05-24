@@ -135,6 +135,39 @@ asserts(rema, heter(hanaah, M)) :-
 asserts(rema, requires_maras_ayin_marker(M, beheima)) :-
     is_beheima_substitute_mixture(M).
 
+% === YD 87:5 - GMURAH EGG + DAIRY: ASHKENAZI NARROWING VIA SHACH 87:10 ===
+%
+% DESIGN INTENT — this is NOT a duplication of the mechaber's R1 heter.
+% It is a deliberate two-step narrowing of the SA's unconditional heter for gmurah eggs:
+%
+%   Mechaber (seif_5.hll, r_bb_seif5_gmurah_heter):
+%     asserts(mechaber, heter(achiila, M)) :- is_gmurah_egg_mixture(M).
+%     → unconditional: any gmurah egg (hard or soft shell) + dairy = mutar.
+%
+%   Rema (this file), two rules that TOGETHER replace the mechaber's single rule:
+%     r_rema_seif5_gmurah_heter  → heter ONLY for hard-shell gmurah (is_hard_shell_gmurah_egg_mixture)
+%     r_rema_seif5_softshell_minhag → chumra(minhag_regional) for soft-shell gmurah
+%
+% The narrowing source is Shach 87:10 (citing Rashbam, Mordechai, Agudah, Sha'arei Dura):
+% Ashkenazi minhag distinguishes shell hardness lechatchila. The SA's plain ruling makes
+% no such distinction; the Rema adopts the Shach's minhag as the Ashkenazi standard.
+%
+% Propagation: both rules reach ashk_ah / ashk_mb / levush via accessible(W, rema).
+% Sefardi worlds (mechaber accessible only) retain the unconditional SA heter.
+% ED-87-5-006, ED-87-5-008; user attestation 2026-05-24.
+
+@encoding_note("ED-87-5-006: r_rema_seif5_gmurah_heter narrows the mechaber heter from is_gmurah_egg_mixture to is_hard_shell_gmurah_egg_mixture — the Rema adopts Shach 87:10 minhag for Ashkenazim. r_rema_seif5_softshell_minhag covers the excluded soft-shell case as chumra(minhag_regional), not issur gamur.")
+@encoding_note("ED-87-5-008: rema.hll is the correct Ashkenazi propagation layer — accessible(rema, shach) does not exist, so shach.hll rules alone would not reach ashk_ah/ashk_mb/levush.")
+
+@rule(r_rema_seif5_gmurah_heter)
+@makor([shach("yd:87:9")])
+asserts(rema, heter(achiila, M)) :- is_hard_shell_gmurah_egg_mixture(M).
+
+@rule(r_rema_seif5_softshell_minhag)
+@makor([shach("yd:87:10"), rashbam("chullin:140b")])
+@madrega(minhag)
+asserts(rema, chumra(achiila, M, minhag_regional)) :- is_soft_shell_gmurah_egg_mixture(M).
+
 % === YD 87:4 - IMPURE ANIMALS ===
 
 @rule(r_rema_bb_treif_no_bb)

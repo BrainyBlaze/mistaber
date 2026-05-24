@@ -55,6 +55,15 @@ After eating a yolk-only egg alone, one may immediately eat dairy (Rule R3). Thi
 | ED-87-5-003 | category_assignment | definitive | d_rabbanan + beitza_qualifies_as_basar marker |
 | ED-87-5-004 | boundary_case | definitive | gmurah iff has_white AND has_yolk (Rashba); embedding irrelevant to gmurah |
 
+### Extension Decisions — Shach Minhag Layer (session 2026-05-24)
+
+| ID | Type | Confidence | Choice |
+|----|------|-----------|--------|
+| ED-87-5-005 | feature_selection | definitive | egg_has_hard_shell(E) CWA predicate; absence = soft shell; two derived detector predicates |
+| ED-87-5-006 | category_assignment | probable | Soft-shell gmurah egg + dairy → chumra(minhag_regional) (Ashkenazi minhag, not issur gamur) |
+| ED-87-5-007 | boundary_case | definitive | Scope = is_beitza_of(E) only (Yaavetz); no new gate predicate needed |
+| ED-87-5-008 | event_identification | definitive | Minhag rules encoded in rema.hll (for inheritance) AND shach.hll (documentation) |
+
 ---
 
 ## Source Chain Summary
@@ -62,45 +71,50 @@ After eating a yolk-only egg alone, one may immediately eat dairy (Rule R3). Thi
 ```
 Torah (Shemot 23:19 / 34:26)
   └→ Talmud Bavli Beitzah 6b (egg complete upon emergence)
+  └→ Talmud Bavli Chullin 140b (Rashbam: soft-shell vs. hard-shell distinction)
   └→ Talmud Yerushalmi Beitzah 1:1
        └→ Rashba (gmurah = white + yolk)
             └→ Tur YD 87 (cites Rashba vs Rashi)
                  └→ SA YD 87:5 (follows Rashba) ← Rambam MT 9:5 (parallel)
-                      ├→ Shach 87:9-12 (clarifications + lechatchila chumra)
+                      ├→ Shach 87:9-12 (clarifications + soft-shell lechatchila minhag)
+                      │    └← Rashbam Chullin 140b (Shach's source for soft-shell restriction)
                       ├→ Taz 87:6 (Maharashal's question; women's custom)
                       ├→ GRA 87:11 (concurs)
-                      └→ Aruch HaShulchan 87:19 (confirms Rashba standard)
+                      ├→ Aruch HaShulchan 87:19 (confirms Rashba standard)
+                      └→ Pitchei Teshuva 87:12 (scope gate: Yaavetz I:102)
+                           └→ Yaavetz I:102 (seif 5 = slaughtered-bird eggs only)
 ```
 
 ---
 
-## Proposed HLL Predicate Structure (for Phase 2)
+## HLL Predicate Structure (as encoded)
 
 ```hll
-% New predicates needed
-@sort(beitza, food, "Egg found inside slaughtered poultry")
-@enum(egg_stage, [gmurah, yolk_only])
-
-@declare(egg_stage, [beitza, egg_stage], hebrew="שלב_ביצה", english="Egg development stage")
-@declare(egg_has_white, [beitza], hebrew="חלבון", english="Egg has white (chalbon)", cwa=true)
-@declare(egg_has_yolk, [beitza], hebrew="חלמון", english="Egg has yolk (chalmon)", cwa=true)
-@declare(is_beitza_of, [beitza], hebrew="ביצת_עוף", english="Egg found in slaughtered fowl", cwa=true)
-@declare(is_embedded_beitza, [beitza], hebrew="מעורה_בגידים", english="Egg embedded in sinews", cwa=true)
-@declare(eaten_beitza_alone, [beitza], hebrew="אכלם_בפני_עצמם", english="Egg eaten by itself (without dairy)", cwa=true)
-@declare(gmurah, [beitza], hebrew="גמורה", english="Complete egg (Rashba: has both white and yolk)", derived=true)
-@declare(beitza_qualifies_as_basar, [beitza], hebrew="ביצה_נחשבת_כבשר", english="Egg treated as basar for dairy prohibition purposes", derived=true)
+% Input predicates (CWA)
+@declare(is_beitza_of, [food], ...)       % egg found inside slaughtered bird
+@declare(egg_has_white, [food], ...)      % has developed white (chalbon)
+@declare(egg_has_yolk, [food], ...)       % has developed yolk (chalmon)
+@declare(is_embedded_beitza, [food], ...) % embedded in sinews (does not affect gmurah)
+@declare(eaten_beitza_alone, [food], ...) % eaten without dairy
+@declare(egg_has_hard_shell, [food], ...) % hard shell (absence = soft, CWA; ED-87-5-005)
 
 % Derived predicates
-gmurah(E) :- egg_has_white(E), egg_has_yolk(E), is_beitza_of(E).
-beitza_qualifies_as_basar(E) :- is_beitza_of(E), not gmurah(E).
+@declare(gmurah, [food], ...)                         % white AND yolk (Rashba definition)
+@declare(beitza_qualifies_as_basar, [food], ...)      % yolk-only → treated as basar ha'of
+@declare(is_gmurah_egg_mixture, [mixture], ...)        % gmurah egg + dairy (any shell)
+@declare(is_hard_shell_gmurah_egg_mixture, [mixture], ...) % hard-shell gmurah + dairy (ED-87-5-005)
+@declare(is_soft_shell_gmurah_egg_mixture, [mixture], ...) % soft-shell gmurah + dairy (ED-87-5-005)
+@declare(is_non_gmurah_egg_mixture, [mixture], ...)   % yolk-only egg + dairy
+@declare(no_basar_waiting_restriction, [food], ...)   % eaten alone → no meat-meal wait
 
-% Mixture detection helpers
-is_gmurah_egg_mixture(M) :- mixture(M), contains(M, E), gmurah(E).
-is_yolk_only_egg_mixture(M) :- mixture(M), contains(M, E), beitza_qualifies_as_basar(E).
+% Normative rules — mechaber world
+asserts(mechaber, heter(achiila, M))             :- is_gmurah_egg_mixture(M).         % R1
+asserts(mechaber, issur(achiila, M, d_rabanan))  :- is_non_gmurah_egg_mixture(M).     % R2
+asserts(mechaber, heter(achiila, E))             :- no_basar_waiting_restriction(E).  % R3
 
-% Rules (mechaber world)
-asserts(mechaber, heter(achiila, M))            :- is_gmurah_egg_mixture(M).
-asserts(mechaber, issur(achiila, M, d_rabbanan)) :- is_yolk_only_egg_mixture(M).
+% Minhag layer — rema world (Shach 87:10; propagates to ashk_ah/ashk_mb/levush)
+asserts(rema, heter(achiila, M))                       :- is_hard_shell_gmurah_egg_mixture(M).
+asserts(rema, chumra(achiila, M, minhag_regional))     :- is_soft_shell_gmurah_egg_mixture(M).
 ```
 
 ---

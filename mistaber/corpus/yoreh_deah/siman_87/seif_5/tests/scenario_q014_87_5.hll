@@ -1,0 +1,18 @@
+%% scenario_q014_87_5.hll
+%% Q-87-5-014: Rashi machloket topology — yolk-only egg under SA encoding (Rashba).
+%% Under SA/Rashba: yolk-only egg is NOT gmurah → beitza_qualifies_as_basar → assur.
+%% This demonstrates the practical difference from Rashi's view (yolk alone = gmurah).
+%% In mechaber world (Rashba standard): yolk-only = not gmurah = issur d'rabanan.
+
+is_beitza_of(beitza_rashi_q).
+egg_has_yolk(beitza_rashi_q).
+food(milk_r).
+food_type(milk_r, chalav).
+mixture(m14).
+contains(m14, beitza_rashi_q).
+contains(m14, milk_r).
+
+@show(gmurah/1)
+@show(beitza_qualifies_as_basar/1)
+@show(asserts/2)
+@show(is_non_gmurah_egg_mixture/1)

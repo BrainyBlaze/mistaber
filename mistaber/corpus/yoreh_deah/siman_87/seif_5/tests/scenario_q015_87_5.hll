@@ -1,0 +1,22 @@
+%% scenario_q015_87_5.hll
+%% Q-87-5-015: Scope of SA heter — gmurah egg with dairy: does heter apply beyond BB?
+%% SA heter is le'inyan basar bechalav only. The engine models BB scope.
+%% Setup: gmurah egg + dairy, with is_embedded_beitza (to surface the BB vs. other-areas distinction).
+%% Expected: asserts(mechaber, heter(achiila, m15)) for BB purposes.
+%% No atom removes poultry status in other domains — scope is limited to BB.
+
+is_beitza_of(beitza_q15).
+egg_has_white(beitza_q15).
+egg_has_yolk(beitza_q15).
+is_embedded_beitza(beitza_q15).
+food(milk_q15).
+food_type(milk_q15, chalav).
+mixture(m15).
+contains(m15, beitza_q15).
+contains(m15, milk_q15).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(is_embedded_beitza/1)
+@show(is_gmurah_egg_mixture/1)

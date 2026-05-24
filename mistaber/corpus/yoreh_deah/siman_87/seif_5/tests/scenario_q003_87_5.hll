@@ -1,0 +1,17 @@
+%% scenario_q003_87_5.hll
+%% Q-87-5-003: Yolk-only egg (no white) cooked with milk — assur d'rabbanan?
+%% Expected: beitza_qualifies_as_basar; issur(achiila, m3, d_rabanan)
+
+is_beitza_of(beitza_y).
+egg_has_yolk(beitza_y).
+food(milk).
+food_type(milk, chalav).
+mixture(m3).
+contains(m3, beitza_y).
+contains(m3, milk).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(beitza_qualifies_as_basar/1)
+@show(is_non_gmurah_egg_mixture/1)

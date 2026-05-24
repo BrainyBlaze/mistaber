@@ -21,7 +21,17 @@ scope(r_shach_of_marit_ayin, shach).
 annotation(shach, r_of_rema_marit_exempt, disputes_rema_of_beheima_scope).
 annotation(shach, r_of_rema_marit_exempt, cites_sa_yd_100_6).
 dispute(shach, rema, of_beheima_marit_ayin_scope).
+rule(r_shach_seif5_gmurah_heter).
+makor(r_shach_seif5_gmurah_heter, shach("yd:87:9")).
+madrega(r_shach_seif5_gmurah_heter, d_rabanan).
+scope(r_shach_seif5_gmurah_heter, shach).
+rule(r_shach_seif5_softshell_minhag).
+makor(r_shach_seif5_softshell_minhag, shach("yd:87:10")).
+madrega(r_shach_seif5_softshell_minhag, minhag).
+scope(r_shach_seif5_softshell_minhag, shach).
 asserts(shach, issur(bishul, M, d_rabanan)) :- is_tamei_tahor_cross_mixture(M), mixture_has_basar(M, of).
+asserts(shach, heter(achiila, M)) :- is_hard_shell_gmurah_egg_mixture(M).
+asserts(shach, chumra(achiila, M, minhag_regional)) :- is_soft_shell_gmurah_egg_mixture(M).
 #show adds_condition/3.
 #show removes_condition/3.
 #show annotation/3.

@@ -1,0 +1,20 @@
+%% scenario_q002_87_5.hll
+%% Q-87-5-002: Gmurah egg embedded in sinews (me'urah begidim) + dairy — still mutar?
+%% Expected: gmurah(beitza_emb) despite is_embedded_beitza; heter(achiila, m2)
+
+is_beitza_of(beitza_emb).
+egg_has_white(beitza_emb).
+egg_has_yolk(beitza_emb).
+is_embedded_beitza(beitza_emb).
+food(milk).
+food_type(milk, chalav).
+mixture(m2).
+contains(m2, beitza_emb).
+contains(m2, milk).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(is_embedded_beitza/1)
+@show(is_gmurah_egg_mixture/1)
+@show(beitza_qualifies_as_basar/1)

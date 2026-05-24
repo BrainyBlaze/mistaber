@@ -620,6 +620,11 @@ predicate_def(bone_texture, 2, true, "Hardness of bone: kashim (hard) or rakhim 
 predicate_def(mixture_has_soft_bone, 1, true, "Mixture contains a soft bone (atzamot with bone_texture rakhim) cooked in milk. Soft bone requires shishim bitul bedieved per AH YD 87:29").
 predicate_def(is_hollow_bone, 1, true, "Bone is explicitly hollow (has a marrow cavity). Required for is_hollow_bone_mixture. Non-hollow (solid) bones do not trigger hollow bone reasoning. AH YD 87:29: 'עצם חלול שנתבשל בחלב' — the hollow bone case").
 predicate_def(rema_of_exempt_seif4, 1, true, "Of mixture is exempt from Rema's seif 4 mara'it ayin extension (Rema 87:4; Shach 87:8 disputes)").
+predicate_def(is_non_gmurah_egg_mixture, 1, true, "Mixture contains a non-gmurah egg (yolk-only or undeveloped) with dairy — assur d'rabbanan").
+predicate_def(egg_shell_hardened, 1, true, "Egg has a fully calcified hard shell (absence = soft/incompletely-calcified shell, CWA). Shach 87:10 minhag distinguishes hard vs. soft shell.").
+predicate_def(is_hard_shell_gmurah_egg_mixture, 1, true, "Mixture contains a gmurah egg with hard shell and dairy — unconditional heter (SA + Shach 87:9)").
+predicate_def(is_soft_shell_gmurah_egg_mixture, 1, true, "Mixture contains a gmurah egg with soft/incompletely-calcified shell and dairy — Shach minhag lechatchila applies").
+predicate_def(egg_has_hard_shell, 1, true, "Egg has a fully calcified hard shell (absence = soft/incompletely-calcified shell, CWA). Shach 87:10 minhag distinguishes hard vs. soft shell.").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -1247,6 +1252,11 @@ predicate_arg(bone_texture, 2, bone_texture).
 predicate_arg(mixture_has_soft_bone, 1, mixture).
 predicate_arg(is_hollow_bone, 1, food).
 predicate_arg(rema_of_exempt_seif4, 1, mixture).
+predicate_arg(is_non_gmurah_egg_mixture, 1, mixture).
+predicate_arg(egg_shell_hardened, 1, food).
+predicate_arg(is_hard_shell_gmurah_egg_mixture, 1, mixture).
+predicate_arg(is_soft_shell_gmurah_egg_mixture, 1, mixture).
+predicate_arg(egg_has_hard_shell, 1, food).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1601,6 +1611,11 @@ predicate_hebrew(bone_texture, "קשיות_עצם").
 predicate_hebrew(mixture_has_soft_bone, "תערובת_עצם_רכה").
 predicate_hebrew(is_hollow_bone, "עצם_חלול").
 predicate_hebrew(rema_of_exempt_seif4, "פטור_עוף_מסיף_ד").
+predicate_hebrew(is_non_gmurah_egg_mixture, "תערובת_ביצה_לא_גמורה_וחלב").
+predicate_hebrew(egg_shell_hardened, "קליפה_קשה").
+predicate_hebrew(is_hard_shell_gmurah_egg_mixture, "תערובת_ביצה_גמורה_קשה_וחלב").
+predicate_hebrew(is_soft_shell_gmurah_egg_mixture, "תערובת_ביצה_גמורה_רכה_וחלב").
+predicate_hebrew(egg_has_hard_shell, "קליפה_קשה").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1752,6 +1767,9 @@ predicate_derived(is_marrow_safek_doraita).
 predicate_derived(is_moach).
 predicate_derived(mixture_has_soft_bone).
 predicate_derived(rema_of_exempt_seif4).
+predicate_derived(is_non_gmurah_egg_mixture).
+predicate_derived(is_hard_shell_gmurah_egg_mixture).
+predicate_derived(is_soft_shell_gmurah_egg_mixture).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)

@@ -1,0 +1,16 @@
+%% scenario_q005_87_5.hll
+%% Q-87-5-005: Madrega — yolk-only egg + dairy is d'rabbanan, not d'oraita
+%% Expected: issur(achiila, m5, d_rabanan); absent: issur(achiila, m5, d_oraita)
+
+is_beitza_of(beitza_q5).
+egg_has_yolk(beitza_q5).
+food(yogurt).
+food_type(yogurt, chalav).
+mixture(m5).
+contains(m5, beitza_q5).
+contains(m5, yogurt).
+
+@show(holds/2)
+@show(asserts/2)
+@show(beitza_qualifies_as_basar/1)
+@show(is_non_gmurah_egg_mixture/1)

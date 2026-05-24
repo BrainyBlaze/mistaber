@@ -13,12 +13,15 @@
 
 % Encoding note: ED-87-5-004: gmurah defined per Rashba: requires BOTH chalbon (white) AND chalmon (yolk). SA explicitly adopts this, rejecting Rashi's lenient view (yolk alone sufficient). Aruch HaShulchan 87:19 confirms. Embedding in sinews does not affect gmurah for basar-bechalav purposes.
 
+% Encoding note: ED-87-5-005: Shell-status feature added (Shach minhag layer). egg_has_hard_shell(E) is a closed-world input predicate -- absence means soft/incompletely-calcified shell (CWA). is_hard_shell_gmurah_egg_mixture and is_soft_shell_gmurah_egg_mixture are derived detectors splitting gmurah egg mixtures by shell status. CWA default = soft-shell follows Shach's lechatchila intent.
+
+% Encoding note: ED-87-5-007: Yaavetz I:102 (via PT 87:12) -- minhag scope limited to is_beitza_of(E) (post-slaughter eggs). Naturally-laid eggs are outside scope. No new scope-gate predicate needed: gmurah(E) already requires is_beitza_of(E) as root precondition. Architecture provides correct scope automatically.
+
 rule(r_bb_seif5_gmurah_heter).
 scope(r_bb_seif5_gmurah_heter, mechaber).
 makor(r_bb_seif5_gmurah_heter, sa("yd:87:5")).
 makor(r_bb_seif5_gmurah_heter, rambam("maachalot_asurot:9:5")).
 makor(r_bb_seif5_gmurah_heter, gemara("beitzah:6b")).
-madrega(r_bb_seif5_gmurah_heter, d_rabanan).
 
 rule(r_bb_seif5_yolkonly_issur).
 scope(r_bb_seif5_yolkonly_issur, mechaber).
@@ -28,30 +31,34 @@ madrega(r_bb_seif5_yolkonly_issur, d_rabanan).
 rule(r_bb_seif5_after_alone_heter).
 scope(r_bb_seif5_after_alone_heter, mechaber).
 makor(r_bb_seif5_after_alone_heter, sa("yd:87:5")).
-madrega(r_bb_seif5_after_alone_heter, d_rabanan).
 
 gmurah(E) :- is_beitza_of(E), egg_has_white(E), egg_has_yolk(E).
 beitza_qualifies_as_basar(E) :- is_beitza_of(E), not gmurah(E).
 is_gmurah_egg_mixture(M) :- mixture(M), contains(M, E), is_beitza_of(E), gmurah(E), mixture_has_chalav(M).
-is_yolk_only_egg_mixture(M) :- mixture(M), contains(M, E), is_beitza_of(E), beitza_qualifies_as_basar(E), mixture_has_chalav(M).
+is_hard_shell_gmurah_egg_mixture(M) :- mixture(M), contains(M, E), is_beitza_of(E), gmurah(E), egg_has_hard_shell(E), mixture_has_chalav(M).
+is_soft_shell_gmurah_egg_mixture(M) :- mixture(M), contains(M, E), is_beitza_of(E), gmurah(E), not egg_has_hard_shell(E), mixture_has_chalav(M).
+is_non_gmurah_egg_mixture(M) :- mixture(M), contains(M, E), is_beitza_of(E), beitza_qualifies_as_basar(E), mixture_has_chalav(M).
 no_basar_waiting_restriction(E) :- is_beitza_of(E), beitza_qualifies_as_basar(E), eaten_beitza_alone(E).
 %!trace_rule {"r_bb_seif5_gmurah_heter: asserts derived"}
 asserts(mechaber, heter(achiila, M)) :- is_gmurah_egg_mixture(M).
 asserts_rule(mechaber, heter(achiila, M), r_bb_seif5_gmurah_heter) :- is_gmurah_egg_mixture(M).
 %!trace_rule {"r_bb_seif5_yolkonly_issur: asserts derived"}
-asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_yolk_only_egg_mixture(M).
-asserts_rule(mechaber, issur(achiila, M, d_rabanan), r_bb_seif5_yolkonly_issur) :- is_yolk_only_egg_mixture(M).
+asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_non_gmurah_egg_mixture(M).
+asserts_rule(mechaber, issur(achiila, M, d_rabanan), r_bb_seif5_yolkonly_issur) :- is_non_gmurah_egg_mixture(M).
 %!trace_rule {"r_bb_seif5_after_alone_heter: asserts derived"}
 asserts(mechaber, heter(achiila, E)) :- no_basar_waiting_restriction(E).
 asserts_rule(mechaber, heter(achiila, E), r_bb_seif5_after_alone_heter) :- no_basar_waiting_restriction(E).
 #show is_beitza_of/1.
 #show egg_has_white/1.
 #show egg_has_yolk/1.
+#show egg_has_hard_shell/1.
 #show is_embedded_beitza/1.
 #show eaten_beitza_alone/1.
 #show gmurah/1.
 #show beitza_qualifies_as_basar/1.
 #show is_gmurah_egg_mixture/1.
-#show is_yolk_only_egg_mixture/1.
+#show is_hard_shell_gmurah_egg_mixture/1.
+#show is_soft_shell_gmurah_egg_mixture/1.
+#show is_non_gmurah_egg_mixture/1.
 #show no_basar_waiting_restriction/1.
 #show asserts/2.

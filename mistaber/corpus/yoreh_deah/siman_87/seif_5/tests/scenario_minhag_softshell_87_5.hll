@@ -1,0 +1,19 @@
+%% scenario_minhag_softshell_87_5.hll
+%% Test: Soft-shell gmurah egg + dairy in rema world → chumra(achiila, minhag_regional)
+%% egg_shell_hardened NOT stated (CWA = soft shell)
+
+is_beitza_of(beitza_soft).
+egg_has_white(beitza_soft).
+egg_has_yolk(beitza_soft).
+%% egg_shell_hardened NOT stated — CWA means soft shell
+food(milk_s).
+food_type(milk_s, chalav).
+mixture(m_soft).
+contains(m_soft, beitza_soft).
+contains(m_soft, milk_s).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(is_hard_shell_gmurah_egg_mixture/1)
+@show(is_soft_shell_gmurah_egg_mixture/1)

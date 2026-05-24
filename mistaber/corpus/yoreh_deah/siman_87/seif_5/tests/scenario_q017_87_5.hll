@@ -1,0 +1,21 @@
+%% scenario_q017_87_5.hll
+%% Q-87-5-017: Soft-shell gmurah egg (קרום רך) + dairy — Ashkenazi world.
+%% egg_shell_hardened NOT stated → CWA = soft shell.
+%% Expected: asserts(rema, chumra(achiila,m17,minhag_regional)) [Ashkenazi minhag]
+%%            asserts(mechaber, heter(achiila,m17)) [Sephardi]
+
+is_beitza_of(beitza_q17).
+egg_has_white(beitza_q17).
+egg_has_yolk(beitza_q17).
+%% egg_shell_hardened NOT stated — soft shell by CWA
+food(milk_q17).
+food_type(milk_q17, chalav).
+mixture(m17).
+contains(m17, beitza_q17).
+contains(m17, milk_q17).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(is_hard_shell_gmurah_egg_mixture/1)
+@show(is_soft_shell_gmurah_egg_mixture/1)

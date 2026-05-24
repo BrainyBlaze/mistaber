@@ -1,0 +1,24 @@
+%% scenario_q012_87_5.hll
+%% Q-87-5-012: Madrega comparison — yolk-only egg = same d'rabbanan as basar of + dairy.
+%% Scenario A: yolk-only egg + dairy → d_rabanan
+%% Scenario B: poultry meat + dairy → d_rabanan (for comparison)
+%% Both should appear at d_rabanan, not d_oraita.
+
+is_beitza_of(beitza_q12).
+egg_has_yolk(beitza_q12).
+food(milk_q12).
+food_type(milk_q12, chalav).
+food(chicken_piece).
+food_type(chicken_piece, of).
+mixture(m12a).
+contains(m12a, beitza_q12).
+contains(m12a, milk_q12).
+mixture(m12b).
+contains(m12b, chicken_piece).
+contains(m12b, milk_q12).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_non_gmurah_egg_mixture/1)
+@show(is_of_chalav_mixture/1)
+@show(beitza_qualifies_as_basar/1)

@@ -1,13 +1,16 @@
 % scenario_pos_87_5.hll
-% Positive test: complete egg (white+yolk) with milk = mutar in mechaber world
+% Positive test: hard-shell complete egg (white+yolk) with milk = mutar in all worlds.
 %
 % Tests R1: SA YD 87:5 — gmurah egg (chalbon + chalmon) with dairy is permitted.
 % Even when egg is embedded in sinews, result is still mutar.
+% egg_has_hard_shell stated explicitly (standard commercial egg) — mutar in mechaber
+% AND rema worlds. Without egg_has_hard_shell, rema would apply chumra(minhag_regional).
 
 % --- Egg found in slaughtered chicken ---
 is_beitza_of(beitza_gmurah).
 egg_has_white(beitza_gmurah).
 egg_has_yolk(beitza_gmurah).
+egg_has_hard_shell(beitza_gmurah).
 is_embedded_beitza(beitza_gmurah).   % explicitly embedded — should still be mutar
 
 % --- Dairy component ---
