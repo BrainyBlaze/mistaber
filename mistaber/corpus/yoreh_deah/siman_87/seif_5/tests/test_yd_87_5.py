@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 ONTOLOGY = Path("mistaber/ontology")
-SCENARIO = Path(".mistaber-artifacts/tests/scenario_q001_87_5.hll")
+SCENARIO = Path("mistaber/corpus/yoreh_deah/siman_87/seif_5/tests/scenario_q001_87_5.hll")
 
 
 @pytest.fixture(scope="module")
