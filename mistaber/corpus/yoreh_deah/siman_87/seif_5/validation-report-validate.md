@@ -126,7 +126,7 @@ Both scenario files analyzed via `mistaber --ontology ... analyze`:
 **scenario_pos_87_5.hll** (`--world mechaber`):
 - `asserts(mechaber,heter(achiila,m_gmurah_chalav))` — R1 mutar confirmed
 - `holds_via(asserted,heter(achiila,m_gmurah_chalav),mechaber)` — world holds confirmed
-- rema shows `chumra(minhag_regional)` because `beitza_gmurah` lacks `egg_shell_hardened`
+- rema shows `chumra(minhag_regional)` because `beitza_gmurah` lacks `egg_has_hard_shell`
   (CWA soft-shell default) — correct behaviour per minhag layer
 
 **scenario_neg_87_5.hll** (`--world mechaber`):
@@ -141,7 +141,7 @@ validated path.
 
 The encoding's primary machloket claim is mechaber-vs-rema on soft-shell gmurah egg + dairy.
 
-Verified via `scenario_minhag_softshell_87_5.hll` (no `egg_shell_hardened` fact = CWA soft):
+Verified via `scenario_minhag_softshell_87_5.hll` (no `egg_has_hard_shell` fact = CWA soft):
 
 | World    | Atom derived |
 |----------|-------------|

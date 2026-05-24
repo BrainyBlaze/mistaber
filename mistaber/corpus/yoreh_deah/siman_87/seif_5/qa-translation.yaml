@@ -44,16 +44,16 @@ translations:
     engine_answer_natural: >-
       Движок выводит: НЕТ gmurah(beitza_y) — у яйца нет белка. Есть
       beitza_qualifies_as_basar(beitza_y) через CWA (is_beitza_of(beitza_y) без
-      gmurah). Далее: is_yolk_only_egg_mixture(m3) — яйцо-с-желтком + молочное
+      gmurah). Далее: is_non_gmurah_egg_mixture(m3) — яйцо-с-желтком + молочное
       идентифицировано. asserts(mechaber, issur(achiila, m3, d_rabanan)) через
       r_bb_seif5_yolkonly_issur (маком: SA YD 87:5, уровень d_rabanan). Нет
       issur(achiila, m3, d_oraita). Движок подтверждает запрет д'раббанан.
     grounded_in_atoms:
       - "beitza_qualifies_as_basar(beitza_y)"
-      - "is_yolk_only_egg_mixture(m3)"
+      - "is_non_gmurah_egg_mixture(m3)"
       - "asserts(mechaber,issur(achiila,m3,d_rabanan))"
     grounded_in_traces:
-      - "r_bb_seif5_yolkonly_issur via is_yolk_only_egg_mixture(m3) ← beitza_qualifies_as_basar(beitza_y) ← NOT gmurah(beitza_y)"
+      - "r_bb_seif5_yolkonly_issur via is_non_gmurah_egg_mixture(m3) ← beitza_qualifies_as_basar(beitza_y) ← NOT gmurah(beitza_y)"
     translator_notes:
       - "d_oraita issur absent — confirmed d'rabbanan level."
 
@@ -124,14 +124,14 @@ translations:
 
   - question_id: "Q-87-5-008"
     engine_answer_natural: >-
-      Движок выводит: is_yolk_only_egg_mixture(m8) — смесь идентифицирована.
+      Движок выводит: is_non_gmurah_egg_mixture(m8) — смесь идентифицирована.
       asserts(mechaber, issur(achiila, m8, d_rabanan)) — запрет на еду есть.
       НЕТУ no_basar_waiting_restriction(beitza_q8) — eaten_beitza_alone не
       ассертировано, поэтому R3 не срабатывает. Движок подтверждает:
       данный сейф не предоставляет хетер «молочное сразу после» для случая,
       когда яйцо уже было смешано с молочным.
     grounded_in_atoms:
-      - "is_yolk_only_egg_mixture(m8)"
+      - "is_non_gmurah_egg_mixture(m8)"
       - "asserts(mechaber,issur(achiila,m8,d_rabanan))"
     grounded_in_traces:
       - "r_bb_seif5_yolkonly_issur fires; no_basar_waiting_restriction absent"
@@ -142,17 +142,17 @@ translations:
     engine_answer_natural: >-
       Движок выводит: НЕТ gmurah(undeveloped) — ни белка, ни желтка нет.
       beitza_qualifies_as_basar(undeveloped) через CWA (is_beitza_of без gmurah).
-      is_yolk_only_egg_mixture(m9) — смесь идентифицирована. asserts(mechaber,
+      is_non_gmurah_egg_mixture(m9) — смесь идентифицирована. asserts(mechaber,
       issur(achiila, m9, d_rabanan)) через r_bb_seif5_yolkonly_issur. Движок
       подтверждает: неразвитое яйцо без белка и желтка тем более не является
       גמורה и получает тот же д'раббанан-запрет.
     grounded_in_atoms:
       - "beitza_qualifies_as_basar(undeveloped)"
-      - "is_yolk_only_egg_mixture(m9)"
+      - "is_non_gmurah_egg_mixture(m9)"
       - "asserts(mechaber,issur(achiila,m9,d_rabanan))"
     grounded_in_traces:
       - "beitza_qualifies_as_basar(undeveloped) ← is_beitza_of(undeveloped) [NOT gmurah]"
-      - "r_bb_seif5_yolkonly_issur ← is_yolk_only_egg_mixture(m9)"
+      - "r_bb_seif5_yolkonly_issur ← is_non_gmurah_egg_mixture(m9)"
     translator_notes: []
 
   - question_id: "Q-87-5-010"
@@ -201,7 +201,7 @@ translations:
     grounded_in_atoms:
       - "asserts(mechaber,issur(achiila,m12a,d_rabanan))"
       - "asserts(mechaber,issur(achiila,m12b,d_rabanan))"
-      - "is_yolk_only_egg_mixture(m12a)"
+      - "is_non_gmurah_egg_mixture(m12a)"
       - "is_of_chalav_mixture(m12b)"
     grounded_in_traces:
       - "r_bb_seif5_yolkonly_issur for m12a (d_rabanan)"
@@ -240,11 +240,11 @@ translations:
       gmurah → heter. По SA (Рашба): яйцо без белка — не גמורה → issur.
     grounded_in_atoms:
       - "beitza_qualifies_as_basar(beitza_rashi_q)"
-      - "is_yolk_only_egg_mixture(m14)"
+      - "is_non_gmurah_egg_mixture(m14)"
       - "asserts(mechaber,issur(achiila,m14,d_rabanan))"
     grounded_in_traces:
       - "beitza_qualifies_as_basar(beitza_rashi_q) ← is_beitza_of(beitza_rashi_q) [NOT gmurah]"
-      - "r_bb_seif5_yolkonly_issur ← is_yolk_only_egg_mixture(m14)"
+      - "r_bb_seif5_yolkonly_issur ← is_non_gmurah_egg_mixture(m14)"
     translator_notes:
       - "Absent gmurah atom is the key: under Rashba/SA, yolk alone is insufficient."
       - "Under Rashi's view, this would have been gmurah → heter — practical machloket demonstrated."

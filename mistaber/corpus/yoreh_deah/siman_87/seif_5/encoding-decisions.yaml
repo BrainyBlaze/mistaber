@@ -76,8 +76,7 @@ known_limitations:
       RESOLVED in session yd_87-5_validation (extension pass, 2026-05-24).
       Introduced egg_has_hard_shell(E) predicate and shell-sensitive detector
       predicates (is_hard_shell_gmurah_egg_mixture, is_soft_shell_gmurah_egg_mixture).
-      Shach/Rema minhag layer encoded: soft-shell → chumra(minhag_regional) lechatchila,
-      soft-shell + embedded → issur(d_rabanan) bedieved.
+      Shach/Rema minhag layer encoded: soft-shell → chumra(minhag_regional) lechatchila.
       See ED-87-5-005..008 for full encoding decisions.
 
 decisions:
@@ -295,9 +294,7 @@ decisions:
     hll_refs:
       - "dsl/worlds/rema.hll (@encoding_note ED-87-5-006)"
       - "dsl/worlds/rema.hll (r_rema_seif5_softshell_minhag — chumra(achiila,M,minhag_regional))"
-      - "dsl/worlds/rema.hll (r_rema_seif5_softshell_embedded_minhag — chumra(achiila,M,minhag_regional))"
       - "dsl/interpretations/shach.hll (r_shach_seif5_softshell_minhag)"
-      - "dsl/interpretations/shach.hll (r_shach_seif5_softshell_embedded_minhag)"
 
   - id: ED-87-5-007
     type: boundary_case
@@ -341,11 +338,10 @@ decisions:
     question: "In which world layer should the Shach minhag rules be encoded, and how does this interact with world inheritance?"
     choice: >
       Encode the minhag rules in two places:
-      (1) dsl/worlds/rema.hll — rules r_rema_seif5_softshell_minhag and
-          r_rema_seif5_softshell_embedded_issur — so they propagate to ashk_ah, ashk_mb,
-          and levush (all of which access rema).
-      (2) dsl/interpretations/shach.hll — rules r_shach_seif5_softshell_minhag and
-          r_shach_seif5_softshell_embedded_issur — to document shach as the makor world.
+      (1) dsl/worlds/rema.hll — rule r_rema_seif5_softshell_minhag — so it propagates
+          to ashk_ah, ashk_mb, and levush (all of which access rema).
+      (2) dsl/interpretations/shach.hll — rule r_shach_seif5_softshell_minhag —
+          to document shach as the makor world.
       The mechaber world has no shach-minhag rules; its unconditional heter for all gmurah
       eggs is narrowed only to is_hard_shell_gmurah_egg_mixture (the majority real-world case).
     rationale: >
@@ -373,6 +369,6 @@ decisions:
       - "dsl/worlds/base.hll (accessible/2 graph)"
     hll_refs:
       - "dsl/worlds/rema.hll (r_rema_seif5_softshell_minhag)"
-      - "dsl/worlds/rema.hll (r_rema_seif5_softshell_embedded_issur)"
+      - "dsl/worlds/rema.hll (r_rema_seif5_softshell_minhag)"
       - "dsl/interpretations/shach.hll (r_shach_seif5_softshell_minhag)"
-      - "dsl/interpretations/shach.hll (r_shach_seif5_softshell_embedded_issur)"
+      - "dsl/interpretations/shach.hll (r_shach_seif5_softshell_minhag)"
