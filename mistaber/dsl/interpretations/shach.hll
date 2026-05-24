@@ -6,6 +6,13 @@
 
 @interprets(shach, mechaber)
 
+% ARCHITECTURE NOTE: shach is a commentator-layer, not a Kripke world.
+% world(shach) does NOT exist; therefore asserts(shach, X) never generates holds(X, shach).
+% If world(shach) is added in the future, ALL asserts(shach,...) rules below will immediately
+% become normative holds/2 facts. Before promoting shach to a world, audit every
+% asserts(shach,...) rule in this file for halachic correctness as a standalone psak.
+% See KL-87-5-004 in encoding-decisions.yaml (siman_87/seif_5).
+
 % ============================================================================
 % YOREH DEAH 87: SHACH'S INTERPRETATIONS
 % ============================================================================
@@ -58,6 +65,28 @@ annotation(shach, r_of_rema_marit_exempt, disputes_rema_of_beheima_scope).
 annotation(shach, r_of_rema_marit_exempt, cites_sa_yd_100_6).
 
 dispute(shach, rema, of_beheima_marit_ayin_scope).
+
+% ============================================================================
+% YD 87:5 - SHACH ON GMURAH EGG + DAIRY
+% ============================================================================
+% Shach 87:9: validates SA's gmurah egg heter for Ashkenazim — hard-shell only.
+% Shach 87:10: lechatchila minhag not to eat soft-shell gmurah eggs with dairy
+%              (Rashbam, Mordechai, Agudah, Sha'arei Dura).
+% ED-87-5-006: both cases encoded as chumra(minhag_regional) — Ashkenazi minhag,
+%              not issur gamur.
+% ED-87-5-008: rema.hll carries the Ashkenazi-propagating rules; shach.hll documents
+%              the shach-world position independently.
+rule(r_shach_seif5_gmurah_heter).
+makor(r_shach_seif5_gmurah_heter, shach("yd:87:9")).
+madrega(r_shach_seif5_gmurah_heter, d_rabanan).
+scope(r_shach_seif5_gmurah_heter, shach).
+asserts(shach, heter(achiila, M)) :- is_hard_shell_gmurah_egg_mixture(M).
+
+rule(r_shach_seif5_softshell_minhag).
+makor(r_shach_seif5_softshell_minhag, shach("yd:87:10")).
+madrega(r_shach_seif5_softshell_minhag, minhag).
+scope(r_shach_seif5_softshell_minhag, shach).
+asserts(shach, chumra(achiila, M, minhag_regional)) :- is_soft_shell_gmurah_egg_mixture(M).
 
 @show(adds_condition/3)
 @show(removes_condition/3)

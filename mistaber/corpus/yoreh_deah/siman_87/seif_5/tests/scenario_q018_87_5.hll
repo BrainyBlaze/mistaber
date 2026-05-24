@@ -1,0 +1,24 @@
+%% scenario_q018_87_5.hll
+%% Q-87-5-018: Scope test — ordinary laid egg (NOT is_beitza_of) + dairy.
+%% Yaavetz I:102 / PT 87:12: seif 87:5 scope is is_beitza_of only.
+%% Expected: gmurah should NOT fire (is_beitza_of absent);
+%%            beitza_qualifies_as_basar should NOT fire;
+%%            no seif5-specific atoms should appear.
+%%            engine should NOT assert any seif5 ruling for a regular laid egg.
+
+food(laid_egg_market).
+egg_has_white(laid_egg_market).
+egg_has_yolk(laid_egg_market).
+%% is_beitza_of NOT stated — this is a regular laid egg
+food(milk_q18).
+food_type(milk_q18, chalav).
+mixture(m18).
+contains(m18, laid_egg_market).
+contains(m18, milk_q18).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(beitza_qualifies_as_basar/1)
+@show(is_beitza_of/1)
+@show(is_gmurah_egg_mixture/1)

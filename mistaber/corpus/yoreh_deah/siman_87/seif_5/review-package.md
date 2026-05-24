@@ -1,92 +1,170 @@
 # Review Package — SA Yoreh De'ah 87:5
-# Phase 4: Human Review
+# Phase 4: Human Review (Extension Session)
 
-**Session:** 4b335148-7916-4f1a-b292-98195ffe62a8  
-**Reviewer:** user  
-**Date:** 2026-04-26  
-**Result:** APPROVED (7/7 checklist items)
-
----
-
-## Encoding Summary
-
-**Source:** Shulchan Arukh, Yoreh De'ah 87:5  
-**Topic:** Eggs found inside slaughtered poultry — status with dairy  
-**World:** mechaber  
-**Complexity:** 4/10
-
-### Three Encoded Rules
-
-| Rule ID | SA Clause | Ruling | Madrega |
-|---------|-----------|--------|---------|
-| `r_bb_seif5_gmurah_heter` | Clause 1 — complete egg (white+yolk) + dairy | MUTAR, even if embedded | d_rabanan |
-| `r_bb_seif5_yolkonly_issur` | Clause 2 — yolk-only egg + dairy | ASSUR (achiila) | d_rabanan |
-| `r_bb_seif5_after_alone_heter` | Clause 3 — yolk-only eaten alone → dairy after | MUTAR | d_rabanan |
+**Session:** 3a4dec19-d7fe-4ec4-a05e-256914710d3d
+**Reviewer:** RNekhoda
+**Date:** 2026-05-24
+**Scope:** Full re-review — original encoding (ED-87-5-001..004) + Shach minhag layer (ED-87-5-005..008)
 
 ---
 
-## Checklist Review (7/7 — all approved)
+## Executive Summary
 
-### ✓ 1. Text fidelity
-All three rules of SA YD 87:5 faithfully encoded:
-- R1: `asserts(mechaber, heter(achiila, M)) :- is_gmurah_egg_mixture(M)` — complete egg with dairy is mutar, embedding irrelevant
-- R2: `asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_yolk_only_egg_mixture(M)` — yolk-only + dairy forbidden
-- R3: `asserts(mechaber, heter(achiila, E)) :- no_basar_waiting_restriction(E)` — dairy permitted after egg eaten alone
+**Reference:** SA Yoreh De'ah 87:5
+**Topic:** Eggs found inside slaughtered poultry — status with dairy
+**Worlds:** mechaber (unconditional SA ruling) + rema/shach (Ashkenazi minhag layer)
+**Complexity:** 8/10
 
-### ✓ 2. ED-87-5-001 — Event identification
-Forbidden event = **achiila** (eating), not bishul.  
-Shach (87:11): «לבשלם בחלב» means eating after cooking, not a prohibition on cooking itself. SA 86:3 confirms bishul alone is permitted even for actual poultry flesh. `issur(achiila,...)` correctly captures the legal event.
+### Encoding Metrics
 
-### ✓ 3. ED-87-5-002 — Feature selection
-Three input features: `egg_has_white(E)`, `egg_has_yolk(E)`, `eaten_beitza_alone(E)`.  
-`is_embedded_beitza(E)` declared but does NOT enter the gmurah rule — reflects SA's explicit «אע"פ שהיא מעורה».  
-Qualifier-predicate `beitza_qualifies_as_basar(E)` used without altering `food_category` — Variant C confirmed correct.
+| Metric | Value |
+|--------|-------|
+| Rules encoded | 5 (3 mechaber + 2 rema/shach) |
+| Worlds covered | mechaber, rema, shach, ashk_ah, ashk_mb, levush (via inheritance) |
+| New predicates | 13 |
+| Encoding decisions | 8 (4 original + 4 extension) |
+| Known limitations | 4 (KL-87-5-001..004) |
+| Tests | 34/34 passed |
 
-### ✓ 4. ED-87-5-003 — Category assignment
-`issur(achiila, M, d_rabanan)` — correct madrega.  
-Poultry+milk is always d_rabanan (SA YD 87:3). The egg receives the qualifier `beitza_qualifies_as_basar` but is not actual basar. No source elevates egg+milk to d_oraita. d_oraita applies only to beheima+milk.
+### Phase Status
 
-### ✓ 5. ED-87-5-004 — Boundary cases
-`gmurah(E) :- is_beitza_of(E), egg_has_white(E), egg_has_yolk(E)` — Rashba definition, both components required.  
-SA explicitly rejects Rashi (yolk alone sufficient). Aruch HaShulchan 87:19 confirms. Embedding does not affect gmurah status for basar-bechalav purposes.
+| Phase | Status |
+|-------|--------|
+| Corpus Preparation | ✅ Approved (original + extension) |
+| HLL Encoding | ✅ Approved (original + extension) |
+| Validation | ✅ Passed (34/34 tests) |
 
-### ✓ 6. Test coverage
-8/8 tests passed, covering:
-- R1: gmurah+dairy = heter; embedded still heter; gmurah ≠ qualifier
-- R2: yolk-only+dairy = issur d_rabanan; not d_oraita
-- R3: eaten alone → heter; no eaten_alone → no restriction
-- Boundary: undeveloped egg (no yolk) also receives qualifier
+### Key Design Decisions
 
-### ✓ 7. HLL structure
-- `@world(mechaber)` — correct scope for all rule blocks
-- 4 `@encoding_note` directives with direct ED-87-5-001..004 references
-- All 10 new predicates declared with `@declare` (hebrew + english + cwa/derived)
-- Rule IDs: `r_bb_seif5_gmurah_heter`, `r_bb_seif5_yolkonly_issur`, `r_bb_seif5_after_alone_heter`
-- Each `@rule` block has `@makor` + `@madrega`
-- Build: 0 errors; xclingo trace annotations auto-generated
+1. **Forbidden event = achiila**, not bishul (Shach 87:11 clarifies SA language)
+2. **gmurah = white AND yolk** (Rashba definition; SA rejects Rashi's lenient view)
+3. **Ashkenazi minhag narrows SA heter**: hard-shell → heter; soft-shell → chumra(minhag_regional) via Shach 87:10
+4. **Rema rules are NOT duplicates of mechaber** — they deliberately narrow `is_gmurah_egg_mixture` to `is_hard_shell_gmurah_egg_mixture`
+5. **shach remains commentator-layer** — `world(shach)` absent; `asserts(shach,...)` documentational only
 
 ---
 
-## Artifacts
+## Source Verification
 
-| File | Status |
-|------|--------|
-| `mistaber/dsl/corpus/yd_87/seif_5.hll` | ✓ DSL source |
-| `mistaber/ontology/corpus/yd_87/seif_5.lp` | ✓ Compiled |
-| `.mistaber-artifacts/corpus-report-YD-87-5.md` | ✓ |
-| `.mistaber-artifacts/corpus-sources-YD-87-5.yaml` | ✓ |
-| `.mistaber-artifacts/corpus-chain-YD-87-5.mermaid` | ✓ |
-| `.mistaber-artifacts/encoding-decisions-YD-87-5.yaml` | ✓ |
-| `.mistaber-artifacts/validation-report-corpus-prep.md` | ✓ passed |
-| `.mistaber-artifacts/validation-report-validate.md` | ✓ passed |
-| `.mistaber-artifacts/tests/scenario_pos_87_5.hll` | ✓ |
-| `.mistaber-artifacts/tests/scenario_neg_87_5.hll` | ✓ |
-| `.mistaber-artifacts/tests/scenario_pos_87_5_alone.hll` | ✓ |
-| `.mistaber-artifacts/tests/test_yd_87_5.py` | ✓ 8/8 passed |
+### Primary Text (SA YD 87:5)
+
+**Hebrew:**
+> ביצים הנמצאים בעופות אם הם גמורות, דהיינו שיש להם חלבון וחלמון, אע"פ שהיא מעורה בגידים הרי זה גמורה ומותר לאכלה בחלב. אבל אם אין לה אלא חלמון, אסור לבשלם בחלב. אבל אם אכלם בפני עצמם מותר לאכול אחריהם גבינה או חלב.
+
+**English:**
+> Eggs found in poultry — if complete (white and yolk), even if embedded in sinews: mutar with milk.
+> If only yolk: forbidden [to eat] with milk.
+> If eaten alone first: dairy permitted afterward.
+
+### Extension Sources (Shach Minhag Layer)
+
+- **Shach YD 87:10** — lechatchila restriction for gmurah eggs with soft/incompletely-calcified shell (קרום רך); cites Rashbam, Mordechai, Agudah, Sha'arei Dura
+- **Rashbam, Chullin 140b** — distinguishes hard-shell (mutar) vs. soft-shell (lechatchila restriction)
+- **Pitchei Teshuva YD 87:12 / Yaavetz I:102** — scope gate: seif 5 applies only to post-slaughter eggs (is_beitza_of), not laid eggs
 
 ---
 
-## Final Decision
+## Encoding Review
 
-**APPROVED for commit.**  
-All 4 encoding decisions reviewed and approved. All 7 checklist items passed. Ready for Phase 5 (commit).
+### Mechaber World (seif_5.hll)
+
+| Rule ID | Head | Condition | Madrega |
+|---------|------|-----------|---------|
+| `r_bb_seif5_gmurah_heter` | `heter(achiila, M)` | `is_gmurah_egg_mixture(M)` | — |
+| `r_bb_seif5_yolkonly_issur` | `issur(achiila, M, d_rabanan)` | `is_non_gmurah_egg_mixture(M)` | d_rabanan |
+| `r_bb_seif5_after_alone_heter` | `heter(achiila, E)` | `no_basar_waiting_restriction(E)` | — |
+
+> Note: heter rules carry no @madrega — madrega is a property of prohibitions, not permissions.
+
+### Rema/Shach Minhag Layer
+
+| Rule ID | File | Head | Condition | Madrega |
+|---------|------|------|-----------|---------|
+| `r_rema_seif5_gmurah_heter` | rema.hll | `heter(achiila, M)` | `is_hard_shell_gmurah_egg_mixture(M)` | — |
+| `r_rema_seif5_softshell_minhag` | rema.hll | `chumra(achiila, M, minhag_regional)` | `is_soft_shell_gmurah_egg_mixture(M)` | minhag |
+
+**Narrowing pattern** (explicitly documented in rema.hll):
+```
+Mechaber: heter :- is_gmurah_egg_mixture(M)          ← any gmurah egg
+Rema:     heter :- is_hard_shell_gmurah_egg_mixture   ← hard-shell only
+          chumra :- is_soft_shell_gmurah_egg_mixture  ← soft-shell → minhag
+```
+
+### World Inheritance Verification
+
+| World | Hard-shell gmurah + dairy | Soft-shell gmurah + dairy |
+|-------|--------------------------|--------------------------|
+| mechaber | heter(achiila) | heter(achiila) |
+| rema | heter(achiila) | chumra(minhag_regional) |
+| ashk_ah | heter(achiila) | chumra(minhag_regional) |
+| ashk_mb | heter(achiila) | chumra(minhag_regional) |
+| levush | heter(achiila) | chumra(minhag_regional) |
+| sefardi_yo | heter(achiila) | heter(achiila) |
+| peri_toar | heter(achiila) | heter(achiila) |
+
+---
+
+## Validation Evidence
+
+### Test Results
+
+| Suite | Passed | Failed | Total |
+|-------|--------|--------|-------|
+| Tech health | 20 | 0 | 20 |
+| Path discipline | 1 | 0 | 1 |
+| Tech health YD 87:5 | 4 | 0 | 4 |
+| Archived corpus seif_5 | 9 | 0 | 9 |
+| **Total** | **34** | **0** | **34** |
+
+### QA Exam Results
+
+| Questions | Passed | Failed |
+|-----------|--------|--------|
+| Q001–Q015 (original) | 15 | 0 |
+| Q016–Q019 (minhag extension) | 4 | 0 |
+| **Total** | **19** | **0** |
+
+### Build
+
+- 38 HLL files compiled, 0 errors, 0 warnings
+- 354 predicates, 49 sorts, 126 enum values, 11 worlds, 2 interpretations
+
+---
+
+## Encoding Decisions Review
+
+| ID | Type | Confidence | Session | Status |
+|----|------|-----------|---------|--------|
+| ED-87-5-001 | event_identification | definitive | original | ✅ Approved |
+| ED-87-5-002 | feature_selection | definitive | original | ✅ Approved |
+| ED-87-5-003 | category_assignment | definitive | original | ✅ Approved |
+| ED-87-5-004 | boundary_case | definitive | original | ✅ Approved |
+| ED-87-5-005 | feature_selection | definitive | 2026-05-24 | ✅ Approved |
+| ED-87-5-006 | category_assignment | probable | 2026-05-24 | ✅ Approved |
+| ED-87-5-007 | boundary_case | definitive | 2026-05-24 | ✅ Approved |
+| ED-87-5-008 | event_identification | definitive | 2026-05-24 | ✅ Approved |
+
+---
+
+## Known Limitations
+
+| ID | Area | Severity | Status |
+|----|------|----------|--------|
+| KL-87-5-001 | Makor chain depth (R2 — Rashba) | minor | open |
+| KL-87-5-002 | Makor chain depth (R3 — Shach 87:12) | minor | open |
+| KL-87-5-003 | Shach lechatchila missing | minor | **resolved** (this session) |
+| KL-87-5-004 | world(shach) promotion risk | minor | documented (shach.hll warning + KL entry) |
+
+---
+
+## Open Questions
+
+None blocking. All architectural questions raised during the session have been resolved or documented as KL entries.
+
+---
+
+## Session-Completion Readiness (preview for commit)
+
+- [x] DSL source: `mistaber/dsl/corpus/yd_87/seif_5.hll` — exists, matches validation artifacts
+- [x] Archive path: `mistaber/corpus/yoreh_deah/siman_87/seif_5/` — already partially populated (original session); extension artifacts ready to merge
+- [ ] `mistaber/corpus/corpus-manifest.yaml` — must receive updated row for `87:5` during commit phase (**flag: without this update the session is not considered truly complete**)

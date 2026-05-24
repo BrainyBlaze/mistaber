@@ -1,0 +1,19 @@
+%% scenario_q008_87_5.hll
+%% Q-87-5-008: Yolk-only egg mixed with dairy (not eaten alone) — does R3 scope apply?
+%% Setup: yolk-only egg + dairy mixture, eaten_beitza_alone NOT asserted.
+%% Expected: is_non_gmurah_egg_mixture(m8); issur(achiila, m8, d_rabanan)
+%% Expected absent: no_basar_waiting_restriction — R3 does not apply here
+
+is_beitza_of(beitza_q8).
+egg_has_yolk(beitza_q8).
+food(butter).
+food_type(butter, chalav).
+mixture(m8).
+contains(m8, beitza_q8).
+contains(m8, butter).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_non_gmurah_egg_mixture/1)
+@show(no_basar_waiting_restriction/1)
+@show(beitza_qualifies_as_basar/1)

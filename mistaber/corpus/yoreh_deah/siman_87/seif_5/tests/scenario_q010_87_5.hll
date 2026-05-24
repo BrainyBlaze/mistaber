@@ -1,0 +1,23 @@
+%% scenario_q010_87_5.hll
+%% Q-87-5-010: Machloket check — no Rema gloss on SA 87:5 (SA text level).
+%% egg_has_hard_shell stated explicitly (standard commercial egg case) so that
+%% rema-world hard-shell heter fires; soft-shell minhag does not apply.
+%% Expected: asserts(mechaber, heter(achiila, m10)); asserts(rema, heter(achiila, m10)).
+%% Note: The SA 87:5 text has no explicit Rema gloss. Rema-world carries Shach-based
+%%       minhag rules (minhag-layer extension) but the question tests SA-text machloket.
+
+is_beitza_of(beitza_mc).
+egg_has_white(beitza_mc).
+egg_has_yolk(beitza_mc).
+egg_has_hard_shell(beitza_mc).
+food(milk_mc).
+food_type(milk_mc, chalav).
+mixture(m10).
+contains(m10, beitza_mc).
+contains(m10, milk_mc).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(is_gmurah_egg_mixture/1)
+@show(is_hard_shell_gmurah_egg_mixture/1)

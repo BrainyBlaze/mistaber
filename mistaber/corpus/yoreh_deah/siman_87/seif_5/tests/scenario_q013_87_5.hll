@@ -1,0 +1,21 @@
+%% scenario_q013_87_5.hll
+%% Q-87-5-013: Gmurah egg cooked with dairy — both cooking and eating permitted le'inyan BB.
+%% SA: muttar le'achla bechalav. The egg is gmurah and the mixture is is_gmurah_egg_mixture.
+%% Note: Shach separately discusses eiver min ha-chai in context of me'urah begidim.
+%% Expected: gmurah(beitza_q13); is_gmurah_egg_mixture(m13); asserts(mechaber, heter(achiila, m13))
+
+is_beitza_of(beitza_q13).
+egg_has_white(beitza_q13).
+egg_has_yolk(beitza_q13).
+is_embedded_beitza(beitza_q13).
+food(milk_q13).
+food_type(milk_q13, chalav).
+mixture(m13).
+contains(m13, beitza_q13).
+contains(m13, milk_q13).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(is_embedded_beitza/1)
+@show(is_gmurah_egg_mixture/1)

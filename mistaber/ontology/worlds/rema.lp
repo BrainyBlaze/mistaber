@@ -3,13 +3,17 @@
 % Regenerate: python -m mistaber.dsl.build
 
 % World: rema
-% Rule IDs: r_rema_bb_beheima_achiila, r_rema_bb_beheima_bishul, r_rema_bb_beheima_hanaah, r_rema_bb_hanaah_non_doraita, r_rema_bb_of_achiila, r_rema_bb_chaya_achiila, r_rema_bb_dag_full_heter_achiila, r_rema_bb_dag_full_heter_bishul, r_rema_bb_dag_full_heter_hanaah, r_rema_bb_chagav_full_heter_achiila, r_rema_bb_tamei_tahor_heter_bishul, r_rema_bb_tamei_tahor_heter_hanaah, r_rema_bb_of_substitute_heter, r_rema_bb_of_substitute_heter_bishul, r_rema_bb_beheima_substitute_heter, r_rema_bb_beheima_substitute_heter_hanaah, r_rema_bb_beheima_substitute_maras_ayin, r_rema_bb_treif_no_bb
+% Rule IDs: r_rema_bb_beheima_achiila, r_rema_bb_beheima_bishul, r_rema_bb_beheima_hanaah, r_rema_bb_hanaah_non_doraita, r_rema_bb_of_achiila, r_rema_bb_chaya_achiila, r_rema_bb_dag_full_heter_achiila, r_rema_bb_dag_full_heter_bishul, r_rema_bb_dag_full_heter_hanaah, r_rema_bb_chagav_full_heter_achiila, r_rema_bb_tamei_tahor_heter_bishul, r_rema_bb_tamei_tahor_heter_hanaah, r_rema_bb_of_substitute_heter, r_rema_bb_of_substitute_heter_bishul, r_rema_bb_beheima_substitute_heter, r_rema_bb_beheima_substitute_heter_hanaah, r_rema_bb_beheima_substitute_maras_ayin, r_rema_seif5_gmurah_heter, r_rema_seif5_softshell_minhag, r_rema_bb_treif_no_bb
 
 % Encoding note: ED-87-3-003: Historical machloket about fish+dairy sakana was resolved by Taz's textual correction. Rema worldwide agrees with Mechaber plain text.
 
 % Encoding note: ED-87-3-005: Warning-atom semantics -- requires_maras_ayin_marker emits alongside heter, does NOT override it. Of+almond-milk: heter holds, NO marker required.
 
 % Encoding note: ED-87-3-005: Beheima+almond-milk -- heter holds (cooking/benefit permitted), AND requires_maras_ayin_marker/2 emitted as warning atom per ED-87-3-005 decision (warning atom, not integrity constraint).
+
+% Encoding note: ED-87-5-006: r_rema_seif5_gmurah_heter narrows the mechaber heter from is_gmurah_egg_mixture to is_hard_shell_gmurah_egg_mixture -- the Rema adopts Shach 87:10 minhag for Ashkenazim. r_rema_seif5_softshell_minhag covers the excluded soft-shell case as chumra(minhag_regional), not issur gamur.
+
+% Encoding note: ED-87-5-008: rema.hll is the correct Ashkenazi propagation layer -- accessible(rema, shach) does not exist, so shach.hll rules alone would not reach ashk_ah/ashk_mb/levush.
 
 % World definition: rema
 world(rema).
@@ -97,6 +101,16 @@ scope(r_rema_bb_beheima_substitute_maras_ayin, rema).
 makor(r_rema_bb_beheima_substitute_maras_ayin, rema("yd:87:3")).
 makor(r_rema_bb_beheima_substitute_maras_ayin, sa("yd:66")).
 
+rule(r_rema_seif5_gmurah_heter).
+scope(r_rema_seif5_gmurah_heter, rema).
+makor(r_rema_seif5_gmurah_heter, shach("yd:87:9")).
+
+rule(r_rema_seif5_softshell_minhag).
+scope(r_rema_seif5_softshell_minhag, rema).
+makor(r_rema_seif5_softshell_minhag, shach("yd:87:10")).
+makor(r_rema_seif5_softshell_minhag, rashbam("chullin:140b")).
+madrega(r_rema_seif5_softshell_minhag, minhag).
+
 rule(r_rema_bb_treif_no_bb).
 scope(r_rema_bb_treif_no_bb, rema).
 makor(r_rema_bb_treif_no_bb, rema("yd:87:4")).
@@ -165,6 +179,12 @@ asserts_rule(rema, heter(hanaah, M), r_rema_bb_beheima_substitute_heter_hanaah) 
 %!trace_rule {"r_rema_bb_beheima_substitute_maras_ayin: asserts derived"}
 asserts(rema, requires_maras_ayin_marker(M, beheima)) :- is_beheima_substitute_mixture(M).
 asserts_rule(rema, requires_maras_ayin_marker(M, beheima), r_rema_bb_beheima_substitute_maras_ayin) :- is_beheima_substitute_mixture(M).
+%!trace_rule {"r_rema_seif5_gmurah_heter: asserts derived"}
+asserts(rema, heter(achiila, M)) :- is_hard_shell_gmurah_egg_mixture(M).
+asserts_rule(rema, heter(achiila, M), r_rema_seif5_gmurah_heter) :- is_hard_shell_gmurah_egg_mixture(M).
+%!trace_rule {"r_rema_seif5_softshell_minhag: asserts derived"}
+asserts(rema, chumra(achiila, M, minhag_regional)) :- is_soft_shell_gmurah_egg_mixture(M).
+asserts_rule(rema, chumra(achiila, M, minhag_regional), r_rema_seif5_softshell_minhag) :- is_soft_shell_gmurah_egg_mixture(M).
 %!trace_rule {"r_rema_bb_treif_no_bb: asserts derived"}
 asserts(rema, no_bb_issur(M)) :- mixture(M), contains(M, F), food(F), is_treifa(F).
 asserts_rule(rema, no_bb_issur(M), r_rema_bb_treif_no_bb) :- mixture(M), contains(M, F), food(F), is_treifa(F).

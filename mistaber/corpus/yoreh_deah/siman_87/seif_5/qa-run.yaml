@@ -1,0 +1,633 @@
+reference: "YD 87:5"
+ran_at: "2026-05-21T00:00:00+00:00"
+
+runs:
+  - question_id: "Q-87-5-001"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q001_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q001_87_5.hll --world mechaber --explain-atom "asserts(mechaber,heter(achiila,m1))"
+    elapsed_ms: 8083
+    atoms_path: ".mistaber-artifacts/qa-runs/q001_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q001_traces.txt"
+    selected_atoms:
+      - "asserts(mechaber,heter(achiila,m1))"
+      - "holds(heter(achiila,m1),mechaber)"
+      - "holds(heter(achiila,m1),sefardi_yo)"
+      - "holds(heter(achiila,m1),peri_toar)"
+      - "holds(heter(achiila,m1),minhag_ashk_fish_dairy)"
+      - "holds(heter(achiila,m1),bach)"
+      - "gmurah(beitza_g)"
+      - "is_gmurah_egg_mixture(m1)"
+    selected_traces:
+      - atom: "asserts(mechaber,heter(achiila,m1))"
+        tree_text: |-
+          asserts(mechaber,heter(achiila,m1))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_gmurah_heter
+              Source rule: r_bb_seif5_gmurah_heter
+              Sources: gemara("beitzah:6b"), rambam("maachalot_asurot:9:5"), sa("yd:87:5")
+          └── is_gmurah_egg_mixture(m1)
+              ├── mixture(m1)
+              ├── contains(m1,beitza_g)
+              ├── is_beitza_of(beitza_g)
+              ├── gmurah(beitza_g)
+              │   ├── is_beitza_of(beitza_g)
+              │   ├── egg_has_white(beitza_g)
+              │   └── egg_has_yolk(beitza_g)
+              └── mixture_has_chalav(m1)
+                  ├── mixture(m1)
+                  ├── contains(m1,cow_milk)
+                  ├── food(cow_milk)
+                  ├── food_type(cow_milk,chalav)
+                  └── kashrut_status(cow_milk,tahor)
+                      ├── food(cow_milk)
+                      └── food_type(cow_milk,chalav)
+    xclingo_failure: false
+
+  - question_id: "Q-87-5-002"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q002_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q002_87_5.hll --world mechaber --explain-atom "gmurah(beitza_emb)" --explain-atom "asserts(mechaber,heter(achiila,m2))"
+    elapsed_ms: 15884
+    atoms_path: ".mistaber-artifacts/qa-runs/q002_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q002_traces.txt"
+    selected_atoms:
+      - "asserts(mechaber,heter(achiila,m2))"
+      - "holds(heter(achiila,m2),mechaber)"
+      - "holds(heter(achiila,m2),sefardi_yo)"
+      - "holds(heter(achiila,m2),peri_toar)"
+      - "holds(heter(achiila,m2),minhag_ashk_fish_dairy)"
+      - "holds(heter(achiila,m2),bach)"
+      - "gmurah(beitza_emb)"
+      - "is_embedded_beitza(beitza_emb)"
+    selected_traces:
+      - atom: "gmurah(beitza_emb)"
+        tree_text: |-
+          gmurah(beitza_emb)
+          ├── is_beitza_of(beitza_emb)
+          ├── egg_has_white(beitza_emb)
+          └── egg_has_yolk(beitza_emb)
+      - atom: "asserts(mechaber,heter(achiila,m2))"
+        tree_text: |-
+          asserts(mechaber,heter(achiila,m2))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_gmurah_heter
+              Source rule: r_bb_seif5_gmurah_heter
+              Sources: gemara("beitzah:6b"), rambam("maachalot_asurot:9:5"), sa("yd:87:5")
+          └── is_gmurah_egg_mixture(m2)
+              ├── mixture(m2)
+              ├── contains(m2,beitza_emb)
+              ├── is_beitza_of(beitza_emb)
+              ├── gmurah(beitza_emb)
+              │   ├── is_beitza_of(beitza_emb)
+              │   ├── egg_has_white(beitza_emb)
+              │   └── egg_has_yolk(beitza_emb)
+              └── mixture_has_chalav(m2)
+                  ├── mixture(m2)
+                  ├── contains(m2,milk)
+                  ├── food(milk)
+                  ├── food_type(milk,chalav)
+                  └── kashrut_status(milk,tahor)
+                      ├── food(milk)
+                      └── food_type(milk,chalav)
+    xclingo_failure: false
+
+  - question_id: "Q-87-5-003"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q003_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q003_87_5.hll --world mechaber --explain-atom "asserts(mechaber,issur(achiila,m3,d_rabanan))"
+    elapsed_ms: 8268
+    atoms_path: ".mistaber-artifacts/qa-runs/q003_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q003_traces.txt"
+    selected_atoms:
+      - "asserts(mechaber,issur(achiila,m3,d_rabanan))"
+      - "holds(issur(achiila,m3,d_rabanan),mechaber)"
+      - "holds(issur(achiila,m3,d_rabanan),sefardi_yo)"
+      - "holds(issur(achiila,m3,d_rabanan),peri_toar)"
+      - "holds(issur(achiila,m3,d_rabanan),minhag_ashk_fish_dairy)"
+      - "holds(issur(achiila,m3,d_rabanan),bach)"
+      - "beitza_qualifies_as_basar(beitza_y)"
+      - "is_non_gmurah_egg_mixture(m3)"
+    selected_traces:
+      - atom: "asserts(mechaber,issur(achiila,m3,d_rabanan))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m3,d_rabanan))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_yolkonly_issur
+              Source rule: r_bb_seif5_yolkonly_issur
+              Sources: sa("yd:87:5")
+          └── is_non_gmurah_egg_mixture(m3)
+              ├── mixture(m3)
+              ├── contains(m3,beitza_y)
+              ├── is_beitza_of(beitza_y)
+              ├── beitza_qualifies_as_basar(beitza_y)
+              │   └── is_beitza_of(beitza_y)
+              └── mixture_has_chalav(m3)
+                  ├── mixture(m3)
+                  ├── contains(m3,milk)
+                  ├── food(milk)
+                  ├── food_type(milk,chalav)
+                  └── kashrut_status(milk,tahor)
+                      ├── food(milk)
+                      └── food_type(milk,chalav)
+    xclingo_failure: false
+
+  - question_id: "Q-87-5-004"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q004_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q004_87_5.hll --world mechaber --explain-atom "asserts(mechaber,issur(achiila,m4,d_rabanan))"
+    elapsed_ms: 8509
+    atoms_path: ".mistaber-artifacts/qa-runs/q004_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q004_traces.txt"
+    selected_atoms:
+      - "asserts(mechaber,issur(achiila,m4,d_rabanan))"
+      - "holds(issur(achiila,m4,d_rabanan),mechaber)"
+      - "holds(issur(achiila,m4,d_rabanan),sefardi_yo)"
+      - "holds(issur(achiila,m4,d_rabanan),peri_toar)"
+      - "holds(issur(achiila,m4,d_rabanan),minhag_ashk_fish_dairy)"
+      - "holds(issur(achiila,m4,d_rabanan),bach)"
+      - "beitza_qualifies_as_basar(beitza_q4)"
+    selected_traces:
+      - atom: "asserts(mechaber,issur(achiila,m4,d_rabanan))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m4,d_rabanan))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_yolkonly_issur
+              Source rule: r_bb_seif5_yolkonly_issur
+              Sources: sa("yd:87:5")
+          └── is_non_gmurah_egg_mixture(m4)
+              ├── mixture(m4)
+              ├── contains(m4,beitza_q4)
+              ├── is_beitza_of(beitza_q4)
+              ├── beitza_qualifies_as_basar(beitza_q4)
+              │   └── is_beitza_of(beitza_q4)
+              └── mixture_has_chalav(m4)
+                  ├── mixture(m4)
+                  ├── contains(m4,cheese)
+                  ├── food(cheese)
+                  ├── food_type(cheese,chalav)
+                  └── kashrut_status(cheese,tahor)
+                      ├── food(cheese)
+                      └── food_type(cheese,chalav)
+    xclingo_failure: false
+
+  - question_id: "Q-87-5-005"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q005_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q005_87_5.hll --world mechaber --explain-atom "asserts(mechaber,issur(achiila,m5,d_rabanan))"
+    elapsed_ms: 8329
+    atoms_path: ".mistaber-artifacts/qa-runs/q005_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q005_traces.txt"
+    selected_atoms:
+      - "asserts(mechaber,issur(achiila,m5,d_rabanan))"
+      - "holds(issur(achiila,m5,d_rabanan),mechaber)"
+      - "holds(issur(achiila,m5,d_rabanan),sefardi_yo)"
+      - "holds(issur(achiila,m5,d_rabanan),peri_toar)"
+      - "holds(issur(achiila,m5,d_rabanan),minhag_ashk_fish_dairy)"
+      - "holds(issur(achiila,m5,d_rabanan),bach)"
+      - "beitza_qualifies_as_basar(beitza_q5)"
+    selected_traces:
+      - atom: "asserts(mechaber,issur(achiila,m5,d_rabanan))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m5,d_rabanan))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_yolkonly_issur
+              Source rule: r_bb_seif5_yolkonly_issur
+              Sources: sa("yd:87:5")
+          └── is_non_gmurah_egg_mixture(m5)
+              ├── mixture(m5)
+              ├── contains(m5,beitza_q5)
+              ├── is_beitza_of(beitza_q5)
+              ├── beitza_qualifies_as_basar(beitza_q5)
+              │   └── is_beitza_of(beitza_q5)
+              └── mixture_has_chalav(m5)
+                  ├── mixture(m5)
+                  ├── contains(m5,yogurt)
+                  ├── food(yogurt)
+                  ├── food_type(yogurt,chalav)
+                  └── kashrut_status(yogurt,tahor)
+                      ├── food(yogurt)
+                      └── food_type(yogurt,chalav)
+    xclingo_failure: false
+
+  - question_id: "Q-87-5-006"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q006_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q006_87_5.hll --world mechaber --explain-atom "no_basar_waiting_restriction(beitza_alone)" --explain-atom "asserts(mechaber,heter(achiila,beitza_alone))"
+    elapsed_ms: 15397
+    atoms_path: ".mistaber-artifacts/qa-runs/q006_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q006_traces.txt"
+    selected_atoms:
+      - "asserts(mechaber,heter(achiila,beitza_alone))"
+      - "holds(heter(achiila,beitza_alone),mechaber)"
+      - "holds(heter(achiila,beitza_alone),sefardi_yo)"
+      - "holds(heter(achiila,beitza_alone),peri_toar)"
+      - "holds(heter(achiila,beitza_alone),minhag_ashk_fish_dairy)"
+      - "holds(heter(achiila,beitza_alone),bach)"
+      - "no_basar_waiting_restriction(beitza_alone)"
+    selected_traces:
+      - atom: "no_basar_waiting_restriction(beitza_alone)"
+        tree_text: |-
+          no_basar_waiting_restriction(beitza_alone)
+          ├── is_beitza_of(beitza_alone)
+          ├── beitza_qualifies_as_basar(beitza_alone)
+          │   └── is_beitza_of(beitza_alone)
+          └── eaten_beitza_alone(beitza_alone)
+      - atom: "asserts(mechaber,heter(achiila,beitza_alone))"
+        tree_text: |-
+          asserts(mechaber,heter(achiila,beitza_alone))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_after_alone_heter
+              Source rule: r_bb_seif5_after_alone_heter
+              Sources: sa("yd:87:5")
+          └── no_basar_waiting_restriction(beitza_alone)
+              ├── is_beitza_of(beitza_alone)
+              ├── beitza_qualifies_as_basar(beitza_alone)
+              │   └── is_beitza_of(beitza_alone)
+              └── eaten_beitza_alone(beitza_alone)
+    xclingo_failure: false
+
+  - question_id: "Q-87-5-007"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q007_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q007_87_5.hll --world mechaber --explain-atom "gmurah(beitza_full)" --explain-atom "beitza_qualifies_as_basar(beitza_yolk_only)"
+    elapsed_ms: 17482
+    atoms_path: ".mistaber-artifacts/qa-runs/q007_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q007_traces.txt"
+    selected_atoms:
+      - "gmurah(beitza_full)"
+      - "beitza_qualifies_as_basar(beitza_yolk_only)"
+    selected_traces:
+      - atom: "gmurah(beitza_full)"
+        tree_text: |-
+          gmurah(beitza_full)
+          ├── is_beitza_of(beitza_full)
+          ├── egg_has_white(beitza_full)
+          └── egg_has_yolk(beitza_full)
+      - atom: "beitza_qualifies_as_basar(beitza_yolk_only)"
+        tree_text: |-
+          beitza_qualifies_as_basar(beitza_yolk_only)
+          └── is_beitza_of(beitza_yolk_only)
+    xclingo_failure: false
+
+  - question_id: "Q-87-5-008"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q008_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q008_87_5.hll --world mechaber --explain-atom "asserts(mechaber,issur(achiila,m8,d_rabanan))"
+    elapsed_ms: 8841
+    atoms_path: ".mistaber-artifacts/qa-runs/q008_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q008_traces.txt"
+    selected_atoms:
+      - "asserts(mechaber,issur(achiila,m8,d_rabanan))"
+      - "holds(issur(achiila,m8,d_rabanan),mechaber)"
+      - "holds(issur(achiila,m8,d_rabanan),sefardi_yo)"
+      - "holds(issur(achiila,m8,d_rabanan),peri_toar)"
+      - "holds(issur(achiila,m8,d_rabanan),minhag_ashk_fish_dairy)"
+      - "holds(issur(achiila,m8,d_rabanan),bach)"
+      - "is_non_gmurah_egg_mixture(m8)"
+    selected_traces:
+      - atom: "asserts(mechaber,issur(achiila,m8,d_rabanan))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m8,d_rabanan))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_yolkonly_issur
+              Source rule: r_bb_seif5_yolkonly_issur
+              Sources: sa("yd:87:5")
+          └── is_non_gmurah_egg_mixture(m8)
+              ├── mixture(m8)
+              ├── contains(m8,beitza_q8)
+              ├── is_beitza_of(beitza_q8)
+              ├── beitza_qualifies_as_basar(beitza_q8)
+              │   └── is_beitza_of(beitza_q8)
+              └── mixture_has_chalav(m8)
+                  ├── mixture(m8)
+                  ├── contains(m8,butter)
+                  ├── food(butter)
+                  ├── food_type(butter,chalav)
+                  └── kashrut_status(butter,tahor)
+                      ├── food(butter)
+                      └── food_type(butter,chalav)
+    xclingo_failure: false
+
+  - question_id: "Q-87-5-009"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q009_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q009_87_5.hll --world mechaber --explain-atom "beitza_qualifies_as_basar(undeveloped)" --explain-atom "asserts(mechaber,issur(achiila,m9,d_rabanan))"
+    elapsed_ms: 16294
+    atoms_path: ".mistaber-artifacts/qa-runs/q009_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q009_traces.txt"
+    selected_atoms:
+      - "asserts(mechaber,issur(achiila,m9,d_rabanan))"
+      - "holds(issur(achiila,m9,d_rabanan),mechaber)"
+      - "holds(issur(achiila,m9,d_rabanan),sefardi_yo)"
+      - "holds(issur(achiila,m9,d_rabanan),peri_toar)"
+      - "holds(issur(achiila,m9,d_rabanan),minhag_ashk_fish_dairy)"
+      - "holds(issur(achiila,m9,d_rabanan),bach)"
+      - "beitza_qualifies_as_basar(undeveloped)"
+    selected_traces:
+      - atom: "beitza_qualifies_as_basar(undeveloped)"
+        tree_text: |-
+          beitza_qualifies_as_basar(undeveloped)
+          └── is_beitza_of(undeveloped)
+      - atom: "asserts(mechaber,issur(achiila,m9,d_rabanan))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m9,d_rabanan))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_yolkonly_issur
+              Source rule: r_bb_seif5_yolkonly_issur
+              Sources: sa("yd:87:5")
+          └── is_non_gmurah_egg_mixture(m9)
+              ├── mixture(m9)
+              ├── contains(m9,undeveloped)
+              ├── is_beitza_of(undeveloped)
+              ├── beitza_qualifies_as_basar(undeveloped)
+              │   └── is_beitza_of(undeveloped)
+              └── mixture_has_chalav(m9)
+                  ├── mixture(m9)
+                  ├── contains(m9,cream)
+                  ├── food(cream)
+                  ├── food_type(cream,chalav)
+                  └── kashrut_status(cream,tahor)
+                      ├── food(cream)
+                      └── food_type(cream,chalav)
+    xclingo_failure: false
+
+  - question_id: "Q-87-5-010"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q010_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q010_87_5.hll --world mechaber --explain-atom "asserts(mechaber,heter(achiila,m10))"
+    elapsed_ms: 8494
+    atoms_path: ".mistaber-artifacts/qa-runs/q010_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q010_traces.txt"
+    selected_atoms:
+      - "asserts(mechaber,heter(achiila,m10))"
+      - "holds(heter(achiila,m10),mechaber)"
+      - "holds(heter(achiila,m10),sefardi_yo)"
+      - "holds(heter(achiila,m10),peri_toar)"
+      - "holds(heter(achiila,m10),minhag_ashk_fish_dairy)"
+      - "holds(heter(achiila,m10),bach)"
+      - "gmurah(beitza_mc)"
+      - "is_gmurah_egg_mixture(m10)"
+    selected_traces:
+      - atom: "asserts(mechaber,heter(achiila,m10))"
+        tree_text: |-
+          asserts(mechaber,heter(achiila,m10))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_gmurah_heter
+              Source rule: r_bb_seif5_gmurah_heter
+              Sources: gemara("beitzah:6b"), rambam("maachalot_asurot:9:5"), sa("yd:87:5")
+          └── is_gmurah_egg_mixture(m10)
+              ├── mixture(m10)
+              ├── contains(m10,beitza_mc)
+              ├── is_beitza_of(beitza_mc)
+              ├── gmurah(beitza_mc)
+              │   ├── is_beitza_of(beitza_mc)
+              │   ├── egg_has_white(beitza_mc)
+              │   └── egg_has_yolk(beitza_mc)
+              └── mixture_has_chalav(m10)
+                  ├── mixture(m10)
+                  ├── contains(m10,milk_mc)
+                  ├── food(milk_mc)
+                  ├── food_type(milk_mc,chalav)
+                  └── kashrut_status(milk_mc,tahor)
+                      ├── food(milk_mc)
+                      └── food_type(milk_mc,chalav)
+    xclingo_failure: false
+
+  - question_id: "Q-87-5-011"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q011_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q011_87_5.hll --world mechaber --explain-atom "asserts(mechaber,heter(achiila,m11))"
+    elapsed_ms: 8495
+    atoms_path: ".mistaber-artifacts/qa-runs/q011_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q011_traces.txt"
+    selected_atoms:
+      - "asserts(mechaber,heter(achiila,m11))"
+      - "holds(heter(achiila,m11),mechaber)"
+      - "holds(heter(achiila,m11),sefardi_yo)"
+      - "holds(heter(achiila,m11),peri_toar)"
+      - "holds(heter(achiila,m11),minhag_ashk_fish_dairy)"
+      - "holds(heter(achiila,m11),bach)"
+      - "gmurah(beitza_q11)"
+    selected_traces:
+      - atom: "asserts(mechaber,heter(achiila,m11))"
+        tree_text: |-
+          asserts(mechaber,heter(achiila,m11))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_gmurah_heter
+              Source rule: r_bb_seif5_gmurah_heter
+              Sources: gemara("beitzah:6b"), rambam("maachalot_asurot:9:5"), sa("yd:87:5")
+          └── is_gmurah_egg_mixture(m11)
+              ├── mixture(m11)
+              ├── contains(m11,beitza_q11)
+              ├── is_beitza_of(beitza_q11)
+              ├── gmurah(beitza_q11)
+              │   ├── is_beitza_of(beitza_q11)
+              │   ├── egg_has_white(beitza_q11)
+              │   └── egg_has_yolk(beitza_q11)
+              └── mixture_has_chalav(m11)
+                  ├── mixture(m11)
+                  ├── contains(m11,milk_q11)
+                  ├── food(milk_q11)
+                  ├── food_type(milk_q11,chalav)
+                  └── kashrut_status(milk_q11,tahor)
+                      ├── food(milk_q11)
+                      └── food_type(milk_q11,chalav)
+    xclingo_failure: false
+
+  - question_id: "Q-87-5-012"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q012_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q012_87_5.hll --world mechaber --explain-atom "asserts(mechaber,issur(achiila,m12a,d_rabanan))" --explain-atom "asserts(mechaber,issur(achiila,m12b,d_rabanan))"
+    elapsed_ms: 16506
+    atoms_path: ".mistaber-artifacts/qa-runs/q012_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q012_traces.txt"
+    selected_atoms:
+      - "asserts(ashk_mb,issur(achiila,m12b,d_rabanan))"
+      - "asserts(mechaber,issur(achiila,m12b,d_rabanan))"
+      - "asserts(rema,issur(achiila,m12b,d_rabanan))"
+      - "asserts(mechaber,issur(achiila,m12a,d_rabanan))"
+      - "is_of_chalav_mixture(m12b)"
+      - "holds(issur(achiila,m12b,d_rabanan),ashk_mb)"
+      - "holds(issur(achiila,m12b,d_rabanan),mechaber)"
+      - "holds(issur(achiila,m12b,d_rabanan),rema)"
+    selected_traces:
+      - atom: "asserts(mechaber,issur(achiila,m12a,d_rabanan))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m12a,d_rabanan))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_yolkonly_issur
+              Source rule: r_bb_seif5_yolkonly_issur
+              Sources: sa("yd:87:5")
+          └── is_non_gmurah_egg_mixture(m12a)
+              ├── mixture(m12a)
+              ├── contains(m12a,beitza_q12)
+              ├── is_beitza_of(beitza_q12)
+              ├── beitza_qualifies_as_basar(beitza_q12)
+              │   └── is_beitza_of(beitza_q12)
+              └── mixture_has_chalav(m12a)
+                  ├── mixture(m12a)
+                  ├── contains(m12a,milk_q12)
+                  ├── food(milk_q12)
+                  ├── food_type(milk_q12,chalav)
+                  └── kashrut_status(milk_q12,tahor)
+                      ├── food(milk_q12)
+                      └── food_type(milk_q12,chalav)
+      - atom: "asserts(mechaber,issur(achiila,m12b,d_rabanan))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m12b,d_rabanan))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_of_achiila
+              Source rule: r_bb_of_achiila
+              Sources: sa("yd:87:3")
+          └── is_of_chalav_mixture(m12b)
+              ├── mixture_has_basar(m12b,of)
+              │   ├── mixture(m12b)
+              │   ├── contains(m12b,chicken_piece)
+              │   ├── food(chicken_piece)
+              │   ├── food_type(chicken_piece,of)
+              │   └── is_basar_type(of)
+              │       └── basar_type(of)
+              └── mixture_has_chalav(m12b)
+                  ├── mixture(m12b)
+                  ├── contains(m12b,milk_q12)
+                  ├── food(milk_q12)
+                  ├── food_type(milk_q12,chalav)
+                  └── kashrut_status(milk_q12,tahor)
+                      ├── food(milk_q12)
+                      └── food_type(milk_q12,chalav)
+    xclingo_failure: false
+
+  - question_id: "Q-87-5-013"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q013_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q013_87_5.hll --world mechaber --explain-atom "asserts(mechaber,heter(achiila,m13))"
+    elapsed_ms: 8628
+    atoms_path: ".mistaber-artifacts/qa-runs/q013_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q013_traces.txt"
+    selected_atoms:
+      - "asserts(mechaber,heter(achiila,m13))"
+      - "holds(heter(achiila,m13),mechaber)"
+      - "holds(heter(achiila,m13),sefardi_yo)"
+      - "holds(heter(achiila,m13),peri_toar)"
+      - "holds(heter(achiila,m13),minhag_ashk_fish_dairy)"
+      - "holds(heter(achiila,m13),bach)"
+      - "gmurah(beitza_q13)"
+    selected_traces:
+      - atom: "asserts(mechaber,heter(achiila,m13))"
+        tree_text: |-
+          asserts(mechaber,heter(achiila,m13))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_gmurah_heter
+              Source rule: r_bb_seif5_gmurah_heter
+              Sources: gemara("beitzah:6b"), rambam("maachalot_asurot:9:5"), sa("yd:87:5")
+          └── is_gmurah_egg_mixture(m13)
+              ├── mixture(m13)
+              ├── contains(m13,beitza_q13)
+              ├── is_beitza_of(beitza_q13)
+              ├── gmurah(beitza_q13)
+              │   ├── is_beitza_of(beitza_q13)
+              │   ├── egg_has_white(beitza_q13)
+              │   └── egg_has_yolk(beitza_q13)
+              └── mixture_has_chalav(m13)
+                  ├── mixture(m13)
+                  ├── contains(m13,milk_q13)
+                  ├── food(milk_q13)
+                  ├── food_type(milk_q13,chalav)
+                  └── kashrut_status(milk_q13,tahor)
+                      ├── food(milk_q13)
+                      └── food_type(milk_q13,chalav)
+    xclingo_failure: false
+  - question_id: "Q-87-5-014"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q014_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q014_87_5.hll --world mechaber --explain-atom "beitza_qualifies_as_basar(beitza_rashi_q)" --explain-atom "asserts(mechaber,issur(achiila,m14,d_rabanan))"
+    elapsed_ms: 16521
+    atoms_path: ".mistaber-artifacts/qa-runs/q014_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q014_traces.txt"
+    selected_atoms:
+      - "beitza_qualifies_as_basar(beitza_rashi_q)"
+      - "is_non_gmurah_egg_mixture(m14)"
+      - "asserts(mechaber,issur(achiila,m14,d_rabanan))"
+    selected_traces:
+      - atom: "beitza_qualifies_as_basar(beitza_rashi_q)"
+        tree_text: |-
+          beitza_qualifies_as_basar(beitza_rashi_q)
+          └── is_beitza_of(beitza_rashi_q)
+      - atom: "asserts(mechaber,issur(achiila,m14,d_rabanan))"
+        tree_text: |-
+          asserts(mechaber,issur(achiila,m14,d_rabanan))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_yolkonly_issur
+              Source rule: r_bb_seif5_yolkonly_issur
+              Sources: sa("yd:87:5")
+          └── is_non_gmurah_egg_mixture(m14)
+              ├── mixture(m14)
+              ├── contains(m14,beitza_rashi_q)
+              ├── is_beitza_of(beitza_rashi_q)
+              ├── beitza_qualifies_as_basar(beitza_rashi_q)
+              │   └── is_beitza_of(beitza_rashi_q)
+              └── mixture_has_chalav(m14)
+    xclingo_failure: false
+
+  - question_id: "Q-87-5-015"
+    scenario_path: ".mistaber-artifacts/tests/scenario_q015_87_5.hll"
+    world: "mechaber"
+    command: >-
+      mistaber --ontology mistaber/ontology -f json analyze .mistaber-artifacts/tests/scenario_q015_87_5.hll --world mechaber --explain-atom "asserts(mechaber,heter(achiila,m15))"
+    elapsed_ms: 8417
+    atoms_path: ".mistaber-artifacts/qa-runs/q015_atoms.json"
+    trace_path: ".mistaber-artifacts/qa-runs/q015_traces.txt"
+    selected_atoms:
+      - "gmurah(beitza_q15)"
+      - "is_embedded_beitza(beitza_q15)"
+      - "is_gmurah_egg_mixture(m15)"
+      - "asserts(mechaber,heter(achiila,m15))"
+    selected_traces:
+      - atom: "asserts(mechaber,heter(achiila,m15))"
+        tree_text: |-
+          asserts(mechaber,heter(achiila,m15))
+              World: mechaber
+              Madrega: d_rabanan
+              Immediate rule: r_bb_seif5_gmurah_heter
+              Source rule: r_bb_seif5_gmurah_heter
+              Sources: gemara("beitzah:6b"), rambam("maachalot_asurot:9:5"), sa("yd:87:5")
+          └── is_gmurah_egg_mixture(m15)
+              ├── mixture(m15)
+              ├── contains(m15,beitza_q15)
+              ├── is_beitza_of(beitza_q15)
+              ├── gmurah(beitza_q15)
+              │   ├── is_beitza_of(beitza_q15)
+              │   ├── egg_has_white(beitza_q15)
+              │   └── egg_has_yolk(beitza_q15)
+              └── mixture_has_chalav(m15)
+    xclingo_failure: false
+

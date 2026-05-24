@@ -49,7 +49,7 @@ World: mechaber
 | Expected atom | Found |
 |--------------|-------|
 | `beitza_qualifies_as_basar(beitza_y)` | ✓ |
-| `is_yolk_only_egg_mixture(m3)` | ✓ |
+| `is_non_gmurah_egg_mixture(m3)` | ✓ |
 | `asserts(mechaber,issur(achiila,m3,d_rabanan))` | ✓ |
 | `asserts(mechaber,issur(achiila,m3,d_oraita))` | ✗ absent (correct) |
 

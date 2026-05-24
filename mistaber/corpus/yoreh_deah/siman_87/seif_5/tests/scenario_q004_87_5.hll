@@ -1,0 +1,18 @@
+%% scenario_q004_87_5.hll
+%% Q-87-5-004: SA says 'assur levashlem' — what is the actual forbidden event?
+%% Setup: yolk-only egg + dairy. Check: issur appears only on achiila, not bishul.
+%% Expected: asserts(mechaber, issur(achiila, m4, d_rabanan))
+%% Expected absent: asserts(mechaber, issur(bishul, m4, ...))
+
+is_beitza_of(beitza_q4).
+egg_has_yolk(beitza_q4).
+food(cheese).
+food_type(cheese, chalav).
+mixture(m4).
+contains(m4, beitza_q4).
+contains(m4, cheese).
+
+@show(holds/2)
+@show(asserts/2)
+@show(beitza_qualifies_as_basar/1)
+@show(is_non_gmurah_egg_mixture/1)

@@ -1,0 +1,271 @@
+reference: "YD 87:5"
+translated_at: "2026-05-21T00:00:00+00:00"
+
+translations:
+  - question_id: "Q-87-5-001"
+    engine_answer_natural: >-
+      Движок выводит: gmurah(beitza_g) — яйцо определено как גמורה, поскольку
+      has_white и has_yolk оба присутствуют. is_gmurah_egg_mixture(m1) — смесь
+      идентифицирована как "полное яйцо + молочное". asserts(mechaber,
+      heter(achiila,m1)) через правило r_bb_seif5_gmurah_heter (маком: SA YD 87:5,
+      Рамбам МА 9:5, Гемара Бейца 6б, уровень d_rabanan). holds(heter(achiila,m1),
+      mechaber) подтверждает heter в мире Мехабера. Никакого issur для m1 нет.
+      Движок подтверждает: разрешено.
+    grounded_in_atoms:
+      - "gmurah(beitza_g)"
+      - "is_gmurah_egg_mixture(m1)"
+      - "asserts(mechaber,heter(achiila,m1))"
+      - "holds(heter(achiila,m1),mechaber)"
+    grounded_in_traces:
+      - "r_bb_seif5_gmurah_heter via is_gmurah_egg_mixture(m1) ← gmurah(beitza_g) ← egg_has_white(beitza_g) ∧ egg_has_yolk(beitza_g)"
+    translator_notes:
+      - "No issur atom found for m1 — correct, gmurah egg is fully permitted."
+
+  - question_id: "Q-87-5-002"
+    engine_answer_natural: >-
+      Движок выводит: is_embedded_beitza(beitza_emb) — факт встраивания
+      зафиксирован. Несмотря на это, gmurah(beitza_emb) получает статус γμούρα
+      — правило gmurah(E) зависит только от egg_has_white и egg_has_yolk,
+      is_embedded_beitza в нём не участвует. Итог: asserts(mechaber,
+      heter(achiila,m2)) выводится через r_bb_seif5_gmurah_heter.
+      Трейс: is_gmurah_egg_mixture(m2) ← gmurah(beitza_emb) ← egg_has_white ∧
+      egg_has_yolk. Встраивание не влияет на разрешённость.
+    grounded_in_atoms:
+      - "is_embedded_beitza(beitza_emb)"
+      - "gmurah(beitza_emb)"
+      - "asserts(mechaber,heter(achiila,m2))"
+    grounded_in_traces:
+      - "gmurah(beitza_emb) — is_embedded_beitza not in derivation path"
+      - "r_bb_seif5_gmurah_heter fires independently of embedding predicate"
+    translator_notes:
+      - "Key finding: is_embedded_beitza is asserted but does not enter the gmurah derivation."
+
+  - question_id: "Q-87-5-003"
+    engine_answer_natural: >-
+      Движок выводит: НЕТ gmurah(beitza_y) — у яйца нет белка. Есть
+      beitza_qualifies_as_basar(beitza_y) через CWA (is_beitza_of(beitza_y) без
+      gmurah). Далее: is_non_gmurah_egg_mixture(m3) — яйцо-с-желтком + молочное
+      идентифицировано. asserts(mechaber, issur(achiila, m3, d_rabanan)) через
+      r_bb_seif5_yolkonly_issur (маком: SA YD 87:5, уровень d_rabanan). Нет
+      issur(achiila, m3, d_oraita). Движок подтверждает запрет д'раббанан.
+    grounded_in_atoms:
+      - "beitza_qualifies_as_basar(beitza_y)"
+      - "is_non_gmurah_egg_mixture(m3)"
+      - "asserts(mechaber,issur(achiila,m3,d_rabanan))"
+    grounded_in_traces:
+      - "r_bb_seif5_yolkonly_issur via is_non_gmurah_egg_mixture(m3) ← beitza_qualifies_as_basar(beitza_y) ← NOT gmurah(beitza_y)"
+    translator_notes:
+      - "d_oraita issur absent — confirmed d'rabbanan level."
+
+  - question_id: "Q-87-5-004"
+    engine_answer_natural: >-
+      Движок выводит: asserts(mechaber, issur(achiila, m4, d_rabanan)) —
+      запрещённое действие — achiila (еда). Нет атома issur(bishul, m4, ...).
+      Правило r_bb_seif5_yolkonly_issur кодирует именно issur(achiila, ...) в
+      соответствии с разъяснением Шаха (87:12): SA говорит «assur levashlem»,
+      но правовой запрет — это еда результата, а не сам акт варки. Трейс
+      подтверждает, что bishul-атом для m4 отсутствует.
+    grounded_in_atoms:
+      - "asserts(mechaber,issur(achiila,m4,d_rabanan))"
+      - "beitza_qualifies_as_basar(beitza_q4)"
+    grounded_in_traces:
+      - "r_bb_seif5_yolkonly_issur → issur(achiila, ...) — no bishul issur in ontology"
+    translator_notes:
+      - "No bishul-issur atom in output confirms ED-87-5-001 encoding decision."
+
+  - question_id: "Q-87-5-005"
+    engine_answer_natural: >-
+      Движок выводит: asserts(mechaber, issur(achiila, m5, d_rabanan)). Нет
+      issur(achiila, m5, d_oraita). Madrega в трейсе: d_rabanan (правило
+      r_bb_seif5_yolkonly_issur). Это согласуется с базовым уровнем запрета
+      птицы+молоко (SA 87:3 → d_rabanan). Движок подтверждает: уровень
+      запрета — исключительно д'раббанан.
+    grounded_in_atoms:
+      - "asserts(mechaber,issur(achiila,m5,d_rabanan))"
+      - "beitza_qualifies_as_basar(beitza_q5)"
+    grounded_in_traces:
+      - "Madrega: d_rabanan in r_bb_seif5_yolkonly_issur trace"
+    translator_notes:
+      - "Absence of d_oraita atom is the key confirmation."
+
+  - question_id: "Q-87-5-006"
+    engine_answer_natural: >-
+      Движок выводит: beitza_qualifies_as_basar(beitza_alone) — яйцо получает
+      статус «приравненного к мясу». eaten_beitza_alone(beitza_alone) —
+      зафиксирован факт самостоятельного употребления. no_basar_waiting_restriction
+      (beitza_alone) — ограничение ожидания снято. Итог:
+      asserts(mechaber, heter(achiila, beitza_alone)) через r_bb_seif5_after_alone_heter
+      (маком: SA YD 87:5, d_rabanan). Трейс: heter ← no_basar_waiting_restriction
+      ← eaten_beitza_alone. Движок подтверждает: ожидание не требуется.
+    grounded_in_atoms:
+      - "beitza_qualifies_as_basar(beitza_alone)"
+      - "no_basar_waiting_restriction(beitza_alone)"
+      - "asserts(mechaber,heter(achiila,beitza_alone))"
+    grounded_in_traces:
+      - "r_bb_seif5_after_alone_heter ← no_basar_waiting_restriction(beitza_alone) ← eaten_beitza_alone(beitza_alone)"
+    translator_notes: []
+
+  - question_id: "Q-87-5-007"
+    engine_answer_natural: >-
+      Два яйца, два результата. gmurah(beitza_full): производится потому, что
+      egg_has_white(beitza_full) И egg_has_yolk(beitza_full) — оба присутствуют.
+      beitza_qualifies_as_basar(beitza_yolk_only): производится через CWA (is_beitza_of
+      есть, gmurah — нет, т.к. нет белка). НЕТ gmurah(beitza_yolk_only) —
+      один желток без белка недостаточен. Это формальное подтверждение:
+      SA следует Рашба (оба компонента), а не Раши (достаточно желтка).
+    grounded_in_atoms:
+      - "gmurah(beitza_full)"
+      - "beitza_qualifies_as_basar(beitza_yolk_only)"
+    grounded_in_traces:
+      - "gmurah(beitza_full) ← egg_has_white(beitza_full) ∧ egg_has_yolk(beitza_full)"
+      - "beitza_qualifies_as_basar(beitza_yolk_only) ← is_beitza_of(beitza_yolk_only) [NOT gmurah]"
+    translator_notes:
+      - "gmurah(beitza_yolk_only) is absent — yolk alone insufficient."
+
+  - question_id: "Q-87-5-008"
+    engine_answer_natural: >-
+      Движок выводит: is_non_gmurah_egg_mixture(m8) — смесь идентифицирована.
+      asserts(mechaber, issur(achiila, m8, d_rabanan)) — запрет на еду есть.
+      НЕТУ no_basar_waiting_restriction(beitza_q8) — eaten_beitza_alone не
+      ассертировано, поэтому R3 не срабатывает. Движок подтверждает:
+      данный сейф не предоставляет хетер «молочное сразу после» для случая,
+      когда яйцо уже было смешано с молочным.
+    grounded_in_atoms:
+      - "is_non_gmurah_egg_mixture(m8)"
+      - "asserts(mechaber,issur(achiila,m8,d_rabanan))"
+    grounded_in_traces:
+      - "r_bb_seif5_yolkonly_issur fires; no_basar_waiting_restriction absent"
+    translator_notes:
+      - "R3 requires eaten_beitza_alone — not present in this scenario."
+
+  - question_id: "Q-87-5-009"
+    engine_answer_natural: >-
+      Движок выводит: НЕТ gmurah(undeveloped) — ни белка, ни желтка нет.
+      beitza_qualifies_as_basar(undeveloped) через CWA (is_beitza_of без gmurah).
+      is_non_gmurah_egg_mixture(m9) — смесь идентифицирована. asserts(mechaber,
+      issur(achiila, m9, d_rabanan)) через r_bb_seif5_yolkonly_issur. Движок
+      подтверждает: неразвитое яйцо без белка и желтка тем более не является
+      גמורה и получает тот же д'раббанан-запрет.
+    grounded_in_atoms:
+      - "beitza_qualifies_as_basar(undeveloped)"
+      - "is_non_gmurah_egg_mixture(m9)"
+      - "asserts(mechaber,issur(achiila,m9,d_rabanan))"
+    grounded_in_traces:
+      - "beitza_qualifies_as_basar(undeveloped) ← is_beitza_of(undeveloped) [NOT gmurah]"
+      - "r_bb_seif5_yolkonly_issur ← is_non_gmurah_egg_mixture(m9)"
+    translator_notes: []
+
+  - question_id: "Q-87-5-010"
+    engine_answer_natural: >-
+      Движок выводит: asserts(mechaber, heter(achiila, m10)) — Мехабер разрешает.
+      gmurah(beitza_mc) и is_gmurah_egg_mixture(m10) — основание. Среди атомов
+      нет asserts(rema, issur(achiila, m10, ...)) — никакой Рема-специфичной
+      нормы для яиц-гмура нет. Также результат machloket-запроса по всему
+      онтологии (без сценарных фактов): «No disputes found». SA 87:5 не имеет
+      глоссы Рамо — движок это подтверждает.
+    grounded_in_atoms:
+      - "gmurah(beitza_mc)"
+      - "is_gmurah_egg_mixture(m10)"
+      - "asserts(mechaber,heter(achiila,m10))"
+    grounded_in_traces:
+      - "r_bb_seif5_gmurah_heter; no rema-counterpart rule in traces"
+    translator_notes:
+      - "Rema has no seif_5 rule — confirmed by absence of asserts(rema,...) for egg atoms."
+
+  - question_id: "Q-87-5-011"
+    engine_answer_natural: >-
+      Движок выводит: gmurah(beitza_q11), is_gmurah_egg_mixture(m11),
+      asserts(mechaber, heter(achiila, m11)) — unconditional heter, без каких-либо
+      условий на скорлупу. Нет has_hard_shell предиката и нет условного ограничения
+      на мягкую скорлупу. Лехатхила-хумра Шаха (87:10) не кодирована в мире
+      Мехабер — движок выдаёт чистый heter. Шах является интерпретационным слоем,
+      а не отдельным миром в данной системе.
+    grounded_in_atoms:
+      - "gmurah(beitza_q11)"
+      - "is_gmurah_egg_mixture(m11)"
+      - "asserts(mechaber,heter(achiila,m11))"
+    grounded_in_traces:
+      - "r_bb_seif5_gmurah_heter — unconditional; no shell-condition in rule body"
+    translator_notes:
+      - "Shach's lechatchila restriction not encoded in mechaber world — by design (ED-87-5-002 Variant C)."
+
+  - question_id: "Q-87-5-012"
+    engine_answer_natural: >-
+      Движок выводит два запрета в одном сценарии:
+      (A) asserts(mechaber, issur(achiila, m12a, d_rabanan)) для яйца-с-желтком +
+      молоко (via r_bb_seif5_yolkonly_issur).
+      (B) asserts(mechaber, issur(achiila, m12b, d_rabanan)) для курятины + молоко
+      (via r_mb_bb_of_achiila — правило мира Мехабера для птицы).
+      Оба запрета — d_rabanan. Нет d_oraita для обеих смесей. Движок формально
+      подтверждает равенство уровней.
+    grounded_in_atoms:
+      - "asserts(mechaber,issur(achiila,m12a,d_rabanan))"
+      - "asserts(mechaber,issur(achiila,m12b,d_rabanan))"
+      - "is_non_gmurah_egg_mixture(m12a)"
+      - "is_of_chalav_mixture(m12b)"
+    grounded_in_traces:
+      - "r_bb_seif5_yolkonly_issur for m12a (d_rabanan)"
+      - "r_mb_bb_of_achiila for m12b (d_rabanan)"
+    translator_notes:
+      - "Both d_rabanan — no d_oraita atom present for either mixture."
+
+  - question_id: "Q-87-5-013"
+    engine_answer_natural: >-
+      Движок выводит: gmurah(beitza_q13) — яйцо полное, is_embedded_beitza
+      зафиксировано но не мешает gmurah. is_gmurah_egg_mixture(m13).
+      asserts(mechaber, heter(achiila, m13)) через r_bb_seif5_gmurah_heter
+      (маком: SA YD 87:5, Рамбам МА 9:5, Гемара Бейца 6б). Нет issur для m13.
+      Движок подтверждает: SA разрешает גמורה-яйцо с молоком לענין בשר בחלב.
+      Примечание: Шах отдельно обсуждает аспект אבר מן החי в контексте
+      מעורה בגידים — этот слой не кодирован в мире Мехабера.
+    grounded_in_atoms:
+      - "gmurah(beitza_q13)"
+      - "is_embedded_beitza(beitza_q13)"
+      - "is_gmurah_egg_mixture(m13)"
+      - "asserts(mechaber,heter(achiila,m13))"
+    grounded_in_traces:
+      - "r_bb_seif5_gmurah_heter ← is_gmurah_egg_mixture(m13) ← gmurah(beitza_q13); is_embedded_beitza not in derivation path"
+    translator_notes:
+      - "Shach's eiver min ha-chai concern is not part of BB encoding — noted for reviewer awareness."
+
+  - question_id: "Q-87-5-014"
+    engine_answer_natural: >-
+      Движок выводит: НЕТ gmurah(beitza_rashi_q) — яйцо с одним желтком не
+      получает статус גמורה по Рашба-критерию SA. beitza_qualifies_as_basar
+      (beitza_rashi_q) через CWA (is_beitza_of без gmurah). Трейс:
+      beitza_qualifies_as_basar ← is_beitza_of [NOT gmurah]. Далее:
+      asserts(mechaber, issur(achiila, m14, d_rabanan)) через
+      r_bb_seif5_yolkonly_issur. Это и есть практическое отличие от мнения Раши:
+      если бы применялся критерий Раши (желток = достаточно), яйцо получило бы
+      gmurah → heter. По SA (Рашба): яйцо без белка — не גמורה → issur.
+    grounded_in_atoms:
+      - "beitza_qualifies_as_basar(beitza_rashi_q)"
+      - "is_non_gmurah_egg_mixture(m14)"
+      - "asserts(mechaber,issur(achiila,m14,d_rabanan))"
+    grounded_in_traces:
+      - "beitza_qualifies_as_basar(beitza_rashi_q) ← is_beitza_of(beitza_rashi_q) [NOT gmurah]"
+      - "r_bb_seif5_yolkonly_issur ← is_non_gmurah_egg_mixture(m14)"
+    translator_notes:
+      - "Absent gmurah atom is the key: under Rashba/SA, yolk alone is insufficient."
+      - "Under Rashi's view, this would have been gmurah → heter — practical machloket demonstrated."
+
+  - question_id: "Q-87-5-015"
+    engine_answer_natural: >-
+      Движок выводит: gmurah(beitza_q15) ✓, is_embedded_beitza(beitza_q15) ✓,
+      is_gmurah_egg_mixture(m15) ✓, asserts(mechaber, heter(achiila, m15)) ✓
+      через r_bb_seif5_gmurah_heter (маком: SA 87:5, Рамбам МА 9:5, Гемара
+      Бейца 6б). Хетер ограничен областью BB: движок не производит ни одного
+      атома, снимающего статус птицы в других областях Галахи. is_embedded_beitza
+      присутствует, но не входит в деривацию heter — он остаётся «потенциальным»
+      фактором для других областей (אבר מן החי по Шаху), не кодированных в
+      мире Мехабер.
+    grounded_in_atoms:
+      - "gmurah(beitza_q15)"
+      - "is_embedded_beitza(beitza_q15)"
+      - "is_gmurah_egg_mixture(m15)"
+      - "asserts(mechaber,heter(achiila,m15))"
+    grounded_in_traces:
+      - "r_bb_seif5_gmurah_heter — heter scoped to BB; is_embedded_beitza not in derivation"
+    translator_notes:
+      - "is_embedded_beitza recorded but not in heter derivation path — confirms BB-only scope."
+      - "Shach's eiver min ha-chai concern not modeled in mechaber world — by design."

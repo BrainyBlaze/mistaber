@@ -1,0 +1,19 @@
+%% scenario_q016_87_5.hll
+%% Q-87-5-016: Hard-shell gmurah egg + dairy in Ashkenazi world → mutar?
+%% Expected: asserts(rema, heter(achiila, m16)); holds(heter(achiila,m16), ashk_ah)
+
+is_beitza_of(beitza_q16).
+egg_has_white(beitza_q16).
+egg_has_yolk(beitza_q16).
+egg_has_hard_shell(beitza_q16).
+food(milk_q16).
+food_type(milk_q16, chalav).
+mixture(m16).
+contains(m16, beitza_q16).
+contains(m16, milk_q16).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(is_hard_shell_gmurah_egg_mixture/1)
+@show(is_soft_shell_gmurah_egg_mixture/1)

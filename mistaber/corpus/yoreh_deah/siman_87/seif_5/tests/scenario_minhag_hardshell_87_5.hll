@@ -1,0 +1,19 @@
+%% scenario_minhag_hardshell_87_5.hll
+%% Test: Hard-shell gmurah egg + dairy in rema world → heter(achiila)
+%% Expected: asserts(rema, heter(achiila, m_hard)) — unconditional heter
+
+is_beitza_of(beitza_hard).
+egg_has_white(beitza_hard).
+egg_has_yolk(beitza_hard).
+egg_has_hard_shell(beitza_hard).
+food(milk_h).
+food_type(milk_h, chalav).
+mixture(m_hard).
+contains(m_hard, beitza_hard).
+contains(m_hard, milk_h).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(is_hard_shell_gmurah_egg_mixture/1)
+@show(is_soft_shell_gmurah_egg_mixture/1)

@@ -1,0 +1,17 @@
+%% scenario_q009_87_5.hll
+%% Q-87-5-009: Undeveloped egg (no white, no yolk) + dairy
+%% Expected: NOT gmurah; beitza_qualifies_as_basar(undeveloped);
+%%           is_non_gmurah_egg_mixture(m9); issur(achiila, m9, d_rabanan)
+
+is_beitza_of(undeveloped).
+food(cream).
+food_type(cream, chalav).
+mixture(m9).
+contains(m9, undeveloped).
+contains(m9, cream).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(beitza_qualifies_as_basar/1)
+@show(is_non_gmurah_egg_mixture/1)

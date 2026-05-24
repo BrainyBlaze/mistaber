@@ -1,0 +1,19 @@
+%% scenario_q011_87_5.hll
+%% Q-87-5-011: Shach's lechatchila (soft-shell) chumra not in mechaber world.
+%% Test: gmurah egg + dairy in mechaber world = heter (no shell-condition restriction).
+%% Shach's lechatchila is an interpretation layer, not encoded in mechaber world.
+%% Expected: asserts(mechaber, heter(achiila, m11)) — unconditional.
+
+is_beitza_of(beitza_q11).
+egg_has_white(beitza_q11).
+egg_has_yolk(beitza_q11).
+food(milk_q11).
+food_type(milk_q11, chalav).
+mixture(m11).
+contains(m11, beitza_q11).
+contains(m11, milk_q11).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(is_gmurah_egg_mixture/1)

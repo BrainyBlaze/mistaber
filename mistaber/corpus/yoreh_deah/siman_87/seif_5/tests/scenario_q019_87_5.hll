@@ -1,0 +1,20 @@
+%% scenario_q019_87_5.hll
+%% Q-87-5-019: Mechaber world — gmurah egg with soft shell + dairy.
+%% Mechaber has no shell-status distinction: heter for all gmurah eggs.
+%% Expected: asserts(mechaber, heter(achiila, m19)) — no shell condition.
+
+is_beitza_of(beitza_q19).
+egg_has_white(beitza_q19).
+egg_has_yolk(beitza_q19).
+%% egg_has_hard_shell NOT stated — soft shell by CWA
+food(milk_q19).
+food_type(milk_q19, chalav).
+mixture(m19).
+contains(m19, beitza_q19).
+contains(m19, milk_q19).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(is_gmurah_egg_mixture/1)
+@show(is_soft_shell_gmurah_egg_mixture/1)

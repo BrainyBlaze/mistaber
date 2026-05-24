@@ -1,0 +1,473 @@
+reference: "YD 87:5"
+session_id: "3a4dec19-d7fe-4ec4-a05e-256914710d3d"
+generated_at: "2026-05-21T00:00:00+00:00"
+approved_by: "RNekhoda"
+approved_at: "2026-05-21T00:00:00+00:00"
+attested_by: "RNekhoda"
+attested_at: "2026-05-21T00:00:00+00:00"
+
+coverage_intent:
+  topics_covered:
+    - "R1: Complete egg (white+yolk) with dairy — mutar, even if embedded in sinews"
+    - "R2: Yolk-only egg with dairy — assur d'rabbanan (achiila only)"
+    - "R3: Yolk-only egg eaten alone — no waiting before dairy"
+    - "Definition of gmurah: Rashba standard (both white AND yolk), not Rashi"
+    - "Rashi machloket topology: practical difference under Rashi vs. Rashba criteria"
+    - "Role of is_embedded_beitza for BB purposes vs. other halachic areas"
+    - "Scope of SA heter: BB only, not all areas of halacha (Shach on eiver min ha-chai)"
+    - "Madrega: d'rabbanan, consistent with basar of with milk (SA 87:3)"
+    - "Event identification: bishul vs. achiila (ED-87-5-001, per Shach 87:12)"
+    - "Machloket-free status of this seif — no Rema gloss"
+    - "Shach as interpretation layer, not a separate world"
+  decisions_covered:
+    - "ED-87-5-001"
+    - "ED-87-5-002"
+    - "ED-87-5-003"
+    - "ED-87-5-004"
+  worlds_exercised:
+    - "mechaber"
+  boundary_cases_covered:
+    - "Embedded gmurah egg (meurah begidim) — does not affect BB permissibility"
+    - "Undeveloped egg (no white, no yolk) — lacks gmurah status, same d'rabbanan issur"
+    - "Yolk-only egg eaten alone vs. mixed with dairy from start"
+  machloket_covered:
+    - "No machloket in SA 87:5 — no Rema gloss"
+  safek_covered:
+    - "None explicitly in this seif"
+  helper_rule_exemptions:
+    - "Internal predicate mechanics (gmurah, beitza_qualifies_as_basar, mixture detection helpers) tested by tech-health overlay, not this QA set"
+  user_completeness_attestation: >-
+    Вопросы охватывают алахический корпус ША и основных ришоним на данный сейф.
+    Включены три правила SA (R1/R2/R3), все четыре решения о кодировании
+    (ED-87-5-001..004), граничные случаи (определение גמורה по Рашба vs. Раши,
+    встраивание в жилы, употребление отдельно), отсутствие махлокета Рема,
+    роль Шаха как интерпретационного слоя и ограничение хетера рамками BB.
+    Расширение 2026-05-24: добавлены Q016–Q019 для слоя минхага Ша"ха (ED-87-5-005..008):
+    жёсткая скорлупа (ашкеназ), мягкая скорлупа (ашкеназ мин\'хаг), ограничение
+    области действия (Яавец/ПТ), позиция мехабера по мягкой скорлупе.
+
+questions:
+  - id: "Q-87-5-001"
+    category: "positive"
+    question: >-
+      Inside a slaughtered chicken an egg was found with both white (chalbon)
+      and yolk (chalmon). The egg was then cooked with milk. What does the
+      Shulchan Aruch rule?
+    expected_answer: >-
+      Mutar. Such an egg is not regarded as basar of le'inyan basar bechalav
+      and may therefore be eaten with dairy — even if it was still embedded
+      in the sinews of the bird.
+    sources:
+      - "sa:yd:87:5"
+    covers_decisions:
+      - "ED-87-5-001"
+      - "ED-87-5-004"
+    covers_topics:
+      - "R1: gmurah egg with dairy is permitted"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Removed 'does not fall under the basar bechalav prohibition'; replaced with 'not regarded as basar of le'inyan basar bechalav' per reviewer correction."
+
+  - id: "Q-87-5-002"
+    category: "positive"
+    question: >-
+      A complete egg (white and yolk) was found inside a slaughtered chicken
+      and was still me'urah begidim — embedded in the sinews. Does this
+      affect the permissibility of eating the egg with dairy?
+    expected_answer: >-
+      No — in the context of basar bechalav, embedding in the sinews does not
+      change the gmurah status. The SA explicitly states: "af al pi shhi
+      meurah begidim harei zeh gmurah umuttar." (Separately, Shach discusses
+      that me'urah begidim may be significant in other halachic areas, such
+      as eiver min ha-chai, but that does not affect this seif.)
+    sources:
+      - "sa:yd:87:5"
+      - "shach:yd:87:9"
+    covers_decisions:
+      - "ED-87-5-002"
+      - "ED-87-5-004"
+    covers_topics:
+      - "Embedding in sinews does not affect gmurah ruling"
+      - "Scope limitation: BB context only"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Added note about Shach and eiver min ha-chai in other halachic contexts per reviewer."
+
+  - id: "Q-87-5-003"
+    category: "negative"
+    question: >-
+      A yolk-only egg (chalmon only, no chalbon) was found inside a slaughtered
+      chicken. It was cooked together with milk. Is it permitted to eat the
+      resulting dish?
+    expected_answer: >-
+      From the SA's definition, such an egg is not considered gmurah, and it is
+      forbidden to eat it with milk. Since even basar of (poultry) with milk is
+      only d'rabbanan, the prohibition here is likewise d'rabbanan.
+    sources:
+      - "sa:yd:87:5"
+      - "sa:yd:87:3"
+    covers_decisions:
+      - "ED-87-5-001"
+      - "ED-87-5-003"
+    covers_topics:
+      - "R2: yolk-only egg with dairy is assur d'rabbanan"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Reformulated without the word 'equated'; focused on gmurah definition and d'rabbanan chain."
+
+  - id: "Q-87-5-004"
+    category: "event_identification"
+    question: >-
+      The SA writes 'assur levashlem bechalav'. What does this prohibition
+      apply to — the act of cooking, or eating the result?
+    expected_answer: >-
+      The SA's wording can be read as a prohibition on cooking. However,
+      Shach (87:12) explains that this is not an independent bishul prohibition
+      but a prohibition on eating the result together with dairy, since the
+      prohibition is only d'rabbanan — as is the case with poultry and milk.
+    sources:
+      - "sa:yd:87:5"
+      - "shach:yd:87:12"
+    covers_decisions:
+      - "ED-87-5-001"
+    covers_topics:
+      - "Event: achiila, not bishul"
+      - "Shach as interpretation layer"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Removed categorical negation; added nuance that SA wording can be read as bishul; Shach is interpretation layer."
+
+  - id: "Q-87-5-005"
+    category: "category_assignment"
+    question: >-
+      The prohibition on eating a yolk-only egg with dairy — is it d'oraita
+      or d'rabbanan?
+    expected_answer: >-
+      D'rabbanan. Since even basar of (poultry, בשר עוף) with milk is only
+      d'rabbanan, an egg that receives the same level of prohibition is
+      likewise d'rabbanan.
+    sources:
+      - "sa:yd:87:5"
+      - "sa:yd:87:3"
+      - "rambam:maachalot_asurot:9:5"
+    covers_decisions:
+      - "ED-87-5-003"
+    covers_topics:
+      - "Madrega: d'rabbanan"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Replaced 'an egg is not real meat' with 'since even poultry with milk is d'rabbanan' per reviewer."
+
+  - id: "Q-87-5-006"
+    category: "positive"
+    question: >-
+      A person ate a yolk-only egg by itself, not together with dairy. May
+      they eat cheese or milk immediately afterward?
+    expected_answer: >-
+      Yes. The SA explicitly rules: if a yolk-only egg is eaten by itself,
+      no waiting period before dairy is required. Cheese or milk may be eaten
+      immediately afterward.
+    sources:
+      - "sa:yd:87:5"
+      - "shach:yd:87:12"
+    covers_decisions:
+      - "ED-87-5-001"
+      - "ED-87-5-002"
+    covers_topics:
+      - "R3: yolk-only eaten alone — no waiting before dairy"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Removed 'does not create a meat meal'; replaced with 'no waiting period is required'."
+
+  - id: "Q-87-5-007"
+    category: "boundary_case"
+    question: >-
+      By what criterion does the Shulchan Aruch define a 'gmurah' (complete)
+      egg? Is yolk alone sufficient, as Rashi maintained?
+    expected_answer: >-
+      The SA requires BOTH white (chalbon) AND yolk (chalmon). The Shulchan
+      Aruch ruled according to the Rashba, not according to Rashi's
+      explanation as cited by the Tur. Aruch HaShulchan (87:19) and the GRA
+      (87:11) confirm this.
+    sources:
+      - "sa:yd:87:5"
+      - "aruch_hashulchan:yd:87:19"
+      - "gra:yd:87:11"
+    covers_decisions:
+      - "ED-87-5-004"
+    covers_topics:
+      - "Gmurah definition: Rashba standard"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Replaced 'Rashi's opinion was rejected' with 'SA ruled according to Rashba, not Rashi's explanation cited by the Tur'."
+
+  - id: "Q-87-5-008"
+    category: "boundary_case"
+    question: >-
+      If a yolk-only egg was NOT eaten alone but was mixed with dairy from
+      the start — does eating it affect whether dairy is permitted afterward?
+    expected_answer: >-
+      This seif discusses only the case where the egg was eaten alone. This
+      seif does not analyze the case of the forbidden egg-plus-dairy mixture
+      as a source of an additional heter for dairy afterward.
+    sources:
+      - "sa:yd:87:5"
+    covers_decisions:
+      - "ED-87-5-001"
+      - "ED-87-5-002"
+    covers_topics:
+      - "Scope of R3: applies only when egg eaten alone"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Removed logical inference sentence; simplified to 'seif discusses only the eaten-alone case'."
+
+  - id: "Q-87-5-009"
+    category: "boundary_case"
+    question: >-
+      An undeveloped egg — with neither white nor yolk — was found inside a
+      slaughtered bird. How is it treated with respect to dairy?
+    expected_answer: >-
+      From the SA's definition it follows that only the presence of both white
+      AND yolk creates the status of gmurah. Therefore an egg without either
+      certainly lacks gmurah status, and it is forbidden to eat it with dairy
+      (d'rabbanan).
+    sources:
+      - "sa:yd:87:5"
+    covers_decisions:
+      - "ED-87-5-004"
+    covers_topics:
+      - "Boundary: undeveloped egg lacks gmurah status"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Removed 'analogous to yolk-only egg' and 'like poultry meat'; used a contrario reasoning from SA's definition."
+
+  - id: "Q-87-5-010"
+    category: "machloket"
+    question: >-
+      Is there a dispute between the Mechaber and the Rema (i.e., does Rema
+      add a gloss with a different ruling) in SA YD 87:5?
+    expected_answer: >-
+      No. This seif contains no Rema gloss. SA 87:5 presents three rulings
+      without any machloket.
+    sources:
+      - "sa:yd:87:5"
+    covers_decisions: []
+    covers_topics:
+      - "Machloket-free status"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Shortened per reviewer; removed full list of rules."
+
+  - id: "Q-87-5-011"
+    category: "commentator_scope"
+    question: >-
+      Shach (87:10) writes that lechatchila one should not eat even a complete
+      egg with a soft outer shell together with milk. Does this restriction
+      appear in the SA's ruling?
+    expected_answer: >-
+      No. The SA permits a gmurah egg with dairy without qualification. The
+      Shach's lechatchila chumra regarding soft-shell eggs is an additional
+      explanation and chumra of the Shach, not the text of the SA itself.
+    sources:
+      - "sa:yd:87:5"
+      - "shach:yd:87:10"
+    covers_decisions:
+      - "ED-87-5-002"
+      - "ED-87-5-004"
+    covers_topics:
+      - "Scope: SA text vs. Shach interpretation layer"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Replaced 'Shach is not a separate world' (internal encoding note) with 'additional explanation and chumra of the Shach, not SA's text'."
+
+  - id: "Q-87-5-012"
+    category: "madrega_comparison"
+    question: >-
+      How does the prohibition level of yolk-only egg plus dairy compare to
+      the prohibition level of basar of (poultry) plus milk from SA 87:3?
+    expected_answer: >-
+      Both are d'rabbanan. A yolk-only egg receives the same level of
+      prohibition as poultry meat with milk — d'rabbanan. SA 87:5 does not
+      introduce a new level of stringency; it extends the existing d'rabbanan
+      prohibition to this specific case.
+    sources:
+      - "sa:yd:87:3"
+      - "sa:yd:87:5"
+      - "rambam:maachalot_asurot:9:5"
+    covers_decisions:
+      - "ED-87-5-003"
+    covers_topics:
+      - "Madrega comparison: same level as basar of"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Replaced 'equated to poultry meat' with 'receives the same level of prohibition'."
+
+  - id: "Q-87-5-013"
+    category: "positive_corner"
+    question: >-
+      A gmurah egg (white and yolk) was cooked together with milk. Is it
+      permitted to eat this dish? And what about the cooking itself?
+    expected_answer: >-
+      The SA permits a gmurah egg with milk le'inyan basar bechalav. Shach
+      separately discusses the aspect of eiver min ha-chai in the context of
+      me'urah begidim.
+    sources:
+      - "sa:yd:87:5"
+      - "shach:yd:87:9"
+    covers_decisions:
+      - "ED-87-5-001"
+      - "ED-87-5-004"
+    covers_topics:
+      - "R1: both cooking and eating gmurah egg with dairy are permitted"
+      - "Shach's eiver min ha-chai concern with sinews"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Reformulated per reviewer: 'SA allows gmurah egg with milk le'inyan BB; Shach discusses eiver min ha-chai in context of me'urah begidim separately'."
+
+  - id: "Q-87-5-014"
+    category: "machloket_topology"
+    question: >-
+      If one were to follow Rashi's view (yolk alone is sufficient for gmurah
+      status), what would the practical ruling be for a yolk-only egg found in
+      a slaughtered bird?
+    expected_answer: >-
+      Under Rashi's view, a yolk-only egg would also have the status of gmurah
+      and would therefore be permitted with dairy. This represents a
+      rishon-level machloket — Rashba vs. Rashi as cited by the Tur. The
+      Shulchan Aruch adopted the Rashba's stricter criterion.
+    sources:
+      - "sa:yd:87:5"
+      - "tur:yd:87"
+    covers_decisions:
+      - "ED-87-5-004"
+    covers_topics:
+      - "Rashi machloket topology: practical difference under Rashi vs. Rashba"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-5-015"
+    category: "scope_boundary"
+    question: >-
+      Does the SA's heter for a gmurah egg with dairy mean that such an egg is
+      completely separated from poultry status in all areas of halacha?
+    expected_answer: >-
+      No. SA YD 87:5 discusses only the laws of basar bechalav. Shach
+      separately discusses the implications for eiver min ha-chai in the
+      context of me'urah begidim (embedded in sinews). The heter is limited
+      to the basar bechalav domain.
+    sources:
+      - "sa:yd:87:5"
+      - "shach:yd:87:9"
+    covers_decisions:
+      - "ED-87-5-002"
+    covers_topics:
+      - "Scope of SA heter: BB only, not all areas of halacha"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  # ── EXTENSION: Shach minhag layer (2026-05-24) ────────────────────────────
+
+  - id: "Q-87-5-016"
+    category: "minhag_layer"
+    question: >-
+      A complete egg (white and yolk) with a hard, fully-calcified shell was
+      found inside a slaughtered chicken and cooked with milk. What is the
+      Ashkenazi psak?
+    expected_answer: >-
+      Mutar. Shach (87:9) explicitly validates the SA's ruling for Ashkenazim:
+      a gmurah egg with a hard shell may be eaten with dairy. The hard shell
+      is the standard commercial case; the Shach's lechatchila restriction
+      (87:10) does not apply.
+    sources:
+      - "shach:yd:87:9"
+      - "sa:yd:87:5"
+    covers_decisions:
+      - "ED-87-5-005"
+      - "ED-87-5-008"
+    covers_topics:
+      - "Ashkenazi hard-shell gmurah egg: heter (Shach 87:9)"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-5-017"
+    category: "minhag_layer"
+    question: >-
+      A complete egg (white and yolk) with a soft shell (קרום רך) was found
+      inside a slaughtered chicken and is being served with dairy. What is the
+      Ashkenazi psak?
+    expected_answer: >-
+      Ashkenazi minhag (Shach 87:10, citing Rashbam, Mordechai, Agudah): one
+      should not eat it together with dairy lechatchila. This is a minhag
+      restriction, not a formal issur. The Sephardi psak (Mechaber) permits
+      the gmurah egg with dairy without any shell-status qualification.
+    sources:
+      - "shach:yd:87:10"
+      - "rashbam:chullin:140b"
+    covers_decisions:
+      - "ED-87-5-005"
+      - "ED-87-5-006"
+    covers_topics:
+      - "Ashkenazi soft-shell gmurah egg: minhag lechatchila (Shach 87:10)"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Removed '/недоразвитой' (undeveloped) from question — uses 'мягкой скорлупой' / קרום רך only per user correction."
+
+  - id: "Q-87-5-018"
+    category: "scope_boundary"
+    question: >-
+      Does the Shach's minhag (in the context of SA YD 87:5) apply to an
+      ordinary supermarket egg laid by a hen?
+    expected_answer: >-
+      No. Pitchei Teshuva 87:12, citing Yaavetz I:102, establishes that
+      the entire ruling of SA YD 87:5 — and by extension the Shach's minhag
+      — applies only to eggs found inside a slaughtered bird (post-shechita).
+      An ordinary laid egg is outside the scope of this seif entirely.
+    sources:
+      - "pitchei_teshuva:yd:87:12"
+      - "yaavetz:responsa:1:102"
+    covers_decisions:
+      - "ED-87-5-007"
+    covers_topics:
+      - "Yaavetz scope: is_beitza_of only — laid eggs outside scope"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-5-019"
+    category: "world_comparison"
+    question: >-
+      The Mechaber (Sephardi psak) rules on a gmurah egg with dairy: does he
+      distinguish between hard-shell and soft-shell eggs?
+    expected_answer: >-
+      No. The Mechaber permits a gmurah egg with dairy without any shell-status
+      qualification. The Shach's lechatchila restriction on soft-shell eggs is
+      an additional Ashkenazi minhag layer — it is not part of the Mechaber's
+      ruling in the SA text.
+    sources:
+      - "sa:yd:87:5"
+      - "shach:yd:87:10"
+    covers_decisions:
+      - "ED-87-5-006"
+      - "ED-87-5-008"
+    covers_topics:
+      - "Mechaber: no shell-status restriction; Shach minhag is Ashkenazi-only"
+    user_approved: true
+    user_edited: false
+    edit_history: []

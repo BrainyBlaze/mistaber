@@ -1,0 +1,18 @@
+%% scenario_q001_87_5.hll
+%% Q-87-5-001: Complete egg (white+yolk) cooked with milk — is it mutar?
+%% Expected: heter(achiila, m1) — gmurah egg not regarded as basar of le'inyan BB
+
+is_beitza_of(beitza_g).
+egg_has_white(beitza_g).
+egg_has_yolk(beitza_g).
+food(cow_milk).
+food_type(cow_milk, chalav).
+mixture(m1).
+contains(m1, beitza_g).
+contains(m1, cow_milk).
+
+@show(holds/2)
+@show(asserts/2)
+@show(gmurah/1)
+@show(is_gmurah_egg_mixture/1)
+@show(beitza_qualifies_as_basar/1)
