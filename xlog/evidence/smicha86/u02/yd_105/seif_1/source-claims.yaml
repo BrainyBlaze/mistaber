@@ -1,0 +1,88 @@
+slice_id: smicha86_u02_s105_seif_1
+generated_at: '2026-05-25T18:03:33Z'
+
+claims:
+  - id: claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all
+    source_ref: ref_yd_105_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:1"
+    source_span: "Segment 1, twenty-four-hour cold soaking clause"
+    normalized_claim: "A forbidden item soaked with permitted food for twenty-four hours in cold liquid is called kavush, is treated like cooked, and the whole mixture is forbidden."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as Mechaber-world treated-as-cooked and entirely-prohibited outcomes."
+    encoded_by:
+      - rule_yd_105_1_24h_cold_soak_cooked_status
+      - rule_yd_105_1_24h_cold_soak_prohibits_all
+  - id: claim_yd_105_1_less_than_24h_rinsing_sufficient
+    source_ref: ref_yd_105_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:1"
+    source_span: "Segment 1, less-than-twenty-four-hour cold soaking clause"
+    normalized_claim: "If the cold soaking lasted less than twenty-four hours, rinsing is sufficient."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as rinsing-sufficient and permitted-after-rinsing outcomes."
+    encoded_by:
+      - rule_yd_105_1_less_than_24h_rinsing
+  - id: claim_yd_105_1_rema_outside_brine_forbidden_by_spread
+    source_ref: ref_yd_105_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:1"
+    source_span: "Segment 1, Rema outside-the-pickling-liquid stringency"
+    normalized_claim: "Rema rules that wherever kavush is treated like cooked, even the part outside the pickling liquid is forbidden because the submerged pickling spreads upward like cooking."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded in the Rema world as outside-piece prohibition."
+    encoded_by:
+      - rule_yd_105_1_outside_brine_forbidden
+  - id: claim_yd_105_1_outside_brine_lenient_view
+    source_ref: ref_yd_105_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:1"
+    source_span: "Segment 1, lenient view for the part outside the liquid"
+    normalized_claim: "Rema records that some authorities are lenient regarding the part outside the pickling liquid."
+    claim_role: dispute
+    certainty: direct
+    notes: "Encoded in a yesh_mekilin world and as an explicit conflict with the Rema stringency."
+    encoded_by:
+      - rule_yd_105_1_outside_brine_lenient
+  - id: claim_yd_105_1_uncertain_kavush_forbidden
+    source_ref: ref_yd_105_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:1"
+    source_span: "Segment 1, doubtful kavush clause"
+    normalized_claim: "Rema rules that doubtful kavush is forbidden."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded in the Rema world for ordinary-prohibition doubt."
+    encoded_by:
+      - rule_yd_105_1_uncertain_kavush_forbidden
+  - id: claim_yd_105_1_meat_milk_uncertain_kavush_lenient
+    source_ref: ref_yd_105_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:1"
+    source_span: "Segment 1, doubtful kavush meat-with-milk exception"
+    normalized_claim: "Rema rules that doubtful kavush of meat with milk is treated leniently because the Torah prohibition applies only to actual cooking."
+    claim_role: exception
+    certainty: direct
+    notes: "Encoded as a Rema-world exception to the ordinary doubtful-kavush prohibition."
+    encoded_by:
+      - rule_yd_105_1_meat_milk_uncertain_kavush_lenient
+  - id: claim_yd_105_1_brine_vinegar_boiling_time_like_cooked
+    source_ref: ref_yd_105_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:1"
+    source_span: "Segment 1, brine or vinegar boiling-time threshold"
+    normalized_claim: "If the item was soaked in brine or vinegar long enough that it would boil and begin cooking on the fire, it is treated like cooked."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as treated-as-cooked and entirely-prohibited outcomes for brine or vinegar at the threshold."
+    encoded_by:
+      - rule_yd_105_1_brine_vinegar_cooked_status
+      - rule_yd_105_1_brine_vinegar_prohibits_all
+  - id: claim_yd_105_1_brine_vinegar_short_time_peel_only
+    source_ref: ref_yd_105_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:1"
+    source_span: "Segment 1, brine or vinegar below-threshold clause"
+    normalized_claim: "If brine or vinegar soaking lasted less than that boiling threshold, only a peel thickness is forbidden."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as a peel-layer-required boundary rather than an entire-prohibition outcome."
+    encoded_by:
+      - rule_yd_105_1_brine_vinegar_short_peel
+
+open_questions: []

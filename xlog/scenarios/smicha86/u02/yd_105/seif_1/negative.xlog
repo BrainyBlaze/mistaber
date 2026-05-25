@@ -1,0 +1,42 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1.
+
+item(case_short_cold_soak).
+item(case_short_brine_soak).
+legal_category(case_short_cold_soak, forbidden_food).
+legal_category(case_short_cold_soak, permitted_food).
+legal_category(case_short_cold_soak, cold_liquid).
+legal_category(case_short_cold_soak, less_than_24h).
+legal_category(case_short_brine_soak, forbidden_food).
+legal_category(case_short_brine_soak, permitted_food).
+legal_category(case_short_brine_soak, brine_or_vinegar).
+legal_category(case_short_brine_soak, less_than_boiling_time).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_entire_prohibition(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_short_cold_soak, rinsing_sufficient, claim_yd_105_1_less_than_24h_rinsing_sufficient).
+expected_normative(mechaber, case_short_cold_soak, permitted_after_rinsing, claim_yd_105_1_less_than_24h_rinsing_sufficient).
+expected_normative(mechaber, case_short_brine_soak, peel_layer_required, claim_yd_105_1_brine_vinegar_short_time_peel_only).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_entire_prohibition(World, Item, Claim) :-
+  actual_normative(World, Item, prohibited_entirely, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_entire_prohibition(World, Item, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

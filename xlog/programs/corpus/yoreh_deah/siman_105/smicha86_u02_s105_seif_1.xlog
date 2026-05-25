@@ -1,0 +1,152 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_105_1, "Shulchan Arukh, Yoreh De'ah 105:1").
+
+source_claim(claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all, ref_yd_105_1, "A forbidden item soaked with permitted food for twenty-four hours in cold liquid is called kavush, is treated like cooked, and the whole mixture is forbidden.").
+source_claim(claim_yd_105_1_less_than_24h_rinsing_sufficient, ref_yd_105_1, "If the cold soaking lasted less than twenty-four hours, rinsing is sufficient.").
+source_claim(claim_yd_105_1_rema_outside_brine_forbidden_by_spread, ref_yd_105_1, "Rema rules that wherever kavush is treated like cooked, even the part outside the pickling liquid is forbidden because the submerged pickling spreads upward like cooking.").
+source_claim(claim_yd_105_1_outside_brine_lenient_view, ref_yd_105_1, "Rema records that some authorities are lenient regarding the part outside the pickling liquid.").
+source_claim(claim_yd_105_1_uncertain_kavush_forbidden, ref_yd_105_1, "Rema rules that doubtful kavush is forbidden.").
+source_claim(claim_yd_105_1_meat_milk_uncertain_kavush_lenient, ref_yd_105_1, "Rema rules that doubtful kavush of meat with milk is treated leniently because the Torah prohibition applies only to actual cooking.").
+source_claim(claim_yd_105_1_brine_vinegar_boiling_time_like_cooked, ref_yd_105_1, "If the item was soaked in brine or vinegar long enough that it would boil and begin cooking on the fire, it is treated like cooked.").
+source_claim(claim_yd_105_1_brine_vinegar_short_time_peel_only, ref_yd_105_1, "If brine or vinegar soaking lasted less than that boiling threshold, only a peel thickness is forbidden.").
+
+supports_claim(rule_yd_105_1_24h_cold_soak_cooked_status, claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all).
+supports_claim(rule_yd_105_1_24h_cold_soak_prohibits_all, claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all).
+supports_claim(rule_yd_105_1_less_than_24h_rinsing, claim_yd_105_1_less_than_24h_rinsing_sufficient).
+supports_claim(rule_yd_105_1_outside_brine_forbidden, claim_yd_105_1_rema_outside_brine_forbidden_by_spread).
+supports_claim(rule_yd_105_1_outside_brine_lenient, claim_yd_105_1_outside_brine_lenient_view).
+supports_claim(rule_yd_105_1_uncertain_kavush_forbidden, claim_yd_105_1_uncertain_kavush_forbidden).
+supports_claim(rule_yd_105_1_meat_milk_uncertain_kavush_lenient, claim_yd_105_1_meat_milk_uncertain_kavush_lenient).
+supports_claim(rule_yd_105_1_brine_vinegar_cooked_status, claim_yd_105_1_brine_vinegar_boiling_time_like_cooked).
+supports_claim(rule_yd_105_1_brine_vinegar_prohibits_all, claim_yd_105_1_brine_vinegar_boiling_time_like_cooked).
+supports_claim(rule_yd_105_1_brine_vinegar_short_peel, claim_yd_105_1_brine_vinegar_short_time_peel_only).
+
+authority(mechaber).
+authority(rema).
+authority(yesh_mekilin).
+world(mechaber).
+world(rema).
+world(yesh_mekilin).
+
+holds_in(mechaber, mechaber, claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all).
+holds_in(mechaber, mechaber, claim_yd_105_1_less_than_24h_rinsing_sufficient).
+holds_in(mechaber, mechaber, claim_yd_105_1_brine_vinegar_boiling_time_like_cooked).
+holds_in(mechaber, mechaber, claim_yd_105_1_brine_vinegar_short_time_peel_only).
+holds_in(rema, rema, claim_yd_105_1_rema_outside_brine_forbidden_by_spread).
+holds_in(yesh_mekilin, yesh_mekilin, claim_yd_105_1_outside_brine_lenient_view).
+holds_in(rema, rema, claim_yd_105_1_uncertain_kavush_forbidden).
+holds_in(rema, rema, claim_yd_105_1_meat_milk_uncertain_kavush_lenient).
+
+condition(claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all, forbidden_food).
+condition(claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all, permitted_food).
+condition(claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all, cold_liquid).
+condition(claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all, soaked_24h).
+condition(claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all, kavush_context).
+condition(claim_yd_105_1_less_than_24h_rinsing_sufficient, forbidden_food).
+condition(claim_yd_105_1_less_than_24h_rinsing_sufficient, permitted_food).
+condition(claim_yd_105_1_less_than_24h_rinsing_sufficient, cold_liquid).
+condition(claim_yd_105_1_less_than_24h_rinsing_sufficient, less_than_24h).
+condition(claim_yd_105_1_rema_outside_brine_forbidden_by_spread, kavush_like_cooked).
+condition(claim_yd_105_1_rema_outside_brine_forbidden_by_spread, lower_part_submerged).
+condition(claim_yd_105_1_rema_outside_brine_forbidden_by_spread, upper_part_outside_liquid).
+condition(claim_yd_105_1_outside_brine_lenient_view, kavush_like_cooked).
+condition(claim_yd_105_1_outside_brine_lenient_view, upper_part_outside_liquid).
+condition(claim_yd_105_1_uncertain_kavush_forbidden, possible_kavush).
+condition(claim_yd_105_1_uncertain_kavush_forbidden, ordinary_prohibition_context).
+condition(claim_yd_105_1_meat_milk_uncertain_kavush_lenient, possible_kavush).
+condition(claim_yd_105_1_meat_milk_uncertain_kavush_lenient, meat_with_milk_context).
+condition(claim_yd_105_1_brine_vinegar_boiling_time_like_cooked, brine_or_vinegar).
+condition(claim_yd_105_1_brine_vinegar_boiling_time_like_cooked, enough_time_to_boil).
+condition(claim_yd_105_1_brine_vinegar_short_time_peel_only, brine_or_vinegar).
+condition(claim_yd_105_1_brine_vinegar_short_time_peel_only, less_than_boiling_time).
+
+exception_to(claim_yd_105_1_less_than_24h_rinsing_sufficient, claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all).
+exception_to(claim_yd_105_1_meat_milk_uncertain_kavush_lenient, claim_yd_105_1_uncertain_kavush_forbidden).
+exception_to(claim_yd_105_1_brine_vinegar_short_time_peel_only, claim_yd_105_1_brine_vinegar_boiling_time_like_cooked).
+conflict(claim_yd_105_1_rema_outside_brine_forbidden_by_spread, claim_yd_105_1_outside_brine_lenient_view, outside_pickling_liquid_authority_dispute).
+
+normative_outcome(mechaber, Case, treated_as_cooked, claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, permitted_food),
+  legal_category(Case, cold_liquid),
+  legal_category(Case, soaked_24h).
+
+normative_outcome(mechaber, Case, prohibited_entirely, claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, permitted_food),
+  legal_category(Case, cold_liquid),
+  legal_category(Case, soaked_24h).
+
+normative_outcome(mechaber, Case, rinsing_sufficient, claim_yd_105_1_less_than_24h_rinsing_sufficient) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, permitted_food),
+  legal_category(Case, cold_liquid),
+  legal_category(Case, less_than_24h).
+
+normative_outcome(mechaber, Case, permitted_after_rinsing, claim_yd_105_1_less_than_24h_rinsing_sufficient) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, permitted_food),
+  legal_category(Case, cold_liquid),
+  legal_category(Case, less_than_24h).
+
+normative_outcome(rema, Case, outside_piece_prohibited, claim_yd_105_1_rema_outside_brine_forbidden_by_spread) :-
+  legal_category(Case, kavush_like_cooked),
+  legal_category(Case, lower_part_submerged),
+  legal_category(Case, upper_part_outside_liquid).
+
+normative_outcome(yesh_mekilin, Case, outside_piece_permitted, claim_yd_105_1_outside_brine_lenient_view) :-
+  legal_category(Case, kavush_like_cooked),
+  legal_category(Case, upper_part_outside_liquid).
+
+normative_outcome(rema, Case, prohibited, claim_yd_105_1_uncertain_kavush_forbidden) :-
+  legal_category(Case, possible_kavush),
+  legal_category(Case, ordinary_prohibition_context).
+
+normative_outcome(rema, Case, permitted_due_to_doubt, claim_yd_105_1_meat_milk_uncertain_kavush_lenient) :-
+  legal_category(Case, possible_kavush),
+  legal_category(Case, meat_with_milk_context).
+
+normative_outcome(mechaber, Case, treated_as_cooked, claim_yd_105_1_brine_vinegar_boiling_time_like_cooked) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, permitted_food),
+  legal_category(Case, brine_or_vinegar),
+  legal_category(Case, enough_time_to_boil).
+
+normative_outcome(mechaber, Case, prohibited_entirely, claim_yd_105_1_brine_vinegar_boiling_time_like_cooked) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, permitted_food),
+  legal_category(Case, brine_or_vinegar),
+  legal_category(Case, enough_time_to_boil).
+
+normative_outcome(mechaber, Case, peel_layer_required, claim_yd_105_1_brine_vinegar_short_time_peel_only) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, permitted_food),
+  legal_category(Case, brine_or_vinegar),
+  legal_category(Case, less_than_boiling_time).
