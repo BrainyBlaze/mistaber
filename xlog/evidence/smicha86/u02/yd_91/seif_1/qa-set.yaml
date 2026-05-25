@@ -1,0 +1,51 @@
+slice_id: smicha86_u02_s91_seif_1
+generated_at: '2026-05-25T22:58:41Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_1/positive.xlog
+    purpose: "Cold meat and cheese that touched are permitted after washing the contact place."
+    source_claims:
+      - claim_yd_91_1_meat_cheese_contact_requires_washing
+    expected_outputs:
+      - "normative_outcome(mechaber, case_cold_meat_cheese_contact_washed, wash_contact_place_required, claim_yd_91_1_meat_cheese_contact_requires_washing)"
+      - "normative_outcome(mechaber, case_cold_meat_cheese_contact_washed, permitted_after_washing, claim_yd_91_1_meat_cheese_contact_requires_washing)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_1/negative.xlog
+    purpose: "Actual meat-cheese contact that has not been washed requires washing and does not receive the after-washing permission."
+    source_claims:
+      - claim_yd_91_1_meat_cheese_contact_requires_washing
+    expected_outputs:
+      - "normative_outcome(mechaber, case_cold_meat_cheese_contact_unwashed, wash_contact_place_required, claim_yd_91_1_meat_cheese_contact_requires_washing)"
+      - "no normative_outcome(mechaber, case_cold_meat_cheese_contact_unwashed, permitted_after_washing, claim_yd_91_1_meat_cheese_contact_requires_washing)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_1/boundary.xlog
+    purpose: "Meat and cheese may be wrapped in one towel because possible future contact is not feared."
+    source_claims:
+      - claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern
+    expected_outputs:
+      - "normative_outcome(mechaber, case_meat_cheese_same_towel_possible_contact, same_towel_wrapping_permitted, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern)"
+      - "normative_outcome(mechaber, case_meat_cheese_same_towel_possible_contact, no_fear_of_possible_contact, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_1/conflict.xlog
+    purpose: "Same-towel wrapping remains permitted; if actual contact happens, washing the contact place is the required response."
+    source_claims:
+      - claim_yd_91_1_meat_cheese_contact_requires_washing
+      - claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern
+    expected_outputs:
+      - "normative_outcome(mechaber, case_same_towel_contact_then_washed, wash_contact_place_required, claim_yd_91_1_meat_cheese_contact_requires_washing)"
+      - "normative_outcome(mechaber, case_same_towel_contact_then_washed, permitted_after_washing, claim_yd_91_1_meat_cheese_contact_requires_washing)"
+      - "normative_outcome(mechaber, case_same_towel_contact_then_washed, same_towel_wrapping_permitted, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern)"
+      - "normative_outcome(mechaber, case_same_towel_contact_then_washed, no_fear_of_possible_contact, claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_1/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_91_1_meat_cheese_contact_requires_washing
+      - claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_91_1, _)"
+      - "supports_claim(<rule>, <claim>)"

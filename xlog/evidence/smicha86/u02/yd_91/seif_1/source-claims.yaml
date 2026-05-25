@@ -1,0 +1,26 @@
+slice_id: smicha86_u02_s91_seif_1
+generated_at: '2026-05-25T22:58:41Z'
+claims:
+  - id: claim_yd_91_1_meat_cheese_contact_requires_washing
+    source_ref: ref_yd_91_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:1"
+    source_span: "Segment 1, meat and cheese that touched"
+    normalized_claim: "Meat and cheese that touched each other are permitted, but the place of contact must be washed."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as a washing requirement and a permission after the contact place has been washed."
+    rules:
+      - rule_yd_91_1_contact_wash_required
+      - rule_yd_91_1_contact_permitted_after_washing
+  - id: claim_yd_91_1_same_towel_wrapping_permitted_no_contact_concern
+    source_ref: ref_yd_91_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:1"
+    source_span: "Segment 1, wrapping meat and cheese in one towel"
+    normalized_claim: "It is permitted to wrap meat and cheese in one towel, and possible future contact is not feared."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as a prospective wrapping permission distinct from actual-contact washing."
+    rules:
+      - rule_yd_91_1_same_towel_wrapping_permitted
+      - rule_yd_91_1_no_fear_possible_contact
+open_questions: []
