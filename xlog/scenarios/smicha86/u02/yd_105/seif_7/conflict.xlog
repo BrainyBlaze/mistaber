@@ -1,0 +1,43 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_7.
+
+item(case_absorbed_nonspreading_piece_touch).
+item(case_vessel_absorbed_nonfat_issur_touch).
+legal_category(case_absorbed_nonspreading_piece_touch, two_food_pieces).
+legal_category(case_absorbed_nonspreading_piece_touch, absorbed_prohibition_from_elsewhere).
+legal_category(case_absorbed_nonspreading_piece_touch, non_spreading_absorbed_prohibition).
+legal_category(case_absorbed_nonspreading_piece_touch, touching_contact).
+legal_category(case_vessel_absorbed_nonfat_issur_touch, vessel_absorbed_prohibition).
+legal_category(case_vessel_absorbed_nonfat_issur_touch, non_fatty_absorbed_prohibition).
+legal_category(case_vessel_absorbed_nonfat_issur_touch, permitted_food_touches_vessel).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_absorbed_nonspreading_piece_touch, absorbed_prohibition_does_not_transfer, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid).
+expected_normative(mechaber, case_absorbed_nonspreading_piece_touch, touched_piece_permitted, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid).
+expected_normative(rema, case_vessel_absorbed_nonfat_issur_touch, vessel_absorbed_prohibition_forbids_contact, claim_yd_105_7_vessel_absorbed_issur_forbids_contact).
+expected_normative(rema, case_vessel_absorbed_nonfat_issur_touch, touched_food_forbidden, claim_yd_105_7_vessel_absorbed_issur_forbids_contact).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_conflict(ClaimA, ClaimB, Topic).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Topic).

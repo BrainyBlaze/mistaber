@@ -1,0 +1,140 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_105_7, "Shulchan Arukh, Yoreh De'ah 105:7").
+
+source_claim(claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch, ref_yd_105_7, "A forbidden piece forbids another piece by touch only when the prohibition is intrinsic, such as neveilah or meat with milk.").
+source_claim(claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid, ref_yd_105_7, "A piece forbidden only because it absorbed non-spreading prohibition from elsewhere does not forbid another piece touching it, even if they were roasted together.").
+source_claim(claim_yd_105_7_absorbed_spreading_piece_forbids_touch, ref_yd_105_7, "If the piece absorbed naturally spreading prohibition such as fat, it forbids another piece in roast, hot-hot contact, or lower-hot upper-cold contact because the absorbed prohibition spreads from piece to piece.").
+source_claim(claim_yd_105_7_vessel_absorbed_issur_forbids_contact, ref_yd_105_7, "Rema limits the two-piece rule: a vessel that absorbed prohibition forbids permitted food touching it even when the absorbed prohibition is not fatty.").
+
+supports_claim(rule_yd_105_7_intrinsic_forbidden_touch, claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch).
+supports_claim(rule_yd_105_7_absorbed_nonspreading_touch_permitted, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid).
+supports_claim(rule_yd_105_7_absorbed_nonspreading_roast_permitted, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid).
+supports_claim(rule_yd_105_7_absorbed_spreading_roast_forbids, claim_yd_105_7_absorbed_spreading_piece_forbids_touch).
+supports_claim(rule_yd_105_7_absorbed_spreading_hot_hot_forbids, claim_yd_105_7_absorbed_spreading_piece_forbids_touch).
+supports_claim(rule_yd_105_7_absorbed_spreading_lower_hot_upper_cold_forbids, claim_yd_105_7_absorbed_spreading_piece_forbids_touch).
+supports_claim(rule_yd_105_7_vessel_absorbed_nonfat_forbids, claim_yd_105_7_vessel_absorbed_issur_forbids_contact).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch).
+holds_in(mechaber, mechaber, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid).
+holds_in(mechaber, mechaber, claim_yd_105_7_absorbed_spreading_piece_forbids_touch).
+holds_in(rema, rema, claim_yd_105_7_vessel_absorbed_issur_forbids_contact).
+
+condition(claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch, intrinsic_forbidden_piece).
+condition(claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch, permitted_piece_touches_forbidden_piece).
+condition(claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid, two_food_pieces).
+condition(claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid, absorbed_prohibition_from_elsewhere).
+condition(claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid, non_spreading_absorbed_prohibition).
+condition(claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid, touching_contact).
+condition(claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid, roasted_together).
+condition(claim_yd_105_7_absorbed_spreading_piece_forbids_touch, two_food_pieces).
+condition(claim_yd_105_7_absorbed_spreading_piece_forbids_touch, absorbed_spreading_prohibition).
+condition(claim_yd_105_7_absorbed_spreading_piece_forbids_touch, roasted_together).
+condition(claim_yd_105_7_absorbed_spreading_piece_forbids_touch, hot_hot_contact).
+condition(claim_yd_105_7_absorbed_spreading_piece_forbids_touch, lower_hot_upper_cold).
+condition(claim_yd_105_7_vessel_absorbed_issur_forbids_contact, vessel_absorbed_prohibition).
+condition(claim_yd_105_7_vessel_absorbed_issur_forbids_contact, non_fatty_absorbed_prohibition).
+condition(claim_yd_105_7_vessel_absorbed_issur_forbids_contact, permitted_food_touches_vessel).
+
+exception_to(claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid, claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch).
+exception_to(claim_yd_105_7_absorbed_spreading_piece_forbids_touch, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid).
+exception_to(claim_yd_105_7_vessel_absorbed_issur_forbids_contact, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid).
+
+normative_outcome(mechaber, Case, touched_piece_forbidden, claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch) :-
+  legal_category(Case, intrinsic_forbidden_piece),
+  legal_category(Case, permitted_piece_touches_forbidden_piece).
+
+normative_outcome(mechaber, Case, absorbed_prohibition_does_not_transfer, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid) :-
+  legal_category(Case, two_food_pieces),
+  legal_category(Case, absorbed_prohibition_from_elsewhere),
+  legal_category(Case, non_spreading_absorbed_prohibition),
+  legal_category(Case, touching_contact).
+
+normative_outcome(mechaber, Case, touched_piece_permitted, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid) :-
+  legal_category(Case, two_food_pieces),
+  legal_category(Case, absorbed_prohibition_from_elsewhere),
+  legal_category(Case, non_spreading_absorbed_prohibition),
+  legal_category(Case, touching_contact).
+
+normative_outcome(mechaber, Case, absorbed_prohibition_does_not_transfer, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid) :-
+  legal_category(Case, two_food_pieces),
+  legal_category(Case, absorbed_prohibition_from_elsewhere),
+  legal_category(Case, non_spreading_absorbed_prohibition),
+  legal_category(Case, roasted_together).
+
+normative_outcome(mechaber, Case, touched_piece_permitted, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid) :-
+  legal_category(Case, two_food_pieces),
+  legal_category(Case, absorbed_prohibition_from_elsewhere),
+  legal_category(Case, non_spreading_absorbed_prohibition),
+  legal_category(Case, roasted_together).
+
+normative_outcome(mechaber, Case, absorbed_prohibition_spreads_piece_to_piece, claim_yd_105_7_absorbed_spreading_piece_forbids_touch) :-
+  legal_category(Case, two_food_pieces),
+  legal_category(Case, absorbed_spreading_prohibition),
+  legal_category(Case, roasted_together).
+
+normative_outcome(mechaber, Case, touched_piece_forbidden, claim_yd_105_7_absorbed_spreading_piece_forbids_touch) :-
+  legal_category(Case, two_food_pieces),
+  legal_category(Case, absorbed_spreading_prohibition),
+  legal_category(Case, roasted_together).
+
+normative_outcome(mechaber, Case, absorbed_prohibition_spreads_piece_to_piece, claim_yd_105_7_absorbed_spreading_piece_forbids_touch) :-
+  legal_category(Case, two_food_pieces),
+  legal_category(Case, absorbed_spreading_prohibition),
+  legal_category(Case, hot_hot_contact).
+
+normative_outcome(mechaber, Case, touched_piece_forbidden, claim_yd_105_7_absorbed_spreading_piece_forbids_touch) :-
+  legal_category(Case, two_food_pieces),
+  legal_category(Case, absorbed_spreading_prohibition),
+  legal_category(Case, hot_hot_contact).
+
+normative_outcome(mechaber, Case, absorbed_prohibition_spreads_piece_to_piece, claim_yd_105_7_absorbed_spreading_piece_forbids_touch) :-
+  legal_category(Case, two_food_pieces),
+  legal_category(Case, absorbed_spreading_prohibition),
+  legal_category(Case, lower_hot_upper_cold).
+
+normative_outcome(mechaber, Case, touched_piece_forbidden, claim_yd_105_7_absorbed_spreading_piece_forbids_touch) :-
+  legal_category(Case, two_food_pieces),
+  legal_category(Case, absorbed_spreading_prohibition),
+  legal_category(Case, lower_hot_upper_cold).
+
+normative_outcome(rema, Case, vessel_absorbed_prohibition_forbids_contact, claim_yd_105_7_vessel_absorbed_issur_forbids_contact) :-
+  legal_category(Case, vessel_absorbed_prohibition),
+  legal_category(Case, non_fatty_absorbed_prohibition),
+  legal_category(Case, permitted_food_touches_vessel).
+
+normative_outcome(rema, Case, touched_food_forbidden, claim_yd_105_7_vessel_absorbed_issur_forbids_contact) :-
+  legal_category(Case, vessel_absorbed_prohibition),
+  legal_category(Case, non_fatty_absorbed_prohibition),
+  legal_category(Case, permitted_food_touches_vessel).

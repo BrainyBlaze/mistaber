@@ -1,0 +1,28 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_7.
+
+item(case_intrinsic_forbidden_piece_touches_permitted_piece).
+legal_category(case_intrinsic_forbidden_piece_touches_permitted_piece, intrinsic_forbidden_piece).
+legal_category(case_intrinsic_forbidden_piece_touches_permitted_piece, permitted_piece_touches_forbidden_piece).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_intrinsic_forbidden_piece_touches_permitted_piece, touched_piece_forbidden, claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,58 @@
+slice_id: smicha86_u02_s105_seif_7
+generated_at: '2026-05-25T20:04:46Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_7/positive.xlog
+    purpose: "An intrinsically forbidden piece touching a permitted piece forbids the touched piece."
+    source_claims:
+      - claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch
+    expected_outputs:
+      - "normative_outcome(mechaber, case_intrinsic_forbidden_piece_touches_permitted_piece, touched_piece_forbidden, claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_7/negative.xlog
+    purpose: "A piece with absorbed non-spreading prohibition from elsewhere does not forbid the permitted piece, even when roasted together."
+    source_claims:
+      - claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid
+    expected_outputs:
+      - "normative_outcome(mechaber, case_absorbed_nonspreading_piece_roasted_with_permitted_piece, absorbed_prohibition_does_not_transfer, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid)"
+      - "normative_outcome(mechaber, case_absorbed_nonspreading_piece_roasted_with_permitted_piece, touched_piece_permitted, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid)"
+      - "no touched_piece_forbidden outcome for this case"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_7/boundary.xlog
+    purpose: "Naturally spreading absorbed prohibition transfers from piece to piece in roast, hot-hot contact, and lower-hot upper-cold contact."
+    source_claims:
+      - claim_yd_105_7_absorbed_spreading_piece_forbids_touch
+    expected_outputs:
+      - "normative_outcome(mechaber, case_absorbed_fatty_roasted_together, absorbed_prohibition_spreads_piece_to_piece, claim_yd_105_7_absorbed_spreading_piece_forbids_touch)"
+      - "normative_outcome(mechaber, case_absorbed_fatty_roasted_together, touched_piece_forbidden, claim_yd_105_7_absorbed_spreading_piece_forbids_touch)"
+      - "normative_outcome(mechaber, case_absorbed_fatty_hot_hot_contact, absorbed_prohibition_spreads_piece_to_piece, claim_yd_105_7_absorbed_spreading_piece_forbids_touch)"
+      - "normative_outcome(mechaber, case_absorbed_fatty_hot_hot_contact, touched_piece_forbidden, claim_yd_105_7_absorbed_spreading_piece_forbids_touch)"
+      - "normative_outcome(mechaber, case_absorbed_fatty_lower_hot_upper_cold, absorbed_prohibition_spreads_piece_to_piece, claim_yd_105_7_absorbed_spreading_piece_forbids_touch)"
+      - "normative_outcome(mechaber, case_absorbed_fatty_lower_hot_upper_cold, touched_piece_forbidden, claim_yd_105_7_absorbed_spreading_piece_forbids_touch)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_7/conflict.xlog
+    purpose: "The Rema vessel exception is represented alongside the two-piece non-transfer rule without creating conflict facts."
+    source_claims:
+      - claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid
+      - claim_yd_105_7_vessel_absorbed_issur_forbids_contact
+    expected_outputs:
+      - "normative_outcome(mechaber, case_absorbed_nonspreading_piece_touch, absorbed_prohibition_does_not_transfer, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid)"
+      - "normative_outcome(mechaber, case_absorbed_nonspreading_piece_touch, touched_piece_permitted, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid)"
+      - "normative_outcome(rema, case_vessel_absorbed_nonfat_issur_touch, vessel_absorbed_prohibition_forbids_contact, claim_yd_105_7_vessel_absorbed_issur_forbids_contact)"
+      - "normative_outcome(rema, case_vessel_absorbed_nonfat_issur_touch, touched_food_forbidden, claim_yd_105_7_vessel_absorbed_issur_forbids_contact)"
+      - "no conflict facts"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_7/provenance.xlog
+    purpose: "Source claims and support facts are queryable."
+    source_claims:
+      - claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch
+      - claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid
+      - claim_yd_105_7_absorbed_spreading_piece_forbids_touch
+      - claim_yd_105_7_vessel_absorbed_issur_forbids_contact
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_105_7, _)"
+      - "supports_claim(<rule>, <claim>)"

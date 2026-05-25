@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_7.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch).
+expected_claim(claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid).
+expected_claim(claim_yd_105_7_absorbed_spreading_piece_forbids_touch).
+expected_claim(claim_yd_105_7_vessel_absorbed_issur_forbids_contact).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_105_7, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_105_7_intrinsic_forbidden_touch, claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch).
+expected_support(rule_yd_105_7_absorbed_nonspreading_touch_permitted, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid).
+expected_support(rule_yd_105_7_absorbed_nonspreading_roast_permitted, claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid).
+expected_support(rule_yd_105_7_absorbed_spreading_roast_forbids, claim_yd_105_7_absorbed_spreading_piece_forbids_touch).
+expected_support(rule_yd_105_7_absorbed_spreading_hot_hot_forbids, claim_yd_105_7_absorbed_spreading_piece_forbids_touch).
+expected_support(rule_yd_105_7_absorbed_spreading_lower_hot_upper_cold_forbids, claim_yd_105_7_absorbed_spreading_piece_forbids_touch).
+expected_support(rule_yd_105_7_vessel_absorbed_nonfat_forbids, claim_yd_105_7_vessel_absorbed_issur_forbids_contact).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_105_7, Text).
+?- supports_claim(Rule, Claim).
