@@ -1,0 +1,28 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_4.
+
+item(case_domesticated_appearance_scope).
+legal_category(case_domesticated_appearance_scope, domesticated_meat).
+legal_category(case_domesticated_appearance_scope, appearance_concern_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(rema, case_domesticated_appearance_scope, applies, claim_yd_87_4_rema_domesticated_only).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

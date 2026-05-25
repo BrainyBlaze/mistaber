@@ -1,0 +1,39 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_4.
+
+item(case_domestic_impure_milk_initial).
+item(case_impure_domestic_kosher_milk_initial).
+item(case_fowl_impure_component_initial).
+legal_category(case_domestic_impure_milk_initial, kosher_domesticated_meat).
+legal_category(case_domestic_impure_milk_initial, non_kosher_animal_milk).
+legal_category(case_domestic_impure_milk_initial, initial_cooking_context).
+legal_category(case_impure_domestic_kosher_milk_initial, non_kosher_domesticated_meat).
+legal_category(case_impure_domestic_kosher_milk_initial, kosher_animal_milk).
+legal_category(case_impure_domestic_kosher_milk_initial, initial_cooking_context).
+legal_category(case_fowl_impure_component_initial, fowl_meat).
+legal_category(case_fowl_impure_component_initial, impure_component).
+legal_category(case_fowl_impure_component_initial, initial_cooking_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_domestic_impure_milk_initial, prohibited, claim_yd_87_4_rema_impure_component_appearance).
+expected_normative(rema, case_impure_domestic_kosher_milk_initial, prohibited, claim_yd_87_4_rema_impure_component_appearance).
+expected_normative(rema, case_fowl_impure_component_initial, permitted, claim_yd_87_4_rema_fowl_no_concern).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

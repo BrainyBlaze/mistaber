@@ -1,0 +1,29 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_4.
+
+item(case_meat_human_milk_cooking).
+legal_category(case_meat_human_milk_cooking, meat).
+legal_category(case_meat_human_milk_cooking, human_milk).
+legal_category(case_meat_human_milk_cooking, cooking_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_meat_human_milk_cooking, prohibited, claim_yd_87_4_human_milk_cooking_appearance).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

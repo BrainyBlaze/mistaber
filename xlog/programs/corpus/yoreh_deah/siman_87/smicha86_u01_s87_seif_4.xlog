@@ -1,0 +1,98 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_87_4, "Shulchan Arukh, Yoreh De'ah 87:4").
+
+source_claim(claim_yd_87_4_human_milk_cooking_appearance, ref_yd_87_4, "It is forbidden to cook meat in human milk because of appearance.").
+source_claim(claim_yd_87_4_human_milk_fell_nullified, ref_yd_87_4, "If human milk fell into the cooked food it is nullified and no measure is required.").
+source_claim(claim_yd_87_4_rema_impure_component_appearance, ref_yd_87_4, "Rema infers that deliberate cooking with non-kosher milk or non-kosher meat with kosher milk is forbidden because of appearance.").
+source_claim(claim_yd_87_4_rema_domesticated_only, ref_yd_87_4, "Rema limits the appearance concern to domesticated animal meat.").
+source_claim(claim_yd_87_4_rema_fowl_no_concern, ref_yd_87_4, "Rema says there is no concern for fowl because its meat-with-milk prohibition is rabbinic.").
+
+supports_claim(rule_yd_87_4_human_milk_cooking_appearance, claim_yd_87_4_human_milk_cooking_appearance).
+supports_claim(rule_yd_87_4_human_milk_fell_nullified, claim_yd_87_4_human_milk_fell_nullified).
+supports_claim(rule_yd_87_4_rema_impure_component_appearance, claim_yd_87_4_rema_impure_component_appearance).
+supports_claim(rule_yd_87_4_rema_domesticated_only, claim_yd_87_4_rema_domesticated_only).
+supports_claim(rule_yd_87_4_rema_fowl_no_concern, claim_yd_87_4_rema_fowl_no_concern).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_87_4_human_milk_cooking_appearance).
+holds_in(mechaber, mechaber, claim_yd_87_4_human_milk_fell_nullified).
+holds_in(rema, rema, claim_yd_87_4_rema_impure_component_appearance).
+holds_in(rema, rema, claim_yd_87_4_rema_domesticated_only).
+holds_in(rema, rema, claim_yd_87_4_rema_fowl_no_concern).
+
+condition(claim_yd_87_4_human_milk_cooking_appearance, human_milk).
+condition(claim_yd_87_4_human_milk_cooking_appearance, marit_ayin).
+condition(claim_yd_87_4_human_milk_fell_nullified, accidental_fall).
+condition(claim_yd_87_4_human_milk_fell_nullified, no_measure_required).
+condition(claim_yd_87_4_rema_impure_component_appearance, initial_cooking_context).
+condition(claim_yd_87_4_rema_impure_component_appearance, impure_component).
+condition(claim_yd_87_4_rema_domesticated_only, domesticated_meat_only).
+condition(claim_yd_87_4_rema_fowl_no_concern, rabbinic_fowl_boundary).
+
+exception_to(claim_yd_87_4_human_milk_fell_nullified, claim_yd_87_4_human_milk_cooking_appearance).
+exception_to(claim_yd_87_4_rema_fowl_no_concern, claim_yd_87_4_rema_impure_component_appearance).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_4_human_milk_cooking_appearance) :-
+  legal_category(Case, meat),
+  legal_category(Case, human_milk),
+  legal_category(Case, cooking_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_4_human_milk_fell_nullified) :-
+  legal_category(Case, meat_food),
+  legal_category(Case, human_milk_fell_in),
+  legal_category(Case, accidental_mixture).
+
+normative_outcome(mechaber, Case, exempt, claim_yd_87_4_human_milk_fell_nullified) :-
+  legal_category(Case, meat_food),
+  legal_category(Case, human_milk_fell_in),
+  legal_category(Case, measurement_context).
+
+normative_outcome(rema, Case, prohibited, claim_yd_87_4_rema_impure_component_appearance) :-
+  legal_category(Case, kosher_domesticated_meat),
+  legal_category(Case, non_kosher_animal_milk),
+  legal_category(Case, initial_cooking_context).
+
+normative_outcome(rema, Case, prohibited, claim_yd_87_4_rema_impure_component_appearance) :-
+  legal_category(Case, non_kosher_domesticated_meat),
+  legal_category(Case, kosher_animal_milk),
+  legal_category(Case, initial_cooking_context).
+
+normative_outcome(rema, Case, applies, claim_yd_87_4_rema_domesticated_only) :-
+  legal_category(Case, domesticated_meat),
+  legal_category(Case, appearance_concern_context).
+
+normative_outcome(rema, Case, permitted, claim_yd_87_4_rema_fowl_no_concern) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, impure_component),
+  legal_category(Case, initial_cooking_context).
