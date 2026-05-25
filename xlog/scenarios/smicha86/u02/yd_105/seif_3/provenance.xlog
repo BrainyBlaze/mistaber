@@ -1,0 +1,65 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_3.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_105_3_hot_lower_permitted_forbids_all).
+expected_claim(claim_yd_105_3_hot_lower_forbidden_forbids_all).
+expected_claim(claim_yd_105_3_upper_hot_lower_cold_peel_only).
+expected_claim(claim_yd_105_3_rema_kli_rishon_scope).
+expected_claim(claim_yd_105_3_rema_kli_sheni_no_prohibition).
+expected_claim(claim_yd_105_3_rema_adjacent_both_hot_all_forbidden).
+expected_claim(claim_yd_105_3_rema_adjacent_one_cold_peel_contact).
+expected_claim(claim_yd_105_3_rema_food_in_vessel_tataah_gavar).
+expected_claim(claim_yd_105_3_rema_lamp_pouring_forbidden).
+expected_claim(claim_yd_105_3_rema_lamp_bedieved_no_concern).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_105_3, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_105_3_hot_lower_permitted_lower_dominates, claim_yd_105_3_hot_lower_permitted_forbids_all).
+expected_support(rule_yd_105_3_hot_lower_permitted_forbids_all, claim_yd_105_3_hot_lower_permitted_forbids_all).
+expected_support(rule_yd_105_3_hot_lower_forbidden_lower_dominates, claim_yd_105_3_hot_lower_forbidden_forbids_all).
+expected_support(rule_yd_105_3_hot_lower_forbidden_forbids_all, claim_yd_105_3_hot_lower_forbidden_forbids_all).
+expected_support(rule_yd_105_3_upper_hot_lower_cold_peel, claim_yd_105_3_upper_hot_lower_cold_peel_only).
+expected_support(rule_yd_105_3_kli_rishon_scope, claim_yd_105_3_rema_kli_rishon_scope).
+expected_support(rule_yd_105_3_kli_sheni_no_prohibition, claim_yd_105_3_rema_kli_sheni_no_prohibition).
+expected_support(rule_yd_105_3_kli_sheni_permitted, claim_yd_105_3_rema_kli_sheni_no_prohibition).
+expected_support(rule_yd_105_3_adjacent_both_hot_forbids_all, claim_yd_105_3_rema_adjacent_both_hot_all_forbidden).
+expected_support(rule_yd_105_3_adjacent_one_cold_peel, claim_yd_105_3_rema_adjacent_one_cold_peel_contact).
+expected_support(rule_yd_105_3_food_in_vessel_tataah, claim_yd_105_3_rema_food_in_vessel_tataah_gavar).
+expected_support(rule_yd_105_3_lamp_pouring_forbidden, claim_yd_105_3_rema_lamp_pouring_forbidden).
+expected_support(rule_yd_105_3_lamp_bedieved_no_concern, claim_yd_105_3_rema_lamp_bedieved_no_concern).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_105_3, Text).
+?- supports_claim(Rule, Claim).

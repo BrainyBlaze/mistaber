@@ -1,0 +1,163 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_105_3, "Shulchan Arukh, Yoreh De'ah 105:3").
+
+source_claim(claim_yd_105_3_hot_lower_permitted_forbids_all, ref_yd_105_3, "A hot or cold forbidden item that falls into hot permitted food in a first-utensil heat context forbids everything because the lower item dominates and heats the upper item.").
+source_claim(claim_yd_105_3_hot_lower_forbidden_forbids_all, ref_yd_105_3, "Cold permitted food falling into hot forbidden food is certainly entirely forbidden.").
+source_claim(claim_yd_105_3_upper_hot_lower_cold_peel_only, ref_yd_105_3, "When the upper item is hot and the lower item is cold, only a peel thickness is forbidden, even if the hot upper item is forbidden.").
+source_claim(claim_yd_105_3_rema_kli_rishon_scope, ref_yd_105_3, "Rema limits the preceding heat-transfer rules to first-utensil heat, such as immediately after removal from the fire.").
+source_claim(claim_yd_105_3_rema_kli_sheni_no_prohibition, ref_yd_105_3, "If the forbidden item was already in a second utensil and permitted food was then placed next to or on it, it does not prohibit at all because a second utensil does not prohibit.").
+source_claim(claim_yd_105_3_rema_adjacent_both_hot_all_forbidden, ref_yd_105_3, "When two foods are placed next to each other and both are hot with first-utensil heat, everything is forbidden.").
+source_claim(claim_yd_105_3_rema_adjacent_one_cold_peel_contact, ref_yd_105_3, "When one adjacent food is cold, the permitted food requires peeling at the place of contact.").
+source_claim(claim_yd_105_3_rema_food_in_vessel_tataah_gavar, ref_yd_105_3, "When forbidden food is placed in a permitted vessel or the reverse, the lower-dominates rule also applies as with two pieces.").
+source_claim(claim_yd_105_3_rema_lamp_pouring_forbidden, ref_yd_105_3, "It is forbidden initially to pour from a vessel containing permitted fat into a burning lamp containing forbidden fat.").
+source_claim(claim_yd_105_3_rema_lamp_bedieved_no_concern, ref_yd_105_3, "Post facto, there is no concern for the permitted-fat-into-forbidden-fat lamp case.").
+
+supports_claim(rule_yd_105_3_hot_lower_permitted_lower_dominates, claim_yd_105_3_hot_lower_permitted_forbids_all).
+supports_claim(rule_yd_105_3_hot_lower_permitted_forbids_all, claim_yd_105_3_hot_lower_permitted_forbids_all).
+supports_claim(rule_yd_105_3_hot_lower_forbidden_lower_dominates, claim_yd_105_3_hot_lower_forbidden_forbids_all).
+supports_claim(rule_yd_105_3_hot_lower_forbidden_forbids_all, claim_yd_105_3_hot_lower_forbidden_forbids_all).
+supports_claim(rule_yd_105_3_upper_hot_lower_cold_peel, claim_yd_105_3_upper_hot_lower_cold_peel_only).
+supports_claim(rule_yd_105_3_kli_rishon_scope, claim_yd_105_3_rema_kli_rishon_scope).
+supports_claim(rule_yd_105_3_kli_sheni_no_prohibition, claim_yd_105_3_rema_kli_sheni_no_prohibition).
+supports_claim(rule_yd_105_3_kli_sheni_permitted, claim_yd_105_3_rema_kli_sheni_no_prohibition).
+supports_claim(rule_yd_105_3_adjacent_both_hot_forbids_all, claim_yd_105_3_rema_adjacent_both_hot_all_forbidden).
+supports_claim(rule_yd_105_3_adjacent_one_cold_peel, claim_yd_105_3_rema_adjacent_one_cold_peel_contact).
+supports_claim(rule_yd_105_3_food_in_vessel_tataah, claim_yd_105_3_rema_food_in_vessel_tataah_gavar).
+supports_claim(rule_yd_105_3_lamp_pouring_forbidden, claim_yd_105_3_rema_lamp_pouring_forbidden).
+supports_claim(rule_yd_105_3_lamp_bedieved_no_concern, claim_yd_105_3_rema_lamp_bedieved_no_concern).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_105_3_hot_lower_permitted_forbids_all).
+holds_in(mechaber, mechaber, claim_yd_105_3_hot_lower_forbidden_forbids_all).
+holds_in(mechaber, mechaber, claim_yd_105_3_upper_hot_lower_cold_peel_only).
+holds_in(rema, rema, claim_yd_105_3_rema_kli_rishon_scope).
+holds_in(rema, rema, claim_yd_105_3_rema_kli_sheni_no_prohibition).
+holds_in(rema, rema, claim_yd_105_3_rema_adjacent_both_hot_all_forbidden).
+holds_in(rema, rema, claim_yd_105_3_rema_adjacent_one_cold_peel_contact).
+holds_in(rema, rema, claim_yd_105_3_rema_food_in_vessel_tataah_gavar).
+holds_in(rema, rema, claim_yd_105_3_rema_lamp_pouring_forbidden).
+holds_in(rema, rema, claim_yd_105_3_rema_lamp_bedieved_no_concern).
+
+condition(claim_yd_105_3_hot_lower_permitted_forbids_all, upper_forbidden_food).
+condition(claim_yd_105_3_hot_lower_permitted_forbids_all, lower_permitted_food).
+condition(claim_yd_105_3_hot_lower_permitted_forbids_all, lower_hot).
+condition(claim_yd_105_3_hot_lower_permitted_forbids_all, first_utensil_heat).
+condition(claim_yd_105_3_hot_lower_forbidden_forbids_all, upper_permitted_food).
+condition(claim_yd_105_3_hot_lower_forbidden_forbids_all, lower_forbidden_food).
+condition(claim_yd_105_3_hot_lower_forbidden_forbids_all, lower_hot).
+condition(claim_yd_105_3_hot_lower_forbidden_forbids_all, first_utensil_heat).
+condition(claim_yd_105_3_upper_hot_lower_cold_peel_only, upper_hot).
+condition(claim_yd_105_3_upper_hot_lower_cold_peel_only, lower_cold).
+condition(claim_yd_105_3_rema_kli_rishon_scope, first_utensil_heat).
+condition(claim_yd_105_3_rema_kli_rishon_scope, immediate_after_fire).
+condition(claim_yd_105_3_rema_kli_sheni_no_prohibition, second_utensil).
+condition(claim_yd_105_3_rema_kli_sheni_no_prohibition, contact_after_transfer).
+condition(claim_yd_105_3_rema_adjacent_both_hot_all_forbidden, adjacent_contact).
+condition(claim_yd_105_3_rema_adjacent_both_hot_all_forbidden, both_hot).
+condition(claim_yd_105_3_rema_adjacent_both_hot_all_forbidden, first_utensil_heat).
+condition(claim_yd_105_3_rema_adjacent_one_cold_peel_contact, adjacent_contact).
+condition(claim_yd_105_3_rema_adjacent_one_cold_peel_contact, one_food_cold).
+condition(claim_yd_105_3_rema_food_in_vessel_tataah_gavar, vessel_contact).
+condition(claim_yd_105_3_rema_lamp_pouring_forbidden, burning_lamp_with_forbidden_fat).
+condition(claim_yd_105_3_rema_lamp_pouring_forbidden, kosher_fat_poured_from_vessel).
+condition(claim_yd_105_3_rema_lamp_pouring_forbidden, lchatchila).
+condition(claim_yd_105_3_rema_lamp_bedieved_no_concern, burning_lamp_with_forbidden_fat).
+condition(claim_yd_105_3_rema_lamp_bedieved_no_concern, kosher_fat_poured_from_vessel).
+condition(claim_yd_105_3_rema_lamp_bedieved_no_concern, bedieved).
+
+exception_to(claim_yd_105_3_rema_kli_sheni_no_prohibition, claim_yd_105_3_rema_kli_rishon_scope).
+exception_to(claim_yd_105_3_rema_lamp_bedieved_no_concern, claim_yd_105_3_rema_lamp_pouring_forbidden).
+
+normative_outcome(mechaber, Case, lower_dominates, claim_yd_105_3_hot_lower_permitted_forbids_all) :-
+  legal_category(Case, upper_forbidden_food),
+  legal_category(Case, lower_permitted_food),
+  legal_category(Case, lower_hot),
+  legal_category(Case, first_utensil_heat).
+
+normative_outcome(mechaber, Case, prohibited_entirely, claim_yd_105_3_hot_lower_permitted_forbids_all) :-
+  legal_category(Case, upper_forbidden_food),
+  legal_category(Case, lower_permitted_food),
+  legal_category(Case, lower_hot),
+  legal_category(Case, first_utensil_heat).
+
+normative_outcome(mechaber, Case, lower_dominates, claim_yd_105_3_hot_lower_forbidden_forbids_all) :-
+  legal_category(Case, upper_permitted_food),
+  legal_category(Case, lower_forbidden_food),
+  legal_category(Case, lower_hot),
+  legal_category(Case, first_utensil_heat).
+
+normative_outcome(mechaber, Case, prohibited_entirely, claim_yd_105_3_hot_lower_forbidden_forbids_all) :-
+  legal_category(Case, upper_permitted_food),
+  legal_category(Case, lower_forbidden_food),
+  legal_category(Case, lower_hot),
+  legal_category(Case, first_utensil_heat).
+
+normative_outcome(mechaber, Case, peel_layer_required, claim_yd_105_3_upper_hot_lower_cold_peel_only) :-
+  legal_category(Case, upper_hot),
+  legal_category(Case, lower_cold).
+
+normative_outcome(rema, Case, first_utensil_scope_applies, claim_yd_105_3_rema_kli_rishon_scope) :-
+  legal_category(Case, first_utensil_heat),
+  legal_category(Case, immediate_after_fire).
+
+normative_outcome(rema, Case, does_not_prohibit, claim_yd_105_3_rema_kli_sheni_no_prohibition) :-
+  legal_category(Case, second_utensil),
+  legal_category(Case, contact_after_transfer).
+
+normative_outcome(rema, Case, permitted, claim_yd_105_3_rema_kli_sheni_no_prohibition) :-
+  legal_category(Case, second_utensil),
+  legal_category(Case, contact_after_transfer).
+
+normative_outcome(rema, Case, prohibited_entirely, claim_yd_105_3_rema_adjacent_both_hot_all_forbidden) :-
+  legal_category(Case, adjacent_contact),
+  legal_category(Case, both_hot),
+  legal_category(Case, first_utensil_heat).
+
+normative_outcome(rema, Case, peel_layer_required, claim_yd_105_3_rema_adjacent_one_cold_peel_contact) :-
+  legal_category(Case, adjacent_contact),
+  legal_category(Case, one_food_cold),
+  legal_category(Case, first_utensil_heat).
+
+normative_outcome(rema, Case, lower_dominates, claim_yd_105_3_rema_food_in_vessel_tataah_gavar) :-
+  legal_category(Case, vessel_contact).
+
+normative_outcome(rema, Case, forbidden_to_pour, claim_yd_105_3_rema_lamp_pouring_forbidden) :-
+  legal_category(Case, burning_lamp_with_forbidden_fat),
+  legal_category(Case, kosher_fat_poured_from_vessel),
+  legal_category(Case, lchatchila).
+
+normative_outcome(rema, Case, no_concern_bedieved, claim_yd_105_3_rema_lamp_bedieved_no_concern) :-
+  legal_category(Case, burning_lamp_with_forbidden_fat),
+  legal_category(Case, kosher_fat_poured_from_vessel),
+  legal_category(Case, bedieved).

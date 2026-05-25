@@ -1,0 +1,107 @@
+slice_id: smicha86_u02_s105_seif_3
+generated_at: '2026-05-25T18:42:59Z'
+claims:
+  - id: claim_yd_105_3_hot_lower_permitted_forbids_all
+    source_ref: ref_yd_105_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
+    source_span: "Segment 3, forbidden item into hot permitted food"
+    normalized_claim: "A hot or cold forbidden item that falls into hot permitted food in a first-utensil heat context forbids everything because the lower item dominates and heats the upper item."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as lower-dominates and entirely-prohibited outcomes."
+    rules:
+      - rule_yd_105_3_hot_lower_permitted_lower_dominates
+      - rule_yd_105_3_hot_lower_permitted_forbids_all
+  - id: claim_yd_105_3_hot_lower_forbidden_forbids_all
+    source_ref: ref_yd_105_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
+    source_span: "Segment 3, cold permitted food into hot forbidden food"
+    normalized_claim: "Cold permitted food falling into hot forbidden food is certainly entirely forbidden."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as lower-dominates and entirely-prohibited outcomes."
+    rules:
+      - rule_yd_105_3_hot_lower_forbidden_lower_dominates
+      - rule_yd_105_3_hot_lower_forbidden_forbids_all
+  - id: claim_yd_105_3_upper_hot_lower_cold_peel_only
+    source_ref: ref_yd_105_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
+    source_span: "Segment 3, upper hot and lower cold boundary"
+    normalized_claim: "When the upper item is hot and the lower item is cold, only a peel thickness is forbidden, even if the hot upper item is forbidden."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as peel-layer-required rather than entire prohibition."
+    rules:
+      - rule_yd_105_3_upper_hot_lower_cold_peel
+  - id: claim_yd_105_3_rema_kli_rishon_scope
+    source_ref: ref_yd_105_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
+    source_span: "Segment 3, Rema first-utensil scope"
+    normalized_claim: "Rema limits the preceding heat-transfer rules to first-utensil heat, such as immediately after removal from the fire."
+    claim_role: condition
+    certainty: direct
+    notes: "Encoded as first-utensil scope applying only to immediate first-utensil heat."
+    rules:
+      - rule_yd_105_3_kli_rishon_scope
+  - id: claim_yd_105_3_rema_kli_sheni_no_prohibition
+    source_ref: ref_yd_105_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
+    source_span: "Segment 3, Rema second-utensil exception"
+    normalized_claim: "If the forbidden item was already in a second utensil and permitted food was then placed next to or on it, it does not prohibit at all because a second utensil does not prohibit."
+    claim_role: exception
+    certainty: direct
+    notes: "Encoded as does-not-prohibit and permitted outcomes, and as an exception to the first-utensil scope."
+    rules:
+      - rule_yd_105_3_kli_sheni_no_prohibition
+      - rule_yd_105_3_kli_sheni_permitted
+  - id: claim_yd_105_3_rema_adjacent_both_hot_all_forbidden
+    source_ref: ref_yd_105_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
+    source_span: "Segment 3, Rema adjacent both-hot case"
+    normalized_claim: "When two foods are placed next to each other and both are hot with first-utensil heat, everything is forbidden."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as an entirely-prohibited adjacent-contact outcome."
+    rules:
+      - rule_yd_105_3_adjacent_both_hot_forbids_all
+  - id: claim_yd_105_3_rema_adjacent_one_cold_peel_contact
+    source_ref: ref_yd_105_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
+    source_span: "Segment 3, Rema adjacent one-cold case"
+    normalized_claim: "When one adjacent food is cold, the permitted food requires peeling at the place of contact."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as a contact peel requirement."
+    rules:
+      - rule_yd_105_3_adjacent_one_cold_peel
+  - id: claim_yd_105_3_rema_food_in_vessel_tataah_gavar
+    source_ref: ref_yd_105_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
+    source_span: "Segment 3, Rema food placed in opposite-status vessel"
+    normalized_claim: "When forbidden food is placed in a permitted vessel or the reverse, the lower-dominates rule also applies as with two pieces."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as a lower-dominates outcome for vessel contact."
+    rules:
+      - rule_yd_105_3_food_in_vessel_tataah
+  - id: claim_yd_105_3_rema_lamp_pouring_forbidden
+    source_ref: ref_yd_105_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
+    source_span: "Segment 3, Rema lamp pouring lchatchila"
+    normalized_claim: "It is forbidden initially to pour from a vessel containing permitted fat into a burning lamp containing forbidden fat."
+    claim_role: lchatchila_guidance
+    certainty: direct
+    notes: "Encoded as a forbidden-to-pour outcome."
+    rules:
+      - rule_yd_105_3_lamp_pouring_forbidden
+  - id: claim_yd_105_3_rema_lamp_bedieved_no_concern
+    source_ref: ref_yd_105_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:3"
+    source_span: "Segment 3, Rema lamp pouring bedieved"
+    normalized_claim: "Post facto, there is no concern for the permitted-fat-into-forbidden-fat lamp case."
+    claim_role: exception
+    certainty: direct
+    notes: "Encoded as a bedieved exception to the lchatchila pouring prohibition."
+    rules:
+      - rule_yd_105_3_lamp_bedieved_no_concern
+open_questions: []

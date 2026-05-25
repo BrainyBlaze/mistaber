@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_3.
+
+item(case_cold_issur_into_hot_heter_kli_rishon).
+item(case_cold_heter_into_hot_issur_kli_rishon).
+legal_category(case_cold_issur_into_hot_heter_kli_rishon, upper_forbidden_food).
+legal_category(case_cold_issur_into_hot_heter_kli_rishon, lower_permitted_food).
+legal_category(case_cold_issur_into_hot_heter_kli_rishon, lower_hot).
+legal_category(case_cold_issur_into_hot_heter_kli_rishon, first_utensil_heat).
+legal_category(case_cold_heter_into_hot_issur_kli_rishon, upper_permitted_food).
+legal_category(case_cold_heter_into_hot_issur_kli_rishon, lower_forbidden_food).
+legal_category(case_cold_heter_into_hot_issur_kli_rishon, lower_hot).
+legal_category(case_cold_heter_into_hot_issur_kli_rishon, first_utensil_heat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_cold_issur_into_hot_heter_kli_rishon, lower_dominates, claim_yd_105_3_hot_lower_permitted_forbids_all).
+expected_normative(mechaber, case_cold_issur_into_hot_heter_kli_rishon, prohibited_entirely, claim_yd_105_3_hot_lower_permitted_forbids_all).
+expected_normative(mechaber, case_cold_heter_into_hot_issur_kli_rishon, lower_dominates, claim_yd_105_3_hot_lower_forbidden_forbids_all).
+expected_normative(mechaber, case_cold_heter_into_hot_issur_kli_rishon, prohibited_entirely, claim_yd_105_3_hot_lower_forbidden_forbids_all).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

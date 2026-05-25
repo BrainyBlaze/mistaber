@@ -1,0 +1,52 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_3.
+
+item(case_upper_hot_lower_cold).
+item(case_adjacent_one_cold).
+item(case_adjacent_both_hot).
+item(case_food_in_vessel_tataah).
+item(case_lamp_lchatchila).
+item(case_lamp_bedieved).
+legal_category(case_upper_hot_lower_cold, upper_hot).
+legal_category(case_upper_hot_lower_cold, lower_cold).
+legal_category(case_upper_hot_lower_cold, upper_forbidden_food).
+legal_category(case_adjacent_one_cold, adjacent_contact).
+legal_category(case_adjacent_one_cold, one_food_cold).
+legal_category(case_adjacent_one_cold, first_utensil_heat).
+legal_category(case_adjacent_both_hot, adjacent_contact).
+legal_category(case_adjacent_both_hot, both_hot).
+legal_category(case_adjacent_both_hot, first_utensil_heat).
+legal_category(case_food_in_vessel_tataah, vessel_contact).
+legal_category(case_lamp_lchatchila, burning_lamp_with_forbidden_fat).
+legal_category(case_lamp_lchatchila, kosher_fat_poured_from_vessel).
+legal_category(case_lamp_lchatchila, lchatchila).
+legal_category(case_lamp_bedieved, burning_lamp_with_forbidden_fat).
+legal_category(case_lamp_bedieved, kosher_fat_poured_from_vessel).
+legal_category(case_lamp_bedieved, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_upper_hot_lower_cold, peel_layer_required, claim_yd_105_3_upper_hot_lower_cold_peel_only).
+expected_normative(rema, case_adjacent_one_cold, peel_layer_required, claim_yd_105_3_rema_adjacent_one_cold_peel_contact).
+expected_normative(rema, case_adjacent_both_hot, prohibited_entirely, claim_yd_105_3_rema_adjacent_both_hot_all_forbidden).
+expected_normative(rema, case_food_in_vessel_tataah, lower_dominates, claim_yd_105_3_rema_food_in_vessel_tataah_gavar).
+expected_normative(rema, case_lamp_lchatchila, forbidden_to_pour, claim_yd_105_3_rema_lamp_pouring_forbidden).
+expected_normative(rema, case_lamp_bedieved, no_concern_bedieved, claim_yd_105_3_rema_lamp_bedieved_no_concern).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

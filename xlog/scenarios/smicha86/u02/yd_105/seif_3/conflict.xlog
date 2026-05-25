@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_3.
+
+item(case_kli_rishon_scope).
+item(case_kli_sheni_contact).
+legal_category(case_kli_rishon_scope, first_utensil_heat).
+legal_category(case_kli_rishon_scope, immediate_after_fire).
+legal_category(case_kli_sheni_contact, second_utensil).
+legal_category(case_kli_sheni_contact, contact_after_transfer).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+
+expected_normative(rema, case_kli_rishon_scope, first_utensil_scope_applies, claim_yd_105_3_rema_kli_rishon_scope).
+expected_normative(rema, case_kli_sheni_contact, does_not_prohibit, claim_yd_105_3_rema_kli_sheni_no_prohibition).
+expected_normative(rema, case_kli_sheni_contact, permitted, claim_yd_105_3_rema_kli_sheni_no_prohibition).
+expected_exception(claim_yd_105_3_rema_kli_sheni_no_prohibition, claim_yd_105_3_rema_kli_rishon_scope).
+expected_exception(claim_yd_105_3_rema_lamp_bedieved_no_concern, claim_yd_105_3_rema_lamp_pouring_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_exception(ExceptionClaim, GeneralClaim) :-
+  exception_to(ExceptionClaim, GeneralClaim).
+
+missing_exception(ExceptionClaim, GeneralClaim) :-
+  expected_exception(ExceptionClaim, GeneralClaim),
+  not actual_exception(ExceptionClaim, GeneralClaim).
+
+unexpected_exception(ExceptionClaim, GeneralClaim) :-
+  actual_exception(ExceptionClaim, GeneralClaim),
+  not expected_exception(ExceptionClaim, GeneralClaim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_exception(ExceptionClaim, GeneralClaim).
+:- unexpected_exception(ExceptionClaim, GeneralClaim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(ExceptionClaim, GeneralClaim).

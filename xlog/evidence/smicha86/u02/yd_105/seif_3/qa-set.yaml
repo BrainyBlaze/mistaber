@@ -1,0 +1,74 @@
+slice_id: smicha86_u02_s105_seif_3
+generated_at: '2026-05-25T18:42:59Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_3/positive.xlog
+    purpose: "Lower hot first-utensil cases dominate and forbid the whole mixture."
+    source_claims:
+      - claim_yd_105_3_hot_lower_permitted_forbids_all
+      - claim_yd_105_3_hot_lower_forbidden_forbids_all
+    expected_outputs:
+      - "normative_outcome(mechaber, case_cold_issur_into_hot_heter_kli_rishon, lower_dominates, claim_yd_105_3_hot_lower_permitted_forbids_all)"
+      - "normative_outcome(mechaber, case_cold_issur_into_hot_heter_kli_rishon, prohibited_entirely, claim_yd_105_3_hot_lower_permitted_forbids_all)"
+      - "normative_outcome(mechaber, case_cold_heter_into_hot_issur_kli_rishon, lower_dominates, claim_yd_105_3_hot_lower_forbidden_forbids_all)"
+      - "normative_outcome(mechaber, case_cold_heter_into_hot_issur_kli_rishon, prohibited_entirely, claim_yd_105_3_hot_lower_forbidden_forbids_all)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_3/negative.xlog
+    purpose: "Second-utensil contact does not prohibit and does not require peeling."
+    source_claims:
+      - claim_yd_105_3_rema_kli_sheni_no_prohibition
+    expected_outputs:
+      - "normative_outcome(rema, case_kli_sheni_contact, does_not_prohibit, claim_yd_105_3_rema_kli_sheni_no_prohibition)"
+      - "normative_outcome(rema, case_kli_sheni_contact, permitted, claim_yd_105_3_rema_kli_sheni_no_prohibition)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_3/boundary.xlog
+    purpose: "Upper-hot/lower-cold, adjacent contact, vessel contact, and lamp lchatchila-bedieved boundaries are distinguished."
+    source_claims:
+      - claim_yd_105_3_upper_hot_lower_cold_peel_only
+      - claim_yd_105_3_rema_adjacent_both_hot_all_forbidden
+      - claim_yd_105_3_rema_adjacent_one_cold_peel_contact
+      - claim_yd_105_3_rema_food_in_vessel_tataah_gavar
+      - claim_yd_105_3_rema_lamp_pouring_forbidden
+      - claim_yd_105_3_rema_lamp_bedieved_no_concern
+    expected_outputs:
+      - "normative_outcome(mechaber, case_upper_hot_lower_cold, peel_layer_required, claim_yd_105_3_upper_hot_lower_cold_peel_only)"
+      - "normative_outcome(rema, case_adjacent_one_cold, peel_layer_required, claim_yd_105_3_rema_adjacent_one_cold_peel_contact)"
+      - "normative_outcome(rema, case_adjacent_both_hot, prohibited_entirely, claim_yd_105_3_rema_adjacent_both_hot_all_forbidden)"
+      - "normative_outcome(rema, case_food_in_vessel_tataah, lower_dominates, claim_yd_105_3_rema_food_in_vessel_tataah_gavar)"
+      - "normative_outcome(rema, case_lamp_lchatchila, forbidden_to_pour, claim_yd_105_3_rema_lamp_pouring_forbidden)"
+      - "normative_outcome(rema, case_lamp_bedieved, no_concern_bedieved, claim_yd_105_3_rema_lamp_bedieved_no_concern)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_3/conflict.xlog
+    purpose: "Rema's first-utensil scope and second-utensil exception are represented without collapsing the conditions."
+    source_claims:
+      - claim_yd_105_3_rema_kli_rishon_scope
+      - claim_yd_105_3_rema_kli_sheni_no_prohibition
+      - claim_yd_105_3_rema_lamp_pouring_forbidden
+      - claim_yd_105_3_rema_lamp_bedieved_no_concern
+    expected_outputs:
+      - "normative_outcome(rema, case_kli_rishon_scope, first_utensil_scope_applies, claim_yd_105_3_rema_kli_rishon_scope)"
+      - "normative_outcome(rema, case_kli_sheni_contact, does_not_prohibit, claim_yd_105_3_rema_kli_sheni_no_prohibition)"
+      - "normative_outcome(rema, case_kli_sheni_contact, permitted, claim_yd_105_3_rema_kli_sheni_no_prohibition)"
+      - "exception_to(claim_yd_105_3_rema_kli_sheni_no_prohibition, claim_yd_105_3_rema_kli_rishon_scope)"
+      - "exception_to(claim_yd_105_3_rema_lamp_bedieved_no_concern, claim_yd_105_3_rema_lamp_pouring_forbidden)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_3/provenance.xlog
+    purpose: "Source claims and support facts are queryable."
+    source_claims:
+      - claim_yd_105_3_hot_lower_permitted_forbids_all
+      - claim_yd_105_3_hot_lower_forbidden_forbids_all
+      - claim_yd_105_3_upper_hot_lower_cold_peel_only
+      - claim_yd_105_3_rema_kli_rishon_scope
+      - claim_yd_105_3_rema_kli_sheni_no_prohibition
+      - claim_yd_105_3_rema_adjacent_both_hot_all_forbidden
+      - claim_yd_105_3_rema_adjacent_one_cold_peel_contact
+      - claim_yd_105_3_rema_food_in_vessel_tataah_gavar
+      - claim_yd_105_3_rema_lamp_pouring_forbidden
+      - claim_yd_105_3_rema_lamp_bedieved_no_concern
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_105_3, _)"
+      - "supports_claim(<rule>, <claim>)"
