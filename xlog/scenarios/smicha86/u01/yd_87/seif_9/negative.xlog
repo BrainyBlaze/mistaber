@@ -1,0 +1,31 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_9.
+
+item(case_rema_custom_stomach_milk_with_meat).
+legal_category(case_rema_custom_stomach_milk_with_meat, meat).
+legal_category(case_rema_custom_stomach_milk_with_meat, stomach_milk).
+legal_category(case_rema_custom_stomach_milk_with_meat, cooking_context).
+legal_category(case_rema_custom_stomach_milk_with_meat, custom_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_rema_permit(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_rema_custom_stomach_milk_with_meat, prohibited, claim_yd_87_9_rema_custom_forbids).
+expected_normative(mechaber, case_rema_custom_stomach_milk_with_meat, permitted, claim_yd_87_9_stomach_milk_not_milk_permitted).
+expected_normative(yesh_osrim, case_rema_custom_stomach_milk_with_meat, prohibited, claim_yd_87_9_forbidding_view).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_rema_permit(rema, Item, permitted, Claim) :-
+  actual_normative(rema, Item, permitted, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_rema_permit(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
