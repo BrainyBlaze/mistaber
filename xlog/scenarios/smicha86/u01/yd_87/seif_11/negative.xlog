@@ -1,0 +1,39 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_11.
+
+item(case_kosher_skin_meat_taste).
+item(case_forbidden_skin_any_amount).
+legal_category(case_kosher_skin_meat_taste, kosher_stomach_skin).
+legal_category(case_kosher_skin_meat_taste, cheese_setting_context).
+legal_category(case_kosher_skin_meat_taste, meat_taste_present).
+legal_category(case_forbidden_skin_any_amount, forbidden_stomach_skin).
+legal_category(case_forbidden_skin_any_amount, cheese_setting_context).
+legal_category(case_forbidden_skin_any_amount, any_amount).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_permit(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_kosher_skin_meat_taste, prohibited, claim_yd_87_11_kosher_stomach_skin_taste_forbids).
+expected_normative(mechaber, case_forbidden_skin_any_amount, prohibited, claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_permit(World, Item, Claim) :-
+  actual_normative(World, Item, permitted, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_permit(World, Item, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

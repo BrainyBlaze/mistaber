@@ -1,0 +1,50 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_11.
+
+item(case_exception_mixed_rennet_sixty).
+legal_category(case_exception_mixed_rennet_sixty, forbidden_rennet).
+legal_category(case_exception_mixed_rennet_sixty, permitted_coagulant_present).
+legal_category(case_exception_mixed_rennet_sixty, mixed_coagulant_context).
+legal_category(case_exception_mixed_rennet_sixty, sixty_ratio).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(rema, case_exception_mixed_rennet_sixty, permitted, claim_yd_87_11_mixed_rennet_sixty_condition).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+expected_exception(claim_yd_87_11_mixed_rennet_sixty_condition, claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).

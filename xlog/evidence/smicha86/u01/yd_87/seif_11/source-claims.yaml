@@ -1,0 +1,58 @@
+slice_id: smicha86_u01_s87_seif_11
+generated_at: '2026-05-25T17:46:57Z'
+
+claims:
+  - id: claim_yd_87_11_kosher_stomach_skin_taste_forbids
+    source_ref: ref_yd_87_11
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:11"
+    source_span: "Segment 11, kosher stomach skin taste clause"
+    normalized_claim: "Cheese set with skin of a kosher stomach is forbidden when it has the taste of meat."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as a Mechaber-world prohibition for kosher stomach skin with meat taste."
+    encoded_by:
+      - rule_yd_87_11_kosher_skin_meat_taste_forbidden
+  - id: claim_yd_87_11_kosher_stomach_skin_no_taste_permits
+    source_ref: ref_yd_87_11
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:11"
+    source_span: "Segment 11, kosher stomach skin no-taste clause"
+    normalized_claim: "Cheese set with skin of a kosher stomach is permitted when it does not have the taste of meat."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as a Mechaber-world permission and exception to the taste-based prohibition."
+    encoded_by:
+      - rule_yd_87_11_kosher_skin_no_meat_taste_permitted
+  - id: claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids
+    source_ref: ref_yd_87_11
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:11"
+    source_span: "Segment 11, forbidden animal stomach skin clause"
+    normalized_claim: "Stomach skin from a neveilah, tereifah, or non-kosher animal forbids cheese in any amount."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded for the generic forbidden-stomach-skin category and the three named source cases."
+    encoded_by:
+      - rule_yd_87_11_forbidden_skin_any_amount
+  - id: claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+    source_ref: ref_yd_87_11
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:11"
+    source_span: "Segment 11, Rema intrinsic forbidden rennet gloss"
+    normalized_claim: "Rema explains that an intrinsically forbidden item used as the sole rennet is not nullified even in one thousand."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as Rema-world not-nullified and prohibited outcomes for sole intrinsically forbidden rennet."
+    encoded_by:
+      - rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified
+      - rule_yd_87_11_intrinsic_forbidden_rennet_prohibited
+  - id: claim_yd_87_11_mixed_rennet_sixty_condition
+    source_ref: ref_yd_87_11
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 87:11"
+    source_span: "Segment 11, Rema permitted coagulant and sixty-ratio limitation"
+    normalized_claim: "Rema limits the strict rennet rule to cases with no permitted coagulant; when permitted coagulant also acts, the cheese is permitted only with sixty times against the forbidden coagulant."
+    claim_role: exception
+    certainty: direct
+    notes: "Encoded as a Rema-world permission with sixty and a prohibition below sixty."
+    encoded_by:
+      - rule_yd_87_11_mixed_rennet_sixty_permitted
+      - rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited
+
+open_questions: []

@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_11.
+
+item(case_kosher_skin_no_taste).
+item(case_mixed_rennet_sixty).
+legal_category(case_kosher_skin_no_taste, kosher_stomach_skin).
+legal_category(case_kosher_skin_no_taste, cheese_setting_context).
+legal_category(case_kosher_skin_no_taste, no_meat_taste).
+legal_category(case_mixed_rennet_sixty, forbidden_rennet).
+legal_category(case_mixed_rennet_sixty, permitted_coagulant_present).
+legal_category(case_mixed_rennet_sixty, mixed_coagulant_context).
+legal_category(case_mixed_rennet_sixty, sixty_ratio).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_kosher_skin_no_taste, permitted, claim_yd_87_11_kosher_stomach_skin_no_taste_permits).
+expected_normative(rema, case_mixed_rennet_sixty, permitted, claim_yd_87_11_mixed_rennet_sixty_condition).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

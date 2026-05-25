@@ -1,0 +1,54 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_11.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_87_11_kosher_stomach_skin_taste_forbids).
+expected_claim(claim_yd_87_11_kosher_stomach_skin_no_taste_permits).
+expected_claim(claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids).
+expected_claim(claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified).
+expected_claim(claim_yd_87_11_mixed_rennet_sixty_condition).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_87_11, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_87_11_kosher_skin_meat_taste_forbidden, claim_yd_87_11_kosher_stomach_skin_taste_forbids).
+expected_support(rule_yd_87_11_kosher_skin_no_meat_taste_permitted, claim_yd_87_11_kosher_stomach_skin_no_taste_permits).
+expected_support(rule_yd_87_11_forbidden_skin_any_amount, claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids).
+expected_support(rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified, claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified).
+expected_support(rule_yd_87_11_intrinsic_forbidden_rennet_prohibited, claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified).
+expected_support(rule_yd_87_11_mixed_rennet_sixty_permitted, claim_yd_87_11_mixed_rennet_sixty_condition).
+expected_support(rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited, claim_yd_87_11_mixed_rennet_sixty_condition).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_87_11, Text).
+?- supports_claim(Rule, Claim).
