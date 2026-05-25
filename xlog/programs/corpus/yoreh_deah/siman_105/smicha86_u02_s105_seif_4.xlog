@@ -1,0 +1,133 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_105_4, "Shulchan Arukh, Yoreh De'ah 105:4").
+
+source_claim(claim_yd_105_4_gravy_spreads_forbids_whole_stew, ref_yd_105_4, "The prior whole-mixture rule applies when forbidden food falls into cooked liquid food, because gravy carries the forbidden emission and mixes it throughout the dish.").
+source_claim(claim_yd_105_4_roast_contact_requires_netilah, ref_yd_105_4, "Forbidden food, whether hot or cold, that falls onto roasted food by the fire forbids only a finger-width netilah.").
+source_claim(claim_yd_105_4_roasted_thigh_with_gid_netilah, ref_yd_105_4, "A thigh roasted with its sinew requires removing a netilah around the sinew.").
+source_claim(claim_yd_105_4_roasted_forbidden_with_permitted_netilah, ref_yd_105_4, "A forbidden piece roasted with a permitted piece touching it requires removing a netilah from the contact place.").
+source_claim(claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah, ref_yd_105_4, "If forbidden food fell on a pot piece outside the gravy and the pot was neither stirred nor covered, only a netilah is forbidden.").
+source_claim(claim_yd_105_4_rashi_full_in_gravy_forbids_whole, ref_yd_105_4, "Under the Rashi threshold, when the piece is wholly in the gravy, the whole is forbidden.").
+source_claim(claim_yd_105_4_ri_partial_in_gravy_forbids_whole, ref_yd_105_4, "Under the Ri threshold, even a piece partially in the gravy is treated as the whole being forbidden.").
+source_claim(claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole, ref_yd_105_4, "Even when the piece is completely outside the gravy, if the pot was stirred or covered the gravy spreads the taste, mixes it, and it enters all of it.").
+
+supports_claim(rule_yd_105_4_gravy_spreads, claim_yd_105_4_gravy_spreads_forbids_whole_stew).
+supports_claim(rule_yd_105_4_gravy_forbids_all, claim_yd_105_4_gravy_spreads_forbids_whole_stew).
+supports_claim(rule_yd_105_4_roast_netilah, claim_yd_105_4_roast_contact_requires_netilah).
+supports_claim(rule_yd_105_4_gid_netilah, claim_yd_105_4_roasted_thigh_with_gid_netilah).
+supports_claim(rule_yd_105_4_piece_contact_netilah, claim_yd_105_4_roasted_forbidden_with_permitted_netilah).
+supports_claim(rule_yd_105_4_outside_no_agitation_netilah, claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah).
+supports_claim(rule_yd_105_4_rashi_full_gravy_forbids_all, claim_yd_105_4_rashi_full_in_gravy_forbids_whole).
+supports_claim(rule_yd_105_4_ri_partial_gravy_forbids_all, claim_yd_105_4_ri_partial_in_gravy_forbids_whole).
+supports_claim(rule_yd_105_4_agitated_gravy_spreads, claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole).
+supports_claim(rule_yd_105_4_agitated_gravy_forbids_all, claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole).
+
+authority(mechaber).
+authority(rashi).
+authority(ri).
+world(mechaber).
+world(rashi).
+world(ri).
+
+holds_in(mechaber, mechaber, claim_yd_105_4_gravy_spreads_forbids_whole_stew).
+holds_in(mechaber, mechaber, claim_yd_105_4_roast_contact_requires_netilah).
+holds_in(mechaber, mechaber, claim_yd_105_4_roasted_thigh_with_gid_netilah).
+holds_in(mechaber, mechaber, claim_yd_105_4_roasted_forbidden_with_permitted_netilah).
+holds_in(mechaber, mechaber, claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah).
+holds_in(rashi, rashi, claim_yd_105_4_rashi_full_in_gravy_forbids_whole).
+holds_in(ri, ri, claim_yd_105_4_ri_partial_in_gravy_forbids_whole).
+holds_in(mechaber, mechaber, claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole).
+
+condition(claim_yd_105_4_gravy_spreads_forbids_whole_stew, forbidden_food).
+condition(claim_yd_105_4_gravy_spreads_forbids_whole_stew, cooked_liquid_food).
+condition(claim_yd_105_4_gravy_spreads_forbids_whole_stew, gravy_or_broth).
+condition(claim_yd_105_4_roast_contact_requires_netilah, forbidden_food).
+condition(claim_yd_105_4_roast_contact_requires_netilah, roasted_by_fire).
+condition(claim_yd_105_4_roast_contact_requires_netilah, roast_contact).
+condition(claim_yd_105_4_roasted_thigh_with_gid_netilah, roasted_by_fire).
+condition(claim_yd_105_4_roasted_thigh_with_gid_netilah, sinew_in_thigh).
+condition(claim_yd_105_4_roasted_forbidden_with_permitted_netilah, roasted_by_fire).
+condition(claim_yd_105_4_roasted_forbidden_with_permitted_netilah, permitted_piece_touching_forbidden_piece).
+condition(claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah, piece_outside_gravy).
+condition(claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah, pot_not_stirred).
+condition(claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah, pot_not_covered).
+condition(claim_yd_105_4_rashi_full_in_gravy_forbids_whole, piece_in_gravy).
+condition(claim_yd_105_4_rashi_full_in_gravy_forbids_whole, piece_fully_in_gravy).
+condition(claim_yd_105_4_ri_partial_in_gravy_forbids_whole, piece_in_gravy).
+condition(claim_yd_105_4_ri_partial_in_gravy_forbids_whole, piece_partially_in_gravy).
+condition(claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole, piece_outside_gravy).
+condition(claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole, pot_stirred_or_covered).
+
+exception_to(claim_yd_105_4_roast_contact_requires_netilah, claim_yd_105_4_gravy_spreads_forbids_whole_stew).
+exception_to(claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah, claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole).
+conflict(claim_yd_105_4_rashi_full_in_gravy_forbids_whole, claim_yd_105_4_ri_partial_in_gravy_forbids_whole, gravy_submersion_threshold).
+
+normative_outcome(mechaber, Case, taste_spreads_through_liquid, claim_yd_105_4_gravy_spreads_forbids_whole_stew) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, cooked_liquid_food),
+  legal_category(Case, gravy_or_broth).
+
+normative_outcome(mechaber, Case, prohibited_entirely, claim_yd_105_4_gravy_spreads_forbids_whole_stew) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, cooked_liquid_food),
+  legal_category(Case, gravy_or_broth).
+
+normative_outcome(mechaber, Case, netilah_required, claim_yd_105_4_roast_contact_requires_netilah) :-
+  legal_category(Case, forbidden_food),
+  legal_category(Case, roasted_by_fire),
+  legal_category(Case, roast_contact).
+
+normative_outcome(mechaber, Case, remove_around_sinew, claim_yd_105_4_roasted_thigh_with_gid_netilah) :-
+  legal_category(Case, roasted_by_fire),
+  legal_category(Case, sinew_in_thigh).
+
+normative_outcome(mechaber, Case, remove_contact_area, claim_yd_105_4_roasted_forbidden_with_permitted_netilah) :-
+  legal_category(Case, roasted_by_fire),
+  legal_category(Case, permitted_piece_touching_forbidden_piece).
+
+normative_outcome(mechaber, Case, netilah_required, claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah) :-
+  legal_category(Case, piece_outside_gravy),
+  legal_category(Case, pot_not_stirred),
+  legal_category(Case, pot_not_covered).
+
+normative_outcome(rashi, Case, prohibited_entirely, claim_yd_105_4_rashi_full_in_gravy_forbids_whole) :-
+  legal_category(Case, piece_in_gravy),
+  legal_category(Case, piece_fully_in_gravy).
+
+normative_outcome(ri, Case, prohibited_entirely, claim_yd_105_4_ri_partial_in_gravy_forbids_whole) :-
+  legal_category(Case, piece_in_gravy),
+  legal_category(Case, piece_partially_in_gravy).
+
+normative_outcome(mechaber, Case, taste_spreads_through_liquid, claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole) :-
+  legal_category(Case, piece_outside_gravy),
+  legal_category(Case, pot_stirred_or_covered).
+
+normative_outcome(mechaber, Case, prohibited_entirely, claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole) :-
+  legal_category(Case, piece_outside_gravy),
+  legal_category(Case, pot_stirred_or_covered).

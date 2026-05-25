@@ -1,0 +1,86 @@
+slice_id: smicha86_u02_s105_seif_4
+generated_at: '2026-05-25T19:01:10Z'
+claims:
+  - id: claim_yd_105_4_gravy_spreads_forbids_whole_stew
+    source_ref: ref_yd_105_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
+    source_span: "Segment 4, opening cooked-liquid/gravy clause"
+    normalized_claim: "The prior whole-mixture rule applies when forbidden food falls into cooked liquid food, because gravy carries the forbidden emission and mixes it throughout the dish."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as taste-spreading and entirely-prohibited outcomes."
+    rules:
+      - rule_yd_105_4_gravy_spreads
+      - rule_yd_105_4_gravy_forbids_all
+  - id: claim_yd_105_4_roast_contact_requires_netilah
+    source_ref: ref_yd_105_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
+    source_span: "Segment 4, roasted-by-fire contact boundary"
+    normalized_claim: "Forbidden food, whether hot or cold, that falls onto roasted food by the fire forbids only a finger-width netilah."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as netilah-required, not whole-mixture prohibition."
+    rules:
+      - rule_yd_105_4_roast_netilah
+  - id: claim_yd_105_4_roasted_thigh_with_gid_netilah
+    source_ref: ref_yd_105_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
+    source_span: "Segment 4, roasted thigh with sinew example"
+    normalized_claim: "A thigh roasted with its sinew requires removing a netilah around the sinew."
+    claim_role: example_rule
+    certainty: direct
+    notes: "Encoded as remove-around-sinew outcome."
+    rules:
+      - rule_yd_105_4_gid_netilah
+  - id: claim_yd_105_4_roasted_forbidden_with_permitted_netilah
+    source_ref: ref_yd_105_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
+    source_span: "Segment 4, forbidden and permitted roasted pieces touching"
+    normalized_claim: "A forbidden piece roasted with a permitted piece touching it requires removing a netilah from the contact place."
+    claim_role: example_rule
+    certainty: direct
+    notes: "Encoded as remove-contact-area outcome."
+    rules:
+      - rule_yd_105_4_piece_contact_netilah
+  - id: claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah
+    source_ref: ref_yd_105_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
+    source_span: "Segment 4, piece outside gravy with no stirring or cover"
+    normalized_claim: "If forbidden food fell on a pot piece outside the gravy and the pot was neither stirred nor covered, only a netilah is forbidden."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as netilah-required outside-gravy/no-agitation boundary."
+    rules:
+      - rule_yd_105_4_outside_no_agitation_netilah
+  - id: claim_yd_105_4_rashi_full_in_gravy_forbids_whole
+    source_ref: ref_yd_105_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
+    source_span: "Segment 4, Rashi gravy threshold"
+    normalized_claim: "Under the Rashi threshold, when the piece is wholly in the gravy, the whole is forbidden."
+    claim_role: authority_threshold
+    certainty: direct
+    notes: "Encoded in the Rashi world as whole prohibition only for a fully-in-gravy piece."
+    rules:
+      - rule_yd_105_4_rashi_full_gravy_forbids_all
+  - id: claim_yd_105_4_ri_partial_in_gravy_forbids_whole
+    source_ref: ref_yd_105_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
+    source_span: "Segment 4, Ri gravy threshold"
+    normalized_claim: "Under the Ri threshold, even a piece partially in the gravy is treated as the whole being forbidden."
+    claim_role: authority_threshold
+    certainty: direct
+    notes: "Encoded in the Ri world as whole prohibition even for a partially-in-gravy piece."
+    rules:
+      - rule_yd_105_4_ri_partial_gravy_forbids_all
+  - id: claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole
+    source_ref: ref_yd_105_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:4"
+    source_span: "Segment 4, stirred or covered pot"
+    normalized_claim: "Even when the piece is completely outside the gravy, if the pot was stirred or covered the gravy spreads the taste, mixes it, and it enters all of it."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as taste-spreading and entirely-prohibited outcomes for stirred-or-covered outside-gravy cases."
+    rules:
+      - rule_yd_105_4_agitated_gravy_spreads
+      - rule_yd_105_4_agitated_gravy_forbids_all
+open_questions: []

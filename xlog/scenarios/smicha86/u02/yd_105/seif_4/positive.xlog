@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_4.
+
+item(case_forbidden_into_liquid_stew).
+item(case_full_piece_in_gravy).
+legal_category(case_forbidden_into_liquid_stew, forbidden_food).
+legal_category(case_forbidden_into_liquid_stew, cooked_liquid_food).
+legal_category(case_forbidden_into_liquid_stew, gravy_or_broth).
+legal_category(case_full_piece_in_gravy, piece_in_gravy).
+legal_category(case_full_piece_in_gravy, piece_fully_in_gravy).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_forbidden_into_liquid_stew, taste_spreads_through_liquid, claim_yd_105_4_gravy_spreads_forbids_whole_stew).
+expected_normative(mechaber, case_forbidden_into_liquid_stew, prohibited_entirely, claim_yd_105_4_gravy_spreads_forbids_whole_stew).
+expected_normative(rashi, case_full_piece_in_gravy, prohibited_entirely, claim_yd_105_4_rashi_full_in_gravy_forbids_whole).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

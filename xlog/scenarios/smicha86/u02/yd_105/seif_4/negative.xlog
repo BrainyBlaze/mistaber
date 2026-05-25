@@ -1,0 +1,39 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_4.
+
+item(case_roast_contact).
+item(case_outside_gravy_no_agitation).
+legal_category(case_roast_contact, forbidden_food).
+legal_category(case_roast_contact, roasted_by_fire).
+legal_category(case_roast_contact, roast_contact).
+legal_category(case_outside_gravy_no_agitation, piece_outside_gravy).
+legal_category(case_outside_gravy_no_agitation, pot_not_stirred).
+legal_category(case_outside_gravy_no_agitation, pot_not_covered).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_entire_prohibition(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_roast_contact, netilah_required, claim_yd_105_4_roast_contact_requires_netilah).
+expected_normative(mechaber, case_outside_gravy_no_agitation, netilah_required, claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_entire_prohibition(World, Item, Claim) :-
+  actual_normative(World, Item, prohibited_entirely, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_entire_prohibition(World, Item, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

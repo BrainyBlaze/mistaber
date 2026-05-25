@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_4.
+
+item(case_thigh_roasted_with_gid).
+item(case_roasted_pieces_touching).
+item(case_outside_gravy_stirred_or_covered).
+legal_category(case_thigh_roasted_with_gid, roasted_by_fire).
+legal_category(case_thigh_roasted_with_gid, sinew_in_thigh).
+legal_category(case_roasted_pieces_touching, roasted_by_fire).
+legal_category(case_roasted_pieces_touching, permitted_piece_touching_forbidden_piece).
+legal_category(case_outside_gravy_stirred_or_covered, piece_outside_gravy).
+legal_category(case_outside_gravy_stirred_or_covered, pot_stirred_or_covered).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_thigh_roasted_with_gid, remove_around_sinew, claim_yd_105_4_roasted_thigh_with_gid_netilah).
+expected_normative(mechaber, case_roasted_pieces_touching, remove_contact_area, claim_yd_105_4_roasted_forbidden_with_permitted_netilah).
+expected_normative(mechaber, case_outside_gravy_stirred_or_covered, taste_spreads_through_liquid, claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole).
+expected_normative(mechaber, case_outside_gravy_stirred_or_covered, prohibited_entirely, claim_yd_105_4_outside_gravy_stirred_or_covered_forbids_whole).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
