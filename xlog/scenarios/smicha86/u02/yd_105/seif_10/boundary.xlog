@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_10.
+
+item(case_both_issur_and_heter_salted).
+item(case_rema_loss_heter_salted_issur_bland_touch).
+legal_category(case_both_issur_and_heter_salted, issur_salted).
+legal_category(case_both_issur_and_heter_salted, heter_salted).
+legal_category(case_both_issur_and_heter_salted, contact_between_issur_and_heter).
+legal_category(case_rema_loss_heter_salted_issur_bland_touch, heter_salted).
+legal_category(case_rema_loss_heter_salted_issur_bland_touch, issur_bland).
+legal_category(case_rema_loss_heter_salted_issur_bland_touch, contact_between_issur_and_heter).
+legal_category(case_rema_loss_heter_salted_issur_bland_touch, significant_loss).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_both_issur_and_heter_salted, salting_transfer_rules_apply, claim_yd_105_10_salting_rules_apply_when_issur_salted).
+expected_normative(mechaber, case_rema_loss_heter_salted_issur_bland_touch, washing_required_only, claim_yd_105_10_heter_salted_issur_bland_requires_washing).
+expected_normative(rema, case_rema_loss_heter_salted_issur_bland_touch, loss_case_may_be_lenient, claim_yd_105_10_rema_touching_stringency_loss_leniency).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

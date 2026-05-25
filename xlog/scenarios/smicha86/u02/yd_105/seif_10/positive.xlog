@@ -1,0 +1,29 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_10.
+
+item(case_issur_salted_heter_bland).
+legal_category(case_issur_salted_heter_bland, issur_salted).
+legal_category(case_issur_salted_heter_bland, heter_bland).
+legal_category(case_issur_salted_heter_bland, contact_between_issur_and_heter).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_issur_salted_heter_bland, salting_transfer_rules_apply, claim_yd_105_10_salting_rules_apply_when_issur_salted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

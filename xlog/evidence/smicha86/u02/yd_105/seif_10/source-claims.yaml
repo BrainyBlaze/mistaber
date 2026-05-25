@@ -1,0 +1,36 @@
+slice_id: smicha86_u02_s105_seif_10
+generated_at: '2026-05-25T20:53:17Z'
+claims:
+  - id: claim_yd_105_10_salting_rules_apply_when_issur_salted
+    source_ref: ref_yd_105_10
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:10"
+    source_span: "Segment 10, salting transfer applies when issur is salted"
+    normalized_claim: "The salting transfer rules apply when the issur and heter are both salted, and even when the issur is salted while the heter is bland."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded for both-salted and issur-salted/heter-bland contact cases."
+    rules:
+      - rule_yd_105_10_both_salted_transfer_applies
+      - rule_yd_105_10_issur_salted_heter_bland_transfer_applies
+  - id: claim_yd_105_10_heter_salted_issur_bland_requires_washing
+    source_ref: ref_yd_105_10
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:10"
+    source_span: "Segment 10, heter salted and issur bland"
+    normalized_claim: "If the heter is salted and the issur is bland, only washing is required."
+    claim_role: exception
+    certainty: direct
+    notes: "Encoded as washing-only and as an exception to the salting-transfer cases."
+    rules:
+      - rule_yd_105_10_heter_salted_issur_bland_washing
+  - id: claim_yd_105_10_rema_touching_stringency_loss_leniency
+    source_ref: ref_yd_105_10
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:10"
+    source_span: "Segment 10, Rema touching stringency and loss leniency"
+    normalized_claim: "Rema records that some forbid when the heter-salted and issur-bland items touch, but one may be lenient in a case of loss."
+    claim_role: authority_custom
+    certainty: direct
+    notes: "Encoded as a Rema conflict with the Mechaber washing-only exception plus a loss-case leniency."
+    rules:
+      - rule_yd_105_10_rema_some_forbid_touching
+      - rule_yd_105_10_rema_loss_leniency
+open_questions: []
