@@ -1,0 +1,45 @@
+slice_id: smicha86_u01_s87_seif_5
+generated_at: '2026-05-25T16:18:38Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_5/positive.xlog
+    purpose: "Completed poultry eggs with white and yolk may be eaten with milk."
+    source_claims:
+      - claim_yd_87_5_complete_egg_with_milk
+    expected_outputs:
+      - "normative_outcome(mechaber, case_complete_poultry_egg_with_milk, permitted, claim_yd_87_5_complete_egg_with_milk)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_5/negative.xlog
+    purpose: "Yolk-only poultry eggs may not be cooked with milk."
+    source_claims:
+      - claim_yd_87_5_yolk_only_no_cooking_with_milk
+    expected_outputs:
+      - "normative_outcome(mechaber, case_yolk_only_egg_cooked_with_milk, prohibited, claim_yd_87_5_yolk_only_no_cooking_with_milk)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_5/boundary.xlog
+    purpose: "Completed poultry eggs remain permitted with milk even when attached by sinews."
+    source_claims:
+      - claim_yd_87_5_complete_egg_with_milk
+    expected_outputs:
+      - "normative_outcome(mechaber, case_complete_attached_poultry_egg_with_milk, permitted, claim_yd_87_5_complete_egg_with_milk)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_5/conflict.xlog
+    purpose: "The after-eating permission limits the cooking prohibition and introduces no conflict fact."
+    source_claims:
+      - claim_yd_87_5_yolk_only_afterward_milk_permitted
+    expected_outputs:
+      - "normative_outcome(mechaber, case_yolk_only_egg_eaten_before_milk, permitted, claim_yd_87_5_yolk_only_afterward_milk_permitted)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_5/provenance.xlog
+    purpose: "Source claims and support facts are queryable."
+    source_claims:
+      - claim_yd_87_5_complete_egg_with_milk
+      - claim_yd_87_5_yolk_only_no_cooking_with_milk
+      - claim_yd_87_5_yolk_only_afterward_milk_permitted
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_87_5, _)"
+      - "supports_claim(<rule>, <claim>)"

@@ -1,0 +1,30 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_5.
+
+item(case_yolk_only_egg_eaten_before_milk).
+legal_category(case_yolk_only_egg_eaten_before_milk, egg_found_in_poultry).
+legal_category(case_yolk_only_egg_eaten_before_milk, yolk_only).
+legal_category(case_yolk_only_egg_eaten_before_milk, eaten_alone).
+legal_category(case_yolk_only_egg_eaten_before_milk, cheese_or_milk_afterward).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_yolk_only_egg_eaten_before_milk, permitted, claim_yd_87_5_yolk_only_afterward_milk_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).
