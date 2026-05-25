@@ -1,0 +1,187 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u02/yd_105/seif_4/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 24,
+    "cache_hits": 0,
+    "cache_misses": 24
+  },
+  "ast": {
+    "rules": 14,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 12
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:9bfa39e5d995799e",
+      "head": "item(case_roast_contact)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "9bfa39e5d995799e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:40c77a392cd6af82",
+      "head": "item(case_outside_gravy_no_agitation)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "40c77a392cd6af82",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:10d1fb99f6decd79",
+      "head": "legal_category(case_roast_contact, forbidden_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "10d1fb99f6decd79",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:7fbe56e76bb83be4",
+      "head": "legal_category(case_roast_contact, roasted_by_fire)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "7fbe56e76bb83be4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:61fafb6621fe8611",
+      "head": "legal_category(case_roast_contact, roast_contact)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "61fafb6621fe8611",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:bad9cb028abb0b49",
+      "head": "legal_category(case_outside_gravy_no_agitation, piece_outside_gravy)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "bad9cb028abb0b49",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:e704d7ed1cc133ca",
+      "head": "legal_category(case_outside_gravy_no_agitation, pot_not_stirred)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "e704d7ed1cc133ca",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:ac038a10212a5f71",
+      "head": "legal_category(case_outside_gravy_no_agitation, pot_not_covered)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "ac038a10212a5f71",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:efbaf9750ed85823",
+      "head": "expected_normative(mechaber, case_roast_contact, netilah_required, claim_yd_105_4_roast_contact_requires_netilah)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "efbaf9750ed85823",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:7a71537b3087a846",
+      "head": "expected_normative(mechaber, case_outside_gravy_no_agitation, netilah_required, claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "7a71537b3087a846",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:ffc2e24df3811daa",
+      "head": "unexpected_entire_prohibition(World, Item, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "ffc2e24df3811daa",
+      "support_relation_ids": ["actual_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

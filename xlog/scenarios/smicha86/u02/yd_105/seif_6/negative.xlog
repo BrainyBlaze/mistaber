@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_6.
+
+item(case_spreading_hot_forbidden_on_cold_permitted).
+legal_category(case_spreading_hot_forbidden_on_cold_permitted, spreading_roast_item).
+legal_category(case_spreading_hot_forbidden_on_cold_permitted, hot_forbidden_upper).
+legal_category(case_spreading_hot_forbidden_on_cold_permitted, cold_permitted_lower).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_entire_prohibition(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_spreading_hot_forbidden_on_cold_permitted, lower_cold_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast).
+expected_normative(mechaber, case_spreading_hot_forbidden_on_cold_permitted, kelipah_required, claim_yd_105_6_hot_on_cold_requires_kelipah_only).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_entire_prohibition(World, Item, Claim) :-
+  actual_normative(World, Item, prohibited_entirely, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_entire_prohibition(World, Item, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,59 @@
+slice_id: smicha86_u02_s105_seif_6
+generated_at: '2026-05-25T19:40:55Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_6/positive.xlog
+    purpose: "Cold forbidden upper item falling onto a hot permitted lower item follows lower-hot dominance and forbids all when sixty is lacking."
+    source_claims:
+      - claim_yd_105_6_lower_item_dominates_hot_cold_roast
+      - claim_yd_105_6_cold_on_hot_no_sixty_forbids_all
+    expected_outputs:
+      - "normative_outcome(mechaber, case_spreading_cold_forbidden_on_hot_permitted_no_sixty, lower_hot_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast)"
+      - "normative_outcome(mechaber, case_spreading_cold_forbidden_on_hot_permitted_no_sixty, prohibited_entirely, claim_yd_105_6_cold_on_hot_no_sixty_forbids_all)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_6/negative.xlog
+    purpose: "Hot forbidden upper item falling onto a cold permitted lower item requires only kelipah and does not create whole prohibition."
+    source_claims:
+      - claim_yd_105_6_lower_item_dominates_hot_cold_roast
+      - claim_yd_105_6_hot_on_cold_requires_kelipah_only
+    expected_outputs:
+      - "normative_outcome(mechaber, case_spreading_hot_forbidden_on_cold_permitted, lower_cold_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast)"
+      - "normative_outcome(mechaber, case_spreading_hot_forbidden_on_cold_permitted, kelipah_required, claim_yd_105_6_hot_on_cold_requires_kelipah_only)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_6/boundary.xlog
+    purpose: "The sixty threshold separates cold-on-hot whole prohibition from a sixty boundary outcome."
+    source_claims:
+      - claim_yd_105_6_lower_item_dominates_hot_cold_roast
+      - claim_yd_105_6_cold_on_hot_no_sixty_forbids_all
+    expected_outputs:
+      - "normative_outcome(mechaber, case_cold_forbidden_on_hot_permitted_has_sixty, lower_hot_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast)"
+      - "normative_outcome(mechaber, case_cold_forbidden_on_hot_permitted_has_sixty, sixty_nullifies_spreading_roast, claim_yd_105_6_cold_on_hot_no_sixty_forbids_all)"
+      - "normative_outcome(mechaber, case_cold_forbidden_on_hot_permitted_no_sixty, lower_hot_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast)"
+      - "normative_outcome(mechaber, case_cold_forbidden_on_hot_permitted_no_sixty, prohibited_entirely, claim_yd_105_6_cold_on_hot_no_sixty_forbids_all)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_6/conflict.xlog
+    purpose: "The two hot/cold applications are represented without introducing an authority conflict for this seif."
+    source_claims:
+      - claim_yd_105_6_lower_item_dominates_hot_cold_roast
+      - claim_yd_105_6_hot_on_cold_requires_kelipah_only
+      - claim_yd_105_6_cold_on_hot_no_sixty_forbids_all
+    expected_outputs:
+      - "normative_outcome(mechaber, case_hot_upper_cold_lower, lower_cold_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast)"
+      - "normative_outcome(mechaber, case_hot_upper_cold_lower, kelipah_required, claim_yd_105_6_hot_on_cold_requires_kelipah_only)"
+      - "normative_outcome(mechaber, case_cold_upper_hot_lower, lower_hot_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast)"
+      - "normative_outcome(mechaber, case_cold_upper_hot_lower, prohibited_entirely, claim_yd_105_6_cold_on_hot_no_sixty_forbids_all)"
+      - "no conflict facts"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_6/provenance.xlog
+    purpose: "Source claims and support facts are queryable."
+    source_claims:
+      - claim_yd_105_6_lower_item_dominates_hot_cold_roast
+      - claim_yd_105_6_hot_on_cold_requires_kelipah_only
+      - claim_yd_105_6_cold_on_hot_no_sixty_forbids_all
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_105_6, _)"
+      - "supports_claim(<rule>, <claim>)"

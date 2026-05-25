@@ -1,0 +1,36 @@
+slice_id: smicha86_u02_s105_seif_6
+generated_at: '2026-05-25T19:40:55Z'
+claims:
+  - id: claim_yd_105_6_lower_item_dominates_hot_cold_roast
+    source_ref: ref_yd_105_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:6"
+    source_span: "Segment 6, opening hot/cold roast contact rule"
+    normalized_claim: "For a spreading item in roast contact, when one item is hot and the other cold, the lower item dominates the transfer status."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as lower-cold-dominates and lower-hot-dominates outcomes."
+    rules:
+      - rule_yd_105_6_lower_cold_dominates
+      - rule_yd_105_6_lower_hot_dominates
+  - id: claim_yd_105_6_hot_on_cold_requires_kelipah_only
+    source_ref: ref_yd_105_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:6"
+    source_span: "Segment 6, hot item falling onto cold item"
+    normalized_claim: "Therefore, if a hot forbidden item falls onto a cold permitted item, it forbids only a kelipah."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as kelipah-required and not whole prohibition."
+    rules:
+      - rule_yd_105_6_hot_on_cold_kelipah
+  - id: claim_yd_105_6_cold_on_hot_no_sixty_forbids_all
+    source_ref: ref_yd_105_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:6"
+    source_span: "Segment 6, cold item falling onto hot item"
+    normalized_claim: "If a cold forbidden item falls onto a hot permitted item, then if the permitted item lacks sixty against the forbidden item, all is forbidden."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as entire prohibition without sixty and a sixty boundary outcome."
+    rules:
+      - rule_yd_105_6_cold_on_hot_forbids_all
+      - rule_yd_105_6_cold_on_hot_sixty_nullifies
+open_questions: []

@@ -1,0 +1,43 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_6.
+
+item(case_hot_upper_cold_lower).
+item(case_cold_upper_hot_lower).
+legal_category(case_hot_upper_cold_lower, spreading_roast_item).
+legal_category(case_hot_upper_cold_lower, hot_forbidden_upper).
+legal_category(case_hot_upper_cold_lower, cold_permitted_lower).
+legal_category(case_cold_upper_hot_lower, spreading_roast_item).
+legal_category(case_cold_upper_hot_lower, cold_forbidden_upper).
+legal_category(case_cold_upper_hot_lower, hot_permitted_lower).
+legal_category(case_cold_upper_hot_lower, lacks_sixty_against_forbidden_item).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_hot_upper_cold_lower, kelipah_required, claim_yd_105_6_hot_on_cold_requires_kelipah_only).
+expected_normative(mechaber, case_hot_upper_cold_lower, lower_cold_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast).
+expected_normative(mechaber, case_cold_upper_hot_lower, prohibited_entirely, claim_yd_105_6_cold_on_hot_no_sixty_forbids_all).
+expected_normative(mechaber, case_cold_upper_hot_lower, lower_hot_dominates, claim_yd_105_6_lower_item_dominates_hot_cold_roast).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_conflict(ClaimA, ClaimB, Topic).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Topic).
