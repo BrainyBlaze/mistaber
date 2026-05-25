@@ -1,0 +1,70 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_91_3, "Shulchan Arukh, Yoreh De'ah 91:3").
+
+source_claim(claim_yd_91_3_meat_touched_bread_forbidden_with_cheese, ref_yd_91_3, "Care must be taken that meat not touch bread; if meat touches the bread, the bread is forbidden to eat with cheese.").
+source_claim(claim_yd_91_3_cheese_touched_bread_forbidden_with_meat, ref_yd_91_3, "Care must be taken that cheese not touch bread; if cheese touches the bread, the bread is forbidden to eat with meat.").
+
+supports_claim(rule_yd_91_3_avoid_meat_bread_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese).
+supports_claim(rule_yd_91_3_meat_touched_bread_forbidden_with_cheese, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese).
+supports_claim(rule_yd_91_3_avoid_cheese_bread_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
+supports_claim(rule_yd_91_3_cheese_touched_bread_forbidden_with_meat, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese).
+holds_in(mechaber, mechaber, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat).
+
+condition(claim_yd_91_3_meat_touched_bread_forbidden_with_cheese, bread).
+condition(claim_yd_91_3_meat_touched_bread_forbidden_with_cheese, meat_contact_risk).
+condition(claim_yd_91_3_meat_touched_bread_forbidden_with_cheese, touched_by_meat).
+condition(claim_yd_91_3_meat_touched_bread_forbidden_with_cheese, intended_with_cheese).
+condition(claim_yd_91_3_cheese_touched_bread_forbidden_with_meat, bread).
+condition(claim_yd_91_3_cheese_touched_bread_forbidden_with_meat, cheese_contact_risk).
+condition(claim_yd_91_3_cheese_touched_bread_forbidden_with_meat, touched_by_cheese).
+condition(claim_yd_91_3_cheese_touched_bread_forbidden_with_meat, intended_with_meat).
+
+normative_outcome(mechaber, Case, avoid_meat_bread_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese) :-
+  legal_category(Case, bread),
+  legal_category(Case, meat_contact_risk).
+
+normative_outcome(mechaber, Case, forbidden_with_cheese_after_meat_contact, claim_yd_91_3_meat_touched_bread_forbidden_with_cheese) :-
+  legal_category(Case, bread),
+  legal_category(Case, touched_by_meat),
+  legal_category(Case, intended_with_cheese).
+
+normative_outcome(mechaber, Case, avoid_cheese_bread_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat) :-
+  legal_category(Case, bread),
+  legal_category(Case, cheese_contact_risk).
+
+normative_outcome(mechaber, Case, forbidden_with_meat_after_cheese_contact, claim_yd_91_3_cheese_touched_bread_forbidden_with_meat) :-
+  legal_category(Case, bread),
+  legal_category(Case, touched_by_cheese),
+  legal_category(Case, intended_with_meat).
