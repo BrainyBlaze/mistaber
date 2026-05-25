@@ -1,0 +1,149 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_105_5, "Shulchan Arukh, Yoreh De'ah 105:5").
+
+source_claim(claim_yd_105_5_lean_roast_netilah_only, ref_yd_105_5, "The roast-contact netilah rule applies to a thigh with its sinew and similar lean matter because lean matter lacks strength to spread through the whole piece.").
+source_claim(claim_yd_105_5_fatty_kid_no_sixty_forbidden_all, ref_yd_105_5, "A fatty kid roasted with its forbidden fat is entirely forbidden, even at the ear tip, when there is not sixty against all the forbidden fat because the fat spreads through all of it.").
+source_claim(claim_yd_105_5_lean_kid_less_than_sixty_netilah, ref_yd_105_5, "If the kid is lean, even without sixty against all its forbidden fat, the prohibition reaches only a netilah because the fat of a lean animal is naturally lean and does not spread.").
+source_claim(claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all, ref_yd_105_5, "Even when the forbidden piece is lean, if it is roasted with a fatty permitted piece, the prohibition spreads through all of the fatty permitted piece.").
+source_claim(claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah, ref_yd_105_5, "When a spreading forbidden item falls on a known place of a roasted piece, that place requires netilah even if the piece has sixty to nullify the prohibition.").
+source_claim(claim_yd_105_5_dry_cooked_or_baked_like_roast, ref_yd_105_5, "Rema rules that anything cooked without gravy or baked has the law of roast in every respect.").
+source_claim(claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah, ref_yd_105_5, "Rema records the custom that because we are not expert in what counts as lean or fatty, fatty-relevant prohibitions are forbidden until there is sixty, and even with sixty the contact place requires netilah.").
+source_claim(claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah, ref_yd_105_5, "For a prohibition with no fattiness relevance that is certainly lean, only netilah is required.").
+
+supports_claim(rule_yd_105_5_lean_roast_netilah, claim_yd_105_5_lean_roast_netilah_only).
+supports_claim(rule_yd_105_5_fatty_kid_spreads, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
+supports_claim(rule_yd_105_5_fatty_kid_forbids_all, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
+supports_claim(rule_yd_105_5_lean_kid_netilah, claim_yd_105_5_lean_kid_less_than_sixty_netilah).
+supports_claim(rule_yd_105_5_lean_issur_fatty_permitted_spreads, claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all).
+supports_claim(rule_yd_105_5_known_place_netilah, claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah).
+supports_claim(rule_yd_105_5_dry_cooked_like_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast).
+supports_claim(rule_yd_105_5_baked_like_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast).
+supports_claim(rule_yd_105_5_uncertain_lacks_sixty_forbids_all, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
+supports_claim(rule_yd_105_5_uncertain_with_sixty_netilah, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
+supports_claim(rule_yd_105_5_certainly_lean_nonfat_netilah, claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_105_5_lean_roast_netilah_only).
+holds_in(mechaber, mechaber, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
+holds_in(mechaber, mechaber, claim_yd_105_5_lean_kid_less_than_sixty_netilah).
+holds_in(mechaber, mechaber, claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all).
+holds_in(mechaber, mechaber, claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah).
+holds_in(rema, rema, claim_yd_105_5_dry_cooked_or_baked_like_roast).
+holds_in(rema, rema, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
+holds_in(rema, rema, claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah).
+
+condition(claim_yd_105_5_lean_roast_netilah_only, lean_matter).
+condition(claim_yd_105_5_lean_roast_netilah_only, roasted_contact).
+condition(claim_yd_105_5_fatty_kid_no_sixty_forbidden_all, fatty_kid).
+condition(claim_yd_105_5_fatty_kid_no_sixty_forbidden_all, roasted_with_forbidden_fat).
+condition(claim_yd_105_5_fatty_kid_no_sixty_forbidden_all, lacks_sixty_against_forbidden_fat).
+condition(claim_yd_105_5_lean_kid_less_than_sixty_netilah, lean_kid).
+condition(claim_yd_105_5_lean_kid_less_than_sixty_netilah, roasted_with_forbidden_fat).
+condition(claim_yd_105_5_lean_kid_less_than_sixty_netilah, lacks_sixty_against_forbidden_fat).
+condition(claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all, lean_forbidden_piece).
+condition(claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all, fatty_permitted_piece).
+condition(claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all, roasted_together).
+condition(claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah, spreading_forbidden_item).
+condition(claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah, known_contact_place).
+condition(claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah, roasted_piece).
+condition(claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah, has_sixty_against_forbidden_item).
+condition(claim_yd_105_5_dry_cooked_or_baked_like_roast, cooked_without_gravy).
+condition(claim_yd_105_5_dry_cooked_or_baked_like_roast, baked).
+condition(claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah, uncertain_fat_status).
+condition(claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah, fatty_relevant_issur).
+condition(claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah, lacks_sixty_against_forbidden_item).
+condition(claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah, has_sixty_against_forbidden_item).
+condition(claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah, certainly_lean_issur).
+condition(claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah, no_fattiness_relevance).
+condition(claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah, roasted_contact).
+
+exception_to(claim_yd_105_5_lean_kid_less_than_sixty_netilah, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
+exception_to(claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
+conflict(claim_yd_105_5_lean_kid_less_than_sixty_netilah, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah, fat_status_expertise_stringency).
+
+normative_outcome(mechaber, Case, netilah_required, claim_yd_105_5_lean_roast_netilah_only) :-
+  legal_category(Case, lean_matter),
+  legal_category(Case, roasted_contact).
+
+normative_outcome(mechaber, Case, taste_spreads_through_roast, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all) :-
+  legal_category(Case, fatty_kid),
+  legal_category(Case, roasted_with_forbidden_fat),
+  legal_category(Case, lacks_sixty_against_forbidden_fat).
+
+normative_outcome(mechaber, Case, prohibited_entirely, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all) :-
+  legal_category(Case, fatty_kid),
+  legal_category(Case, roasted_with_forbidden_fat),
+  legal_category(Case, lacks_sixty_against_forbidden_fat).
+
+normative_outcome(mechaber, Case, netilah_required, claim_yd_105_5_lean_kid_less_than_sixty_netilah) :-
+  legal_category(Case, lean_kid),
+  legal_category(Case, roasted_with_forbidden_fat),
+  legal_category(Case, lacks_sixty_against_forbidden_fat).
+
+normative_outcome(mechaber, Case, taste_spreads_through_roast, claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all) :-
+  legal_category(Case, lean_forbidden_piece),
+  legal_category(Case, fatty_permitted_piece),
+  legal_category(Case, roasted_together).
+
+normative_outcome(mechaber, Case, prohibited_entirely, claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all) :-
+  legal_category(Case, lean_forbidden_piece),
+  legal_category(Case, fatty_permitted_piece),
+  legal_category(Case, roasted_together).
+
+normative_outcome(mechaber, Case, netilah_required, claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah) :-
+  legal_category(Case, spreading_forbidden_item),
+  legal_category(Case, known_contact_place),
+  legal_category(Case, roasted_piece),
+  legal_category(Case, has_sixty_against_forbidden_item).
+
+normative_outcome(rema, Case, treated_as_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast) :-
+  legal_category(Case, cooked_without_gravy).
+
+normative_outcome(rema, Case, treated_as_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast) :-
+  legal_category(Case, baked).
+
+normative_outcome(rema, Case, prohibited_entirely, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah) :-
+  legal_category(Case, uncertain_fat_status),
+  legal_category(Case, fatty_relevant_issur),
+  legal_category(Case, lacks_sixty_against_forbidden_item).
+
+normative_outcome(rema, Case, netilah_required, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah) :-
+  legal_category(Case, uncertain_fat_status),
+  legal_category(Case, fatty_relevant_issur),
+  legal_category(Case, has_sixty_against_forbidden_item).
+
+normative_outcome(rema, Case, netilah_required, claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah) :-
+  legal_category(Case, certainly_lean_issur),
+  legal_category(Case, no_fattiness_relevance),
+  legal_category(Case, roasted_contact).

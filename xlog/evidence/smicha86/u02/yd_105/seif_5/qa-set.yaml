@@ -1,0 +1,61 @@
+slice_id: smicha86_u02_s105_seif_5
+generated_at: '2026-05-25T19:18:14Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_5/positive.xlog
+    purpose: "Fatty forbidden fat in a roast spreads through all without sixty, while a spreading item at a known roasted contact place still requires netilah even when sixty exists."
+    source_claims:
+      - claim_yd_105_5_fatty_kid_no_sixty_forbidden_all
+      - claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah
+    expected_outputs:
+      - "normative_outcome(mechaber, case_fatty_kid_with_forbidden_fat_lacks_sixty, taste_spreads_through_roast, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all)"
+      - "normative_outcome(mechaber, case_fatty_kid_with_forbidden_fat_lacks_sixty, prohibited_entirely, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all)"
+      - "normative_outcome(mechaber, case_spreading_item_on_known_roast_place_with_sixty, netilah_required, claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_5/negative.xlog
+    purpose: "Lean or certainly non-fatty cases require netilah rather than whole prohibition."
+    source_claims:
+      - claim_yd_105_5_lean_kid_less_than_sixty_netilah
+      - claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah
+    expected_outputs:
+      - "normative_outcome(mechaber, case_lean_kid_with_forbidden_fat_lacks_sixty, netilah_required, claim_yd_105_5_lean_kid_less_than_sixty_netilah)"
+      - "normative_outcome(rema, case_certainly_lean_nonfat_issur, netilah_required, claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_5/boundary.xlog
+    purpose: "Dry cooked and baked foods are treated like roast; uncertain fatty-status cases with sixty still require netilah."
+    source_claims:
+      - claim_yd_105_5_dry_cooked_or_baked_like_roast
+      - claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah
+    expected_outputs:
+      - "normative_outcome(rema, case_dry_cooked_without_gravy, treated_as_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast)"
+      - "normative_outcome(rema, case_baked_without_gravy, treated_as_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast)"
+      - "normative_outcome(rema, case_custom_uncertain_with_sixty, netilah_required, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_5/conflict.xlog
+    purpose: "The Mechaber lean-status leniency and Rema custom/stringency around uncertain fat expertise are represented as authority tension."
+    source_claims:
+      - claim_yd_105_5_lean_kid_less_than_sixty_netilah
+      - claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah
+    expected_outputs:
+      - "normative_outcome(mechaber, case_certain_lean_status_lacks_sixty, netilah_required, claim_yd_105_5_lean_kid_less_than_sixty_netilah)"
+      - "normative_outcome(rema, case_uncertain_fat_status_lacks_sixty, prohibited_entirely, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah)"
+      - "conflict(claim_yd_105_5_lean_kid_less_than_sixty_netilah, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah, fat_status_expertise_stringency)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_5/provenance.xlog
+    purpose: "Source claims and support facts are queryable."
+    source_claims:
+      - claim_yd_105_5_lean_roast_netilah_only
+      - claim_yd_105_5_fatty_kid_no_sixty_forbidden_all
+      - claim_yd_105_5_lean_kid_less_than_sixty_netilah
+      - claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all
+      - claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah
+      - claim_yd_105_5_dry_cooked_or_baked_like_roast
+      - claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah
+      - claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_105_5, _)"
+      - "supports_claim(<rule>, <claim>)"

@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_5.
+
+item(case_fatty_kid_with_forbidden_fat_lacks_sixty).
+item(case_spreading_item_on_known_roast_place_with_sixty).
+legal_category(case_fatty_kid_with_forbidden_fat_lacks_sixty, fatty_kid).
+legal_category(case_fatty_kid_with_forbidden_fat_lacks_sixty, roasted_with_forbidden_fat).
+legal_category(case_fatty_kid_with_forbidden_fat_lacks_sixty, lacks_sixty_against_forbidden_fat).
+legal_category(case_spreading_item_on_known_roast_place_with_sixty, spreading_forbidden_item).
+legal_category(case_spreading_item_on_known_roast_place_with_sixty, known_contact_place).
+legal_category(case_spreading_item_on_known_roast_place_with_sixty, roasted_piece).
+legal_category(case_spreading_item_on_known_roast_place_with_sixty, has_sixty_against_forbidden_item).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_fatty_kid_with_forbidden_fat_lacks_sixty, taste_spreads_through_roast, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
+expected_normative(mechaber, case_fatty_kid_with_forbidden_fat_lacks_sixty, prohibited_entirely, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
+expected_normative(mechaber, case_spreading_item_on_known_roast_place_with_sixty, netilah_required, claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

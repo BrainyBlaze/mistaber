@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_5.
+
+item(case_certain_lean_status_lacks_sixty).
+item(case_uncertain_fat_status_lacks_sixty).
+legal_category(case_certain_lean_status_lacks_sixty, lean_kid).
+legal_category(case_certain_lean_status_lacks_sixty, roasted_with_forbidden_fat).
+legal_category(case_certain_lean_status_lacks_sixty, lacks_sixty_against_forbidden_fat).
+legal_category(case_uncertain_fat_status_lacks_sixty, uncertain_fat_status).
+legal_category(case_uncertain_fat_status_lacks_sixty, fatty_relevant_issur).
+legal_category(case_uncertain_fat_status_lacks_sixty, lacks_sixty_against_forbidden_item).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_certain_lean_status_lacks_sixty, netilah_required, claim_yd_105_5_lean_kid_less_than_sixty_netilah).
+expected_normative(rema, case_uncertain_fat_status_lacks_sixty, prohibited_entirely, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
+expected_conflict(claim_yd_105_5_lean_kid_less_than_sixty_netilah, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah, fat_status_expertise_stringency).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not actual_conflict(ClaimA, ClaimB, Topic).
+
+unexpected_conflict(ClaimA, ClaimB, Topic) :-
+  actual_conflict(ClaimA, ClaimB, Topic),
+  not expected_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+:- unexpected_conflict(ClaimA, ClaimB, Topic).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Topic).

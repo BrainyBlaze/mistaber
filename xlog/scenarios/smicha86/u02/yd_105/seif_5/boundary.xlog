@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_5.
+
+item(case_dry_cooked_without_gravy).
+item(case_baked_without_gravy).
+item(case_custom_uncertain_with_sixty).
+legal_category(case_dry_cooked_without_gravy, cooked_without_gravy).
+legal_category(case_baked_without_gravy, baked).
+legal_category(case_custom_uncertain_with_sixty, uncertain_fat_status).
+legal_category(case_custom_uncertain_with_sixty, fatty_relevant_issur).
+legal_category(case_custom_uncertain_with_sixty, has_sixty_against_forbidden_item).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_dry_cooked_without_gravy, treated_as_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast).
+expected_normative(rema, case_baked_without_gravy, treated_as_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast).
+expected_normative(rema, case_custom_uncertain_with_sixty, netilah_required, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

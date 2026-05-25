@@ -1,0 +1,36 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                    | c2                                                                                                                                                                         |
++-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all  | A forbidden item soaked with permitted food for twenty-four hours in cold liquid is called kavush, is treated like cooked, and the whole mixture is forbidden.             |
+| claim_yd_105_1_less_than_24h_rinsing_sufficient       | If the cold soaking lasted less than twenty-four hours, rinsing is sufficient.                                                                                             |
+| claim_yd_105_1_rema_outside_brine_forbidden_by_spread | Rema rules that wherever kavush is treated like cooked, even the part outside the pickling liquid is forbidden because the submerged pickling spreads upward like cooking. |
+| claim_yd_105_1_outside_brine_lenient_view             | Rema records that some authorities are lenient regarding the part outside the pickling liquid.                                                                             |
+| claim_yd_105_1_uncertain_kavush_forbidden             | Rema rules that doubtful kavush is forbidden.                                                                                                                              |
+| claim_yd_105_1_meat_milk_uncertain_kavush_lenient     | Rema rules that doubtful kavush of meat with milk is treated leniently because the Torah prohibition applies only to actual cooking.                                       |
+| claim_yd_105_1_brine_vinegar_boiling_time_like_cooked | If the item was soaked in brine or vinegar long enough that it would boil and begin cooking on the fire, it is treated like cooked.                                        |
+| claim_yd_105_1_brine_vinegar_short_time_peel_only     | If brine or vinegar soaking lasted less than that boiling threshold, only a peel thickness is forbidden.                                                                   |
++-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++--------------------------------------------------+-------------------------------------------------------+
+| c0                                               | c1                                                    |
++--------------------------------------------------+-------------------------------------------------------+
+| rule_yd_105_1_24h_cold_soak_cooked_status        | claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all  |
+| rule_yd_105_1_24h_cold_soak_prohibits_all        | claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all  |
+| rule_yd_105_1_less_than_24h_rinsing              | claim_yd_105_1_less_than_24h_rinsing_sufficient       |
+| rule_yd_105_1_outside_brine_forbidden            | claim_yd_105_1_rema_outside_brine_forbidden_by_spread |
+| rule_yd_105_1_outside_brine_lenient              | claim_yd_105_1_outside_brine_lenient_view             |
+| rule_yd_105_1_uncertain_kavush_forbidden         | claim_yd_105_1_uncertain_kavush_forbidden             |
+| rule_yd_105_1_meat_milk_uncertain_kavush_lenient | claim_yd_105_1_meat_milk_uncertain_kavush_lenient     |
+| rule_yd_105_1_brine_vinegar_cooked_status        | claim_yd_105_1_brine_vinegar_boiling_time_like_cooked |
+| rule_yd_105_1_brine_vinegar_prohibits_all        | claim_yd_105_1_brine_vinegar_boiling_time_like_cooked |
+| rule_yd_105_1_brine_vinegar_short_peel           | claim_yd_105_1_brine_vinegar_short_time_peel_only     |
++--------------------------------------------------+-------------------------------------------------------+
+
+[stderr]
+{"total_ms":10422,"strata":[{"stratum":0,"rules":92,"recursive":false,"iterations":1,"duration_ms":10104,"ops":[{"op":"filter","calls":39,"duration_ms":11},{"op":"join","calls":26,"duration_ms":6},{"op":"project","calls":13,"duration_ms":3},{"op":"union","calls":92,"duration_ms":10020},{"op":"scan","calls":118,"duration_ms":58}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":317,"ops":[{"op":"diff","calls":4,"duration_ms":307},{"op":"join","calls":4,"duration_ms":1},{"op":"union","calls":8,"duration_ms":1},{"op":"project","calls":8,"duration_ms":3},{"op":"scan","calls":16,"duration_ms":5}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":18}
+Symbols: 56 interned (3808 bytes)

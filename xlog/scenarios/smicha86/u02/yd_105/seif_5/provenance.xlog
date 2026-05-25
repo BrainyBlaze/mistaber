@@ -1,0 +1,61 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_5.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_105_5_lean_roast_netilah_only).
+expected_claim(claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
+expected_claim(claim_yd_105_5_lean_kid_less_than_sixty_netilah).
+expected_claim(claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all).
+expected_claim(claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah).
+expected_claim(claim_yd_105_5_dry_cooked_or_baked_like_roast).
+expected_claim(claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
+expected_claim(claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_105_5, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_105_5_lean_roast_netilah, claim_yd_105_5_lean_roast_netilah_only).
+expected_support(rule_yd_105_5_fatty_kid_spreads, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
+expected_support(rule_yd_105_5_fatty_kid_forbids_all, claim_yd_105_5_fatty_kid_no_sixty_forbidden_all).
+expected_support(rule_yd_105_5_lean_kid_netilah, claim_yd_105_5_lean_kid_less_than_sixty_netilah).
+expected_support(rule_yd_105_5_lean_issur_fatty_permitted_spreads, claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all).
+expected_support(rule_yd_105_5_known_place_netilah, claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah).
+expected_support(rule_yd_105_5_dry_cooked_like_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast).
+expected_support(rule_yd_105_5_baked_like_roast, claim_yd_105_5_dry_cooked_or_baked_like_roast).
+expected_support(rule_yd_105_5_uncertain_lacks_sixty_forbids_all, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
+expected_support(rule_yd_105_5_uncertain_with_sixty_netilah, claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah).
+expected_support(rule_yd_105_5_certainly_lean_nonfat_netilah, claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_105_5, Text).
+?- supports_claim(Rule, Claim).
