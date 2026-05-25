@@ -2,7 +2,7 @@
 
 - Slice id: `smicha86_u01_s87_seif_1`
 - Branch: `codex/xlog-goal-bundle`
-- Commit for review: `latest`
+- Commit for review: `latest branch revision`
 - Lifecycle state: `awaiting_human`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u01/yd_87/seif_1/evidence-manifest.yaml`
