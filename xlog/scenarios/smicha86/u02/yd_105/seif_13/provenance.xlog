@@ -1,0 +1,49 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_13.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted).
+expected_claim(claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption).
+expected_claim(claim_yd_105_13_lchatchila_stringency_praiseworthy).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_105_13, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_105_13_meat_bowl_salt_spice_to_milk_permitted, claim_yd_105_13_salt_spice_meat_bowl_to_milk_permitted).
+expected_support(rule_yd_105_13_dry_food_clean_issur_vessel_permitted, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption).
+expected_support(rule_yd_105_13_dry_food_does_not_absorb_from_vessel, claim_yd_105_13_dry_food_clean_issur_vessel_no_absorption).
+expected_support(rule_yd_105_13_lchatchila_stringency_praiseworthy, claim_yd_105_13_lchatchila_stringency_praiseworthy).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_105_13, Text).
+?- supports_claim(Rule, Claim).
