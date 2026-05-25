@@ -1,0 +1,37 @@
+slice_id: smicha86_u02_s105_seif_11
+generated_at: '2026-05-25T21:17:30Z'
+claims:
+  - id: claim_yd_105_11_lower_salted_fatty_issur_requires_sixty
+    source_ref: ref_yd_105_11
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:11"
+    source_span: "Segment 11, salted fatty issur below and bland heter above"
+    normalized_claim: "When the salted fatty issur is below and the bland heter is above, the lower item dominates and the heter is forbidden unless it has sixty to nullify the issur."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded for lower-salted-issur position with a lacks-sixty boundary."
+    rules:
+      - rule_yd_105_11_lower_issur_dominates
+      - rule_yd_105_11_lower_issur_requires_sixty
+      - rule_yd_105_11_lower_issur_lacks_sixty_forbidden
+  - id: claim_yd_105_11_upper_salted_issur_requires_kelipah
+    source_ref: ref_yd_105_11
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:11"
+    source_span: "Segment 11, bland heter below and salted issur above"
+    normalized_claim: "When the bland heter is below and the salted issur is above, Mechaber requires only a kelipah."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as the Mechaber upper-position boundary."
+    rules:
+      - rule_yd_105_11_upper_issur_kelipah
+  - id: claim_yd_105_11_rema_no_position_distinction_salting
+    source_ref: ref_yd_105_11
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:11"
+    source_span: "Segment 11, Rema position distinction gloss"
+    normalized_claim: "Rema records the accepted custom that in salting there is no distinction whether the issur is above or below."
+    claim_role: authority_custom
+    certainty: direct
+    notes: "Encoded as a Rema conflict with the Mechaber upper-position kelipah boundary."
+    rules:
+      - rule_yd_105_11_rema_no_position_distinction
+      - rule_yd_105_11_rema_upper_issur_requires_sixty
+open_questions: []

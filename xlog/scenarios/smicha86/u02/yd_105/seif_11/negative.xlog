@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_11.
+
+item(case_upper_fatty_issur_salted_lacks_sixty).
+legal_category(case_upper_fatty_issur_salted_lacks_sixty, issur_salted).
+legal_category(case_upper_fatty_issur_salted_lacks_sixty, fatty_issur).
+legal_category(case_upper_fatty_issur_salted_lacks_sixty, heter_bland).
+legal_category(case_upper_fatty_issur_salted_lacks_sixty, issur_upper).
+legal_category(case_upper_fatty_issur_salted_lacks_sixty, heter_lower).
+legal_category(case_upper_fatty_issur_salted_lacks_sixty, lacks_sixty_against_fatty_issur).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_mechaber_sixty(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_upper_fatty_issur_salted_lacks_sixty, kelipah_required, claim_yd_105_11_upper_salted_issur_requires_kelipah).
+expected_normative(rema, case_upper_fatty_issur_salted_lacks_sixty, no_position_distinction_in_salting, claim_yd_105_11_rema_no_position_distinction_salting).
+expected_normative(rema, case_upper_fatty_issur_salted_lacks_sixty, requires_sixty_against_fatty_issur, claim_yd_105_11_rema_no_position_distinction_salting).
+expected_normative(rema, case_upper_fatty_issur_salted_lacks_sixty, accepted_custom, claim_yd_105_11_rema_no_position_distinction_salting).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_mechaber_sixty(Item, Outcome, Claim) :-
+  actual_normative(mechaber, Item, Outcome, Claim),
+  Outcome = requires_sixty_against_fatty_issur.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_mechaber_sixty(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

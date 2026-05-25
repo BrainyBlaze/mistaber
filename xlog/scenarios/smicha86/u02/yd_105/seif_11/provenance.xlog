@@ -1,0 +1,51 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_11.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
+expected_claim(claim_yd_105_11_upper_salted_issur_requires_kelipah).
+expected_claim(claim_yd_105_11_rema_no_position_distinction_salting).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_105_11, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_105_11_lower_issur_dominates, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
+expected_support(rule_yd_105_11_lower_issur_requires_sixty, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
+expected_support(rule_yd_105_11_lower_issur_lacks_sixty_forbidden, claim_yd_105_11_lower_salted_fatty_issur_requires_sixty).
+expected_support(rule_yd_105_11_upper_issur_kelipah, claim_yd_105_11_upper_salted_issur_requires_kelipah).
+expected_support(rule_yd_105_11_rema_no_position_distinction, claim_yd_105_11_rema_no_position_distinction_salting).
+expected_support(rule_yd_105_11_rema_upper_issur_requires_sixty, claim_yd_105_11_rema_no_position_distinction_salting).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_105_11, Text).
+?- supports_claim(Rule, Claim).
