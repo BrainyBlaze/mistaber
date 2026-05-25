@@ -1,0 +1,54 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_8.
+
+item(case_mechaber_kidney_roasted_with_fat_membrane).
+item(case_rema_kidney_roasted_with_fat_custom).
+legal_category(case_mechaber_kidney_roasted_with_fat_membrane, kidney_roasted_with_its_fat).
+legal_category(case_mechaber_kidney_roasted_with_fat_membrane, membrane_separates).
+legal_category(case_rema_kidney_roasted_with_fat_custom, kidney_roasted_with_its_fat).
+legal_category(case_rema_kidney_roasted_with_fat_custom, custom_follows_forbidding_authorities).
+legal_category(case_rema_kidney_roasted_with_fat_custom, forbidden_fat_roasted_with_meat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_mechaber_kidney_roasted_with_fat_membrane, kelipah_required, claim_yd_105_8_mechaber_kidney_roasted_with_fat_kelipah).
+expected_normative(mechaber, case_mechaber_kidney_roasted_with_fat_membrane, membrane_blocks_spread, claim_yd_105_8_mechaber_kidney_roasted_with_fat_kelipah).
+expected_normative(rema, case_rema_kidney_roasted_with_fat_custom, kidney_forbidden_by_custom, claim_yd_105_8_rema_custom_forbids_kidney_roasted_with_fat).
+expected_normative(rema, case_rema_kidney_roasted_with_fat_custom, treated_as_forbidden_fat_roasted_with_meat, claim_yd_105_8_rema_custom_forbids_kidney_roasted_with_fat).
+expected_conflict(claim_yd_105_8_mechaber_kidney_roasted_with_fat_kelipah, claim_yd_105_8_rema_custom_forbids_kidney_roasted_with_fat, kidney_roasted_with_fat_custom).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not actual_conflict(ClaimA, ClaimB, Topic).
+
+unexpected_conflict(ClaimA, ClaimB, Topic) :-
+  actual_conflict(ClaimA, ClaimB, Topic),
+  not expected_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+:- unexpected_conflict(ClaimA, ClaimB, Topic).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Topic).

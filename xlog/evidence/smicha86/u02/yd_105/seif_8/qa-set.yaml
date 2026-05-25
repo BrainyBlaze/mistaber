@@ -1,0 +1,58 @@
+slice_id: smicha86_u02_s105_seif_8
+generated_at: '2026-05-25T20:23:05Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_8/positive.xlog
+    purpose: "Rema's accepted custom forbids a kidney roasted with its fat and treats it like forbidden fat roasted with meat."
+    source_claims:
+      - claim_yd_105_8_rema_custom_forbids_kidney_roasted_with_fat
+    expected_outputs:
+      - "normative_outcome(rema, case_rema_kidney_roasted_with_fat_custom, kidney_forbidden_by_custom, claim_yd_105_8_rema_custom_forbids_kidney_roasted_with_fat)"
+      - "normative_outcome(rema, case_rema_kidney_roasted_with_fat_custom, treated_as_forbidden_fat_roasted_with_meat, claim_yd_105_8_rema_custom_forbids_kidney_roasted_with_fat)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_8/negative.xlog
+    purpose: "Mechaber's membrane rule limits the roasted kidney case to kelipah and does not emit the Rema custom-forbidden outcome in that case."
+    source_claims:
+      - claim_yd_105_8_mechaber_kidney_roasted_with_fat_kelipah
+    expected_outputs:
+      - "normative_outcome(mechaber, case_mechaber_kidney_roasted_with_fat_membrane, kelipah_required, claim_yd_105_8_mechaber_kidney_roasted_with_fat_kelipah)"
+      - "normative_outcome(mechaber, case_mechaber_kidney_roasted_with_fat_membrane, membrane_blocks_spread, claim_yd_105_8_mechaber_kidney_roasted_with_fat_kelipah)"
+      - "no kidney_forbidden_by_custom outcome for this Mechaber case"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_8/boundary.xlog
+    purpose: "Cooking the kidney with its fat changes the case to neveilah and a whole-kidney sixty requirement, and the diaphragm membrane follows that cooked-case law."
+    source_claims:
+      - claim_yd_105_8_cooked_kidney_becomes_neveilah_requires_sixty
+      - claim_yd_105_8_diaphragm_membrane_same_law
+    expected_outputs:
+      - "normative_outcome(rema, case_rema_kidney_cooked_with_fat, kidney_becomes_neveilah, claim_yd_105_8_cooked_kidney_becomes_neveilah_requires_sixty)"
+      - "normative_outcome(rema, case_rema_kidney_cooked_with_fat, requires_sixty_against_whole_kidney, claim_yd_105_8_cooked_kidney_becomes_neveilah_requires_sixty)"
+      - "normative_outcome(rema, case_rema_diaphragm_cooked_with_membrane, diaphragm_membrane_follows_kidney_rule, claim_yd_105_8_diaphragm_membrane_same_law)"
+      - "normative_outcome(rema, case_rema_diaphragm_cooked_with_membrane, requires_sixty_against_whole_diaphragm, claim_yd_105_8_diaphragm_membrane_same_law)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_8/conflict.xlog
+    purpose: "The Mechaber kelipah rule and Rema accepted custom are represented as a conflict for the roasted kidney-with-fat topic."
+    source_claims:
+      - claim_yd_105_8_mechaber_kidney_roasted_with_fat_kelipah
+      - claim_yd_105_8_rema_custom_forbids_kidney_roasted_with_fat
+    expected_outputs:
+      - "normative_outcome(mechaber, case_mechaber_kidney_roasted_with_fat_membrane, kelipah_required, claim_yd_105_8_mechaber_kidney_roasted_with_fat_kelipah)"
+      - "normative_outcome(mechaber, case_mechaber_kidney_roasted_with_fat_membrane, membrane_blocks_spread, claim_yd_105_8_mechaber_kidney_roasted_with_fat_kelipah)"
+      - "normative_outcome(rema, case_rema_kidney_roasted_with_fat_custom, kidney_forbidden_by_custom, claim_yd_105_8_rema_custom_forbids_kidney_roasted_with_fat)"
+      - "normative_outcome(rema, case_rema_kidney_roasted_with_fat_custom, treated_as_forbidden_fat_roasted_with_meat, claim_yd_105_8_rema_custom_forbids_kidney_roasted_with_fat)"
+      - "conflict(claim_yd_105_8_mechaber_kidney_roasted_with_fat_kelipah, claim_yd_105_8_rema_custom_forbids_kidney_roasted_with_fat, kidney_roasted_with_fat_custom)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_8/provenance.xlog
+    purpose: "Source claims and support facts are queryable."
+    source_claims:
+      - claim_yd_105_8_mechaber_kidney_roasted_with_fat_kelipah
+      - claim_yd_105_8_rema_custom_forbids_kidney_roasted_with_fat
+      - claim_yd_105_8_cooked_kidney_becomes_neveilah_requires_sixty
+      - claim_yd_105_8_diaphragm_membrane_same_law
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_105_8, _)"
+      - "supports_claim(<rule>, <claim>)"

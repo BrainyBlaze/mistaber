@@ -1,0 +1,33 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_8.
+
+item(case_rema_kidney_cooked_with_fat).
+item(case_rema_diaphragm_cooked_with_membrane).
+legal_category(case_rema_kidney_cooked_with_fat, kidney_cooked_with_its_fat).
+legal_category(case_rema_kidney_cooked_with_fat, custom_follows_forbidding_authorities).
+legal_category(case_rema_diaphragm_cooked_with_membrane, diaphragm_cooked_with_membrane).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_rema_kidney_cooked_with_fat, kidney_becomes_neveilah, claim_yd_105_8_cooked_kidney_becomes_neveilah_requires_sixty).
+expected_normative(rema, case_rema_kidney_cooked_with_fat, requires_sixty_against_whole_kidney, claim_yd_105_8_cooked_kidney_becomes_neveilah_requires_sixty).
+expected_normative(rema, case_rema_diaphragm_cooked_with_membrane, diaphragm_membrane_follows_kidney_rule, claim_yd_105_8_diaphragm_membrane_same_law).
+expected_normative(rema, case_rema_diaphragm_cooked_with_membrane, requires_sixty_against_whole_diaphragm, claim_yd_105_8_diaphragm_membrane_same_law).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
