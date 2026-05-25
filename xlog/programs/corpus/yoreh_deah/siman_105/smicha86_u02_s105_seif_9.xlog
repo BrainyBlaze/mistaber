@@ -1,0 +1,144 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_105_9, "Shulchan Arukh, Yoreh De'ah 105:9").
+
+source_claim(claim_yd_105_9_meliah_like_hot_kelipah, ref_yd_105_9, "Food salted to the point that it is not eaten because of its salt is treated as hot and expels enough to forbid a kelipah.").
+source_claim(claim_yd_105_9_actual_chelev_requires_sixty, ref_yd_105_9, "If the salted prohibition is actual chelev, the meat requires sixty against the chelev to nullify it.").
+source_claim(claim_yd_105_9_other_pieces_require_individual_sixty, ref_yd_105_9, "For other pieces salted together, each piece must independently have sixty against the chelev; pieces do not combine because chelev does not spread from piece to piece without gravy.").
+source_claim(claim_yd_105_9_touch_uncertainty_rules, ref_yd_105_9, "If it is unknown whether the chelev touched all pieces, all are forbidden; if it is known that only one piece was touched but not which, all are permitted by majority, even notable pieces.").
+source_claim(claim_yd_105_9_rema_all_meliah_sixty_custom, ref_yd_105_9, "Rema records the custom to measure all salting with sixty like cooking because we are not expert in fatty versus lean status; with total sixty against the attached piece all other pieces are permitted, but without sixty all are forbidden.").
+source_claim(claim_yd_105_9_rema_nonfat_issur_kelipah_exception, ref_yd_105_9, "Rema limits the salting-sixty custom to prohibitions with fattiness relevance; for a prohibition with no fattiness such as chametz on Pesach, salting forbids only a kelipah.").
+
+supports_claim(rule_yd_105_9_meliah_like_hot, claim_yd_105_9_meliah_like_hot_kelipah).
+supports_claim(rule_yd_105_9_meliah_kelipah, claim_yd_105_9_meliah_like_hot_kelipah).
+supports_claim(rule_yd_105_9_actual_chelev_sixty, claim_yd_105_9_actual_chelev_requires_sixty).
+supports_claim(rule_yd_105_9_actual_chelev_without_sixty_forbidden, claim_yd_105_9_actual_chelev_requires_sixty).
+supports_claim(rule_yd_105_9_other_piece_individual_sixty, claim_yd_105_9_other_pieces_require_individual_sixty).
+supports_claim(rule_yd_105_9_no_combining_without_gravy, claim_yd_105_9_other_pieces_require_individual_sixty).
+supports_claim(rule_yd_105_9_unknown_if_all_touched_forbidden, claim_yd_105_9_touch_uncertainty_rules).
+supports_claim(rule_yd_105_9_known_one_touched_majority_permits, claim_yd_105_9_touch_uncertainty_rules).
+supports_claim(rule_yd_105_9_rema_sixty_like_cooking, claim_yd_105_9_rema_all_meliah_sixty_custom).
+supports_claim(rule_yd_105_9_rema_total_sixty_permits_others, claim_yd_105_9_rema_all_meliah_sixty_custom).
+supports_claim(rule_yd_105_9_rema_no_sixty_forbids_all, claim_yd_105_9_rema_all_meliah_sixty_custom).
+supports_claim(rule_yd_105_9_rema_nonfat_kelipah, claim_yd_105_9_rema_nonfat_issur_kelipah_exception).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_105_9_meliah_like_hot_kelipah).
+holds_in(mechaber, mechaber, claim_yd_105_9_actual_chelev_requires_sixty).
+holds_in(mechaber, mechaber, claim_yd_105_9_other_pieces_require_individual_sixty).
+holds_in(mechaber, mechaber, claim_yd_105_9_touch_uncertainty_rules).
+holds_in(rema, rema, claim_yd_105_9_rema_all_meliah_sixty_custom).
+holds_in(rema, rema, claim_yd_105_9_rema_nonfat_issur_kelipah_exception).
+
+condition(claim_yd_105_9_meliah_like_hot_kelipah, salted_inedible_due_salt).
+condition(claim_yd_105_9_meliah_like_hot_kelipah, issur_contact).
+condition(claim_yd_105_9_actual_chelev_requires_sixty, salted_with_meat).
+condition(claim_yd_105_9_actual_chelev_requires_sixty, actual_chelev).
+condition(claim_yd_105_9_actual_chelev_requires_sixty, lacks_sixty_against_chelev).
+condition(claim_yd_105_9_other_pieces_require_individual_sixty, other_piece_salted_together).
+condition(claim_yd_105_9_other_pieces_require_individual_sixty, other_pieces_salted_together).
+condition(claim_yd_105_9_other_pieces_require_individual_sixty, lacks_individual_sixty_against_chelev).
+condition(claim_yd_105_9_other_pieces_require_individual_sixty, combined_sixty_only).
+condition(claim_yd_105_9_other_pieces_require_individual_sixty, no_gravy).
+condition(claim_yd_105_9_touch_uncertainty_rules, touch_unknown_if_all_pieces).
+condition(claim_yd_105_9_touch_uncertainty_rules, known_only_one_piece_touched).
+condition(claim_yd_105_9_touch_uncertainty_rules, unknown_which_piece).
+condition(claim_yd_105_9_rema_all_meliah_sixty_custom, salting_custom_sixty_like_cooking).
+condition(claim_yd_105_9_rema_all_meliah_sixty_custom, total_sixty_against_attached_piece).
+condition(claim_yd_105_9_rema_all_meliah_sixty_custom, attached_piece_with_issur).
+condition(claim_yd_105_9_rema_all_meliah_sixty_custom, lacks_total_sixty).
+condition(claim_yd_105_9_rema_nonfat_issur_kelipah_exception, salting_contact).
+condition(claim_yd_105_9_rema_nonfat_issur_kelipah_exception, nonfat_issur).
+condition(claim_yd_105_9_rema_nonfat_issur_kelipah_exception, chametz_on_pesach).
+
+exception_to(claim_yd_105_9_rema_nonfat_issur_kelipah_exception, claim_yd_105_9_rema_all_meliah_sixty_custom).
+conflict(claim_yd_105_9_other_pieces_require_individual_sixty, claim_yd_105_9_rema_all_meliah_sixty_custom, salting_sixty_aggregation_custom).
+
+normative_outcome(mechaber, Case, treated_as_hot, claim_yd_105_9_meliah_like_hot_kelipah) :-
+  legal_category(Case, salted_inedible_due_salt),
+  legal_category(Case, issur_contact).
+
+normative_outcome(mechaber, Case, kelipah_required, claim_yd_105_9_meliah_like_hot_kelipah) :-
+  legal_category(Case, salted_inedible_due_salt),
+  legal_category(Case, issur_contact).
+
+normative_outcome(mechaber, Case, requires_sixty_against_chelev, claim_yd_105_9_actual_chelev_requires_sixty) :-
+  legal_category(Case, salted_with_meat),
+  legal_category(Case, actual_chelev).
+
+normative_outcome(mechaber, Case, forbidden_without_sixty, claim_yd_105_9_actual_chelev_requires_sixty) :-
+  legal_category(Case, salted_with_meat),
+  legal_category(Case, actual_chelev),
+  legal_category(Case, lacks_sixty_against_chelev).
+
+normative_outcome(mechaber, Case, prohibited_without_individual_sixty, claim_yd_105_9_other_pieces_require_individual_sixty) :-
+  legal_category(Case, other_piece_salted_together),
+  legal_category(Case, lacks_individual_sixty_against_chelev).
+
+normative_outcome(mechaber, Case, cannot_join_pieces_for_sixty, claim_yd_105_9_other_pieces_require_individual_sixty) :-
+  legal_category(Case, other_pieces_salted_together),
+  legal_category(Case, combined_sixty_only),
+  legal_category(Case, no_gravy).
+
+normative_outcome(mechaber, Case, prohibited_without_individual_sixty, claim_yd_105_9_other_pieces_require_individual_sixty) :-
+  legal_category(Case, other_pieces_salted_together),
+  legal_category(Case, combined_sixty_only),
+  legal_category(Case, no_gravy).
+
+normative_outcome(mechaber, Case, all_pieces_forbidden_due_touch_uncertainty, claim_yd_105_9_touch_uncertainty_rules) :-
+  legal_category(Case, touch_unknown_if_all_pieces).
+
+normative_outcome(mechaber, Case, all_pieces_permitted_by_majority, claim_yd_105_9_touch_uncertainty_rules) :-
+  legal_category(Case, known_only_one_piece_touched),
+  legal_category(Case, unknown_which_piece).
+
+normative_outcome(rema, Case, requires_sixty_like_cooking, claim_yd_105_9_rema_all_meliah_sixty_custom) :-
+  legal_category(Case, salting_custom_sixty_like_cooking).
+
+normative_outcome(rema, Case, all_pieces_permitted_except_attached_piece, claim_yd_105_9_rema_all_meliah_sixty_custom) :-
+  legal_category(Case, salting_custom_sixty_like_cooking),
+  legal_category(Case, total_sixty_against_attached_piece).
+
+normative_outcome(rema, Case, touched_piece_requires_kelipah, claim_yd_105_9_rema_all_meliah_sixty_custom) :-
+  legal_category(Case, salting_custom_sixty_like_cooking),
+  legal_category(Case, total_sixty_against_attached_piece),
+  legal_category(Case, attached_piece_with_issur).
+
+normative_outcome(rema, Case, all_pieces_forbidden_without_total_sixty, claim_yd_105_9_rema_all_meliah_sixty_custom) :-
+  legal_category(Case, salting_custom_sixty_like_cooking),
+  legal_category(Case, lacks_total_sixty).
+
+normative_outcome(rema, Case, kelipah_only, claim_yd_105_9_rema_nonfat_issur_kelipah_exception) :-
+  legal_category(Case, salting_contact),
+  legal_category(Case, nonfat_issur),
+  legal_category(Case, chametz_on_pesach).

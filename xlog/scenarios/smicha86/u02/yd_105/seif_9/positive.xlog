@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_9.
+
+item(case_salted_inedible_due_salt_nonfat_contact).
+item(case_actual_chelev_salted_with_meat_lacks_sixty).
+legal_category(case_salted_inedible_due_salt_nonfat_contact, salted_inedible_due_salt).
+legal_category(case_salted_inedible_due_salt_nonfat_contact, issur_contact).
+legal_category(case_actual_chelev_salted_with_meat_lacks_sixty, salted_with_meat).
+legal_category(case_actual_chelev_salted_with_meat_lacks_sixty, actual_chelev).
+legal_category(case_actual_chelev_salted_with_meat_lacks_sixty, lacks_sixty_against_chelev).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_salted_inedible_due_salt_nonfat_contact, treated_as_hot, claim_yd_105_9_meliah_like_hot_kelipah).
+expected_normative(mechaber, case_salted_inedible_due_salt_nonfat_contact, kelipah_required, claim_yd_105_9_meliah_like_hot_kelipah).
+expected_normative(mechaber, case_actual_chelev_salted_with_meat_lacks_sixty, requires_sixty_against_chelev, claim_yd_105_9_actual_chelev_requires_sixty).
+expected_normative(mechaber, case_actual_chelev_salted_with_meat_lacks_sixty, forbidden_without_sixty, claim_yd_105_9_actual_chelev_requires_sixty).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

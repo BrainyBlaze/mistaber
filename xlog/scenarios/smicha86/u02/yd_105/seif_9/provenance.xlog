@@ -1,0 +1,60 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_9.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_105_9_meliah_like_hot_kelipah).
+expected_claim(claim_yd_105_9_actual_chelev_requires_sixty).
+expected_claim(claim_yd_105_9_other_pieces_require_individual_sixty).
+expected_claim(claim_yd_105_9_touch_uncertainty_rules).
+expected_claim(claim_yd_105_9_rema_all_meliah_sixty_custom).
+expected_claim(claim_yd_105_9_rema_nonfat_issur_kelipah_exception).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_105_9, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_105_9_meliah_like_hot, claim_yd_105_9_meliah_like_hot_kelipah).
+expected_support(rule_yd_105_9_meliah_kelipah, claim_yd_105_9_meliah_like_hot_kelipah).
+expected_support(rule_yd_105_9_actual_chelev_sixty, claim_yd_105_9_actual_chelev_requires_sixty).
+expected_support(rule_yd_105_9_actual_chelev_without_sixty_forbidden, claim_yd_105_9_actual_chelev_requires_sixty).
+expected_support(rule_yd_105_9_other_piece_individual_sixty, claim_yd_105_9_other_pieces_require_individual_sixty).
+expected_support(rule_yd_105_9_no_combining_without_gravy, claim_yd_105_9_other_pieces_require_individual_sixty).
+expected_support(rule_yd_105_9_unknown_if_all_touched_forbidden, claim_yd_105_9_touch_uncertainty_rules).
+expected_support(rule_yd_105_9_known_one_touched_majority_permits, claim_yd_105_9_touch_uncertainty_rules).
+expected_support(rule_yd_105_9_rema_sixty_like_cooking, claim_yd_105_9_rema_all_meliah_sixty_custom).
+expected_support(rule_yd_105_9_rema_total_sixty_permits_others, claim_yd_105_9_rema_all_meliah_sixty_custom).
+expected_support(rule_yd_105_9_rema_no_sixty_forbids_all, claim_yd_105_9_rema_all_meliah_sixty_custom).
+expected_support(rule_yd_105_9_rema_nonfat_kelipah, claim_yd_105_9_rema_nonfat_issur_kelipah_exception).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_105_9, Text).
+?- supports_claim(Rule, Claim).

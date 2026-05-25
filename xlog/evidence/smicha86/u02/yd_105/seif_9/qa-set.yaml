@@ -1,0 +1,64 @@
+slice_id: smicha86_u02_s105_seif_9
+generated_at: '2026-05-25T20:36:17Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_9/positive.xlog
+    purpose: "Salted food inedible because of salt is treated as hot and requires kelipah, while actual chelev requires sixty."
+    source_claims:
+      - claim_yd_105_9_meliah_like_hot_kelipah
+      - claim_yd_105_9_actual_chelev_requires_sixty
+    expected_outputs:
+      - "normative_outcome(mechaber, case_salted_inedible_due_salt_nonfat_contact, treated_as_hot, claim_yd_105_9_meliah_like_hot_kelipah)"
+      - "normative_outcome(mechaber, case_salted_inedible_due_salt_nonfat_contact, kelipah_required, claim_yd_105_9_meliah_like_hot_kelipah)"
+      - "normative_outcome(mechaber, case_actual_chelev_salted_with_meat_lacks_sixty, requires_sixty_against_chelev, claim_yd_105_9_actual_chelev_requires_sixty)"
+      - "normative_outcome(mechaber, case_actual_chelev_salted_with_meat_lacks_sixty, forbidden_without_sixty, claim_yd_105_9_actual_chelev_requires_sixty)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_9/negative.xlog
+    purpose: "Rema's non-fatty issur exception keeps the chametz-on-Pesach salting case to kelipah and blocks the salting-sixty custom outcome."
+    source_claims:
+      - claim_yd_105_9_rema_nonfat_issur_kelipah_exception
+    expected_outputs:
+      - "normative_outcome(rema, case_nonfat_chametz_salted_on_pesach, kelipah_only, claim_yd_105_9_rema_nonfat_issur_kelipah_exception)"
+      - "no requires_sixty_like_cooking outcome for this non-fatty issur case"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_9/boundary.xlog
+    purpose: "Other salted pieces require individual sixty and touch uncertainty changes the ruling."
+    source_claims:
+      - claim_yd_105_9_other_pieces_require_individual_sixty
+      - claim_yd_105_9_touch_uncertainty_rules
+    expected_outputs:
+      - "normative_outcome(mechaber, case_other_piece_lacks_individual_sixty, prohibited_without_individual_sixty, claim_yd_105_9_other_pieces_require_individual_sixty)"
+      - "normative_outcome(mechaber, case_other_pieces_combined_sixty_without_individual, cannot_join_pieces_for_sixty, claim_yd_105_9_other_pieces_require_individual_sixty)"
+      - "normative_outcome(mechaber, case_other_pieces_combined_sixty_without_individual, prohibited_without_individual_sixty, claim_yd_105_9_other_pieces_require_individual_sixty)"
+      - "normative_outcome(mechaber, case_unknown_if_chelev_touched_all, all_pieces_forbidden_due_touch_uncertainty, claim_yd_105_9_touch_uncertainty_rules)"
+      - "normative_outcome(mechaber, case_known_one_touched_unknown_which_piece, all_pieces_permitted_by_majority, claim_yd_105_9_touch_uncertainty_rules)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_9/conflict.xlog
+    purpose: "Mechaber's individual-sixty/no-combination rule and Rema's total-sixty salting custom are represented as an aggregation conflict."
+    source_claims:
+      - claim_yd_105_9_other_pieces_require_individual_sixty
+      - claim_yd_105_9_rema_all_meliah_sixty_custom
+    expected_outputs:
+      - "normative_outcome(mechaber, case_mechaber_combined_sixty_without_individual, cannot_join_pieces_for_sixty, claim_yd_105_9_other_pieces_require_individual_sixty)"
+      - "normative_outcome(mechaber, case_mechaber_combined_sixty_without_individual, prohibited_without_individual_sixty, claim_yd_105_9_other_pieces_require_individual_sixty)"
+      - "normative_outcome(rema, case_rema_total_sixty_against_attached_piece, requires_sixty_like_cooking, claim_yd_105_9_rema_all_meliah_sixty_custom)"
+      - "normative_outcome(rema, case_rema_total_sixty_against_attached_piece, all_pieces_permitted_except_attached_piece, claim_yd_105_9_rema_all_meliah_sixty_custom)"
+      - "normative_outcome(rema, case_rema_total_sixty_against_attached_piece, touched_piece_requires_kelipah, claim_yd_105_9_rema_all_meliah_sixty_custom)"
+      - "conflict(claim_yd_105_9_other_pieces_require_individual_sixty, claim_yd_105_9_rema_all_meliah_sixty_custom, salting_sixty_aggregation_custom)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_9/provenance.xlog
+    purpose: "Source claims and support facts are queryable."
+    source_claims:
+      - claim_yd_105_9_meliah_like_hot_kelipah
+      - claim_yd_105_9_actual_chelev_requires_sixty
+      - claim_yd_105_9_other_pieces_require_individual_sixty
+      - claim_yd_105_9_touch_uncertainty_rules
+      - claim_yd_105_9_rema_all_meliah_sixty_custom
+      - claim_yd_105_9_rema_nonfat_issur_kelipah_exception
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_105_9, _)"
+      - "supports_claim(<rule>, <claim>)"

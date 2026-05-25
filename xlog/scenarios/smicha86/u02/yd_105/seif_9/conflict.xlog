@@ -1,0 +1,56 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_9.
+
+item(case_mechaber_combined_sixty_without_individual).
+item(case_rema_total_sixty_against_attached_piece).
+legal_category(case_mechaber_combined_sixty_without_individual, other_pieces_salted_together).
+legal_category(case_mechaber_combined_sixty_without_individual, combined_sixty_only).
+legal_category(case_mechaber_combined_sixty_without_individual, no_gravy).
+legal_category(case_rema_total_sixty_against_attached_piece, salting_custom_sixty_like_cooking).
+legal_category(case_rema_total_sixty_against_attached_piece, total_sixty_against_attached_piece).
+legal_category(case_rema_total_sixty_against_attached_piece, attached_piece_with_issur).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_mechaber_combined_sixty_without_individual, cannot_join_pieces_for_sixty, claim_yd_105_9_other_pieces_require_individual_sixty).
+expected_normative(mechaber, case_mechaber_combined_sixty_without_individual, prohibited_without_individual_sixty, claim_yd_105_9_other_pieces_require_individual_sixty).
+expected_normative(rema, case_rema_total_sixty_against_attached_piece, requires_sixty_like_cooking, claim_yd_105_9_rema_all_meliah_sixty_custom).
+expected_normative(rema, case_rema_total_sixty_against_attached_piece, all_pieces_permitted_except_attached_piece, claim_yd_105_9_rema_all_meliah_sixty_custom).
+expected_normative(rema, case_rema_total_sixty_against_attached_piece, touched_piece_requires_kelipah, claim_yd_105_9_rema_all_meliah_sixty_custom).
+expected_conflict(claim_yd_105_9_other_pieces_require_individual_sixty, claim_yd_105_9_rema_all_meliah_sixty_custom, salting_sixty_aggregation_custom).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not actual_conflict(ClaimA, ClaimB, Topic).
+
+unexpected_conflict(ClaimA, ClaimB, Topic) :-
+  actual_conflict(ClaimA, ClaimB, Topic),
+  not expected_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+:- unexpected_conflict(ClaimA, ClaimB, Topic).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Topic).

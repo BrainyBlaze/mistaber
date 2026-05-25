@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_9.
+
+item(case_other_piece_lacks_individual_sixty).
+item(case_other_pieces_combined_sixty_without_individual).
+item(case_unknown_if_chelev_touched_all).
+item(case_known_one_touched_unknown_which_piece).
+legal_category(case_other_piece_lacks_individual_sixty, other_piece_salted_together).
+legal_category(case_other_piece_lacks_individual_sixty, lacks_individual_sixty_against_chelev).
+legal_category(case_other_pieces_combined_sixty_without_individual, other_pieces_salted_together).
+legal_category(case_other_pieces_combined_sixty_without_individual, combined_sixty_only).
+legal_category(case_other_pieces_combined_sixty_without_individual, no_gravy).
+legal_category(case_unknown_if_chelev_touched_all, touch_unknown_if_all_pieces).
+legal_category(case_known_one_touched_unknown_which_piece, known_only_one_piece_touched).
+legal_category(case_known_one_touched_unknown_which_piece, unknown_which_piece).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_other_piece_lacks_individual_sixty, prohibited_without_individual_sixty, claim_yd_105_9_other_pieces_require_individual_sixty).
+expected_normative(mechaber, case_other_pieces_combined_sixty_without_individual, cannot_join_pieces_for_sixty, claim_yd_105_9_other_pieces_require_individual_sixty).
+expected_normative(mechaber, case_other_pieces_combined_sixty_without_individual, prohibited_without_individual_sixty, claim_yd_105_9_other_pieces_require_individual_sixty).
+expected_normative(mechaber, case_unknown_if_chelev_touched_all, all_pieces_forbidden_due_touch_uncertainty, claim_yd_105_9_touch_uncertainty_rules).
+expected_normative(mechaber, case_known_one_touched_unknown_which_piece, all_pieces_permitted_by_majority, claim_yd_105_9_touch_uncertainty_rules).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

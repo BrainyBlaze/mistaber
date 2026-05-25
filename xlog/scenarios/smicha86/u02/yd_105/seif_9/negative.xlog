@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_9.
+
+item(case_nonfat_chametz_salted_on_pesach).
+legal_category(case_nonfat_chametz_salted_on_pesach, salting_contact).
+legal_category(case_nonfat_chametz_salted_on_pesach, nonfat_issur).
+legal_category(case_nonfat_chametz_salted_on_pesach, chametz_on_pesach).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_sixty(symbol, symbol, symbol).
+
+expected_normative(rema, case_nonfat_chametz_salted_on_pesach, kelipah_only, claim_yd_105_9_rema_nonfat_issur_kelipah_exception).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_sixty(World, Item, Claim) :-
+  actual_normative(World, Item, requires_sixty_like_cooking, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_sixty(World, Item, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
