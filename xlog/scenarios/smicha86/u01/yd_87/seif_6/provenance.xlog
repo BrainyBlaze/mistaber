@@ -1,0 +1,59 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_6.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_87_6_nonstandard_cooking_no_lashes).
+expected_claim(claim_yd_87_6_nonstandard_ingredients_exempt).
+expected_claim(claim_yd_87_6_male_milk_not_milk).
+expected_claim(claim_yd_87_6_dead_milk_whey_forbidden_like_milk).
+expected_claim(claim_yd_87_6_gentile_pot_stoking_stringency).
+expected_claim(claim_yd_87_6_mixed_dishwash_benefit_forbidden).
+expected_claim(claim_yd_87_6_ash_oven_vessel_stringency).
+expected_claim(claim_yd_87_6_after_fact_leniency).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_87_6, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_87_6_smoked_hot_spring_no_lashes, claim_yd_87_6_nonstandard_cooking_no_lashes).
+expected_support(rule_yd_87_6_nonstandard_ingredients_exempt, claim_yd_87_6_nonstandard_ingredients_exempt).
+expected_support(rule_yd_87_6_male_milk_not_milk, claim_yd_87_6_male_milk_not_milk).
+expected_support(rule_yd_87_6_dead_milk_whey_forbid_food, claim_yd_87_6_dead_milk_whey_forbidden_like_milk).
+expected_support(rule_yd_87_6_dead_milk_whey_initial_cooking, claim_yd_87_6_dead_milk_whey_forbidden_like_milk).
+expected_support(rule_yd_87_6_gentile_pot_stoking_stringency, claim_yd_87_6_gentile_pot_stoking_stringency).
+expected_support(rule_yd_87_6_mixed_dishwash_benefit_forbidden, claim_yd_87_6_mixed_dishwash_benefit_forbidden).
+expected_support(rule_yd_87_6_ash_oven_vessel_stringency, claim_yd_87_6_ash_oven_vessel_stringency).
+expected_support(rule_yd_87_6_after_fact_leniency, claim_yd_87_6_after_fact_leniency).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_87_6, Text).
+?- supports_claim(Rule, Claim).

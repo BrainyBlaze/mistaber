@@ -1,0 +1,28 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_6.
+
+item(case_male_milk_fell_into_meat_pot).
+legal_category(case_male_milk_fell_into_meat_pot, meat_food).
+legal_category(case_male_milk_fell_into_meat_pot, male_milk_fell_in).
+legal_category(case_male_milk_fell_into_meat_pot, mixture_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_prohibition(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_male_milk_fell_into_meat_pot, permitted, claim_yd_87_6_male_milk_not_milk).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_prohibition(World, Item, prohibited, Claim) :-
+  actual_normative(World, Item, prohibited, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_prohibition(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
