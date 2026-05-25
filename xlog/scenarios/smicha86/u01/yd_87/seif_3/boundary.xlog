@@ -1,0 +1,44 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_3.
+
+item(case_kosher_meat_impure_milk_cooking).
+item(case_impure_meat_kosher_milk_benefit).
+item(case_fowl_kosher_milk_eating).
+item(case_wild_kosher_milk_benefit).
+legal_category(case_kosher_meat_impure_milk_cooking, kosher_domesticated_meat).
+legal_category(case_kosher_meat_impure_milk_cooking, non_kosher_animal_milk).
+legal_category(case_kosher_meat_impure_milk_cooking, cooking_context).
+legal_category(case_impure_meat_kosher_milk_benefit, non_kosher_meat).
+legal_category(case_impure_meat_kosher_milk_benefit, kosher_animal_milk).
+legal_category(case_impure_meat_kosher_milk_benefit, benefit_context).
+legal_category(case_fowl_kosher_milk_eating, fowl_meat).
+legal_category(case_fowl_kosher_milk_eating, kosher_animal_milk).
+legal_category(case_fowl_kosher_milk_eating, eating_context).
+legal_category(case_wild_kosher_milk_benefit, wild_kosher_meat).
+legal_category(case_wild_kosher_milk_benefit, kosher_animal_milk).
+legal_category(case_wild_kosher_milk_benefit, benefit_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_kosher_meat_impure_milk_cooking, permitted, claim_yd_87_3_impure_component_cook_benefit).
+expected_normative(mechaber, case_impure_meat_kosher_milk_benefit, permitted, claim_yd_87_3_impure_component_cook_benefit).
+expected_normative(mechaber, case_fowl_kosher_milk_eating, prohibited, claim_yd_87_3_wild_fowl_eating_rabbinic).
+expected_normative(mechaber, case_wild_kosher_milk_benefit, permitted, claim_yd_87_3_wild_fowl_cook_benefit).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

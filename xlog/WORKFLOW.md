@@ -102,7 +102,7 @@ Exit:
 Actions:
 
 1. Run syntax and static style checks.
-2. Run XLOG scenarios with expected outputs.
+2. Run XLOG scenarios whose constraints enforce expected outcomes.
 3. Capture `xlog run` output.
 4. Capture `xlog explain --format json` output for parse, type,
    stratification, RIR, WCOJ, and runtime-path evidence.

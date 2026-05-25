@@ -1,0 +1,161 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_87_3, "Shulchan Arukh, Yoreh De'ah 87:3").
+
+source_claim(claim_yd_87_3_scope_pure_domesticated, ref_yd_87_3, "The meat-with-milk law applies only to kosher domesticated animal meat with kosher animal milk.").
+source_claim(claim_yd_87_3_impure_component_cook_benefit, ref_yd_87_3, "Kosher meat with non-kosher milk, or non-kosher meat with kosher milk, is permitted for cooking and benefit.").
+source_claim(claim_yd_87_3_wild_fowl_cook_benefit, ref_yd_87_3, "Wild animal meat and fowl with kosher milk are permitted for cooking and benefit.").
+source_claim(claim_yd_87_3_wild_fowl_eating_rabbinic, ref_yd_87_3, "Wild animal meat and fowl with kosher milk are prohibited to eat only rabbinically.").
+source_claim(claim_yd_87_3_fish_locust_no_rabbinic, ref_yd_87_3, "Fish and locusts with milk have no prohibition even rabbinically.").
+source_claim(claim_yd_87_3_rema_poultry_almond_milk, ref_yd_87_3, "Rema records the custom to place poultry in almond milk because poultry with milk is only rabbinic.").
+source_claim(claim_yd_87_3_rema_domesticated_almond_marker, ref_yd_87_3, "Rema requires almonds near almond milk served with domesticated meat because of appearance.").
+
+supports_claim(rule_yd_87_3_scope_pure_domesticated, claim_yd_87_3_scope_pure_domesticated).
+supports_claim(rule_yd_87_3_impure_component_cook_benefit, claim_yd_87_3_impure_component_cook_benefit).
+supports_claim(rule_yd_87_3_wild_fowl_cook_benefit, claim_yd_87_3_wild_fowl_cook_benefit).
+supports_claim(rule_yd_87_3_wild_fowl_eating_rabbinic, claim_yd_87_3_wild_fowl_eating_rabbinic).
+supports_claim(rule_yd_87_3_fish_locust_no_rabbinic, claim_yd_87_3_fish_locust_no_rabbinic).
+supports_claim(rule_yd_87_3_rema_poultry_almond_milk, claim_yd_87_3_rema_poultry_almond_milk).
+supports_claim(rule_yd_87_3_rema_domesticated_almond_marker, claim_yd_87_3_rema_domesticated_almond_marker).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_87_3_scope_pure_domesticated).
+holds_in(mechaber, mechaber, claim_yd_87_3_impure_component_cook_benefit).
+holds_in(mechaber, mechaber, claim_yd_87_3_wild_fowl_cook_benefit).
+holds_in(mechaber, mechaber, claim_yd_87_3_wild_fowl_eating_rabbinic).
+holds_in(mechaber, mechaber, claim_yd_87_3_fish_locust_no_rabbinic).
+holds_in(rema, rema, claim_yd_87_3_rema_poultry_almond_milk).
+holds_in(rema, rema, claim_yd_87_3_rema_domesticated_almond_marker).
+
+condition(claim_yd_87_3_scope_pure_domesticated, kosher_domesticated_meat).
+condition(claim_yd_87_3_scope_pure_domesticated, kosher_animal_milk).
+condition(claim_yd_87_3_impure_component_cook_benefit, impure_component).
+condition(claim_yd_87_3_impure_component_cook_benefit, cooking_or_benefit_context).
+condition(claim_yd_87_3_wild_fowl_cook_benefit, wild_or_fowl_meat).
+condition(claim_yd_87_3_wild_fowl_cook_benefit, cooking_or_benefit_context).
+condition(claim_yd_87_3_wild_fowl_eating_rabbinic, rabbinic_level).
+condition(claim_yd_87_3_fish_locust_no_rabbinic, no_rabbinic_prohibition).
+condition(claim_yd_87_3_rema_poultry_almond_milk, almond_milk).
+condition(claim_yd_87_3_rema_domesticated_almond_marker, marit_ayin_marker).
+
+exception_to(claim_yd_87_3_impure_component_cook_benefit, claim_yd_87_3_scope_pure_domesticated).
+exception_to(claim_yd_87_3_wild_fowl_cook_benefit, claim_yd_87_3_scope_pure_domesticated).
+exception_to(claim_yd_87_3_fish_locust_no_rabbinic, claim_yd_87_3_scope_pure_domesticated).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_3_scope_pure_domesticated) :-
+  legal_category(Case, kosher_domesticated_meat),
+  legal_category(Case, kosher_animal_milk),
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, cooking_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_3_scope_pure_domesticated) :-
+  legal_category(Case, kosher_domesticated_meat),
+  legal_category(Case, kosher_animal_milk),
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_3_scope_pure_domesticated) :-
+  legal_category(Case, kosher_domesticated_meat),
+  legal_category(Case, kosher_animal_milk),
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, benefit_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_3_impure_component_cook_benefit) :-
+  legal_category(Case, kosher_domesticated_meat),
+  legal_category(Case, non_kosher_animal_milk),
+  legal_category(Case, cooking_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_3_impure_component_cook_benefit) :-
+  legal_category(Case, non_kosher_meat),
+  legal_category(Case, kosher_animal_milk),
+  legal_category(Case, cooking_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_3_impure_component_cook_benefit) :-
+  legal_category(Case, kosher_domesticated_meat),
+  legal_category(Case, non_kosher_animal_milk),
+  legal_category(Case, benefit_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_3_impure_component_cook_benefit) :-
+  legal_category(Case, non_kosher_meat),
+  legal_category(Case, kosher_animal_milk),
+  legal_category(Case, benefit_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_3_wild_fowl_cook_benefit) :-
+  legal_category(Case, wild_kosher_meat),
+  legal_category(Case, kosher_animal_milk),
+  legal_category(Case, cooking_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_3_wild_fowl_cook_benefit) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, kosher_animal_milk),
+  legal_category(Case, cooking_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_3_wild_fowl_cook_benefit) :-
+  legal_category(Case, wild_kosher_meat),
+  legal_category(Case, kosher_animal_milk),
+  legal_category(Case, benefit_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_3_wild_fowl_cook_benefit) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, kosher_animal_milk),
+  legal_category(Case, benefit_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_3_wild_fowl_eating_rabbinic) :-
+  legal_category(Case, wild_kosher_meat),
+  legal_category(Case, kosher_animal_milk),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_3_wild_fowl_eating_rabbinic) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, kosher_animal_milk),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_3_fish_locust_no_rabbinic) :-
+  legal_category(Case, fish_meat),
+  legal_category(Case, milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_87_3_fish_locust_no_rabbinic) :-
+  legal_category(Case, locust_meat),
+  legal_category(Case, milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(rema, Case, permitted, claim_yd_87_3_rema_poultry_almond_milk) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, almond_milk),
+  legal_category(Case, eating_context).
+
+normative_outcome(rema, Case, obligated, claim_yd_87_3_rema_domesticated_almond_marker) :-
+  legal_category(Case, kosher_domesticated_meat),
+  legal_category(Case, almond_milk),
+  legal_category(Case, serving_context).

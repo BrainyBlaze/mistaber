@@ -59,7 +59,7 @@ agent_pipeline:
       action: "Write XLOG modules and scenarios using documented XLOG syntax, scalar types, private helpers, use imports, and ?- queries."
       output: "xlog/programs/**/<slice-id>.xlog"
     - id: validate
-      action: "Run xlog run and xlog explain --format json; compare outputs against QA evidence; record WCOJ and epistemic boundaries when relevant."
+      action: "Run xlog run and xlog explain --format json; use scenario-local XLOG constraints as the machine oracle; record QA evidence for human review plus WCOJ and epistemic boundaries when relevant."
       output: "xlog/evidence/<slice-id>/validation-report.md"
     - id: review
       action: "Open a PR or discussion with full source, grounding, formulas, scenarios, validation evidence, and human verdict schema."

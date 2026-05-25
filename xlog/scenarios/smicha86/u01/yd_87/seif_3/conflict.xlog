@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_3.
+
+item(case_poultry_almond_milk).
+item(case_domestic_almond_milk).
+legal_category(case_poultry_almond_milk, fowl_meat).
+legal_category(case_poultry_almond_milk, almond_milk).
+legal_category(case_poultry_almond_milk, eating_context).
+legal_category(case_domestic_almond_milk, kosher_domesticated_meat).
+legal_category(case_domestic_almond_milk, almond_milk).
+legal_category(case_domestic_almond_milk, serving_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(rema, case_poultry_almond_milk, permitted, claim_yd_87_3_rema_poultry_almond_milk).
+expected_normative(rema, case_domestic_almond_milk, obligated, claim_yd_87_3_rema_domesticated_almond_marker).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

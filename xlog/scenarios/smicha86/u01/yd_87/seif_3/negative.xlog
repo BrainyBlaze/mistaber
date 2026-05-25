@@ -1,0 +1,33 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_3.
+
+item(case_fish_milk_eating).
+item(case_locust_milk_eating).
+legal_category(case_fish_milk_eating, fish_meat).
+legal_category(case_fish_milk_eating, milk_mixture).
+legal_category(case_fish_milk_eating, eating_context).
+legal_category(case_locust_milk_eating, locust_meat).
+legal_category(case_locust_milk_eating, milk_mixture).
+legal_category(case_locust_milk_eating, eating_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_prohibition(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_fish_milk_eating, permitted, claim_yd_87_3_fish_locust_no_rabbinic).
+expected_normative(mechaber, case_locust_milk_eating, permitted, claim_yd_87_3_fish_locust_no_rabbinic).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_prohibition(World, Item, prohibited, Claim) :-
+  actual_normative(World, Item, prohibited, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_prohibition(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

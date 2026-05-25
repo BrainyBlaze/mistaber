@@ -1,0 +1,212 @@
+slice_id: smicha86_u01_s87_seif_3
+generated_at: '2026-05-25T15:56:00Z'
+catalog_version: 1
+drift_policy_version: 1
+
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.xlog
+    - xlog/scenarios/smicha86/u01/yd_87/seif_1/*.xlog
+    - xlog/scenarios/smicha86/u01/yd_87/seif_2/*.xlog
+  rule_subgraph:
+    - xlog/evidence/smicha86/u01/yd_87/seif_1/explain/*.json
+    - xlog/evidence/smicha86/u01/yd_87/seif_2/explain/*.json
+  explanations:
+    - xlog/evidence/smicha86/u01/yd_87/seif_1/explain/*.json
+    - xlog/evidence/smicha86/u01/yd_87/seif_2/explain/*.json
+
+predicate_decisions:
+  - intent_id: intent_source_ref
+    intent: "Identify the exact Sefaria source reference backing this slice."
+    proposed_name: source_ref
+    proposed_arity: 2
+    selected_canonical: source_ref
+    selected_arity: 2
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_3.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Exact catalog match for source reference provenance."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_87_2, ...)"
+        file: xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.xlog
+        score: 0.95
+        reason: "Same source-reference role in prior slice."
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+  - intent_id: intent_source_claim
+    intent: "Record normalized source claims extracted from the seif."
+    proposed_name: source_claim
+    proposed_arity: 3
+    selected_canonical: source_claim
+    selected_arity: 3
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_3.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_3/provenance.xlog
+    top_k_predicates:
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Exact catalog match for source-backed semantic claim."
+    top_k_atoms:
+      - atom: "source_claim(claim_yd_87_2_..., ref_yd_87_2, ...)"
+        file: xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.xlog
+        score: 0.95
+        reason: "Same source-claim pattern in prior slice."
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+  - intent_id: intent_authority_world
+    intent: "Separate Mechaber and Rema source voices."
+    proposed_name: authority_world
+    proposed_arity: 2
+    selected_canonical: authority, world, holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.93
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_3.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 0.95
+        reason: "Catalog declaration for legal voice."
+      - name: world
+        arity: 1
+        score: 0.93
+        reason: "Catalog declaration for reasoning world."
+      - name: holds_in
+        arity: 3
+        score: 0.93
+        reason: "Catalog link from world and authority to accepted claim."
+    top_k_atoms:
+      - atom: "holds_in(rema, rema, claim_yd_87_1_rema_benefit_non_torah)"
+        file: xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog
+        score: 0.92
+        reason: "Same Rema voice pattern."
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+  - intent_id: intent_case_classification
+    intent: "Classify cases by meat, milk, context, and appearance categories."
+    proposed_name: case_category
+    proposed_arity: 2
+    selected_canonical: legal_category
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.94
+    runner_up_delta: 0.10
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_3.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_3/*.xlog
+    top_k_predicates:
+      - name: legal_category
+        arity: 2
+        score: 0.94
+        reason: "Catalog taxonomy relation for case and action categories."
+      - name: food_category
+        arity: 2
+        score: 0.82
+        reason: "Food-only taxonomy, less appropriate for action and appearance contexts."
+    top_k_atoms:
+      - atom: "legal_category(case_..., cooking_context)"
+        file: xlog/scenarios/smicha86/u01/yd_87/seif_1/positive.xlog
+        score: 0.90
+        reason: "Same context classification shape."
+    top_k_subgraphs: []
+    rejected_aliases:
+      - case_type
+    review_required: false
+  - intent_id: intent_normative_outcome
+    intent: "Emit prohibited, permitted, and obligated legal outcomes with source support."
+    proposed_name: permitted_or_prohibited
+    proposed_arity: 4
+    selected_canonical: normative_outcome
+    selected_arity: 4
+    decision: auto_reuse
+    score: 0.95
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_3.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_3/*.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.95
+        reason: "Catalog normative relation with world, item, outcome, and source claim."
+    top_k_atoms:
+      - atom: "normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_...)"
+        file: xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.xlog
+        score: 0.92
+        reason: "Same normative output role in prior slice."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u01/yd_87/seif_2/explain/positive.json
+        score: 0.90
+        reason: "Prior scenario explanation uses normative_outcome as the public conclusion."
+    rejected_aliases:
+      - permitted
+      - prohibited
+      - obligated
+    review_required: false
+  - intent_id: intent_condition_exception_conflict
+    intent: "Record source conditions, scope exceptions, and absence of conflict."
+    proposed_name: law_condition
+    proposed_arity: 2
+    selected_canonical: condition, exception_to, conflict
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.91
+    runner_up_delta: 0.12
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_3.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_3/conflict.xlog
+    top_k_predicates:
+      - name: condition
+        arity: 2
+        score: 0.94
+        reason: "Catalog condition relation for claim applicability."
+      - name: exception_to
+        arity: 2
+        score: 0.91
+        reason: "Catalog relation for source claims limiting another claim."
+      - name: conflict
+        arity: 3
+        score: 0.91
+        reason: "Catalog relation for dispute or unresolved tension checks."
+    top_k_atoms:
+      - atom: "condition(claim_yd_87_2_..., ...)"
+        file: xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.xlog
+        score: 0.90
+        reason: "Same condition recording role."
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+
+new_public_predicate_proposals: []
+private_helpers: []
+
+gate:
+  public_predicate_grounding_coverage: "14/14"
+  high_confidence_auto_reuse_complete: true
+  unreviewed_public_predicates: []
+  status: pass

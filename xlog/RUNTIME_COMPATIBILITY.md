@@ -31,17 +31,20 @@ but emitted `.xlog` must map each domain to a supported scalar type.
 
 ## Scenario Output Contract
 
-Scenarios do not encode answer keys as dynamic assertions.
+Scenarios encode their machine-checkable expectations as XLOG constraints.
 
 A scenario file should:
 
 1. import the relevant modules with `use`;
 2. declare or provide scenario facts;
 3. include `?-` queries for user-visible conclusions;
-4. optionally include constraints for invariants that must never hold.
+4. include constraints for required and forbidden outcomes when the scenario is
+   used as a validation oracle.
 
-Expected answers belong in QA evidence files. The validation runner compares
-`xlog run` output against those evidence expectations.
+QA evidence files record expected answers for human review and traceability.
+The validation runner records `xlog run` and `xlog explain` status and
+artifacts; it must not implement string, word-presence, or transcript-substring
+assertions.
 
 ## WCOJ Boundary
 
@@ -97,4 +100,3 @@ Accepted source literal families are:
 - `not possible atom(...)`
 
 Nested epistemic operators are invalid.
-
