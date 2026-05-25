@@ -1,0 +1,54 @@
+slice_id: "<slice-id>"
+branch: "<branch-name>"
+commit: "<commit-sha>"
+generated_at: "<iso8601>"
+
+source:
+  fetch_log: "xlog/evidence/<slice-id>/source-fetch-log.yaml"
+  source_claims: "xlog/evidence/<slice-id>/source-claims.yaml"
+  source_artifacts: []
+
+ontology:
+  grounding_ledger: "xlog/evidence/<slice-id>/grounding-ledger.yaml"
+  catalog_files:
+    - "xlog/ontology/catalog.yaml"
+    - "xlog/ontology/aliases.yaml"
+    - "xlog/ontology/drift-policy.yaml"
+  ontology_deltas: []
+
+xlog:
+  programs: []
+  scenarios: []
+  expected_outputs: []
+
+validation:
+  qa_set: "xlog/evidence/<slice-id>/qa-set.yaml"
+  qa_run: "xlog/evidence/<slice-id>/qa-run.yaml"
+  validation_report: "xlog/evidence/<slice-id>/validation-report.md"
+  run_transcripts: []
+  explain_outputs: []
+  regression_outputs: []
+  wcoj_runtime_evidence:
+    relevant: false
+    explain_outputs: []
+    fallback_rows: []
+    wcoj_rows: []
+    dispatch_counters: []
+  epistemic_evidence:
+    uses_epistemic_literals: false
+    mode: null
+    accepted_source_forms: []
+    runtime_pilots: []
+    rejection_artifacts: []
+
+github:
+  pr_url: null
+  discussion_url: null
+  human_verdict_artifact: null
+
+traceability:
+  source_to_claim_complete: false
+  claim_to_rule_complete: false
+  rule_to_scenario_complete: false
+  scenario_to_explain_complete: false
+  human_verdict_complete: false

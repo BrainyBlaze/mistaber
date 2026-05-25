@@ -1,0 +1,188 @@
+slice_id: smicha86_u01_s87_seif_1
+generated_at: '2026-05-25T15:06:58Z'
+catalog_version: 1
+drift_policy_version: 1
+
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples: "No prior XLOG corpus atoms found before first slice."
+  rule_subgraph: "No prior XLOG rule subgraph found before first slice."
+  explanations: "No prior explain artifacts found before first slice."
+
+predicate_decisions:
+  - intent_id: intent_source_ref
+    intent: "Identify the exact Sefaria source reference backing this slice."
+    proposed_name: source_ref
+    proposed_arity: 2
+    selected_canonical: source_ref
+    selected_arity: 2
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Exact catalog match for source reference provenance."
+    top_k_atoms: []
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: intent_source_claim
+    intent: "Record normalized source claims extracted from the seif."
+    proposed_name: source_claim
+    proposed_arity: 3
+    selected_canonical: source_claim
+    selected_arity: 3
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_1/provenance.xlog
+    top_k_predicates:
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Exact catalog match for source-backed semantic claim."
+    top_k_atoms: []
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: intent_supports_claim
+    intent: "Link each encoded rule id to the claim it implements."
+    proposed_name: supports_claim
+    proposed_arity: 2
+    selected_canonical: supports_claim
+    selected_arity: 2
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_1/provenance.xlog
+    top_k_predicates:
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Exact catalog match for rule-to-claim provenance."
+    top_k_atoms: []
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: intent_authority_world
+    intent: "Represent Mechaber and Rema authority contexts without epistemic literals."
+    proposed_name: holds_in
+    proposed_arity: 3
+    selected_canonical: holds_in
+    selected_arity: 3
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog
+    top_k_predicates:
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority/world claim relation."
+      - name: authority
+        arity: 1
+        score: 0.95
+        reason: "Companion declaration predicate for source voices."
+      - name: world
+        arity: 1
+        score: 0.95
+        reason: "Companion declaration predicate for reasoning contexts."
+    top_k_atoms: []
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: intent_case_taxonomy
+    intent: "Classify validation cases by mixture, cooking, action, and Torah-status categories."
+    proposed_name: legal_category
+    proposed_arity: 2
+    selected_canonical: legal_category
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.12
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_1/positive.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_1/negative.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_1/boundary.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_1/conflict.xlog
+    top_k_predicates:
+      - name: legal_category
+        arity: 2
+        score: 0.96
+        reason: "Catalog relation for assigning legal categories to items or actions."
+      - name: food_category
+        arity: 2
+        score: 0.84
+        reason: "Narrower food-specific category; not enough for action and Torah-status categories."
+      - name: condition
+        arity: 2
+        score: 0.72
+        reason: "Used for claim conditions, not scenario item classification."
+    top_k_atoms: []
+    top_k_subgraphs: []
+    rejected_aliases:
+      - food_cat
+    review_required: false
+    review_note: ""
+  - intent_id: intent_normative_outcome
+    intent: "Emit prohibited or permitted legal outcomes in an authority world with source support."
+    proposed_name: prohibited
+    proposed_arity: 4
+    selected_canonical: normative_outcome
+    selected_arity: 4
+    decision: auto_reuse
+    score: 0.94
+    runner_up_delta: 0.24
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_1/positive.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_1/negative.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_1/boundary.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_1/conflict.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.94
+        reason: "Catalog normative relation with world, item, outcome, and source claim."
+      - name: condition
+        arity: 2
+        score: 0.50
+        reason: "Captures preconditions but not legal output."
+    top_k_atoms: []
+    top_k_subgraphs: []
+    rejected_aliases:
+      - permitted
+      - prohibited
+    review_required: false
+    review_note: "Outcome values use permitted/prohibited as symbols; forbidden alias predicates are not introduced."
+
+new_public_predicate_proposals: []
+private_helpers: []
+
+gate:
+  public_predicate_grounding_coverage: "17/17"
+  high_confidence_auto_reuse_complete: true
+  unreviewed_public_predicates: []
+  status: pass
+

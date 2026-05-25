@@ -1,0 +1,97 @@
+version: 1
+bundle: mistaber-xlog
+
+metrics:
+  - id: M0.1
+    goal: G0
+    name: slice_lifecycle_counts
+    source: goal-ledger.yaml
+    target: "reported_each_cycle"
+  - id: M0.4
+    goal: G0
+    name: awaiting_human_items_checked_recently
+    source: github_review_monitor
+    target: "100_percent_with_check_under_24h"
+  - id: M1.1
+    goal: G1
+    name: direct_non_mcp_source_retrieval_count
+    source: evidence/source-fetch-log.yaml
+    target: 0
+    failure_action: source_blocked
+  - id: M1.2
+    goal: G1
+    name: source_claim_traceability
+    source: evidence/source-claims.yaml
+    target: "100_percent"
+  - id: M2.1
+    goal: G2
+    name: public_predicate_grounding_coverage
+    source: evidence/grounding-ledger.yaml
+    target: "100_percent"
+  - id: M2.2
+    goal: G2
+    name: high_confidence_auto_reuse_rate
+    source: evidence/grounding-ledger.yaml
+    target: "100_percent"
+  - id: M2.3
+    goal: G2
+    name: unreviewed_new_public_predicate_count
+    source: ontology/catalog.yaml
+    target: 0
+    failure_action: ontology_review_required
+  - id: M2.4
+    goal: G2
+    name: near_duplicate_predicate_count
+    source: ontology/aliases.yaml
+    target: 0
+  - id: M3.1
+    goal: G3
+    name: rule_to_source_claim_coverage
+    source: evidence/evidence-manifest.yaml
+    target: "100_percent"
+  - id: M3.2
+    goal: G3
+    name: rule_to_provenance_coverage
+    source: xlog_explain
+    target: "100_percent"
+  - id: M4.2
+    goal: G4
+    name: scenario_pass_rate
+    source: evidence/qa-run.yaml
+    target: "100_percent_before_human_review"
+  - id: M4.3
+    goal: G4
+    name: explain_json_availability
+    source: evidence/explain/
+    target: "100_percent_where_supported"
+  - id: M4.6
+    goal: G4
+    name: wcoj_runtime_path_evidence
+    source: evidence/evidence-manifest.yaml
+    target: "recorded_when_relevant"
+  - id: M4.7
+    goal: G4
+    name: forced_wcoj_fallback_rowset_parity
+    source: evidence/qa-run.yaml
+    target: "100_percent_for_forced_dispatch_runs"
+  - id: M4.8
+    goal: G4
+    name: epistemic_boundary_documentation
+    source: evidence/evidence-manifest.yaml
+    target: "100_percent_for_epistemic_slices"
+  - id: M5.1
+    goal: G5
+    name: complete_human_review_artifacts
+    source: github_pr_or_discussion
+    target: 0
+    target_units: "missing_required_sections"
+  - id: M5.3
+    goal: G5
+    name: approved_slices_merged_without_final_rerun
+    source: merge_automation
+    target: 0
+  - id: M6.2
+    goal: G6
+    name: end_to_end_traceability_coverage
+    source: evidence/evidence-manifest.yaml
+    target: "100_percent"

@@ -1,0 +1,31 @@
+slice_id: "<slice-id>"
+generated_at: "<iso8601>"
+
+scenarios:
+  - id: positive
+    file: "xlog/scenarios/<slice-id>/positive.xlog"
+    purpose: "Law applies."
+    source_claims: []
+    expected_outputs: []
+  - id: negative
+    file: "xlog/scenarios/<slice-id>/negative.xlog"
+    purpose: "Law does not apply."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: "xlog/scenarios/<slice-id>/boundary.xlog"
+    purpose: "Condition edge."
+    source_claims: []
+    expected_outputs: []
+  - id: conflict
+    file: "xlog/scenarios/<slice-id>/conflict.xlog"
+    purpose: "Authority or claim conflict when applicable."
+    source_claims: []
+    expected_outputs: []
+    required_if: "source_contains_dispute_or_conflict"
+  - id: provenance
+    file: "xlog/scenarios/<slice-id>/provenance.xlog"
+    purpose: "Conclusion traces to source evidence."
+    source_claims: []
+    expected_outputs: []
+

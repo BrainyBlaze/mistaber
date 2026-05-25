@@ -1,0 +1,31 @@
+slice_id: "<slice-id>"
+generated_at: "<iso8601>"
+required_source_connector: "Sefaria MCP"
+direct_http_used: false
+manual_transcription_used: false
+
+requests:
+  - request_id: "<request-id>"
+    mcp_server: "sefaria"
+    mcp_tool: "<tool-name>"
+    requested_ref: "<sefaria-ref>"
+    normalized_ref: "<normalized-ref>"
+    language: "<he|en|both>"
+    version_title: "<version-title-or-null>"
+    version_language: "<version-language-or-null>"
+    retrieved_at: "<iso8601>"
+    output_file: "xlog/evidence/<slice-id>/sources/<file>.json"
+
+source_refs:
+  - ref_id: "<local-ref-id>"
+    sefaria_ref: "<sefaria-ref>"
+    display_ref: "<display-ref>"
+    text_artifact: "xlog/evidence/<slice-id>/sources/<file>.json"
+    used_for_claims:
+      - "<claim-id>"
+
+integrity:
+  all_sources_from_sefaria_mcp: true
+  unresolved_version_notes: []
+  unresolved_translation_notes: []
+

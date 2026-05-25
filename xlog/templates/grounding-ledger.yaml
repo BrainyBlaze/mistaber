@@ -1,0 +1,50 @@
+slice_id: "<slice-id>"
+generated_at: "<iso8601>"
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: "<intent-id>"
+    intent: "<what the predicate should express>"
+    proposed_name: "<agent-proposed-name>"
+    proposed_arity: 0
+    selected_canonical: "<canonical-predicate>"
+    selected_arity: 0
+    decision: "<auto_reuse|review_reuse|new_public_proposal|private_helper_only|reject_as_drift>"
+    score: 0.0
+    runner_up_delta: 0.0
+    high_confidence_auto_reuse: false
+    used_in_files: []
+    top_k_predicates:
+      - name: "<candidate>"
+        arity: 0
+        score: 0.0
+        reason: ""
+    top_k_atoms:
+      - atom: "<predicate(args)>"
+        file: "<path>"
+        score: 0.0
+        reason: ""
+    top_k_subgraphs:
+      - root_predicate: "<predicate>"
+        evidence_file: "<path>"
+        score: 0.0
+        reason: ""
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+
+new_public_predicate_proposals: []
+private_helpers:
+  - name: "<helper-name>"
+    arity: 0
+    module: "<path>"
+    reason_private: ""
+    cross_module_use: false
+
+gate:
+  public_predicate_grounding_coverage: "0/0"
+  high_confidence_auto_reuse_complete: true
+  unreviewed_public_predicates: []
+  status: not_run
+

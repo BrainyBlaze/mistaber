@@ -1,0 +1,54 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_87_1_torah_cooking).
+expected_claim(claim_yd_87_1_torah_eating).
+expected_claim(claim_yd_87_1_torah_benefit).
+expected_claim(claim_yd_87_1_cooked_condition).
+expected_claim(claim_yd_87_1_rabbinic_all_forms).
+expected_claim(claim_yd_87_1_rema_benefit_non_torah).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_87_1, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_87_1_torah_cooking, claim_yd_87_1_torah_cooking).
+expected_support(rule_yd_87_1_torah_eating, claim_yd_87_1_torah_eating).
+expected_support(rule_yd_87_1_torah_benefit, claim_yd_87_1_torah_benefit).
+expected_support(rule_yd_87_1_cooked_condition, claim_yd_87_1_cooked_condition).
+expected_support(rule_yd_87_1_rabbinic_all_forms, claim_yd_87_1_rabbinic_all_forms).
+expected_support(rule_yd_87_1_rema_benefit_non_torah, claim_yd_87_1_rema_benefit_non_torah).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_87_1, Text).
+?- supports_claim(Rule, Claim).

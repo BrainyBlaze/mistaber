@@ -1,0 +1,31 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.
+
+item(case_non_cooked_benefit).
+food(case_non_cooked_benefit).
+legal_category(case_non_cooked_benefit, meat_milk_mixture).
+legal_category(case_non_cooked_benefit, non_cooked_manner).
+legal_category(case_non_cooked_benefit, not_torah_prohibited).
+legal_category(case_non_cooked_benefit, benefit_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_non_cooked_benefit, permitted, claim_yd_87_1_rema_benefit_non_torah).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, case_non_cooked_benefit, Outcome, Claim).

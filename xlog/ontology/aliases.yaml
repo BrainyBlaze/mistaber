@@ -1,0 +1,40 @@
+version: 1
+description: "Known aliases, rejected duplicates, and canonical replacements."
+
+aliases:
+  - alias: food_type
+    arity: 1
+    canonical: food
+    canonical_arity: 1
+    decision: auto_reuse
+    reason: "Same intent as declaring an item or type to be food."
+  - alias: food_kind
+    arity: 1
+    canonical: food
+    canonical_arity: 1
+    decision: auto_reuse
+    reason: "Near-duplicate unary food classification."
+  - alias: food_cat
+    arity: 2
+    canonical: food_category
+    canonical_arity: 2
+    decision: auto_reuse
+    reason: "Abbreviated name for food category relation."
+  - alias: permitted
+    arity: 4
+    canonical: normative_outcome
+    canonical_arity: 4
+    decision: review_reuse
+    reason: "May be represented as normative_outcome(..., permitted, ...); review context before rewriting."
+  - alias: prohibited
+    arity: 4
+    canonical: normative_outcome
+    canonical_arity: 4
+    decision: review_reuse
+    reason: "May be represented as normative_outcome(..., prohibited, ...); review context before rewriting."
+
+policy:
+  new_alias_default: reject_as_drift
+  alias_use_in_new_xlog: forbidden
+  alias_mentions_allowed_in_evidence: true
+

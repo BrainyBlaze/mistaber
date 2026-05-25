@@ -1,0 +1,55 @@
+version: 1
+description: "Automation contract for checking human validation artifacts without user reminders."
+
+schedule:
+  run_at_start_of_each_agent_cycle: true
+  run_after_new_review_artifact: true
+  run_before_slice_selection: true
+  external_cron: "every_6_hours"
+
+github_filters:
+  labels_required:
+    - mistaber-xlog
+    - human-validation
+  slice_label_prefix: "slice:"
+  include_artifact_types:
+    - pull_request
+    - discussion
+
+verdict_detection:
+  accepted_formats:
+    - yaml_code_block
+    - committed_human_verdict_yaml
+  required_root_key: human_verdict
+  allowed_verdicts:
+    - approved
+    - changes_requested
+    - rejected
+    - domain_escalation_required
+  stale_approval_rule: "approval_must_match_current_commit_or_explicit_latest"
+
+actions:
+  approved:
+    - verify_commit_scope
+    - rerun_validation_gates
+    - update_goal_ledger_to_human_approved
+    - run_merge_validation
+  changes_requested:
+    - update_goal_ledger_to_human_changes_requested
+    - reopen_encoding_iteration
+    - refresh_evidence
+  rejected:
+    - update_goal_ledger_to_rejected
+    - preserve_evidence
+    - close_or_supersede_branch
+  domain_escalation_required:
+    - update_goal_ledger_to_domain_escalation_required
+    - preserve_evidence
+    - continue_other_slices
+
+merge_requirements:
+  human_verdict: approved
+  final_validation_rerun: required
+  branch_scope: single_slice_unless_explicit_bundle
+  evidence_manifest_complete: true
+

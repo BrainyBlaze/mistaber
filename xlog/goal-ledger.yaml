@@ -1,0 +1,86 @@
+version: 1
+bundle: mistaber-xlog
+description: "Continuous GDSD ledger for encoding Jewish legal sources as XLOG programs."
+
+states:
+  terminal:
+    - merged
+    - rejected
+  active:
+    - candidate
+    - sourced
+    - comprehended
+    - grounded
+    - encoded
+    - machine_validated
+    - awaiting_human
+    - human_approved
+    - merge_validated
+  paused:
+    - source_blocked
+    - ontology_review_required
+    - machine_validation_failed
+    - human_changes_requested
+    - domain_escalation_required
+
+workflow_defaults:
+  source_access:
+    required_connector: "Sefaria MCP"
+    direct_http_allowed: false
+    manual_transcription_allowed: false
+  ontology_grounding:
+    auto_reuse_threshold: 0.90
+    review_threshold: 0.70
+    required_surfaces:
+      - predicate_catalog
+      - atom_examples
+      - rule_subgraph
+      - explanations
+  human_validation:
+    required_before_merge: true
+    blocks_new_encoding: false
+    monitor_required: true
+  merge:
+    final_validation_rerun_required: true
+    branch_scope: "single_slice_unless_explicit_bundle"
+
+slices:
+  - id: smicha86_u01_s87_seif_1
+    title: "Yoreh Deah 87:1 meat with milk prohibitions and benefit boundary"
+    state: machine_validated
+    branch: codex/xlog-goal-bundle
+    owner_agent: codex
+    created_at: '2026-05-25T15:03:56Z'
+    updated_at: '2026-05-25T15:18:30Z'
+    source_refs:
+      - "Shulchan Arukh, Yoreh De'ah 87:1"
+    files:
+      programs:
+        - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog
+      scenarios:
+        - xlog/scenarios/smicha86/u01/yd_87/seif_1/positive.xlog
+        - xlog/scenarios/smicha86/u01/yd_87/seif_1/negative.xlog
+        - xlog/scenarios/smicha86/u01/yd_87/seif_1/boundary.xlog
+        - xlog/scenarios/smicha86/u01/yd_87/seif_1/conflict.xlog
+        - xlog/scenarios/smicha86/u01/yd_87/seif_1/provenance.xlog
+      evidence:
+        - xlog/evidence/smicha86/u01/yd_87/seif_1/evidence-manifest.yaml
+        - xlog/evidence/smicha86/u01/yd_87/seif_1/source-fetch-log.yaml
+        - xlog/evidence/smicha86/u01/yd_87/seif_1/source-claims.yaml
+        - xlog/evidence/smicha86/u01/yd_87/seif_1/grounding-ledger.yaml
+        - xlog/evidence/smicha86/u01/yd_87/seif_1/qa-run.yaml
+        - xlog/evidence/smicha86/u01/yd_87/seif_1/validation-report.md
+    github:
+      pr_url: null
+      discussion_url: null
+      labels:
+        - mistaber-xlog
+        - human-validation
+        - slice:smicha86_u01_s87_seif_1
+        - awaiting-human
+    validation:
+      latest_report: xlog/evidence/smicha86/u01/yd_87/seif_1/validation-report.md
+      latest_commit: latest
+      machine_status: pass
+      human_status: not_requested
+    blockers: []

@@ -1,0 +1,62 @@
+version: 1
+
+thresholds:
+  auto_reuse:
+    min_score: 0.90
+    min_runner_up_delta: 0.08
+    require_signature_compatible: true
+    require_subgraph_compatible: true
+  review_reuse:
+    min_score: 0.70
+    max_score: 0.899
+  reject_as_drift:
+    alias_match: true
+    high_confidence_not_reused: true
+
+scoring_weights:
+  name_and_alias_similarity: 0.20
+  signature_compatibility: 0.25
+  source_domain_match: 0.10
+  atom_example_compatibility: 0.15
+  rule_subgraph_compatibility: 0.20
+  explanation_provenance_role: 0.10
+
+required_search_surfaces:
+  - predicate_catalog
+  - aliases
+  - existing_xlog_atoms
+  - scenarios
+  - rule_subgraphs
+  - explain_outputs
+
+forbidden:
+  - public_predicate_missing_from_catalog
+  - alias_used_in_new_xlog
+  - high_confidence_candidate_not_reused
+  - private_helper_exported_as_public_contract
+  - scenario_asserts_private_helper
+  - source_claim_without_sefaria_mcp_evidence
+
+allowed_without_review:
+  - local_private_helper_with_no_cross_module_use
+  - canonical_predicate_auto_reuse
+  - evidence_note_about_rejected_alias
+
+requires_human_visible_review:
+  - new_public_predicate
+  - canonical_signature_change
+  - ontology_category_split
+  - ontology_category_merge
+  - alias_promotion
+  - unresolved_duplicate_candidate
+
+private_helper_naming:
+  preferred_prefixes:
+    - "_local_"
+    - "_slice_"
+  must_not_appear_in:
+    - ontology/catalog.yaml
+    - scenario_expected_outputs
+    - human_review_verdicts
+    - cross_slice_imports
+

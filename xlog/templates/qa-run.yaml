@@ -1,0 +1,31 @@
+slice_id: "<slice-id>"
+commit: "<commit-sha>"
+generated_at: "<iso8601>"
+xlog_version: "<xlog-version>"
+
+runs:
+  - scenario_id: positive
+    command: "xlog run xlog/scenarios/<slice-id>/positive.xlog"
+    status: not_run
+    expected_outputs: []
+    actual_outputs: []
+    transcript: "xlog/evidence/<slice-id>/transcripts/positive-run.txt"
+    explain_output: "xlog/evidence/<slice-id>/explain/positive.json"
+    wcoj:
+      relevant: false
+      eligible: null
+      dispatched: null
+      fallback_rows_artifact: null
+      wcoj_rows_artifact: null
+      rowset_parity: null
+    epistemic:
+      uses_epistemic_literals: false
+      mode: null
+      accepted_runtime_path: null
+
+summary:
+  total: 0
+  passed: 0
+  failed: 0
+  skipped: 0
+  status: not_run

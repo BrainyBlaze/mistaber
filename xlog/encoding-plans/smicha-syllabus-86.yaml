@@ -1,0 +1,278 @@
+version: 1
+id: smicha_syllabus_86
+title: "Smicha Syllabus 86 Encoding Plan"
+source:
+  pdf_path: "/home/dev/projects/68928c2dcec25ace8a9abc97_Smicha Syllabus 86.pdf"
+  extraction_note: "Only topic and siman sequence was retained. Calendar dates and test dates were intentionally omitted."
+  source_pages_with_sequence: [2, 3, 4, 5, 6]
+
+ordering_policy:
+  preserve_pdf_order: true
+  do_not_sort_simanim_numerically: true
+  sequence_is_authoritative: true
+  unit_transition_rule: "Start the next unit only after all simanim in the current unit have reached awaiting_human, merged, or a recorded blocked state."
+  siman_transition_rule: "Start the next siman only after all seif-level slices in the current siman have reached awaiting_human, merged, or a recorded blocked state."
+  human_review_blocks_merge: true
+  human_review_blocks_next_encoding: false
+
+source_access:
+  required_connector: "Sefaria MCP"
+  direct_http_allowed: false
+  manual_transcription_allowed: false
+  canonical_work: "Shulchan Arukh, Yoreh De'ah"
+  siman_ref_template: "Shulchan Arukh, Yoreh De'ah {siman}"
+  seif_ref_template: "Shulchan Arukh, Yoreh De'ah {siman}:{seif}"
+
+slicing_policy:
+  primary_granularity: seif
+  expansion_method: "For each siman, use Sefaria MCP to get the siman structure, enumerate seifim in source order, and create one law-slice candidate per seif unless the source requires a smaller claim-level split."
+  split_smaller_when:
+    - "one seif contains multiple independent laws"
+    - "one seif contains distinct machloket positions requiring separate review"
+    - "one seif contains an ontology expansion proposal that should not block unrelated claims"
+  keep_together_when:
+    - "claims are mutually dependent for one executable scenario"
+    - "a definition and its immediate rule cannot be validated separately"
+
+agent_pipeline:
+  required_bundle_docs:
+    - "xlog/GOAL_BUNDLE.md"
+    - "xlog/GQM.md"
+    - "xlog/SKILLS_ADAPTATION.md"
+    - "xlog/SYSTEM_MODEL.md"
+    - "xlog/ONTOLOGY_GROUNDING.md"
+    - "xlog/RUNTIME_COMPATIBILITY.md"
+    - "xlog/WORKFLOW.md"
+    - "xlog/VALIDATION_CONTRACT.md"
+    - "xlog/HUMAN_VALIDATION.md"
+  per_slice_steps:
+    - id: source
+      action: "Fetch source text, structure, links, and required commentaries through Sefaria MCP."
+      output: "xlog/evidence/<slice-id>/source-fetch-log.yaml"
+    - id: claims
+      action: "Extract source claims and classify each as fact, rule, condition, exception, authority, dispute, or example."
+      output: "xlog/evidence/<slice-id>/source-claims.yaml"
+    - id: grounding
+      action: "Run ontology top-k predicate, atom, subgraph, and explain-evidence search before writing public predicates."
+      output: "xlog/evidence/<slice-id>/grounding-ledger.yaml"
+    - id: encode
+      action: "Write XLOG modules and scenarios using documented XLOG syntax, scalar types, private helpers, use imports, and ?- queries."
+      output: "xlog/programs/**/<slice-id>.xlog"
+    - id: validate
+      action: "Run xlog run and xlog explain --format json; compare outputs against QA evidence; record WCOJ and epistemic boundaries when relevant."
+      output: "xlog/evidence/<slice-id>/validation-report.md"
+    - id: review
+      action: "Open a PR or discussion with full source, grounding, formulas, scenarios, validation evidence, and human verdict schema."
+      output: "GitHub review artifact"
+    - id: merge
+      action: "Merge only after human approval and final validation rerun."
+      output: "closed goal-ledger entry"
+
+artifact_templates:
+  slice_id_template: "smicha86_u{unit_order:02d}_s{siman}_seif_{seif}"
+  branch_template: "encode/smicha86/u{unit_order:02d}/yd-{siman}/seif-{seif}"
+  evidence_dir_template: "xlog/evidence/smicha86/u{unit_order:02d}/yd_{siman}/seif_{seif}/"
+  program_dir_template: "xlog/programs/corpus/yoreh_deah/siman_{siman}/"
+  scenario_dir_template: "xlog/scenarios/smicha86/u{unit_order:02d}/yd_{siman}/seif_{seif}/"
+
+sequence:
+  - unit_order: 1
+    unit_id: "u01_siman_87"
+    topic_en: "The Prohibition of Meat With Milk"
+    topic_tags:
+      - basar_bechalav
+      - meat_with_milk
+    simanim:
+      - order_in_unit: 1
+        siman: 87
+        ref: "Shulchan Arukh, Yoreh De'ah 87"
+        encoding_priority: primary
+
+  - unit_order: 2
+    unit_id: "u02_simanim_105_91"
+    topic_en: "The Rules of Taste Transfer"
+    topic_tags:
+      - taste_transfer
+      - bliot
+    simanim:
+      - order_in_unit: 1
+        siman: 105
+        ref: "Shulchan Arukh, Yoreh De'ah 105"
+        encoding_priority: primary
+      - order_in_unit: 2
+        siman: 91
+        ref: "Shulchan Arukh, Yoreh De'ah 91"
+        encoding_priority: primary
+
+  - unit_order: 3
+    unit_id: "u03_simanim_92_93"
+    topic_en: "Chaticha Na'asis Neveila; Non Ben-Yomo Utensil"
+    topic_tags:
+      - chaticha_naasis_neveila
+      - non_ben_yomo_utensil
+      - utensils
+    simanim:
+      - order_in_unit: 1
+        siman: 92
+        ref: "Shulchan Arukh, Yoreh De'ah 92"
+        encoding_priority: primary
+      - order_in_unit: 2
+        siman: 93
+        ref: "Shulchan Arukh, Yoreh De'ah 93"
+        encoding_priority: primary
+
+  - unit_order: 4
+    unit_id: "u04_simanim_94_95_96_97"
+    topic_en: "Parve Food in Meat or Dairy Utensils"
+    topic_tags:
+      - nat_bar_nat
+      - parve
+      - meat_utensils
+      - dairy_utensils
+    simanim:
+      - order_in_unit: 1
+        siman: 94
+        ref: "Shulchan Arukh, Yoreh De'ah 94"
+        encoding_priority: primary
+      - order_in_unit: 2
+        siman: 95
+        ref: "Shulchan Arukh, Yoreh De'ah 95"
+        encoding_priority: primary
+      - order_in_unit: 3
+        siman: 96
+        ref: "Shulchan Arukh, Yoreh De'ah 96"
+        encoding_priority: primary
+      - order_in_unit: 4
+        siman: 97
+        ref: "Shulchan Arukh, Yoreh De'ah 97"
+        encoding_priority: primary
+
+  - unit_order: 5
+    unit_id: "u05_simanim_98_99_100"
+    topic_en: "Nullification of Non-Kosher Taste; Nullification of a Complete Creature"
+    topic_tags:
+      - bitul
+      - taste_nullification
+      - beriah
+    simanim:
+      - order_in_unit: 1
+        siman: 98
+        ref: "Shulchan Arukh, Yoreh De'ah 98"
+        encoding_priority: primary
+      - order_in_unit: 2
+        siman: 99
+        ref: "Shulchan Arukh, Yoreh De'ah 99"
+        encoding_priority: primary
+      - order_in_unit: 3
+        siman: 100
+        ref: "Shulchan Arukh, Yoreh De'ah 100"
+        encoding_priority: primary
+
+  - unit_order: 6
+    unit_id: "u06_simanim_101_102_103"
+    topic_en: "Exceptions to the Laws of Nullification"
+    topic_tags:
+      - chaticha_hareuya_lehitchabed
+      - davar_sheyesh_lo_matirin
+      - noten_taam_lifgam
+      - bitul_exceptions
+    simanim:
+      - order_in_unit: 1
+        siman: 101
+        ref: "Shulchan Arukh, Yoreh De'ah 101"
+        encoding_priority: primary
+      - order_in_unit: 2
+        siman: 102
+        ref: "Shulchan Arukh, Yoreh De'ah 102"
+        encoding_priority: primary
+      - order_in_unit: 3
+        siman: 103
+        ref: "Shulchan Arukh, Yoreh De'ah 103"
+        encoding_priority: primary
+
+  - unit_order: 7
+    unit_id: "u07_simanim_104_106_107_108_109"
+    topic_en: "Small Non-Kosher Pieces in Kosher Liquid; Aroma; Non-Kosher Pieces Mixed With Kosher Pieces"
+    topic_tags:
+      - dry_in_liquid_mixture
+      - issur_davuk
+      - eggs_cooked_with_issur
+      - reicha
+      - dry_in_dry_mixture
+    simanim:
+      - order_in_unit: 1
+        siman: 104
+        ref: "Shulchan Arukh, Yoreh De'ah 104"
+        encoding_priority: primary
+      - order_in_unit: 2
+        siman: 106
+        ref: "Shulchan Arukh, Yoreh De'ah 106"
+        encoding_priority: primary
+      - order_in_unit: 3
+        siman: 107
+        ref: "Shulchan Arukh, Yoreh De'ah 107"
+        encoding_priority: primary
+      - order_in_unit: 4
+        siman: 108
+        ref: "Shulchan Arukh, Yoreh De'ah 108"
+        encoding_priority: primary
+      - order_in_unit: 5
+        siman: 109
+        ref: "Shulchan Arukh, Yoreh De'ah 109"
+        encoding_priority: primary
+
+  - unit_order: 8
+    unit_id: "u08_simanim_69_70_73_76"
+    topic_en: "Koshering Meat Through Salting; Salting Multiple Pieces; Roasting the Liver; Koshering Meat Through Roasting"
+    topic_tags:
+      - melicha
+      - salting_meat
+      - blood
+      - liver_roasting
+      - roasting_meat
+    simanim:
+      - order_in_unit: 1
+        siman: 69
+        ref: "Shulchan Arukh, Yoreh De'ah 69"
+        encoding_priority: primary
+      - order_in_unit: 2
+        siman: 70
+        ref: "Shulchan Arukh, Yoreh De'ah 70"
+        encoding_priority: primary
+      - order_in_unit: 3
+        siman: 73
+        ref: "Shulchan Arukh, Yoreh De'ah 73"
+        encoding_priority: primary
+      - order_in_unit: 4
+        siman: 76
+        ref: "Shulchan Arukh, Yoreh De'ah 76"
+        encoding_priority: primary
+
+derived_totals:
+  units: 8
+  simanim: 24
+  ordered_simanim:
+    - 87
+    - 105
+    - 91
+    - 92
+    - 93
+    - 94
+    - 95
+    - 96
+    - 97
+    - 98
+    - 99
+    - 100
+    - 101
+    - 102
+    - 103
+    - 104
+    - 106
+    - 107
+    - 108
+    - 109
+    - 69
+    - 70
+    - 73
+    - 76

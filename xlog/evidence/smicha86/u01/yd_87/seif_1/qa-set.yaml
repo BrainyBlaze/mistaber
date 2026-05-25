@@ -1,0 +1,65 @@
+slice_id: smicha86_u01_s87_seif_1
+generated_at: '2026-05-25T15:06:58Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_1/positive.xlog
+    purpose: "Cooked meat-with-milk case produces Torah-level cooking, eating, and benefit prohibitions."
+    source_claims:
+      - claim_yd_87_1_torah_cooking
+      - claim_yd_87_1_torah_eating
+      - claim_yd_87_1_torah_benefit
+    expected_outputs:
+      - "normative_outcome(mechaber, case_cooked_meat_milk, prohibited, claim_yd_87_1_torah_cooking)"
+      - "normative_outcome(mechaber, case_cooked_meat_milk, prohibited, claim_yd_87_1_torah_eating)"
+      - "normative_outcome(mechaber, case_cooked_meat_milk, prohibited, claim_yd_87_1_torah_benefit)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_1/negative.xlog
+    purpose: "Meat without milk does not trigger this seif's meat-with-milk outcomes."
+    source_claims:
+      - claim_yd_87_1_cooked_condition
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_1/boundary.xlog
+    purpose: "Non-cooked benefit case is outside Torah prohibition and uses the Rema benefit permission."
+    source_claims:
+      - claim_yd_87_1_cooked_condition
+      - claim_yd_87_1_rema_benefit_non_torah
+    expected_outputs:
+      - "normative_outcome(rema, case_non_cooked_benefit, permitted, claim_yd_87_1_rema_benefit_non_torah)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_1/conflict.xlog
+    purpose: "Authority-sensitive case keeps non-cooked eating prohibition separate from Rema's benefit permission."
+    source_claims:
+      - claim_yd_87_1_rabbinic_all_forms
+      - claim_yd_87_1_rema_benefit_non_torah
+    expected_outputs:
+      - "normative_outcome(mechaber, case_uncooked_eating, prohibited, claim_yd_87_1_rabbinic_all_forms)"
+      - "normative_outcome(rema, case_uncooked_benefit, permitted, claim_yd_87_1_rema_benefit_non_torah)"
+    required_if: "authority gloss or claim qualification is present"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_1/provenance.xlog
+    purpose: "Rules and source claims can be queried from the executable program."
+    source_claims:
+      - claim_yd_87_1_torah_cooking
+      - claim_yd_87_1_torah_eating
+      - claim_yd_87_1_torah_benefit
+      - claim_yd_87_1_cooked_condition
+      - claim_yd_87_1_rabbinic_all_forms
+      - claim_yd_87_1_rema_benefit_non_torah
+    expected_outputs:
+      - "source_claim(claim_yd_87_1_torah_cooking, ref_yd_87_1, _)"
+      - "source_claim(claim_yd_87_1_torah_eating, ref_yd_87_1, _)"
+      - "source_claim(claim_yd_87_1_torah_benefit, ref_yd_87_1, _)"
+      - "source_claim(claim_yd_87_1_cooked_condition, ref_yd_87_1, _)"
+      - "source_claim(claim_yd_87_1_rabbinic_all_forms, ref_yd_87_1, _)"
+      - "source_claim(claim_yd_87_1_rema_benefit_non_torah, ref_yd_87_1, _)"
+      - "supports_claim(rule_yd_87_1_torah_cooking, claim_yd_87_1_torah_cooking)"
+      - "supports_claim(rule_yd_87_1_torah_eating, claim_yd_87_1_torah_eating)"
+      - "supports_claim(rule_yd_87_1_torah_benefit, claim_yd_87_1_torah_benefit)"
+      - "supports_claim(rule_yd_87_1_cooked_condition, claim_yd_87_1_cooked_condition)"
+      - "supports_claim(rule_yd_87_1_rabbinic_all_forms, claim_yd_87_1_rabbinic_all_forms)"
+      - "supports_claim(rule_yd_87_1_rema_benefit_non_torah, claim_yd_87_1_rema_benefit_non_torah)"

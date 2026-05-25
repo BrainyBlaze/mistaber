@@ -1,0 +1,157 @@
+version: 1
+status: seed
+description: "Starter canonical ontology for Mistaber XLOG encoding. Public predicates must be grounded here or proposed through review."
+
+domains:
+  source_ref:
+    xlog_type: symbol
+    description: "Canonical source reference retrieved through Sefaria MCP."
+  source_claim:
+    xlog_type: symbol
+    description: "A normalized semantic claim extracted from a source reference."
+  rule_id:
+    xlog_type: symbol
+    description: "Stable identifier for an encoded XLOG rule."
+  evidence_id:
+    xlog_type: symbol
+    description: "Stable identifier for a validation or source artifact."
+  authority:
+    xlog_type: symbol
+    description: "Named halachic authority or source voice."
+  world:
+    xlog_type: symbol
+    description: "Reasoning world or accepted-authority context."
+  item:
+    xlog_type: symbol
+    description: "Object, food, person, action, time, place, or other source entity."
+  category:
+    xlog_type: symbol
+    description: "Legal or factual category assigned to an item."
+  outcome:
+    xlog_type: symbol
+    description: "Normative conclusion such as prohibited, permitted, obligated, exempt, valid, or invalid."
+
+predicates:
+  - name: source_ref
+    arity: 2
+    signature: [source_ref, symbol]
+    category: provenance
+    description: "Maps a stable source reference id to a display reference."
+    status: canonical
+    examples:
+      - "source_ref(ref_yoreh_deah_87_1, \"Yoreh Deah 87:1\")."
+  - name: source_claim
+    arity: 3
+    signature: [source_claim, source_ref, symbol]
+    category: provenance
+    description: "Records a normalized semantic claim backed by a source reference."
+    status: canonical
+  - name: supports_claim
+    arity: 2
+    signature: [rule_id, source_claim]
+    category: provenance
+    description: "Links an encoded rule to the source claim it implements."
+    status: canonical
+  - name: evidence_artifact
+    arity: 3
+    signature: [evidence_id, symbol, symbol]
+    category: provenance
+    description: "Registers evidence files, command outputs, and review artifacts."
+    status: canonical
+  - name: human_verdict
+    arity: 5
+    signature: [rule_id, symbol, symbol, symbol, symbol]
+    category: review
+    description: "Records human validation verdict, reviewer, commit, and artifact link."
+    status: canonical
+  - name: authority
+    arity: 1
+    signature: [authority]
+    category: authority
+    description: "Declares a source authority or legal voice."
+    status: canonical
+  - name: world
+    arity: 1
+    signature: [world]
+    category: modal
+    description: "Declares a reasoning world or accepted authority context."
+    status: canonical
+  - name: holds_in
+    arity: 3
+    signature: [world, authority, source_claim]
+    category: modal
+    description: "States that an authority or world accepts a source claim."
+    status: canonical
+  - name: item
+    arity: 1
+    signature: [item]
+    category: entity
+    description: "Declares an entity relevant to the law slice."
+    status: canonical
+  - name: food
+    arity: 1
+    signature: [item]
+    category: entity
+    description: "Declares an item or type as food for legal reasoning."
+    status: canonical
+    aliases_rejected:
+      - food_type
+      - food_kind
+  - name: legal_category
+    arity: 2
+    signature: [item, category]
+    category: taxonomy
+    description: "Assigns a legal category to an item or action."
+    status: canonical
+  - name: food_category
+    arity: 2
+    signature: [item, category]
+    category: taxonomy
+    description: "Assigns a food-specific legal category when unary food/1 is insufficient."
+    status: canonical
+    aliases_rejected:
+      - food_cat
+      - food_type
+  - name: contains
+    arity: 2
+    signature: [item, item]
+    category: relation
+    description: "Represents containment, ingredient membership, or mixture membership."
+    status: canonical
+  - name: condition
+    arity: 2
+    signature: [source_claim, symbol]
+    category: condition
+    description: "Records a condition under which a source claim applies."
+    status: canonical
+  - name: exception_to
+    arity: 2
+    signature: [source_claim, source_claim]
+    category: condition
+    description: "Represents a source claim that limits or exempts another claim."
+    status: canonical
+  - name: normative_outcome
+    arity: 4
+    signature: [world, item, outcome, source_claim]
+    category: normative
+    description: "Connects an item or action to a normative outcome in a world with source support."
+    status: canonical
+  - name: conflict
+    arity: 3
+    signature: [source_claim, source_claim, symbol]
+    category: modal
+    description: "Records a conflict, dispute, or unresolved tension between claims."
+    status: canonical
+
+review_required_for:
+  - new_public_predicate
+  - changed_signature
+  - changed_domain_meaning
+  - alias_promotion
+  - category_split_or_merge
+
+xlog_emission:
+  domain_declarations_required: true
+  scalar_type_allowlist: [u32, u64, i32, i64, f32, f64, bool, symbol]
+  example_domain_declaration: "domain source_ref: symbol."
+  example_predicate_declaration: "pred source_ref(source_ref, symbol)."
