@@ -1,0 +1,67 @@
+slice_id: smicha86_u02_s105_seif_2
+generated_at: '2026-05-25T18:20:13Z'
+claims:
+  - id: claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all
+    source_ref: ref_yd_105_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:2"
+    source_span: "Segment 2, first-utensil yad-soledet clause"
+    normalized_claim: "Heat of a first utensil at yad-soledet temperature cooks and forbids the whole mixture."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as treated-as-cooked and entirely-prohibited outcomes for a first utensil at yad-soledet heat."
+    rules:
+      - rule_yd_105_2_kli_rishon_cooks
+      - rule_yd_105_2_kli_rishon_forbids_all
+  - id: claim_yd_105_2_kli_sheni_does_not_cook
+    source_ref: ref_yd_105_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:2"
+    source_span: "Segment 2, second-utensil non-cooking clause"
+    normalized_claim: "Heat of a second utensil does not cook."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as a second-utensil does-not-cook outcome."
+    rules:
+      - rule_yd_105_2_kli_sheni_not_cooking
+  - id: claim_yd_105_2_kli_sheni_no_emit_absorb_view
+    source_ref: ref_yd_105_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:2"
+    source_span: "Segment 2, first view on second-utensil emission and absorption"
+    normalized_claim: "Some authorities say a second utensil also does not emit or absorb flavor."
+    claim_role: dispute
+    certainty: direct
+    notes: "Encoded as the lenient side of the second-utensil absorption dispute."
+    rules:
+      - rule_yd_105_2_kli_sheni_no_emit_absorb
+  - id: claim_yd_105_2_kli_sheni_emit_absorb_peel_view
+    source_ref: ref_yd_105_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:2"
+    source_span: "Segment 2, stricter view on second-utensil emission and absorption"
+    normalized_claim: "Some authorities say a second utensil nevertheless emits and absorbs, forbidding a peel thickness."
+    claim_role: dispute
+    certainty: direct
+    notes: "Encoded as the stricter side of the dispute and as the lchatchila peel-thickness concern."
+    rules:
+      - rule_yd_105_2_kli_sheni_emits_absorbs
+      - rule_yd_105_2_kli_sheni_peel_lchatchila
+  - id: claim_yd_105_2_lchatchila_caution_for_kli_sheni
+    source_ref: ref_yd_105_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:2"
+    source_span: "Segment 2, lchatchila caution clause"
+    normalized_claim: "It is proper to be concerned for the stricter second-utensil view initially."
+    claim_role: lchatchila_guidance
+    certainty: direct
+    notes: "Encoded as a practical-ruling lchatchila-avoid outcome."
+    rules:
+      - rule_yd_105_2_lchatchila_caution
+  - id: claim_yd_105_2_bedieved_rinse_sufficient
+    source_ref: ref_yd_105_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:2"
+    source_span: "Segment 2, bedieved permission clause"
+    normalized_claim: "Post facto, the second-utensil case is permitted without peeling, and mere rinsing is sufficient."
+    claim_role: exception
+    certainty: direct
+    notes: "Encoded as the bedieved exception to the lchatchila peel concern."
+    rules:
+      - rule_yd_105_2_bedieved_without_peeling
+      - rule_yd_105_2_bedieved_rinsing
+open_questions: []

@@ -1,0 +1,120 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_105_2, "Shulchan Arukh, Yoreh De'ah 105:2").
+
+source_claim(claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all, ref_yd_105_2, "Heat of a first utensil at yad-soledet temperature cooks and forbids the whole mixture.").
+source_claim(claim_yd_105_2_kli_sheni_does_not_cook, ref_yd_105_2, "Heat of a second utensil does not cook.").
+source_claim(claim_yd_105_2_kli_sheni_no_emit_absorb_view, ref_yd_105_2, "Some authorities say a second utensil also does not emit or absorb flavor.").
+source_claim(claim_yd_105_2_kli_sheni_emit_absorb_peel_view, ref_yd_105_2, "Some authorities say a second utensil nevertheless emits and absorbs, forbidding a peel thickness.").
+source_claim(claim_yd_105_2_lchatchila_caution_for_kli_sheni, ref_yd_105_2, "It is proper to be concerned for the stricter second-utensil view initially.").
+source_claim(claim_yd_105_2_bedieved_rinse_sufficient, ref_yd_105_2, "Post facto, the second-utensil case is permitted without peeling, and mere rinsing is sufficient.").
+
+supports_claim(rule_yd_105_2_kli_rishon_cooks, claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all).
+supports_claim(rule_yd_105_2_kli_rishon_forbids_all, claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all).
+supports_claim(rule_yd_105_2_kli_sheni_not_cooking, claim_yd_105_2_kli_sheni_does_not_cook).
+supports_claim(rule_yd_105_2_kli_sheni_no_emit_absorb, claim_yd_105_2_kli_sheni_no_emit_absorb_view).
+supports_claim(rule_yd_105_2_kli_sheni_emits_absorbs, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
+supports_claim(rule_yd_105_2_kli_sheni_peel_lchatchila, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
+supports_claim(rule_yd_105_2_lchatchila_caution, claim_yd_105_2_lchatchila_caution_for_kli_sheni).
+supports_claim(rule_yd_105_2_bedieved_without_peeling, claim_yd_105_2_bedieved_rinse_sufficient).
+supports_claim(rule_yd_105_2_bedieved_rinsing, claim_yd_105_2_bedieved_rinse_sufficient).
+
+authority(mechaber).
+authority(yesh_omrim_no_emit_absorb).
+authority(yesh_omrim_emit_absorb).
+authority(practical_ruling).
+world(mechaber).
+world(yesh_omrim_no_emit_absorb).
+world(yesh_omrim_emit_absorb).
+world(practical_ruling).
+
+holds_in(mechaber, mechaber, claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all).
+holds_in(mechaber, mechaber, claim_yd_105_2_kli_sheni_does_not_cook).
+holds_in(yesh_omrim_no_emit_absorb, yesh_omrim_no_emit_absorb, claim_yd_105_2_kli_sheni_no_emit_absorb_view).
+holds_in(yesh_omrim_emit_absorb, yesh_omrim_emit_absorb, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
+holds_in(practical_ruling, practical_ruling, claim_yd_105_2_lchatchila_caution_for_kli_sheni).
+holds_in(practical_ruling, practical_ruling, claim_yd_105_2_bedieved_rinse_sufficient).
+
+condition(claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all, first_utensil).
+condition(claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all, yad_soledet_heat).
+condition(claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all, forbidden_food).
+condition(claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all, permitted_food).
+condition(claim_yd_105_2_kli_sheni_does_not_cook, second_utensil).
+condition(claim_yd_105_2_kli_sheni_no_emit_absorb_view, second_utensil).
+condition(claim_yd_105_2_kli_sheni_no_emit_absorb_view, absorption_dispute_context).
+condition(claim_yd_105_2_kli_sheni_emit_absorb_peel_view, second_utensil).
+condition(claim_yd_105_2_kli_sheni_emit_absorb_peel_view, absorption_dispute_context).
+condition(claim_yd_105_2_kli_sheni_emit_absorb_peel_view, lchatchila).
+condition(claim_yd_105_2_lchatchila_caution_for_kli_sheni, second_utensil).
+condition(claim_yd_105_2_lchatchila_caution_for_kli_sheni, absorption_dispute_context).
+condition(claim_yd_105_2_lchatchila_caution_for_kli_sheni, lchatchila).
+condition(claim_yd_105_2_bedieved_rinse_sufficient, second_utensil).
+condition(claim_yd_105_2_bedieved_rinse_sufficient, bedieved).
+
+exception_to(claim_yd_105_2_bedieved_rinse_sufficient, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
+conflict(claim_yd_105_2_kli_sheni_no_emit_absorb_view, claim_yd_105_2_kli_sheni_emit_absorb_peel_view, kli_sheni_absorption_dispute).
+
+normative_outcome(mechaber, Case, treated_as_cooked, claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all) :-
+  legal_category(Case, first_utensil),
+  legal_category(Case, yad_soledet_heat).
+
+normative_outcome(mechaber, Case, prohibited_entirely, claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all) :-
+  legal_category(Case, first_utensil),
+  legal_category(Case, yad_soledet_heat),
+  legal_category(Case, forbidden_food),
+  legal_category(Case, permitted_food).
+
+normative_outcome(mechaber, Case, does_not_cook, claim_yd_105_2_kli_sheni_does_not_cook) :-
+  legal_category(Case, second_utensil).
+
+normative_outcome(yesh_omrim_no_emit_absorb, Case, does_not_emit_or_absorb, claim_yd_105_2_kli_sheni_no_emit_absorb_view) :-
+  legal_category(Case, second_utensil),
+  legal_category(Case, absorption_dispute_context).
+
+normative_outcome(yesh_omrim_emit_absorb, Case, emits_and_absorbs, claim_yd_105_2_kli_sheni_emit_absorb_peel_view) :-
+  legal_category(Case, second_utensil),
+  legal_category(Case, absorption_dispute_context).
+
+normative_outcome(yesh_omrim_emit_absorb, Case, peel_layer_required, claim_yd_105_2_kli_sheni_emit_absorb_peel_view) :-
+  legal_category(Case, second_utensil),
+  legal_category(Case, absorption_dispute_context),
+  legal_category(Case, lchatchila).
+
+normative_outcome(practical_ruling, Case, lchatchila_avoid, claim_yd_105_2_lchatchila_caution_for_kli_sheni) :-
+  legal_category(Case, second_utensil),
+  legal_category(Case, absorption_dispute_context),
+  legal_category(Case, lchatchila).
+
+normative_outcome(practical_ruling, Case, permitted_without_peeling, claim_yd_105_2_bedieved_rinse_sufficient) :-
+  legal_category(Case, second_utensil),
+  legal_category(Case, bedieved).
+
+normative_outcome(practical_ruling, Case, rinsing_sufficient, claim_yd_105_2_bedieved_rinse_sufficient) :-
+  legal_category(Case, second_utensil),
+  legal_category(Case, bedieved).

@@ -1,0 +1,69 @@
+slice_id: smicha86_u02_s105_seif_2
+generated_at: '2026-05-25T18:20:13Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_2/positive.xlog
+    purpose: "First-utensil yad-soledet heat cooks and forbids entirely, while second-utensil heat does not cook."
+    source_claims:
+      - claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all
+      - claim_yd_105_2_kli_sheni_does_not_cook
+    expected_outputs:
+      - "normative_outcome(mechaber, case_kli_rishon_yad_soledet, treated_as_cooked, claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all)"
+      - "normative_outcome(mechaber, case_kli_rishon_yad_soledet, prohibited_entirely, claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all)"
+      - "normative_outcome(mechaber, case_kli_sheni_not_cooking, does_not_cook, claim_yd_105_2_kli_sheni_does_not_cook)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_2/negative.xlog
+    purpose: "A bedieved second-utensil case remains non-cooking and does not require a peel thickness."
+    source_claims:
+      - claim_yd_105_2_kli_sheni_does_not_cook
+      - claim_yd_105_2_kli_sheni_no_emit_absorb_view
+      - claim_yd_105_2_kli_sheni_emit_absorb_peel_view
+      - claim_yd_105_2_bedieved_rinse_sufficient
+    expected_outputs:
+      - "normative_outcome(mechaber, case_kli_sheni_bedieved, does_not_cook, claim_yd_105_2_kli_sheni_does_not_cook)"
+      - "normative_outcome(yesh_omrim_no_emit_absorb, case_kli_sheni_bedieved, does_not_emit_or_absorb, claim_yd_105_2_kli_sheni_no_emit_absorb_view)"
+      - "normative_outcome(yesh_omrim_emit_absorb, case_kli_sheni_bedieved, emits_and_absorbs, claim_yd_105_2_kli_sheni_emit_absorb_peel_view)"
+      - "normative_outcome(practical_ruling, case_kli_sheni_bedieved, permitted_without_peeling, claim_yd_105_2_bedieved_rinse_sufficient)"
+      - "normative_outcome(practical_ruling, case_kli_sheni_bedieved, rinsing_sufficient, claim_yd_105_2_bedieved_rinse_sufficient)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_2/boundary.xlog
+    purpose: "The same second-utensil absorption dispute has lchatchila caution but bedieved rinse-only permission."
+    source_claims:
+      - claim_yd_105_2_kli_sheni_does_not_cook
+      - claim_yd_105_2_kli_sheni_no_emit_absorb_view
+      - claim_yd_105_2_kli_sheni_emit_absorb_peel_view
+      - claim_yd_105_2_lchatchila_caution_for_kli_sheni
+      - claim_yd_105_2_bedieved_rinse_sufficient
+    expected_outputs:
+      - "normative_outcome(practical_ruling, case_kli_sheni_lchatchila, lchatchila_avoid, claim_yd_105_2_lchatchila_caution_for_kli_sheni)"
+      - "normative_outcome(yesh_omrim_emit_absorb, case_kli_sheni_lchatchila, peel_layer_required, claim_yd_105_2_kli_sheni_emit_absorb_peel_view)"
+      - "normative_outcome(practical_ruling, case_kli_sheni_bedieved, permitted_without_peeling, claim_yd_105_2_bedieved_rinse_sufficient)"
+      - "normative_outcome(practical_ruling, case_kli_sheni_bedieved, rinsing_sufficient, claim_yd_105_2_bedieved_rinse_sufficient)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_2/conflict.xlog
+    purpose: "The two recorded views about second-utensil emission and absorption are represented as an authority conflict."
+    source_claims:
+      - claim_yd_105_2_kli_sheni_no_emit_absorb_view
+      - claim_yd_105_2_kli_sheni_emit_absorb_peel_view
+    expected_outputs:
+      - "normative_outcome(yesh_omrim_no_emit_absorb, case_kli_sheni_dispute, does_not_emit_or_absorb, claim_yd_105_2_kli_sheni_no_emit_absorb_view)"
+      - "normative_outcome(yesh_omrim_emit_absorb, case_kli_sheni_dispute, emits_and_absorbs, claim_yd_105_2_kli_sheni_emit_absorb_peel_view)"
+      - "normative_outcome(yesh_omrim_emit_absorb, case_kli_sheni_dispute, peel_layer_required, claim_yd_105_2_kli_sheni_emit_absorb_peel_view)"
+      - "conflict(claim_yd_105_2_kli_sheni_no_emit_absorb_view, claim_yd_105_2_kli_sheni_emit_absorb_peel_view, kli_sheni_absorption_dispute)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u02/yd_105/seif_2/provenance.xlog
+    purpose: "Source claims and support facts are queryable."
+    source_claims:
+      - claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all
+      - claim_yd_105_2_kli_sheni_does_not_cook
+      - claim_yd_105_2_kli_sheni_no_emit_absorb_view
+      - claim_yd_105_2_kli_sheni_emit_absorb_peel_view
+      - claim_yd_105_2_lchatchila_caution_for_kli_sheni
+      - claim_yd_105_2_bedieved_rinse_sufficient
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_105_2, _)"
+      - "supports_claim(<rule>, <claim>)"

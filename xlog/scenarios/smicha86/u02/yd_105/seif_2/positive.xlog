@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_2.
+
+item(case_kli_rishon_yad_soledet).
+item(case_kli_sheni_not_cooking).
+legal_category(case_kli_rishon_yad_soledet, first_utensil).
+legal_category(case_kli_rishon_yad_soledet, yad_soledet_heat).
+legal_category(case_kli_rishon_yad_soledet, forbidden_food).
+legal_category(case_kli_rishon_yad_soledet, permitted_food).
+legal_category(case_kli_sheni_not_cooking, second_utensil).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_kli_rishon_yad_soledet, treated_as_cooked, claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all).
+expected_normative(mechaber, case_kli_rishon_yad_soledet, prohibited_entirely, claim_yd_105_2_kli_rishon_yad_soledet_cooks_forbids_all).
+expected_normative(mechaber, case_kli_sheni_not_cooking, does_not_cook, claim_yd_105_2_kli_sheni_does_not_cook).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

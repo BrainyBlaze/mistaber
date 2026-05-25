@@ -1,0 +1,52 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_2.
+
+item(case_kli_sheni_dispute).
+legal_category(case_kli_sheni_dispute, second_utensil).
+legal_category(case_kli_sheni_dispute, absorption_dispute_context).
+legal_category(case_kli_sheni_dispute, lchatchila).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_kli_sheni_dispute, does_not_cook, claim_yd_105_2_kli_sheni_does_not_cook).
+expected_normative(yesh_omrim_no_emit_absorb, case_kli_sheni_dispute, does_not_emit_or_absorb, claim_yd_105_2_kli_sheni_no_emit_absorb_view).
+expected_normative(yesh_omrim_emit_absorb, case_kli_sheni_dispute, emits_and_absorbs, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
+expected_normative(yesh_omrim_emit_absorb, case_kli_sheni_dispute, peel_layer_required, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
+expected_normative(practical_ruling, case_kli_sheni_dispute, lchatchila_avoid, claim_yd_105_2_lchatchila_caution_for_kli_sheni).
+expected_conflict(claim_yd_105_2_kli_sheni_no_emit_absorb_view, claim_yd_105_2_kli_sheni_emit_absorb_peel_view, kli_sheni_absorption_dispute).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not actual_conflict(ClaimA, ClaimB, Topic).
+
+unexpected_conflict(ClaimA, ClaimB, Topic) :-
+  actual_conflict(ClaimA, ClaimB, Topic),
+  not expected_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+:- unexpected_conflict(ClaimA, ClaimB, Topic).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Topic).

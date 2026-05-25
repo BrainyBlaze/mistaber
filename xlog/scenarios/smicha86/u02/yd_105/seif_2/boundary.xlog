@@ -1,0 +1,42 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_2.
+
+item(case_kli_sheni_lchatchila).
+item(case_kli_sheni_bedieved).
+legal_category(case_kli_sheni_lchatchila, second_utensil).
+legal_category(case_kli_sheni_lchatchila, absorption_dispute_context).
+legal_category(case_kli_sheni_lchatchila, lchatchila).
+legal_category(case_kli_sheni_bedieved, second_utensil).
+legal_category(case_kli_sheni_bedieved, absorption_dispute_context).
+legal_category(case_kli_sheni_bedieved, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_kli_sheni_lchatchila, does_not_cook, claim_yd_105_2_kli_sheni_does_not_cook).
+expected_normative(yesh_omrim_no_emit_absorb, case_kli_sheni_lchatchila, does_not_emit_or_absorb, claim_yd_105_2_kli_sheni_no_emit_absorb_view).
+expected_normative(yesh_omrim_emit_absorb, case_kli_sheni_lchatchila, emits_and_absorbs, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
+expected_normative(yesh_omrim_emit_absorb, case_kli_sheni_lchatchila, peel_layer_required, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
+expected_normative(practical_ruling, case_kli_sheni_lchatchila, lchatchila_avoid, claim_yd_105_2_lchatchila_caution_for_kli_sheni).
+expected_normative(mechaber, case_kli_sheni_bedieved, does_not_cook, claim_yd_105_2_kli_sheni_does_not_cook).
+expected_normative(yesh_omrim_no_emit_absorb, case_kli_sheni_bedieved, does_not_emit_or_absorb, claim_yd_105_2_kli_sheni_no_emit_absorb_view).
+expected_normative(yesh_omrim_emit_absorb, case_kli_sheni_bedieved, emits_and_absorbs, claim_yd_105_2_kli_sheni_emit_absorb_peel_view).
+expected_normative(practical_ruling, case_kli_sheni_bedieved, permitted_without_peeling, claim_yd_105_2_bedieved_rinse_sufficient).
+expected_normative(practical_ruling, case_kli_sheni_bedieved, rinsing_sufficient, claim_yd_105_2_bedieved_rinse_sufficient).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
