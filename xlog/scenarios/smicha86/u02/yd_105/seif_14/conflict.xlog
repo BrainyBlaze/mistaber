@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_14.
+
+item(case_salt_taste_absorbed_blood_limited_spread).
+legal_category(case_salt_taste_absorbed_blood_limited_spread, blood_absorbed_salt).
+legal_category(case_salt_taste_absorbed_blood_limited_spread, placed_in_pot).
+legal_category(case_salt_taste_absorbed_blood_limited_spread, has_sixty_against_salt).
+legal_category(case_salt_taste_absorbed_blood_limited_spread, salt_imparts_taste).
+legal_category(case_salt_taste_absorbed_blood_limited_spread, forbidden_due_to_blood).
+legal_category(case_salt_taste_absorbed_blood_limited_spread, original_blood_cannot_travel).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_salt_taste_absorbed_blood_limited_spread, permitted_with_sixty_against_salt, claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty).
+expected_normative(rema, case_salt_taste_absorbed_blood_limited_spread, permitted_despite_salt_taste, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
+expected_normative(rema, case_salt_taste_absorbed_blood_limited_spread, salt_not_forbidden_in_itself, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
+expected_normative(rema, case_salt_taste_absorbed_blood_limited_spread, derivative_does_not_extend_prohibition, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

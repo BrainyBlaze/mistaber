@@ -1,0 +1,36 @@
+slice_id: smicha86_u02_s105_seif_14
+generated_at: '2026-05-25T22:41:29Z'
+claims:
+  - id: claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty
+    source_ref: ref_yd_105_14
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:14"
+    source_span: "Segment 14, blood-absorbed salt placed in a pot"
+    normalized_claim: "Salt that absorbed blood, such as salt used for salting meat, permits the pot contents when there is sixty against the salt."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded for blood-absorbed salt placed in a pot with sixty-times nullification against the salt."
+    rules:
+      - rule_yd_105_14_blood_absorbed_salt_sixty_permission
+  - id: claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty
+    source_ref: ref_yd_105_14
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:14"
+    source_span: "Segment 14, salted meat placed in a pot without rinsing"
+    normalized_claim: "Salted meat placed in a pot without rinsing is permitted when there is sixty against the salt."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as a distinct case sharing the same sixty-against-salt permission."
+    rules:
+      - rule_yd_105_14_unwashed_salted_meat_sixty_permission
+  - id: claim_yd_105_14_rema_absorbed_salt_not_self_forbidden
+    source_ref: ref_yd_105_14
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:14"
+    source_span: "Segment 14, Rema rationale for absorbed-prohibition salt"
+    normalized_claim: "Rema permits even when the salt gives taste because the salt is not forbidden in itself but due to absorbed blood, and a derivative prohibition does not prohibit beyond the original forbidding substance."
+    claim_role: rationale
+    certainty: direct
+    notes: "Encoded as rationale outcomes limiting spread from absorbed blood."
+    rules:
+      - rule_yd_105_14_rema_permitted_despite_salt_taste
+      - rule_yd_105_14_rema_salt_not_forbidden_in_itself
+      - rule_yd_105_14_rema_derivative_limited_by_original_blood
+open_questions: []

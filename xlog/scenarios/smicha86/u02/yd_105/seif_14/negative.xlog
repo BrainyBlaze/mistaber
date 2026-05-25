@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_14.
+
+item(case_blood_absorbed_salt_in_pot_lacks_sixty).
+legal_category(case_blood_absorbed_salt_in_pot_lacks_sixty, blood_absorbed_salt).
+legal_category(case_blood_absorbed_salt_in_pot_lacks_sixty, salt_from_meat_salting).
+legal_category(case_blood_absorbed_salt_in_pot_lacks_sixty, placed_in_pot).
+legal_category(case_blood_absorbed_salt_in_pot_lacks_sixty, lacks_sixty_against_salt).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_permission(symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+unexpected_permission(Item, Outcome, Claim) :-
+  actual_normative(mechaber, Item, Outcome, Claim),
+  Outcome = permitted_with_sixty_against_salt.
+
+unexpected_permission(Item, Outcome, Claim) :-
+  actual_normative(rema, Item, Outcome, Claim),
+  Outcome = permitted_despite_salt_taste.
+
+:- unexpected_permission(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,50 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_14.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty).
+expected_claim(claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty).
+expected_claim(claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_105_14, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_105_14_blood_absorbed_salt_sixty_permission, claim_yd_105_14_blood_absorbed_salt_permitted_with_sixty).
+expected_support(rule_yd_105_14_unwashed_salted_meat_sixty_permission, claim_yd_105_14_unwashed_salted_meat_permitted_with_sixty).
+expected_support(rule_yd_105_14_rema_permitted_despite_salt_taste, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
+expected_support(rule_yd_105_14_rema_salt_not_forbidden_in_itself, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
+expected_support(rule_yd_105_14_rema_derivative_limited_by_original_blood, claim_yd_105_14_rema_absorbed_salt_not_self_forbidden).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_105_14, Text).
+?- supports_claim(Rule, Claim).
