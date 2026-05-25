@@ -1,0 +1,143 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_87_2, "Shulchan Arukh, Yoreh De'ah 87:2").
+
+source_claim(claim_yd_87_2_included_species, ref_yd_87_2, "The word kid is not specific; ox, sheep, and goat are included.").
+source_claim(claim_yd_87_2_any_milk_source, ref_yd_87_2, "There is no distinction between the mother's milk and other animal milk.").
+source_claim(claim_yd_87_2_common_case, ref_yd_87_2, "The Torah speaks in the common case when it says kid in its mother's milk.").
+
+supports_claim(rule_yd_87_2_included_species, claim_yd_87_2_included_species).
+supports_claim(rule_yd_87_2_any_milk_source, claim_yd_87_2_any_milk_source).
+supports_claim(rule_yd_87_2_common_case, claim_yd_87_2_common_case).
+
+authority(mechaber).
+world(mechaber).
+holds_in(mechaber, mechaber, claim_yd_87_2_included_species).
+holds_in(mechaber, mechaber, claim_yd_87_2_any_milk_source).
+holds_in(mechaber, mechaber, claim_yd_87_2_common_case).
+
+condition(claim_yd_87_2_included_species, ox_sheep_or_goat_meat).
+condition(claim_yd_87_2_any_milk_source, mother_or_other_animal_milk).
+condition(claim_yd_87_2_common_case, verse_uses_common_case).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_included_species) :-
+  contains(Case, Meat),
+  food_category(Meat, ox_meat),
+  contains(Case, Milk),
+  food_category(Milk, mother_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_any_milk_source) :-
+  contains(Case, Meat),
+  food_category(Meat, ox_meat),
+  contains(Case, Milk),
+  food_category(Milk, mother_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_included_species) :-
+  contains(Case, Meat),
+  food_category(Meat, ox_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_any_milk_source) :-
+  contains(Case, Meat),
+  food_category(Meat, ox_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_included_species) :-
+  contains(Case, Meat),
+  food_category(Meat, sheep_meat),
+  contains(Case, Milk),
+  food_category(Milk, mother_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_any_milk_source) :-
+  contains(Case, Meat),
+  food_category(Meat, sheep_meat),
+  contains(Case, Milk),
+  food_category(Milk, mother_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_included_species) :-
+  contains(Case, Meat),
+  food_category(Meat, sheep_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_any_milk_source) :-
+  contains(Case, Meat),
+  food_category(Meat, sheep_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_included_species) :-
+  contains(Case, Meat),
+  food_category(Meat, goat_meat),
+  contains(Case, Milk),
+  food_category(Milk, mother_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_any_milk_source) :-
+  contains(Case, Meat),
+  food_category(Meat, goat_meat),
+  contains(Case, Milk),
+  food_category(Milk, mother_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_included_species) :-
+  contains(Case, Meat),
+  food_category(Meat, goat_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).
+
+normative_outcome(mechaber, Case, prohibited, claim_yd_87_2_any_milk_source) :-
+  contains(Case, Meat),
+  food_category(Meat, goat_meat),
+  contains(Case, Milk),
+  food_category(Milk, other_animal_milk),
+  legal_category(Case, cooked_meat_milk_mixture),
+  legal_category(Case, eating_context).

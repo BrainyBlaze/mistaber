@@ -1,0 +1,48 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_87_2_included_species).
+expected_claim(claim_yd_87_2_any_milk_source).
+expected_claim(claim_yd_87_2_common_case).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_87_2, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_87_2_included_species, claim_yd_87_2_included_species).
+expected_support(rule_yd_87_2_any_milk_source, claim_yd_87_2_any_milk_source).
+expected_support(rule_yd_87_2_common_case, claim_yd_87_2_common_case).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_87_2, Text).
+?- supports_claim(Rule, Claim).

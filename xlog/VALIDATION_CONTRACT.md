@@ -104,10 +104,12 @@ xlog run xlog/scenarios/<slice>/<scenario>.xlog
 xlog explain --format json xlog/scenarios/<slice>/<scenario>.xlog
 ```
 
-Expected legal answers are stored in the QA evidence files, not as unsupported
-dynamic database assertions inside XLOG. Scenario `.xlog` files provide facts,
-rules, constraints, and `?-` queries. The validation runner compares emitted
-rows to the expected outputs recorded in `qa-set.yaml` and `qa-run.yaml`.
+Expected legal answers are enforced by real XLOG scenarios. Scenario `.xlog`
+files provide facts, rules, constraints, and `?-` queries; their XLOG
+constraints are the machine oracle. QA evidence files record the expected legal
+answers for human review and traceability only. The validation runner records
+`xlog run` and `xlog explain` exit status and artifacts; it must not implement
+string, word-presence, or transcript-substring assertions.
 
 Failure conditions:
 

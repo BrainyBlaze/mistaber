@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.
+
+item(case_ox_water).
+item(ox_piece_without_milk).
+item(water).
+food(ox_piece_without_milk).
+contains(case_ox_water, ox_piece_without_milk).
+contains(case_ox_water, water).
+food_category(ox_piece_without_milk, ox_meat).
+food_category(water, water).
+legal_category(case_ox_water, cooked_meat_milk_mixture).
+legal_category(case_ox_water, eating_context).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, case_ox_water, Outcome, Claim).

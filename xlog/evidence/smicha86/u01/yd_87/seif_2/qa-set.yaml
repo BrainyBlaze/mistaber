@@ -1,0 +1,55 @@
+slice_id: smicha86_u01_s87_seif_2
+generated_at: '2026-05-25T15:31:00Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_2/positive.xlog
+    purpose: "Ox meat with non-mother animal milk is included."
+    source_claims:
+      - claim_yd_87_2_included_species
+      - claim_yd_87_2_any_milk_source
+    expected_outputs:
+      - "normative_outcome(mechaber, case_ox_other_milk, prohibited, claim_yd_87_2_included_species)"
+      - "normative_outcome(mechaber, case_ox_other_milk, prohibited, claim_yd_87_2_any_milk_source)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_2/negative.xlog
+    purpose: "Included meat without animal milk does not trigger this seif."
+    source_claims:
+      - claim_yd_87_2_any_milk_source
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_2/boundary.xlog
+    purpose: "Mother milk and other animal milk both satisfy the seif for included species."
+    source_claims:
+      - claim_yd_87_2_included_species
+      - claim_yd_87_2_any_milk_source
+    expected_outputs:
+      - "normative_outcome(mechaber, case_goat_mother_milk, prohibited, claim_yd_87_2_included_species)"
+      - "normative_outcome(mechaber, case_goat_mother_milk, prohibited, claim_yd_87_2_any_milk_source)"
+      - "normative_outcome(mechaber, case_sheep_other_milk, prohibited, claim_yd_87_2_included_species)"
+      - "normative_outcome(mechaber, case_sheep_other_milk, prohibited, claim_yd_87_2_any_milk_source)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_2/conflict.xlog
+    purpose: "The source contains no authority conflict for this inclusion rule."
+    source_claims:
+      - claim_yd_87_2_common_case
+    expected_outputs: []
+    required_if: "no dispute present; scenario asserts no conflict facts"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_2/provenance.xlog
+    purpose: "Source claims and support facts are queryable."
+    source_claims:
+      - claim_yd_87_2_included_species
+      - claim_yd_87_2_any_milk_source
+      - claim_yd_87_2_common_case
+    expected_outputs:
+      - "source_claim(claim_yd_87_2_included_species, ref_yd_87_2, _)"
+      - "source_claim(claim_yd_87_2_any_milk_source, ref_yd_87_2, _)"
+      - "source_claim(claim_yd_87_2_common_case, ref_yd_87_2, _)"
+      - "supports_claim(rule_yd_87_2_included_species, claim_yd_87_2_included_species)"
+      - "supports_claim(rule_yd_87_2_any_milk_source, claim_yd_87_2_any_milk_source)"
+      - "supports_claim(rule_yd_87_2_common_case, claim_yd_87_2_common_case)"
+

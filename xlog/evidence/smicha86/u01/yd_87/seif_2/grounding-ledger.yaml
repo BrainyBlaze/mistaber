@@ -1,0 +1,166 @@
+slice_id: smicha86_u01_s87_seif_2
+generated_at: '2026-05-25T15:31:00Z'
+catalog_version: 1
+drift_policy_version: 1
+
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog
+    - xlog/scenarios/smicha86/u01/yd_87/seif_1/*.xlog
+  rule_subgraph:
+    - xlog/evidence/smicha86/u01/yd_87/seif_1/explain/*.json
+  explanations:
+    - xlog/evidence/smicha86/u01/yd_87/seif_1/explain/*.json
+
+predicate_decisions:
+  - intent_id: intent_source_ref
+    intent: "Identify the exact Sefaria source reference backing this slice."
+    proposed_name: source_ref
+    proposed_arity: 2
+    selected_canonical: source_ref
+    selected_arity: 2
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Exact catalog match for source reference provenance."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_87_1, ...)"
+        file: xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog
+        score: 0.95
+        reason: "Same source-reference role in prior slice."
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: intent_source_claim
+    intent: "Record normalized source claims extracted from the seif."
+    proposed_name: source_claim
+    proposed_arity: 3
+    selected_canonical: source_claim
+    selected_arity: 3
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_2/provenance.xlog
+    top_k_predicates:
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Exact catalog match for source-backed semantic claim."
+    top_k_atoms:
+      - atom: "source_claim(claim_yd_87_1_..., ref_yd_87_1, ...)"
+        file: xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog
+        score: 0.95
+        reason: "Same source-claim pattern in prior slice."
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: intent_case_membership
+    intent: "Represent meat and milk components inside a case."
+    proposed_name: contains
+    proposed_arity: 2
+    selected_canonical: contains
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.94
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_2/*.xlog
+    top_k_predicates:
+      - name: contains
+        arity: 2
+        score: 0.94
+        reason: "Catalog relation for ingredient or mixture membership."
+      - name: legal_category
+        arity: 2
+        score: 0.70
+        reason: "Classifies items but does not connect case to components."
+    top_k_atoms: []
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: intent_food_classification
+    intent: "Classify ox, sheep, goat meat and milk-source categories."
+    proposed_name: food_category
+    proposed_arity: 2
+    selected_canonical: food_category
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.12
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_2/*.xlog
+    top_k_predicates:
+      - name: food_category
+        arity: 2
+        score: 0.96
+        reason: "Food-specific category relation matches species and milk-source classification."
+      - name: legal_category
+        arity: 2
+        score: 0.84
+        reason: "More general legal category relation."
+    top_k_atoms: []
+    top_k_subgraphs: []
+    rejected_aliases:
+      - food_cat
+    review_required: false
+    review_note: ""
+  - intent_id: intent_normative_outcome
+    intent: "Emit prohibited legal outcomes for included species and included milk sources."
+    proposed_name: prohibited
+    proposed_arity: 4
+    selected_canonical: normative_outcome
+    selected_arity: 4
+    decision: auto_reuse
+    score: 0.94
+    runner_up_delta: 0.24
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.xlog
+      - xlog/scenarios/smicha86/u01/yd_87/seif_2/*.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.94
+        reason: "Catalog normative relation with world, item, outcome, and source claim."
+    top_k_atoms:
+      - atom: "normative_outcome(mechaber, Case, prohibited, Claim)"
+        file: xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_1.xlog
+        score: 0.92
+        reason: "Same normative output role in prior slice."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u01/yd_87/seif_1/explain/positive.json
+        score: 0.90
+        reason: "Prior scenario explanation uses normative_outcome as the public conclusion."
+    rejected_aliases:
+      - prohibited
+    review_required: false
+    review_note: "Prohibited is an outcome symbol, not a predicate alias."
+
+new_public_predicate_proposals: []
+private_helpers: []
+
+gate:
+  public_predicate_grounding_coverage: "12/12"
+  high_confidence_auto_reuse_complete: true
+  unreviewed_public_predicates: []
+  status: pass

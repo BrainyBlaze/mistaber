@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_2.
+
+item(case_ox_other_milk).
+item(ox_meat_piece).
+item(unrelated_animal_milk).
+food(ox_meat_piece).
+food(unrelated_animal_milk).
+contains(case_ox_other_milk, ox_meat_piece).
+contains(case_ox_other_milk, unrelated_animal_milk).
+food_category(ox_meat_piece, ox_meat).
+food_category(unrelated_animal_milk, other_animal_milk).
+legal_category(case_ox_other_milk, cooked_meat_milk_mixture).
+legal_category(case_ox_other_milk, eating_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_ox_other_milk, prohibited, claim_yd_87_2_included_species).
+expected_normative(mechaber, case_ox_other_milk, prohibited, claim_yd_87_2_any_milk_source).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, case_ox_other_milk, Outcome, Claim).
