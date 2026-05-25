@@ -1,0 +1,67 @@
+slice_id: smicha86_u01_s87_seif_10
+generated_at: '2026-05-25T17:32:13Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_10/positive.xlog
+    purpose: "After-the-fact unsalted stomach milk, solid rennet, and dried stomach skin permissions are derived by XLOG constraints."
+    source_claims:
+      - claim_yd_87_10_after_fact_no_concern_before_salt_or_day
+      - claim_yd_87_10_solid_rennet_no_sixty_needed
+      - claim_yd_87_10_dried_stomach_skin_permitted
+    expected_outputs:
+      - "normative_outcome(mechaber, case_after_fact_not_salted_less_than_day, permitted, claim_yd_87_10_after_fact_no_concern_before_salt_or_day)"
+      - "normative_outcome(rema, case_solid_rennet_less_than_sixty, permitted, claim_yd_87_10_solid_rennet_no_sixty_needed)"
+      - "normative_outcome(rema, case_dried_stomach_skin_filled_with_milk, permitted, claim_yd_87_10_dried_stomach_skin_permitted)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_10/negative.xlog
+    purpose: "Initial cooling, salting in the stomach, and one-day standing generate prohibitions with no scenario-local permission."
+    source_claims:
+      - claim_yd_87_10_initial_cooling_precaution
+      - claim_yd_87_10_salted_or_day_forbidden_rennet
+    expected_outputs:
+      - "normative_outcome(mechaber, case_initial_left_until_cool, prohibited, claim_yd_87_10_initial_cooling_precaution)"
+      - "normative_outcome(mechaber, case_salted_stomach_milk_rennet, prohibited, claim_yd_87_10_salted_or_day_forbidden_rennet)"
+      - "normative_outcome(mechaber, case_one_day_stomach_milk_rennet, prohibited, claim_yd_87_10_salted_or_day_forbidden_rennet)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_10/boundary.xlog
+    purpose: "Liquid stomach milk requires sixty, solid stomach milk does not, and initially liquid then solidified follows liquid law."
+    source_claims:
+      - claim_yd_87_10_liquid_rennet_requires_sixty
+      - claim_yd_87_10_solid_rennet_no_sixty_needed
+      - claim_yd_87_10_initially_liquid_solidified_treated_liquid
+    expected_outputs:
+      - "normative_outcome(rema, case_liquid_rennet_less_than_sixty, prohibited, claim_yd_87_10_liquid_rennet_requires_sixty)"
+      - "normative_outcome(rema, case_liquid_rennet_sixty, permitted, claim_yd_87_10_liquid_rennet_requires_sixty)"
+      - "normative_outcome(rema, case_solid_rennet_less_than_sixty, permitted, claim_yd_87_10_solid_rennet_no_sixty_needed)"
+      - "normative_outcome(rema, case_initially_liquid_solidified_less_than_sixty, treated_as_liquid, claim_yd_87_10_initially_liquid_solidified_treated_liquid)"
+      - "normative_outcome(rema, case_initially_liquid_solidified_less_than_sixty, prohibited, claim_yd_87_10_initially_liquid_solidified_treated_liquid)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_10/conflict.xlog
+    purpose: "Case-of-loss leniency is represented as a conflict with strict initially-liquid-then-solidified liquid law."
+    source_claims:
+      - claim_yd_87_10_initially_liquid_solidified_treated_liquid
+      - claim_yd_87_10_loss_leniency
+    expected_outputs:
+      - "normative_outcome(rema, case_loss_initially_liquid_solidified_less_than_sixty, treated_as_liquid, claim_yd_87_10_initially_liquid_solidified_treated_liquid)"
+      - "normative_outcome(rema, case_loss_initially_liquid_solidified_less_than_sixty, prohibited, claim_yd_87_10_initially_liquid_solidified_treated_liquid)"
+      - "normative_outcome(rema, case_loss_initially_liquid_solidified_less_than_sixty, permitted, claim_yd_87_10_loss_leniency)"
+      - "conflict(claim_yd_87_10_initially_liquid_solidified_treated_liquid, claim_yd_87_10_loss_leniency, loss_leniency_limits_strict_liquid_status)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_10/provenance.xlog
+    purpose: "Source claims and support facts are queryable."
+    source_claims:
+      - claim_yd_87_10_initial_cooling_precaution
+      - claim_yd_87_10_after_fact_no_concern_before_salt_or_day
+      - claim_yd_87_10_salted_or_day_forbidden_rennet
+      - claim_yd_87_10_liquid_rennet_requires_sixty
+      - claim_yd_87_10_solid_rennet_no_sixty_needed
+      - claim_yd_87_10_initially_liquid_solidified_treated_liquid
+      - claim_yd_87_10_loss_leniency
+      - claim_yd_87_10_dried_stomach_skin_permitted
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_87_10, _)"
+      - "supports_claim(<rule>, <claim>)"

@@ -1,0 +1,49 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_10.
+
+item(case_liquid_rennet_less_than_sixty).
+item(case_liquid_rennet_sixty).
+item(case_solid_rennet_less_than_sixty).
+item(case_initially_liquid_solidified_less_than_sixty).
+legal_category(case_liquid_rennet_less_than_sixty, liquid_stomach_milk).
+legal_category(case_liquid_rennet_less_than_sixty, forbidden_stomach_milk).
+legal_category(case_liquid_rennet_less_than_sixty, cheese_setting_context).
+legal_category(case_liquid_rennet_less_than_sixty, less_than_sixty_ratio).
+legal_category(case_liquid_rennet_sixty, liquid_stomach_milk).
+legal_category(case_liquid_rennet_sixty, forbidden_stomach_milk).
+legal_category(case_liquid_rennet_sixty, cheese_setting_context).
+legal_category(case_liquid_rennet_sixty, sixty_ratio).
+legal_category(case_solid_rennet_less_than_sixty, solid_stomach_milk).
+legal_category(case_solid_rennet_less_than_sixty, forbidden_stomach_milk).
+legal_category(case_solid_rennet_less_than_sixty, cheese_setting_context).
+legal_category(case_solid_rennet_less_than_sixty, less_than_sixty_ratio).
+legal_category(case_initially_liquid_solidified_less_than_sixty, initially_liquid_then_solidified).
+legal_category(case_initially_liquid_solidified_less_than_sixty, forbidden_stomach_milk).
+legal_category(case_initially_liquid_solidified_less_than_sixty, cheese_setting_context).
+legal_category(case_initially_liquid_solidified_less_than_sixty, less_than_sixty_ratio).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_liquid_rennet_less_than_sixty, prohibited, claim_yd_87_10_liquid_rennet_requires_sixty).
+expected_normative(rema, case_liquid_rennet_sixty, permitted, claim_yd_87_10_liquid_rennet_requires_sixty).
+expected_normative(rema, case_solid_rennet_less_than_sixty, permitted, claim_yd_87_10_solid_rennet_no_sixty_needed).
+expected_normative(rema, case_initially_liquid_solidified_less_than_sixty, treated_as_liquid, claim_yd_87_10_initially_liquid_solidified_treated_liquid).
+expected_normative(rema, case_initially_liquid_solidified_less_than_sixty, prohibited, claim_yd_87_10_initially_liquid_solidified_treated_liquid).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
