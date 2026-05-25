@@ -1,0 +1,43 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_7.
+
+item(case_tendons_cooked_with_milk).
+item(case_bones_cooked_with_milk).
+item(case_horn_bases_eaten_with_milk).
+item(case_soft_hoof_parts_eaten_with_milk).
+legal_category(case_tendons_cooked_with_milk, tendons).
+legal_category(case_tendons_cooked_with_milk, milk).
+legal_category(case_tendons_cooked_with_milk, cooking_context).
+legal_category(case_bones_cooked_with_milk, bones).
+legal_category(case_bones_cooked_with_milk, milk).
+legal_category(case_bones_cooked_with_milk, cooking_context).
+legal_category(case_horn_bases_eaten_with_milk, horn_bases).
+legal_category(case_horn_bases_eaten_with_milk, milk).
+legal_category(case_horn_bases_eaten_with_milk, eating_context).
+legal_category(case_soft_hoof_parts_eaten_with_milk, soft_hoof_parts).
+legal_category(case_soft_hoof_parts_eaten_with_milk, milk).
+legal_category(case_soft_hoof_parts_eaten_with_milk, eating_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_liability(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_tendons_cooked_with_milk, exempt, claim_yd_87_7_nonmeat_parts_cooking_exempt).
+expected_normative(mechaber, case_bones_cooked_with_milk, exempt, claim_yd_87_7_nonmeat_parts_cooking_exempt).
+expected_normative(mechaber, case_horn_bases_eaten_with_milk, exempt, claim_yd_87_7_nonmeat_parts_eating_exempt).
+expected_normative(mechaber, case_soft_hoof_parts_eaten_with_milk, exempt, claim_yd_87_7_nonmeat_parts_eating_exempt).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_liability(World, Item, liable, Claim) :-
+  actual_normative(World, Item, liable, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_liability(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
