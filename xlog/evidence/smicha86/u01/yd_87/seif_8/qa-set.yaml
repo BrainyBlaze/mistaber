@@ -1,0 +1,52 @@
+slice_id: smicha86_u01_s87_seif_8
+generated_at: '2026-05-25T17:05:21Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_8/positive.xlog
+    purpose: "Nesiubei dechalba is Torah-prohibited in the meat-with-milk context and is not classified as milk-water."
+    source_claims:
+      - claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited
+    expected_outputs:
+      - "normative_outcome(mechaber, case_meat_with_nesiubei_torah_context, torah_prohibited, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)"
+      - "normative_outcome(mechaber, case_nesiubei_definition_boundary, not_milk_water, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_8/negative.xlog
+    purpose: "The waterlike remnant after secondary cooking is classified as milk-water and does not trigger the nesiubei Torah prohibition."
+    source_claims:
+      - claim_yd_87_8_milk_water_definition
+      - claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited
+    expected_outputs:
+      - "normative_outcome(mechaber, case_true_milk_water_residue, classified_as_milk_water, claim_yd_87_8_milk_water_definition)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_8/boundary.xlog
+    purpose: "Before secondary cooking it remains nesiubei; after secondary cooking and removal of floating foodstuff it is milk-water."
+    source_claims:
+      - claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited
+      - claim_yd_87_8_milk_water_definition
+    expected_outputs:
+      - "normative_outcome(mechaber, case_before_secondary_cooking, torah_prohibited, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)"
+      - "normative_outcome(mechaber, case_before_secondary_cooking, not_milk_water, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)"
+      - "normative_outcome(mechaber, case_after_secondary_cooking, classified_as_milk_water, claim_yd_87_8_milk_water_definition)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_8/conflict.xlog
+    purpose: "The nesiubei rule and milk-water definition are distinct boundaries and introduce no conflict fact."
+    source_claims:
+      - claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited
+      - claim_yd_87_8_milk_water_definition
+    expected_outputs:
+      - "normative_outcome(mechaber, case_nesiubei_boundary, torah_prohibited, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)"
+      - "normative_outcome(mechaber, case_nesiubei_boundary, not_milk_water, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited)"
+      - "normative_outcome(mechaber, case_milk_water_boundary, classified_as_milk_water, claim_yd_87_8_milk_water_definition)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u01/yd_87/seif_8/provenance.xlog
+    purpose: "Source claims and support facts are queryable."
+    source_claims:
+      - claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited
+      - claim_yd_87_8_milk_water_definition
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_87_8, _)"
+      - "supports_claim(<rule>, <claim>)"

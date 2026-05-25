@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_8.
+
+item(case_meat_with_nesiubei_torah_context).
+item(case_nesiubei_definition_boundary).
+legal_category(case_meat_with_nesiubei_torah_context, meat).
+legal_category(case_meat_with_nesiubei_torah_context, nesiubei_dechalba).
+legal_category(case_meat_with_nesiubei_torah_context, meat_milk_context).
+legal_category(case_meat_with_nesiubei_torah_context, torah_law_context).
+legal_category(case_nesiubei_definition_boundary, nesiubei_dechalba).
+legal_category(case_nesiubei_definition_boundary, curdled_cheese_extract).
+legal_category(case_nesiubei_definition_boundary, milk_water_definition_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_meat_with_nesiubei_torah_context, torah_prohibited, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
+expected_normative(mechaber, case_nesiubei_definition_boundary, not_milk_water, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

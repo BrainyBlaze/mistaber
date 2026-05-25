@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_8.
+
+item(case_before_secondary_cooking).
+item(case_after_secondary_cooking).
+legal_category(case_before_secondary_cooking, meat).
+legal_category(case_before_secondary_cooking, nesiubei_dechalba).
+legal_category(case_before_secondary_cooking, curdled_cheese_extract).
+legal_category(case_before_secondary_cooking, meat_milk_context).
+legal_category(case_before_secondary_cooking, torah_law_context).
+legal_category(case_before_secondary_cooking, milk_water_definition_context).
+legal_category(case_after_secondary_cooking, cooked_nesiubei_residue).
+legal_category(case_after_secondary_cooking, floating_foodstuff_removed).
+legal_category(case_after_secondary_cooking, waterlike_remnant).
+legal_category(case_after_secondary_cooking, milk_water_definition_context).
+legal_category(case_after_secondary_cooking, meat_milk_context).
+legal_category(case_after_secondary_cooking, torah_law_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_before_secondary_cooking, torah_prohibited, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
+expected_normative(mechaber, case_before_secondary_cooking, not_milk_water, claim_yd_87_8_nesiubei_not_milk_water_torah_prohibited).
+expected_normative(mechaber, case_after_secondary_cooking, classified_as_milk_water, claim_yd_87_8_milk_water_definition).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
