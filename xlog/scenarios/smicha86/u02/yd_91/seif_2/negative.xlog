@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_2.
+
+item(case_cooked_moist_food_unrinsed_not_regular).
+legal_category(case_cooked_moist_food_unrinsed_not_regular, cold_permitted_food).
+legal_category(case_cooked_moist_food_unrinsed_not_regular, cold_forbidden_vessel).
+legal_category(case_cooked_moist_food_unrinsed_not_regular, slightly_moist).
+legal_category(case_cooked_moist_food_unrinsed_not_regular, cooked_food).
+legal_category(case_cooked_moist_food_unrinsed_not_regular, not_regularly_rinsed).
+legal_category(case_cooked_moist_food_unrinsed_not_regular, risk_eaten_without_rinsing).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_permission(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_cooked_moist_food_unrinsed_not_regular, prohibited_lchatchila, claim_yd_91_2_lchatchila_forbidden_food_requiring_washing).
+expected_normative(mechaber, case_cooked_moist_food_unrinsed_not_regular, washing_required_before_eating, claim_yd_91_2_lchatchila_forbidden_food_requiring_washing).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_permission(Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  Outcome = permitted_lchatchila_due_to_regular_washing.
+
+unexpected_permission(Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  Outcome = dry_food_permitted_in_cold_forbidden_vessel.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_permission(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

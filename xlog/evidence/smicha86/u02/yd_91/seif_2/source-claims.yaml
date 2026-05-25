@@ -1,0 +1,36 @@
+slice_id: smicha86_u02_s91_seif_2
+generated_at: '2026-05-25T23:12:45Z'
+claims:
+  - id: claim_yd_91_2_lchatchila_forbidden_food_requiring_washing
+    source_ref: ref_yd_91_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:2"
+    source_span: "Segment 2, foods that require rinsing"
+    normalized_claim: "One may not initially place a food that would require rinsing, such as cold permitted meat in a cold forbidden bowl, because it might be eaten without rinsing."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded for cooked or not-normally-rinsed slightly moist foods."
+    rules:
+      - rule_yd_91_2_moist_cooked_food_lchatchila_forbidden
+      - rule_yd_91_2_moist_cooked_food_washing_required
+  - id: claim_yd_91_2_regularly_rinsed_food_permitted_lchatchila
+    source_ref: ref_yd_91_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:2"
+    source_span: "Segment 2, raw meat and foods normally rinsed"
+    normalized_claim: "Foods that are normally rinsed, such as raw meat, may initially be placed in the cold forbidden vessel case."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as a lchatchila permission for regular-rinsing foods."
+    rules:
+      - rule_yd_91_2_regularly_rinsed_food_permitted_lchatchila
+  - id: claim_yd_91_2_rema_dry_food_cold_absorbed_vessel_no_rinsing
+    source_ref: ref_yd_91_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:2"
+    source_span: "Segment 2, Rema dry food in cold-absorbed vessel"
+    normalized_claim: "Rema limits the rinsing concern to slightly moist foods; a completely dry food may be placed in a vessel that absorbed only cold prohibition without any rinsing."
+    claim_role: exception
+    certainty: direct
+    notes: "Encoded as a dry-food exception from the moist-food rinsing concern."
+    rules:
+      - rule_yd_91_2_rema_dry_food_cold_absorbed_vessel_permitted
+      - rule_yd_91_2_rema_dry_food_no_rinsing
+open_questions: []
