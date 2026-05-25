@@ -1,0 +1,29 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.
+
+item(case_cheese_salted_in_gentile_mold).
+legal_category(case_cheese_salted_in_gentile_mold, cheese).
+legal_category(case_cheese_salted_in_gentile_mold, made_in_gentile_mold).
+legal_category(case_cheese_salted_in_gentile_mold, salted_in_mold).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_cheese_salted_in_gentile_mold, permitted, claim_yd_105_12_cheese_in_gentile_molds_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

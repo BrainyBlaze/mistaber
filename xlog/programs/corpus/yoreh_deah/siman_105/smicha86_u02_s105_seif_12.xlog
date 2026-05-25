@@ -1,0 +1,89 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_105_12, "Shulchan Arukh, Yoreh De'ah 105:12").
+
+source_claim(claim_yd_105_12_cheese_in_gentile_molds_permitted, ref_yd_105_12, "Cheeses made in gentile molds are permitted even though they were salted in them.").
+source_claim(claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted, ref_yd_105_12, "Post facto, permitted food salted in another forbidden vessel is permitted, even if the vessel is not perforated, because salting is not hot enough to extract absorbed issur from the vessel.").
+source_claim(claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden, ref_yd_105_12, "Initially, one may not salt permitted food in a forbidden vessel.").
+
+supports_claim(rule_yd_105_12_cheese_gentile_mold_permitted, claim_yd_105_12_cheese_in_gentile_molds_permitted).
+supports_claim(rule_yd_105_12_bedieved_forbidden_vessel_salting_permitted, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted).
+supports_claim(rule_yd_105_12_salting_does_not_extract_vessel_absorption, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted).
+supports_claim(rule_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden, claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_105_12_cheese_in_gentile_molds_permitted).
+holds_in(rema, rema, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted).
+holds_in(rema, rema, claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden).
+
+condition(claim_yd_105_12_cheese_in_gentile_molds_permitted, cheese).
+condition(claim_yd_105_12_cheese_in_gentile_molds_permitted, made_in_gentile_mold).
+condition(claim_yd_105_12_cheese_in_gentile_molds_permitted, salted_in_mold).
+condition(claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted, heter_food).
+condition(claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted, salted_in_forbidden_vessel).
+condition(claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted, vessel_absorbed_issur).
+condition(claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted, nonperforated_vessel).
+condition(claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted, bedieved).
+condition(claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden, heter_food).
+condition(claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden, salted_in_forbidden_vessel).
+condition(claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden, lchatchila).
+
+exception_to(claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted, claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden).
+
+normative_outcome(mechaber, Case, permitted, claim_yd_105_12_cheese_in_gentile_molds_permitted) :-
+  legal_category(Case, cheese),
+  legal_category(Case, made_in_gentile_mold),
+  legal_category(Case, salted_in_mold).
+
+normative_outcome(rema, Case, permitted_bedieved, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted) :-
+  legal_category(Case, heter_food),
+  legal_category(Case, salted_in_forbidden_vessel),
+  legal_category(Case, vessel_absorbed_issur),
+  legal_category(Case, bedieved).
+
+normative_outcome(rema, Case, salting_does_not_extract_vessel_absorption, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted) :-
+  legal_category(Case, heter_food),
+  legal_category(Case, salted_in_forbidden_vessel),
+  legal_category(Case, vessel_absorbed_issur).
+
+normative_outcome(rema, Case, nonperforated_vessel_permitted_bedieved, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted) :-
+  legal_category(Case, heter_food),
+  legal_category(Case, salted_in_forbidden_vessel),
+  legal_category(Case, vessel_absorbed_issur),
+  legal_category(Case, nonperforated_vessel),
+  legal_category(Case, bedieved).
+
+normative_outcome(rema, Case, prohibited_lchatchila, claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden) :-
+  legal_category(Case, heter_food),
+  legal_category(Case, salted_in_forbidden_vessel),
+  legal_category(Case, lchatchila).

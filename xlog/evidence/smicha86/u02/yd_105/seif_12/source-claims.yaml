@@ -1,0 +1,35 @@
+slice_id: smicha86_u02_s105_seif_12
+generated_at: '2026-05-25T21:35:45Z'
+claims:
+  - id: claim_yd_105_12_cheese_in_gentile_molds_permitted
+    source_ref: ref_yd_105_12
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:12"
+    source_span: "Segment 12, cheeses made in gentile molds"
+    normalized_claim: "Cheeses made in gentile molds are permitted even though they were salted in them."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded for salted cheese made in a gentile mold."
+    rules:
+      - rule_yd_105_12_cheese_gentile_mold_permitted
+  - id: claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted
+    source_ref: ref_yd_105_12
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:12"
+    source_span: "Segment 12, Rema forbidden-vessel salting post-facto"
+    normalized_claim: "Post facto, permitted food salted in another forbidden vessel is permitted, even if the vessel is not perforated, because salting is not hot enough to extract absorbed issur from the vessel."
+    claim_role: exception
+    certainty: direct
+    notes: "Encoded for bedieved forbidden-vessel salting and the no-vessel-extraction rationale."
+    rules:
+      - rule_yd_105_12_bedieved_forbidden_vessel_salting_permitted
+      - rule_yd_105_12_salting_does_not_extract_vessel_absorption
+  - id: claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden
+    source_ref: ref_yd_105_12
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 105:12"
+    source_span: "Segment 12, Rema initial-use limitation"
+    normalized_claim: "Initially, one may not salt permitted food in a forbidden vessel."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as the lchatchila boundary against the bedieved permission."
+    rules:
+      - rule_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden
+open_questions: []

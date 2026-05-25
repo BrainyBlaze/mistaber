@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_12.
+
+item(case_lchatchila_salt_in_forbidden_vessel).
+legal_category(case_lchatchila_salt_in_forbidden_vessel, heter_food).
+legal_category(case_lchatchila_salt_in_forbidden_vessel, salted_in_forbidden_vessel).
+legal_category(case_lchatchila_salt_in_forbidden_vessel, vessel_absorbed_issur).
+legal_category(case_lchatchila_salt_in_forbidden_vessel, lchatchila).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_bedieved_permission(symbol, symbol, symbol).
+
+expected_normative(rema, case_lchatchila_salt_in_forbidden_vessel, salting_does_not_extract_vessel_absorption, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted).
+expected_normative(rema, case_lchatchila_salt_in_forbidden_vessel, prohibited_lchatchila, claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_bedieved_permission(Item, Outcome, Claim) :-
+  actual_normative(rema, Item, Outcome, Claim),
+  Outcome = permitted_bedieved.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_bedieved_permission(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
