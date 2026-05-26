@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_2.
+
+item(case_sharp_food_cooked_in_not_ben_yomo_meat_pot_with_milk_without_sixty).
+legal_category(case_sharp_food_cooked_in_not_ben_yomo_meat_pot_with_milk_without_sixty, sharp_food).
+legal_category(case_sharp_food_cooked_in_not_ben_yomo_meat_pot_with_milk_without_sixty, cooked_in_meat_vessel).
+legal_category(case_sharp_food_cooked_in_not_ben_yomo_meat_pot_with_milk_without_sixty, not_ben_yomo_vessel).
+legal_category(case_sharp_food_cooked_in_not_ben_yomo_meat_pot_with_milk_without_sixty, eaten_with_milk).
+legal_category(case_sharp_food_cooked_in_not_ben_yomo_meat_pot_with_milk_without_sixty, lacks_sixty_against_absorbed_meat).
+
+item(case_minor_spice_food_cooked_in_not_ben_yomo_meat_pot_with_milk).
+legal_category(case_minor_spice_food_cooked_in_not_ben_yomo_meat_pot_with_milk, minor_spice_only).
+legal_category(case_minor_spice_food_cooked_in_not_ben_yomo_meat_pot_with_milk, cooked_or_roasted_not_ben_yomo_nat_bar_nat).
+legal_category(case_minor_spice_food_cooked_in_not_ben_yomo_meat_pot_with_milk, not_ben_yomo_vessel).
+legal_category(case_minor_spice_food_cooked_in_not_ben_yomo_meat_pot_with_milk, eaten_with_opposite_food).
+legal_category(case_minor_spice_food_cooked_in_not_ben_yomo_meat_pot_with_milk, lchatchila).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_sharp_food_cooked_in_not_ben_yomo_meat_pot_with_milk_without_sixty, sharp_food_forbidden_with_milk_until_sixty_against_absorbed_meat, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
+expected_normative(rema, case_minor_spice_food_cooked_in_not_ben_yomo_meat_pot_with_milk, minor_spice_food_not_sharp_for_opposite_food_permission, claim_yd_95_2_minor_spice_not_sharp_food).
+expected_normative(rema, case_minor_spice_food_cooked_in_not_ben_yomo_meat_pot_with_milk, not_ben_yomo_nat_bar_nat_permitted_with_opposite_food_lchatchila, claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

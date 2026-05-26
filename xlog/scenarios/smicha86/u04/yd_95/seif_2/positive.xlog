@@ -1,0 +1,30 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_2.
+
+item(case_egg_cooked_in_dairy_pot_to_chicken).
+legal_category(case_egg_cooked_in_dairy_pot_to_chicken, egg_cooked_in_water).
+legal_category(case_egg_cooked_in_dairy_pot_to_chicken, dairy_vessel).
+legal_category(case_egg_cooked_in_dairy_pot_to_chicken, placed_into_chicken).
+legal_category(case_egg_cooked_in_dairy_pot_to_chicken, lchatchila).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_egg_cooked_in_dairy_pot_to_chicken, egg_permitted_in_chicken_after_dairy_pot_cooking, claim_yd_95_2_dairy_pot_egg_permitted_in_chicken).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,156 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_95_2, "Shulchan Arukh, Yoreh De'ah 95:2").
+
+source_claim(claim_yd_95_2_dairy_pot_egg_permitted_in_chicken, ref_yd_95_2, "An egg cooked in water in a dairy vessel may be placed into chicken even ab initio.").
+source_claim(claim_yd_95_2_meat_pot_egg_forbidden_with_kutach, ref_yd_95_2, "An egg cooked in a pot with meat, even in its shell, may not be eaten with kutach.").
+source_claim(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden, ref_yd_95_2, "For cooked or roasted secondary taste, the custom is to prohibit eating with the opposite type ab initio.").
+source_claim(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted, ref_yd_95_2, "After the fact, cooked or roasted secondary taste is permitted in every case.").
+source_claim(claim_yd_95_2_opposite_vessel_placement_permitted, ref_yd_95_2, "Putting the food into the opposite-type vessels is permitted ab initio.").
+source_claim(claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk, ref_yd_95_2, "If food was only placed on a meat vessel and not first cooked or roasted there, it may be eaten with milk, and likewise the inverse.").
+source_claim(claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food, ref_yd_95_2, "If the vessel in which the food was cooked or roasted was not ben yomo and imparted impaired taste, the custom permits eating it with the opposite type ab initio.").
+source_claim(claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty, ref_yd_95_2, "Sharp food cooked in a meat vessel, even not ben yomo, or spices crushed in a meat mortar, is forbidden with milk even after the fact until there is sixty times the absorbed meat.").
+source_claim(claim_yd_95_2_minor_spice_not_sharp_food, ref_yd_95_2, "Food is not called sharp merely because it contains a little spice; only wholly or mostly sharp food has that status.").
+
+supports_claim(rule_yd_95_2_dairy_pot_egg_permitted_in_chicken, claim_yd_95_2_dairy_pot_egg_permitted_in_chicken).
+supports_claim(rule_yd_95_2_meat_pot_egg_forbidden_with_kutach, claim_yd_95_2_meat_pot_egg_forbidden_with_kutach).
+supports_claim(rule_yd_95_2_custom_nat_bar_nat_lchatchila_forbidden, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden).
+supports_claim(rule_yd_95_2_custom_nat_bar_nat_bedieved_permitted, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted).
+supports_claim(rule_yd_95_2_opposite_vessel_placement_permitted, claim_yd_95_2_opposite_vessel_placement_permitted).
+supports_claim(rule_yd_95_2_only_placed_on_vessel_permitted_with_opposite_food, claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk).
+supports_claim(rule_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food, claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food).
+supports_claim(rule_yd_95_2_sharp_food_forbidden_with_milk_until_sixty, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
+supports_claim(rule_yd_95_2_sharp_food_with_sixty_permitted, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
+supports_claim(rule_yd_95_2_minor_spice_not_sharp_food_boundary, claim_yd_95_2_minor_spice_not_sharp_food).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_95_2_dairy_pot_egg_permitted_in_chicken).
+holds_in(mechaber, mechaber, claim_yd_95_2_meat_pot_egg_forbidden_with_kutach).
+holds_in(rema, rema, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden).
+holds_in(rema, rema, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted).
+holds_in(rema, rema, claim_yd_95_2_opposite_vessel_placement_permitted).
+holds_in(rema, rema, claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk).
+holds_in(rema, rema, claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food).
+holds_in(rema, rema, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
+holds_in(rema, rema, claim_yd_95_2_minor_spice_not_sharp_food).
+
+condition(claim_yd_95_2_dairy_pot_egg_permitted_in_chicken, egg_cooked_in_water).
+condition(claim_yd_95_2_dairy_pot_egg_permitted_in_chicken, dairy_vessel).
+condition(claim_yd_95_2_dairy_pot_egg_permitted_in_chicken, placed_into_chicken).
+condition(claim_yd_95_2_dairy_pot_egg_permitted_in_chicken, lchatchila).
+condition(claim_yd_95_2_meat_pot_egg_forbidden_with_kutach, egg_cooked_with_meat).
+condition(claim_yd_95_2_meat_pot_egg_forbidden_with_kutach, egg_in_shell).
+condition(claim_yd_95_2_meat_pot_egg_forbidden_with_kutach, eaten_with_kutach).
+condition(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden, cooked_or_roasted_nat_bar_nat).
+condition(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden, eaten_with_opposite_food).
+condition(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden, lchatchila).
+condition(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted, cooked_or_roasted_nat_bar_nat).
+condition(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted, eaten_with_opposite_food).
+condition(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted, bedieved).
+condition(claim_yd_95_2_opposite_vessel_placement_permitted, placed_in_opposite_vessel).
+condition(claim_yd_95_2_opposite_vessel_placement_permitted, lchatchila).
+condition(claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk, only_placed_on_meat_vessel).
+condition(claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk, not_cooked_or_roasted).
+condition(claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk, eaten_with_milk).
+condition(claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food, cooked_or_roasted_not_ben_yomo_nat_bar_nat).
+condition(claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food, not_ben_yomo_vessel).
+condition(claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food, eaten_with_opposite_food).
+condition(claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty, sharp_food).
+condition(claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty, cooked_in_meat_vessel).
+condition(claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty, spices_crushed_in_meat_mortar).
+condition(claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty, eaten_with_milk).
+condition(claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty, requires_sixty_against_absorbed_meat).
+condition(claim_yd_95_2_minor_spice_not_sharp_food, minor_spice_only).
+condition(claim_yd_95_2_minor_spice_not_sharp_food, not_wholly_or_mostly_sharp).
+
+exception_to(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden).
+exception_to(claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden).
+exception_to(claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden).
+exception_to(claim_yd_95_2_minor_spice_not_sharp_food, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
+
+normative_outcome(mechaber, Case, egg_permitted_in_chicken_after_dairy_pot_cooking, claim_yd_95_2_dairy_pot_egg_permitted_in_chicken) :-
+  legal_category(Case, egg_cooked_in_water),
+  legal_category(Case, dairy_vessel),
+  legal_category(Case, placed_into_chicken),
+  legal_category(Case, lchatchila).
+
+normative_outcome(mechaber, Case, egg_forbidden_with_kutach_after_meat_pot_cooking, claim_yd_95_2_meat_pot_egg_forbidden_with_kutach) :-
+  legal_category(Case, egg_cooked_with_meat),
+  legal_category(Case, meat_vessel),
+  legal_category(Case, egg_in_shell),
+  legal_category(Case, eaten_with_kutach).
+
+normative_outcome(rema, Case, cooked_or_roasted_nat_bar_nat_forbidden_with_opposite_food_lchatchila, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden) :-
+  legal_category(Case, cooked_or_roasted_nat_bar_nat),
+  legal_category(Case, eaten_with_opposite_food),
+  legal_category(Case, lchatchila).
+
+normative_outcome(rema, Case, cooked_or_roasted_nat_bar_nat_permitted_bedieved, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted) :-
+  legal_category(Case, cooked_or_roasted_nat_bar_nat),
+  legal_category(Case, eaten_with_opposite_food),
+  legal_category(Case, bedieved).
+
+normative_outcome(rema, Case, opposite_vessel_placement_permitted_lchatchila, claim_yd_95_2_opposite_vessel_placement_permitted) :-
+  legal_category(Case, placed_in_opposite_vessel),
+  legal_category(Case, lchatchila).
+
+normative_outcome(rema, Case, only_placed_on_meat_vessel_permitted_with_milk, claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk) :-
+  legal_category(Case, only_placed_on_meat_vessel),
+  legal_category(Case, not_cooked_or_roasted),
+  legal_category(Case, eaten_with_milk).
+
+normative_outcome(rema, Case, not_ben_yomo_nat_bar_nat_permitted_with_opposite_food_lchatchila, claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food) :-
+  legal_category(Case, cooked_or_roasted_not_ben_yomo_nat_bar_nat),
+  legal_category(Case, not_ben_yomo_vessel),
+  legal_category(Case, eaten_with_opposite_food),
+  legal_category(Case, lchatchila).
+
+normative_outcome(rema, Case, sharp_food_forbidden_with_milk_until_sixty_against_absorbed_meat, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, cooked_in_meat_vessel),
+  legal_category(Case, eaten_with_milk),
+  legal_category(Case, lacks_sixty_against_absorbed_meat).
+
+normative_outcome(rema, Case, sharp_food_forbidden_with_milk_until_sixty_against_absorbed_meat, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, spices_crushed_in_meat_mortar),
+  legal_category(Case, eaten_with_milk),
+  legal_category(Case, lacks_sixty_against_absorbed_meat).
+
+normative_outcome(rema, Case, sharp_food_permitted_with_milk_when_sixty_against_absorbed_meat, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, has_sixty_against_absorbed_meat),
+  legal_category(Case, eaten_with_milk).
+
+normative_outcome(rema, Case, minor_spice_food_not_sharp_for_opposite_food_permission, claim_yd_95_2_minor_spice_not_sharp_food) :-
+  legal_category(Case, minor_spice_only).

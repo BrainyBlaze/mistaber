@@ -1,0 +1,58 @@
+slice_id: smicha86_u04_s95_seif_2
+generated_at: '2026-05-26T12:47:34Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_2/positive.xlog
+    purpose: "An egg cooked in water in a dairy vessel emits the permission to place it into chicken even lchatchila."
+    source_claims:
+      - claim_yd_95_2_dairy_pot_egg_permitted_in_chicken
+    expected_outputs:
+      - "normative_outcome(mechaber, case_egg_cooked_in_dairy_pot_to_chicken, egg_permitted_in_chicken_after_dairy_pot_cooking, claim_yd_95_2_dairy_pot_egg_permitted_in_chicken)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_2/negative.xlog
+    purpose: "An egg cooked with meat, even in its shell, emits the forbidden-with-kutach outcome and not the dairy-pot chicken permission."
+    source_claims:
+      - claim_yd_95_2_meat_pot_egg_forbidden_with_kutach
+    expected_outputs:
+      - "normative_outcome(mechaber, case_egg_cooked_in_meat_pot_with_shell_eaten_with_kutach, egg_forbidden_with_kutach_after_meat_pot_cooking, claim_yd_95_2_meat_pot_egg_forbidden_with_kutach)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_2/boundary.xlog
+    purpose: "Sharp-food meat absorption remains forbidden until sixty, while minor spice does not make the food sharp and can use the not-ben-yomo permission."
+    source_claims:
+      - claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty
+      - claim_yd_95_2_minor_spice_not_sharp_food
+      - claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food
+    expected_outputs:
+      - "normative_outcome(rema, case_sharp_food_cooked_in_not_ben_yomo_meat_pot_with_milk_without_sixty, sharp_food_forbidden_with_milk_until_sixty_against_absorbed_meat, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty)"
+      - "normative_outcome(rema, case_minor_spice_food_cooked_in_not_ben_yomo_meat_pot_with_milk, minor_spice_food_not_sharp_for_opposite_food_permission, claim_yd_95_2_minor_spice_not_sharp_food)"
+      - "normative_outcome(rema, case_minor_spice_food_cooked_in_not_ben_yomo_meat_pot_with_milk, not_ben_yomo_nat_bar_nat_permitted_with_opposite_food_lchatchila, claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_2/conflict.xlog
+    purpose: "The Rema custom distinguishes lchatchila prohibition from bedieved permission without emitting conflict rows."
+    source_claims:
+      - claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden
+      - claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted
+    expected_outputs:
+      - "normative_outcome(rema, case_cooked_nat_bar_nat_lchatchila, cooked_or_roasted_nat_bar_nat_forbidden_with_opposite_food_lchatchila, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden)"
+      - "normative_outcome(rema, case_cooked_nat_bar_nat_bedieved, cooked_or_roasted_nat_bar_nat_permitted_bedieved, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted)"
+      - "no conflict rows"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_2/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_95_2_dairy_pot_egg_permitted_in_chicken
+      - claim_yd_95_2_meat_pot_egg_forbidden_with_kutach
+      - claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden
+      - claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted
+      - claim_yd_95_2_opposite_vessel_placement_permitted
+      - claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk
+      - claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food
+      - claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty
+      - claim_yd_95_2_minor_spice_not_sharp_food
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_95_2, _)"
+      - "supports_claim(<rule>, <claim>)"

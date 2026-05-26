@@ -1,0 +1,45 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_2.
+
+item(case_cooked_nat_bar_nat_lchatchila).
+legal_category(case_cooked_nat_bar_nat_lchatchila, cooked_or_roasted_nat_bar_nat).
+legal_category(case_cooked_nat_bar_nat_lchatchila, eaten_with_opposite_food).
+legal_category(case_cooked_nat_bar_nat_lchatchila, lchatchila).
+
+item(case_cooked_nat_bar_nat_bedieved).
+legal_category(case_cooked_nat_bar_nat_bedieved, cooked_or_roasted_nat_bar_nat).
+legal_category(case_cooked_nat_bar_nat_bedieved, eaten_with_opposite_food).
+legal_category(case_cooked_nat_bar_nat_bedieved, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(rema, case_cooked_nat_bar_nat_lchatchila, cooked_or_roasted_nat_bar_nat_forbidden_with_opposite_food_lchatchila, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden).
+expected_normative(rema, case_cooked_nat_bar_nat_bedieved, cooked_or_roasted_nat_bar_nat_permitted_bedieved, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

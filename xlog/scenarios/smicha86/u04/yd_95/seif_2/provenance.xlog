@@ -1,0 +1,61 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_2.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_95_2_dairy_pot_egg_permitted_in_chicken).
+expected_claim(claim_yd_95_2_meat_pot_egg_forbidden_with_kutach).
+expected_claim(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden).
+expected_claim(claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted).
+expected_claim(claim_yd_95_2_opposite_vessel_placement_permitted).
+expected_claim(claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk).
+expected_claim(claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food).
+expected_claim(claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
+expected_claim(claim_yd_95_2_minor_spice_not_sharp_food).
+
+expected_support(rule_yd_95_2_dairy_pot_egg_permitted_in_chicken, claim_yd_95_2_dairy_pot_egg_permitted_in_chicken).
+expected_support(rule_yd_95_2_meat_pot_egg_forbidden_with_kutach, claim_yd_95_2_meat_pot_egg_forbidden_with_kutach).
+expected_support(rule_yd_95_2_custom_nat_bar_nat_lchatchila_forbidden, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden).
+expected_support(rule_yd_95_2_custom_nat_bar_nat_bedieved_permitted, claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted).
+expected_support(rule_yd_95_2_opposite_vessel_placement_permitted, claim_yd_95_2_opposite_vessel_placement_permitted).
+expected_support(rule_yd_95_2_only_placed_on_vessel_permitted_with_opposite_food, claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk).
+expected_support(rule_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food, claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food).
+expected_support(rule_yd_95_2_sharp_food_forbidden_with_milk_until_sixty, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
+expected_support(rule_yd_95_2_sharp_food_with_sixty_permitted, claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty).
+expected_support(rule_yd_95_2_minor_spice_not_sharp_food_boundary, claim_yd_95_2_minor_spice_not_sharp_food).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_95_2, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
