@@ -1,0 +1,154 @@
+{
+  "parse": {
+    "statements": 21,
+    "cache_hits": 0,
+    "cache_misses": 21
+  },
+  "ast": {
+    "rules": 11,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 12
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:0c3edbe26c0cc4c5",
+      "head": "item(case_absorbed_meat_vegetables_in_dairy_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "0c3edbe26c0cc4c5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:1c57f1607f2f169e",
+      "head": "legal_category(case_absorbed_meat_vegetables_in_dairy_pot, onions_or_vegetables_absorbed_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "1c57f1607f2f169e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:7fb457b59b852c89",
+      "head": "legal_category(case_absorbed_meat_vegetables_in_dairy_pot, cooked_in_dairy_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "7fb457b59b852c89",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:6ddd877dbc346de1",
+      "head": "legal_category(case_absorbed_meat_vegetables_in_dairy_pot, known_absorbed_meat_amount)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "6ddd877dbc346de1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:5e254cbf37155900",
+      "head": "legal_category(case_absorbed_meat_vegetables_in_dairy_pot, permitted_absorption_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "5e254cbf37155900",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:95bb79f0b2f24bc3",
+      "head": "expected_normative(mechaber, case_absorbed_meat_vegetables_in_dairy_pot, sixty_required_only_against_absorbed_meat, claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "95bb79f0b2f24bc3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:3805c0a2a37aaa76",
+      "head": "expected_normative(rema, case_absorbed_meat_vegetables_in_dairy_pot, chanan_extension_not_applied_while_all_permitted, claim_yd_94_6_no_chanan_extension_because_all_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "3805c0a2a37aaa76",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:17925fa760119020",
+      "head": "forbidden_outcome(Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "17925fa760119020",
+      "support_relation_ids": ["actual_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}

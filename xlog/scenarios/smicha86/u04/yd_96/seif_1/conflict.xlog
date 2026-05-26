@@ -1,0 +1,47 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_1.
+
+item(case_lchatchila_radish_cut_with_meat_knife).
+food(case_lchatchila_radish_cut_with_meat_knife).
+legal_category(case_lchatchila_radish_cut_with_meat_knife, sharp_food).
+legal_category(case_lchatchila_radish_cut_with_meat_knife, radish_or_beet).
+legal_category(case_lchatchila_radish_cut_with_meat_knife, cut_with_meat_knife).
+legal_category(case_lchatchila_radish_cut_with_meat_knife, ben_yomo_knife).
+legal_category(case_lchatchila_radish_cut_with_meat_knife, lchatchila_context).
+legal_category(case_lchatchila_radish_cut_with_meat_knife, dairy_eating_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_lchatchila_radish_cut_with_meat_knife, forbidden_with_dairy_until_netilah_or_no_meat_taste, claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy).
+expected_normative(rema, case_lchatchila_radish_cut_with_meat_knife, whole_radish_forbidden_with_dairy_lchatchila, claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy).
+expected_conflict(claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy, claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy, lchatchila_stringency_vs_netilah_baseline).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

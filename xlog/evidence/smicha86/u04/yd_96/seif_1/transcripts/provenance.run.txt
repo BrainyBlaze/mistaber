@@ -1,0 +1,40 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_96/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-----------------------------------------------------------------------------------------------+-------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                                            | c1          | c2                                                                                                                                                            |
++-----------------------------------------------------------------------------------------------+-------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy | ref_yd_96_1 | Sharp radish or beet cut with a same-day meat knife or an uncleaned meat knife may not be eaten with dairy until a finger-width cut-place portion is removed. |
+| claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing                                | ref_yd_96_1 | If tasting establishes that there is no meat taste, the sharp food is permitted with dairy after rinsing.                                                     |
+| claim_yd_96_1_some_extend_to_clean_non_ben_yomo_meat_knife                                    | ref_yd_96_1 | Some authorities extend the same sharp-food restriction to a clean meat knife that is not ben-yomo.                                                           |
+| claim_yd_96_1_cooked_without_netilah_or_tasting_requires_sixty_against_knife_contact          | ref_yd_96_1 | If the sharp food was cooked with milk without netilah or tasting, sixty against the part touched by the knife is required.                                   |
+| claim_yd_96_1_gentile_knife_same_rule                                                         | ref_yd_96_1 | Cutting with a gentile's knife follows the same rule.                                                                                                         |
+| claim_yd_96_1_rema_fine_cut_requires_sixty_against_whole_radish                               | ref_yd_96_1 | If the radish was cut very finely, Rema requires sixty against the whole radish.                                                                              |
+| claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy                               | ref_yd_96_1 | Rema records the initial practice to forbid the whole radish with dairy when it was cut with a meat knife.                                                    |
+| claim_yd_96_1_rema_bedieved_only_netilah_forbidden                                            | ref_yd_96_1 | After the fact, Rema does not forbid more than the netilah amount.                                                                                            |
+| claim_yd_96_1_rema_radish_greens_no_concern                                                   | ref_yd_96_1 | Cutting only the radish greens is not a concern.                                                                                                              |
+| claim_yd_96_1_rema_doubtful_prohibited_knife_lenient                                          | ref_yd_96_1 | When there is doubt whether a prohibited knife cut the radish, the ruling is lenient and tail cuts are assumed to have been made by a tool.                   |
+| claim_yd_96_1_rema_only_knife_cut_available_permit_by_netilah                                 | ref_yd_96_1 | Where only knife-cut radishes are available, the practice is to buy them and permit them by removing the netilah amount.                                      |
++-----------------------------------------------------------------------------------------------+-------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++----------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------+
+| c0                                                                         | c1                                                                                            |
++----------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------+
+| rule_yd_96_1_mechaber_sharp_cut_meat_knife_forbidden_until_netilah         | claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy |
+| rule_yd_96_1_mechaber_no_meat_taste_permits_after_rinsing                  | claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing                                |
+| rule_yd_96_1_yesh_omrim_clean_non_ben_yomo_same_rule                       | claim_yd_96_1_some_extend_to_clean_non_ben_yomo_meat_knife                                    |
+| rule_yd_96_1_mechaber_cooked_without_remedy_requires_sixty_against_contact | claim_yd_96_1_cooked_without_netilah_or_tasting_requires_sixty_against_knife_contact          |
+| rule_yd_96_1_mechaber_gentile_knife_same_rule                              | claim_yd_96_1_gentile_knife_same_rule                                                         |
+| rule_yd_96_1_rema_fine_cut_requires_sixty_against_whole_radish             | claim_yd_96_1_rema_fine_cut_requires_sixty_against_whole_radish                               |
+| rule_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy             | claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy                               |
+| rule_yd_96_1_rema_bedieved_only_netilah_forbidden                          | claim_yd_96_1_rema_bedieved_only_netilah_forbidden                                            |
+| rule_yd_96_1_rema_radish_greens_no_concern                                 | claim_yd_96_1_rema_radish_greens_no_concern                                                   |
+| rule_yd_96_1_rema_doubtful_prohibited_knife_lenient                        | claim_yd_96_1_rema_doubtful_prohibited_knife_lenient                                          |
+| rule_yd_96_1_rema_only_knife_cut_available_permit_by_netilah               | claim_yd_96_1_rema_only_knife_cut_available_permit_by_netilah                                 |
++----------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":2026,"strata":[{"stratum":0,"rules":90,"recursive":false,"iterations":1,"duration_ms":1977,"ops":[{"op":"union","calls":90,"duration_ms":1961},{"op":"project","calls":1,"duration_ms":0},{"op":"scan","calls":90,"duration_ms":11},{"op":"filter","calls":1,"duration_ms":0}]},{"stratum":1,"rules":20,"recursive":false,"iterations":1,"duration_ms":49,"ops":[{"op":"join","calls":96,"duration_ms":2},{"op":"project","calls":38,"duration_ms":1},{"op":"diff","calls":12,"duration_ms":36},{"op":"scan","calls":128,"duration_ms":3},{"op":"union","calls":20,"duration_ms":0},{"op":"filter","calls":116,"duration_ms":3}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":22}
+Symbols: 74 interned (5491 bytes)

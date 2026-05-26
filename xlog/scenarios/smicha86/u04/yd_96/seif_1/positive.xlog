@@ -1,0 +1,32 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_1.
+
+item(case_radish_cut_with_ben_yomo_meat_knife_for_dairy).
+food(case_radish_cut_with_ben_yomo_meat_knife_for_dairy).
+legal_category(case_radish_cut_with_ben_yomo_meat_knife_for_dairy, sharp_food).
+legal_category(case_radish_cut_with_ben_yomo_meat_knife_for_dairy, radish_or_beet).
+legal_category(case_radish_cut_with_ben_yomo_meat_knife_for_dairy, cut_with_meat_knife).
+legal_category(case_radish_cut_with_ben_yomo_meat_knife_for_dairy, ben_yomo_knife).
+legal_category(case_radish_cut_with_ben_yomo_meat_knife_for_dairy, dairy_eating_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_radish_cut_with_ben_yomo_meat_knife_for_dairy, forbidden_with_dairy_until_netilah_or_no_meat_taste, claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

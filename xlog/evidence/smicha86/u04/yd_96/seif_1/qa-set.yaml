@@ -1,0 +1,56 @@
+slice_id: smicha86_u04_s96_seif_1
+generated_at: '2026-05-26T16:07:18Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_1/positive.xlog
+    purpose: "Radish or beet cut with a ben-yomo meat knife is forbidden with dairy until netilah or no-meat-taste tasting."
+    source_claims:
+      - claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy
+    expected_outputs:
+      - "normative_outcome(mechaber, case_radish_cut_with_ben_yomo_meat_knife_for_dairy, forbidden_with_dairy_until_netilah_or_no_meat_taste, claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_1/negative.xlog
+    purpose: "Cutting only the greens on the radish is outside the sharp-radish concern."
+    source_claims:
+      - claim_yd_96_1_rema_radish_greens_no_concern
+    expected_outputs:
+      - "normative_outcome(rema, case_radish_greens_cut_with_meat_knife, no_concern_for_radish_greens_cut, claim_yd_96_1_rema_radish_greens_no_concern)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_1/boundary.xlog
+    purpose: "Tasting that finds no meat taste permits with rinsing and suppresses the unresolved meat-knife restriction."
+    source_claims:
+      - claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing
+    expected_outputs:
+      - "normative_outcome(mechaber, case_radish_cut_meat_knife_tasted_no_meat_taste, permitted_with_dairy_after_no_meat_taste_and_rinsing, claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_1/conflict.xlog
+    purpose: "Mechaber's netilah/no-taste baseline and Rema's whole-radish lchatchila stringency are both visible."
+    source_claims:
+      - claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy
+      - claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy
+    expected_outputs:
+      - "normative_outcome(mechaber, case_lchatchila_radish_cut_with_meat_knife, forbidden_with_dairy_until_netilah_or_no_meat_taste, claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy)"
+      - "normative_outcome(rema, case_lchatchila_radish_cut_with_meat_knife, whole_radish_forbidden_with_dairy_lchatchila, claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy)"
+      - "conflict(claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy, claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy, lchatchila_stringency_vs_netilah_baseline)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_1/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy
+      - claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing
+      - claim_yd_96_1_some_extend_to_clean_non_ben_yomo_meat_knife
+      - claim_yd_96_1_cooked_without_netilah_or_tasting_requires_sixty_against_knife_contact
+      - claim_yd_96_1_gentile_knife_same_rule
+      - claim_yd_96_1_rema_fine_cut_requires_sixty_against_whole_radish
+      - claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy
+      - claim_yd_96_1_rema_bedieved_only_netilah_forbidden
+      - claim_yd_96_1_rema_radish_greens_no_concern
+      - claim_yd_96_1_rema_doubtful_prohibited_knife_lenient
+      - claim_yd_96_1_rema_only_knife_cut_available_permit_by_netilah
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_96_1, _)"
+      - "supports_claim(<rule>, <claim>)"

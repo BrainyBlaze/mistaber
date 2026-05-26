@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_1.
+
+item(case_radish_cut_meat_knife_tasted_no_meat_taste).
+food(case_radish_cut_meat_knife_tasted_no_meat_taste).
+legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, sharp_food).
+legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, radish_or_beet).
+legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, cut_with_meat_knife).
+legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, ben_yomo_knife).
+legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, tasted_no_meat_taste).
+legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, rinsed).
+legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, dairy_eating_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_radish_cut_meat_knife_tasted_no_meat_taste, permitted_with_dairy_after_no_meat_taste_and_rinsing, claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

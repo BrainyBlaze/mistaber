@@ -1,0 +1,192 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_96_1, "Shulchan Arukh, Yoreh De'ah 96:1").
+
+source_claim(claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy, ref_yd_96_1, "Sharp radish or beet cut with a same-day meat knife or an uncleaned meat knife may not be eaten with dairy until a finger-width cut-place portion is removed.").
+source_claim(claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing, ref_yd_96_1, "If tasting establishes that there is no meat taste, the sharp food is permitted with dairy after rinsing.").
+source_claim(claim_yd_96_1_some_extend_to_clean_non_ben_yomo_meat_knife, ref_yd_96_1, "Some authorities extend the same sharp-food restriction to a clean meat knife that is not ben-yomo.").
+source_claim(claim_yd_96_1_cooked_without_netilah_or_tasting_requires_sixty_against_knife_contact, ref_yd_96_1, "If the sharp food was cooked with milk without netilah or tasting, sixty against the part touched by the knife is required.").
+source_claim(claim_yd_96_1_gentile_knife_same_rule, ref_yd_96_1, "Cutting with a gentile's knife follows the same rule.").
+source_claim(claim_yd_96_1_rema_fine_cut_requires_sixty_against_whole_radish, ref_yd_96_1, "If the radish was cut very finely, Rema requires sixty against the whole radish.").
+source_claim(claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy, ref_yd_96_1, "Rema records the initial practice to forbid the whole radish with dairy when it was cut with a meat knife.").
+source_claim(claim_yd_96_1_rema_bedieved_only_netilah_forbidden, ref_yd_96_1, "After the fact, Rema does not forbid more than the netilah amount.").
+source_claim(claim_yd_96_1_rema_radish_greens_no_concern, ref_yd_96_1, "Cutting only the radish greens is not a concern.").
+source_claim(claim_yd_96_1_rema_doubtful_prohibited_knife_lenient, ref_yd_96_1, "When there is doubt whether a prohibited knife cut the radish, the ruling is lenient and tail cuts are assumed to have been made by a tool.").
+source_claim(claim_yd_96_1_rema_only_knife_cut_available_permit_by_netilah, ref_yd_96_1, "Where only knife-cut radishes are available, the practice is to buy them and permit them by removing the netilah amount.").
+
+supports_claim(rule_yd_96_1_mechaber_sharp_cut_meat_knife_forbidden_until_netilah, claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy).
+supports_claim(rule_yd_96_1_mechaber_no_meat_taste_permits_after_rinsing, claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing).
+supports_claim(rule_yd_96_1_yesh_omrim_clean_non_ben_yomo_same_rule, claim_yd_96_1_some_extend_to_clean_non_ben_yomo_meat_knife).
+supports_claim(rule_yd_96_1_mechaber_cooked_without_remedy_requires_sixty_against_contact, claim_yd_96_1_cooked_without_netilah_or_tasting_requires_sixty_against_knife_contact).
+supports_claim(rule_yd_96_1_mechaber_gentile_knife_same_rule, claim_yd_96_1_gentile_knife_same_rule).
+supports_claim(rule_yd_96_1_rema_fine_cut_requires_sixty_against_whole_radish, claim_yd_96_1_rema_fine_cut_requires_sixty_against_whole_radish).
+supports_claim(rule_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy, claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy).
+supports_claim(rule_yd_96_1_rema_bedieved_only_netilah_forbidden, claim_yd_96_1_rema_bedieved_only_netilah_forbidden).
+supports_claim(rule_yd_96_1_rema_radish_greens_no_concern, claim_yd_96_1_rema_radish_greens_no_concern).
+supports_claim(rule_yd_96_1_rema_doubtful_prohibited_knife_lenient, claim_yd_96_1_rema_doubtful_prohibited_knife_lenient).
+supports_claim(rule_yd_96_1_rema_only_knife_cut_available_permit_by_netilah, claim_yd_96_1_rema_only_knife_cut_available_permit_by_netilah).
+
+authority(mechaber).
+authority(yesh_omrim).
+authority(rema).
+world(mechaber).
+world(yesh_omrim).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy).
+holds_in(mechaber, mechaber, claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing).
+holds_in(yesh_omrim, yesh_omrim, claim_yd_96_1_some_extend_to_clean_non_ben_yomo_meat_knife).
+holds_in(mechaber, mechaber, claim_yd_96_1_cooked_without_netilah_or_tasting_requires_sixty_against_knife_contact).
+holds_in(mechaber, mechaber, claim_yd_96_1_gentile_knife_same_rule).
+holds_in(rema, rema, claim_yd_96_1_rema_fine_cut_requires_sixty_against_whole_radish).
+holds_in(rema, rema, claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy).
+holds_in(rema, rema, claim_yd_96_1_rema_bedieved_only_netilah_forbidden).
+holds_in(rema, rema, claim_yd_96_1_rema_radish_greens_no_concern).
+holds_in(rema, rema, claim_yd_96_1_rema_doubtful_prohibited_knife_lenient).
+holds_in(rema, rema, claim_yd_96_1_rema_only_knife_cut_available_permit_by_netilah).
+
+condition(claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy, sharp_food).
+condition(claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy, radish_or_beet).
+condition(claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy, cut_with_meat_knife).
+condition(claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy, ben_yomo_knife).
+condition(claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy, uncleaned_knife).
+condition(claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy, dairy_eating_context).
+condition(claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing, tasted_no_meat_taste).
+condition(claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing, rinsed).
+condition(claim_yd_96_1_some_extend_to_clean_non_ben_yomo_meat_knife, clean_knife).
+condition(claim_yd_96_1_some_extend_to_clean_non_ben_yomo_meat_knife, non_ben_yomo_knife).
+condition(claim_yd_96_1_cooked_without_netilah_or_tasting_requires_sixty_against_knife_contact, cooked_with_milk).
+condition(claim_yd_96_1_cooked_without_netilah_or_tasting_requires_sixty_against_knife_contact, no_netilah).
+condition(claim_yd_96_1_cooked_without_netilah_or_tasting_requires_sixty_against_knife_contact, not_tasted).
+condition(claim_yd_96_1_gentile_knife_same_rule, cut_with_gentile_knife).
+condition(claim_yd_96_1_rema_fine_cut_requires_sixty_against_whole_radish, fine_cut).
+condition(claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy, lchatchila_context).
+condition(claim_yd_96_1_rema_bedieved_only_netilah_forbidden, bedieved_context).
+condition(claim_yd_96_1_rema_radish_greens_no_concern, radish_greens_only).
+condition(claim_yd_96_1_rema_doubtful_prohibited_knife_lenient, doubtful_prohibited_knife).
+condition(claim_yd_96_1_rema_only_knife_cut_available_permit_by_netilah, only_knife_cut_available).
+
+exception_to(claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing, claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy).
+exception_to(claim_yd_96_1_rema_bedieved_only_netilah_forbidden, claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy).
+exception_to(claim_yd_96_1_rema_radish_greens_no_concern, claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy).
+
+conflict(claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy, claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy, lchatchila_stringency_vs_netilah_baseline).
+
+normative_outcome(mechaber, Case, forbidden_with_dairy_until_netilah_or_no_meat_taste, claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, radish_or_beet),
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, dairy_eating_context),
+  legal_category(Case, ben_yomo_knife),
+  not legal_category(Case, netilah_removed),
+  not legal_category(Case, tasted_no_meat_taste).
+
+normative_outcome(mechaber, Case, forbidden_with_dairy_until_netilah_or_no_meat_taste, claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, radish_or_beet),
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, dairy_eating_context),
+  legal_category(Case, uncleaned_knife),
+  not legal_category(Case, netilah_removed),
+  not legal_category(Case, tasted_no_meat_taste).
+
+normative_outcome(mechaber, Case, permitted_with_dairy_after_no_meat_taste_and_rinsing, claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, radish_or_beet),
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, tasted_no_meat_taste),
+  legal_category(Case, rinsed),
+  legal_category(Case, dairy_eating_context).
+
+normative_outcome(mechaber, Case, permitted_with_dairy_after_netilah, claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, radish_or_beet),
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, netilah_removed),
+  legal_category(Case, dairy_eating_context).
+
+normative_outcome(yesh_omrim, Case, clean_non_ben_yomo_meat_knife_has_same_sharp_food_restriction, claim_yd_96_1_some_extend_to_clean_non_ben_yomo_meat_knife) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, radish_or_beet),
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, clean_knife),
+  legal_category(Case, non_ben_yomo_knife),
+  legal_category(Case, dairy_eating_context),
+  not legal_category(Case, netilah_removed),
+  not legal_category(Case, tasted_no_meat_taste).
+
+normative_outcome(mechaber, Case, requires_sixty_against_knife_contact_after_cooked_in_milk, claim_yd_96_1_cooked_without_netilah_or_tasting_requires_sixty_against_knife_contact) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, radish_or_beet),
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, cooked_with_milk),
+  legal_category(Case, no_netilah),
+  legal_category(Case, not_tasted).
+
+normative_outcome(mechaber, Case, gentile_knife_cut_follows_same_sharp_food_rule, claim_yd_96_1_gentile_knife_same_rule) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, radish_or_beet),
+  legal_category(Case, cut_with_gentile_knife).
+
+normative_outcome(rema, Case, requires_sixty_against_whole_radish_when_finely_cut, claim_yd_96_1_rema_fine_cut_requires_sixty_against_whole_radish) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, radish_or_beet),
+  legal_category(Case, fine_cut),
+  legal_category(Case, cooked_with_milk).
+
+normative_outcome(rema, Case, whole_radish_forbidden_with_dairy_lchatchila, claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, radish_or_beet),
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, lchatchila_context),
+  legal_category(Case, dairy_eating_context).
+
+normative_outcome(rema, Case, bedieved_only_netilah_amount_forbidden, claim_yd_96_1_rema_bedieved_only_netilah_forbidden) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, radish_or_beet),
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, bedieved_context).
+
+normative_outcome(rema, Case, no_concern_for_radish_greens_cut, claim_yd_96_1_rema_radish_greens_no_concern) :-
+  legal_category(Case, radish_greens_only),
+  legal_category(Case, cut_with_meat_knife).
+
+normative_outcome(rema, Case, lenient_when_prohibited_knife_cut_is_doubtful, claim_yd_96_1_rema_doubtful_prohibited_knife_lenient) :-
+  legal_category(Case, sharp_food),
+  legal_category(Case, radish_or_beet),
+  legal_category(Case, doubtful_prohibited_knife).
+
+normative_outcome(rema, Case, tail_cuts_assumed_made_by_tool, claim_yd_96_1_rema_doubtful_prohibited_knife_lenient) :-
+  legal_category(Case, radish_or_beet),
+  legal_category(Case, radish_tail_cuts).
+
+normative_outcome(rema, Case, only_knife_cut_available_permitted_by_netilah, claim_yd_96_1_rema_only_knife_cut_available_permit_by_netilah) :-
+  legal_category(Case, radish_or_beet),
+  legal_category(Case, only_knife_cut_available),
+  legal_category(Case, netilah_removed).
