@@ -1,0 +1,24 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_95/seif_6/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------------------------------------------------------------+-------------+-----------------------------------------------------------------------------+
+| c0                                                                | c1          | c2                                                                          |
++-------------------------------------------------------------------+-------------+-----------------------------------------------------------------------------+
+| claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted | ref_yd_95_6 | It is permitted to put a meat jug in a box next to a milk jug.              |
+| claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs       | ref_yd_95_6 | Some are stringent initially about placing the meat and milk jugs together. |
+| claim_yd_95_6_rema_caution_limited_to_unnecessary_cases           | ref_yd_95_6 | Rema's initial caution applies where the placement is not needed.           |
++-------------------------------------------------------------------+-------------+-----------------------------------------------------------------------------+
+__xlog_query_1
++------------------------------------------------------------------+-------------------------------------------------------------------+
+| c0                                                               | c1                                                                |
++------------------------------------------------------------------+-------------------------------------------------------------------+
+| rule_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted | claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted |
+| rule_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs       | claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs       |
+| rule_yd_95_6_rema_needed_case_no_unnecessary_caution             | claim_yd_95_6_rema_caution_limited_to_unnecessary_cases           |
++------------------------------------------------------------------+-------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":838,"strata":[{"stratum":0,"rules":38,"recursive":false,"iterations":1,"duration_ms":792,"ops":[{"op":"join","calls":13,"duration_ms":0},{"op":"filter","calls":17,"duration_ms":0},{"op":"union","calls":38,"duration_ms":784},{"op":"scan","calls":51,"duration_ms":5},{"op":"project","calls":4,"duration_ms":0}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":45,"ops":[{"op":"diff","calls":3,"duration_ms":44},{"op":"project","calls":6,"duration_ms":0},{"op":"join","calls":3,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":0},{"op":"union","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":6}
+Symbols: 24 interned (1564 bytes)

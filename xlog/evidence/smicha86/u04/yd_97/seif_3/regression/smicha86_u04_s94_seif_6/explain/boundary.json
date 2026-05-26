@@ -1,0 +1,163 @@
+{
+  "parse": {
+    "statements": 22,
+    "cache_hits": 0,
+    "cache_misses": 22
+  },
+  "ast": {
+    "rules": 12,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 12
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:73e45be7460ea838",
+      "head": "item(case_water_boiled_between_dairy_pot_and_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "73e45be7460ea838",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:b5078dad65aca3d4",
+      "head": "legal_category(case_water_boiled_between_dairy_pot_and_meat, dairy_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "b5078dad65aca3d4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:c66ad55c60e07ae1",
+      "head": "legal_category(case_water_boiled_between_dairy_pot_and_meat, water_boiled_between_cookings)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "c66ad55c60e07ae1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:9dccc179a8d4b277",
+      "head": "legal_category(case_water_boiled_between_dairy_pot_and_meat, water_boiled_within_24h)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "9dccc179a8d4b277",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:37335036265b53a5",
+      "head": "legal_category(case_water_boiled_between_dairy_pot_and_meat, meat_cooked_after_water)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "37335036265b53a5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:84d7a182542708c1",
+      "head": "legal_category(case_water_boiled_between_dairy_pot_and_meat, milk_absorbed_by_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "84d7a182542708c1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:112145b43405cbba",
+      "head": "expected_normative(rema, case_water_boiled_between_dairy_pot_and_meat, sixty_against_boiled_water_not_required, claim_yd_94_6_water_between_cookings_not_measured)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "112145b43405cbba",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:3188695a8a034743",
+      "head": "expected_normative(rema, case_water_boiled_between_dairy_pot_and_meat, sixty_required_only_against_milk_absorbed_by_pot, claim_yd_94_6_measure_only_against_milk_absorbed_by_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "3188695a8a034743",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:38cd0ac5276bce68",
+      "head": "forbidden_outcome(Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "38cd0ac5276bce68",
+      "support_relation_ids": ["actual_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}

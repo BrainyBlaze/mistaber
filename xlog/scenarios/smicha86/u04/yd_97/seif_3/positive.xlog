@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_3.
+
+item(case_bread_baked_with_roast_small_oven).
+food(case_bread_baked_with_roast_small_oven).
+legal_category(case_bread_baked_with_roast_small_oven, bread).
+legal_category(case_bread_baked_with_roast_small_oven, baked_with_roast_meat).
+legal_category(case_bread_baked_with_roast_small_oven, small_oven).
+
+item(case_fish_roasted_with_meat_small_oven).
+food(case_fish_roasted_with_meat_small_oven).
+legal_category(case_fish_roasted_with_meat_small_oven, fish).
+legal_category(case_fish_roasted_with_meat_small_oven, roasted_with_meat).
+legal_category(case_fish_roasted_with_meat_small_oven, small_oven).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_bread_baked_with_roast_small_oven, forbidden_with_milk_bread_baked_with_roast_small_oven, claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven).
+expected_normative(mechaber, case_fish_roasted_with_meat_small_oven, forbidden_with_milk_fish_roasted_with_meat_small_oven, claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

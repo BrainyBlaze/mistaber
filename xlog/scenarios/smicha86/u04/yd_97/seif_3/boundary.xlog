@@ -1,0 +1,47 @@
+use corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_3.
+
+item(case_bread_baked_with_roast_large_open_oven).
+food(case_bread_baked_with_roast_large_open_oven).
+legal_category(case_bread_baked_with_roast_large_open_oven, bread).
+legal_category(case_bread_baked_with_roast_large_open_oven, baked_with_roast_meat).
+legal_category(case_bread_baked_with_roast_large_open_oven, large_oven_twelve_esronim).
+legal_category(case_bread_baked_with_roast_large_open_oven, oven_mouth_open).
+
+item(case_bread_baked_with_covered_roast_narrow_oven).
+food(case_bread_baked_with_covered_roast_narrow_oven).
+legal_category(case_bread_baked_with_covered_roast_narrow_oven, bread).
+legal_category(case_bread_baked_with_covered_roast_narrow_oven, baked_with_roast_meat).
+legal_category(case_bread_baked_with_covered_roast_narrow_oven, narrow_oven).
+legal_category(case_bread_baked_with_covered_roast_narrow_oven, roast_covered).
+
+item(case_bread_baked_with_covered_pastida_narrow_oven).
+food(case_bread_baked_with_covered_pastida_narrow_oven).
+legal_category(case_bread_baked_with_covered_pastida_narrow_oven, bread).
+legal_category(case_bread_baked_with_covered_pastida_narrow_oven, baked_with_meat_pastida).
+legal_category(case_bread_baked_with_covered_pastida_narrow_oven, narrow_oven).
+legal_category(case_bread_baked_with_covered_pastida_narrow_oven, pastida_opening_covered).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_bread_baked_with_roast_large_open_oven, permitted_with_milk_large_open_oven, claim_yd_97_3_large_open_oven_permits_with_milk).
+expected_normative(mechaber, case_bread_baked_with_covered_roast_narrow_oven, permitted_with_milk_covered_roast_even_narrow_oven, claim_yd_97_3_covered_roast_permits_even_narrow_oven).
+expected_normative(mechaber, case_bread_baked_with_covered_pastida_narrow_oven, permitted_with_milk_covered_pastida_even_narrow_oven, claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

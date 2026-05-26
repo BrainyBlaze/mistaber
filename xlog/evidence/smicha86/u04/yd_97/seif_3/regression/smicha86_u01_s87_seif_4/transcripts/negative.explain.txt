@@ -1,0 +1,151 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u01/yd_87/seif_4/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 18,
+    "cache_hits": 0,
+    "cache_misses": 18
+  },
+  "ast": {
+    "rules": 10,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:b0b8ccc37493d38d",
+      "head": "item(case_human_milk_fell_into_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "b0b8ccc37493d38d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:e46991ff4e44ad5e",
+      "head": "legal_category(case_human_milk_fell_into_food, meat_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "e46991ff4e44ad5e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:6a0c9e3de8d88aa5",
+      "head": "legal_category(case_human_milk_fell_into_food, human_milk_fell_in)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "6a0c9e3de8d88aa5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:7a20419d5e5297b9",
+      "head": "legal_category(case_human_milk_fell_into_food, accidental_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "7a20419d5e5297b9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:72b214849db3f626",
+      "head": "legal_category(case_human_milk_fell_into_food, measurement_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "72b214849db3f626",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:f5f41329ce8d1fa1",
+      "head": "expected_normative(mechaber, case_human_milk_fell_into_food, permitted, claim_yd_87_4_human_milk_fell_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "f5f41329ce8d1fa1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:356ba2ce802fe11a",
+      "head": "expected_normative(mechaber, case_human_milk_fell_into_food, exempt, claim_yd_87_4_human_milk_fell_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "356ba2ce802fe11a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:72ec3766877a8113",
+      "head": "unexpected_prohibition(World, Item, prohibited, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "72ec3766877a8113",
+      "support_relation_ids": ["actual_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

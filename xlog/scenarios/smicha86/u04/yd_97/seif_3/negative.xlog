@@ -1,0 +1,19 @@
+use corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_3.
+
+item(case_plain_bread_not_baked_with_meat).
+food(case_plain_bread_not_baked_with_meat).
+legal_category(case_plain_bread_not_baked_with_meat, bread).
+legal_category(case_plain_bread_not_baked_with_meat, not_baked_with_meat).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

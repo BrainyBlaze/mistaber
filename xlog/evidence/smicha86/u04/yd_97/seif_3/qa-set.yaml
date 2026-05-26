@@ -1,0 +1,56 @@
+slice_id: smicha86_u04_s97_seif_3
+generated_at: '2026-05-26T19:12:00Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_97/seif_3/positive.xlog
+    purpose: "Bread baked with roast meat and fish roasted with meat in a small oven are forbidden with milk."
+    source_claims:
+      - claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven
+      - claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven
+    expected_outputs:
+      - "normative_outcome(mechaber, case_bread_baked_with_roast_small_oven, forbidden_with_milk_bread_baked_with_roast_small_oven, claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven)"
+      - "normative_outcome(mechaber, case_fish_roasted_with_meat_small_oven, forbidden_with_milk_fish_roasted_with_meat_small_oven, claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_97/seif_3/negative.xlog
+    purpose: "Plain bread not baked with meat is outside this seif's restriction."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_97/seif_3/boundary.xlog
+    purpose: "Large open oven, covered roast, and covered pastida opening are permission boundaries."
+    source_claims:
+      - claim_yd_97_3_large_open_oven_permits_with_milk
+      - claim_yd_97_3_covered_roast_permits_even_narrow_oven
+      - claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven
+    expected_outputs:
+      - "normative_outcome(mechaber, case_bread_baked_with_roast_large_open_oven, permitted_with_milk_large_open_oven, claim_yd_97_3_large_open_oven_permits_with_milk)"
+      - "normative_outcome(mechaber, case_bread_baked_with_covered_roast_narrow_oven, permitted_with_milk_covered_roast_even_narrow_oven, claim_yd_97_3_covered_roast_permits_even_narrow_oven)"
+      - "normative_outcome(mechaber, case_bread_baked_with_covered_pastida_narrow_oven, permitted_with_milk_covered_pastida_even_narrow_oven, claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_97/seif_3/conflict.xlog
+    purpose: "The source-level exceptions are visible beside the small-oven prohibition."
+    source_claims:
+      - claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven
+      - claim_yd_97_3_large_open_oven_permits_with_milk
+      - claim_yd_97_3_covered_roast_permits_even_narrow_oven
+      - claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven
+    expected_outputs:
+      - "conflict(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, claim_yd_97_3_large_open_oven_permits_with_milk, large_open_oven_exception_to_small_oven_roast_bread_prohibition)"
+      - "conflict(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, claim_yd_97_3_covered_roast_permits_even_narrow_oven, covered_roast_exception_to_narrow_oven_roast_bread_prohibition)"
+      - "conflict(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven, covered_pastida_exception_to_narrow_oven_roast_bread_prohibition)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_97/seif_3/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven
+      - claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven
+      - claim_yd_97_3_large_open_oven_permits_with_milk
+      - claim_yd_97_3_covered_roast_permits_even_narrow_oven
+      - claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_97_3, _)"
+      - "supports_claim(<rule>, <claim>)"

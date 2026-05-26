@@ -1,0 +1,104 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_97_3, "Shulchan Arukh, Yoreh De'ah 97:3").
+
+source_claim(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, ref_yd_97_3, "Bread baked together with roast meat in a small oven is forbidden with milk.").
+source_claim(claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven, ref_yd_97_3, "Fish roasted together with meat in a small oven is forbidden with milk.").
+source_claim(claim_yd_97_3_large_open_oven_permits_with_milk, ref_yd_97_3, "A large open oven permits the bread or fish to be eaten with milk.").
+source_claim(claim_yd_97_3_covered_roast_permits_even_narrow_oven, ref_yd_97_3, "Covered roast permits the co-baked bread or fish with milk even in a narrow oven.").
+source_claim(claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven, ref_yd_97_3, "A meat pastry with its opening covered permits co-baked bread with milk even in a narrow oven.").
+
+supports_claim(rule_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven).
+supports_claim(rule_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven, claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven).
+supports_claim(rule_yd_97_3_large_open_oven_permits_with_milk, claim_yd_97_3_large_open_oven_permits_with_milk).
+supports_claim(rule_yd_97_3_covered_roast_permits_even_narrow_oven, claim_yd_97_3_covered_roast_permits_even_narrow_oven).
+supports_claim(rule_yd_97_3_covered_pastida_opening_permits_even_narrow_oven, claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven).
+holds_in(mechaber, mechaber, claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven).
+holds_in(mechaber, mechaber, claim_yd_97_3_large_open_oven_permits_with_milk).
+holds_in(mechaber, mechaber, claim_yd_97_3_covered_roast_permits_even_narrow_oven).
+holds_in(mechaber, mechaber, claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven).
+
+condition(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, bread).
+condition(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, baked_with_roast_meat).
+condition(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, small_oven).
+condition(claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven, fish).
+condition(claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven, roasted_with_meat).
+condition(claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven, small_oven).
+condition(claim_yd_97_3_large_open_oven_permits_with_milk, large_oven_twelve_esronim).
+condition(claim_yd_97_3_large_open_oven_permits_with_milk, oven_mouth_open).
+condition(claim_yd_97_3_covered_roast_permits_even_narrow_oven, roast_covered).
+condition(claim_yd_97_3_covered_roast_permits_even_narrow_oven, narrow_oven).
+condition(claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven, baked_with_meat_pastida).
+condition(claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven, pastida_opening_covered).
+condition(claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven, narrow_oven).
+
+exception_to(claim_yd_97_3_large_open_oven_permits_with_milk, claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven).
+exception_to(claim_yd_97_3_large_open_oven_permits_with_milk, claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven).
+exception_to(claim_yd_97_3_covered_roast_permits_even_narrow_oven, claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven).
+exception_to(claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven, claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven).
+
+conflict(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, claim_yd_97_3_large_open_oven_permits_with_milk, large_open_oven_exception_to_small_oven_roast_bread_prohibition).
+conflict(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, claim_yd_97_3_covered_roast_permits_even_narrow_oven, covered_roast_exception_to_narrow_oven_roast_bread_prohibition).
+conflict(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven, covered_pastida_exception_to_narrow_oven_roast_bread_prohibition).
+
+normative_outcome(mechaber, Case, forbidden_with_milk_bread_baked_with_roast_small_oven, claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven) :-
+  legal_category(Case, bread),
+  legal_category(Case, baked_with_roast_meat),
+  legal_category(Case, small_oven).
+
+normative_outcome(mechaber, Case, forbidden_with_milk_fish_roasted_with_meat_small_oven, claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven) :-
+  legal_category(Case, fish),
+  legal_category(Case, roasted_with_meat),
+  legal_category(Case, small_oven).
+
+normative_outcome(mechaber, Case, permitted_with_milk_large_open_oven, claim_yd_97_3_large_open_oven_permits_with_milk) :-
+  legal_category(Case, large_oven_twelve_esronim),
+  legal_category(Case, oven_mouth_open),
+  legal_category(Case, baked_with_roast_meat).
+
+normative_outcome(mechaber, Case, permitted_with_milk_large_open_oven, claim_yd_97_3_large_open_oven_permits_with_milk) :-
+  legal_category(Case, large_oven_twelve_esronim),
+  legal_category(Case, oven_mouth_open),
+  legal_category(Case, roasted_with_meat).
+
+normative_outcome(mechaber, Case, permitted_with_milk_covered_roast_even_narrow_oven, claim_yd_97_3_covered_roast_permits_even_narrow_oven) :-
+  legal_category(Case, baked_with_roast_meat),
+  legal_category(Case, narrow_oven),
+  legal_category(Case, roast_covered).
+
+normative_outcome(mechaber, Case, permitted_with_milk_covered_pastida_even_narrow_oven, claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven) :-
+  legal_category(Case, bread),
+  legal_category(Case, baked_with_meat_pastida),
+  legal_category(Case, narrow_oven),
+  legal_category(Case, pastida_opening_covered).

@@ -1,0 +1,26 @@
+use corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_3.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, claim_yd_97_3_large_open_oven_permits_with_milk, large_open_oven_exception_to_small_oven_roast_bread_prohibition).
+expected_conflict(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, claim_yd_97_3_covered_roast_permits_even_narrow_oven, covered_roast_exception_to_narrow_oven_roast_bread_prohibition).
+expected_conflict(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven, covered_pastida_exception_to_narrow_oven_roast_bread_prohibition).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).

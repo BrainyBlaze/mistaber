@@ -1,0 +1,46 @@
+use corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_3.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+
+expected_claim(claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven).
+expected_claim(claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven).
+expected_claim(claim_yd_97_3_large_open_oven_permits_with_milk).
+expected_claim(claim_yd_97_3_covered_roast_permits_even_narrow_oven).
+expected_claim(claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven).
+
+expected_support(rule_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven, claim_yd_97_3_bread_baked_with_roast_forbidden_with_milk_small_oven).
+expected_support(rule_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven, claim_yd_97_3_fish_roasted_with_meat_forbidden_with_milk_small_oven).
+expected_support(rule_yd_97_3_large_open_oven_permits_with_milk, claim_yd_97_3_large_open_oven_permits_with_milk).
+expected_support(rule_yd_97_3_covered_roast_permits_even_narrow_oven, claim_yd_97_3_covered_roast_permits_even_narrow_oven).
+expected_support(rule_yd_97_3_covered_pastida_opening_permits_even_narrow_oven, claim_yd_97_3_covered_pastida_opening_permits_even_narrow_oven).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_97_3, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_claim(Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
