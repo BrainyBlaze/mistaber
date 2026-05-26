@@ -1,0 +1,91 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_95_5, "Shulchan Arukh, Yoreh De'ah 95:5").
+
+source_claim(claim_yd_95_5_kutach_not_placed_next_to_salt, ref_yd_95_5, "One may not place a vessel containing kutach next to a vessel containing salt.").
+source_claim(claim_yd_95_5_kutach_may_be_placed_next_to_vinegar, ref_yd_95_5, "It is permitted to place a vessel containing kutach next to a vessel containing vinegar.").
+source_claim(claim_yd_95_5_rema_uncovered_vessels_boundary, ref_yd_95_5, "The kutach-next-to-salt concern applies specifically when the vessels are uncovered.").
+source_claim(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, ref_yd_95_5, "If one transgressed and placed the kutach and salt vessels together, the result is permitted because we do not suspect that kutach fell into the salt.").
+
+supports_claim(rule_yd_95_5_kutach_not_placed_next_to_salt, claim_yd_95_5_kutach_not_placed_next_to_salt).
+supports_claim(rule_yd_95_5_kutach_may_be_placed_next_to_vinegar, claim_yd_95_5_kutach_may_be_placed_next_to_vinegar).
+supports_claim(rule_yd_95_5_rema_covered_vessels_no_salt_concern, claim_yd_95_5_rema_uncovered_vessels_boundary).
+supports_claim(rule_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_95_5_kutach_not_placed_next_to_salt).
+holds_in(mechaber, mechaber, claim_yd_95_5_kutach_may_be_placed_next_to_vinegar).
+holds_in(rema, rema, claim_yd_95_5_rema_uncovered_vessels_boundary).
+holds_in(rema, rema, claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern).
+
+condition(claim_yd_95_5_kutach_not_placed_next_to_salt, adjacent_vessels).
+condition(claim_yd_95_5_kutach_not_placed_next_to_salt, contains_kutach).
+condition(claim_yd_95_5_kutach_not_placed_next_to_salt, contains_salt).
+condition(claim_yd_95_5_kutach_not_placed_next_to_salt, uncovered_vessels).
+condition(claim_yd_95_5_kutach_not_placed_next_to_salt, lchatchila_context).
+condition(claim_yd_95_5_kutach_may_be_placed_next_to_vinegar, adjacent_vessels).
+condition(claim_yd_95_5_kutach_may_be_placed_next_to_vinegar, contains_kutach).
+condition(claim_yd_95_5_kutach_may_be_placed_next_to_vinegar, contains_vinegar).
+condition(claim_yd_95_5_rema_uncovered_vessels_boundary, covered_vessels).
+condition(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, adjacent_vessels).
+condition(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, contains_kutach).
+condition(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, contains_salt).
+condition(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, after_fact_context).
+
+exception_to(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, claim_yd_95_5_kutach_not_placed_next_to_salt).
+
+normative_outcome(mechaber, Case, may_not_place_kutach_next_to_salt_lchatchila, claim_yd_95_5_kutach_not_placed_next_to_salt) :-
+  legal_category(Case, adjacent_vessels),
+  legal_category(Case, contains_kutach),
+  legal_category(Case, contains_salt),
+  legal_category(Case, uncovered_vessels),
+  legal_category(Case, lchatchila_context).
+
+normative_outcome(mechaber, Case, may_place_kutach_next_to_vinegar_lchatchila, claim_yd_95_5_kutach_may_be_placed_next_to_vinegar) :-
+  legal_category(Case, adjacent_vessels),
+  legal_category(Case, contains_kutach),
+  legal_category(Case, contains_vinegar),
+  legal_category(Case, lchatchila_context).
+
+normative_outcome(rema, Case, no_kutach_salt_placement_concern_when_vessels_covered, claim_yd_95_5_rema_uncovered_vessels_boundary) :-
+  legal_category(Case, adjacent_vessels),
+  legal_category(Case, contains_kutach),
+  legal_category(Case, contains_salt),
+  legal_category(Case, covered_vessels),
+  legal_category(Case, lchatchila_context).
+
+normative_outcome(rema, Case, permitted_after_fact_kutach_salt_placement_no_fall_concern, claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern) :-
+  legal_category(Case, adjacent_vessels),
+  legal_category(Case, contains_kutach),
+  legal_category(Case, contains_salt),
+  legal_category(Case, after_fact_context).

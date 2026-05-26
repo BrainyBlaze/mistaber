@@ -1,0 +1,18 @@
+$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_6/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-------------------------------------------------+-------------------------------------------------------------+--------------------------------------------------------------+
+| computed_0 | c0                                              | computed_2                                                  | computed_3                                                   |
++------------+-------------------------------------------------+-------------------------------------------------------------+--------------------------------------------------------------+
+| mechaber   | case_large_amount_fire_side_without_sauce_sixty | large_amount_not_permitted_without_opposite_sauce_and_sixty | claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty |
+| mechaber   | case_large_amount_opposite_sauce_with_sixty     | large_amount_permitted_with_opposite_sauce_and_sixty        | claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty |
+| rema       | case_large_amount_opposite_sauce_with_sixty     | pot_forbidden_even_when_food_has_sixty                      | claim_yd_92_6_rema_pot_forbidden_and_immediate_pour          |
+| rema       | case_large_amount_opposite_sauce_with_sixty     | pour_food_immediately_from_side_away_from_drop              | claim_yd_92_6_rema_pot_forbidden_and_immediate_pour          |
+| rema       | case_second_cooking_same_pot                    | second_cooking_same_as_first                                | claim_yd_92_6_rema_second_cooking_same_law                   |
++------------+-------------------------------------------------+-------------------------------------------------------------+--------------------------------------------------------------+
+
+[stderr]
+{"total_ms":21468,"strata":[{"stratum":0,"rules":65,"recursive":false,"iterations":1,"duration_ms":20360,"ops":[{"op":"join","calls":19,"duration_ms":43},{"op":"filter","calls":27,"duration_ms":88},{"op":"project","calls":8,"duration_ms":23},{"op":"scan","calls":84,"duration_ms":115},{"op":"union","calls":65,"duration_ms":20085}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":1108,"ops":[{"op":"join","calls":2,"duration_ms":1},{"op":"project","calls":4,"duration_ms":8},{"op":"scan","calls":8,"duration_ms":14},{"op":"diff","calls":2,"duration_ms":1082},{"op":"union","calls":4,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":5}
+Symbols: 43 interned (3310 bytes)

@@ -1,0 +1,50 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_5.
+
+item(case_after_fact_kutach_next_to_salt).
+legal_category(case_after_fact_kutach_next_to_salt, adjacent_vessels).
+legal_category(case_after_fact_kutach_next_to_salt, contains_kutach).
+legal_category(case_after_fact_kutach_next_to_salt, contains_salt).
+legal_category(case_after_fact_kutach_next_to_salt, uncovered_vessels).
+legal_category(case_after_fact_kutach_next_to_salt, after_fact_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(rema, case_after_fact_kutach_next_to_salt, permitted_after_fact_kutach_salt_placement_no_fall_concern, claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern).
+expected_exception(claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern, claim_yd_95_5_kutach_not_placed_next_to_salt).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).

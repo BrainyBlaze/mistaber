@@ -1,0 +1,44 @@
+slice_id: smicha86_u04_s95_seif_5
+generated_at: '2026-05-26T13:46:48Z'
+claims:
+  - id: claim_yd_95_5_kutach_not_placed_next_to_salt
+    source_ref: ref_yd_95_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:5"
+    source_span: "Segment 5, one does not place a vessel containing kutach next to a vessel containing salt"
+    normalized_claim: "One may not place a vessel containing kutach next to a vessel containing salt."
+    claim_role: kutach_salt_lchatchila_separation
+    certainty: direct
+    notes: "Encoded as an initial placement prohibition for uncovered adjacent vessels containing kutach and salt."
+    rules:
+      - rule_yd_95_5_kutach_not_placed_next_to_salt
+  - id: claim_yd_95_5_kutach_may_be_placed_next_to_vinegar
+    source_ref: ref_yd_95_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:5"
+    source_span: "Segment 5, but it is permitted to place it next to a vessel containing vinegar"
+    normalized_claim: "It is permitted to place a vessel containing kutach next to a vessel containing vinegar."
+    claim_role: kutach_vinegar_placement_permission
+    certainty: direct
+    notes: "Encoded as a placement permission for adjacent kutach and vinegar vessels."
+    rules:
+      - rule_yd_95_5_kutach_may_be_placed_next_to_vinegar
+  - id: claim_yd_95_5_rema_uncovered_vessels_boundary
+    source_ref: ref_yd_95_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:5"
+    source_span: "Rema, specifically when the vessels are uncovered"
+    normalized_claim: "The kutach-next-to-salt concern applies specifically when the vessels are uncovered."
+    claim_role: uncovered_vessels_boundary
+    certainty: direct
+    notes: "Encoded as a covered-vessel boundary that does not trigger the initial salt concern."
+    rules:
+      - rule_yd_95_5_rema_covered_vessels_no_salt_concern
+  - id: claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern
+    source_ref: ref_yd_95_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:5"
+    source_span: "Rema, if one transgressed and placed them together it is permitted, and we do not suspect that it fell into the salt"
+    normalized_claim: "If one transgressed and placed the kutach and salt vessels together, the result is permitted because we do not suspect that kutach fell into the salt."
+    claim_role: after_fact_no_fall_concern
+    certainty: direct
+    notes: "Encoded as an after-fact permission and exception to the initial placement restriction."
+    rules:
+      - rule_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern
+open_questions: []
