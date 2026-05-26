@@ -1,0 +1,79 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_94_2, "Shulchan Arukh, Yoreh De'ah 94:2").
+
+source_claim(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, ref_yd_94_2, "If the spoon was inserted into the pot twice and this was not known in between, two times sixty are required.").
+source_claim(claim_yd_94_2_single_sixty_sufficient_view, ref_yd_94_2, "Some say that one measure of sixty is sufficient.").
+source_claim(claim_yd_94_2_custom_follows_single_sixty, ref_yd_94_2, "The accepted custom follows the view that one measure of sixty is sufficient.").
+
+supports_claim(rule_yd_94_2_requires_double_sixty, claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty).
+supports_claim(rule_yd_94_2_single_sixty_sufficient_view, claim_yd_94_2_single_sixty_sufficient_view).
+supports_claim(rule_yd_94_2_custom_follows_single_sixty, claim_yd_94_2_custom_follows_single_sixty).
+
+authority(mechaber).
+authority(rema).
+authority(yesh_omrim).
+world(mechaber).
+world(rema).
+world(yesh_omrim).
+
+holds_in(mechaber, mechaber, claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty).
+holds_in(yesh_omrim, yesh_omrim, claim_yd_94_2_single_sixty_sufficient_view).
+holds_in(rema, rema, claim_yd_94_2_custom_follows_single_sixty).
+
+condition(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, spoon_inserted_in_pot).
+condition(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, inserted_twice).
+condition(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, no_interim_knowledge).
+condition(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, double_sixty_measure).
+condition(claim_yd_94_2_single_sixty_sufficient_view, inserted_twice).
+condition(claim_yd_94_2_single_sixty_sufficient_view, no_interim_knowledge).
+condition(claim_yd_94_2_single_sixty_sufficient_view, yesh_omrim_context).
+condition(claim_yd_94_2_single_sixty_sufficient_view, single_sixty_measure).
+condition(claim_yd_94_2_custom_follows_single_sixty, accepted_custom_context).
+condition(claim_yd_94_2_custom_follows_single_sixty, single_sixty_measure).
+
+conflict(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, claim_yd_94_2_single_sixty_sufficient_view, double_vs_single_sixty_authority_dispute).
+conflict(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, claim_yd_94_2_custom_follows_single_sixty, double_vs_custom_single_sixty_dispute).
+
+normative_outcome(mechaber, Case, requires_double_sixty_against_spoon, claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty) :-
+  legal_category(Case, spoon_inserted_in_pot),
+  legal_category(Case, inserted_twice),
+  legal_category(Case, no_interim_knowledge).
+
+normative_outcome(yesh_omrim, Case, single_sixty_suffices, claim_yd_94_2_single_sixty_sufficient_view) :-
+  legal_category(Case, spoon_inserted_in_pot),
+  legal_category(Case, inserted_twice),
+  legal_category(Case, no_interim_knowledge),
+  legal_category(Case, yesh_omrim_context).
+
+normative_outcome(rema, Case, custom_follows_single_sixty, claim_yd_94_2_custom_follows_single_sixty) :-
+  legal_category(Case, spoon_inserted_in_pot),
+  legal_category(Case, inserted_twice),
+  legal_category(Case, no_interim_knowledge),
+  legal_category(Case, accepted_custom_context).

@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_2.
+
+item(case_spoon_inserted_twice_no_interim_knowledge).
+legal_category(case_spoon_inserted_twice_no_interim_knowledge, spoon_inserted_in_pot).
+legal_category(case_spoon_inserted_twice_no_interim_knowledge, inserted_twice).
+legal_category(case_spoon_inserted_twice_no_interim_knowledge, no_interim_knowledge).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_outcome(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_spoon_inserted_twice_no_interim_knowledge, requires_double_sixty_against_spoon, claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = single_sixty_suffices.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_outcome(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

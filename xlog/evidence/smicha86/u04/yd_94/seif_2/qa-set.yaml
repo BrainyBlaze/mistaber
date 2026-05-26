@@ -1,0 +1,53 @@
+slice_id: smicha86_u04_s94_seif_2
+generated_at: '2026-05-26T09:04:00Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_2/positive.xlog
+    purpose: "A spoon inserted twice into a pot without interim knowledge requires a double-sixty measure."
+    source_claims:
+      - claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty
+    expected_outputs:
+      - "normative_outcome(mechaber, case_spoon_inserted_twice_no_interim_knowledge, requires_double_sixty_against_spoon, claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_2/negative.xlog
+    purpose: "A one-insertion case does not emit the double-sixty or single-sixty repeated-insertion outcomes."
+    source_claims:
+      - claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty
+      - claim_yd_94_2_single_sixty_sufficient_view
+    expected_outputs:
+      - "no normative_outcome rows for the one-insertion case"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_2/boundary.xlog
+    purpose: "The repeated-insertion custom case emits Mechaber double-sixty, yesh-omrim single-sixty, and Rema custom rows, while known-between insertion emits neither measure."
+    source_claims:
+      - claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty
+      - claim_yd_94_2_single_sixty_sufficient_view
+      - claim_yd_94_2_custom_follows_single_sixty
+    expected_outputs:
+      - "normative_outcome(mechaber, case_custom_twice_inserted_no_interim_knowledge, requires_double_sixty_against_spoon, claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty)"
+      - "normative_outcome(yesh_omrim, case_custom_twice_inserted_no_interim_knowledge, single_sixty_suffices, claim_yd_94_2_single_sixty_sufficient_view)"
+      - "normative_outcome(rema, case_custom_twice_inserted_no_interim_knowledge, custom_follows_single_sixty, claim_yd_94_2_custom_follows_single_sixty)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_2/conflict.xlog
+    purpose: "The double-sixty rule is recorded as disputed by the single-sixty view and the accepted custom."
+    source_claims:
+      - claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty
+      - claim_yd_94_2_single_sixty_sufficient_view
+      - claim_yd_94_2_custom_follows_single_sixty
+    expected_outputs:
+      - "conflict(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, claim_yd_94_2_single_sixty_sufficient_view, double_vs_single_sixty_authority_dispute)"
+      - "conflict(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, claim_yd_94_2_custom_follows_single_sixty, double_vs_custom_single_sixty_dispute)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_2/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty
+      - claim_yd_94_2_single_sixty_sufficient_view
+      - claim_yd_94_2_custom_follows_single_sixty
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_94_2, _)"
+      - "supports_claim(<rule>, <claim>)"

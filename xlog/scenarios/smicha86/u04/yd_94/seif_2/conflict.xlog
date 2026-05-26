@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_2.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, claim_yd_94_2_single_sixty_sufficient_view, double_vs_single_sixty_authority_dispute).
+expected_conflict(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty, claim_yd_94_2_custom_follows_single_sixty, double_vs_custom_single_sixty_dispute).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).

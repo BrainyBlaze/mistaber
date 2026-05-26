@@ -1,0 +1,48 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_2.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty).
+expected_claim(claim_yd_94_2_single_sixty_sufficient_view).
+expected_claim(claim_yd_94_2_custom_follows_single_sixty).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_94_2, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_94_2_requires_double_sixty, claim_yd_94_2_twice_inserted_without_interim_knowledge_requires_double_sixty).
+expected_support(rule_yd_94_2_single_sixty_sufficient_view, claim_yd_94_2_single_sixty_sufficient_view).
+expected_support(rule_yd_94_2_custom_follows_single_sixty, claim_yd_94_2_custom_follows_single_sixty).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_94_2, Text).
+?- supports_claim(Rule, Claim).
