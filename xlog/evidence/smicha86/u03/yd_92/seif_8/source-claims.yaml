@@ -1,0 +1,67 @@
+slice_id: smicha86_u03_s92_seif_8
+generated_at: '2026-05-26T05:41:42Z'
+claims:
+  - id: claim_yd_92_8_dairy_steam_forbids_meat_pot
+    source_ref: ref_yd_92_8
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:8"
+    source_span: "Segment 8, dairy pan below meat pot"
+    normalized_claim: "A dairy pan placed on the stove below a meat pot forbids the meat pot because the steam rises and is absorbed in it."
+    claim_role: steam_transfer_rule
+    certainty: direct
+    notes: "Encoded in the Mechaber world as a forbidden meat-pot outcome from dairy steam absorption."
+    rules:
+      - rule_yd_92_8_dairy_steam_forbids_meat_pot
+  - id: claim_yd_92_8_rema_requires_sixty_against_milk_in_pan
+    source_ref: ref_yd_92_8
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:8"
+    source_span: "Rema gloss, sixty against milk in the pan"
+    normalized_claim: "If there is milk in the pan, Rema requires sixty in the cooked food in the upper pot against the milk in the pan."
+    claim_role: gloss_measure
+    certainty: direct
+    notes: "Encoded in the Rema world as a sixty-requirement outcome when the lower dairy pan contains milk."
+    rules:
+      - rule_yd_92_8_rema_sixty_against_milk
+  - id: claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions
+    source_ref: ref_yd_92_8
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:8"
+    source_span: "Rema gloss, applicability conditions for the steam rule"
+    normalized_claim: "The steam rule applies when the pan is uncovered, the steam rises from the food itself to the upper pot, and the pots are close enough that the steam is yad soledet where it touches the upper pot."
+    claim_role: gloss_condition
+    certainty: direct
+    notes: "Encoded as a condition-sensitive steam-rule-applies outcome."
+    rules:
+      - rule_yd_92_8_uncovered_direct_steam
+      - rule_yd_92_8_yad_soledet_at_upper_pot
+  - id: claim_yd_92_8_cool_steam_and_drying_meat_permitted
+    source_ref: ref_yd_92_8
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:8"
+    source_span: "Rema gloss, cool steam and drying meat over dairy pots"
+    normalized_claim: "If the steam is not yad soledet, everything is permitted; therefore meat may be hung to dry over dairy pots without concern for the rising steam."
+    claim_role: gloss_exception
+    certainty: direct
+    notes: "Encoded as cool-steam permission and the drying-meat custom case."
+    rules:
+      - rule_yd_92_8_cool_steam_permits_all
+      - rule_yd_92_8_drying_meat_over_dairy_pots_permitted
+  - id: claim_yd_92_8_covered_pan_permitted_like_touching_pots
+    source_ref: ref_yd_92_8
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:8"
+    source_span: "Rema gloss, covered pan boundary"
+    normalized_claim: "If the lower pan is covered, everything is permitted, comparable to two pots touching, which do not forbid each other."
+    claim_role: gloss_exception
+    certainty: direct
+    notes: "Encoded as a covered-pan permission with the touching-pots rationale."
+    rules:
+      - rule_yd_92_8_covered_pan_permits_all
+      - rule_yd_92_8_touching_pots_do_not_forbid
+  - id: claim_yd_92_8_lechatchila_avoid_steam_arrangement
+    source_ref: ref_yd_92_8
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:8"
+    source_span: "Rema gloss, lechatchila caution"
+    normalized_claim: "Nevertheless, one should initially avoid these arrangements."
+    claim_role: gloss_caution
+    certainty: direct
+    notes: "Encoded as a lechatchila avoidance outcome for deliberately arranged steam cases."
+    rules:
+      - rule_yd_92_8_lechatchila_avoid
+open_questions: []

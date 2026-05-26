@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8.
+
+item(case_covered_dairy_pan_under_meat_pot).
+item(case_deliberate_steam_arrangement).
+
+legal_category(case_covered_dairy_pan_under_meat_pot, dairy_pan_below_meat_pot).
+legal_category(case_covered_dairy_pan_under_meat_pot, meat_pot_above_dairy_pan).
+legal_category(case_covered_dairy_pan_under_meat_pot, dairy_pan_covered).
+
+legal_category(case_deliberate_steam_arrangement, dairy_pan_below_meat_pot).
+legal_category(case_deliberate_steam_arrangement, meat_pot_above_dairy_pan).
+legal_category(case_deliberate_steam_arrangement, deliberately_arranged).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_covered_dairy_pan_under_meat_pot, all_permitted_when_lower_pan_covered, claim_yd_92_8_covered_pan_permitted_like_touching_pots).
+expected_normative(rema, case_covered_dairy_pan_under_meat_pot, covered_pan_like_touching_pots_do_not_forbid, claim_yd_92_8_covered_pan_permitted_like_touching_pots).
+expected_normative(rema, case_deliberate_steam_arrangement, lechatchila_avoid_steam_arrangement, claim_yd_92_8_lechatchila_avoid_steam_arrangement).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

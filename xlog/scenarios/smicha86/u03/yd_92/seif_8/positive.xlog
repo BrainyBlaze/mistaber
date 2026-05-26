@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8.
+
+item(case_uncovered_dairy_pan_under_meat_pot_yad_soledet).
+legal_category(case_uncovered_dairy_pan_under_meat_pot_yad_soledet, dairy_pan_below_meat_pot).
+legal_category(case_uncovered_dairy_pan_under_meat_pot_yad_soledet, meat_pot_above_dairy_pan).
+legal_category(case_uncovered_dairy_pan_under_meat_pot_yad_soledet, milk_in_dairy_pan).
+legal_category(case_uncovered_dairy_pan_under_meat_pot_yad_soledet, dairy_pan_uncovered).
+legal_category(case_uncovered_dairy_pan_under_meat_pot_yad_soledet, steam_rises_to_meat_pot).
+legal_category(case_uncovered_dairy_pan_under_meat_pot_yad_soledet, direct_food_steam_to_upper_pot).
+legal_category(case_uncovered_dairy_pan_under_meat_pot_yad_soledet, steam_yad_soledet_at_upper_pot).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_uncovered_dairy_pan_under_meat_pot_yad_soledet, meat_pot_forbidden_by_dairy_steam, claim_yd_92_8_dairy_steam_forbids_meat_pot).
+expected_normative(rema, case_uncovered_dairy_pan_under_meat_pot_yad_soledet, requires_sixty_against_milk_in_pan, claim_yd_92_8_rema_requires_sixty_against_milk_in_pan).
+expected_normative(rema, case_uncovered_dairy_pan_under_meat_pot_yad_soledet, steam_rule_applies_to_uncovered_direct_yad_soledet_steam, claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

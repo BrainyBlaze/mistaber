@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8.
+
+item(case_meat_drying_above_dairy_pots_cool_steam).
+legal_category(case_meat_drying_above_dairy_pots_cool_steam, hanging_meat_to_dry_over_dairy_pots).
+legal_category(case_meat_drying_above_dairy_pots_cool_steam, steam_rises_from_dairy_pots).
+legal_category(case_meat_drying_above_dairy_pots_cool_steam, steam_not_yad_soledet_at_upper_pot).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_forbidden(symbol, symbol, symbol).
+
+expected_normative(rema, case_meat_drying_above_dairy_pots_cool_steam, all_permitted_when_steam_not_yad_soledet, claim_yd_92_8_cool_steam_and_drying_meat_permitted).
+expected_normative(rema, case_meat_drying_above_dairy_pots_cool_steam, drying_meat_over_dairy_pots_custom_permitted, claim_yd_92_8_cool_steam_and_drying_meat_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_forbidden(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = meat_pot_forbidden_by_dairy_steam.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_forbidden(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

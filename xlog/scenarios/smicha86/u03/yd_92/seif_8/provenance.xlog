@@ -1,0 +1,57 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_8.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_92_8_dairy_steam_forbids_meat_pot).
+expected_claim(claim_yd_92_8_rema_requires_sixty_against_milk_in_pan).
+expected_claim(claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions).
+expected_claim(claim_yd_92_8_cool_steam_and_drying_meat_permitted).
+expected_claim(claim_yd_92_8_covered_pan_permitted_like_touching_pots).
+expected_claim(claim_yd_92_8_lechatchila_avoid_steam_arrangement).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_92_8, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_92_8_dairy_steam_forbids_meat_pot, claim_yd_92_8_dairy_steam_forbids_meat_pot).
+expected_support(rule_yd_92_8_rema_sixty_against_milk, claim_yd_92_8_rema_requires_sixty_against_milk_in_pan).
+expected_support(rule_yd_92_8_uncovered_direct_steam, claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions).
+expected_support(rule_yd_92_8_yad_soledet_at_upper_pot, claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions).
+expected_support(rule_yd_92_8_cool_steam_permits_all, claim_yd_92_8_cool_steam_and_drying_meat_permitted).
+expected_support(rule_yd_92_8_drying_meat_over_dairy_pots_permitted, claim_yd_92_8_cool_steam_and_drying_meat_permitted).
+expected_support(rule_yd_92_8_covered_pan_permits_all, claim_yd_92_8_covered_pan_permitted_like_touching_pots).
+expected_support(rule_yd_92_8_touching_pots_do_not_forbid, claim_yd_92_8_covered_pan_permitted_like_touching_pots).
+expected_support(rule_yd_92_8_lechatchila_avoid, claim_yd_92_8_lechatchila_avoid_steam_arrangement).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_92_8, Text).
+?- supports_claim(Rule, Claim).

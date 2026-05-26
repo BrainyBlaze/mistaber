@@ -1,0 +1,58 @@
+slice_id: smicha86_u03_s92_seif_8
+generated_at: '2026-05-26T06:07:29Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_8/positive.xlog
+    purpose: "Uncovered dairy pan below a meat pot with direct yad-soledet steam forbids the meat pot and requires sixty against the milk in the pan."
+    source_claims:
+      - claim_yd_92_8_dairy_steam_forbids_meat_pot
+      - claim_yd_92_8_rema_requires_sixty_against_milk_in_pan
+      - claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions
+    expected_outputs:
+      - "normative_outcome(mechaber, case_uncovered_dairy_pan_under_meat_pot_yad_soledet, meat_pot_forbidden_by_dairy_steam, claim_yd_92_8_dairy_steam_forbids_meat_pot)"
+      - "normative_outcome(rema, case_uncovered_dairy_pan_under_meat_pot_yad_soledet, requires_sixty_against_milk_in_pan, claim_yd_92_8_rema_requires_sixty_against_milk_in_pan)"
+      - "normative_outcome(rema, case_uncovered_dairy_pan_under_meat_pot_yad_soledet, steam_rule_applies_to_uncovered_direct_yad_soledet_steam, claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_8/negative.xlog
+    purpose: "Cool steam and the meat-drying custom are permitted and do not receive the dairy-steam forbidden outcome."
+    source_claims:
+      - claim_yd_92_8_cool_steam_and_drying_meat_permitted
+    expected_outputs:
+      - "normative_outcome(rema, case_meat_drying_above_dairy_pots_cool_steam, all_permitted_when_steam_not_yad_soledet, claim_yd_92_8_cool_steam_and_drying_meat_permitted)"
+      - "normative_outcome(rema, case_meat_drying_above_dairy_pots_cool_steam, drying_meat_over_dairy_pots_custom_permitted, claim_yd_92_8_cool_steam_and_drying_meat_permitted)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_8/boundary.xlog
+    purpose: "Covered-pan permission and lechatchila avoidance are separated from the uncovered yad-soledet steam rule."
+    source_claims:
+      - claim_yd_92_8_covered_pan_permitted_like_touching_pots
+      - claim_yd_92_8_lechatchila_avoid_steam_arrangement
+    expected_outputs:
+      - "normative_outcome(rema, case_covered_dairy_pan_under_meat_pot, all_permitted_when_lower_pan_covered, claim_yd_92_8_covered_pan_permitted_like_touching_pots)"
+      - "normative_outcome(rema, case_covered_dairy_pan_under_meat_pot, covered_pan_like_touching_pots_do_not_forbid, claim_yd_92_8_covered_pan_permitted_like_touching_pots)"
+      - "normative_outcome(rema, case_deliberate_steam_arrangement, lechatchila_avoid_steam_arrangement, claim_yd_92_8_lechatchila_avoid_steam_arrangement)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_8/conflict.xlog
+    purpose: "No unsupported authority conflict is emitted for this steam-transfer seif."
+    source_claims:
+      - claim_yd_92_8_dairy_steam_forbids_meat_pot
+      - claim_yd_92_8_cool_steam_and_drying_meat_permitted
+      - claim_yd_92_8_covered_pan_permitted_like_touching_pots
+    expected_outputs:
+      - "no conflict rows"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_8/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_92_8_dairy_steam_forbids_meat_pot
+      - claim_yd_92_8_rema_requires_sixty_against_milk_in_pan
+      - claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions
+      - claim_yd_92_8_cool_steam_and_drying_meat_permitted
+      - claim_yd_92_8_covered_pan_permitted_like_touching_pots
+      - claim_yd_92_8_lechatchila_avoid_steam_arrangement
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_92_8, _)"
+      - "supports_claim(<rule>, <claim>)"
