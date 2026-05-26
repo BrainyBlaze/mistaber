@@ -1,0 +1,205 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u04/yd_97/seif_2/positive.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 24,
+    "cache_hits": 0,
+    "cache_misses": 24
+  },
+  "ast": {
+    "rules": 16,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 11
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:24b09f0ea2ec9526",
+      "head": "item(case_tail_fat_smeared_oven_before_kashering)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "24b09f0ea2ec9526",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:0babfe3e57e1949f",
+      "head": "food(case_tail_fat_smeared_oven_before_kashering)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "0babfe3e57e1949f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:c3da817ca820bf1b",
+      "head": "legal_category(case_tail_fat_smeared_oven_before_kashering, bread)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "c3da817ca820bf1b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:d146de0c1ef3ee55",
+      "head": "legal_category(case_tail_fat_smeared_oven_before_kashering, oven_smeared_with_tail_fat)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "d146de0c1ef3ee55",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:fde4f4535325b9d3",
+      "head": "legal_category(case_tail_fat_smeared_oven_before_kashering, no_internal_white_hot_heating)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "fde4f4535325b9d3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:299a2f0b56d4c761",
+      "head": "item(case_bukhya_external_heated_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "299a2f0b56d4c761",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:59da6f7b9a3c6d4e",
+      "head": "food(case_bukhya_external_heated_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "59da6f7b9a3c6d4e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:a513d200deb96ac4",
+      "head": "legal_category(case_bukhya_external_heated_only, bread)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "a513d200deb96ac4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:b65b3a621e84333b",
+      "head": "legal_category(case_bukhya_external_heated_only, bukhya_baking_surface)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "b65b3a621e84333b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:ff5774af9bd9f4a0",
+      "head": "legal_category(case_bukhya_external_heated_only, oven_smeared_with_tail_fat)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "ff5774af9bd9f4a0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:64fe389de371d59d",
+      "head": "legal_category(case_bukhya_external_heated_only, external_heating_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "64fe389de371d59d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:41d805c2ecbb2dd3",
+      "head": "expected_normative(mechaber, case_tail_fat_smeared_oven_before_kashering, forbidden_to_bake_bread_until_internal_white_hot, claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "41d805c2ecbb2dd3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:1c113840d0a63b04",
+      "head": "expected_normative(mechaber, case_bukhya_external_heated_only, forbidden_bukhya_bread_after_external_heating_only, claim_yd_97_2_bukhya_external_heating_not_sufficient)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "1c113840d0a63b04",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

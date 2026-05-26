@@ -1,0 +1,26 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_95/seif_5/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++----------------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                             | c1          | c2                                                                                                                                                     |
++----------------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_95_5_kutach_not_placed_next_to_salt                   | ref_yd_95_5 | One may not place a vessel containing kutach next to a vessel containing salt.                                                                         |
+| claim_yd_95_5_kutach_may_be_placed_next_to_vinegar             | ref_yd_95_5 | It is permitted to place a vessel containing kutach next to a vessel containing vinegar.                                                               |
+| claim_yd_95_5_rema_uncovered_vessels_boundary                  | ref_yd_95_5 | The kutach-next-to-salt concern applies specifically when the vessels are uncovered.                                                                   |
+| claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern | ref_yd_95_5 | If one transgressed and placed the kutach and salt vessels together, the result is permitted because we do not suspect that kutach fell into the salt. |
++----------------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++---------------------------------------------------------------+----------------------------------------------------------------+
+| c0                                                            | c1                                                             |
++---------------------------------------------------------------+----------------------------------------------------------------+
+| rule_yd_95_5_kutach_not_placed_next_to_salt                   | claim_yd_95_5_kutach_not_placed_next_to_salt                   |
+| rule_yd_95_5_kutach_may_be_placed_next_to_vinegar             | claim_yd_95_5_kutach_may_be_placed_next_to_vinegar             |
+| rule_yd_95_5_rema_covered_vessels_no_salt_concern             | claim_yd_95_5_rema_uncovered_vessels_boundary                  |
+| rule_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern | claim_yd_95_5_after_fact_kutach_salt_permitted_no_fall_concern |
++---------------------------------------------------------------+----------------------------------------------------------------+
+
+[stderr]
+{"total_ms":818,"strata":[{"stratum":0,"rules":47,"recursive":false,"iterations":1,"duration_ms":769,"ops":[{"op":"scan","calls":61,"duration_ms":5},{"op":"project","calls":5,"duration_ms":0},{"op":"join","calls":14,"duration_ms":0},{"op":"filter","calls":19,"duration_ms":1},{"op":"union","calls":47,"duration_ms":761}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":48,"ops":[{"op":"diff","calls":3,"duration_ms":46},{"op":"project","calls":6,"duration_ms":0},{"op":"join","calls":3,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":0},{"op":"union","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":8}
+Symbols: 28 interned (1968 bytes)

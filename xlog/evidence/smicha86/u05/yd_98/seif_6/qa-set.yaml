@@ -1,0 +1,47 @@
+slice_id: smicha86_u05_s98_seif_6
+generated_at: '2026-05-26T21:30:42Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_6/positive.xlog
+    purpose: "Half-kezayit issur mixed with heter requires sixty half-kezayitim and exact sixty satisfies the measure."
+    source_claims:
+      - claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter
+      - claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure
+    expected_outputs:
+      - "normative_outcome(mechaber, case_half_kezayit_issur_with_sixty_halves, requires_sixty_half_kezayitim_heter, claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter)"
+      - "normative_outcome(mechaber, case_half_kezayit_issur_with_sixty_halves, exact_sixty_half_kezayitim_satisfies_measure, claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_6/negative.xlog
+    purpose: "A half-kezayit without the heter measure, or a heter measure without issur, does not trigger any legal outcome."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_6/boundary.xlog
+    purpose: "Exact sixty half-kezayitim satisfies the threshold, while fewer than sixty half-kezayitim is insufficient."
+    source_claims:
+      - claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter
+      - claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure
+      - claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient
+    expected_outputs:
+      - "normative_outcome(mechaber, case_exact_sixty_half_kezayitim, requires_sixty_half_kezayitim_heter, claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter)"
+      - "normative_outcome(mechaber, case_exact_sixty_half_kezayitim, exact_sixty_half_kezayitim_satisfies_measure, claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure)"
+      - "normative_outcome(mechaber, case_fifty_nine_half_kezayitim, less_than_sixty_half_kezayitim_insufficient, claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_6/conflict.xlog
+    purpose: "No authority conflict is recorded for this narrow source statement."
+    source_claims: []
+    expected_outputs: []
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_6/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter
+      - claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure
+      - claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_98_6, _)"
+      - "supports_claim(<rule>, <claim>)"

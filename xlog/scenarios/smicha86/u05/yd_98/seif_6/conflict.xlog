@@ -1,0 +1,19 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_6.
+
+item(case_half_kezayit_no_recorded_dispute).
+legal_category(case_half_kezayit_no_recorded_dispute, half_kezayit_issur_mixed_with_heter).
+legal_category(case_half_kezayit_no_recorded_dispute, heter_has_sixty_half_kezayitim).
+legal_category(case_half_kezayit_no_recorded_dispute, exact_sixty_half_measure).
+
+private pred actual_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason).
+
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).

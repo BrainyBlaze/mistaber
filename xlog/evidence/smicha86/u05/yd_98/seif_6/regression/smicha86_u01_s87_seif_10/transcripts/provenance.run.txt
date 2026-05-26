@@ -1,0 +1,36 @@
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_10/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-----------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                        | c2                                                                                                                                                         |
++-----------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_87_10_initial_cooling_precaution                 | Initially, stomach milk should not be left in the stomach until the milk cools there.                                                                      |
+| claim_yd_87_10_after_fact_no_concern_before_salt_or_day   | After the fact there is no concern unless the stomach milk was salted in the stomach or remained there one day.                                            |
+| claim_yd_87_10_salted_or_day_forbidden_rennet             | If stomach milk was salted in the stomach or remained there one day, it is forbidden to use it to set milk.                                                |
+| claim_yd_87_10_liquid_rennet_requires_sixty               | Rema rules that liquid forbidden stomach milk used to set cheese forbids all cheeses unless the permitted milk has sixty times the forbidden stomach milk. |
+| claim_yd_87_10_solid_rennet_no_sixty_needed               | Rema rules that congealed stomach milk does not forbid the cheese even without sixty times against it.                                                     |
+| claim_yd_87_10_initially_liquid_solidified_treated_liquid | Rema rules that stomach milk that was initially liquid and then congealed has the law of liquid stomach milk.                                              |
+| claim_yd_87_10_loss_leniency                              | Rema records a lenient view for initially liquid stomach milk that congealed and allows relying on it in a case of loss.                                   |
+| claim_yd_87_10_dried_stomach_skin_permitted               | Rema permits milk placed in stomach skin that was salted, dried like wood, and lacks meat moisture.                                                        |
++-----------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++------------------------------------------------------+-----------------------------------------------------------+
+| c0                                                   | c1                                                        |
++------------------------------------------------------+-----------------------------------------------------------+
+| rule_yd_87_10_initial_cooling_precaution             | claim_yd_87_10_initial_cooling_precaution                 |
+| rule_yd_87_10_after_fact_no_concern                  | claim_yd_87_10_after_fact_no_concern_before_salt_or_day   |
+| rule_yd_87_10_salted_forbidden_rennet                | claim_yd_87_10_salted_or_day_forbidden_rennet             |
+| rule_yd_87_10_day_forbidden_rennet                   | claim_yd_87_10_salted_or_day_forbidden_rennet             |
+| rule_yd_87_10_liquid_rennet_less_than_sixty          | claim_yd_87_10_liquid_rennet_requires_sixty               |
+| rule_yd_87_10_liquid_rennet_sixty                    | claim_yd_87_10_liquid_rennet_requires_sixty               |
+| rule_yd_87_10_solid_rennet_no_sixty                  | claim_yd_87_10_solid_rennet_no_sixty_needed               |
+| rule_yd_87_10_initially_liquid_solidified_liquid_law | claim_yd_87_10_initially_liquid_solidified_treated_liquid |
+| rule_yd_87_10_loss_leniency                          | claim_yd_87_10_loss_leniency                              |
+| rule_yd_87_10_dried_stomach_skin_permitted           | claim_yd_87_10_dried_stomach_skin_permitted               |
++------------------------------------------------------+-----------------------------------------------------------+
+
+[stderr]
+{"total_ms":1716,"strata":[{"stratum":0,"rules":98,"recursive":false,"iterations":1,"duration_ms":1650,"ops":[{"op":"union","calls":98,"duration_ms":1632},{"op":"project","calls":14,"duration_ms":0},{"op":"join","calls":37,"duration_ms":1},{"op":"scan","calls":135,"duration_ms":10},{"op":"filter","calls":51,"duration_ms":1}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":66,"ops":[{"op":"diff","calls":4,"duration_ms":63},{"op":"join","calls":4,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":18}
+Symbols: 57 interned (3787 bytes)

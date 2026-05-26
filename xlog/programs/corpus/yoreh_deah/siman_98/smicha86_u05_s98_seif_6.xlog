@@ -1,0 +1,56 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_98_6, "Shulchan Arukh, Yoreh De'ah 98:6").
+
+source_claim(claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter, ref_yd_98_6, "When a half-kezayit of issur is mixed into heter, nullification requires sixty half-kezayitim of heter.").
+source_claim(claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure, ref_yd_98_6, "The sixty-half-kezayit measure is the satisfying threshold for the half-kezayit issur case.").
+source_claim(claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient, ref_yd_98_6, "Less than sixty half-kezayitim of heter is insufficient for a half-kezayit issur mixture.").
+
+supports_claim(rule_yd_98_6_half_kezayit_requires_sixty_halves, claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter).
+supports_claim(rule_yd_98_6_exact_sixty_halves_satisfies_measure, claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure).
+supports_claim(rule_yd_98_6_less_than_sixty_halves_insufficient, claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter).
+holds_in(mechaber, mechaber, claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure).
+holds_in(mechaber, mechaber, claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient).
+
+condition(claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter, half_kezayit_issur_mixed_with_heter).
+condition(claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter, heter_has_sixty_half_kezayitim).
+condition(claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure, exact_sixty_half_measure).
+condition(claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient, heter_has_fewer_than_sixty_half_kezayitim).
+
+normative_outcome(mechaber, Case, requires_sixty_half_kezayitim_heter, claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter) :-
+  legal_category(Case, half_kezayit_issur_mixed_with_heter),
+  legal_category(Case, heter_has_sixty_half_kezayitim).
+
+normative_outcome(mechaber, Case, exact_sixty_half_kezayitim_satisfies_measure, claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure) :-
+  legal_category(Case, half_kezayit_issur_mixed_with_heter),
+  legal_category(Case, heter_has_sixty_half_kezayitim),
+  legal_category(Case, exact_sixty_half_measure).
+
+normative_outcome(mechaber, Case, less_than_sixty_half_kezayitim_insufficient, claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient) :-
+  legal_category(Case, half_kezayit_issur_mixed_with_heter),
+  legal_category(Case, heter_has_fewer_than_sixty_half_kezayitim).

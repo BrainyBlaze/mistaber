@@ -1,0 +1,31 @@
+slice_id: smicha86_u05_s98_seif_6
+generated_at: '2026-05-26T21:30:42Z'
+claims:
+  - id: claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter
+    source_ref: ref_yd_98_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:6"
+    source_span: "A half-kezayit of forbidden matter mixed with permitted matter needs sixty half-kezayitim of permitted matter to nullify it."
+    normalized_claim: "When a half-kezayit of issur is mixed into heter, nullification requires sixty half-kezayitim of heter."
+    claim_role: proportional_sixty_measurement
+    certainty: direct
+    rules:
+      - rule_yd_98_6_half_kezayit_requires_sixty_halves
+  - id: claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure
+    source_ref: ref_yd_98_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:6"
+    source_span: "The permitted food must be sixty half-kezayitim against the half-kezayit issur."
+    normalized_claim: "The sixty-half-kezayit measure is the satisfying threshold for the half-kezayit issur case."
+    claim_role: exact_sixty_boundary
+    certainty: direct
+    rules:
+      - rule_yd_98_6_exact_sixty_halves_satisfies_measure
+  - id: claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient
+    source_ref: ref_yd_98_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:6"
+    source_span: "Because sixty half-kezayitim are required, less than that measure does not satisfy the stated nullification requirement."
+    normalized_claim: "Less than sixty half-kezayitim of heter is insufficient for a half-kezayit issur mixture."
+    claim_role: below_threshold_boundary
+    certainty: directly_implied
+    rules:
+      - rule_yd_98_6_less_than_sixty_halves_insufficient
+open_questions: []

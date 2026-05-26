@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_6.
+
+item(case_exact_sixty_half_kezayitim).
+legal_category(case_exact_sixty_half_kezayitim, half_kezayit_issur_mixed_with_heter).
+legal_category(case_exact_sixty_half_kezayitim, heter_has_sixty_half_kezayitim).
+legal_category(case_exact_sixty_half_kezayitim, exact_sixty_half_measure).
+
+item(case_fifty_nine_half_kezayitim).
+legal_category(case_fifty_nine_half_kezayitim, half_kezayit_issur_mixed_with_heter).
+legal_category(case_fifty_nine_half_kezayitim, heter_has_fewer_than_sixty_half_kezayitim).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_exact_sixty_half_kezayitim, requires_sixty_half_kezayitim_heter, claim_yd_98_6_half_kezayit_issur_requires_sixty_half_kezayitim_heter).
+expected_normative(mechaber, case_exact_sixty_half_kezayitim, exact_sixty_half_kezayitim_satisfies_measure, claim_yd_98_6_exact_sixty_half_kezayitim_satisfies_measure).
+expected_normative(mechaber, case_fifty_nine_half_kezayitim, less_than_sixty_half_kezayitim_insufficient, claim_yd_98_6_less_than_sixty_half_kezayitim_insufficient).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

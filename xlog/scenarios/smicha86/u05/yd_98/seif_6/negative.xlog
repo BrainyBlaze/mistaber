@@ -1,0 +1,17 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_6.
+
+item(case_half_kezayit_without_heter_measure).
+legal_category(case_half_kezayit_without_heter_measure, half_kezayit_issur_mixed_with_heter).
+
+item(case_sixty_halves_without_issur).
+legal_category(case_sixty_halves_without_issur, heter_has_sixty_half_kezayitim).
+legal_category(case_sixty_halves_without_issur, exact_sixty_half_measure).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
