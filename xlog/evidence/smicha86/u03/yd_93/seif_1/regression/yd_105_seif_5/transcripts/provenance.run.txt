@@ -1,0 +1,37 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_5/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-----------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                    | c2                                                                                                                                                                                                              |
++-----------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_105_5_lean_roast_netilah_only                                | The roast-contact netilah rule applies to a thigh with its sinew and similar lean matter because lean matter lacks strength to spread through the whole piece.                                                  |
+| claim_yd_105_5_fatty_kid_no_sixty_forbidden_all                       | A fatty kid roasted with its forbidden fat is entirely forbidden, even at the ear tip, when there is not sixty against all the forbidden fat because the fat spreads through all of it.                         |
+| claim_yd_105_5_lean_kid_less_than_sixty_netilah                       | If the kid is lean, even without sixty against all its forbidden fat, the prohibition reaches only a netilah because the fat of a lean animal is naturally lean and does not spread.                            |
+| claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all        | Even when the forbidden piece is lean, if it is roasted with a fatty permitted piece, the prohibition spreads through all of the fatty permitted piece.                                                         |
+| claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah | When a spreading forbidden item falls on a known place of a roasted piece, that place requires netilah even if the piece has sixty to nullify the prohibition.                                                  |
+| claim_yd_105_5_dry_cooked_or_baked_like_roast                         | Rema rules that anything cooked without gravy or baked has the law of roast in every respect.                                                                                                                   |
+| claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah | Rema records the custom that because we are not expert in what counts as lean or fatty, fatty-relevant prohibitions are forbidden until there is sixty, and even with sixty the contact place requires netilah. |
+| claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah               | For a prohibition with no fattiness relevance that is certainly lean, only netilah is required.                                                                                                                 |
++-----------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++--------------------------------------------------+-----------------------------------------------------------------------+
+| c0                                               | c1                                                                    |
++--------------------------------------------------+-----------------------------------------------------------------------+
+| rule_yd_105_5_lean_roast_netilah                 | claim_yd_105_5_lean_roast_netilah_only                                |
+| rule_yd_105_5_fatty_kid_spreads                  | claim_yd_105_5_fatty_kid_no_sixty_forbidden_all                       |
+| rule_yd_105_5_fatty_kid_forbids_all              | claim_yd_105_5_fatty_kid_no_sixty_forbidden_all                       |
+| rule_yd_105_5_lean_kid_netilah                   | claim_yd_105_5_lean_kid_less_than_sixty_netilah                       |
+| rule_yd_105_5_lean_issur_fatty_permitted_spreads | claim_yd_105_5_lean_forbidden_with_fatty_permitted_spreads_all        |
+| rule_yd_105_5_known_place_netilah                | claim_yd_105_5_spreading_item_known_place_with_sixty_requires_netilah |
+| rule_yd_105_5_dry_cooked_like_roast              | claim_yd_105_5_dry_cooked_or_baked_like_roast                         |
+| rule_yd_105_5_baked_like_roast                   | claim_yd_105_5_dry_cooked_or_baked_like_roast                         |
+| rule_yd_105_5_uncertain_lacks_sixty_forbids_all  | claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah |
+| rule_yd_105_5_uncertain_with_sixty_netilah       | claim_yd_105_5_custom_uncertain_fat_status_requires_sixty_and_netilah |
+| rule_yd_105_5_certainly_lean_nonfat_netilah      | claim_yd_105_5_certainly_lean_nonfat_issur_only_netilah               |
++--------------------------------------------------+-----------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":10732,"strata":[{"stratum":0,"rules":94,"recursive":false,"iterations":1,"duration_ms":10279,"ops":[{"op":"join","calls":20,"duration_ms":3},{"op":"filter","calls":34,"duration_ms":8},{"op":"scan","calls":114,"duration_ms":55},{"op":"union","calls":94,"duration_ms":10204},{"op":"project","calls":14,"duration_ms":3}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":452,"ops":[{"op":"union","calls":8,"duration_ms":1},{"op":"scan","calls":16,"duration_ms":7},{"op":"project","calls":8,"duration_ms":4},{"op":"join","calls":4,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":437}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":19}
+Symbols: 56 interned (4185 bytes)

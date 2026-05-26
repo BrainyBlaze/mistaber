@@ -1,0 +1,71 @@
+slice_id: smicha86_u03_s93_seif_1
+generated_at: '2026-05-26T07:25:56Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u03/yd_93/seif_1/positive.xlog
+    purpose: "Milk cooked in a meat pot within twenty-four hours is forbidden by absorbed taste and measured against the whole pot."
+    source_claims:
+      - claim_yd_93_1_meat_pot_not_for_milk
+      - claim_yd_93_1_within_24h_milk_cooked_forbidden_by_taste
+      - claim_yd_93_1_rema_measure_against_entire_pot
+    expected_outputs:
+      - "normative_outcome(mechaber, case_meat_pot_within_24h_milk_cooked, milk_cooking_in_meat_pot_forbidden_initially, claim_yd_93_1_meat_pot_not_for_milk)"
+      - "normative_outcome(mechaber, case_meat_pot_within_24h_milk_cooked, cooked_food_forbidden_by_giving_taste, claim_yd_93_1_within_24h_milk_cooked_forbidden_by_taste)"
+      - "normative_outcome(rema, case_meat_pot_within_24h_milk_cooked, requires_sixty_against_entire_pot, claim_yd_93_1_rema_measure_against_entire_pot)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u03/yd_93/seif_1/negative.xlog
+    purpose: "After twenty-four hours, the cooked food is permitted due to detrimental taste while the pot remains restricted for meat or milk."
+    source_claims:
+      - claim_yd_93_1_after_24h_food_permitted_bad_taste
+      - claim_yd_93_1_after_24h_pot_forbidden_for_meat_or_milk
+      - claim_yd_93_1_rema_other_foods_permitted
+    expected_outputs:
+      - "normative_outcome(mechaber, case_non_ben_yomo_meat_pot_milk_cooked, cooked_food_permitted_due_to_detrimental_taste, claim_yd_93_1_after_24h_food_permitted_bad_taste)"
+      - "normative_outcome(mechaber, case_non_ben_yomo_meat_pot_milk_cooked, milk_cooking_in_meat_pot_forbidden_initially, claim_yd_93_1_meat_pot_not_for_milk)"
+      - "normative_outcome(mechaber, case_non_ben_yomo_meat_pot_milk_cooked, pot_forbidden_for_meat_or_milk, claim_yd_93_1_after_24h_pot_forbidden_for_meat_or_milk)"
+      - "normative_outcome(rema, case_non_ben_yomo_meat_pot_milk_cooked, other_foods_permitted_in_pot, claim_yd_93_1_rema_other_foods_permitted)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u03/yd_93/seif_1/boundary.xlog
+    purpose: "Lid equivalence, non-ben-yomo lid custom, need/loss leniency, hot/cold lid transfer, kelipah, and empty-pot boundaries."
+    source_claims:
+      - claim_yd_93_1_lid_same_as_pot
+      - claim_yd_93_1_lid_non_ben_yomo_custom_stringency
+      - claim_yd_93_1_non_ben_yomo_lid_need_loss_leniency
+      - claim_yd_93_1_hot_meat_lid_on_dairy_pot_both_hot_forbids_both_with_food
+      - claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates
+      - claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah
+      - claim_yd_93_1_empty_pot_lid_contact_permitted
+    expected_outputs:
+      - "lid-equivalence, custom-stringency, need/loss, both-hot, lower-dominates, hot-lid/cold-pot, kelipah, and empty-pot rows"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u03/yd_93/seif_1/conflict.xlog
+    purpose: "No unsupported authority conflict is emitted; the custom stringency and need/loss leniency are represented as condition boundaries."
+    source_claims:
+      - claim_yd_93_1_lid_non_ben_yomo_custom_stringency
+      - claim_yd_93_1_non_ben_yomo_lid_need_loss_leniency
+    expected_outputs:
+      - "no conflict rows"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u03/yd_93/seif_1/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_93_1_meat_pot_not_for_milk
+      - claim_yd_93_1_within_24h_milk_cooked_forbidden_by_taste
+      - claim_yd_93_1_rema_measure_against_entire_pot
+      - claim_yd_93_1_after_24h_food_permitted_bad_taste
+      - claim_yd_93_1_after_24h_pot_forbidden_for_meat_or_milk
+      - claim_yd_93_1_rema_other_foods_permitted
+      - claim_yd_93_1_lid_same_as_pot
+      - claim_yd_93_1_lid_non_ben_yomo_custom_stringency
+      - claim_yd_93_1_non_ben_yomo_lid_need_loss_leniency
+      - claim_yd_93_1_hot_meat_lid_on_dairy_pot_both_hot_forbids_both_with_food
+      - claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates
+      - claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah
+      - claim_yd_93_1_empty_pot_lid_contact_permitted
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_93_1, _)"
+      - "supports_claim(<rule>, <claim>)"

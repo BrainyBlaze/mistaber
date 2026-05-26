@@ -1,0 +1,29 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_7/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                         | c2                                                                                                                                                                                                                   |
++------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch  | A forbidden piece forbids another piece by touch only when the prohibition is intrinsic, such as neveilah or meat with milk.                                                                                         |
+| claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid | A piece forbidden only because it absorbed non-spreading prohibition from elsewhere does not forbid another piece touching it, even if they were roasted together.                                                   |
+| claim_yd_105_7_absorbed_spreading_piece_forbids_touch      | If the piece absorbed naturally spreading prohibition such as fat, it forbids another piece in roast, hot-hot contact, or lower-hot upper-cold contact because the absorbed prohibition spreads from piece to piece. |
+| claim_yd_105_7_vessel_absorbed_issur_forbids_contact       | Rema limits the two-piece rule: a vessel that absorbed prohibition forbids permitted food touching it even when the absorbed prohibition is not fatty.                                                               |
++------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++---------------------------------------------------------------+------------------------------------------------------------+
+| c0                                                            | c1                                                         |
++---------------------------------------------------------------+------------------------------------------------------------+
+| rule_yd_105_7_intrinsic_forbidden_touch                       | claim_yd_105_7_intrinsic_forbidden_piece_forbids_by_touch  |
+| rule_yd_105_7_absorbed_nonspreading_touch_permitted           | claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid |
+| rule_yd_105_7_absorbed_nonspreading_roast_permitted           | claim_yd_105_7_absorbed_nonspreading_piece_does_not_forbid |
+| rule_yd_105_7_absorbed_spreading_roast_forbids                | claim_yd_105_7_absorbed_spreading_piece_forbids_touch      |
+| rule_yd_105_7_absorbed_spreading_hot_hot_forbids              | claim_yd_105_7_absorbed_spreading_piece_forbids_touch      |
+| rule_yd_105_7_absorbed_spreading_lower_hot_upper_cold_forbids | claim_yd_105_7_absorbed_spreading_piece_forbids_touch      |
+| rule_yd_105_7_vessel_absorbed_nonfat_forbids                  | claim_yd_105_7_vessel_absorbed_issur_forbids_contact       |
++---------------------------------------------------------------+------------------------------------------------------------+
+
+[stderr]
+{"total_ms":4614,"strata":[{"stratum":0,"rules":66,"recursive":false,"iterations":1,"duration_ms":4364,"ops":[{"op":"union","calls":66,"duration_ms":4307},{"op":"filter","calls":44,"duration_ms":9},{"op":"join","calls":29,"duration_ms":4},{"op":"project","calls":15,"duration_ms":3},{"op":"scan","calls":95,"duration_ms":33}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":250,"ops":[{"op":"project","calls":8,"duration_ms":2},{"op":"scan","calls":16,"duration_ms":5},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":240}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":11}
+Symbols: 38 interned (2852 bytes)

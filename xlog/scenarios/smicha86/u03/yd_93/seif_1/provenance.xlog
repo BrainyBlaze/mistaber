@@ -1,0 +1,70 @@
+use corpus/yoreh_deah/siman_93/smicha86_u03_s93_seif_1.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_93_1_meat_pot_not_for_milk).
+expected_claim(claim_yd_93_1_within_24h_milk_cooked_forbidden_by_taste).
+expected_claim(claim_yd_93_1_rema_measure_against_entire_pot).
+expected_claim(claim_yd_93_1_after_24h_food_permitted_bad_taste).
+expected_claim(claim_yd_93_1_after_24h_pot_forbidden_for_meat_or_milk).
+expected_claim(claim_yd_93_1_rema_other_foods_permitted).
+expected_claim(claim_yd_93_1_lid_same_as_pot).
+expected_claim(claim_yd_93_1_lid_non_ben_yomo_custom_stringency).
+expected_claim(claim_yd_93_1_non_ben_yomo_lid_need_loss_leniency).
+expected_claim(claim_yd_93_1_hot_meat_lid_on_dairy_pot_both_hot_forbids_both_with_food).
+expected_claim(claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates).
+expected_claim(claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah).
+expected_claim(claim_yd_93_1_empty_pot_lid_contact_permitted).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_93_1, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_93_1_meat_pot_not_for_milk, claim_yd_93_1_meat_pot_not_for_milk).
+expected_support(rule_yd_93_1_within_24h_forbidden_by_taste, claim_yd_93_1_within_24h_milk_cooked_forbidden_by_taste).
+expected_support(rule_yd_93_1_rema_measure_against_entire_pot, claim_yd_93_1_rema_measure_against_entire_pot).
+expected_support(rule_yd_93_1_after_24h_food_permitted, claim_yd_93_1_after_24h_food_permitted_bad_taste).
+expected_support(rule_yd_93_1_after_24h_pot_restricted, claim_yd_93_1_after_24h_pot_forbidden_for_meat_or_milk).
+expected_support(rule_yd_93_1_rema_other_foods_permitted, claim_yd_93_1_rema_other_foods_permitted).
+expected_support(rule_yd_93_1_lid_same_as_pot, claim_yd_93_1_lid_same_as_pot).
+expected_support(rule_yd_93_1_lid_custom_stringency, claim_yd_93_1_lid_non_ben_yomo_custom_stringency).
+expected_support(rule_yd_93_1_non_ben_yomo_lid_need_loss_leniency, claim_yd_93_1_non_ben_yomo_lid_need_loss_leniency).
+expected_support(rule_yd_93_1_both_hot_lid_pot_forbid_both, claim_yd_93_1_hot_meat_lid_on_dairy_pot_both_hot_forbids_both_with_food).
+expected_support(rule_yd_93_1_cold_lid_hot_pot_sweat_forbids_both, claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates).
+expected_support(rule_yd_93_1_cold_lid_hot_pot_lower_dominates, claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates).
+expected_support(rule_yd_93_1_hot_lid_cold_pot_permitted, claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah).
+expected_support(rule_yd_93_1_hot_lid_cold_pot_kelipah, claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah).
+expected_support(rule_yd_93_1_empty_pot_lid_contact_permitted, claim_yd_93_1_empty_pot_lid_contact_permitted).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_93_1, Text).
+?- supports_claim(Rule, Claim).

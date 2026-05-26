@@ -1,0 +1,68 @@
+use corpus/yoreh_deah/siman_93/smicha86_u03_s93_seif_1.
+
+item(case_non_ben_yomo_lid_custom_no_need).
+item(case_non_ben_yomo_lid_shabbat_need).
+item(case_both_hot_meat_lid_on_dairy_pot_with_food).
+item(case_cold_lid_hot_pot_sweating).
+item(case_hot_lid_cold_pot_food_peel_possible).
+item(case_empty_pot_lid_contact).
+
+legal_category(case_non_ben_yomo_lid_custom_no_need, pot_lid).
+legal_category(case_non_ben_yomo_lid_custom_no_need, non_ben_yomo).
+legal_category(case_non_ben_yomo_lid_custom_no_need, lid_custom_stringency_context).
+
+legal_category(case_non_ben_yomo_lid_shabbat_need, pot_lid).
+legal_category(case_non_ben_yomo_lid_shabbat_need, non_ben_yomo).
+legal_category(case_non_ben_yomo_lid_shabbat_need, shabbat_need_or_loss_context).
+
+legal_category(case_both_hot_meat_lid_on_dairy_pot_with_food, hot_meat_pot_lid).
+legal_category(case_both_hot_meat_lid_on_dairy_pot_with_food, dairy_pot).
+legal_category(case_both_hot_meat_lid_on_dairy_pot_with_food, both_hot).
+legal_category(case_both_hot_meat_lid_on_dairy_pot_with_food, food_present_in_both).
+
+legal_category(case_cold_lid_hot_pot_sweating, cold_lid).
+legal_category(case_cold_lid_hot_pot_sweating, hot_pot).
+legal_category(case_cold_lid_hot_pot_sweating, steam_under_lid).
+legal_category(case_cold_lid_hot_pot_sweating, lower_hot).
+
+legal_category(case_hot_lid_cold_pot_food_peel_possible, hot_lid).
+legal_category(case_hot_lid_cold_pot_food_peel_possible, cold_pot).
+legal_category(case_hot_lid_cold_pot_food_peel_possible, food_present).
+legal_category(case_hot_lid_cold_pot_food_peel_possible, kelipah_possible).
+
+legal_category(case_empty_pot_lid_contact, pot_lid).
+legal_category(case_empty_pot_lid_contact, empty_pot).
+legal_category(case_empty_pot_lid_contact, vessel_contact).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_non_ben_yomo_lid_custom_no_need, lid_treated_like_pot, claim_yd_93_1_lid_same_as_pot).
+expected_normative(rema, case_non_ben_yomo_lid_custom_no_need, custom_treats_lid_as_ben_yomo, claim_yd_93_1_lid_non_ben_yomo_custom_stringency).
+expected_normative(rema, case_non_ben_yomo_lid_shabbat_need, lid_treated_like_pot, claim_yd_93_1_lid_same_as_pot).
+expected_normative(rema, case_non_ben_yomo_lid_shabbat_need, non_ben_yomo_lid_permitted_for_need_or_loss, claim_yd_93_1_non_ben_yomo_lid_need_loss_leniency).
+expected_normative(rema, case_both_hot_meat_lid_on_dairy_pot_with_food, both_vessels_forbidden, claim_yd_93_1_hot_meat_lid_on_dairy_pot_both_hot_forbids_both_with_food).
+expected_normative(rema, case_cold_lid_hot_pot_sweating, lower_dominates, claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates).
+expected_normative(rema, case_cold_lid_hot_pot_sweating, both_vessels_forbidden, claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates).
+expected_normative(rema, case_hot_lid_cold_pot_food_peel_possible, all_permitted_hot_lid_cold_pot, claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah).
+expected_normative(rema, case_hot_lid_cold_pot_food_peel_possible, food_requires_kelipah_if_possible, claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah).
+expected_normative(rema, case_empty_pot_lid_contact, lid_treated_like_pot, claim_yd_93_1_lid_same_as_pot).
+expected_normative(rema, case_empty_pot_lid_contact, all_permitted_when_pot_empty, claim_yd_93_1_empty_pot_lid_contact_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
