@@ -1,0 +1,39 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_7.
+
+item(case_hot_meat_dairy_knife_has_sixty).
+legal_category(case_hot_meat_dairy_knife_has_sixty, hot_meat_cut).
+legal_category(case_hot_meat_dairy_knife_has_sixty, dairy_knife).
+legal_category(case_hot_meat_dairy_knife_has_sixty, knife_ben_yomo).
+legal_category(case_hot_meat_dairy_knife_has_sixty, has_sixty_against_cutting_area).
+legal_category(case_hot_meat_dairy_knife_has_sixty, kli_rishon_meat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_outcome(symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = whole_piece_forbidden_without_sixty_against_cutting_area.
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = all_meat_forbidden_in_kli_rishon_ben_yomo_no_sixty_case.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_outcome(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

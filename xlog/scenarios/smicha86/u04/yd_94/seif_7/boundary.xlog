@@ -1,0 +1,56 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_7.
+
+item(case_non_ben_yomo_dairy_knife).
+item(case_uncertain_ben_yomo_dairy_knife).
+item(case_kli_sheni_hot_meat_dairy_knife).
+
+legal_category(case_non_ben_yomo_dairy_knife, hot_meat_cut).
+legal_category(case_non_ben_yomo_dairy_knife, dairy_knife).
+legal_category(case_non_ben_yomo_dairy_knife, knife_not_ben_yomo).
+legal_category(case_non_ben_yomo_dairy_knife, knife_fat_residue_context).
+
+legal_category(case_uncertain_ben_yomo_dairy_knife, hot_meat_cut).
+legal_category(case_uncertain_ben_yomo_dairy_knife, dairy_knife).
+legal_category(case_uncertain_ben_yomo_dairy_knife, knife_ben_yomo_status_unknown).
+
+legal_category(case_kli_sheni_hot_meat_dairy_knife, hot_meat_cut).
+legal_category(case_kli_sheni_hot_meat_dairy_knife, dairy_knife).
+legal_category(case_kli_sheni_hot_meat_dairy_knife, kli_sheni_meat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_outcome(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_non_ben_yomo_dairy_knife, meat_requires_klipah_only, claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only).
+expected_normative(rema, case_non_ben_yomo_dairy_knife, meat_scraped_slightly_for_knife_fat_custom, claim_yd_94_7_custom_non_ben_yomo_scrape_for_fat).
+expected_normative(mechaber, case_uncertain_ben_yomo_dairy_knife, meat_requires_klipah_only, claim_yd_94_7_non_ben_yomo_or_uncertain_requires_klipah_only).
+expected_normative(rema, case_kli_sheni_hot_meat_dairy_knife, meat_requires_klipah_in_kli_sheni, claim_yd_94_7_rema_kli_sheni_meat_requires_klipah).
+expected_normative(rema, case_kli_sheni_hot_meat_dairy_knife, knife_requires_ground_insertion, claim_yd_94_7_rema_kli_sheni_knife_requires_ground_insertion).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = whole_piece_forbidden_without_sixty_against_cutting_area.
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Item = case_kli_sheni_hot_meat_dairy_knife,
+  Outcome = knife_requires_hagalah.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_outcome(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

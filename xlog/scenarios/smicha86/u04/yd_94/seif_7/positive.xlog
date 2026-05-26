@@ -1,0 +1,39 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_7.
+
+item(case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty).
+legal_category(case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty, hot_meat_cut).
+legal_category(case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty, dairy_knife).
+legal_category(case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty, knife_ben_yomo).
+legal_category(case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty, lacks_sixty_against_cutting_area).
+legal_category(case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty, kli_rishon_meat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_outcome(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty, whole_piece_forbidden_without_sixty_against_cutting_area, claim_yd_94_7_hot_meat_dairy_knife_no_sixty_forbidden).
+expected_normative(rema, case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty, all_meat_forbidden_in_kli_rishon_ben_yomo_no_sixty_case, claim_yd_94_7_rema_kli_rishon_ben_yomo_no_sixty_all_forbidden).
+expected_normative(rema, case_kli_rishon_hot_meat_ben_yomo_dairy_knife_no_sixty, knife_requires_hagalah, claim_yd_94_7_rema_kli_rishon_knife_requires_hagalah).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = meat_requires_klipah_only.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_outcome(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
