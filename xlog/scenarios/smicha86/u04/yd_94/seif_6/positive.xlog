@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_6.
+
+item(case_absorbed_meat_vegetables_in_dairy_pot).
+legal_category(case_absorbed_meat_vegetables_in_dairy_pot, onions_or_vegetables_absorbed_meat).
+legal_category(case_absorbed_meat_vegetables_in_dairy_pot, cooked_in_dairy_pot).
+legal_category(case_absorbed_meat_vegetables_in_dairy_pot, known_absorbed_meat_amount).
+legal_category(case_absorbed_meat_vegetables_in_dairy_pot, permitted_absorption_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_outcome(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_absorbed_meat_vegetables_in_dairy_pot, sixty_required_only_against_absorbed_meat, claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat).
+expected_normative(rema, case_absorbed_meat_vegetables_in_dairy_pot, chanan_extension_not_applied_while_all_permitted, claim_yd_94_6_no_chanan_extension_because_all_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = sixty_required_against_entire_onion_or_vegetable.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_outcome(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

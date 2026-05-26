@@ -1,0 +1,51 @@
+slice_id: smicha86_u04_s94_seif_6
+generated_at: '2026-05-26T10:37:00Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_6/positive.xlog
+    purpose: "Known absorbed meat in onions or vegetables cooked in a dairy pot requires sixty only against the absorbed meat, and Rema records that chanan extension does not apply while everything remains permitted."
+    source_claims:
+      - claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat
+      - claim_yd_94_6_no_chanan_extension_because_all_permitted
+    expected_outputs:
+      - "normative_outcome(mechaber, case_absorbed_meat_vegetables_in_dairy_pot, sixty_required_only_against_absorbed_meat, claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat)"
+      - "normative_outcome(rema, case_absorbed_meat_vegetables_in_dairy_pot, chanan_extension_not_applied_while_all_permitted, claim_yd_94_6_no_chanan_extension_because_all_permitted)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_6/negative.xlog
+    purpose: "The absorbed-meat measurement rule does not fire when the amount of absorbed meat is not known."
+    source_claims:
+      - claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat
+    expected_outputs:
+      - "no normative_outcome rows for the unknown-amount case"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_6/boundary.xlog
+    purpose: "A dairy pot with water boiled within twenty-four hours before meat excludes the boiled water from the sixty calculation and measures only against milk absorbed by the pot."
+    source_claims:
+      - claim_yd_94_6_water_between_cookings_not_measured
+      - claim_yd_94_6_measure_only_against_milk_absorbed_by_pot
+    expected_outputs:
+      - "normative_outcome(rema, case_water_boiled_between_dairy_pot_and_meat, sixty_against_boiled_water_not_required, claim_yd_94_6_water_between_cookings_not_measured)"
+      - "normative_outcome(rema, case_water_boiled_between_dairy_pot_and_meat, sixty_required_only_against_milk_absorbed_by_pot, claim_yd_94_6_measure_only_against_milk_absorbed_by_pot)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_6/conflict.xlog
+    purpose: "YD 94:6 measurement narrowing is not modeled as an authority conflict; any conflict row fails the scenario."
+    source_claims:
+      - claim_yd_94_6_no_chanan_extension_because_all_permitted
+      - claim_yd_94_6_water_between_cookings_not_measured
+    expected_outputs:
+      - "no conflict rows"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_6/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat
+      - claim_yd_94_6_no_chanan_extension_because_all_permitted
+      - claim_yd_94_6_water_between_cookings_not_measured
+      - claim_yd_94_6_measure_only_against_milk_absorbed_by_pot
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_94_6, _)"
+      - "supports_claim(<rule>, <claim>)"

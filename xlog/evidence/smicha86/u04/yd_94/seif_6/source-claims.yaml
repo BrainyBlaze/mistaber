@@ -1,0 +1,44 @@
+slice_id: smicha86_u04_s94_seif_6
+generated_at: '2026-05-26T10:25:23Z'
+claims:
+  - id: claim_yd_94_6_absorbed_meat_measured_only_against_absorbed_meat
+    source_ref: ref_yd_94_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:6"
+    source_span: "Segment 6, onions or vegetables absorbed meat and were cooked in a dairy pot"
+    normalized_claim: "When onions or vegetables absorbed meat and were cooked in a dairy pot, if the amount of absorbed meat is known, sixty is required only against the absorbed meat."
+    claim_role: absorbed_meat_measurement_limit
+    certainty: direct
+    notes: "Encoded as Mechaber's known-quantity measurement rule for absorbed meat in otherwise permitted onions or vegetables."
+    rules:
+      - rule_yd_94_6_absorbed_meat_measurement_only
+  - id: claim_yd_94_6_no_chanan_extension_because_all_permitted
+    source_ref: ref_yd_94_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:6"
+    source_span: "Rema gloss, law of extension does not apply because everything remains permitted"
+    normalized_claim: "The law of treating the whole piece as forbidden does not apply here because everything is still permitted, so measurement is only against what was absorbed."
+    claim_role: no_chanan_permitted_absorption_boundary
+    certainty: direct
+    notes: "Encoded as Rema's boundary reason, not as a separate prohibition."
+    rules:
+      - rule_yd_94_6_no_chanan_extension
+  - id: claim_yd_94_6_water_between_cookings_not_measured
+    source_ref: ref_yd_94_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:6"
+    source_span: "Rema gloss, dairy pot in which water was cooked within twenty-four hours before meat"
+    normalized_claim: "If water was cooked in a dairy pot within twenty-four hours and then meat was cooked in it, sixty is not required against all the water."
+    claim_role: water_intermediate_not_measure_target
+    certainty: direct
+    notes: "Encoded as the Rema's exclusion of the boiled water from the sixty calculation."
+    rules:
+      - rule_yd_94_6_water_not_measure_target
+  - id: claim_yd_94_6_measure_only_against_milk_absorbed_by_pot
+    source_ref: ref_yd_94_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:6"
+    source_span: "Rema gloss, measure against the milk absorbed by the pot"
+    normalized_claim: "In the water-between-cookings case, sixty is required only against the milk absorbed by the pot."
+    claim_role: absorbed_milk_measurement_limit
+    certainty: direct
+    notes: "Encoded as the affirmative measurement target for the dairy-pot water case."
+    rules:
+      - rule_yd_94_6_absorbed_milk_measurement_only
+open_questions: []

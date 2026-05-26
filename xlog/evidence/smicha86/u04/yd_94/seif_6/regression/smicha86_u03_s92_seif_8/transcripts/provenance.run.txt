@@ -1,0 +1,33 @@
+$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_8/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                          | c2                                                                                                                                                                                                   |
++-------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_92_8_dairy_steam_forbids_meat_pot                  | A dairy pan placed on the stove below a meat pot forbids the meat pot because the steam rises and is absorbed in it.                                                                                 |
+| claim_yd_92_8_rema_requires_sixty_against_milk_in_pan       | If there is milk in the pan, Rema requires sixty in the cooked food in the upper pot against the milk in the pan.                                                                                    |
+| claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions | The steam rule applies when the pan is uncovered, the steam rises from the food itself to the upper pot, and the pots are close enough that the steam is yad soledet where it touches the upper pot. |
+| claim_yd_92_8_cool_steam_and_drying_meat_permitted          | If the steam is not yad soledet, everything is permitted; therefore meat may be hung to dry over dairy pots without concern for the rising steam.                                                    |
+| claim_yd_92_8_covered_pan_permitted_like_touching_pots      | If the lower pan is covered, everything is permitted, comparable to two pots touching, which do not forbid each other.                                                                               |
+| claim_yd_92_8_lechatchila_avoid_steam_arrangement           | Nevertheless, one should initially avoid these arrangements.                                                                                                                                         |
++-------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++----------------------------------------------------+-------------------------------------------------------------+
+| c0                                                 | c1                                                          |
++----------------------------------------------------+-------------------------------------------------------------+
+| rule_yd_92_8_dairy_steam_forbids_meat_pot          | claim_yd_92_8_dairy_steam_forbids_meat_pot                  |
+| rule_yd_92_8_rema_sixty_against_milk               | claim_yd_92_8_rema_requires_sixty_against_milk_in_pan       |
+| rule_yd_92_8_uncovered_direct_steam                | claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions |
+| rule_yd_92_8_yad_soledet_at_upper_pot              | claim_yd_92_8_uncovered_direct_yad_soledet_steam_conditions |
+| rule_yd_92_8_cool_steam_permits_all                | claim_yd_92_8_cool_steam_and_drying_meat_permitted          |
+| rule_yd_92_8_drying_meat_over_dairy_pots_permitted | claim_yd_92_8_cool_steam_and_drying_meat_permitted          |
+| rule_yd_92_8_covered_pan_permits_all               | claim_yd_92_8_covered_pan_permitted_like_touching_pots      |
+| rule_yd_92_8_touching_pots_do_not_forbid           | claim_yd_92_8_covered_pan_permitted_like_touching_pots      |
+| rule_yd_92_8_lechatchila_avoid                     | claim_yd_92_8_lechatchila_avoid_steam_arrangement           |
++----------------------------------------------------+-------------------------------------------------------------+
+
+[stderr]
+{"total_ms":1440,"strata":[{"stratum":0,"rules":69,"recursive":false,"iterations":1,"duration_ms":1364,"ops":[{"op":"union","calls":69,"duration_ms":1348},{"op":"join","calls":16,"duration_ms":0},{"op":"scan","calls":85,"duration_ms":9},{"op":"filter","calls":26,"duration_ms":2},{"op":"project","calls":10,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":76,"ops":[{"op":"scan","calls":16,"duration_ms":1},{"op":"union","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":73}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":15}
+Symbols: 46 interned (3388 bytes)
