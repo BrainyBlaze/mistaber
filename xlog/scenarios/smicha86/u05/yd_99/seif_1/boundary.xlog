@@ -1,0 +1,42 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_1.
+
+item(case_forbidden_bone_shell_and_marrow).
+legal_category(case_forbidden_bone_shell_and_marrow, neveilah_piece_with_meat_and_bones).
+legal_category(case_forbidden_bone_shell_and_marrow, falls_into_heter_pot).
+legal_category(case_forbidden_bone_shell_and_marrow, forbidden_bones_present).
+legal_category(case_forbidden_bone_shell_and_marrow, forbidden_bone_marrow_present).
+
+item(case_pot_body_present_but_excluded).
+legal_category(case_pot_body_present_but_excluded, falls_into_heter_pot).
+legal_category(case_pot_body_present_but_excluded, pot_body_present).
+
+item(case_rema_loss_boundary).
+legal_category(case_rema_loss_boundary, forbidden_bones_present).
+legal_category(case_rema_loss_boundary, falls_into_heter_pot).
+legal_category(case_rema_loss_boundary, significant_loss).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_forbidden_bone_shell_and_marrow, forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_1_forbidden_bones_join_heter).
+expected_normative(mechaber, case_forbidden_bone_shell_and_marrow, forbidden_marrow_joins_issur_count, claim_yd_99_1_forbidden_marrow_joins_issur).
+expected_normative(mechaber, case_pot_body_present_but_excluded, pot_body_joins_neither_issur_nor_heter, claim_yd_99_1_pot_body_joins_neither).
+expected_normative(rema, case_rema_loss_boundary, rely_on_lenient_forbidden_bones_join_heter, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

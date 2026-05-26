@@ -1,0 +1,15 @@
+$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_1/negative.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-------------------------------------+---------------------------------------+----------------------------------------------------+
+| computed_0 | c0                                  | computed_2                            | computed_3                                         |
++------------+-------------------------------------+---------------------------------------+----------------------------------------------------+
+| mechaber   | case_early_no_taste_less_than_sixty | milk_permitted_without_sixty_no_taste | claim_yd_92_1_no_taste_before_release_permits_milk |
+| mechaber   | case_early_no_taste_less_than_sixty | fallen_meat_piece_forbidden           | claim_yd_92_1_fallen_piece_forbidden               |
++------------+-------------------------------------+---------------------------------------+----------------------------------------------------+
+
+[stderr]
+{"total_ms":9342,"strata":[{"stratum":0,"rules":61,"recursive":false,"iterations":1,"duration_ms":8743,"ops":[{"op":"scan","calls":79,"duration_ms":52},{"op":"union","calls":61,"duration_ms":8627},{"op":"filter","calls":26,"duration_ms":43},{"op":"project","calls":9,"duration_ms":6},{"op":"join","calls":18,"duration_ms":10}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":599,"ops":[{"op":"diff","calls":2,"duration_ms":585},{"op":"scan","calls":8,"duration_ms":7},{"op":"project","calls":4,"duration_ms":4},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
+Symbols: 41 interned (2790 bytes)

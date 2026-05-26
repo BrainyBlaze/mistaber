@@ -1,0 +1,89 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_99_1, "Shulchan Arukh, Yoreh De'ah 99:1").
+
+source_claim(claim_yd_99_1_forbidden_bones_join_heter, ref_yd_99_1, "When a neveilah piece with meat and bones falls into a heter pot, the forbidden bones join the permitted mixture to nullify the prohibited meat.").
+source_claim(claim_yd_99_1_permitted_bones_join_heter, ref_yd_99_1, "Permitted bones in the mixture join the permitted food for nullification.").
+source_claim(claim_yd_99_1_forbidden_marrow_joins_issur, ref_yd_99_1, "Marrow inside forbidden bones counts with the prohibited component rather than with the permitted food.").
+source_claim(claim_yd_99_1_pot_body_joins_neither, ref_yd_99_1, "The pot body is excluded from both the prohibited and permitted sides of the nullification count.").
+source_claim(claim_yd_99_1_rema_stringent_forbidden_bones_not_join, ref_yd_99_1, "Rema records a stringent position that forbidden bones should not join the permitted food to nullify the prohibition.").
+source_claim(claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join, ref_yd_99_1, "In significant loss, Rema allows relying on the lenient view that counts forbidden bones with the permitted food.").
+
+supports_claim(rule_yd_99_1_forbidden_bones_join_heter, claim_yd_99_1_forbidden_bones_join_heter).
+supports_claim(rule_yd_99_1_permitted_bones_join_heter, claim_yd_99_1_permitted_bones_join_heter).
+supports_claim(rule_yd_99_1_forbidden_marrow_joins_issur, claim_yd_99_1_forbidden_marrow_joins_issur).
+supports_claim(rule_yd_99_1_pot_body_joins_neither, claim_yd_99_1_pot_body_joins_neither).
+supports_claim(rule_yd_99_1_rema_stringent_forbidden_bones_not_join, claim_yd_99_1_rema_stringent_forbidden_bones_not_join).
+supports_claim(rule_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_99_1_forbidden_bones_join_heter).
+holds_in(mechaber, mechaber, claim_yd_99_1_permitted_bones_join_heter).
+holds_in(mechaber, mechaber, claim_yd_99_1_forbidden_marrow_joins_issur).
+holds_in(mechaber, mechaber, claim_yd_99_1_pot_body_joins_neither).
+holds_in(rema, rema, claim_yd_99_1_rema_stringent_forbidden_bones_not_join).
+holds_in(rema, rema, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join).
+
+condition(claim_yd_99_1_forbidden_bones_join_heter, neveilah_piece_with_meat_and_bones).
+condition(claim_yd_99_1_forbidden_bones_join_heter, falls_into_heter_pot).
+condition(claim_yd_99_1_forbidden_bones_join_heter, forbidden_bones_present).
+condition(claim_yd_99_1_permitted_bones_join_heter, permitted_bones_present).
+condition(claim_yd_99_1_permitted_bones_join_heter, falls_into_heter_pot).
+condition(claim_yd_99_1_forbidden_marrow_joins_issur, forbidden_bone_marrow_present).
+condition(claim_yd_99_1_forbidden_marrow_joins_issur, falls_into_heter_pot).
+condition(claim_yd_99_1_pot_body_joins_neither, pot_body_present).
+condition(claim_yd_99_1_pot_body_joins_neither, falls_into_heter_pot).
+condition(claim_yd_99_1_rema_stringent_forbidden_bones_not_join, forbidden_bones_present).
+condition(claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join, forbidden_bones_present).
+condition(claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join, falls_into_heter_pot).
+condition(claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join, significant_loss).
+
+exception_to(claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join, claim_yd_99_1_rema_stringent_forbidden_bones_not_join).
+
+conflict(claim_yd_99_1_rema_stringent_forbidden_bones_not_join, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join, loss_context_limits_stringent_bone_counting).
+
+normative_outcome(mechaber, Case, forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_1_forbidden_bones_join_heter) :-
+  legal_category(Case, neveilah_piece_with_meat_and_bones),
+  legal_category(Case, falls_into_heter_pot),
+  legal_category(Case, forbidden_bones_present).
+
+normative_outcome(mechaber, Case, permitted_bones_join_heter_to_nullify_issur, claim_yd_99_1_permitted_bones_join_heter) :-
+  legal_category(Case, permitted_bones_present),
+  legal_category(Case, falls_into_heter_pot).
+
+normative_outcome(mechaber, Case, forbidden_marrow_joins_issur_count, claim_yd_99_1_forbidden_marrow_joins_issur) :-
+  legal_category(Case, forbidden_bone_marrow_present),
+  legal_category(Case, falls_into_heter_pot).
+
+normative_outcome(mechaber, Case, pot_body_joins_neither_issur_nor_heter, claim_yd_99_1_pot_body_joins_neither) :-
+  legal_category(Case, pot_body_present),
+  legal_category(Case, falls_into_heter_pot).
+
+normative_outcome(rema, Case, rely_on_lenient_forbidden_bones_join_heter, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join) :-
+  legal_category(Case, forbidden_bones_present),
+  legal_category(Case, falls_into_heter_pot),
+  legal_category(Case, significant_loss).

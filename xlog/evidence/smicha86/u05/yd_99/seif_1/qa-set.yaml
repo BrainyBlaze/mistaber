@@ -1,0 +1,61 @@
+slice_id: smicha86_u05_s99_seif_1
+generated_at: '2026-05-26T23:13:19Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_1/positive.xlog
+    purpose: "Mechaber's bone, marrow, and pot-body count rules plus Rema's loss-context leniency produce the source outcomes."
+    source_claims:
+      - claim_yd_99_1_forbidden_bones_join_heter
+      - claim_yd_99_1_permitted_bones_join_heter
+      - claim_yd_99_1_forbidden_marrow_joins_issur
+      - claim_yd_99_1_pot_body_joins_neither
+      - claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join
+    expected_outputs:
+      - "normative_outcome(mechaber, case_neveilah_piece_with_forbidden_bones_in_heter_pot, forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_1_forbidden_bones_join_heter)"
+      - "normative_outcome(mechaber, case_permitted_bones_in_heter_pot, permitted_bones_join_heter_to_nullify_issur, claim_yd_99_1_permitted_bones_join_heter)"
+      - "normative_outcome(mechaber, case_forbidden_bone_marrow, forbidden_marrow_joins_issur_count, claim_yd_99_1_forbidden_marrow_joins_issur)"
+      - "normative_outcome(mechaber, case_pot_body_measure, pot_body_joins_neither_issur_nor_heter, claim_yd_99_1_pot_body_joins_neither)"
+      - "normative_outcome(rema, case_rema_significant_loss_forbidden_bones, rely_on_lenient_forbidden_bones_join_heter, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_1/negative.xlog
+    purpose: "Cases missing the relevant bone, heter-pot, significant-loss, or pot-body categories do not trigger this seif's outcomes."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_1/boundary.xlog
+    purpose: "A single case with forbidden bone shell and marrow yields separate heter and issur counting outcomes; pot body remains excluded; loss context activates Rema's leniency."
+    source_claims:
+      - claim_yd_99_1_forbidden_bones_join_heter
+      - claim_yd_99_1_forbidden_marrow_joins_issur
+      - claim_yd_99_1_pot_body_joins_neither
+      - claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join
+    expected_outputs:
+      - "normative_outcome(mechaber, case_forbidden_bone_shell_and_marrow, forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_1_forbidden_bones_join_heter)"
+      - "normative_outcome(mechaber, case_forbidden_bone_shell_and_marrow, forbidden_marrow_joins_issur_count, claim_yd_99_1_forbidden_marrow_joins_issur)"
+      - "normative_outcome(mechaber, case_pot_body_present_but_excluded, pot_body_joins_neither_issur_nor_heter, claim_yd_99_1_pot_body_joins_neither)"
+      - "normative_outcome(rema, case_rema_loss_boundary, rely_on_lenient_forbidden_bones_join_heter, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_1/conflict.xlog
+    purpose: "Rema's recorded stringent view is limited by his loss-context reliance on the lenient view."
+    source_claims:
+      - claim_yd_99_1_rema_stringent_forbidden_bones_not_join
+      - claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join
+    expected_outputs:
+      - "conflict(claim_yd_99_1_rema_stringent_forbidden_bones_not_join, claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join, loss_context_limits_stringent_bone_counting)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_1/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_99_1_forbidden_bones_join_heter
+      - claim_yd_99_1_permitted_bones_join_heter
+      - claim_yd_99_1_forbidden_marrow_joins_issur
+      - claim_yd_99_1_pot_body_joins_neither
+      - claim_yd_99_1_rema_stringent_forbidden_bones_not_join
+      - claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_99_1, _)"
+      - "supports_claim(<rule>, <claim>)"
