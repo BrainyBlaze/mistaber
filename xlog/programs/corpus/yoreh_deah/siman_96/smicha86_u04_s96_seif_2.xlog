@@ -1,0 +1,114 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_96_2, "Shulchan Arukh, Yoreh De'ah 96:2").
+
+source_claim(claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule, ref_yd_96_2, "Garlic, onions, leeks, and horseradish cut with the relevant knife follow the radish knife-cut rule.").
+source_claim(claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule, ref_yd_96_2, "Similar sharp foods cut with the relevant knife follow the radish knife-cut rule.").
+source_claim(claim_yd_96_2_sour_fruits_follow_radish_cut_rule, ref_yd_96_2, "Sour fruits cut with the relevant knife follow the radish knife-cut rule.").
+source_claim(claim_yd_96_2_salted_fish_follow_radish_cut_rule, ref_yd_96_2, "Salted fish cut with the relevant knife follow the radish knife-cut rule.").
+source_claim(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils, ref_yd_96_2, "Rema permits gentile sharp preserves such as ginger when they are prepared with designated utensils.").
+source_claim(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife, ref_yd_96_2, "Rema permits gentile sharp preserves when the sharp item is plucked or detached rather than cut by a problematic knife.").
+
+supports_claim(rule_yd_96_2_named_sharp_foods_follow_radish_cut_rule, claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule).
+supports_claim(rule_yd_96_2_similar_sharp_foods_follow_radish_cut_rule, claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule).
+supports_claim(rule_yd_96_2_sour_fruits_follow_radish_cut_rule, claim_yd_96_2_sour_fruits_follow_radish_cut_rule).
+supports_claim(rule_yd_96_2_salted_fish_follow_radish_cut_rule, claim_yd_96_2_salted_fish_follow_radish_cut_rule).
+supports_claim(rule_yd_96_2_rema_gentile_sharp_preserves_special_utensils_permitted, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils).
+supports_claim(rule_yd_96_2_rema_gentile_sharp_preserves_plucked_without_knife_permitted, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule).
+holds_in(mechaber, mechaber, claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule).
+holds_in(mechaber, mechaber, claim_yd_96_2_sour_fruits_follow_radish_cut_rule).
+holds_in(mechaber, mechaber, claim_yd_96_2_salted_fish_follow_radish_cut_rule).
+holds_in(rema, rema, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils).
+holds_in(rema, rema, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife).
+
+condition(claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule, garlic).
+condition(claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule, onion).
+condition(claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule, leek).
+condition(claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule, horseradish).
+condition(claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule, cut_with_relevant_knife).
+condition(claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule, similar_sharp_food).
+condition(claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule, cut_with_relevant_knife).
+condition(claim_yd_96_2_sour_fruits_follow_radish_cut_rule, sour_fruit).
+condition(claim_yd_96_2_sour_fruits_follow_radish_cut_rule, cut_with_relevant_knife).
+condition(claim_yd_96_2_salted_fish_follow_radish_cut_rule, salted_fish).
+condition(claim_yd_96_2_salted_fish_follow_radish_cut_rule, cut_with_relevant_knife).
+condition(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils, gentile_sharp_preserve).
+condition(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils, ginger).
+condition(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils, special_utensils).
+condition(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife, gentile_sharp_preserve).
+condition(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife, plucked_without_knife).
+
+exception_to(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils, claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule).
+exception_to(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife, claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule).
+
+conflict(claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils, gentile_preserve_special_utensils_exception).
+conflict(claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife, gentile_preserve_plucked_without_knife_exception).
+
+normative_outcome(mechaber, Case, follows_radish_knife_cut_rule, claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule) :-
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, garlic).
+
+normative_outcome(mechaber, Case, follows_radish_knife_cut_rule, claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule) :-
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, onion).
+
+normative_outcome(mechaber, Case, follows_radish_knife_cut_rule, claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule) :-
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, leek).
+
+normative_outcome(mechaber, Case, follows_radish_knife_cut_rule, claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule) :-
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, horseradish).
+
+normative_outcome(mechaber, Case, follows_radish_knife_cut_rule, claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule) :-
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, similar_sharp_food).
+
+normative_outcome(mechaber, Case, follows_radish_knife_cut_rule, claim_yd_96_2_sour_fruits_follow_radish_cut_rule) :-
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, sour_fruit).
+
+normative_outcome(mechaber, Case, follows_radish_knife_cut_rule, claim_yd_96_2_salted_fish_follow_radish_cut_rule) :-
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, salted_fish).
+
+normative_outcome(rema, Case, permitted_gentile_sharp_preserve_with_special_utensils, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils) :-
+  legal_category(Case, gentile_sharp_preserve),
+  legal_category(Case, special_utensils).
+
+normative_outcome(rema, Case, permitted_gentile_sharp_preserve_when_plucked_without_knife, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife) :-
+  legal_category(Case, gentile_sharp_preserve),
+  legal_category(Case, plucked_without_knife).

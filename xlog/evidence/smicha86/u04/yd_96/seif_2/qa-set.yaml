@@ -1,0 +1,55 @@
+slice_id: smicha86_u04_s96_seif_2
+generated_at: '2026-05-26T16:47:18Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_2/positive.xlog
+    purpose: "Garlic cut with the relevant meat knife follows the radish knife-cut rule."
+    source_claims:
+      - claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule
+    expected_outputs:
+      - "normative_outcome(mechaber, case_garlic_cut_with_meat_knife, follows_radish_knife_cut_rule, claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_2/negative.xlog
+    purpose: "Rema's gentile ginger preserve case is permitted when special utensils explain the preparation."
+    source_claims:
+      - claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils
+    expected_outputs:
+      - "normative_outcome(rema, case_gentile_ginger_preserve_special_utensils, permitted_gentile_sharp_preserve_with_special_utensils, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_2/boundary.xlog
+    purpose: "Sour fruit, salted fish, and plucked gentile ginger preserve exercise the edge categories named in the seif."
+    source_claims:
+      - claim_yd_96_2_sour_fruits_follow_radish_cut_rule
+      - claim_yd_96_2_salted_fish_follow_radish_cut_rule
+      - claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife
+    expected_outputs:
+      - "normative_outcome(mechaber, case_sour_fruit_cut_with_meat_knife, follows_radish_knife_cut_rule, claim_yd_96_2_sour_fruits_follow_radish_cut_rule)"
+      - "normative_outcome(mechaber, case_salted_fish_cut_with_meat_knife, follows_radish_knife_cut_rule, claim_yd_96_2_salted_fish_follow_radish_cut_rule)"
+      - "normative_outcome(rema, case_gentile_ginger_preserve_plucked_by_hand, permitted_gentile_sharp_preserve_when_plucked_without_knife, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_2/conflict.xlog
+    purpose: "Rema's special-utensil permission is visible as an exception to the similar-sharp-food radish-rule concern."
+    source_claims:
+      - claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule
+      - claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils
+    expected_outputs:
+      - "normative_outcome(rema, case_gentile_ginger_preserve_special_utensils, permitted_gentile_sharp_preserve_with_special_utensils, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils)"
+      - "exception_to(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils, claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule)"
+      - "conflict(claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils, gentile_preserve_special_utensils_exception)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_2/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule
+      - claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule
+      - claim_yd_96_2_sour_fruits_follow_radish_cut_rule
+      - claim_yd_96_2_salted_fish_follow_radish_cut_rule
+      - claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils
+      - claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_96_2, _)"
+      - "supports_claim(<rule>, <claim>)"

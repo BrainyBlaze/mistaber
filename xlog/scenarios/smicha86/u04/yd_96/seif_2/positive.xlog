@@ -1,0 +1,30 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_2.
+
+item(case_garlic_cut_with_meat_knife).
+food(case_garlic_cut_with_meat_knife).
+legal_category(case_garlic_cut_with_meat_knife, garlic).
+legal_category(case_garlic_cut_with_meat_knife, named_sharp_food).
+legal_category(case_garlic_cut_with_meat_knife, cut_with_meat_knife).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_garlic_cut_with_meat_knife, follows_radish_knife_cut_rule, claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

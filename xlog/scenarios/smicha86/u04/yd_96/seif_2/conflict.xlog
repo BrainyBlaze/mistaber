@@ -1,0 +1,57 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_2.
+
+item(case_gentile_ginger_preserve_special_utensils).
+food(case_gentile_ginger_preserve_special_utensils).
+legal_category(case_gentile_ginger_preserve_special_utensils, gentile_sharp_preserve).
+legal_category(case_gentile_ginger_preserve_special_utensils, ginger).
+legal_category(case_gentile_ginger_preserve_special_utensils, similar_sharp_food).
+legal_category(case_gentile_ginger_preserve_special_utensils, special_utensils).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_normative(rema, case_gentile_ginger_preserve_special_utensils, permitted_gentile_sharp_preserve_with_special_utensils, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils).
+expected_exception(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils, claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule).
+expected_conflict(claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils, gentile_preserve_special_utensils_exception).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).

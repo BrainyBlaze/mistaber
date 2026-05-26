@@ -1,0 +1,48 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_2.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+
+expected_claim(claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule).
+expected_claim(claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule).
+expected_claim(claim_yd_96_2_sour_fruits_follow_radish_cut_rule).
+expected_claim(claim_yd_96_2_salted_fish_follow_radish_cut_rule).
+expected_claim(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils).
+expected_claim(claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife).
+
+expected_support(rule_yd_96_2_named_sharp_foods_follow_radish_cut_rule, claim_yd_96_2_garlic_onion_leek_horseradish_follow_radish_cut_rule).
+expected_support(rule_yd_96_2_similar_sharp_foods_follow_radish_cut_rule, claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule).
+expected_support(rule_yd_96_2_sour_fruits_follow_radish_cut_rule, claim_yd_96_2_sour_fruits_follow_radish_cut_rule).
+expected_support(rule_yd_96_2_salted_fish_follow_radish_cut_rule, claim_yd_96_2_salted_fish_follow_radish_cut_rule).
+expected_support(rule_yd_96_2_rema_gentile_sharp_preserves_special_utensils_permitted, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils).
+expected_support(rule_yd_96_2_rema_gentile_sharp_preserves_plucked_without_knife_permitted, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_96_2, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_claim(Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).

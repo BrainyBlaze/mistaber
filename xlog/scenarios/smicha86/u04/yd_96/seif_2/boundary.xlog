@@ -1,0 +1,42 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_2.
+
+item(case_sour_fruit_cut_with_meat_knife).
+food(case_sour_fruit_cut_with_meat_knife).
+legal_category(case_sour_fruit_cut_with_meat_knife, sour_fruit).
+legal_category(case_sour_fruit_cut_with_meat_knife, cut_with_meat_knife).
+
+item(case_salted_fish_cut_with_meat_knife).
+food(case_salted_fish_cut_with_meat_knife).
+legal_category(case_salted_fish_cut_with_meat_knife, salted_fish).
+legal_category(case_salted_fish_cut_with_meat_knife, cut_with_meat_knife).
+
+item(case_gentile_ginger_preserve_plucked_by_hand).
+food(case_gentile_ginger_preserve_plucked_by_hand).
+legal_category(case_gentile_ginger_preserve_plucked_by_hand, gentile_sharp_preserve).
+legal_category(case_gentile_ginger_preserve_plucked_by_hand, ginger).
+legal_category(case_gentile_ginger_preserve_plucked_by_hand, plucked_without_knife).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_sour_fruit_cut_with_meat_knife, follows_radish_knife_cut_rule, claim_yd_96_2_sour_fruits_follow_radish_cut_rule).
+expected_normative(mechaber, case_salted_fish_cut_with_meat_knife, follows_radish_knife_cut_rule, claim_yd_96_2_salted_fish_follow_radish_cut_rule).
+expected_normative(rema, case_gentile_ginger_preserve_plucked_by_hand, permitted_gentile_sharp_preserve_when_plucked_without_knife, claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
