@@ -1,0 +1,120 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_96_5, "Shulchan Arukh, Yoreh De'ah 96:5").
+
+source_claim(claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping, ref_yd_96_5, "Squash cut with a meat knife may be eaten with dairy after scraping the cut surface.").
+source_claim(claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing, ref_yd_96_5, "Turnip cut with a meat knife may be eaten with dairy after rinsing only.").
+source_claim(claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing, ref_yd_96_5, "A radish cut after a turnip may be eaten with dairy after rinsing, because turnip taste nullifies the knife taste.").
+source_claim(claim_yd_96_5_rema_turnip_only_not_other_foods, ref_yd_96_5, "Rema limits the taste-nullification role to turnip, not vegetables, bread, or other foods.").
+source_claim(claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut, ref_yd_96_5, "Rema permits only one radish cut after turnip unless turnip is cut between each radish cut.").
+
+supports_claim(rule_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping, claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping).
+supports_claim(rule_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing, claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing).
+supports_claim(rule_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing, claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing).
+supports_claim(rule_yd_96_5_rema_turnip_only_not_other_foods, claim_yd_96_5_rema_turnip_only_not_other_foods).
+supports_claim(rule_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut, claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping).
+holds_in(mechaber, mechaber, claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing).
+holds_in(mechaber, mechaber, claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing).
+holds_in(rema, rema, claim_yd_96_5_rema_turnip_only_not_other_foods).
+holds_in(rema, rema, claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut).
+
+condition(claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping, squash).
+condition(claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping, cut_with_meat_knife).
+condition(claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping, scraped_cut_surface).
+condition(claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping, dairy_eating_context).
+condition(claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing, turnip).
+condition(claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing, cut_with_meat_knife).
+condition(claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing, rinsed).
+condition(claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing, dairy_eating_context).
+condition(claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing, radish).
+condition(claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing, cut_after_turnip).
+condition(claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing, rinsed).
+condition(claim_yd_96_5_rema_turnip_only_not_other_foods, turnip_only_taste_nullification).
+condition(claim_yd_96_5_rema_turnip_only_not_other_foods, not_bread_or_other_foods).
+condition(claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut, single_radish_cut_after_turnip).
+condition(claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut, repeated_radish_cuts_after_turnip).
+condition(claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut, turnip_between_each_radish_cut).
+
+conflict(claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing, claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut, repeated_radish_cut_limitation).
+conflict(claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing, claim_yd_96_5_rema_turnip_only_not_other_foods, turnip_only_taste_nullification_limitation).
+
+normative_outcome(mechaber, Case, permitted_with_dairy_after_scraping_cut_surface, claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping) :-
+  legal_category(Case, squash),
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, scraped_cut_surface),
+  legal_category(Case, dairy_eating_context).
+
+normative_outcome(mechaber, Case, permitted_with_dairy_after_rinsing_only, claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing) :-
+  legal_category(Case, turnip),
+  legal_category(Case, cut_with_meat_knife),
+  legal_category(Case, rinsed),
+  legal_category(Case, dairy_eating_context).
+
+normative_outcome(mechaber, Case, permitted_radish_after_turnip_with_rinsing, claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing) :-
+  legal_category(Case, radish),
+  legal_category(Case, cut_after_turnip),
+  legal_category(Case, single_radish_cut_after_turnip),
+  legal_category(Case, rinsed),
+  legal_category(Case, dairy_eating_context).
+
+normative_outcome(rema, Case, not_permitted_radish_after_non_turnip_intervening_food, claim_yd_96_5_rema_turnip_only_not_other_foods) :-
+  legal_category(Case, radish),
+  legal_category(Case, cut_after_bread),
+  legal_category(Case, rinsed),
+  legal_category(Case, dairy_eating_context).
+
+normative_outcome(rema, Case, permitted_radish_after_turnip_once_with_rinsing, claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut) :-
+  legal_category(Case, radish),
+  legal_category(Case, cut_after_turnip),
+  legal_category(Case, single_radish_cut_after_turnip),
+  legal_category(Case, rinsed),
+  legal_category(Case, dairy_eating_context).
+
+normative_outcome(rema, Case, repeated_radish_after_turnip_not_permitted_without_intervening_turnip, claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut) :-
+  legal_category(Case, radish),
+  legal_category(Case, cut_after_turnip),
+  legal_category(Case, repeated_radish_cuts_after_turnip),
+  legal_category(Case, no_turnip_between_repeated_radish_cuts),
+  legal_category(Case, rinsed),
+  legal_category(Case, dairy_eating_context).
+
+normative_outcome(rema, Case, permitted_repeated_radish_when_turnip_between_each_cut, claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut) :-
+  legal_category(Case, radish),
+  legal_category(Case, cut_after_turnip),
+  legal_category(Case, repeated_radish_cuts_after_turnip),
+  legal_category(Case, turnip_between_each_radish_cut),
+  legal_category(Case, rinsed),
+  legal_category(Case, dairy_eating_context).

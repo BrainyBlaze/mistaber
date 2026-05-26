@@ -1,0 +1,33 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_5.
+
+item(case_radish_once_after_turnip_rinsed).
+food(case_radish_once_after_turnip_rinsed).
+legal_category(case_radish_once_after_turnip_rinsed, radish).
+legal_category(case_radish_once_after_turnip_rinsed, cut_after_turnip).
+legal_category(case_radish_once_after_turnip_rinsed, single_radish_cut_after_turnip).
+legal_category(case_radish_once_after_turnip_rinsed, rinsed).
+legal_category(case_radish_once_after_turnip_rinsed, dairy_eating_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_radish_once_after_turnip_rinsed, permitted_radish_after_turnip_with_rinsing, claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing).
+expected_normative(rema, case_radish_once_after_turnip_rinsed, permitted_radish_after_turnip_once_with_rinsing, claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

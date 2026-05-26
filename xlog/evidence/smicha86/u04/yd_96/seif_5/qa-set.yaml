@@ -1,0 +1,55 @@
+slice_id: smicha86_u04_s96_seif_5
+generated_at: '2026-05-26T17:51:16Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_5/positive.xlog
+    purpose: "Squash cut with a meat knife is permitted after scraping; turnip cut with a meat knife needs only rinsing."
+    source_claims:
+      - claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping
+      - claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing
+    expected_outputs:
+      - "normative_outcome(mechaber, case_squash_cut_with_meat_knife_scraped, permitted_with_dairy_after_scraping_cut_surface, claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping)"
+      - "normative_outcome(mechaber, case_turnip_cut_with_meat_knife_rinsed, permitted_with_dairy_after_rinsing_only, claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_5/negative.xlog
+    purpose: "Squash cut with a meat knife is not permitted by this seif without the required scraping condition."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_5/boundary.xlog
+    purpose: "A single radish cut after a turnip is permitted after rinsing, including Rema's once-only boundary."
+    source_claims:
+      - claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing
+      - claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut
+    expected_outputs:
+      - "normative_outcome(mechaber, case_radish_once_after_turnip_rinsed, permitted_radish_after_turnip_with_rinsing, claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing)"
+      - "normative_outcome(rema, case_radish_once_after_turnip_rinsed, permitted_radish_after_turnip_once_with_rinsing, claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_5/conflict.xlog
+    purpose: "Rema limits the radish-after-turnip permission to turnip and to one radish cut unless turnip intervenes between each cut."
+    source_claims:
+      - claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing
+      - claim_yd_96_5_rema_turnip_only_not_other_foods
+      - claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut
+    expected_outputs:
+      - "normative_outcome(rema, case_radish_after_bread_not_turnip, not_permitted_radish_after_non_turnip_intervening_food, claim_yd_96_5_rema_turnip_only_not_other_foods)"
+      - "normative_outcome(rema, case_repeated_radish_after_turnip_without_intervening_turnip, repeated_radish_after_turnip_not_permitted_without_intervening_turnip, claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut)"
+      - "normative_outcome(rema, case_repeated_radish_with_turnip_between_each_cut, permitted_repeated_radish_when_turnip_between_each_cut, claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut)"
+      - "conflict(claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing, claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut, repeated_radish_cut_limitation)"
+      - "conflict(claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing, claim_yd_96_5_rema_turnip_only_not_other_foods, turnip_only_taste_nullification_limitation)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_5/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping
+      - claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing
+      - claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing
+      - claim_yd_96_5_rema_turnip_only_not_other_foods
+      - claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_96_5, _)"
+      - "supports_claim(<rule>, <claim>)"

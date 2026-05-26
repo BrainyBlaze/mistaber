@@ -1,0 +1,15 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_8/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+------------------------------------------+--------------------------------------------+------------------------------------------------------------+
+| computed_0 | c0                                       | computed_2                                 | computed_3                                                 |
++------------+------------------------------------------+--------------------------------------------+------------------------------------------------------------+
+| rema       | case_rema_kidney_roasted_with_fat_custom | kidney_forbidden_by_custom                 | claim_yd_105_8_rema_custom_forbids_kidney_roasted_with_fat |
+| rema       | case_rema_kidney_roasted_with_fat_custom | treated_as_forbidden_fat_roasted_with_meat | claim_yd_105_8_rema_custom_forbids_kidney_roasted_with_fat |
++------------+------------------------------------------+--------------------------------------------+------------------------------------------------------------+
+
+[stderr]
+{"total_ms":2353,"strata":[{"stratum":0,"rules":48,"recursive":false,"iterations":1,"duration_ms":2270,"ops":[{"op":"project","calls":8,"duration_ms":5},{"op":"join","calls":7,"duration_ms":3},{"op":"union","calls":48,"duration_ms":2227},{"op":"scan","calls":55,"duration_ms":15},{"op":"filter","calls":15,"duration_ms":16}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":83,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":80},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
+Symbols: 36 interned (2588 bytes)

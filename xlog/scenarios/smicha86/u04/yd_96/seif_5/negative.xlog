@@ -1,0 +1,20 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_5.
+
+item(case_squash_cut_with_meat_knife_not_scraped).
+food(case_squash_cut_with_meat_knife_not_scraped).
+legal_category(case_squash_cut_with_meat_knife_not_scraped, squash).
+legal_category(case_squash_cut_with_meat_knife_not_scraped, cut_with_meat_knife).
+legal_category(case_squash_cut_with_meat_knife_not_scraped, dairy_eating_context).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

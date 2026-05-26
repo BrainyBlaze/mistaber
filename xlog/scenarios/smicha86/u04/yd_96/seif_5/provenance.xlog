@@ -1,0 +1,46 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_5.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+
+expected_claim(claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping).
+expected_claim(claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing).
+expected_claim(claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing).
+expected_claim(claim_yd_96_5_rema_turnip_only_not_other_foods).
+expected_claim(claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut).
+
+expected_support(rule_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping, claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping).
+expected_support(rule_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing, claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing).
+expected_support(rule_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing, claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing).
+expected_support(rule_yd_96_5_rema_turnip_only_not_other_foods, claim_yd_96_5_rema_turnip_only_not_other_foods).
+expected_support(rule_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut, claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_96_5, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_claim(Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
