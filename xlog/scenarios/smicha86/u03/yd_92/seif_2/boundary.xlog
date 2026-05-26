@@ -1,0 +1,46 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_2.
+
+item(case_pot_sixty_against_piece_late_stir).
+legal_category(case_pot_sixty_against_piece_late_stir, milk_fell_into_meat_pot).
+legal_category(case_pot_sixty_against_piece_late_stir, affected_piece_has_milk_taste).
+legal_category(case_pot_sixty_against_piece_late_stir, not_stirred_initially).
+legal_category(case_pot_sixty_against_piece_late_stir, stirred_at_end).
+legal_category(case_pot_sixty_against_piece_late_stir, not_covered).
+legal_category(case_pot_sixty_against_piece_late_stir, pot_sixty_against_affected_piece).
+
+item(case_stirred_beginning_to_end).
+legal_category(case_stirred_beginning_to_end, milk_fell_into_meat_pot).
+legal_category(case_stirred_beginning_to_end, stirred_from_beginning_to_end).
+
+item(case_rema_no_stir_sixty_against_drop).
+legal_category(case_rema_no_stir_sixty_against_drop, milk_fell_into_meat_pot).
+legal_category(case_rema_no_stir_sixty_against_drop, rema_custom).
+legal_category(case_rema_no_stir_sixty_against_drop, not_stirred_at_all).
+legal_category(case_rema_no_stir_sixty_against_drop, not_covered).
+legal_category(case_rema_no_stir_sixty_against_drop, pot_sixty_against_milk_drop).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_pot_sixty_against_piece_late_stir, affected_piece_forbidden_rest_permitted, claim_yd_92_2_pot_sixty_against_piece_rest_permitted).
+expected_normative(mechaber, case_pot_sixty_against_piece_late_stir, affected_piece_forbidden_due_to_milk_taste, claim_yd_92_2_milk_taste_piece_forbidden).
+expected_normative(mechaber, case_stirred_beginning_to_end, whole_pot_joins_to_nullify_milk, claim_yd_92_2_stirred_or_covered_all_joins).
+expected_normative(rema, case_rema_no_stir_sixty_against_drop, only_piece_forbidden_rest_permitted_by_drop_sixty, claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

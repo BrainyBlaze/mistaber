@@ -1,0 +1,44 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_2.
+
+item(case_unknown_piece_late_stir_no_taste).
+legal_category(case_unknown_piece_late_stir_no_taste, milk_fell_into_soup_or_unknown_piece).
+legal_category(case_unknown_piece_late_stir_no_taste, stirred_to_mix_late).
+legal_category(case_unknown_piece_late_stir_no_taste, whole_pot_no_milk_taste).
+legal_category(case_unknown_piece_late_stir_no_taste, rema_custom).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_unknown_piece_late_stir_no_taste, whole_pot_permitted_after_mixing_no_taste, claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty).
+expected_normative(rema, case_unknown_piece_late_stir_no_taste, late_stir_not_relied_on_by_custom, claim_yd_92_2_rema_stir_effective_only_immediate).
+expected_conflict(claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty, claim_yd_92_2_rema_stir_effective_only_immediate, late_stir_after_fall_dispute).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Kind) :-
+  conflict(ClaimA, ClaimB, Kind).
+
+missing_conflict(ClaimA, ClaimB, Kind) :-
+  expected_conflict(ClaimA, ClaimB, Kind),
+  not actual_conflict(ClaimA, ClaimB, Kind).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Kind).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Kind).

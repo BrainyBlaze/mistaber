@@ -1,0 +1,29 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_2.
+
+item(case_affected_piece_no_milk_taste).
+legal_category(case_affected_piece_no_milk_taste, milk_fell_into_meat_pot).
+legal_category(case_affected_piece_no_milk_taste, affected_piece_known).
+legal_category(case_affected_piece_no_milk_taste, affected_piece_no_milk_taste).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_affected_piece_no_milk_taste, all_permitted_no_milk_taste, claim_yd_92_2_no_milk_taste_all_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

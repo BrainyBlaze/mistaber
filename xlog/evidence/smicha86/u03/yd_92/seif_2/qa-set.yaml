@@ -1,0 +1,61 @@
+slice_id: smicha86_u03_s92_seif_2
+generated_at: '2026-05-26T02:54:46Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_2/positive.xlog
+    purpose: "Affected piece has no milk taste, so everything is permitted."
+    source_claims:
+      - claim_yd_92_2_no_milk_taste_all_permitted
+    expected_outputs:
+      - "normative_outcome(mechaber, case_affected_piece_no_milk_taste, all_permitted_no_milk_taste, claim_yd_92_2_no_milk_taste_all_permitted)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_2/negative.xlog
+    purpose: "Affected piece has milk taste and lacks sixty under Rema practice, so the piece is forbidden and all is forbidden without sixty."
+    source_claims:
+      - claim_yd_92_2_milk_taste_piece_forbidden
+      - claim_yd_92_2_rema_piece_sixty_or_all_forbidden
+    expected_outputs:
+      - "normative_outcome(mechaber, case_affected_piece_milk_taste_no_piece_sixty, affected_piece_forbidden_due_to_milk_taste, claim_yd_92_2_milk_taste_piece_forbidden)"
+      - "normative_outcome(rema, case_affected_piece_milk_taste_no_piece_sixty, all_forbidden_without_sixty_in_piece, claim_yd_92_2_rema_piece_sixty_or_all_forbidden)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_2/boundary.xlog
+    purpose: "Sixty thresholds and stirring/covering determine whether the rest of the pot joins or remains permitted."
+    source_claims:
+      - claim_yd_92_2_milk_taste_piece_forbidden
+      - claim_yd_92_2_pot_sixty_against_piece_rest_permitted
+      - claim_yd_92_2_stirred_or_covered_all_joins
+      - claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted
+    expected_outputs:
+      - "normative_outcome(mechaber, case_pot_sixty_against_piece_late_stir, affected_piece_forbidden_rest_permitted, claim_yd_92_2_pot_sixty_against_piece_rest_permitted)"
+      - "normative_outcome(mechaber, case_pot_sixty_against_piece_late_stir, affected_piece_forbidden_due_to_milk_taste, claim_yd_92_2_milk_taste_piece_forbidden)"
+      - "normative_outcome(mechaber, case_stirred_beginning_to_end, whole_pot_joins_to_nullify_milk, claim_yd_92_2_stirred_or_covered_all_joins)"
+      - "normative_outcome(rema, case_rema_no_stir_sixty_against_drop, only_piece_forbidden_rest_permitted_by_drop_sixty, claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_2/conflict.xlog
+    purpose: "Later stirring in the unknown-piece case is represented with Mechaber permission and Rema custom limiting stirring to immediate action."
+    source_claims:
+      - claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty
+      - claim_yd_92_2_rema_stir_effective_only_immediate
+    expected_outputs:
+      - "normative_outcome(mechaber, case_unknown_piece_late_stir_no_taste, whole_pot_permitted_after_mixing_no_taste, claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty)"
+      - "normative_outcome(rema, case_unknown_piece_late_stir_no_taste, late_stir_not_relied_on_by_custom, claim_yd_92_2_rema_stir_effective_only_immediate)"
+      - "conflict(claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty, claim_yd_92_2_rema_stir_effective_only_immediate, late_stir_after_fall_dispute)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_2/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_92_2_no_milk_taste_all_permitted
+      - claim_yd_92_2_milk_taste_piece_forbidden
+      - claim_yd_92_2_rema_piece_sixty_or_all_forbidden
+      - claim_yd_92_2_pot_sixty_against_piece_rest_permitted
+      - claim_yd_92_2_stirred_or_covered_all_joins
+      - claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted
+      - claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty
+      - claim_yd_92_2_rema_stir_effective_only_immediate
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_92_2, _)"
+      - "supports_claim(<rule>, <claim>)"

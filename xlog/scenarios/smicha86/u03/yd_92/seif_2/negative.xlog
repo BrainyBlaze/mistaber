@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_2.
+
+item(case_affected_piece_milk_taste_no_piece_sixty).
+legal_category(case_affected_piece_milk_taste_no_piece_sixty, milk_fell_into_meat_pot).
+legal_category(case_affected_piece_milk_taste_no_piece_sixty, affected_piece_known).
+legal_category(case_affected_piece_milk_taste_no_piece_sixty, affected_piece_has_milk_taste).
+legal_category(case_affected_piece_milk_taste_no_piece_sixty, rema_custom).
+legal_category(case_affected_piece_milk_taste_no_piece_sixty, less_than_sixty_in_piece_against_milk).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_forbidden(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_affected_piece_milk_taste_no_piece_sixty, affected_piece_forbidden_due_to_milk_taste, claim_yd_92_2_milk_taste_piece_forbidden).
+expected_normative(rema, case_affected_piece_milk_taste_no_piece_sixty, all_forbidden_without_sixty_in_piece, claim_yd_92_2_rema_piece_sixty_or_all_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_forbidden(Item, Outcome, Claim) :-
+  actual_normative(mechaber, Item, Outcome, Claim),
+  Outcome = all_permitted_no_milk_taste.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_forbidden(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
