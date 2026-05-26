@@ -1,0 +1,61 @@
+slice_id: smicha86_u03_s92_seif_1
+generated_at: '2026-05-26T02:27:47Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_1/positive.xlog
+    purpose: "Detected meat taste in boiling milk forbids the milk, and the fallen meat piece is forbidden."
+    source_claims:
+      - claim_yd_92_1_meat_taste_forbids_milk
+      - claim_yd_92_1_fallen_piece_forbidden
+    expected_outputs:
+      - "normative_outcome(mechaber, case_meat_taste_in_boiling_milk, milk_forbidden_due_to_meat_taste, claim_yd_92_1_meat_taste_forbids_milk)"
+      - "normative_outcome(mechaber, case_meat_taste_in_boiling_milk, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_1/negative.xlog
+    purpose: "Early removal with no detected meat taste permits the milk even below sixty, while the piece remains forbidden."
+    source_claims:
+      - claim_yd_92_1_no_taste_before_release_permits_milk
+      - claim_yd_92_1_fallen_piece_forbidden
+    expected_outputs:
+      - "normative_outcome(mechaber, case_early_no_taste_less_than_sixty, milk_permitted_without_sixty_no_taste, claim_yd_92_1_no_taste_before_release_permits_milk)"
+      - "normative_outcome(mechaber, case_early_no_taste_less_than_sixty, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_1/boundary.xlog
+    purpose: "Late removal flips the threshold: without sixty the milk is forbidden, and with sixty it is permitted."
+    source_claims:
+      - claim_yd_92_1_late_release_needs_sixty
+      - claim_yd_92_1_fallen_piece_forbidden
+    expected_outputs:
+      - "normative_outcome(mechaber, case_late_no_taste_without_sixty, milk_forbidden_without_sixty_after_release, claim_yd_92_1_late_release_needs_sixty)"
+      - "normative_outcome(mechaber, case_late_no_taste_without_sixty, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden)"
+      - "normative_outcome(mechaber, case_late_no_taste_with_sixty, milk_permitted_with_sixty_after_release, claim_yd_92_1_late_release_needs_sixty)"
+      - "normative_outcome(mechaber, case_late_no_taste_with_sixty, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_1/conflict.xlog
+    purpose: "Mechaber's no-taste permission and Rema's sixty requirement are both represented in their own worlds with an explicit conflict record."
+    source_claims:
+      - claim_yd_92_1_no_taste_before_release_permits_milk
+      - claim_yd_92_1_fallen_piece_forbidden
+      - claim_yd_92_1_rema_requires_sixty_not_tasting
+    expected_outputs:
+      - "normative_outcome(mechaber, case_rema_no_taste_less_than_sixty, milk_permitted_without_sixty_no_taste, claim_yd_92_1_no_taste_before_release_permits_milk)"
+      - "normative_outcome(mechaber, case_rema_no_taste_less_than_sixty, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden)"
+      - "normative_outcome(rema, case_rema_no_taste_less_than_sixty, requires_sixty_in_all_cases, claim_yd_92_1_rema_requires_sixty_not_tasting)"
+      - "normative_outcome(rema, case_rema_no_taste_less_than_sixty, milk_forbidden_without_sixty_rema, claim_yd_92_1_rema_requires_sixty_not_tasting)"
+      - "conflict(claim_yd_92_1_no_taste_before_release_permits_milk, claim_yd_92_1_rema_requires_sixty_not_tasting, no_gentile_tasting_reliance_practice)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_1/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_92_1_meat_taste_forbids_milk
+      - claim_yd_92_1_no_taste_before_release_permits_milk
+      - claim_yd_92_1_fallen_piece_forbidden
+      - claim_yd_92_1_late_release_needs_sixty
+      - claim_yd_92_1_rema_requires_sixty_not_tasting
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_92_1, _)"
+      - "supports_claim(<rule>, <claim>)"

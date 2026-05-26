@@ -1,0 +1,56 @@
+slice_id: smicha86_u03_s92_seif_1
+generated_at: '2026-05-26T02:02:01Z'
+claims:
+  - id: claim_yd_92_1_meat_taste_forbids_milk
+    source_ref: ref_yd_92_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:1"
+    source_span: "Segment 1, meat-taste clause"
+    normalized_claim: "If an olive-sized piece of meat falls into boiling milk and a gentile taster says it has meat taste, the milk is forbidden."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded in the Mechaber world as milk-forbidden due to detected meat taste."
+    rules:
+      - rule_yd_92_1_meat_taste_forbids_milk
+  - id: claim_yd_92_1_no_taste_before_release_permits_milk
+    source_ref: ref_yd_92_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:1"
+    source_span: "Segment 1, no-taste and early-removal clause"
+    normalized_claim: "If the piece was removed before releasing absorbed milk and the gentile taster says there is no meat taste, the milk is permitted even with less than sixty."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded in the Mechaber world as permission for the milk when early removal and no detected taste coincide."
+    rules:
+      - rule_yd_92_1_no_taste_before_release_permits_milk
+  - id: claim_yd_92_1_fallen_piece_forbidden
+    source_ref: ref_yd_92_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:1"
+    source_span: "Segment 1, fallen piece forbidden clause"
+    normalized_claim: "The fallen meat piece is forbidden."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded in the Mechaber world for the meat piece that fell into boiling milk."
+    rules:
+      - rule_yd_92_1_fallen_piece_forbidden
+  - id: claim_yd_92_1_late_release_needs_sixty
+    source_ref: ref_yd_92_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:1"
+    source_span: "Segment 1, late-removal sixty threshold"
+    normalized_claim: "If the piece was not removed before it could release the milk it absorbed, the milk is forbidden unless there is sixty, even when the gentile taster detects no taste."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as a no-sixty prohibition and a sixty-threshold permission boundary."
+    rules:
+      - rule_yd_92_1_late_release_without_sixty_forbidden
+      - rule_yd_92_1_late_release_with_sixty_permitted
+  - id: claim_yd_92_1_rema_requires_sixty_not_tasting
+    source_ref: ref_yd_92_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:1"
+    source_span: "Rema gloss, reference to siman 98"
+    normalized_claim: "Rema rules that the practice is not to rely on a gentile's tasting and to require sixty in every case."
+    claim_role: authority_boundary
+    certainty: direct
+    notes: "Encoded in the Rema world as a practical stringency that conflicts with relying on no detected taste."
+    rules:
+      - rule_yd_92_1_rema_sixty_required
+      - rule_yd_92_1_rema_no_sixty_forbidden
+open_questions: []

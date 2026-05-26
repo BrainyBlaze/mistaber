@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_1.
+
+item(case_late_no_taste_without_sixty).
+legal_category(case_late_no_taste_without_sixty, olive_size_meat_piece).
+legal_category(case_late_no_taste_without_sixty, boiling_milk_pot).
+legal_category(case_late_no_taste_without_sixty, gentile_no_meat_taste).
+legal_category(case_late_no_taste_without_sixty, late_removed_after_release).
+legal_category(case_late_no_taste_without_sixty, less_than_sixty).
+
+item(case_late_no_taste_with_sixty).
+legal_category(case_late_no_taste_with_sixty, olive_size_meat_piece).
+legal_category(case_late_no_taste_with_sixty, boiling_milk_pot).
+legal_category(case_late_no_taste_with_sixty, gentile_no_meat_taste).
+legal_category(case_late_no_taste_with_sixty, late_removed_after_release).
+legal_category(case_late_no_taste_with_sixty, has_sixty).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_late_no_taste_without_sixty, milk_forbidden_without_sixty_after_release, claim_yd_92_1_late_release_needs_sixty).
+expected_normative(mechaber, case_late_no_taste_without_sixty, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden).
+expected_normative(mechaber, case_late_no_taste_with_sixty, milk_permitted_with_sixty_after_release, claim_yd_92_1_late_release_needs_sixty).
+expected_normative(mechaber, case_late_no_taste_with_sixty, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

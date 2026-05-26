@@ -1,0 +1,115 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_92_1, "Shulchan Arukh, Yoreh De'ah 92:1").
+
+source_claim(claim_yd_92_1_meat_taste_forbids_milk, ref_yd_92_1, "If an olive-sized piece of meat falls into boiling milk and a gentile taster says it has meat taste, the milk is forbidden.").
+source_claim(claim_yd_92_1_no_taste_before_release_permits_milk, ref_yd_92_1, "If the piece was removed before releasing absorbed milk and the gentile taster says there is no meat taste, the milk is permitted even with less than sixty.").
+source_claim(claim_yd_92_1_fallen_piece_forbidden, ref_yd_92_1, "The fallen meat piece is forbidden.").
+source_claim(claim_yd_92_1_late_release_needs_sixty, ref_yd_92_1, "If the piece was not removed before it could release the milk it absorbed, the milk is forbidden unless there is sixty, even when the gentile taster detects no taste.").
+source_claim(claim_yd_92_1_rema_requires_sixty_not_tasting, ref_yd_92_1, "Rema rules that the practice is not to rely on a gentile's tasting and to require sixty in every case.").
+
+supports_claim(rule_yd_92_1_meat_taste_forbids_milk, claim_yd_92_1_meat_taste_forbids_milk).
+supports_claim(rule_yd_92_1_no_taste_before_release_permits_milk, claim_yd_92_1_no_taste_before_release_permits_milk).
+supports_claim(rule_yd_92_1_fallen_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden).
+supports_claim(rule_yd_92_1_late_release_without_sixty_forbidden, claim_yd_92_1_late_release_needs_sixty).
+supports_claim(rule_yd_92_1_late_release_with_sixty_permitted, claim_yd_92_1_late_release_needs_sixty).
+supports_claim(rule_yd_92_1_rema_sixty_required, claim_yd_92_1_rema_requires_sixty_not_tasting).
+supports_claim(rule_yd_92_1_rema_no_sixty_forbidden, claim_yd_92_1_rema_requires_sixty_not_tasting).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_92_1_meat_taste_forbids_milk).
+holds_in(mechaber, mechaber, claim_yd_92_1_no_taste_before_release_permits_milk).
+holds_in(mechaber, mechaber, claim_yd_92_1_fallen_piece_forbidden).
+holds_in(mechaber, mechaber, claim_yd_92_1_late_release_needs_sixty).
+holds_in(rema, rema, claim_yd_92_1_rema_requires_sixty_not_tasting).
+
+condition(claim_yd_92_1_meat_taste_forbids_milk, olive_size_meat_piece).
+condition(claim_yd_92_1_meat_taste_forbids_milk, boiling_milk_pot).
+condition(claim_yd_92_1_meat_taste_forbids_milk, gentile_tastes_meat).
+condition(claim_yd_92_1_no_taste_before_release_permits_milk, olive_size_meat_piece).
+condition(claim_yd_92_1_no_taste_before_release_permits_milk, boiling_milk_pot).
+condition(claim_yd_92_1_no_taste_before_release_permits_milk, gentile_no_meat_taste).
+condition(claim_yd_92_1_no_taste_before_release_permits_milk, early_removed_before_release).
+condition(claim_yd_92_1_no_taste_before_release_permits_milk, less_than_sixty).
+condition(claim_yd_92_1_fallen_piece_forbidden, olive_size_meat_piece).
+condition(claim_yd_92_1_fallen_piece_forbidden, boiling_milk_pot).
+condition(claim_yd_92_1_late_release_needs_sixty, olive_size_meat_piece).
+condition(claim_yd_92_1_late_release_needs_sixty, boiling_milk_pot).
+condition(claim_yd_92_1_late_release_needs_sixty, late_removed_after_release).
+condition(claim_yd_92_1_late_release_needs_sixty, less_than_sixty).
+condition(claim_yd_92_1_late_release_needs_sixty, has_sixty).
+condition(claim_yd_92_1_rema_requires_sixty_not_tasting, no_reliance_on_gentile_taste).
+condition(claim_yd_92_1_rema_requires_sixty_not_tasting, requires_sixty).
+
+exception_to(claim_yd_92_1_no_taste_before_release_permits_milk, claim_yd_92_1_meat_taste_forbids_milk).
+exception_to(claim_yd_92_1_late_release_needs_sixty, claim_yd_92_1_no_taste_before_release_permits_milk).
+conflict(claim_yd_92_1_no_taste_before_release_permits_milk, claim_yd_92_1_rema_requires_sixty_not_tasting, no_gentile_tasting_reliance_practice).
+
+normative_outcome(mechaber, Case, milk_forbidden_due_to_meat_taste, claim_yd_92_1_meat_taste_forbids_milk) :-
+  legal_category(Case, olive_size_meat_piece),
+  legal_category(Case, boiling_milk_pot),
+  legal_category(Case, gentile_tastes_meat).
+
+normative_outcome(mechaber, Case, milk_permitted_without_sixty_no_taste, claim_yd_92_1_no_taste_before_release_permits_milk) :-
+  legal_category(Case, olive_size_meat_piece),
+  legal_category(Case, boiling_milk_pot),
+  legal_category(Case, gentile_no_meat_taste),
+  legal_category(Case, early_removed_before_release),
+  legal_category(Case, less_than_sixty).
+
+normative_outcome(mechaber, Case, fallen_meat_piece_forbidden, claim_yd_92_1_fallen_piece_forbidden) :-
+  legal_category(Case, olive_size_meat_piece),
+  legal_category(Case, boiling_milk_pot).
+
+normative_outcome(mechaber, Case, milk_forbidden_without_sixty_after_release, claim_yd_92_1_late_release_needs_sixty) :-
+  legal_category(Case, olive_size_meat_piece),
+  legal_category(Case, boiling_milk_pot),
+  legal_category(Case, late_removed_after_release),
+  legal_category(Case, less_than_sixty).
+
+normative_outcome(mechaber, Case, milk_permitted_with_sixty_after_release, claim_yd_92_1_late_release_needs_sixty) :-
+  legal_category(Case, olive_size_meat_piece),
+  legal_category(Case, boiling_milk_pot),
+  legal_category(Case, late_removed_after_release),
+  legal_category(Case, has_sixty).
+
+normative_outcome(rema, Case, requires_sixty_in_all_cases, claim_yd_92_1_rema_requires_sixty_not_tasting) :-
+  legal_category(Case, olive_size_meat_piece),
+  legal_category(Case, boiling_milk_pot),
+  legal_category(Case, rema_custom).
+
+normative_outcome(rema, Case, milk_forbidden_without_sixty_rema, claim_yd_92_1_rema_requires_sixty_not_tasting) :-
+  legal_category(Case, olive_size_meat_piece),
+  legal_category(Case, boiling_milk_pot),
+  legal_category(Case, rema_custom),
+  legal_category(Case, less_than_sixty).
