@@ -1,0 +1,20 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_3.
+
+item(case_spices_pounded_in_parve_mortar).
+food(case_spices_pounded_in_parve_mortar).
+legal_category(case_spices_pounded_in_parve_mortar, spices).
+legal_category(case_spices_pounded_in_parve_mortar, pounded_in_parve_mortar).
+legal_category(case_spices_pounded_in_parve_mortar, dairy_eating_context).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

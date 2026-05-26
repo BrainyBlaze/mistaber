@@ -1,0 +1,44 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_3.
+
+item(case_spices_pounded_in_non_ben_yomo_meat_mortar).
+food(case_spices_pounded_in_non_ben_yomo_meat_mortar).
+legal_category(case_spices_pounded_in_non_ben_yomo_meat_mortar, spices).
+legal_category(case_spices_pounded_in_non_ben_yomo_meat_mortar, pounded_in_meat_mortar).
+legal_category(case_spices_pounded_in_non_ben_yomo_meat_mortar, non_ben_yomo_mortar).
+legal_category(case_spices_pounded_in_non_ben_yomo_meat_mortar, dairy_eating_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_normative(rema, case_spices_pounded_in_non_ben_yomo_meat_mortar, forbidden_with_dairy_even_non_ben_yomo_meat_mortar, claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar).
+expected_conflict(claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy, claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar, non_ben_yomo_extension_beyond_ben_yomo_baseline).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

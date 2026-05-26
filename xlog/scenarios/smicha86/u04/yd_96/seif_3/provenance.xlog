@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_3.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+
+expected_claim(claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy).
+expected_claim(claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar).
+
+expected_support(rule_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy, claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy).
+expected_support(rule_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar, claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_96_3, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_claim(Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).

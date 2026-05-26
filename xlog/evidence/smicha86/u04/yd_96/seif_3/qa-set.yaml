@@ -1,0 +1,44 @@
+slice_id: smicha86_u04_s96_seif_3
+generated_at: '2026-05-26T17:12:05Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_3/positive.xlog
+    purpose: "Spices pounded in a same-day meat mortar are forbidden with dairy."
+    source_claims:
+      - claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy
+    expected_outputs:
+      - "normative_outcome(mechaber, case_spices_pounded_in_ben_yomo_meat_mortar, forbidden_with_dairy_after_ben_yomo_meat_mortar, claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_3/negative.xlog
+    purpose: "Spices pounded in a parve mortar do not trigger the meat-mortar dairy restriction."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_3/boundary.xlog
+    purpose: "Rema's recorded stricter view covers a non-ben-yomo meat mortar."
+    source_claims:
+      - claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar
+    expected_outputs:
+      - "normative_outcome(rema, case_spices_pounded_in_non_ben_yomo_meat_mortar, forbidden_with_dairy_even_non_ben_yomo_meat_mortar, claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_3/conflict.xlog
+    purpose: "Rema's non-ben-yomo extension is visible against the ben-yomo baseline."
+    source_claims:
+      - claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy
+      - claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar
+    expected_outputs:
+      - "normative_outcome(rema, case_spices_pounded_in_non_ben_yomo_meat_mortar, forbidden_with_dairy_even_non_ben_yomo_meat_mortar, claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar)"
+      - "conflict(claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy, claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar, non_ben_yomo_extension_beyond_ben_yomo_baseline)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_3/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy
+      - claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_96_3, _)"
+      - "supports_claim(<rule>, <claim>)"
