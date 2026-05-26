@@ -1,0 +1,42 @@
+slice_id: smicha86_u04_s95_seif_7
+generated_at: '2026-05-26T15:36:58Z'
+required_source_connector: Sefaria MCP
+direct_http_used: false
+manual_transcription_used: false
+new_mcp_fetch_performed: false
+source_basis: "Reused the Sefaria MCP siman-level get_text artifact already fetched for YD 95:4; seif 7 was derived from segment 7 of that artifact because Sefaria MCP tools were not exposed in this session."
+requests:
+  - request_id: siman-text-reused
+    mcp_server: sefaria-texts
+    mcp_tool: get_text
+    requested_ref: Shulchan Arukh, Yoreh Deah 95
+    normalized_ref: Shulchan Arukh, Yoreh De'ah 95
+    language: he
+    version_title: 'Ashlei Ravrevei: Shulchan Aruch Yoreh Deah, Lemberg, 1888'
+    version_language: hebrew
+    retrieved_at: '2026-05-26T13:16:38+00:00'
+    output_file: xlog/evidence/smicha86/u04/yd_95/seif_7/sources/siman-text.json
+  - request_id: seif-text-derived
+    mcp_server: sefaria-texts
+    mcp_tool: derived_from_get_text
+    requested_ref: Shulchan Arukh, Yoreh Deah 95:7
+    normalized_ref: Shulchan Arukh, Yoreh De'ah 95:7
+    language: he
+    version_title: 'Ashlei Ravrevei: Shulchan Aruch Yoreh Deah, Lemberg, 1888'
+    version_language: hebrew
+    retrieved_at: '2026-05-26T13:16:38+00:00'
+    output_file: xlog/evidence/smicha86/u04/yd_95/seif_7/sources/seif-text.json
+source_refs:
+  - ref_id: ref_yd_95_7
+    sefaria_ref: Shulchan Arukh, Yoreh De'ah 95:7
+    display_ref: Yoreh Deah 95:7
+    text_artifact: xlog/evidence/smicha86/u04/yd_95/seif_7/sources/seif-text.json
+    used_for_claims:
+      - claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted
+      - claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy
+      - claim_yd_95_7_rema_stringency_is_lchatchila
+integrity:
+  all_sources_from_sefaria_mcp: true
+  unresolved_version_notes: []
+  unresolved_translation_notes:
+    - "No new seif-level English translation fetch was possible because Sefaria MCP tools were not exposed in this session."

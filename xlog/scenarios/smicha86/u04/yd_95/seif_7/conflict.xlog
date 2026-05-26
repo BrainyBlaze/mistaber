@@ -1,0 +1,45 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_7.
+
+item(case_lchatchila_salt_from_meat_bowl_authority_stringency).
+legal_category(case_lchatchila_salt_from_meat_bowl_authority_stringency, salt).
+legal_category(case_lchatchila_salt_from_meat_bowl_authority_stringency, meat_bowl).
+legal_category(case_lchatchila_salt_from_meat_bowl_authority_stringency, salt_previously_in_meat_bowl).
+legal_category(case_lchatchila_salt_from_meat_bowl_authority_stringency, put_into_milk).
+legal_category(case_lchatchila_salt_from_meat_bowl_authority_stringency, lchatchila_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_lchatchila_salt_from_meat_bowl_authority_stringency, may_put_salt_from_meat_bowl_into_milk, claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted).
+expected_normative(rema, case_lchatchila_salt_from_meat_bowl_authority_stringency, praiseworthy_to_be_stringent_with_salt_from_meat_bowl_lchatchila, claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy).
+expected_conflict(claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted, claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy, lchatchila_praiseworthy_stringency).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

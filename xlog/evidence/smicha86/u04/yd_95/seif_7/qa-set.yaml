@@ -1,0 +1,48 @@
+slice_id: smicha86_u04_s95_seif_7
+generated_at: '2026-05-26T15:52:40Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_7/positive.xlog
+    purpose: "Salt that was in a meat bowl may be put into milk."
+    source_claims:
+      - claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted
+    expected_outputs:
+      - "normative_outcome(mechaber, case_salt_from_meat_bowl_put_into_milk, may_put_salt_from_meat_bowl_into_milk, claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_7/negative.xlog
+    purpose: "Salt not sourced from a meat bowl does not trigger the YD 95:7 meat-bowl permission or Rema stringency."
+    source_claims:
+      - claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_7/boundary.xlog
+    purpose: "After-fact salt from a meat bowl retains Mechaber's permission while not triggering Rema's lchatchila stringency."
+    source_claims:
+      - claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted
+      - claim_yd_95_7_rema_stringency_is_lchatchila
+    expected_outputs:
+      - "normative_outcome(mechaber, case_after_fact_salt_from_meat_bowl_put_into_milk, may_put_salt_from_meat_bowl_into_milk, claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_7/conflict.xlog
+    purpose: "Mechaber's permission and Rema's praiseworthy initial stringency are represented as an authority-sensitive lchatchila stringency."
+    source_claims:
+      - claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted
+      - claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy
+    expected_outputs:
+      - "normative_outcome(mechaber, case_lchatchila_salt_from_meat_bowl_authority_stringency, may_put_salt_from_meat_bowl_into_milk, claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted)"
+      - "normative_outcome(rema, case_lchatchila_salt_from_meat_bowl_authority_stringency, praiseworthy_to_be_stringent_with_salt_from_meat_bowl_lchatchila, claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy)"
+      - "conflict(claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted, claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy, lchatchila_praiseworthy_stringency)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_7/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_95_7_mechaber_salt_from_meat_bowl_into_milk_permitted
+      - claim_yd_95_7_rema_stringency_for_salt_from_meat_bowl_praiseworthy
+      - claim_yd_95_7_rema_stringency_is_lchatchila
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_95_7, _)"
+      - "supports_claim(<rule>, <claim>)"
