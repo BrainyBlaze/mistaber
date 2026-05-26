@@ -1,0 +1,27 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_4.
+
+item(case_non_ben_yomo_forbidden_pot).
+legal_category(case_non_ben_yomo_forbidden_pot, permitted_food_cooked_in_forbidden_pot).
+legal_category(case_non_ben_yomo_forbidden_pot, non_ben_yomo_utensil).
+legal_category(case_non_ben_yomo_forbidden_pot, fire_absorption).
+
+item(case_salted_utensil_not_fire_absorption).
+legal_category(case_salted_utensil_not_fire_absorption, permitted_food_cooked_in_forbidden_pot).
+legal_category(case_salted_utensil_not_fire_absorption, salting_absorption).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, case_non_ben_yomo_forbidden_pot, Outcome, Claim) :-
+  normative_outcome(World, case_non_ben_yomo_forbidden_pot, Outcome, Claim).
+
+actual_normative(World, case_salted_utensil_not_fire_absorption, requires_sixty_against_whole_pot, Claim) :-
+  normative_outcome(World, case_salted_utensil_not_fire_absorption, requires_sixty_against_whole_pot, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, case_non_ben_yomo_forbidden_pot, Outcome, Claim).
+?- normative_outcome(World, case_salted_utensil_not_fire_absorption, requires_sixty_against_whole_pot, Claim).

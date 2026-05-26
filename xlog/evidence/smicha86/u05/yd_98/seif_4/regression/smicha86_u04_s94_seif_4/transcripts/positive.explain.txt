@@ -1,0 +1,160 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u04/yd_94/seif_4/positive.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 21,
+    "cache_hits": 0,
+    "cache_misses": 21
+  },
+  "ast": {
+    "rules": 11,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 12
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:53b4a9c5f599e1b2",
+      "head": "item(case_non_ben_yomo_spoon_in_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "53b4a9c5f599e1b2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:b69f9380d20b0829",
+      "head": "legal_category(case_non_ben_yomo_spoon_in_pot, spoon_in_pot_case)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "b69f9380d20b0829",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:2feefd53044e7e13",
+      "head": "legal_category(case_non_ben_yomo_spoon_in_pot, non_ben_yomo_spoon)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "2feefd53044e7e13",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:603c9ef1105b41f7",
+      "head": "legal_category(case_non_ben_yomo_spoon_in_pot, spoon_absorbed_meat_and_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "603c9ef1105b41f7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:9c4157781f00219a",
+      "head": "expected_normative(mechaber, case_non_ben_yomo_spoon_in_pot, pot_permitted_with_non_ben_yomo_spoon, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "9c4157781f00219a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:2333a29b29b408f7",
+      "head": "expected_normative(mechaber, case_non_ben_yomo_spoon_in_pot, food_permitted_with_non_ben_yomo_spoon, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "2333a29b29b408f7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:95f268c2e8b76f6a",
+      "head": "expected_normative(mechaber, case_non_ben_yomo_spoon_in_pot, spoon_initially_forbidden_for_meat_or_milk, claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "95f268c2e8b76f6a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:d7c577ac5ea051ef",
+      "head": "forbidden_outcome(Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "d7c577ac5ea051ef",
+      "support_relation_ids": ["actual_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

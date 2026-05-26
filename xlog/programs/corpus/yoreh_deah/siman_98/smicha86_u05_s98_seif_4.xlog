@@ -1,0 +1,143 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_98_4, "Shulchan Arukh, Yoreh De'ah 98:4").
+
+source_claim(claim_yd_98_4_cooked_issur_requires_sixty_against_whole, ref_yd_98_4, "A cooked forbidden/permitted mixture requires sixty against the whole forbidden item because its emitted taste cannot be measured.").
+source_claim(claim_yd_98_4_ben_yomo_pot_requires_sixty_against_whole_pot, ref_yd_98_4, "Permitted food cooked in a ben-yomo forbidden pot requires sixty against the whole pot because the absorbed amount is unknown.").
+source_claim(claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part, ref_yd_98_4, "A forbidden spoon inserted into permitted food requires sixty against the inserted part of the spoon.").
+source_claim(claim_yd_98_4_material_does_not_reduce_fire_absorption_measure, ref_yd_98_4, "For fire absorption, earthenware, wood, and metal utensils do not reduce the required measurement.").
+source_claim(claim_yd_98_4_rema_salting_absorption_only_kdei_klipah, ref_yd_98_4, "Rema limits salting absorption to kdei klipah rather than the whole utensil.").
+source_claim(claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon, ref_yd_98_4, "Rema records practice against the metal-spoon stringency and follows measuring only the inserted part.").
+source_claim(claim_yd_98_4_recognizable_issur_must_be_removed_after_bitul, ref_yd_98_4, "Recognizable forbidden matter must be removed even after its taste is nullified in sixty.").
+source_claim(claim_yd_98_4_removable_fat_treated_as_recognizable, ref_yd_98_4, "Forbidden fat that can be made removable by cold water is treated as recognizable and must be removed.").
+source_claim(claim_yd_98_4_removed_issur_falling_again_requires_new_sixty, ref_yd_98_4, "A removed forbidden item that falls into another pot requires a new sixty-to-one nullification against the whole item.").
+source_claim(claim_yd_98_4_same_pot_repeat_fall_requires_one_sixty, ref_yd_98_4, "If the same forbidden item falls twice into the original pot, the pot needs only one sixty-to-one measure against it.").
+
+supports_claim(rule_yd_98_4_cooked_issur_requires_whole_measure, claim_yd_98_4_cooked_issur_requires_sixty_against_whole).
+supports_claim(rule_yd_98_4_ben_yomo_pot_requires_whole_pot, claim_yd_98_4_ben_yomo_pot_requires_sixty_against_whole_pot).
+supports_claim(rule_yd_98_4_spoon_requires_inserted_part_measure, claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part).
+supports_claim(rule_yd_98_4_material_does_not_reduce_measure, claim_yd_98_4_material_does_not_reduce_fire_absorption_measure).
+supports_claim(rule_yd_98_4_rema_salting_absorption_requires_kdei_klipah, claim_yd_98_4_rema_salting_absorption_only_kdei_klipah).
+supports_claim(rule_yd_98_4_strict_metal_spoon_whole_measure, claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon).
+supports_claim(rule_yd_98_4_rema_practice_follows_inserted_part, claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon).
+supports_claim(rule_yd_98_4_recognizable_issur_must_be_removed, claim_yd_98_4_recognizable_issur_must_be_removed_after_bitul).
+supports_claim(rule_yd_98_4_removable_fat_requires_removal, claim_yd_98_4_removable_fat_treated_as_recognizable).
+supports_claim(rule_yd_98_4_removed_issur_new_pot_requires_new_sixty, claim_yd_98_4_removed_issur_falling_again_requires_new_sixty).
+supports_claim(rule_yd_98_4_same_pot_repeat_requires_one_sixty, claim_yd_98_4_same_pot_repeat_fall_requires_one_sixty).
+
+authority(mechaber).
+authority(rema).
+authority(stringent_opinion).
+world(mechaber).
+world(rema).
+world(stringent_opinion).
+
+holds_in(mechaber, mechaber, claim_yd_98_4_cooked_issur_requires_sixty_against_whole).
+holds_in(mechaber, mechaber, claim_yd_98_4_ben_yomo_pot_requires_sixty_against_whole_pot).
+holds_in(mechaber, mechaber, claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part).
+holds_in(mechaber, mechaber, claim_yd_98_4_material_does_not_reduce_fire_absorption_measure).
+holds_in(rema, rema, claim_yd_98_4_rema_salting_absorption_only_kdei_klipah).
+holds_in(rema, rema, claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon).
+holds_in(stringent_opinion, stringent_opinion, claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon).
+holds_in(rema, rema, claim_yd_98_4_recognizable_issur_must_be_removed_after_bitul).
+holds_in(rema, rema, claim_yd_98_4_removable_fat_treated_as_recognizable).
+holds_in(rema, rema, claim_yd_98_4_removed_issur_falling_again_requires_new_sixty).
+holds_in(rema, rema, claim_yd_98_4_same_pot_repeat_fall_requires_one_sixty).
+
+condition(claim_yd_98_4_cooked_issur_requires_sixty_against_whole, forbidden_food_cooked_with_permitted_food).
+condition(claim_yd_98_4_cooked_issur_requires_sixty_against_whole, unknown_emitted_taste_amount).
+condition(claim_yd_98_4_ben_yomo_pot_requires_sixty_against_whole_pot, permitted_food_cooked_in_forbidden_pot).
+condition(claim_yd_98_4_ben_yomo_pot_requires_sixty_against_whole_pot, ben_yomo_utensil).
+condition(claim_yd_98_4_ben_yomo_pot_requires_sixty_against_whole_pot, fire_absorption).
+condition(claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part, forbidden_spoon_inserted_into_permitted_food).
+condition(claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part, spoon_part_inserted).
+condition(claim_yd_98_4_material_does_not_reduce_fire_absorption_measure, earthenware_utensil).
+condition(claim_yd_98_4_material_does_not_reduce_fire_absorption_measure, wooden_utensil).
+condition(claim_yd_98_4_material_does_not_reduce_fire_absorption_measure, metal_utensil).
+condition(claim_yd_98_4_rema_salting_absorption_only_kdei_klipah, salting_absorption).
+condition(claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon, metal_utensil).
+condition(claim_yd_98_4_recognizable_issur_must_be_removed_after_bitul, recognizable_forbidden_item).
+condition(claim_yd_98_4_removable_fat_treated_as_recognizable, removable_by_cold_water).
+condition(claim_yd_98_4_removed_issur_falling_again_requires_new_sixty, fell_into_new_pot).
+condition(claim_yd_98_4_same_pot_repeat_fall_requires_one_sixty, fell_into_original_pot_twice).
+
+exception_to(claim_yd_98_4_rema_salting_absorption_only_kdei_klipah, claim_yd_98_4_ben_yomo_pot_requires_sixty_against_whole_pot).
+exception_to(claim_yd_98_4_same_pot_repeat_fall_requires_one_sixty, claim_yd_98_4_removed_issur_falling_again_requires_new_sixty).
+conflict(claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon, claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part, metal_spoon_whole_vs_inserted_part_measure).
+conflict(claim_yd_98_4_removed_issur_falling_again_requires_new_sixty, claim_yd_98_4_same_pot_repeat_fall_requires_one_sixty, new_pot_vs_same_pot_repeat_measure).
+
+normative_outcome(mechaber, Case, requires_sixty_against_entire_issur, claim_yd_98_4_cooked_issur_requires_sixty_against_whole) :-
+  legal_category(Case, forbidden_food_cooked_with_permitted_food),
+  legal_category(Case, unknown_emitted_taste_amount).
+
+normative_outcome(mechaber, Case, requires_sixty_against_whole_pot, claim_yd_98_4_ben_yomo_pot_requires_sixty_against_whole_pot) :-
+  legal_category(Case, permitted_food_cooked_in_forbidden_pot),
+  legal_category(Case, ben_yomo_utensil),
+  legal_category(Case, fire_absorption),
+  legal_category(Case, unknown_absorbed_issur_amount).
+
+normative_outcome(mechaber, Case, requires_sixty_against_inserted_spoon_part, claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part) :-
+  legal_category(Case, forbidden_spoon_inserted_into_permitted_food),
+  legal_category(Case, spoon_part_inserted),
+  legal_category(Case, fire_absorption),
+  legal_category(Case, unknown_absorbed_issur_amount).
+
+normative_outcome(mechaber, Case, material_does_not_reduce_fire_absorption_measure, claim_yd_98_4_material_does_not_reduce_fire_absorption_measure) :-
+  legal_category(Case, fire_absorption),
+  legal_category(Case, utensil_material_named).
+
+normative_outcome(rema, Case, requires_sixty_against_kdei_klipah, claim_yd_98_4_rema_salting_absorption_only_kdei_klipah) :-
+  legal_category(Case, permitted_food_cooked_in_forbidden_pot),
+  legal_category(Case, salting_absorption),
+  legal_category(Case, utensil_absorbed_issur).
+
+normative_outcome(stringent_opinion, Case, requires_sixty_against_entire_metal_spoon, claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon) :-
+  legal_category(Case, forbidden_spoon_inserted_into_permitted_food),
+  legal_category(Case, spoon_part_inserted),
+  legal_category(Case, metal_utensil),
+  legal_category(Case, fire_absorption).
+
+normative_outcome(rema, Case, practice_follows_inserted_spoon_part_measure, claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon) :-
+  legal_category(Case, forbidden_spoon_inserted_into_permitted_food),
+  legal_category(Case, spoon_part_inserted),
+  legal_category(Case, metal_utensil),
+  legal_category(Case, fire_absorption).
+
+normative_outcome(rema, Case, recognizable_issur_must_be_removed, claim_yd_98_4_recognizable_issur_must_be_removed_after_bitul) :-
+  legal_category(Case, forbidden_item_nullified_in_sixty),
+  legal_category(Case, recognizable_forbidden_item).
+
+normative_outcome(rema, Case, removable_fat_must_be_removed, claim_yd_98_4_removable_fat_treated_as_recognizable) :-
+  legal_category(Case, forbidden_fat_fell_into_food),
+  legal_category(Case, taste_nullified_in_sixty),
+  legal_category(Case, removable_by_cold_water).
+
+normative_outcome(rema, Case, requires_new_sixty_against_entire_issur, claim_yd_98_4_removed_issur_falling_again_requires_new_sixty) :-
+  legal_category(Case, forbidden_item_nullified_in_sixty),
+  legal_category(Case, forbidden_item_removed),
+  legal_category(Case, fell_into_new_pot).
+
+normative_outcome(rema, Case, requires_one_sixty_measure_for_same_pot_repeat, claim_yd_98_4_same_pot_repeat_fall_requires_one_sixty) :-
+  legal_category(Case, forbidden_item_nullified_in_sixty),
+  legal_category(Case, forbidden_item_removed),
+  legal_category(Case, fell_into_original_pot_twice).

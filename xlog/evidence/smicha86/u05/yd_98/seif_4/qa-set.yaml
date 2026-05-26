@@ -1,0 +1,69 @@
+slice_id: smicha86_u05_s98_seif_4
+generated_at: '2026-05-26T20:34:31Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_4/positive.xlog
+    purpose: "Core sixty-measurement rules for cooked forbidden food, ben-yomo pot, and inserted forbidden spoon."
+    source_claims:
+      - claim_yd_98_4_cooked_issur_requires_sixty_against_whole
+      - claim_yd_98_4_ben_yomo_pot_requires_sixty_against_whole_pot
+      - claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part
+      - claim_yd_98_4_material_does_not_reduce_fire_absorption_measure
+    expected_outputs:
+      - "normative_outcome(mechaber, case_cooked_whole_recognizable_issur_removed, requires_sixty_against_entire_issur, claim_yd_98_4_cooked_issur_requires_sixty_against_whole)"
+      - "normative_outcome(mechaber, case_ben_yomo_forbidden_pot_fire_absorption, requires_sixty_against_whole_pot, claim_yd_98_4_ben_yomo_pot_requires_sixty_against_whole_pot)"
+      - "normative_outcome(mechaber, case_forbidden_spoon_part_inserted_fire_absorption, requires_sixty_against_inserted_spoon_part, claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part)"
+      - "normative_outcome(mechaber, case_named_material_fire_absorption, material_does_not_reduce_fire_absorption_measure, claim_yd_98_4_material_does_not_reduce_fire_absorption_measure)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_4/negative.xlog
+    purpose: "A non-ben-yomo pot and salting case do not trigger the whole-pot fire-absorption rule."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_4/boundary.xlog
+    purpose: "Rema limits salting absorption to kdei klipah and requires removal when forbidden matter is recognizable or removable."
+    source_claims:
+      - claim_yd_98_4_rema_salting_absorption_only_kdei_klipah
+      - claim_yd_98_4_recognizable_issur_must_be_removed_after_bitul
+      - claim_yd_98_4_removable_fat_treated_as_recognizable
+    expected_outputs:
+      - "normative_outcome(rema, case_salted_forbidden_pot_absorption, requires_sixty_against_kdei_klipah, claim_yd_98_4_rema_salting_absorption_only_kdei_klipah)"
+      - "normative_outcome(rema, case_recognizable_issur_after_sixty, recognizable_issur_must_be_removed, claim_yd_98_4_recognizable_issur_must_be_removed_after_bitul)"
+      - "normative_outcome(rema, case_forbidden_fat_can_be_floated, removable_fat_must_be_removed, claim_yd_98_4_removable_fat_treated_as_recognizable)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_4/conflict.xlog
+    purpose: "Metal spoon stringency contrasts with Rema practice, and new-pot repetition contrasts with same-pot repetition."
+    source_claims:
+      - claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon
+      - claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part
+      - claim_yd_98_4_removed_issur_falling_again_requires_new_sixty
+      - claim_yd_98_4_same_pot_repeat_fall_requires_one_sixty
+    expected_outputs:
+      - "normative_outcome(mechaber, case_metal_spoon_part_inserted, requires_sixty_against_inserted_spoon_part, claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part)"
+      - "normative_outcome(stringent_opinion, case_metal_spoon_part_inserted, requires_sixty_against_entire_metal_spoon, claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon)"
+      - "normative_outcome(rema, case_metal_spoon_part_inserted, practice_follows_inserted_spoon_part_measure, claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon)"
+      - "normative_outcome(rema, case_removed_issur_falls_new_pot, requires_new_sixty_against_entire_issur, claim_yd_98_4_removed_issur_falling_again_requires_new_sixty)"
+      - "normative_outcome(rema, case_removed_issur_falls_same_pot_twice, requires_one_sixty_measure_for_same_pot_repeat, claim_yd_98_4_same_pot_repeat_fall_requires_one_sixty)"
+      - "conflict(claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon, claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part, metal_spoon_whole_vs_inserted_part_measure)"
+      - "conflict(claim_yd_98_4_removed_issur_falling_again_requires_new_sixty, claim_yd_98_4_same_pot_repeat_fall_requires_one_sixty, new_pot_vs_same_pot_repeat_measure)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_4/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_98_4_cooked_issur_requires_sixty_against_whole
+      - claim_yd_98_4_ben_yomo_pot_requires_sixty_against_whole_pot
+      - claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part
+      - claim_yd_98_4_material_does_not_reduce_fire_absorption_measure
+      - claim_yd_98_4_rema_salting_absorption_only_kdei_klipah
+      - claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon
+      - claim_yd_98_4_recognizable_issur_must_be_removed_after_bitul
+      - claim_yd_98_4_removable_fat_treated_as_recognizable
+      - claim_yd_98_4_removed_issur_falling_again_requires_new_sixty
+      - claim_yd_98_4_same_pot_repeat_fall_requires_one_sixty
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_98_4, _)"
+      - "supports_claim(<rule>, <claim>)"

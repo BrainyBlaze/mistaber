@@ -1,0 +1,66 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_4.
+
+item(case_metal_spoon_part_inserted).
+legal_category(case_metal_spoon_part_inserted, forbidden_spoon_inserted_into_permitted_food).
+legal_category(case_metal_spoon_part_inserted, spoon_part_inserted).
+legal_category(case_metal_spoon_part_inserted, metal_utensil).
+legal_category(case_metal_spoon_part_inserted, fire_absorption).
+legal_category(case_metal_spoon_part_inserted, unknown_absorbed_issur_amount).
+
+item(case_removed_issur_falls_new_pot).
+legal_category(case_removed_issur_falls_new_pot, forbidden_item_nullified_in_sixty).
+legal_category(case_removed_issur_falls_new_pot, forbidden_item_removed).
+legal_category(case_removed_issur_falls_new_pot, fell_into_new_pot).
+
+item(case_removed_issur_falls_same_pot_twice).
+legal_category(case_removed_issur_falls_same_pot_twice, forbidden_item_nullified_in_sixty).
+legal_category(case_removed_issur_falls_same_pot_twice, forbidden_item_removed).
+legal_category(case_removed_issur_falls_same_pot_twice, fell_into_original_pot_twice).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(stringent_opinion, case_metal_spoon_part_inserted, requires_sixty_against_entire_metal_spoon, claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon).
+expected_normative(mechaber, case_metal_spoon_part_inserted, requires_sixty_against_inserted_spoon_part, claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part).
+expected_normative(rema, case_metal_spoon_part_inserted, practice_follows_inserted_spoon_part_measure, claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon).
+expected_normative(rema, case_removed_issur_falls_new_pot, requires_new_sixty_against_entire_issur, claim_yd_98_4_removed_issur_falling_again_requires_new_sixty).
+expected_normative(rema, case_removed_issur_falls_same_pot_twice, requires_one_sixty_measure_for_same_pot_repeat, claim_yd_98_4_same_pot_repeat_fall_requires_one_sixty).
+
+expected_conflict(claim_yd_98_4_rema_practice_follows_inserted_part_for_metal_spoon, claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part, metal_spoon_whole_vs_inserted_part_measure).
+expected_conflict(claim_yd_98_4_removed_issur_falling_again_requires_new_sixty, claim_yd_98_4_same_pot_repeat_fall_requires_one_sixty, new_pot_vs_same_pot_repeat_measure).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

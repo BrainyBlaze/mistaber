@@ -1,0 +1,50 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_4.
+
+item(case_cooked_whole_recognizable_issur_removed).
+legal_category(case_cooked_whole_recognizable_issur_removed, forbidden_food_cooked_with_permitted_food).
+legal_category(case_cooked_whole_recognizable_issur_removed, whole_forbidden_item).
+legal_category(case_cooked_whole_recognizable_issur_removed, recognizable_forbidden_item).
+legal_category(case_cooked_whole_recognizable_issur_removed, forbidden_item_removed).
+legal_category(case_cooked_whole_recognizable_issur_removed, unknown_emitted_taste_amount).
+
+item(case_ben_yomo_forbidden_pot_fire_absorption).
+legal_category(case_ben_yomo_forbidden_pot_fire_absorption, permitted_food_cooked_in_forbidden_pot).
+legal_category(case_ben_yomo_forbidden_pot_fire_absorption, ben_yomo_utensil).
+legal_category(case_ben_yomo_forbidden_pot_fire_absorption, fire_absorption).
+legal_category(case_ben_yomo_forbidden_pot_fire_absorption, unknown_absorbed_issur_amount).
+
+item(case_forbidden_spoon_part_inserted_fire_absorption).
+legal_category(case_forbidden_spoon_part_inserted_fire_absorption, forbidden_spoon_inserted_into_permitted_food).
+legal_category(case_forbidden_spoon_part_inserted_fire_absorption, spoon_part_inserted).
+legal_category(case_forbidden_spoon_part_inserted_fire_absorption, fire_absorption).
+legal_category(case_forbidden_spoon_part_inserted_fire_absorption, unknown_absorbed_issur_amount).
+
+item(case_named_material_fire_absorption).
+legal_category(case_named_material_fire_absorption, fire_absorption).
+legal_category(case_named_material_fire_absorption, utensil_material_named).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_cooked_whole_recognizable_issur_removed, requires_sixty_against_entire_issur, claim_yd_98_4_cooked_issur_requires_sixty_against_whole).
+expected_normative(mechaber, case_ben_yomo_forbidden_pot_fire_absorption, requires_sixty_against_whole_pot, claim_yd_98_4_ben_yomo_pot_requires_sixty_against_whole_pot).
+expected_normative(mechaber, case_forbidden_spoon_part_inserted_fire_absorption, requires_sixty_against_inserted_spoon_part, claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part).
+expected_normative(mechaber, case_named_material_fire_absorption, material_does_not_reduce_fire_absorption_measure, claim_yd_98_4_material_does_not_reduce_fire_absorption_measure).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

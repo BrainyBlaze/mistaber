@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_4.
+
+item(case_salted_forbidden_pot_absorption).
+legal_category(case_salted_forbidden_pot_absorption, permitted_food_cooked_in_forbidden_pot).
+legal_category(case_salted_forbidden_pot_absorption, salting_absorption).
+legal_category(case_salted_forbidden_pot_absorption, utensil_absorbed_issur).
+
+item(case_recognizable_issur_after_sixty).
+legal_category(case_recognizable_issur_after_sixty, forbidden_item_nullified_in_sixty).
+legal_category(case_recognizable_issur_after_sixty, recognizable_forbidden_item).
+
+item(case_forbidden_fat_can_be_floated).
+legal_category(case_forbidden_fat_can_be_floated, forbidden_fat_fell_into_food).
+legal_category(case_forbidden_fat_can_be_floated, taste_nullified_in_sixty).
+legal_category(case_forbidden_fat_can_be_floated, removable_by_cold_water).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_salted_forbidden_pot_absorption, requires_sixty_against_kdei_klipah, claim_yd_98_4_rema_salting_absorption_only_kdei_klipah).
+expected_normative(rema, case_recognizable_issur_after_sixty, recognizable_issur_must_be_removed, claim_yd_98_4_recognizable_issur_must_be_removed_after_bitul).
+expected_normative(rema, case_forbidden_fat_can_be_floated, removable_fat_must_be_removed, claim_yd_98_4_removable_fat_treated_as_recognizable).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
