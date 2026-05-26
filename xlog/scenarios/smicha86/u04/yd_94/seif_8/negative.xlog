@@ -1,0 +1,33 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_8.
+
+item(case_cold_cheese_in_non_meat_bowl).
+legal_category(case_cold_cheese_in_non_meat_bowl, cheese_fell_in_bowl).
+legal_category(case_cold_cheese_in_non_meat_bowl, cold_cheese).
+legal_category(case_cold_cheese_in_non_meat_bowl, not_meat_bowl).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_outcome(symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = only_klipah_forbidden_for_hot_cheese_in_ben_yomo_meat_bowl.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_outcome(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
