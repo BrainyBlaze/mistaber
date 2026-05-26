@@ -1,0 +1,21 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_96/seif_4/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+--------------------------------+-----------------------------------------------+---------------------------------------------------------------+
+| computed_0 | c0                             | computed_2                                    | computed_3                                                    |
++------------+--------------------------------+-----------------------------------------------+---------------------------------------------------------------+
+| rema       | case_cut_cabbage_lenient_place | permitted_cut_cabbage_by_lenient_local_custom | claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast     |
+| rema       | case_cut_cabbage_strict_place  | strict_cabbage_custom_must_not_change         | claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom |
++------------+--------------------------------+-----------------------------------------------+---------------------------------------------------------------+
+__xlog_query_1
++-----------------------------------------------------------+---------------------------------------------------------------+-------------------------------+
+| c0                                                        | c1                                                            | c2                            |
++-----------------------------------------------------------+---------------------------------------------------------------+-------------------------------+
+| claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast | claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom | local_cabbage_custom_variance |
++-----------------------------------------------------------+---------------------------------------------------------------+-------------------------------+
+
+[stderr]
+{"total_ms":10853,"strata":[{"stratum":0,"rules":59,"recursive":false,"iterations":1,"duration_ms":10114,"ops":[{"op":"union","calls":59,"duration_ms":10024},{"op":"scan","calls":67,"duration_ms":54},{"op":"filter","calls":14,"duration_ms":23},{"op":"join","calls":8,"duration_ms":4},{"op":"project","calls":6,"duration_ms":4}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":738,"ops":[{"op":"union","calls":6,"duration_ms":1},{"op":"scan","calls":12,"duration_ms":12},{"op":"diff","calls":3,"duration_ms":715},{"op":"join","calls":3,"duration_ms":1},{"op":"project","calls":6,"duration_ms":7}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 42 interned (3041 bytes)

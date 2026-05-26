@@ -1,0 +1,47 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_9.
+
+item(case_exact_fifty_nine_with_two_issurim).
+legal_category(case_exact_fifty_nine_with_two_issurim, single_pot_mixture).
+legal_category(case_exact_fifty_nine_with_two_issurim, heter_has_fifty_nine_kezayitim).
+legal_category(case_exact_fifty_nine_with_two_issurim, exact_fifty_nine_kezayitim).
+legal_category(case_exact_fifty_nine_with_two_issurim, contains_one_kezayit_blood).
+legal_category(case_exact_fifty_nine_with_two_issurim, contains_one_kezayit_forbidden_fat).
+legal_category(case_exact_fifty_nine_with_two_issurim, two_distinct_forbidden_items).
+
+item(case_fifty_eight_with_two_issurim).
+legal_category(case_fifty_eight_with_two_issurim, single_pot_mixture).
+legal_category(case_fifty_eight_with_two_issurim, heter_has_fewer_than_fifty_nine_kezayitim).
+legal_category(case_fifty_eight_with_two_issurim, contains_one_kezayit_blood).
+legal_category(case_fifty_eight_with_two_issurim, contains_one_kezayit_forbidden_fat).
+legal_category(case_fifty_eight_with_two_issurim, two_distinct_forbidden_items).
+
+item(case_exact_twenty_nine_thirty_accidental_mix).
+legal_category(case_exact_twenty_nine_thirty_accidental_mix, first_pot_has_twenty_nine_heter_and_forbidden_fat).
+legal_category(case_exact_twenty_nine_thirty_accidental_mix, second_pot_has_thirty_heter_and_blood).
+legal_category(case_exact_twenty_nine_thirty_accidental_mix, pots_mixed_accidentally).
+legal_category(case_exact_twenty_nine_thirty_accidental_mix, combined_heter_has_fifty_nine_kezayitim).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_exact_fifty_nine_with_two_issurim, each_issur_joins_with_heter_to_nullify_fellow, claim_yd_98_9_single_pot_two_issurim_mutually_nullify).
+expected_normative(mechaber, case_exact_fifty_nine_with_two_issurim, mutual_nullification_permits_mixture, claim_yd_98_9_single_pot_mutual_nullification_permits).
+expected_normative(mechaber, case_exact_twenty_nine_thirty_accidental_mix, accidental_cross_pot_mixture_permitted, claim_yd_98_9_accidental_cross_pot_mixture_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

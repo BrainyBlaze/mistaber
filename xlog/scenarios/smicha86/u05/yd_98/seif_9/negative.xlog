@@ -1,0 +1,30 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_9.
+
+item(case_single_pot_only_blood_with_fifty_nine).
+legal_category(case_single_pot_only_blood_with_fifty_nine, single_pot_mixture).
+legal_category(case_single_pot_only_blood_with_fifty_nine, heter_has_fifty_nine_kezayitim).
+legal_category(case_single_pot_only_blood_with_fifty_nine, contains_one_kezayit_blood).
+
+item(case_single_pot_blood_and_fat_without_fifty_nine).
+legal_category(case_single_pot_blood_and_fat_without_fifty_nine, single_pot_mixture).
+legal_category(case_single_pot_blood_and_fat_without_fifty_nine, heter_has_fewer_than_fifty_nine_kezayitim).
+legal_category(case_single_pot_blood_and_fat_without_fifty_nine, contains_one_kezayit_blood).
+legal_category(case_single_pot_blood_and_fat_without_fifty_nine, contains_one_kezayit_forbidden_fat).
+legal_category(case_single_pot_blood_and_fat_without_fifty_nine, two_distinct_forbidden_items).
+
+item(case_cross_pots_mixed_deliberately).
+legal_category(case_cross_pots_mixed_deliberately, first_pot_has_twenty_nine_heter_and_forbidden_fat).
+legal_category(case_cross_pots_mixed_deliberately, second_pot_has_thirty_heter_and_blood).
+legal_category(case_cross_pots_mixed_deliberately, pots_mixed_deliberately).
+
+item(case_meat_without_cheese).
+legal_category(case_meat_without_cheese, contains_one_kezayit_meat).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

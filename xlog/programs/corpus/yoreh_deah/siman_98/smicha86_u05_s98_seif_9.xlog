@@ -1,0 +1,83 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_98_9, "Shulchan Arukh, Yoreh De'ah 98:9").
+
+source_claim(claim_yd_98_9_single_pot_two_issurim_mutually_nullify, ref_yd_98_9, "When blood and forbidden fat each fall as one kezayit into fifty-nine permitted kezayitim, each forbidden item joins the permitted volume to nullify its fellow.").
+source_claim(claim_yd_98_9_single_pot_mutual_nullification_permits, ref_yd_98_9, "The single-pot mixture of fifty-nine permitted parts plus blood and forbidden fat is permitted through mutual nullification.").
+source_claim(claim_yd_98_9_accidental_cross_pot_mixture_permitted, ref_yd_98_9, "If a twenty-nine-plus-fat pot and a thirty-plus-blood pot are accidentally mixed, the combined mixture is permitted.").
+source_claim(claim_yd_98_9_rema_meat_cheese_mutual_nullification, ref_yd_98_9, "Rema says the mutual-nullification rule applies all the more so to one kezayit of cheese and one kezayit of meat.").
+
+supports_claim(rule_yd_98_9_single_pot_each_issur_nullifies_fellow, claim_yd_98_9_single_pot_two_issurim_mutually_nullify).
+supports_claim(rule_yd_98_9_single_pot_mutual_nullification_permits, claim_yd_98_9_single_pot_mutual_nullification_permits).
+supports_claim(rule_yd_98_9_accidental_cross_pot_mixture_permitted, claim_yd_98_9_accidental_cross_pot_mixture_permitted).
+supports_claim(rule_yd_98_9_rema_meat_cheese_mutual_nullification, claim_yd_98_9_rema_meat_cheese_mutual_nullification).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_98_9_single_pot_two_issurim_mutually_nullify).
+holds_in(mechaber, mechaber, claim_yd_98_9_single_pot_mutual_nullification_permits).
+holds_in(mechaber, mechaber, claim_yd_98_9_accidental_cross_pot_mixture_permitted).
+holds_in(rema, rema, claim_yd_98_9_rema_meat_cheese_mutual_nullification).
+
+condition(claim_yd_98_9_single_pot_two_issurim_mutually_nullify, single_pot_mixture).
+condition(claim_yd_98_9_single_pot_two_issurim_mutually_nullify, heter_has_fifty_nine_kezayitim).
+condition(claim_yd_98_9_single_pot_two_issurim_mutually_nullify, contains_one_kezayit_blood).
+condition(claim_yd_98_9_single_pot_two_issurim_mutually_nullify, contains_one_kezayit_forbidden_fat).
+condition(claim_yd_98_9_single_pot_two_issurim_mutually_nullify, two_distinct_forbidden_items).
+condition(claim_yd_98_9_single_pot_mutual_nullification_permits, single_pot_mixture).
+condition(claim_yd_98_9_single_pot_mutual_nullification_permits, heter_has_fifty_nine_kezayitim).
+condition(claim_yd_98_9_single_pot_mutual_nullification_permits, contains_one_kezayit_blood).
+condition(claim_yd_98_9_single_pot_mutual_nullification_permits, contains_one_kezayit_forbidden_fat).
+condition(claim_yd_98_9_accidental_cross_pot_mixture_permitted, first_pot_has_twenty_nine_heter_and_forbidden_fat).
+condition(claim_yd_98_9_accidental_cross_pot_mixture_permitted, second_pot_has_thirty_heter_and_blood).
+condition(claim_yd_98_9_accidental_cross_pot_mixture_permitted, pots_mixed_accidentally).
+condition(claim_yd_98_9_rema_meat_cheese_mutual_nullification, contains_one_kezayit_meat).
+condition(claim_yd_98_9_rema_meat_cheese_mutual_nullification, contains_one_kezayit_cheese).
+condition(claim_yd_98_9_rema_meat_cheese_mutual_nullification, two_distinct_forbidden_items).
+
+normative_outcome(mechaber, Case, each_issur_joins_with_heter_to_nullify_fellow, claim_yd_98_9_single_pot_two_issurim_mutually_nullify) :-
+  legal_category(Case, single_pot_mixture),
+  legal_category(Case, heter_has_fifty_nine_kezayitim),
+  legal_category(Case, contains_one_kezayit_blood),
+  legal_category(Case, contains_one_kezayit_forbidden_fat),
+  legal_category(Case, two_distinct_forbidden_items).
+
+normative_outcome(mechaber, Case, mutual_nullification_permits_mixture, claim_yd_98_9_single_pot_mutual_nullification_permits) :-
+  legal_category(Case, single_pot_mixture),
+  legal_category(Case, heter_has_fifty_nine_kezayitim),
+  legal_category(Case, contains_one_kezayit_blood),
+  legal_category(Case, contains_one_kezayit_forbidden_fat),
+  legal_category(Case, two_distinct_forbidden_items).
+
+normative_outcome(mechaber, Case, accidental_cross_pot_mixture_permitted, claim_yd_98_9_accidental_cross_pot_mixture_permitted) :-
+  legal_category(Case, first_pot_has_twenty_nine_heter_and_forbidden_fat),
+  legal_category(Case, second_pot_has_thirty_heter_and_blood),
+  legal_category(Case, pots_mixed_accidentally).
+
+normative_outcome(rema, Case, meat_cheese_mutual_nullification_applies, claim_yd_98_9_rema_meat_cheese_mutual_nullification) :-
+  legal_category(Case, contains_one_kezayit_meat),
+  legal_category(Case, contains_one_kezayit_cheese),
+  legal_category(Case, two_distinct_forbidden_items).

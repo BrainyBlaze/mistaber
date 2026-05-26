@@ -1,0 +1,50 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_9.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_98_9_single_pot_two_issurim_mutually_nullify).
+expected_claim(claim_yd_98_9_single_pot_mutual_nullification_permits).
+expected_claim(claim_yd_98_9_accidental_cross_pot_mixture_permitted).
+expected_claim(claim_yd_98_9_rema_meat_cheese_mutual_nullification).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_98_9, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_98_9_single_pot_each_issur_nullifies_fellow, claim_yd_98_9_single_pot_two_issurim_mutually_nullify).
+expected_support(rule_yd_98_9_single_pot_mutual_nullification_permits, claim_yd_98_9_single_pot_mutual_nullification_permits).
+expected_support(rule_yd_98_9_accidental_cross_pot_mixture_permitted, claim_yd_98_9_accidental_cross_pot_mixture_permitted).
+expected_support(rule_yd_98_9_rema_meat_cheese_mutual_nullification, claim_yd_98_9_rema_meat_cheese_mutual_nullification).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_98_9, Text).
+?- supports_claim(Rule, Claim).
