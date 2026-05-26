@@ -57,4 +57,4 @@
 - Unexpected deltas: none detected by the referenced regression evidence.
 ## Verdict
 Machine verdict: pass
-Human verdict status: awaiting_human_not_opened
+Human verdict status: awaiting_human_opened
