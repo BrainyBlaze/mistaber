@@ -1,0 +1,44 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_4.
+
+item(case_other_issur_attached_scope_dispute).
+legal_category(case_other_issur_attached_scope_dispute, rema_custom).
+legal_category(case_other_issur_attached_scope_dispute, other_prohibition).
+legal_category(case_other_issur_attached_scope_dispute, forbidden_attached_to_permitted_piece).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_other_issur_attached_scope_dispute, no_chann_for_other_prohibitions, claim_yd_92_4_mechaber_chann_only_meat_milk).
+expected_normative(rema, case_other_issur_attached_scope_dispute, chann_applies_to_all_prohibitions_by_custom, claim_yd_92_4_rema_custom_chann_all_prohibitions).
+expected_normative(rema, case_other_issur_attached_scope_dispute, whole_piece_becomes_neveilah_rema_attached, claim_yd_92_4_rema_chann_attached_or_outside_sauce).
+expected_conflict(claim_yd_92_4_mechaber_chann_only_meat_milk, claim_yd_92_4_rema_custom_chann_all_prohibitions, chann_scope_authority_dispute).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

@@ -1,0 +1,33 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_4.
+
+item(case_other_issur_absorbed_fat_later_cooked).
+legal_category(case_other_issur_absorbed_fat_later_cooked, other_prohibition).
+legal_category(case_other_issur_absorbed_fat_later_cooked, forbidden_fat_absorbed_in_piece).
+legal_category(case_other_issur_absorbed_fat_later_cooked, less_than_sixty_in_piece_against_issur).
+legal_category(case_other_issur_absorbed_fat_later_cooked, later_cooked_with_others).
+legal_category(case_other_issur_absorbed_fat_later_cooked, sixty_against_original_forbidden_fat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_other_issur_absorbed_fat_later_cooked, no_chann_for_other_prohibitions, claim_yd_92_4_mechaber_chann_only_meat_milk).
+expected_normative(mechaber, case_other_issur_absorbed_fat_later_cooked, requires_sixty_against_original_forbidden_fat, claim_yd_92_4_other_issur_sixty_original_and_piece_permitted).
+expected_normative(mechaber, case_other_issur_absorbed_fat_later_cooked, absorbing_piece_returns_permitted, claim_yd_92_4_other_issur_sixty_original_and_piece_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

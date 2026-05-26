@@ -1,0 +1,64 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_4.
+
+item(case_rema_attached_other_issur).
+item(case_rema_outside_sauce_other_issur).
+item(case_rema_partial_sauce_other_issur).
+item(case_liquid_loss_other_issur).
+item(case_dry_dry_any_issur).
+item(case_vessel_absorbed_issur).
+
+legal_category(case_rema_attached_other_issur, rema_custom).
+legal_category(case_rema_attached_other_issur, other_prohibition).
+legal_category(case_rema_attached_other_issur, forbidden_attached_to_permitted_piece).
+legal_category(case_rema_outside_sauce_other_issur, rema_custom).
+legal_category(case_rema_outside_sauce_other_issur, other_prohibition).
+legal_category(case_rema_outside_sauce_other_issur, entire_piece_outside_sauce).
+legal_category(case_rema_outside_sauce_other_issur, forbidden_fell_on_piece).
+legal_category(case_rema_partial_sauce_other_issur, rema_custom).
+legal_category(case_rema_partial_sauce_other_issur, other_prohibition).
+legal_category(case_rema_partial_sauce_other_issur, partial_piece_in_sauce).
+legal_category(case_rema_partial_sauce_other_issur, issur_not_attached_to_piece).
+legal_category(case_liquid_loss_other_issur, rema_custom).
+legal_category(case_liquid_loss_other_issur, other_prohibition).
+legal_category(case_liquid_loss_other_issur, liquid_issur_mixed_with_liquid_heter).
+legal_category(case_liquid_loss_other_issur, later_mixed_with_other_heter).
+legal_category(case_liquid_loss_other_issur, significant_loss).
+legal_category(case_dry_dry_any_issur, dry_issur_mixed_with_dry_heter).
+legal_category(case_vessel_absorbed_issur, vessel_absorbed_issur).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_rema_attached_other_issur, no_chann_for_other_prohibitions, claim_yd_92_4_mechaber_chann_only_meat_milk).
+expected_normative(rema, case_rema_attached_other_issur, chann_applies_to_all_prohibitions_by_custom, claim_yd_92_4_rema_custom_chann_all_prohibitions).
+expected_normative(rema, case_rema_attached_other_issur, whole_piece_becomes_neveilah_rema_attached, claim_yd_92_4_rema_chann_attached_or_outside_sauce).
+expected_normative(mechaber, case_rema_outside_sauce_other_issur, no_chann_for_other_prohibitions, claim_yd_92_4_mechaber_chann_only_meat_milk).
+expected_normative(rema, case_rema_outside_sauce_other_issur, chann_applies_to_all_prohibitions_by_custom, claim_yd_92_4_rema_custom_chann_all_prohibitions).
+expected_normative(rema, case_rema_outside_sauce_other_issur, whole_piece_becomes_neveilah_rema_outside_sauce, claim_yd_92_4_rema_chann_attached_or_outside_sauce).
+expected_normative(mechaber, case_rema_partial_sauce_other_issur, no_chann_for_other_prohibitions, claim_yd_92_4_mechaber_chann_only_meat_milk).
+expected_normative(rema, case_rema_partial_sauce_other_issur, pot_joins_to_nullify_original_issur, claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent).
+expected_normative(rema, case_rema_partial_sauce_other_issur, piece_forbidden_by_stringency, claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent).
+expected_normative(mechaber, case_liquid_loss_other_issur, no_chann_for_other_prohibitions, claim_yd_92_4_mechaber_chann_only_meat_milk).
+expected_normative(rema, case_liquid_loss_other_issur, liquid_mixture_no_chann_in_great_loss, claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk).
+expected_normative(rema, case_liquid_loss_other_issur, requires_sixty_against_original_liquid_issur, claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk).
+expected_normative(rema, case_dry_dry_any_issur, no_chann_dry_in_dry_any_prohibition, claim_yd_92_4_dry_dry_no_chann_any_issur).
+expected_normative(rema, case_vessel_absorbed_issur, vessel_absorption_no_chann, claim_yd_92_4_vessel_absorption_no_chann).
+expected_normative(rema, case_vessel_absorbed_issur, requires_sixty_against_absorbed_issur, claim_yd_92_4_vessel_absorption_no_chann).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,65 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_4.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_92_4_mechaber_chann_only_meat_milk).
+expected_claim(claim_yd_92_4_other_issur_sixty_original_and_piece_permitted).
+expected_claim(claim_yd_92_4_rema_custom_chann_all_prohibitions).
+expected_claim(claim_yd_92_4_rema_chann_attached_or_outside_sauce).
+expected_claim(claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent).
+expected_claim(claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce).
+expected_claim(claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk).
+expected_claim(claim_yd_92_4_dry_dry_no_chann_any_issur).
+expected_claim(claim_yd_92_4_vessel_absorption_no_chann).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_92_4, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_92_4_mechaber_chann_only_meat_milk, claim_yd_92_4_mechaber_chann_only_meat_milk).
+expected_support(rule_yd_92_4_mechaber_other_issur_original_sixty, claim_yd_92_4_other_issur_sixty_original_and_piece_permitted).
+expected_support(rule_yd_92_4_mechaber_absorbing_piece_returns_permitted, claim_yd_92_4_other_issur_sixty_original_and_piece_permitted).
+expected_support(rule_yd_92_4_rema_custom_chann_all_issur, claim_yd_92_4_rema_custom_chann_all_prohibitions).
+expected_support(rule_yd_92_4_rema_attached_issur_chann, claim_yd_92_4_rema_chann_attached_or_outside_sauce).
+expected_support(rule_yd_92_4_rema_outside_sauce_chann, claim_yd_92_4_rema_chann_attached_or_outside_sauce).
+expected_support(rule_yd_92_4_rema_partial_sauce_no_chann, claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent).
+expected_support(rule_yd_92_4_rema_partial_sauce_piece_stringency, claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent).
+expected_support(rule_yd_92_4_rema_meat_milk_chann_even_partial_sauce, claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce).
+expected_support(rule_yd_92_4_rema_liquid_loss_original_sixty, claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk).
+expected_support(rule_yd_92_4_rema_liquid_loss_not_meat_milk, claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk).
+expected_support(rule_yd_92_4_rema_dry_dry_no_chann, claim_yd_92_4_dry_dry_no_chann_any_issur).
+expected_support(rule_yd_92_4_rema_vessel_no_chann, claim_yd_92_4_vessel_absorption_no_chann).
+expected_support(rule_yd_92_4_rema_vessel_original_sixty, claim_yd_92_4_vessel_absorption_no_chann).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_92_4, Text).
+?- supports_claim(Rule, Claim).

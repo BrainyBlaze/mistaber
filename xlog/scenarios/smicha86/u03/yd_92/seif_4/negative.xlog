@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_4.
+
+item(case_meat_milk_partial_sauce_no_attachment).
+legal_category(case_meat_milk_partial_sauce_no_attachment, meat_milk).
+legal_category(case_meat_milk_partial_sauce_no_attachment, partial_piece_in_sauce).
+legal_category(case_meat_milk_partial_sauce_no_attachment, issur_not_attached_to_piece).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_other_issur_leniency(symbol, symbol, symbol).
+
+expected_normative(rema, case_meat_milk_partial_sauce_no_attachment, meat_milk_chann_even_without_attachment, claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce).
+expected_normative(rema, case_meat_milk_partial_sauce_no_attachment, requires_sixty_against_whole_piece_meat_milk, claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_other_issur_leniency(Item, Outcome, Claim) :-
+  actual_normative(rema, Item, Outcome, Claim),
+  Outcome = pot_joins_to_nullify_original_issur.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_other_issur_leniency(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

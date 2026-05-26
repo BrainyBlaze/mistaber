@@ -1,0 +1,181 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_92_4, "Shulchan Arukh, Yoreh De'ah 92:4").
+
+source_claim(claim_yd_92_4_mechaber_chann_only_meat_milk, ref_yd_92_4, "Mechaber says chaticha na'aseit neveilah applies only to meat with milk, not to other prohibitions.").
+source_claim(claim_yd_92_4_other_issur_sixty_original_and_piece_permitted, ref_yd_92_4, "For other prohibitions, if an olive-bulk of forbidden fat was absorbed into a piece and later cooked with others, sixty is needed only against the original forbidden fat and the absorbing piece returns to being permitted.").
+source_claim(claim_yd_92_4_rema_custom_chann_all_prohibitions, ref_yd_92_4, "Rema records that some apply chaticha na'aseit neveilah to all prohibitions, that this is the common custom, and that it should not be changed.").
+source_claim(claim_yd_92_4_rema_chann_attached_or_outside_sauce, ref_yd_92_4, "Rema limits the broad custom to cases where the forbidden item is attached to the permitted piece or the whole piece is outside the sauce and the forbidden item fell on it.").
+source_claim(claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent, ref_yd_92_4, "For other prohibitions, if part of the piece is in the sauce and the forbidden item is not attached, Rema says chaticha na'aseit neveilah does not apply and the whole pot joins to nullify the prohibition, though one should be stringent to forbid that piece.").
+source_claim(claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce, ref_yd_92_4, "For meat with milk, Rema says chaticha na'aseit neveilah applies even when the forbidden item is not attached and part of the piece is in the sauce.").
+source_claim(claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk, ref_yd_92_4, "Some say chaticha na'aseit neveilah does not apply when forbidden liquid mixes with permitted liquid and later mixes with other permitted food, requiring only sixty against the original forbidden liquid; one may rely on this for other prohibitions in great loss but not for meat with milk.").
+source_claim(claim_yd_92_4_dry_dry_no_chann_any_issur, ref_yd_92_4, "If a dry item mixes with a dry item, chaticha na'aseit neveilah is not applied to any prohibition.").
+source_claim(claim_yd_92_4_vessel_absorption_no_chann, ref_yd_92_4, "A vessel forbidden by absorbed prohibition is not treated as chaticha na'aseit neveilah, and sixty is required only against the absorbed prohibition.").
+
+supports_claim(rule_yd_92_4_mechaber_chann_only_meat_milk, claim_yd_92_4_mechaber_chann_only_meat_milk).
+supports_claim(rule_yd_92_4_mechaber_other_issur_original_sixty, claim_yd_92_4_other_issur_sixty_original_and_piece_permitted).
+supports_claim(rule_yd_92_4_mechaber_absorbing_piece_returns_permitted, claim_yd_92_4_other_issur_sixty_original_and_piece_permitted).
+supports_claim(rule_yd_92_4_rema_custom_chann_all_issur, claim_yd_92_4_rema_custom_chann_all_prohibitions).
+supports_claim(rule_yd_92_4_rema_attached_issur_chann, claim_yd_92_4_rema_chann_attached_or_outside_sauce).
+supports_claim(rule_yd_92_4_rema_outside_sauce_chann, claim_yd_92_4_rema_chann_attached_or_outside_sauce).
+supports_claim(rule_yd_92_4_rema_partial_sauce_no_chann, claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent).
+supports_claim(rule_yd_92_4_rema_partial_sauce_piece_stringency, claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent).
+supports_claim(rule_yd_92_4_rema_meat_milk_chann_even_partial_sauce, claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce).
+supports_claim(rule_yd_92_4_rema_liquid_loss_original_sixty, claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk).
+supports_claim(rule_yd_92_4_rema_liquid_loss_not_meat_milk, claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk).
+supports_claim(rule_yd_92_4_rema_dry_dry_no_chann, claim_yd_92_4_dry_dry_no_chann_any_issur).
+supports_claim(rule_yd_92_4_rema_vessel_no_chann, claim_yd_92_4_vessel_absorption_no_chann).
+supports_claim(rule_yd_92_4_rema_vessel_original_sixty, claim_yd_92_4_vessel_absorption_no_chann).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_92_4_mechaber_chann_only_meat_milk).
+holds_in(mechaber, mechaber, claim_yd_92_4_other_issur_sixty_original_and_piece_permitted).
+holds_in(rema, rema, claim_yd_92_4_rema_custom_chann_all_prohibitions).
+holds_in(rema, rema, claim_yd_92_4_rema_chann_attached_or_outside_sauce).
+holds_in(rema, rema, claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent).
+holds_in(rema, rema, claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce).
+holds_in(rema, rema, claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk).
+holds_in(rema, rema, claim_yd_92_4_dry_dry_no_chann_any_issur).
+holds_in(rema, rema, claim_yd_92_4_vessel_absorption_no_chann).
+
+condition(claim_yd_92_4_mechaber_chann_only_meat_milk, meat_milk).
+condition(claim_yd_92_4_mechaber_chann_only_meat_milk, other_prohibition).
+condition(claim_yd_92_4_other_issur_sixty_original_and_piece_permitted, forbidden_fat_absorbed_in_piece).
+condition(claim_yd_92_4_other_issur_sixty_original_and_piece_permitted, later_cooked_with_others).
+condition(claim_yd_92_4_other_issur_sixty_original_and_piece_permitted, sixty_against_original_forbidden_fat).
+condition(claim_yd_92_4_rema_custom_chann_all_prohibitions, rema_custom).
+condition(claim_yd_92_4_rema_custom_chann_all_prohibitions, other_prohibition).
+condition(claim_yd_92_4_rema_chann_attached_or_outside_sauce, forbidden_attached_to_permitted_piece).
+condition(claim_yd_92_4_rema_chann_attached_or_outside_sauce, entire_piece_outside_sauce).
+condition(claim_yd_92_4_rema_chann_attached_or_outside_sauce, forbidden_fell_on_piece).
+condition(claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent, partial_piece_in_sauce).
+condition(claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent, issur_not_attached_to_piece).
+condition(claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce, meat_milk).
+condition(claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce, partial_piece_in_sauce).
+condition(claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk, liquid_issur_mixed_with_liquid_heter).
+condition(claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk, later_mixed_with_other_heter).
+condition(claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk, significant_loss).
+condition(claim_yd_92_4_dry_dry_no_chann_any_issur, dry_issur_mixed_with_dry_heter).
+condition(claim_yd_92_4_vessel_absorption_no_chann, vessel_absorbed_issur).
+
+exception_to(claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent, claim_yd_92_4_rema_custom_chann_all_prohibitions).
+exception_to(claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce, claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent).
+exception_to(claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk, claim_yd_92_4_rema_custom_chann_all_prohibitions).
+exception_to(claim_yd_92_4_dry_dry_no_chann_any_issur, claim_yd_92_4_rema_custom_chann_all_prohibitions).
+exception_to(claim_yd_92_4_vessel_absorption_no_chann, claim_yd_92_4_rema_custom_chann_all_prohibitions).
+conflict(claim_yd_92_4_mechaber_chann_only_meat_milk, claim_yd_92_4_rema_custom_chann_all_prohibitions, chann_scope_authority_dispute).
+
+normative_outcome(mechaber, Case, no_chann_for_other_prohibitions, claim_yd_92_4_mechaber_chann_only_meat_milk) :-
+  legal_category(Case, other_prohibition).
+
+normative_outcome(mechaber, Case, requires_sixty_against_original_forbidden_fat, claim_yd_92_4_other_issur_sixty_original_and_piece_permitted) :-
+  legal_category(Case, other_prohibition),
+  legal_category(Case, forbidden_fat_absorbed_in_piece),
+  legal_category(Case, later_cooked_with_others).
+
+normative_outcome(mechaber, Case, absorbing_piece_returns_permitted, claim_yd_92_4_other_issur_sixty_original_and_piece_permitted) :-
+  legal_category(Case, other_prohibition),
+  legal_category(Case, forbidden_fat_absorbed_in_piece),
+  legal_category(Case, later_cooked_with_others),
+  legal_category(Case, sixty_against_original_forbidden_fat).
+
+normative_outcome(rema, Case, chann_applies_to_all_prohibitions_by_custom, claim_yd_92_4_rema_custom_chann_all_prohibitions) :-
+  legal_category(Case, rema_custom),
+  legal_category(Case, other_prohibition),
+  legal_category(Case, forbidden_attached_to_permitted_piece).
+
+normative_outcome(rema, Case, chann_applies_to_all_prohibitions_by_custom, claim_yd_92_4_rema_custom_chann_all_prohibitions) :-
+  legal_category(Case, rema_custom),
+  legal_category(Case, other_prohibition),
+  legal_category(Case, entire_piece_outside_sauce),
+  legal_category(Case, forbidden_fell_on_piece).
+
+normative_outcome(rema, Case, whole_piece_becomes_neveilah_rema_attached, claim_yd_92_4_rema_chann_attached_or_outside_sauce) :-
+  legal_category(Case, rema_custom),
+  legal_category(Case, other_prohibition),
+  legal_category(Case, forbidden_attached_to_permitted_piece).
+
+normative_outcome(rema, Case, whole_piece_becomes_neveilah_rema_outside_sauce, claim_yd_92_4_rema_chann_attached_or_outside_sauce) :-
+  legal_category(Case, rema_custom),
+  legal_category(Case, other_prohibition),
+  legal_category(Case, entire_piece_outside_sauce),
+  legal_category(Case, forbidden_fell_on_piece).
+
+normative_outcome(rema, Case, pot_joins_to_nullify_original_issur, claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent) :-
+  legal_category(Case, rema_custom),
+  legal_category(Case, other_prohibition),
+  legal_category(Case, partial_piece_in_sauce),
+  legal_category(Case, issur_not_attached_to_piece).
+
+normative_outcome(rema, Case, piece_forbidden_by_stringency, claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent) :-
+  legal_category(Case, rema_custom),
+  legal_category(Case, other_prohibition),
+  legal_category(Case, partial_piece_in_sauce),
+  legal_category(Case, issur_not_attached_to_piece).
+
+normative_outcome(rema, Case, meat_milk_chann_even_without_attachment, claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce) :-
+  legal_category(Case, meat_milk),
+  legal_category(Case, partial_piece_in_sauce),
+  legal_category(Case, issur_not_attached_to_piece).
+
+normative_outcome(rema, Case, requires_sixty_against_whole_piece_meat_milk, claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce) :-
+  legal_category(Case, meat_milk),
+  legal_category(Case, partial_piece_in_sauce),
+  legal_category(Case, issur_not_attached_to_piece).
+
+normative_outcome(rema, Case, liquid_mixture_no_chann_in_great_loss, claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk) :-
+  legal_category(Case, rema_custom),
+  legal_category(Case, other_prohibition),
+  legal_category(Case, liquid_issur_mixed_with_liquid_heter),
+  legal_category(Case, later_mixed_with_other_heter),
+  legal_category(Case, significant_loss).
+
+normative_outcome(rema, Case, requires_sixty_against_original_liquid_issur, claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk) :-
+  legal_category(Case, rema_custom),
+  legal_category(Case, other_prohibition),
+  legal_category(Case, liquid_issur_mixed_with_liquid_heter),
+  legal_category(Case, later_mixed_with_other_heter).
+
+normative_outcome(rema, Case, liquid_loss_not_relied_on_for_meat_milk, claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk) :-
+  legal_category(Case, meat_milk),
+  legal_category(Case, liquid_issur_mixed_with_liquid_heter),
+  legal_category(Case, later_mixed_with_other_heter).
+
+normative_outcome(rema, Case, no_chann_dry_in_dry_any_prohibition, claim_yd_92_4_dry_dry_no_chann_any_issur) :-
+  legal_category(Case, dry_issur_mixed_with_dry_heter).
+
+normative_outcome(rema, Case, vessel_absorption_no_chann, claim_yd_92_4_vessel_absorption_no_chann) :-
+  legal_category(Case, vessel_absorbed_issur).
+
+normative_outcome(rema, Case, requires_sixty_against_absorbed_issur, claim_yd_92_4_vessel_absorption_no_chann) :-
+  legal_category(Case, vessel_absorbed_issur).
