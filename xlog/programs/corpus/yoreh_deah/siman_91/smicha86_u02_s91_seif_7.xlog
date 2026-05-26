@@ -1,0 +1,99 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_91_7, "Shulchan Arukh, Yoreh De'ah 91:7").
+
+source_claim(claim_yd_91_7_raw_meat_salt_degree_distinction, ref_yd_91_7, "The distinction between food that is edible because of its salt and food that is inedible because of its salt applies to raw meat.").
+source_claim(claim_yd_91_7_hot_roast_into_salted_food_kelipah, ref_yd_91_7, "Hot roasted meat that fell into salted food requires peeling even when the salted food remains edible because of its salt.").
+source_claim(claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden, ref_yd_91_7, "If the hot roasted meat has cracks or is spiced with spices, it is entirely forbidden.").
+source_claim(claim_yd_91_7_rema_baked_cooked_extension, ref_yd_91_7, "Rema extends the same law to baked and cooked foods.").
+source_claim(claim_yd_91_7_rema_cold_stringency_without_great_loss, ref_yd_91_7, "Rema records an opinion applying the same law even when the foods are cold, and says to follow it when there is no great loss.").
+
+supports_claim(rule_yd_91_7_raw_meat_salt_degree_distinction_applies, claim_yd_91_7_raw_meat_salt_degree_distinction).
+supports_claim(rule_yd_91_7_hot_roast_edible_salt_requires_kelipah, claim_yd_91_7_hot_roast_into_salted_food_kelipah).
+supports_claim(rule_yd_91_7_hot_roast_cracked_entirely_forbidden, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden).
+supports_claim(rule_yd_91_7_hot_roast_spiced_entirely_forbidden, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden).
+supports_claim(rule_yd_91_7_rema_baked_requires_kelipah, claim_yd_91_7_rema_baked_cooked_extension).
+supports_claim(rule_yd_91_7_rema_cooked_requires_kelipah, claim_yd_91_7_rema_baked_cooked_extension).
+supports_claim(rule_yd_91_7_rema_cold_requires_kelipah_without_great_loss, claim_yd_91_7_rema_cold_stringency_without_great_loss).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_91_7_raw_meat_salt_degree_distinction).
+holds_in(mechaber, mechaber, claim_yd_91_7_hot_roast_into_salted_food_kelipah).
+holds_in(mechaber, mechaber, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden).
+holds_in(rema, rema, claim_yd_91_7_rema_baked_cooked_extension).
+holds_in(rema, rema, claim_yd_91_7_rema_cold_stringency_without_great_loss).
+
+condition(claim_yd_91_7_raw_meat_salt_degree_distinction, raw_meat).
+condition(claim_yd_91_7_raw_meat_salt_degree_distinction, edible_due_to_salt).
+condition(claim_yd_91_7_raw_meat_salt_degree_distinction, inedible_due_to_salt).
+condition(claim_yd_91_7_hot_roast_into_salted_food_kelipah, hot_roasted).
+condition(claim_yd_91_7_hot_roast_into_salted_food_kelipah, fell_into_salted_food).
+condition(claim_yd_91_7_hot_roast_into_salted_food_kelipah, edible_due_to_salt).
+condition(claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden, hot_roasted).
+condition(claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden, cracked).
+condition(claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden, spiced).
+condition(claim_yd_91_7_rema_baked_cooked_extension, baked).
+condition(claim_yd_91_7_rema_baked_cooked_extension, cooked).
+condition(claim_yd_91_7_rema_cold_stringency_without_great_loss, cold).
+condition(claim_yd_91_7_rema_cold_stringency_without_great_loss, no_great_loss).
+
+normative_outcome(mechaber, Case, raw_meat_salt_degree_distinction_applies, claim_yd_91_7_raw_meat_salt_degree_distinction) :-
+  legal_category(Case, raw_meat).
+
+normative_outcome(mechaber, Case, kelipah_required_even_edible_salt, claim_yd_91_7_hot_roast_into_salted_food_kelipah) :-
+  legal_category(Case, hot_roasted),
+  legal_category(Case, fell_into_salted_food),
+  legal_category(Case, edible_due_to_salt).
+
+normative_outcome(mechaber, Case, entirely_forbidden_due_to_cracks, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden) :-
+  legal_category(Case, hot_roasted),
+  legal_category(Case, fell_into_salted_food),
+  legal_category(Case, cracked).
+
+normative_outcome(mechaber, Case, entirely_forbidden_due_to_spices, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden) :-
+  legal_category(Case, hot_roasted),
+  legal_category(Case, fell_into_salted_food),
+  legal_category(Case, spiced).
+
+normative_outcome(rema, Case, baked_same_law_requires_kelipah, claim_yd_91_7_rema_baked_cooked_extension) :-
+  legal_category(Case, baked),
+  legal_category(Case, fell_into_salted_food).
+
+normative_outcome(rema, Case, cooked_same_law_requires_kelipah, claim_yd_91_7_rema_baked_cooked_extension) :-
+  legal_category(Case, cooked),
+  legal_category(Case, fell_into_salted_food).
+
+normative_outcome(rema, Case, cold_kelipah_stringency_without_great_loss, claim_yd_91_7_rema_cold_stringency_without_great_loss) :-
+  legal_category(Case, cold),
+  legal_category(Case, fell_into_salted_food),
+  legal_category(Case, no_great_loss).

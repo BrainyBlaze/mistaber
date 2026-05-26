@@ -1,0 +1,56 @@
+slice_id: smicha86_u02_s91_seif_7
+generated_at: '2026-05-26T01:09:13Z'
+claims:
+  - id: claim_yd_91_7_raw_meat_salt_degree_distinction
+    source_ref: ref_yd_91_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:7"
+    source_span: "Segment 7, distinction between edible and inedible due to salt applies to raw meat"
+    normalized_claim: "The distinction between food that is edible because of its salt and food that is inedible because of its salt applies to raw meat."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as the raw-meat boundary for salting-degree distinctions."
+    rules:
+      - rule_yd_91_7_raw_meat_salt_degree_distinction_applies
+  - id: claim_yd_91_7_hot_roast_into_salted_food_kelipah
+    source_ref: ref_yd_91_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:7"
+    source_span: "Segment 7, hot roasted meat that fell into salted food even if edible due to its salt requires peeling"
+    normalized_claim: "Hot roasted meat that fell into salted food requires peeling even when the salted food remains edible because of its salt."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as a kelipah requirement despite the lower salting degree."
+    rules:
+      - rule_yd_91_7_hot_roast_edible_salt_requires_kelipah
+  - id: claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden
+    source_ref: ref_yd_91_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:7"
+    source_span: "Segment 7, if it has cracks or is spiced and is hot roasted it is entirely forbidden"
+    normalized_claim: "If the hot roasted meat has cracks or is spiced with spices, it is entirely forbidden."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded for cracks and spiced-hot-roast cases."
+    rules:
+      - rule_yd_91_7_hot_roast_cracked_entirely_forbidden
+      - rule_yd_91_7_hot_roast_spiced_entirely_forbidden
+  - id: claim_yd_91_7_rema_baked_cooked_extension
+    source_ref: ref_yd_91_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:7"
+    source_span: "Segment 7 Rema, same applies to baked and cooked"
+    normalized_claim: "Rema extends the same law to baked and cooked foods."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as Rema outcomes for baked and cooked analogues."
+    rules:
+      - rule_yd_91_7_rema_baked_requires_kelipah
+      - rule_yd_91_7_rema_cooked_requires_kelipah
+  - id: claim_yd_91_7_rema_cold_stringency_without_great_loss
+    source_ref: ref_yd_91_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:7"
+    source_span: "Segment 7 Rema, some say even cold follows this law and one should follow this if there is no great loss"
+    normalized_claim: "Rema records an opinion applying the same law even when the foods are cold, and says to follow it when there is no great loss."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded only as a no-great-loss stringency; no positive great-loss leniency is inferred."
+    rules:
+      - rule_yd_91_7_rema_cold_requires_kelipah_without_great_loss
+open_questions: []

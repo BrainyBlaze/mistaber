@@ -1,0 +1,54 @@
+slice_id: smicha86_u02_s91_seif_7
+generated_at: '2026-05-26T01:28:44Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_7/positive.xlog
+    purpose: "Hot roast into edible-salted food requires kelipah; cracked or spiced hot roast is entirely forbidden."
+    source_claims:
+      - claim_yd_91_7_hot_roast_into_salted_food_kelipah
+      - claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden
+    expected_outputs:
+      - "normative_outcome(mechaber, case_hot_roast_into_edible_salted_food, kelipah_required_even_edible_salt, claim_yd_91_7_hot_roast_into_salted_food_kelipah)"
+      - "normative_outcome(mechaber, case_hot_roast_cracked, entirely_forbidden_due_to_cracks, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden)"
+      - "normative_outcome(mechaber, case_hot_roast_spiced, entirely_forbidden_due_to_spices, claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_7/negative.xlog
+    purpose: "Raw meat keeps the salting-degree distinction, and a cold great-loss case does not receive the no-great-loss cold stringency."
+    source_claims:
+      - claim_yd_91_7_raw_meat_salt_degree_distinction
+      - claim_yd_91_7_rema_cold_stringency_without_great_loss
+    expected_outputs:
+      - "normative_outcome(mechaber, case_raw_meat_edible_salt, raw_meat_salt_degree_distinction_applies, claim_yd_91_7_raw_meat_salt_degree_distinction)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_7/boundary.xlog
+    purpose: "Rema extends the law to baked and cooked foods, and applies the cold stringency only in a no-great-loss case."
+    source_claims:
+      - claim_yd_91_7_rema_baked_cooked_extension
+      - claim_yd_91_7_rema_cold_stringency_without_great_loss
+    expected_outputs:
+      - "normative_outcome(rema, case_baked_into_salted_food, baked_same_law_requires_kelipah, claim_yd_91_7_rema_baked_cooked_extension)"
+      - "normative_outcome(rema, case_cooked_into_salted_food, cooked_same_law_requires_kelipah, claim_yd_91_7_rema_baked_cooked_extension)"
+      - "normative_outcome(rema, case_cold_salted_no_great_loss, cold_kelipah_stringency_without_great_loss, claim_yd_91_7_rema_cold_stringency_without_great_loss)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_7/conflict.xlog
+    purpose: "The Rema cold-stringency opinion applies when there is no great loss and is not applied to the great-loss boundary case."
+    source_claims:
+      - claim_yd_91_7_rema_cold_stringency_without_great_loss
+    expected_outputs:
+      - "normative_outcome(rema, case_cold_salted_no_great_loss_conflict, cold_kelipah_stringency_without_great_loss, claim_yd_91_7_rema_cold_stringency_without_great_loss)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_7/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_91_7_raw_meat_salt_degree_distinction
+      - claim_yd_91_7_hot_roast_into_salted_food_kelipah
+      - claim_yd_91_7_hot_roast_cracks_spices_entirely_forbidden
+      - claim_yd_91_7_rema_baked_cooked_extension
+      - claim_yd_91_7_rema_cold_stringency_without_great_loss
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_91_7, _)"
+      - "supports_claim(<rule>, <claim>)"

@@ -1,0 +1,39 @@
+use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_7.
+
+item(case_raw_meat_edible_salt).
+legal_category(case_raw_meat_edible_salt, raw_meat).
+legal_category(case_raw_meat_edible_salt, edible_due_to_salt).
+
+item(case_cold_salted_great_loss).
+legal_category(case_cold_salted_great_loss, cold).
+legal_category(case_cold_salted_great_loss, fell_into_salted_food).
+legal_category(case_cold_salted_great_loss, great_loss).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_cold_stringency(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_raw_meat_edible_salt, raw_meat_salt_degree_distinction_applies, claim_yd_91_7_raw_meat_salt_degree_distinction).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_cold_stringency(Item, Outcome, Claim) :-
+  actual_normative(rema, Item, Outcome, Claim),
+  Outcome = cold_kelipah_stringency_without_great_loss.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_cold_stringency(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
