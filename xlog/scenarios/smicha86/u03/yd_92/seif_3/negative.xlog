@@ -1,0 +1,33 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_3.
+
+item(case_forbidden_piece_cooked_without_recognition).
+legal_category(case_forbidden_piece_cooked_without_recognition, forbidden_piece_cooked_with_others).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_permission(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_forbidden_piece_cooked_without_recognition, requires_sixty_against_whole_forbidden_piece, claim_yd_92_3_later_cooked_requires_sixty_whole_piece).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_permission(Item, Outcome, Claim) :-
+  actual_normative(mechaber, Item, Outcome, Claim),
+  Outcome = other_pieces_permitted_after_removal.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_permission(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

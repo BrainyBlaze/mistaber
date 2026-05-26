@@ -1,0 +1,53 @@
+slice_id: smicha86_u03_s92_seif_3
+generated_at: '2026-05-26T03:23:04Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_3/positive.xlog
+    purpose: "A piece forbidden by milk makes the whole piece forbidden."
+    source_claims:
+      - claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden
+    expected_outputs:
+      - "normative_outcome(mechaber, case_piece_forbidden_by_milk, whole_piece_forbidden_due_to_milk, claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_3/negative.xlog
+    purpose: "Cooking the forbidden piece with others requires sixty against the whole piece but does not permit other pieces without recognition."
+    source_claims:
+      - claim_yd_92_3_later_cooked_requires_sixty_whole_piece
+    expected_outputs:
+      - "normative_outcome(mechaber, case_forbidden_piece_cooked_without_recognition, requires_sixty_against_whole_forbidden_piece, claim_yd_92_3_later_cooked_requires_sixty_whole_piece)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_3/boundary.xlog
+    purpose: "Recognition and presentable-piece status control whether the other pieces are permitted or all pieces remain forbidden."
+    source_claims:
+      - claim_yd_92_3_later_cooked_requires_sixty_whole_piece
+      - claim_yd_92_3_recognized_piece_removed_others_permitted
+      - claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted
+    expected_outputs:
+      - "normative_outcome(mechaber, case_recognized_forbidden_piece_with_sixty, requires_sixty_against_whole_forbidden_piece, claim_yd_92_3_later_cooked_requires_sixty_whole_piece)"
+      - "normative_outcome(mechaber, case_recognized_forbidden_piece_with_sixty, remove_recognized_forbidden_piece, claim_yd_92_3_recognized_piece_removed_others_permitted)"
+      - "normative_outcome(mechaber, case_recognized_forbidden_piece_with_sixty, other_pieces_permitted_after_removal, claim_yd_92_3_recognized_piece_removed_others_permitted)"
+      - "normative_outcome(mechaber, case_unrecognized_presentable_forbidden_piece, requires_sixty_against_whole_forbidden_piece, claim_yd_92_3_later_cooked_requires_sixty_whole_piece)"
+      - "normative_outcome(mechaber, case_unrecognized_presentable_forbidden_piece, sauce_permitted_when_forbidden_piece_unrecognized, claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted)"
+      - "normative_outcome(mechaber, case_unrecognized_presentable_forbidden_piece, all_pieces_forbidden_when_unrecognized_presentable, claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_3/conflict.xlog
+    purpose: "This slice has no encoded authority dispute; the scenario fails if an unsupported conflict fact appears."
+    source_claims:
+      - claim_yd_92_3_recognized_piece_removed_others_permitted
+      - claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted
+    expected_outputs: []
+  - id: provenance
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_3/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden
+      - claim_yd_92_3_later_cooked_requires_sixty_whole_piece
+      - claim_yd_92_3_recognized_piece_removed_others_permitted
+      - claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_92_3, _)"
+      - "supports_claim(<rule>, <claim>)"

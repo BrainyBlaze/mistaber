@@ -1,0 +1,46 @@
+slice_id: smicha86_u03_s92_seif_3
+generated_at: '2026-05-26T03:03:49Z'
+claims:
+  - id: claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden
+    source_ref: ref_yd_92_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:3"
+    source_span: "Segment 3, piece forbidden due to milk"
+    normalized_claim: "When the piece becomes forbidden due to milk, the whole piece becomes forbidden."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded in the Mechaber world as the whole affected piece becoming forbidden."
+    rules:
+      - rule_yd_92_3_whole_piece_becomes_forbidden
+  - id: claim_yd_92_3_later_cooked_requires_sixty_whole_piece
+    source_ref: ref_yd_92_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:3"
+    source_span: "Segment 3, cooked later with other pieces"
+    normalized_claim: "If the forbidden piece is cooked with other pieces, sixty is required against the whole forbidden piece."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded as a sixty-against-whole-piece requirement, reusing the existing chaticha-na'aseit-neveilah pattern."
+    rules:
+      - rule_yd_92_3_requires_sixty_against_whole_piece
+  - id: claim_yd_92_3_recognized_piece_removed_others_permitted
+    source_ref: ref_yd_92_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:3"
+    source_span: "Segment 3, recognized forbidden piece"
+    normalized_claim: "If the forbidden piece is recognized, it is thrown out and the other pieces are permitted."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as removing the recognized forbidden piece and permitting the other pieces."
+    rules:
+      - rule_yd_92_3_recognized_remove_piece
+      - rule_yd_92_3_recognized_others_permitted
+  - id: claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted
+    source_ref: ref_yd_92_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:3"
+    source_span: "Segment 3, unrecognized presentable forbidden piece"
+    normalized_claim: "If the forbidden piece is not recognized and is presentable, the sauce is permitted and all pieces are forbidden."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded for the unrecognized ra'uyah lehitchabed boundary."
+    rules:
+      - rule_yd_92_3_unrecognized_sauce_permitted
+      - rule_yd_92_3_unrecognized_pieces_forbidden_if_presentable
+open_questions: []

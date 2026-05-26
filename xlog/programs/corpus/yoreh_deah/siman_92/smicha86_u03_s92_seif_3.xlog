@@ -1,0 +1,84 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_92_3, "Shulchan Arukh, Yoreh De'ah 92:3").
+
+source_claim(claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden, ref_yd_92_3, "When the piece becomes forbidden due to milk, the whole piece becomes forbidden.").
+source_claim(claim_yd_92_3_later_cooked_requires_sixty_whole_piece, ref_yd_92_3, "If the forbidden piece is cooked with other pieces, sixty is required against the whole forbidden piece.").
+source_claim(claim_yd_92_3_recognized_piece_removed_others_permitted, ref_yd_92_3, "If the forbidden piece is recognized, it is thrown out and the other pieces are permitted.").
+source_claim(claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted, ref_yd_92_3, "If the forbidden piece is not recognized and is presentable, the sauce is permitted and all pieces are forbidden.").
+
+supports_claim(rule_yd_92_3_whole_piece_becomes_forbidden, claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden).
+supports_claim(rule_yd_92_3_requires_sixty_against_whole_piece, claim_yd_92_3_later_cooked_requires_sixty_whole_piece).
+supports_claim(rule_yd_92_3_recognized_remove_piece, claim_yd_92_3_recognized_piece_removed_others_permitted).
+supports_claim(rule_yd_92_3_recognized_others_permitted, claim_yd_92_3_recognized_piece_removed_others_permitted).
+supports_claim(rule_yd_92_3_unrecognized_sauce_permitted, claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted).
+supports_claim(rule_yd_92_3_unrecognized_pieces_forbidden_if_presentable, claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden).
+holds_in(mechaber, mechaber, claim_yd_92_3_later_cooked_requires_sixty_whole_piece).
+holds_in(mechaber, mechaber, claim_yd_92_3_recognized_piece_removed_others_permitted).
+holds_in(mechaber, mechaber, claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted).
+
+condition(claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden, piece_forbidden_by_milk).
+condition(claim_yd_92_3_later_cooked_requires_sixty_whole_piece, forbidden_piece_cooked_with_others).
+condition(claim_yd_92_3_later_cooked_requires_sixty_whole_piece, requires_sixty_against_whole_piece).
+condition(claim_yd_92_3_recognized_piece_removed_others_permitted, forbidden_piece_recognized).
+condition(claim_yd_92_3_recognized_piece_removed_others_permitted, sixty_against_whole_forbidden_piece).
+condition(claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted, forbidden_piece_unrecognized).
+condition(claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted, forbidden_piece_presentable).
+condition(claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted, sauce_or_liquid_present).
+
+normative_outcome(mechaber, Case, whole_piece_forbidden_due_to_milk, claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden) :-
+  legal_category(Case, piece_forbidden_by_milk).
+
+normative_outcome(mechaber, Case, requires_sixty_against_whole_forbidden_piece, claim_yd_92_3_later_cooked_requires_sixty_whole_piece) :-
+  legal_category(Case, forbidden_piece_cooked_with_others).
+
+normative_outcome(mechaber, Case, remove_recognized_forbidden_piece, claim_yd_92_3_recognized_piece_removed_others_permitted) :-
+  legal_category(Case, forbidden_piece_cooked_with_others),
+  legal_category(Case, forbidden_piece_recognized).
+
+normative_outcome(mechaber, Case, other_pieces_permitted_after_removal, claim_yd_92_3_recognized_piece_removed_others_permitted) :-
+  legal_category(Case, forbidden_piece_cooked_with_others),
+  legal_category(Case, forbidden_piece_recognized),
+  legal_category(Case, sixty_against_whole_forbidden_piece).
+
+normative_outcome(mechaber, Case, sauce_permitted_when_forbidden_piece_unrecognized, claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted) :-
+  legal_category(Case, forbidden_piece_cooked_with_others),
+  legal_category(Case, forbidden_piece_unrecognized),
+  legal_category(Case, forbidden_piece_presentable),
+  legal_category(Case, sauce_or_liquid_present).
+
+normative_outcome(mechaber, Case, all_pieces_forbidden_when_unrecognized_presentable, claim_yd_92_3_unrecognized_presentable_piece_forbids_all_pieces_sauce_permitted) :-
+  legal_category(Case, forbidden_piece_cooked_with_others),
+  legal_category(Case, forbidden_piece_unrecognized),
+  legal_category(Case, forbidden_piece_presentable).

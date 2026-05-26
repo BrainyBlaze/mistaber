@@ -1,0 +1,160 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u02/yd_105/seif_12/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 21,
+    "cache_hits": 0,
+    "cache_misses": 21
+  },
+  "ast": {
+    "rules": 11,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 12
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:608f1491b2521db5",
+      "head": "item(case_lchatchila_salt_in_forbidden_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "608f1491b2521db5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:19cf37baab99d85d",
+      "head": "legal_category(case_lchatchila_salt_in_forbidden_vessel, heter_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "19cf37baab99d85d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:bc5467942ce85d72",
+      "head": "legal_category(case_lchatchila_salt_in_forbidden_vessel, salted_in_forbidden_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "bc5467942ce85d72",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:af1e0853e3aea820",
+      "head": "legal_category(case_lchatchila_salt_in_forbidden_vessel, vessel_absorbed_issur)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "af1e0853e3aea820",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:35de74ac875d1201",
+      "head": "legal_category(case_lchatchila_salt_in_forbidden_vessel, lchatchila)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "35de74ac875d1201",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:2cd18095d417a386",
+      "head": "expected_normative(rema, case_lchatchila_salt_in_forbidden_vessel, salting_does_not_extract_vessel_absorption, claim_yd_105_12_bedieved_salted_heter_in_issur_vessel_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "2cd18095d417a386",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:1a228fa58df916c0",
+      "head": "expected_normative(rema, case_lchatchila_salt_in_forbidden_vessel, prohibited_lchatchila, claim_yd_105_12_lchatchila_forbidden_vessel_salting_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "1a228fa58df916c0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:03f2a30c7c1cea5e",
+      "head": "unexpected_bedieved_permission(Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "03f2a30c7c1cea5e",
+      "support_relation_ids": ["actual_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]
