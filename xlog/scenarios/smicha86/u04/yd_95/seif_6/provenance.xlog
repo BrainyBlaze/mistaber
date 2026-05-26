@@ -1,0 +1,42 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_6.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+
+expected_claim(claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted).
+expected_claim(claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs).
+expected_claim(claim_yd_95_6_rema_caution_limited_to_unnecessary_cases).
+
+expected_support(rule_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted, claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted).
+expected_support(rule_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs, claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs).
+expected_support(rule_yd_95_6_rema_needed_case_no_unnecessary_caution, claim_yd_95_6_rema_caution_limited_to_unnecessary_cases).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_95_6, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_claim(Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).

@@ -1,0 +1,52 @@
+slice_id: smicha86_u04_s95_seif_6
+generated_at: '2026-05-26T14:22:19Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_6/positive.xlog
+    purpose: "Meat and milk jugs may be placed adjacent in a box."
+    source_claims:
+      - claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted
+    expected_outputs:
+      - "normative_outcome(mechaber, case_meat_jug_next_to_milk_jug_in_box, may_place_meat_jug_next_to_milk_jug_in_box, claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_6/negative.xlog
+    purpose: "Unnecessary initial placement emits Rema's lchatchila caution alongside Mechaber's base permission."
+    source_claims:
+      - claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted
+      - claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs
+    expected_outputs:
+      - "normative_outcome(rema, case_unnecessary_lchatchila_meat_milk_jugs_in_box, should_avoid_meat_milk_jugs_together_lchatchila_when_unnecessary, claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs)"
+      - "normative_outcome(mechaber, case_unnecessary_lchatchila_meat_milk_jugs_in_box, may_place_meat_jug_next_to_milk_jug_in_box, claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_6/boundary.xlog
+    purpose: "Needed storage is outside the unnecessary-case caution while retaining Mechaber's base permission."
+    source_claims:
+      - claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted
+      - claim_yd_95_6_rema_caution_limited_to_unnecessary_cases
+    expected_outputs:
+      - "normative_outcome(rema, case_needed_lchatchila_meat_milk_jugs_in_box, no_unnecessary_case_caution_when_storage_is_needed, claim_yd_95_6_rema_caution_limited_to_unnecessary_cases)"
+      - "normative_outcome(mechaber, case_needed_lchatchila_meat_milk_jugs_in_box, may_place_meat_jug_next_to_milk_jug_in_box, claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_6/conflict.xlog
+    purpose: "Mechaber's permission and Rema's unnecessary-case initial caution are represented as a lchatchila stringency."
+    source_claims:
+      - claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted
+      - claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs
+    expected_outputs:
+      - "normative_outcome(mechaber, case_lchatchila_meat_milk_jugs_box_authority_stringency, may_place_meat_jug_next_to_milk_jug_in_box, claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted)"
+      - "normative_outcome(rema, case_lchatchila_meat_milk_jugs_box_authority_stringency, should_avoid_meat_milk_jugs_together_lchatchila_when_unnecessary, claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs)"
+      - "conflict(claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted, claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs, lchatchila_caution_stringency)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_6/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted
+      - claim_yd_95_6_rema_lchatchila_stringency_for_meat_milk_jugs
+      - claim_yd_95_6_rema_caution_limited_to_unnecessary_cases
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_95_6, _)"
+      - "supports_claim(<rule>, <claim>)"

@@ -1,0 +1,30 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_6.
+
+item(case_meat_jug_next_to_milk_jug_in_box).
+legal_category(case_meat_jug_next_to_milk_jug_in_box, box_storage).
+legal_category(case_meat_jug_next_to_milk_jug_in_box, meat_jug).
+legal_category(case_meat_jug_next_to_milk_jug_in_box, milk_jug).
+legal_category(case_meat_jug_next_to_milk_jug_in_box, adjacent_vessels).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_meat_jug_next_to_milk_jug_in_box, may_place_meat_jug_next_to_milk_jug_in_box, claim_yd_95_6_mechaber_meat_jug_next_to_milk_jug_in_box_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
