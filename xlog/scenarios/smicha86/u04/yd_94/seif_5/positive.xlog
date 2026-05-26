@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5.
+
+item(case_new_pot_two_ben_yomo_spoons_no_sixty).
+legal_category(case_new_pot_two_ben_yomo_spoons_no_sixty, new_pot).
+legal_category(case_new_pot_two_ben_yomo_spoons_no_sixty, water_cooked_twice).
+legal_category(case_new_pot_two_ben_yomo_spoons_no_sixty, dairy_spoon_inserted_first).
+legal_category(case_new_pot_two_ben_yomo_spoons_no_sixty, meat_spoon_inserted_second).
+legal_category(case_new_pot_two_ben_yomo_spoons_no_sixty, both_spoons_ben_yomo).
+legal_category(case_new_pot_two_ben_yomo_spoons_no_sixty, lacks_sixty_each_time).
+legal_category(case_new_pot_two_ben_yomo_spoons_no_sixty, never_previously_used_for_cooking).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_outcome(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_new_pot_two_ben_yomo_spoons_no_sixty, pot_forbidden_for_meat_or_milk_after_two_ben_yomo_spoons_without_sixty, claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted).
+expected_normative(mechaber, case_new_pot_two_ben_yomo_spoons_no_sixty, other_foods_permitted_in_new_pot, claim_yd_94_5_new_pot_other_foods_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = everything_permitted_by_law_in_one_ben_yomo_or_sixty_case.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_outcome(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,122 @@
+slice_id: smicha86_u04_s94_seif_5
+generated_at: '2026-05-26T09:55:20Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_3.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_4.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_93/smicha86_u03_s93_seif_1.xlog
+    - xlog/scenarios/smicha86/u04/yd_94/seif_4/*.xlog
+  rule_subgraph:
+    - xlog/evidence/smicha86/u04/yd_94/seif_3/explain/*.json
+    - xlog/evidence/smicha86/u04/yd_94/seif_4/explain/*.json
+  explanations:
+    - xlog/evidence/smicha86/u04/yd_94/seif_3/explain/*.json
+    - xlog/evidence/smicha86/u04/yd_94/seif_4/explain/*.json
+predicate_decisions:
+  - intent_id: intent_source_provenance
+    intent: "Identify the Sefaria source reference and normalized source claims for YD 94:5."
+    proposed_name: source_provenance
+    proposed_arity: mixed
+    selected_canonical: source_ref, source_claim, supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5.xlog
+      - xlog/scenarios/smicha86/u04/yd_94/seif_5/provenance.xlog
+    review_required: false
+  - intent_id: intent_authority_world
+    intent: "Represent Mechaber and Rema authority contexts for the new-pot, nat-bar-nat, and custom-stringency outcomes."
+    proposed_name: authority_context
+    proposed_arity: mixed
+    selected_canonical: authority, world, holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.93
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5.xlog
+    review_required: false
+  - intent_id: intent_case_classification
+    intent: "Classify new pot, repeated water cooking, dairy/meat spoon sequence, ben-yomo status, no-sixty, nat-bar-nat, and custom contexts."
+    proposed_name: case_category
+    proposed_arity: 2
+    selected_canonical: legal_category
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.94
+    runner_up_delta: 0.10
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5.xlog
+      - xlog/scenarios/smicha86/u04/yd_94/seif_5/*.xlog
+    review_required: false
+  - intent_id: intent_normative_outcome
+    intent: "Emit meat-or-milk restriction, other-food permission, bedieved nat-bar-nat permission, legal baseline permission, and custom stringency outcomes with source support."
+    proposed_name: legal_result
+    proposed_arity: 4
+    selected_canonical: normative_outcome
+    selected_arity: 4
+    decision: auto_reuse
+    score: 0.95
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5.xlog
+      - xlog/scenarios/smicha86/u04/yd_94/seif_5/*.xlog
+    review_required: false
+  - intent_id: intent_condition_conflict
+    intent: "Record source conditions and verify that the custom stringency is modeled as a boundary, not an authority conflict."
+    proposed_name: law_condition
+    proposed_arity: mixed
+    selected_canonical: condition, conflict
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.91
+    runner_up_delta: 0.12
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5.xlog
+      - xlog/scenarios/smicha86/u04/yd_94/seif_5/conflict.xlog
+    review_required: false
+new_public_predicate_proposals: []
+private_helpers:
+  - name: expected_normative
+    arity: 4
+    scope: scenario_local
+  - name: actual_normative
+    arity: 4
+    scope: scenario_local
+  - name: missing_expected
+    arity: 4
+    scope: scenario_local
+  - name: unexpected_normative
+    arity: 4
+    scope: scenario_local
+  - name: forbidden_outcome
+    arity: 3
+    scope: scenario_local
+  - name: actual_conflict
+    arity: 3
+    scope: scenario_local
+  - name: unexpected_conflict
+    arity: 3
+    scope: scenario_local
+  - name: expected_claim
+    arity: 1
+    scope: scenario_local
+  - name: actual_claim
+    arity: 1
+    scope: scenario_local
+  - name: expected_support
+    arity: 2
+    scope: scenario_local
+notes:
+  - "No public predicate was introduced; nat-bar-nat, custom, and utensil-status terms remain outcome symbols and legal_category/2 facts."

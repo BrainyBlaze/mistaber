@@ -1,0 +1,186 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u03/yd_92/seif_4/conflict.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 26,
+    "cache_hits": 0,
+    "cache_misses": 26
+  },
+  "ast": {
+    "rules": 13,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 16
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:be1e0b18a6a7b17e",
+      "head": "item(case_other_issur_attached_scope_dispute)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "be1e0b18a6a7b17e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:78b7aee386bf6494",
+      "head": "legal_category(case_other_issur_attached_scope_dispute, rema_custom)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "78b7aee386bf6494",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:c9b2c033b7d18e8b",
+      "head": "legal_category(case_other_issur_attached_scope_dispute, other_prohibition)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "c9b2c033b7d18e8b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:d6bd81d40bc2ce35",
+      "head": "legal_category(case_other_issur_attached_scope_dispute, forbidden_attached_to_permitted_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "d6bd81d40bc2ce35",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:d167d700b367a805",
+      "head": "expected_normative(mechaber, case_other_issur_attached_scope_dispute, no_chann_for_other_prohibitions, claim_yd_92_4_mechaber_chann_only_meat_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "d167d700b367a805",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:3fe45e3894676c7b",
+      "head": "expected_normative(rema, case_other_issur_attached_scope_dispute, chann_applies_to_all_prohibitions_by_custom, claim_yd_92_4_rema_custom_chann_all_prohibitions)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "3fe45e3894676c7b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:d194281847b89b74",
+      "head": "expected_normative(rema, case_other_issur_attached_scope_dispute, whole_piece_becomes_neveilah_rema_attached, claim_yd_92_4_rema_chann_attached_or_outside_sauce)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "d194281847b89b74",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:f20b5f84b151ff93",
+      "head": "expected_conflict(claim_yd_92_4_mechaber_chann_only_meat_milk, claim_yd_92_4_rema_custom_chann_all_prohibitions, chann_scope_authority_dispute)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "f20b5f84b151ff93",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:5107197e0f741a27",
+      "head": "actual_conflict(ClaimA, ClaimB, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "5107197e0f741a27",
+      "support_relation_ids": ["conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:6487b60544d59608",
+      "head": "missing_conflict(ClaimA, ClaimB, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "6487b60544d59608",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:conflict(ClaimA, ClaimB, Reason)",
+      "query": "conflict(ClaimA, ClaimB, Reason)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

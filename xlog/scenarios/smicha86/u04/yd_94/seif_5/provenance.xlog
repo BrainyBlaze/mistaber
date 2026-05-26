@@ -1,0 +1,57 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted).
+expected_claim(claim_yd_94_5_new_pot_other_foods_permitted).
+expected_claim(claim_yd_94_5_rema_bedieved_meat_or_milk_permitted_nat_bar_nat).
+expected_claim(claim_yd_94_5_rema_one_ben_yomo_or_sixty_everything_permitted).
+expected_claim(claim_yd_94_5_rema_custom_food_follows_ben_yomo_utensil).
+expected_claim(claim_yd_94_5_rema_custom_non_ben_yomo_utensil_forbidden).
+expected_claim(claim_yd_94_5_rema_custom_only_stringency_law_permits_all).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_94_5, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_94_5_new_pot_forbidden_for_meat_or_milk, claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted).
+expected_support(rule_yd_94_5_new_pot_other_foods_permitted, claim_yd_94_5_new_pot_other_foods_permitted).
+expected_support(rule_yd_94_5_bedieved_meat_or_milk_permitted_nat_bar_nat, claim_yd_94_5_rema_bedieved_meat_or_milk_permitted_nat_bar_nat).
+expected_support(rule_yd_94_5_one_ben_yomo_case_everything_permitted, claim_yd_94_5_rema_one_ben_yomo_or_sixty_everything_permitted).
+expected_support(rule_yd_94_5_sixty_case_everything_permitted, claim_yd_94_5_rema_one_ben_yomo_or_sixty_everything_permitted).
+expected_support(rule_yd_94_5_custom_food_follows_ben_yomo_utensil, claim_yd_94_5_rema_custom_food_follows_ben_yomo_utensil).
+expected_support(rule_yd_94_5_custom_non_ben_yomo_utensil_forbidden, claim_yd_94_5_rema_custom_non_ben_yomo_utensil_forbidden).
+expected_support(rule_yd_94_5_custom_stringency_only, claim_yd_94_5_rema_custom_only_stringency_law_permits_all).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_94_5, Text).
+?- supports_claim(Rule, Claim).

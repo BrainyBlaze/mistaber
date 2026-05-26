@@ -1,0 +1,63 @@
+slice_id: smicha86_u04_s94_seif_5
+generated_at: '2026-05-26T10:09:26Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_5/positive.xlog
+    purpose: "A new pot with dairy then meat ben-yomo spoons and no sixty becomes forbidden for meat or milk while other foods remain permitted."
+    source_claims:
+      - claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted
+      - claim_yd_94_5_new_pot_other_foods_permitted
+    expected_outputs:
+      - "normative_outcome(mechaber, case_new_pot_two_ben_yomo_spoons_no_sixty, pot_forbidden_for_meat_or_milk_after_two_ben_yomo_spoons_without_sixty, claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted)"
+      - "normative_outcome(mechaber, case_new_pot_two_ben_yomo_spoons_no_sixty, other_foods_permitted_in_new_pot, claim_yd_94_5_new_pot_other_foods_permitted)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_5/negative.xlog
+    purpose: "A new pot with only one spoon insertion does not emit the two-spoon restriction or other-food permission rows."
+    source_claims:
+      - claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted
+      - claim_yd_94_5_new_pot_other_foods_permitted
+    expected_outputs:
+      - "no normative_outcome rows for the one-spoon case"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_5/boundary.xlog
+    purpose: "Rema permits bedieved meat or milk through nat-bar-nat and records the one-ben-yomo custom stringency as a stringency over a legally permitted baseline."
+    source_claims:
+      - claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted
+      - claim_yd_94_5_new_pot_other_foods_permitted
+      - claim_yd_94_5_rema_bedieved_meat_or_milk_permitted_nat_bar_nat
+      - claim_yd_94_5_rema_one_ben_yomo_or_sixty_everything_permitted
+      - claim_yd_94_5_rema_custom_food_follows_ben_yomo_utensil
+      - claim_yd_94_5_rema_custom_non_ben_yomo_utensil_forbidden
+      - claim_yd_94_5_rema_custom_only_stringency_law_permits_all
+    expected_outputs:
+      - "normative_outcome(rema, case_bedieved_meat_or_milk_cooked, meat_or_milk_cooked_bedieved_permitted_nat_bar_nat, claim_yd_94_5_rema_bedieved_meat_or_milk_permitted_nat_bar_nat)"
+      - "normative_outcome(rema, case_one_ben_yomo_custom_stringency, everything_permitted_by_law_in_one_ben_yomo_or_sixty_case, claim_yd_94_5_rema_one_ben_yomo_or_sixty_everything_permitted)"
+      - "normative_outcome(rema, case_one_ben_yomo_custom_stringency, food_follows_ben_yomo_utensil_by_custom, claim_yd_94_5_rema_custom_food_follows_ben_yomo_utensil)"
+      - "normative_outcome(rema, case_one_ben_yomo_custom_stringency, non_ben_yomo_utensil_forbidden_by_custom, claim_yd_94_5_rema_custom_non_ben_yomo_utensil_forbidden)"
+      - "normative_outcome(rema, case_one_ben_yomo_custom_stringency, custom_stringency_only_law_permits_all, claim_yd_94_5_rema_custom_only_stringency_law_permits_all)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_5/conflict.xlog
+    purpose: "YD 94:5 custom stringency is modeled as a boundary, not an authority conflict; any conflict row fails the scenario."
+    source_claims:
+      - claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted
+      - claim_yd_94_5_rema_custom_only_stringency_law_permits_all
+    expected_outputs:
+      - "no conflict rows"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_5/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted
+      - claim_yd_94_5_new_pot_other_foods_permitted
+      - claim_yd_94_5_rema_bedieved_meat_or_milk_permitted_nat_bar_nat
+      - claim_yd_94_5_rema_one_ben_yomo_or_sixty_everything_permitted
+      - claim_yd_94_5_rema_custom_food_follows_ben_yomo_utensil
+      - claim_yd_94_5_rema_custom_non_ben_yomo_utensil_forbidden
+      - claim_yd_94_5_rema_custom_only_stringency_law_permits_all
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_94_5, _)"
+      - "supports_claim(<rule>, <claim>)"

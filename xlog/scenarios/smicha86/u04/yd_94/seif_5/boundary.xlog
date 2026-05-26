@@ -1,0 +1,56 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_5.
+
+item(case_bedieved_meat_or_milk_cooked).
+item(case_one_ben_yomo_custom_stringency).
+
+legal_category(case_bedieved_meat_or_milk_cooked, new_pot).
+legal_category(case_bedieved_meat_or_milk_cooked, water_cooked_twice).
+legal_category(case_bedieved_meat_or_milk_cooked, dairy_spoon_inserted_first).
+legal_category(case_bedieved_meat_or_milk_cooked, meat_spoon_inserted_second).
+legal_category(case_bedieved_meat_or_milk_cooked, both_spoons_ben_yomo).
+legal_category(case_bedieved_meat_or_milk_cooked, lacks_sixty_each_time).
+legal_category(case_bedieved_meat_or_milk_cooked, never_previously_used_for_cooking).
+legal_category(case_bedieved_meat_or_milk_cooked, bedieved_meat_or_milk_cooked_in_pot).
+legal_category(case_bedieved_meat_or_milk_cooked, nat_bar_nat_context).
+
+legal_category(case_one_ben_yomo_custom_stringency, vegetables_or_water_cooked).
+legal_category(case_one_ben_yomo_custom_stringency, spoon_ben_yomo).
+legal_category(case_one_ben_yomo_custom_stringency, pot_not_ben_yomo).
+legal_category(case_one_ben_yomo_custom_stringency, custom_stringency_context).
+legal_category(case_one_ben_yomo_custom_stringency, legal_baseline_permitted_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_outcome(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_bedieved_meat_or_milk_cooked, pot_forbidden_for_meat_or_milk_after_two_ben_yomo_spoons_without_sixty, claim_yd_94_5_new_pot_two_ben_yomo_spoons_without_sixty_restricted).
+expected_normative(mechaber, case_bedieved_meat_or_milk_cooked, other_foods_permitted_in_new_pot, claim_yd_94_5_new_pot_other_foods_permitted).
+expected_normative(rema, case_bedieved_meat_or_milk_cooked, meat_or_milk_cooked_bedieved_permitted_nat_bar_nat, claim_yd_94_5_rema_bedieved_meat_or_milk_permitted_nat_bar_nat).
+expected_normative(rema, case_one_ben_yomo_custom_stringency, everything_permitted_by_law_in_one_ben_yomo_or_sixty_case, claim_yd_94_5_rema_one_ben_yomo_or_sixty_everything_permitted).
+expected_normative(rema, case_one_ben_yomo_custom_stringency, food_follows_ben_yomo_utensil_by_custom, claim_yd_94_5_rema_custom_food_follows_ben_yomo_utensil).
+expected_normative(rema, case_one_ben_yomo_custom_stringency, non_ben_yomo_utensil_forbidden_by_custom, claim_yd_94_5_rema_custom_non_ben_yomo_utensil_forbidden).
+expected_normative(rema, case_one_ben_yomo_custom_stringency, custom_stringency_only_law_permits_all, claim_yd_94_5_rema_custom_only_stringency_law_permits_all).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Item = case_bedieved_meat_or_milk_cooked,
+  Outcome = everything_permitted_by_law_in_one_ben_yomo_or_sixty_case.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_outcome(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
