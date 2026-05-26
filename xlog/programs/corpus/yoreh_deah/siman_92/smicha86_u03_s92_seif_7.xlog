@@ -1,0 +1,145 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_92_7, "Shulchan Arukh, Yoreh De'ah 92:7").
+
+source_claim(claim_yd_92_7_pressing_need_sixty_leniency, ref_yd_92_7, "In pressing circumstances, such as erev Shabbat, some permit a case with sixty even when the drop is not opposite the sauce and not on the fire side.").
+source_claim(claim_yd_92_7_rema_pressing_need_custom, ref_yd_92_7, "Rema records that the custom follows the pressing-need leniency.").
+source_claim(claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted, ref_yd_92_7, "When hot milk or another hot forbidden liquid spills on the ground and a hot pot is placed on it, if the spill is not near the fire it is only a second vessel; the pot is forbidden because it absorbs somewhat, but the food inside is permitted because the lower item prevails.").
+source_claim(claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel, ref_yd_92_7, "A stream from a boiling pot that is interrupted before reaching a cold pot is also treated like a second vessel.").
+source_claim(claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah, ref_yd_92_7, "If the stream is not interrupted, it is like pouring; the cold pot is forbidden if the stream touching it is yad soledet, while the food inside remains permitted because pouring forbids only a kelipah.").
+source_claim(claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails, ref_yd_92_7, "If the receiving pot is hot and a first vessel, especially near the fire, everything is forbidden even when the incoming stream is cold because the lower item prevails.").
+source_claim(claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling, ref_yd_92_7, "A drop that falls on a pot lid is treated like a drop falling on the pot opposite the sauce, provided the pot has begun boiling so steam reaches the lid and returns to the sauce.").
+
+supports_claim(rule_yd_92_7_pressing_need_sixty_permits, claim_yd_92_7_pressing_need_sixty_leniency).
+supports_claim(rule_yd_92_7_rema_pressing_need_custom, claim_yd_92_7_rema_pressing_need_custom).
+supports_claim(rule_yd_92_7_floor_spill_not_near_fire_second_vessel, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted).
+supports_claim(rule_yd_92_7_floor_spill_pot_forbidden_absorbs_some, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted).
+supports_claim(rule_yd_92_7_floor_spill_food_permitted_lower_prevails, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted).
+supports_claim(rule_yd_92_7_interrupted_stream_second_vessel, claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel).
+supports_claim(rule_yd_92_7_uninterrupted_stream_irui, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah).
+supports_claim(rule_yd_92_7_uninterrupted_stream_cold_pot_forbidden_yad_soledet, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah).
+supports_claim(rule_yd_92_7_uninterrupted_stream_food_permitted_kelipah_only, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah).
+supports_claim(rule_yd_92_7_hot_receiving_pot_lower_prevails, claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails).
+supports_claim(rule_yd_92_7_hot_receiving_pot_all_forbidden, claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails).
+supports_claim(rule_yd_92_7_lid_drop_like_opposite_sauce, claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling).
+supports_claim(rule_yd_92_7_boiling_steam_returns_to_sauce, claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_92_7_pressing_need_sixty_leniency).
+holds_in(rema, rema, claim_yd_92_7_rema_pressing_need_custom).
+holds_in(rema, rema, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted).
+holds_in(rema, rema, claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel).
+holds_in(rema, rema, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah).
+holds_in(rema, rema, claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails).
+holds_in(rema, rema, claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling).
+
+condition(claim_yd_92_7_pressing_need_sixty_leniency, milk_drop_on_outer_meat_pot).
+condition(claim_yd_92_7_pressing_need_sixty_leniency, pressing_need).
+condition(claim_yd_92_7_pressing_need_sixty_leniency, erev_shabbat).
+condition(claim_yd_92_7_pressing_need_sixty_leniency, not_opposite_sauce_level).
+condition(claim_yd_92_7_pressing_need_sixty_leniency, wall_side_away_from_fire).
+condition(claim_yd_92_7_pressing_need_sixty_leniency, pot_contents_sixty_against_drop).
+condition(claim_yd_92_7_rema_pressing_need_custom, pressing_need).
+condition(claim_yd_92_7_rema_pressing_need_custom, pot_contents_sixty_against_drop).
+condition(claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted, hot_forbidden_liquid_spilled_on_floor).
+condition(claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted, hot_pot_placed_on_spill).
+condition(claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted, spill_not_near_fire).
+condition(claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel, stream_from_boiling_pot_to_cold_pot).
+condition(claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel, stream_interrupted_before_cold_pot).
+condition(claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah, stream_from_boiling_pot_to_cold_pot).
+condition(claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah, stream_uninterrupted_to_cold_pot).
+condition(claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah, stream_yad_soledet).
+condition(claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails, stream_reaches_hot_pot).
+condition(claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails, receiving_pot_hot).
+condition(claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails, receiving_pot_first_vessel).
+condition(claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails, incoming_stream_cold).
+condition(claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling, milk_drop_on_pot_lid).
+condition(claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling, pot_started_boiling).
+condition(claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling, steam_returns_to_sauce).
+
+normative_outcome(mechaber, Case, permitted_in_pressing_need_with_sixty, claim_yd_92_7_pressing_need_sixty_leniency) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, pressing_need),
+  legal_category(Case, not_opposite_sauce_level),
+  legal_category(Case, wall_side_away_from_fire),
+  legal_category(Case, pot_contents_sixty_against_drop).
+
+normative_outcome(rema, Case, accepted_custom_pressing_need_leniency, claim_yd_92_7_rema_pressing_need_custom) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, pressing_need),
+  legal_category(Case, not_opposite_sauce_level),
+  legal_category(Case, wall_side_away_from_fire),
+  legal_category(Case, pot_contents_sixty_against_drop).
+
+normative_outcome(rema, Case, spill_treated_as_second_vessel, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted) :-
+  legal_category(Case, hot_forbidden_liquid_spilled_on_floor),
+  legal_category(Case, hot_pot_placed_on_spill),
+  legal_category(Case, spill_not_near_fire).
+
+normative_outcome(rema, Case, pot_forbidden_absorbs_some, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted) :-
+  legal_category(Case, hot_forbidden_liquid_spilled_on_floor),
+  legal_category(Case, hot_pot_placed_on_spill),
+  legal_category(Case, spill_not_near_fire).
+
+normative_outcome(rema, Case, food_inside_permitted_lower_item_prevails, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted) :-
+  legal_category(Case, hot_forbidden_liquid_spilled_on_floor),
+  legal_category(Case, hot_pot_placed_on_spill),
+  legal_category(Case, spill_not_near_fire).
+
+normative_outcome(rema, Case, stream_treated_as_second_vessel, claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel) :-
+  legal_category(Case, stream_from_boiling_pot_to_cold_pot),
+  legal_category(Case, stream_interrupted_before_cold_pot).
+
+normative_outcome(rema, Case, stream_treated_as_irui, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah) :-
+  legal_category(Case, stream_from_boiling_pot_to_cold_pot),
+  legal_category(Case, stream_uninterrupted_to_cold_pot).
+
+normative_outcome(rema, Case, cold_pot_forbidden_by_irui, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah) :-
+  legal_category(Case, stream_from_boiling_pot_to_cold_pot),
+  legal_category(Case, stream_uninterrupted_to_cold_pot),
+  legal_category(Case, stream_yad_soledet).
+
+normative_outcome(rema, Case, food_inside_permitted_irui_kelipah_only, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah) :-
+  legal_category(Case, stream_from_boiling_pot_to_cold_pot),
+  legal_category(Case, stream_uninterrupted_to_cold_pot),
+  legal_category(Case, stream_yad_soledet).
+
+normative_outcome(rema, Case, everything_forbidden_lower_item_prevails, claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails) :-
+  legal_category(Case, stream_reaches_hot_pot),
+  legal_category(Case, receiving_pot_hot),
+  legal_category(Case, receiving_pot_first_vessel).
+
+normative_outcome(rema, Case, lid_drop_treated_as_opposite_sauce, claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling) :-
+  legal_category(Case, milk_drop_on_pot_lid),
+  legal_category(Case, pot_started_boiling),
+  legal_category(Case, steam_returns_to_sauce).

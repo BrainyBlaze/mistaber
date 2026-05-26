@@ -1,0 +1,33 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_7.
+
+item(case_pressing_need_erev_shabbat_sixty).
+legal_category(case_pressing_need_erev_shabbat_sixty, milk_drop_on_outer_meat_pot).
+legal_category(case_pressing_need_erev_shabbat_sixty, pressing_need).
+legal_category(case_pressing_need_erev_shabbat_sixty, erev_shabbat).
+legal_category(case_pressing_need_erev_shabbat_sixty, not_opposite_sauce_level).
+legal_category(case_pressing_need_erev_shabbat_sixty, wall_side_away_from_fire).
+legal_category(case_pressing_need_erev_shabbat_sixty, pot_contents_sixty_against_drop).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_pressing_need_erev_shabbat_sixty, permitted_in_pressing_need_with_sixty, claim_yd_92_7_pressing_need_sixty_leniency).
+expected_normative(rema, case_pressing_need_erev_shabbat_sixty, accepted_custom_pressing_need_leniency, claim_yd_92_7_rema_pressing_need_custom).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

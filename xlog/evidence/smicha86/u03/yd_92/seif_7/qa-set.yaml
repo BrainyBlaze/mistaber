@@ -1,0 +1,64 @@
+slice_id: smicha86_u03_s92_seif_7
+generated_at: '2026-05-26T05:34:48Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_7/positive.xlog
+    purpose: "Pressing-need leniency with sixty is encoded for a drop not opposite the sauce and away from the fire, with Rema accepting the custom."
+    source_claims:
+      - claim_yd_92_7_pressing_need_sixty_leniency
+      - claim_yd_92_7_rema_pressing_need_custom
+    expected_outputs:
+      - "normative_outcome(mechaber, case_pressing_need_erev_shabbat_sixty, permitted_in_pressing_need_with_sixty, claim_yd_92_7_pressing_need_sixty_leniency)"
+      - "normative_outcome(rema, case_pressing_need_erev_shabbat_sixty, accepted_custom_pressing_need_leniency, claim_yd_92_7_rema_pressing_need_custom)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_7/negative.xlog
+    purpose: "A hot forbidden floor spill away from the fire is second-vessel treatment: the pot is forbidden, the food is permitted, and the all-forbidden hot-first-vessel outcome is rejected."
+    source_claims:
+      - claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted
+    expected_outputs:
+      - "normative_outcome(rema, case_hot_spill_floor_hot_pot, spill_treated_as_second_vessel, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted)"
+      - "normative_outcome(rema, case_hot_spill_floor_hot_pot, pot_forbidden_absorbs_some, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted)"
+      - "normative_outcome(rema, case_hot_spill_floor_hot_pot, food_inside_permitted_lower_item_prevails, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_7/boundary.xlog
+    purpose: "Stream interruption, uninterrupted irui to a cold pot, hot first-vessel receiving pot, and boiling-lid drop boundaries are separated."
+    source_claims:
+      - claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel
+      - claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah
+      - claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails
+      - claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling
+    expected_outputs:
+      - "normative_outcome(rema, case_interrupted_stream_to_cold_pot, stream_treated_as_second_vessel, claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel)"
+      - "normative_outcome(rema, case_uninterrupted_stream_to_cold_pot_yad_soledet, stream_treated_as_irui, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah)"
+      - "normative_outcome(rema, case_uninterrupted_stream_to_cold_pot_yad_soledet, cold_pot_forbidden_by_irui, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah)"
+      - "normative_outcome(rema, case_uninterrupted_stream_to_cold_pot_yad_soledet, food_inside_permitted_irui_kelipah_only, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah)"
+      - "normative_outcome(rema, case_cold_stream_to_hot_first_vessel, everything_forbidden_lower_item_prevails, claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails)"
+      - "normative_outcome(rema, case_drop_on_boiling_lid, lid_drop_treated_as_opposite_sauce, claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_7/conflict.xlog
+    purpose: "No unsupported authority conflict is emitted for this leniency and Rema gloss seif."
+    source_claims:
+      - claim_yd_92_7_pressing_need_sixty_leniency
+      - claim_yd_92_7_rema_pressing_need_custom
+      - claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted
+      - claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails
+    expected_outputs:
+      - "no conflict rows"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u03/yd_92/seif_7/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_92_7_pressing_need_sixty_leniency
+      - claim_yd_92_7_rema_pressing_need_custom
+      - claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted
+      - claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel
+      - claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah
+      - claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails
+      - claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_92_7, _)"
+      - "supports_claim(<rule>, <claim>)"

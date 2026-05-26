@@ -1,0 +1,50 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_7.
+
+item(case_interrupted_stream_to_cold_pot).
+item(case_uninterrupted_stream_to_cold_pot_yad_soledet).
+item(case_cold_stream_to_hot_first_vessel).
+item(case_drop_on_boiling_lid).
+
+legal_category(case_interrupted_stream_to_cold_pot, stream_from_boiling_pot_to_cold_pot).
+legal_category(case_interrupted_stream_to_cold_pot, stream_interrupted_before_cold_pot).
+
+legal_category(case_uninterrupted_stream_to_cold_pot_yad_soledet, stream_from_boiling_pot_to_cold_pot).
+legal_category(case_uninterrupted_stream_to_cold_pot_yad_soledet, stream_uninterrupted_to_cold_pot).
+legal_category(case_uninterrupted_stream_to_cold_pot_yad_soledet, stream_yad_soledet).
+
+legal_category(case_cold_stream_to_hot_first_vessel, stream_reaches_hot_pot).
+legal_category(case_cold_stream_to_hot_first_vessel, receiving_pot_hot).
+legal_category(case_cold_stream_to_hot_first_vessel, receiving_pot_first_vessel).
+legal_category(case_cold_stream_to_hot_first_vessel, incoming_stream_cold).
+
+legal_category(case_drop_on_boiling_lid, milk_drop_on_pot_lid).
+legal_category(case_drop_on_boiling_lid, pot_started_boiling).
+legal_category(case_drop_on_boiling_lid, steam_returns_to_sauce).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_interrupted_stream_to_cold_pot, stream_treated_as_second_vessel, claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel).
+expected_normative(rema, case_uninterrupted_stream_to_cold_pot_yad_soledet, stream_treated_as_irui, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah).
+expected_normative(rema, case_uninterrupted_stream_to_cold_pot_yad_soledet, cold_pot_forbidden_by_irui, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah).
+expected_normative(rema, case_uninterrupted_stream_to_cold_pot_yad_soledet, food_inside_permitted_irui_kelipah_only, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah).
+expected_normative(rema, case_cold_stream_to_hot_first_vessel, everything_forbidden_lower_item_prevails, claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails).
+expected_normative(rema, case_drop_on_boiling_lid, lid_drop_treated_as_opposite_sauce, claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

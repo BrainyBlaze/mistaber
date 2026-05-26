@@ -1,0 +1,62 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_7.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_92_7_pressing_need_sixty_leniency).
+expected_claim(claim_yd_92_7_rema_pressing_need_custom).
+expected_claim(claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted).
+expected_claim(claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel).
+expected_claim(claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah).
+expected_claim(claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails).
+expected_claim(claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_92_7, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_92_7_pressing_need_sixty_permits, claim_yd_92_7_pressing_need_sixty_leniency).
+expected_support(rule_yd_92_7_rema_pressing_need_custom, claim_yd_92_7_rema_pressing_need_custom).
+expected_support(rule_yd_92_7_floor_spill_not_near_fire_second_vessel, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted).
+expected_support(rule_yd_92_7_floor_spill_pot_forbidden_absorbs_some, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted).
+expected_support(rule_yd_92_7_floor_spill_food_permitted_lower_prevails, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted).
+expected_support(rule_yd_92_7_interrupted_stream_second_vessel, claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel).
+expected_support(rule_yd_92_7_uninterrupted_stream_irui, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah).
+expected_support(rule_yd_92_7_uninterrupted_stream_cold_pot_forbidden_yad_soledet, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah).
+expected_support(rule_yd_92_7_uninterrupted_stream_food_permitted_kelipah_only, claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah).
+expected_support(rule_yd_92_7_hot_receiving_pot_lower_prevails, claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails).
+expected_support(rule_yd_92_7_hot_receiving_pot_all_forbidden, claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails).
+expected_support(rule_yd_92_7_lid_drop_like_opposite_sauce, claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling).
+expected_support(rule_yd_92_7_boiling_steam_returns_to_sauce, claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_92_7, Text).
+?- supports_claim(Rule, Claim).

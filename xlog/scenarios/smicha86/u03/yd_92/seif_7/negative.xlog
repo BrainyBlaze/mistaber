@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_7.
+
+item(case_hot_spill_floor_hot_pot).
+legal_category(case_hot_spill_floor_hot_pot, hot_forbidden_liquid_spilled_on_floor).
+legal_category(case_hot_spill_floor_hot_pot, hot_pot_placed_on_spill).
+legal_category(case_hot_spill_floor_hot_pot, spill_not_near_fire).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_all_forbidden(symbol, symbol, symbol).
+
+expected_normative(rema, case_hot_spill_floor_hot_pot, spill_treated_as_second_vessel, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted).
+expected_normative(rema, case_hot_spill_floor_hot_pot, pot_forbidden_absorbs_some, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted).
+expected_normative(rema, case_hot_spill_floor_hot_pot, food_inside_permitted_lower_item_prevails, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_all_forbidden(Item, Outcome, Claim) :-
+  actual_normative(rema, Item, Outcome, Claim),
+  Outcome = everything_forbidden_lower_item_prevails.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_all_forbidden(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
