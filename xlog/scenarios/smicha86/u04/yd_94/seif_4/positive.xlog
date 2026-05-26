@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_4.
+
+item(case_non_ben_yomo_spoon_in_pot).
+legal_category(case_non_ben_yomo_spoon_in_pot, spoon_in_pot_case).
+legal_category(case_non_ben_yomo_spoon_in_pot, non_ben_yomo_spoon).
+legal_category(case_non_ben_yomo_spoon_in_pot, spoon_absorbed_meat_and_milk).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_outcome(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_non_ben_yomo_spoon_in_pot, pot_permitted_with_non_ben_yomo_spoon, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted).
+expected_normative(mechaber, case_non_ben_yomo_spoon_in_pot, food_permitted_with_non_ben_yomo_spoon, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted).
+expected_normative(mechaber, case_non_ben_yomo_spoon_in_pot, spoon_initially_forbidden_for_meat_or_milk, claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = reused_ben_yomo_spoon_forbids_food_after_the_fact.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_outcome(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

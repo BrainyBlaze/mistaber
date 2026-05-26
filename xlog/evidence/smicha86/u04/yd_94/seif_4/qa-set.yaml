@@ -1,0 +1,53 @@
+slice_id: smicha86_u04_s94_seif_4
+generated_at: '2026-05-26T09:48:58Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_4/positive.xlog
+    purpose: "A non-ben-yomo spoon case permits the pot and food while leaving the spoon initially forbidden for meat or milk."
+    source_claims:
+      - claim_yd_94_4_non_ben_yomo_pot_and_food_permitted
+      - claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk
+    expected_outputs:
+      - "normative_outcome(mechaber, case_non_ben_yomo_spoon_in_pot, pot_permitted_with_non_ben_yomo_spoon, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted)"
+      - "normative_outcome(mechaber, case_non_ben_yomo_spoon_in_pot, food_permitted_with_non_ben_yomo_spoon, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted)"
+      - "normative_outcome(mechaber, case_non_ben_yomo_spoon_in_pot, spoon_initially_forbidden_for_meat_or_milk, claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_4/negative.xlog
+    purpose: "A ben-yomo spoon case does not emit the non-ben-yomo permission or after-fact leniency outcomes."
+    source_claims:
+      - claim_yd_94_4_non_ben_yomo_pot_and_food_permitted
+      - claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact
+    expected_outputs:
+      - "no normative_outcome rows for the ben-yomo case"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_4/boundary.xlog
+    purpose: "A non-ben-yomo spoon reused after the fact remains initially forbidden but does not forbid the later food."
+    source_claims:
+      - claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk
+      - claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact
+    expected_outputs:
+      - "normative_outcome(mechaber, case_non_ben_yomo_spoon_reused_after_fact, spoon_initially_forbidden_for_meat_or_milk, claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk)"
+      - "normative_outcome(mechaber, case_non_ben_yomo_spoon_reused_after_fact, non_ben_yomo_spoon_does_not_forbid_after_the_fact, claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_4/conflict.xlog
+    purpose: "YD 94:4 has no encoded authority dispute; the scenario rejects any conflict row."
+    source_claims:
+      - claim_yd_94_4_non_ben_yomo_pot_and_food_permitted
+      - claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk
+      - claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact
+    expected_outputs:
+      - "no conflict rows"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_4/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_94_4_non_ben_yomo_pot_and_food_permitted
+      - claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk
+      - claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_94_4, _)"
+      - "supports_claim(<rule>, <claim>)"

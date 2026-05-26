@@ -1,0 +1,68 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_94_4, "Shulchan Arukh, Yoreh De'ah 94:4").
+
+source_claim(claim_yd_94_4_non_ben_yomo_pot_and_food_permitted, ref_yd_94_4, "If the spoon is not ben-yomo, the pot and the cooked food are permitted.").
+source_claim(claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk, ref_yd_94_4, "The spoon is initially prohibited for use with both meat and milk.").
+source_claim(claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact, ref_yd_94_4, "After the fact, the spoon does not forbid the food into which it was inserted because it was not ben-yomo.").
+
+supports_claim(rule_yd_94_4_pot_permitted_non_ben_yomo, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted).
+supports_claim(rule_yd_94_4_food_permitted_non_ben_yomo, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted).
+supports_claim(rule_yd_94_4_spoon_initially_forbidden_for_meat_or_milk, claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk).
+supports_claim(rule_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact, claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted).
+holds_in(mechaber, mechaber, claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk).
+holds_in(mechaber, mechaber, claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact).
+
+condition(claim_yd_94_4_non_ben_yomo_pot_and_food_permitted, spoon_in_pot_case).
+condition(claim_yd_94_4_non_ben_yomo_pot_and_food_permitted, non_ben_yomo_spoon).
+condition(claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk, non_ben_yomo_spoon).
+condition(claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk, spoon_absorbed_meat_and_milk).
+condition(claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact, non_ben_yomo_spoon).
+condition(claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact, spoon_reinserted_into_meat_or_milk).
+
+normative_outcome(mechaber, Case, pot_permitted_with_non_ben_yomo_spoon, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted) :-
+  legal_category(Case, spoon_in_pot_case),
+  legal_category(Case, non_ben_yomo_spoon).
+
+normative_outcome(mechaber, Case, food_permitted_with_non_ben_yomo_spoon, claim_yd_94_4_non_ben_yomo_pot_and_food_permitted) :-
+  legal_category(Case, spoon_in_pot_case),
+  legal_category(Case, non_ben_yomo_spoon).
+
+normative_outcome(mechaber, Case, spoon_initially_forbidden_for_meat_or_milk, claim_yd_94_4_spoon_initially_forbidden_for_meat_or_milk) :-
+  legal_category(Case, non_ben_yomo_spoon),
+  legal_category(Case, spoon_absorbed_meat_and_milk).
+
+normative_outcome(mechaber, Case, non_ben_yomo_spoon_does_not_forbid_after_the_fact, claim_yd_94_4_non_ben_yomo_spoon_does_not_forbid_after_fact) :-
+  legal_category(Case, non_ben_yomo_spoon),
+  legal_category(Case, spoon_reinserted_into_meat_or_milk).
