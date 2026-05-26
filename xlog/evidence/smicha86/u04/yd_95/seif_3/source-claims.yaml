@@ -1,0 +1,87 @@
+slice_id: smicha86_u04_s95_seif_3
+generated_at: '2026-05-26T12:54:55Z'
+claims:
+  - id: claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat
+    source_ref: ref_yd_95_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:3"
+    source_span: "Segment 3, meat dishes washed in dairy boiler with yad-soledet water"
+    normalized_claim: "Meat dishes washed in a dairy boiler with hand-scalding hot water are permitted, even when both vessels are ben yomo, because the taste transfer is permitted nat bar nat, provided there is certainly no attached fat."
+    claim_role: mechaber_clean_vessel_washing_nat_bar_nat_permission
+    certainty: direct
+    notes: "Encoded as Mechaber permission for clean meat dishes in a dairy boiler."
+    rules:
+      - rule_yd_95_3_clean_meat_dishes_dairy_boiler_permitted
+  - id: claim_yd_95_3_attached_fat_requires_sixty_in_water
+    source_ref: ref_yd_95_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:3"
+    source_span: "Segment 3, attached fat on the bowl"
+    normalized_claim: "If fat was attached to the dishes, the water must have sixty against the actual fat on the dish."
+    claim_role: attached_fat_sixty_requirement
+    certainty: direct
+    notes: "Encoded as a requirement and as permission when sixty is present."
+    rules:
+      - rule_yd_95_3_attached_fat_requires_sixty
+      - rule_yd_95_3_attached_fat_with_sixty_permitted
+  - id: claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila
+    source_ref: ref_yd_95_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:3"
+    source_span: "Rema gloss, one vessel not ben yomo"
+    normalized_claim: "According to the stricter custom, when one of the vessels is not ben yomo from first-vessel absorption, all vessels are permitted, while the water is treated as forbidden ab initio."
+    claim_role: rema_one_not_ben_yomo_vessel_permission_water_stringency
+    certainty: direct
+    notes: "Encoded as two Rema outcomes on the same case."
+    rules:
+      - rule_yd_95_3_one_not_ben_yomo_vessels_permitted
+      - rule_yd_95_3_one_not_ben_yomo_water_forbidden_lchatchila
+  - id: claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden
+    source_ref: ref_yd_95_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:3"
+    source_span: "Rema gloss, both ben yomo washed together in a first vessel"
+    normalized_claim: "The custom is that if both meat and dairy vessels are ben yomo and were washed together in a first vessel, everything is forbidden."
+    claim_role: rema_both_ben_yomo_kli_rishon_prohibition
+    certainty: direct
+    notes: "Encoded as the practical Rema custom and as a dispute with the Mechaber clean-vessel permission."
+    rules:
+      - rule_yd_95_3_both_ben_yomo_together_kli_rishon_forbidden
+  - id: claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted
+    source_ref: ref_yd_95_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:3"
+    source_span: "Rema gloss, washed one after another or together in a second vessel"
+    normalized_claim: "If the meat and dairy vessels were washed one after another, or together in a second vessel, everything is permitted."
+    claim_role: rema_sequential_or_second_vessel_boundary_permission
+    certainty: direct
+    notes: "Encoded as a boundary permission limiting the first-vessel custom."
+    rules:
+      - rule_yd_95_3_sequential_washing_permitted
+      - rule_yd_95_3_kli_sheni_together_washing_permitted
+  - id: claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo
+    source_ref: ref_yd_95_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:3"
+    source_span: "Rema gloss, pouring from a meat first vessel onto a dairy vessel"
+    normalized_claim: "Pouring from a meat first vessel onto a dairy vessel is treated like a first vessel and forbids the dairy vessel if it is ben yomo."
+    claim_role: rema_meat_first_vessel_irui_prohibition
+    certainty: direct
+    notes: "Encoded as an irui case with meat first-vessel source and ben-yomo dairy target."
+    rules:
+      - rule_yd_95_3_meat_kli_rishon_irui_forbids_dairy_ben_yomo
+  - id: claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted
+    source_ref: ref_yd_95_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:3"
+    source_span: "Rema gloss, neutral boiling water poured on meat and dairy vessels"
+    normalized_claim: "If neutral boiling water is poured on meat and dairy vessels together, all are permitted even with attached fat, because pouring is not like an actual first vessel to make the vessels absorb from one another."
+    claim_role: rema_neutral_irui_boundary_permission
+    certainty: direct
+    notes: "Encoded as a boundary permission distinct from meat first-vessel pouring."
+    rules:
+      - rule_yd_95_3_neutral_irui_on_meat_and_dairy_vessels_permitted
+  - id: claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern
+    source_ref: ref_yd_95_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:3"
+    source_span: "Rema gloss, dairy dish found among meat dishes"
+    normalized_claim: "When a dairy dish is found among meat dishes, one is not concerned that they were washed together in a forbidden manner."
+    claim_role: rema_found_dish_no_washing_concern_presumption
+    certainty: direct
+    notes: "Encoded as a no-concern presumption."
+    rules:
+      - rule_yd_95_3_found_dairy_dish_no_forbidden_washing_concern
+open_questions: []

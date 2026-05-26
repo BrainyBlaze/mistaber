@@ -1,0 +1,145 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_95_3, "Shulchan Arukh, Yoreh De'ah 95:3").
+
+source_claim(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat, ref_yd_95_3, "Meat dishes washed in a dairy boiler with hand-scalding hot water are permitted, even when both vessels are ben yomo, because the taste transfer is permitted nat bar nat, provided there is certainly no attached fat.").
+source_claim(claim_yd_95_3_attached_fat_requires_sixty_in_water, ref_yd_95_3, "If fat was attached to the dishes, the water must have sixty against the actual fat on the dish.").
+source_claim(claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila, ref_yd_95_3, "According to the stricter custom, when one of the vessels is not ben yomo from first-vessel absorption, all vessels are permitted, while the water is treated as forbidden ab initio.").
+source_claim(claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden, ref_yd_95_3, "The custom is that if both meat and dairy vessels are ben yomo and were washed together in a first vessel, everything is forbidden.").
+source_claim(claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted, ref_yd_95_3, "If the meat and dairy vessels were washed one after another, or together in a second vessel, everything is permitted.").
+source_claim(claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo, ref_yd_95_3, "Pouring from a meat first vessel onto a dairy vessel is treated like a first vessel and forbids the dairy vessel if it is ben yomo.").
+source_claim(claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted, ref_yd_95_3, "If neutral boiling water is poured on meat and dairy vessels together, all are permitted even with attached fat, because pouring is not like an actual first vessel to make the vessels absorb from one another.").
+source_claim(claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern, ref_yd_95_3, "When a dairy dish is found among meat dishes, one is not concerned that they were washed together in a forbidden manner.").
+
+supports_claim(rule_yd_95_3_clean_meat_dishes_dairy_boiler_permitted, claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat).
+supports_claim(rule_yd_95_3_attached_fat_requires_sixty, claim_yd_95_3_attached_fat_requires_sixty_in_water).
+supports_claim(rule_yd_95_3_attached_fat_with_sixty_permitted, claim_yd_95_3_attached_fat_requires_sixty_in_water).
+supports_claim(rule_yd_95_3_one_not_ben_yomo_vessels_permitted, claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila).
+supports_claim(rule_yd_95_3_one_not_ben_yomo_water_forbidden_lchatchila, claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila).
+supports_claim(rule_yd_95_3_both_ben_yomo_together_kli_rishon_forbidden, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden).
+supports_claim(rule_yd_95_3_sequential_washing_permitted, claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted).
+supports_claim(rule_yd_95_3_kli_sheni_together_washing_permitted, claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted).
+supports_claim(rule_yd_95_3_meat_kli_rishon_irui_forbids_dairy_ben_yomo, claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo).
+supports_claim(rule_yd_95_3_neutral_irui_on_meat_and_dairy_vessels_permitted, claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted).
+supports_claim(rule_yd_95_3_found_dairy_dish_no_forbidden_washing_concern, claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat).
+holds_in(mechaber, mechaber, claim_yd_95_3_attached_fat_requires_sixty_in_water).
+holds_in(rema, rema, claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila).
+holds_in(rema, rema, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden).
+holds_in(rema, rema, claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted).
+holds_in(rema, rema, claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo).
+holds_in(rema, rema, claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted).
+holds_in(rema, rema, claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern).
+
+condition(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat, meat_dishes).
+condition(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat, dairy_boiler).
+condition(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat, hot_water_yad_soledet).
+condition(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat, both_ben_yomo).
+condition(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat, no_attached_fat).
+condition(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat, nat_bar_nat_deheteira_context).
+condition(claim_yd_95_3_attached_fat_requires_sixty_in_water, attached_fat).
+condition(claim_yd_95_3_attached_fat_requires_sixty_in_water, requires_sixty_against_attached_fat).
+condition(claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila, one_vessel_not_ben_yomo).
+condition(claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila, kli_rishon_absorption_context).
+condition(claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden, meat_and_dairy_vessels).
+condition(claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden, both_ben_yomo).
+condition(claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden, washed_together).
+condition(claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden, kli_rishon).
+condition(claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted, washed_sequentially).
+condition(claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted, kli_sheni).
+condition(claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo, meat_kli_rishon_irui).
+condition(claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo, dairy_vessel_ben_yomo).
+condition(claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted, neutral_boiling_water_irui).
+condition(claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted, poured_together).
+condition(claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern, dairy_dish_found_among_meat_dishes).
+
+exception_to(claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden).
+exception_to(claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden).
+exception_to(claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted, claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo).
+conflict(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden, clean_both_ben_yomo_kli_rishon_custom_dispute).
+
+normative_outcome(mechaber, Case, vessels_permitted_after_clean_meat_dishes_washed_in_dairy_boiler, claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat) :-
+  legal_category(Case, meat_dishes),
+  legal_category(Case, dairy_boiler),
+  legal_category(Case, hot_water_yad_soledet),
+  legal_category(Case, both_ben_yomo),
+  legal_category(Case, no_attached_fat),
+  legal_category(Case, nat_bar_nat_deheteira_context).
+
+normative_outcome(mechaber, Case, requires_sixty_against_attached_fat_in_water, claim_yd_95_3_attached_fat_requires_sixty_in_water) :-
+  legal_category(Case, attached_fat),
+  legal_category(Case, lacks_sixty_against_attached_fat).
+
+normative_outcome(mechaber, Case, vessels_permitted_with_sixty_against_attached_fat, claim_yd_95_3_attached_fat_requires_sixty_in_water) :-
+  legal_category(Case, attached_fat),
+  legal_category(Case, has_sixty_against_attached_fat).
+
+normative_outcome(rema, Case, vessels_permitted_when_one_vessel_not_ben_yomo, claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila) :-
+  legal_category(Case, meat_and_dairy_vessels),
+  legal_category(Case, one_vessel_not_ben_yomo),
+  legal_category(Case, kli_rishon_absorption_context).
+
+normative_outcome(rema, Case, water_forbidden_lchatchila_when_one_vessel_not_ben_yomo, claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila) :-
+  legal_category(Case, meat_and_dairy_vessels),
+  legal_category(Case, one_vessel_not_ben_yomo),
+  legal_category(Case, kli_rishon_absorption_context).
+
+normative_outcome(rema, Case, all_vessels_and_water_forbidden_when_both_ben_yomo_together_kli_rishon, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden) :-
+  legal_category(Case, meat_and_dairy_vessels),
+  legal_category(Case, both_ben_yomo),
+  legal_category(Case, washed_together),
+  legal_category(Case, kli_rishon),
+  legal_category(Case, rema_custom_context).
+
+normative_outcome(rema, Case, all_permitted_when_washed_sequentially, claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted) :-
+  legal_category(Case, meat_and_dairy_vessels),
+  legal_category(Case, washed_sequentially).
+
+normative_outcome(rema, Case, all_permitted_when_washed_together_in_kli_sheni, claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted) :-
+  legal_category(Case, meat_and_dairy_vessels),
+  legal_category(Case, washed_together),
+  legal_category(Case, kli_sheni).
+
+normative_outcome(rema, Case, dairy_vessel_forbidden_by_meat_kli_rishon_irui_when_ben_yomo, claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo) :-
+  legal_category(Case, meat_kli_rishon_irui),
+  legal_category(Case, dairy_vessel_ben_yomo).
+
+normative_outcome(rema, Case, all_permitted_for_neutral_irui_on_meat_and_dairy_vessels, claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted) :-
+  legal_category(Case, neutral_boiling_water_irui),
+  legal_category(Case, meat_and_dairy_vessels),
+  legal_category(Case, poured_together).
+
+normative_outcome(rema, Case, no_concern_for_forbidden_washing_when_dairy_dish_found_among_meat_dishes, claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern) :-
+  legal_category(Case, dairy_dish_found_among_meat_dishes).

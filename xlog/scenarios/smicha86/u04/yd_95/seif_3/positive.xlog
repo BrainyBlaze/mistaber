@@ -1,0 +1,32 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_3.
+
+item(case_clean_meat_dishes_in_dairy_boiler_hot_water).
+legal_category(case_clean_meat_dishes_in_dairy_boiler_hot_water, meat_dishes).
+legal_category(case_clean_meat_dishes_in_dairy_boiler_hot_water, dairy_boiler).
+legal_category(case_clean_meat_dishes_in_dairy_boiler_hot_water, hot_water_yad_soledet).
+legal_category(case_clean_meat_dishes_in_dairy_boiler_hot_water, both_ben_yomo).
+legal_category(case_clean_meat_dishes_in_dairy_boiler_hot_water, no_attached_fat).
+legal_category(case_clean_meat_dishes_in_dairy_boiler_hot_water, nat_bar_nat_deheteira_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_clean_meat_dishes_in_dairy_boiler_hot_water, vessels_permitted_after_clean_meat_dishes_washed_in_dairy_boiler, claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

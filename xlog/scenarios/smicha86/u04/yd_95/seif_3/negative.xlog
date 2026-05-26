@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_3.
+
+item(case_rema_both_ben_yomo_washed_together_kli_rishon).
+legal_category(case_rema_both_ben_yomo_washed_together_kli_rishon, meat_and_dairy_vessels).
+legal_category(case_rema_both_ben_yomo_washed_together_kli_rishon, both_ben_yomo).
+legal_category(case_rema_both_ben_yomo_washed_together_kli_rishon, washed_together).
+legal_category(case_rema_both_ben_yomo_washed_together_kli_rishon, kli_rishon).
+legal_category(case_rema_both_ben_yomo_washed_together_kli_rishon, rema_custom_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_mechaber_permission(symbol, symbol, symbol).
+
+expected_normative(rema, case_rema_both_ben_yomo_washed_together_kli_rishon, all_vessels_and_water_forbidden_when_both_ben_yomo_together_kli_rishon, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_mechaber_permission(Item, Outcome, Claim) :-
+  actual_normative(mechaber, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_mechaber_permission(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

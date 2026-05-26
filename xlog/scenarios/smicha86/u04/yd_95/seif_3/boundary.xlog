@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_3.
+
+item(case_washed_together_in_kli_sheni).
+legal_category(case_washed_together_in_kli_sheni, meat_and_dairy_vessels).
+legal_category(case_washed_together_in_kli_sheni, washed_together).
+legal_category(case_washed_together_in_kli_sheni, kli_sheni).
+
+item(case_neutral_boiling_water_poured_on_meat_and_dairy_vessels_with_fat).
+legal_category(case_neutral_boiling_water_poured_on_meat_and_dairy_vessels_with_fat, neutral_boiling_water_irui).
+legal_category(case_neutral_boiling_water_poured_on_meat_and_dairy_vessels_with_fat, meat_and_dairy_vessels).
+legal_category(case_neutral_boiling_water_poured_on_meat_and_dairy_vessels_with_fat, attached_fat).
+legal_category(case_neutral_boiling_water_poured_on_meat_and_dairy_vessels_with_fat, poured_together).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_washed_together_in_kli_sheni, all_permitted_when_washed_together_in_kli_sheni, claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted).
+expected_normative(rema, case_neutral_boiling_water_poured_on_meat_and_dairy_vessels_with_fat, all_permitted_for_neutral_irui_on_meat_and_dairy_vessels, claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

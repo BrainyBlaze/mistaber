@@ -1,0 +1,57 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_3.
+
+item(case_clean_both_ben_yomo_together_kli_rishon_dispute).
+legal_category(case_clean_both_ben_yomo_together_kli_rishon_dispute, meat_dishes).
+legal_category(case_clean_both_ben_yomo_together_kli_rishon_dispute, dairy_boiler).
+legal_category(case_clean_both_ben_yomo_together_kli_rishon_dispute, hot_water_yad_soledet).
+legal_category(case_clean_both_ben_yomo_together_kli_rishon_dispute, both_ben_yomo).
+legal_category(case_clean_both_ben_yomo_together_kli_rishon_dispute, no_attached_fat).
+legal_category(case_clean_both_ben_yomo_together_kli_rishon_dispute, nat_bar_nat_deheteira_context).
+legal_category(case_clean_both_ben_yomo_together_kli_rishon_dispute, meat_and_dairy_vessels).
+legal_category(case_clean_both_ben_yomo_together_kli_rishon_dispute, washed_together).
+legal_category(case_clean_both_ben_yomo_together_kli_rishon_dispute, kli_rishon).
+legal_category(case_clean_both_ben_yomo_together_kli_rishon_dispute, rema_custom_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_clean_both_ben_yomo_together_kli_rishon_dispute, vessels_permitted_after_clean_meat_dishes_washed_in_dairy_boiler, claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat).
+expected_normative(rema, case_clean_both_ben_yomo_together_kli_rishon_dispute, all_vessels_and_water_forbidden_when_both_ben_yomo_together_kli_rishon, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden).
+
+expected_conflict(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden, clean_both_ben_yomo_kli_rishon_custom_dispute).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

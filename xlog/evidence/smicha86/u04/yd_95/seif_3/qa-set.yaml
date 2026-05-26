@@ -1,0 +1,55 @@
+slice_id: smicha86_u04_s95_seif_3
+generated_at: '2026-05-26T13:11:14Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_3/positive.xlog
+    purpose: "Clean meat dishes washed in a dairy boiler with yad-soledet water emit Mechaber's nat-bar-nat permission."
+    source_claims:
+      - claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat
+    expected_outputs:
+      - "normative_outcome(mechaber, case_clean_meat_dishes_in_dairy_boiler_hot_water, vessels_permitted_after_clean_meat_dishes_washed_in_dairy_boiler, claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_3/negative.xlog
+    purpose: "Rema custom emits prohibition when both meat and dairy vessels are ben yomo and washed together in a first vessel."
+    source_claims:
+      - claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden
+    expected_outputs:
+      - "normative_outcome(rema, case_rema_both_ben_yomo_washed_together_kli_rishon, all_vessels_and_water_forbidden_when_both_ben_yomo_together_kli_rishon, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_3/boundary.xlog
+    purpose: "The Rema prohibition is limited by second-vessel washing and by neutral-water pouring boundaries."
+    source_claims:
+      - claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted
+      - claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted
+    expected_outputs:
+      - "normative_outcome(rema, case_washed_together_in_kli_sheni, all_permitted_when_washed_together_in_kli_sheni, claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted)"
+      - "normative_outcome(rema, case_neutral_boiling_water_poured_on_meat_and_dairy_vessels_with_fat, all_permitted_for_neutral_irui_on_meat_and_dairy_vessels, claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_3/conflict.xlog
+    purpose: "Mechaber's clean-vessel permission and Rema's both-ben-yomo first-vessel custom prohibition are represented as an authority dispute."
+    source_claims:
+      - claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat
+      - claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden
+    expected_outputs:
+      - "normative_outcome(mechaber, case_clean_both_ben_yomo_together_kli_rishon_dispute, vessels_permitted_after_clean_meat_dishes_washed_in_dairy_boiler, claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat)"
+      - "normative_outcome(rema, case_clean_both_ben_yomo_together_kli_rishon_dispute, all_vessels_and_water_forbidden_when_both_ben_yomo_together_kli_rishon, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden)"
+      - "conflict(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden, clean_both_ben_yomo_kli_rishon_custom_dispute)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_3/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat
+      - claim_yd_95_3_attached_fat_requires_sixty_in_water
+      - claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila
+      - claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden
+      - claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted
+      - claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo
+      - claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted
+      - claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_95_3, _)"
+      - "supports_claim(<rule>, <claim>)"

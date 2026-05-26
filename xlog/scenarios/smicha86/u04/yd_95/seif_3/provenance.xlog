@@ -1,0 +1,61 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_3.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat).
+expected_claim(claim_yd_95_3_attached_fat_requires_sixty_in_water).
+expected_claim(claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila).
+expected_claim(claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden).
+expected_claim(claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted).
+expected_claim(claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo).
+expected_claim(claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted).
+expected_claim(claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern).
+
+expected_support(rule_yd_95_3_clean_meat_dishes_dairy_boiler_permitted, claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat).
+expected_support(rule_yd_95_3_attached_fat_requires_sixty, claim_yd_95_3_attached_fat_requires_sixty_in_water).
+expected_support(rule_yd_95_3_attached_fat_with_sixty_permitted, claim_yd_95_3_attached_fat_requires_sixty_in_water).
+expected_support(rule_yd_95_3_one_not_ben_yomo_vessels_permitted, claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila).
+expected_support(rule_yd_95_3_one_not_ben_yomo_water_forbidden_lchatchila, claim_yd_95_3_rema_one_not_ben_yomo_vessel_permitted_water_forbidden_lchatchila).
+expected_support(rule_yd_95_3_both_ben_yomo_together_kli_rishon_forbidden, claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden).
+expected_support(rule_yd_95_3_sequential_washing_permitted, claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted).
+expected_support(rule_yd_95_3_kli_sheni_together_washing_permitted, claim_yd_95_3_rema_sequential_or_kli_sheni_washing_permitted).
+expected_support(rule_yd_95_3_meat_kli_rishon_irui_forbids_dairy_ben_yomo, claim_yd_95_3_rema_meat_kli_rishon_poured_on_dairy_vessel_forbids_ben_yomo).
+expected_support(rule_yd_95_3_neutral_irui_on_meat_and_dairy_vessels_permitted, claim_yd_95_3_rema_neutral_boiling_irui_on_meat_and_dairy_vessels_permitted).
+expected_support(rule_yd_95_3_found_dairy_dish_no_forbidden_washing_concern, claim_yd_95_3_found_dairy_dish_among_meat_dishes_no_forbidden_washing_concern).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_95_3, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_95_3, Text).
+?- supports_claim(Rule, Claim).
