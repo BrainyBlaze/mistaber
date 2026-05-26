@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_5.
+
+item(case_old_pot_empty_wall_hot_pour).
+legal_category(case_old_pot_empty_wall_hot_pour, milk_drop_on_outer_meat_pot).
+legal_category(case_old_pot_empty_wall_hot_pour, near_fire).
+legal_category(case_old_pot_empty_wall_hot_pour, old_pot).
+legal_category(case_old_pot_empty_wall_hot_pour, empty_wall_area).
+legal_category(case_old_pot_empty_wall_hot_pour, wall_spreads_near_food).
+legal_category(case_old_pot_empty_wall_hot_pour, wall_lacks_sixty_against_drop).
+legal_category(case_old_pot_empty_wall_hot_pour, poured_through_forbidden_wall_while_hot).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_simple_sixty(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_old_pot_empty_wall_hot_pour, pot_wall_spot_forbidden, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
+expected_normative(mechaber, case_old_pot_empty_wall_hot_pour, food_forbidden_if_poured_through_forbidden_wall, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_simple_sixty(Item, Outcome, Claim) :-
+  actual_normative(mechaber, Item, Outcome, Claim),
+  Outcome = requires_sixty_against_milk_drop.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_simple_sixty(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

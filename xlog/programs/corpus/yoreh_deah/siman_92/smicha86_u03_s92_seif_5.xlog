@@ -1,0 +1,125 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_92_5, "Shulchan Arukh, Yoreh De'ah 92:5").
+
+source_claim(claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop, ref_yd_92_5, "When a milk drop falls on the outside of a meat pot near the fire opposite the food, the pot needs only sixty against the drop because the drop spreads inward and is treated as if it fell into the food.").
+source_claim(claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured, ref_yd_92_5, "When the drop falls on an empty wall area of an old pot and spreads in the pot wall near the food without sixty against it, that pot-wall place becomes forbidden, and food poured or stirred through that forbidden place becomes forbidden.").
+source_claim(claim_yd_92_5_empty_wall_old_pot_cooling_remedy, ref_yd_92_5, "The remedy for the old-pot empty-wall case is to leave the pot in place and not touch it until it cools.").
+source_claim(claim_yd_92_5_rema_new_pot_only_sixty_against_drop, ref_yd_92_5, "Rema limits the stringent empty-wall rule to an old pot; if the pot is new, in every case one needs only sixty against the milk drop.").
+
+supports_claim(rule_yd_92_5_opposite_food_spreads_inward, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop).
+supports_claim(rule_yd_92_5_opposite_food_sixty_against_drop, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop).
+supports_claim(rule_yd_92_5_empty_wall_old_pot_wall_forbidden, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
+supports_claim(rule_yd_92_5_hot_pouring_through_forbidden_wall_forbids_food, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
+supports_claim(rule_yd_92_5_leave_until_cool_remedy, claim_yd_92_5_empty_wall_old_pot_cooling_remedy).
+supports_claim(rule_yd_92_5_rema_new_pot_only_sixty_against_drop, claim_yd_92_5_rema_new_pot_only_sixty_against_drop).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop).
+holds_in(mechaber, mechaber, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
+holds_in(mechaber, mechaber, claim_yd_92_5_empty_wall_old_pot_cooling_remedy).
+holds_in(rema, rema, claim_yd_92_5_rema_new_pot_only_sixty_against_drop).
+
+condition(claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop, milk_drop_on_outer_meat_pot).
+condition(claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop, near_fire).
+condition(claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop, opposite_food_level).
+condition(claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop, pot_contents_sixty_against_drop).
+condition(claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured, milk_drop_on_outer_meat_pot).
+condition(claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured, near_fire).
+condition(claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured, old_pot).
+condition(claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured, empty_wall_area).
+condition(claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured, wall_spreads_near_food).
+condition(claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured, wall_lacks_sixty_against_drop).
+condition(claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured, poured_through_forbidden_wall_while_hot).
+condition(claim_yd_92_5_empty_wall_old_pot_cooling_remedy, left_in_place_until_cool).
+condition(claim_yd_92_5_empty_wall_old_pot_cooling_remedy, not_touched_until_cool).
+condition(claim_yd_92_5_rema_new_pot_only_sixty_against_drop, milk_drop_on_outer_meat_pot).
+condition(claim_yd_92_5_rema_new_pot_only_sixty_against_drop, near_fire).
+condition(claim_yd_92_5_rema_new_pot_only_sixty_against_drop, new_pot).
+
+exception_to(claim_yd_92_5_rema_new_pot_only_sixty_against_drop, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
+
+normative_outcome(mechaber, Case, milk_drop_spreads_inward, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, near_fire),
+  legal_category(Case, opposite_food_level).
+
+normative_outcome(mechaber, Case, treated_as_drop_fell_into_food, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, near_fire),
+  legal_category(Case, opposite_food_level).
+
+normative_outcome(mechaber, Case, requires_sixty_against_milk_drop, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, near_fire),
+  legal_category(Case, opposite_food_level).
+
+normative_outcome(mechaber, Case, pot_wall_spot_forbidden, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, near_fire),
+  legal_category(Case, old_pot),
+  legal_category(Case, empty_wall_area),
+  legal_category(Case, wall_spreads_near_food),
+  legal_category(Case, wall_lacks_sixty_against_drop).
+
+normative_outcome(mechaber, Case, food_forbidden_if_poured_through_forbidden_wall, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, near_fire),
+  legal_category(Case, old_pot),
+  legal_category(Case, empty_wall_area),
+  legal_category(Case, wall_spreads_near_food),
+  legal_category(Case, wall_lacks_sixty_against_drop),
+  legal_category(Case, poured_through_forbidden_wall_while_hot).
+
+normative_outcome(mechaber, Case, leave_pot_until_cool_remedy, claim_yd_92_5_empty_wall_old_pot_cooling_remedy) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, near_fire),
+  legal_category(Case, old_pot),
+  legal_category(Case, empty_wall_area),
+  legal_category(Case, wall_spreads_near_food),
+  legal_category(Case, wall_lacks_sixty_against_drop),
+  legal_category(Case, left_in_place_until_cool).
+
+normative_outcome(mechaber, Case, do_not_touch_until_cool, claim_yd_92_5_empty_wall_old_pot_cooling_remedy) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, near_fire),
+  legal_category(Case, old_pot),
+  legal_category(Case, empty_wall_area),
+  legal_category(Case, wall_spreads_near_food),
+  legal_category(Case, wall_lacks_sixty_against_drop),
+  legal_category(Case, not_touched_until_cool).
+
+normative_outcome(rema, Case, new_pot_only_requires_sixty_against_drop, claim_yd_92_5_rema_new_pot_only_sixty_against_drop) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, near_fire),
+  legal_category(Case, new_pot).

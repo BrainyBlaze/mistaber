@@ -1,0 +1,52 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_5.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop).
+expected_claim(claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
+expected_claim(claim_yd_92_5_empty_wall_old_pot_cooling_remedy).
+expected_claim(claim_yd_92_5_rema_new_pot_only_sixty_against_drop).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_92_5, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_92_5_opposite_food_spreads_inward, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop).
+expected_support(rule_yd_92_5_opposite_food_sixty_against_drop, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop).
+expected_support(rule_yd_92_5_empty_wall_old_pot_wall_forbidden, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
+expected_support(rule_yd_92_5_hot_pouring_through_forbidden_wall_forbids_food, claim_yd_92_5_empty_wall_old_pot_wall_forbidden_and_food_forbidden_if_poured).
+expected_support(rule_yd_92_5_leave_until_cool_remedy, claim_yd_92_5_empty_wall_old_pot_cooling_remedy).
+expected_support(rule_yd_92_5_rema_new_pot_only_sixty_against_drop, claim_yd_92_5_rema_new_pot_only_sixty_against_drop).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_92_5, Text).
+?- supports_claim(Rule, Claim).

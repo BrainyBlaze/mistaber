@@ -1,0 +1,32 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_5.
+
+item(case_drop_outside_opposite_food_sixty).
+legal_category(case_drop_outside_opposite_food_sixty, milk_drop_on_outer_meat_pot).
+legal_category(case_drop_outside_opposite_food_sixty, near_fire).
+legal_category(case_drop_outside_opposite_food_sixty, opposite_food_level).
+legal_category(case_drop_outside_opposite_food_sixty, pot_contents_sixty_against_drop).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_drop_outside_opposite_food_sixty, milk_drop_spreads_inward, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop).
+expected_normative(mechaber, case_drop_outside_opposite_food_sixty, treated_as_drop_fell_into_food, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop).
+expected_normative(mechaber, case_drop_outside_opposite_food_sixty, requires_sixty_against_milk_drop, claim_yd_92_5_drop_outside_opposite_food_sixty_against_drop).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
