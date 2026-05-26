@@ -1,0 +1,20 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_3.
+
+item(case_spilled_known_majority_not_before_us).
+legal_category(case_spilled_known_majority_not_before_us, forbidden_food_mixed_with_permitted_food).
+legal_category(case_spilled_known_majority_not_before_us, same_species_mixture).
+legal_category(case_spilled_known_majority_not_before_us, spilled_unmeasurable).
+legal_category(case_spilled_known_majority_not_before_us, known_permitted_majority).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, case_spilled_known_majority_not_before_us, Outcome, Claim) :-
+  normative_outcome(World, case_spilled_known_majority_not_before_us, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, case_spilled_known_majority_not_before_us, Outcome, Claim).

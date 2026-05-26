@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_3.
+
+item(case_present_unmeasurable_rabbinic_mixture).
+legal_category(case_present_unmeasurable_rabbinic_mixture, forbidden_food_mixed_with_permitted_food).
+legal_category(case_present_unmeasurable_rabbinic_mixture, mixture_before_us).
+legal_category(case_present_unmeasurable_rabbinic_mixture, unable_to_measure_sixty).
+legal_category(case_present_unmeasurable_rabbinic_mixture, rabbinic_prohibition).
+
+item(case_present_measurable_mixture).
+legal_category(case_present_measurable_mixture, forbidden_food_mixed_with_permitted_food).
+legal_category(case_present_measurable_mixture, mixture_before_us).
+legal_category(case_present_measurable_mixture, measurable_mixture).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_present_unmeasurable_rabbinic_mixture, forbidden_present_unmeasurable_mixture, claim_yd_98_3_present_unmeasurable_mixture_forbidden).
+expected_normative(mechaber, case_present_unmeasurable_rabbinic_mixture, forbidden_even_rabbinic_present_unmeasurable, claim_yd_98_3_rabbinic_prohibition_still_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

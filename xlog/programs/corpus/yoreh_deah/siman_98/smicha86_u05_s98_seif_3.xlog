@@ -1,0 +1,61 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_98_3, "Shulchan Arukh, Yoreh De'ah 98:3").
+
+source_claim(claim_yd_98_3_spill_exception_limits_prior_leniencies, ref_yd_98_3, "YD 98:2 spilled-mixture leniencies apply only when the mixture spilled.").
+source_claim(claim_yd_98_3_present_unmeasurable_mixture_forbidden, ref_yd_98_3, "A forbidden/permitted mixture that is before us and cannot be measured is forbidden.").
+source_claim(claim_yd_98_3_rabbinic_prohibition_still_forbidden, ref_yd_98_3, "The present-unmeasurable prohibition applies even when the underlying prohibition is rabbinic.").
+
+supports_claim(rule_yd_98_3_spill_exception_limits_prior_leniencies, claim_yd_98_3_spill_exception_limits_prior_leniencies).
+supports_claim(rule_yd_98_3_present_unmeasurable_mixture_forbids, claim_yd_98_3_present_unmeasurable_mixture_forbidden).
+supports_claim(rule_yd_98_3_rabbinic_present_unmeasurable_forbids, claim_yd_98_3_rabbinic_prohibition_still_forbidden).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_98_3_spill_exception_limits_prior_leniencies).
+holds_in(mechaber, mechaber, claim_yd_98_3_present_unmeasurable_mixture_forbidden).
+holds_in(mechaber, mechaber, claim_yd_98_3_rabbinic_prohibition_still_forbidden).
+
+condition(claim_yd_98_3_spill_exception_limits_prior_leniencies, spilled_unmeasurable).
+condition(claim_yd_98_3_present_unmeasurable_mixture_forbidden, forbidden_food_mixed_with_permitted_food).
+condition(claim_yd_98_3_present_unmeasurable_mixture_forbidden, mixture_before_us).
+condition(claim_yd_98_3_present_unmeasurable_mixture_forbidden, unable_to_measure_sixty).
+condition(claim_yd_98_3_rabbinic_prohibition_still_forbidden, forbidden_food_mixed_with_permitted_food).
+condition(claim_yd_98_3_rabbinic_prohibition_still_forbidden, mixture_before_us).
+condition(claim_yd_98_3_rabbinic_prohibition_still_forbidden, unable_to_measure_sixty).
+condition(claim_yd_98_3_rabbinic_prohibition_still_forbidden, rabbinic_prohibition).
+
+exception_to(claim_yd_98_3_spill_exception_limits_prior_leniencies, claim_yd_98_3_present_unmeasurable_mixture_forbidden).
+conflict(claim_yd_98_3_spill_exception_limits_prior_leniencies, claim_yd_98_3_present_unmeasurable_mixture_forbidden, spill_vs_present_unmeasurable_boundary).
+
+normative_outcome(mechaber, Case, forbidden_present_unmeasurable_mixture, claim_yd_98_3_present_unmeasurable_mixture_forbidden) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, mixture_before_us),
+  legal_category(Case, unable_to_measure_sixty).
+
+normative_outcome(mechaber, Case, forbidden_even_rabbinic_present_unmeasurable, claim_yd_98_3_rabbinic_prohibition_still_forbidden) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, mixture_before_us),
+  legal_category(Case, unable_to_measure_sixty),
+  legal_category(Case, rabbinic_prohibition).
