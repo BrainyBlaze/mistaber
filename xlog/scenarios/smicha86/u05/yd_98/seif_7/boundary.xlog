@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_7.
+
+item(case_egg_with_chick_exact_sixty_one).
+legal_category(case_egg_with_chick_exact_sixty_one, egg_with_chick).
+legal_category(case_egg_with_chick_exact_sixty_one, cooked_with_other_eggs).
+legal_category(case_egg_with_chick_exact_sixty_one, other_eggs_have_sixty_one_measure).
+legal_category(case_egg_with_chick_exact_sixty_one, exact_sixty_one_measure).
+
+item(case_egg_with_chick_fewer_than_sixty_one).
+legal_category(case_egg_with_chick_fewer_than_sixty_one, egg_with_chick).
+legal_category(case_egg_with_chick_fewer_than_sixty_one, cooked_with_other_eggs).
+legal_category(case_egg_with_chick_fewer_than_sixty_one, other_eggs_have_fewer_than_sixty_one_measure).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_egg_with_chick_exact_sixty_one, requires_sixty_one_measure_to_nullify_emission, claim_yd_98_7_egg_with_chick_requires_sixty_one_measure).
+expected_normative(mechaber, case_egg_with_chick_exact_sixty_one, sixty_one_measure_nullifies_emission, claim_yd_98_7_sixty_one_measure_nullifies_emission).
+expected_normative(mechaber, case_egg_with_chick_fewer_than_sixty_one, less_than_sixty_one_measure_insufficient, claim_yd_98_7_less_than_sixty_one_measure_insufficient).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

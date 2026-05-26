@@ -1,0 +1,51 @@
+slice_id: smicha86_u05_s98_seif_7
+generated_at: '2026-05-26T21:57:14Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_7/positive.xlog
+    purpose: "Eggs containing a chick or blood drop cooked with other eggs require sixty-one and satisfy the emission-nullification threshold."
+    source_claims:
+      - claim_yd_98_7_egg_with_chick_requires_sixty_one_measure
+      - claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure
+      - claim_yd_98_7_sixty_one_measure_nullifies_emission
+    expected_outputs:
+      - "normative_outcome(mechaber, case_egg_with_chick_cooked_with_other_eggs, requires_sixty_one_measure_to_nullify_emission, claim_yd_98_7_egg_with_chick_requires_sixty_one_measure)"
+      - "normative_outcome(mechaber, case_egg_with_blood_drop_cooked_with_other_eggs, requires_sixty_one_measure_to_nullify_emission, claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure)"
+      - "normative_outcome(mechaber, case_egg_with_chick_cooked_with_other_eggs, sixty_one_measure_nullifies_emission, claim_yd_98_7_sixty_one_measure_nullifies_emission)"
+      - "normative_outcome(mechaber, case_egg_with_blood_drop_cooked_with_other_eggs, sixty_one_measure_nullifies_emission, claim_yd_98_7_sixty_one_measure_nullifies_emission)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_7/negative.xlog
+    purpose: "A plain egg, or a chick egg not cooked with other eggs, does not trigger this seif's outcomes."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_7/boundary.xlog
+    purpose: "Exact sixty-one satisfies the threshold, while fewer than sixty-one is insufficient."
+    source_claims:
+      - claim_yd_98_7_egg_with_chick_requires_sixty_one_measure
+      - claim_yd_98_7_sixty_one_measure_nullifies_emission
+      - claim_yd_98_7_less_than_sixty_one_measure_insufficient
+    expected_outputs:
+      - "normative_outcome(mechaber, case_egg_with_chick_exact_sixty_one, requires_sixty_one_measure_to_nullify_emission, claim_yd_98_7_egg_with_chick_requires_sixty_one_measure)"
+      - "normative_outcome(mechaber, case_egg_with_chick_exact_sixty_one, sixty_one_measure_nullifies_emission, claim_yd_98_7_sixty_one_measure_nullifies_emission)"
+      - "normative_outcome(mechaber, case_egg_with_chick_fewer_than_sixty_one, less_than_sixty_one_measure_insufficient, claim_yd_98_7_less_than_sixty_one_measure_insufficient)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_7/conflict.xlog
+    purpose: "No authority conflict is recorded for this narrow source statement."
+    source_claims: []
+    expected_outputs: []
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_7/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_98_7_egg_with_chick_requires_sixty_one_measure
+      - claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure
+      - claim_yd_98_7_sixty_one_measure_nullifies_emission
+      - claim_yd_98_7_less_than_sixty_one_measure_insufficient
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_98_7, _)"
+      - "supports_claim(<rule>, <claim>)"

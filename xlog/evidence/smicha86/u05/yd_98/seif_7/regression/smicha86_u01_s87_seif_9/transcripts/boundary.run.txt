@@ -1,0 +1,16 @@
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_9/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-----------------------------------+------------+-----------------------------------------------+
+| computed_0 | c0                                | computed_2 | computed_3                                    |
++------------+-----------------------------------+------------+-----------------------------------------------+
+| mechaber   | case_clear_stomach_milk_with_meat | permitted  | claim_yd_87_9_stomach_milk_not_milk_permitted |
+| yesh_osrim | case_clear_stomach_milk_with_meat | prohibited | claim_yd_87_9_forbidding_view                 |
+| rema       | case_clear_stomach_milk_with_meat | prohibited | claim_yd_87_9_rema_custom_forbids             |
++------------+-----------------------------------+------------+-----------------------------------------------+
+
+[stderr]
+{"total_ms":1079,"strata":[{"stratum":0,"rules":54,"recursive":false,"iterations":1,"duration_ms":1044,"ops":[{"op":"scan","calls":69,"duration_ms":7},{"op":"union","calls":54,"duration_ms":1025},{"op":"filter","calls":23,"duration_ms":6},{"op":"join","calls":15,"duration_ms":2},{"op":"project","calls":9,"duration_ms":1}]},{"stratum":1,"rules":2,"recursive":false,"iterations":1,"duration_ms":35,"ops":[{"op":"union","calls":2,"duration_ms":0},{"op":"diff","calls":1,"duration_ms":34},{"op":"join","calls":1,"duration_ms":0},{"op":"scan","calls":4,"duration_ms":0},{"op":"project","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
+Symbols: 30 interned (1683 bytes)

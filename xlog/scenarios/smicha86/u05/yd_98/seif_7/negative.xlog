@@ -1,0 +1,19 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_7.
+
+item(case_plain_egg_cooked_with_others).
+legal_category(case_plain_egg_cooked_with_others, plain_egg).
+legal_category(case_plain_egg_cooked_with_others, cooked_with_other_eggs).
+legal_category(case_plain_egg_cooked_with_others, other_eggs_have_sixty_one_measure).
+
+item(case_egg_with_chick_not_cooked_with_others).
+legal_category(case_egg_with_chick_not_cooked_with_others, egg_with_chick).
+legal_category(case_egg_with_chick_not_cooked_with_others, other_eggs_have_sixty_one_measure).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,276 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u01/yd_87/seif_6/provenance.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 38,
+    "cache_hits": 0,
+    "cache_misses": 38
+  },
+  "ast": {
+    "rules": 23,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 16
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:9b55d905eda57131",
+      "head": "expected_claim(claim_yd_87_6_nonstandard_cooking_no_lashes)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "9b55d905eda57131",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:78737594cc072ee8",
+      "head": "expected_claim(claim_yd_87_6_nonstandard_ingredients_exempt)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "78737594cc072ee8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:5991d8829f6095ae",
+      "head": "expected_claim(claim_yd_87_6_male_milk_not_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "5991d8829f6095ae",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:3b8cc45cceaacbe9",
+      "head": "expected_claim(claim_yd_87_6_dead_milk_whey_forbidden_like_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "3b8cc45cceaacbe9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:4e5a0bc6748a8efc",
+      "head": "expected_claim(claim_yd_87_6_gentile_pot_stoking_stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "4e5a0bc6748a8efc",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:538ac7006048cb98",
+      "head": "expected_claim(claim_yd_87_6_mixed_dishwash_benefit_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "538ac7006048cb98",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:b2389c68fe0bedac",
+      "head": "expected_claim(claim_yd_87_6_ash_oven_vessel_stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "b2389c68fe0bedac",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:ae9dd5c25a6f5a8a",
+      "head": "expected_claim(claim_yd_87_6_after_fact_leniency)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "ae9dd5c25a6f5a8a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:561275586f9b2d6a",
+      "head": "actual_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "561275586f9b2d6a",
+      "support_relation_ids": ["source_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:501319082174c573",
+      "head": "missing_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "501319082174c573",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:4f6e3cf4b82ca288",
+      "head": "unexpected_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "4f6e3cf4b82ca288",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:57a9d4b0a6d0c5d6",
+      "head": "expected_support(rule_yd_87_6_smoked_hot_spring_no_lashes, claim_yd_87_6_nonstandard_cooking_no_lashes)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "57a9d4b0a6d0c5d6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:605b9e1fe17bf142",
+      "head": "expected_support(rule_yd_87_6_nonstandard_ingredients_exempt, claim_yd_87_6_nonstandard_ingredients_exempt)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "605b9e1fe17bf142",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:5bf4386f24daaee6",
+      "head": "expected_support(rule_yd_87_6_male_milk_not_milk, claim_yd_87_6_male_milk_not_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "5bf4386f24daaee6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:7418d1c75d02d664",
+      "head": "expected_support(rule_yd_87_6_dead_milk_whey_forbid_food, claim_yd_87_6_dead_milk_whey_forbidden_like_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "7418d1c75d02d664",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:f502b772a3e96530",
+      "head": "expected_support(rule_yd_87_6_dead_milk_whey_initial_cooking, claim_yd_87_6_dead_milk_whey_forbidden_like_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "f502b772a3e96530",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:9db642d05b477da6",
+      "head": "expected_support(rule_yd_87_6_gentile_pot_stoking_stringency, claim_yd_87_6_gentile_pot_stoking_stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "9db642d05b477da6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:b3903afc3700ca52",
+      "head": "expected_support(rule_yd_87_6_mixed_dishwash_benefit_forbidden, claim_yd_87_6_mixed_dishwash_benefit_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "b3903afc3700ca52",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:3677621f0bfcf842",
+      "head": "expected_support(rule_yd_87_6_ash_oven_vessel_stringency, claim_yd_87_6_ash_oven_vessel_stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "3677621f0bfcf842",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:0e17d854900c2888",
+      "head": "expected_support(rule_yd_87_6_after_fact_leniency, claim_yd_87_6_after_fact_leniency)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "0e17d854900c2888",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:c5aae15398d1fdd1",
+      "head": "actual_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "c5aae15398d1fdd1",
+      "support_relation_ids": ["supports_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:763a75bfaaf0df2e",
+      "head": "missing_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "763a75bfaaf0df2e",
+      "support_relation_ids": ["actual_support", "expected_support"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:6c6a74236ade7bb1",
+      "head": "unexpected_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "6c6a74236ade7bb1",
+      "support_relation_ids": ["actual_support", "expected_support"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:source_claim(Claim, ref_yd_87_6, Text)",
+      "query": "source_claim(Claim, ref_yd_87_6, Text)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

@@ -1,0 +1,40 @@
+slice_id: smicha86_u05_s98_seif_7
+generated_at: '2026-05-26T21:51:36Z'
+claims:
+  - id: claim_yd_98_7_egg_with_chick_requires_sixty_one_measure
+    source_ref: ref_yd_98_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:7"
+    source_span: "An egg containing a chick that was cooked with other eggs requires sixty-one to nullify its emission."
+    normalized_claim: "An egg containing a chick cooked with other eggs requires a sixty-one measure against its emitted taste."
+    claim_role: chick_egg_sixty_one_measurement
+    certainty: direct
+    rules:
+      - rule_yd_98_7_chick_egg_requires_sixty_one
+  - id: claim_yd_98_7_egg_with_blood_drop_requires_sixty_one_measure
+    source_ref: ref_yd_98_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:7"
+    source_span: "An egg containing a drop of blood that was cooked with other eggs requires sixty-one to nullify its emission."
+    normalized_claim: "An egg containing a blood drop cooked with other eggs requires a sixty-one measure against its emitted taste."
+    claim_role: blood_drop_egg_sixty_one_measurement
+    certainty: direct
+    rules:
+      - rule_yd_98_7_blood_drop_egg_requires_sixty_one
+  - id: claim_yd_98_7_sixty_one_measure_nullifies_emission
+    source_ref: ref_yd_98_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:7"
+    source_span: "The sixty-one measure is needed to nullify the egg's emitted forbidden taste."
+    normalized_claim: "The sixty-one egg measure is the nullification threshold for the forbidden egg emission."
+    claim_role: exact_sixty_one_boundary
+    certainty: direct
+    rules:
+      - rule_yd_98_7_sixty_one_measure_nullifies_emission
+  - id: claim_yd_98_7_less_than_sixty_one_measure_insufficient
+    source_ref: ref_yd_98_7
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:7"
+    source_span: "Because sixty-one is required for nullification, fewer than sixty-one does not satisfy the stated measure."
+    normalized_claim: "Less than a sixty-one measure is insufficient to nullify the forbidden egg emission."
+    claim_role: below_threshold_boundary
+    certainty: directly_implied
+    rules:
+      - rule_yd_98_7_less_than_sixty_one_insufficient
+open_questions: []

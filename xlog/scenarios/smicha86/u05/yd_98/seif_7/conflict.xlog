@@ -1,0 +1,19 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_7.
+
+item(case_egg_with_blood_drop_no_recorded_dispute).
+legal_category(case_egg_with_blood_drop_no_recorded_dispute, egg_with_blood_drop).
+legal_category(case_egg_with_blood_drop_no_recorded_dispute, cooked_with_other_eggs).
+legal_category(case_egg_with_blood_drop_no_recorded_dispute, other_eggs_have_sixty_one_measure).
+
+private pred actual_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason).
+
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).
