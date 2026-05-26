@@ -1,0 +1,48 @@
+slice_id: smicha86_u02_s91_seif_4
+generated_at: '2026-05-25T23:56:53Z'
+claims:
+  - id: claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden
+    source_ref: ref_yd_91_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:4"
+    source_span: "Segment 4, hot mixtures and lower-hot cases"
+    normalized_claim: "Hot meat and milk mixed together, and even cold meat into hot milk or cold milk into hot meat, are entirely forbidden because the lower item prevails."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded for both both-hot contact and cold-upper into hot-lower contact."
+    rules:
+      - rule_yd_91_4_both_hot_all_forbidden
+      - rule_yd_91_4_lower_hot_all_forbidden
+  - id: claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling
+    source_ref: ref_yd_91_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:4"
+    source_span: "Segment 4, hot upper on cold lower"
+    normalized_claim: "When hot milk falls on cold meat, or hot meat falls into cold milk, the meat is peeled, the remaining meat is permitted, and the milk is entirely permitted."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as the hot-upper/cold-lower boundary against the lower-hot full prohibition."
+    rules:
+      - rule_yd_91_4_hot_upper_requires_peeling
+      - rule_yd_91_4_remaining_meat_permitted_after_peeling
+      - rule_yd_91_4_milk_entirely_permitted_after_hot_upper
+  - id: claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved
+    source_ref: ref_yd_91_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:4"
+    source_span: "Segment 4, Rema after-the-fact note"
+    normalized_claim: "Rema states that where the meat required peeling, if it was not peeled and was cooked that way, it is permitted after the fact."
+    claim_role: exception
+    certainty: direct
+    notes: "Encoded only as a bedieved outcome after a required-peeling case was cooked unpeeled."
+    rules:
+      - rule_yd_91_4_rema_cooked_without_peeling_permitted_bedieved
+  - id: claim_yd_91_4_both_cold_requires_rinsing_then_permitted
+    source_ref: ref_yd_91_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:4"
+    source_span: "Segment 4, both cold contact"
+    normalized_claim: "If meat and milk fell into one another while both were cold, the meat is rinsed and they are permitted."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as rinsing plus permission for the both-cold case."
+    rules:
+      - rule_yd_91_4_both_cold_rinse_meat
+      - rule_yd_91_4_both_cold_permitted_after_rinsing
+open_questions: []

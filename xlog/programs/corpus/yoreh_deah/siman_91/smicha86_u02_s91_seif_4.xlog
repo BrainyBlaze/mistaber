@@ -1,0 +1,112 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_91_4, "Shulchan Arukh, Yoreh De'ah 91:4").
+
+source_claim(claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden, ref_yd_91_4, "Hot meat and milk mixed together, and even cold meat into hot milk or cold milk into hot meat, are entirely forbidden because the lower item prevails.").
+source_claim(claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling, ref_yd_91_4, "When hot milk falls on cold meat, or hot meat falls into cold milk, the meat is peeled, the remaining meat is permitted, and the milk is entirely permitted.").
+source_claim(claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved, ref_yd_91_4, "Rema states that where the meat required peeling, if it was not peeled and was cooked that way, it is permitted after the fact.").
+source_claim(claim_yd_91_4_both_cold_requires_rinsing_then_permitted, ref_yd_91_4, "If meat and milk fell into one another while both were cold, the meat is rinsed and they are permitted.").
+
+supports_claim(rule_yd_91_4_both_hot_all_forbidden, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
+supports_claim(rule_yd_91_4_lower_hot_all_forbidden, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
+supports_claim(rule_yd_91_4_hot_upper_requires_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
+supports_claim(rule_yd_91_4_remaining_meat_permitted_after_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
+supports_claim(rule_yd_91_4_milk_entirely_permitted_after_hot_upper, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
+supports_claim(rule_yd_91_4_rema_cooked_without_peeling_permitted_bedieved, claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved).
+supports_claim(rule_yd_91_4_both_cold_rinse_meat, claim_yd_91_4_both_cold_requires_rinsing_then_permitted).
+supports_claim(rule_yd_91_4_both_cold_permitted_after_rinsing, claim_yd_91_4_both_cold_requires_rinsing_then_permitted).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
+holds_in(mechaber, mechaber, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
+holds_in(mechaber, mechaber, claim_yd_91_4_both_cold_requires_rinsing_then_permitted).
+holds_in(rema, rema, claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved).
+
+condition(claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden, meat_milk_mixture).
+condition(claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden, both_hot).
+condition(claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden, upper_item_cold).
+condition(claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden, lower_item_hot).
+condition(claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden, lower_item_prevails).
+condition(claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling, meat_milk_mixture).
+condition(claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling, upper_item_hot).
+condition(claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling, lower_item_cold).
+condition(claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling, meat_present).
+condition(claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling, peeled).
+condition(claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved, cooked_without_peeling).
+condition(claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved, bedieved).
+condition(claim_yd_91_4_both_cold_requires_rinsing_then_permitted, meat_milk_mixture).
+condition(claim_yd_91_4_both_cold_requires_rinsing_then_permitted, both_cold).
+condition(claim_yd_91_4_both_cold_requires_rinsing_then_permitted, rinsing).
+
+normative_outcome(mechaber, Case, all_forbidden_both_hot, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, both_hot).
+
+normative_outcome(mechaber, Case, all_forbidden_due_to_hot_lower, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, upper_item_cold),
+  legal_category(Case, lower_item_hot).
+
+normative_outcome(mechaber, Case, meat_requires_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, upper_item_hot),
+  legal_category(Case, lower_item_cold),
+  legal_category(Case, meat_present).
+
+normative_outcome(mechaber, Case, remaining_meat_permitted_after_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, upper_item_hot),
+  legal_category(Case, lower_item_cold),
+  legal_category(Case, meat_present),
+  legal_category(Case, peeled).
+
+normative_outcome(mechaber, Case, milk_entirely_permitted_after_hot_upper, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, upper_item_hot),
+  legal_category(Case, lower_item_cold),
+  legal_category(Case, meat_present).
+
+normative_outcome(rema, Case, bedieved_permitted_if_cooked_without_peeling, claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, upper_item_hot),
+  legal_category(Case, lower_item_cold),
+  legal_category(Case, meat_present),
+  legal_category(Case, cooked_without_peeling).
+
+normative_outcome(mechaber, Case, rinse_meat, claim_yd_91_4_both_cold_requires_rinsing_then_permitted) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, both_cold).
+
+normative_outcome(mechaber, Case, permitted_after_rinsing, claim_yd_91_4_both_cold_requires_rinsing_then_permitted) :-
+  legal_category(Case, meat_milk_mixture),
+  legal_category(Case, both_cold).

@@ -1,0 +1,54 @@
+use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_4.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
+expected_claim(claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
+expected_claim(claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved).
+expected_claim(claim_yd_91_4_both_cold_requires_rinsing_then_permitted).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_91_4, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_91_4_both_hot_all_forbidden, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
+expected_support(rule_yd_91_4_lower_hot_all_forbidden, claim_yd_91_4_hot_or_hot_lower_mixture_all_forbidden).
+expected_support(rule_yd_91_4_hot_upper_requires_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
+expected_support(rule_yd_91_4_remaining_meat_permitted_after_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
+expected_support(rule_yd_91_4_milk_entirely_permitted_after_hot_upper, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
+expected_support(rule_yd_91_4_rema_cooked_without_peeling_permitted_bedieved, claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved).
+expected_support(rule_yd_91_4_both_cold_rinse_meat, claim_yd_91_4_both_cold_requires_rinsing_then_permitted).
+expected_support(rule_yd_91_4_both_cold_permitted_after_rinsing, claim_yd_91_4_both_cold_requires_rinsing_then_permitted).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_91_4, Text).
+?- supports_claim(Rule, Claim).

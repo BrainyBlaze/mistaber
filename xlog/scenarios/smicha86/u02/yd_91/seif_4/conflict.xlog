@@ -1,0 +1,33 @@
+use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_4.
+
+item(case_required_peeling_cooked_unpeeled).
+legal_category(case_required_peeling_cooked_unpeeled, meat_milk_mixture).
+legal_category(case_required_peeling_cooked_unpeeled, upper_item_hot).
+legal_category(case_required_peeling_cooked_unpeeled, lower_item_cold).
+legal_category(case_required_peeling_cooked_unpeeled, meat_present).
+legal_category(case_required_peeling_cooked_unpeeled, cooked_without_peeling).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_required_peeling_cooked_unpeeled, meat_requires_peeling, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
+expected_normative(mechaber, case_required_peeling_cooked_unpeeled, milk_entirely_permitted_after_hot_upper, claim_yd_91_4_hot_upper_on_cold_lower_requires_peeling).
+expected_normative(rema, case_required_peeling_cooked_unpeeled, bedieved_permitted_if_cooked_without_peeling, claim_yd_91_4_rema_cooked_without_required_peeling_permitted_bedieved).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
