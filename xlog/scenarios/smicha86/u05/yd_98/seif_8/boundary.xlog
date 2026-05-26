@@ -1,0 +1,55 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_8.
+
+item(case_kachal_exact_fifty_nine).
+legal_category(case_kachal_exact_fifty_nine, kachal_udder_mixture).
+legal_category(case_kachal_exact_fifty_nine, heter_has_fifty_nine_measure).
+legal_category(case_kachal_exact_fifty_nine, exact_fifty_nine_measure).
+
+item(case_kachal_fewer_than_fifty_nine).
+legal_category(case_kachal_fewer_than_fifty_nine, kachal_udder_mixture).
+legal_category(case_kachal_fewer_than_fifty_nine, heter_has_fewer_than_fifty_nine_measure).
+
+item(case_current_issur_exact_sixty_no_taste).
+legal_category(case_current_issur_exact_sixty_no_taste, ordinary_current_issur).
+legal_category(case_current_issur_exact_sixty_no_taste, current_issur_covered_by_sixty_rule).
+legal_category(case_current_issur_exact_sixty_no_taste, heter_has_sixty_measure).
+legal_category(case_current_issur_exact_sixty_no_taste, exact_sixty_measure).
+legal_category(case_current_issur_exact_sixty_no_taste, does_not_give_discernible_taste).
+
+item(case_chametz_on_pesach_with_sixty).
+legal_category(case_chametz_on_pesach_with_sixty, chametz_on_pesach).
+legal_category(case_chametz_on_pesach_with_sixty, current_issur_named_exception).
+legal_category(case_chametz_on_pesach_with_sixty, heter_has_sixty_measure).
+legal_category(case_chametz_on_pesach_with_sixty, does_not_give_discernible_taste).
+
+item(case_yayin_nesech_with_sixty).
+legal_category(case_yayin_nesech_with_sixty, yayin_nesech).
+legal_category(case_yayin_nesech_with_sixty, current_issur_named_exception).
+legal_category(case_yayin_nesech_with_sixty, heter_has_sixty_measure).
+legal_category(case_yayin_nesech_with_sixty, does_not_give_discernible_taste).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_kachal_exact_fifty_nine, kachal_udder_nullified_by_fifty_nine, claim_yd_98_8_kachal_nullified_by_fifty_nine).
+expected_normative(rema, case_current_issur_exact_sixty_no_taste, current_issur_nullified_in_sixty, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine).
+expected_normative(rema, case_chametz_on_pesach_with_sixty, excluded_from_current_sixty_rule, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine).
+expected_normative(rema, case_yayin_nesech_with_sixty, excluded_from_current_sixty_rule, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

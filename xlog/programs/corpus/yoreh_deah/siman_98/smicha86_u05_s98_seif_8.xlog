@@ -1,0 +1,93 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_98_8, "Shulchan Arukh, Yoreh De'ah 98:8").
+
+source_claim(claim_yd_98_8_kachal_nullified_by_fifty_nine, ref_yd_98_8, "A kachal or udder mixture is nullified by a fifty-nine measure.").
+source_claim(claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine, ref_yd_98_8, "Rema states that current ordinary prohibitions are nullified by sixty, excluding chametz on Pesach and yayin nesech.").
+source_claim(claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste, ref_yd_98_8, "Rema's sixty-fold nullification rule applies only when the prohibited item does not impart discernible taste.").
+source_claim(claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand, ref_yd_98_8, "An intrinsically prohibited item that gives discernible taste is not nullified even by a thousand while that taste remains.").
+source_claim(claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty, ref_yd_98_8, "Intrinsically forbidden salt or spices that are made to give taste are not nullified by sixty.").
+
+supports_claim(rule_yd_98_8_kachal_nullified_by_fifty_nine, claim_yd_98_8_kachal_nullified_by_fifty_nine).
+supports_claim(rule_yd_98_8_rema_current_issurim_nullified_in_sixty, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine).
+supports_claim(rule_yd_98_8_rema_chametz_yayin_excluded_from_sixty_rule, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine).
+supports_claim(rule_yd_98_8_rema_sixty_requires_no_discernible_taste, claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste).
+supports_claim(rule_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand, claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand).
+supports_claim(rule_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty, claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_98_8_kachal_nullified_by_fifty_nine).
+holds_in(rema, rema, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine).
+holds_in(rema, rema, claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste).
+holds_in(rema, rema, claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand).
+holds_in(rema, rema, claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty).
+
+condition(claim_yd_98_8_kachal_nullified_by_fifty_nine, kachal_udder_mixture).
+condition(claim_yd_98_8_kachal_nullified_by_fifty_nine, heter_has_fifty_nine_measure).
+condition(claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine, ordinary_current_issur).
+condition(claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine, current_issur_covered_by_sixty_rule).
+condition(claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine, heter_has_sixty_measure).
+condition(claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine, chametz_on_pesach_exception).
+condition(claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine, yayin_nesech_exception).
+condition(claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste, does_not_give_discernible_taste).
+condition(claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand, intrinsically_forbidden_issur).
+condition(claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand, gives_discernible_taste).
+condition(claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand, heter_has_one_thousand_measure).
+condition(claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty, taste_giving_salt_or_spice).
+condition(claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty, intrinsically_forbidden_issur).
+condition(claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty, heter_has_sixty_measure).
+
+exception_to(claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine).
+exception_to(claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine).
+
+normative_outcome(mechaber, Case, kachal_udder_nullified_by_fifty_nine, claim_yd_98_8_kachal_nullified_by_fifty_nine) :-
+  legal_category(Case, kachal_udder_mixture),
+  legal_category(Case, heter_has_fifty_nine_measure).
+
+normative_outcome(rema, Case, current_issur_nullified_in_sixty, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine) :-
+  legal_category(Case, ordinary_current_issur),
+  legal_category(Case, current_issur_covered_by_sixty_rule),
+  legal_category(Case, heter_has_sixty_measure),
+  legal_category(Case, does_not_give_discernible_taste).
+
+normative_outcome(rema, Case, excluded_from_current_sixty_rule, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine) :-
+  legal_category(Case, chametz_on_pesach),
+  legal_category(Case, current_issur_named_exception).
+
+normative_outcome(rema, Case, excluded_from_current_sixty_rule, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine) :-
+  legal_category(Case, yayin_nesech),
+  legal_category(Case, current_issur_named_exception).
+
+normative_outcome(rema, Case, not_nullified_even_by_thousand_while_taste_discerned, claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand) :-
+  legal_category(Case, intrinsically_forbidden_issur),
+  legal_category(Case, gives_discernible_taste),
+  legal_category(Case, heter_has_one_thousand_measure).
+
+normative_outcome(rema, Case, intrinsic_salt_spices_not_nullified_in_sixty, claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty) :-
+  legal_category(Case, taste_giving_salt_or_spice),
+  legal_category(Case, intrinsically_forbidden_issur),
+  legal_category(Case, heter_has_sixty_measure).

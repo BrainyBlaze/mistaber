@@ -1,0 +1,26 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_8.
+
+item(case_current_issur_sixty_with_taste_not_intrinsic).
+legal_category(case_current_issur_sixty_with_taste_not_intrinsic, ordinary_current_issur).
+legal_category(case_current_issur_sixty_with_taste_not_intrinsic, current_issur_covered_by_sixty_rule).
+legal_category(case_current_issur_sixty_with_taste_not_intrinsic, heter_has_sixty_measure).
+legal_category(case_current_issur_sixty_with_taste_not_intrinsic, gives_discernible_taste).
+
+item(case_current_issur_no_taste_without_sixty).
+legal_category(case_current_issur_no_taste_without_sixty, ordinary_current_issur).
+legal_category(case_current_issur_no_taste_without_sixty, current_issur_covered_by_sixty_rule).
+legal_category(case_current_issur_no_taste_without_sixty, does_not_give_discernible_taste).
+legal_category(case_current_issur_no_taste_without_sixty, heter_has_fewer_than_sixty_measure).
+
+item(case_salt_spice_not_intrinsic).
+legal_category(case_salt_spice_not_intrinsic, taste_giving_salt_or_spice).
+legal_category(case_salt_spice_not_intrinsic, heter_has_sixty_measure).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

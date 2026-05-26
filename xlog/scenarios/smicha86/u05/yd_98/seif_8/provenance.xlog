@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_8.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_98_8_kachal_nullified_by_fifty_nine).
+expected_claim(claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine).
+expected_claim(claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste).
+expected_claim(claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand).
+expected_claim(claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_98_8, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_98_8_kachal_nullified_by_fifty_nine, claim_yd_98_8_kachal_nullified_by_fifty_nine).
+expected_support(rule_yd_98_8_rema_current_issurim_nullified_in_sixty, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine).
+expected_support(rule_yd_98_8_rema_chametz_yayin_excluded_from_sixty_rule, claim_yd_98_8_rema_current_issurim_nullified_in_sixty_except_chametz_wine).
+expected_support(rule_yd_98_8_rema_sixty_requires_no_discernible_taste, claim_yd_98_8_rema_sixty_rule_requires_no_discernible_taste).
+expected_support(rule_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand, claim_yd_98_8_rema_taste_giving_intrinsic_issur_not_nullified_even_thousand).
+expected_support(rule_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty, claim_yd_98_8_rema_intrinsic_salt_spices_not_nullified_in_sixty).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_98_8, Text).
+?- supports_claim(Rule, Claim).
