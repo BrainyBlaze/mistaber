@@ -1,0 +1,45 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_5.
+
+item(case_new_spoon_vs_old_boundary_new).
+legal_category(case_new_spoon_vs_old_boundary_new, new_spoon).
+legal_category(case_new_spoon_vs_old_boundary_new, known_absorbed_issur_amount).
+legal_category(case_new_spoon_vs_old_boundary_new, spoon_absorbed_milk_kezayit).
+legal_category(case_new_spoon_vs_old_boundary_new, stirred_meat_pot).
+
+item(case_new_spoon_vs_old_boundary_old).
+legal_category(case_new_spoon_vs_old_boundary_old, old_spoon).
+legal_category(case_new_spoon_vs_old_boundary_old, ben_yomo_spoon).
+legal_category(case_new_spoon_vs_old_boundary_old, unknown_prior_absorption_amount).
+legal_category(case_new_spoon_vs_old_boundary_old, spoon_absorbed_milk_kezayit).
+legal_category(case_new_spoon_vs_old_boundary_old, stirred_meat_pot).
+
+item(case_non_earthenware_material_boundary).
+legal_category(case_non_earthenware_material_boundary, purgeable_non_earthenware_utensil).
+legal_category(case_non_earthenware_material_boundary, utensil_absorbed_issur).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_new_spoon_vs_old_boundary_new, requires_sixty_against_known_absorbed_issur, claim_yd_98_5_known_absorption_requires_sixty_against_known_amount).
+expected_normative(mechaber, case_new_spoon_vs_old_boundary_old, requires_sixty_against_whole_spoon, claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon).
+expected_normative(rema, case_new_spoon_vs_old_boundary_old, first_opinion_primary_whole_spoon_measure, claim_yd_98_5_rema_first_opinion_primary).
+expected_normative(rema, case_non_earthenware_material_boundary, utensil_absorption_no_chann, claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur).
+expected_normative(material_distinction_opinion, case_non_earthenware_material_boundary, non_earthenware_utensil_not_neveilah, claim_yd_98_5_earthenware_only_material_distinction).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

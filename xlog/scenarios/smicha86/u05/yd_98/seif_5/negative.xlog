@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_5.
+
+item(case_new_spoon_known_absorption_without_meat_pot).
+legal_category(case_new_spoon_known_absorption_without_meat_pot, new_spoon).
+legal_category(case_new_spoon_known_absorption_without_meat_pot, known_absorbed_issur_amount).
+legal_category(case_new_spoon_known_absorption_without_meat_pot, spoon_absorbed_milk_kezayit).
+
+item(case_old_spoon_without_ben_yomo_status).
+legal_category(case_old_spoon_without_ben_yomo_status, old_spoon).
+legal_category(case_old_spoon_without_ben_yomo_status, unknown_prior_absorption_amount).
+legal_category(case_old_spoon_without_ben_yomo_status, spoon_absorbed_milk_kezayit).
+legal_category(case_old_spoon_without_ben_yomo_status, stirred_meat_pot).
+
+item(case_earthenware_without_absorbed_issur).
+legal_category(case_earthenware_without_absorbed_issur, earthenware_utensil).
+legal_category(case_earthenware_without_absorbed_issur, cannot_purge_by_hagalah).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,133 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_98_5, "Shulchan Arukh, Yoreh De'ah 98:5").
+
+source_claim(claim_yd_98_5_known_absorption_requires_sixty_against_known_amount, ref_yd_98_5, "Known spoon absorption requires sixty only against the known absorbed issur amount.").
+source_claim(claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur, ref_yd_98_5, "A utensil's absorbed prohibition is not treated as chaticha na'aseit neveilah.").
+source_claim(claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon, ref_yd_98_5, "An old ben-yomo spoon requires sixty against the whole spoon under the first opinion.").
+source_claim(claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent, ref_yd_98_5, "A dissenting view measures even an old ben-yomo spoon only against the known absorbed amount.").
+source_claim(claim_yd_98_5_rema_first_opinion_primary, ref_yd_98_5, "Rema treats the first opinion, requiring whole-spoon measurement for an old ben-yomo spoon, as primary.").
+source_claim(claim_yd_98_5_earthenware_only_material_distinction, ref_yd_98_5, "The material-distinction view treats earthenware as becoming neveilah because it cannot be purged, but does not do so for other utensils.").
+source_claim(claim_yd_98_5_rema_good_to_be_stringent_material_distinction, ref_yd_98_5, "Rema recommends stringency for the earthenware material-distinction view.").
+
+supports_claim(rule_yd_98_5_new_spoon_known_absorbed_amount, claim_yd_98_5_known_absorption_requires_sixty_against_known_amount).
+supports_claim(rule_yd_98_5_non_ben_yomo_known_absorbed_amount, claim_yd_98_5_known_absorption_requires_sixty_against_known_amount).
+supports_claim(rule_yd_98_5_utensil_absorption_no_chann, claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur).
+supports_claim(rule_yd_98_5_old_ben_yomo_whole_spoon_measure, claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon).
+supports_claim(rule_yd_98_5_dissent_known_amount_old_ben_yomo, claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent).
+supports_claim(rule_yd_98_5_rema_first_opinion_primary, claim_yd_98_5_rema_first_opinion_primary).
+supports_claim(rule_yd_98_5_earthenware_utensil_becomes_neveilah, claim_yd_98_5_earthenware_only_material_distinction).
+supports_claim(rule_yd_98_5_non_earthenware_utensil_not_neveilah, claim_yd_98_5_earthenware_only_material_distinction).
+supports_claim(rule_yd_98_5_rema_stringency_for_earthenware_distinction, claim_yd_98_5_rema_good_to_be_stringent_material_distinction).
+
+authority(mechaber).
+authority(rema).
+authority(dissenting_opinion).
+authority(material_distinction_opinion).
+world(mechaber).
+world(rema).
+world(dissenting_opinion).
+world(material_distinction_opinion).
+
+holds_in(mechaber, mechaber, claim_yd_98_5_known_absorption_requires_sixty_against_known_amount).
+holds_in(rema, rema, claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur).
+holds_in(mechaber, mechaber, claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon).
+holds_in(dissenting_opinion, dissenting_opinion, claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent).
+holds_in(rema, rema, claim_yd_98_5_rema_first_opinion_primary).
+holds_in(material_distinction_opinion, material_distinction_opinion, claim_yd_98_5_earthenware_only_material_distinction).
+holds_in(rema, rema, claim_yd_98_5_rema_good_to_be_stringent_material_distinction).
+
+condition(claim_yd_98_5_known_absorption_requires_sixty_against_known_amount, known_absorbed_issur_amount).
+condition(claim_yd_98_5_known_absorption_requires_sixty_against_known_amount, new_spoon).
+condition(claim_yd_98_5_known_absorption_requires_sixty_against_known_amount, non_ben_yomo_spoon).
+condition(claim_yd_98_5_known_absorption_requires_sixty_against_known_amount, spoon_absorbed_milk_kezayit).
+condition(claim_yd_98_5_known_absorption_requires_sixty_against_known_amount, stirred_meat_pot).
+condition(claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur, utensil_absorbed_issur).
+condition(claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon, old_spoon).
+condition(claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon, ben_yomo_spoon).
+condition(claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon, unknown_prior_absorption_amount).
+condition(claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent, old_spoon).
+condition(claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent, ben_yomo_spoon).
+condition(claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent, known_absorbed_issur_amount).
+condition(claim_yd_98_5_rema_first_opinion_primary, old_spoon).
+condition(claim_yd_98_5_rema_first_opinion_primary, ben_yomo_spoon).
+condition(claim_yd_98_5_earthenware_only_material_distinction, earthenware_utensil).
+condition(claim_yd_98_5_earthenware_only_material_distinction, purgeable_non_earthenware_utensil).
+condition(claim_yd_98_5_earthenware_only_material_distinction, cannot_purge_by_hagalah).
+condition(claim_yd_98_5_rema_good_to_be_stringent_material_distinction, earthenware_utensil).
+condition(claim_yd_98_5_rema_good_to_be_stringent_material_distinction, cannot_purge_by_hagalah).
+
+exception_to(claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent, claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon).
+exception_to(claim_yd_98_5_earthenware_only_material_distinction, claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur).
+conflict(claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon, claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent, old_ben_yomo_whole_spoon_vs_absorbed_amount_measure).
+conflict(claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur, claim_yd_98_5_earthenware_only_material_distinction, utensil_no_chann_vs_earthenware_neveilah_stringency).
+
+normative_outcome(mechaber, Case, requires_sixty_against_known_absorbed_issur, claim_yd_98_5_known_absorption_requires_sixty_against_known_amount) :-
+  legal_category(Case, new_spoon),
+  legal_category(Case, known_absorbed_issur_amount),
+  legal_category(Case, spoon_absorbed_milk_kezayit),
+  legal_category(Case, stirred_meat_pot).
+
+normative_outcome(mechaber, Case, requires_sixty_against_known_absorbed_issur, claim_yd_98_5_known_absorption_requires_sixty_against_known_amount) :-
+  legal_category(Case, non_ben_yomo_spoon),
+  legal_category(Case, known_absorbed_issur_amount),
+  legal_category(Case, spoon_absorbed_milk_kezayit),
+  legal_category(Case, stirred_meat_pot).
+
+normative_outcome(rema, Case, utensil_absorption_no_chann, claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur) :-
+  legal_category(Case, utensil_absorbed_issur).
+
+normative_outcome(mechaber, Case, requires_sixty_against_whole_spoon, claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon) :-
+  legal_category(Case, old_spoon),
+  legal_category(Case, ben_yomo_spoon),
+  legal_category(Case, unknown_prior_absorption_amount),
+  legal_category(Case, spoon_absorbed_milk_kezayit),
+  legal_category(Case, stirred_meat_pot).
+
+normative_outcome(dissenting_opinion, Case, requires_sixty_against_known_absorbed_issur, claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent) :-
+  legal_category(Case, old_spoon),
+  legal_category(Case, ben_yomo_spoon),
+  legal_category(Case, known_absorbed_issur_amount),
+  legal_category(Case, spoon_absorbed_milk_kezayit),
+  legal_category(Case, stirred_meat_pot).
+
+normative_outcome(rema, Case, first_opinion_primary_whole_spoon_measure, claim_yd_98_5_rema_first_opinion_primary) :-
+  legal_category(Case, old_spoon),
+  legal_category(Case, ben_yomo_spoon),
+  legal_category(Case, unknown_prior_absorption_amount),
+  legal_category(Case, spoon_absorbed_milk_kezayit),
+  legal_category(Case, stirred_meat_pot).
+
+normative_outcome(material_distinction_opinion, Case, earthenware_utensil_becomes_neveilah, claim_yd_98_5_earthenware_only_material_distinction) :-
+  legal_category(Case, earthenware_utensil),
+  legal_category(Case, utensil_absorbed_issur),
+  legal_category(Case, cannot_purge_by_hagalah).
+
+normative_outcome(material_distinction_opinion, Case, non_earthenware_utensil_not_neveilah, claim_yd_98_5_earthenware_only_material_distinction) :-
+  legal_category(Case, purgeable_non_earthenware_utensil),
+  legal_category(Case, utensil_absorbed_issur).
+
+normative_outcome(rema, Case, good_to_be_stringent_for_earthenware_distinction, claim_yd_98_5_rema_good_to_be_stringent_material_distinction) :-
+  legal_category(Case, earthenware_utensil),
+  legal_category(Case, utensil_absorbed_issur),
+  legal_category(Case, cannot_purge_by_hagalah).

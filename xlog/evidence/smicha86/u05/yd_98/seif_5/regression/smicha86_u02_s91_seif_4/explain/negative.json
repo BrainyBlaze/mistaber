@@ -1,0 +1,127 @@
+{
+  "parse": {
+    "statements": 16,
+    "cache_hits": 0,
+    "cache_misses": 16
+  },
+  "ast": {
+    "rules": 8,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:4d1d44b8dc5dca97",
+      "head": "item(case_both_cold_meat_milk_contact)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "4d1d44b8dc5dca97",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:fb310362a3666d30",
+      "head": "legal_category(case_both_cold_meat_milk_contact, meat_milk_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "fb310362a3666d30",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:693d32d859f5cd9e",
+      "head": "legal_category(case_both_cold_meat_milk_contact, both_cold)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "693d32d859f5cd9e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:54ab63b7436998e2",
+      "head": "expected_normative(mechaber, case_both_cold_meat_milk_contact, rinse_meat, claim_yd_91_4_both_cold_requires_rinsing_then_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "54ab63b7436998e2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:093d36d45a076563",
+      "head": "expected_normative(mechaber, case_both_cold_meat_milk_contact, permitted_after_rinsing, claim_yd_91_4_both_cold_requires_rinsing_then_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "093d36d45a076563",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}

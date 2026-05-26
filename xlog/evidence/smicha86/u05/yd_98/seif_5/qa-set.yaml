@@ -1,0 +1,73 @@
+slice_id: smicha86_u05_s98_seif_5
+generated_at: '2026-05-26T21:01:20Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_5/positive.xlog
+    purpose: "Core spoon-absorption measurement rules for known absorbed issur, utensil no-CHANN, and old ben-yomo spoon measurement."
+    source_claims:
+      - claim_yd_98_5_known_absorption_requires_sixty_against_known_amount
+      - claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur
+      - claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon
+      - claim_yd_98_5_rema_first_opinion_primary
+    expected_outputs:
+      - "normative_outcome(mechaber, case_new_spoon_known_absorbed_milk, requires_sixty_against_known_absorbed_issur, claim_yd_98_5_known_absorption_requires_sixty_against_known_amount)"
+      - "normative_outcome(mechaber, case_non_ben_yomo_spoon_known_absorbed_milk, requires_sixty_against_known_absorbed_issur, claim_yd_98_5_known_absorption_requires_sixty_against_known_amount)"
+      - "normative_outcome(rema, case_utensil_absorbed_issur_no_chann, utensil_absorption_no_chann, claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur)"
+      - "normative_outcome(mechaber, case_old_ben_yomo_spoon_whole_measure, requires_sixty_against_whole_spoon, claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon)"
+      - "normative_outcome(rema, case_old_ben_yomo_spoon_whole_measure, first_opinion_primary_whole_spoon_measure, claim_yd_98_5_rema_first_opinion_primary)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_5/negative.xlog
+    purpose: "Incomplete spoon and earthenware categories do not trigger measurement, no-CHANN, or material-distinction outcomes."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_5/boundary.xlog
+    purpose: "Boundary between new/non-ben-yomo known absorption, old ben-yomo whole-spoon measurement, and non-earthenware material treatment."
+    source_claims:
+      - claim_yd_98_5_known_absorption_requires_sixty_against_known_amount
+      - claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon
+      - claim_yd_98_5_rema_first_opinion_primary
+      - claim_yd_98_5_earthenware_only_material_distinction
+    expected_outputs:
+      - "normative_outcome(mechaber, case_new_spoon_vs_old_boundary_new, requires_sixty_against_known_absorbed_issur, claim_yd_98_5_known_absorption_requires_sixty_against_known_amount)"
+      - "normative_outcome(mechaber, case_new_spoon_vs_old_boundary_old, requires_sixty_against_whole_spoon, claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon)"
+      - "normative_outcome(rema, case_new_spoon_vs_old_boundary_old, first_opinion_primary_whole_spoon_measure, claim_yd_98_5_rema_first_opinion_primary)"
+      - "normative_outcome(rema, case_non_earthenware_material_boundary, utensil_absorption_no_chann, claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur)"
+      - "normative_outcome(material_distinction_opinion, case_non_earthenware_material_boundary, non_earthenware_utensil_not_neveilah, claim_yd_98_5_earthenware_only_material_distinction)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_5/conflict.xlog
+    purpose: "Old ben-yomo whole-spoon measurement is contrasted with the dissenting absorbed-amount view, and utensil no-CHANN is contrasted with the earthenware stringency."
+    source_claims:
+      - claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon
+      - claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent
+      - claim_yd_98_5_rema_first_opinion_primary
+      - claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur
+      - claim_yd_98_5_earthenware_only_material_distinction
+      - claim_yd_98_5_rema_good_to_be_stringent_material_distinction
+    expected_outputs:
+      - "normative_outcome(mechaber, case_old_ben_yomo_spoon_disputed_measure, requires_sixty_against_whole_spoon, claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon)"
+      - "normative_outcome(dissenting_opinion, case_old_ben_yomo_spoon_disputed_measure, requires_sixty_against_known_absorbed_issur, claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent)"
+      - "normative_outcome(rema, case_old_ben_yomo_spoon_disputed_measure, first_opinion_primary_whole_spoon_measure, claim_yd_98_5_rema_first_opinion_primary)"
+      - "normative_outcome(rema, case_earthenware_material_distinction, utensil_absorption_no_chann, claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur)"
+      - "normative_outcome(material_distinction_opinion, case_earthenware_material_distinction, earthenware_utensil_becomes_neveilah, claim_yd_98_5_earthenware_only_material_distinction)"
+      - "normative_outcome(rema, case_earthenware_material_distinction, good_to_be_stringent_for_earthenware_distinction, claim_yd_98_5_rema_good_to_be_stringent_material_distinction)"
+      - "conflict(claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon, claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent, old_ben_yomo_whole_spoon_vs_absorbed_amount_measure)"
+      - "conflict(claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur, claim_yd_98_5_earthenware_only_material_distinction, utensil_no_chann_vs_earthenware_neveilah_stringency)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_5/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_98_5_known_absorption_requires_sixty_against_known_amount
+      - claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur
+      - claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon
+      - claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent
+      - claim_yd_98_5_rema_first_opinion_primary
+      - claim_yd_98_5_earthenware_only_material_distinction
+      - claim_yd_98_5_rema_good_to_be_stringent_material_distinction
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_98_5, _)"
+      - "supports_claim(<rule>, <claim>)"

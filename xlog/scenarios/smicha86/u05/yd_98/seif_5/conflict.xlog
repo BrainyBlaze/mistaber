@@ -1,0 +1,63 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_5.
+
+item(case_old_ben_yomo_spoon_disputed_measure).
+legal_category(case_old_ben_yomo_spoon_disputed_measure, old_spoon).
+legal_category(case_old_ben_yomo_spoon_disputed_measure, ben_yomo_spoon).
+legal_category(case_old_ben_yomo_spoon_disputed_measure, unknown_prior_absorption_amount).
+legal_category(case_old_ben_yomo_spoon_disputed_measure, known_absorbed_issur_amount).
+legal_category(case_old_ben_yomo_spoon_disputed_measure, spoon_absorbed_milk_kezayit).
+legal_category(case_old_ben_yomo_spoon_disputed_measure, stirred_meat_pot).
+
+item(case_earthenware_material_distinction).
+legal_category(case_earthenware_material_distinction, earthenware_utensil).
+legal_category(case_earthenware_material_distinction, utensil_absorbed_issur).
+legal_category(case_earthenware_material_distinction, cannot_purge_by_hagalah).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_old_ben_yomo_spoon_disputed_measure, requires_sixty_against_whole_spoon, claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon).
+expected_normative(dissenting_opinion, case_old_ben_yomo_spoon_disputed_measure, requires_sixty_against_known_absorbed_issur, claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent).
+expected_normative(rema, case_old_ben_yomo_spoon_disputed_measure, first_opinion_primary_whole_spoon_measure, claim_yd_98_5_rema_first_opinion_primary).
+expected_normative(rema, case_earthenware_material_distinction, utensil_absorption_no_chann, claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur).
+expected_normative(material_distinction_opinion, case_earthenware_material_distinction, earthenware_utensil_becomes_neveilah, claim_yd_98_5_earthenware_only_material_distinction).
+expected_normative(rema, case_earthenware_material_distinction, good_to_be_stringent_for_earthenware_distinction, claim_yd_98_5_rema_good_to_be_stringent_material_distinction).
+
+expected_conflict(claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon, claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent, old_ben_yomo_whole_spoon_vs_absorbed_amount_measure).
+expected_conflict(claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur, claim_yd_98_5_earthenware_only_material_distinction, utensil_no_chann_vs_earthenware_neveilah_stringency).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

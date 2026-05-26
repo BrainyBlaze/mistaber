@@ -1,0 +1,69 @@
+slice_id: smicha86_u05_s98_seif_5
+generated_at: '2026-05-26T21:01:20Z'
+claims:
+  - id: claim_yd_98_5_known_absorption_requires_sixty_against_known_amount
+    source_ref: ref_yd_98_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
+    source_span: "If the amount of issur absorbed by a new spoon or non-ben-yomo spoon is known, such as an olive-bulk of milk later stirred into meat, only sixty against that known amount is needed."
+    normalized_claim: "Known spoon absorption requires sixty only against the known absorbed issur amount."
+    claim_role: known_absorbed_amount_measurement
+    certainty: direct
+    rules:
+      - rule_yd_98_5_new_spoon_known_absorbed_amount
+      - rule_yd_98_5_non_ben_yomo_known_absorbed_amount
+  - id: claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur
+    source_ref: ref_yd_98_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
+    source_span: "The gloss says chaticha na'aseit neveilah is not applied to a utensil, even if prohibited matter was stirred with it."
+    normalized_claim: "A utensil's absorbed prohibition is not treated as chaticha na'aseit neveilah."
+    claim_role: utensil_no_chann_boundary
+    certainty: direct
+    rules:
+      - rule_yd_98_5_utensil_absorption_no_chann
+  - id: claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon
+    source_ref: ref_yd_98_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
+    source_span: "For an old ben-yomo spoon, the measure is against the whole spoon because everything absorbed is forbidden and the absorbed amount is unknown."
+    normalized_claim: "An old ben-yomo spoon requires sixty against the whole spoon under the first opinion."
+    claim_role: old_ben_yomo_whole_spoon_measurement
+    certainty: direct
+    rules:
+      - rule_yd_98_5_old_ben_yomo_whole_spoon_measure
+  - id: claim_yd_98_5_old_ben_yomo_absorbed_amount_dissent
+    source_ref: ref_yd_98_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
+    source_span: "There is an opinion that even in the old ben-yomo spoon case, sixty is needed only against the olive-bulk it absorbed."
+    normalized_claim: "A dissenting view measures even an old ben-yomo spoon only against the known absorbed amount."
+    claim_role: old_ben_yomo_absorbed_amount_dissent
+    certainty: direct
+    rules:
+      - rule_yd_98_5_dissent_known_amount_old_ben_yomo
+  - id: claim_yd_98_5_rema_first_opinion_primary
+    source_ref: ref_yd_98_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
+    source_span: "Rema says the first reasoning is primary, as explained earlier regarding a drop of milk that fell on a pot."
+    normalized_claim: "Rema treats the first opinion, requiring whole-spoon measurement for an old ben-yomo spoon, as primary."
+    claim_role: rema_practical_ruling
+    certainty: direct
+    rules:
+      - rule_yd_98_5_rema_first_opinion_primary
+  - id: claim_yd_98_5_earthenware_only_material_distinction
+    source_ref: ref_yd_98_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
+    source_span: "Some distinguish only between earthenware and other utensils: earthenware cannot be purged by hagalah and is considered to become neveilah, unlike other utensils."
+    normalized_claim: "The material-distinction view treats earthenware as becoming neveilah because it cannot be purged, but does not do so for other utensils."
+    claim_role: material_distinction_opinion
+    certainty: direct
+    rules:
+      - rule_yd_98_5_earthenware_utensil_becomes_neveilah
+      - rule_yd_98_5_non_earthenware_utensil_not_neveilah
+  - id: claim_yd_98_5_rema_good_to_be_stringent_material_distinction
+    source_ref: ref_yd_98_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:5"
+    source_span: "Rema concludes that it is good to be concerned for the stringent view."
+    normalized_claim: "Rema recommends stringency for the earthenware material-distinction view."
+    claim_role: rema_stringency
+    certainty: direct
+    rules:
+      - rule_yd_98_5_rema_stringency_for_earthenware_distinction
+open_questions: []

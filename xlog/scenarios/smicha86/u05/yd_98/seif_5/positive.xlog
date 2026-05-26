@@ -1,0 +1,50 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_5.
+
+item(case_new_spoon_known_absorbed_milk).
+legal_category(case_new_spoon_known_absorbed_milk, new_spoon).
+legal_category(case_new_spoon_known_absorbed_milk, known_absorbed_issur_amount).
+legal_category(case_new_spoon_known_absorbed_milk, spoon_absorbed_milk_kezayit).
+legal_category(case_new_spoon_known_absorbed_milk, stirred_meat_pot).
+
+item(case_non_ben_yomo_spoon_known_absorbed_milk).
+legal_category(case_non_ben_yomo_spoon_known_absorbed_milk, non_ben_yomo_spoon).
+legal_category(case_non_ben_yomo_spoon_known_absorbed_milk, known_absorbed_issur_amount).
+legal_category(case_non_ben_yomo_spoon_known_absorbed_milk, spoon_absorbed_milk_kezayit).
+legal_category(case_non_ben_yomo_spoon_known_absorbed_milk, stirred_meat_pot).
+
+item(case_utensil_absorbed_issur_no_chann).
+legal_category(case_utensil_absorbed_issur_no_chann, utensil_absorbed_issur).
+
+item(case_old_ben_yomo_spoon_whole_measure).
+legal_category(case_old_ben_yomo_spoon_whole_measure, old_spoon).
+legal_category(case_old_ben_yomo_spoon_whole_measure, ben_yomo_spoon).
+legal_category(case_old_ben_yomo_spoon_whole_measure, unknown_prior_absorption_amount).
+legal_category(case_old_ben_yomo_spoon_whole_measure, spoon_absorbed_milk_kezayit).
+legal_category(case_old_ben_yomo_spoon_whole_measure, stirred_meat_pot).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_new_spoon_known_absorbed_milk, requires_sixty_against_known_absorbed_issur, claim_yd_98_5_known_absorption_requires_sixty_against_known_amount).
+expected_normative(mechaber, case_non_ben_yomo_spoon_known_absorbed_milk, requires_sixty_against_known_absorbed_issur, claim_yd_98_5_known_absorption_requires_sixty_against_known_amount).
+expected_normative(rema, case_utensil_absorbed_issur_no_chann, utensil_absorption_no_chann, claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur).
+expected_normative(mechaber, case_old_ben_yomo_spoon_whole_measure, requires_sixty_against_whole_spoon, claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon).
+expected_normative(rema, case_old_ben_yomo_spoon_whole_measure, first_opinion_primary_whole_spoon_measure, claim_yd_98_5_rema_first_opinion_primary).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
