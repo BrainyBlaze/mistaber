@@ -1,0 +1,60 @@
+slice_id: smicha86_u02_s91_seif_5
+generated_at: '2026-05-26T00:18:39Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_5/positive.xlog
+    purpose: "Pot-salted unrinsed meat, one-sided inedible salting, and travel salting are treated as hot according to their source boundaries."
+    source_claims:
+      - claim_yd_91_5_salted_inedible_status_boundaries
+      - claim_yd_91_5_salted_contact_transfer_and_peeling
+    expected_outputs:
+      - "normative_outcome(mechaber, case_pot_salted_unrinsed_meat, treated_as_hot_due_to_salt, claim_yd_91_5_salted_inedible_status_boundaries)"
+      - "normative_outcome(rema, case_one_sided_salted_inedible_meat, treated_as_hot_due_to_salt, claim_yd_91_5_salted_inedible_status_boundaries)"
+      - "normative_outcome(mechaber, case_travel_salted_after_rinse_not_soaked, hot_until_soaked, claim_yd_91_5_salted_contact_transfer_and_peeling)"
+      - "normative_outcome(mechaber, case_travel_salted_after_rinse_not_soaked, requires_peeling_due_to_travel_salting, claim_yd_91_5_salted_contact_transfer_and_peeling)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_5/negative.xlog
+    purpose: "Insufficient salting is cold, and both-dry salted contact needs only rinsing."
+    source_claims:
+      - claim_yd_91_5_salted_inedible_status_boundaries
+      - claim_yd_91_5_rema_wet_dry_absorption_boundaries
+    expected_outputs:
+      - "normative_outcome(mechaber, case_insufficient_salted_meat_both_sides, treated_as_cold, claim_yd_91_5_salted_inedible_status_boundaries)"
+      - "normative_outcome(rema, case_both_dry_salted_contact, rinsing_sufficient, claim_yd_91_5_rema_wet_dry_absorption_boundaries)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_5/boundary.xlog
+    purpose: "Both-salted contact requires peeling both; one-salted contact rinses the salted item and peels the unsalted item."
+    source_claims:
+      - claim_yd_91_5_salted_contact_transfer_and_peeling
+    expected_outputs:
+      - "normative_outcome(mechaber, case_both_salted_meat_cheese_touch, both_items_require_peeling_at_contact, claim_yd_91_5_salted_contact_transfer_and_peeling)"
+      - "normative_outcome(mechaber, case_one_salted_one_unsalted_touch, salted_item_permitted_with_rinsing, claim_yd_91_5_salted_contact_transfer_and_peeling)"
+      - "normative_outcome(mechaber, case_one_salted_one_unsalted_touch, unsalted_item_requires_peeling, claim_yd_91_5_salted_contact_transfer_and_peeling)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_5/conflict.xlog
+    purpose: "Rema wet/dry absorption and meat-brine vessel boundaries are queryable."
+    source_claims:
+      - claim_yd_91_5_rema_wet_dry_absorption_boundaries
+      - claim_yd_91_5_rema_meat_brine_hot_vessel_rules
+    expected_outputs:
+      - "normative_outcome(rema, case_salted_permitted_slightly_moist_next_to_forbidden_liquid, both_forbidden_due_to_wet_liquid_absorption, claim_yd_91_5_rema_wet_dry_absorption_boundaries)"
+      - "normative_outcome(rema, case_completely_dry_permitted_item_near_moist_forbidden, no_absorption_due_to_complete_dryness, claim_yd_91_5_rema_wet_dry_absorption_boundaries)"
+      - "normative_outcome(rema, case_meat_brine_on_cheese, cheese_forbidden_by_meat_brine, claim_yd_91_5_rema_meat_brine_hot_vessel_rules)"
+      - "normative_outcome(rema, case_meat_brine_on_metal_vessel, vessel_requires_hagalah, claim_yd_91_5_rema_meat_brine_hot_vessel_rules)"
+      - "normative_outcome(rema, case_meat_brine_on_earthenware_vessel, earthenware_requires_breaking, claim_yd_91_5_rema_meat_brine_hot_vessel_rules)"
+      - "normative_outcome(rema, case_meat_brine_on_one_wood_spot, scrape_local_wood_spot_sufficient, claim_yd_91_5_rema_meat_brine_hot_vessel_rules)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_5/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_91_5_salted_inedible_status_boundaries
+      - claim_yd_91_5_salted_contact_transfer_and_peeling
+      - claim_yd_91_5_rema_wet_dry_absorption_boundaries
+      - claim_yd_91_5_rema_meat_brine_hot_vessel_rules
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_91_5, _)"
+      - "supports_claim(<rule>, <claim>)"

@@ -1,0 +1,61 @@
+use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_5.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_91_5_salted_inedible_status_boundaries).
+expected_claim(claim_yd_91_5_salted_contact_transfer_and_peeling).
+expected_claim(claim_yd_91_5_rema_wet_dry_absorption_boundaries).
+expected_claim(claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_91_5, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_91_5_pot_salted_unrinsed_treated_hot, claim_yd_91_5_salted_inedible_status_boundaries).
+expected_support(rule_yd_91_5_one_sided_salted_treated_hot, claim_yd_91_5_salted_inedible_status_boundaries).
+expected_support(rule_yd_91_5_insufficient_salt_treated_cold, claim_yd_91_5_salted_inedible_status_boundaries).
+expected_support(rule_yd_91_5_great_loss_mitzvah_leniency_after_salting_time, claim_yd_91_5_salted_inedible_status_boundaries).
+expected_support(rule_yd_91_5_travel_salted_until_soaked_requires_peeling, claim_yd_91_5_salted_contact_transfer_and_peeling).
+expected_support(rule_yd_91_5_both_salted_contact_both_peel, claim_yd_91_5_salted_contact_transfer_and_peeling).
+expected_support(rule_yd_91_5_one_salted_contact_salted_rinsed, claim_yd_91_5_salted_contact_transfer_and_peeling).
+expected_support(rule_yd_91_5_one_salted_contact_unsalted_peels, claim_yd_91_5_salted_contact_transfer_and_peeling).
+expected_support(rule_yd_91_5_wet_forbidden_liquid_forbids_both, claim_yd_91_5_rema_wet_dry_absorption_boundaries).
+expected_support(rule_yd_91_5_completely_dry_permitted_item_does_not_absorb, claim_yd_91_5_rema_wet_dry_absorption_boundaries).
+expected_support(rule_yd_91_5_dry_or_non_salt_moist_contact_rinsing_sufficient, claim_yd_91_5_rema_wet_dry_absorption_boundaries).
+expected_support(rule_yd_91_5_meat_brine_forbids_cheese, claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+expected_support(rule_yd_91_5_meat_brine_metal_vessel_requires_hagalah, claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+expected_support(rule_yd_91_5_meat_brine_earthenware_requires_breaking, claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+expected_support(rule_yd_91_5_meat_brine_wood_spot_scraping_sufficient, claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_91_5, Text).
+?- supports_claim(Rule, Claim).

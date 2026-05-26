@@ -1,0 +1,55 @@
+use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_5.
+
+item(case_salted_permitted_slightly_moist_next_to_forbidden_liquid).
+legal_category(case_salted_permitted_slightly_moist_next_to_forbidden_liquid, permitted_item_salted).
+legal_category(case_salted_permitted_slightly_moist_next_to_forbidden_liquid, permitted_item_slightly_moist).
+legal_category(case_salted_permitted_slightly_moist_next_to_forbidden_liquid, forbidden_item_liquid).
+
+item(case_completely_dry_permitted_item_near_moist_forbidden).
+legal_category(case_completely_dry_permitted_item_near_moist_forbidden, permitted_item_completely_dry).
+legal_category(case_completely_dry_permitted_item_near_moist_forbidden, forbidden_item_moist).
+
+item(case_meat_brine_on_cheese).
+legal_category(case_meat_brine_on_cheese, meat_brine).
+legal_category(case_meat_brine_on_cheese, cheese_target).
+
+item(case_meat_brine_on_metal_vessel).
+legal_category(case_meat_brine_on_metal_vessel, meat_brine).
+legal_category(case_meat_brine_on_metal_vessel, metal_vessel).
+
+item(case_meat_brine_on_earthenware_vessel).
+legal_category(case_meat_brine_on_earthenware_vessel, meat_brine).
+legal_category(case_meat_brine_on_earthenware_vessel, earthenware_vessel).
+
+item(case_meat_brine_on_one_wood_spot).
+legal_category(case_meat_brine_on_one_wood_spot, meat_brine).
+legal_category(case_meat_brine_on_one_wood_spot, wood_vessel).
+legal_category(case_meat_brine_on_one_wood_spot, one_spot_only).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_salted_permitted_slightly_moist_next_to_forbidden_liquid, both_forbidden_due_to_wet_liquid_absorption, claim_yd_91_5_rema_wet_dry_absorption_boundaries).
+expected_normative(rema, case_completely_dry_permitted_item_near_moist_forbidden, no_absorption_due_to_complete_dryness, claim_yd_91_5_rema_wet_dry_absorption_boundaries).
+expected_normative(rema, case_meat_brine_on_cheese, cheese_forbidden_by_meat_brine, claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+expected_normative(rema, case_meat_brine_on_metal_vessel, vessel_requires_hagalah, claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+expected_normative(rema, case_meat_brine_on_earthenware_vessel, earthenware_requires_breaking, claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+expected_normative(rema, case_meat_brine_on_one_wood_spot, scrape_local_wood_spot_sufficient, claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

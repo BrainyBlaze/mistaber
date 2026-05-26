@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_91/smicha86_u02_s91_seif_5.
+
+item(case_pot_salted_unrinsed_meat).
+legal_category(case_pot_salted_unrinsed_meat, pot_salted).
+legal_category(case_pot_salted_unrinsed_meat, salting_duration_complete).
+legal_category(case_pot_salted_unrinsed_meat, not_rinsed).
+
+item(case_one_sided_salted_inedible_meat).
+legal_category(case_one_sided_salted_inedible_meat, salted_one_side).
+legal_category(case_one_sided_salted_inedible_meat, inedible_due_to_salt).
+
+item(case_travel_salted_after_rinse_not_soaked).
+legal_category(case_travel_salted_after_rinse_not_soaked, travel_salted).
+legal_category(case_travel_salted_after_rinse_not_soaked, rinsed).
+legal_category(case_travel_salted_after_rinse_not_soaked, not_soaked).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_pot_salted_unrinsed_meat, treated_as_hot_due_to_salt, claim_yd_91_5_salted_inedible_status_boundaries).
+expected_normative(rema, case_one_sided_salted_inedible_meat, treated_as_hot_due_to_salt, claim_yd_91_5_salted_inedible_status_boundaries).
+expected_normative(mechaber, case_travel_salted_after_rinse_not_soaked, hot_until_soaked, claim_yd_91_5_salted_contact_transfer_and_peeling).
+expected_normative(mechaber, case_travel_salted_after_rinse_not_soaked, requires_peeling_due_to_travel_salting, claim_yd_91_5_salted_contact_transfer_and_peeling).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,55 @@
+slice_id: smicha86_u02_s91_seif_5
+generated_at: '2026-05-26T00:18:39Z'
+claims:
+  - id: claim_yd_91_5_salted_inedible_status_boundaries
+    source_ref: ref_yd_91_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:5"
+    source_span: "Segment 5, salted enough to be inedible because of salt"
+    normalized_claim: "Food salted so that it is inedible due to salt, like pot-salting for the salting duration, is treated as hot until rinsed; insufficient salting is treated as cold, and Rema adds one-sided salting and limited great-loss leniency boundaries."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded for pot-salting status, one-sided salting, insufficient salting, and great-loss/mitzvah leniency."
+    rules:
+      - rule_yd_91_5_pot_salted_unrinsed_treated_hot
+      - rule_yd_91_5_one_sided_salted_treated_hot
+      - rule_yd_91_5_insufficient_salt_treated_cold
+      - rule_yd_91_5_great_loss_mitzvah_leniency_after_salting_time
+  - id: claim_yd_91_5_salted_contact_transfer_and_peeling
+    source_ref: ref_yd_91_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:5"
+    source_span: "Segment 5, travel salting and salted-unsalted contact"
+    normalized_claim: "Travel-level salting remains hot even after rinsing until soaking and forbids to the extent of peeling; the salted item imparts into the unsalted without absorbing, so both salted meat and cheese require peeling at contact, while a single salted item is rinsed and the unsalted item requires peeling."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded for travel salting, both-salted contact, and one-salted/one-unsalted contact."
+    rules:
+      - rule_yd_91_5_travel_salted_until_soaked_requires_peeling
+      - rule_yd_91_5_both_salted_contact_both_peel
+      - rule_yd_91_5_one_salted_contact_salted_rinsed
+      - rule_yd_91_5_one_salted_contact_unsalted_peels
+  - id: claim_yd_91_5_rema_wet_dry_absorption_boundaries
+    source_ref: ref_yd_91_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:5"
+    source_span: "Segment 5, Rema wet forbidden and dry boundaries"
+    normalized_claim: "Rema says the salted permitted item with an unsalted forbidden item is permitted when the forbidden item is dry, but if the forbidden item is liquid and the permitted salted item is slightly moist, both become forbidden; a completely dry permitted item does not absorb, and dry or non-salt-moist contact is enough with rinsing."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as wet/liquid absorption and dry/rinsing boundary outcomes."
+    rules:
+      - rule_yd_91_5_wet_forbidden_liquid_forbids_both
+      - rule_yd_91_5_completely_dry_permitted_item_does_not_absorb
+      - rule_yd_91_5_dry_or_non_salt_moist_contact_rinsing_sufficient
+  - id: claim_yd_91_5_rema_meat_brine_hot_vessel_rules
+    source_ref: ref_yd_91_5
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 91:5"
+    source_span: "Segment 5, Rema meat brine"
+    normalized_claim: "Rema treats meat brine from salted meat, even roasting salting, as hot: it forbids cheese or a vessel, a forbidden brine vessel requires boiling-water purging, earthenware requires breaking, and a localized spot on wood or similar is scraped."
+    claim_role: rule
+    certainty: direct
+    notes: "Encoded for cheese, metal vessel, earthenware vessel, and localized wood spot cases."
+    rules:
+      - rule_yd_91_5_meat_brine_forbids_cheese
+      - rule_yd_91_5_meat_brine_metal_vessel_requires_hagalah
+      - rule_yd_91_5_meat_brine_earthenware_requires_breaking
+      - rule_yd_91_5_meat_brine_wood_spot_scraping_sufficient
+open_questions: []

@@ -1,0 +1,150 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_91_5, "Shulchan Arukh, Yoreh De'ah 91:5").
+
+source_claim(claim_yd_91_5_salted_inedible_status_boundaries, ref_yd_91_5, "Food salted so that it is inedible due to salt, like pot-salting for the salting duration, is treated as hot until rinsed; insufficient salting is treated as cold, and Rema adds one-sided salting and limited great-loss/mitzvah leniency boundaries.").
+source_claim(claim_yd_91_5_salted_contact_transfer_and_peeling, ref_yd_91_5, "Travel-level salting remains hot even after rinsing until soaking and forbids to the extent of peeling; the salted item imparts into the unsalted without absorbing, so both salted meat and cheese require peeling at contact, while a single salted item is rinsed and the unsalted item requires peeling.").
+source_claim(claim_yd_91_5_rema_wet_dry_absorption_boundaries, ref_yd_91_5, "Rema says the salted permitted item with an unsalted forbidden item is permitted when the forbidden item is dry, but if the forbidden item is liquid and the permitted salted item is slightly moist, both become forbidden; a completely dry permitted item does not absorb, and dry or non-salt-moist contact is enough with rinsing.").
+source_claim(claim_yd_91_5_rema_meat_brine_hot_vessel_rules, ref_yd_91_5, "Rema treats meat brine from salted meat, even roasting salting, as hot: it forbids cheese or a vessel, a forbidden brine vessel requires boiling-water purging, earthenware requires breaking, and a localized spot on wood or similar is scraped.").
+
+supports_claim(rule_yd_91_5_pot_salted_unrinsed_treated_hot, claim_yd_91_5_salted_inedible_status_boundaries).
+supports_claim(rule_yd_91_5_one_sided_salted_treated_hot, claim_yd_91_5_salted_inedible_status_boundaries).
+supports_claim(rule_yd_91_5_insufficient_salt_treated_cold, claim_yd_91_5_salted_inedible_status_boundaries).
+supports_claim(rule_yd_91_5_great_loss_mitzvah_leniency_after_salting_time, claim_yd_91_5_salted_inedible_status_boundaries).
+supports_claim(rule_yd_91_5_travel_salted_until_soaked_requires_peeling, claim_yd_91_5_salted_contact_transfer_and_peeling).
+supports_claim(rule_yd_91_5_both_salted_contact_both_peel, claim_yd_91_5_salted_contact_transfer_and_peeling).
+supports_claim(rule_yd_91_5_one_salted_contact_salted_rinsed, claim_yd_91_5_salted_contact_transfer_and_peeling).
+supports_claim(rule_yd_91_5_one_salted_contact_unsalted_peels, claim_yd_91_5_salted_contact_transfer_and_peeling).
+supports_claim(rule_yd_91_5_wet_forbidden_liquid_forbids_both, claim_yd_91_5_rema_wet_dry_absorption_boundaries).
+supports_claim(rule_yd_91_5_completely_dry_permitted_item_does_not_absorb, claim_yd_91_5_rema_wet_dry_absorption_boundaries).
+supports_claim(rule_yd_91_5_dry_or_non_salt_moist_contact_rinsing_sufficient, claim_yd_91_5_rema_wet_dry_absorption_boundaries).
+supports_claim(rule_yd_91_5_meat_brine_forbids_cheese, claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+supports_claim(rule_yd_91_5_meat_brine_metal_vessel_requires_hagalah, claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+supports_claim(rule_yd_91_5_meat_brine_earthenware_requires_breaking, claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+supports_claim(rule_yd_91_5_meat_brine_wood_spot_scraping_sufficient, claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_91_5_salted_inedible_status_boundaries).
+holds_in(mechaber, mechaber, claim_yd_91_5_salted_contact_transfer_and_peeling).
+holds_in(rema, rema, claim_yd_91_5_salted_inedible_status_boundaries).
+holds_in(rema, rema, claim_yd_91_5_rema_wet_dry_absorption_boundaries).
+holds_in(rema, rema, claim_yd_91_5_rema_meat_brine_hot_vessel_rules).
+
+condition(claim_yd_91_5_salted_inedible_status_boundaries, pot_salted).
+condition(claim_yd_91_5_salted_inedible_status_boundaries, salting_duration_complete).
+condition(claim_yd_91_5_salted_inedible_status_boundaries, not_rinsed).
+condition(claim_yd_91_5_salted_inedible_status_boundaries, salted_one_side).
+condition(claim_yd_91_5_salted_inedible_status_boundaries, insufficient_salt).
+condition(claim_yd_91_5_salted_contact_transfer_and_peeling, travel_salted).
+condition(claim_yd_91_5_salted_contact_transfer_and_peeling, not_soaked).
+condition(claim_yd_91_5_salted_contact_transfer_and_peeling, both_salted).
+condition(claim_yd_91_5_salted_contact_transfer_and_peeling, one_salted).
+condition(claim_yd_91_5_salted_contact_transfer_and_peeling, one_unsalted).
+condition(claim_yd_91_5_rema_wet_dry_absorption_boundaries, forbidden_item_liquid).
+condition(claim_yd_91_5_rema_wet_dry_absorption_boundaries, permitted_item_slightly_moist).
+condition(claim_yd_91_5_rema_wet_dry_absorption_boundaries, permitted_item_completely_dry).
+condition(claim_yd_91_5_rema_wet_dry_absorption_boundaries, both_dry).
+condition(claim_yd_91_5_rema_meat_brine_hot_vessel_rules, meat_brine).
+condition(claim_yd_91_5_rema_meat_brine_hot_vessel_rules, cheese_target).
+condition(claim_yd_91_5_rema_meat_brine_hot_vessel_rules, metal_vessel).
+condition(claim_yd_91_5_rema_meat_brine_hot_vessel_rules, earthenware_vessel).
+condition(claim_yd_91_5_rema_meat_brine_hot_vessel_rules, wood_vessel).
+
+normative_outcome(mechaber, Case, treated_as_hot_due_to_salt, claim_yd_91_5_salted_inedible_status_boundaries) :-
+  legal_category(Case, pot_salted),
+  legal_category(Case, salting_duration_complete),
+  legal_category(Case, not_rinsed).
+
+normative_outcome(rema, Case, treated_as_hot_due_to_salt, claim_yd_91_5_salted_inedible_status_boundaries) :-
+  legal_category(Case, salted_one_side),
+  legal_category(Case, inedible_due_to_salt).
+
+normative_outcome(mechaber, Case, treated_as_cold, claim_yd_91_5_salted_inedible_status_boundaries) :-
+  legal_category(Case, insufficient_salt).
+
+normative_outcome(rema, Case, may_rely_on_lenient_not_hot_opinion, claim_yd_91_5_salted_inedible_status_boundaries) :-
+  legal_category(Case, salting_duration_complete),
+  legal_category(Case, after_salting_time),
+  legal_category(Case, great_loss),
+  legal_category(Case, mitzvah_feast_need).
+
+normative_outcome(mechaber, Case, hot_until_soaked, claim_yd_91_5_salted_contact_transfer_and_peeling) :-
+  legal_category(Case, travel_salted),
+  legal_category(Case, not_soaked).
+
+normative_outcome(mechaber, Case, requires_peeling_due_to_travel_salting, claim_yd_91_5_salted_contact_transfer_and_peeling) :-
+  legal_category(Case, travel_salted),
+  legal_category(Case, not_soaked).
+
+normative_outcome(mechaber, Case, both_items_require_peeling_at_contact, claim_yd_91_5_salted_contact_transfer_and_peeling) :-
+  legal_category(Case, meat_cheese_contact),
+  legal_category(Case, both_salted).
+
+normative_outcome(mechaber, Case, salted_item_permitted_with_rinsing, claim_yd_91_5_salted_contact_transfer_and_peeling) :-
+  legal_category(Case, meat_cheese_contact),
+  legal_category(Case, one_salted),
+  legal_category(Case, one_unsalted).
+
+normative_outcome(mechaber, Case, unsalted_item_requires_peeling, claim_yd_91_5_salted_contact_transfer_and_peeling) :-
+  legal_category(Case, meat_cheese_contact),
+  legal_category(Case, one_salted),
+  legal_category(Case, one_unsalted).
+
+normative_outcome(rema, Case, both_forbidden_due_to_wet_liquid_absorption, claim_yd_91_5_rema_wet_dry_absorption_boundaries) :-
+  legal_category(Case, permitted_item_salted),
+  legal_category(Case, permitted_item_slightly_moist),
+  legal_category(Case, forbidden_item_liquid).
+
+normative_outcome(rema, Case, no_absorption_due_to_complete_dryness, claim_yd_91_5_rema_wet_dry_absorption_boundaries) :-
+  legal_category(Case, permitted_item_completely_dry).
+
+normative_outcome(rema, Case, rinsing_sufficient, claim_yd_91_5_rema_wet_dry_absorption_boundaries) :-
+  legal_category(Case, both_dry),
+  legal_category(Case, salted_contact).
+
+normative_outcome(rema, Case, cheese_forbidden_by_meat_brine, claim_yd_91_5_rema_meat_brine_hot_vessel_rules) :-
+  legal_category(Case, meat_brine),
+  legal_category(Case, cheese_target).
+
+normative_outcome(rema, Case, vessel_requires_hagalah, claim_yd_91_5_rema_meat_brine_hot_vessel_rules) :-
+  legal_category(Case, meat_brine),
+  legal_category(Case, metal_vessel).
+
+normative_outcome(rema, Case, earthenware_requires_breaking, claim_yd_91_5_rema_meat_brine_hot_vessel_rules) :-
+  legal_category(Case, meat_brine),
+  legal_category(Case, earthenware_vessel).
+
+normative_outcome(rema, Case, scrape_local_wood_spot_sufficient, claim_yd_91_5_rema_meat_brine_hot_vessel_rules) :-
+  legal_category(Case, meat_brine),
+  legal_category(Case, wood_vessel),
+  legal_category(Case, one_spot_only).
