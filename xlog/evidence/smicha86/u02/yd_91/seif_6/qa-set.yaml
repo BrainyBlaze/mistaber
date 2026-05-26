@@ -1,0 +1,51 @@
+slice_id: smicha86_u02_s91_seif_6
+generated_at: '2026-05-26T01:03:56Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_6/positive.xlog
+    purpose: "A contact case with one fatty piece forbids both the fatty piece and the neighboring piece entirely."
+    source_claims:
+      - claim_yd_91_6_fatty_piece_forbids_both_entirely
+    expected_outputs:
+      - "normative_outcome(mechaber, case_one_fatty_piece_contact, fatty_piece_entirely_forbidden, claim_yd_91_6_fatty_piece_forbids_both_entirely)"
+      - "normative_outcome(mechaber, case_one_fatty_piece_contact, neighboring_piece_entirely_forbidden_by_fat_diffusion, claim_yd_91_6_fatty_piece_forbids_both_entirely)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_6/negative.xlog
+    purpose: "A contact case where neither piece is fatty receives only the kelipah-sufficient outcome and no entire-forbidden fatty outcome."
+    source_claims:
+      - claim_yd_91_6_nonfat_contact_peeling_suffices
+    expected_outputs:
+      - "normative_outcome(mechaber, case_neither_piece_fatty_contact, kelipah_sufficient_when_neither_piece_fatty, claim_yd_91_6_nonfat_contact_peeling_suffices)"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_6/boundary.xlog
+    purpose: "The source boundary switches from kelipah-only when neither piece is fatty to entire-forbidden outcomes when one piece is fatty."
+    source_claims:
+      - claim_yd_91_6_nonfat_contact_peeling_suffices
+      - claim_yd_91_6_fatty_piece_forbids_both_entirely
+    expected_outputs:
+      - "normative_outcome(mechaber, case_boundary_neither_piece_fatty, kelipah_sufficient_when_neither_piece_fatty, claim_yd_91_6_nonfat_contact_peeling_suffices)"
+      - "normative_outcome(mechaber, case_boundary_one_piece_fatty, fatty_piece_entirely_forbidden, claim_yd_91_6_fatty_piece_forbids_both_entirely)"
+      - "normative_outcome(mechaber, case_boundary_one_piece_fatty, neighboring_piece_entirely_forbidden_by_fat_diffusion, claim_yd_91_6_fatty_piece_forbids_both_entirely)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_6/conflict.xlog
+    purpose: "The fatty-piece rule is recorded as limiting the nonfat kelipah-only boundary, and it prevents a kelipah-only conclusion in a fatty contact case."
+    source_claims:
+      - claim_yd_91_6_nonfat_contact_peeling_suffices
+      - claim_yd_91_6_fatty_piece_forbids_both_entirely
+    expected_outputs:
+      - "normative_outcome(mechaber, case_fatty_contact_displaces_kelipah_only, fatty_piece_entirely_forbidden, claim_yd_91_6_fatty_piece_forbids_both_entirely)"
+      - "normative_outcome(mechaber, case_fatty_contact_displaces_kelipah_only, neighboring_piece_entirely_forbidden_by_fat_diffusion, claim_yd_91_6_fatty_piece_forbids_both_entirely)"
+      - "exception_to(claim_yd_91_6_fatty_piece_forbids_both_entirely, claim_yd_91_6_nonfat_contact_peeling_suffices)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u02/yd_91/seif_6/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_91_6_nonfat_contact_peeling_suffices
+      - claim_yd_91_6_fatty_piece_forbids_both_entirely
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_91_6, _)"
+      - "supports_claim(<rule>, <claim>)"

@@ -1,0 +1,64 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_91_6, "Shulchan Arukh, Yoreh De'ah 91:6").
+
+source_claim(claim_yd_91_6_nonfat_contact_peeling_suffices, ref_yd_91_6, "The rule that contact forbids only to the extent of peeling applies where neither piece is fatty.").
+source_claim(claim_yd_91_6_fatty_piece_forbids_both_entirely, ref_yd_91_6, "If one of the contacted pieces is fatty, that piece is entirely forbidden and the neighboring piece is entirely forbidden because fat spreads through the thickness.").
+
+supports_claim(rule_yd_91_6_nonfat_contact_kelipah_sufficient, claim_yd_91_6_nonfat_contact_peeling_suffices).
+supports_claim(rule_yd_91_6_fatty_piece_entirely_forbidden, claim_yd_91_6_fatty_piece_forbids_both_entirely).
+supports_claim(rule_yd_91_6_neighbor_entirely_forbidden_by_fat_diffusion, claim_yd_91_6_fatty_piece_forbids_both_entirely).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_91_6_nonfat_contact_peeling_suffices).
+holds_in(mechaber, mechaber, claim_yd_91_6_fatty_piece_forbids_both_entirely).
+
+condition(claim_yd_91_6_nonfat_contact_peeling_suffices, contact_pieces).
+condition(claim_yd_91_6_nonfat_contact_peeling_suffices, neither_piece_fatty).
+condition(claim_yd_91_6_nonfat_contact_peeling_suffices, kelipah_only).
+condition(claim_yd_91_6_fatty_piece_forbids_both_entirely, contact_pieces).
+condition(claim_yd_91_6_fatty_piece_forbids_both_entirely, at_least_one_piece_fatty).
+condition(claim_yd_91_6_fatty_piece_forbids_both_entirely, fat_diffuses).
+condition(claim_yd_91_6_fatty_piece_forbids_both_entirely, neighboring_piece).
+
+exception_to(claim_yd_91_6_fatty_piece_forbids_both_entirely, claim_yd_91_6_nonfat_contact_peeling_suffices).
+
+normative_outcome(mechaber, Case, kelipah_sufficient_when_neither_piece_fatty, claim_yd_91_6_nonfat_contact_peeling_suffices) :-
+  legal_category(Case, contact_pieces),
+  legal_category(Case, neither_piece_fatty).
+
+normative_outcome(mechaber, Case, fatty_piece_entirely_forbidden, claim_yd_91_6_fatty_piece_forbids_both_entirely) :-
+  legal_category(Case, contact_pieces),
+  legal_category(Case, at_least_one_piece_fatty).
+
+normative_outcome(mechaber, Case, neighboring_piece_entirely_forbidden_by_fat_diffusion, claim_yd_91_6_fatty_piece_forbids_both_entirely) :-
+  legal_category(Case, contact_pieces),
+  legal_category(Case, at_least_one_piece_fatty).
