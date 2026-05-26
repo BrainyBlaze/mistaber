@@ -1,0 +1,52 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_1.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_94_1_spoon_inserted_measure_inserted_part).
+expected_claim(claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use).
+expected_claim(claim_yd_94_1_metal_spoon_whole_spoon_view).
+expected_claim(claim_yd_94_1_first_opinion_primary_custom).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_94_1, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_94_1_measure_inserted_part, claim_yd_94_1_spoon_inserted_measure_inserted_part).
+expected_support(rule_yd_94_1_ben_yomo_condition, claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use).
+expected_support(rule_yd_94_1_metal_spoon_whole_view, claim_yd_94_1_metal_spoon_whole_spoon_view).
+expected_support(rule_yd_94_1_metal_hot_part_heats_whole, claim_yd_94_1_metal_spoon_whole_spoon_view).
+expected_support(rule_yd_94_1_first_opinion_primary, claim_yd_94_1_first_opinion_primary_custom).
+expected_support(rule_yd_94_1_custom_follows_inserted_part, claim_yd_94_1_first_opinion_primary_custom).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_94_1, Text).
+?- supports_claim(Rule, Claim).

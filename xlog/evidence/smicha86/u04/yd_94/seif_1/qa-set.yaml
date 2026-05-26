@@ -1,0 +1,59 @@
+slice_id: smicha86_u04_s94_seif_1
+generated_at: '2026-05-26T08:13:59Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_1/positive.xlog
+    purpose: "A ben-yomo dairy spoon inserted into a meat pot is measured against the inserted spoon part, not the whole spoon."
+    source_claims:
+      - claim_yd_94_1_spoon_inserted_measure_inserted_part
+      - claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use
+    expected_outputs:
+      - "normative_outcome(mechaber, case_dairy_spoon_in_meat_pot_ben_yomo_inserted_part, measure_against_inserted_spoon_part, claim_yd_94_1_spoon_inserted_measure_inserted_part)"
+      - "normative_outcome(mechaber, case_dairy_spoon_in_meat_pot_ben_yomo_inserted_part, ben_yomo_condition_applies, claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_1/negative.xlog
+    purpose: "A not-ben-yomo inserted spoon case does not emit inserted-part or whole-spoon measure rows."
+    source_claims:
+      - claim_yd_94_1_spoon_inserted_measure_inserted_part
+      - claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use
+    expected_outputs:
+      - "no normative_outcome rows for the not-ben-yomo case"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_1/boundary.xlog
+    purpose: "Metal-spoon yesh-omrim view and Rema custom preference are both represented without letting the custom case emit the whole-spoon measure."
+    source_claims:
+      - claim_yd_94_1_metal_spoon_whole_spoon_view
+      - claim_yd_94_1_first_opinion_primary_custom
+      - claim_yd_94_1_spoon_inserted_measure_inserted_part
+      - claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use
+    expected_outputs:
+      - "normative_outcome(mechaber, case_metal_spoon_whole_spoon_view, ben_yomo_condition_applies, claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use)"
+      - "normative_outcome(yesh_omrim, case_metal_spoon_whole_spoon_view, measure_against_whole_spoon, claim_yd_94_1_metal_spoon_whole_spoon_view)"
+      - "normative_outcome(yesh_omrim, case_metal_spoon_whole_spoon_view, hot_part_heats_whole_metal_spoon, claim_yd_94_1_metal_spoon_whole_spoon_view)"
+      - "normative_outcome(mechaber, case_custom_metal_spoon_inserted_part, measure_against_inserted_spoon_part, claim_yd_94_1_spoon_inserted_measure_inserted_part)"
+      - "normative_outcome(mechaber, case_custom_metal_spoon_inserted_part, ben_yomo_condition_applies, claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use)"
+      - "normative_outcome(rema, case_custom_metal_spoon_inserted_part, first_opinion_primary, claim_yd_94_1_first_opinion_primary_custom)"
+      - "normative_outcome(rema, case_custom_metal_spoon_inserted_part, custom_follows_inserted_part_measure, claim_yd_94_1_first_opinion_primary_custom)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_1/conflict.xlog
+    purpose: "The metal whole-spoon view is recorded as an authority dispute with Rema's custom-followed first opinion."
+    source_claims:
+      - claim_yd_94_1_metal_spoon_whole_spoon_view
+      - claim_yd_94_1_first_opinion_primary_custom
+    expected_outputs:
+      - "conflict(claim_yd_94_1_metal_spoon_whole_spoon_view, claim_yd_94_1_first_opinion_primary_custom, metal_spoon_measure_authority_dispute)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_1/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_94_1_spoon_inserted_measure_inserted_part
+      - claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use
+      - claim_yd_94_1_metal_spoon_whole_spoon_view
+      - claim_yd_94_1_first_opinion_primary_custom
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_94_1, _)"
+      - "supports_claim(<rule>, <claim>)"

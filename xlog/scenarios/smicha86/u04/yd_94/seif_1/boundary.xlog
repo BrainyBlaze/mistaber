@@ -1,0 +1,56 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_1.
+
+item(case_metal_spoon_whole_spoon_view).
+item(case_custom_metal_spoon_inserted_part).
+
+legal_category(case_metal_spoon_whole_spoon_view, meat_spoon_inserted_in_dairy_pot).
+legal_category(case_metal_spoon_whole_spoon_view, spoon_inserted_in_opposite_pot).
+legal_category(case_metal_spoon_whole_spoon_view, metal_spoon).
+legal_category(case_metal_spoon_whole_spoon_view, ben_yomo_spoon).
+legal_category(case_metal_spoon_whole_spoon_view, used_in_first_utensil_within_24h).
+legal_category(case_metal_spoon_whole_spoon_view, some_authorities_context).
+
+legal_category(case_custom_metal_spoon_inserted_part, dairy_spoon_inserted_in_meat_pot).
+legal_category(case_custom_metal_spoon_inserted_part, spoon_inserted_in_opposite_pot).
+legal_category(case_custom_metal_spoon_inserted_part, metal_spoon).
+legal_category(case_custom_metal_spoon_inserted_part, inserted_part_known).
+legal_category(case_custom_metal_spoon_inserted_part, ben_yomo_spoon).
+legal_category(case_custom_metal_spoon_inserted_part, used_in_first_utensil_within_24h).
+legal_category(case_custom_metal_spoon_inserted_part, first_opinion_context).
+legal_category(case_custom_metal_spoon_inserted_part, accepted_custom_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_outcome(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_metal_spoon_whole_spoon_view, ben_yomo_condition_applies, claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use).
+expected_normative(yesh_omrim, case_metal_spoon_whole_spoon_view, measure_against_whole_spoon, claim_yd_94_1_metal_spoon_whole_spoon_view).
+expected_normative(yesh_omrim, case_metal_spoon_whole_spoon_view, hot_part_heats_whole_metal_spoon, claim_yd_94_1_metal_spoon_whole_spoon_view).
+expected_normative(mechaber, case_custom_metal_spoon_inserted_part, measure_against_inserted_spoon_part, claim_yd_94_1_spoon_inserted_measure_inserted_part).
+expected_normative(mechaber, case_custom_metal_spoon_inserted_part, ben_yomo_condition_applies, claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use).
+expected_normative(rema, case_custom_metal_spoon_inserted_part, first_opinion_primary, claim_yd_94_1_first_opinion_primary_custom).
+expected_normative(rema, case_custom_metal_spoon_inserted_part, custom_follows_inserted_part_measure, claim_yd_94_1_first_opinion_primary_custom).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Item = case_custom_metal_spoon_inserted_part,
+  Outcome = measure_against_whole_spoon.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_outcome(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

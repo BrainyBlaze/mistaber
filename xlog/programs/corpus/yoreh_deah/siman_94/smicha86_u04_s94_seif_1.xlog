@@ -1,0 +1,99 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_94_1, "Shulchan Arukh, Yoreh De'ah 94:1").
+
+source_claim(claim_yd_94_1_spoon_inserted_measure_inserted_part, ref_yd_94_1, "If a dairy spoon is inserted into a meat pot, or the reverse, the measure is against the part of the spoon inserted into the pot.").
+source_claim(claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use, ref_yd_94_1, "The spoon condition is ben-yomo, meaning it was used in a first utensil within twenty-four hours.").
+source_claim(claim_yd_94_1_metal_spoon_whole_spoon_view, ref_yd_94_1, "Some say that when the spoon is metal, the entire spoon is measured because heating part of it heats the whole spoon.").
+source_claim(claim_yd_94_1_first_opinion_primary_custom, ref_yd_94_1, "The first opinion is primary, and the custom follows it.").
+
+supports_claim(rule_yd_94_1_measure_inserted_part, claim_yd_94_1_spoon_inserted_measure_inserted_part).
+supports_claim(rule_yd_94_1_ben_yomo_condition, claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use).
+supports_claim(rule_yd_94_1_metal_spoon_whole_view, claim_yd_94_1_metal_spoon_whole_spoon_view).
+supports_claim(rule_yd_94_1_metal_hot_part_heats_whole, claim_yd_94_1_metal_spoon_whole_spoon_view).
+supports_claim(rule_yd_94_1_first_opinion_primary, claim_yd_94_1_first_opinion_primary_custom).
+supports_claim(rule_yd_94_1_custom_follows_inserted_part, claim_yd_94_1_first_opinion_primary_custom).
+
+authority(mechaber).
+authority(rema).
+authority(yesh_omrim).
+world(mechaber).
+world(rema).
+world(yesh_omrim).
+
+holds_in(mechaber, mechaber, claim_yd_94_1_spoon_inserted_measure_inserted_part).
+holds_in(mechaber, mechaber, claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use).
+holds_in(yesh_omrim, yesh_omrim, claim_yd_94_1_metal_spoon_whole_spoon_view).
+holds_in(rema, rema, claim_yd_94_1_first_opinion_primary_custom).
+
+condition(claim_yd_94_1_spoon_inserted_measure_inserted_part, dairy_spoon_inserted_in_meat_pot).
+condition(claim_yd_94_1_spoon_inserted_measure_inserted_part, meat_spoon_inserted_in_dairy_pot).
+condition(claim_yd_94_1_spoon_inserted_measure_inserted_part, spoon_inserted_in_opposite_pot).
+condition(claim_yd_94_1_spoon_inserted_measure_inserted_part, inserted_part_known).
+condition(claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use, ben_yomo_spoon).
+condition(claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use, used_in_first_utensil_within_24h).
+condition(claim_yd_94_1_metal_spoon_whole_spoon_view, metal_spoon).
+condition(claim_yd_94_1_metal_spoon_whole_spoon_view, some_authorities_context).
+condition(claim_yd_94_1_metal_spoon_whole_spoon_view, hot_part_heats_whole_metal_spoon).
+condition(claim_yd_94_1_first_opinion_primary_custom, first_opinion_context).
+condition(claim_yd_94_1_first_opinion_primary_custom, accepted_custom_context).
+
+conflict(claim_yd_94_1_metal_spoon_whole_spoon_view, claim_yd_94_1_first_opinion_primary_custom, metal_spoon_measure_authority_dispute).
+
+normative_outcome(mechaber, Case, measure_against_inserted_spoon_part, claim_yd_94_1_spoon_inserted_measure_inserted_part) :-
+  legal_category(Case, spoon_inserted_in_opposite_pot),
+  legal_category(Case, inserted_part_known),
+  legal_category(Case, ben_yomo_spoon),
+  legal_category(Case, used_in_first_utensil_within_24h).
+
+normative_outcome(mechaber, Case, ben_yomo_condition_applies, claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use) :-
+  legal_category(Case, ben_yomo_spoon),
+  legal_category(Case, used_in_first_utensil_within_24h).
+
+normative_outcome(yesh_omrim, Case, measure_against_whole_spoon, claim_yd_94_1_metal_spoon_whole_spoon_view) :-
+  legal_category(Case, spoon_inserted_in_opposite_pot),
+  legal_category(Case, metal_spoon),
+  legal_category(Case, ben_yomo_spoon),
+  legal_category(Case, used_in_first_utensil_within_24h),
+  legal_category(Case, some_authorities_context).
+
+normative_outcome(yesh_omrim, Case, hot_part_heats_whole_metal_spoon, claim_yd_94_1_metal_spoon_whole_spoon_view) :-
+  legal_category(Case, metal_spoon),
+  legal_category(Case, some_authorities_context).
+
+normative_outcome(rema, Case, first_opinion_primary, claim_yd_94_1_first_opinion_primary_custom) :-
+  legal_category(Case, first_opinion_context).
+
+normative_outcome(rema, Case, custom_follows_inserted_part_measure, claim_yd_94_1_first_opinion_primary_custom) :-
+  legal_category(Case, accepted_custom_context),
+  legal_category(Case, first_opinion_context),
+  legal_category(Case, spoon_inserted_in_opposite_pot),
+  legal_category(Case, inserted_part_known),
+  legal_category(Case, ben_yomo_spoon),
+  legal_category(Case, used_in_first_utensil_within_24h).

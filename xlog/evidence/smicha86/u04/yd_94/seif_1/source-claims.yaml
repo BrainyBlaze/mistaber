@@ -1,0 +1,46 @@
+slice_id: smicha86_u04_s94_seif_1
+generated_at: '2026-05-26T07:41:16Z'
+claims:
+  - id: claim_yd_94_1_spoon_inserted_measure_inserted_part
+    source_ref: ref_yd_94_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:1"
+    source_span: "Segment 1, spoon inserted into opposite-kind pot"
+    normalized_claim: "If a dairy spoon is inserted into a meat pot, or the reverse, the measure is against the part of the spoon inserted into the pot."
+    claim_role: inserted_part_measure_rule
+    certainty: direct
+    notes: "Encoded as the Mechaber's measure-against-inserted-part outcome for a ben-yomo spoon case."
+    rules:
+      - rule_yd_94_1_measure_inserted_part
+  - id: claim_yd_94_1_ben_yomo_requires_recent_first_utensil_use
+    source_ref: ref_yd_94_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:1"
+    source_span: "Rema gloss, ben-yomo definition"
+    normalized_claim: "The spoon condition is ben-yomo, meaning it was used in a first utensil within twenty-four hours."
+    claim_role: ben_yomo_condition
+    certainty: direct
+    notes: "Encoded as a condition outcome requiring both ben-yomo status and recent first-utensil use."
+    rules:
+      - rule_yd_94_1_ben_yomo_condition
+  - id: claim_yd_94_1_metal_spoon_whole_spoon_view
+    source_ref: ref_yd_94_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:1"
+    source_span: "Some-authorities clause, metal spoon"
+    normalized_claim: "Some say that when the spoon is metal, the entire spoon is measured because heating part of it heats the whole spoon."
+    claim_role: metal_spoon_stringent_view
+    certainty: direct
+    notes: "Encoded as the yesh-omrim view that measures the whole metal spoon and records its heat-transfer rationale."
+    rules:
+      - rule_yd_94_1_metal_spoon_whole_view
+      - rule_yd_94_1_metal_hot_part_heats_whole
+  - id: claim_yd_94_1_first_opinion_primary_custom
+    source_ref: ref_yd_94_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:1"
+    source_span: "Rema gloss, first opinion is primary and customary"
+    normalized_claim: "The first opinion is primary, and the custom follows it."
+    claim_role: custom_prefers_inserted_part
+    certainty: direct
+    notes: "Encoded as Rema's preference for the inserted-part measure over the whole-metal-spoon view."
+    rules:
+      - rule_yd_94_1_first_opinion_primary
+      - rule_yd_94_1_custom_follows_inserted_part
+open_questions: []
