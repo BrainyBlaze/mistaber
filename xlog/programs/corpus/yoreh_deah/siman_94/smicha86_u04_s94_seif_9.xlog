@@ -1,0 +1,50 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_94_9, "Shulchan Arukh, Yoreh De'ah 94:9").
+
+source_claim(claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted, ref_yd_94_9, "Honey cooked in a same-day meat pan and poured hot into a same-day dairy vessel is permitted.").
+source_claim(claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira, ref_yd_94_9, "The permission is because the absorbed taste is secondary transfer of permitted taste.").
+
+supports_claim(rule_yd_94_9_hot_honey_nat_bar_nat_permitted, claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted).
+supports_claim(rule_yd_94_9_hot_honey_nat_bar_nat_permitted, claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted).
+holds_in(mechaber, mechaber, claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira).
+
+condition(claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted, honey_cooked_in_ben_yomo_meat_pan).
+condition(claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted, hot_honey_poured_into_ben_yomo_dairy_vessel).
+condition(claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira, nat_bar_nat_deheteira_context).
+
+normative_outcome(mechaber, Case, honey_permitted_after_hot_transfer_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel, claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted) :-
+  legal_category(Case, honey_cooked_in_ben_yomo_meat_pan),
+  legal_category(Case, hot_honey_poured_into_ben_yomo_dairy_vessel),
+  legal_category(Case, nat_bar_nat_deheteira_context).

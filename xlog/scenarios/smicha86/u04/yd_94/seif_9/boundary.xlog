@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_9.
+
+item(case_both_vessels_ben_yomo_hot_honey_transfer).
+legal_category(case_both_vessels_ben_yomo_hot_honey_transfer, honey_cooked_in_ben_yomo_meat_pan).
+legal_category(case_both_vessels_ben_yomo_hot_honey_transfer, hot_honey_poured_into_ben_yomo_dairy_vessel).
+legal_category(case_both_vessels_ben_yomo_hot_honey_transfer, meat_pan_ben_yomo).
+legal_category(case_both_vessels_ben_yomo_hot_honey_transfer, dairy_vessel_ben_yomo).
+legal_category(case_both_vessels_ben_yomo_hot_honey_transfer, nat_bar_nat_deheteira_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_outcome(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_both_vessels_ben_yomo_hot_honey_transfer, honey_permitted_after_hot_transfer_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel, claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = honey_forbidden_because_both_vessels_ben_yomo.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_outcome(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

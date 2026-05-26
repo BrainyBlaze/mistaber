@@ -1,0 +1,47 @@
+slice_id: smicha86_u04_s94_seif_9
+generated_at: '2026-05-26T11:53:19Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_9/positive.xlog
+    purpose: "Hot honey transferred from a same-day meat pan to a same-day dairy vessel emits the permitted outcome."
+    source_claims:
+      - claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted
+      - claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira
+    expected_outputs:
+      - "normative_outcome(mechaber, case_hot_honey_from_meat_pan_to_dairy_vessel, honey_permitted_after_hot_transfer_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel, claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_9/negative.xlog
+    purpose: "A direct meat-gravy transfer lacking the nat bar nat honey context does not emit the honey permission."
+    source_claims:
+      - claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted
+    expected_outputs:
+      - "no normative_outcome rows for the meat-gravy case"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_9/boundary.xlog
+    purpose: "The permission still emits when both vessels are explicitly same-day vessels."
+    source_claims:
+      - claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted
+      - claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira
+    expected_outputs:
+      - "normative_outcome(mechaber, case_both_vessels_ben_yomo_hot_honey_transfer, honey_permitted_after_hot_transfer_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel, claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_9/conflict.xlog
+    purpose: "The nat bar nat permission and its rationale are not modeled as authority conflicts; any conflict row fails the scenario."
+    source_claims:
+      - claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted
+      - claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira
+    expected_outputs:
+      - "no conflict rows"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_9/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_94_9_hot_honey_from_ben_yomo_meat_pan_to_ben_yomo_dairy_vessel_permitted
+      - claim_yd_94_9_permission_due_to_nat_bar_nat_deheteira
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_94_9, _)"
+      - "supports_claim(<rule>, <claim>)"
