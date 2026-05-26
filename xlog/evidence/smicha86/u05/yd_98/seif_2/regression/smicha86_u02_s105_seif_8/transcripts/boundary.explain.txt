@@ -1,0 +1,169 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u02/yd_105/seif_8/boundary.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 20,
+    "cache_hits": 0,
+    "cache_misses": 20
+  },
+  "ast": {
+    "rules": 12,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:f135263076c567a3",
+      "head": "item(case_rema_kidney_cooked_with_fat)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "f135263076c567a3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:bd88e0d243e86f06",
+      "head": "item(case_rema_diaphragm_cooked_with_membrane)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "bd88e0d243e86f06",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:db74f1bcff9d6a66",
+      "head": "legal_category(case_rema_kidney_cooked_with_fat, kidney_cooked_with_its_fat)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "db74f1bcff9d6a66",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:9a848c594274ca7d",
+      "head": "legal_category(case_rema_kidney_cooked_with_fat, custom_follows_forbidding_authorities)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "9a848c594274ca7d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:248959f275200f6d",
+      "head": "legal_category(case_rema_diaphragm_cooked_with_membrane, diaphragm_cooked_with_membrane)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "248959f275200f6d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:9661d3b21c9f97d1",
+      "head": "expected_normative(rema, case_rema_kidney_cooked_with_fat, kidney_becomes_neveilah, claim_yd_105_8_cooked_kidney_becomes_neveilah_requires_sixty)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "9661d3b21c9f97d1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:cd445461a284fdf4",
+      "head": "expected_normative(rema, case_rema_kidney_cooked_with_fat, requires_sixty_against_whole_kidney, claim_yd_105_8_cooked_kidney_becomes_neveilah_requires_sixty)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "cd445461a284fdf4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:1b473df3335327d4",
+      "head": "expected_normative(rema, case_rema_diaphragm_cooked_with_membrane, diaphragm_membrane_follows_kidney_rule, claim_yd_105_8_diaphragm_membrane_same_law)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "1b473df3335327d4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:23bd20bc63747b48",
+      "head": "expected_normative(rema, case_rema_diaphragm_cooked_with_membrane, requires_sixty_against_whole_diaphragm, claim_yd_105_8_diaphragm_membrane_same_law)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "23bd20bc63747b48",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_2.
+
+item(case_same_species_spilled_known_permitted_majority).
+legal_category(case_same_species_spilled_known_permitted_majority, forbidden_food_mixed_with_permitted_food).
+legal_category(case_same_species_spilled_known_permitted_majority, same_species_mixture).
+legal_category(case_same_species_spilled_known_permitted_majority, spilled_unmeasurable).
+legal_category(case_same_species_spilled_known_permitted_majority, known_permitted_majority).
+
+item(case_mixed_species_same_type_majority_spilled).
+legal_category(case_mixed_species_same_type_majority_spilled, forbidden_food_mixed_with_permitted_food).
+legal_category(case_mixed_species_same_type_majority_spilled, mixed_same_and_unlike_species).
+legal_category(case_mixed_species_same_type_majority_spilled, spilled_unmeasurable).
+legal_category(case_mixed_species_same_type_majority_spilled, known_same_species_permitted_majority).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_same_species_spilled_known_permitted_majority, permitted_by_known_majority_same_species, claim_yd_98_2_same_species_known_majority_permitted).
+expected_normative(mechaber, case_mixed_species_same_type_majority_spilled, view_unlike_species_as_absent, claim_yd_98_2_mixed_species_same_type_majority_permitted).
+expected_normative(mechaber, case_mixed_species_same_type_majority_spilled, permitted_by_same_species_majority_after_removing_unlike, claim_yd_98_2_mixed_species_same_type_majority_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

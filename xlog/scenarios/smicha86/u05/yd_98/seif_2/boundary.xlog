@@ -1,0 +1,46 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_2.
+
+item(case_same_species_spilled_unknown_permitted_majority).
+legal_category(case_same_species_spilled_unknown_permitted_majority, forbidden_food_mixed_with_permitted_food).
+legal_category(case_same_species_spilled_unknown_permitted_majority, same_species_mixture).
+legal_category(case_same_species_spilled_unknown_permitted_majority, spilled_unmeasurable).
+legal_category(case_same_species_spilled_unknown_permitted_majority, unknown_permitted_majority).
+
+item(case_unlike_species_spilled_known_permitted_majority).
+legal_category(case_unlike_species_spilled_known_permitted_majority, forbidden_food_mixed_with_permitted_food).
+legal_category(case_unlike_species_spilled_known_permitted_majority, unlike_species_mixture).
+legal_category(case_unlike_species_spilled_known_permitted_majority, spilled_unmeasurable).
+legal_category(case_unlike_species_spilled_known_permitted_majority, known_permitted_majority).
+
+item(case_same_name_different_taste_spilled_known_majority).
+legal_category(case_same_name_different_taste_spilled_known_majority, forbidden_food_mixed_with_permitted_food).
+legal_category(case_same_name_different_taste_spilled_known_majority, same_name).
+legal_category(case_same_name_different_taste_spilled_known_majority, different_taste).
+legal_category(case_same_name_different_taste_spilled_known_majority, spilled_unmeasurable).
+legal_category(case_same_name_different_taste_spilled_known_majority, known_permitted_majority).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_same_species_spilled_unknown_permitted_majority, forbidden_without_known_majority_same_species, claim_yd_98_2_same_species_no_known_majority_forbidden).
+expected_normative(mechaber, case_unlike_species_spilled_known_permitted_majority, forbidden_unlike_species_without_sixty_certainty, claim_yd_98_2_unlike_species_spilled_forbidden_even_majority).
+expected_normative(rema, case_same_name_different_taste_spilled_known_majority, classified_same_species_by_name, claim_yd_98_2_rema_same_species_by_name_not_taste).
+expected_normative(rema, case_same_name_different_taste_spilled_known_majority, taste_difference_ignored_for_same_species, claim_yd_98_2_rema_same_species_by_name_not_taste).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

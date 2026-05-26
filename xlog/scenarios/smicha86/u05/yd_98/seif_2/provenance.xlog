@@ -1,0 +1,54 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_2.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_98_2_same_species_known_majority_permitted).
+expected_claim(claim_yd_98_2_same_species_no_known_majority_forbidden).
+expected_claim(claim_yd_98_2_rema_same_species_by_name_not_taste).
+expected_claim(claim_yd_98_2_unlike_species_spilled_forbidden_even_majority).
+expected_claim(claim_yd_98_2_mixed_species_same_type_majority_permitted).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_98_2, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_98_2_same_species_known_majority_permits, claim_yd_98_2_same_species_known_majority_permitted).
+expected_support(rule_yd_98_2_same_species_no_known_majority_forbids, claim_yd_98_2_same_species_no_known_majority_forbidden).
+expected_support(rule_yd_98_2_rema_same_name_classifies_same_species, claim_yd_98_2_rema_same_species_by_name_not_taste).
+expected_support(rule_yd_98_2_rema_taste_difference_not_classification, claim_yd_98_2_rema_same_species_by_name_not_taste).
+expected_support(rule_yd_98_2_unlike_species_spilled_forbids_even_known_majority, claim_yd_98_2_unlike_species_spilled_forbidden_even_majority).
+expected_support(rule_yd_98_2_mixed_species_view_unlike_absent, claim_yd_98_2_mixed_species_same_type_majority_permitted).
+expected_support(rule_yd_98_2_mixed_species_same_type_majority_permits, claim_yd_98_2_mixed_species_same_type_majority_permitted).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_98_2, Text).
+?- supports_claim(Rule, Claim).

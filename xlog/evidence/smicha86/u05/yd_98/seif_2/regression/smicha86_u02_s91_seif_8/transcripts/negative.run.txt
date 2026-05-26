@@ -1,0 +1,15 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_91/seif_8/negative.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+----------------------------------------+------------------------------------+--------------------------------------------+
+| computed_0 | c0                                     | computed_2                         | computed_3                                 |
++------------+----------------------------------------+------------------------------------+--------------------------------------------+
+| mechaber   | case_salted_meat_milk_benefit_question | benefit_permitted_salted_meat_milk | claim_yd_91_8_salted_meat_milk_eating_only |
+| mechaber   | case_salted_meat_milk_benefit_question | eating_forbidden_salted_meat_milk  | claim_yd_91_8_salted_meat_milk_eating_only |
++------------+----------------------------------------+------------------------------------+--------------------------------------------+
+
+[stderr]
+{"total_ms":808,"strata":[{"stratum":0,"rules":32,"recursive":false,"iterations":1,"duration_ms":730,"ops":[{"op":"union","calls":32,"duration_ms":717},{"op":"join","calls":4,"duration_ms":0},{"op":"project","calls":6,"duration_ms":1},{"op":"filter","calls":9,"duration_ms":3},{"op":"scan","calls":36,"duration_ms":4}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":78,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":76},{"op":"scan","calls":8,"duration_ms":1},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
+Symbols: 22 interned (1434 bytes)

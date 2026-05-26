@@ -1,0 +1,51 @@
+slice_id: smicha86_u05_s98_seif_2
+generated_at: '2026-05-26T19:53:00Z'
+claims:
+  - id: claim_yd_98_2_same_species_known_majority_permitted
+    source_ref: ref_yd_98_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:2"
+    source_span: "When a same-type mixture spilled so that it cannot be measured, if it was known that most was permitted, it is permitted."
+    normalized_claim: "A same-type unmeasurable spilled mixture is permitted when a permitted majority is known."
+    claim_role: same_species_spill_known_majority_permission
+    certainty: direct
+    rules:
+      - rule_yd_98_2_same_species_known_majority_permits
+  - id: claim_yd_98_2_same_species_no_known_majority_forbidden
+    source_ref: ref_yd_98_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:2"
+    source_span: "If it was not known that most was permitted, it is forbidden."
+    normalized_claim: "A same-type unmeasurable spilled mixture is forbidden when a permitted majority is not known."
+    claim_role: same_species_spill_unknown_majority_prohibition
+    certainty: direct
+    rules:
+      - rule_yd_98_2_same_species_no_known_majority_forbids
+  - id: claim_yd_98_2_rema_same_species_by_name_not_taste
+    source_ref: ref_yd_98_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:2"
+    source_span: "Rema: For same-type status we follow the name; if the name is equal it is same-type, and we do not follow whether the taste is equal."
+    normalized_claim: "Rema classifies same-type mixtures by shared name rather than by taste similarity."
+    claim_role: same_species_name_classification
+    certainty: direct
+    rules:
+      - rule_yd_98_2_rema_same_name_classifies_same_species
+      - rule_yd_98_2_rema_taste_difference_not_classification
+  - id: claim_yd_98_2_unlike_species_spilled_forbidden_even_majority
+    source_ref: ref_yd_98_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:2"
+    source_span: "If an unlike-type mixture spilled so that it cannot be measured, even if it is known that most was permitted, it is forbidden."
+    normalized_claim: "An unlike-type unmeasurable spilled mixture is forbidden even when a permitted majority is known."
+    claim_role: unlike_species_spill_known_majority_prohibition
+    certainty: direct
+    rules:
+      - rule_yd_98_2_unlike_species_spilled_forbids_even_known_majority
+  - id: claim_yd_98_2_mixed_species_same_type_majority_permitted
+    source_ref: ref_yd_98_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 98:2"
+    source_span: "If it was mixed with its type and not its type, spilled unmeasurably, and it is known that most was permitted from its type, the unlike-type component is viewed as absent and the remaining same type majority nullifies it."
+    normalized_claim: "In a mixed same-type and unlike-type unmeasurable spill, a known permitted same-type majority permits by treating the unlike-type component as absent."
+    claim_role: mixed_species_same_type_majority_permission
+    certainty: direct
+    rules:
+      - rule_yd_98_2_mixed_species_view_unlike_absent
+      - rule_yd_98_2_mixed_species_same_type_majority_permits
+open_questions: []

@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_2.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_98_2_same_species_known_majority_permitted, claim_yd_98_2_unlike_species_spilled_forbidden_even_majority, same_spill_majority_species_classification_changes_outcome).
+expected_conflict(claim_yd_98_2_mixed_species_same_type_majority_permitted, claim_yd_98_2_unlike_species_spilled_forbidden_even_majority, mixed_species_same_type_majority_exception).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).
