@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_2.
+
+item(case_tail_fat_smeared_oven_before_kashering).
+food(case_tail_fat_smeared_oven_before_kashering).
+legal_category(case_tail_fat_smeared_oven_before_kashering, bread).
+legal_category(case_tail_fat_smeared_oven_before_kashering, oven_smeared_with_tail_fat).
+legal_category(case_tail_fat_smeared_oven_before_kashering, no_internal_white_hot_heating).
+
+item(case_bukhya_external_heated_only).
+food(case_bukhya_external_heated_only).
+legal_category(case_bukhya_external_heated_only, bread).
+legal_category(case_bukhya_external_heated_only, bukhya_baking_surface).
+legal_category(case_bukhya_external_heated_only, oven_smeared_with_tail_fat).
+legal_category(case_bukhya_external_heated_only, external_heating_only).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_tail_fat_smeared_oven_before_kashering, forbidden_to_bake_bread_until_internal_white_hot, claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot).
+expected_normative(mechaber, case_bukhya_external_heated_only, forbidden_bukhya_bread_after_external_heating_only, claim_yd_97_2_bukhya_external_heating_not_sufficient).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
