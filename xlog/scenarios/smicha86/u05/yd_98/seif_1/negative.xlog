@@ -1,0 +1,23 @@
+use corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_1.
+
+item(case_taster_knows_reliance_no_forbidden_taste).
+legal_category(case_taster_knows_reliance_no_forbidden_taste, forbidden_food_mixed_with_permitted_food).
+legal_category(case_taster_knows_reliance_no_forbidden_taste, unlike_species_mixture).
+legal_category(case_taster_knows_reliance_no_forbidden_taste, forbidden_fat_mixed_with_meat).
+legal_category(case_taster_knows_reliance_no_forbidden_taste, qualified_taster_available).
+legal_category(case_taster_knows_reliance_no_forbidden_taste, taster_reports_no_forbidden_taste).
+legal_category(case_taster_knows_reliance_no_forbidden_taste, taste_will_not_improve).
+legal_category(case_taster_knows_reliance_no_forbidden_taste, taster_knows_reliance).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, case_taster_knows_reliance_no_forbidden_taste, Outcome, Claim) :-
+  normative_outcome(World, case_taster_knows_reliance_no_forbidden_taste, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, case_taster_knows_reliance_no_forbidden_taste, Outcome, Claim).

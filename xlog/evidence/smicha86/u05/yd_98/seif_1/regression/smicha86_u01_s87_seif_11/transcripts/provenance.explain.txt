@@ -1,0 +1,231 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u01/yd_87/seif_11/provenance.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 33,
+    "cache_hits": 0,
+    "cache_misses": 33
+  },
+  "ast": {
+    "rules": 18,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 16
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:34ea5d1872d083e1",
+      "head": "expected_claim(claim_yd_87_11_kosher_stomach_skin_taste_forbids)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "34ea5d1872d083e1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:18d27ba010dee27e",
+      "head": "expected_claim(claim_yd_87_11_kosher_stomach_skin_no_taste_permits)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "18d27ba010dee27e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:f26141eb17c02606",
+      "head": "expected_claim(claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "f26141eb17c02606",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:64a110d8d62b8268",
+      "head": "expected_claim(claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "64a110d8d62b8268",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:207c6b400262def7",
+      "head": "expected_claim(claim_yd_87_11_mixed_rennet_sixty_condition)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "207c6b400262def7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:34699d0ead2e2b7e",
+      "head": "actual_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "34699d0ead2e2b7e",
+      "support_relation_ids": ["source_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:501319082174c573",
+      "head": "missing_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "501319082174c573",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:4f6e3cf4b82ca288",
+      "head": "unexpected_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "4f6e3cf4b82ca288",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:03d23d642ab658f6",
+      "head": "expected_support(rule_yd_87_11_kosher_skin_meat_taste_forbidden, claim_yd_87_11_kosher_stomach_skin_taste_forbids)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "03d23d642ab658f6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:c9490aec8454324e",
+      "head": "expected_support(rule_yd_87_11_kosher_skin_no_meat_taste_permitted, claim_yd_87_11_kosher_stomach_skin_no_taste_permits)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "c9490aec8454324e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:0c9aa594f7e9e064",
+      "head": "expected_support(rule_yd_87_11_forbidden_skin_any_amount, claim_yd_87_11_forbidden_stomach_skin_any_amount_forbids)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "0c9aa594f7e9e064",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:086aa36d4c728a38",
+      "head": "expected_support(rule_yd_87_11_intrinsic_forbidden_rennet_not_nullified, claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "086aa36d4c728a38",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:f783c6c7adad7df8",
+      "head": "expected_support(rule_yd_87_11_intrinsic_forbidden_rennet_prohibited, claim_yd_87_11_intrinsic_forbidden_rennet_not_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "f783c6c7adad7df8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:55cf332cac75da0b",
+      "head": "expected_support(rule_yd_87_11_mixed_rennet_sixty_permitted, claim_yd_87_11_mixed_rennet_sixty_condition)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "55cf332cac75da0b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:d5ee22b07cc7cc57",
+      "head": "expected_support(rule_yd_87_11_mixed_rennet_less_than_sixty_prohibited, claim_yd_87_11_mixed_rennet_sixty_condition)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "d5ee22b07cc7cc57",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:c5aae15398d1fdd1",
+      "head": "actual_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "c5aae15398d1fdd1",
+      "support_relation_ids": ["supports_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:763a75bfaaf0df2e",
+      "head": "missing_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "763a75bfaaf0df2e",
+      "support_relation_ids": ["actual_support", "expected_support"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:6c6a74236ade7bb1",
+      "head": "unexpected_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "6c6a74236ade7bb1",
+      "support_relation_ids": ["actual_support", "expected_support"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:source_claim(Claim, ref_yd_87_11, Text)",
+      "query": "source_claim(Claim, ref_yd_87_11, Text)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

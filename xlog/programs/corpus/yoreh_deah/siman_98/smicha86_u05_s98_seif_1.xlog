@@ -1,0 +1,133 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_98_1, "Shulchan Arukh, Yoreh De'ah 98:1").
+
+source_claim(claim_yd_98_1_taster_no_forbidden_taste_permits, ref_yd_98_1, "An unlike-type forbidden/permitted mixture is permitted when a qualified non-Jewish taster detects no forbidden taste.").
+source_claim(claim_yd_98_1_taster_impaired_forbidden_taste_permits, ref_yd_98_1, "An unlike-type mixture is permitted when the forbidden taste is impaired rather than beneficial.").
+source_claim(claim_yd_98_1_no_future_improvement_condition, ref_yd_98_1, "The taste-based permission requires that the forbidden taste not be destined to improve.").
+source_claim(claim_yd_98_1_taster_unaware_reliance_condition, ref_yd_98_1, "The taster report is relied on only when the taster is unaware that the ruling depends on it.").
+source_claim(claim_yd_98_1_no_taster_requires_sixty, ref_yd_98_1, "When no qualified taster is available, the permitted food must be sixty times the forbidden food.").
+source_claim(claim_yd_98_1_same_species_requires_sixty, ref_yd_98_1, "A same-type mixture is measured by sixty because taste cannot be ascertained.").
+source_claim(claim_yd_98_1_rema_current_custom_requires_sixty, ref_yd_98_1, "Rema records the current custom not to rely on tasting and to measure all such mixtures by sixty.").
+
+supports_claim(rule_yd_98_1_no_forbidden_taste_permits, claim_yd_98_1_taster_no_forbidden_taste_permits).
+supports_claim(rule_yd_98_1_no_forbidden_taste_permits, claim_yd_98_1_no_future_improvement_condition).
+supports_claim(rule_yd_98_1_no_forbidden_taste_permits, claim_yd_98_1_taster_unaware_reliance_condition).
+supports_claim(rule_yd_98_1_impaired_taste_permits, claim_yd_98_1_taster_impaired_forbidden_taste_permits).
+supports_claim(rule_yd_98_1_impaired_taste_permits, claim_yd_98_1_no_future_improvement_condition).
+supports_claim(rule_yd_98_1_impaired_taste_permits, claim_yd_98_1_taster_unaware_reliance_condition).
+supports_claim(rule_yd_98_1_no_taster_requires_sixty, claim_yd_98_1_no_taster_requires_sixty).
+supports_claim(rule_yd_98_1_no_taster_sixty_permits, claim_yd_98_1_no_taster_requires_sixty).
+supports_claim(rule_yd_98_1_same_species_requires_sixty, claim_yd_98_1_same_species_requires_sixty).
+supports_claim(rule_yd_98_1_same_species_sixty_permits, claim_yd_98_1_same_species_requires_sixty).
+supports_claim(rule_yd_98_1_rema_current_custom_requires_sixty, claim_yd_98_1_rema_current_custom_requires_sixty).
+supports_claim(rule_yd_98_1_rema_current_custom_sixty_permits, claim_yd_98_1_rema_current_custom_requires_sixty).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_98_1_taster_no_forbidden_taste_permits).
+holds_in(mechaber, mechaber, claim_yd_98_1_taster_impaired_forbidden_taste_permits).
+holds_in(mechaber, mechaber, claim_yd_98_1_no_future_improvement_condition).
+holds_in(mechaber, mechaber, claim_yd_98_1_taster_unaware_reliance_condition).
+holds_in(mechaber, mechaber, claim_yd_98_1_no_taster_requires_sixty).
+holds_in(mechaber, mechaber, claim_yd_98_1_same_species_requires_sixty).
+holds_in(rema, rema, claim_yd_98_1_rema_current_custom_requires_sixty).
+
+condition(claim_yd_98_1_taster_no_forbidden_taste_permits, unlike_species_mixture).
+condition(claim_yd_98_1_taster_no_forbidden_taste_permits, qualified_taster_available).
+condition(claim_yd_98_1_taster_no_forbidden_taste_permits, taster_reports_no_forbidden_taste).
+condition(claim_yd_98_1_taster_impaired_forbidden_taste_permits, unlike_species_mixture).
+condition(claim_yd_98_1_taster_impaired_forbidden_taste_permits, qualified_taster_available).
+condition(claim_yd_98_1_taster_impaired_forbidden_taste_permits, taster_reports_impaired_forbidden_taste).
+condition(claim_yd_98_1_no_future_improvement_condition, taste_will_not_improve).
+condition(claim_yd_98_1_taster_unaware_reliance_condition, taster_unaware_reliance).
+condition(claim_yd_98_1_no_taster_requires_sixty, no_qualified_taster_available).
+condition(claim_yd_98_1_no_taster_requires_sixty, has_sixty_against_forbidden_food).
+condition(claim_yd_98_1_same_species_requires_sixty, same_species_mixture).
+condition(claim_yd_98_1_same_species_requires_sixty, taste_not_ascertainable).
+condition(claim_yd_98_1_same_species_requires_sixty, has_sixty_against_forbidden_food).
+condition(claim_yd_98_1_rema_current_custom_requires_sixty, current_custom_context).
+condition(claim_yd_98_1_rema_current_custom_requires_sixty, has_sixty_against_forbidden_food).
+
+exception_to(claim_yd_98_1_no_taster_requires_sixty, claim_yd_98_1_taster_no_forbidden_taste_permits).
+exception_to(claim_yd_98_1_same_species_requires_sixty, claim_yd_98_1_taster_no_forbidden_taste_permits).
+exception_to(claim_yd_98_1_rema_current_custom_requires_sixty, claim_yd_98_1_taster_no_forbidden_taste_permits).
+exception_to(claim_yd_98_1_rema_current_custom_requires_sixty, claim_yd_98_1_taster_impaired_forbidden_taste_permits).
+conflict(claim_yd_98_1_taster_no_forbidden_taste_permits, claim_yd_98_1_rema_current_custom_requires_sixty, current_custom_replaces_taster_reliance).
+conflict(claim_yd_98_1_taster_impaired_forbidden_taste_permits, claim_yd_98_1_rema_current_custom_requires_sixty, current_custom_replaces_taster_reliance).
+
+normative_outcome(mechaber, Case, permitted_by_no_forbidden_taste, claim_yd_98_1_taster_no_forbidden_taste_permits) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, unlike_species_mixture),
+  legal_category(Case, qualified_taster_available),
+  legal_category(Case, taster_reports_no_forbidden_taste),
+  legal_category(Case, taste_will_not_improve),
+  legal_category(Case, taster_unaware_reliance).
+
+normative_outcome(mechaber, Case, permitted_by_impaired_forbidden_taste, claim_yd_98_1_taster_impaired_forbidden_taste_permits) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, unlike_species_mixture),
+  legal_category(Case, qualified_taster_available),
+  legal_category(Case, taster_reports_impaired_forbidden_taste),
+  legal_category(Case, taste_will_not_improve),
+  legal_category(Case, taster_unaware_reliance).
+
+normative_outcome(mechaber, Case, requires_sixty_when_no_taster, claim_yd_98_1_no_taster_requires_sixty) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, unlike_species_mixture),
+  legal_category(Case, no_qualified_taster_available).
+
+normative_outcome(mechaber, Case, permitted_by_sixty_when_no_taster, claim_yd_98_1_no_taster_requires_sixty) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, unlike_species_mixture),
+  legal_category(Case, no_qualified_taster_available),
+  legal_category(Case, has_sixty_against_forbidden_food).
+
+normative_outcome(mechaber, Case, requires_sixty_same_species, claim_yd_98_1_same_species_requires_sixty) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, same_species_mixture),
+  legal_category(Case, taste_not_ascertainable).
+
+normative_outcome(mechaber, Case, permitted_by_sixty_same_species, claim_yd_98_1_same_species_requires_sixty) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, same_species_mixture),
+  legal_category(Case, taste_not_ascertainable),
+  legal_category(Case, has_sixty_against_forbidden_food).
+
+normative_outcome(rema, Case, current_custom_requires_sixty, claim_yd_98_1_rema_current_custom_requires_sixty) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, current_custom_context).
+
+normative_outcome(rema, Case, permitted_by_current_custom_sixty, claim_yd_98_1_rema_current_custom_requires_sixty) :-
+  legal_category(Case, forbidden_food_mixed_with_permitted_food),
+  legal_category(Case, current_custom_context),
+  legal_category(Case, has_sixty_against_forbidden_food).

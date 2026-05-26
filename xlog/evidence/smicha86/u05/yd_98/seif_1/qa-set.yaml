@@ -1,0 +1,59 @@
+slice_id: smicha86_u05_s98_seif_1
+generated_at: '2026-05-26T19:31:16Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_1/positive.xlog
+    purpose: "Unlike-type mixtures are permitted when a qualified taster reports no forbidden taste or an impaired forbidden taste under the source conditions."
+    source_claims:
+      - claim_yd_98_1_taster_no_forbidden_taste_permits
+      - claim_yd_98_1_taster_impaired_forbidden_taste_permits
+      - claim_yd_98_1_no_future_improvement_condition
+      - claim_yd_98_1_taster_unaware_reliance_condition
+    expected_outputs:
+      - "normative_outcome(mechaber, case_unlike_taster_no_forbidden_taste, permitted_by_no_forbidden_taste, claim_yd_98_1_taster_no_forbidden_taste_permits)"
+      - "normative_outcome(mechaber, case_unlike_taster_impaired_forbidden_taste, permitted_by_impaired_forbidden_taste, claim_yd_98_1_taster_impaired_forbidden_taste_permits)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_1/negative.xlog
+    purpose: "A taster who knows the ruling relies on the tasting does not satisfy the source condition."
+    source_claims:
+      - claim_yd_98_1_taster_unaware_reliance_condition
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_1/boundary.xlog
+    purpose: "No-taster and same-type cases move from taste assessment to sixty-to-one measurement."
+    source_claims:
+      - claim_yd_98_1_no_taster_requires_sixty
+      - claim_yd_98_1_same_species_requires_sixty
+    expected_outputs:
+      - "normative_outcome(mechaber, case_unlike_no_taster_has_sixty, requires_sixty_when_no_taster, claim_yd_98_1_no_taster_requires_sixty)"
+      - "normative_outcome(mechaber, case_unlike_no_taster_has_sixty, permitted_by_sixty_when_no_taster, claim_yd_98_1_no_taster_requires_sixty)"
+      - "normative_outcome(mechaber, case_same_species_has_sixty, requires_sixty_same_species, claim_yd_98_1_same_species_requires_sixty)"
+      - "normative_outcome(mechaber, case_same_species_has_sixty, permitted_by_sixty_same_species, claim_yd_98_1_same_species_requires_sixty)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_1/conflict.xlog
+    purpose: "Rema's current custom not to rely on tasting is visible as a conflict with Mechaber taste reliance."
+    source_claims:
+      - claim_yd_98_1_taster_no_forbidden_taste_permits
+      - claim_yd_98_1_taster_impaired_forbidden_taste_permits
+      - claim_yd_98_1_rema_current_custom_requires_sixty
+    expected_outputs:
+      - "conflict(claim_yd_98_1_taster_no_forbidden_taste_permits, claim_yd_98_1_rema_current_custom_requires_sixty, current_custom_replaces_taster_reliance)"
+      - "conflict(claim_yd_98_1_taster_impaired_forbidden_taste_permits, claim_yd_98_1_rema_current_custom_requires_sixty, current_custom_replaces_taster_reliance)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_98/seif_1/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_98_1_taster_no_forbidden_taste_permits
+      - claim_yd_98_1_taster_impaired_forbidden_taste_permits
+      - claim_yd_98_1_no_future_improvement_condition
+      - claim_yd_98_1_taster_unaware_reliance_condition
+      - claim_yd_98_1_no_taster_requires_sixty
+      - claim_yd_98_1_same_species_requires_sixty
+      - claim_yd_98_1_rema_current_custom_requires_sixty
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_98_1, _)"
+      - "supports_claim(<rule>, <claim>)"
