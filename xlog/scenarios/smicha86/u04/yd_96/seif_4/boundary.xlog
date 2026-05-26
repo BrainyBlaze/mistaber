@@ -1,0 +1,30 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_4.
+
+item(case_non_sharp_apples_brought_by_gentiles).
+food(case_non_sharp_apples_brought_by_gentiles).
+legal_category(case_non_sharp_apples_brought_by_gentiles, apples).
+legal_category(case_non_sharp_apples_brought_by_gentiles, non_sharp_food).
+legal_category(case_non_sharp_apples_brought_by_gentiles, brought_by_gentiles).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_non_sharp_apples_brought_by_gentiles, permitted_non_sharp_food_like_lemons, claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,98 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_96_4, "Shulchan Arukh, Yoreh De'ah 96:4").
+
+source_claim(claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted, ref_yd_96_4, "Lemon juice brought by gentiles is permitted.").
+source_claim(claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted, ref_yd_96_4, "Cut salted-fish pieces brought by gentiles in barrels are permitted.").
+source_claim(claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all, ref_yd_96_4, "Rema permits a large batch where any initial knife-tainted pieces are nullified and later pieces do not absorb remaining knife taste.").
+source_claim(claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast, ref_yd_96_4, "Rema records places with a lenient custom to eat cut cabbage called kompast.").
+source_claim(claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom, ref_yd_96_4, "Rema records strict places for cut cabbage, and the local strict practice should not be changed.").
+source_claim(claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons, ref_yd_96_4, "Rema permits non-sharp foods such as apples or dried turnips like lemons.").
+
+supports_claim(rule_yd_96_4_lemon_juice_brought_by_gentiles_permitted, claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted).
+supports_claim(rule_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted, claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted).
+supports_claim(rule_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all, claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all).
+supports_claim(rule_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast, claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast).
+supports_claim(rule_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom, claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom).
+supports_claim(rule_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons, claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted).
+holds_in(mechaber, mechaber, claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted).
+holds_in(rema, rema, claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all).
+holds_in(rema, rema, claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast).
+holds_in(rema, rema, claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom).
+holds_in(rema, rema, claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons).
+
+condition(claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted, lemon_juice).
+condition(claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted, brought_by_gentiles).
+condition(claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted, salted_fish_pieces).
+condition(claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted, brought_by_gentiles).
+condition(claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted, stored_in_barrel).
+condition(claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all, large_batch).
+condition(claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all, early_items_cut_with_gentile_knife).
+condition(claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all, later_items_cut_after_knife_taste_nullified).
+condition(claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast, cut_cabbage_kompast).
+condition(claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast, lenient_local_custom).
+condition(claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom, cut_cabbage_kompast).
+condition(claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom, strict_local_custom).
+condition(claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons, non_sharp_food).
+condition(claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons, brought_by_gentiles).
+
+conflict(claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast, claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom, local_cabbage_custom_variance).
+
+normative_outcome(mechaber, Case, permitted_gentile_lemon_juice, claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted) :-
+  legal_category(Case, lemon_juice),
+  legal_category(Case, brought_by_gentiles).
+
+normative_outcome(mechaber, Case, permitted_gentile_salted_fish_pieces_in_barrel, claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted) :-
+  legal_category(Case, salted_fish_pieces),
+  legal_category(Case, brought_by_gentiles),
+  legal_category(Case, stored_in_barrel).
+
+normative_outcome(rema, Case, permitted_by_large_batch_knife_taste_nullification, claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all) :-
+  legal_category(Case, large_batch),
+  legal_category(Case, early_items_cut_with_gentile_knife),
+  legal_category(Case, later_items_cut_after_knife_taste_nullified).
+
+normative_outcome(rema, Case, permitted_cut_cabbage_by_lenient_local_custom, claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast) :-
+  legal_category(Case, cut_cabbage_kompast),
+  legal_category(Case, lenient_local_custom).
+
+normative_outcome(rema, Case, strict_cabbage_custom_must_not_change, claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom) :-
+  legal_category(Case, cut_cabbage_kompast),
+  legal_category(Case, strict_local_custom).
+
+normative_outcome(rema, Case, permitted_non_sharp_food_like_lemons, claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons) :-
+  legal_category(Case, non_sharp_food),
+  legal_category(Case, brought_by_gentiles).

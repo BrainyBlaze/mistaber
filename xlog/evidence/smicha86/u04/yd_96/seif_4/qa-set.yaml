@@ -1,0 +1,53 @@
+slice_id: smicha86_u04_s96_seif_4
+generated_at: '2026-05-26T17:28:31Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_4/positive.xlog
+    purpose: "Lemon juice, salted-fish barrels, and large-batch knife-taste nullification are permitted."
+    source_claims:
+      - claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted
+      - claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted
+      - claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all
+    expected_outputs:
+      - "normative_outcome(mechaber, case_gentile_lemon_juice, permitted_gentile_lemon_juice, claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted)"
+      - "normative_outcome(mechaber, case_gentile_salted_fish_pieces_in_barrel, permitted_gentile_salted_fish_pieces_in_barrel, claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted)"
+      - "normative_outcome(rema, case_large_batch_gentile_knife_taste_nullified, permitted_by_large_batch_knife_taste_nullification, claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_4/negative.xlog
+    purpose: "A single sharp cut food without large-batch nullification or a named local custom does not receive this seif's permission."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_4/boundary.xlog
+    purpose: "Non-sharp apples brought by gentiles fall under Rema's non-sharp-food permission like lemons."
+    source_claims:
+      - claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons
+    expected_outputs:
+      - "normative_outcome(rema, case_non_sharp_apples_brought_by_gentiles, permitted_non_sharp_food_like_lemons, claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_4/conflict.xlog
+    purpose: "Cut cabbage follows the local custom: lenient places permit it, strict places preserve the stringency."
+    source_claims:
+      - claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast
+      - claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom
+    expected_outputs:
+      - "normative_outcome(rema, case_cut_cabbage_lenient_place, permitted_cut_cabbage_by_lenient_local_custom, claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast)"
+      - "normative_outcome(rema, case_cut_cabbage_strict_place, strict_cabbage_custom_must_not_change, claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom)"
+      - "conflict(claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast, claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom, local_cabbage_custom_variance)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_96/seif_4/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted
+      - claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted
+      - claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all
+      - claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast
+      - claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom
+      - claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_96_4, _)"
+      - "supports_claim(<rule>, <claim>)"

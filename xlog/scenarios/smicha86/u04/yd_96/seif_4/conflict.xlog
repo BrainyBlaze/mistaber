@@ -1,0 +1,48 @@
+use corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_4.
+
+item(case_cut_cabbage_lenient_place).
+food(case_cut_cabbage_lenient_place).
+legal_category(case_cut_cabbage_lenient_place, cut_cabbage_kompast).
+legal_category(case_cut_cabbage_lenient_place, lenient_local_custom).
+
+item(case_cut_cabbage_strict_place).
+food(case_cut_cabbage_strict_place).
+legal_category(case_cut_cabbage_strict_place, cut_cabbage_kompast).
+legal_category(case_cut_cabbage_strict_place, strict_local_custom).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_normative(rema, case_cut_cabbage_lenient_place, permitted_cut_cabbage_by_lenient_local_custom, claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast).
+expected_normative(rema, case_cut_cabbage_strict_place, strict_cabbage_custom_must_not_change, claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom).
+expected_conflict(claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast, claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom, local_cabbage_custom_variance).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).
