@@ -1,0 +1,47 @@
+slice_id: smicha86_u04_s95_seif_4
+generated_at: '2026-05-26T13:35:14Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_4/positive.xlog
+    purpose: "Ashes added to hot boiler water before the dishes permit the vessels even when fat is attached."
+    source_claims:
+      - claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat
+      - claim_yd_95_4_ashes_make_taste_impaired
+    expected_outputs:
+      - "normative_outcome(mechaber, case_ashes_before_dishes_with_attached_fat, vessels_permitted_by_ashes_before_immersion_even_with_attached_fat, claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_4/negative.xlog
+    purpose: "Ashes added only after the dishes do not trigger the YD 95:4 permission."
+    source_claims:
+      - claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_4/boundary.xlog
+    purpose: "The ash-before-dishes permission applies even with attached fat and lack of sixty because the ash makes the taste impaired."
+    source_claims:
+      - claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat
+      - claim_yd_95_4_ashes_make_taste_impaired
+    expected_outputs:
+      - "normative_outcome(mechaber, case_ashes_before_dishes_lacks_sixty_boundary, vessels_permitted_by_ashes_before_immersion_even_with_attached_fat, claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_4/conflict.xlog
+    purpose: "Ash-before-dishes is represented as an exception to YD 95:3's attached-fat sixty requirement, without creating a conflict row."
+    source_claims:
+      - claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat
+      - claim_yd_95_3_attached_fat_requires_sixty_in_water
+    expected_outputs:
+      - "normative_outcome(mechaber, case_ashes_exception_to_attached_fat_sixty_requirement, vessels_permitted_by_ashes_before_immersion_even_with_attached_fat, claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat)"
+      - "exception_to(claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat, claim_yd_95_3_attached_fat_requires_sixty_in_water)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_95/seif_4/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat
+      - claim_yd_95_4_ashes_make_taste_impaired
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_95_4, _)"
+      - "supports_claim(rule_yd_95_4_ashes_before_dishes_permit_even_attached_fat, <claim>)"

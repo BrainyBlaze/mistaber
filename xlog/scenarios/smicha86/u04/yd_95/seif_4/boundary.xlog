@@ -1,0 +1,32 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_4.
+
+item(case_ashes_before_dishes_attached_fat_without_sixty).
+legal_category(case_ashes_before_dishes_attached_fat_without_sixty, hot_water_in_boiler).
+legal_category(case_ashes_before_dishes_attached_fat_without_sixty, ashes_added_before_dishes).
+legal_category(case_ashes_before_dishes_attached_fat_without_sixty, dishes_inserted_after_ashes).
+legal_category(case_ashes_before_dishes_attached_fat_without_sixty, attached_fat).
+legal_category(case_ashes_before_dishes_attached_fat_without_sixty, lacks_sixty_against_attached_fat).
+legal_category(case_ashes_before_dishes_attached_fat_without_sixty, taam_lifgam_by_ashes).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_ashes_before_dishes_attached_fat_without_sixty, vessels_permitted_by_ashes_before_immersion_even_with_attached_fat, claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

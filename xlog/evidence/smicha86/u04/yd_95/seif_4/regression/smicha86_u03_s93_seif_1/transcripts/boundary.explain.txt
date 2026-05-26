@@ -1,0 +1,430 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u03/yd_93/seif_1/boundary.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 49,
+    "cache_hits": 0,
+    "cache_misses": 49
+  },
+  "ast": {
+    "rules": 41,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:21f3d1f750a427eb",
+      "head": "item(case_non_ben_yomo_lid_custom_no_need)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "21f3d1f750a427eb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:a6b032d5027e9447",
+      "head": "item(case_non_ben_yomo_lid_shabbat_need)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "a6b032d5027e9447",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:8cb7d7aeb4becfb9",
+      "head": "item(case_both_hot_meat_lid_on_dairy_pot_with_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "8cb7d7aeb4becfb9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:150b1e3eb0680a9f",
+      "head": "item(case_cold_lid_hot_pot_sweating)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "150b1e3eb0680a9f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:f4041c7fefe49b66",
+      "head": "item(case_hot_lid_cold_pot_food_peel_possible)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "f4041c7fefe49b66",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:0d330dd64257db08",
+      "head": "item(case_empty_pot_lid_contact)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "0d330dd64257db08",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:e139f4eada4cf66b",
+      "head": "legal_category(case_non_ben_yomo_lid_custom_no_need, pot_lid)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "e139f4eada4cf66b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:19c8345d509d16f4",
+      "head": "legal_category(case_non_ben_yomo_lid_custom_no_need, non_ben_yomo)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "19c8345d509d16f4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:f4c812075c145928",
+      "head": "legal_category(case_non_ben_yomo_lid_custom_no_need, lid_custom_stringency_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "f4c812075c145928",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:b10c123b4be70117",
+      "head": "legal_category(case_non_ben_yomo_lid_shabbat_need, pot_lid)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "b10c123b4be70117",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:c4b12e2aee5a0e50",
+      "head": "legal_category(case_non_ben_yomo_lid_shabbat_need, non_ben_yomo)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "c4b12e2aee5a0e50",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:4fdc018b871767e4",
+      "head": "legal_category(case_non_ben_yomo_lid_shabbat_need, shabbat_need_or_loss_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "4fdc018b871767e4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:2d5fcdb48643fcf5",
+      "head": "legal_category(case_both_hot_meat_lid_on_dairy_pot_with_food, hot_meat_pot_lid)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "2d5fcdb48643fcf5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:cfb62ead2816cb8d",
+      "head": "legal_category(case_both_hot_meat_lid_on_dairy_pot_with_food, dairy_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "cfb62ead2816cb8d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:ff5df4d8aa82ece7",
+      "head": "legal_category(case_both_hot_meat_lid_on_dairy_pot_with_food, both_hot)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "ff5df4d8aa82ece7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:43e481d77de84fa2",
+      "head": "legal_category(case_both_hot_meat_lid_on_dairy_pot_with_food, food_present_in_both)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "43e481d77de84fa2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:a0c878ab7a0ed57a",
+      "head": "legal_category(case_cold_lid_hot_pot_sweating, cold_lid)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "a0c878ab7a0ed57a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:f0e4e723cb767711",
+      "head": "legal_category(case_cold_lid_hot_pot_sweating, hot_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "f0e4e723cb767711",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:2fc05c94a6f0bd2d",
+      "head": "legal_category(case_cold_lid_hot_pot_sweating, steam_under_lid)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "2fc05c94a6f0bd2d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:dec6f32246d27173",
+      "head": "legal_category(case_cold_lid_hot_pot_sweating, lower_hot)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "dec6f32246d27173",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:2116c13ba15a622c",
+      "head": "legal_category(case_hot_lid_cold_pot_food_peel_possible, hot_lid)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "2116c13ba15a622c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:158fd8612d35f615",
+      "head": "legal_category(case_hot_lid_cold_pot_food_peel_possible, cold_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "158fd8612d35f615",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:bc2d5b39d54adff3",
+      "head": "legal_category(case_hot_lid_cold_pot_food_peel_possible, food_present)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "bc2d5b39d54adff3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:37df6531f4bea511",
+      "head": "legal_category(case_hot_lid_cold_pot_food_peel_possible, kelipah_possible)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "37df6531f4bea511",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:7580f3616dd81c52",
+      "head": "legal_category(case_empty_pot_lid_contact, pot_lid)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "7580f3616dd81c52",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:d70e4914176fe57a",
+      "head": "legal_category(case_empty_pot_lid_contact, empty_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "d70e4914176fe57a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:0b47df9f1042dd92",
+      "head": "legal_category(case_empty_pot_lid_contact, vessel_contact)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "0b47df9f1042dd92",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:d10a4963b5c21c1f",
+      "head": "expected_normative(rema, case_non_ben_yomo_lid_custom_no_need, lid_treated_like_pot, claim_yd_93_1_lid_same_as_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "d10a4963b5c21c1f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:7c3e0b9c17a3417d",
+      "head": "expected_normative(rema, case_non_ben_yomo_lid_custom_no_need, custom_treats_lid_as_ben_yomo, claim_yd_93_1_lid_non_ben_yomo_custom_stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "7c3e0b9c17a3417d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:29:b4cb69c5d9b61227",
+      "head": "expected_normative(rema, case_non_ben_yomo_lid_shabbat_need, lid_treated_like_pot, claim_yd_93_1_lid_same_as_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:29",
+      "generation_trace_hash": "b4cb69c5d9b61227",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:30:795049193c1a6224",
+      "head": "expected_normative(rema, case_non_ben_yomo_lid_shabbat_need, non_ben_yomo_lid_permitted_for_need_or_loss, claim_yd_93_1_non_ben_yomo_lid_need_loss_leniency)",
+      "source_kind": "source",
+      "source_span": "rule_index:30",
+      "generation_trace_hash": "795049193c1a6224",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:31:39af32e35cb8606b",
+      "head": "expected_normative(rema, case_both_hot_meat_lid_on_dairy_pot_with_food, both_vessels_forbidden, claim_yd_93_1_hot_meat_lid_on_dairy_pot_both_hot_forbids_both_with_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:31",
+      "generation_trace_hash": "39af32e35cb8606b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:32:50783c3a8faed2eb",
+      "head": "expected_normative(rema, case_cold_lid_hot_pot_sweating, lower_dominates, claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates)",
+      "source_kind": "source",
+      "source_span": "rule_index:32",
+      "generation_trace_hash": "50783c3a8faed2eb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:33:7413b7f36d0554a6",
+      "head": "expected_normative(rema, case_cold_lid_hot_pot_sweating, both_vessels_forbidden, claim_yd_93_1_cold_lid_hot_pot_sweat_forbids_both_lower_dominates)",
+      "source_kind": "source",
+      "source_span": "rule_index:33",
+      "generation_trace_hash": "7413b7f36d0554a6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:34:e4eaf9f237d3fe3c",
+      "head": "expected_normative(rema, case_hot_lid_cold_pot_food_peel_possible, all_permitted_hot_lid_cold_pot, claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah)",
+      "source_kind": "source",
+      "source_span": "rule_index:34",
+      "generation_trace_hash": "e4eaf9f237d3fe3c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:35:528ea147eeb8ceb1",
+      "head": "expected_normative(rema, case_hot_lid_cold_pot_food_peel_possible, food_requires_kelipah_if_possible, claim_yd_93_1_hot_lid_cold_pot_permits_with_kelipah)",
+      "source_kind": "source",
+      "source_span": "rule_index:35",
+      "generation_trace_hash": "528ea147eeb8ceb1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:36:0a938fa1ea0d15de",
+      "head": "expected_normative(rema, case_empty_pot_lid_contact, lid_treated_like_pot, claim_yd_93_1_lid_same_as_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:36",
+      "generation_trace_hash": "0a938fa1ea0d15de",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:37:39d050c2439aab64",
+      "head": "expected_normative(rema, case_empty_pot_lid_contact, all_permitted_when_pot_empty, claim_yd_93_1_empty_pot_lid_contact_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:37",
+      "generation_trace_hash": "39d050c2439aab64",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:38:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:38",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:39:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:39",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:40:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:40",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

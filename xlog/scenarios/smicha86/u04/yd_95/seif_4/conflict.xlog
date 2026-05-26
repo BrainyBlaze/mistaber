@@ -1,0 +1,51 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_4.
+
+item(case_ashes_exception_to_attached_fat_sixty_requirement).
+legal_category(case_ashes_exception_to_attached_fat_sixty_requirement, hot_water_in_boiler).
+legal_category(case_ashes_exception_to_attached_fat_sixty_requirement, ashes_added_before_dishes).
+legal_category(case_ashes_exception_to_attached_fat_sixty_requirement, dishes_inserted_after_ashes).
+legal_category(case_ashes_exception_to_attached_fat_sixty_requirement, attached_fat).
+legal_category(case_ashes_exception_to_attached_fat_sixty_requirement, lacks_sixty_against_attached_fat).
+legal_category(case_ashes_exception_to_attached_fat_sixty_requirement, taam_lifgam_by_ashes).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_ashes_exception_to_attached_fat_sixty_requirement, vessels_permitted_by_ashes_before_immersion_even_with_attached_fat, claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat).
+expected_exception(claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat, claim_yd_95_3_attached_fat_requires_sixty_in_water).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
