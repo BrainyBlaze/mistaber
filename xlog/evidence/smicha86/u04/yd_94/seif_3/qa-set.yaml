@@ -1,0 +1,68 @@
+slice_id: smicha86_u04_s94_seif_3
+generated_at: '2026-05-26T09:28:42Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_3/positive.xlog
+    purpose: "A pot with sixty against the absorbed spoon permits the pot and food while leaving the spoon forbidden for meat or milk."
+    source_claims:
+      - claim_yd_94_3_sixty_permits_pot_and_food
+      - claim_yd_94_3_spoon_forbidden_for_meat_or_milk
+    expected_outputs:
+      - "normative_outcome(mechaber, case_sixty_against_absorbed_spoon, pot_permitted_with_sixty_against_spoon, claim_yd_94_3_sixty_permits_pot_and_food)"
+      - "normative_outcome(mechaber, case_sixty_against_absorbed_spoon, food_permitted_with_sixty_against_spoon, claim_yd_94_3_sixty_permits_pot_and_food)"
+      - "normative_outcome(mechaber, case_sixty_against_absorbed_spoon, spoon_forbidden_for_meat_or_milk, claim_yd_94_3_spoon_forbidden_for_meat_or_milk)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_3/negative.xlog
+    purpose: "A no-sixty case emits the forbidden-benefit outcomes and not the sixty-based permission outcomes."
+    source_claims:
+      - claim_yd_94_3_without_sixty_all_forbidden_in_benefit
+      - claim_yd_94_3_without_sixty_pot_forbidden_in_benefit
+      - claim_yd_94_3_sixty_permits_pot_and_food
+    expected_outputs:
+      - "normative_outcome(mechaber, case_without_sixty_against_spoon, all_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_all_forbidden_in_benefit)"
+      - "normative_outcome(mechaber, case_without_sixty_against_spoon, pot_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_pot_forbidden_in_benefit)"
+      - "no pot_permitted_with_sixty_against_spoon or food_permitted_with_sixty_against_spoon rows for the no-sixty case"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_3/boundary.xlog
+    purpose: "The ben-yomo reused spoon forbids after the fact, and cold or fruit contents remain permitted in the otherwise forbidden-benefit pot context."
+    source_claims:
+      - claim_yd_94_3_spoon_forbidden_for_meat_or_milk
+      - claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact
+      - claim_yd_94_3_without_sixty_all_forbidden_in_benefit
+      - claim_yd_94_3_without_sixty_pot_forbidden_in_benefit
+      - claim_yd_94_3_fruit_or_cold_permitted_in_pot
+    expected_outputs:
+      - "normative_outcome(mechaber, case_reused_ben_yomo_absorbed_spoon, spoon_forbidden_for_meat_or_milk, claim_yd_94_3_spoon_forbidden_for_meat_or_milk)"
+      - "normative_outcome(mechaber, case_reused_ben_yomo_absorbed_spoon, reused_ben_yomo_spoon_forbids_food_after_the_fact, claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact)"
+      - "normative_outcome(mechaber, case_cold_contents_in_forbidden_pot, all_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_all_forbidden_in_benefit)"
+      - "normative_outcome(mechaber, case_cold_contents_in_forbidden_pot, pot_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_pot_forbidden_in_benefit)"
+      - "normative_outcome(mechaber, case_cold_contents_in_forbidden_pot, fruit_or_cold_contents_permitted_in_pot, claim_yd_94_3_fruit_or_cold_permitted_in_pot)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_3/conflict.xlog
+    purpose: "YD 94:3 has no encoded authority dispute; the scenario rejects any conflict row."
+    source_claims:
+      - claim_yd_94_3_sixty_permits_pot_and_food
+      - claim_yd_94_3_spoon_forbidden_for_meat_or_milk
+      - claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact
+      - claim_yd_94_3_without_sixty_all_forbidden_in_benefit
+      - claim_yd_94_3_without_sixty_pot_forbidden_in_benefit
+      - claim_yd_94_3_fruit_or_cold_permitted_in_pot
+    expected_outputs:
+      - "no conflict rows"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u04/yd_94/seif_3/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_94_3_sixty_permits_pot_and_food
+      - claim_yd_94_3_spoon_forbidden_for_meat_or_milk
+      - claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact
+      - claim_yd_94_3_without_sixty_all_forbidden_in_benefit
+      - claim_yd_94_3_without_sixty_pot_forbidden_in_benefit
+      - claim_yd_94_3_fruit_or_cold_permitted_in_pot
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_94_3, _)"
+      - "supports_claim(<rule>, <claim>)"

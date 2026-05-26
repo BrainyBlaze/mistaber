@@ -1,0 +1,65 @@
+slice_id: smicha86_u04_s94_seif_3
+generated_at: '2026-05-26T09:15:27Z'
+claims:
+  - id: claim_yd_94_3_sixty_permits_pot_and_food
+    source_ref: ref_yd_94_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:3"
+    source_span: "Segment 3, if there is sixty to nullify the spoon"
+    normalized_claim: "If there is sixty to nullify the spoon, the pot and the cooked food are permitted."
+    claim_role: sixty_nullification_permission
+    certainty: direct
+    notes: "Encoded as permission for the pot and cooked food when the pot has sixty against the spoon."
+    rules:
+      - rule_yd_94_3_pot_permitted_with_sixty
+      - rule_yd_94_3_food_permitted_with_sixty
+  - id: claim_yd_94_3_spoon_forbidden_for_meat_or_milk
+    source_ref: ref_yd_94_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:3"
+    source_span: "Segment 3, but the spoon is prohibited"
+    normalized_claim: "The spoon is prohibited for both meat and milk because it has absorbed meat and milk."
+    claim_role: absorbed_meat_milk_spoon_prohibition
+    certainty: direct
+    notes: "Encoded as a spoon-forbidden outcome tied to absorbed meat-and-milk taste."
+    rules:
+      - rule_yd_94_3_spoon_forbidden_for_meat_or_milk
+  - id: claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact
+    source_ref: ref_yd_94_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:3"
+    source_span: "Segment 3, if it was inserted again while ben-yomo"
+    normalized_claim: "If the spoon is inserted again into meat or milk while it is ben-yomo, it forbids the food even after the fact."
+    claim_role: ben_yomo_reuse_forbids
+    certainty: direct
+    notes: "Encoded as a reuse outcome for a ben-yomo spoon absorbed with meat and milk."
+    rules:
+      - rule_yd_94_3_ben_yomo_reused_spoon_forbids
+  - id: claim_yd_94_3_without_sixty_all_forbidden_in_benefit
+    source_ref: ref_yd_94_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:3"
+    source_span: "Segment 3, if there is not sixty"
+    normalized_claim: "If there is not sixty, everything is forbidden in benefit."
+    claim_role: no_sixty_benefit_prohibition
+    certainty: direct
+    notes: "Encoded as a benefit-prohibition outcome for the no-sixty case."
+    rules:
+      - rule_yd_94_3_all_forbidden_in_benefit_without_sixty
+  - id: claim_yd_94_3_without_sixty_pot_forbidden_in_benefit
+    source_ref: ref_yd_94_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:3"
+    source_span: "Segment 3, even the pot"
+    normalized_claim: "In the no-sixty case, even the pot is forbidden in benefit."
+    claim_role: no_sixty_pot_benefit_prohibition
+    certainty: direct
+    notes: "Encoded separately because the source singles out the pot after the general benefit prohibition."
+    rules:
+      - rule_yd_94_3_pot_forbidden_in_benefit_without_sixty
+  - id: claim_yd_94_3_fruit_or_cold_permitted_in_pot
+    source_ref: ref_yd_94_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 94:3"
+    source_span: "Segment 3, fruits or cold foods in the pot"
+    normalized_claim: "It is permitted to place fruits or cold foods into the pot because one does not benefit from the body of the prohibition."
+    claim_role: cold_food_exception
+    certainty: direct
+    notes: "Encoded as a permitted cold-use exception to the pot benefit-prohibition context."
+    rules:
+      - rule_yd_94_3_fruit_or_cold_permitted_in_pot
+open_questions: []

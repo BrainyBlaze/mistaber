@@ -1,0 +1,48 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_3.
+
+item(case_reused_ben_yomo_absorbed_spoon).
+item(case_cold_contents_in_forbidden_pot).
+
+legal_category(case_reused_ben_yomo_absorbed_spoon, spoon_absorbed_meat_and_milk).
+legal_category(case_reused_ben_yomo_absorbed_spoon, spoon_reinserted_into_meat_or_milk).
+legal_category(case_reused_ben_yomo_absorbed_spoon, ben_yomo_spoon).
+
+legal_category(case_cold_contents_in_forbidden_pot, spoon_in_pot_case).
+legal_category(case_cold_contents_in_forbidden_pot, lacks_sixty_against_spoon).
+legal_category(case_cold_contents_in_forbidden_pot, pot_forbidden_in_benefit_case).
+legal_category(case_cold_contents_in_forbidden_pot, fruit_or_cold_contents).
+legal_category(case_cold_contents_in_forbidden_pot, no_benefit_from_prohibited_body).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_outcome(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_reused_ben_yomo_absorbed_spoon, spoon_forbidden_for_meat_or_milk, claim_yd_94_3_spoon_forbidden_for_meat_or_milk).
+expected_normative(mechaber, case_reused_ben_yomo_absorbed_spoon, reused_ben_yomo_spoon_forbids_food_after_the_fact, claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact).
+expected_normative(mechaber, case_cold_contents_in_forbidden_pot, all_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_all_forbidden_in_benefit).
+expected_normative(mechaber, case_cold_contents_in_forbidden_pot, pot_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_pot_forbidden_in_benefit).
+expected_normative(mechaber, case_cold_contents_in_forbidden_pot, fruit_or_cold_contents_permitted_in_pot, claim_yd_94_3_fruit_or_cold_permitted_in_pot).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Item = case_reused_ben_yomo_absorbed_spoon,
+  Outcome = food_permitted_with_sixty_against_spoon.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_outcome(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

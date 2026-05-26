@@ -1,0 +1,39 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_3.
+
+item(case_without_sixty_against_spoon).
+legal_category(case_without_sixty_against_spoon, spoon_in_pot_case).
+legal_category(case_without_sixty_against_spoon, lacks_sixty_against_spoon).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_outcome(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_without_sixty_against_spoon, all_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_all_forbidden_in_benefit).
+expected_normative(mechaber, case_without_sixty_against_spoon, pot_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_pot_forbidden_in_benefit).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = pot_permitted_with_sixty_against_spoon.
+
+forbidden_outcome(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = food_permitted_with_sixty_against_spoon.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_outcome(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

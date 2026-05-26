@@ -1,0 +1,55 @@
+use corpus/yoreh_deah/siman_94/smicha86_u04_s94_seif_3.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_94_3_sixty_permits_pot_and_food).
+expected_claim(claim_yd_94_3_spoon_forbidden_for_meat_or_milk).
+expected_claim(claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact).
+expected_claim(claim_yd_94_3_without_sixty_all_forbidden_in_benefit).
+expected_claim(claim_yd_94_3_without_sixty_pot_forbidden_in_benefit).
+expected_claim(claim_yd_94_3_fruit_or_cold_permitted_in_pot).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_94_3, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_94_3_pot_permitted_with_sixty, claim_yd_94_3_sixty_permits_pot_and_food).
+expected_support(rule_yd_94_3_food_permitted_with_sixty, claim_yd_94_3_sixty_permits_pot_and_food).
+expected_support(rule_yd_94_3_spoon_forbidden_for_meat_or_milk, claim_yd_94_3_spoon_forbidden_for_meat_or_milk).
+expected_support(rule_yd_94_3_ben_yomo_reused_spoon_forbids, claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact).
+expected_support(rule_yd_94_3_all_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_all_forbidden_in_benefit).
+expected_support(rule_yd_94_3_pot_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_pot_forbidden_in_benefit).
+expected_support(rule_yd_94_3_fruit_or_cold_permitted_in_pot, claim_yd_94_3_fruit_or_cold_permitted_in_pot).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_94_3, Text).
+?- supports_claim(Rule, Claim).

@@ -1,0 +1,99 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_94_3, "Shulchan Arukh, Yoreh De'ah 94:3").
+
+source_claim(claim_yd_94_3_sixty_permits_pot_and_food, ref_yd_94_3, "If there is sixty to nullify the spoon, the pot and the cooked food are permitted.").
+source_claim(claim_yd_94_3_spoon_forbidden_for_meat_or_milk, ref_yd_94_3, "The spoon is prohibited for both meat and milk because it has absorbed meat and milk.").
+source_claim(claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact, ref_yd_94_3, "If the spoon is inserted again into meat or milk while it is ben-yomo, it forbids the food even after the fact.").
+source_claim(claim_yd_94_3_without_sixty_all_forbidden_in_benefit, ref_yd_94_3, "If there is not sixty, everything is forbidden in benefit.").
+source_claim(claim_yd_94_3_without_sixty_pot_forbidden_in_benefit, ref_yd_94_3, "In the no-sixty case, even the pot is forbidden in benefit.").
+source_claim(claim_yd_94_3_fruit_or_cold_permitted_in_pot, ref_yd_94_3, "It is permitted to place fruits or cold foods into the pot because one does not benefit from the body of the prohibition.").
+
+supports_claim(rule_yd_94_3_pot_permitted_with_sixty, claim_yd_94_3_sixty_permits_pot_and_food).
+supports_claim(rule_yd_94_3_food_permitted_with_sixty, claim_yd_94_3_sixty_permits_pot_and_food).
+supports_claim(rule_yd_94_3_spoon_forbidden_for_meat_or_milk, claim_yd_94_3_spoon_forbidden_for_meat_or_milk).
+supports_claim(rule_yd_94_3_ben_yomo_reused_spoon_forbids, claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact).
+supports_claim(rule_yd_94_3_all_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_all_forbidden_in_benefit).
+supports_claim(rule_yd_94_3_pot_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_pot_forbidden_in_benefit).
+supports_claim(rule_yd_94_3_fruit_or_cold_permitted_in_pot, claim_yd_94_3_fruit_or_cold_permitted_in_pot).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_94_3_sixty_permits_pot_and_food).
+holds_in(mechaber, mechaber, claim_yd_94_3_spoon_forbidden_for_meat_or_milk).
+holds_in(mechaber, mechaber, claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact).
+holds_in(mechaber, mechaber, claim_yd_94_3_without_sixty_all_forbidden_in_benefit).
+holds_in(mechaber, mechaber, claim_yd_94_3_without_sixty_pot_forbidden_in_benefit).
+holds_in(mechaber, mechaber, claim_yd_94_3_fruit_or_cold_permitted_in_pot).
+
+condition(claim_yd_94_3_sixty_permits_pot_and_food, spoon_in_pot_case).
+condition(claim_yd_94_3_sixty_permits_pot_and_food, has_sixty_against_spoon).
+condition(claim_yd_94_3_spoon_forbidden_for_meat_or_milk, spoon_absorbed_meat_and_milk).
+condition(claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact, spoon_absorbed_meat_and_milk).
+condition(claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact, spoon_reinserted_into_meat_or_milk).
+condition(claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact, ben_yomo_spoon).
+condition(claim_yd_94_3_without_sixty_all_forbidden_in_benefit, spoon_in_pot_case).
+condition(claim_yd_94_3_without_sixty_all_forbidden_in_benefit, lacks_sixty_against_spoon).
+condition(claim_yd_94_3_without_sixty_pot_forbidden_in_benefit, spoon_in_pot_case).
+condition(claim_yd_94_3_without_sixty_pot_forbidden_in_benefit, lacks_sixty_against_spoon).
+condition(claim_yd_94_3_fruit_or_cold_permitted_in_pot, pot_forbidden_in_benefit_case).
+condition(claim_yd_94_3_fruit_or_cold_permitted_in_pot, fruit_or_cold_contents).
+condition(claim_yd_94_3_fruit_or_cold_permitted_in_pot, no_benefit_from_prohibited_body).
+
+exception_to(claim_yd_94_3_fruit_or_cold_permitted_in_pot, claim_yd_94_3_without_sixty_pot_forbidden_in_benefit).
+
+normative_outcome(mechaber, Case, pot_permitted_with_sixty_against_spoon, claim_yd_94_3_sixty_permits_pot_and_food) :-
+  legal_category(Case, spoon_in_pot_case),
+  legal_category(Case, has_sixty_against_spoon).
+
+normative_outcome(mechaber, Case, food_permitted_with_sixty_against_spoon, claim_yd_94_3_sixty_permits_pot_and_food) :-
+  legal_category(Case, spoon_in_pot_case),
+  legal_category(Case, has_sixty_against_spoon).
+
+normative_outcome(mechaber, Case, spoon_forbidden_for_meat_or_milk, claim_yd_94_3_spoon_forbidden_for_meat_or_milk) :-
+  legal_category(Case, spoon_absorbed_meat_and_milk).
+
+normative_outcome(mechaber, Case, reused_ben_yomo_spoon_forbids_food_after_the_fact, claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact) :-
+  legal_category(Case, spoon_absorbed_meat_and_milk),
+  legal_category(Case, spoon_reinserted_into_meat_or_milk),
+  legal_category(Case, ben_yomo_spoon).
+
+normative_outcome(mechaber, Case, all_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_all_forbidden_in_benefit) :-
+  legal_category(Case, spoon_in_pot_case),
+  legal_category(Case, lacks_sixty_against_spoon).
+
+normative_outcome(mechaber, Case, pot_forbidden_in_benefit_without_sixty, claim_yd_94_3_without_sixty_pot_forbidden_in_benefit) :-
+  legal_category(Case, spoon_in_pot_case),
+  legal_category(Case, lacks_sixty_against_spoon).
+
+normative_outcome(mechaber, Case, fruit_or_cold_contents_permitted_in_pot, claim_yd_94_3_fruit_or_cold_permitted_in_pot) :-
+  legal_category(Case, pot_forbidden_in_benefit_case),
+  legal_category(Case, fruit_or_cold_contents),
+  legal_category(Case, no_benefit_from_prohibited_body).
