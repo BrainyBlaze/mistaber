@@ -1,0 +1,22 @@
+$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_4/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-----------------------------------------+---------------------------------------------+----------------------------------------------------+
+| computed_0 | c0                                      | computed_2                                  | computed_3                                         |
++------------+-----------------------------------------+---------------------------------------------+----------------------------------------------------+
+| mechaber   | case_other_issur_attached_scope_dispute | no_chann_for_other_prohibitions             | claim_yd_92_4_mechaber_chann_only_meat_milk        |
+| rema       | case_other_issur_attached_scope_dispute | chann_applies_to_all_prohibitions_by_custom | claim_yd_92_4_rema_custom_chann_all_prohibitions   |
+| rema       | case_other_issur_attached_scope_dispute | whole_piece_becomes_neveilah_rema_attached  | claim_yd_92_4_rema_chann_attached_or_outside_sauce |
++------------+-----------------------------------------+---------------------------------------------+----------------------------------------------------+
+__xlog_query_1
++---------------------------------------------+--------------------------------------------------+-------------------------------+
+| c0                                          | c1                                               | c2                            |
++---------------------------------------------+--------------------------------------------------+-------------------------------+
+| claim_yd_92_4_mechaber_chann_only_meat_milk | claim_yd_92_4_rema_custom_chann_all_prohibitions | chann_scope_authority_dispute |
++---------------------------------------------+--------------------------------------------------+-------------------------------+
+
+[stderr]
+{"total_ms":2000,"strata":[{"stratum":0,"rules":91,"recursive":false,"iterations":1,"duration_ms":1922,"ops":[{"op":"union","calls":91,"duration_ms":1886},{"op":"project","calls":17,"duration_ms":1},{"op":"join","calls":34,"duration_ms":2},{"op":"filter","calls":51,"duration_ms":15},{"op":"scan","calls":125,"duration_ms":13}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":78,"ops":[{"op":"scan","calls":12,"duration_ms":1},{"op":"diff","calls":3,"duration_ms":75},{"op":"join","calls":3,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0},{"op":"union","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":5}
+Symbols: 70 interned (5714 bytes)

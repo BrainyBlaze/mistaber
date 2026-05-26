@@ -1,0 +1,45 @@
+slice_id: smicha86_u04_s95_seif_1
+generated_at: '2026-05-26T12:03:00Z'
+claims:
+  - id: claim_yd_95_1_fish_cooked_in_clean_meat_pot_permitted_with_kutach
+    source_ref: ref_yd_95_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:1"
+    source_span: "Segment 1, fish cooked in a well-washed meat pot"
+    normalized_claim: "Fish cooked in a well-washed meat pot with no fat attached may be eaten with kutach."
+    claim_role: clean_meat_pot_cooked_fish_kutach_permission
+    certainty: direct
+    notes: "Encoded as a clean meat-pot cooked-fish permission."
+    rules:
+      - rule_yd_95_1_cooked_fish_clean_meat_pot_permitted_with_kutach
+  - id: claim_yd_95_1_fish_roasted_in_clean_meat_pot_permitted_with_kutach
+    source_ref: ref_yd_95_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:1"
+    source_span: "Segment 1, fish roasted in a well-washed meat pot"
+    normalized_claim: "Fish roasted in a well-washed meat pot with no fat attached may be eaten with kutach."
+    claim_role: clean_meat_pot_roasted_fish_kutach_permission
+    certainty: direct
+    notes: "Encoded as the roasted-fish boundary of the same clean-pot permission."
+    rules:
+      - rule_yd_95_1_roasted_fish_clean_meat_pot_permitted_with_kutach
+  - id: claim_yd_95_1_clean_meat_pot_permission_due_to_nat_bar_nat_deheteira
+    source_ref: ref_yd_95_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:1"
+    source_span: "Segment 1, because it is noten taam bar noten taam of permitted taste"
+    normalized_claim: "The clean-pot permission is because the absorbed meat taste is secondary transfer of permitted taste."
+    claim_role: nat_bar_nat_deheteira_rationale
+    certainty: direct
+    notes: "Encoded as the clean-pot rules' nat_bar_nat_deheteira_context condition and provenance support."
+    rules:
+      - rule_yd_95_1_cooked_fish_clean_meat_pot_permitted_with_kutach
+      - rule_yd_95_1_roasted_fish_clean_meat_pot_permitted_with_kutach
+  - id: claim_yd_95_1_unclean_meat_pot_residue_over_sixty_forbidden_with_kutach
+    source_ref: ref_yd_95_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 95:1"
+    source_span: "Segment 1, unwashed pot residue greater than one-sixtieth of the fish"
+    normalized_claim: "If the meat pot was not well washed and attached substance on the pot is more than one-sixtieth against the fish, the fish may not be eaten with kutach."
+    claim_role: unclean_meat_pot_residue_over_sixty_kutach_prohibition
+    certainty: direct
+    notes: "Encoded as a forbidden-with-kutach outcome for the residue-over-sixty case."
+    rules:
+      - rule_yd_95_1_unclean_meat_pot_residue_over_sixty_forbidden_with_kutach
+open_questions: []

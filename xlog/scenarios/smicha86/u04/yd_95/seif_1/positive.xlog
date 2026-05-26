@@ -1,0 +1,31 @@
+use corpus/yoreh_deah/siman_95/smicha86_u04_s95_seif_1.
+
+item(case_cooked_fish_in_clean_meat_pot_with_kutach).
+legal_category(case_cooked_fish_in_clean_meat_pot_with_kutach, fish_cooked_in_meat_pot).
+legal_category(case_cooked_fish_in_clean_meat_pot_with_kutach, meat_pot_well_washed).
+legal_category(case_cooked_fish_in_clean_meat_pot_with_kutach, no_attached_meat_fat).
+legal_category(case_cooked_fish_in_clean_meat_pot_with_kutach, eaten_with_kutach).
+legal_category(case_cooked_fish_in_clean_meat_pot_with_kutach, nat_bar_nat_deheteira_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_cooked_fish_in_clean_meat_pot_with_kutach, fish_permitted_with_kutach_after_clean_meat_pot_cooking, claim_yd_95_1_fish_cooked_in_clean_meat_pot_permitted_with_kutach).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
