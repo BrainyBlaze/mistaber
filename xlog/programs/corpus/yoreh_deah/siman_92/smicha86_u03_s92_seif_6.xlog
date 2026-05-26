@@ -1,0 +1,113 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_92_6, "Shulchan Arukh, Yoreh De'ah 92:6").
+
+source_claim(claim_yd_92_6_custom_forbids_above_sauce_non_fire_side, ref_yd_92_6, "The prevailing custom forbids when a small milk drop falls on the outside pot wall not opposite the sauce, specifically on the side not facing the fire.").
+source_claim(claim_yd_92_6_small_drop_fire_side_permits_food_and_pot, ref_yd_92_6, "If a small drop falls on the side facing the fire, it is permitted because the fire burns and dries it, and the pot is also permitted.").
+source_claim(claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty, ref_yd_92_6, "If a large amount of milk fell, it is not permitted even on the fire side unless it fell opposite the sauce and there is sixty against it.").
+source_claim(claim_yd_92_6_rema_pot_forbidden_and_immediate_pour, ref_yd_92_6, "Rema says that even when the cooked food has sixty against the drop, the pot is forbidden, and the cooked food should immediately be poured out from the other side, away from the drop.").
+source_claim(claim_yd_92_6_rema_second_cooking_same_law, ref_yd_92_6, "Rema says that if another cooked dish is later cooked in that pot, its law is the same as the first time.").
+
+supports_claim(rule_yd_92_6_custom_forbids_non_fire_wall_above_sauce, claim_yd_92_6_custom_forbids_above_sauce_non_fire_side).
+supports_claim(rule_yd_92_6_fire_side_burns_small_drop, claim_yd_92_6_small_drop_fire_side_permits_food_and_pot).
+supports_claim(rule_yd_92_6_fire_side_pot_permitted_small_drop, claim_yd_92_6_small_drop_fire_side_permits_food_and_pot).
+supports_claim(rule_yd_92_6_large_amount_requires_opposite_sauce_sixty, claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty).
+supports_claim(rule_yd_92_6_rema_pot_forbidden_despite_food_sixty, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour).
+supports_claim(rule_yd_92_6_rema_immediate_pour_away_from_drop, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour).
+supports_claim(rule_yd_92_6_rema_second_cooking_same_law, claim_yd_92_6_rema_second_cooking_same_law).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_92_6_custom_forbids_above_sauce_non_fire_side).
+holds_in(mechaber, mechaber, claim_yd_92_6_small_drop_fire_side_permits_food_and_pot).
+holds_in(mechaber, mechaber, claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty).
+holds_in(rema, rema, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour).
+holds_in(rema, rema, claim_yd_92_6_rema_second_cooking_same_law).
+
+condition(claim_yd_92_6_custom_forbids_above_sauce_non_fire_side, milk_drop_on_outer_meat_pot).
+condition(claim_yd_92_6_custom_forbids_above_sauce_non_fire_side, small_drop).
+condition(claim_yd_92_6_custom_forbids_above_sauce_non_fire_side, not_opposite_sauce_level).
+condition(claim_yd_92_6_custom_forbids_above_sauce_non_fire_side, wall_side_away_from_fire).
+condition(claim_yd_92_6_small_drop_fire_side_permits_food_and_pot, milk_drop_on_outer_meat_pot).
+condition(claim_yd_92_6_small_drop_fire_side_permits_food_and_pot, small_drop).
+condition(claim_yd_92_6_small_drop_fire_side_permits_food_and_pot, wall_side_facing_fire).
+condition(claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty, large_milk_amount).
+condition(claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty, opposite_sauce_level).
+condition(claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty, pot_contents_sixty_against_milk_amount).
+condition(claim_yd_92_6_rema_pot_forbidden_and_immediate_pour, pot_contents_sixty_against_milk_amount).
+condition(claim_yd_92_6_rema_pot_forbidden_and_immediate_pour, poured_immediately_from_side_away_from_drop).
+condition(claim_yd_92_6_rema_second_cooking_same_law, second_cooking_in_same_pot).
+
+exception_to(claim_yd_92_6_small_drop_fire_side_permits_food_and_pot, claim_yd_92_6_custom_forbids_above_sauce_non_fire_side).
+
+normative_outcome(mechaber, Case, custom_forbids_drop_above_sauce_non_fire_side, claim_yd_92_6_custom_forbids_above_sauce_non_fire_side) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, small_drop),
+  legal_category(Case, not_opposite_sauce_level),
+  legal_category(Case, wall_side_away_from_fire).
+
+normative_outcome(mechaber, Case, small_drop_fire_side_permitted, claim_yd_92_6_small_drop_fire_side_permits_food_and_pot) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, small_drop),
+  legal_category(Case, wall_side_facing_fire).
+
+normative_outcome(mechaber, Case, pot_permitted_fire_side_small_drop, claim_yd_92_6_small_drop_fire_side_permits_food_and_pot) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, small_drop),
+  legal_category(Case, wall_side_facing_fire).
+
+normative_outcome(mechaber, Case, large_amount_not_permitted_without_opposite_sauce_and_sixty, claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, large_milk_amount),
+  legal_category(Case, not_opposite_sauce_level).
+
+normative_outcome(mechaber, Case, large_amount_permitted_with_opposite_sauce_and_sixty, claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, large_milk_amount),
+  legal_category(Case, opposite_sauce_level),
+  legal_category(Case, pot_contents_sixty_against_milk_amount).
+
+normative_outcome(rema, Case, pot_forbidden_even_when_food_has_sixty, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, large_milk_amount),
+  legal_category(Case, opposite_sauce_level),
+  legal_category(Case, pot_contents_sixty_against_milk_amount).
+
+normative_outcome(rema, Case, pour_food_immediately_from_side_away_from_drop, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour) :-
+  legal_category(Case, milk_drop_on_outer_meat_pot),
+  legal_category(Case, large_milk_amount),
+  legal_category(Case, opposite_sauce_level),
+  legal_category(Case, pot_contents_sixty_against_milk_amount).
+
+normative_outcome(rema, Case, second_cooking_same_as_first, claim_yd_92_6_rema_second_cooking_same_law) :-
+  legal_category(Case, second_cooking_in_same_pot),
+  legal_category(Case, prior_large_amount_opposite_sauce_with_sixty).

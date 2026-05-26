@@ -1,0 +1,56 @@
+slice_id: smicha86_u03_s92_seif_6
+generated_at: '2026-05-26T04:34:00Z'
+claims:
+  - id: claim_yd_92_6_custom_forbids_above_sauce_non_fire_side
+    source_ref: ref_yd_92_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:6"
+    source_span: "Segment 6, custom for drop on wall not opposite sauce and not on fire side"
+    normalized_claim: "The prevailing custom forbids when a small milk drop falls on the outside pot wall not opposite the sauce, specifically on the side not facing the fire."
+    claim_role: custom_rule
+    certainty: direct
+    notes: "Encoded as a custom-based forbidden outcome for the non-fire-side wall-above-sauce case."
+    rules:
+      - rule_yd_92_6_custom_forbids_non_fire_wall_above_sauce
+  - id: claim_yd_92_6_small_drop_fire_side_permits_food_and_pot
+    source_ref: ref_yd_92_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:6"
+    source_span: "Segment 6, fire-side small drop"
+    normalized_claim: "If a small drop falls on the side facing the fire, it is permitted because the fire burns and dries it, and the pot is also permitted."
+    claim_role: exception
+    certainty: direct
+    notes: "Encoded as food/case permitted and pot permitted for a small fire-side drop."
+    rules:
+      - rule_yd_92_6_fire_side_burns_small_drop
+      - rule_yd_92_6_fire_side_pot_permitted_small_drop
+  - id: claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty
+    source_ref: ref_yd_92_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:6"
+    source_span: "Segment 6, large amount boundary"
+    normalized_claim: "If a large amount of milk fell, it is not permitted even on the fire side unless it fell opposite the sauce and there is sixty against it."
+    claim_role: boundary
+    certainty: direct
+    notes: "Encoded as a large-amount boundary requiring both opposite-sauce placement and sixty."
+    rules:
+      - rule_yd_92_6_large_amount_requires_opposite_sauce_sixty
+  - id: claim_yd_92_6_rema_pot_forbidden_and_immediate_pour
+    source_ref: ref_yd_92_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:6"
+    source_span: "Rema gloss, pot status and pouring instruction"
+    normalized_claim: "Rema says that even when the cooked food has sixty against the drop, the pot is forbidden, and the cooked food should immediately be poured out from the other side, away from the drop."
+    claim_role: gloss
+    certainty: direct
+    notes: "Encoded in the Rema world as pot-forbidden and immediate-pour outcomes."
+    rules:
+      - rule_yd_92_6_rema_pot_forbidden_despite_food_sixty
+      - rule_yd_92_6_rema_immediate_pour_away_from_drop
+  - id: claim_yd_92_6_rema_second_cooking_same_law
+    source_ref: ref_yd_92_6
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 92:6"
+    source_span: "Rema gloss, later cooking in same pot"
+    normalized_claim: "Rema says that if another cooked dish is later cooked in that pot, its law is the same as the first time."
+    claim_role: recurrence
+    certainty: direct
+    notes: "Encoded as a second-cooking same-law outcome."
+    rules:
+      - rule_yd_92_6_rema_second_cooking_same_law
+open_questions: []

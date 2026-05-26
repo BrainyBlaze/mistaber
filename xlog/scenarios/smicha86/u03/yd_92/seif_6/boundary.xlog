@@ -1,0 +1,46 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_6.
+
+item(case_large_amount_fire_side_without_sauce_sixty).
+item(case_large_amount_opposite_sauce_with_sixty).
+item(case_second_cooking_same_pot).
+
+legal_category(case_large_amount_fire_side_without_sauce_sixty, milk_drop_on_outer_meat_pot).
+legal_category(case_large_amount_fire_side_without_sauce_sixty, large_milk_amount).
+legal_category(case_large_amount_fire_side_without_sauce_sixty, wall_side_facing_fire).
+legal_category(case_large_amount_fire_side_without_sauce_sixty, not_opposite_sauce_level).
+
+legal_category(case_large_amount_opposite_sauce_with_sixty, milk_drop_on_outer_meat_pot).
+legal_category(case_large_amount_opposite_sauce_with_sixty, large_milk_amount).
+legal_category(case_large_amount_opposite_sauce_with_sixty, opposite_sauce_level).
+legal_category(case_large_amount_opposite_sauce_with_sixty, pot_contents_sixty_against_milk_amount).
+legal_category(case_large_amount_opposite_sauce_with_sixty, poured_immediately_from_side_away_from_drop).
+
+legal_category(case_second_cooking_same_pot, second_cooking_in_same_pot).
+legal_category(case_second_cooking_same_pot, prior_large_amount_opposite_sauce_with_sixty).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_large_amount_fire_side_without_sauce_sixty, large_amount_not_permitted_without_opposite_sauce_and_sixty, claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty).
+expected_normative(mechaber, case_large_amount_opposite_sauce_with_sixty, large_amount_permitted_with_opposite_sauce_and_sixty, claim_yd_92_6_large_amount_requires_opposite_sauce_and_sixty).
+expected_normative(rema, case_large_amount_opposite_sauce_with_sixty, pot_forbidden_even_when_food_has_sixty, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour).
+expected_normative(rema, case_large_amount_opposite_sauce_with_sixty, pour_food_immediately_from_side_away_from_drop, claim_yd_92_6_rema_pot_forbidden_and_immediate_pour).
+expected_normative(rema, case_second_cooking_same_pot, second_cooking_same_as_first, claim_yd_92_6_rema_second_cooking_same_law).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

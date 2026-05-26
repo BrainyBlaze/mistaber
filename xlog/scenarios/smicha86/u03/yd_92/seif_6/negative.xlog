@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_6.
+
+item(case_small_drop_fire_side).
+legal_category(case_small_drop_fire_side, milk_drop_on_outer_meat_pot).
+legal_category(case_small_drop_fire_side, small_drop).
+legal_category(case_small_drop_fire_side, not_opposite_sauce_level).
+legal_category(case_small_drop_fire_side, wall_side_facing_fire).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_custom_forbidden(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_small_drop_fire_side, small_drop_fire_side_permitted, claim_yd_92_6_small_drop_fire_side_permits_food_and_pot).
+expected_normative(mechaber, case_small_drop_fire_side, pot_permitted_fire_side_small_drop, claim_yd_92_6_small_drop_fire_side_permits_food_and_pot).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_custom_forbidden(Item, Outcome, Claim) :-
+  actual_normative(mechaber, Item, Outcome, Claim),
+  Outcome = custom_forbids_drop_above_sauce_non_fire_side.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_custom_forbidden(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
