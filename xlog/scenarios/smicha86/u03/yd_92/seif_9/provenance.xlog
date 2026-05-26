@@ -1,0 +1,46 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_92_9_tallow_candle_drip_requires_scraping_only).
+expected_claim(claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_92_9, _).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_92_9_tallow_candle_drip_scraping_only, claim_yd_92_9_tallow_candle_drip_requires_scraping_only).
+expected_support(rule_yd_92_9_hot_molten_tallow_requires_hagalah, claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, ref_yd_92_9, Text).
+?- supports_claim(Rule, Claim).

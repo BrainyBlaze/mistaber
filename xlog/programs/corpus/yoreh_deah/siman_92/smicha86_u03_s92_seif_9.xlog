@@ -1,0 +1,58 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_92_9, "Shulchan Arukh, Yoreh De'ah 92:9").
+
+source_claim(claim_yd_92_9_tallow_candle_drip_requires_scraping_only, ref_yd_92_9, "When a drop from a tallow candle made like a wax candle falls on a vessel, scraping the vessel is sufficient.").
+source_claim(claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah, ref_yd_92_9, "If a hot molten tallow drop falls on a vessel, the vessel requires hagalah.").
+
+supports_claim(rule_yd_92_9_tallow_candle_drip_scraping_only, claim_yd_92_9_tallow_candle_drip_requires_scraping_only).
+supports_claim(rule_yd_92_9_hot_molten_tallow_requires_hagalah, claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_92_9_tallow_candle_drip_requires_scraping_only).
+holds_in(mechaber, mechaber, claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah).
+
+condition(claim_yd_92_9_tallow_candle_drip_requires_scraping_only, tallow_candle_like_wax_candle).
+condition(claim_yd_92_9_tallow_candle_drip_requires_scraping_only, tallow_drop_falls_on_vessel).
+condition(claim_yd_92_9_tallow_candle_drip_requires_scraping_only, vessel_contact).
+condition(claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah, hot_molten_tallow).
+condition(claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah, tallow_drop_falls_on_vessel).
+condition(claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah, vessel_contact).
+
+normative_outcome(mechaber, Case, scraping_only_required_for_vessel, claim_yd_92_9_tallow_candle_drip_requires_scraping_only) :-
+  legal_category(Case, tallow_candle_like_wax_candle),
+  legal_category(Case, tallow_drop_falls_on_vessel),
+  legal_category(Case, vessel_contact).
+
+normative_outcome(mechaber, Case, hagalah_required_for_vessel, claim_yd_92_9_hot_molten_tallow_drip_requires_hagalah) :-
+  legal_category(Case, hot_molten_tallow),
+  legal_category(Case, tallow_drop_falls_on_vessel),
+  legal_category(Case, vessel_contact).

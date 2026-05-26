@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_92/smicha86_u03_s92_seif_9.
+
+item(case_tallow_candle_drip_on_vessel).
+legal_category(case_tallow_candle_drip_on_vessel, tallow_candle_like_wax_candle).
+legal_category(case_tallow_candle_drip_on_vessel, tallow_drop_falls_on_vessel).
+legal_category(case_tallow_candle_drip_on_vessel, vessel_contact).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_hagalah(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_tallow_candle_drip_on_vessel, scraping_only_required_for_vessel, claim_yd_92_9_tallow_candle_drip_requires_scraping_only).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_hagalah(Item, Outcome, Claim) :-
+  actual_normative(_, Item, Outcome, Claim),
+  Outcome = hagalah_required_for_vessel.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_hagalah(Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
