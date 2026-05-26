@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_1.
+
+item(case_one_meal_milk_bread).
+food(case_one_meal_milk_bread).
+legal_category(case_one_meal_milk_bread, bread).
+legal_category(case_one_meal_milk_bread, dough_kneaded_with_milk).
+legal_category(case_one_meal_milk_bread, one_meal_amount).
+
+item(case_distinct_shape_milk_bread).
+food(case_distinct_shape_milk_bread).
+legal_category(case_distinct_shape_milk_bread, bread).
+legal_category(case_distinct_shape_milk_bread, dough_kneaded_with_milk).
+legal_category(case_distinct_shape_milk_bread, distinct_shape).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_one_meal_milk_bread, permitted_milk_bread_one_meal_amount, claim_yd_97_1_small_one_meal_milk_bread_permitted).
+expected_normative(mechaber, case_distinct_shape_milk_bread, permitted_milk_bread_distinct_shape, claim_yd_97_1_distinct_shape_milk_bread_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,118 @@
+slice_id: smicha86_u04_s97_seif_1
+generated_at: '2026-05-26T18:13:42Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_96/smicha86_u04_s96_seif_5.xlog
+    - xlog/scenarios/smicha86/u04/yd_96/seif_5/*.xlog
+  rule_subgraph:
+    - xlog/evidence/smicha86/u04/yd_96/seif_5/explain/*.json
+  explanations:
+    - xlog/evidence/smicha86/u04/yd_96/seif_5/explain/*.json
+predicate_decisions:
+  - intent_id: intent_source_provenance
+    intent: "Identify the Sefaria source reference and normalized source claims for YD 97:1."
+    proposed_name: source_provenance
+    proposed_arity: mixed
+    selected_canonical: source_ref, source_claim, supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_1.xlog
+      - xlog/scenarios/smicha86/u04/yd_97/seif_1/provenance.xlog
+    review_required: false
+  - intent_id: intent_authority_world
+    intent: "Represent Mechaber and Rema authority contexts."
+    proposed_name: authority_context
+    proposed_arity: mixed
+    selected_canonical: authority, world, holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.93
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_1.xlog
+    review_required: false
+  - intent_id: intent_case_classification
+    intent: "Classify bread, milk dough, one-meal amount, distinct shape, tail-fat oven, Shavuot/Shabbat customs, meat pastries, and fat-leak cases."
+    proposed_name: case_category
+    proposed_arity: 2
+    selected_canonical: legal_category
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.94
+    runner_up_delta: 0.10
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_1.xlog
+      - xlog/scenarios/smicha86/u04/yd_97/seif_1/*.xlog
+    review_required: false
+  - intent_id: intent_normative_outcome
+    intent: "Emit prohibition, permission, and special-custom outcomes for YD 97:1 bread and pastry cases."
+    proposed_name: legal_result
+    proposed_arity: 4
+    selected_canonical: normative_outcome
+    selected_arity: 4
+    decision: auto_reuse
+    score: 0.95
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_1.xlog
+      - xlog/scenarios/smicha86/u04/yd_97/seif_1/*.xlog
+    review_required: false
+  - intent_id: intent_exception_and_boundary
+    intent: "Represent one-meal and distinct-shape exceptions plus Rema's adjacent-fat-leak boundary without adding new public predicates."
+    proposed_name: bread_exception_boundary
+    proposed_arity: mixed
+    selected_canonical: condition, exception_to, conflict
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.91
+    runner_up_delta: 0.12
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_1.xlog
+      - xlog/scenarios/smicha86/u04/yd_97/seif_1/conflict.xlog
+    review_required: false
+new_public_predicate_proposals: []
+private_helpers:
+  - name: expected_normative
+    arity: 4
+    scope: scenario_local
+  - name: actual_normative
+    arity: 4
+    scope: scenario_local
+  - name: missing_expected
+    arity: 4
+    scope: scenario_local
+  - name: unexpected_normative
+    arity: 4
+    scope: scenario_local
+  - name: expected_conflict
+    arity: 3
+    scope: scenario_local
+  - name: actual_conflict
+    arity: 3
+    scope: scenario_local
+  - name: missing_conflict
+    arity: 3
+    scope: scenario_local
+  - name: expected_claim
+    arity: 1
+    scope: scenario_local
+  - name: actual_claim
+    arity: 1
+    scope: scenario_local
+  - name: expected_support
+    arity: 2
+    scope: scenario_local
+notes:
+  - "No public predicate was introduced; legal results are represented as normative_outcome outcome symbols."

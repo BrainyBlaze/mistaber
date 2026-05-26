@@ -1,0 +1,48 @@
+use corpus/yoreh_deah/siman_97/smicha86_u04_s97_seif_1.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+
+expected_claim(claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone).
+expected_claim(claim_yd_97_1_small_one_meal_milk_bread_permitted).
+expected_claim(claim_yd_97_1_distinct_shape_milk_bread_permitted).
+expected_claim(claim_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded).
+expected_claim(claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted).
+expected_claim(claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under).
+
+expected_support(rule_yd_97_1_milk_kneaded_bread_forbidden_even_alone, claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone).
+expected_support(rule_yd_97_1_small_one_meal_milk_bread_permitted, claim_yd_97_1_small_one_meal_milk_bread_permitted).
+expected_support(rule_yd_97_1_distinct_shape_milk_bread_permitted, claim_yd_97_1_distinct_shape_milk_bread_permitted).
+expected_support(rule_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded, claim_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded).
+expected_support(rule_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted, claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted).
+expected_support(rule_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under, claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_97_1, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_claim(Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).

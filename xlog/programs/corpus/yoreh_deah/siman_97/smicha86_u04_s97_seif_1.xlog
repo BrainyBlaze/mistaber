@@ -1,0 +1,124 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_97_1, "Shulchan Arukh, Yoreh De'ah 97:1").
+
+source_claim(claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone, ref_yd_97_1, "Ordinary bread kneaded with milk is forbidden even when eaten alone.").
+source_claim(claim_yd_97_1_small_one_meal_milk_bread_permitted, ref_yd_97_1, "Milk-kneaded bread made in a one-meal amount is permitted.").
+source_claim(claim_yd_97_1_distinct_shape_milk_bread_permitted, ref_yd_97_1, "Milk-kneaded bread with a distinct recognizable shape is permitted.").
+source_claim(claim_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded, ref_yd_97_1, "Bread baked in a tail-fat-smeared oven follows the same rule as milk-kneaded bread.").
+source_claim(claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted, ref_yd_97_1, "Rema permits Shavuot milk bread and Sabbath fat bread when treated as small and distinctly shaped.").
+source_claim(claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under, ref_yd_97_1, "Rema permits meat pastries themselves but forbids adjacent bread if pastry fat leaks under it.").
+
+supports_claim(rule_yd_97_1_milk_kneaded_bread_forbidden_even_alone, claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone).
+supports_claim(rule_yd_97_1_small_one_meal_milk_bread_permitted, claim_yd_97_1_small_one_meal_milk_bread_permitted).
+supports_claim(rule_yd_97_1_distinct_shape_milk_bread_permitted, claim_yd_97_1_distinct_shape_milk_bread_permitted).
+supports_claim(rule_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded, claim_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded).
+supports_claim(rule_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted, claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted).
+supports_claim(rule_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under, claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone).
+holds_in(mechaber, mechaber, claim_yd_97_1_small_one_meal_milk_bread_permitted).
+holds_in(mechaber, mechaber, claim_yd_97_1_distinct_shape_milk_bread_permitted).
+holds_in(mechaber, mechaber, claim_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded).
+holds_in(rema, rema, claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted).
+holds_in(rema, rema, claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under).
+
+condition(claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone, bread).
+condition(claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone, dough_kneaded_with_milk).
+condition(claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone, ordinary_shape).
+condition(claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone, more_than_one_meal_amount).
+condition(claim_yd_97_1_small_one_meal_milk_bread_permitted, dough_kneaded_with_milk).
+condition(claim_yd_97_1_small_one_meal_milk_bread_permitted, one_meal_amount).
+condition(claim_yd_97_1_distinct_shape_milk_bread_permitted, dough_kneaded_with_milk).
+condition(claim_yd_97_1_distinct_shape_milk_bread_permitted, distinct_shape).
+condition(claim_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded, bread).
+condition(claim_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded, baked_in_tail_fat_smeared_oven).
+condition(claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted, shavuot_custom).
+condition(claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted, shabbat_fat_bread_custom).
+condition(claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted, one_meal_amount).
+condition(claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted, distinct_shape).
+condition(claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under, meat_pastry).
+condition(claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under, baked_with_meat_pastry).
+condition(claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under, fat_leaked_under_bread).
+
+exception_to(claim_yd_97_1_small_one_meal_milk_bread_permitted, claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone).
+exception_to(claim_yd_97_1_distinct_shape_milk_bread_permitted, claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone).
+exception_to(claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted, claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone).
+
+conflict(claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone, claim_yd_97_1_small_one_meal_milk_bread_permitted, one_meal_exception_to_general_milk_bread_prohibition).
+conflict(claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted, claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under, permitted_special_bread_or_pastry_vs_adjacent_fat_leak_risk).
+
+normative_outcome(mechaber, Case, forbidden_even_alone_milk_kneaded_bread, claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone) :-
+  legal_category(Case, bread),
+  legal_category(Case, dough_kneaded_with_milk),
+  legal_category(Case, ordinary_shape),
+  legal_category(Case, more_than_one_meal_amount).
+
+normative_outcome(mechaber, Case, permitted_milk_bread_one_meal_amount, claim_yd_97_1_small_one_meal_milk_bread_permitted) :-
+  legal_category(Case, bread),
+  legal_category(Case, dough_kneaded_with_milk),
+  legal_category(Case, one_meal_amount).
+
+normative_outcome(mechaber, Case, permitted_milk_bread_distinct_shape, claim_yd_97_1_distinct_shape_milk_bread_permitted) :-
+  legal_category(Case, bread),
+  legal_category(Case, dough_kneaded_with_milk),
+  legal_category(Case, distinct_shape).
+
+normative_outcome(mechaber, Case, forbidden_like_milk_kneaded_bread, claim_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded) :-
+  legal_category(Case, bread),
+  legal_category(Case, baked_in_tail_fat_smeared_oven),
+  legal_category(Case, ordinary_shape),
+  legal_category(Case, more_than_one_meal_amount).
+
+normative_outcome(rema, Case, permitted_shavuot_milk_bread_custom, claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted) :-
+  legal_category(Case, bread),
+  legal_category(Case, dough_kneaded_with_milk),
+  legal_category(Case, shavuot_custom),
+  legal_category(Case, one_meal_amount),
+  legal_category(Case, distinct_shape).
+
+normative_outcome(rema, Case, permitted_shabbat_fat_bread_custom, claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted) :-
+  legal_category(Case, bread),
+  legal_category(Case, shabbat_fat_bread_custom),
+  legal_category(Case, one_meal_amount),
+  legal_category(Case, distinct_shape).
+
+normative_outcome(rema, Case, permitted_meat_pastry_itself, claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under) :-
+  legal_category(Case, meat_pastry),
+  legal_category(Case, distinct_shape).
+
+normative_outcome(rema, Case, forbidden_adjacent_bread_as_kneaded_with_fat, claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under) :-
+  legal_category(Case, bread),
+  legal_category(Case, baked_with_meat_pastry),
+  legal_category(Case, fat_leaked_under_bread).
