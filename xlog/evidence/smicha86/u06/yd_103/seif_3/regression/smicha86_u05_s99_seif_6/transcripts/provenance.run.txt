@@ -1,0 +1,30 @@
+$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_6/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-----------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                        | c1          | c2                                                                                                                                                                                                                       |
++-----------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_99_6_no_intentional_rabbinic_nullification       | ref_yd_99_6 | It is forbidden to intentionally mix a rabbinic prohibition into permitted food in order to nullify it.                                                                                                                  |
+| claim_yd_99_6_deliberate_rabbinic_nullification_forbidden | ref_yd_99_6 | If a person deliberately nullified a rabbinic prohibition, the resulting mixture is forbidden.                                                                                                                           |
+| claim_yd_99_6_mechaber_fell_self_add_heter_permitted      | ref_yd_99_6 | Mechaber permits adding permitted matter to nullify a rabbinic prohibition that fell by itself when the original permitted matter was insufficient.                                                                      |
+| claim_yd_99_6_rema_custom_no_rabbinic_nullification       | ref_yd_99_6 | Rema records the accepted custom not to nullify a rabbinic prohibition or add permitted matter to nullify it, treating this like biblical prohibition.                                                                   |
+| claim_yd_99_6_original_issur_reawakens                    | ref_yd_99_6 | When prohibition was nullified by sixty and more of the original prohibition is later added, the prohibition reawakens and forbids the mixture regardless of same-kind/different-kind, dry/wet, or knowledge in between. |
+| claim_yd_99_6_milk_nullified_in_water_permitted           | ref_yd_99_6 | Milk nullified in sixty parts water remains nullified when some of that water later falls into a meat pot, so the meat pot is permitted even without sixty against the milk.                                             |
++-----------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++----------------------------------------------------------+-----------------------------------------------------------+
+| c0                                                       | c1                                                        |
++----------------------------------------------------------+-----------------------------------------------------------+
+| rule_yd_99_6_no_intentional_rabbinic_nullification       | claim_yd_99_6_no_intentional_rabbinic_nullification       |
+| rule_yd_99_6_deliberate_rabbinic_nullification_forbidden | claim_yd_99_6_deliberate_rabbinic_nullification_forbidden |
+| rule_yd_99_6_mechaber_fell_self_add_heter_permitted      | claim_yd_99_6_mechaber_fell_self_add_heter_permitted      |
+| rule_yd_99_6_rema_custom_no_rabbinic_nullification       | claim_yd_99_6_rema_custom_no_rabbinic_nullification       |
+| rule_yd_99_6_original_issur_reawakens                    | claim_yd_99_6_original_issur_reawakens                    |
+| rule_yd_99_6_milk_nullified_in_water_permitted           | claim_yd_99_6_milk_nullified_in_water_permitted           |
++----------------------------------------------------------+-----------------------------------------------------------+
+
+[stderr]
+{"total_ms":1376,"strata":[{"stratum":0,"rules":65,"recursive":false,"iterations":1,"duration_ms":1315,"ops":[{"op":"join","calls":10,"duration_ms":0},{"op":"filter","calls":17,"duration_ms":0},{"op":"project","calls":7,"duration_ms":0},{"op":"union","calls":65,"duration_ms":1304},{"op":"scan","calls":75,"duration_ms":7}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":61,"ops":[{"op":"scan","calls":16,"duration_ms":1},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":58},{"op":"project","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":12}
+Symbols: 45 interned (3589 bytes)

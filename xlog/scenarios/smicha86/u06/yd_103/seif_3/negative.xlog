@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_3.
+
+item(case_no_assister).
+legal_category(case_no_assister, forbidden_food).
+legal_category(case_no_assister, falls_into_pot).
+legal_category(case_no_assister, lacks_independent_pagum_power).
+
+item(case_salt_not_pagum).
+legal_category(case_salt_not_pagum, forbidden_food).
+legal_category(case_salt_not_pagum, falls_into_pot).
+legal_category(case_salt_not_pagum, lacks_independent_pagum_power).
+legal_category(case_salt_not_pagum, assisting_ingredient_present).
+legal_category(case_salt_not_pagum, salt_in_pot).
+legal_category(case_salt_not_pagum, improves_this_mixture).
+
+item(case_assister_without_forbidden_food).
+legal_category(case_assister_without_forbidden_food, falls_into_pot).
+legal_category(case_assister_without_forbidden_food, assisting_ingredient_present).
+legal_category(case_assister_without_forbidden_food, salt_in_pot).
+legal_category(case_assister_without_forbidden_food, assisted_pagum_taste).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
