@@ -1,0 +1,75 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_102_2, "Shulchan Arukh, Yoreh De'ah 102:2").
+
+source_claim(claim_yd_102_2_future_permit_certain_counts, ref_yd_102_2, "Mechaber cites the view that a future permit certain to arrive counts as davar sheyesh lo matirin.").
+source_claim(claim_yd_102_2_permit_in_hand_without_loss_counts, ref_yd_102_2, "Mechaber cites the view that a permit in hand without loss counts as davar sheyesh lo matirin.").
+source_claim(claim_yd_102_2_uncertain_not_in_hand_excluded, ref_yd_102_2, "Mechaber cites the view that uncertain, not-in-hand permissibility excludes davar sheyesh lo matirin status.").
+source_claim(claim_yd_102_2_doubtful_treifah_egg_excluded, ref_yd_102_2, "Mechaber cites the view that a doubtful tereifah egg mixed with others is not davar sheyesh lo matirin.").
+
+supports_claim(rule_yd_102_2_future_permit_certain_counts, claim_yd_102_2_future_permit_certain_counts).
+supports_claim(rule_yd_102_2_permit_in_hand_without_loss_counts, claim_yd_102_2_permit_in_hand_without_loss_counts).
+supports_claim(rule_yd_102_2_uncertain_not_in_hand_excluded, claim_yd_102_2_uncertain_not_in_hand_excluded).
+supports_claim(rule_yd_102_2_doubtful_treifah_egg_excluded, claim_yd_102_2_doubtful_treifah_egg_excluded).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_102_2_future_permit_certain_counts).
+holds_in(mechaber, mechaber, claim_yd_102_2_permit_in_hand_without_loss_counts).
+holds_in(mechaber, mechaber, claim_yd_102_2_uncertain_not_in_hand_excluded).
+holds_in(mechaber, mechaber, claim_yd_102_2_doubtful_treifah_egg_excluded).
+
+condition(claim_yd_102_2_future_permit_certain_counts, future_permit_certain).
+condition(claim_yd_102_2_permit_in_hand_without_loss_counts, permit_in_hand).
+condition(claim_yd_102_2_permit_in_hand_without_loss_counts, no_loss_to_make_permitted).
+condition(claim_yd_102_2_uncertain_not_in_hand_excluded, future_permit_uncertain).
+condition(claim_yd_102_2_uncertain_not_in_hand_excluded, permit_not_in_hand).
+condition(claim_yd_102_2_doubtful_treifah_egg_excluded, doubtful_treifah_egg).
+condition(claim_yd_102_2_doubtful_treifah_egg_excluded, mixed_with_others).
+condition(claim_yd_102_2_doubtful_treifah_egg_excluded, future_permit_uncertain).
+condition(claim_yd_102_2_doubtful_treifah_egg_excluded, permit_not_in_hand).
+
+exception_to(claim_yd_102_2_uncertain_not_in_hand_excluded, claim_yd_102_2_future_permit_certain_counts).
+exception_to(claim_yd_102_2_uncertain_not_in_hand_excluded, claim_yd_102_2_permit_in_hand_without_loss_counts).
+exception_to(claim_yd_102_2_doubtful_treifah_egg_excluded, claim_yd_102_2_future_permit_certain_counts).
+exception_to(claim_yd_102_2_doubtful_treifah_egg_excluded, claim_yd_102_2_permit_in_hand_without_loss_counts).
+
+normative_outcome(mechaber, Case, considered_davar_sheyesh_lo_matirin, claim_yd_102_2_future_permit_certain_counts) :-
+  legal_category(Case, davar_sheyesh_lo_matirin_candidate),
+  legal_category(Case, future_permit_certain).
+
+normative_outcome(mechaber, Case, considered_davar_sheyesh_lo_matirin, claim_yd_102_2_permit_in_hand_without_loss_counts) :-
+  legal_category(Case, davar_sheyesh_lo_matirin_candidate),
+  legal_category(Case, permit_in_hand),
+  legal_category(Case, no_loss_to_make_permitted).
+
+normative_outcome(mechaber, Case, not_davar_sheyesh_lo_matirin_due_uncertain_not_in_hand, claim_yd_102_2_uncertain_not_in_hand_excluded) :-
+  legal_category(Case, davar_sheyesh_lo_matirin_candidate),
+  legal_category(Case, future_permit_uncertain),
+  legal_category(Case, permit_not_in_hand).
+
+normative_outcome(mechaber, Case, doubtful_treifah_egg_not_davar_sheyesh_lo_matirin, claim_yd_102_2_doubtful_treifah_egg_excluded) :-
+  legal_category(Case, doubtful_treifah_egg),
+  legal_category(Case, mixed_with_others),
+  legal_category(Case, future_permit_uncertain),
+  legal_category(Case, permit_not_in_hand).

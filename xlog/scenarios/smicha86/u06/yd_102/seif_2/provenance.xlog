@@ -1,0 +1,68 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_2.
+
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_ref(symbol).
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_ref(ref_yd_102_2).
+expected_claim(claim_yd_102_2_future_permit_certain_counts).
+expected_claim(claim_yd_102_2_permit_in_hand_without_loss_counts).
+expected_claim(claim_yd_102_2_uncertain_not_in_hand_excluded).
+expected_claim(claim_yd_102_2_doubtful_treifah_egg_excluded).
+
+expected_support(rule_yd_102_2_future_permit_certain_counts, claim_yd_102_2_future_permit_certain_counts).
+expected_support(rule_yd_102_2_permit_in_hand_without_loss_counts, claim_yd_102_2_permit_in_hand_without_loss_counts).
+expected_support(rule_yd_102_2_uncertain_not_in_hand_excluded, claim_yd_102_2_uncertain_not_in_hand_excluded).
+expected_support(rule_yd_102_2_doubtful_treifah_egg_excluded, claim_yd_102_2_doubtful_treifah_egg_excluded).
+
+expected_exception(claim_yd_102_2_uncertain_not_in_hand_excluded, claim_yd_102_2_future_permit_certain_counts).
+expected_exception(claim_yd_102_2_uncertain_not_in_hand_excluded, claim_yd_102_2_permit_in_hand_without_loss_counts).
+expected_exception(claim_yd_102_2_doubtful_treifah_egg_excluded, claim_yd_102_2_future_permit_certain_counts).
+expected_exception(claim_yd_102_2_doubtful_treifah_egg_excluded, claim_yd_102_2_permit_in_hand_without_loss_counts).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Text).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_102_2, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(Claim, BaseClaim) :-
+  exception_to(Claim, BaseClaim).
+
+missing_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(Claim, BaseClaim) :-
+  expected_exception(Claim, BaseClaim),
+  not actual_exception(Claim, BaseClaim).
+
+:- missing_ref(Ref).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(Claim, BaseClaim).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(Claim, BaseClaim).
