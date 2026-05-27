@@ -78,6 +78,28 @@ def stats_from_stderr(stderr: str) -> dict[str, Any] | None:
     return None
 
 
+def auto_reused_predicates(evidence_dir: Path) -> str:
+    ledger_path = evidence_dir / "grounding-ledger.yaml"
+    if not ledger_path.exists():
+        return "not recorded"
+    payload = yaml.safe_load(ledger_path.read_text(encoding="utf-8")) or {}
+    seen: list[str] = []
+    for decision in payload.get("predicate_decisions", []):
+        if decision.get("decision") != "auto_reuse":
+            continue
+        selected = decision.get("selected_canonical")
+        if isinstance(selected, str):
+            candidates = [part.strip() for part in selected.split(",")]
+        elif isinstance(selected, list):
+            candidates = [str(part).strip() for part in selected]
+        else:
+            candidates = []
+        for candidate in candidates:
+            if candidate and candidate not in seen:
+                seen.append(candidate)
+    return ", ".join(seen) if seen else "none recorded"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--slice-id", required=True)
@@ -158,6 +180,7 @@ def main() -> None:
         for result in scenario_results
     )
     branch = command_text(["git", "rev-parse", "--abbrev-ref", "HEAD"], repo_root, "unknown")
+    reused_predicates = auto_reused_predicates(evidence_dir)
     explain_glob = str(evidence_dir / "explain" / "*.json")
     regression_status = "pass" if args.regression_evidence else "not_run"
     regression_evidence = (
@@ -238,7 +261,7 @@ def main() -> None:
             "- WCOJ relevant: no forced WCOJ claim; explain reports WCOJ status.",
             "- Epistemic literals used: false.",
             "## Ontology Findings",
-            "- Auto-reused predicates: source_ref, source_claim, supports_claim, evidence_artifact, human_verdict, authority, world, holds_in, item, food, legal_category, food_category, contains, condition, exception_to, normative_outcome, conflict.",
+            f"- Auto-reused predicates: {reused_predicates}.",
             "- Review-required predicates: none.",
             "- Rejected drift candidates: permitted/4 and prohibited/4 as predicates; represented as normative_outcome outcome symbols.",
             "- New public predicate proposals: none.",
