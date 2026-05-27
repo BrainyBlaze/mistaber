@@ -1,0 +1,95 @@
+use corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_1.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_expected_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_expected_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_expected_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_claim(claim_yd_106_1_absorbed_piece_permits_pot_with_sixty_against_absorbed_issur).
+expected_claim(claim_yd_106_1_absorbed_piece_itself_remains_forbidden).
+expected_claim(claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase).
+expected_claim(claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known).
+expected_claim(claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable).
+expected_claim(claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty).
+
+expected_support(rule_yd_106_1_pot_permitted_by_sixty_against_absorbed_issur, claim_yd_106_1_absorbed_piece_permits_pot_with_sixty_against_absorbed_issur).
+expected_support(rule_yd_106_1_absorbed_piece_itself_forbidden, claim_yd_106_1_absorbed_piece_itself_remains_forbidden).
+expected_support(rule_yd_106_1_dissolved_liquid_all_permitted_after_sixty, claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase).
+expected_support(rule_yd_106_1_rema_dry_piece_remains_forbidden, claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known).
+expected_support(rule_yd_106_1_rema_recognized_dry_piece_removed, claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known).
+expected_support(rule_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable, claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable).
+expected_support(rule_yd_106_1_rema_liquid_all_permitted_with_sixty, claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty).
+expected_exception(claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase, claim_yd_106_1_absorbed_piece_itself_remains_forbidden).
+expected_exception(claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty, claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known).
+expected_conflict(claim_yd_106_1_absorbed_piece_itself_remains_forbidden, claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase, dry_absorbed_piece_vs_blended_liquid_distinction).
+expected_conflict(claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known, claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty, rema_dry_piece_vs_liquid_chann_boundary).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_106_1, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+missing_expected_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+missing_expected_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_expected_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+:- missing_expected_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).

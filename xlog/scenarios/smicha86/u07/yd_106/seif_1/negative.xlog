@@ -1,0 +1,47 @@
+use corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_1.
+
+item(case_absorbed_piece_no_sixty).
+legal_category(case_absorbed_piece_no_sixty, absorbed_piece).
+legal_category(case_absorbed_piece_no_sixty, absorbed_forbidden_taste).
+legal_category(case_absorbed_piece_no_sixty, piece_lacks_sixty_against_absorbed_issur).
+legal_category(case_absorbed_piece_no_sixty, fell_into_pot).
+
+item(case_sixty_without_absorbed_piece).
+legal_category(case_sixty_without_absorbed_piece, fell_into_pot).
+legal_category(case_sixty_without_absorbed_piece, pot_plus_piece_has_sixty_against_absorbed_issur).
+
+item(case_rema_dry_recognized_without_chann).
+legal_category(case_rema_dry_recognized_without_chann, dry_initially_forbidden_piece).
+legal_category(case_rema_dry_recognized_without_chann, has_sixty_against_initial_forbidden_piece).
+legal_category(case_rema_dry_recognized_without_chann, recognizable).
+
+item(case_rema_dry_unrecognized_presentable).
+legal_category(case_rema_dry_unrecognized_presentable, dry_initially_forbidden_piece).
+legal_category(case_rema_dry_unrecognized_presentable, chaticha_naaseit_neveilah_view).
+legal_category(case_rema_dry_unrecognized_presentable, has_sixty_against_initial_forbidden_piece).
+legal_category(case_rema_dry_unrecognized_presentable, not_recognizable).
+
+item(case_rema_liquid_without_sixty).
+legal_category(case_rema_liquid_without_sixty, liquid_initially_forbidden_mixture).
+legal_category(case_rema_liquid_without_sixty, chaticha_naaseit_neveilah_view).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,171 @@
+slice_id: smicha86_u07_s106_seif_1
+generated_at: '2026-05-27T15:42:31Z'
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, extracted legal claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_1.xlog
+      - xlog/scenarios/smicha86/u07/yd_106/seif_1/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_104_3, \"Shulchan Arukh, Yoreh De'ah 104:3\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_3.xlog
+        score: 0.97
+        reason: "Same Yoreh Deah source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u07/yd_104/seif_3/explain/provenance.json
+        score: 0.96
+        reason: "Same source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: authority_context
+    intent: "Represent Mechaber baseline rules and Rema gloss distinctions as authority worlds."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_1.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    top_k_atoms:
+      - atom: "holds_in(rema, rema, claim_yd_104_3_rema_vinegar_beer_caution_like_mouse)."
+        file: xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_3.xlog
+        score: 0.97
+        reason: "Same Rema-world gloss support shape."
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u07/yd_104/seif_3/explain/conflict.json
+        score: 0.95
+        reason: "Same authority-to-claim support neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: absorbed_piece_and_liquid_conditions
+    intent: "Represent absorbed-piece permission, the piece's retained prohibition, dissolved-liquid permission, and Rema dry/liquid boundaries."
+    proposed_name: "case_condition/permitted/forbidden/removed/nullified/conflict"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - exception_to
+      - conflict
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_1.xlog
+      - xlog/scenarios/smicha86/u07/yd_106/seif_1/positive.xlog
+      - xlog/scenarios/smicha86/u07/yd_106/seif_1/negative.xlog
+      - xlog/scenarios/smicha86/u07/yd_106/seif_1/boundary.xlog
+      - xlog/scenarios/smicha86/u07/yd_106/seif_1/conflict.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.96
+        reason: "Catalog predicate for permission, prohibition, removal, and nullification conclusions."
+      - name: legal_category
+        arity: 2
+        score: 0.95
+        reason: "Catalog predicate for case conditions as category atoms."
+      - name: condition
+        arity: 2
+        score: 0.94
+        reason: "Catalog predicate for source-claim condition atoms."
+      - name: exception_to
+        arity: 2
+        score: 0.93
+        reason: "Existing predicate for source-level exception and boundary claims."
+      - name: conflict
+        arity: 3
+        score: 0.93
+        reason: "Catalog predicate for recording dry/liquid and absorbed/blended source boundaries."
+    top_k_atoms:
+      - atom: "legal_category(Case, absorbed_forbidden_taste)."
+        file: xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2.xlog
+        score: 0.96
+        reason: "Same absorbed-forbidden-taste category reused for absorbed-piece cases."
+      - atom: "legal_category(Case, chaticha_naaseit_neveilah_view)."
+        file: xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2.xlog
+        score: 0.95
+        reason: "Same piece-becomes-forbidden view atom reused for the Rema custom."
+      - atom: "legal_category(Case, recognizable)."
+        file: xlog/programs/corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_2.xlog
+        score: 0.92
+        reason: "Same recognizable-item boundary reused for removal of a known dry piece."
+      - atom: "legal_category(Case, not_recognizable)."
+        file: xlog/programs/corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_2.xlog
+        score: 0.92
+        reason: "Same not-recognizable boundary reused for dry-piece nullification."
+      - atom: "legal_category(Case, not_fit_for_honorable_serving)."
+        file: xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2.xlog
+        score: 0.90
+        reason: "Same non-presentable boundary reused for Rema dry-piece nullification."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u06/yd_101/seif_2/explain/positive.json
+        score: 0.93
+        reason: "Same absorbed-taste and piece-becomes-forbidden neighborhood."
+    rejected_aliases:
+      - alias: permitted
+        reason: "Permission is represented as a normative_outcome outcome symbol, not as a new public predicate."
+      - alias: forbidden
+        reason: "Prohibition is represented as a normative_outcome outcome symbol, not as a new public predicate."
+      - alias: nullified
+        reason: "Nullification is represented as a normative_outcome outcome symbol, not as a new public predicate."
+    review_required: false
+    review_note: ""
+
+new_public_predicates: []
+review_required: false
+review_notes: []

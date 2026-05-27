@@ -1,0 +1,82 @@
+slice_id: smicha86_u07_s106_seif_1
+generated_at: '2026-05-27T15:42:31Z'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_1/positive.xlog
+    purpose: "Source-matching absorbed-piece, dissolved-liquid, and Rema dry/liquid cases produce their encoded outcomes."
+    source_claims:
+      - claim_yd_106_1_absorbed_piece_permits_pot_with_sixty_against_absorbed_issur
+      - claim_yd_106_1_absorbed_piece_itself_remains_forbidden
+      - claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase
+      - claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known
+      - claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable
+      - claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty
+    expected_outputs:
+      - "mechaber case_absorbed_piece_in_pot pot_contents_permitted_by_sixty_against_absorbed_issur"
+      - "mechaber case_absorbed_piece_in_pot absorbed_piece_remains_forbidden"
+      - "mechaber case_dissolved_blood_later_sixty entire_liquid_mixture_permitted_after_sixty_increase"
+      - "rema case_rema_dry_recognized dry_piece_remains_forbidden_under_rema"
+      - "rema case_rema_dry_recognized recognized_forbidden_piece_must_be_removed"
+      - "rema case_rema_dry_unrecognized_not_presentable unrecognized_dry_piece_nullified_if_not_presentable"
+      - "rema case_rema_liquid_sixty entire_liquid_mixture_permitted_with_sixty_under_rema"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_1/negative.xlog
+    purpose: "Missing sixty, missing absorbed-piece status, missing Rema custom, missing not-presentable status, and missing liquid-sixty status do not trigger slice outcomes."
+    source_claims:
+      - claim_yd_106_1_absorbed_piece_permits_pot_with_sixty_against_absorbed_issur
+      - claim_yd_106_1_absorbed_piece_itself_remains_forbidden
+      - claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known
+      - claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable
+      - claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_1/boundary.xlog
+    purpose: "Separates pot permission from piece prohibition, absorbed dry pieces from dissolved liquids, and recognized dry pieces from unrecognized non-presentable dry pieces."
+    source_claims:
+      - claim_yd_106_1_absorbed_piece_permits_pot_with_sixty_against_absorbed_issur
+      - claim_yd_106_1_absorbed_piece_itself_remains_forbidden
+      - claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase
+      - claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known
+      - claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable
+      - claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty
+    expected_outputs:
+      - "mechaber case_absorbed_piece_in_pot pot_contents_permitted_by_sixty_against_absorbed_issur"
+      - "mechaber case_absorbed_piece_in_pot absorbed_piece_remains_forbidden"
+      - "mechaber case_dissolved_blood_later_sixty entire_liquid_mixture_permitted_after_sixty_increase"
+      - "rema case_rema_dry_recognized dry_piece_remains_forbidden_under_rema"
+      - "rema case_rema_dry_recognized recognized_forbidden_piece_must_be_removed"
+      - "rema case_rema_dry_unrecognized_not_presentable unrecognized_dry_piece_nullified_if_not_presentable"
+      - "rema case_rema_liquid_sixty entire_liquid_mixture_permitted_with_sixty_under_rema"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_1/conflict.xlog
+    purpose: "Records source-level boundaries between absorbed-piece retention and dissolved-liquid permission, and between Rema dry-piece and liquid-mixture rules."
+    source_claims:
+      - claim_yd_106_1_absorbed_piece_itself_remains_forbidden
+      - claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase
+      - claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known
+      - claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty
+    expected_outputs:
+      - "mechaber case_absorbed_piece_in_pot pot_contents_permitted_by_sixty_against_absorbed_issur"
+      - "mechaber case_absorbed_piece_in_pot absorbed_piece_remains_forbidden"
+      - "mechaber case_dissolved_blood_later_sixty entire_liquid_mixture_permitted_after_sixty_increase"
+      - "rema case_rema_dry_recognized dry_piece_remains_forbidden_under_rema"
+      - "rema case_rema_dry_recognized recognized_forbidden_piece_must_be_removed"
+      - "rema case_rema_liquid_sixty entire_liquid_mixture_permitted_with_sixty_under_rema"
+      - "conflict claim_yd_106_1_absorbed_piece_itself_remains_forbidden claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase dry_absorbed_piece_vs_blended_liquid_distinction"
+      - "conflict claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty rema_dry_piece_vs_liquid_chann_boundary"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_1/provenance.xlog
+    purpose: "Claims, support facts, exception facts, and boundary conflict facts trace to the Sefaria-backed YD 106:1 source reference."
+    source_claims:
+      - claim_yd_106_1_absorbed_piece_permits_pot_with_sixty_against_absorbed_issur
+      - claim_yd_106_1_absorbed_piece_itself_remains_forbidden
+      - claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase
+      - claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known
+      - claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable
+      - claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty
+    expected_outputs:
+      - "source_ref ref_yd_106_1"
+      - "all source_claim/supports_claim facts"
+      - "two exception_to facts"
+      - "two boundary conflict facts"

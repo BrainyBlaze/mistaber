@@ -1,0 +1,17 @@
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_3/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+--------------------------------------+------------+---------------------------------------------+
+| computed_0 | c0                                   | computed_2 | computed_3                                  |
++------------+--------------------------------------+------------+---------------------------------------------+
+| mechaber   | case_kosher_meat_impure_milk_cooking | permitted  | claim_yd_87_3_impure_component_cook_benefit |
+| mechaber   | case_impure_meat_kosher_milk_benefit | permitted  | claim_yd_87_3_impure_component_cook_benefit |
+| mechaber   | case_fowl_kosher_milk_eating         | prohibited | claim_yd_87_3_wild_fowl_eating_rabbinic     |
+| mechaber   | case_wild_kosher_milk_benefit        | permitted  | claim_yd_87_3_wild_fowl_cook_benefit        |
++------------+--------------------------------------+------------+---------------------------------------------+
+
+[stderr]
+{"total_ms":1824,"strata":[{"stratum":0,"rules":78,"recursive":false,"iterations":1,"duration_ms":1749,"ops":[{"op":"project","calls":17,"duration_ms":1},{"op":"join","calls":37,"duration_ms":4},{"op":"union","calls":78,"duration_ms":1708},{"op":"filter","calls":54,"duration_ms":17},{"op":"scan","calls":115,"duration_ms":13}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":75,"ops":[{"op":"diff","calls":2,"duration_ms":73},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 53 interned (3197 bytes)

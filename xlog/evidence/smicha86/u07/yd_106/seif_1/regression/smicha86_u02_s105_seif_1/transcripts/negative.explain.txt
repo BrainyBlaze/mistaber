@@ -1,0 +1,214 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u02/yd_105/seif_1/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 27,
+    "cache_hits": 0,
+    "cache_misses": 27
+  },
+  "ast": {
+    "rules": 17,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 12
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:6c0443b6cc2b4bdc",
+      "head": "item(case_short_cold_soak)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "6c0443b6cc2b4bdc",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:034fb2c475b91d04",
+      "head": "item(case_short_brine_soak)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "034fb2c475b91d04",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:0876eccad4b4d943",
+      "head": "legal_category(case_short_cold_soak, forbidden_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "0876eccad4b4d943",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:00cf564ef7f82846",
+      "head": "legal_category(case_short_cold_soak, permitted_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "00cf564ef7f82846",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:0dbf85884af693b0",
+      "head": "legal_category(case_short_cold_soak, cold_liquid)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "0dbf85884af693b0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:17dbb18d6710e999",
+      "head": "legal_category(case_short_cold_soak, less_than_24h)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "17dbb18d6710e999",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:5fb538eecdfe2619",
+      "head": "legal_category(case_short_brine_soak, forbidden_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "5fb538eecdfe2619",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:d975893c93fd0624",
+      "head": "legal_category(case_short_brine_soak, permitted_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "d975893c93fd0624",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:5eaf355502570bea",
+      "head": "legal_category(case_short_brine_soak, brine_or_vinegar)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "5eaf355502570bea",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:6bd74717b3877b5f",
+      "head": "legal_category(case_short_brine_soak, less_than_boiling_time)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "6bd74717b3877b5f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:e57b4d53c38d4a6b",
+      "head": "expected_normative(mechaber, case_short_cold_soak, rinsing_sufficient, claim_yd_105_1_less_than_24h_rinsing_sufficient)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "e57b4d53c38d4a6b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:5dbabcfcf1d3b7f6",
+      "head": "expected_normative(mechaber, case_short_cold_soak, permitted_after_rinsing, claim_yd_105_1_less_than_24h_rinsing_sufficient)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "5dbabcfcf1d3b7f6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:36d6aba1b9b11348",
+      "head": "expected_normative(mechaber, case_short_brine_soak, peel_layer_required, claim_yd_105_1_brine_vinegar_short_time_peel_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "36d6aba1b9b11348",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:ffc2e24df3811daa",
+      "head": "unexpected_entire_prohibition(World, Item, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "ffc2e24df3811daa",
+      "support_relation_ids": ["actual_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

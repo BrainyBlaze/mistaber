@@ -1,0 +1,21 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_95/seif_3/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+------------------------------------------------------+------------------------------------------------------------------------+-----------------------------------------------------------------------+
+| computed_0 | c0                                                   | computed_2                                                             | computed_3                                                            |
++------------+------------------------------------------------------+------------------------------------------------------------------------+-----------------------------------------------------------------------+
+| mechaber   | case_clean_both_ben_yomo_together_kli_rishon_dispute | vessels_permitted_after_clean_meat_dishes_washed_in_dairy_boiler       | claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat |
+| rema       | case_clean_both_ben_yomo_together_kli_rishon_dispute | all_vessels_and_water_forbidden_when_both_ben_yomo_together_kli_rishon | claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden        |
++------------+------------------------------------------------------+------------------------------------------------------------------------+-----------------------------------------------------------------------+
+__xlog_query_1
++-----------------------------------------------------------------------+----------------------------------------------------------------+-----------------------------------------------+
+| c0                                                                    | c1                                                             | c2                                            |
++-----------------------------------------------------------------------+----------------------------------------------------------------+-----------------------------------------------+
+| claim_yd_95_3_clean_meat_dishes_in_dairy_boiler_permitted_nat_bar_nat | claim_yd_95_3_rema_both_ben_yomo_together_kli_rishon_forbidden | clean_both_ben_yomo_kli_rishon_custom_dispute |
++-----------------------------------------------------------------------+----------------------------------------------------------------+-----------------------------------------------+
+
+[stderr]
+{"total_ms":2414,"strata":[{"stratum":0,"rules":86,"recursive":false,"iterations":1,"duration_ms":2308,"ops":[{"op":"join","calls":21,"duration_ms":3},{"op":"project","calls":11,"duration_ms":1},{"op":"scan","calls":107,"duration_ms":20},{"op":"union","calls":86,"duration_ms":2265},{"op":"filter","calls":32,"duration_ms":12}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":106,"ops":[{"op":"diff","calls":4,"duration_ms":101},{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":2},{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":8,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 67 interned (5409 bytes)
