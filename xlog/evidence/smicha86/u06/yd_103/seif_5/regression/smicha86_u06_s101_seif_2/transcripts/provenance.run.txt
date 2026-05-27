@@ -1,0 +1,29 @@
+$ xlog run xlog/scenarios/smicha86/u06/yd_101/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++----------------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                   | c1           | c2                                                                                                                                                                                    |
++----------------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status | ref_yd_101_2 | A piece has presentable-piece status only when its prohibition is intrinsic to the piece itself.                                                                                      |
+| claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty     | ref_yd_101_2 | A piece forbidden only by absorbed forbidden taste lacks presentable-piece status even when there was not sixty-to-one nullification and even under the piece-becomes-forbidden view. |
+| claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood          | ref_yd_101_2 | Rema holds that an unsalted piece is nullified because the prohibition comes from absorbed blood rather than the piece itself.                                                        |
+| claim_yd_101_2_rema_outer_layer_only_prohibition_nullified           | ref_yd_101_2 | Rema holds that an outer-layer-only prohibition is nullified because the forbidden layer is not fit for honorable serving.                                                            |
+| claim_yd_101_2_scope_excludes_non_intrinsic_prohibition              | ref_yd_101_2 | The seif narrows presentable-piece non-nullification by excluding non-intrinsic prohibitions.                                                                                         |
++----------------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++--------------------------------------------------------------------------------+----------------------------------------------------------------------+
+| c0                                                                             | c1                                                                   |
++--------------------------------------------------------------------------------+----------------------------------------------------------------------+
+| rule_yd_101_2_intrinsic_presentable_piece_status                               | claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status |
+| rule_yd_101_2_absorbed_taste_lacks_presentable_status                          | claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty     |
+| rule_yd_101_2_absorbed_taste_nullified_even_under_piece_becomes_forbidden_view | claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty     |
+| rule_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood                     | claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood          |
+| rule_yd_101_2_rema_outer_layer_only_prohibition_nullified                      | claim_yd_101_2_rema_outer_layer_only_prohibition_nullified           |
+| rule_yd_101_2_scope_excludes_non_intrinsic_prohibition                         | claim_yd_101_2_scope_excludes_non_intrinsic_prohibition              |
++--------------------------------------------------------------------------------+----------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":1003,"strata":[{"stratum":0,"rules":55,"recursive":false,"iterations":1,"duration_ms":962,"ops":[{"op":"project","calls":6,"duration_ms":0},{"op":"filter","calls":15,"duration_ms":0},{"op":"scan","calls":64,"duration_ms":6},{"op":"union","calls":55,"duration_ms":953},{"op":"join","calls":9,"duration_ms":0}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":40,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":38}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":11}
+Symbols: 35 interned (2765 bytes)

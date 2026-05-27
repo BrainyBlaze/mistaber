@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_5.
+
+item(case_non_bat_yoma_without_absorption).
+legal_category(case_non_bat_yoma_without_absorption, not_bat_yoma).
+legal_category(case_non_bat_yoma_without_absorption, cooked_permitted_food_in_pot).
+legal_category(case_non_bat_yoma_without_absorption, rinsed).
+legal_category(case_non_bat_yoma_without_absorption, no_residue).
+
+item(case_clean_pot_without_cooking).
+legal_category(case_clean_pot_without_cooking, pot_absorbed_issur).
+legal_category(case_clean_pot_without_cooking, not_bat_yoma).
+legal_category(case_clean_pot_without_cooking, rinsed).
+legal_category(case_clean_pot_without_cooking, no_residue).
+
+item(case_residue_without_non_bat_yoma).
+legal_category(case_residue_without_non_bat_yoma, pot_absorbed_issur).
+legal_category(case_residue_without_non_bat_yoma, cooked_permitted_food_in_pot).
+legal_category(case_residue_without_non_bat_yoma, unrinsed).
+legal_category(case_residue_without_non_bat_yoma, greasy_residue).
+legal_category(case_residue_without_non_bat_yoma, has_sixty_against_residue).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

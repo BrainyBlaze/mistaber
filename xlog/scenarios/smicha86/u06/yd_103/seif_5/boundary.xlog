@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_5.
+
+item(case_within_twenty_four_hours).
+legal_category(case_within_twenty_four_hours, pot_absorbed_issur).
+legal_category(case_within_twenty_four_hours, within_twenty_four_hours).
+
+item(case_after_twenty_four_hours).
+legal_category(case_after_twenty_four_hours, pot_absorbed_issur).
+legal_category(case_after_twenty_four_hours, twenty_four_hours_elapsed).
+
+item(case_unrinsed_residue_no_sixty).
+legal_category(case_unrinsed_residue_no_sixty, pot_absorbed_issur).
+legal_category(case_unrinsed_residue_no_sixty, not_bat_yoma).
+legal_category(case_unrinsed_residue_no_sixty, cooked_permitted_food_in_pot).
+legal_category(case_unrinsed_residue_no_sixty, unrinsed).
+legal_category(case_unrinsed_residue_no_sixty, greasy_residue).
+legal_category(case_unrinsed_residue_no_sixty, lacks_sixty_against_residue).
+
+item(case_unrinsed_residue_with_sixty).
+legal_category(case_unrinsed_residue_with_sixty, pot_absorbed_issur).
+legal_category(case_unrinsed_residue_with_sixty, not_bat_yoma).
+legal_category(case_unrinsed_residue_with_sixty, cooked_permitted_food_in_pot).
+legal_category(case_unrinsed_residue_with_sixty, unrinsed).
+legal_category(case_unrinsed_residue_with_sixty, greasy_residue).
+legal_category(case_unrinsed_residue_with_sixty, has_sixty_against_residue).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_within_twenty_four_hours, pot_status_bat_yoma_until_twenty_four_hours, claim_yd_103_5_bat_yoma_time_boundary).
+expected_normative(mechaber, case_after_twenty_four_hours, pot_status_not_bat_yoma_after_twenty_four_hours, claim_yd_103_5_bat_yoma_time_boundary).
+expected_normative(mechaber, case_unrinsed_residue_no_sixty, food_forbidden_due_unrinsed_residue, claim_yd_103_5_unrinsed_residue_forbids).
+expected_normative(yesh_mi_sheomer, case_unrinsed_residue_no_sixty, food_permitted_by_lenient_unrinsed_opinion, claim_yd_103_5_lenient_unrinsed_opinion_permits).
+expected_normative(yesh_mi_sheomer, case_unrinsed_residue_with_sixty, food_permitted_by_lenient_unrinsed_opinion, claim_yd_103_5_lenient_unrinsed_opinion_permits).
+expected_normative(rema, case_unrinsed_residue_with_sixty, food_permitted_with_sixty_against_residue, claim_yd_103_5_rema_sixty_against_residue_permits).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

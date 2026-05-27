@@ -1,0 +1,82 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_5.
+
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_ref(symbol).
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_ref(ref_yd_103_5).
+expected_claim(claim_yd_103_5_non_bat_yoma_rinsed_permits).
+expected_claim(claim_yd_103_5_bat_yoma_time_boundary).
+expected_claim(claim_yd_103_5_unrinsed_residue_forbids).
+expected_claim(claim_yd_103_5_lenient_unrinsed_opinion_permits).
+expected_claim(claim_yd_103_5_rema_sixty_against_residue_permits).
+
+expected_support(rule_yd_103_5_non_bat_yoma_rinsed_permits, claim_yd_103_5_non_bat_yoma_rinsed_permits).
+expected_support(rule_yd_103_5_bat_yoma_until_twenty_four_hours, claim_yd_103_5_bat_yoma_time_boundary).
+expected_support(rule_yd_103_5_not_bat_yoma_after_twenty_four_hours, claim_yd_103_5_bat_yoma_time_boundary).
+expected_support(rule_yd_103_5_unrinsed_residue_forbids, claim_yd_103_5_unrinsed_residue_forbids).
+expected_support(rule_yd_103_5_lenient_unrinsed_opinion_permits, claim_yd_103_5_lenient_unrinsed_opinion_permits).
+expected_support(rule_yd_103_5_rema_sixty_against_residue_permits, claim_yd_103_5_rema_sixty_against_residue_permits).
+
+expected_exception(claim_yd_103_5_lenient_unrinsed_opinion_permits, claim_yd_103_5_unrinsed_residue_forbids).
+expected_exception(claim_yd_103_5_rema_sixty_against_residue_permits, claim_yd_103_5_unrinsed_residue_forbids).
+expected_conflict(claim_yd_103_5_unrinsed_residue_forbids, claim_yd_103_5_lenient_unrinsed_opinion_permits, unrinsed_residue_status).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Text).
+
+actual_claim(Claim) :-
+  source_claim(Claim, Ref, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ExceptionClaim, LimitedClaim) :-
+  exception_to(ExceptionClaim, LimitedClaim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ExceptionClaim, LimitedClaim) :-
+  expected_exception(ExceptionClaim, LimitedClaim),
+  not actual_exception(ExceptionClaim, LimitedClaim).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not actual_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_ref(Ref).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ExceptionClaim, LimitedClaim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ExceptionClaim, LimitedClaim).
+?- conflict(ClaimA, ClaimB, Topic).

@@ -1,0 +1,46 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_5.
+
+item(case_unrinsed_residue_no_sixty).
+legal_category(case_unrinsed_residue_no_sixty, pot_absorbed_issur).
+legal_category(case_unrinsed_residue_no_sixty, not_bat_yoma).
+legal_category(case_unrinsed_residue_no_sixty, cooked_permitted_food_in_pot).
+legal_category(case_unrinsed_residue_no_sixty, unrinsed).
+legal_category(case_unrinsed_residue_no_sixty, greasy_residue).
+legal_category(case_unrinsed_residue_no_sixty, lacks_sixty_against_residue).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_unrinsed_residue_no_sixty, food_forbidden_due_unrinsed_residue, claim_yd_103_5_unrinsed_residue_forbids).
+expected_normative(yesh_mi_sheomer, case_unrinsed_residue_no_sixty, food_permitted_by_lenient_unrinsed_opinion, claim_yd_103_5_lenient_unrinsed_opinion_permits).
+expected_conflict(claim_yd_103_5_unrinsed_residue_forbids, claim_yd_103_5_lenient_unrinsed_opinion_permits, unrinsed_residue_status).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not actual_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Topic).
