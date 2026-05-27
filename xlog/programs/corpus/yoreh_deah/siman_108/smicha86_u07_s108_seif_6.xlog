@@ -1,0 +1,60 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_108_6, "Shulchan Arukh, Yoreh De'ah 108:6").
+
+source_claim(claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted, ref_yd_108_6, "Smelling spices placed in idolatrous-wine jars is permitted for ordinary smelling.").
+source_claim(claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden, ref_yd_108_6, "Those same spices may not be used as havdalah spices.").
+
+supports_claim(rule_yd_108_6_spice_bag_smell_permitted, claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted).
+supports_claim(rule_yd_108_6_spice_bag_havdalah_forbidden, claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted).
+holds_in(mechaber, mechaber, claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden).
+
+condition(claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted, spice_bag).
+condition(claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted, pepper_or_ginger).
+condition(claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted, placed_in_idolatrous_wine_jar).
+condition(claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted, ordinary_smelling_context).
+condition(claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden, spice_bag).
+condition(claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden, pepper_or_ginger).
+condition(claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden, placed_in_idolatrous_wine_jar).
+condition(claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden, havdalah_spice_use).
+
+exception_to(claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden, claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted).
+
+conflict(claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted, claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden, ordinary_smell_havdalah_boundary).
+
+normative_outcome(mechaber, Case, idolatrous_wine_jar_spices_smell_permitted, claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted) :-
+  legal_category(Case, spice_bag),
+  legal_category(Case, pepper_or_ginger),
+  legal_category(Case, placed_in_idolatrous_wine_jar),
+  legal_category(Case, ordinary_smelling_context).
+
+normative_outcome(mechaber, Case, idolatrous_wine_jar_spices_havdalah_forbidden, claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden) :-
+  legal_category(Case, spice_bag),
+  legal_category(Case, pepper_or_ginger),
+  legal_category(Case, placed_in_idolatrous_wine_jar),
+  legal_category(Case, havdalah_spice_use).

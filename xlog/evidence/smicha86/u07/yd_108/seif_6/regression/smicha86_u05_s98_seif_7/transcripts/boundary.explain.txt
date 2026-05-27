@@ -1,0 +1,196 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u05/yd_98/seif_7/boundary.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 23,
+    "cache_hits": 0,
+    "cache_misses": 23
+  },
+  "ast": {
+    "rules": 15,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:7d2d8ffe4099ede8",
+      "head": "item(case_egg_with_chick_exact_sixty_one)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "7d2d8ffe4099ede8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:153facfc2619d24c",
+      "head": "legal_category(case_egg_with_chick_exact_sixty_one, egg_with_chick)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "153facfc2619d24c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:fc1f988567f8d085",
+      "head": "legal_category(case_egg_with_chick_exact_sixty_one, cooked_with_other_eggs)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "fc1f988567f8d085",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:33ce71445ece9de7",
+      "head": "legal_category(case_egg_with_chick_exact_sixty_one, other_eggs_have_sixty_one_measure)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "33ce71445ece9de7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:ba7e57998ea08912",
+      "head": "legal_category(case_egg_with_chick_exact_sixty_one, exact_sixty_one_measure)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "ba7e57998ea08912",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:597733317a69e978",
+      "head": "item(case_egg_with_chick_fewer_than_sixty_one)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "597733317a69e978",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:79bc1bf76daf76fa",
+      "head": "legal_category(case_egg_with_chick_fewer_than_sixty_one, egg_with_chick)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "79bc1bf76daf76fa",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:4a8c56f274d4a367",
+      "head": "legal_category(case_egg_with_chick_fewer_than_sixty_one, cooked_with_other_eggs)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "4a8c56f274d4a367",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:5b0f83934ec33b75",
+      "head": "legal_category(case_egg_with_chick_fewer_than_sixty_one, other_eggs_have_fewer_than_sixty_one_measure)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "5b0f83934ec33b75",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:81720c55505419c7",
+      "head": "expected_normative(mechaber, case_egg_with_chick_exact_sixty_one, requires_sixty_one_measure_to_nullify_emission, claim_yd_98_7_egg_with_chick_requires_sixty_one_measure)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "81720c55505419c7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:e3e1b6ba29a163f5",
+      "head": "expected_normative(mechaber, case_egg_with_chick_exact_sixty_one, sixty_one_measure_nullifies_emission, claim_yd_98_7_sixty_one_measure_nullifies_emission)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "e3e1b6ba29a163f5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:0e29913d4795ffd1",
+      "head": "expected_normative(mechaber, case_egg_with_chick_fewer_than_sixty_one, less_than_sixty_one_measure_insufficient, claim_yd_98_7_less_than_sixty_one_measure_insufficient)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "0e29913d4795ffd1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

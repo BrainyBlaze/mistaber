@@ -1,0 +1,24 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_2/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++---------------------------+------------------------+-------------------------+-------------------------------------------------+
+| computed_0                | c0                     | computed_2              | computed_3                                      |
++---------------------------+------------------------+-------------------------+-------------------------------------------------+
+| mechaber                  | case_kli_sheni_dispute | does_not_cook           | claim_yd_105_2_kli_sheni_does_not_cook          |
+| yesh_omrim_no_emit_absorb | case_kli_sheni_dispute | does_not_emit_or_absorb | claim_yd_105_2_kli_sheni_no_emit_absorb_view    |
+| yesh_omrim_emit_absorb    | case_kli_sheni_dispute | emits_and_absorbs       | claim_yd_105_2_kli_sheni_emit_absorb_peel_view  |
+| yesh_omrim_emit_absorb    | case_kli_sheni_dispute | peel_layer_required     | claim_yd_105_2_kli_sheni_emit_absorb_peel_view  |
+| practical_ruling          | case_kli_sheni_dispute | lchatchila_avoid        | claim_yd_105_2_lchatchila_caution_for_kli_sheni |
++---------------------------+------------------------+-------------------------+-------------------------------------------------+
+__xlog_query_1
++----------------------------------------------+------------------------------------------------+------------------------------+
+| c0                                           | c1                                             | c2                           |
++----------------------------------------------+------------------------------------------------+------------------------------+
+| claim_yd_105_2_kli_sheni_no_emit_absorb_view | claim_yd_105_2_kli_sheni_emit_absorb_peel_view | kli_sheni_absorption_dispute |
++----------------------------------------------+------------------------------------------------+------------------------------+
+
+[stderr]
+{"total_ms":1659,"strata":[{"stratum":0,"rules":70,"recursive":false,"iterations":1,"duration_ms":1568,"ops":[{"op":"union","calls":70,"duration_ms":1544},{"op":"project","calls":9,"duration_ms":1},{"op":"join","calls":12,"duration_ms":1},{"op":"scan","calls":82,"duration_ms":11},{"op":"filter","calls":21,"duration_ms":6}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":91,"ops":[{"op":"project","calls":8,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":87},{"op":"union","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":7}
+Symbols: 46 interned (2792 bytes)

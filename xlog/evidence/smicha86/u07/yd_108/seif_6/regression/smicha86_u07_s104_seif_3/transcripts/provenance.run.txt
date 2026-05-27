@@ -1,0 +1,30 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_104/seif_3/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++----------------------------------------------------------------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                   | c1           | c2                                                                                                                                                       |
++----------------------------------------------------------------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority | ref_yd_104_3 | Repulsive creatures such as ants, flies, and mosquitoes that dissolved into cooked food are permitted when the permitted food is the majority over them. |
+| claim_yd_104_3_filter_when_possible                                  | ref_yd_104_3 | When checking and filtering are possible, the mixture must be checked and filtered.                                                                      |
+| claim_yd_104_3_rema_vinegar_beer_caution_like_mouse                  | ref_yd_104_3 | Rema requires caution for repulsive creatures in vinegar or beer like the mouse-in-beer-or-vinegar case.                                                 |
++----------------------------------------------------------------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++----------------------------------------------------+----------------------------------------------------------------------+
+| c0                                                 | c1                                                                   |
++----------------------------------------------------+----------------------------------------------------------------------+
+| rule_yd_104_3_repulsive_creatures_majority_permits | claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority |
+| rule_yd_104_3_filter_when_possible                 | claim_yd_104_3_filter_when_possible                                  |
+| rule_yd_104_3_rema_vinegar_beer_like_mouse         | claim_yd_104_3_rema_vinegar_beer_caution_like_mouse                  |
++----------------------------------------------------+----------------------------------------------------------------------+
+__xlog_query_2
++----------------------------------------------------------------------+-----------------------------------------------------+------------------------------------------------------------------+
+| c0                                                                   | c1                                                  | c2                                                               |
++----------------------------------------------------------------------+-----------------------------------------------------+------------------------------------------------------------------+
+| claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority | claim_yd_104_3_rema_vinegar_beer_caution_like_mouse | vinegar_beer_caution_limits_general_repulsive_mixture_permission |
++----------------------------------------------------------------------+-----------------------------------------------------+------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":713,"strata":[{"stratum":0,"rules":38,"recursive":false,"iterations":1,"duration_ms":631,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":42,"duration_ms":3},{"op":"union","calls":38,"duration_ms":625},{"op":"filter","calls":8,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0}]},{"stratum":1,"rules":12,"recursive":false,"iterations":1,"duration_ms":82,"ops":[{"op":"project","calls":12,"duration_ms":1},{"op":"scan","calls":24,"duration_ms":2},{"op":"diff","calls":6,"duration_ms":77},{"op":"join","calls":6,"duration_ms":0},{"op":"union","calls":12,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":8}
+Symbols: 22 interned (1637 bytes)

@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_6.
+
+item(case_boundary_ordinary_smell).
+legal_category(case_boundary_ordinary_smell, spice_bag).
+legal_category(case_boundary_ordinary_smell, pepper_or_ginger).
+legal_category(case_boundary_ordinary_smell, placed_in_idolatrous_wine_jar).
+legal_category(case_boundary_ordinary_smell, ordinary_smelling_context).
+
+item(case_boundary_havdalah_use).
+legal_category(case_boundary_havdalah_use, spice_bag).
+legal_category(case_boundary_havdalah_use, pepper_or_ginger).
+legal_category(case_boundary_havdalah_use, placed_in_idolatrous_wine_jar).
+legal_category(case_boundary_havdalah_use, havdalah_spice_use).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_boundary_ordinary_smell, idolatrous_wine_jar_spices_smell_permitted, claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted).
+expected_normative(mechaber, case_boundary_havdalah_use, idolatrous_wine_jar_spices_havdalah_forbidden, claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

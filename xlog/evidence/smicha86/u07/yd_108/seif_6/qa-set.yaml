@@ -1,0 +1,21 @@
+slice_id: smicha86_u07_s108_seif_6
+generated_at: '2026-05-27T21:27:56Z'
+machine_oracle: scenario-local XLOG constraints
+expected_outputs:
+  positive:
+    - "mechaber case_spice_bag_from_idolatrous_wine_jar_smell idolatrous_wine_jar_spices_smell_permitted claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted"
+    - "mechaber case_spice_bag_from_idolatrous_wine_jar_havdalah idolatrous_wine_jar_spices_havdalah_forbidden claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden"
+  negative: []
+  boundary:
+    - "mechaber case_boundary_ordinary_smell idolatrous_wine_jar_spices_smell_permitted claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted"
+    - "mechaber case_boundary_havdalah_use idolatrous_wine_jar_spices_havdalah_forbidden claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden"
+  conflict:
+    - "conflict claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden ordinary_smell_havdalah_boundary"
+  provenance:
+    - "source_ref ref_yd_108_6"
+    - "all source_claim facts for claim_yd_108_6_*"
+    - "all supports_claim facts for rule_yd_108_6_*"
+    - "one exception_to fact"
+    - "one conflict fact"
+notes:
+  - "QA rows are for human review only; scenario constraints are the machine oracle."
