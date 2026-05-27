@@ -1,0 +1,72 @@
+slice_id: smicha86_u06_s101_seif_3
+generated_at: '2026-05-27T05:19:27Z'
+claims:
+  - id: claim_yd_101_3_feathered_chicken_nullified
+    source_ref: ref_yd_101_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:3"
+    source_span: "A chicken with its feathers mixed among others is nullified because it is not fit to be served honorably as it is."
+    normalized_claim: "A feathered chicken mixed among others is nullified because it is not fit for honorable serving in its current state."
+    claim_role: feathered_chicken_not_presentable
+    certainty: direct
+    rules:
+      - rule_yd_101_3_feathered_chicken_nullified
+  - id: claim_yd_101_3_plucked_after_mixture_still_nullified
+    source_ref: ref_yd_101_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:3"
+    source_span: "Even if the feathers were removed after it became mixed, it remains outside presentable-piece status."
+    normalized_claim: "Removing feathers after the mixture does not retroactively create presentable-piece status for the feathered chicken."
+    claim_role: post_mixture_preparation_boundary
+    certainty: direct
+    rules:
+      - rule_yd_101_3_plucked_after_mixture_still_nullified
+  - id: claim_yd_101_3_presentable_status_requires_cooked
+    source_ref: ref_yd_101_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:3"
+    source_span: "A piece is considered fit to honor only if it is cooked."
+    normalized_claim: "Mechaber requires cooked status for a piece to count as fit for honorable serving."
+    claim_role: cooked_status_condition
+    certainty: direct
+    rules:
+      - rule_yd_101_3_uncooked_piece_not_presentable
+  - id: claim_yd_101_3_whole_lamb_or_oversized_piece_not_presentable
+    source_ref: ref_yd_101_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:3"
+    source_span: "A whole lamb or an overly large piece is not fit to honor because one does not serve such a thing before a guest."
+    normalized_claim: "Mechaber treats a whole lamb or an excessively large piece as not fit for honorable serving."
+    claim_role: oversized_or_whole_item_exclusion
+    certainty: direct
+    rules:
+      - rule_yd_101_3_whole_lamb_not_presentable
+      - rule_yd_101_3_oversized_piece_not_presentable
+  - id: claim_yd_101_3_rema_custom_follows_dissent_except_feathered_chicken
+    source_ref: ref_yd_101_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:3"
+    source_span: "Rema: the custom follows the dissenting view in all this, except for feathered chicken, which is lacking a major act and is nullified."
+    normalized_claim: "Rema records custom following the dissenting presentability view for these cases except that feathered chicken remains nullified."
+    claim_role: rema_custom_and_dissent
+    certainty: direct
+    rules:
+      - rule_yd_101_3_rema_feathered_chicken_nullified
+      - rule_yd_101_3_rema_whole_lamb_not_nullified
+      - conflict_yd_101_3_whole_lamb_presentability
+  - id: claim_yd_101_3_rema_scorched_head_or_feet_presentable_even_unsalted
+    source_ref: ref_yd_101_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:3"
+    source_span: "Rema: if head or feet were already scorched from their hair, they are important presentable pieces even if not yet salted."
+    normalized_claim: "Rema treats scorched head or feet as presentable even when they are still unsalted."
+    claim_role: rema_preparation_boundary
+    certainty: direct
+    rules:
+      - rule_yd_101_3_rema_scorched_head_or_feet_presentable_even_unsalted
+  - id: claim_yd_101_3_rema_low_importance_feet_and_poultry_head_nullified
+    source_ref: ref_yd_101_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 101:3"
+    source_span: "Rema: poultry feet except goose feet, local small-livestock feet, and poultry heads are not important and are nullified."
+    normalized_claim: "Rema excludes low-importance feet and poultry heads from presentable-piece status and treats them as nullified."
+    claim_role: rema_low_importance_exclusion
+    certainty: direct
+    rules:
+      - rule_yd_101_3_rema_poultry_feet_not_goose_nullified
+      - rule_yd_101_3_rema_local_small_livestock_feet_nullified
+      - rule_yd_101_3_rema_poultry_head_nullified
+open_questions: []

@@ -1,0 +1,149 @@
+slice_id: smicha86_u06_s101_seif_3
+generated_at: '2026-05-27T05:19:27Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_1.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2.xlog
+    - xlog/scenarios/smicha86/u06/yd_101/seif_2/*.xlog
+  rule_subgraph:
+    - xlog/evidence/smicha86/u06/yd_101/seif_2/explain/*.json
+  explanations:
+    - xlog/evidence/smicha86/u06/yd_101/seif_2/explain/*.json
+predicate_decisions:
+  - intent_id: intent_source_provenance
+    intent: "Identify the Sefaria source reference, normalized claims, and rule support for YD 101:3."
+    proposed_name: source_provenance
+    proposed_arity: mixed
+    selected_canonical: source_ref, source_claim, supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_3.xlog
+      - xlog/scenarios/smicha86/u06/yd_101/seif_3/provenance.xlog
+    review_required: false
+  - intent_id: intent_authority_world
+    intent: "Represent Mechaber's presentability exclusions and Rema's custom/exceptions under source authority context."
+    proposed_name: authority_context
+    proposed_arity: mixed
+    selected_canonical: authority, world, holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.94
+    runner_up_delta: 0.17
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_3.xlog
+    review_required: false
+  - intent_id: intent_case_classification
+    intent: "Classify feathered chicken, post-mixture plucking, cooked/uncooked status, whole lamb, oversized piece, scorched head or feet, unsalted status, poultry feet, goose feet, local small-livestock feet, and poultry head."
+    proposed_name: case_category
+    proposed_arity: 2
+    selected_canonical: legal_category
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.95
+    runner_up_delta: 0.12
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_3.xlog
+      - xlog/scenarios/smicha86/u06/yd_101/seif_3/*.xlog
+    review_required: false
+  - intent_id: intent_conditions
+    intent: "Record source-side conditions for presentability, missing preparation, custom, and low-importance exceptions."
+    proposed_name: rule_condition
+    proposed_arity: 2
+    selected_canonical: condition
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.92
+    runner_up_delta: 0.13
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_3.xlog
+    review_required: false
+  - intent_id: intent_exception
+    intent: "Represent source limitations and low-importance exclusions from presentable-piece non-nullification."
+    proposed_name: exception_marker
+    proposed_arity: 2
+    selected_canonical: exception_to
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.91
+    runner_up_delta: 0.11
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_3.xlog
+    review_required: false
+  - intent_id: intent_normative_outcome
+    intent: "Emit source-backed nullification, non-presentability, and non-nullification outcomes."
+    proposed_name: legal_result
+    proposed_arity: 4
+    selected_canonical: normative_outcome
+    selected_arity: 4
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_3.xlog
+      - xlog/scenarios/smicha86/u06/yd_101/seif_3/*.xlog
+    review_required: false
+  - intent_id: intent_conflict
+    intent: "Record the source tension between Mechaber's whole-lamb exclusion and the dissenting/Rema custom view."
+    proposed_name: dispute
+    proposed_arity: 3
+    selected_canonical: conflict
+    selected_arity: 3
+    decision: auto_reuse
+    score: 0.93
+    runner_up_delta: 0.16
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_3.xlog
+      - xlog/scenarios/smicha86/u06/yd_101/seif_3/conflict.xlog
+    review_required: false
+new_public_predicate_proposals: []
+private_helpers:
+  - name: expected_normative
+    arity: 4
+    scope: scenario_local
+  - name: actual_normative
+    arity: 4
+    scope: scenario_local
+  - name: missing_expected
+    arity: 4
+    scope: scenario_local
+  - name: unexpected_normative
+    arity: 4
+    scope: scenario_local
+  - name: forbidden_normative
+    arity: 4
+    scope: scenario_local
+  - name: expected_conflict
+    arity: 3
+    scope: scenario_local
+  - name: actual_conflict
+    arity: 3
+    scope: scenario_local
+  - name: expected_claim
+    arity: 1
+    scope: scenario_local
+  - name: actual_claim
+    arity: 1
+    scope: scenario_local
+  - name: expected_support
+    arity: 2
+    scope: scenario_local
+  - name: actual_support
+    arity: 2
+    scope: scenario_local
+notes:
+  - "No public predicate was introduced; preparation state and importance categories are legal_category symbols."
+  - "Dispute wording is represented with canonical conflict/3."

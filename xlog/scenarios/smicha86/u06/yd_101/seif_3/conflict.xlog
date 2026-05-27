@@ -1,0 +1,42 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_3.
+
+item(case_whole_lamb).
+legal_category(case_whole_lamb, whole_lamb).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_whole_lamb, whole_lamb_not_presentable, claim_yd_101_3_whole_lamb_or_oversized_piece_not_presentable).
+expected_normative(rema, case_whole_lamb, whole_lamb_not_nullified_under_custom, claim_yd_101_3_rema_custom_follows_dissent_except_feathered_chicken).
+
+expected_conflict(claim_yd_101_3_whole_lamb_or_oversized_piece_not_presentable, claim_yd_101_3_rema_custom_follows_dissent_except_feathered_chicken, whole_lamb_presentability).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not actual_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Topic).

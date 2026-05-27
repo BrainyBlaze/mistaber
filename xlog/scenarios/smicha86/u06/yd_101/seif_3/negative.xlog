@@ -1,0 +1,20 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_3.
+
+item(case_generic_large_piece).
+legal_category(case_generic_large_piece, presentable_candidate).
+
+item(case_cooked_piece_without_source_exclusion).
+legal_category(case_cooked_piece_without_source_exclusion, cooked).
+
+item(case_poultry_feet_goose_without_low_importance).
+legal_category(case_poultry_feet_goose_without_low_importance, poultry_feet).
+legal_category(case_poultry_feet_goose_without_low_importance, goose_feet).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
