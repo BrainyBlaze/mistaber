@@ -1,0 +1,30 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_96/seif_4/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++---------------------------------------------------------------------------+-------------+---------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                        | c1          | c2                                                                                                                                    |
++---------------------------------------------------------------------------+-------------+---------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted                   | ref_yd_96_4 | Lemon juice brought by gentiles is permitted.                                                                                         |
+| claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted | ref_yd_96_4 | Cut salted-fish pieces brought by gentiles in barrels are permitted.                                                                  |
+| claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all      | ref_yd_96_4 | Rema permits a large batch where any initial knife-tainted pieces are nullified and later pieces do not absorb remaining knife taste. |
+| claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast                 | ref_yd_96_4 | Rema records places with a lenient custom to eat cut cabbage called kompast.                                                          |
+| claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom             | ref_yd_96_4 | Rema records strict places for cut cabbage, and the local strict practice should not be changed.                                      |
+| claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons   | ref_yd_96_4 | Rema permits non-sharp foods such as apples or dried turnips like lemons.                                                             |
++---------------------------------------------------------------------------+-------------+---------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++--------------------------------------------------------------------------+---------------------------------------------------------------------------+
+| c0                                                                       | c1                                                                        |
++--------------------------------------------------------------------------+---------------------------------------------------------------------------+
+| rule_yd_96_4_lemon_juice_brought_by_gentiles_permitted                   | claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted                   |
+| rule_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted | claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted |
+| rule_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all      | claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all      |
+| rule_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast                 | claim_yd_96_4_rema_lenient_places_eat_cut_cabbage_kompast                 |
+| rule_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom             | claim_yd_96_4_rema_strict_places_for_cabbage_must_keep_custom             |
+| rule_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons   | claim_yd_96_4_rema_non_sharp_apples_dried_turnips_permitted_like_lemons   |
++--------------------------------------------------------------------------+---------------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":964,"strata":[{"stratum":0,"rules":60,"recursive":false,"iterations":1,"duration_ms":916,"ops":[{"op":"project","calls":7,"duration_ms":0},{"op":"union","calls":60,"duration_ms":908},{"op":"scan","calls":68,"duration_ms":5},{"op":"join","calls":8,"duration_ms":0},{"op":"filter","calls":15,"duration_ms":0}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":47,"ops":[{"op":"project","calls":6,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":0},{"op":"union","calls":6,"duration_ms":0},{"op":"join","calls":3,"duration_ms":0},{"op":"diff","calls":3,"duration_ms":45}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":12}
+Symbols: 40 interned (2926 bytes)

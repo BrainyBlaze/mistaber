@@ -1,0 +1,42 @@
+slice_id: smicha86_u05_s100_seif_3
+generated_at: '2026-05-27T03:34:04Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_3/positive.xlog
+    purpose: "A beriah that fell into a pot of soup and was lost makes all contents forbidden."
+    source_claims:
+      - claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all
+      - claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost
+    expected_outputs:
+      - "normative_outcome(mechaber, case_lost_beriah_in_soup_pot, all_soup_pot_contents_forbidden_due_lost_beriah, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_3/negative.xlog
+    purpose: "Cases missing soup-pot, fallen-beriah, or lost/unfindable facts produce no YD 100:3 outcome."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_3/boundary.xlog
+    purpose: "A beriah that is found/recognized after falling into soup is outside this seif's lost-beriah outcome."
+    source_claims:
+      - claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost
+    expected_outputs: []
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_3/conflict.xlog
+    purpose: "Even a high-ratio soup pot remains forbidden when the source case is a lost beriah in soup."
+    source_claims:
+      - claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all
+    expected_outputs:
+      - "normative_outcome(mechaber, case_lost_beriah_high_ratio_soup_pot, all_soup_pot_contents_forbidden_due_lost_beriah, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_3/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all
+      - claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_100_3, _)"
+      - "supports_claim(<rule>, <claim>)"

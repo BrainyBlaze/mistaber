@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_3.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+
+expected_claim(claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all).
+expected_claim(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost).
+
+expected_support(rule_yd_100_3_lost_beriah_soup_forbids_all, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all).
+expected_support(rule_yd_100_3_scope_soup_pot_fallen_lost_beriah, claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_100_3, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).

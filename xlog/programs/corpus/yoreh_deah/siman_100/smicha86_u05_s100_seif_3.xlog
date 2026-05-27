@@ -1,0 +1,48 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_100_3, "Shulchan Arukh, Yoreh De'ah 100:3").
+
+source_claim(claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all, ref_yd_100_3, "When a beriah falls into a pot of soup and is lost/unfindable there, the whole contents are forbidden.").
+source_claim(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost, ref_yd_100_3, "The seif's outcome is scoped to a soup-pot case with a beriah that fell in and became lost/unrecognizable.").
+
+supports_claim(rule_yd_100_3_lost_beriah_soup_forbids_all, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all).
+supports_claim(rule_yd_100_3_scope_soup_pot_fallen_lost_beriah, claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all).
+holds_in(mechaber, mechaber, claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost).
+
+condition(claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all, soup_pot).
+condition(claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all, beriah_candidate).
+condition(claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all, fell_into_pot).
+condition(claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all, lost_in_mixture).
+condition(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost, soup_pot).
+condition(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost, beriah_candidate).
+condition(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost, fell_into_pot).
+condition(claim_yd_100_3_scope_requires_soup_pot_fallen_beriah_lost, lost_in_mixture).
+
+normative_outcome(mechaber, Case, all_soup_pot_contents_forbidden_due_lost_beriah, claim_yd_100_3_lost_beriah_in_soup_pot_forbids_all) :-
+  legal_category(Case, soup_pot),
+  legal_category(Case, beriah_candidate),
+  legal_category(Case, fell_into_pot),
+  legal_category(Case, lost_in_mixture).
