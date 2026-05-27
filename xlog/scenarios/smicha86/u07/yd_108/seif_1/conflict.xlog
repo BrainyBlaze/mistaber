@@ -1,0 +1,85 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_1.
+
+item(case_rema_lechatchila_large).
+legal_category(case_rema_lechatchila_large, same_oven).
+legal_category(case_rema_lechatchila_large, large_oven_twelve_esronim).
+legal_category(case_rema_lechatchila_large, lechatchila).
+legal_category(case_rema_lechatchila_large, accepted_custom).
+
+item(case_chametz_loss).
+legal_category(case_chametz_loss, chametz_on_pesach).
+legal_category(case_chametz_loss, reicha_issue).
+legal_category(case_chametz_loss, loss_case).
+legal_category(case_chametz_loss, lenient_no_chametz_distinction).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_expected_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(rema, case_rema_lechatchila_large, custom_strict_lechatchila_even_large_oven, claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved).
+expected_normative(loss_custom, case_chametz_loss, loss_relies_on_lenient_no_chametz_distinction, claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction).
+expected_exception(claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+expected_exception(claim_yd_108_1_large_open_oven_no_touch_permitted, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+expected_exception(claim_yd_108_1_one_covered_item_permitted_even_small_closed, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+expected_exception(claim_yd_108_1_no_other_bread_treated_bedieved_permitted, claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread).
+expected_exception(claim_yd_108_1_no_other_bread_treated_bedieved_permitted, claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread).
+expected_exception(claim_yd_108_1_loss_lenient_bedieved_even_fully_closed, claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency).
+expected_exception(claim_yd_108_1_sharp_case_one_covered_permitted, claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered).
+expected_exception(claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered, claim_yd_108_1_sequential_roasting_no_concern).
+expected_exception(claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss, claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered).
+expected_exception(claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction, claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered).
+expected_conflict(claim_yd_108_1_large_open_oven_no_touch_permitted, claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved, rema_custom_strict_lechatchila_even_large).
+expected_conflict(claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered, claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction, loss_relies_on_lenient_no_chametz_distinction).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_expected_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_expected_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).

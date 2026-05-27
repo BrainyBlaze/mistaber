@@ -1,0 +1,17 @@
+$ xlog run xlog/scenarios/smicha86/u06/yd_103/seif_1/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+---------------------------------------+--------------------------------------------------------+--------------------------------------------------------------+
+| computed_0 | c0                                    | computed_2                                             | computed_3                                                   |
++------------+---------------------------------------+--------------------------------------------------------+--------------------------------------------------------------+
+| mechaber   | case_self_pagum_forbidden_food        | mixture_permitted_due_pagum_taste                      | claim_yd_103_1_pagum_taste_does_not_forbid                   |
+| mechaber   | case_self_enhancing_worsens_mixture   | mixture_permitted_when_this_mixture_worsened           | claim_yd_103_1_mixture_worsening_permits_even_self_enhancing |
+| rema       | case_important_beriah_worsens_mixture | important_item_not_nullified_even_thousand             | claim_yd_103_1_rema_important_item_not_nullified             |
+| rema       | case_important_beriah_worsens_mixture | mixture_prohibited_due_important_item_not_pagum_itself | claim_yd_103_1_rema_important_item_not_nullified             |
++------------+---------------------------------------+--------------------------------------------------------+--------------------------------------------------------------+
+
+[stderr]
+{"total_ms":1317,"strata":[{"stratum":0,"rules":51,"recursive":false,"iterations":1,"duration_ms":1227,"ops":[{"op":"join","calls":9,"duration_ms":4},{"op":"filter","calls":13,"duration_ms":6},{"op":"project","calls":4,"duration_ms":1},{"op":"union","calls":51,"duration_ms":1205},{"op":"scan","calls":60,"duration_ms":7}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":89,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":86},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 30 interned (2036 bytes)

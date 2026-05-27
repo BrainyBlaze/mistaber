@@ -1,0 +1,24 @@
+$ xlog run xlog/scenarios/smicha86/u06/yd_102/seif_2/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+--------------------------------+--------------------------------------------------------+-----------------------------------------------+
+| computed_0 | c0                             | computed_2                                             | computed_3                                    |
++------------+--------------------------------+--------------------------------------------------------+-----------------------------------------------+
+| mechaber   | case_doubtful_treifah_pressure | not_davar_sheyesh_lo_matirin_due_uncertain_not_in_hand | claim_yd_102_2_uncertain_not_in_hand_excluded |
+| mechaber   | case_doubtful_treifah_pressure | doubtful_treifah_egg_not_davar_sheyesh_lo_matirin      | claim_yd_102_2_doubtful_treifah_egg_excluded  |
++------------+--------------------------------+--------------------------------------------------------+-----------------------------------------------+
+__xlog_query_1
++-----------------------------------------------+---------------------------------------------------+
+| c0                                            | c1                                                |
++-----------------------------------------------+---------------------------------------------------+
+| claim_yd_102_2_uncertain_not_in_hand_excluded | claim_yd_102_2_future_permit_certain_counts       |
+| claim_yd_102_2_uncertain_not_in_hand_excluded | claim_yd_102_2_permit_in_hand_without_loss_counts |
+| claim_yd_102_2_doubtful_treifah_egg_excluded  | claim_yd_102_2_future_permit_certain_counts       |
+| claim_yd_102_2_doubtful_treifah_egg_excluded  | claim_yd_102_2_permit_in_hand_without_loss_counts |
++-----------------------------------------------+---------------------------------------------------+
+
+[stderr]
+{"total_ms":1302,"strata":[{"stratum":0,"rules":51,"recursive":false,"iterations":1,"duration_ms":1192,"ops":[{"op":"join","calls":9,"duration_ms":2},{"op":"project","calls":5,"duration_ms":1},{"op":"union","calls":51,"duration_ms":1173},{"op":"filter","calls":12,"duration_ms":5},{"op":"scan","calls":60,"duration_ms":8}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":109,"ops":[{"op":"diff","calls":3,"duration_ms":106},{"op":"project","calls":6,"duration_ms":1},{"op":"scan","calls":12,"duration_ms":1},{"op":"join","calls":3,"duration_ms":0},{"op":"union","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":6}
+Symbols: 27 interned (1910 bytes)

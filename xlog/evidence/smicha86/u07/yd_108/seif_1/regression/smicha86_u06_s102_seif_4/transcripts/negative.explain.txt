@@ -1,0 +1,169 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u06/yd_102/seif_4/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 16,
+    "cache_hits": 0,
+    "cache_misses": 16
+  },
+  "ast": {
+    "rules": 12,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 1
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 6
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:947b542db819a04e",
+      "head": "item(case_spoilable_without_dshylm_candidate)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "947b542db819a04e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:005be8351fa3cef4",
+      "head": "legal_category(case_spoilable_without_dshylm_candidate, food_will_spoil)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "005be8351fa3cef4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:70bdf261ec9b7627",
+      "head": "item(case_taste_only_without_dshylm_candidate)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "70bdf261ec9b7627",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:8b19892386b2e6f9",
+      "head": "legal_category(case_taste_only_without_dshylm_candidate, issur_taste_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "8b19892386b2e6f9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:e955946d9547294a",
+      "head": "item(case_vow_without_annulment)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "e955946d9547294a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:39eeb9b2ec42d26a",
+      "head": "legal_category(case_vow_without_annulment, davar_sheyesh_lo_matirin_candidate)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "39eeb9b2ec42d26a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:2a00a733b0ba74af",
+      "head": "legal_category(case_vow_without_annulment, vow_forbidden_item)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "2a00a733b0ba74af",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:0bc503663234ea3c",
+      "head": "legal_category(case_vow_without_annulment, mixed_after_vow)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "0bc503663234ea3c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:05a4fab8f198fcc1",
+      "head": "item(case_shabbat_cooked_permitted_to_others_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "05a4fab8f198fcc1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:33715ee3934dfa01",
+      "head": "legal_category(case_shabbat_cooked_permitted_to_others_only, davar_sheyesh_lo_matirin_candidate)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "33715ee3934dfa01",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:4240e4d8fe57e773",
+      "head": "legal_category(case_shabbat_cooked_permitted_to_others_only, permitted_to_others_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "4240e4d8fe57e773",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:704dd3dfe62b6945",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "704dd3dfe62b6945",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]
