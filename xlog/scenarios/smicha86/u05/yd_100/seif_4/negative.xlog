@@ -1,0 +1,23 @@
+use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_4.
+
+item(case_cooked_vegetables_without_three_worms).
+legal_category(case_cooked_vegetables_without_three_worms, cooked_vegetables).
+legal_category(case_cooked_vegetables_without_three_worms, two_worms_found).
+
+item(case_unfiltered_liquid_three_worms).
+legal_category(case_unfiltered_liquid_three_worms, cooked_vegetable_liquid).
+legal_category(case_unfiltered_liquid_three_worms, three_worms_found).
+
+item(case_unchecked_meat_three_worms).
+legal_category(case_unchecked_meat_three_worms, meat).
+legal_category(case_unchecked_meat_three_worms, three_worms_found).
+legal_category(case_unchecked_meat_three_worms, washed).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

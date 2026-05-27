@@ -1,0 +1,35 @@
+use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_4.
+
+item(case_three_worms_cooked_vegetables_liquid_meat).
+legal_category(case_three_worms_cooked_vegetables_liquid_meat, cooked_vegetables).
+legal_category(case_three_worms_cooked_vegetables_liquid_meat, three_worms_found).
+legal_category(case_three_worms_cooked_vegetables_liquid_meat, cooked_vegetable_liquid).
+legal_category(case_three_worms_cooked_vegetables_liquid_meat, filtered).
+legal_category(case_three_worms_cooked_vegetables_liquid_meat, meat).
+legal_category(case_three_worms_cooked_vegetables_liquid_meat, washed).
+legal_category(case_three_worms_cooked_vegetables_liquid_meat, checked).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_three_worms_cooked_vegetables_liquid_meat, cooked_vegetables_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables).
+expected_normative(mechaber, case_three_worms_cooked_vegetables_liquid_meat, cooking_liquid_permitted_after_filtering, claim_yd_100_4_filtered_cooking_liquid_permitted).
+expected_normative(mechaber, case_three_worms_cooked_vegetables_liquid_meat, meat_permitted_after_washing_and_checking, claim_yd_100_4_washed_checked_meat_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

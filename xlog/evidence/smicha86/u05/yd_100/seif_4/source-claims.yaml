@@ -1,0 +1,40 @@
+slice_id: smicha86_u05_s100_seif_4
+generated_at: '2026-05-27T04:03:12Z'
+claims:
+  - id: claim_yd_100_4_three_worms_forbid_cooked_vegetables
+    source_ref: ref_yd_100_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:4"
+    source_span: "Cooked vegetables in which three worms were found: the vegetables are forbidden."
+    normalized_claim: "When three worms are found in cooked vegetables, the vegetables are forbidden."
+    claim_role: cooked_vegetable_outcome
+    certainty: direct
+    rules:
+      - rule_yd_100_4_three_worms_forbid_vegetables
+  - id: claim_yd_100_4_filtered_cooking_liquid_permitted
+    source_ref: ref_yd_100_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:4"
+    source_span: "The cooking liquid is filtered and permitted."
+    normalized_claim: "The liquid from the cooked vegetables is permitted once it is filtered."
+    claim_role: filtered_liquid_outcome
+    certainty: direct
+    rules:
+      - rule_yd_100_4_filtered_liquid_permitted
+  - id: claim_yd_100_4_washed_checked_meat_permitted
+    source_ref: ref_yd_100_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:4"
+    source_span: "Likewise the meat is washed, checked, and permitted."
+    normalized_claim: "Meat from the same cooked context is permitted when it is washed and checked."
+    claim_role: washed_checked_meat_outcome
+    certainty: direct
+    rules:
+      - rule_yd_100_4_washed_checked_meat_permitted
+  - id: claim_yd_100_4_scope_requires_cooked_vegetables_three_worms
+    source_ref: ref_yd_100_4
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:4"
+    source_span: "The seif's case is cooked vegetables in which three worms were found."
+    normalized_claim: "The seif's outcomes are scoped to the case of cooked vegetables where three worms were found."
+    claim_role: application_conditions
+    certainty: direct
+    rules:
+      - rule_yd_100_4_scope_cooked_vegetables_three_worms
+open_questions: []

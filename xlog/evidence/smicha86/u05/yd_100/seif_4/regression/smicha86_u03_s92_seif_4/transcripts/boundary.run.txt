@@ -1,0 +1,28 @@
+$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_4/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-------------------------------------+-------------------------------------------------+----------------------------------------------------------------------+
+| computed_0 | c0                                  | computed_2                                      | computed_3                                                           |
++------------+-------------------------------------+-------------------------------------------------+----------------------------------------------------------------------+
+| mechaber   | case_rema_attached_other_issur      | no_chann_for_other_prohibitions                 | claim_yd_92_4_mechaber_chann_only_meat_milk                          |
+| mechaber   | case_rema_outside_sauce_other_issur | no_chann_for_other_prohibitions                 | claim_yd_92_4_mechaber_chann_only_meat_milk                          |
+| mechaber   | case_rema_partial_sauce_other_issur | no_chann_for_other_prohibitions                 | claim_yd_92_4_mechaber_chann_only_meat_milk                          |
+| mechaber   | case_liquid_loss_other_issur        | no_chann_for_other_prohibitions                 | claim_yd_92_4_mechaber_chann_only_meat_milk                          |
+| rema       | case_rema_attached_other_issur      | chann_applies_to_all_prohibitions_by_custom     | claim_yd_92_4_rema_custom_chann_all_prohibitions                     |
+| rema       | case_rema_attached_other_issur      | whole_piece_becomes_neveilah_rema_attached      | claim_yd_92_4_rema_chann_attached_or_outside_sauce                   |
+| rema       | case_rema_outside_sauce_other_issur | chann_applies_to_all_prohibitions_by_custom     | claim_yd_92_4_rema_custom_chann_all_prohibitions                     |
+| rema       | case_rema_outside_sauce_other_issur | whole_piece_becomes_neveilah_rema_outside_sauce | claim_yd_92_4_rema_chann_attached_or_outside_sauce                   |
+| rema       | case_rema_partial_sauce_other_issur | pot_joins_to_nullify_original_issur             | claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent         |
+| rema       | case_rema_partial_sauce_other_issur | piece_forbidden_by_stringency                   | claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent         |
+| rema       | case_liquid_loss_other_issur        | liquid_mixture_no_chann_in_great_loss           | claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk |
+| rema       | case_liquid_loss_other_issur        | requires_sixty_against_original_liquid_issur    | claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk |
+| rema       | case_dry_dry_any_issur              | no_chann_dry_in_dry_any_prohibition             | claim_yd_92_4_dry_dry_no_chann_any_issur                             |
+| rema       | case_vessel_absorbed_issur          | vessel_absorption_no_chann                      | claim_yd_92_4_vessel_absorption_no_chann                             |
+| rema       | case_vessel_absorbed_issur          | requires_sixty_against_absorbed_issur           | claim_yd_92_4_vessel_absorption_no_chann                             |
++------------+-------------------------------------+-------------------------------------------------+----------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":3095,"strata":[{"stratum":0,"rules":120,"recursive":false,"iterations":1,"duration_ms":2996,"ops":[{"op":"filter","calls":51,"duration_ms":14},{"op":"project","calls":17,"duration_ms":3},{"op":"scan","calls":154,"duration_ms":17},{"op":"union","calls":120,"duration_ms":2947},{"op":"join","calls":34,"duration_ms":7}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":98,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":96},{"op":"scan","calls":8,"duration_ms":1},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":15}
+Symbols: 75 interned (5991 bytes)

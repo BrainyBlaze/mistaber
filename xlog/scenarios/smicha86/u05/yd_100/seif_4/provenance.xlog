@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_4.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+
+expected_claim(claim_yd_100_4_three_worms_forbid_cooked_vegetables).
+expected_claim(claim_yd_100_4_filtered_cooking_liquid_permitted).
+expected_claim(claim_yd_100_4_washed_checked_meat_permitted).
+expected_claim(claim_yd_100_4_scope_requires_cooked_vegetables_three_worms).
+
+expected_support(rule_yd_100_4_three_worms_forbid_vegetables, claim_yd_100_4_three_worms_forbid_cooked_vegetables).
+expected_support(rule_yd_100_4_filtered_liquid_permitted, claim_yd_100_4_filtered_cooking_liquid_permitted).
+expected_support(rule_yd_100_4_washed_checked_meat_permitted, claim_yd_100_4_washed_checked_meat_permitted).
+expected_support(rule_yd_100_4_scope_cooked_vegetables_three_worms, claim_yd_100_4_scope_requires_cooked_vegetables_three_worms).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_100_4, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).

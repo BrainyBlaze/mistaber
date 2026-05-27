@@ -1,0 +1,54 @@
+slice_id: smicha86_u05_s100_seif_4
+generated_at: '2026-05-27T04:03:12Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_4/positive.xlog
+    purpose: "Three worms found in cooked vegetables produce three differentiated outcomes: vegetables forbidden, filtered liquid permitted, and washed-checked meat permitted."
+    source_claims:
+      - claim_yd_100_4_three_worms_forbid_cooked_vegetables
+      - claim_yd_100_4_filtered_cooking_liquid_permitted
+      - claim_yd_100_4_washed_checked_meat_permitted
+      - claim_yd_100_4_scope_requires_cooked_vegetables_three_worms
+    expected_outputs:
+      - "normative_outcome(mechaber, case_three_worms_cooked_vegetables_liquid_meat, cooked_vegetables_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables)"
+      - "normative_outcome(mechaber, case_three_worms_cooked_vegetables_liquid_meat, cooking_liquid_permitted_after_filtering, claim_yd_100_4_filtered_cooking_liquid_permitted)"
+      - "normative_outcome(mechaber, case_three_worms_cooked_vegetables_liquid_meat, meat_permitted_after_washing_and_checking, claim_yd_100_4_washed_checked_meat_permitted)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_4/negative.xlog
+    purpose: "Cases missing the three-worm trigger, filtering, or checking facts do not produce YD 100:4 outcomes."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_4/boundary.xlog
+    purpose: "With three worms but unfiltered liquid and unchecked meat, only the cooked vegetables are forbidden."
+    source_claims:
+      - claim_yd_100_4_three_worms_forbid_cooked_vegetables
+      - claim_yd_100_4_scope_requires_cooked_vegetables_three_worms
+    expected_outputs:
+      - "normative_outcome(mechaber, case_three_worms_unfiltered_unchecked, cooked_vegetables_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_4/conflict.xlog
+    purpose: "The seif distinguishes item outcomes and does not collapse the whole cooked context into all contents forbidden."
+    source_claims:
+      - claim_yd_100_4_three_worms_forbid_cooked_vegetables
+      - claim_yd_100_4_filtered_cooking_liquid_permitted
+      - claim_yd_100_4_washed_checked_meat_permitted
+    expected_outputs:
+      - "normative_outcome(mechaber, case_three_worms_differentiated_context, cooked_vegetables_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables)"
+      - "normative_outcome(mechaber, case_three_worms_differentiated_context, cooking_liquid_permitted_after_filtering, claim_yd_100_4_filtered_cooking_liquid_permitted)"
+      - "normative_outcome(mechaber, case_three_worms_differentiated_context, meat_permitted_after_washing_and_checking, claim_yd_100_4_washed_checked_meat_permitted)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_4/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_100_4_three_worms_forbid_cooked_vegetables
+      - claim_yd_100_4_filtered_cooking_liquid_permitted
+      - claim_yd_100_4_washed_checked_meat_permitted
+      - claim_yd_100_4_scope_requires_cooked_vegetables_three_worms
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_100_4, _)"
+      - "supports_claim(<rule>, <claim>)"

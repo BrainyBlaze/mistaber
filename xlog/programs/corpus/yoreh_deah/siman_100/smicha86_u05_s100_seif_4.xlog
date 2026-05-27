@@ -1,0 +1,66 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_100_4, "Shulchan Arukh, Yoreh De'ah 100:4").
+
+source_claim(claim_yd_100_4_three_worms_forbid_cooked_vegetables, ref_yd_100_4, "When three worms are found in cooked vegetables, the vegetables are forbidden.").
+source_claim(claim_yd_100_4_filtered_cooking_liquid_permitted, ref_yd_100_4, "The liquid from the cooked vegetables is permitted once it is filtered.").
+source_claim(claim_yd_100_4_washed_checked_meat_permitted, ref_yd_100_4, "Meat from the same cooked context is permitted when it is washed and checked.").
+source_claim(claim_yd_100_4_scope_requires_cooked_vegetables_three_worms, ref_yd_100_4, "The seif's outcomes are scoped to the case of cooked vegetables where three worms were found.").
+
+supports_claim(rule_yd_100_4_three_worms_forbid_vegetables, claim_yd_100_4_three_worms_forbid_cooked_vegetables).
+supports_claim(rule_yd_100_4_filtered_liquid_permitted, claim_yd_100_4_filtered_cooking_liquid_permitted).
+supports_claim(rule_yd_100_4_washed_checked_meat_permitted, claim_yd_100_4_washed_checked_meat_permitted).
+supports_claim(rule_yd_100_4_scope_cooked_vegetables_three_worms, claim_yd_100_4_scope_requires_cooked_vegetables_three_worms).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_100_4_three_worms_forbid_cooked_vegetables).
+holds_in(mechaber, mechaber, claim_yd_100_4_filtered_cooking_liquid_permitted).
+holds_in(mechaber, mechaber, claim_yd_100_4_washed_checked_meat_permitted).
+holds_in(mechaber, mechaber, claim_yd_100_4_scope_requires_cooked_vegetables_three_worms).
+
+condition(claim_yd_100_4_three_worms_forbid_cooked_vegetables, cooked_vegetables).
+condition(claim_yd_100_4_three_worms_forbid_cooked_vegetables, three_worms_found).
+condition(claim_yd_100_4_filtered_cooking_liquid_permitted, cooked_vegetable_liquid).
+condition(claim_yd_100_4_filtered_cooking_liquid_permitted, three_worms_found).
+condition(claim_yd_100_4_filtered_cooking_liquid_permitted, filtered).
+condition(claim_yd_100_4_washed_checked_meat_permitted, meat).
+condition(claim_yd_100_4_washed_checked_meat_permitted, three_worms_found).
+condition(claim_yd_100_4_washed_checked_meat_permitted, washed).
+condition(claim_yd_100_4_washed_checked_meat_permitted, checked).
+condition(claim_yd_100_4_scope_requires_cooked_vegetables_three_worms, cooked_vegetables).
+condition(claim_yd_100_4_scope_requires_cooked_vegetables_three_worms, three_worms_found).
+
+normative_outcome(mechaber, Case, cooked_vegetables_forbidden_due_three_worms, claim_yd_100_4_three_worms_forbid_cooked_vegetables) :-
+  legal_category(Case, cooked_vegetables),
+  legal_category(Case, three_worms_found).
+
+normative_outcome(mechaber, Case, cooking_liquid_permitted_after_filtering, claim_yd_100_4_filtered_cooking_liquid_permitted) :-
+  legal_category(Case, cooked_vegetable_liquid),
+  legal_category(Case, three_worms_found),
+  legal_category(Case, filtered).
+
+normative_outcome(mechaber, Case, meat_permitted_after_washing_and_checking, claim_yd_100_4_washed_checked_meat_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, three_worms_found),
+  legal_category(Case, washed),
+  legal_category(Case, checked).
