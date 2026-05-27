@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_1.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+
+expected_claim(claim_yd_101_1_presentable_piece_not_nullified_even_thousand).
+expected_claim(claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified).
+expected_claim(claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified).
+expected_claim(claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical).
+expected_claim(claim_yd_101_1_scope_requires_presentable_piece).
+
+expected_support(rule_yd_101_1_presentable_piece_not_nullified_even_thousand, claim_yd_101_1_presentable_piece_not_nullified_even_thousand).
+expected_support(rule_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified).
+expected_support(rule_yd_101_1_rema_rabbinic_presentable_piece_not_nullified, claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified).
+expected_support(rule_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical).
+expected_support(rule_yd_101_1_scope_presentable_piece, claim_yd_101_1_scope_requires_presentable_piece).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_101_1, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).

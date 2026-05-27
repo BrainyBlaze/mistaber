@@ -1,0 +1,21 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_1.
+
+item(case_thousand_mix_without_presentable_piece).
+legal_category(case_thousand_mix_without_presentable_piece, mixed_with_thousand_heter).
+
+item(case_benefit_prohibited_not_presentable).
+legal_category(case_benefit_prohibited_not_presentable, benefit_prohibited).
+legal_category(case_benefit_prohibited_not_presentable, mixed_with_thousand_heter).
+
+item(case_rabbinic_not_presentable).
+legal_category(case_rabbinic_not_presentable, rabbinic_prohibition).
+legal_category(case_rabbinic_not_presentable, mixed_with_thousand_heter).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

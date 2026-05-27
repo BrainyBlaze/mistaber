@@ -1,0 +1,51 @@
+slice_id: smicha86_u06_s101_seif_1
+generated_at: '2026-05-27T04:29:24Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u06/yd_101/seif_1/positive.xlog
+    purpose: "Presentable pieces are not nullified even in one thousand; benefit-prohibited and rabbinic presentable pieces receive their source-backed outcomes."
+    source_claims:
+      - claim_yd_101_1_presentable_piece_not_nullified_even_thousand
+      - claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified
+      - claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified
+      - claim_yd_101_1_scope_requires_presentable_piece
+    expected_outputs:
+      - "normative_outcome(mechaber, case_presentable_piece_in_thousand, presentable_piece_not_nullified_even_in_thousand, claim_yd_101_1_presentable_piece_not_nullified_even_thousand)"
+      - "normative_outcome(mechaber, case_benefit_prohibited_presentable_piece, presentable_piece_not_nullified_even_in_thousand, claim_yd_101_1_presentable_piece_not_nullified_even_thousand)"
+      - "normative_outcome(mechaber, case_benefit_prohibited_presentable_piece, benefit_prohibited_presentable_piece_not_nullified, claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified)"
+      - "normative_outcome(rema, case_rabbinic_presentable_piece, rabbinic_presentable_piece_not_nullified, claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u06/yd_101/seif_1/negative.xlog
+    purpose: "Mixtures without presentable-piece status do not produce YD 101:1 non-nullification outcomes."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u06/yd_101/seif_1/boundary.xlog
+    purpose: "Rema's doubtful-presentability case is treated leniently even under biblical prohibition."
+    source_claims:
+      - claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical
+    expected_outputs:
+      - "normative_outcome(rema, case_doubtful_presentability_biblical, doubtful_presentability_lenient_even_biblical, claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u06/yd_101/seif_1/conflict.xlog
+    purpose: "A high-ratio mixture does not nullify a certain presentable piece and does not trigger the doubtful-presentability leniency."
+    source_claims:
+      - claim_yd_101_1_presentable_piece_not_nullified_even_thousand
+    expected_outputs:
+      - "normative_outcome(mechaber, case_certain_presentable_high_ratio_pressure, presentable_piece_not_nullified_even_in_thousand, claim_yd_101_1_presentable_piece_not_nullified_even_thousand)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u06/yd_101/seif_1/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_101_1_presentable_piece_not_nullified_even_thousand
+      - claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified
+      - claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified
+      - claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical
+      - claim_yd_101_1_scope_requires_presentable_piece
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_101_1, _)"
+      - "supports_claim(<rule>, <claim>)"

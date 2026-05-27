@@ -1,0 +1,77 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_101_1, "Shulchan Arukh, Yoreh De'ah 101:1").
+
+source_claim(claim_yd_101_1_presentable_piece_not_nullified_even_thousand, ref_yd_101_1, "A piece fit to be served honorably has beriah-like status and is not nullified even in a mixture of one thousand times permitted matter.").
+source_claim(claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, ref_yd_101_1, "A benefit-prohibited presentable piece is still not nullified because nullification would make it permitted and fit for honorable serving.").
+source_claim(claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified, ref_yd_101_1, "Rema holds that even a rabbinically forbidden presentable piece is not nullified.").
+source_claim(claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, ref_yd_101_1, "Rema holds that doubt whether a piece is fit for honorable serving is treated leniently, even for a biblical prohibition.").
+source_claim(claim_yd_101_1_scope_requires_presentable_piece, ref_yd_101_1, "The seif's non-nullification rule is scoped to a piece that is fit for honorable serving.").
+
+supports_claim(rule_yd_101_1_presentable_piece_not_nullified_even_thousand, claim_yd_101_1_presentable_piece_not_nullified_even_thousand).
+supports_claim(rule_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified).
+supports_claim(rule_yd_101_1_rema_rabbinic_presentable_piece_not_nullified, claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified).
+supports_claim(rule_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical).
+supports_claim(rule_yd_101_1_scope_presentable_piece, claim_yd_101_1_scope_requires_presentable_piece).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_101_1_presentable_piece_not_nullified_even_thousand).
+holds_in(mechaber, mechaber, claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified).
+holds_in(mechaber, mechaber, claim_yd_101_1_scope_requires_presentable_piece).
+holds_in(rema, rema, claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified).
+holds_in(rema, rema, claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical).
+
+condition(claim_yd_101_1_presentable_piece_not_nullified_even_thousand, presentable_piece).
+condition(claim_yd_101_1_presentable_piece_not_nullified_even_thousand, mixed_with_thousand_heter).
+condition(claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, presentable_piece).
+condition(claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, benefit_prohibited).
+condition(claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified, mixed_with_thousand_heter).
+condition(claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified, presentable_piece).
+condition(claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified, rabbinic_prohibition).
+condition(claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified, mixed_with_thousand_heter).
+condition(claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, doubtful_presentability).
+condition(claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, biblical_prohibition).
+condition(claim_yd_101_1_scope_requires_presentable_piece, presentable_piece).
+
+exception_to(claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical, claim_yd_101_1_presentable_piece_not_nullified_even_thousand).
+
+normative_outcome(mechaber, Case, presentable_piece_not_nullified_even_in_thousand, claim_yd_101_1_presentable_piece_not_nullified_even_thousand) :-
+  legal_category(Case, presentable_piece),
+  legal_category(Case, mixed_with_thousand_heter).
+
+normative_outcome(mechaber, Case, benefit_prohibited_presentable_piece_not_nullified, claim_yd_101_1_benefit_prohibited_presentable_piece_not_nullified) :-
+  legal_category(Case, presentable_piece),
+  legal_category(Case, benefit_prohibited),
+  legal_category(Case, mixed_with_thousand_heter).
+
+normative_outcome(rema, Case, rabbinic_presentable_piece_not_nullified, claim_yd_101_1_rema_rabbinic_presentable_piece_not_nullified) :-
+  legal_category(Case, presentable_piece),
+  legal_category(Case, rabbinic_prohibition),
+  legal_category(Case, mixed_with_thousand_heter).
+
+normative_outcome(rema, Case, doubtful_presentability_lenient_even_biblical, claim_yd_101_1_rema_doubtful_presentability_lenient_even_biblical) :-
+  legal_category(Case, doubtful_presentability),
+  legal_category(Case, biblical_prohibition).
