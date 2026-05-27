@@ -16,7 +16,7 @@
 | Explain/provenance gate | pass | explain/*.json plus provenance scenario |
 | Epistemic boundary gate | pass | no epistemic literals used |
 | Regression gate | pass | xlog/evidence/smicha86/u05/yd_99/seif_6/regression-summary.yaml |
-| Human review gate | pending | review artifact not opened yet |
+| Human review gate | pending | https://github.com/BrainyBlaze/mistaber/pull/106 |
 | Merge validation gate | not_run | blocked until human approval |
 ## Commands
 - `xlog run xlog/scenarios/smicha86/u05/yd_99/seif_6/positive.xlog --module-path xlog/programs --stats --stats-format json` -> exit 0 (xlog/evidence/smicha86/u05/yd_99/seif_6/transcripts/positive.run.txt)
@@ -57,4 +57,4 @@
 - Unexpected deltas: none detected by the referenced regression evidence.
 ## Verdict
 Machine verdict: pass
-Human verdict status: awaiting_human_not_opened
+Human verdict status: awaiting_human_opened
