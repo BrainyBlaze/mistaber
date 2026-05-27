@@ -1,0 +1,82 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_99_4, "Shulchan Arukh, Yoreh De'ah 99:4").
+
+source_claim(claim_yd_99_4_measure_sauce_sediment_pieces, ref_yd_99_4, "Mechaber measures nullification using the sauce or gravy, pot sediment, and pieces that are present in the mixture.").
+source_claim(claim_yd_99_4_present_state_measurement_after_reduction, ref_yd_99_4, "In a different-kind mixture, the permitted and prohibited sides are measured as they come before us, even if the permitted side was initially larger and diminished through cooking or absorption.").
+source_claim(claim_yd_99_4_same_kind_pot_wall_absorption_counts, ref_yd_99_4, "In a same-kind mixture, absorbed matter remaining in the pot walls is counted by careful estimate together with what is before us.").
+source_claim(claim_yd_99_4_fire_loss_excluded_from_measurement, ref_yd_99_4, "Matter lost by fire and entirely gone is excluded from nullification measurement.").
+
+supports_claim(rule_yd_99_4_measure_sauce_sediment_pieces, claim_yd_99_4_measure_sauce_sediment_pieces).
+supports_claim(rule_yd_99_4_present_state_measurement_after_reduction, claim_yd_99_4_present_state_measurement_after_reduction).
+supports_claim(rule_yd_99_4_same_kind_pot_wall_absorption_counts, claim_yd_99_4_same_kind_pot_wall_absorption_counts).
+supports_claim(rule_yd_99_4_fire_loss_excluded_from_measurement, claim_yd_99_4_fire_loss_excluded_from_measurement).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_99_4_measure_sauce_sediment_pieces).
+holds_in(mechaber, mechaber, claim_yd_99_4_present_state_measurement_after_reduction).
+holds_in(mechaber, mechaber, claim_yd_99_4_same_kind_pot_wall_absorption_counts).
+holds_in(mechaber, mechaber, claim_yd_99_4_fire_loss_excluded_from_measurement).
+
+condition(claim_yd_99_4_measure_sauce_sediment_pieces, nullification_measurement_context).
+condition(claim_yd_99_4_measure_sauce_sediment_pieces, sauce_present).
+condition(claim_yd_99_4_measure_sauce_sediment_pieces, pot_sediment_present).
+condition(claim_yd_99_4_measure_sauce_sediment_pieces, pieces_present).
+condition(claim_yd_99_4_present_state_measurement_after_reduction, nullification_measurement_context).
+condition(claim_yd_99_4_present_state_measurement_after_reduction, different_kind_mixture).
+condition(claim_yd_99_4_present_state_measurement_after_reduction, heter_initially_larger).
+condition(claim_yd_99_4_present_state_measurement_after_reduction, heter_diminished_by_cooking).
+condition(claim_yd_99_4_present_state_measurement_after_reduction, present_before_us).
+condition(claim_yd_99_4_same_kind_pot_wall_absorption_counts, nullification_measurement_context).
+condition(claim_yd_99_4_same_kind_pot_wall_absorption_counts, same_kind_mixture).
+condition(claim_yd_99_4_same_kind_pot_wall_absorption_counts, pot_wall_absorbed_matter_remaining).
+condition(claim_yd_99_4_same_kind_pot_wall_absorption_counts, careful_estimate_available).
+condition(claim_yd_99_4_fire_loss_excluded_from_measurement, nullification_measurement_context).
+condition(claim_yd_99_4_fire_loss_excluded_from_measurement, matter_lost_by_fire).
+condition(claim_yd_99_4_fire_loss_excluded_from_measurement, entirely_gone).
+
+normative_outcome(mechaber, Case, sauce_sediment_pieces_count_in_measurement, claim_yd_99_4_measure_sauce_sediment_pieces) :-
+  legal_category(Case, nullification_measurement_context),
+  legal_category(Case, sauce_present),
+  legal_category(Case, pot_sediment_present),
+  legal_category(Case, pieces_present).
+
+normative_outcome(mechaber, Case, measure_as_present_before_us, claim_yd_99_4_present_state_measurement_after_reduction) :-
+  legal_category(Case, nullification_measurement_context),
+  legal_category(Case, different_kind_mixture),
+  legal_category(Case, heter_initially_larger),
+  legal_category(Case, heter_diminished_by_cooking),
+  legal_category(Case, present_before_us).
+
+normative_outcome(mechaber, Case, pot_wall_absorption_counts_by_estimate, claim_yd_99_4_same_kind_pot_wall_absorption_counts) :-
+  legal_category(Case, nullification_measurement_context),
+  legal_category(Case, same_kind_mixture),
+  legal_category(Case, pot_wall_absorbed_matter_remaining),
+  legal_category(Case, careful_estimate_available).
+
+normative_outcome(mechaber, Case, fire_loss_excluded_from_measurement, claim_yd_99_4_fire_loss_excluded_from_measurement) :-
+  legal_category(Case, nullification_measurement_context),
+  legal_category(Case, matter_lost_by_fire),
+  legal_category(Case, entirely_gone).

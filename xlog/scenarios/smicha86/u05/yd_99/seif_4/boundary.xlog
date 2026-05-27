@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_4.
+
+item(case_diminished_different_kind_present_state).
+legal_category(case_diminished_different_kind_present_state, nullification_measurement_context).
+legal_category(case_diminished_different_kind_present_state, different_kind_mixture).
+legal_category(case_diminished_different_kind_present_state, heter_initially_larger).
+legal_category(case_diminished_different_kind_present_state, heter_diminished_by_cooking).
+legal_category(case_diminished_different_kind_present_state, present_before_us).
+
+item(case_fire_loss_excluded).
+legal_category(case_fire_loss_excluded, nullification_measurement_context).
+legal_category(case_fire_loss_excluded, matter_lost_by_fire).
+legal_category(case_fire_loss_excluded, entirely_gone).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_diminished_different_kind_present_state, measure_as_present_before_us, claim_yd_99_4_present_state_measurement_after_reduction).
+expected_normative(mechaber, case_fire_loss_excluded, fire_loss_excluded_from_measurement, claim_yd_99_4_fire_loss_excluded_from_measurement).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

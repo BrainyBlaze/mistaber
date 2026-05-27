@@ -1,0 +1,46 @@
+slice_id: smicha86_u05_s99_seif_4
+generated_at: '2026-05-27T00:35:26Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_4/positive.xlog
+    purpose: "Sauce, sediment, and pieces count in the measurement; same-kind pot-wall absorption counts by estimate."
+    source_claims:
+      - claim_yd_99_4_measure_sauce_sediment_pieces
+      - claim_yd_99_4_same_kind_pot_wall_absorption_counts
+    expected_outputs:
+      - "normative_outcome(mechaber, case_present_components, sauce_sediment_pieces_count_in_measurement, claim_yd_99_4_measure_sauce_sediment_pieces)"
+      - "normative_outcome(mechaber, case_same_kind_pot_wall_absorption, pot_wall_absorption_counts_by_estimate, claim_yd_99_4_same_kind_pot_wall_absorption_counts)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_4/negative.xlog
+    purpose: "Missing measurement context, different-kind pot-wall absorption, or same-kind absorption without estimate prevents this seif's outcomes."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_4/boundary.xlog
+    purpose: "Diminished heter is measured as presently before us; matter lost by fire is excluded."
+    source_claims:
+      - claim_yd_99_4_present_state_measurement_after_reduction
+      - claim_yd_99_4_fire_loss_excluded_from_measurement
+    expected_outputs:
+      - "normative_outcome(mechaber, case_diminished_different_kind_present_state, measure_as_present_before_us, claim_yd_99_4_present_state_measurement_after_reduction)"
+      - "normative_outcome(mechaber, case_fire_loss_excluded, fire_loss_excluded_from_measurement, claim_yd_99_4_fire_loss_excluded_from_measurement)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_4/conflict.xlog
+    purpose: "The seif states measurement cases without an authority dispute."
+    source_claims: []
+    expected_outputs: []
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_4/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_99_4_measure_sauce_sediment_pieces
+      - claim_yd_99_4_present_state_measurement_after_reduction
+      - claim_yd_99_4_same_kind_pot_wall_absorption_counts
+      - claim_yd_99_4_fire_loss_excluded_from_measurement
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_99_4, _)"
+      - "supports_claim(<rule>, <claim>)"

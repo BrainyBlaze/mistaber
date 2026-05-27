@@ -1,0 +1,20 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_4.
+
+item(case_measurement_rules_no_dispute).
+legal_category(case_measurement_rules_no_dispute, nullification_measurement_context).
+legal_category(case_measurement_rules_no_dispute, same_kind_mixture).
+legal_category(case_measurement_rules_no_dispute, pot_wall_absorbed_matter_remaining).
+legal_category(case_measurement_rules_no_dispute, careful_estimate_available).
+
+private pred actual_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason).
+
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).
