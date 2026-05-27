@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ONTOLOGY = Path("mistaber/ontology")
-SCENARIO = Path(".mistaber-artifacts/tests/scenario_q001_87_6.hll")
+SCENARIO = Path("mistaber/corpus/yoreh_deah/siman_87/seif_6/tests/scenario_pos_87_6.hll")
 
 
 def test_yd_87_6_scenario_runs_and_returns_atoms():
