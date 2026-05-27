@@ -1,0 +1,66 @@
+use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_1.
+
+item(case_whole_ant_boundary).
+legal_category(case_whole_ant_boundary, beriah_candidate).
+legal_category(case_whole_ant_boundary, had_life).
+legal_category(case_whole_ant_boundary, originally_forbidden).
+legal_category(case_whole_ant_boundary, whole_item).
+legal_category(case_whole_ant_boundary, name_changes_if_divided).
+legal_category(case_whole_ant_boundary, mixed_with_thousand_heter).
+
+item(case_forbidden_wheat_grain).
+legal_category(case_forbidden_wheat_grain, beriah_candidate).
+legal_category(case_forbidden_wheat_grain, lacks_life_status).
+legal_category(case_forbidden_wheat_grain, originally_forbidden).
+legal_category(case_forbidden_wheat_grain, whole_item).
+legal_category(case_forbidden_wheat_grain, mixed_with_thousand_heter).
+
+item(case_kosher_bird_became_neveilah).
+legal_category(case_kosher_bird_became_neveilah, beriah_candidate).
+legal_category(case_kosher_bird_became_neveilah, had_life).
+legal_category(case_kosher_bird_became_neveilah, not_originally_forbidden).
+legal_category(case_kosher_bird_became_neveilah, whole_item).
+legal_category(case_kosher_bird_became_neveilah, name_changes_if_divided).
+legal_category(case_kosher_bird_became_neveilah, mixed_with_thousand_heter).
+
+item(case_stoned_ox).
+legal_category(case_stoned_ox, beriah_candidate).
+legal_category(case_stoned_ox, had_life).
+legal_category(case_stoned_ox, not_originally_forbidden).
+legal_category(case_stoned_ox, whole_item).
+legal_category(case_stoned_ox, name_changes_if_divided).
+legal_category(case_stoned_ox, mixed_with_thousand_heter).
+
+item(case_forbidden_fat_piece).
+legal_category(case_forbidden_fat_piece, beriah_candidate).
+legal_category(case_forbidden_fat_piece, had_life).
+legal_category(case_forbidden_fat_piece, originally_forbidden).
+legal_category(case_forbidden_fat_piece, not_name_preserving_whole_item).
+legal_category(case_forbidden_fat_piece, mixed_with_thousand_heter).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_whole_ant_boundary, beriah_not_nullified_even_in_thousand, claim_yd_100_1_beriah_not_nullified_even_thousand).
+expected_normative(mechaber, case_forbidden_wheat_grain, not_beriah_due_lacks_life_status, claim_yd_100_1_beriah_requires_life_status).
+expected_normative(mechaber, case_kosher_bird_became_neveilah, not_beriah_due_not_originally_forbidden, claim_yd_100_1_beriah_requires_original_prohibition).
+expected_normative(mechaber, case_stoned_ox, not_beriah_due_not_originally_forbidden, claim_yd_100_1_beriah_requires_original_prohibition).
+expected_normative(mechaber, case_forbidden_fat_piece, not_beriah_due_not_name_preserving_whole_item, claim_yd_100_1_beriah_requires_name_preserving_wholeness).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

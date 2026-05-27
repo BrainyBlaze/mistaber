@@ -1,0 +1,15 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_4/negative.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+---------------------------------+------------------+-------------------------------------------------------+
+| computed_0 | c0                              | computed_2       | computed_3                                            |
++------------+---------------------------------+------------------+-------------------------------------------------------+
+| mechaber   | case_roast_contact              | netilah_required | claim_yd_105_4_roast_contact_requires_netilah         |
+| mechaber   | case_outside_gravy_no_agitation | netilah_required | claim_yd_105_4_outside_gravy_no_stir_no_cover_netilah |
++------------+---------------------------------+------------------+-------------------------------------------------------+
+
+[stderr]
+{"total_ms":1764,"strata":[{"stratum":0,"rules":79,"recursive":false,"iterations":1,"duration_ms":1657,"ops":[{"op":"project","calls":12,"duration_ms":1},{"op":"filter","calls":25,"duration_ms":6},{"op":"union","calls":79,"duration_ms":1634},{"op":"join","calls":14,"duration_ms":1},{"op":"scan","calls":93,"duration_ms":10}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":106,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":104},{"op":"scan","calls":8,"duration_ms":1},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
+Symbols: 53 interned (3662 bytes)

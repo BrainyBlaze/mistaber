@@ -1,0 +1,89 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_100_1, "Shulchan Arukh, Yoreh De'ah 100:1").
+
+source_claim(claim_yd_100_1_beriah_not_nullified_even_thousand, ref_yd_100_1, "A whole beriah that meets the seif's beriah criteria is not nullified even in a mixture of one thousand times permitted matter.").
+source_claim(claim_yd_100_1_beriah_requires_life_status, ref_yd_100_1, "Beriah status requires a thing that had life; a forbidden wheat grain is excluded from beriah status.").
+source_claim(claim_yd_100_1_beriah_requires_original_prohibition, ref_yd_100_1, "Beriah status requires original prohibition from creation; a kosher bird that later became neveilah and an ox sentenced to stoning are excluded.").
+source_claim(claim_yd_100_1_beriah_requires_name_preserving_wholeness, ref_yd_100_1, "Beriah status requires a whole item whose identity-name would be lost if divided; forbidden fat is excluded.").
+source_claim(claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts, ref_yd_100_1, "Rema holds that the main gid hanasheh on the kaf of the femur, about four fingerbreadths wide, counts as a beriah when whole.").
+
+supports_claim(rule_yd_100_1_beriah_not_nullified_even_thousand, claim_yd_100_1_beriah_not_nullified_even_thousand).
+supports_claim(rule_yd_100_1_beriah_requires_life_status, claim_yd_100_1_beriah_requires_life_status).
+supports_claim(rule_yd_100_1_beriah_requires_original_prohibition, claim_yd_100_1_beriah_requires_original_prohibition).
+supports_claim(rule_yd_100_1_beriah_requires_name_preserving_wholeness, claim_yd_100_1_beriah_requires_name_preserving_wholeness).
+supports_claim(rule_yd_100_1_rema_gid_hanasheh_whole_kaf_counts, claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_100_1_beriah_not_nullified_even_thousand).
+holds_in(mechaber, mechaber, claim_yd_100_1_beriah_requires_life_status).
+holds_in(mechaber, mechaber, claim_yd_100_1_beriah_requires_original_prohibition).
+holds_in(mechaber, mechaber, claim_yd_100_1_beriah_requires_name_preserving_wholeness).
+holds_in(rema, rema, claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts).
+
+condition(claim_yd_100_1_beriah_not_nullified_even_thousand, beriah_candidate).
+condition(claim_yd_100_1_beriah_not_nullified_even_thousand, had_life).
+condition(claim_yd_100_1_beriah_not_nullified_even_thousand, originally_forbidden).
+condition(claim_yd_100_1_beriah_not_nullified_even_thousand, whole_item).
+condition(claim_yd_100_1_beriah_not_nullified_even_thousand, name_changes_if_divided).
+condition(claim_yd_100_1_beriah_not_nullified_even_thousand, mixed_with_thousand_heter).
+condition(claim_yd_100_1_beriah_requires_life_status, lacks_life_status).
+condition(claim_yd_100_1_beriah_requires_original_prohibition, not_originally_forbidden).
+condition(claim_yd_100_1_beriah_requires_name_preserving_wholeness, not_name_preserving_whole_item).
+condition(claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts, gid_hanasheh).
+condition(claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts, kaf_femur_location).
+condition(claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts, four_fingerbreadths_width).
+condition(claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts, whole_item).
+
+exception_to(claim_yd_100_1_beriah_requires_life_status, claim_yd_100_1_beriah_not_nullified_even_thousand).
+exception_to(claim_yd_100_1_beriah_requires_original_prohibition, claim_yd_100_1_beriah_not_nullified_even_thousand).
+exception_to(claim_yd_100_1_beriah_requires_name_preserving_wholeness, claim_yd_100_1_beriah_not_nullified_even_thousand).
+
+normative_outcome(mechaber, Case, beriah_not_nullified_even_in_thousand, claim_yd_100_1_beriah_not_nullified_even_thousand) :-
+  legal_category(Case, beriah_candidate),
+  legal_category(Case, had_life),
+  legal_category(Case, originally_forbidden),
+  legal_category(Case, whole_item),
+  legal_category(Case, name_changes_if_divided),
+  legal_category(Case, mixed_with_thousand_heter).
+
+normative_outcome(mechaber, Case, not_beriah_due_lacks_life_status, claim_yd_100_1_beriah_requires_life_status) :-
+  legal_category(Case, beriah_candidate),
+  legal_category(Case, lacks_life_status).
+
+normative_outcome(mechaber, Case, not_beriah_due_not_originally_forbidden, claim_yd_100_1_beriah_requires_original_prohibition) :-
+  legal_category(Case, beriah_candidate),
+  legal_category(Case, not_originally_forbidden).
+
+normative_outcome(mechaber, Case, not_beriah_due_not_name_preserving_whole_item, claim_yd_100_1_beriah_requires_name_preserving_wholeness) :-
+  legal_category(Case, beriah_candidate),
+  legal_category(Case, not_name_preserving_whole_item).
+
+normative_outcome(rema, Case, gid_hanasheh_whole_kaf_counts_as_beriah, claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, kaf_femur_location),
+  legal_category(Case, four_fingerbreadths_width),
+  legal_category(Case, whole_item).

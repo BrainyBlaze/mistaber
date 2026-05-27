@@ -1,0 +1,52 @@
+use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_1.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_expected_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_expected_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_100_1_beriah_not_nullified_even_thousand).
+expected_claim(claim_yd_100_1_beriah_requires_life_status).
+expected_claim(claim_yd_100_1_beriah_requires_original_prohibition).
+expected_claim(claim_yd_100_1_beriah_requires_name_preserving_wholeness).
+expected_claim(claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts).
+
+expected_support(rule_yd_100_1_beriah_not_nullified_even_thousand, claim_yd_100_1_beriah_not_nullified_even_thousand).
+expected_support(rule_yd_100_1_beriah_requires_life_status, claim_yd_100_1_beriah_requires_life_status).
+expected_support(rule_yd_100_1_beriah_requires_original_prohibition, claim_yd_100_1_beriah_requires_original_prohibition).
+expected_support(rule_yd_100_1_beriah_requires_name_preserving_wholeness, claim_yd_100_1_beriah_requires_name_preserving_wholeness).
+expected_support(rule_yd_100_1_rema_gid_hanasheh_whole_kaf_counts, claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_100_1, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_expected_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+missing_expected_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_expected_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_expected_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).

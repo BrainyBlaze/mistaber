@@ -1,0 +1,131 @@
+slice_id: smicha86_u05_s100_seif_1
+generated_at: '2026-05-27T02:26:33Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_7.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_98/smicha86_u05_s98_seif_9.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_14.xlog
+  rule_subgraph:
+    - xlog/evidence/smicha86/u05/yd_99/seif_7/explain/*.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_9/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_14/explain/*.json
+  explanations:
+    - xlog/evidence/smicha86/u05/yd_99/seif_7/explain/*.json
+    - xlog/evidence/smicha86/u05/yd_98/seif_9/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_14/explain/*.json
+predicate_decisions:
+  - intent_id: intent_source_provenance
+    intent: "Identify the Sefaria source reference, normalized claims, and rule support for YD 100:1."
+    proposed_name: source_provenance
+    proposed_arity: mixed
+    selected_canonical: source_ref, source_claim, supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_1.xlog
+      - xlog/scenarios/smicha86/u05/yd_100/seif_1/provenance.xlog
+    review_required: false
+  - intent_id: intent_authority_world
+    intent: "Represent Mechaber beriah conditions and the Rema gid hanasheh gloss under authority/world context."
+    proposed_name: authority_context
+    proposed_arity: mixed
+    selected_canonical: authority, world, holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.94
+    runner_up_delta: 0.17
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_1.xlog
+    review_required: false
+  - intent_id: intent_case_classification
+    intent: "Classify beriah candidates, life status, original prohibition, wholeness, thousand-to-one mixtures, and whole-kaf gid hanasheh cases."
+    proposed_name: case_category
+    proposed_arity: 2
+    selected_canonical: legal_category
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.95
+    runner_up_delta: 0.12
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_1.xlog
+      - xlog/scenarios/smicha86/u05/yd_100/seif_1/*.xlog
+    review_required: false
+  - intent_id: intent_conditions
+    intent: "Record source-side conditions for beriah status and Rema's whole gid hanasheh gloss."
+    proposed_name: rule_condition
+    proposed_arity: 2
+    selected_canonical: condition
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.92
+    runner_up_delta: 0.13
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_1.xlog
+    review_required: false
+  - intent_id: intent_normative_outcome
+    intent: "Emit beriah non-nullification, beriah-exclusion, and Rema whole-gid classification outcomes."
+    proposed_name: legal_result
+    proposed_arity: 4
+    selected_canonical: normative_outcome
+    selected_arity: 4
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_1.xlog
+      - xlog/scenarios/smicha86/u05/yd_100/seif_1/*.xlog
+    review_required: false
+  - intent_id: intent_exception
+    intent: "Represent explicit exclusions from beriah status as limitations on the broad beriah non-nullification rule."
+    proposed_name: exception_marker
+    proposed_arity: 2
+    selected_canonical: exception_to
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.91
+    runner_up_delta: 0.11
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_1.xlog
+    review_required: false
+new_public_predicate_proposals: []
+private_helpers:
+  - name: expected_normative
+    arity: 4
+    scope: scenario_local
+  - name: actual_normative
+    arity: 4
+    scope: scenario_local
+  - name: missing_expected
+    arity: 4
+    scope: scenario_local
+  - name: unexpected_normative
+    arity: 4
+    scope: scenario_local
+  - name: expected_claim
+    arity: 1
+    scope: scenario_local
+  - name: actual_claim
+    arity: 1
+    scope: scenario_local
+  - name: expected_support
+    arity: 2
+    scope: scenario_local
+  - name: actual_support
+    arity: 2
+    scope: scenario_local
+notes:
+  - "No public predicate was introduced; beriah requirements and examples are legal_category symbols and conclusions are normative_outcome symbols."
+  - "The explicit exclusions for wheat, later-neveilah bird, stoned ox, and forbidden fat are encoded as source limitations with exception_to, not as new public exclusion predicates."
+  - "The pot-lost sentence in one translation payload is omitted because the fetched Hebrew seif text does not contain it."
