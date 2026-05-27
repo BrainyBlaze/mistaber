@@ -1,0 +1,32 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_7.
+
+item(case_abundant_vessel_without_absorbed_issur).
+legal_category(case_abundant_vessel_without_absorbed_issur, kosher_vessel).
+legal_category(case_abundant_vessel_without_absorbed_issur, normally_used_with_abundant_heter).
+
+item(case_absorbed_issur_without_abundant_use).
+legal_category(case_absorbed_issur_without_abundant_use, kosher_vessel).
+legal_category(case_absorbed_issur_without_abundant_use, small_issur_absorbed).
+
+item(case_ben_yomo_without_trace_absorption).
+legal_category(case_ben_yomo_without_trace_absorption, kosher_vessel).
+legal_category(case_ben_yomo_without_trace_absorption, pot_or_jug_vessel).
+legal_category(case_ben_yomo_without_trace_absorption, ben_yomo).
+
+item(case_current_abundant_without_small_quantity_vessel).
+legal_category(case_current_abundant_without_small_quantity_vessel, kosher_vessel).
+legal_category(case_current_abundant_without_small_quantity_vessel, small_issur_absorbed).
+legal_category(case_current_abundant_without_small_quantity_vessel, current_use_abundant_heter).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

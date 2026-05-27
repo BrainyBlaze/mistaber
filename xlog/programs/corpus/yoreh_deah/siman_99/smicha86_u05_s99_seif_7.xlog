@@ -1,0 +1,72 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_99_7, "Shulchan Arukh, Yoreh De'ah 99:7").
+
+source_claim(claim_yd_99_7_abundant_use_vessel_permitted, ref_yd_99_7, "A kosher utensil that absorbed a small amount of issur may be used initially when that utensil is normally used with abundant heter, because the absorbed issur cannot impart taste.").
+source_claim(claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted, ref_yd_99_7, "A pot, jug, or similar vessel that absorbed only a trace of issur may be used initially even when ben yomo, because the trace cannot impart taste.").
+source_claim(claim_yd_99_7_small_quantity_use_vessel_forbidden, ref_yd_99_7, "A utensil that is sometimes used with a small amount may not be used even with abundant heter after absorbing issur, because of the decree that one may use it with a small amount and the issur will impart taste.").
+
+supports_claim(rule_yd_99_7_abundant_use_vessel_permitted, claim_yd_99_7_abundant_use_vessel_permitted).
+supports_claim(rule_yd_99_7_minuscule_absorption_even_ben_yomo_permitted, claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted).
+supports_claim(rule_yd_99_7_small_quantity_use_vessel_forbidden, claim_yd_99_7_small_quantity_use_vessel_forbidden).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_99_7_abundant_use_vessel_permitted).
+holds_in(mechaber, mechaber, claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted).
+holds_in(mechaber, mechaber, claim_yd_99_7_small_quantity_use_vessel_forbidden).
+
+condition(claim_yd_99_7_abundant_use_vessel_permitted, kosher_vessel).
+condition(claim_yd_99_7_abundant_use_vessel_permitted, small_issur_absorbed).
+condition(claim_yd_99_7_abundant_use_vessel_permitted, normally_used_with_abundant_heter).
+condition(claim_yd_99_7_abundant_use_vessel_permitted, impossible_to_impart_taste).
+condition(claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted, kosher_vessel).
+condition(claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted, pot_or_jug_vessel).
+condition(claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted, trace_issur_absorbed).
+condition(claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted, ben_yomo).
+condition(claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted, impossible_to_impart_taste).
+condition(claim_yd_99_7_small_quantity_use_vessel_forbidden, kosher_vessel).
+condition(claim_yd_99_7_small_quantity_use_vessel_forbidden, small_issur_absorbed).
+condition(claim_yd_99_7_small_quantity_use_vessel_forbidden, sometimes_used_with_small_quantity).
+condition(claim_yd_99_7_small_quantity_use_vessel_forbidden, taste_risk_decree).
+
+exception_to(claim_yd_99_7_small_quantity_use_vessel_forbidden, claim_yd_99_7_abundant_use_vessel_permitted).
+
+normative_outcome(mechaber, Case, lchatchila_use_permitted_for_abundant_heter_vessel, claim_yd_99_7_abundant_use_vessel_permitted) :-
+  legal_category(Case, kosher_vessel),
+  legal_category(Case, small_issur_absorbed),
+  legal_category(Case, normally_used_with_abundant_heter),
+  legal_category(Case, impossible_to_impart_taste).
+
+normative_outcome(mechaber, Case, lchatchila_use_permitted_even_ben_yomo_trace_absorption, claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted) :-
+  legal_category(Case, kosher_vessel),
+  legal_category(Case, pot_or_jug_vessel),
+  legal_category(Case, trace_issur_absorbed),
+  legal_category(Case, ben_yomo),
+  legal_category(Case, impossible_to_impart_taste).
+
+normative_outcome(mechaber, Case, use_forbidden_due_small_quantity_taste_risk, claim_yd_99_7_small_quantity_use_vessel_forbidden) :-
+  legal_category(Case, kosher_vessel),
+  legal_category(Case, small_issur_absorbed),
+  legal_category(Case, sometimes_used_with_small_quantity),
+  legal_category(Case, taste_risk_decree).

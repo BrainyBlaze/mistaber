@@ -1,0 +1,151 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u04/yd_96/seif_3/positive.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 18,
+    "cache_hits": 0,
+    "cache_misses": 18
+  },
+  "ast": {
+    "rules": 10,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 11
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:ca9577522e6a6856",
+      "head": "item(case_spices_pounded_in_ben_yomo_meat_mortar)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "ca9577522e6a6856",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:b1aef741f5328caf",
+      "head": "food(case_spices_pounded_in_ben_yomo_meat_mortar)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "b1aef741f5328caf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:d3398d7f5f1df64c",
+      "head": "legal_category(case_spices_pounded_in_ben_yomo_meat_mortar, spices)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "d3398d7f5f1df64c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:b5d2b26f8911844e",
+      "head": "legal_category(case_spices_pounded_in_ben_yomo_meat_mortar, pounded_in_meat_mortar)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "b5d2b26f8911844e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:901d90d9f250d97f",
+      "head": "legal_category(case_spices_pounded_in_ben_yomo_meat_mortar, ben_yomo_mortar)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "901d90d9f250d97f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:bf979016ff0b617b",
+      "head": "legal_category(case_spices_pounded_in_ben_yomo_meat_mortar, dairy_eating_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "bf979016ff0b617b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:89994f3fc2e22676",
+      "head": "expected_normative(mechaber, case_spices_pounded_in_ben_yomo_meat_mortar, forbidden_with_dairy_after_ben_yomo_meat_mortar, claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "89994f3fc2e22676",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

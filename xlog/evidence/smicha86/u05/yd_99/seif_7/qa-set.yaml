@@ -1,0 +1,53 @@
+slice_id: smicha86_u05_s99_seif_7
+generated_at: '2026-05-27T01:58:26Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_7/positive.xlog
+    purpose: "Small absorbed issur permits initial use for abundant-use utensils and trace-absorption pots, while small-quantity-use utensils are forbidden."
+    source_claims:
+      - claim_yd_99_7_abundant_use_vessel_permitted
+      - claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted
+      - claim_yd_99_7_small_quantity_use_vessel_forbidden
+    expected_outputs:
+      - "normative_outcome(mechaber, case_abundant_use_vessel, lchatchila_use_permitted_for_abundant_heter_vessel, claim_yd_99_7_abundant_use_vessel_permitted)"
+      - "normative_outcome(mechaber, case_trace_absorption_ben_yomo_pot, lchatchila_use_permitted_even_ben_yomo_trace_absorption, claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted)"
+      - "normative_outcome(mechaber, case_small_quantity_use_vessel, use_forbidden_due_small_quantity_taste_risk, claim_yd_99_7_small_quantity_use_vessel_forbidden)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_7/negative.xlog
+    purpose: "Missing absorbed-issur, abundant-use, trace, or small-quantity-use conditions prevents YD 99:7 outcomes."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_7/boundary.xlog
+    purpose: "Ben yomo status does not block trace-absorption permission, while the small-quantity-use decree forbids even current abundant use."
+    source_claims:
+      - claim_yd_99_7_abundant_use_vessel_permitted
+      - claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted
+      - claim_yd_99_7_small_quantity_use_vessel_forbidden
+    expected_outputs:
+      - "normative_outcome(mechaber, case_regular_abundant_vessel_lchatchila, lchatchila_use_permitted_for_abundant_heter_vessel, claim_yd_99_7_abundant_use_vessel_permitted)"
+      - "normative_outcome(mechaber, case_trace_absorption_not_ben_yomo, lchatchila_use_permitted_for_abundant_heter_vessel, claim_yd_99_7_abundant_use_vessel_permitted)"
+      - "normative_outcome(mechaber, case_trace_absorption_ben_yomo, lchatchila_use_permitted_even_ben_yomo_trace_absorption, claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted)"
+      - "normative_outcome(mechaber, case_bowl_current_abundant_use, use_forbidden_due_small_quantity_taste_risk, claim_yd_99_7_small_quantity_use_vessel_forbidden)"
+      - "normative_outcome(mechaber, case_bowl_current_small_use, use_forbidden_due_small_quantity_taste_risk, claim_yd_99_7_small_quantity_use_vessel_forbidden)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_7/conflict.xlog
+    purpose: "The small-quantity-use decree limits the broad abundant-use permission when a utensil is the sort used with small amounts."
+    source_claims:
+      - claim_yd_99_7_small_quantity_use_vessel_forbidden
+    expected_outputs:
+      - "normative_outcome(mechaber, case_small_quantity_decree_even_abundant, use_forbidden_due_small_quantity_taste_risk, claim_yd_99_7_small_quantity_use_vessel_forbidden)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_7/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_99_7_abundant_use_vessel_permitted
+      - claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted
+      - claim_yd_99_7_small_quantity_use_vessel_forbidden
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_99_7, _)"
+      - "supports_claim(<rule>, <claim>)"

@@ -1,0 +1,31 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_7.
+
+item(case_small_quantity_decree_even_abundant).
+legal_category(case_small_quantity_decree_even_abundant, kosher_vessel).
+legal_category(case_small_quantity_decree_even_abundant, small_issur_absorbed).
+legal_category(case_small_quantity_decree_even_abundant, sometimes_used_with_small_quantity).
+legal_category(case_small_quantity_decree_even_abundant, current_use_abundant_heter).
+legal_category(case_small_quantity_decree_even_abundant, taste_risk_decree).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_small_quantity_decree_even_abundant, use_forbidden_due_small_quantity_taste_risk, claim_yd_99_7_small_quantity_use_vessel_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

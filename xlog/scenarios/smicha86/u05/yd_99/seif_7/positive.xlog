@@ -1,0 +1,45 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_7.
+
+item(case_abundant_use_vessel).
+legal_category(case_abundant_use_vessel, kosher_vessel).
+legal_category(case_abundant_use_vessel, small_issur_absorbed).
+legal_category(case_abundant_use_vessel, normally_used_with_abundant_heter).
+legal_category(case_abundant_use_vessel, impossible_to_impart_taste).
+
+item(case_trace_absorption_ben_yomo_pot).
+legal_category(case_trace_absorption_ben_yomo_pot, kosher_vessel).
+legal_category(case_trace_absorption_ben_yomo_pot, pot_or_jug_vessel).
+legal_category(case_trace_absorption_ben_yomo_pot, trace_issur_absorbed).
+legal_category(case_trace_absorption_ben_yomo_pot, ben_yomo).
+legal_category(case_trace_absorption_ben_yomo_pot, impossible_to_impart_taste).
+
+item(case_small_quantity_use_vessel).
+legal_category(case_small_quantity_use_vessel, kosher_vessel).
+legal_category(case_small_quantity_use_vessel, small_issur_absorbed).
+legal_category(case_small_quantity_use_vessel, sometimes_used_with_small_quantity).
+legal_category(case_small_quantity_use_vessel, taste_risk_decree).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_abundant_use_vessel, lchatchila_use_permitted_for_abundant_heter_vessel, claim_yd_99_7_abundant_use_vessel_permitted).
+expected_normative(mechaber, case_trace_absorption_ben_yomo_pot, lchatchila_use_permitted_even_ben_yomo_trace_absorption, claim_yd_99_7_minuscule_absorption_even_ben_yomo_permitted).
+expected_normative(mechaber, case_small_quantity_use_vessel, use_forbidden_due_small_quantity_taste_risk, claim_yd_99_7_small_quantity_use_vessel_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
