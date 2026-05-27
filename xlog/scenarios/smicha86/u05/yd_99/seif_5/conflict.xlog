@@ -1,0 +1,30 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_5.
+
+item(case_known_mixture_after_addition_inquiry).
+legal_category(case_known_mixture_after_addition_inquiry, mixture_known_before_added_heter).
+legal_category(case_known_mixture_after_addition_inquiry, added_heter_after_knowledge).
+legal_category(case_known_mixture_after_addition_inquiry, yesh_omrim_context).
+legal_category(case_known_mixture_after_addition_inquiry, accepted_custom_context).
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_99_5_yesh_omrim_known_before_addition_blocks, claim_yd_99_5_rema_no_inquiry_custom, known_mixture_inquiry_custom_dispute).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).

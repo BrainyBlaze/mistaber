@@ -1,0 +1,66 @@
+slice_id: smicha86_u05_s99_seif_5
+generated_at: '2026-05-27T01:00:19Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_5/positive.xlog
+    purpose: "Intentional nullification and adding heter to nullify are forbidden, while unintentional nullification permits the mixture."
+    source_claims:
+      - claim_yd_99_5_no_intentional_nullification
+      - claim_yd_99_5_no_adding_heter_to_nullify
+      - claim_yd_99_5_unintentional_nullification_permitted
+    expected_outputs:
+      - "normative_outcome(mechaber, case_intentional_nullification, intentional_nullification_forbidden, claim_yd_99_5_no_intentional_nullification)"
+      - "normative_outcome(mechaber, case_add_heter_to_nullify, adding_heter_to_nullify_forbidden, claim_yd_99_5_no_adding_heter_to_nullify)"
+      - "normative_outcome(mechaber, case_unintentional_added_heter, mixture_permitted_after_unintentional_nullification, claim_yd_99_5_unintentional_nullification_permitted)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_5/negative.xlog
+    purpose: "Missing intentionality, missing ownership/beneficiary status, or no sale context prevents these seif outcomes."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_5/boundary.xlog
+    purpose: "Intentional nullification targets actor and beneficiary but permits others; Rema's sale and CNaN limitations apply at their boundaries."
+    source_claims:
+      - claim_yd_99_5_intentional_forbidden_to_actor_and_beneficiary
+      - claim_yd_99_5_rema_no_sale_to_jew
+      - claim_yd_99_5_rema_cnan_later_heter_not_help_absorbed_piece
+      - claim_yd_99_5_yesh_omrim_known_before_addition_blocks
+      - claim_yd_99_5_rema_no_inquiry_custom
+    expected_outputs:
+      - "normative_outcome(mechaber, case_intentional_actor_owner, mixture_forbidden_to_nullifier, claim_yd_99_5_intentional_forbidden_to_actor_and_beneficiary)"
+      - "normative_outcome(mechaber, case_intentional_for_beneficiary, mixture_forbidden_to_intended_beneficiary, claim_yd_99_5_intentional_forbidden_to_actor_and_beneficiary)"
+      - "normative_outcome(mechaber, case_intentional_other_person, mixture_permitted_to_others, claim_yd_99_5_intentional_forbidden_to_actor_and_beneficiary)"
+      - "normative_outcome(mechaber, case_intentional_actor_owner, intentional_nullification_forbidden, claim_yd_99_5_no_intentional_nullification)"
+      - "normative_outcome(mechaber, case_intentional_for_beneficiary, intentional_nullification_forbidden, claim_yd_99_5_no_intentional_nullification)"
+      - "normative_outcome(mechaber, case_intentional_other_person, intentional_nullification_forbidden, claim_yd_99_5_no_intentional_nullification)"
+      - "normative_outcome(rema, case_sale_to_other_jew, sale_to_other_jew_forbidden, claim_yd_99_5_rema_no_sale_to_jew)"
+      - "normative_outcome(rema, case_absorbed_piece_later_heter, later_heter_does_not_help_absorbed_piece_due_cnan, claim_yd_99_5_rema_cnan_later_heter_not_help_absorbed_piece)"
+      - "normative_outcome(yesh_omrim, case_known_mixture_after_addition_inquiry, known_before_later_addition_blocks_nullification, claim_yd_99_5_yesh_omrim_known_before_addition_blocks)"
+      - "normative_outcome(rema, case_known_mixture_after_addition_inquiry, custom_no_inquiry_about_later_addition, claim_yd_99_5_rema_no_inquiry_custom)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_5/conflict.xlog
+    purpose: "Yesh omrim require pre-knowledge added heter, while Rema records that practice does not require inquiry about that timing."
+    source_claims:
+      - claim_yd_99_5_yesh_omrim_known_before_addition_blocks
+      - claim_yd_99_5_rema_no_inquiry_custom
+    expected_outputs:
+      - "conflict(claim_yd_99_5_yesh_omrim_known_before_addition_blocks, claim_yd_99_5_rema_no_inquiry_custom, known_mixture_inquiry_custom_dispute)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_5/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_99_5_no_intentional_nullification
+      - claim_yd_99_5_no_adding_heter_to_nullify
+      - claim_yd_99_5_unintentional_nullification_permitted
+      - claim_yd_99_5_intentional_forbidden_to_actor_and_beneficiary
+      - claim_yd_99_5_rema_no_sale_to_jew
+      - claim_yd_99_5_rema_cnan_later_heter_not_help_absorbed_piece
+      - claim_yd_99_5_yesh_omrim_known_before_addition_blocks
+      - claim_yd_99_5_rema_no_inquiry_custom
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_99_5, _)"
+      - "supports_claim(<rule>, <claim>)"

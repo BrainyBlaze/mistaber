@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_5.
+
+item(case_intentional_without_context).
+legal_category(case_intentional_without_context, intentional_action).
+
+item(case_accidental_without_added_heter).
+legal_category(case_accidental_without_added_heter, issur_nullification_context).
+legal_category(case_accidental_without_added_heter, unintentional_action).
+
+item(case_add_heter_without_insufficient_heter).
+legal_category(case_add_heter_without_insufficient_heter, issur_fell_into_heter).
+legal_category(case_add_heter_without_insufficient_heter, adding_heter_for_nullification).
+
+item(case_intentional_without_actor_or_beneficiary).
+legal_category(case_intentional_without_actor_or_beneficiary, issur_nullification_context).
+
+item(case_sale_without_other_jew).
+legal_category(case_sale_without_other_jew, sale_context).
+legal_category(case_sale_without_other_jew, improper_nullification_benefit).
+
+item(case_later_heter_without_absorbed_piece).
+legal_category(case_later_heter_without_absorbed_piece, added_heter_after_absorption).
+legal_category(case_later_heter_without_absorbed_piece, chaticha_naasis_neveilah_applies).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

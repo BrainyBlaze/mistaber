@@ -1,0 +1,65 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_5.
+
+item(case_intentional_actor_owner).
+legal_category(case_intentional_actor_owner, issur_nullification_context).
+legal_category(case_intentional_actor_owner, intentional_action).
+legal_category(case_intentional_actor_owner, nullifier_actor).
+legal_category(case_intentional_actor_owner, mixture_owned_by_actor).
+
+item(case_intentional_for_beneficiary).
+legal_category(case_intentional_for_beneficiary, issur_nullification_context).
+legal_category(case_intentional_for_beneficiary, intentional_action).
+legal_category(case_intentional_for_beneficiary, intended_beneficiary).
+
+item(case_intentional_other_person).
+legal_category(case_intentional_other_person, issur_nullification_context).
+legal_category(case_intentional_other_person, intentional_action).
+legal_category(case_intentional_other_person, other_person).
+
+item(case_sale_to_other_jew).
+legal_category(case_sale_to_other_jew, sale_context).
+legal_category(case_sale_to_other_jew, other_jew_buyer).
+legal_category(case_sale_to_other_jew, improper_nullification_benefit).
+
+item(case_absorbed_piece_later_heter).
+legal_category(case_absorbed_piece_later_heter, absorbed_issur_piece).
+legal_category(case_absorbed_piece_later_heter, added_heter_after_absorption).
+legal_category(case_absorbed_piece_later_heter, chaticha_naasis_neveilah_applies).
+
+item(case_known_mixture_after_addition_inquiry).
+legal_category(case_known_mixture_after_addition_inquiry, mixture_known_before_added_heter).
+legal_category(case_known_mixture_after_addition_inquiry, added_heter_after_knowledge).
+legal_category(case_known_mixture_after_addition_inquiry, yesh_omrim_context).
+legal_category(case_known_mixture_after_addition_inquiry, accepted_custom_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_intentional_actor_owner, mixture_forbidden_to_nullifier, claim_yd_99_5_intentional_forbidden_to_actor_and_beneficiary).
+expected_normative(mechaber, case_intentional_for_beneficiary, mixture_forbidden_to_intended_beneficiary, claim_yd_99_5_intentional_forbidden_to_actor_and_beneficiary).
+expected_normative(mechaber, case_intentional_other_person, mixture_permitted_to_others, claim_yd_99_5_intentional_forbidden_to_actor_and_beneficiary).
+expected_normative(mechaber, case_intentional_actor_owner, intentional_nullification_forbidden, claim_yd_99_5_no_intentional_nullification).
+expected_normative(mechaber, case_intentional_for_beneficiary, intentional_nullification_forbidden, claim_yd_99_5_no_intentional_nullification).
+expected_normative(mechaber, case_intentional_other_person, intentional_nullification_forbidden, claim_yd_99_5_no_intentional_nullification).
+expected_normative(rema, case_sale_to_other_jew, sale_to_other_jew_forbidden, claim_yd_99_5_rema_no_sale_to_jew).
+expected_normative(rema, case_absorbed_piece_later_heter, later_heter_does_not_help_absorbed_piece_due_cnan, claim_yd_99_5_rema_cnan_later_heter_not_help_absorbed_piece).
+expected_normative(yesh_omrim, case_known_mixture_after_addition_inquiry, known_before_later_addition_blocks_nullification, claim_yd_99_5_yesh_omrim_known_before_addition_blocks).
+expected_normative(rema, case_known_mixture_after_addition_inquiry, custom_no_inquiry_about_later_addition, claim_yd_99_5_rema_no_inquiry_custom).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

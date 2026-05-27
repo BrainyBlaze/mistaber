@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_5.
+
+item(case_intentional_nullification).
+legal_category(case_intentional_nullification, issur_nullification_context).
+legal_category(case_intentional_nullification, intentional_action).
+
+item(case_add_heter_to_nullify).
+legal_category(case_add_heter_to_nullify, issur_fell_into_heter).
+legal_category(case_add_heter_to_nullify, insufficient_heter_to_nullify).
+legal_category(case_add_heter_to_nullify, adding_heter_for_nullification).
+
+item(case_unintentional_added_heter).
+legal_category(case_unintentional_added_heter, issur_nullification_context).
+legal_category(case_unintentional_added_heter, added_heter_to_mixture).
+legal_category(case_unintentional_added_heter, unintentional_action).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_intentional_nullification, intentional_nullification_forbidden, claim_yd_99_5_no_intentional_nullification).
+expected_normative(mechaber, case_add_heter_to_nullify, adding_heter_to_nullify_forbidden, claim_yd_99_5_no_adding_heter_to_nullify).
+expected_normative(mechaber, case_unintentional_added_heter, mixture_permitted_after_unintentional_nullification, claim_yd_99_5_unintentional_nullification_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

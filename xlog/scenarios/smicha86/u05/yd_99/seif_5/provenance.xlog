@@ -1,0 +1,59 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_5.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_expected_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_expected_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_99_5_no_intentional_nullification).
+expected_claim(claim_yd_99_5_no_adding_heter_to_nullify).
+expected_claim(claim_yd_99_5_unintentional_nullification_permitted).
+expected_claim(claim_yd_99_5_intentional_forbidden_to_actor_and_beneficiary).
+expected_claim(claim_yd_99_5_rema_no_sale_to_jew).
+expected_claim(claim_yd_99_5_rema_cnan_later_heter_not_help_absorbed_piece).
+expected_claim(claim_yd_99_5_yesh_omrim_known_before_addition_blocks).
+expected_claim(claim_yd_99_5_rema_no_inquiry_custom).
+
+expected_support(rule_yd_99_5_no_intentional_nullification, claim_yd_99_5_no_intentional_nullification).
+expected_support(rule_yd_99_5_no_adding_heter_to_nullify, claim_yd_99_5_no_adding_heter_to_nullify).
+expected_support(rule_yd_99_5_unintentional_nullification_permitted, claim_yd_99_5_unintentional_nullification_permitted).
+expected_support(rule_yd_99_5_intentional_forbidden_to_actor_and_beneficiary, claim_yd_99_5_intentional_forbidden_to_actor_and_beneficiary).
+expected_support(rule_yd_99_5_intentional_permitted_to_others, claim_yd_99_5_intentional_forbidden_to_actor_and_beneficiary).
+expected_support(rule_yd_99_5_rema_no_sale_to_jew, claim_yd_99_5_rema_no_sale_to_jew).
+expected_support(rule_yd_99_5_rema_cnan_later_heter_not_help_absorbed_piece, claim_yd_99_5_rema_cnan_later_heter_not_help_absorbed_piece).
+expected_support(rule_yd_99_5_yesh_omrim_known_before_addition_blocks, claim_yd_99_5_yesh_omrim_known_before_addition_blocks).
+expected_support(rule_yd_99_5_rema_no_inquiry_custom, claim_yd_99_5_rema_no_inquiry_custom).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_99_5, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_expected_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+missing_expected_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_expected_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_expected_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
