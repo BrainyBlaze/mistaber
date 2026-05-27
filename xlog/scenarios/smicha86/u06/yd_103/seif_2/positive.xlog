@@ -1,0 +1,64 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_2.
+
+item(case_small_issur_slight_pagum).
+legal_category(case_small_issur_slight_pagum, forbidden_food).
+legal_category(case_small_issur_slight_pagum, issur_substance_present).
+legal_category(case_small_issur_slight_pagum, issur_minor_heter_major).
+legal_category(case_small_issur_slight_pagum, slightly_pagum).
+legal_category(case_small_issur_slight_pagum, pagum_from_start_to_end).
+
+item(case_taste_only_large_slight_pagum).
+legal_category(case_taste_only_large_slight_pagum, forbidden_food).
+legal_category(case_taste_only_large_slight_pagum, taste_only_issur).
+legal_category(case_taste_only_large_slight_pagum, issur_major_heter_minor).
+legal_category(case_taste_only_large_slight_pagum, slightly_pagum).
+legal_category(case_taste_only_large_slight_pagum, pagum_from_start_to_end).
+
+item(case_food_permitted_pot_absorbed).
+legal_category(case_food_permitted_pot_absorbed, first_food_permitted_due_pagum).
+legal_category(case_food_permitted_pot_absorbed, pot_absorbed_first_issur).
+
+item(case_second_food_has_sixty).
+legal_category(case_second_food_has_sixty, pot_absorbed_first_issur).
+legal_category(case_second_food_has_sixty, within_twenty_four_hours).
+legal_category(case_second_food_has_sixty, second_food_first_issur_improves).
+legal_category(case_second_food_has_sixty, has_sixty_against_first_issur).
+
+item(case_spoon_second_pagum).
+legal_category(case_spoon_second_pagum, spoon_transferred_from_first_dish).
+legal_category(case_spoon_second_pagum, second_food_also_pagum).
+
+item(case_honey_bee_legs).
+legal_category(case_honey_bee_legs, honey_cauldron).
+legal_category(case_honey_bee_legs, bee_legs).
+legal_category(case_honey_bee_legs, tasteless_contaminant).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_small_issur_slight_pagum, mixture_permitted_by_slight_pagum, claim_yd_103_2_slight_pagum_suffices).
+expected_normative(yesh_mi_sheomer, case_small_issur_slight_pagum, mixture_permitted_when_small_issur_slight_pagum, claim_yd_103_2_small_issur_majority_heter_scope).
+expected_normative(mechaber, case_taste_only_large_slight_pagum, mixture_permitted_by_slight_pagum, claim_yd_103_2_slight_pagum_suffices).
+expected_normative(yesh_mi_sheomer, case_taste_only_large_slight_pagum, taste_only_large_issur_permitted_by_slight_pagum, claim_yd_103_2_taste_only_slight_pagum_permits).
+expected_normative(rema, case_food_permitted_pot_absorbed, food_permitted_but_pot_forbidden, claim_yd_103_2_rema_food_permitted_but_pot_forbidden).
+expected_normative(rema, case_second_food_has_sixty, second_food_not_forbidden_with_sixty_against_first_issur, claim_yd_103_2_rema_second_food_within_day_needs_sixty).
+expected_normative(rema, case_spoon_second_pagum, pot_not_forbidden_by_spoon_transfer, claim_yd_103_2_rema_spoon_second_pagum_pot_permitted).
+expected_normative(rema, case_honey_bee_legs, cauldron_not_forbidden_by_tasteless_contaminant, claim_yd_103_2_rema_tasteless_honey_cauldron_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,110 @@
+slice_id: smicha86_u06_s103_seif_2
+generated_at: '2026-05-27T10:29:06Z'
+
+claims:
+  - id: claim_yd_103_2_slight_pagum_suffices
+    source_ref: ref_yd_103_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:2"
+    source_span: "Mechaber opening rule: the spoilage need not make the food repulsive; slight spoilage suffices."
+    normalized_claim: "A forbidden taste that is slightly detrimental from beginning to end is enough to permit the mixture; it need not make the food unfit to eat."
+    claim_role: rule
+    certainty: direct
+    notes: "The later sentence limits this rule to a taste that is detrimental from beginning to end."
+    encoded_by:
+      - rule_yd_103_2_slight_pagum_suffices
+  - id: claim_yd_103_2_small_issur_majority_heter_scope
+    source_ref: ref_yd_103_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:2"
+    source_span: "One opinion scopes the slight-spoilage permission to a small amount of forbidden substance mixed into much permitted food."
+    normalized_claim: "According to the limiting opinion, slight spoilage permits only where a small amount of forbidden substance is mixed with a larger amount of permitted food."
+    claim_role: scope
+    certainty: direct
+    notes: "This claim records the permitted side of the limiting opinion."
+    encoded_by:
+      - rule_yd_103_2_limiting_opinion_small_issur_permits
+  - id: claim_yd_103_2_large_or_equal_substance_requires_unfit
+    source_ref: ref_yd_103_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:2"
+    source_span: "One opinion: where forbidden substance is the majority, or even half, the mixture is not permitted by noten taam lifgam until it is unfit for human food."
+    normalized_claim: "According to the limiting opinion, a large or equal amount of forbidden substance requires complete spoilage to the point of being unfit for human food."
+    claim_role: exception
+    certainty: direct
+    notes: "This limits the baseline slight-spoilage rule when forbidden substance itself is present at a large or equal ratio."
+    encoded_by:
+      - rule_yd_103_2_large_substance_forbidden_until_unfit
+      - rule_yd_103_2_equal_substance_forbidden_until_unfit
+      - rule_yd_103_2_large_or_equal_substance_unfit_permits
+  - id: claim_yd_103_2_taste_only_slight_pagum_permits
+    source_ref: ref_yd_103_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:2"
+    source_span: "If the forbidden substance is not present and only its taste remains, even a large forbidden-taste case with little permitted food is permitted when slightly detrimental."
+    normalized_claim: "When only forbidden taste remains, with no forbidden substance, even a large forbidden-taste share is permitted if it is slightly detrimental."
+    claim_role: exception
+    certainty: direct
+    notes: "This is an exception to the limiting opinion's large-forbidden-substance rule."
+    encoded_by:
+      - rule_yd_103_2_taste_only_large_slight_pagum_permits
+  - id: claim_yd_103_2_quantity_benefit_stringency
+    source_ref: ref_yd_103_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:2"
+    source_span: "A stringent opinion forbids where the forbidden item increases the permitted quantity so that the benefit of the larger measure exceeds the taste loss, until the mixture is unfit for human food."
+    normalized_claim: "A stringent opinion forbids a slightly detrimental mixture when the added forbidden quantity improves the usable measure more than the taste loss harms it, until it is unfit for human food."
+    claim_role: stringency
+    certainty: direct
+    notes: "The source labels this as a stringent hesitation rather than the anonymous baseline rule."
+    encoded_by:
+      - rule_yd_103_2_quantity_benefit_forbidden_until_unfit
+  - id: claim_yd_103_2_non_continuous_pagum_forbidden
+    source_ref: ref_yd_103_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:2"
+    source_span: "The permission applies when the taste is detrimental from beginning to end; if it improves and later worsens, or worsens and later improves, it is forbidden."
+    normalized_claim: "The noten taam lifgam permission requires continuous detriment; a taste that improves then worsens or worsens then improves is forbidden."
+    claim_role: boundary
+    certainty: direct
+    notes: "This is the temporal taste-change boundary for the seif."
+    encoded_by:
+      - rule_yd_103_2_improves_then_worsens_forbidden
+      - rule_yd_103_2_worsens_then_improves_forbidden
+  - id: claim_yd_103_2_rema_food_permitted_but_pot_forbidden
+    source_ref: ref_yd_103_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:2"
+    source_span: "Rema: although the forbidden taste is detrimental and the food is permitted, the pot remains forbidden."
+    normalized_claim: "Rema records an opinion that the food may be permitted by detrimental taste while the pot is still forbidden."
+    claim_role: rema_rule
+    certainty: direct
+    notes: "This distinguishes the food outcome from the vessel outcome."
+    encoded_by:
+      - rule_yd_103_2_rema_food_permitted_pot_forbidden
+  - id: claim_yd_103_2_rema_second_food_within_day_needs_sixty
+    source_ref: ref_yd_103_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:2"
+    source_span: "Rema: if the pot is used within twenty-four hours for a second food to which the first forbidden taste is beneficial, the second food is forbidden unless it has sixty against the first forbidden matter."
+    normalized_claim: "When the forbidden pot is reused within twenty-four hours and the first forbidden taste improves the second food, the second food is forbidden without sixty and not forbidden with sixty against the first forbidden matter."
+    claim_role: rema_rule
+    certainty: direct
+    notes: "The seif states the forbidden result without sixty; the with-sixty side is encoded as the stated threshold boundary."
+    encoded_by:
+      - rule_yd_103_2_rema_second_food_forbidden_without_sixty
+      - rule_yd_103_2_rema_second_food_not_forbidden_with_sixty
+  - id: claim_yd_103_2_rema_spoon_second_pagum_pot_permitted
+    source_ref: ref_yd_103_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:2"
+    source_span: "Rema: if the first dish was stirred with a spoon and that spoon was inserted into a second dish where the taste is also detrimental, the pot is not forbidden."
+    normalized_claim: "A spoon transfer from the first dish into a second dish does not forbid the pot when the second dish is also worsened by the taste."
+    claim_role: rema_boundary
+    certainty: direct
+    notes: "This is a vessel boundary inside the Rema gloss."
+    encoded_by:
+      - rule_yd_103_2_rema_spoon_second_pagum_pot_permitted
+  - id: claim_yd_103_2_rema_tasteless_honey_cauldron_permitted
+    source_ref: ref_yd_103_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 103:2"
+    source_span: "Rema: a tasteless matter, such as bee legs in a honey-melting cauldron, does not forbid the cauldron."
+    normalized_claim: "A tasteless contaminant, such as bee legs in a honey cauldron, does not forbid the cauldron."
+    claim_role: rema_boundary
+    certainty: direct
+    notes: "The honey cauldron is the concrete example supplied by the gloss."
+    encoded_by:
+      - rule_yd_103_2_rema_tasteless_honey_cauldron_permitted
+
+open_questions: []

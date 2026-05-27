@@ -1,0 +1,100 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_2.
+
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_ref(symbol).
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_ref(ref_yd_103_2).
+expected_claim(claim_yd_103_2_slight_pagum_suffices).
+expected_claim(claim_yd_103_2_small_issur_majority_heter_scope).
+expected_claim(claim_yd_103_2_large_or_equal_substance_requires_unfit).
+expected_claim(claim_yd_103_2_taste_only_slight_pagum_permits).
+expected_claim(claim_yd_103_2_quantity_benefit_stringency).
+expected_claim(claim_yd_103_2_non_continuous_pagum_forbidden).
+expected_claim(claim_yd_103_2_rema_food_permitted_but_pot_forbidden).
+expected_claim(claim_yd_103_2_rema_second_food_within_day_needs_sixty).
+expected_claim(claim_yd_103_2_rema_spoon_second_pagum_pot_permitted).
+expected_claim(claim_yd_103_2_rema_tasteless_honey_cauldron_permitted).
+
+expected_support(rule_yd_103_2_slight_pagum_suffices, claim_yd_103_2_slight_pagum_suffices).
+expected_support(rule_yd_103_2_limiting_opinion_small_issur_permits, claim_yd_103_2_small_issur_majority_heter_scope).
+expected_support(rule_yd_103_2_large_substance_forbidden_until_unfit, claim_yd_103_2_large_or_equal_substance_requires_unfit).
+expected_support(rule_yd_103_2_equal_substance_forbidden_until_unfit, claim_yd_103_2_large_or_equal_substance_requires_unfit).
+expected_support(rule_yd_103_2_large_or_equal_substance_unfit_permits, claim_yd_103_2_large_or_equal_substance_requires_unfit).
+expected_support(rule_yd_103_2_taste_only_large_slight_pagum_permits, claim_yd_103_2_taste_only_slight_pagum_permits).
+expected_support(rule_yd_103_2_quantity_benefit_forbidden_until_unfit, claim_yd_103_2_quantity_benefit_stringency).
+expected_support(rule_yd_103_2_improves_then_worsens_forbidden, claim_yd_103_2_non_continuous_pagum_forbidden).
+expected_support(rule_yd_103_2_worsens_then_improves_forbidden, claim_yd_103_2_non_continuous_pagum_forbidden).
+expected_support(rule_yd_103_2_rema_food_permitted_pot_forbidden, claim_yd_103_2_rema_food_permitted_but_pot_forbidden).
+expected_support(rule_yd_103_2_rema_second_food_forbidden_without_sixty, claim_yd_103_2_rema_second_food_within_day_needs_sixty).
+expected_support(rule_yd_103_2_rema_second_food_not_forbidden_with_sixty, claim_yd_103_2_rema_second_food_within_day_needs_sixty).
+expected_support(rule_yd_103_2_rema_spoon_second_pagum_pot_permitted, claim_yd_103_2_rema_spoon_second_pagum_pot_permitted).
+expected_support(rule_yd_103_2_rema_tasteless_honey_cauldron_permitted, claim_yd_103_2_rema_tasteless_honey_cauldron_permitted).
+
+expected_exception(claim_yd_103_2_large_or_equal_substance_requires_unfit, claim_yd_103_2_slight_pagum_suffices).
+expected_exception(claim_yd_103_2_taste_only_slight_pagum_permits, claim_yd_103_2_large_or_equal_substance_requires_unfit).
+expected_exception(claim_yd_103_2_quantity_benefit_stringency, claim_yd_103_2_slight_pagum_suffices).
+expected_exception(claim_yd_103_2_non_continuous_pagum_forbidden, claim_yd_103_2_slight_pagum_suffices).
+expected_exception(claim_yd_103_2_rema_food_permitted_but_pot_forbidden, claim_yd_103_2_slight_pagum_suffices).
+
+expected_conflict(claim_yd_103_2_slight_pagum_suffices, claim_yd_103_2_large_or_equal_substance_requires_unfit, ratio_requires_full_spoilage).
+expected_conflict(claim_yd_103_2_slight_pagum_suffices, claim_yd_103_2_quantity_benefit_stringency, quantity_benefit_requires_full_spoilage).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Text).
+
+actual_claim(Claim) :-
+  source_claim(Claim, Ref, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ExceptionClaim, LimitedClaim) :-
+  exception_to(ExceptionClaim, LimitedClaim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ExceptionClaim, LimitedClaim) :-
+  expected_exception(ExceptionClaim, LimitedClaim),
+  not actual_exception(ExceptionClaim, LimitedClaim).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not actual_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_ref(Ref).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ExceptionClaim, LimitedClaim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ExceptionClaim, LimitedClaim).
+?- conflict(ClaimA, ClaimB, Topic).

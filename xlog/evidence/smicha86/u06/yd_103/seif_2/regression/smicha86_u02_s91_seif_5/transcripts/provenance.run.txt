@@ -1,0 +1,37 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_91/seif_5/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++---------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                | c2                                                                                                                                                                                                                                                                                                                                      |
++---------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_91_5_salted_inedible_status_boundaries   | Food salted so that it is inedible due to salt, like pot-salting for the salting duration, is treated as hot until rinsed; insufficient salting is treated as cold, and Rema adds one-sided salting and limited great-loss/mitzvah leniency boundaries.                                                                                 |
+| claim_yd_91_5_salted_contact_transfer_and_peeling | Travel-level salting remains hot even after rinsing until soaking and forbids to the extent of peeling; the salted item imparts into the unsalted without absorbing, so both salted meat and cheese require peeling at contact, while a single salted item is rinsed and the unsalted item requires peeling.                            |
+| claim_yd_91_5_rema_wet_dry_absorption_boundaries  | Rema says the salted permitted item with an unsalted forbidden item is permitted when the forbidden item is dry, but if the forbidden item is liquid and the permitted salted item is slightly moist, both become forbidden; a completely dry permitted item does not absorb, and dry or non-salt-moist contact is enough with rinsing. |
+| claim_yd_91_5_rema_meat_brine_hot_vessel_rules    | Rema treats meat brine from salted meat, even roasting salting, as hot: it forbids cheese or a vessel, a forbidden brine vessel requires boiling-water purging, earthenware requires breaking, and a localized spot on wood or similar is scraped.                                                                                      |
++---------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++---------------------------------------------------------------+---------------------------------------------------+
+| c0                                                            | c1                                                |
++---------------------------------------------------------------+---------------------------------------------------+
+| rule_yd_91_5_pot_salted_unrinsed_treated_hot                  | claim_yd_91_5_salted_inedible_status_boundaries   |
+| rule_yd_91_5_one_sided_salted_treated_hot                     | claim_yd_91_5_salted_inedible_status_boundaries   |
+| rule_yd_91_5_insufficient_salt_treated_cold                   | claim_yd_91_5_salted_inedible_status_boundaries   |
+| rule_yd_91_5_great_loss_mitzvah_leniency_after_salting_time   | claim_yd_91_5_salted_inedible_status_boundaries   |
+| rule_yd_91_5_travel_salted_until_soaked_requires_peeling      | claim_yd_91_5_salted_contact_transfer_and_peeling |
+| rule_yd_91_5_both_salted_contact_both_peel                    | claim_yd_91_5_salted_contact_transfer_and_peeling |
+| rule_yd_91_5_one_salted_contact_salted_rinsed                 | claim_yd_91_5_salted_contact_transfer_and_peeling |
+| rule_yd_91_5_one_salted_contact_unsalted_peels                | claim_yd_91_5_salted_contact_transfer_and_peeling |
+| rule_yd_91_5_wet_forbidden_liquid_forbids_both                | claim_yd_91_5_rema_wet_dry_absorption_boundaries  |
+| rule_yd_91_5_completely_dry_permitted_item_does_not_absorb    | claim_yd_91_5_rema_wet_dry_absorption_boundaries  |
+| rule_yd_91_5_dry_or_non_salt_moist_contact_rinsing_sufficient | claim_yd_91_5_rema_wet_dry_absorption_boundaries  |
+| rule_yd_91_5_meat_brine_forbids_cheese                        | claim_yd_91_5_rema_meat_brine_hot_vessel_rules    |
+| rule_yd_91_5_meat_brine_metal_vessel_requires_hagalah         | claim_yd_91_5_rema_meat_brine_hot_vessel_rules    |
+| rule_yd_91_5_meat_brine_earthenware_requires_breaking         | claim_yd_91_5_rema_meat_brine_hot_vessel_rules    |
+| rule_yd_91_5_meat_brine_wood_spot_scraping_sufficient         | claim_yd_91_5_rema_meat_brine_hot_vessel_rules    |
++---------------------------------------------------------------+---------------------------------------------------+
+
+[stderr]
+{"total_ms":1433,"strata":[{"stratum":0,"rules":87,"recursive":false,"iterations":1,"duration_ms":1341,"ops":[{"op":"union","calls":87,"duration_ms":1328},{"op":"scan","calls":108,"duration_ms":8},{"op":"filter","calls":39,"duration_ms":1},{"op":"project","calls":18,"duration_ms":0},{"op":"join","calls":21,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":91,"ops":[{"op":"diff","calls":4,"duration_ms":88},{"op":"project","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":19}
+Symbols: 69 interned (4892 bytes)

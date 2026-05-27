@@ -1,0 +1,16 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_10/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-----------------------------------------------+------------------------------+-----------------------------------------------------------+
+| computed_0 | c0                                            | computed_2                   | computed_3                                                |
++------------+-----------------------------------------------+------------------------------+-----------------------------------------------------------+
+| mechaber   | case_both_issur_and_heter_salted              | salting_transfer_rules_apply | claim_yd_105_10_salting_rules_apply_when_issur_salted     |
+| mechaber   | case_rema_loss_heter_salted_issur_bland_touch | washing_required_only        | claim_yd_105_10_heter_salted_issur_bland_requires_washing |
+| rema       | case_rema_loss_heter_salted_issur_bland_touch | loss_case_may_be_lenient     | claim_yd_105_10_rema_touching_stringency_loss_leniency    |
++------------+-----------------------------------------------+------------------------------+-----------------------------------------------------------+
+
+[stderr]
+{"total_ms":1170,"strata":[{"stratum":0,"rules":50,"recursive":false,"iterations":1,"duration_ms":1100,"ops":[{"op":"union","calls":50,"duration_ms":1081},{"op":"scan","calls":62,"duration_ms":7},{"op":"filter","calls":17,"duration_ms":5},{"op":"join","calls":12,"duration_ms":2},{"op":"project","calls":5,"duration_ms":1}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":69,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":67},{"op":"project","calls":4,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
+Symbols: 29 interned (1911 bytes)
