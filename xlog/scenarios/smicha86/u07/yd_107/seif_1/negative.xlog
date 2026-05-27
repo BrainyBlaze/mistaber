@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.
+
+item(case_hot_eggs_without_shells).
+legal_category(case_hot_eggs_without_shells, many_eggs).
+legal_category(case_hot_eggs_without_shells, cooking_water).
+legal_category(case_hot_eggs_without_shells, hot_cooking_water).
+legal_category(case_hot_eggs_without_shells, eggs_not_yet_cooled).
+
+item(case_chick_left_last_with_sixty).
+legal_category(case_chick_left_last_with_sixty, many_eggs).
+legal_category(case_chick_left_last_with_sixty, eggs_cooked_in_shells).
+legal_category(case_chick_left_last_with_sixty, chick_found_in_one_egg).
+legal_category(case_chick_left_last_with_sixty, forbidden_egg_left_last).
+
+item(case_eggs_poured_without_last_left).
+legal_category(case_eggs_poured_without_last_left, eggs_poured_to_bowl).
+legal_category(case_eggs_poured_without_last_left, treifah_egg_found).
+legal_category(case_eggs_poured_without_last_left, remaining_food_lacks_sixty).
+
+item(case_fish_all_poured_at_once).
+legal_category(case_fish_all_poured_at_once, small_fish_batch).
+legal_category(case_fish_all_poured_at_once, impure_fish_found).
+legal_category(case_fish_all_poured_at_once, forbidden_fish_left_last).
+legal_category(case_fish_all_poured_at_once, remaining_food_lacks_sixty).
+
+item(case_lenient_without_unknown_last).
+legal_category(case_lenient_without_unknown_last, eggs_poured_to_bowl).
+legal_category(case_lenient_without_unknown_last, treifah_egg_found).
+
+item(case_utensil_without_presumption).
+legal_category(case_utensil_without_presumption, utensil_from_cooking).
+legal_category(case_utensil_without_presumption, stringent_view).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

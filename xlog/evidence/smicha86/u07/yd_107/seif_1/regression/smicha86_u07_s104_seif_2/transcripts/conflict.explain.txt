@@ -1,0 +1,222 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u07/yd_104/seif_2/conflict.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 32,
+    "cache_hits": 0,
+    "cache_misses": 32
+  },
+  "ast": {
+    "rules": 17,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 18
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:448d5351048816d4",
+      "head": "item(case_daily_hot_pour_great_loss)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "448d5351048816d4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:2ecedcecd8f1377c",
+      "head": "legal_category(case_daily_hot_pour_great_loss, mouse)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "2ecedcecd8f1377c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:415991023b335024",
+      "head": "legal_category(case_daily_hot_pour_great_loss, fat)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "415991023b335024",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:47d680ff7bf55555",
+      "head": "legal_category(case_daily_hot_pour_great_loss, daily_hot_fat_poured_into_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "47d680ff7bf55555",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:f1eaee065bfbbbe2",
+      "head": "legal_category(case_daily_hot_pour_great_loss, doubt_mouse_present_during_hot_pour)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "f1eaee065bfbbbe2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:8ec1a0e8d3077911",
+      "head": "legal_category(case_daily_hot_pour_great_loss, has_sixty_against_mouse)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "8ec1a0e8d3077911",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:cbb6a14e5d7a8de4",
+      "head": "legal_category(case_daily_hot_pour_great_loss, place_of_great_loss)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "cbb6a14e5d7a8de4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:c38ef29e61331fed",
+      "head": "expected_normative(rema, case_daily_hot_pour_great_loss, fat_permitted_without_sixty_because_mouse_spoils, claim_yd_104_2_rema_mouse_spoils_fat_no_sixty)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "c38ef29e61331fed",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:ba808a13fc2e9ef2",
+      "head": "expected_normative(rema, case_daily_hot_pour_great_loss, all_fat_forbidden_even_with_sixty_due_hot_pour_doubt, claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "ba808a13fc2e9ef2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:07ef364f513f4c70",
+      "head": "expected_normative(rema, case_daily_hot_pour_great_loss, may_rely_on_lenient_fat_opinion_in_great_loss, claim_yd_104_2_great_loss_lenient_fat_opinions)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "07ef364f513f4c70",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:8b839260439ea9fb",
+      "head": "expected_conflict(claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty, claim_yd_104_2_great_loss_lenient_fat_opinions, great_loss_leniency_limits_strict_fat_opinion)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "8b839260439ea9fb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:5107197e0f741a27",
+      "head": "actual_conflict(ClaimA, ClaimB, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "5107197e0f741a27",
+      "support_relation_ids": ["conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:c72f48c92a7e02a5",
+      "head": "missing_expected_conflict(ClaimA, ClaimB, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "c72f48c92a7e02a5",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:10c13330c2b06413",
+      "head": "unexpected_conflict(ClaimA, ClaimB, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "10c13330c2b06413",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:conflict(ClaimA, ClaimB, Reason)",
+      "query": "conflict(ClaimA, ClaimB, Reason)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

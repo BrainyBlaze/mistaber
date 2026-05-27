@@ -1,0 +1,19 @@
+$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_7/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+---------------------------------------------------+------------------------------------------+----------------------------------------------------------------------------+
+| computed_0 | c0                                                | computed_2                               | computed_3                                                                 |
++------------+---------------------------------------------------+------------------------------------------+----------------------------------------------------------------------------+
+| rema       | case_interrupted_stream_to_cold_pot               | stream_treated_as_second_vessel          | claim_yd_92_7_interrupted_stream_to_cold_pot_second_vessel                 |
+| rema       | case_uninterrupted_stream_to_cold_pot_yad_soledet | stream_treated_as_irui                   | claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah |
+| rema       | case_uninterrupted_stream_to_cold_pot_yad_soledet | cold_pot_forbidden_by_irui               | claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah |
+| rema       | case_uninterrupted_stream_to_cold_pot_yad_soledet | food_inside_permitted_irui_kelipah_only  | claim_yd_92_7_uninterrupted_stream_forbids_cold_pot_food_permitted_kelipah |
+| rema       | case_cold_stream_to_hot_first_vessel              | everything_forbidden_lower_item_prevails | claim_yd_92_7_hot_receiving_pot_everything_forbidden_lower_prevails        |
+| rema       | case_drop_on_boiling_lid                          | lid_drop_treated_as_opposite_sauce       | claim_yd_92_7_lid_drop_like_opposite_sauce_when_boiling                    |
++------------+---------------------------------------------------+------------------------------------------+----------------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":2315,"strata":[{"stratum":0,"rules":90,"recursive":false,"iterations":1,"duration_ms":2225,"ops":[{"op":"project","calls":11,"duration_ms":3},{"op":"union","calls":90,"duration_ms":2187},{"op":"join","calls":24,"duration_ms":3},{"op":"scan","calls":114,"duration_ms":15},{"op":"filter","calls":35,"duration_ms":12}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":89,"ops":[{"op":"diff","calls":2,"duration_ms":85},{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":2},{"op":"project","calls":4,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":6}
+Symbols: 66 interned (5052 bytes)

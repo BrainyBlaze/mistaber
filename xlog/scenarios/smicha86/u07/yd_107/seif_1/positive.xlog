@@ -1,0 +1,80 @@
+use corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.
+
+item(case_many_shell_eggs_hot).
+legal_category(case_many_shell_eggs_hot, many_eggs).
+legal_category(case_many_shell_eggs_hot, eggs_cooked_in_shells).
+legal_category(case_many_shell_eggs_hot, cooking_water).
+legal_category(case_many_shell_eggs_hot, hot_cooking_water).
+legal_category(case_many_shell_eggs_hot, eggs_not_yet_cooled).
+
+item(case_many_shell_eggs_cold_water).
+legal_category(case_many_shell_eggs_cold_water, many_eggs).
+legal_category(case_many_shell_eggs_cold_water, eggs_cooked_in_shells).
+legal_category(case_many_shell_eggs_cold_water, cooking_water).
+legal_category(case_many_shell_eggs_cold_water, hot_cooking_water).
+legal_category(case_many_shell_eggs_cold_water, cold_water_poured_to_cool).
+
+item(case_chick_left_last_without_sixty).
+legal_category(case_chick_left_last_without_sixty, many_eggs).
+legal_category(case_chick_left_last_without_sixty, eggs_cooked_in_shells).
+legal_category(case_chick_left_last_without_sixty, chick_found_in_one_egg).
+legal_category(case_chick_left_last_without_sixty, forbidden_egg_left_last).
+legal_category(case_chick_left_last_without_sixty, remaining_food_lacks_sixty).
+
+item(case_eggs_poured_treifah_found).
+legal_category(case_eggs_poured_treifah_found, eggs_poured_to_bowl).
+legal_category(case_eggs_poured_treifah_found, treifah_egg_found).
+legal_category(case_eggs_poured_treifah_found, forbidden_egg_left_last).
+legal_category(case_eggs_poured_treifah_found, remaining_food_lacks_sixty).
+
+item(case_small_fish_impure_found_in_batches).
+legal_category(case_small_fish_impure_found_in_batches, small_fish_batch).
+legal_category(case_small_fish_impure_found_in_batches, impure_fish_found).
+legal_category(case_small_fish_impure_found_in_batches, not_all_poured_at_once).
+legal_category(case_small_fish_impure_found_in_batches, forbidden_fish_left_last).
+legal_category(case_small_fish_impure_found_in_batches, remaining_food_lacks_sixty).
+
+item(case_rema_lenient_eggs_unknown_last).
+legal_category(case_rema_lenient_eggs_unknown_last, eggs_poured_to_bowl).
+legal_category(case_rema_lenient_eggs_unknown_last, treifah_egg_found).
+legal_category(case_rema_lenient_eggs_unknown_last, forbidden_left_last_not_established).
+
+item(case_rema_lenient_fish_unknown_last).
+legal_category(case_rema_lenient_fish_unknown_last, small_fish_batch).
+legal_category(case_rema_lenient_fish_unknown_last, impure_fish_found).
+legal_category(case_rema_lenient_fish_unknown_last, forbidden_left_last_not_established).
+
+item(case_stringent_utensil_boundary).
+legal_category(case_stringent_utensil_boundary, utensil_from_cooking).
+legal_category(case_stringent_utensil_boundary, stringent_view).
+legal_category(case_stringent_utensil_boundary, pot_presumed_permitted).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_many_shell_eggs_hot, do_not_remove_eggs_from_cooking_water_until_cool, claim_yd_107_1_do_not_remove_eggs_until_cool).
+expected_normative(mechaber, case_many_shell_eggs_cold_water, may_cool_with_cold_water_before_removal, claim_yd_107_1_cold_water_cooling_option).
+expected_normative(mechaber, case_chick_left_last_without_sixty, eggs_risk_forbidden_if_chick_egg_left_last_without_sixty, claim_yd_107_1_chick_left_last_without_sixty_concern).
+expected_normative(stringent_authorities, case_eggs_poured_treifah_found, stringent_view_forbids_all_eggs_after_transfer, claim_yd_107_1_stringent_egg_transfer_forbidden).
+expected_normative(stringent_authorities, case_small_fish_impure_found_in_batches, stringent_view_forbids_small_fish_batch, claim_yd_107_1_stringent_small_fish_batch_forbidden).
+expected_normative(rema, case_rema_lenient_eggs_unknown_last, accepted_view_permits_eggs_when_last_forbidden_not_established, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden).
+expected_normative(rema, case_rema_lenient_fish_unknown_last, accepted_view_permits_small_fish_when_last_forbidden_not_established, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden).
+expected_normative(rema, case_stringent_utensil_boundary, utensils_remain_permitted_even_under_stringent_view, claim_yd_107_1_stringent_view_does_not_forbid_utensils).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

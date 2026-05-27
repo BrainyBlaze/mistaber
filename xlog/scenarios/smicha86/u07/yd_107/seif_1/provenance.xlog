@@ -1,0 +1,118 @@
+use corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.
+
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_expected_ref(symbol).
+private pred unexpected_ref(symbol).
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_expected_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_expected_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_expected_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_ref(ref_yd_107_1).
+
+expected_claim(claim_yd_107_1_do_not_remove_eggs_until_cool).
+expected_claim(claim_yd_107_1_cold_water_cooling_option).
+expected_claim(claim_yd_107_1_chick_left_last_without_sixty_concern).
+expected_claim(claim_yd_107_1_stringent_egg_transfer_forbidden).
+expected_claim(claim_yd_107_1_stringent_small_fish_batch_forbidden).
+expected_claim(claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden).
+expected_claim(claim_yd_107_1_stringent_view_does_not_forbid_utensils).
+
+expected_support(rule_yd_107_1_do_not_remove_eggs_until_cool, claim_yd_107_1_do_not_remove_eggs_until_cool).
+expected_support(rule_yd_107_1_cold_water_cooling_option, claim_yd_107_1_cold_water_cooling_option).
+expected_support(rule_yd_107_1_chick_left_last_without_sixty_concern, claim_yd_107_1_chick_left_last_without_sixty_concern).
+expected_support(rule_yd_107_1_stringent_egg_transfer_forbidden, claim_yd_107_1_stringent_egg_transfer_forbidden).
+expected_support(rule_yd_107_1_stringent_small_fish_batch_forbidden, claim_yd_107_1_stringent_small_fish_batch_forbidden).
+expected_support(rule_yd_107_1_rema_lenient_eggs_permitted, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden).
+expected_support(rule_yd_107_1_rema_lenient_fish_permitted, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden).
+expected_support(rule_yd_107_1_utensils_not_forbidden, claim_yd_107_1_stringent_view_does_not_forbid_utensils).
+expected_exception(claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden, claim_yd_107_1_stringent_egg_transfer_forbidden).
+expected_exception(claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden, claim_yd_107_1_stringent_small_fish_batch_forbidden).
+expected_exception(claim_yd_107_1_stringent_view_does_not_forbid_utensils, claim_yd_107_1_stringent_egg_transfer_forbidden).
+expected_conflict(claim_yd_107_1_stringent_egg_transfer_forbidden, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden, rema_accepts_no_presumption_against_stringent_last_forbidden_concern).
+expected_conflict(claim_yd_107_1_stringent_small_fish_batch_forbidden, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden, rema_accepts_no_presumption_against_stringent_last_forbidden_concern).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Text).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_107_1, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+unexpected_ref(Ref) :-
+  actual_ref(Ref),
+  not expected_ref(Ref).
+
+missing_expected_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+missing_expected_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+missing_expected_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected_ref(Ref).
+:- unexpected_ref(Ref).
+:- missing_expected_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_expected_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+:- missing_expected_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
