@@ -1,0 +1,43 @@
+use corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_2.
+
+item(case_cooked_has_sixty).
+legal_category(case_cooked_has_sixty, dry_in_dry_mixture).
+legal_category(case_cooked_has_sixty, same_kind_mixture).
+legal_category(case_cooked_has_sixty, prior_dry_bittul_one_in_two).
+legal_category(case_cooked_has_sixty, cooked_all_together).
+legal_category(case_cooked_has_sixty, broth_transfers_taste).
+legal_category(case_cooked_has_sixty, has_sixty_against_issur).
+
+item(case_cooked_lacks_sixty_all_together).
+legal_category(case_cooked_lacks_sixty_all_together, dry_in_dry_mixture).
+legal_category(case_cooked_lacks_sixty_all_together, same_kind_mixture).
+legal_category(case_cooked_lacks_sixty_all_together, prior_dry_bittul_one_in_two).
+legal_category(case_cooked_lacks_sixty_all_together, cooked_all_together).
+legal_category(case_cooked_lacks_sixty_all_together, broth_transfers_taste).
+legal_category(case_cooked_lacks_sixty_all_together, lacks_sixty_against_issur).
+legal_category(case_cooked_lacks_sixty_all_together, all_pieces_together_eating).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_cooked_has_sixty, cooked_dry_bittul_requires_sixty, claim_yd_109_2_cooked_dry_bittul_requires_sixty).
+expected_normative(mechaber, case_cooked_lacks_sixty_all_together, cooked_dry_bittul_requires_sixty, claim_yd_109_2_cooked_dry_bittul_requires_sixty).
+expected_normative(mechaber, case_cooked_lacks_sixty_all_together, cooked_without_sixty_forbidden_even_separate, claim_yd_109_2_cooked_without_sixty_forbidden_even_separate).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

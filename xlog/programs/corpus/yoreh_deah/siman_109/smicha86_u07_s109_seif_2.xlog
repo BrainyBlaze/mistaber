@@ -1,0 +1,137 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_109_2, "Shulchan Arukh, Yoreh De'ah 109:2").
+
+source_claim(claim_yd_109_2_cooked_dry_bittul_requires_sixty, ref_yd_109_2, "A dry-in-dry mixture that was first nullified one-in-two requires sixty against the forbidden piece if it is cooked together afterward, because cooking transfers taste through the broth.").
+source_claim(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate, ref_yd_109_2, "When that cooked dry-in-dry mixture lacks sixty against the forbidden piece, it is forbidden even if the pieces are eaten separately.").
+source_claim(claim_yd_109_2_may_increase_to_sixty_before_cooking, ref_yd_109_2, "If one intends to cook the dry-in-dry mixture and it lacks sixty, one may add permitted food before cooking to reach sixty.").
+source_claim(claim_yd_109_2_increase_to_sixty_not_mvatel_issur, ref_yd_109_2, "Adding permitted food before cooking to reach sixty is not treated as prohibited deliberate nullification of forbidden food.").
+source_claim(claim_yd_109_2_known_before_cooking_lenient_view, ref_yd_109_2, "Some lenient authorities permit the mixture when the dry nullification was known before cooking, because a nullified dry mixture does not become newly prohibited through later cooking.").
+source_claim(claim_yd_109_2_rema_loss_rely_lenient, ref_yd_109_2, "Rema permits relying on the known-before-cooking lenient view in a significant-loss context.").
+
+supports_claim(rule_yd_109_2_cooked_dry_bittul_requires_sixty, claim_yd_109_2_cooked_dry_bittul_requires_sixty).
+supports_claim(rule_yd_109_2_cooked_without_sixty_forbidden_even_separate, claim_yd_109_2_cooked_without_sixty_forbidden_even_separate).
+supports_claim(rule_yd_109_2_may_increase_to_sixty_before_cooking, claim_yd_109_2_may_increase_to_sixty_before_cooking).
+supports_claim(rule_yd_109_2_increase_to_sixty_not_mvatel_issur, claim_yd_109_2_increase_to_sixty_not_mvatel_issur).
+supports_claim(rule_yd_109_2_known_before_cooking_lenient_view, claim_yd_109_2_known_before_cooking_lenient_view).
+supports_claim(rule_yd_109_2_rema_loss_rely_lenient, claim_yd_109_2_rema_loss_rely_lenient).
+
+authority(mechaber).
+authority(yesh_mekilin).
+authority(rema).
+world(mechaber).
+world(yesh_mekilin).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_109_2_cooked_dry_bittul_requires_sixty).
+holds_in(mechaber, mechaber, claim_yd_109_2_cooked_without_sixty_forbidden_even_separate).
+holds_in(mechaber, mechaber, claim_yd_109_2_may_increase_to_sixty_before_cooking).
+holds_in(mechaber, mechaber, claim_yd_109_2_increase_to_sixty_not_mvatel_issur).
+holds_in(yesh_mekilin, yesh_mekilin, claim_yd_109_2_known_before_cooking_lenient_view).
+holds_in(rema, rema, claim_yd_109_2_rema_loss_rely_lenient).
+
+condition(claim_yd_109_2_cooked_dry_bittul_requires_sixty, dry_in_dry_mixture).
+condition(claim_yd_109_2_cooked_dry_bittul_requires_sixty, prior_dry_bittul_one_in_two).
+condition(claim_yd_109_2_cooked_dry_bittul_requires_sixty, cooked_all_together).
+condition(claim_yd_109_2_cooked_dry_bittul_requires_sixty, broth_transfers_taste).
+condition(claim_yd_109_2_cooked_dry_bittul_requires_sixty, has_sixty_against_issur).
+condition(claim_yd_109_2_cooked_dry_bittul_requires_sixty, lacks_sixty_against_issur).
+condition(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate, dry_in_dry_mixture).
+condition(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate, prior_dry_bittul_one_in_two).
+condition(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate, cooked_all_together).
+condition(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate, broth_transfers_taste).
+condition(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate, lacks_sixty_against_issur).
+condition(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate, separate_piece_eating).
+condition(claim_yd_109_2_may_increase_to_sixty_before_cooking, dry_in_dry_mixture).
+condition(claim_yd_109_2_may_increase_to_sixty_before_cooking, prior_dry_bittul_one_in_two).
+condition(claim_yd_109_2_may_increase_to_sixty_before_cooking, intends_to_cook_together).
+condition(claim_yd_109_2_may_increase_to_sixty_before_cooking, lacks_sixty_before_cooking).
+condition(claim_yd_109_2_may_increase_to_sixty_before_cooking, can_increase_to_sixty_before_cooking).
+condition(claim_yd_109_2_increase_to_sixty_not_mvatel_issur, dry_in_dry_mixture).
+condition(claim_yd_109_2_increase_to_sixty_not_mvatel_issur, prior_dry_bittul_one_in_two).
+condition(claim_yd_109_2_increase_to_sixty_not_mvatel_issur, intends_to_cook_together).
+condition(claim_yd_109_2_increase_to_sixty_not_mvatel_issur, lacks_sixty_before_cooking).
+condition(claim_yd_109_2_increase_to_sixty_not_mvatel_issur, can_increase_to_sixty_before_cooking).
+condition(claim_yd_109_2_known_before_cooking_lenient_view, dry_in_dry_mixture).
+condition(claim_yd_109_2_known_before_cooking_lenient_view, prior_dry_bittul_one_in_two).
+condition(claim_yd_109_2_known_before_cooking_lenient_view, mixture_known_before_cooking).
+condition(claim_yd_109_2_known_before_cooking_lenient_view, cooked_all_together).
+condition(claim_yd_109_2_rema_loss_rely_lenient, dry_in_dry_mixture).
+condition(claim_yd_109_2_rema_loss_rely_lenient, prior_dry_bittul_one_in_two).
+condition(claim_yd_109_2_rema_loss_rely_lenient, mixture_known_before_cooking).
+condition(claim_yd_109_2_rema_loss_rely_lenient, cooked_all_together).
+condition(claim_yd_109_2_rema_loss_rely_lenient, loss_context).
+
+exception_to(claim_yd_109_2_known_before_cooking_lenient_view, claim_yd_109_2_cooked_without_sixty_forbidden_even_separate).
+exception_to(claim_yd_109_2_rema_loss_rely_lenient, claim_yd_109_2_cooked_without_sixty_forbidden_even_separate).
+
+conflict(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate, claim_yd_109_2_known_before_cooking_lenient_view, known_before_cooking_limits_reabsorption_prohibition).
+conflict(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate, claim_yd_109_2_rema_loss_rely_lenient, loss_leniency_limits_cooked_without_sixty_prohibition).
+
+normative_outcome(mechaber, Case, cooked_dry_bittul_requires_sixty, claim_yd_109_2_cooked_dry_bittul_requires_sixty) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, prior_dry_bittul_one_in_two),
+  legal_category(Case, cooked_all_together),
+  legal_category(Case, broth_transfers_taste),
+  legal_category(Case, has_sixty_against_issur).
+
+normative_outcome(mechaber, Case, cooked_dry_bittul_requires_sixty, claim_yd_109_2_cooked_dry_bittul_requires_sixty) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, prior_dry_bittul_one_in_two),
+  legal_category(Case, cooked_all_together),
+  legal_category(Case, broth_transfers_taste),
+  legal_category(Case, lacks_sixty_against_issur).
+
+normative_outcome(mechaber, Case, cooked_without_sixty_forbidden_even_separate, claim_yd_109_2_cooked_without_sixty_forbidden_even_separate) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, prior_dry_bittul_one_in_two),
+  legal_category(Case, cooked_all_together),
+  legal_category(Case, broth_transfers_taste),
+  legal_category(Case, lacks_sixty_against_issur).
+
+normative_outcome(mechaber, Case, may_increase_to_sixty_before_cooking, claim_yd_109_2_may_increase_to_sixty_before_cooking) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, prior_dry_bittul_one_in_two),
+  legal_category(Case, intends_to_cook_together),
+  legal_category(Case, lacks_sixty_before_cooking),
+  legal_category(Case, can_increase_to_sixty_before_cooking).
+
+normative_outcome(mechaber, Case, increasing_to_sixty_not_mvatel_issur, claim_yd_109_2_increase_to_sixty_not_mvatel_issur) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, prior_dry_bittul_one_in_two),
+  legal_category(Case, intends_to_cook_together),
+  legal_category(Case, lacks_sixty_before_cooking),
+  legal_category(Case, can_increase_to_sixty_before_cooking).
+
+normative_outcome(yesh_mekilin, Case, known_before_cooking_dry_bittul_remains_permitted, claim_yd_109_2_known_before_cooking_lenient_view) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, prior_dry_bittul_one_in_two),
+  legal_category(Case, mixture_known_before_cooking),
+  legal_category(Case, cooked_all_together).
+
+normative_outcome(rema, Case, loss_may_rely_on_known_before_cooking_leniency, claim_yd_109_2_rema_loss_rely_lenient) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, prior_dry_bittul_one_in_two),
+  legal_category(Case, mixture_known_before_cooking),
+  legal_category(Case, cooked_all_together),
+  legal_category(Case, loss_context).

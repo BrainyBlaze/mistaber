@@ -1,0 +1,100 @@
+use corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_2.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_claim(claim_yd_109_2_cooked_dry_bittul_requires_sixty).
+expected_claim(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate).
+expected_claim(claim_yd_109_2_may_increase_to_sixty_before_cooking).
+expected_claim(claim_yd_109_2_increase_to_sixty_not_mvatel_issur).
+expected_claim(claim_yd_109_2_known_before_cooking_lenient_view).
+expected_claim(claim_yd_109_2_rema_loss_rely_lenient).
+
+expected_support(rule_yd_109_2_cooked_dry_bittul_requires_sixty, claim_yd_109_2_cooked_dry_bittul_requires_sixty).
+expected_support(rule_yd_109_2_cooked_without_sixty_forbidden_even_separate, claim_yd_109_2_cooked_without_sixty_forbidden_even_separate).
+expected_support(rule_yd_109_2_may_increase_to_sixty_before_cooking, claim_yd_109_2_may_increase_to_sixty_before_cooking).
+expected_support(rule_yd_109_2_increase_to_sixty_not_mvatel_issur, claim_yd_109_2_increase_to_sixty_not_mvatel_issur).
+expected_support(rule_yd_109_2_known_before_cooking_lenient_view, claim_yd_109_2_known_before_cooking_lenient_view).
+expected_support(rule_yd_109_2_rema_loss_rely_lenient, claim_yd_109_2_rema_loss_rely_lenient).
+
+expected_exception(claim_yd_109_2_known_before_cooking_lenient_view, claim_yd_109_2_cooked_without_sixty_forbidden_even_separate).
+expected_exception(claim_yd_109_2_rema_loss_rely_lenient, claim_yd_109_2_cooked_without_sixty_forbidden_even_separate).
+
+expected_conflict(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate, claim_yd_109_2_known_before_cooking_lenient_view, known_before_cooking_limits_reabsorption_prohibition).
+expected_conflict(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate, claim_yd_109_2_rema_loss_rely_lenient, loss_leniency_limits_cooked_without_sixty_prohibition).
+
+expected_condition(claim_yd_109_2_cooked_dry_bittul_requires_sixty, dry_in_dry_mixture).
+expected_condition(claim_yd_109_2_cooked_dry_bittul_requires_sixty, prior_dry_bittul_one_in_two).
+expected_condition(claim_yd_109_2_cooked_dry_bittul_requires_sixty, cooked_all_together).
+expected_condition(claim_yd_109_2_cooked_dry_bittul_requires_sixty, broth_transfers_taste).
+expected_condition(claim_yd_109_2_cooked_dry_bittul_requires_sixty, has_sixty_against_issur).
+expected_condition(claim_yd_109_2_cooked_dry_bittul_requires_sixty, lacks_sixty_against_issur).
+expected_condition(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate, lacks_sixty_against_issur).
+expected_condition(claim_yd_109_2_cooked_without_sixty_forbidden_even_separate, separate_piece_eating).
+expected_condition(claim_yd_109_2_may_increase_to_sixty_before_cooking, intends_to_cook_together).
+expected_condition(claim_yd_109_2_may_increase_to_sixty_before_cooking, lacks_sixty_before_cooking).
+expected_condition(claim_yd_109_2_may_increase_to_sixty_before_cooking, can_increase_to_sixty_before_cooking).
+expected_condition(claim_yd_109_2_increase_to_sixty_not_mvatel_issur, can_increase_to_sixty_before_cooking).
+expected_condition(claim_yd_109_2_known_before_cooking_lenient_view, mixture_known_before_cooking).
+expected_condition(claim_yd_109_2_rema_loss_rely_lenient, loss_context).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_109_2, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(ref_yd_109_2, Display).
+?- source_claim(Claim, ref_yd_109_2, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
+?- condition(Claim, Condition).

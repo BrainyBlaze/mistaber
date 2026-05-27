@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_2.
+
+item(case_not_cooked_after_bittul).
+legal_category(case_not_cooked_after_bittul, dry_in_dry_mixture).
+legal_category(case_not_cooked_after_bittul, same_kind_mixture).
+legal_category(case_not_cooked_after_bittul, prior_dry_bittul_one_in_two).
+legal_category(case_not_cooked_after_bittul, lacks_sixty_against_issur).
+legal_category(case_not_cooked_after_bittul, separate_piece_eating).
+
+item(case_cooked_without_prior_bittul).
+legal_category(case_cooked_without_prior_bittul, dry_in_dry_mixture).
+legal_category(case_cooked_without_prior_bittul, same_kind_mixture).
+legal_category(case_cooked_without_prior_bittul, cooked_all_together).
+legal_category(case_cooked_without_prior_bittul, broth_transfers_taste).
+legal_category(case_cooked_without_prior_bittul, lacks_sixty_against_issur).
+
+item(case_intends_cook_no_increase).
+legal_category(case_intends_cook_no_increase, dry_in_dry_mixture).
+legal_category(case_intends_cook_no_increase, same_kind_mixture).
+legal_category(case_intends_cook_no_increase, prior_dry_bittul_one_in_two).
+legal_category(case_intends_cook_no_increase, intends_to_cook_together).
+legal_category(case_intends_cook_no_increase, lacks_sixty_before_cooking).
+
+item(case_wet_mixture_cooked).
+legal_category(case_wet_mixture_cooked, wet_mixture).
+legal_category(case_wet_mixture_cooked, same_kind_mixture).
+legal_category(case_wet_mixture_cooked, prior_dry_bittul_one_in_two).
+legal_category(case_wet_mixture_cooked, cooked_all_together).
+legal_category(case_wet_mixture_cooked, lacks_sixty_against_issur).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

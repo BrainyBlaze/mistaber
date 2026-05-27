@@ -1,0 +1,49 @@
+slice_id: smicha86_u07_s109_seif_2
+generated_at: '2026-05-27T23:10:51Z'
+source_refs:
+  - ref_id: ref_yd_109_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 109:2"
+    evidence:
+      - xlog/evidence/smicha86/u07/yd_109/seif_2/sources/seif-text.json
+      - xlog/evidence/smicha86/u07/yd_109/seif_2/sources/seif-translations.json
+claims:
+  - id: claim_yd_109_2_cooked_dry_bittul_requires_sixty
+    source_ref: ref_yd_109_2
+    source_span: "Dry-in-dry that was nullified one-in-two requires sixty if all pieces are cooked together, because liquid transfers taste into the pieces."
+    summary: "Previously nullified dry-in-dry pieces cooked together require sixty against the forbidden piece."
+    role: cooked_dry_bittul_sixty_requirement
+    needs_domain_escalation: false
+  - id: claim_yd_109_2_cooked_without_sixty_forbidden_even_separate
+    source_ref: ref_yd_109_2
+    source_span: "If the nullified dry-in-dry mixture was cooked all together and lacks sixty, it is forbidden even to eat each piece separately."
+    summary: "Cooking all pieces together without sixty forbids the mixture even for separate eating."
+    role: cooked_without_sixty_forbidden
+    needs_domain_escalation: false
+  - id: claim_yd_109_2_may_increase_to_sixty_before_cooking
+    source_ref: ref_yd_109_2
+    source_span: "If one wants to cook them together and there is not sixty, one may add enough permitted food to reach sixty and then cook them."
+    summary: "Before cooking, one may add permitted food to bring the mixture up to sixty."
+    role: pre_cooking_sixty_increase_permission
+    needs_domain_escalation: false
+  - id: claim_yd_109_2_increase_to_sixty_not_mvatel_issur
+    source_ref: ref_yd_109_2
+    source_span: "This addition is not considered prohibited nullification of forbidden matter."
+    summary: "Adding to sixty before cooking is not treated as forbidden deliberate nullification."
+    role: not_mvatel_issur
+    needs_domain_escalation: false
+  - id: claim_yd_109_2_known_before_cooking_lenient_view
+    source_ref: ref_yd_109_2
+    source_span: "Some say that if the mixture was known before the pieces were cooked together, everything remains permitted because what was nullified dry does not become newly forbidden."
+    summary: "A lenient view permits the cooked mixture when the dry mixture was known before cooking."
+    role: known_before_cooking_lenient_view
+    needs_domain_escalation: false
+  - id: claim_yd_109_2_rema_loss_rely_lenient
+    source_ref: ref_yd_109_2
+    source_span: "Rema says that in a loss case one may rely on the lenient view and permit."
+    summary: "Rema permits relying on the known-before-cooking leniency in a loss case."
+    role: loss_leniency
+    needs_domain_escalation: false
+domain_notes:
+  - "Previously nullified dry-in-dry status, cooking, sixty threshold, taste transfer, and loss context are represented as legal_category/2 atoms on scenario cases."
+  - "Mechaber, yesh_mekilin, and Rema voices are represented with authority/1, world/1, and holds_in/3, reusing existing source-voice style."
+  - "The known-before-cooking leniency limits the Mechaber cooked-without-sixty prohibition and is represented with exception_to/2 and conflict/3 for review traceability."
