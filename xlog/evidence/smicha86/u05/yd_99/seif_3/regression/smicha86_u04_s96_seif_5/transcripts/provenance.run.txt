@@ -1,0 +1,28 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_96/seif_5/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------------------------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------+
+| c0                                                                           | c1          | c2                                                                                                                 |
++------------------------------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------+
+| claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping | ref_yd_96_5 | Squash cut with a meat knife may be eaten with dairy after scraping the cut surface.                               |
+| claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing                  | ref_yd_96_5 | Turnip cut with a meat knife may be eaten with dairy after rinsing only.                                           |
+| claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing                | ref_yd_96_5 | A radish cut after a turnip may be eaten with dairy after rinsing, because turnip taste nullifies the knife taste. |
+| claim_yd_96_5_rema_turnip_only_not_other_foods                               | ref_yd_96_5 | Rema limits the taste-nullification role to turnip, not vegetables, bread, or other foods.                         |
+| claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut   | ref_yd_96_5 | Rema permits only one radish cut after turnip unless turnip is cut between each radish cut.                        |
++------------------------------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++-----------------------------------------------------------------------------+------------------------------------------------------------------------------+
+| c0                                                                          | c1                                                                           |
++-----------------------------------------------------------------------------+------------------------------------------------------------------------------+
+| rule_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping | claim_yd_96_5_squash_cut_with_meat_knife_permitted_with_dairy_after_scraping |
+| rule_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing                  | claim_yd_96_5_turnip_cut_with_meat_knife_needs_only_rinsing                  |
+| rule_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing                | claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing                |
+| rule_yd_96_5_rema_turnip_only_not_other_foods                               | claim_yd_96_5_rema_turnip_only_not_other_foods                               |
+| rule_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut   | claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut   |
++-----------------------------------------------------------------------------+------------------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":2725,"strata":[{"stratum":0,"rules":59,"recursive":false,"iterations":1,"duration_ms":2523,"ops":[{"op":"scan","calls":86,"duration_ms":15},{"op":"project","calls":8,"duration_ms":0},{"op":"join","calls":27,"duration_ms":0},{"op":"union","calls":59,"duration_ms":2501},{"op":"filter","calls":35,"duration_ms":2}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":202,"ops":[{"op":"diff","calls":3,"duration_ms":194},{"op":"project","calls":6,"duration_ms":2},{"op":"join","calls":3,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":3},{"op":"union","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":10}
+Symbols: 43 interned (3060 bytes)

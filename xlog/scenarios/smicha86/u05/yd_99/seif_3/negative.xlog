@@ -1,0 +1,29 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_3.
+
+item(case_meat_milk_absorbed_piece_excluded).
+legal_category(case_meat_milk_absorbed_piece_excluded, meat_with_milk_context).
+legal_category(case_meat_milk_absorbed_piece_excluded, absorbed_issur_piece).
+legal_category(case_meat_milk_absorbed_piece_excluded, nullification_count_case).
+legal_category(case_meat_milk_absorbed_piece_excluded, accepted_custom).
+legal_category(case_meat_milk_absorbed_piece_excluded, chaticha_naasis_neveilah_all_issurim).
+
+item(case_other_issur_without_absorbed_piece).
+legal_category(case_other_issur_without_absorbed_piece, ordinary_prohibition_context).
+legal_category(case_other_issur_without_absorbed_piece, nullification_count_case).
+
+item(case_absorbed_piece_without_nullification_count).
+legal_category(case_absorbed_piece_without_nullification_count, ordinary_prohibition_context).
+legal_category(case_absorbed_piece_without_nullification_count, absorbed_issur_piece).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

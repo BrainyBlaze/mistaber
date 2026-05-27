@@ -1,0 +1,50 @@
+slice_id: smicha86_u05_s99_seif_3
+generated_at: '2026-05-27T00:08:45Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_3/positive.xlog
+    purpose: "Other-prohibition absorbed-piece counting yields Mechaber's joins-heter result and Rema's accepted custom does-not-join result."
+    source_claims:
+      - claim_yd_99_3_mechaber_absorbed_piece_joins_heter
+      - claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
+    expected_outputs:
+      - "normative_outcome(mechaber, case_absorbed_piece_other_issur_with_rema_custom, absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter)"
+      - "normative_outcome(rema, case_absorbed_piece_other_issur_with_rema_custom, absorbed_piece_does_not_join_heter_due_cnan, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_3/negative.xlog
+    purpose: "Meat-with-milk context, missing absorbed piece, or missing nullification-count context prevents this seif's outcomes."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_3/boundary.xlog
+    purpose: "Mechaber's other-prohibition rule can stand without the Rema custom marker, while the custom marker adds Rema's opposing outcome."
+    source_claims:
+      - claim_yd_99_3_mechaber_absorbed_piece_joins_heter
+      - claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
+    expected_outputs:
+      - "normative_outcome(mechaber, case_mechaber_other_issur_without_rema_custom, absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter)"
+      - "normative_outcome(mechaber, case_rema_other_issur_with_custom, absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter)"
+      - "normative_outcome(rema, case_rema_other_issur_with_custom, absorbed_piece_does_not_join_heter_due_cnan, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_3/conflict.xlog
+    purpose: "The source contains a Mechaber/Rema authority dispute over whether the absorbed piece joins the permitted side."
+    source_claims:
+      - claim_yd_99_3_mechaber_absorbed_piece_joins_heter
+      - claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
+    expected_outputs:
+      - "normative_outcome(mechaber, case_absorbed_piece_authority_dispute, absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter)"
+      - "normative_outcome(rema, case_absorbed_piece_authority_dispute, absorbed_piece_does_not_join_heter_due_cnan, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan)"
+      - "conflict(claim_yd_99_3_mechaber_absorbed_piece_joins_heter, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, absorbed_piece_nullification_authority_dispute)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_3/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_99_3_mechaber_absorbed_piece_joins_heter
+      - claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_99_3, _)"
+      - "supports_claim(<rule>, <claim>)"

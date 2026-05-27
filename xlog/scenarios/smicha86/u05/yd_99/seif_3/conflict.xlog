@@ -1,0 +1,52 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_3.
+
+item(case_absorbed_piece_authority_dispute).
+legal_category(case_absorbed_piece_authority_dispute, ordinary_prohibition_context).
+legal_category(case_absorbed_piece_authority_dispute, absorbed_issur_piece).
+legal_category(case_absorbed_piece_authority_dispute, nullification_count_case).
+legal_category(case_absorbed_piece_authority_dispute, accepted_custom).
+legal_category(case_absorbed_piece_authority_dispute, chaticha_naasis_neveilah_all_issurim).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_absorbed_piece_authority_dispute, absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter).
+expected_normative(rema, case_absorbed_piece_authority_dispute, absorbed_piece_does_not_join_heter_due_cnan, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+expected_conflict(claim_yd_99_3_mechaber_absorbed_piece_joins_heter, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan, absorbed_piece_nullification_authority_dispute).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

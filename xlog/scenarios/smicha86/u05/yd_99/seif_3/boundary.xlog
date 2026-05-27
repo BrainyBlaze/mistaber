@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_3.
+
+item(case_mechaber_other_issur_without_rema_custom).
+legal_category(case_mechaber_other_issur_without_rema_custom, ordinary_prohibition_context).
+legal_category(case_mechaber_other_issur_without_rema_custom, absorbed_issur_piece).
+legal_category(case_mechaber_other_issur_without_rema_custom, nullification_count_case).
+
+item(case_rema_other_issur_with_custom).
+legal_category(case_rema_other_issur_with_custom, ordinary_prohibition_context).
+legal_category(case_rema_other_issur_with_custom, absorbed_issur_piece).
+legal_category(case_rema_other_issur_with_custom, nullification_count_case).
+legal_category(case_rema_other_issur_with_custom, accepted_custom).
+legal_category(case_rema_other_issur_with_custom, chaticha_naasis_neveilah_all_issurim).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_mechaber_other_issur_without_rema_custom, absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter).
+expected_normative(mechaber, case_rema_other_issur_with_custom, absorbed_piece_joins_heter_to_nullify_issur, claim_yd_99_3_mechaber_absorbed_piece_joins_heter).
+expected_normative(rema, case_rema_other_issur_with_custom, absorbed_piece_does_not_join_heter_due_cnan, claim_yd_99_3_rema_absorbed_piece_does_not_join_due_cnan).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

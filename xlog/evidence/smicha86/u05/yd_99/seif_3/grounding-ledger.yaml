@@ -1,0 +1,159 @@
+slice_id: smicha86_u05_s99_seif_3
+generated_at: '2026-05-27T00:08:45Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_2.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_1.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_7.xlog
+  rule_subgraph:
+    - xlog/evidence/smicha86/u05/yd_99/seif_2/explain/*.json
+    - xlog/evidence/smicha86/u05/yd_99/seif_1/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_1/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_7/explain/*.json
+  explanations:
+    - xlog/evidence/smicha86/u05/yd_99/seif_2/explain/*.json
+    - xlog/evidence/smicha86/u05/yd_99/seif_1/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_1/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_7/explain/*.json
+predicate_decisions:
+  - intent_id: intent_source_provenance
+    intent: "Identify the Sefaria source reference, normalized source claims, and rule support for YD 99:3."
+    proposed_name: source_provenance
+    proposed_arity: mixed
+    selected_canonical: source_ref, source_claim, supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 1.0
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_3.xlog
+      - xlog/scenarios/smicha86/u05/yd_99/seif_3/provenance.xlog
+    review_required: false
+  - intent_id: intent_authority_world
+    intent: "Represent Mechaber's rule and Rema's custom as separate authority worlds for the same absorbed-piece counting fact pattern."
+    proposed_name: authority_context
+    proposed_arity: mixed
+    selected_canonical: authority, world, holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.94
+    runner_up_delta: 0.17
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_3.xlog
+    review_required: false
+  - intent_id: intent_case_classification
+    intent: "Classify non-meat-and-milk prohibition contexts, absorbed-issur pieces, nullification counting cases, accepted custom, and chaticha naasis neveilah markers."
+    proposed_name: case_category
+    proposed_arity: 2
+    selected_canonical: legal_category
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.95
+    runner_up_delta: 0.12
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_3.xlog
+      - xlog/scenarios/smicha86/u05/yd_99/seif_3/*.xlog
+    review_required: false
+  - intent_id: intent_conditions
+    intent: "Record the other-prohibition exclusion from meat with milk and Rema's accepted-custom CNaN condition."
+    proposed_name: rule_condition
+    proposed_arity: 2
+    selected_canonical: condition
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.92
+    runner_up_delta: 0.13
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_3.xlog
+    review_required: false
+  - intent_id: intent_exception
+    intent: "Record Rema's custom as an exception to Mechaber's absorbed-piece counting rule."
+    proposed_name: overrides_claim
+    proposed_arity: 2
+    selected_canonical: exception_to
+    selected_arity: 2
+    decision: auto_reuse
+    score: 0.91
+    runner_up_delta: 0.1
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_3.xlog
+    review_required: false
+  - intent_id: intent_normative_outcome
+    intent: "Emit Mechaber's absorbed-piece joins-heter outcome and Rema's does-not-join-due-CNaN outcome."
+    proposed_name: legal_result
+    proposed_arity: 4
+    selected_canonical: normative_outcome
+    selected_arity: 4
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_3.xlog
+      - xlog/scenarios/smicha86/u05/yd_99/seif_3/*.xlog
+    review_required: false
+  - intent_id: intent_authority_conflict
+    intent: "Record the Mechaber/Rema disagreement over counting an absorbed-issur piece with the permitted side."
+    proposed_name: dispute_marker
+    proposed_arity: 3
+    selected_canonical: conflict
+    selected_arity: 3
+    decision: auto_reuse
+    score: 0.93
+    runner_up_delta: 0.13
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_3.xlog
+      - xlog/scenarios/smicha86/u05/yd_99/seif_3/conflict.xlog
+    review_required: false
+new_public_predicate_proposals: []
+private_helpers:
+  - name: expected_normative
+    arity: 4
+    scope: scenario_local
+  - name: actual_normative
+    arity: 4
+    scope: scenario_local
+  - name: missing_expected
+    arity: 4
+    scope: scenario_local
+  - name: unexpected_normative
+    arity: 4
+    scope: scenario_local
+  - name: expected_conflict
+    arity: 3
+    scope: scenario_local
+  - name: actual_conflict
+    arity: 3
+    scope: scenario_local
+  - name: missing_conflict
+    arity: 3
+    scope: scenario_local
+  - name: unexpected_conflict
+    arity: 3
+    scope: scenario_local
+  - name: expected_claim
+    arity: 1
+    scope: scenario_local
+  - name: actual_claim
+    arity: 1
+    scope: scenario_local
+  - name: expected_support
+    arity: 2
+    scope: scenario_local
+  - name: actual_support
+    arity: 2
+    scope: scenario_local
+notes:
+  - "No public predicate was introduced; absorbed-piece counting, meat-with-milk exclusion, accepted custom, and CNaN are represented as legal_category and normative_outcome symbols."
+  - "The source contains an authority divergence between Mechaber and Rema; conflict records that semantic disagreement."
