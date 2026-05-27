@@ -1,0 +1,48 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_1.
+
+item(case_authority_divergence).
+legal_category(case_authority_divergence, forbidden_food).
+legal_category(case_authority_divergence, self_enhancing_taste).
+legal_category(case_authority_divergence, worsens_this_mixture).
+legal_category(case_authority_divergence, important_item).
+legal_category(case_authority_divergence, beriah_candidate).
+legal_category(case_authority_divergence, not_self_pagum).
+legal_category(case_authority_divergence, mixed_with_thousand_heter).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_authority_divergence, mixture_permitted_when_this_mixture_worsened, claim_yd_103_1_mixture_worsening_permits_even_self_enhancing).
+expected_normative(rema, case_authority_divergence, important_item_not_nullified_even_thousand, claim_yd_103_1_rema_important_item_not_nullified).
+expected_normative(rema, case_authority_divergence, mixture_prohibited_due_important_item_not_pagum_itself, claim_yd_103_1_rema_important_item_not_nullified).
+expected_conflict(claim_yd_103_1_mixture_worsening_permits_even_self_enhancing, claim_yd_103_1_rema_important_item_not_nullified, important_item_not_self_pagum_worsens_mixture).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not actual_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Topic).

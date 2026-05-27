@@ -1,0 +1,29 @@
+$ xlog run xlog/scenarios/smicha86/u06/yd_101/seif_4/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------------------------------------------------------+--------------+--------------------------------------------------------------------------+
+| c0                                                           | c1           | c2                                                                       |
++--------------------------------------------------------------+--------------+--------------------------------------------------------------------------+
+| claim_yd_101_4_small_intestine_fat_not_presentable           | ref_yd_101_4 | Mechaber treats small-intestine fat as lacking presentable-piece status. |
+| claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified | ref_yd_101_4 | Rema treats goose-fat skin as presentable and therefore not nullified.   |
++--------------------------------------------------------------+--------------+--------------------------------------------------------------------------+
+__xlog_query_1
++---------------------------------------------------+--------------------------------------------------------------+
+| c0                                                | c1                                                           |
++---------------------------------------------------+--------------------------------------------------------------+
+| rule_yd_101_4_small_intestine_fat_not_presentable | claim_yd_101_4_small_intestine_fat_not_presentable           |
+| rule_yd_101_4_rema_goose_fat_skin_not_nullified   | claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified |
+| exception_yd_101_4_goose_fat_skin_presentability  | claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified |
++---------------------------------------------------+--------------------------------------------------------------+
+__xlog_query_2
++--------------------------------------------------------------+----------------------------------------------------+
+| c0                                                           | c1                                                 |
++--------------------------------------------------------------+----------------------------------------------------+
+| claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified | claim_yd_101_4_small_intestine_fat_not_presentable |
++--------------------------------------------------------------+----------------------------------------------------+
+
+[stderr]
+{"total_ms":525,"strata":[{"stratum":0,"rules":32,"recursive":false,"iterations":1,"duration_ms":497,"ops":[{"op":"project","calls":3,"duration_ms":0},{"op":"union","calls":32,"duration_ms":493},{"op":"scan","calls":32,"duration_ms":3},{"op":"filter","calls":3,"duration_ms":0}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":27,"ops":[{"op":"project","calls":6,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":0},{"op":"join","calls":3,"duration_ms":0},{"op":"diff","calls":3,"duration_ms":26},{"op":"union","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":7}
+Symbols: 18 interned (1132 bytes)

@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_1.
+
+item(case_intrinsic_pagum).
+legal_category(case_intrinsic_pagum, forbidden_food).
+legal_category(case_intrinsic_pagum, pagum_taste).
+
+item(case_only_mixture_worsened).
+legal_category(case_only_mixture_worsened, forbidden_food).
+legal_category(case_only_mixture_worsened, self_enhancing_taste).
+legal_category(case_only_mixture_worsened, worsens_this_mixture).
+
+item(case_important_but_self_pagum).
+legal_category(case_important_but_self_pagum, forbidden_food).
+legal_category(case_important_but_self_pagum, important_item).
+legal_category(case_important_but_self_pagum, beriah_candidate).
+legal_category(case_important_but_self_pagum, pagum_taste).
+legal_category(case_important_but_self_pagum, worsens_this_mixture).
+legal_category(case_important_but_self_pagum, mixed_with_thousand_heter).
+
+item(case_important_not_self_pagum).
+legal_category(case_important_not_self_pagum, forbidden_food).
+legal_category(case_important_not_self_pagum, important_item).
+legal_category(case_important_not_self_pagum, beriah_candidate).
+legal_category(case_important_not_self_pagum, not_self_pagum).
+legal_category(case_important_not_self_pagum, worsens_this_mixture).
+legal_category(case_important_not_self_pagum, mixed_with_thousand_heter).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_intrinsic_pagum, mixture_permitted_due_pagum_taste, claim_yd_103_1_pagum_taste_does_not_forbid).
+expected_normative(mechaber, case_only_mixture_worsened, mixture_permitted_when_this_mixture_worsened, claim_yd_103_1_mixture_worsening_permits_even_self_enhancing).
+expected_normative(mechaber, case_important_but_self_pagum, mixture_permitted_due_pagum_taste, claim_yd_103_1_pagum_taste_does_not_forbid).
+expected_normative(rema, case_important_not_self_pagum, important_item_not_nullified_even_thousand, claim_yd_103_1_rema_important_item_not_nullified).
+expected_normative(rema, case_important_not_self_pagum, mixture_prohibited_due_important_item_not_pagum_itself, claim_yd_103_1_rema_important_item_not_nullified).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

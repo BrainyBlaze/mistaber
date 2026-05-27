@@ -1,0 +1,58 @@
+slice_id: smicha86_u06_s103_seif_1
+generated_at: '2026-05-27T09:40:00Z'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_1/positive.xlog
+    purpose: "The law applies to pagum taste, self-enhancing taste that worsens this mixture, and Rema's important-item exception."
+    source_claims:
+      - claim_yd_103_1_pagum_taste_does_not_forbid
+      - claim_yd_103_1_mixture_worsening_permits_even_self_enhancing
+      - claim_yd_103_1_rema_important_item_not_nullified
+    expected_outputs:
+      - "mechaber case_self_pagum_forbidden_food mixture_permitted_due_pagum_taste"
+      - "mechaber case_self_enhancing_worsens_mixture mixture_permitted_when_this_mixture_worsened"
+      - "rema case_important_beriah_worsens_mixture important_item_not_nullified_even_thousand"
+      - "rema case_important_beriah_worsens_mixture mixture_prohibited_due_important_item_not_pagum_itself"
+  - id: negative
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_1/negative.xlog
+    purpose: "No permission is produced for self-enhancing forbidden taste that does not worsen the mixture and no Rema exception fires for an ordinary item."
+    source_claims:
+      - claim_yd_103_1_pagum_taste_does_not_forbid
+      - claim_yd_103_1_rema_important_item_not_nullified
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_1/boundary.xlog
+    purpose: "Separates intrinsic pagum taste, mixture-only worsening, and the important-item not-self-pagum boundary."
+    source_claims:
+      - claim_yd_103_1_pagum_taste_does_not_forbid
+      - claim_yd_103_1_mixture_worsening_permits_even_self_enhancing
+      - claim_yd_103_1_rema_important_item_not_nullified
+    expected_outputs:
+      - "mechaber case_intrinsic_pagum mixture_permitted_due_pagum_taste"
+      - "mechaber case_only_mixture_worsened mixture_permitted_when_this_mixture_worsened"
+      - "mechaber case_important_but_self_pagum mixture_permitted_due_pagum_taste"
+      - "rema case_important_not_self_pagum important_item_not_nullified_even_thousand"
+      - "rema case_important_not_self_pagum mixture_prohibited_due_important_item_not_pagum_itself"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_1/conflict.xlog
+    purpose: "Records Mechaber's general mixture-worsening permission alongside Rema's important-item limitation."
+    source_claims:
+      - claim_yd_103_1_mixture_worsening_permits_even_self_enhancing
+      - claim_yd_103_1_rema_important_item_not_nullified
+    expected_outputs:
+      - "mechaber case_authority_divergence mixture_permitted_when_this_mixture_worsened"
+      - "rema case_authority_divergence important_item_not_nullified_even_thousand"
+      - "rema case_authority_divergence mixture_prohibited_due_important_item_not_pagum_itself"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_1/provenance.xlog
+    purpose: "Claims, supports, exception, and conflict trace to the Sefaria-backed source reference."
+    source_claims:
+      - claim_yd_103_1_pagum_taste_does_not_forbid
+      - claim_yd_103_1_mixture_worsening_permits_even_self_enhancing
+      - claim_yd_103_1_rema_important_item_not_nullified
+    expected_outputs:
+      - "source_ref ref_yd_103_1"
+      - "all source_claim/supports_claim facts"
+      - "exception_to Rema important-item limitation"
+      - "conflict important-item boundary"
