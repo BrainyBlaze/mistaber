@@ -1,0 +1,50 @@
+use corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_3.
+
+item(case_vinegar_majority_dissolved).
+legal_category(case_vinegar_majority_dissolved, repulsive_creature).
+legal_category(case_vinegar_majority_dissolved, dissolved_in_cooked_food).
+legal_category(case_vinegar_majority_dissolved, heter_majority_over_repulsive_substance).
+legal_category(case_vinegar_majority_dissolved, beer_or_vinegar).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_vinegar_majority_dissolved, repulsive_creature_mixture_permitted_when_majority_heter, claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority).
+expected_normative(rema, case_vinegar_majority_dissolved, vinegar_or_beer_requires_mouse_case_caution_for_repulsive_creature, claim_yd_104_3_rema_vinegar_beer_caution_like_mouse).
+expected_conflict(claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority, claim_yd_104_3_rema_vinegar_beer_caution_like_mouse, vinegar_beer_caution_limits_general_repulsive_mixture_permission).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

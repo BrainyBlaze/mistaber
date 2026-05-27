@@ -1,0 +1,158 @@
+slice_id: smicha86_u07_s104_seif_3
+generated_at: '2026-05-27T15:02:40Z'
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, extracted legal claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_3.xlog
+      - xlog/scenarios/smicha86/u07/yd_104/seif_3/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_104_2, \"Shulchan Arukh, Yoreh De'ah 104:2\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_2.xlog
+        score: 0.99
+        reason: "Same siman source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u07/yd_104/seif_2/explain/provenance.json
+        score: 0.97
+        reason: "Same source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: authority_context
+    intent: "Represent Mechaber baseline rules and Rema gloss limitations as ordinary authority worlds."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_3.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    top_k_atoms:
+      - atom: "holds_in(rema, rema, claim_yd_104_2_great_loss_lenient_fat_opinions)."
+        file: xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_2.xlog
+        score: 0.98
+        reason: "Same Rema-world gloss support shape."
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u07/yd_104/seif_2/explain/conflict.json
+        score: 0.96
+        reason: "Same authority-to-claim support neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: repulsive_creature_conditions_and_outcomes
+    intent: "Represent repulsive-creature majority permission, possible filtering requirement, vinegar/beer caution, and the Rema scope-limit tension."
+    proposed_name: "case_condition/permitted/required/caution/scope_limit"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - conflict
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_3.xlog
+      - xlog/scenarios/smicha86/u07/yd_104/seif_3/positive.xlog
+      - xlog/scenarios/smicha86/u07/yd_104/seif_3/negative.xlog
+      - xlog/scenarios/smicha86/u07/yd_104/seif_3/boundary.xlog
+      - xlog/scenarios/smicha86/u07/yd_104/seif_3/conflict.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.96
+        reason: "Catalog predicate for permission, requirement, and caution conclusions."
+      - name: legal_category
+        arity: 2
+        score: 0.95
+        reason: "Catalog predicate for case conditions as category atoms."
+      - name: condition
+        arity: 2
+        score: 0.94
+        reason: "Catalog predicate for source-claim condition atoms."
+      - name: conflict
+        arity: 3
+        score: 0.93
+        reason: "Catalog predicate for recording the Rema vinegar/beer scope limit against the general majority rule."
+    top_k_atoms:
+      - atom: "legal_category(Case, beer_or_vinegar)."
+        file: xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_1.xlog
+        score: 0.96
+        reason: "Same beer-or-vinegar medium category reused for the Rema caution."
+      - atom: "normative_outcome(mechaber, Case, mixture_permitted_with_sixty_against_mouse, claim_yd_104_1_hot_or_day_with_no_remnant_requires_sixty)."
+        file: xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_1.xlog
+        score: 0.91
+        reason: "Same permission-as-normative-outcome shape for mixture cases."
+      - atom: "conflict(claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty, claim_yd_104_2_great_loss_lenient_fat_opinions, great_loss_leniency_limits_strict_fat_opinion)."
+        file: xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_2.xlog
+        score: 0.90
+        reason: "Same source-level scope-limit/tension shape."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u07/yd_104/seif_1/explain/positive.json
+        score: 0.94
+        reason: "Same mixture permission rule neighborhood."
+    rejected_aliases:
+      - alias: permitted
+        reason: "Permission is represented as a normative_outcome outcome symbol, not as a new public predicate."
+      - alias: required
+        reason: "Filtering duty is represented as a normative_outcome outcome symbol, not as a new public predicate."
+      - alias: caution
+        reason: "Caution is represented as a normative_outcome outcome symbol, not as a new public predicate."
+    review_required: false
+    review_note: ""
+
+new_public_predicates: []
+review_required: false
+review_notes: []

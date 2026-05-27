@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_3.
+
+item(case_dissolved_insect_no_majority).
+legal_category(case_dissolved_insect_no_majority, repulsive_creature).
+legal_category(case_dissolved_insect_no_majority, dissolved_in_cooked_food).
+
+item(case_majority_non_repulsive).
+legal_category(case_majority_non_repulsive, dissolved_in_cooked_food).
+legal_category(case_majority_non_repulsive, heter_majority_over_repulsive_substance).
+
+item(case_unfilterable_insect_mixture).
+legal_category(case_unfilterable_insect_mixture, repulsive_creature).
+
+item(case_insect_in_other_liquid).
+legal_category(case_insect_in_other_liquid, repulsive_creature).
+legal_category(case_insect_in_other_liquid, wine_oil_or_other_liquid).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

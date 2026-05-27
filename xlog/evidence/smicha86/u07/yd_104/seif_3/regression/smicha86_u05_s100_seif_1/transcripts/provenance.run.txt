@@ -1,0 +1,28 @@
+$ xlog run xlog/scenarios/smicha86/u05/yd_100/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++----------------------------------------------------------+--------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                       | c1           | c2                                                                                                                                               |
++----------------------------------------------------------+--------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_100_1_beriah_not_nullified_even_thousand        | ref_yd_100_1 | A whole beriah that meets the seif's beriah criteria is not nullified even in a mixture of one thousand times permitted matter.                  |
+| claim_yd_100_1_beriah_requires_life_status               | ref_yd_100_1 | Beriah status requires a thing that had life; a forbidden wheat grain is excluded from beriah status.                                            |
+| claim_yd_100_1_beriah_requires_original_prohibition      | ref_yd_100_1 | Beriah status requires original prohibition from creation; a kosher bird that later became neveilah and an ox sentenced to stoning are excluded. |
+| claim_yd_100_1_beriah_requires_name_preserving_wholeness | ref_yd_100_1 | Beriah status requires a whole item whose identity-name would be lost if divided; forbidden fat is excluded.                                     |
+| claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts        | ref_yd_100_1 | Rema holds that the main gid hanasheh on the kaf of the femur, about four fingerbreadths wide, counts as a beriah when whole.                    |
++----------------------------------------------------------+--------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++---------------------------------------------------------+----------------------------------------------------------+
+| c0                                                      | c1                                                       |
++---------------------------------------------------------+----------------------------------------------------------+
+| rule_yd_100_1_beriah_not_nullified_even_thousand        | claim_yd_100_1_beriah_not_nullified_even_thousand        |
+| rule_yd_100_1_beriah_requires_life_status               | claim_yd_100_1_beriah_requires_life_status               |
+| rule_yd_100_1_beriah_requires_original_prohibition      | claim_yd_100_1_beriah_requires_original_prohibition      |
+| rule_yd_100_1_beriah_requires_name_preserving_wholeness | claim_yd_100_1_beriah_requires_name_preserving_wholeness |
+| rule_yd_100_1_rema_gid_hanasheh_whole_kaf_counts        | claim_yd_100_1_rema_gid_hanasheh_whole_kaf_counts        |
++---------------------------------------------------------+----------------------------------------------------------+
+
+[stderr]
+{"total_ms":2537,"strata":[{"stratum":0,"rules":55,"recursive":false,"iterations":1,"duration_ms":2414,"ops":[{"op":"union","calls":55,"duration_ms":2400},{"op":"filter","calls":17,"duration_ms":1},{"op":"scan","calls":66,"duration_ms":9},{"op":"project","calls":6,"duration_ms":0},{"op":"join","calls":11,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":122,"ops":[{"op":"scan","calls":16,"duration_ms":6},{"op":"union","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":114},{"op":"join","calls":4,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":10}
+Symbols: 36 interned (2579 bytes)

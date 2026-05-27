@@ -1,0 +1,56 @@
+slice_id: smicha86_u07_s104_seif_3
+generated_at: '2026-05-27T15:02:40Z'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_3/positive.xlog
+    purpose: "Majority permission, possible filtering, and Rema vinegar/beer caution fire for source-matching repulsive-creature cases."
+    source_claims:
+      - claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority
+      - claim_yd_104_3_filter_when_possible
+      - claim_yd_104_3_rema_vinegar_beer_caution_like_mouse
+    expected_outputs:
+      - "mechaber case_dissolved_insect_majority repulsive_creature_mixture_permitted_when_majority_heter"
+      - "mechaber case_filterable_insect_mixture must_check_and_filter_when_possible"
+      - "rema case_insect_in_vinegar vinegar_or_beer_requires_mouse_case_caution_for_repulsive_creature"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_3/negative.xlog
+    purpose: "Missing majority, missing repulsive-creature status, missing possible-filtering condition, and non-beer/vinegar medium do not trigger the slice outcomes."
+    source_claims:
+      - claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority
+      - claim_yd_104_3_filter_when_possible
+      - claim_yd_104_3_rema_vinegar_beer_caution_like_mouse
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_3/boundary.xlog
+    purpose: "Separates majority permission from no-majority cases, filterable from unfilterable cases, and vinegar/beer caution from general repulsive-creature mixtures."
+    source_claims:
+      - claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority
+      - claim_yd_104_3_filter_when_possible
+      - claim_yd_104_3_rema_vinegar_beer_caution_like_mouse
+    expected_outputs:
+      - "mechaber case_dissolved_insect_majority repulsive_creature_mixture_permitted_when_majority_heter"
+      - "mechaber case_filterable_insect_mixture must_check_and_filter_when_possible"
+      - "mechaber case_vinegar_majority_dissolved repulsive_creature_mixture_permitted_when_majority_heter"
+      - "rema case_vinegar_majority_dissolved vinegar_or_beer_requires_mouse_case_caution_for_repulsive_creature"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_3/conflict.xlog
+    purpose: "Records the Rema vinegar/beer caution as a source-level scope limit on the general majority-permission rule."
+    source_claims:
+      - claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority
+      - claim_yd_104_3_rema_vinegar_beer_caution_like_mouse
+    expected_outputs:
+      - "mechaber case_vinegar_majority_dissolved repulsive_creature_mixture_permitted_when_majority_heter"
+      - "rema case_vinegar_majority_dissolved vinegar_or_beer_requires_mouse_case_caution_for_repulsive_creature"
+      - "conflict claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority claim_yd_104_3_rema_vinegar_beer_caution_like_mouse vinegar_beer_caution_limits_general_repulsive_mixture_permission"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_3/provenance.xlog
+    purpose: "Claims and support facts trace to the Sefaria-backed YD 104:3 source reference."
+    source_claims:
+      - claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority
+      - claim_yd_104_3_filter_when_possible
+      - claim_yd_104_3_rema_vinegar_beer_caution_like_mouse
+    expected_outputs:
+      - "source_ref ref_yd_104_3"
+      - "all source_claim/supports_claim facts"
+      - "one vinegar/beer scope-limit conflict fact"

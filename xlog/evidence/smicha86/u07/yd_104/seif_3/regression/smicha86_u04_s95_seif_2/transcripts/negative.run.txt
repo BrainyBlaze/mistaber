@@ -1,0 +1,14 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_95/seif_2/negative.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+----------------------------------------------------------+--------------------------------------------------+--------------------------------------------------+
+| computed_0 | c0                                                       | computed_2                                       | computed_3                                       |
++------------+----------------------------------------------------------+--------------------------------------------------+--------------------------------------------------+
+| mechaber   | case_egg_cooked_in_meat_pot_with_shell_eaten_with_kutach | egg_forbidden_with_kutach_after_meat_pot_cooking | claim_yd_95_2_meat_pot_egg_forbidden_with_kutach |
++------------+----------------------------------------------------------+--------------------------------------------------+--------------------------------------------------+
+
+[stderr]
+{"total_ms":1933,"strata":[{"stratum":0,"rules":86,"recursive":false,"iterations":1,"duration_ms":1930,"ops":[{"op":"join","calls":24,"duration_ms":2},{"op":"union","calls":86,"duration_ms":1892},{"op":"filter","calls":36,"duration_ms":14},{"op":"scan","calls":110,"duration_ms":16},{"op":"project","calls":13,"duration_ms":1}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":3,"ops":[{"op":"diff","calls":2,"duration_ms":1},{"op":"scan","calls":8,"duration_ms":1},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":1}
+Symbols: 68 interned (5127 bytes)

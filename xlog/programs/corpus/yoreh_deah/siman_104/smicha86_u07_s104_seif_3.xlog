@@ -1,0 +1,62 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_104_3, "Shulchan Arukh, Yoreh De'ah 104:3").
+
+source_claim(claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority, ref_yd_104_3, "Repulsive creatures such as ants, flies, and mosquitoes that dissolved into cooked food are permitted when the permitted food is the majority over them.").
+source_claim(claim_yd_104_3_filter_when_possible, ref_yd_104_3, "When checking and filtering are possible, the mixture must be checked and filtered.").
+source_claim(claim_yd_104_3_rema_vinegar_beer_caution_like_mouse, ref_yd_104_3, "Rema requires caution for repulsive creatures in vinegar or beer like the mouse-in-beer-or-vinegar case.").
+
+supports_claim(rule_yd_104_3_repulsive_creatures_majority_permits, claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority).
+supports_claim(rule_yd_104_3_filter_when_possible, claim_yd_104_3_filter_when_possible).
+supports_claim(rule_yd_104_3_rema_vinegar_beer_like_mouse, claim_yd_104_3_rema_vinegar_beer_caution_like_mouse).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority).
+holds_in(mechaber, mechaber, claim_yd_104_3_filter_when_possible).
+holds_in(rema, rema, claim_yd_104_3_rema_vinegar_beer_caution_like_mouse).
+
+condition(claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority, repulsive_creature).
+condition(claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority, dissolved_in_cooked_food).
+condition(claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority, heter_majority_over_repulsive_substance).
+condition(claim_yd_104_3_filter_when_possible, repulsive_creature).
+condition(claim_yd_104_3_filter_when_possible, possible_to_check_and_filter).
+condition(claim_yd_104_3_rema_vinegar_beer_caution_like_mouse, repulsive_creature).
+condition(claim_yd_104_3_rema_vinegar_beer_caution_like_mouse, beer_or_vinegar).
+
+conflict(claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority, claim_yd_104_3_rema_vinegar_beer_caution_like_mouse, vinegar_beer_caution_limits_general_repulsive_mixture_permission).
+
+normative_outcome(mechaber, Case, repulsive_creature_mixture_permitted_when_majority_heter, claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority) :-
+  legal_category(Case, repulsive_creature),
+  legal_category(Case, dissolved_in_cooked_food),
+  legal_category(Case, heter_majority_over_repulsive_substance).
+
+normative_outcome(mechaber, Case, must_check_and_filter_when_possible, claim_yd_104_3_filter_when_possible) :-
+  legal_category(Case, repulsive_creature),
+  legal_category(Case, possible_to_check_and_filter).
+
+normative_outcome(rema, Case, vinegar_or_beer_requires_mouse_case_caution_for_repulsive_creature, claim_yd_104_3_rema_vinegar_beer_caution_like_mouse) :-
+  legal_category(Case, repulsive_creature),
+  legal_category(Case, beer_or_vinegar).

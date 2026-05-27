@@ -1,0 +1,36 @@
+slice_id: smicha86_u07_s104_seif_3
+generated_at: '2026-05-27T15:02:40Z'
+
+claims:
+  - id: claim_yd_104_3_repulsive_creatures_dissolved_permitted_with_majority
+    source_ref: ref_yd_104_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:3"
+    source_span: "The seif discusses repulsive creatures such as ants, flies, and mosquitoes that people avoid because of disgust; even if mixed into cooked food and dissolved, the mixture is permitted when the permitted food is greater than them."
+    normalized_claim: "Repulsive creatures that dissolved into cooked food are permitted when the permitted food is the majority over them."
+    claim_role: baseline_rule
+    certainty: direct
+    notes: "The encoded threshold is majority, not sixty, because the source says the permitted matter is greater than the repulsive material."
+    encoded_by:
+      - rule_yd_104_3_repulsive_creatures_majority_permits
+  - id: claim_yd_104_3_filter_when_possible
+    source_ref: ref_yd_104_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:3"
+    source_span: "The seif adds that whenever it is possible to inspect and pass the mixture through a strainer, one inspects and strains."
+    normalized_claim: "When checking and filtering are possible, the mixture must be checked and filtered."
+    claim_role: procedural_requirement
+    certainty: direct
+    notes: "The requirement is encoded separately from the majority permission so scenarios can distinguish permission from the filtering duty."
+    encoded_by:
+      - rule_yd_104_3_filter_when_possible
+  - id: claim_yd_104_3_rema_vinegar_beer_caution_like_mouse
+    source_ref: ref_yd_104_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:3"
+    source_span: "The gloss says that in vinegar and beer one should be concerned as in the mouse case."
+    normalized_claim: "Rema requires caution for repulsive creatures in vinegar or beer like the mouse-in-beer-or-vinegar case."
+    claim_role: rema_scope_limit
+    certainty: direct
+    notes: "Encoded as a Rema-world caution and a scope-limit tension with the general majority-permission rule."
+    encoded_by:
+      - rule_yd_104_3_rema_vinegar_beer_like_mouse
+
+open_questions: []
