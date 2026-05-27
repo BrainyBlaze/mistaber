@@ -1,0 +1,59 @@
+use corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_1.
+
+item(case_unfilterable_sheretz_thick_food).
+legal_category(case_unfilterable_sheretz_thick_food, house_mouse).
+legal_category(case_unfilterable_sheretz_thick_food, sheretz).
+legal_category(case_unfilterable_sheretz_thick_food, beer_or_vinegar).
+legal_category(case_unfilterable_sheretz_thick_food, cut_small_pieces).
+legal_category(case_unfilterable_sheretz_thick_food, unfilterable).
+legal_category(case_unfilterable_sheretz_thick_food, thick_food_mixture).
+
+item(case_other_issur_unfilterable).
+legal_category(case_other_issur_unfilterable, other_forbidden_item).
+legal_category(case_other_issur_unfilterable, cut_small_pieces).
+legal_category(case_other_issur_unfilterable, unfilterable).
+legal_category(case_other_issur_unfilterable, cannot_remove_substance).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_unfilterable_sheretz_thick_food, house_mouse_taste_status_uncertain_in_beer_or_vinegar, claim_yd_104_1_house_mouse_doubt_beer_vinegar_taste).
+expected_normative(mechaber, case_unfilterable_sheretz_thick_food, all_forbidden_due_unfilterable_sheretz_substance, claim_yd_104_1_unfilterable_fragments_forbid_all).
+expected_normative(rema, case_other_issur_unfilterable, other_issurim_not_subject_to_sheretz_unfilterable_concern, claim_yd_104_1_rema_sheretz_only_unfilterable_concern).
+expected_conflict(claim_yd_104_1_unfilterable_fragments_forbid_all, claim_yd_104_1_rema_sheretz_only_unfilterable_concern, sheretz_only_scope_limit).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

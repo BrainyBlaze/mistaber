@@ -1,0 +1,74 @@
+use corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_1.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_expected_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_expected_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_claim(claim_yd_104_1_field_mouse_improves_taste).
+expected_claim(claim_yd_104_1_house_mouse_doubt_beer_vinegar_taste).
+expected_claim(claim_yd_104_1_cold_whole_removed_before_day_permitted).
+expected_claim(claim_yd_104_1_hot_or_day_with_no_remnant_requires_sixty).
+expected_claim(claim_yd_104_1_unfilterable_fragments_forbid_all).
+expected_claim(claim_yd_104_1_rema_sheretz_only_unfilterable_concern).
+
+expected_support(rule_yd_104_1_field_mouse_improves_taste, claim_yd_104_1_field_mouse_improves_taste).
+expected_support(rule_yd_104_1_house_mouse_taste_uncertain, claim_yd_104_1_house_mouse_doubt_beer_vinegar_taste).
+expected_support(rule_yd_104_1_cold_whole_removed_before_day_permitted, claim_yd_104_1_cold_whole_removed_before_day_permitted).
+expected_support(rule_yd_104_1_hot_no_remnant_sixty_permits, claim_yd_104_1_hot_or_day_with_no_remnant_requires_sixty).
+expected_support(rule_yd_104_1_day_soak_no_remnant_sixty_permits, claim_yd_104_1_hot_or_day_with_no_remnant_requires_sixty).
+expected_support(rule_yd_104_1_unfilterable_sheretz_fragments_forbid_all, claim_yd_104_1_unfilterable_fragments_forbid_all).
+expected_support(rule_yd_104_1_rema_other_issurim_no_sheretz_concern, claim_yd_104_1_rema_sheretz_only_unfilterable_concern).
+expected_conflict(claim_yd_104_1_unfilterable_fragments_forbid_all, claim_yd_104_1_rema_sheretz_only_unfilterable_concern, sheretz_only_scope_limit).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_104_1, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+missing_expected_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_expected_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

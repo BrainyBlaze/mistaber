@@ -1,0 +1,67 @@
+slice_id: smicha86_u07_s104_seif_1
+generated_at: '2026-05-27T13:43:04Z'
+
+claims:
+  - id: claim_yd_104_1_field_mouse_improves_taste
+    source_ref: ref_yd_104_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:1"
+    source_span: "The seif identifies a field mouse as giving improving taste because it was served on royal tables."
+    normalized_claim: "A field mouse in this mixture context is treated as imparting improving taste."
+    claim_role: taste_status
+    certainty: direct
+    notes: "This source statement frames the taste-status contrast with a town/house mouse."
+    encoded_by:
+      - rule_yd_104_1_field_mouse_improves_taste
+  - id: claim_yd_104_1_house_mouse_doubt_beer_vinegar_taste
+    source_ref: ref_yd_104_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:1"
+    source_span: "The seif says there is doubt whether a town/house mouse improves or spoils beer and vinegar."
+    normalized_claim: "A house mouse has unresolved improving-or-spoiling taste status in beer or vinegar."
+    claim_role: taste_status
+    certainty: direct
+    notes: "The doubt drives the later beer/vinegar rules."
+    encoded_by:
+      - rule_yd_104_1_house_mouse_taste_uncertain
+  - id: claim_yd_104_1_cold_whole_removed_before_day_permitted
+    source_ref: ref_yd_104_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:1"
+    source_span: "When it fell into cold beer or vinegar, was removed whole, and did not remain for twenty-four hours, the liquid is permitted."
+    normalized_claim: "Cold beer or vinegar is permitted when the house mouse is removed whole before twenty-four hours."
+    claim_role: rule
+    certainty: direct
+    notes: "The rule is scoped to cold liquid and whole removal before the day-long soaking boundary."
+    encoded_by:
+      - rule_yd_104_1_cold_whole_removed_before_day_permitted
+  - id: claim_yd_104_1_hot_or_day_with_no_remnant_requires_sixty
+    source_ref: ref_yd_104_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:1"
+    source_span: "If the liquid was hot, or cold and the mouse remained twenty-four hours, it is permitted with sixty when the mouse was removed whole, filterable with nothing left, or dissolved with no substance left."
+    normalized_claim: "Hot contact or twenty-four-hour cold contact requires sixty against the mouse and no remaining mouse substance for permission."
+    claim_role: rule
+    certainty: direct
+    notes: "Whole removal, effective filtering, and total dissolution with no substance remaining are encoded through a shared no-substance-remains condition."
+    encoded_by:
+      - rule_yd_104_1_hot_no_remnant_sixty_permits
+      - rule_yd_104_1_day_soak_no_remnant_sixty_permits
+  - id: claim_yd_104_1_unfilterable_fragments_forbid_all
+    source_ref: ref_yd_104_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:1"
+    source_span: "If it was cut into small pieces and cannot be filtered, such as beer or vinegar mixed into thick food, everything is forbidden and nullification is unavailable."
+    normalized_claim: "Unfilterable small pieces of the forbidden creature in thick food forbid the whole mixture because one may encounter the forbidden substance without noticing."
+    claim_role: rule
+    certainty: direct
+    notes: "The rule is substance-based, not a string or transcript assertion."
+    encoded_by:
+      - rule_yd_104_1_unfilterable_sheretz_fragments_forbid_all
+  - id: claim_yd_104_1_rema_sheretz_only_unfilterable_concern
+    source_ref: ref_yd_104_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:1"
+    source_span: "Rema limits this concern to a sheretz that may remain and cannot be removed; for other forbidden items there is no such concern."
+    normalized_claim: "Rema limits the unremovable-substance concern to sheretz cases and does not apply that concern to other forbidden items."
+    claim_role: rema_scope_rule
+    certainty: direct
+    notes: "Encoded as a Rema-world scoping outcome alongside a conflict/scope-limit fact."
+    encoded_by:
+      - rule_yd_104_1_rema_other_issurim_no_sheretz_concern
+
+open_questions: []

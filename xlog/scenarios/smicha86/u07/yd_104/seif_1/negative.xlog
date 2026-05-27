@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_1.
+
+item(case_cold_whole_after_day_no_sixty).
+legal_category(case_cold_whole_after_day_no_sixty, house_mouse).
+legal_category(case_cold_whole_after_day_no_sixty, beer_or_vinegar).
+legal_category(case_cold_whole_after_day_no_sixty, cold_contact).
+legal_category(case_cold_whole_after_day_no_sixty, removed_whole).
+legal_category(case_cold_whole_after_day_no_sixty, stayed_twenty_four_hours).
+legal_category(case_cold_whole_after_day_no_sixty, no_mouse_substance_remains).
+
+item(case_cold_before_day_not_removed_whole).
+legal_category(case_cold_before_day_not_removed_whole, house_mouse).
+legal_category(case_cold_before_day_not_removed_whole, beer_or_vinegar).
+legal_category(case_cold_before_day_not_removed_whole, cold_contact).
+legal_category(case_cold_before_day_not_removed_whole, less_than_twenty_four_hours).
+
+item(case_hot_with_sixty_but_substance_remains).
+legal_category(case_hot_with_sixty_but_substance_remains, house_mouse).
+legal_category(case_hot_with_sixty_but_substance_remains, beer_or_vinegar).
+legal_category(case_hot_with_sixty_but_substance_remains, hot_contact).
+legal_category(case_hot_with_sixty_but_substance_remains, cut_small_pieces).
+legal_category(case_hot_with_sixty_but_substance_remains, has_sixty_against_mouse).
+
+item(case_other_issur_fragments_thick_food).
+legal_category(case_other_issur_fragments_thick_food, other_forbidden_item).
+legal_category(case_other_issur_fragments_thick_food, cut_small_pieces).
+legal_category(case_other_issur_fragments_thick_food, unfilterable).
+legal_category(case_other_issur_fragments_thick_food, thick_food_mixture).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_cold_whole_after_day_no_sixty, house_mouse_taste_status_uncertain_in_beer_or_vinegar, claim_yd_104_1_house_mouse_doubt_beer_vinegar_taste).
+expected_normative(mechaber, case_cold_before_day_not_removed_whole, house_mouse_taste_status_uncertain_in_beer_or_vinegar, claim_yd_104_1_house_mouse_doubt_beer_vinegar_taste).
+expected_normative(mechaber, case_hot_with_sixty_but_substance_remains, house_mouse_taste_status_uncertain_in_beer_or_vinegar, claim_yd_104_1_house_mouse_doubt_beer_vinegar_taste).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

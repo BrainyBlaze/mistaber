@@ -1,0 +1,75 @@
+slice_id: smicha86_u07_s104_seif_1
+generated_at: '2026-05-27T13:43:04Z'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_1/positive.xlog
+    purpose: "Source-matching field-mouse taste, house-mouse taste doubt, cold under-day removal, and hot/day-with-sixty permission cases fire."
+    source_claims:
+      - claim_yd_104_1_field_mouse_improves_taste
+      - claim_yd_104_1_house_mouse_doubt_beer_vinegar_taste
+      - claim_yd_104_1_cold_whole_removed_before_day_permitted
+      - claim_yd_104_1_hot_or_day_with_no_remnant_requires_sixty
+    expected_outputs:
+      - "mechaber case_field_mouse_mixture field_mouse_taste_improves"
+      - "mechaber case_house_mouse_beer house_mouse_taste_status_uncertain_in_beer_or_vinegar"
+      - "mechaber case_cold_whole_before_day house_mouse_taste_status_uncertain_in_beer_or_vinegar"
+      - "mechaber case_cold_whole_before_day mixture_permitted_when_whole_mouse_removed_before_day"
+      - "mechaber case_hot_whole_removed_with_sixty house_mouse_taste_status_uncertain_in_beer_or_vinegar"
+      - "mechaber case_hot_whole_removed_with_sixty mixture_permitted_with_sixty_against_mouse"
+      - "mechaber case_cold_day_filterable_with_sixty house_mouse_taste_status_uncertain_in_beer_or_vinegar"
+      - "mechaber case_cold_day_filterable_with_sixty mixture_permitted_with_sixty_against_mouse"
+      - "mechaber case_cold_day_dissolved_with_sixty house_mouse_taste_status_uncertain_in_beer_or_vinegar"
+      - "mechaber case_cold_day_dissolved_with_sixty mixture_permitted_with_sixty_against_mouse"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_1/negative.xlog
+    purpose: "Only house-mouse taste-status outcomes fire when source conditions omit required whole removal, under-day timing, sixty, or sheretz scope; permission/prohibition outcomes do not fire."
+    source_claims:
+      - claim_yd_104_1_cold_whole_removed_before_day_permitted
+      - claim_yd_104_1_hot_or_day_with_no_remnant_requires_sixty
+      - claim_yd_104_1_unfilterable_fragments_forbid_all
+    expected_outputs:
+      - "mechaber case_cold_whole_after_day_no_sixty house_mouse_taste_status_uncertain_in_beer_or_vinegar"
+      - "mechaber case_cold_before_day_not_removed_whole house_mouse_taste_status_uncertain_in_beer_or_vinegar"
+      - "mechaber case_hot_with_sixty_but_substance_remains house_mouse_taste_status_uncertain_in_beer_or_vinegar"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_1/boundary.xlog
+    purpose: "Separates under-day cold permission from twenty-four-hour sixty permission and separates filterable from unfilterable fragments."
+    source_claims:
+      - claim_yd_104_1_cold_whole_removed_before_day_permitted
+      - claim_yd_104_1_hot_or_day_with_no_remnant_requires_sixty
+      - claim_yd_104_1_unfilterable_fragments_forbid_all
+    expected_outputs:
+      - "mechaber case_cold_whole_before_day house_mouse_taste_status_uncertain_in_beer_or_vinegar"
+      - "mechaber case_cold_whole_before_day mixture_permitted_when_whole_mouse_removed_before_day"
+      - "mechaber case_cold_whole_after_day_with_sixty house_mouse_taste_status_uncertain_in_beer_or_vinegar"
+      - "mechaber case_cold_whole_after_day_with_sixty mixture_permitted_with_sixty_against_mouse"
+      - "mechaber case_filterable_fragments_with_sixty house_mouse_taste_status_uncertain_in_beer_or_vinegar"
+      - "mechaber case_filterable_fragments_with_sixty mixture_permitted_with_sixty_against_mouse"
+      - "mechaber case_unfilterable_fragments_thick_food house_mouse_taste_status_uncertain_in_beer_or_vinegar"
+      - "mechaber case_unfilterable_fragments_thick_food all_forbidden_due_unfilterable_sheretz_substance"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_1/conflict.xlog
+    purpose: "Records the Mechaber unfilterable-sheretz prohibition and the Rema scope limit for other issurim."
+    source_claims:
+      - claim_yd_104_1_unfilterable_fragments_forbid_all
+      - claim_yd_104_1_rema_sheretz_only_unfilterable_concern
+    expected_outputs:
+      - "mechaber case_unfilterable_sheretz_thick_food house_mouse_taste_status_uncertain_in_beer_or_vinegar"
+      - "mechaber case_unfilterable_sheretz_thick_food all_forbidden_due_unfilterable_sheretz_substance"
+      - "rema case_other_issur_unfilterable other_issurim_not_subject_to_sheretz_unfilterable_concern"
+      - "conflict claim_yd_104_1_unfilterable_fragments_forbid_all claim_yd_104_1_rema_sheretz_only_unfilterable_concern sheretz_only_scope_limit"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_1/provenance.xlog
+    purpose: "Claims and support facts trace to the Sefaria-backed YD 104:1 source reference."
+    source_claims:
+      - claim_yd_104_1_field_mouse_improves_taste
+      - claim_yd_104_1_house_mouse_doubt_beer_vinegar_taste
+      - claim_yd_104_1_cold_whole_removed_before_day_permitted
+      - claim_yd_104_1_hot_or_day_with_no_remnant_requires_sixty
+      - claim_yd_104_1_unfilterable_fragments_forbid_all
+      - claim_yd_104_1_rema_sheretz_only_unfilterable_concern
+    expected_outputs:
+      - "source_ref ref_yd_104_1"
+      - "all source_claim/supports_claim facts"
+      - "one Rema scope-limit conflict fact"
