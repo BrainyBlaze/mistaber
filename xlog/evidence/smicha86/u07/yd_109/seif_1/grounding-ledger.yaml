@@ -1,0 +1,155 @@
+slice_id: smicha86_u07_s109_seif_1
+generated_at: '2026-05-27T22:29:38Z'
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, normalized claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_1.xlog
+      - xlog/scenarios/smicha86/u07/yd_109/seif_1/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_108_7, \"Shulchan Arukh, Yoreh De'ah 108:7\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_7.xlog
+        score: 0.98
+        reason: "Adjacent source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u07/yd_108/seif_7/explain/provenance.json
+        score: 0.96
+        reason: "Same source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: authority_context
+    intent: "Represent Mechaber baseline, stricter view, and Rema lechatchila practice without creating public authority predicates."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_1.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    top_k_atoms:
+      - atom: "authority(rema)."
+        file: xlog/programs/corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_1.xlog
+        score: 0.95
+        reason: "Existing Rema authority atom."
+      - atom: "authority(yesh_osrim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_9.xlog
+        score: 0.92
+        reason: "Existing stricter-opinion authority atom."
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u07/yd_108/seif_6/explain/provenance.json
+        score: 0.93
+        reason: "Recent authority-to-claim provenance neighborhood."
+    rejected_aliases:
+      - posek_view
+      - accepted_practice
+    review_required: false
+    review_note: ""
+  - intent_id: dry_mixture_outcomes
+    intent: "Represent dry-in-dry mixture conditions, same-kind nullification limits, unlike-kind sixty requirement, and review-visible disputes."
+    proposed_name: "dry_mixture_rule/bittul_outcome/sixty_requirement"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - exception_to
+      - conflict
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_1.xlog
+      - xlog/scenarios/smicha86/u07/yd_109/seif_1/positive.xlog
+      - xlog/scenarios/smicha86/u07/yd_109/seif_1/negative.xlog
+      - xlog/scenarios/smicha86/u07/yd_109/seif_1/boundary.xlog
+      - xlog/scenarios/smicha86/u07/yd_109/seif_1/conflict.xlog
+      - xlog/scenarios/smicha86/u07/yd_109/seif_1/provenance.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.96
+        reason: "Catalog predicate for legal conclusions as outcome symbols."
+      - name: legal_category
+        arity: 2
+        score: 0.95
+        reason: "Catalog predicate for case conditions as category atoms."
+      - name: exception_to
+        arity: 2
+        score: 0.94
+        reason: "Catalog predicate for limiting source claims."
+      - name: conflict
+        arity: 3
+        score: 0.93
+        reason: "Catalog predicate for the source's explicit stricter-view tension."
+    top_k_atoms:
+      - atom: "legal_category(Case, has_sixty_against_gid_fat)."
+        file: xlog/programs/corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_2.xlog
+        score: 0.90
+        reason: "Existing sixty-threshold category shape."
+      - atom: "conflict(claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_smell_permitted, claim_yd_108_6_spice_bag_from_idolatrous_wine_jar_havdalah_forbidden, ordinary_smell_havdalah_boundary)."
+        file: xlog/programs/corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_6.xlog
+        score: 0.90
+        reason: "Recent review-visible source tension shape."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u07/yd_108/seif_7/explain/positive.json
+        score: 0.92
+        reason: "Adjacent legal outcome rule shape over legal_category atoms."
+    rejected_aliases:
+      - dry_bittul
+      - sixty_required
+      - eating_mode
+    review_required: false
+    review_note: ""

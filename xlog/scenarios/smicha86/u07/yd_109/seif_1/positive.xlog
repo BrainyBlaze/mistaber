@@ -1,0 +1,68 @@
+use corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_1.
+
+item(case_same_kind_one_in_two_separate).
+legal_category(case_same_kind_one_in_two_separate, dry_in_dry_mixture).
+legal_category(case_same_kind_one_in_two_separate, same_kind_mixture).
+legal_category(case_same_kind_one_in_two_separate, forbidden_piece_not_presentable).
+legal_category(case_same_kind_one_in_two_separate, forbidden_piece_not_recognized).
+legal_category(case_same_kind_one_in_two_separate, one_forbidden_among_two_permitted).
+legal_category(case_same_kind_one_in_two_separate, separate_piece_eating).
+
+item(case_same_kind_all_three_together).
+legal_category(case_same_kind_all_three_together, dry_in_dry_mixture).
+legal_category(case_same_kind_all_three_together, same_kind_mixture).
+legal_category(case_same_kind_all_three_together, forbidden_piece_not_presentable).
+legal_category(case_same_kind_all_three_together, forbidden_piece_not_recognized).
+legal_category(case_same_kind_all_three_together, one_forbidden_among_two_permitted).
+legal_category(case_same_kind_all_three_together, all_three_together_eating).
+
+item(case_rema_lechatchila_sequential).
+legal_category(case_rema_lechatchila_sequential, dry_in_dry_mixture).
+legal_category(case_rema_lechatchila_sequential, same_kind_mixture).
+legal_category(case_rema_lechatchila_sequential, forbidden_piece_not_presentable).
+legal_category(case_rema_lechatchila_sequential, forbidden_piece_not_recognized).
+legal_category(case_rema_lechatchila_sequential, one_forbidden_among_two_permitted).
+legal_category(case_rema_lechatchila_sequential, one_person_sequential_eating).
+legal_category(case_rema_lechatchila_sequential, lechatchila_context).
+
+item(case_extra_chumra).
+legal_category(case_extra_chumra, dry_in_dry_mixture).
+legal_category(case_extra_chumra, same_kind_mixture).
+legal_category(case_extra_chumra, forbidden_piece_not_presentable).
+legal_category(case_extra_chumra, forbidden_piece_not_recognized).
+legal_category(case_extra_chumra, one_forbidden_among_two_permitted).
+legal_category(case_extra_chumra, extra_chumra_context).
+
+item(case_unlike_kind_dry).
+legal_category(case_unlike_kind_dry, dry_in_dry_mixture).
+legal_category(case_unlike_kind_dry, unlike_kind_mixture).
+legal_category(case_unlike_kind_dry, forbidden_piece_not_presentable).
+legal_category(case_unlike_kind_dry, forbidden_piece_not_recognized).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_same_kind_one_in_two_separate, same_kind_dry_mixture_each_piece_separately_permitted, claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted).
+expected_normative(mechaber, case_same_kind_all_three_together, same_kind_dry_mixture_all_three_together_forbidden, claim_yd_109_1_same_kind_all_three_together_forbidden).
+expected_normative(yesh_osrim, case_rema_lechatchila_sequential, same_kind_dry_mixture_one_person_sequential_forbidden, claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden).
+expected_normative(rema, case_rema_lechatchila_sequential, same_kind_dry_mixture_one_person_sequential_forbidden_lechatchila, claim_yd_109_1_rema_lechatchila_sequential_stringency).
+expected_normative(rema, case_extra_chumra, optional_chumra_discard_or_give_one_piece, claim_yd_109_1_extra_chumra_discard_or_give_one_piece).
+expected_normative(rema, case_unlike_kind_dry, unlike_kind_dry_mixture_requires_sixty, claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

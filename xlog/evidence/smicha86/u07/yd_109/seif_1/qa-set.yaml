@@ -1,0 +1,29 @@
+slice_id: smicha86_u07_s109_seif_1
+generated_at: '2026-05-27T22:29:38Z'
+machine_oracle: scenario-local XLOG constraints
+expected_outputs:
+  positive:
+    - "mechaber case_same_kind_one_in_two_separate same_kind_dry_mixture_each_piece_separately_permitted claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted"
+    - "mechaber case_same_kind_all_three_together same_kind_dry_mixture_all_three_together_forbidden claim_yd_109_1_same_kind_all_three_together_forbidden"
+    - "yesh_osrim case_rema_lechatchila_sequential same_kind_dry_mixture_one_person_sequential_forbidden claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden"
+    - "rema case_rema_lechatchila_sequential same_kind_dry_mixture_one_person_sequential_forbidden_lechatchila claim_yd_109_1_rema_lechatchila_sequential_stringency"
+    - "rema case_extra_chumra optional_chumra_discard_or_give_one_piece claim_yd_109_1_extra_chumra_discard_or_give_one_piece"
+    - "rema case_unlike_kind_dry unlike_kind_dry_mixture_requires_sixty claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty"
+  negative: []
+  boundary:
+    - "rema case_unlike_kind_rabbinic unlike_kind_dry_mixture_requires_sixty claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty"
+    - "rema case_unlike_kind_rabbinic unlike_kind_sixty_requirement_applies_without_biblical_rabbinic_distinction claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind"
+    - "rema case_unlike_kind_biblical unlike_kind_dry_mixture_requires_sixty claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty"
+    - "rema case_unlike_kind_biblical unlike_kind_sixty_requirement_applies_without_biblical_rabbinic_distinction claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind"
+  conflict:
+    - "claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden one_person_sequential_eating_dispute"
+    - "claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted claim_yd_109_1_rema_lechatchila_sequential_stringency rema_lechatchila_limits_mechaber_separate_permission"
+  provenance:
+    - "source_ref ref_yd_109_1"
+    - "all source_claim facts for claim_yd_109_1_*"
+    - "all supports_claim facts for rule_yd_109_1_*"
+    - "exception_to facts for Mechaber limits, Rema lechatchila stringency, and unlike-kind sixty boundary"
+    - "conflict facts for the source's one-person sequential-eating dispute"
+notes:
+  - "QA rows are for human review only; scenario constraints are the machine oracle."
+  - "No scenario checks file existence or lexical text presence."

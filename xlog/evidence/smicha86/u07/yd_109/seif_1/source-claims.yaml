@@ -1,0 +1,55 @@
+slice_id: smicha86_u07_s109_seif_1
+generated_at: '2026-05-27T22:29:38Z'
+source_refs:
+  - ref_id: ref_yd_109_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 109:1"
+    evidence:
+      - xlog/evidence/smicha86/u07/yd_109/seif_1/sources/seif-text.json
+      - xlog/evidence/smicha86/u07/yd_109/seif_1/sources/seif-translations.json
+claims:
+  - id: claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted
+    source_ref: ref_yd_109_1
+    source_span: "A non-presentable forbidden dry piece mixed with permitted dry pieces of the same kind is nullified one-in-two, and one person may eat each piece separately."
+    summary: "Same-kind dry-in-dry one-in-two mixture permits separate eating of the pieces."
+    role: same_kind_dry_mixture_separate_eating_permission
+    needs_domain_escalation: false
+  - id: claim_yd_109_1_same_kind_all_three_together_forbidden
+    source_ref: ref_yd_109_1
+    source_span: "Even under the same-kind one-in-two permission, the three pieces may not be eaten together."
+    summary: "The same-kind dry-in-dry mixture may not be eaten all together."
+    role: same_kind_dry_mixture_all_together_prohibition
+    needs_domain_escalation: false
+  - id: claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden
+    source_ref: ref_yd_109_1
+    source_span: "There is an opinion that forbids one person to eat the pieces even one after another."
+    summary: "A stricter opinion forbids one person from eating the pieces even sequentially."
+    role: one_person_sequential_eating_stringency
+    needs_domain_escalation: false
+  - id: claim_yd_109_1_rema_lechatchila_sequential_stringency
+    source_ref: ref_yd_109_1
+    source_span: "Rema says this stricter practice should be followed lechatchila."
+    summary: "Rema accepts the one-person sequential-eating stringency as lechatchila practice."
+    role: rema_lechatchila_stringency
+    needs_domain_escalation: false
+  - id: claim_yd_109_1_extra_chumra_discard_or_give_one_piece
+    source_ref: ref_yd_109_1
+    source_span: "Some are stringent to discard one piece or give it to a non-Jew, but that is only an extra stringency."
+    summary: "Discarding one piece or giving it to a non-Jew is an optional chumra, not the core rule."
+    role: optional_extra_chumra
+    needs_domain_escalation: false
+  - id: claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty
+    source_ref: ref_yd_109_1
+    source_span: "The same-kind rule applies only when mixed with its kind; unlike-kind dry-in-dry mixture where the forbidden item is not recognized requires sixty."
+    summary: "Unlike-kind dry-in-dry mixtures require sixty when the forbidden piece is not recognized."
+    role: unlike_kind_sixty_requirement
+    needs_domain_escalation: false
+  - id: claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind
+    source_ref: ref_yd_109_1
+    source_span: "For this unlike-kind rule there is no distinction between rabbinic and biblical prohibition."
+    summary: "The unlike-kind sixty requirement applies the same way to rabbinic and biblical prohibitions."
+    role: biblical_rabbinic_no_distinction
+    needs_domain_escalation: false
+domain_notes:
+  - "Dry-in-dry mixture facts, same-kind or unlike-kind relation, one-in-two status, and eating mode are represented as legal_category/2 atoms on the scenario case."
+  - "Mechaber, yesh_osrim, and Rema source voices are represented with authority/1, world/1, and holds_in/3; no new public predicates are introduced."
+  - "The Mechaber permission, stricter one-person view, and Rema lechatchila practice are represented with conflict/3 and exception_to/2 facts for review traceability."

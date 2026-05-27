@@ -1,0 +1,165 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_109_1, "Shulchan Arukh, Yoreh De'ah 109:1").
+
+source_claim(claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted, ref_yd_109_1, "A non-presentable forbidden dry piece mixed with permitted dry pieces of the same kind is nullified one-in-two, and one person may eat each piece separately.").
+source_claim(claim_yd_109_1_same_kind_all_three_together_forbidden, ref_yd_109_1, "Even under the same-kind one-in-two permission, the three pieces may not be eaten together.").
+source_claim(claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden, ref_yd_109_1, "A stricter opinion forbids one person to eat the pieces even one after another.").
+source_claim(claim_yd_109_1_rema_lechatchila_sequential_stringency, ref_yd_109_1, "Rema accepts the one-person sequential-eating stringency as lechatchila practice.").
+source_claim(claim_yd_109_1_extra_chumra_discard_or_give_one_piece, ref_yd_109_1, "Discarding one piece or giving it to a non-Jew is only an extra stringency.").
+source_claim(claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty, ref_yd_109_1, "Unlike-kind dry-in-dry mixtures require sixty when the forbidden piece is not recognized.").
+source_claim(claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind, ref_yd_109_1, "The unlike-kind sixty requirement applies the same way to rabbinic and biblical prohibitions.").
+
+supports_claim(rule_yd_109_1_same_kind_separate_eating_permitted, claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted).
+supports_claim(rule_yd_109_1_same_kind_all_three_together_forbidden, claim_yd_109_1_same_kind_all_three_together_forbidden).
+supports_claim(rule_yd_109_1_yesh_osrim_one_person_sequential_forbidden, claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden).
+supports_claim(rule_yd_109_1_rema_lechatchila_sequential_stringency, claim_yd_109_1_rema_lechatchila_sequential_stringency).
+supports_claim(rule_yd_109_1_extra_chumra_discard_or_give_one_piece, claim_yd_109_1_extra_chumra_discard_or_give_one_piece).
+supports_claim(rule_yd_109_1_unlike_kind_dry_mixture_requires_sixty, claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty).
+supports_claim(rule_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind, claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind).
+
+authority(mechaber).
+authority(yesh_osrim).
+authority(rema).
+world(mechaber).
+world(yesh_osrim).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted).
+holds_in(mechaber, mechaber, claim_yd_109_1_same_kind_all_three_together_forbidden).
+holds_in(yesh_osrim, yesh_osrim, claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden).
+holds_in(rema, rema, claim_yd_109_1_rema_lechatchila_sequential_stringency).
+holds_in(rema, rema, claim_yd_109_1_extra_chumra_discard_or_give_one_piece).
+holds_in(rema, rema, claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty).
+holds_in(rema, rema, claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind).
+
+condition(claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted, dry_in_dry_mixture).
+condition(claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted, same_kind_mixture).
+condition(claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted, forbidden_piece_not_presentable).
+condition(claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted, forbidden_piece_not_recognized).
+condition(claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted, one_forbidden_among_two_permitted).
+condition(claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted, separate_piece_eating).
+condition(claim_yd_109_1_same_kind_all_three_together_forbidden, dry_in_dry_mixture).
+condition(claim_yd_109_1_same_kind_all_three_together_forbidden, same_kind_mixture).
+condition(claim_yd_109_1_same_kind_all_three_together_forbidden, forbidden_piece_not_presentable).
+condition(claim_yd_109_1_same_kind_all_three_together_forbidden, forbidden_piece_not_recognized).
+condition(claim_yd_109_1_same_kind_all_three_together_forbidden, one_forbidden_among_two_permitted).
+condition(claim_yd_109_1_same_kind_all_three_together_forbidden, all_three_together_eating).
+condition(claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden, dry_in_dry_mixture).
+condition(claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden, same_kind_mixture).
+condition(claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden, forbidden_piece_not_presentable).
+condition(claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden, forbidden_piece_not_recognized).
+condition(claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden, one_forbidden_among_two_permitted).
+condition(claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden, one_person_sequential_eating).
+condition(claim_yd_109_1_rema_lechatchila_sequential_stringency, dry_in_dry_mixture).
+condition(claim_yd_109_1_rema_lechatchila_sequential_stringency, same_kind_mixture).
+condition(claim_yd_109_1_rema_lechatchila_sequential_stringency, forbidden_piece_not_presentable).
+condition(claim_yd_109_1_rema_lechatchila_sequential_stringency, forbidden_piece_not_recognized).
+condition(claim_yd_109_1_rema_lechatchila_sequential_stringency, one_forbidden_among_two_permitted).
+condition(claim_yd_109_1_rema_lechatchila_sequential_stringency, one_person_sequential_eating).
+condition(claim_yd_109_1_rema_lechatchila_sequential_stringency, lechatchila_context).
+condition(claim_yd_109_1_extra_chumra_discard_or_give_one_piece, dry_in_dry_mixture).
+condition(claim_yd_109_1_extra_chumra_discard_or_give_one_piece, same_kind_mixture).
+condition(claim_yd_109_1_extra_chumra_discard_or_give_one_piece, forbidden_piece_not_presentable).
+condition(claim_yd_109_1_extra_chumra_discard_or_give_one_piece, forbidden_piece_not_recognized).
+condition(claim_yd_109_1_extra_chumra_discard_or_give_one_piece, one_forbidden_among_two_permitted).
+condition(claim_yd_109_1_extra_chumra_discard_or_give_one_piece, extra_chumra_context).
+condition(claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty, dry_in_dry_mixture).
+condition(claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty, unlike_kind_mixture).
+condition(claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty, forbidden_piece_not_presentable).
+condition(claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty, forbidden_piece_not_recognized).
+condition(claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind, dry_in_dry_mixture).
+condition(claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind, unlike_kind_mixture).
+condition(claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind, forbidden_piece_not_presentable).
+condition(claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind, forbidden_piece_not_recognized).
+condition(claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind, rabbinic_prohibition).
+condition(claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind, biblical_prohibition).
+
+exception_to(claim_yd_109_1_same_kind_all_three_together_forbidden, claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted).
+exception_to(claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden, claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted).
+exception_to(claim_yd_109_1_rema_lechatchila_sequential_stringency, claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted).
+exception_to(claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty, claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted).
+
+conflict(claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted, claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden, one_person_sequential_eating_dispute).
+conflict(claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted, claim_yd_109_1_rema_lechatchila_sequential_stringency, rema_lechatchila_limits_mechaber_separate_permission).
+
+normative_outcome(mechaber, Case, same_kind_dry_mixture_each_piece_separately_permitted, claim_yd_109_1_same_kind_one_in_two_separate_eating_permitted) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, same_kind_mixture),
+  legal_category(Case, forbidden_piece_not_presentable),
+  legal_category(Case, forbidden_piece_not_recognized),
+  legal_category(Case, one_forbidden_among_two_permitted),
+  legal_category(Case, separate_piece_eating).
+
+normative_outcome(mechaber, Case, same_kind_dry_mixture_all_three_together_forbidden, claim_yd_109_1_same_kind_all_three_together_forbidden) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, same_kind_mixture),
+  legal_category(Case, forbidden_piece_not_presentable),
+  legal_category(Case, forbidden_piece_not_recognized),
+  legal_category(Case, one_forbidden_among_two_permitted),
+  legal_category(Case, all_three_together_eating).
+
+normative_outcome(yesh_osrim, Case, same_kind_dry_mixture_one_person_sequential_forbidden, claim_yd_109_1_yesh_osrim_one_person_sequential_forbidden) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, same_kind_mixture),
+  legal_category(Case, forbidden_piece_not_presentable),
+  legal_category(Case, forbidden_piece_not_recognized),
+  legal_category(Case, one_forbidden_among_two_permitted),
+  legal_category(Case, one_person_sequential_eating).
+
+normative_outcome(rema, Case, same_kind_dry_mixture_one_person_sequential_forbidden_lechatchila, claim_yd_109_1_rema_lechatchila_sequential_stringency) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, same_kind_mixture),
+  legal_category(Case, forbidden_piece_not_presentable),
+  legal_category(Case, forbidden_piece_not_recognized),
+  legal_category(Case, one_forbidden_among_two_permitted),
+  legal_category(Case, one_person_sequential_eating),
+  legal_category(Case, lechatchila_context).
+
+normative_outcome(rema, Case, optional_chumra_discard_or_give_one_piece, claim_yd_109_1_extra_chumra_discard_or_give_one_piece) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, same_kind_mixture),
+  legal_category(Case, forbidden_piece_not_presentable),
+  legal_category(Case, forbidden_piece_not_recognized),
+  legal_category(Case, one_forbidden_among_two_permitted),
+  legal_category(Case, extra_chumra_context).
+
+normative_outcome(rema, Case, unlike_kind_dry_mixture_requires_sixty, claim_yd_109_1_unlike_kind_dry_mixture_requires_sixty) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, unlike_kind_mixture),
+  legal_category(Case, forbidden_piece_not_presentable),
+  legal_category(Case, forbidden_piece_not_recognized).
+
+normative_outcome(rema, Case, unlike_kind_sixty_requirement_applies_without_biblical_rabbinic_distinction, claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, unlike_kind_mixture),
+  legal_category(Case, forbidden_piece_not_presentable),
+  legal_category(Case, forbidden_piece_not_recognized),
+  legal_category(Case, rabbinic_prohibition).
+
+normative_outcome(rema, Case, unlike_kind_sixty_requirement_applies_without_biblical_rabbinic_distinction, claim_yd_109_1_no_distinction_biblical_rabbinic_unlike_kind) :-
+  legal_category(Case, dry_in_dry_mixture),
+  legal_category(Case, unlike_kind_mixture),
+  legal_category(Case, forbidden_piece_not_presentable),
+  legal_category(Case, forbidden_piece_not_recognized),
+  legal_category(Case, biblical_prohibition).
