@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2.
+
+item(case_meat_milk_presentable_piece).
+legal_category(case_meat_milk_presentable_piece, presentable_piece).
+legal_category(case_meat_milk_presentable_piece, meat_milk_mixture).
+legal_category(case_meat_milk_presentable_piece, intrinsic_prohibition).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_meat_milk_presentable_piece, intrinsic_presentable_piece_has_presentable_status, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status).
+
+forbidden_normative(mechaber, case_meat_milk_presentable_piece, absorbed_taste_piece_lacks_presentable_status, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- normative_outcome(World, Item, Outcome, Claim),
+   forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

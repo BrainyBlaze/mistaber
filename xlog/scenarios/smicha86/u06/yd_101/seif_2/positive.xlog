@@ -1,0 +1,47 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2.
+
+item(case_intrinsic_neveilah_presentable_piece).
+legal_category(case_intrinsic_neveilah_presentable_piece, presentable_piece).
+legal_category(case_intrinsic_neveilah_presentable_piece, intrinsic_prohibition).
+legal_category(case_intrinsic_neveilah_presentable_piece, neveilah).
+
+item(case_absorbed_taste_without_sixty).
+legal_category(case_absorbed_taste_without_sixty, presentable_piece).
+legal_category(case_absorbed_taste_without_sixty, absorbed_forbidden_taste).
+legal_category(case_absorbed_taste_without_sixty, insufficient_sixty).
+
+item(case_unsalted_absorbed_blood_piece).
+legal_category(case_unsalted_absorbed_blood_piece, presentable_piece).
+legal_category(case_unsalted_absorbed_blood_piece, unsalted_piece).
+legal_category(case_unsalted_absorbed_blood_piece, absorbed_blood).
+
+item(case_outer_layer_only_piece).
+legal_category(case_outer_layer_only_piece, presentable_piece).
+legal_category(case_outer_layer_only_piece, outer_layer_only_prohibition).
+legal_category(case_outer_layer_only_piece, klipah_not_presentable).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_intrinsic_neveilah_presentable_piece, intrinsic_presentable_piece_has_presentable_status, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status).
+expected_normative(mechaber, case_absorbed_taste_without_sixty, absorbed_taste_piece_lacks_presentable_status, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty).
+expected_normative(rema, case_unsalted_absorbed_blood_piece, unsalted_piece_nullified_as_absorbed_blood, claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood).
+expected_normative(rema, case_outer_layer_only_piece, outer_layer_only_prohibition_nullified, claim_yd_101_2_rema_outer_layer_only_prohibition_nullified).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

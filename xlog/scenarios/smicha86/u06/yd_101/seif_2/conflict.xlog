@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2.
+
+item(case_absorbed_taste_piece_becomes_forbidden_view).
+legal_category(case_absorbed_taste_piece_becomes_forbidden_view, presentable_piece).
+legal_category(case_absorbed_taste_piece_becomes_forbidden_view, absorbed_forbidden_taste).
+legal_category(case_absorbed_taste_piece_becomes_forbidden_view, insufficient_sixty).
+legal_category(case_absorbed_taste_piece_becomes_forbidden_view, chaticha_naaseit_neveilah_view).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_absorbed_taste_piece_becomes_forbidden_view, absorbed_taste_piece_lacks_presentable_status, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty).
+expected_normative(mechaber, case_absorbed_taste_piece_becomes_forbidden_view, absorbed_taste_piece_nullified_even_under_piece_becomes_forbidden_view, claim_yd_101_2_absorbed_taste_not_presentable_even_without_sixty).
+
+forbidden_normative(mechaber, case_absorbed_taste_piece_becomes_forbidden_view, intrinsic_presentable_piece_has_presentable_status, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- normative_outcome(World, Item, Outcome, Claim),
+   forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
