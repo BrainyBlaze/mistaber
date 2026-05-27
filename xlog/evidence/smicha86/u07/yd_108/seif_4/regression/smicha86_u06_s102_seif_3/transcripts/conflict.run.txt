@@ -1,0 +1,21 @@
+$ xlog run xlog/scenarios/smicha86/u06/yd_102/seif_3/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+--------------------------------------+--------------------------------------------------+---------------------------------------------------+
+| computed_0 | c0                                   | computed_2                                       | computed_3                                        |
++------------+--------------------------------------+--------------------------------------------------+---------------------------------------------------+
+| mechaber   | case_expense_classification_pressure | not_davar_sheyesh_lo_matirin_due_hagalah_expense | claim_yd_102_3_hagalah_expense_excludes_dshylm    |
+| mechaber   | case_expense_classification_pressure | utensil_mixture_permitted_by_majority            | claim_yd_102_3_utensil_mixture_nullified_majority |
++------------+--------------------------------------+--------------------------------------------------+---------------------------------------------------+
+__xlog_query_1
++------------------------------------------------+---------------------------------------------------+
+| c0                                             | c1                                                |
++------------------------------------------------+---------------------------------------------------+
+| claim_yd_102_3_hagalah_expense_excludes_dshylm | claim_yd_102_2_permit_in_hand_without_loss_counts |
++------------------------------------------------+---------------------------------------------------+
+
+[stderr]
+{"total_ms":888,"strata":[{"stratum":0,"rules":36,"recursive":false,"iterations":1,"duration_ms":789,"ops":[{"op":"project","calls":3,"duration_ms":0},{"op":"filter","calls":9,"duration_ms":2},{"op":"scan","calls":44,"duration_ms":5},{"op":"union","calls":36,"duration_ms":776},{"op":"join","calls":8,"duration_ms":2}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":98,"ops":[{"op":"join","calls":3,"duration_ms":0},{"op":"union","calls":6,"duration_ms":0},{"op":"diff","calls":3,"duration_ms":94},{"op":"project","calls":6,"duration_ms":1},{"op":"scan","calls":12,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 21 interned (1488 bytes)

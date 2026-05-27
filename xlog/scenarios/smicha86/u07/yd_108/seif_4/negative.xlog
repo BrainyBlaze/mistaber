@@ -1,0 +1,29 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_4.
+
+item(case_open_barrel_unqualified_bread).
+legal_category(case_open_barrel_unqualified_bread, idolatrous_wine_barrel).
+legal_category(case_open_barrel_unqualified_bread, wine_barrel_open).
+
+item(case_hot_bread_missing_wine_barrel).
+legal_category(case_hot_bread_missing_wine_barrel, hot_bread).
+legal_category(case_hot_bread_missing_wine_barrel, opposite_barrel_opening).
+
+item(case_hot_bread_open_not_opposite).
+legal_category(case_hot_bread_open_not_opposite, hot_bread).
+legal_category(case_hot_bread_open_not_opposite, idolatrous_wine_barrel).
+legal_category(case_hot_bread_open_not_opposite, wine_barrel_open).
+
+item(case_barley_bread_cold_sealed).
+legal_category(case_barley_bread_cold_sealed, barley_bread).
+legal_category(case_barley_bread_cold_sealed, cold_bread).
+legal_category(case_barley_bread_cold_sealed, idolatrous_wine_barrel).
+legal_category(case_barley_bread_cold_sealed, wine_barrel_sealed).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

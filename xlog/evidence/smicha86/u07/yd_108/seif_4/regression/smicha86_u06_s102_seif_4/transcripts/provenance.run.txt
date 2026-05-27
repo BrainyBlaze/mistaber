@@ -1,0 +1,60 @@
+$ xlog run xlog/scenarios/smicha86/u06/yd_102/seif_4/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_102_4 | Shulchan Arukh, Yoreh De'ah 102:4 |
++--------------+-----------------------------------+
+__xlog_query_1
++-----------------------------------------------------------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                              | c1           | c2                                                                                                                                                                   |
++-----------------------------------------------------------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_102_4_spoilage_excludes_dshylm                         | ref_yd_102_4 | Mechaber cites the view that spoilable food is not treated as davar sheyesh lo matirin.                                                                              |
+| claim_yd_102_4_rema_taste_only_nullified                        | ref_yd_102_4 | Rema limits davar sheyesh lo matirin non-nullification to intact issur or remaining substance; taste alone is nullified.                                             |
+| claim_yd_102_4_rema_non_intrinsic_absorbed_blood_nullified      | ref_yd_102_4 | Rema excludes non-intrinsic prohibitions and nullifies an unsalted piece whose prohibition is absorbed blood despite a roasting-permit argument.                     |
+| claim_yd_102_4_rema_prior_unrecognized_nullified                | ref_yd_102_4 | Rema rules that issur not recognizable before mixture is nullified even though it is davar sheyesh lo matirin.                                                       |
+| claim_yd_102_4_rema_vow_counts_for_vower                        | ref_yd_102_4 | Rema treats food forbidden by a vow and mixed afterward as davar sheyesh lo matirin for the vower because annulment is available.                                    |
+| claim_yd_102_4_rema_temporary_permit_returns_forbidden_excluded | ref_yd_102_4 | Rema excludes temporary-permit cases that return to prohibition, such as chametz on Pesach, from davar sheyesh lo matirin status.                                    |
+| claim_yd_102_4_dissent_temporary_permit_counts                  | ref_yd_102_4 | Some authorities disagree and treat temporary-permit cases as davar sheyesh lo matirin.                                                                              |
+| claim_yd_102_4_rema_same_person_permit_required                 | ref_yd_102_4 | Rema requires the item to become permitted to the person for whom it was forbidden, excluding cases permanently forbidden to that person though permitted to others. |
++-----------------------------------------------------------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++--------------------------------------------------------+-----------------------------------------------------------------+
+| c0                                                     | c1                                                              |
++--------------------------------------------------------+-----------------------------------------------------------------+
+| rule_yd_102_4_spoilage_excludes_dshylm                 | claim_yd_102_4_spoilage_excludes_dshylm                         |
+| rule_yd_102_4_rema_substance_blocks_nullification      | claim_yd_102_4_rema_taste_only_nullified                        |
+| rule_yd_102_4_rema_taste_only_nullified                | claim_yd_102_4_rema_taste_only_nullified                        |
+| rule_yd_102_4_rema_non_intrinsic_prohibition_nullified | claim_yd_102_4_rema_non_intrinsic_absorbed_blood_nullified      |
+| rule_yd_102_4_rema_unsalted_absorbed_blood_nullified   | claim_yd_102_4_rema_non_intrinsic_absorbed_blood_nullified      |
+| rule_yd_102_4_rema_prior_unrecognized_nullified        | claim_yd_102_4_rema_prior_unrecognized_nullified                |
+| rule_yd_102_4_rema_vow_counts_for_vower                | claim_yd_102_4_rema_vow_counts_for_vower                        |
+| rule_yd_102_4_rema_temporary_permit_excluded           | claim_yd_102_4_rema_temporary_permit_returns_forbidden_excluded |
+| rule_yd_102_4_dissent_temporary_permit_counts          | claim_yd_102_4_dissent_temporary_permit_counts                  |
+| rule_yd_102_4_rema_same_person_permit_required         | claim_yd_102_4_rema_same_person_permit_required                 |
+| rule_yd_102_4_rema_shabbat_cooked_for_cook_excluded    | claim_yd_102_4_rema_same_person_permit_required                 |
++--------------------------------------------------------+-----------------------------------------------------------------+
+__xlog_query_3
++-----------------------------------------------------------------+------------------------------------------------+------------------------------------+
+| c0                                                              | c1                                             | c2                                 |
++-----------------------------------------------------------------+------------------------------------------------+------------------------------------+
+| claim_yd_102_4_rema_temporary_permit_returns_forbidden_excluded | claim_yd_102_4_dissent_temporary_permit_counts | temporary_permit_returns_forbidden |
++-----------------------------------------------------------------+------------------------------------------------+------------------------------------+
+__xlog_query_4
++-----------------------------------------------------------------+---------------------------------------------+
+| c0                                                              | c1                                          |
++-----------------------------------------------------------------+---------------------------------------------+
+| claim_yd_102_4_spoilage_excludes_dshylm                         | claim_yd_102_2_future_permit_certain_counts |
+| claim_yd_102_4_rema_taste_only_nullified                        | claim_yd_102_1_same_kind_not_nullified      |
+| claim_yd_102_4_rema_non_intrinsic_absorbed_blood_nullified      | claim_yd_102_2_future_permit_certain_counts |
+| claim_yd_102_4_rema_prior_unrecognized_nullified                | claim_yd_102_2_future_permit_certain_counts |
+| claim_yd_102_4_rema_temporary_permit_returns_forbidden_excluded | claim_yd_102_2_future_permit_certain_counts |
+| claim_yd_102_4_rema_same_person_permit_required                 | claim_yd_102_2_future_permit_certain_counts |
++-----------------------------------------------------------------+---------------------------------------------+
+
+[stderr]
+{"total_ms":2084,"strata":[{"stratum":0,"rules":111,"recursive":false,"iterations":1,"duration_ms":2014,"ops":[{"op":"project","calls":15,"duration_ms":0},{"op":"filter","calls":35,"duration_ms":0},{"op":"join","calls":22,"duration_ms":0},{"op":"union","calls":111,"duration_ms":1995},{"op":"scan","calls":133,"duration_ms":12}]},{"stratum":1,"rules":10,"recursive":false,"iterations":1,"duration_ms":70,"ops":[{"op":"diff","calls":5,"duration_ms":66},{"op":"scan","calls":20,"duration_ms":1},{"op":"project","calls":10,"duration_ms":0},{"op":"union","calls":10,"duration_ms":0},{"op":"join","calls":5,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":29}
+Symbols: 65 interned (4870 bytes)

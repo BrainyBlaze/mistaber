@@ -1,0 +1,28 @@
+slice_id: smicha86_u07_s108_seif_4
+generated_at: '2026-05-27T20:09:43Z'
+machine_oracle: scenario-local XLOG constraints
+expected_outputs:
+  positive:
+    - "mechaber case_hot_bread_open_barrel hot_bread_open_wine_barrel_forbidden claim_yd_108_4_hot_bread_open_wine_barrel_forbidden"
+    - "rema case_hot_bread_open_barrel opening_alignment_required_for_hot_open_barrel claim_yd_108_4_opening_alignment_condition"
+    - "mechaber case_cold_bread_open_barrel cold_bread_open_wine_barrel_permitted claim_yd_108_4_cold_bread_open_barrel_permitted"
+    - "mechaber case_hot_bread_sealed_barrel hot_bread_sealed_wine_barrel_permitted claim_yd_108_4_hot_bread_sealed_barrel_permitted"
+    - "mechaber case_hot_barley_bread_sealed_barrel hot_barley_bread_sealed_wine_barrel_forbidden claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden"
+  negative: []
+  boundary:
+    - "mechaber case_boundary_hot_open_opposite hot_bread_open_wine_barrel_forbidden claim_yd_108_4_hot_bread_open_wine_barrel_forbidden"
+    - "rema case_boundary_hot_open_opposite opening_alignment_required_for_hot_open_barrel claim_yd_108_4_opening_alignment_condition"
+    - "mechaber case_boundary_cold_open cold_bread_open_wine_barrel_permitted claim_yd_108_4_cold_bread_open_barrel_permitted"
+    - "mechaber case_boundary_hot_sealed_ordinary hot_bread_sealed_wine_barrel_permitted claim_yd_108_4_hot_bread_sealed_barrel_permitted"
+    - "mechaber case_boundary_hot_sealed_barley hot_barley_bread_sealed_wine_barrel_forbidden claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden"
+  conflict:
+    - "conflict claim_yd_108_4_hot_bread_open_wine_barrel_forbidden claim_yd_108_4_cold_bread_open_barrel_permitted hot_vs_cold_bread_open_barrel_boundary"
+    - "conflict claim_yd_108_4_hot_bread_sealed_barrel_permitted claim_yd_108_4_hot_barley_bread_sealed_barrel_forbidden barley_bread_sealed_barrel_exception"
+  provenance:
+    - "source_ref ref_yd_108_4"
+    - "all source_claim facts for claim_yd_108_4_*"
+    - "all supports_claim facts for rule_yd_108_4_*"
+    - "three exception_to facts"
+    - "two conflict facts"
+notes:
+  - "QA rows are for human review only; scenario constraints are the machine oracle."

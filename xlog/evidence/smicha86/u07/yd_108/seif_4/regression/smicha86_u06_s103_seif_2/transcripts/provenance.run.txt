@@ -1,0 +1,65 @@
+$ xlog run xlog/scenarios/smicha86/u06/yd_103/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_103_2 | Shulchan Arukh, Yoreh De'ah 103:2 |
++--------------+-----------------------------------+
+__xlog_query_1
++--------------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                     | c1           | c2                                                                                                                                                                                                                            |
++--------------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_103_2_slight_pagum_suffices                   | ref_yd_103_2 | A forbidden taste that is slightly detrimental from beginning to end is enough to permit the mixture; it need not make the food unfit to eat.                                                                                 |
+| claim_yd_103_2_small_issur_majority_heter_scope        | ref_yd_103_2 | According to the limiting opinion, slight spoilage permits only where a small amount of forbidden substance is mixed with a larger amount of permitted food.                                                                  |
+| claim_yd_103_2_large_or_equal_substance_requires_unfit | ref_yd_103_2 | According to the limiting opinion, a large or equal amount of forbidden substance requires complete spoilage to the point of being unfit for human food.                                                                      |
+| claim_yd_103_2_taste_only_slight_pagum_permits         | ref_yd_103_2 | When only forbidden taste remains, with no forbidden substance, even a large forbidden-taste share is permitted if it is slightly detrimental.                                                                                |
+| claim_yd_103_2_quantity_benefit_stringency             | ref_yd_103_2 | A stringent opinion forbids a slightly detrimental mixture when the added forbidden quantity improves the usable measure more than the taste loss harms it, until it is unfit for human food.                                 |
+| claim_yd_103_2_non_continuous_pagum_forbidden          | ref_yd_103_2 | The noten taam lifgam permission requires continuous detriment; a taste that improves then worsens or worsens then improves is forbidden.                                                                                     |
+| claim_yd_103_2_rema_food_permitted_but_pot_forbidden   | ref_yd_103_2 | Rema records an opinion that the food may be permitted by detrimental taste while the pot is still forbidden.                                                                                                                 |
+| claim_yd_103_2_rema_second_food_within_day_needs_sixty | ref_yd_103_2 | When the forbidden pot is reused within twenty-four hours and the first forbidden taste improves the second food, the second food is forbidden without sixty and not forbidden with sixty against the first forbidden matter. |
+| claim_yd_103_2_rema_spoon_second_pagum_pot_permitted   | ref_yd_103_2 | A spoon transfer from the first dish into a second dish does not forbid the pot when the second dish is also worsened by the taste.                                                                                           |
+| claim_yd_103_2_rema_tasteless_honey_cauldron_permitted | ref_yd_103_2 | A tasteless contaminant, such as bee legs in a honey cauldron, does not forbid the cauldron.                                                                                                                                  |
++--------------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++---------------------------------------------------------+--------------------------------------------------------+
+| c0                                                      | c1                                                     |
++---------------------------------------------------------+--------------------------------------------------------+
+| rule_yd_103_2_slight_pagum_suffices                     | claim_yd_103_2_slight_pagum_suffices                   |
+| rule_yd_103_2_limiting_opinion_small_issur_permits      | claim_yd_103_2_small_issur_majority_heter_scope        |
+| rule_yd_103_2_large_substance_forbidden_until_unfit     | claim_yd_103_2_large_or_equal_substance_requires_unfit |
+| rule_yd_103_2_equal_substance_forbidden_until_unfit     | claim_yd_103_2_large_or_equal_substance_requires_unfit |
+| rule_yd_103_2_large_or_equal_substance_unfit_permits    | claim_yd_103_2_large_or_equal_substance_requires_unfit |
+| rule_yd_103_2_taste_only_large_slight_pagum_permits     | claim_yd_103_2_taste_only_slight_pagum_permits         |
+| rule_yd_103_2_quantity_benefit_forbidden_until_unfit    | claim_yd_103_2_quantity_benefit_stringency             |
+| rule_yd_103_2_improves_then_worsens_forbidden           | claim_yd_103_2_non_continuous_pagum_forbidden          |
+| rule_yd_103_2_worsens_then_improves_forbidden           | claim_yd_103_2_non_continuous_pagum_forbidden          |
+| rule_yd_103_2_rema_food_permitted_pot_forbidden         | claim_yd_103_2_rema_food_permitted_but_pot_forbidden   |
+| rule_yd_103_2_rema_second_food_forbidden_without_sixty  | claim_yd_103_2_rema_second_food_within_day_needs_sixty |
+| rule_yd_103_2_rema_second_food_not_forbidden_with_sixty | claim_yd_103_2_rema_second_food_within_day_needs_sixty |
+| rule_yd_103_2_rema_spoon_second_pagum_pot_permitted     | claim_yd_103_2_rema_spoon_second_pagum_pot_permitted   |
+| rule_yd_103_2_rema_tasteless_honey_cauldron_permitted   | claim_yd_103_2_rema_tasteless_honey_cauldron_permitted |
++---------------------------------------------------------+--------------------------------------------------------+
+__xlog_query_3
++--------------------------------------------------------+--------------------------------------------------------+
+| c0                                                     | c1                                                     |
++--------------------------------------------------------+--------------------------------------------------------+
+| claim_yd_103_2_large_or_equal_substance_requires_unfit | claim_yd_103_2_slight_pagum_suffices                   |
+| claim_yd_103_2_taste_only_slight_pagum_permits         | claim_yd_103_2_large_or_equal_substance_requires_unfit |
+| claim_yd_103_2_quantity_benefit_stringency             | claim_yd_103_2_slight_pagum_suffices                   |
+| claim_yd_103_2_non_continuous_pagum_forbidden          | claim_yd_103_2_slight_pagum_suffices                   |
+| claim_yd_103_2_rema_food_permitted_but_pot_forbidden   | claim_yd_103_2_slight_pagum_suffices                   |
++--------------------------------------------------------+--------------------------------------------------------+
+__xlog_query_4
++--------------------------------------+--------------------------------------------------------+-----------------------------------------+
+| c0                                   | c1                                                     | c2                                      |
++--------------------------------------+--------------------------------------------------------+-----------------------------------------+
+| claim_yd_103_2_slight_pagum_suffices | claim_yd_103_2_large_or_equal_substance_requires_unfit | ratio_requires_full_spoilage            |
+| claim_yd_103_2_slight_pagum_suffices | claim_yd_103_2_quantity_benefit_stringency             | quantity_benefit_requires_full_spoilage |
++--------------------------------------+--------------------------------------------------------+-----------------------------------------+
+
+[stderr]
+{"total_ms":2566,"strata":[{"stratum":0,"rules":133,"recursive":false,"iterations":1,"duration_ms":2489,"ops":[{"op":"project","calls":17,"duration_ms":0},{"op":"union","calls":133,"duration_ms":2465},{"op":"scan","calls":164,"duration_ms":16},{"op":"filter","calls":46,"duration_ms":1},{"op":"join","calls":31,"duration_ms":0}]},{"stratum":1,"rules":10,"recursive":false,"iterations":1,"duration_ms":77,"ops":[{"op":"join","calls":5,"duration_ms":0},{"op":"project","calls":10,"duration_ms":0},{"op":"union","calls":10,"duration_ms":0},{"op":"scan","calls":20,"duration_ms":1},{"op":"diff","calls":5,"duration_ms":74}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":33}
+Symbols: 77 interned (6012 bytes)
