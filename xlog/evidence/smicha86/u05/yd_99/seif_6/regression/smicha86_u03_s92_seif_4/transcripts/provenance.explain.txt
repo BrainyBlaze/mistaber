@@ -1,0 +1,330 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u03/yd_92/seif_4/provenance.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 44,
+    "cache_hits": 0,
+    "cache_misses": 44
+  },
+  "ast": {
+    "rules": 29,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 16
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:8ec431ebbe09875a",
+      "head": "expected_claim(claim_yd_92_4_mechaber_chann_only_meat_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "8ec431ebbe09875a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:5ea6d5665fe34e96",
+      "head": "expected_claim(claim_yd_92_4_other_issur_sixty_original_and_piece_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "5ea6d5665fe34e96",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:c3738ed25ddafa42",
+      "head": "expected_claim(claim_yd_92_4_rema_custom_chann_all_prohibitions)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "c3738ed25ddafa42",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:67bd9e19506a6a9c",
+      "head": "expected_claim(claim_yd_92_4_rema_chann_attached_or_outside_sauce)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "67bd9e19506a6a9c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:30b09f5475417d1f",
+      "head": "expected_claim(claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "30b09f5475417d1f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:b820b71a815be1dc",
+      "head": "expected_claim(claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "b820b71a815be1dc",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:e3cae147c8c21fb6",
+      "head": "expected_claim(claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "e3cae147c8c21fb6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:164b6ff2a3939b5d",
+      "head": "expected_claim(claim_yd_92_4_dry_dry_no_chann_any_issur)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "164b6ff2a3939b5d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:1a426939436e7d28",
+      "head": "expected_claim(claim_yd_92_4_vessel_absorption_no_chann)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "1a426939436e7d28",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:dac4cb5d7b84c29e",
+      "head": "actual_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "dac4cb5d7b84c29e",
+      "support_relation_ids": ["source_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:501319082174c573",
+      "head": "missing_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "501319082174c573",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:4f6e3cf4b82ca288",
+      "head": "unexpected_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "4f6e3cf4b82ca288",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:0dd4f4af4b44d640",
+      "head": "expected_support(rule_yd_92_4_mechaber_chann_only_meat_milk, claim_yd_92_4_mechaber_chann_only_meat_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "0dd4f4af4b44d640",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:1a4cf3d264d89046",
+      "head": "expected_support(rule_yd_92_4_mechaber_other_issur_original_sixty, claim_yd_92_4_other_issur_sixty_original_and_piece_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "1a4cf3d264d89046",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:f433b904ab3b3236",
+      "head": "expected_support(rule_yd_92_4_mechaber_absorbing_piece_returns_permitted, claim_yd_92_4_other_issur_sixty_original_and_piece_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "f433b904ab3b3236",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:1d914f0ee9b0077c",
+      "head": "expected_support(rule_yd_92_4_rema_custom_chann_all_issur, claim_yd_92_4_rema_custom_chann_all_prohibitions)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "1d914f0ee9b0077c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:973ab09504dd4643",
+      "head": "expected_support(rule_yd_92_4_rema_attached_issur_chann, claim_yd_92_4_rema_chann_attached_or_outside_sauce)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "973ab09504dd4643",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:c8b10e3af832450b",
+      "head": "expected_support(rule_yd_92_4_rema_outside_sauce_chann, claim_yd_92_4_rema_chann_attached_or_outside_sauce)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "c8b10e3af832450b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:30ceaba2930045b8",
+      "head": "expected_support(rule_yd_92_4_rema_partial_sauce_no_chann, claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "30ceaba2930045b8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:0eb5ef7f54765a01",
+      "head": "expected_support(rule_yd_92_4_rema_partial_sauce_piece_stringency, claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "0eb5ef7f54765a01",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:0618a11cf859a748",
+      "head": "expected_support(rule_yd_92_4_rema_meat_milk_chann_even_partial_sauce, claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "0618a11cf859a748",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:d6c57638796d8585",
+      "head": "expected_support(rule_yd_92_4_rema_liquid_loss_original_sixty, claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "d6c57638796d8585",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:d8b40bc0074fc653",
+      "head": "expected_support(rule_yd_92_4_rema_liquid_loss_not_meat_milk, claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "d8b40bc0074fc653",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:06b21fa5f9c09d70",
+      "head": "expected_support(rule_yd_92_4_rema_dry_dry_no_chann, claim_yd_92_4_dry_dry_no_chann_any_issur)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "06b21fa5f9c09d70",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:b8ffd13f83409c9a",
+      "head": "expected_support(rule_yd_92_4_rema_vessel_no_chann, claim_yd_92_4_vessel_absorption_no_chann)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "b8ffd13f83409c9a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:4cc0fe29679e1bad",
+      "head": "expected_support(rule_yd_92_4_rema_vessel_original_sixty, claim_yd_92_4_vessel_absorption_no_chann)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "4cc0fe29679e1bad",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:c5aae15398d1fdd1",
+      "head": "actual_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "c5aae15398d1fdd1",
+      "support_relation_ids": ["supports_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:763a75bfaaf0df2e",
+      "head": "missing_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "763a75bfaaf0df2e",
+      "support_relation_ids": ["actual_support", "expected_support"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:6c6a74236ade7bb1",
+      "head": "unexpected_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "6c6a74236ade7bb1",
+      "support_relation_ids": ["actual_support", "expected_support"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:source_claim(Claim, ref_yd_92_4, Text)",
+      "query": "source_claim(Claim, ref_yd_92_4, Text)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

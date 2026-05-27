@@ -1,0 +1,18 @@
+$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_5/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+---------------------------------------------+---------------------------------------------+---------------------------------------------------------------------+
+| computed_0 | c0                                          | computed_2                                  | computed_3                                                          |
++------------+---------------------------------------------+---------------------------------------------+---------------------------------------------------------------------+
+| mechaber   | case_new_spoon_known_absorbed_milk          | requires_sixty_against_known_absorbed_issur | claim_yd_98_5_known_absorption_requires_sixty_against_known_amount  |
+| mechaber   | case_non_ben_yomo_spoon_known_absorbed_milk | requires_sixty_against_known_absorbed_issur | claim_yd_98_5_known_absorption_requires_sixty_against_known_amount  |
+| mechaber   | case_old_ben_yomo_spoon_whole_measure       | requires_sixty_against_whole_spoon          | claim_yd_98_5_old_ben_yomo_spoon_requires_sixty_against_whole_spoon |
+| rema       | case_utensil_absorbed_issur_no_chann        | utensil_absorption_no_chann                 | claim_yd_98_5_utensil_absorption_no_chann_even_absorbed_issur       |
+| rema       | case_old_ben_yomo_spoon_whole_measure       | first_opinion_primary_whole_spoon_measure   | claim_yd_98_5_rema_first_opinion_primary                            |
++------------+---------------------------------------------+---------------------------------------------+---------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":1897,"strata":[{"stratum":0,"rules":89,"recursive":false,"iterations":1,"duration_ms":1819,"ops":[{"op":"filter","calls":32,"duration_ms":8},{"op":"union","calls":89,"duration_ms":1790},{"op":"project","calls":9,"duration_ms":1},{"op":"scan","calls":112,"duration_ms":10},{"op":"join","calls":23,"duration_ms":4}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":78,"ops":[{"op":"diff","calls":2,"duration_ms":76},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":5}
+Symbols: 54 interned (3840 bytes)

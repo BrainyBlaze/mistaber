@@ -1,0 +1,13 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_94/seif_1/negative.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++----+----+----+----+
+| c0 | c1 | c2 | c3 |
++----+----+----+----+
++----+----+----+----+
+
+[stderr]
+{"total_ms":673,"strata":[{"stratum":0,"rules":49,"recursive":false,"iterations":1,"duration_ms":672,"ops":[{"op":"join","calls":14,"duration_ms":0},{"op":"project","calls":9,"duration_ms":0},{"op":"union","calls":49,"duration_ms":658},{"op":"filter","calls":22,"duration_ms":5},{"op":"scan","calls":63,"duration_ms":5}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":0,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":0}
+Symbols: 38 interned (2445 bytes)

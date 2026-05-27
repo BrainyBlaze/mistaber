@@ -1,0 +1,31 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_6.
+
+item(case_rabbinic_fell_itself_custom_dispute).
+legal_category(case_rabbinic_fell_itself_custom_dispute, rabbinic_issur_context).
+legal_category(case_rabbinic_fell_itself_custom_dispute, rabbinic_issur_fell_by_itself).
+legal_category(case_rabbinic_fell_itself_custom_dispute, insufficient_heter_to_nullify).
+legal_category(case_rabbinic_fell_itself_custom_dispute, adding_heter_to_nullify).
+legal_category(case_rabbinic_fell_itself_custom_dispute, nullification_or_addition_for_nullification).
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_99_6_mechaber_fell_self_add_heter_permitted, claim_yd_99_6_rema_custom_no_rabbinic_nullification, rabbinic_nullification_custom_dispute).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).

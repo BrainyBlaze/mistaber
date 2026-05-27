@@ -1,0 +1,52 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_6.
+
+item(case_rabbinic_mixing_by_hand).
+legal_category(case_rabbinic_mixing_by_hand, rabbinic_issur_context).
+legal_category(case_rabbinic_mixing_by_hand, mixing_by_hand_to_nullify).
+
+item(case_deliberate_rabbinic_nullification).
+legal_category(case_deliberate_rabbinic_nullification, rabbinic_issur_context).
+legal_category(case_deliberate_rabbinic_nullification, deliberate_nullification_completed).
+
+item(case_mechaber_fallen_rabbinic_addition).
+legal_category(case_mechaber_fallen_rabbinic_addition, rabbinic_issur_context).
+legal_category(case_mechaber_fallen_rabbinic_addition, rabbinic_issur_fell_by_itself).
+legal_category(case_mechaber_fallen_rabbinic_addition, insufficient_heter_to_nullify).
+legal_category(case_mechaber_fallen_rabbinic_addition, adding_heter_to_nullify).
+
+item(case_original_issur_readded).
+legal_category(case_original_issur_readded, original_issur_nullified_by_sixty).
+legal_category(case_original_issur_readded, later_added_same_original_issur).
+
+item(case_milk_nullified_water_to_meat).
+legal_category(case_milk_nullified_water_to_meat, milk_fell_into_water).
+legal_category(case_milk_nullified_water_to_meat, milk_nullified_in_sixty_water).
+legal_category(case_milk_nullified_water_to_meat, water_later_fell_into_meat_pot).
+legal_category(case_milk_nullified_water_to_meat, meat_lacks_sixty_against_milk).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_rabbinic_mixing_by_hand, rabbinic_nullification_by_hand_forbidden, claim_yd_99_6_no_intentional_rabbinic_nullification).
+expected_normative(mechaber, case_deliberate_rabbinic_nullification, rabbinic_mixture_forbidden_after_deliberate_nullification, claim_yd_99_6_deliberate_rabbinic_nullification_forbidden).
+expected_normative(mechaber, case_mechaber_fallen_rabbinic_addition, may_increase_heter_to_nullify_fallen_rabbinic_issur, claim_yd_99_6_mechaber_fell_self_add_heter_permitted).
+expected_normative(rema, case_original_issur_readded, original_issur_reawakens_and_forbids, claim_yd_99_6_original_issur_reawakens).
+expected_normative(rema, case_milk_nullified_water_to_meat, meat_pot_permitted_after_milk_nullified_in_water, claim_yd_99_6_milk_nullified_in_water_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
