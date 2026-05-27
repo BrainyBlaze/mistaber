@@ -1,0 +1,12 @@
+% Q-87-6-011: ArHaSh §87:25 vs. Mechaber on smoked — ashk_ah world
+% Question: Одинаков ли АрухАШулхан с Мехабером по копчению (§87:25)?
+
+is_food(beef). food_cat(beef, beheima). food(beef). food_type(beef, beheima).
+is_food(cow_milk). food_cat(cow_milk, chalav). food(cow_milk). food_type(cow_milk, chalav).
+mixture(m_smoked). contains(m_smoked, beef). contains(m_smoked, cow_milk).
+cooking_method_of(m_smoked, itan).
+
+@show(holds/2)
+@show(asserts/2)
+@show(annotation/3)
+@show(is_smoked_mixture/1)

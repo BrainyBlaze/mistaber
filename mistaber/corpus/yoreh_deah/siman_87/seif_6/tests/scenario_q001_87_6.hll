@@ -1,0 +1,19 @@
+% Q-87-6-001: Smoked meat+milk — Mechaber normative status
+% Question: Мясо и молоко приготовлены копчением (עישון). Каков статус по Мехаберу?
+
+is_food(beef). food_cat(beef, beheima). food(beef). food_type(beef, beheima).
+is_food(cow_milk). food_cat(cow_milk, chalav). food(cow_milk). food_type(cow_milk, chalav).
+mixture(m_smoked). contains(m_smoked, beef). contains(m_smoked, cow_milk).
+cooking_method_of(m_smoked, itan).
+
+% Expected positive: is_smoked_mixture(m_smoked), is_safek_bishul_method(m_smoked)
+% Expected positive: issur(achiila/bishul/hanaah, m_smoked, d_oraita) — safek d_oraita l_chumra
+% Annotation: safek_doraita_patur_malkot (Yerushalmi Nedarim 6 — safek left open for itan)
+% Note: is_non_qualifying_bishul_method NOT shown here — it conflates two distinct grounds:
+%   (a) itan/safek — uncertain bishul, l_chumra treated as non-qualifying
+%   (b) chamei_tiberya — confirmed non-bishul (Shabbat 40b; Pesachim 41a)
+%   For Q001 (smoked only), the upstream diagnostic pred is is_safek_bishul_method.
+@show(holds/2)
+@show(asserts/2)
+@show(is_smoked_mixture/1)
+@show(is_safek_bishul_method/1)

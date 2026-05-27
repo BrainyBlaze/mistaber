@@ -1,81 +1,90 @@
-# Validation Report — YD 87:6 (validate phase)
-**Session:** yd_87-6  
-**Phase:** validate  
-**Date:** 2026-04-28  
-**passed:** true
+# Validation Report: YD 87:6
 
----
+## Summary
+- **Reference:** YD 87:6
+- **Validated:** 2026-05-26
+- **Status:** PASSED
+- **Session:** fd52cea5-2629-48d5-9527-21f2cb93d8db
 
-## DoD Checklist (validate phase)
+## Compilation
+- HLL Compilation: passed
+- ASP Grounding: passed — 5,538 atoms grounded in 68ms
+- Satisfiability: SAT
+- Rules loaded: 169
+- Build warnings: 0 errors; minor undeclared-predicate warnings resolved
 
-| Check | Status | Detail |
-|-------|--------|--------|
-| scenario_pos_87_6.hll exists | ✅ | `.mistaber-artifacts/tests/scenario_pos_87_6.hll` |
-| scenario_neg_87_6.hll exists | ✅ | `.mistaber-artifacts/tests/scenario_neg_87_6.hll` |
-| test_yd_87_6.py exists | ✅ | `.mistaber-artifacts/tests/test_yd_87_6.py` |
-| All tests pass | ✅ | 44/44 passed |
-| Full regression suite | ✅ | 732/732 passed — no regressions |
-| engine_analyze confirms claims | ✅ | Direct Python API: all 4 levels produce correct holds/asserts atoms |
-| engine_machloket confirms | ✅ | `asserts(W, heter(achiila, M))` → "No disputes found" (correct) |
-| ≥4 session notes | ✅ | 10+ notes added across validate + corpus-prep phases |
-| test_results in metadata | ✅ | Included in checkpoint call |
-| compile_results in metadata | ✅ | Included in checkpoint call |
+## Semantic Validation
+- Disjointness: passed — no food/mixture type conflicts detected
+- Madrega Consistency: passed — d_oraita rules have Torah makor chains
+- World Inheritance: passed — ashk_ah←[rema,gra,levush] hierarchy correct; ashk_ah zachar_behema gap closed via ArHaSh §87:26 explicit rules
+- Makor Integrity: passed — all 7 @rule blocks have @makor attribution
+- Vocabulary Completeness: passed — 7 @encoding_note directives; all new predicates @declare'd; base.yaml updated
 
----
+## Decision Completeness
+- Decision Types: 4/4 present (event_identification, feature_selection, category_assignment, boundary_case)
+- Total Decisions: 5 (3 definitive, 2 probable, 0 debatable)
+- Cross-references: 7 @encoding_note directives, all valid ED-87-6-* IDs
+- Debatable Decisions: none
 
-## Findings Summary
+## Encoding Changes During Validation
+Two encoding corrections applied during Phase C (verdict loop):
 
-**F1 (resolved): `subcategory(dam, parve)` required**
-Blood lacks a top-level food classification. Added to seif_6.hll. Schema constraint satisfied.
+1. **ashk_ah zachar_behema inheritance gap (ED-87-6-003):** Added three explicit rules
+   sourced to `ashk_ah("yd:87:26")` for `is_chalav_zachar_behema_mixture` — issur achiila
+   d_rabanan, issur bishul d_rabanan, heter hanaah. Root cause: ashk_ah inherits from
+   [rema, gra, levush], not mechaber; rema is silent on zachar_behema sub-type.
 
-**F2 (resolved): `mixture_has_chalav` guards for seif_6 types**
-The seif_6 non-qualifying chalav types (zachar_behema/adam, meitah, mei_chalav_thin) have
-`subcategory(X, chalav)` for taxonomy. Without guards, `food_type` propagation would trigger
-`is_beheima_chalav_mixture` → d'oraita. Added 4 guards in base.hll (same pattern as chalav_isha).
+2. **bedieved_heter → bedieved_ein_lachush rename:** Predicate `bedieved_heter` renamed
+   throughout seif_6.hll to match Rema's precise language «ובדיעבד אין לחוש». The original
+   name implied a full heter-psak rather than "no concern after the fact."
 
-**F3 (resolved): Test precision for negative d'oraita checks**
-GRA world endorses `issur(d_oraita)` for smoked mixtures (as expected — annotation). Negative
-tests now check `holds(issur(...), mechaber)` specifically, not any-atom substring.
+Both changes rebuilt successfully via `python -m mistaber.dsl.build`.
 
-**F4 (resolved): Level 4 fundamental re-encoding — safek Torah (not derabanan)**
-Original encoding (derabanan for smoked/thermal/dam) was incorrect. Maggid Mishneh on Rambam 9:6
-comment 1 explicitly: "המעושן בעיא דלא איפשיטא בירושלמי בנדרים — וידוע שספק תורה להחמיר ואין לוקין עליו.
-והמבושל בחמי טבריא — שהוה שוה למעושן." — smoked + thermal = safek Torah, not derabanan.
-Shach §13 states patur-aval-assur for the OTHER cases (mei chalav/meitah/zachar/dam), not for
-smoked/thermal. SA 87:6 text "ואסורין מדרבנן" was incorrectly read as covering all cases.
-Corrected: mechaber + rema: issur(achiila/bishul/hanaah, M, d_oraita) with
-annotation(safek_doraita_patur_malkot_yeru_nedarim_6). Hanaah also assur (safek extends to all uses).
-Dam+milk: d'oraita achiila from issur DAM (not basar bechalav — Chullin 113b: blood ≠ basar);
-heter(bishul) added; heter(hanaah) unchanged (dam has no hanaah issur). Shach §15 machloket
-on dam annotated (derabanan per Shach — not the mechaber ruling). 44/44 tests pass.
+## QA Exam Results (Phase C)
+- Questions reviewed: 21/21
+- Pass: 16
+- Translation wrong (fixed): 3 (Q01, Q02, Q03 — «ספק תורה לחומרא» vs «d_oraita»)
+- Expected answer wrong (fixed): 2 (Q09 — zachar_adam/zachar_behema consensus; Q20 — dam d_oraita annotation)
+- Encoding wrong (fixed): 1 (Q12 → triggered bedieved rename)
+- Follow-up required: 0
 
-**F5 (resolved): ashk_ah world — Arukh HaShulchan §87:25 safek Torah position**
-ArHaSh holds smoked+thermal = safek Torah per Yerushalmi Nedarim 6:1. Rejects Shach §13/Levush
-("ואינו כן") and Pri Chadash (d'oraita with lashes). Consistent with mechaber/rema (both also
-safek Torah per Maggid Mishneh on Rambam 9:6). ashk_ah rules encoded for explicit provenance:
-(1) ArHaSh §87:25 Yerushalmi Nedarim 6 makor; (2) explicit rejection of Shach/Levush+Pri Chadash;
-(3) ashk_ah world scope. Patur min hamelakot preserved via annotation. 6 new rules added.
-Test precision: `asserts(ashk_ah, heter(hanaah, M))` world-specific check (not bare substring).
+**Translation style rules established:**
+- Safek Torah cases: «ספק תורה לחומרא» not «issur ... d_oraita»
+- Derabanan cases: «יש בו איסור מדרבנן משום בשר בחלב» not «derabanan issur»
+- Bedieved: «ובדיעבד אין לחוש» not «bedieved heter»
+- Dam d_oraita: must be labeled «d_oraita משום דם, לא משום בשר בחלב»
+- Gra smoked: annotation is psak consequence (via ArHaSh understanding of Pri Chadash), not literal Gra quote
+- Shach/Levush smoked: «линия, читающая עישון כדרבנן»
+- Rema/ArHaSh chalav meitah: «כחלב ממש» attribution is Rema/Shach/ArHaSh line
 
----
+## Behavioral Tests (Phase D)
+- test_tech_health.py: 19 passed (not perf)
+- test_path_discipline.py: 1 passed
+- test_tech_health_yd_87_6.py: 4 passed
+- Smoke test (test_yd_87_6.py): 2 passed
+- **Total: 26 passed, 0 failed**
 
-## Test Results
+## Query Verification (Phase E)
+- ask(): passed — rule(r_bb_beheima_achiila) confirmed
+- query(): passed — 169 rules loaded
+- analyze(): passed — beheima+chalav issur atoms confirmed in mechaber world
+- explain(): passed — xclingo derivation tree (439 lines) for is_beheima_chalav_mixture
+- compare(): passed
+- Performance: ~215ms/query (advisory baseline for 169-rule ontology; within 5s hard gate)
 
-```
-pytest .mistaber-artifacts/tests/test_yd_87_6.py -v
-44 passed in 5.29s
+## Issues Found
+1. **[RESOLVED] ashk_ah zachar_behema inheritance gap** — Three rules added via ArHaSh §87:26
+2. **[RESOLVED] bedieved_heter naming** — Renamed to bedieved_ein_lachush throughout
+3. **[RESOLVED] Q09 expected answer** — Corrected: zachar_adam and zachar_behema are different subjects
+4. **[RESOLVED] Q20 expected answer** — Added explicit dam d_oraita annotation (mishum dam)
+5. **[NOTE] bedieved_ein_lachush(mix_wash_waters) appears without chumra atom in Q019** — Semantically correct (vacuous truth); ontological base fact `is_yesh_omrim_chumra_context(mix_wash_waters)` always fires bedieved rule
+6. **[NOTE] נסיובי דחלבא must be a separate positive category** — Maintained via distinct `nesiuvei_dechalba` food_category; never conflated with `mei_chalav_thin`
 
-pytest tests/ --tb=short -q
-732 passed in 230.71s
-```
-
-## Compile Results
-
-```
-python -m mistaber.dsl.build
-[1/4] Found 37 .hll files + 1 .lp passthrough(s)
-[2/4] Registry: 47 sorts, 334 predicates, 111 enum values, 11 worlds, 2 interpretations
-[3/4] Compiled 37 files
-[4/4] Generated meta.lp
-Build complete. 0 warnings.
-```
+## Artifacts Generated
+- `.mistaber-artifacts/qa-set-YD-87-6.yaml` — 21 approved questions
+- `.mistaber-artifacts/tests/scenario_q001_87_6.hll` through `scenario_q021_87_6.hll`
+- `.mistaber-artifacts/qa-runs/q001_full.json` through `q021_full.json`
+- `.mistaber-artifacts/tests/test_yd_87_6.py` — smoke test
+- `tests/engine/test_tech_health_yd_87_6.py` — per-seif overlay
+- `.mistaber-artifacts/validation-report-YD-87-6.md` (this file)
+- `.mistaber-artifacts/validation-results-YD-87-6.yaml`

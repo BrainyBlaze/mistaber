@@ -1,0 +1,22 @@
+% Q-87-6-006: Chalav zachar adam + beef — Rema full heter
+% Question: Мясо + молоко самца-человека. Статус по Рема?
+%
+% Source chain:
+%   mish("makhshirin:6:5") — core: human male milk «לא נקרא חלב כלל»
+%   sa("yd:87:6") — Rema: «חלב זכר לא מיקרי חלב כלל»
+%   shach("yd:87:16") — interpretive: zachar_adam full heter vs zachar_behema derabanan
+%   (bab("chullin:114a") removed — not the core makor for zachar_adam category)
+%
+% Expected POSITIVE: is_chalav_zachar_adam_mixture(m_zachar_a)
+% Expected POSITIVE: heter(achiila/bishul/hanaah, m_zachar_a) in rema world
+% Expected NEGATIVE: NO issur(..., m_zachar_a, ...) in any world
+% Expected NEGATIVE: is_beheima_chalav_mixture(m_zachar_a) = absent
+
+is_food(beef). food_cat(beef, beheima). food(beef). food_type(beef, beheima).
+is_food(human_milk). food_cat(human_milk, chalav_zachar_adam). food(human_milk). food_type(human_milk, chalav_zachar_adam).
+mixture(m_zachar_a). contains(m_zachar_a, beef). contains(m_zachar_a, human_milk).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_chalav_zachar_adam_mixture/1)
+@show(is_beheima_chalav_mixture/1)

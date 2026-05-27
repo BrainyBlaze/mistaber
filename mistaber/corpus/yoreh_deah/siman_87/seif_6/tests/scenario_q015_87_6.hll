@@ -1,0 +1,17 @@
+% Q-87-6-015: Three acharonim positions on smoked/thermal
+% Question: Фундаментальное различие мейта/захар vs копчение/хамей? Три позиции ахаронов?
+
+is_food(beef). food_cat(beef, beheima). food(beef). food_type(beef, beheima).
+is_food(cow_milk). food_cat(cow_milk, chalav). food(cow_milk). food_type(cow_milk, chalav).
+is_food(meitah_milk). food_cat(meitah_milk, chalav_meitah). food(meitah_milk). food_type(meitah_milk, chalav_meitah).
+
+mixture(m_smoked). contains(m_smoked, beef). contains(m_smoked, cow_milk).
+cooking_method_of(m_smoked, itan).
+
+mixture(m_meitah). contains(m_meitah, beef). contains(m_meitah, meitah_milk).
+
+@show(holds/2)
+@show(asserts/2)
+@show(annotation/3)
+@show(is_smoked_mixture/1)
+@show(is_chalav_meitah_mixture/1)

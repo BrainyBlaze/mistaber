@@ -1,79 +1,22 @@
-% Negative scenario — SA Yoreh De'ah 87:6
-% Tests boundary conditions: non-qualifying chalav types do NOT trigger d'oraita BB rules;
-% dam+milk is NOT is_beheima_chalav_mixture; zachar_adam has no issur in rema world;
-% standard beheima+chalav is NOT classified as smoked/thermal.
+% scenario_neg_87_6.hll — Negative test: chalav zachar adam + beef → full heter in rema world
 %
-% SA 87:6 + Maggid Mishneh: Level 4 (smoked/thermal) = safek Torah → d_oraita; Level 4 (dam) =
-% d_oraita issur achiila from issur dam + heter bishul/hanaah; Levels 2-3 = derabanan only.
+% Source chain:
+%   mish("makhshirin:6:5") — Mishna: human male milk is lo niqra chalav
+%   sa("yd:87:6") — Rema's gloss: «חלב זכר לא מיקרי חלב כלל»
+%   shach("yd:87:16") — interpretive: distinguishes zachar_adam (heter) from zachar_behema (derabanan)
 %
-% NOTE: Each food requires BOTH is_food/food_cat AND food/food_type.
+% Expected POSITIVE: is_chalav_zachar_adam_mixture(m_zachar_a) = true
+% Expected POSITIVE: heter(achiila/bishul/hanaah, m_zachar_a) in rema world
+% Expected NEGATIVE: NO issur(..., m_zachar_a, ...) in any world
+% Expected NEGATIVE: is_beheima_chalav_mixture(m_zachar_a) = absent
 
-% ── Smoked: safek Torah (d_oraita); hanaah ASSUR ──
-% Maggid Mishneh on Rambam 9:6: beit d'lo ifshita Yerushalmi Nedarim 6 → safek Torah.
-% Safek d'oraita l'chumra → d_oraita; patur min hamelakot; hanaah also assur.
-is_food(beef_s). food_cat(beef_s, beheima). food(beef_s). food_type(beef_s, beheima).
-is_food(milk_s). food_cat(milk_s, chalav).  food(milk_s). food_type(milk_s, chalav).
-mixture(m_smoked_neg). contains(m_smoked_neg, beef_s). contains(m_smoked_neg, milk_s).
-cooking_method_of(m_smoked_neg, itan).
-% Expected: asserts(mechaber, issur(achiila, m_smoked_neg, d_oraita)) = TRUE  (safek Torah)
-% Expected: asserts(mechaber, issur(hanaah, m_smoked_neg, d_oraita)) = TRUE  (safek extends to hanaah)
-% Expected: asserts(mechaber, heter(hanaah, m_smoked_neg)) = FALSE
-% Expected: is_smoked_mixture(m_smoked_neg) = TRUE
-% Expected: is_non_qualifying_bishul_method(m_smoked_neg) = TRUE
+is_food(beef). food_cat(beef, beheima). food(beef). food_type(beef, beheima).
+is_food(human_male_milk). food_cat(human_male_milk, chalav_zachar_adam). food(human_male_milk). food_type(human_male_milk, chalav_zachar_adam).
 
-% ── Chalav meitah: must NOT hold d'oraita issur, but must hold derabanan ──
-is_food(lamb_neg). food_cat(lamb_neg, beheima).              food(lamb_neg). food_type(lamb_neg, beheima).
-is_food(meitah_milk_neg). food_cat(meitah_milk_neg, chalav_meitah). food(meitah_milk_neg). food_type(meitah_milk_neg, chalav_meitah).
-mixture(m_meitah_neg). contains(m_meitah_neg, lamb_neg). contains(m_meitah_neg, meitah_milk_neg).
-% Expected: holds(issur(achiila, m_meitah_neg, d_oraita), mechaber) = FALSE
-% Expected: asserts(mechaber, issur(achiila, m_meitah_neg, d_rabanan)) = TRUE
-% Expected: is_beheima_chalav_mixture(m_meitah_neg) = FALSE (non-qualifying chalav guard)
+mixture(m_zachar_a). contains(m_zachar_a, beef). contains(m_zachar_a, human_male_milk).
 
-% ── Chalav zachar behema: must NOT hold hanaah issur (derabanan = achiila+bishul only) ──
-is_food(beef_zb). food_cat(beef_zb, beheima).             food(beef_zb). food_type(beef_zb, beheima).
-is_food(zachar_b_milk). food_cat(zachar_b_milk, chalav_zachar_behema). food(zachar_b_milk). food_type(zachar_b_milk, chalav_zachar_behema).
-mixture(m_zb_neg). contains(m_zb_neg, beef_zb). contains(m_zb_neg, zachar_b_milk).
-% Expected: asserts(mechaber, heter(hanaah, m_zb_neg)) = TRUE (no hanaah issur)
-% Expected: holds(issur(achiila, m_zb_neg, d_oraita), mechaber) = FALSE
-
-% ── mix_wash_waters WITHOUT hot_rinse: chumra must NOT fire ──
-% (no hot_rinse_condition asserted for mix_wash_waters here)
-% Expected: yesh_omrim_chumra_only(mix_wash_waters) = FALSE (context exists but condition not met)
-
-% ── Regular beheima+chalav (standard bishul): must NOT be smoked, thermal, or dam ──
-is_food(beef_std). food_cat(beef_std, beheima). food(beef_std). food_type(beef_std, beheima).
-is_food(milk_std). food_cat(milk_std, chalav).  food(milk_std). food_type(milk_std, chalav).
-mixture(m_std). contains(m_std, beef_std). contains(m_std, milk_std).
-% No cooking_method_of → defaults to derech_bishul → is_beheima_chalav_mixture = TRUE (d'oraita)
-% Expected: is_smoked_mixture(m_std) = FALSE
-% Expected: is_thermal_water_mixture(m_std) = FALSE
-% Expected: is_non_qualifying_bishul_method(m_std) = FALSE
-% Expected: holds(issur(achiila, m_std, d_oraita), mechaber) = TRUE (standard d'oraita fires)
-
-% ── Chalav zachar adam: must NOT have any issur in rema world ──
-is_food(human_milk_neg). food_cat(human_milk_neg, chalav_zachar_adam). food(human_milk_neg). food_type(human_milk_neg, chalav_zachar_adam).
-is_food(beef_za_neg).    food_cat(beef_za_neg, beheima).               food(beef_za_neg).    food_type(beef_za_neg, beheima).
-mixture(m_za_neg). contains(m_za_neg, human_milk_neg). contains(m_za_neg, beef_za_neg).
-% Expected: holds(issur(achiila, m_za_neg, ...), rema) = FALSE (lo mikri chalav klal)
-% Expected: asserts(rema, heter(achiila, m_za_neg)) = TRUE
-
-% ── Dam + milk: must NOT be is_beheima_chalav_mixture (blood ≠ beheima) ──
-is_food(blood_neg). food_cat(blood_neg, dam).   food(blood_neg). food_type(blood_neg, dam).
-is_food(milk_dn).   food_cat(milk_dn, chalav).  food(milk_dn).   food_type(milk_dn, chalav).
-mixture(m_dam_neg). contains(m_dam_neg, blood_neg). contains(m_dam_neg, milk_dn).
-% Expected: is_beheima_chalav_mixture(m_dam_neg) = FALSE  (blood ≠ beheima; no BB d'oraita rule fires)
-% Expected: is_dam_chalav_mixture(m_dam_neg) = TRUE
-% Expected: asserts(mechaber, issur(achiila, m_dam_neg, d_oraita)) = TRUE  (issur dam d'oraita)
-% Expected: asserts(mechaber, heter(bishul, m_dam_neg)) = TRUE  (dam ≠ basar; no BB bishul issur)
-% Expected: asserts(mechaber, heter(hanaah, m_dam_neg)) = TRUE  (blood: no hanaah issur)
-
-@show(is_smoked_mixture/1)
-@show(is_chalav_meitah_mixture/1)
-@show(is_chalav_zachar_behema_mixture/1)
-@show(is_chalav_zachar_adam_mixture/1)
-@show(is_dam_chalav_mixture/1)
-@show(is_beheima_chalav_mixture/1)
-@show(is_non_qualifying_bishul_method/1)
-@show(yesh_omrim_chumra_only/1)
-@show(asserts/2)
 @show(holds/2)
+@show(holds_via/3)
+@show(asserts/2)
+@show(is_chalav_zachar_adam_mixture/1)
+@show(is_beheima_chalav_mixture/1)

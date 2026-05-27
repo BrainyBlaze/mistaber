@@ -72,7 +72,7 @@ def test_session_workflow():
         async with test_engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)
 
-    asyncio.get_event_loop().run_until_complete(_setup())
+    asyncio.run(_setup())
 
     # Use unique username/email to avoid conflicts
     unique_suffix = uuid.uuid4().hex[:8]
@@ -93,7 +93,7 @@ def test_session_workflow():
             await db.refresh(user)
             return create_access_token(user.id, user.username)
 
-    token = asyncio.get_event_loop().run_until_complete(_create_active_user())
+    token = asyncio.run(_create_active_user())
 
     # Mock git service to avoid actual git operations
     mock_result = MagicMock()

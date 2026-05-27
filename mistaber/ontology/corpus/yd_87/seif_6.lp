@@ -3,7 +3,7 @@
 % Regenerate: python -m mistaber.dsl.build
 
 % World: base
-% Rule IDs: r_smoked_issur_achiila, r_smoked_issur_bishul, r_smoked_issur_hanaah, r_smoked_issur_achiila_rema, r_smoked_issur_bishul_rema, r_smoked_issur_hanaah_rema, r_thermal_issur_achiila, r_thermal_issur_bishul, r_thermal_issur_hanaah, r_thermal_issur_achiila_rema, r_thermal_issur_bishul_rema, r_thermal_issur_hanaah_rema, r_dam_chalav_issur_achiila, r_dam_chalav_heter_bishul, r_dam_chalav_heter_hanaah, r_dam_chalav_issur_achiila_rema, r_dam_chalav_heter_bishul_rema, r_dam_chalav_heter_hanaah_rema, r_chalav_meitah_issur_achiila, r_chalav_meitah_issur_bishul, r_chalav_meitah_heter_hanaah, r_mei_chalav_issur_achiila, r_mei_chalav_issur_bishul, r_mei_chalav_heter_hanaah, r_chalav_meitah_issur_achiila_rema, r_chalav_meitah_issur_bishul_rema, r_chalav_meitah_heter_hanaah_rema, r_mei_chalav_issur_achiila_rema, r_mei_chalav_issur_bishul_rema, r_mei_chalav_heter_hanaah_rema, r_chalav_zachar_behema_issur_achiila, r_chalav_zachar_behema_issur_bishul, r_chalav_zachar_behema_heter_hanaah, r_chalav_zachar_adam_heter_achiila, r_chalav_zachar_adam_heter_bishul, r_chalav_zachar_adam_heter_hanaah, r_yesh_omrim_stoke_goy_pot, r_yesh_omrim_mix_wash_waters, r_yesh_omrim_head_wash_vessel, r_yesh_omrim_winter_oven_pots, r_yesh_omrim_bedieved_heter, r_smoked_issur_achiila_ashk_ah, r_smoked_issur_bishul_ashk_ah, r_smoked_issur_hanaah_ashk_ah, r_thermal_issur_achiila_ashk_ah, r_thermal_issur_bishul_ashk_ah, r_thermal_issur_hanaah_ashk_ah
+% Rule IDs: r_smoked_issur_achiila, r_smoked_issur_bishul, r_smoked_issur_hanaah, r_smoked_issur_achiila_rema, r_smoked_issur_bishul_rema, r_smoked_issur_hanaah_rema, r_thermal_issur_achiila, r_thermal_issur_bishul, r_thermal_issur_hanaah, r_thermal_issur_achiila_rema, r_thermal_issur_bishul_rema, r_thermal_issur_hanaah_rema, r_dam_chalav_issur_achiila, r_dam_chalav_heter_bishul, r_dam_chalav_heter_hanaah, r_dam_chalav_issur_achiila_rema, r_dam_chalav_heter_bishul_rema, r_dam_chalav_heter_hanaah_rema, r_chalav_meitah_issur_achiila, r_chalav_meitah_issur_bishul, r_chalav_meitah_heter_hanaah, r_mei_chalav_issur_achiila, r_mei_chalav_issur_bishul, r_mei_chalav_heter_hanaah, r_chalav_meitah_issur_achiila_rema, r_chalav_meitah_issur_bishul_rema, r_chalav_meitah_heter_hanaah_rema, r_mei_chalav_issur_achiila_rema, r_mei_chalav_issur_bishul_rema, r_mei_chalav_heter_hanaah_rema, r_chalav_zachar_behema_issur_achiila, r_chalav_zachar_behema_issur_bishul, r_chalav_zachar_behema_heter_hanaah, r_chalav_zachar_behema_issur_achiila_ashk_ah, r_chalav_zachar_behema_issur_bishul_ashk_ah, r_chalav_zachar_behema_heter_hanaah_ashk_ah, r_chalav_zachar_adam_heter_achiila, r_chalav_zachar_adam_heter_bishul, r_chalav_zachar_adam_heter_hanaah, r_yesh_omrim_stoke_goy_pot, r_yesh_omrim_mix_wash_waters, r_yesh_omrim_head_wash_vessel, r_yesh_omrim_winter_oven_pots, r_yesh_omrim_bedieved_ein_lachush, r_smoked_issur_achiila_ashk_ah, r_smoked_issur_bishul_ashk_ah, r_smoked_issur_hanaah_ashk_ah, r_thermal_issur_achiila_ashk_ah, r_thermal_issur_bishul_ashk_ah, r_thermal_issur_hanaah_ashk_ah
 
 % Encoding note: ED-87-6-001: Two independent patur grounds: (A) non_qualifying_chalav -- dairy does not meet Torah 'chalav' definition (zachar/meitah/mei_chalav_thin); (B) non_qualifying_bishul -- method does not count as qualifying bishul, represented by is_non_qualifying_bishul_method(M); (C) blood_not_basar -- blood excluded from 'gedi' derivation (Chullin 113b). SEMANTIC PRECISION: for itan (smoking), the reason is SAFEK (is_safek_bishul_method(M)) -- Yerushalmi Nedarim 6 left open; l'chumra treated as non-qualifying. For chamei_tiberya: confirmed non-bishul (Gra 14, no dispute). is_non_qualifying_bishul_method is derived from both. Gra override point: Gra resolves itan safek as vadai bishul (Yerushalmi Shabbat 7 via Pri Chadash, cited Beur HaGra 87:13).
 
@@ -14,6 +14,8 @@
 % Encoding note: ED-87-6-004: Boundary -- is_mei_chalav_mixture covers food_cat(F, mei_chalav_thin) ONLY. Nesiuvei dechalba (cheese-press liquid, SA 87:8) is excluded from this seif -- it falls under d'oraita per yesh omrim in 87:8. mix_wash_waters chumra CONDITIONAL: only when rinse water was boiling AND mixing occurred while hot (Shach 19). head_wash_vessel: Shach 20 permits outright -- washing hair is not hana'ah from forbidden substance.
 
 % Encoding note: ED-87-6-003: CORRECTED 2026-04-28. Level 4 smoked/thermal: NOT derabanan but safek Torah per Maggid Mishneh on Rambam 9:6 comment 1 -- beit d'lo ifshita in Yerushalmi Nedarim 6. Safek d'oraita l'chumra encoded as d_oraita with annotation. Hanaah also assur. Dam+milk: d'oraita achiila from issur dam (not basar bechalav); no bishul issur (basar bechalav framework inapplicable); heter hanaah (dam has no hanaah issur). Shach 15 machloket on dam encoded via annotation.
+
+% Encoding note: ED-87-6-003: ArHaSh 87:26 explicit derabanan for zachar_behema in ashk_ah world. Inheritance gap: ashk_ah does not inherit mechaber, and rema is silent on zachar_behema. ArHaSh 87:26 provides the explicit ashk_ah authority closing this gap.
 
 % Encoding note: ED-87-6-005: Arukh HaShulchan 87:25 explicitly reasons: smoked+thermal = safek Torah per Yerushalmi Nedarim 6:1. Rejects derabanan reading ( ) and full d'oraita with lashes (rejects Pri Chadash). Consistent with mechaber/rema encoding (both safek Torah per Maggid Mishneh). Ashk_ah rules preserved for explicit provenance and makor annotation.
 
@@ -209,34 +211,56 @@ scope(r_chalav_zachar_behema_issur_achiila, base).
 makor(r_chalav_zachar_behema_issur_achiila, sa("yd:87:6")).
 makor(r_chalav_zachar_behema_issur_achiila, bab("chullin:113b")).
 makor(r_chalav_zachar_behema_issur_achiila, rambam("maachalot_asurot:9:6")).
+makor(r_chalav_zachar_behema_issur_achiila, maggid_mishneh("maachalot_asurot:9:6")).
+makor(r_chalav_zachar_behema_issur_achiila, shach("yd:87:16")).
 madrega(r_chalav_zachar_behema_issur_achiila, d_rabanan).
 
 rule(r_chalav_zachar_behema_issur_bishul).
 scope(r_chalav_zachar_behema_issur_bishul, base).
 makor(r_chalav_zachar_behema_issur_bishul, sa("yd:87:6")).
 makor(r_chalav_zachar_behema_issur_bishul, bab("chullin:113b")).
+makor(r_chalav_zachar_behema_issur_bishul, rambam("maachalot_asurot:9:6")).
+makor(r_chalav_zachar_behema_issur_bishul, maggid_mishneh("maachalot_asurot:9:6")).
+makor(r_chalav_zachar_behema_issur_bishul, shach("yd:87:16")).
 madrega(r_chalav_zachar_behema_issur_bishul, d_rabanan).
 
 rule(r_chalav_zachar_behema_heter_hanaah).
 scope(r_chalav_zachar_behema_heter_hanaah, base).
 makor(r_chalav_zachar_behema_heter_hanaah, sa("yd:87:1")).
 makor(r_chalav_zachar_behema_heter_hanaah, sa("yd:87:6")).
+makor(r_chalav_zachar_behema_heter_hanaah, maggid_mishneh("maachalot_asurot:9:6")).
+
+rule(r_chalav_zachar_behema_issur_achiila_ashk_ah).
+scope(r_chalav_zachar_behema_issur_achiila_ashk_ah, base).
+makor(r_chalav_zachar_behema_issur_achiila_ashk_ah, ashk_ah("yd:87:26")).
+madrega(r_chalav_zachar_behema_issur_achiila_ashk_ah, d_rabanan).
+
+rule(r_chalav_zachar_behema_issur_bishul_ashk_ah).
+scope(r_chalav_zachar_behema_issur_bishul_ashk_ah, base).
+makor(r_chalav_zachar_behema_issur_bishul_ashk_ah, ashk_ah("yd:87:26")).
+madrega(r_chalav_zachar_behema_issur_bishul_ashk_ah, d_rabanan).
+
+rule(r_chalav_zachar_behema_heter_hanaah_ashk_ah).
+scope(r_chalav_zachar_behema_heter_hanaah_ashk_ah, base).
+makor(r_chalav_zachar_behema_heter_hanaah_ashk_ah, ashk_ah("yd:87:26")).
 
 rule(r_chalav_zachar_adam_heter_achiila).
 scope(r_chalav_zachar_adam_heter_achiila, base).
 makor(r_chalav_zachar_adam_heter_achiila, sa("yd:87:6")).
 makor(r_chalav_zachar_adam_heter_achiila, mish("makhshirin:6:5")).
-makor(r_chalav_zachar_adam_heter_achiila, bab("chullin:114a")).
+makor(r_chalav_zachar_adam_heter_achiila, shach("yd:87:16")).
 
 rule(r_chalav_zachar_adam_heter_bishul).
 scope(r_chalav_zachar_adam_heter_bishul, base).
 makor(r_chalav_zachar_adam_heter_bishul, sa("yd:87:6")).
 makor(r_chalav_zachar_adam_heter_bishul, mish("makhshirin:6:5")).
+makor(r_chalav_zachar_adam_heter_bishul, shach("yd:87:16")).
 
 rule(r_chalav_zachar_adam_heter_hanaah).
 scope(r_chalav_zachar_adam_heter_hanaah, base).
 makor(r_chalav_zachar_adam_heter_hanaah, sa("yd:87:6")).
 makor(r_chalav_zachar_adam_heter_hanaah, mish("makhshirin:6:5")).
+makor(r_chalav_zachar_adam_heter_hanaah, shach("yd:87:16")).
 
 rule(r_yesh_omrim_stoke_goy_pot).
 scope(r_yesh_omrim_stoke_goy_pot, base).
@@ -254,9 +278,9 @@ rule(r_yesh_omrim_winter_oven_pots).
 scope(r_yesh_omrim_winter_oven_pots, base).
 makor(r_yesh_omrim_winter_oven_pots, sa("yd:87:6")).
 
-rule(r_yesh_omrim_bedieved_heter).
-scope(r_yesh_omrim_bedieved_heter, base).
-makor(r_yesh_omrim_bedieved_heter, sa("yd:87:6")).
+rule(r_yesh_omrim_bedieved_ein_lachush).
+scope(r_yesh_omrim_bedieved_ein_lachush, base).
+makor(r_yesh_omrim_bedieved_ein_lachush, sa("yd:87:6")).
 
 rule(r_smoked_issur_achiila_ashk_ah).
 scope(r_smoked_issur_achiila_ashk_ah, base).
@@ -321,6 +345,7 @@ annotation(shach, r_dam_chalav_issur_achiila, machloket_shach_says_derabanan_yd8
 annotation(rema, r_dam_chalav_issur_achiila_rema, issur_dam_doraita_not_basar_bechalav).
 annotation(mechaber, r_chalav_zachar_behema_issur_achiila, patur_explicit_derabanan_inferred_maggid_mishneh_shach16).
 annotation(mechaber, r_chalav_zachar_behema_issur_bishul, patur_explicit_derabanan_inferred_maggid_mishneh_shach16).
+annotation(rema, r_chalav_zachar_adam_heter_achiila, marit_ayin_baer_hetev_87_14).
 annotation(shach, r_yesh_omrim_head_wash_vessel, mutar_outright_washing_not_hanaah).
 annotation(ashk_ah, r_smoked_issur_achiila_ashk_ah, safek_doraita_no_lashes_yeru_nedarim_6).
 annotation(ashk_ah, r_smoked_issur_hanaah_ashk_ah, arhas_87_25_safek_doraita_hanaah_assur_yeru_nedarim_6).
@@ -440,6 +465,15 @@ asserts_rule(mechaber, issur(bishul, M, d_rabanan), r_chalav_zachar_behema_issur
 %!trace_rule {"r_chalav_zachar_behema_heter_hanaah: asserts derived"}
 asserts(mechaber, heter(hanaah, M)) :- is_chalav_zachar_behema_mixture(M).
 asserts_rule(mechaber, heter(hanaah, M), r_chalav_zachar_behema_heter_hanaah) :- is_chalav_zachar_behema_mixture(M).
+%!trace_rule {"r_chalav_zachar_behema_issur_achiila_ashk_ah: asserts derived"}
+asserts(ashk_ah, issur(achiila, M, d_rabanan)) :- is_chalav_zachar_behema_mixture(M).
+asserts_rule(ashk_ah, issur(achiila, M, d_rabanan), r_chalav_zachar_behema_issur_achiila_ashk_ah) :- is_chalav_zachar_behema_mixture(M).
+%!trace_rule {"r_chalav_zachar_behema_issur_bishul_ashk_ah: asserts derived"}
+asserts(ashk_ah, issur(bishul, M, d_rabanan)) :- is_chalav_zachar_behema_mixture(M).
+asserts_rule(ashk_ah, issur(bishul, M, d_rabanan), r_chalav_zachar_behema_issur_bishul_ashk_ah) :- is_chalav_zachar_behema_mixture(M).
+%!trace_rule {"r_chalav_zachar_behema_heter_hanaah_ashk_ah: asserts derived"}
+asserts(ashk_ah, heter(hanaah, M)) :- is_chalav_zachar_behema_mixture(M).
+asserts_rule(ashk_ah, heter(hanaah, M), r_chalav_zachar_behema_heter_hanaah_ashk_ah) :- is_chalav_zachar_behema_mixture(M).
 %!trace_rule {"r_chalav_zachar_adam_heter_achiila: asserts derived"}
 asserts(rema, heter(achiila, M)) :- is_chalav_zachar_adam_mixture(M).
 asserts_rule(rema, heter(achiila, M), r_chalav_zachar_adam_heter_achiila) :- is_chalav_zachar_adam_mixture(M).
@@ -469,11 +503,11 @@ yesh_omrim_chumra_only(winter_oven_pots) :- is_yesh_omrim_chumra_context(winter_
 %!trace_rule {"r_yesh_omrim_winter_oven_pots: asserts derived"}
 asserts(rema, yesh_omrim_chumra_only(winter_oven_pots)) :- is_yesh_omrim_chumra_context(winter_oven_pots).
 asserts_rule(rema, yesh_omrim_chumra_only(winter_oven_pots), r_yesh_omrim_winter_oven_pots) :- is_yesh_omrim_chumra_context(winter_oven_pots).
-%!trace_rule {"r_yesh_omrim_bedieved_heter: bedieved_heter derived"}
-bedieved_heter(C) :- is_yesh_omrim_chumra_context(C).
-%!trace_rule {"r_yesh_omrim_bedieved_heter: asserts derived"}
-asserts(rema, bedieved_heter(C)) :- is_yesh_omrim_chumra_context(C).
-asserts_rule(rema, bedieved_heter(C), r_yesh_omrim_bedieved_heter) :- is_yesh_omrim_chumra_context(C).
+%!trace_rule {"r_yesh_omrim_bedieved_ein_lachush: bedieved_ein_lachush derived"}
+bedieved_ein_lachush(C) :- is_yesh_omrim_chumra_context(C).
+%!trace_rule {"r_yesh_omrim_bedieved_ein_lachush: asserts derived"}
+asserts(rema, bedieved_ein_lachush(C)) :- is_yesh_omrim_chumra_context(C).
+asserts_rule(rema, bedieved_ein_lachush(C), r_yesh_omrim_bedieved_ein_lachush) :- is_yesh_omrim_chumra_context(C).
 %!trace_rule {"r_smoked_issur_achiila_ashk_ah: asserts derived"}
 asserts(ashk_ah, issur(achiila, M, d_oraita)) :- is_smoked_mixture(M).
 asserts_rule(ashk_ah, issur(achiila, M, d_oraita), r_smoked_issur_achiila_ashk_ah) :- is_smoked_mixture(M).
@@ -507,5 +541,5 @@ asserts_rule(ashk_ah, issur(hanaah, M, d_oraita), r_thermal_issur_hanaah_ashk_ah
 #show is_safek_bishul_method/1.
 #show is_non_qualifying_bishul_method/1.
 #show yesh_omrim_chumra_only/1.
-#show bedieved_heter/1.
+#show bedieved_ein_lachush/1.
 #show asserts/2.

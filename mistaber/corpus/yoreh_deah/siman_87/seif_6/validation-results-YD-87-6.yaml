@@ -1,0 +1,72 @@
+reference: "YD:87:6"
+validated_at: "2026-05-26T00:00:00Z"
+status: passed
+
+compilation:
+  hll_compilation: passed
+  asp_grounding: passed
+  satisfiability: SAT
+  rules_loaded: 169
+  atoms_grounded: 5538
+  grounding_ms: 68
+
+semantic_validation:
+  disjointness: passed
+  madrega_consistency: passed
+  world_inheritance: passed
+  makor_integrity: passed
+  vocabulary_completeness: passed
+
+decision_completeness:
+  types_present: 4
+  total_decisions: 5
+  definitive: 3
+  probable: 2
+  debatable: 0
+  encoding_notes: 7
+  cross_references_valid: true
+  debatable_decisions: []
+
+encoding_changes:
+  - id: "ashk_ah_zachar_behema_gap"
+    type: "encoding_wrong"
+    description: "Added 3 explicit ashk_ah rules for chalav_zachar_behema (ArHaSh §87:26)"
+    trigger: "Q020 verdict loop"
+  - id: "bedieved_rename"
+    type: "naming_precision"
+    description: "bedieved_heter → bedieved_ein_lachush per Rema language «ובדיעבד אין לחוש»"
+    trigger: "Q012 verdict loop"
+
+qa_exam:
+  total_questions: 21
+  pass: 16
+  translation_wrong_fixed: 3
+  expected_answer_wrong_fixed: 2
+  encoding_wrong_fixed: 1
+  follow_up_required: 0
+  all_resolved: true
+
+behavioral_tests:
+  test_tech_health: {passed: 19, failed: 0}
+  test_path_discipline: {passed: 1, failed: 0}
+  test_tech_health_yd_87_6: {passed: 4, failed: 0}
+  smoke_test: {passed: 2, failed: 0}
+  total_passed: 26
+  total_failed: 0
+
+query_verification:
+  ask: passed
+  query: passed
+  analyze: passed
+  explain: passed
+  compare: passed
+  avg_query_ms: 215
+  performance_status: advisory_baseline
+
+issues_found:
+  - {id: 1, status: resolved, description: "ashk_ah zachar_behema inheritance gap — 3 rules added"}
+  - {id: 2, status: resolved, description: "bedieved_heter renamed to bedieved_ein_lachush"}
+  - {id: 3, status: resolved, description: "Q09 expected answer corrected — zachar_adam/zachar_behema different subjects"}
+  - {id: 4, status: resolved, description: "Q20 expected answer — dam d_oraita annotation added"}
+  - {id: 5, status: note, description: "bedieved_ein_lachush(mix_wash_waters) present without chumra — semantically correct"}
+  - {id: 6, status: note, description: "nesiuvei_dechalba positive category separation confirmed"}

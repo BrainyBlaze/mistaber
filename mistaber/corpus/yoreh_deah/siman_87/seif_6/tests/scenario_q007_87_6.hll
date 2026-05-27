@@ -1,0 +1,10 @@
+% Q-87-6-007: Mei chalav (thin whey) + basar
+% Question: Что такое מי חלב и его нормативный статус?
+
+is_food(beef2). food_cat(beef2, beheima). food(beef2). food_type(beef2, beheima).
+is_food(whey). food_cat(whey, mei_chalav_thin). food(whey). food_type(whey, mei_chalav_thin).
+mixture(m_mei). contains(m_mei, beef2). contains(m_mei, whey).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_mei_chalav_mixture/1)

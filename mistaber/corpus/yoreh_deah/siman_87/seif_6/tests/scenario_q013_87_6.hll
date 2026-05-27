@@ -1,0 +1,11 @@
+% Q-87-6-013: Dam excluded from basar bechalav framework — talmudic basis
+% Question: Почему кровь (דם) патур по בשר בחלב? Талмудический источник?
+
+is_food(blood). food_cat(blood, dam). food(blood). food_type(blood, dam).
+is_food(cow_milk). food_cat(cow_milk, chalav). food(cow_milk). food_type(cow_milk, chalav).
+mixture(m_dam). contains(m_dam, blood). contains(m_dam, cow_milk).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_dam_chalav_mixture/1)
+@show(is_beheima_chalav_mixture/1)

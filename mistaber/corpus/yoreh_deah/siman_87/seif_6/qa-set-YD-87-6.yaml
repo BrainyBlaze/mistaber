@@ -1,0 +1,644 @@
+reference: "YD 87:6"
+session_id: "fd52cea5-2629-48d5-9527-21f2cb93d8db"
+generated_at: "2026-05-26T04:27:46Z"
+approved_by: "RNekhoda"
+approved_at: "2026-05-26T04:27:46Z"
+attested_by: "RNekhoda"
+attested_at: "2026-05-26T04:27:46Z"
+
+coverage_intent:
+  topics_covered:
+    - "Smoked meat+milk (עישון) — safek Torah status, patur malkot"
+    - "Thermal springs (חמי טבריה) — same safek Torah framework as smoked"
+    - "Chalav meitah and chalav zachar behema — derabanan issur, not Torah-level"
+    - "Blood (dam) cooked with milk — d'oraita from issur dam, not basar bechalav"
+    - "Chalav zachar adam — full heter via Rema/Shach §16, Ba'er Hetev marit ayin exception"
+    - "Mei chalav (thin whey) — derabanan; boundary with nesiuvei dechalba (seif 8)"
+    - "Four yesh omrim stringencies — chumrot only, Shach conditions"
+    - "Hanaah principle — tied to full Torah-level chafeitza d'basar bechalav"
+    - "Three acharonim positions on smoked/thermal (Maggid Mishneh+ArHaSh vs. Shach/Levush vs. Pri Chadash+Gra)"
+    - "ArHaSh §87:25 vs. Mechaber on smoked — same practical ruling, different provenance"
+    - "ArHaSh §87:26 on derabanan categories — derabanan achiila + bishul, heter hanaah"
+    - "Shach §16 reconciliation of Rema and SA on chalav zachar"
+    - "Talmudic basis: Chullin 113b three exclusions from b'chalav imo"
+    - "Architectural isolation: why seif 6 types do not trigger seif 1 d'oraita rules"
+  decisions_covered:
+    - "ED-87-6-001"
+    - "ED-87-6-002"
+    - "ED-87-6-003"
+    - "ED-87-6-004"
+    - "ED-87-6-005"
+  worlds_exercised:
+    - "mechaber"
+    - "rema"
+    - "ashk_ah"
+    - "gra"
+  boundary_cases_covered:
+    - "Mei chalav vs. nesiuvei dechalba (seif 6 vs. seif 8 boundary)"
+    - "Hot-rinse condition for mix_wash_waters chumra (Shach §19)"
+    - "Chalav zachar adam — full heter vs. Ba'er Hetev marit ayin restriction"
+    - "Chalav meitah includes post-shechita milk (Shach §14 — ein chiluk)"
+  machloket_covered:
+    - "Gra vs. Mechaber on smoked meat — vadai d'oraita with lashes vs. safek Torah patur malkot"
+    - "Shach §15 on blood+milk — derabanan (Shach) vs. d'oraita from issur dam (Mechaber/Rambam)"
+    - "Three acharonim positions on smoked/thermal: Maggid Mishneh+ArHaSh (safek Torah), Shach/Levush (derabanan), Pri Chadash+Gra (vadai d'oraita with lashes)"
+  safek_covered:
+    - "Smoked meat+milk and chamei tiberya — safek Torah (beit d'lo ifshita, Yeru Nedarim 6)"
+    - "Safek d'oraita l'chumra extends to all three prohibitions including hanaah"
+  helper_rule_exemptions:
+    - "Internal ASP helper predicates (is_smoked_mixture, is_thermal_water_mixture, mixture_has_chalav guards) are exercised via tech-health tests, not the QA exam"
+  user_completeness_attestation: >-
+    Все 4 уровня нормативной системы охвачены.
+
+questions:
+  - id: "Q-87-6-001"
+    category: "positive"
+    question: >-
+      Мясо и молоко приготовлены копчением (עישון). Каков нормативный статус
+      по Мехаберу — есть ли малкот? Каков уровень запрета?
+    expected_answer: >-
+      По Мехаберу: פטור מן המלקות — «אין לוקין עליו» (патур малкот). Уровень
+      сафек Тора: Маггид Мишне к Рамбам 9:6 объясняет, что вопрос остался
+      открытым в Йерушалми Недарим 6 («בעיא דלא איפשיטא») — сафек Тора
+      лехумра → иссур ахила, бишуль и hanaah на уровне д'орайта, но малкот нет
+      (сафек = патур от малкот).
+    sources:
+      - "sa:yd:87:6"
+      - "maggid_mishneh:maachalot_asurot:9:6"
+      - "yeru:nedarim:6"
+    covers_decisions:
+      - "ED-87-6-001"
+      - "ED-87-6-003"
+    covers_topics:
+      - "smoked mixture — safek Torah status"
+      - "patur malkot from safek"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Write 'патур малкот' not 'лашот'; Mechaber's text is «אין לוקין עליו» directly; safek d'oraita level via Maggid Mishneh/Yerushalmi"
+
+  - id: "Q-87-6-002"
+    category: "positive"
+    question: >-
+      Говядина и молоко приготовлены в хамей Тверия (термальные источники Тверии).
+      Каков статус по Мехаберу? Есть ли спор Гра по хамей Тверия?
+    expected_answer: >-
+      Статус идентичен копчению — сафек Тора. Маггид Мишне (к Рамбам 9:6):
+      «המבושל בחמי טבריא — שהוה שוה למעושן». Иссур ахила, бишуль и hanaah —
+      д'орайта (сафек тора), патур малкот. Гра §14 подтверждает: хамей Тверия
+      ≠ обычный бишуль — спора Гра по хамей Тверия нет (в отличие от копчения,
+      где Гра/При Хадаш считают вадай д'орайта с малкот).
+    sources:
+      - "sa:yd:87:6"
+      - "maggid_mishneh:maachalot_asurot:9:6"
+      - "bab:shabbat:40b"
+      - "bab:pesachim:41a"
+      - "biur_hagra:yd:87:14"
+    covers_decisions:
+      - "ED-87-6-001"
+      - "ED-87-6-003"
+    covers_topics:
+      - "thermal water mixture — safek Torah status"
+      - "Gra agreement on chamei tiberya"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-6-003"
+    category: "positive"
+    question: >-
+      Мясо приготовлено с молоком умершего/зарезанного животного (חלב מתה).
+      Каков нормативный статус? Включает ли «חלב מתה» молоко после шхиты?
+    expected_answer: >-
+      Не входит в איסור תורה דבשר בחלב. יש בו איסור מדרבנן — иссур ахила и
+      бишуль мдерабанан; hanaah — мутар. Шах §14: «אין חילוק בין מתה לשחוטה»
+      — молоко после шхиты («חלב שחוטה») включено наравне с молоком мертвечины
+      без различия. Основание исключения из Торы: Хулин 113б — «לא בחלב שחוטה»
+      (одно из трёх исключений из «בחלב אמו»), расширенное Шахом §14.
+    sources:
+      - "sa:yd:87:6"
+      - "bab:chullin:113b"
+      - "shach:yd:87:14"
+    covers_decisions:
+      - "ED-87-6-002"
+      - "ED-87-6-003"
+    covers_topics:
+      - "chalav meitah — derabanan status"
+      - "Shach §14 extension to post-shechita milk"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Write «не входит в איסור תורה דבשר בחלב; запрещено мидерабанан» — not just 'derabanan'; Shach §14 «אין חילוק» extension to post-shechita is essential"
+
+  - id: "Q-87-6-004"
+    category: "positive"
+    question: >-
+      Дам (кровь) была сварена с молоком. (а) На чём основан запрет еды?
+      (б) Есть ли запрет варки? (в) Каков статус hanaah?
+    expected_answer: >-
+      (а) Иссур ахила: д'орайта от איסור דם напрямую (Хулин 113б — «גדי» не
+      включает кровь, поэтому запрет בשר בחלב не применим; иссур ахила =
+      מאיסור דם самостоятельно).
+      (б) Бишуль: אין איסור בישול משום בשר בחלב — поскольку структура запрета
+      баасар бехалав не применима к крови, запрета варки по этому основанию нет.
+      Сама кровь остаётся запрещённой, но это от иссур дам, не от бשר בחלב.
+      (в) hanaah: мутар — у крови нет самостоятельного иссур hanaah.
+      Шах §15 — махлокет: Шах считает деребанан; Мехабер/Рамбам — д'орайта от
+      иссур дам. Закодировано как аннотация-махлокет.
+    sources:
+      - "sa:yd:87:6"
+      - "bab:chullin:113b"
+      - "bab:chullin:114a"
+      - "maggid_mishneh:maachalot_asurot:9:6"
+      - "shach:yd:87:15"
+    covers_decisions:
+      - "ED-87-6-001"
+      - "ED-87-6-003"
+    covers_topics:
+      - "blood+milk — d'oraita from issur dam"
+      - "no bishul issur from basar bechalav framework"
+      - "Shach §15 machloket"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Point (б): use «אין איסור בישול משום בשר בחלב», not 'нет запрета варки' — blood itself remains forbidden, just not from basar bechalav"
+
+  - id: "Q-87-6-005"
+    category: "positive"
+    question: >-
+      Мясо + молоко самца-животного (חלב זכר בהמה). Каков нормативный статус
+      по Мехаберу? Есть ли в тексте СА явное упоминание «деребанан»?
+    expected_answer: >-
+      Не входит в איסור תורה דבשר בחלב. יש בו איסור מדרבנן משום בשר בחלב —
+      иссур ахила и бишуль мдерабанан. hanaah — мутар, поскольку нет полноценного
+      איסור תורה דבשר בחלב (иссур hanaah в бשר בחלב привязан к полноценному
+      запрету Торы). ТЕКСТУАЛЬНО: СА 87:6 пишет только «פטורין מן המלקות»;
+      деребанан выводится через Рамбам 9:6 → Маггид Мишне → Шах §16.
+    sources:
+      - "sa:yd:87:6"
+      - "rambam:maachalot_asurot:9:6"
+      - "maggid_mishneh:maachalot_asurot:9:6"
+      - "shach:yd:87:16"
+    covers_decisions:
+      - "ED-87-6-002"
+      - "ED-87-6-003"
+    covers_topics:
+      - "chalav zachar behema — derabanan status"
+      - "hanaah mutar for derabanan categories"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Use «יש בו איסור מדרבנן משום בשר בחלב»; add that hanaah is mutar because it is not an issur Torah of basar bechalav"
+
+  - id: "Q-87-6-006"
+    category: "boundary"
+    question: >-
+      Мясо + молоко самца-человека (חלב זכר אדם). Каков статус по Рема?
+      Что говорит Шах §16 и Баэр Хетев 87:14?
+    expected_answer: >-
+      Рема в 87:6 пишет «חלב זכר לא מיקרי חלב כלל» — но это в контексте
+      בהמה (животное-самец), не אדם. Хетер для אדם (самца-человека) выводится
+      через Шах §16: «לא גרע מחלב אשה» — не хуже молока женщины, которое
+      мутар по сейфу 4. Поэтому חלב זכר אדם: полный хетер — ахила, бишуль,
+      hanaah; сосуд не запрещает. ОГОВОРКА: Баэр Хетев 87:14 — יש אוסרים
+      מטעם מראית עין (некоторые запрещают из-за маарит айин). Этот источник
+      требует добавления в онтологию.
+    sources:
+      - "sa:yd:87:6"
+      - "mish:makhshirin:6:5"
+      - "bab:chullin:114a"
+      - "shach:yd:87:16"
+      - "baer_hetev:yd:87:14"
+    covers_decisions:
+      - "ED-87-6-002"
+      - "ED-87-6-003"
+    covers_topics:
+      - "chalav zachar adam — full heter"
+      - "Shach §16 extension via chalav isha analogy"
+      - "Ba'er Hetev marit ayin restriction"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Rema's text is in context of behema (animal), not adam; Shach §16 extends via «לא גרע מחלב אשה»; Ba'er Hetev 87:14 adds marit ayin restriction — source not yet in ontology"
+
+  - id: "Q-87-6-007"
+    category: "boundary"
+    question: >-
+      Что такое מי חלב и какой у него нормативный статус? Как он отличается от
+      нсиувей дехалба (87:8)?
+    expected_answer: >-
+      מי חלב — жидкая побочная молочная фракция (сыворотка), которую Гемара
+      исключает из איסור תורה דבשר בחלב (Хулин 114а, Рейш Лакиш). Статус:
+      патур д'орайта, деребанан иссур ахила и бишуль (Шах §17). נסיובי דחלבא
+      (87:8) — жидкость при прессовании сыра, сохраняющая молочное вещество
+      (שומן חלב) — д'орайта иссур по йеш омрим 87:8. Граница критическая:
+      is_mei_chalav_mixture покрывает только food_cat mei_chalav_thin; несиувей
+      явно исключён и обрабатывается в сейфе 8.
+    sources:
+      - "sa:yd:87:6"
+      - "bab:chullin:114a"
+      - "shach:yd:87:17"
+    covers_decisions:
+      - "ED-87-6-002"
+      - "ED-87-6-004"
+    covers_topics:
+      - "mei chalav definition and derabanan status"
+      - "boundary with nesiuvei dechalba (seif 8)"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Better: «מי חלב — жидкая побочная молочная фракция, которую Гемара исключает из איסור תורה דבשר בחלב»"
+
+  - id: "Q-87-6-008"
+    category: "machloket"
+    question: >-
+      В чём разница позиций Гра и Мехабера по копчёному мясу с молоком?
+      Что Гра и При Хадаш говорят про малкот?
+    expected_answer: >-
+      Мехабер (по Маггид Мишне): копчение = вопрос, не разрешённый в Талмуде
+      (בעיא דלא איפשיטא, Йер. Недарим 6) → сафек Тора → иссур, патур малкот.
+      Гра (§13, через При Хадаш): «לפי הגר״א/פר״ח עישון נחשב בישול גמור,
+      וממילא יש מקום לחייב מלקות» — Йер. Шаббат 7 доказывает вадай бишуль
+      → д'орайта с малкот. По всем мнениям (Мехабер, Рема, АрхаШ, Гра) есть
+      иссур, включая hanaah. Закодировано как аннотация vadai_doraita_with_lashes
+      для позиции Гра.
+    sources:
+      - "biur_hagra:yd:87:13"
+      - "pri_chadash:yd:87"
+      - "yeru:shabbat:7"
+      - "yeru:nedarim:6"
+    covers_decisions:
+      - "ED-87-6-003"
+    covers_topics:
+      - "Gra vs. Mechaber machloket on smoked meat"
+      - "vadai d'oraita with lashes vs. safek Torah patur malkot"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Gra/Pri Chadash: «עישון נחשב בישול גמור, וממילא יש מקום לחייב מלקות»; add that all opinions prohibit even hanaah"
+
+  - id: "Q-87-6-009"
+    category: "machloket"
+    question: >-
+      Есть ли махлокет между СА и Рема по חלב זכר? Что именно примиряет Шах §16?
+    expected_answer: >-
+      Движок корректно моделирует консенсус: Мехабер (через Рамбам/Маггид Мишне)
+      относит свои правила к חלב זכר בהמה (молоко самца-животного) — יש בו
+      איסור מדרבנן משום בשר בחלב. Линия Рема/Шах §16 относится к חלב זכר אדם
+      (молоко самца-человека) — полный хетер через «לא גרע מחלב אשה». Каждый мир
+      охватывает свой подтип. Кажущееся противоречие снимается: Мехабер и Рема
+      говорят о разных субъектах — нет противоречия.
+    sources:
+      - "sa:yd:87:6"
+      - "rambam:maachalot_asurot:9:6"
+      - "maggid_mishneh:maachalot_asurot:9:6"
+      - "shach:yd:87:16"
+    covers_decisions:
+      - "ED-87-6-002"
+    covers_topics:
+      - "Shach §16 reconciliation of Rema and SA"
+      - "chalav zachar behema vs. adam distinction"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Q09 expected_answer_wrong: corrected to say model reads SA as relating to chalav_zachar_behema and Rema/Shach §16 as relating to chalav_zachar_adam; consensus achieved, no contradiction"
+
+  - id: "Q-87-6-010"
+    category: "boundary"
+    question: >-
+      Есть ли условия применения «יש אומרים» строгостей у Рема? Каков статус
+      бедиэвед?
+    expected_answer: >-
+      Четыре חומרות (на основании Хагаот Мордехай, Махарив, Махариль):
+      (1) Разжигать огонь под кастрюлей не-еврея (Шах §18: распространяет на
+      все продукты).
+      (2) Смешивать воды от мытья мясной/молочной посуды — ТОЛЬКО если
+      ополаскивание было кипящим И смешивание произошло пока горячее (Шах §19).
+      (3) Сосуд для мытья головы — Шах §20: мутар в принципе.
+      (4) Зимние горшки — חומרה, бедиэвед мутар.
+      Рема подчёркивает: это לחומרות בעלמא — просто строгости, не деребанан
+      иссур. Итоговый псак: «ובדיעבד אין לחוש».
+    sources:
+      - "sa:yd:87:6"
+      - "shach:yd:87:18"
+      - "shach:yd:87:19"
+      - "shach:yd:87:20"
+    covers_decisions:
+      - "ED-87-6-004"
+    covers_topics:
+      - "four yesh omrim chumrot"
+      - "Shach conditions for mix wash waters"
+      - "bedieved ruling"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-6-011"
+    category: "cross_world"
+    question: >-
+      Одинаков ли Арух аШулхан с Мехабером в практическом итоге по копчению
+      и хамей Тверия (§87:25)? Чем отличается его позиция?
+    expected_answer: >-
+      Практический итог идентичен: сафек Тора → иссур ахила/бишуль/hanaah,
+      патур малкот. ОТЛИЧИЯ АрхаШ (§87:25):
+      (1) Явно отвергает Шах/Левуш (деребанан): «ואינו כן».
+      (2) Явно отвергает При Хадаш/Гра (д'орайта с малкот): Йер. Шаббат 7 —
+      только для Шаббата.
+      (3) Прямой макор: Йер. Недарим 6:1.
+      (4) Предоставляет явные провенансовые обоснования для мира ashk_ah.
+      Закодировано как отдельные правила в ashk_ah-мире для сохранения провенанса,
+      несмотря на идентичность итога с Мехабером/Рема.
+    sources:
+      - "ashk_ah:yd:87:25"
+      - "yeru:nedarim:6"
+      - "shach:yd:87:13"
+    covers_decisions:
+      - "ED-87-6-005"
+    covers_topics:
+      - "ArHaSh §87:25 vs. Mechaber on smoked/thermal"
+      - "ashk_ah world provenance"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-6-012"
+    category: "boundary"
+    question: >-
+      При каких условиях חומרה «смешение вод от мытья посуды» вообще применяется?
+      Что если ополаскивание было холодным?
+    expected_answer: >-
+      Условие по Шах §19: חומרה «смешение вод» применима ТОЛЬКО если (1)
+      ополаскивание было кипящим (גדול בחמין) И (2) смешивание произошло пока
+      горячее. Шах не применяет эту חומרה к холодному случаю. Закодировано как
+      hot_rinse_condition — обязательное условие для is_mei_chalav_mixture типа
+      mix_wash_waters.
+    sources:
+      - "sa:yd:87:6"
+      - "shach:yd:87:19"
+    covers_decisions:
+      - "ED-87-6-004"
+    covers_topics:
+      - "hot-rinse condition for mix wash waters"
+      - "cold mixing — no issur even as chumra"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-6-013"
+    category: "talmudic"
+    question: >-
+      Почему кровь (דם), сваренная с молоком, патур по שר בחלב? Какой
+      талмудический источник?
+    expected_answer: >-
+      Хулин 113б: запрет בשר בחלב выводится из «גדי בחלב אמו» (козлёнок в
+      молоке матери). Три повторения «גדי» в Торе исключают, среди прочего, дам
+      (кровь) — кровь не является «בשר» в контексте «גדי בחלב אמו». Следовательно,
+      структура запрета בשר בחלב к крови не применима. Иссур ахила от крови с
+      молоком = д'орайта от איסור דם самостоятельно (Рамбам / Маггид Мишне 9:6).
+    sources:
+      - "bab:chullin:113b"
+      - "rambam:maachalot_asurot:9:6"
+      - "maggid_mishneh:maachalot_asurot:9:6"
+    covers_decisions:
+      - "ED-87-6-001"
+    covers_topics:
+      - "blood excluded from basar bechalav framework via gedi derivation"
+      - "d'oraita from issur dam"
+    user_approved: true
+    user_edited: false
+    edit_history: []
+
+  - id: "Q-87-6-014"
+    category: "boundary"
+    question: >-
+      Почему is_chalav_meitah_mixture, is_smoked_mixture и другие типы сейфа 6
+      не активируют asserts(д'орайта) через is_beheima_chalav_mixture из сейфа 1?
+    expected_answer: >-
+      Два архитектурных механизма изоляции:
+      (1) Не-квалифицирующие виды молока (meitah/zachar_behema/zachar_adam/
+      mei_chalav_thin) определены как отдельные значения food_category, отличные
+      от chalav. Поэтому mixture_has_chalav(M) (проверяет food_type(F, chalav))
+      не срабатывает → is_beheima_chalav_mixture = false → правила д'орайта
+      сейфа 1 не активируются.
+      (2) Копчение/хамей Тверия: помечены как специальные методы сейфа 6 через
+      cooking_method_of(M, itan/chamei_tiberya) и не считаются обычным דרך בישול
+      сейфа 1. Сейф 6 применяет собственные правила для этих методов.
+    sources:
+      - "sa:yd:87:6"
+      - "sa:yd:87:1"
+    covers_decisions:
+      - "ED-87-6-001"
+      - "ED-87-6-002"
+    covers_topics:
+      - "architectural isolation of seif 6 types from seif 1 d'oraita rules"
+      - "food_category values distinct from chalav"
+      - "cooking_method_of isolation for smoked/chamei tiberya"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Point (2): копчение/חמי טбريה помечены как специальные методы сейфа 6 и не считаются обычным דרך בישול сейфа 1"
+
+  - id: "Q-87-6-015"
+    category: "machloket"
+    question: >-
+      Каково фундаментальное различие между мейта/захар-бехема/мей-халав (деребанан)
+      и копчение/хамей-Тверия (сафек Тора)? Назовите три позиции Ахаронов по
+      статусу копчения/хамей.
+    expected_answer: >-
+      Фундаментальное различие: мейта/захар-бехема/мей-халав — Тора их ТОЧНО
+      исключает (три исключения из «בחלב אמו», Хулин 113б) → патур д'орайта +
+      деребанан. Копчение/хамей Тверия — вопрос остался открытым в Талмуде
+      (בעיא דלא איפשיטא, Йер. Недарим 6) → сафек Тора → лехумра = д'орайта иссур.
+      Три позиции Ахаронов:
+      (1) Маггид Мишне + АрухАШулхан (§87:25): сафек Тора (Йер. Недарим 6) →
+      патур малкот.
+      (2) Шах/Левуш: склоняются к деребанан.
+      (3) При Хадаш + Гра: вадай д'орайта с малкот (Йер. Шаббат 7).
+      АрухАШулхан явно отвергает оба крайних мнения (Шах/Левуш: «ואינו כן»;
+      При Хадаш — доказательство только для Шаббата).
+    sources:
+      - "maggid_mishneh:maachalot_asurot:9:6"
+      - "ashk_ah:yd:87:25"
+      - "shach:yd:87:13"
+      - "yeru:nedarim:6"
+      - "yeru:shabbat:7"
+    covers_decisions:
+      - "ED-87-6-003"
+      - "ED-87-6-005"
+    covers_topics:
+      - "three acharonim positions on smoked/thermal"
+      - "safek Torah vs. derabanan fundamental distinction"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Three acharonim positions: (1) Maggid Mishneh+ArHaSh=safek Torah; (2) Shach/Levush=derabanan; (3) Pri Chadash+Gra=vadai d'oraita; ArHaSh explicitly rejects both extremes"
+
+  - id: "Q-87-6-016"
+    category: "boundary"
+    question: >-
+      Почему для деребанан категорий (мейта/захар-бехема/мей-халав) hanaah мутар,
+      а для копчения/хамей Тверия (сафек Тора) hanaah ассур?
+    expected_answer: >-
+      Иссур hanaah в בשר בחלב привязан к полноценному איסור תורה דבשר בחלב.
+      В מיתה/חלב זכר בהמה/מי חלב нет полноценного חפצא דבשר בחלב מן התורה —
+      Тора исключает эти компоненты. Поэтому hanaah разрешена (Рема 87:1: каждый
+      деребанан баасар бехалав — מותר בהנאה). В עישון/חמי טבריה сам статус
+      האיסור остаётся сафек д'орайта — лехумра распространяется и на hanaah
+      (все три запрета — ахила, бишуль, hanaah — на уровне д'орайта).
+    sources:
+      - "sa:yd:87:1"
+      - "maggid_mishneh:maachalot_asurot:9:6"
+    covers_decisions:
+      - "ED-87-6-003"
+    covers_topics:
+      - "hanaah principle — tied to Torah-level issur"
+      - "derabanan = mutar b'hanaah; safek Torah = assur b'hanaah"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Issur hanaah b'basar bechalav is tied to full Torah-level chafeitza; derabanan categories have no full Torah-level basar bechalav; safek Torah extends l'chumra to all three prohibitions including hanaah"
+
+  - id: "Q-87-6-017"
+    category: "talmudic"
+    question: >-
+      На каком талмудическом основании Мехабер постановляет, что חלב זכר, חלב מתה
+      и מי חלב освобождены от д'орайта запрета בשר בחלב?
+    expected_answer: >-
+      Гемара Хулин 113б выводит три исключения из тройного повторения «בחלב אמו»:
+      (1) «לא בחלב זכר» — не молоко самца;
+      (2) «לא בחלב שחוטה» — не молоко зарезанного животного (прямой текст
+      Гемары); Шах §14 расширяет: «אין חילוק בין מתה לשחוטה» — включает молоко
+      мертвечины;
+      (3) «לא בחלב טמאה» — не молоко не-кошерного животного.
+      מי חלב исключается отдельно (Хулин 114а, Рейш Лакиш/Тосафот) — не
+      считается «חלב» для данного запрета. Кровь (דם) исключается через
+      деривацию «גדי» (Хулин 113б) — кровь не является «בשר» в контексте
+      «גדי בחלב אמו».
+    sources:
+      - "bab:chullin:113b"
+      - "bab:chullin:114a"
+      - "shach:yd:87:14"
+    covers_decisions:
+      - "ED-87-6-001"
+    covers_topics:
+      - "Talmudic derivation for three chalav exclusions"
+      - "Chullin 113b b'chalav imo three repetitions"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Gemara specifically says «לא בחלב שחוטה» (not מתה); Shach §14 extends to מתה via «אין חילוק בין מתה לשחוטה»"
+
+  - id: "Q-87-6-018"
+    category: "positive"
+    question: >-
+      Каково практическое галахическое значение формулировки Рема «אוסרים המאכל
+      כחלב ממש» применительно к חלב מתה и מי חלב (уровень 3)?
+    expected_answer: >-
+      Практический итог Рамо и поздних поским: חלב מתה и מי חלב рассматриваются
+      как полноценный иссур деребанан — «כחלב ממש», и לכתחילה запрещено варить
+      с ними мясо. Однако hanaah остаётся разрешённой, поскольку нет полноценного
+      איסור תורה דבשר בחלב.
+    sources:
+      - "sa:yd:87:6"
+      - "shach:yd:87:17"
+    covers_decisions:
+      - "ED-87-6-003"
+    covers_topics:
+      - "Rema «אוסרים המאכל כחלב ממש» practical significance"
+      - "l'chatchila bishul prohibited for Level 3"
+      - "hanaah permitted — no full Torah-level chafeitza"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Remove vessel reference; core meaning: full derabanan issur — «כחלב ממש», l'chatchila forbidden to cook with meat, hanaah mutar"
+
+  - id: "Q-87-6-019"
+    category: "boundary"
+    question: >-
+      Каков галахический статус четырёх «יש אומרים» строгостей у Рема (поддувание
+      огня под чужой кастрюлей, смешение вод мытья посуды, сосуд для мытья головы,
+      горшки зимних печей)?
+    expected_answer: >-
+      Рема приводит эти строгости как חומרות (на основании Хагаот Мордехай,
+      Махарив, Махариль). Рема подчёркивает: это לחומרות בעלמא — просто строгости,
+      не деребанан иссур. Уточнения Шаха:
+      (1) Шах §18: חומרה «поддувания огня» распространяется на все продукты,
+      не только бשר בחלב; остаётся חומרה.
+      (2) Шах §19: Шах не применяет эту חומרה к холодному случаю — применима
+      только если ополаскивание кипящим И смешивание пока горячее.
+      (3) Шах §20: сосуд для мытья головы — мутар в принципе (מיטבא ≠ הנאה
+      מן האוכל).
+      (4) Горшки зимних печей — חומרה, бедиэвед мутар.
+    sources:
+      - "sa:yd:87:6"
+      - "shach:yd:87:18"
+      - "shach:yd:87:19"
+      - "shach:yd:87:20"
+      - "ashk_ah:yd:87:30"
+    covers_decisions:
+      - "ED-87-6-004"
+    covers_topics:
+      - "four yesh omrim chumrot status"
+      - "chumrot b'alma vs. derabanan issur"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "Do not say 'лехатхила поступивший мягко не нарушает' — too strong; say 'Рема подчёркивает, что это לחומרות בעלמא'; Shach §19: Шах не применяет эту חומרה к холодному случаю (not: холодное смешение не даёт ни малейшего иссура)"
+
+  - id: "Q-87-6-020"
+    category: "cross_world"
+    question: >-
+      Как Арух аШулхан (§87:26) позиционирует себя по деребанан-категориям
+      (חלב מתה, חלב זכר בהמה, דם בחלב) по сравнению с Мехабером?
+    expected_answer: >-
+      АрухАШулхан (§87:26) согласен с практическим итогом Мехабера: חלב מתה,
+      חלב זכר בהמה — нет полноценного איסור תורה דבשר בחלב; остаётся איסור
+      מדרבנן משום בשר בחלב; лехатхила даже бишул запрещается; hanaah — мутар.
+      דם בחלב: אכילה אסורה מן התורה מצד איסור דם (d_oraita משום דם, לא משום
+      בשר בחלב) — поэтому бишул и hanaah разрешены. Три категории (meitah,
+      zachar_behema, mei_chalav) — деребанан ЧБ; дам — дорайта מ'איסור דם.
+    sources:
+      - "ashk_ah:yd:87:26"
+    covers_decisions:
+      - "ED-87-6-005"
+    covers_topics:
+      - "ArHaSh §87:26 derabanan categories"
+      - "ashk_ah world encoding for meitah/zachar/dam"
+      - "dam = d_oraita mishum dam, not mishum basar bechalav"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "ArHaSh agrees with practical outcome of Mechaber; adds: לכתחילה even bishul should be prohibited; hanaah permitted because no full Torah-level issur; potential encoding gap for ashk_ah world if only issur(achiila) was asserted without issur(bishul)"
+      - "2026-05-26: Added explicit dam clarification: d_oraita mishum dam, not mishum basar bechalav; bishul/hanaah permitted for dam."
+
+  - id: "Q-87-6-021"
+    category: "boundary"
+    question: >-
+      Какова точная граница между מי חלב (сейф 6) и נסיובי דחלבא (сейф 8),
+      и почему эта граница критична для кодировки?
+    expected_answer: >-
+      מי חלב — жидкость, остающаяся после отделения молочной части (после
+      полного разделения жира). Хулин 114а исключает её из запрета Торы בשר בחלב;
+      остаётся лишь мдерабанан иссур ахила и бишуль (Шах §17). נסיובי דחלבא
+      (сейф 8) — жидкость, выходящая при изготовлении/прессовании сыра, в которой
+      ещё сохраняется молочное вещество; по мнению יש אומרים в СА 87:8, является
+      д'орайта иссур. Граница поддерживается через раздельные значения food_category
+      (mei_chalav_thin для сейфа 6, nesiuvei_dechalba для сейфа 8), чтобы
+      деребанан-правила сейфа 6 не применялись к несиуви. Шах §17 уточняет:
+      мей халав из сырного производства тоже только деребанан — но в отличие от
+      несиуви, где ещё есть молочное вещество.
+    sources:
+      - "sa:yd:87:6"
+      - "sa:yd:87:8"
+      - "bab:chullin:114a"
+      - "shach:yd:87:17"
+    covers_decisions:
+      - "ED-87-6-002"
+      - "ED-87-6-004"
+    covers_topics:
+      - "mei chalav vs. nesiuvei dechalba boundary"
+      - "food_category encoding for seif 6 vs. seif 8"
+    user_approved: true
+    user_edited: true
+    edit_history:
+      - "מי חלב: «жидкость, остающаяся после отделения молочной части» (not «тонкая водянистая фракция»); нסיובי: «жидкость, выходящая при изготовлении/прессовании сыра, в которой ещё сохраняется молочное вещество»"

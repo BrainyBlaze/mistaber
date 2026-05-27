@@ -1,0 +1,28 @@
+% Q-87-6-002: Thermal springs mixture — Mechaber normative status
+% Question: Говядина и молоко приготовлены в хамей Тверия. Каков статус?
+%
+% ANALYSIS NOTE (requires further review):
+% chamei_tiberya status is CONFIRMED non-bishul (Shabbat 40b; Pesachim 41a; Gra §14 — no dispute).
+% It is NOT a safek case — unlike itan (smoking) whose safek stems from Yerushalmi Nedarim 6.
+% Current encoding: chamei_tiberya → is_thermal_water_mixture → is_non_qualifying_bishul_method.
+% The issur d_oraita annotation for thermal (safek_doraita_patur_malkot_yeru_nedarim_6) may
+% incorrectly link to yeru_nedarim_6 which applies to itan only.
+% Per Shach and some poskim: chamei_tiberya may share the safek framework; per others, it is
+% a distinct confirmed-non-bishul case that yields pure derabanan (not safek d_oraita).
+% This distinction is noted but not architecturally resolved in the current encoding.
+% is_non_qualifying_bishul_method for chamei_tiberya is derived directly from
+% is_thermal_water_mixture (NOT via is_safek_bishul_method — that fires only for itan).
+%
+% Expected positive: is_thermal_water_mixture(m_thermal)
+% Expected: issur(achiila/bishul/hanaah, m_thermal, d_oraita) with patur_malkot annotation
+
+is_food(meat_t). food_cat(meat_t, beheima). food(meat_t). food_type(meat_t, beheima).
+is_food(milk_t). food_cat(milk_t, chalav).  food(milk_t). food_type(milk_t, chalav).
+mixture(m_thermal). contains(m_thermal, meat_t). contains(m_thermal, milk_t).
+cooking_method_of(m_thermal, chamei_tiberya).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_thermal_water_mixture/1)
+% is_non_qualifying_bishul_method not shown: for chamei_tiberya this fires via confirmed non-bishul
+% path (not via safek). Showing is_thermal_water_mixture is the direct diagnostic predicate.

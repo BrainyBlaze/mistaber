@@ -1,0 +1,21 @@
+% Q-87-6-004: Blood (dam) cooked with milk
+% Question: Кровь сварена с молоком — (а) иссур ахила? (б) иссур бишуль? (в) hanaah?
+%
+% Mechanism: דם לאו גדי הוא — blood is not «basar» in the context of «גדי בחלב אמו».
+%   → dam+milk is NOT a ב"ב mixture (is_beheima_chalav_mixture must be ABSENT)
+%   → issur achiila = d_oraita from issur dam (not from basar bechalav)
+%   → bishul and hanaah = permitted (no basar bechalav framework)
+%
+% Expected POSITIVE: is_dam_chalav_mixture(m_dam)
+% Expected POSITIVE: issur(achiila, m_dam, d_oraita) — d_oraita משום דם, לא משום בשר בחלב
+% Expected POSITIVE: heter(bishul, m_dam) + heter(hanaah, m_dam)
+% Expected NEGATIVE: is_beheima_chalav_mixture(m_dam) = absent (dam is excluded from ב"ב)
+
+is_food(blood). food_cat(blood, dam). food(blood). food_type(blood, dam).
+is_food(cow_milk). food_cat(cow_milk, chalav). food(cow_milk). food_type(cow_milk, chalav).
+mixture(m_dam). contains(m_dam, blood). contains(m_dam, cow_milk).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_dam_chalav_mixture/1)
+@show(is_beheima_chalav_mixture/1)
