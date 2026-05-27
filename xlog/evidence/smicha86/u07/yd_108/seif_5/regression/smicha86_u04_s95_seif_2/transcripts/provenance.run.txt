@@ -1,0 +1,37 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_95/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------------------------------------------------------------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                      | c1          | c2                                                                                                                                                                                  |
++-------------------------------------------------------------------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_95_2_dairy_pot_egg_permitted_in_chicken                        | ref_yd_95_2 | An egg cooked in water in a dairy vessel may be placed into chicken even ab initio.                                                                                                 |
+| claim_yd_95_2_meat_pot_egg_forbidden_with_kutach                        | ref_yd_95_2 | An egg cooked in a pot with meat, even in its shell, may not be eaten with kutach.                                                                                                  |
+| claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden | ref_yd_95_2 | For cooked or roasted secondary taste, the custom is to prohibit eating with the opposite type ab initio.                                                                           |
+| claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted   | ref_yd_95_2 | After the fact, cooked or roasted secondary taste is permitted in every case.                                                                                                       |
+| claim_yd_95_2_opposite_vessel_placement_permitted                       | ref_yd_95_2 | Putting the food into the opposite-type vessels is permitted ab initio.                                                                                                             |
+| claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk            | ref_yd_95_2 | If food was only placed on a meat vessel and not first cooked or roasted there, it may be eaten with milk, and likewise the inverse.                                                |
+| claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food          | ref_yd_95_2 | If the vessel in which the food was cooked or roasted was not ben yomo and imparted impaired taste, the custom permits eating it with the opposite type ab initio.                  |
+| claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty            | ref_yd_95_2 | Sharp food cooked in a meat vessel, even not ben yomo, or spices crushed in a meat mortar, is forbidden with milk even after the fact until there is sixty times the absorbed meat. |
+| claim_yd_95_2_minor_spice_not_sharp_food                                | ref_yd_95_2 | Food is not called sharp merely because it contains a little spice; only wholly or mostly sharp food has that status.                                                               |
++-------------------------------------------------------------------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++-----------------------------------------------------------------+-------------------------------------------------------------------------+
+| c0                                                              | c1                                                                      |
++-----------------------------------------------------------------+-------------------------------------------------------------------------+
+| rule_yd_95_2_dairy_pot_egg_permitted_in_chicken                 | claim_yd_95_2_dairy_pot_egg_permitted_in_chicken                        |
+| rule_yd_95_2_meat_pot_egg_forbidden_with_kutach                 | claim_yd_95_2_meat_pot_egg_forbidden_with_kutach                        |
+| rule_yd_95_2_custom_nat_bar_nat_lchatchila_forbidden            | claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_lchatchila_forbidden |
+| rule_yd_95_2_custom_nat_bar_nat_bedieved_permitted              | claim_yd_95_2_custom_cooked_or_roasted_nat_bar_nat_bedieved_permitted   |
+| rule_yd_95_2_opposite_vessel_placement_permitted                | claim_yd_95_2_opposite_vessel_placement_permitted                       |
+| rule_yd_95_2_only_placed_on_vessel_permitted_with_opposite_food | claim_yd_95_2_only_placed_on_meat_vessel_permitted_with_milk            |
+| rule_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food   | claim_yd_95_2_not_ben_yomo_vessel_permitted_with_opposite_food          |
+| rule_yd_95_2_sharp_food_forbidden_with_milk_until_sixty         | claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty            |
+| rule_yd_95_2_sharp_food_with_sixty_permitted                    | claim_yd_95_2_sharp_food_absorbed_meat_forbidden_until_sixty            |
+| rule_yd_95_2_minor_spice_not_sharp_food_boundary                | claim_yd_95_2_minor_spice_not_sharp_food                                |
++-----------------------------------------------------------------+-------------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":1916,"strata":[{"stratum":0,"rules":99,"recursive":false,"iterations":1,"duration_ms":1854,"ops":[{"op":"filter","calls":36,"duration_ms":1},{"op":"union","calls":99,"duration_ms":1836},{"op":"scan","calls":123,"duration_ms":11},{"op":"project","calls":12,"duration_ms":0},{"op":"join","calls":24,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":61,"ops":[{"op":"union","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":59},{"op":"scan","calls":16,"duration_ms":1},{"op":"project","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":19}
+Symbols: 67 interned (5043 bytes)

@@ -1,0 +1,86 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_108_5, "Shulchan Arukh, Yoreh De'ah 108:5").
+
+source_claim(claim_yd_108_5_smell_idolatrous_wine_for_quality_permitted, ref_yd_108_5, "Smelling idolatrous wine through a barrel opening for quality assessment is permitted.").
+source_claim(claim_yd_108_5_taste_without_swallowing_forbidden, ref_yd_108_5, "Rema forbids tasting idolatrous wine even when the taster does not swallow.").
+source_claim(claim_yd_108_5_sprinkle_benefit_forbidden_wine_forbidden, ref_yd_108_5, "Rema forbids sprinkling idolatrous wine when that wine is forbidden for benefit.").
+source_claim(claim_yd_108_5_sprinkle_ordinary_gentile_wine_permitted, ref_yd_108_5, "Rema permits sprinkling ordinary gentile wine because benefit from that wine is permitted.").
+
+supports_claim(rule_yd_108_5_smell_quality_check_permitted, claim_yd_108_5_smell_idolatrous_wine_for_quality_permitted).
+supports_claim(rule_yd_108_5_taste_without_swallowing_forbidden, claim_yd_108_5_taste_without_swallowing_forbidden).
+supports_claim(rule_yd_108_5_sprinkle_benefit_forbidden_wine_forbidden, claim_yd_108_5_sprinkle_benefit_forbidden_wine_forbidden).
+supports_claim(rule_yd_108_5_sprinkle_ordinary_gentile_wine_permitted, claim_yd_108_5_sprinkle_ordinary_gentile_wine_permitted).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_108_5_smell_idolatrous_wine_for_quality_permitted).
+holds_in(rema, rema, claim_yd_108_5_taste_without_swallowing_forbidden).
+holds_in(rema, rema, claim_yd_108_5_sprinkle_benefit_forbidden_wine_forbidden).
+holds_in(rema, rema, claim_yd_108_5_sprinkle_ordinary_gentile_wine_permitted).
+
+condition(claim_yd_108_5_smell_idolatrous_wine_for_quality_permitted, idolatrous_wine).
+condition(claim_yd_108_5_smell_idolatrous_wine_for_quality_permitted, wine_aroma).
+condition(claim_yd_108_5_smell_idolatrous_wine_for_quality_permitted, barrel_hole).
+condition(claim_yd_108_5_smell_idolatrous_wine_for_quality_permitted, mouth_inhalation).
+condition(claim_yd_108_5_smell_idolatrous_wine_for_quality_permitted, quality_assessment).
+condition(claim_yd_108_5_taste_without_swallowing_forbidden, idolatrous_wine).
+condition(claim_yd_108_5_taste_without_swallowing_forbidden, taste_attempt).
+condition(claim_yd_108_5_taste_without_swallowing_forbidden, no_swallowing).
+condition(claim_yd_108_5_sprinkle_benefit_forbidden_wine_forbidden, idolatrous_wine).
+condition(claim_yd_108_5_sprinkle_benefit_forbidden_wine_forbidden, benefit_forbidden).
+condition(claim_yd_108_5_sprinkle_benefit_forbidden_wine_forbidden, sprinkling_use).
+condition(claim_yd_108_5_sprinkle_ordinary_gentile_wine_permitted, ordinary_gentile_wine).
+condition(claim_yd_108_5_sprinkle_ordinary_gentile_wine_permitted, benefit_permitted).
+condition(claim_yd_108_5_sprinkle_ordinary_gentile_wine_permitted, sprinkling_use).
+
+exception_to(claim_yd_108_5_taste_without_swallowing_forbidden, claim_yd_108_5_smell_idolatrous_wine_for_quality_permitted).
+exception_to(claim_yd_108_5_sprinkle_ordinary_gentile_wine_permitted, claim_yd_108_5_sprinkle_benefit_forbidden_wine_forbidden).
+
+conflict(claim_yd_108_5_smell_idolatrous_wine_for_quality_permitted, claim_yd_108_5_taste_without_swallowing_forbidden, smell_taste_boundary).
+conflict(claim_yd_108_5_sprinkle_benefit_forbidden_wine_forbidden, claim_yd_108_5_sprinkle_ordinary_gentile_wine_permitted, sprinkling_benefit_status_boundary).
+
+normative_outcome(mechaber, Case, idolatrous_wine_odor_quality_check_permitted, claim_yd_108_5_smell_idolatrous_wine_for_quality_permitted) :-
+  legal_category(Case, idolatrous_wine),
+  legal_category(Case, wine_aroma),
+  legal_category(Case, barrel_hole),
+  legal_category(Case, mouth_inhalation),
+  legal_category(Case, quality_assessment).
+
+normative_outcome(rema, Case, idolatrous_wine_taste_without_swallowing_forbidden, claim_yd_108_5_taste_without_swallowing_forbidden) :-
+  legal_category(Case, idolatrous_wine),
+  legal_category(Case, taste_attempt),
+  legal_category(Case, no_swallowing).
+
+normative_outcome(rema, Case, benefit_forbidden_idolatrous_wine_sprinkling_forbidden, claim_yd_108_5_sprinkle_benefit_forbidden_wine_forbidden) :-
+  legal_category(Case, idolatrous_wine),
+  legal_category(Case, benefit_forbidden),
+  legal_category(Case, sprinkling_use).
+
+normative_outcome(rema, Case, ordinary_gentile_wine_sprinkling_permitted, claim_yd_108_5_sprinkle_ordinary_gentile_wine_permitted) :-
+  legal_category(Case, ordinary_gentile_wine),
+  legal_category(Case, benefit_permitted),
+  legal_category(Case, sprinkling_use).

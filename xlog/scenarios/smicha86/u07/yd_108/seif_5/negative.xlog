@@ -1,0 +1,28 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_5.
+
+item(case_smell_without_barrel_hole).
+legal_category(case_smell_without_barrel_hole, idolatrous_wine).
+legal_category(case_smell_without_barrel_hole, wine_aroma).
+legal_category(case_smell_without_barrel_hole, mouth_inhalation).
+legal_category(case_smell_without_barrel_hole, quality_assessment).
+
+item(case_taste_without_idolatrous_wine).
+legal_category(case_taste_without_idolatrous_wine, taste_attempt).
+legal_category(case_taste_without_idolatrous_wine, no_swallowing).
+
+item(case_sprinkle_idolatrous_wine_without_benefit_status).
+legal_category(case_sprinkle_idolatrous_wine_without_benefit_status, idolatrous_wine).
+legal_category(case_sprinkle_idolatrous_wine_without_benefit_status, sprinkling_use).
+
+item(case_benefit_permitted_without_sprinkling).
+legal_category(case_benefit_permitted_without_sprinkling, ordinary_gentile_wine).
+legal_category(case_benefit_permitted_without_sprinkling, benefit_permitted).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
