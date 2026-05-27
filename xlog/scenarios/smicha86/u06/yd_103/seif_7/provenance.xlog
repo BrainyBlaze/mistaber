@@ -1,0 +1,61 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_7.
+
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_ref(symbol).
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_ref(ref_yd_103_7).
+expected_claim(claim_yd_103_7_water_before_night_extends_bat_yoma).
+expected_claim(claim_yd_103_7_rema_after_night_permits).
+expected_claim(claim_yd_103_7_rema_night_between_meat_milk_permits_after_water).
+expected_claim(claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours).
+
+expected_support(rule_yd_103_7_water_before_night_extends_bat_yoma, claim_yd_103_7_water_before_night_extends_bat_yoma).
+expected_support(rule_yd_103_7_rema_after_night_permits, claim_yd_103_7_rema_after_night_permits).
+expected_support(rule_yd_103_7_rema_night_between_meat_milk_permits_after_water, claim_yd_103_7_rema_night_between_meat_milk_permits_after_water).
+expected_support(rule_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours, claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Text).
+
+actual_claim(Claim) :-
+  source_claim(Claim, Ref, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_conflict(ClaimA, ClaimB, Topic) :-
+  actual_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_ref(Ref).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- unexpected_conflict(ClaimA, ClaimB, Topic).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- conflict(ClaimA, ClaimB, Topic).
