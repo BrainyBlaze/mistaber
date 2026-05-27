@@ -1,0 +1,42 @@
+slice_id: smicha86_u07_s108_seif_2
+generated_at: '2026-05-27T18:50:19Z'
+source_refs:
+  - ref_id: ref_yd_108_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 108:2"
+    evidence:
+      - xlog/evidence/smicha86/u07/yd_108/seif_2/sources/seif-text.json
+      - xlog/evidence/smicha86/u07/yd_108/seif_2/sources/seif-translations.json
+claims:
+  - id: claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered
+    source_ref: ref_yd_108_2
+    source_span: "The prior aroma restriction concerns roasting, but if each food is cooked in its own pot, it is permitted even in a small oven whose mouth is closed and even if the pot mouths are uncovered."
+    summary: "Mechaber permits permitted and forbidden foods cooked in separate pots in one oven, even in a small closed oven with uncovered pot mouths."
+    role: separate_pot_cooking_permission
+    needs_domain_escalation: false
+  - id: claim_yd_108_2_rema_permission_requires_slightly_open_oven
+    source_ref: ref_yd_108_2
+    source_span: "This applies specifically when the oven is somewhat open."
+    summary: "Rema limits the separate-pot cooking permission to an oven that is slightly open."
+    role: rema_slightly_open_oven_condition
+    needs_domain_escalation: false
+  - id: claim_yd_108_2_sealed_oven_forbidden
+    source_ref: ref_yd_108_2
+    source_span: "If the oven is closed from all sides, as when insulating hot food for Shabbat, it is forbidden."
+    summary: "Rema forbids the separate-pot case when the oven is sealed on all sides like Shabbat hot-food insulation."
+    role: sealed_oven_stringency
+    needs_domain_escalation: false
+  - id: claim_yd_108_2_some_stringent_bedieved_uncovered_pots
+    source_ref: ref_yd_108_2
+    source_span: "Even after the fact, some are stringent and forbid if the forbidden and permitted foods are uncovered."
+    summary: "Some authorities forbid bedieved when the permitted and forbidden foods were cooked uncovered in separate vessels."
+    role: stringent_bedieved_uncovered_pots
+    needs_domain_escalation: false
+  - id: claim_yd_108_2_great_loss_lenient
+    source_ref: ref_yd_108_2
+    source_span: "In a case of great loss one may be lenient."
+    summary: "In a great-loss case, the separate-pot sealed or uncovered-vessel stringency may be treated leniently."
+    role: great_loss_leniency
+    needs_domain_escalation: false
+domain_notes:
+  - "Cooking in separate pots, oven openness, sealed-oven status, uncovered vessels, bedieved, and great-loss conditions are represented as legal_category atoms feeding normative_outcome/4."
+  - "Permission and prohibition are represented only as outcome symbols, not as new public permitted/forbidden predicates."

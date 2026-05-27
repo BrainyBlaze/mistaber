@@ -1,0 +1,27 @@
+slice_id: smicha86_u07_s108_seif_2
+generated_at: '2026-05-27T18:50:19Z'
+machine_oracle: scenario-local XLOG constraints
+expected_outputs:
+  positive:
+    - "mechaber case_separate_pots_small_closed_uncovered separate_pots_permitted_even_small_closed_uncovered claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered"
+    - "rema case_separate_pots_slightly_open separate_pots_permitted_when_oven_slightly_open claim_yd_108_2_rema_permission_requires_slightly_open_oven"
+    - "rema case_sealed_all_sides sealed_oven_separate_pots_forbidden claim_yd_108_2_sealed_oven_forbidden"
+    - "stringent_authorities case_bedieved_uncovered_pots bedieved_uncovered_separate_pots_forbidden claim_yd_108_2_some_stringent_bedieved_uncovered_pots"
+    - "loss_custom case_great_loss_sealed_uncovered great_loss_relies_on_lenient_view_for_separate_pots claim_yd_108_2_great_loss_lenient"
+  negative: []
+  boundary:
+    - "mechaber case_small_closed_uncovered_boundary separate_pots_permitted_even_small_closed_uncovered claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered"
+    - "rema case_slightly_open_boundary separate_pots_permitted_when_oven_slightly_open claim_yd_108_2_rema_permission_requires_slightly_open_oven"
+    - "rema case_sealed_boundary sealed_oven_separate_pots_forbidden claim_yd_108_2_sealed_oven_forbidden"
+    - "loss_custom case_great_loss_boundary great_loss_relies_on_lenient_view_for_separate_pots claim_yd_108_2_great_loss_lenient"
+  conflict:
+    - "conflict claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered claim_yd_108_2_sealed_oven_forbidden rema_sealed_oven_limits_mechaber_permission"
+    - "conflict claim_yd_108_2_some_stringent_bedieved_uncovered_pots claim_yd_108_2_great_loss_lenient great_loss_relies_on_lenient_view"
+  provenance:
+    - "source_ref ref_yd_108_2"
+    - "all source_claim facts for claim_yd_108_2_*"
+    - "all supports_claim facts for rule_yd_108_2_*"
+    - "four exception_to facts"
+    - "two conflict facts"
+notes:
+  - "QA rows are for human review only; scenario constraints are the machine oracle."

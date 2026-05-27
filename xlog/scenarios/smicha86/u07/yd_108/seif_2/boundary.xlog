@@ -1,0 +1,61 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_2.
+
+item(case_small_closed_uncovered_boundary).
+legal_category(case_small_closed_uncovered_boundary, permitted_food).
+legal_category(case_small_closed_uncovered_boundary, forbidden_food).
+legal_category(case_small_closed_uncovered_boundary, same_oven).
+legal_category(case_small_closed_uncovered_boundary, cooked_in_separate_pots).
+legal_category(case_small_closed_uncovered_boundary, small_oven).
+legal_category(case_small_closed_uncovered_boundary, oven_mouth_closed).
+legal_category(case_small_closed_uncovered_boundary, pots_uncovered).
+
+item(case_slightly_open_boundary).
+legal_category(case_slightly_open_boundary, permitted_food).
+legal_category(case_slightly_open_boundary, forbidden_food).
+legal_category(case_slightly_open_boundary, same_oven).
+legal_category(case_slightly_open_boundary, cooked_in_separate_pots).
+legal_category(case_slightly_open_boundary, oven_slightly_open).
+
+item(case_sealed_boundary).
+legal_category(case_sealed_boundary, permitted_food).
+legal_category(case_sealed_boundary, forbidden_food).
+legal_category(case_sealed_boundary, same_oven).
+legal_category(case_sealed_boundary, cooked_in_separate_pots).
+legal_category(case_sealed_boundary, oven_sealed_all_sides).
+legal_category(case_sealed_boundary, shabbat_insulation_style).
+
+item(case_great_loss_boundary).
+legal_category(case_great_loss_boundary, permitted_food).
+legal_category(case_great_loss_boundary, forbidden_food).
+legal_category(case_great_loss_boundary, same_oven).
+legal_category(case_great_loss_boundary, cooked_in_separate_pots).
+legal_category(case_great_loss_boundary, oven_sealed_all_sides).
+legal_category(case_great_loss_boundary, pots_uncovered).
+legal_category(case_great_loss_boundary, bedieved).
+legal_category(case_great_loss_boundary, great_loss).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_small_closed_uncovered_boundary, separate_pots_permitted_even_small_closed_uncovered, claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered).
+expected_normative(rema, case_slightly_open_boundary, separate_pots_permitted_when_oven_slightly_open, claim_yd_108_2_rema_permission_requires_slightly_open_oven).
+expected_normative(rema, case_sealed_boundary, sealed_oven_separate_pots_forbidden, claim_yd_108_2_sealed_oven_forbidden).
+expected_normative(loss_custom, case_great_loss_boundary, great_loss_relies_on_lenient_view_for_separate_pots, claim_yd_108_2_great_loss_lenient).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

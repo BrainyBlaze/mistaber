@@ -1,0 +1,85 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_2.
+
+item(case_sealed_boundary).
+legal_category(case_sealed_boundary, permitted_food).
+legal_category(case_sealed_boundary, forbidden_food).
+legal_category(case_sealed_boundary, same_oven).
+legal_category(case_sealed_boundary, cooked_in_separate_pots).
+legal_category(case_sealed_boundary, oven_sealed_all_sides).
+legal_category(case_sealed_boundary, shabbat_insulation_style).
+
+item(case_great_loss_boundary).
+legal_category(case_great_loss_boundary, permitted_food).
+legal_category(case_great_loss_boundary, forbidden_food).
+legal_category(case_great_loss_boundary, same_oven).
+legal_category(case_great_loss_boundary, cooked_in_separate_pots).
+legal_category(case_great_loss_boundary, oven_sealed_all_sides).
+legal_category(case_great_loss_boundary, pots_uncovered).
+legal_category(case_great_loss_boundary, bedieved).
+legal_category(case_great_loss_boundary, great_loss).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_expected_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(rema, case_sealed_boundary, sealed_oven_separate_pots_forbidden, claim_yd_108_2_sealed_oven_forbidden).
+expected_normative(loss_custom, case_great_loss_boundary, great_loss_relies_on_lenient_view_for_separate_pots, claim_yd_108_2_great_loss_lenient).
+expected_exception(claim_yd_108_2_rema_permission_requires_slightly_open_oven, claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered).
+expected_exception(claim_yd_108_2_sealed_oven_forbidden, claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered).
+expected_exception(claim_yd_108_2_great_loss_lenient, claim_yd_108_2_sealed_oven_forbidden).
+expected_exception(claim_yd_108_2_great_loss_lenient, claim_yd_108_2_some_stringent_bedieved_uncovered_pots).
+expected_conflict(claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered, claim_yd_108_2_sealed_oven_forbidden, rema_sealed_oven_limits_mechaber_permission).
+expected_conflict(claim_yd_108_2_some_stringent_bedieved_uncovered_pots, claim_yd_108_2_great_loss_lenient, great_loss_relies_on_lenient_view).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_expected_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_expected_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).

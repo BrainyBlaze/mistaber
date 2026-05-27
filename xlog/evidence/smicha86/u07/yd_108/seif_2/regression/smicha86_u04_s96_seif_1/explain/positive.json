@@ -1,0 +1,154 @@
+{
+  "parse": {
+    "statements": 19,
+    "cache_hits": 0,
+    "cache_misses": 19
+  },
+  "ast": {
+    "rules": 11,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 11
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:860669e810a361ea",
+      "head": "item(case_radish_cut_with_ben_yomo_meat_knife_for_dairy)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "860669e810a361ea",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:9ec262969d9a94b5",
+      "head": "food(case_radish_cut_with_ben_yomo_meat_knife_for_dairy)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "9ec262969d9a94b5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:421fc452142e1fb4",
+      "head": "legal_category(case_radish_cut_with_ben_yomo_meat_knife_for_dairy, sharp_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "421fc452142e1fb4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:bcbf3859c6ab9797",
+      "head": "legal_category(case_radish_cut_with_ben_yomo_meat_knife_for_dairy, radish_or_beet)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "bcbf3859c6ab9797",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:b08fe45d9c21246a",
+      "head": "legal_category(case_radish_cut_with_ben_yomo_meat_knife_for_dairy, cut_with_meat_knife)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "b08fe45d9c21246a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:212cb84195cfe6a7",
+      "head": "legal_category(case_radish_cut_with_ben_yomo_meat_knife_for_dairy, ben_yomo_knife)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "212cb84195cfe6a7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:ca7aef0deb0209cd",
+      "head": "legal_category(case_radish_cut_with_ben_yomo_meat_knife_for_dairy, dairy_eating_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "ca7aef0deb0209cd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:3213ff749b794eaf",
+      "head": "expected_normative(mechaber, case_radish_cut_with_ben_yomo_meat_knife_for_dairy, forbidden_with_dairy_until_netilah_or_no_meat_taste, claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "3213ff749b794eaf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
