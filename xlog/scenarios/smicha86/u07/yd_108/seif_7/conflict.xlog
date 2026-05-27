@@ -1,0 +1,10 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_7.
+
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).

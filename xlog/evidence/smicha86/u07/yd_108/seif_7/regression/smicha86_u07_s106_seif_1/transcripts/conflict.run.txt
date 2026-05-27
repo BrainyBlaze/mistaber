@@ -1,0 +1,26 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_106/seif_1/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+----------------------------------+--------------------------------------------------------+-----------------------------------------------------------------------------+
+| computed_0 | c0                               | computed_2                                             | computed_3                                                                  |
++------------+----------------------------------+--------------------------------------------------------+-----------------------------------------------------------------------------+
+| mechaber   | case_absorbed_piece_in_pot       | pot_contents_permitted_by_sixty_against_absorbed_issur | claim_yd_106_1_absorbed_piece_permits_pot_with_sixty_against_absorbed_issur |
+| mechaber   | case_absorbed_piece_in_pot       | absorbed_piece_remains_forbidden                       | claim_yd_106_1_absorbed_piece_itself_remains_forbidden                      |
+| mechaber   | case_dissolved_blood_later_sixty | entire_liquid_mixture_permitted_after_sixty_increase   | claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase    |
+| rema       | case_rema_dry_recognized         | dry_piece_remains_forbidden_under_rema                 | claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known  |
+| rema       | case_rema_dry_recognized         | recognized_forbidden_piece_must_be_removed             | claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known  |
+| rema       | case_rema_liquid_sixty           | entire_liquid_mixture_permitted_with_sixty_under_rema  | claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty                   |
++------------+----------------------------------+--------------------------------------------------------+-----------------------------------------------------------------------------+
+__xlog_query_1
++----------------------------------------------------------------------------+--------------------------------------------------------------------------+--------------------------------------------------+
+| c0                                                                         | c1                                                                       | c2                                               |
++----------------------------------------------------------------------------+--------------------------------------------------------------------------+--------------------------------------------------+
+| claim_yd_106_1_absorbed_piece_itself_remains_forbidden                     | claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase | dry_absorbed_piece_vs_blended_liquid_distinction |
+| claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known | claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty                | rema_dry_piece_vs_liquid_chann_boundary          |
++----------------------------------------------------------------------------+--------------------------------------------------------------------------+--------------------------------------------------+
+
+[stderr]
+{"total_ms":2301,"strata":[{"stratum":0,"rules":94,"recursive":false,"iterations":1,"duration_ms":2172,"ops":[{"op":"join","calls":23,"duration_ms":6},{"op":"scan","calls":117,"duration_ms":14},{"op":"union","calls":94,"duration_ms":2137},{"op":"filter","calls":30,"duration_ms":8},{"op":"project","calls":7,"duration_ms":2}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":129,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":125},{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":8}
+Symbols: 54 interned (4077 bytes)

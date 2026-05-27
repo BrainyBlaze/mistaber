@@ -1,0 +1,59 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_7.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_claim(claim_yd_108_7_idolatry_aromatics_smell_forbidden).
+expected_claim(claim_yd_108_7_kilayim_hakerem_aromatics_smell_forbidden).
+expected_claim(claim_yd_108_7_orlah_aromatics_smell_forbidden).
+
+expected_support(rule_yd_108_7_idolatry_aromatics_smell_forbidden, claim_yd_108_7_idolatry_aromatics_smell_forbidden).
+expected_support(rule_yd_108_7_kilayim_hakerem_aromatics_smell_forbidden, claim_yd_108_7_kilayim_hakerem_aromatics_smell_forbidden).
+expected_support(rule_yd_108_7_orlah_aromatics_smell_forbidden, claim_yd_108_7_orlah_aromatics_smell_forbidden).
+
+expected_condition(claim_yd_108_7_idolatry_aromatics_smell_forbidden, aromatic_item).
+expected_condition(claim_yd_108_7_idolatry_aromatics_smell_forbidden, idolatry_aromatics).
+expected_condition(claim_yd_108_7_idolatry_aromatics_smell_forbidden, smelling_use).
+expected_condition(claim_yd_108_7_kilayim_hakerem_aromatics_smell_forbidden, aromatic_item).
+expected_condition(claim_yd_108_7_kilayim_hakerem_aromatics_smell_forbidden, kilayim_hakerem_aromatics).
+expected_condition(claim_yd_108_7_kilayim_hakerem_aromatics_smell_forbidden, smelling_use).
+expected_condition(claim_yd_108_7_orlah_aromatics_smell_forbidden, aromatic_item).
+expected_condition(claim_yd_108_7_orlah_aromatics_smell_forbidden, orlah_aromatics).
+expected_condition(claim_yd_108_7_orlah_aromatics_smell_forbidden, smelling_use).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_108_7, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(ref_yd_108_7, Display).
+?- source_claim(Claim, ref_yd_108_7, Text).
+?- supports_claim(Rule, Claim).
+?- condition(Claim, Condition).
