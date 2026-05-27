@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_4.
+
+item(case_remaining_substance).
+legal_category(case_remaining_substance, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_remaining_substance, issur_substance_remains).
+
+item(case_unsalted_absorbed_blood_piece).
+legal_category(case_unsalted_absorbed_blood_piece, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_unsalted_absorbed_blood_piece, unsalted_piece).
+legal_category(case_unsalted_absorbed_blood_piece, absorbed_blood).
+legal_category(case_unsalted_absorbed_blood_piece, roasting_permit_available).
+
+item(case_prior_unrecognized_issur).
+legal_category(case_prior_unrecognized_issur, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_prior_unrecognized_issur, issur_not_recognizable_before_mixture).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_remaining_substance, davar_sheyesh_lo_matirin_not_nullified_due_remaining_substance, claim_yd_102_4_rema_taste_only_nullified).
+expected_normative(rema, case_unsalted_absorbed_blood_piece, not_davar_sheyesh_lo_matirin_due_non_intrinsic_prohibition, claim_yd_102_4_rema_non_intrinsic_absorbed_blood_nullified).
+expected_normative(rema, case_unsalted_absorbed_blood_piece, unsalted_piece_nullified_as_absorbed_blood, claim_yd_102_4_rema_non_intrinsic_absorbed_blood_nullified).
+expected_normative(rema, case_prior_unrecognized_issur, prior_unrecognized_issur_nullified, claim_yd_102_4_rema_prior_unrecognized_nullified).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
