@@ -1,0 +1,50 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_3.
+
+item(case_expense_classification_pressure).
+legal_category(case_expense_classification_pressure, forbidden_utensil_absorbed_issur).
+legal_category(case_expense_classification_pressure, davar_sheyesh_lo_matirin_candidate).
+legal_category(case_expense_classification_pressure, permit_in_hand).
+legal_category(case_expense_classification_pressure, requires_hagalah_expense_to_permit).
+legal_category(case_expense_classification_pressure, mixed_with_other_utensils).
+legal_category(case_expense_classification_pressure, unrecognized_in_mixture).
+legal_category(case_expense_classification_pressure, majority_permitted_utensils).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_normative(mechaber, case_expense_classification_pressure, not_davar_sheyesh_lo_matirin_due_hagalah_expense, claim_yd_102_3_hagalah_expense_excludes_dshylm).
+expected_normative(mechaber, case_expense_classification_pressure, utensil_mixture_permitted_by_majority, claim_yd_102_3_utensil_mixture_nullified_majority).
+forbidden_normative(mechaber, case_expense_classification_pressure, considered_davar_sheyesh_lo_matirin, claim_yd_102_2_permit_in_hand_without_loss_counts).
+expected_exception(claim_yd_102_3_hagalah_expense_excludes_dshylm, claim_yd_102_2_permit_in_hand_without_loss_counts).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_exception(ExceptionClaim, LimitedClaim) :-
+  exception_to(ExceptionClaim, LimitedClaim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_exception(ExceptionClaim, LimitedClaim) :-
+  expected_exception(ExceptionClaim, LimitedClaim),
+  not actual_exception(ExceptionClaim, LimitedClaim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_normative(World, Item, Outcome, Claim), actual_normative(World, Item, Outcome, Claim).
+:- missing_exception(ExceptionClaim, LimitedClaim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(ExceptionClaim, LimitedClaim).

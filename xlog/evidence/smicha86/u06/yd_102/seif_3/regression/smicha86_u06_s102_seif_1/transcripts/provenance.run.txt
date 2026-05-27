@@ -1,0 +1,41 @@
+$ xlog run xlog/scenarios/smicha86/u06/yd_102/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_102_1 | Shulchan Arukh, Yoreh De'ah 102:1 |
++--------------+-----------------------------------+
+__xlog_query_1
++---------------------------------------------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                | c1           | c2                                                                                                                                                                                           |
++---------------------------------------------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_102_1_same_kind_not_nullified            | ref_yd_102_1 | Mechaber rules that a davar sheyesh lo matirin, such as an egg born on Yom Tov and permitted tomorrow, is not nullified in same-kind mixtures whether whole or broken, even in one thousand. |
+| claim_yd_102_1_doubtful_yom_tov_egg_forbidden     | ref_yd_102_1 | Mechaber rules that even a doubtful Yom Tov-born egg mixed with others remains forbidden.                                                                                                    |
+| claim_yd_102_1_unlike_kind_nullified_in_sixty     | ref_yd_102_1 | Mechaber permits a davar sheyesh lo matirin mixed with a different kind when the permitted food is sixty times greater.                                                                      |
+| claim_yd_102_1_rema_improvement_use_not_nullified | ref_yd_102_1 | Rema rules that when the egg is used to whiten food or to improve a pot, it is not nullified.                                                                                                |
++---------------------------------------------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++-------------------------------------------------+---------------------------------------------------+
+| c0                                              | c1                                                |
++-------------------------------------------------+---------------------------------------------------+
+| rule_yd_102_1_whole_same_kind_not_nullified     | claim_yd_102_1_same_kind_not_nullified            |
+| rule_yd_102_1_broken_same_kind_not_nullified    | claim_yd_102_1_same_kind_not_nullified            |
+| rule_yd_102_1_doubtful_yom_tov_egg_forbidden    | claim_yd_102_1_doubtful_yom_tov_egg_forbidden     |
+| rule_yd_102_1_unlike_kind_nullified_with_sixty  | claim_yd_102_1_unlike_kind_nullified_in_sixty     |
+| rule_yd_102_1_rema_whitening_food_not_nullified | claim_yd_102_1_rema_improvement_use_not_nullified |
+| rule_yd_102_1_rema_fixing_pot_not_nullified     | claim_yd_102_1_rema_improvement_use_not_nullified |
++-------------------------------------------------+---------------------------------------------------+
+__xlog_query_3
++---------------------------------------------------+-----------------------------------------------+
+| c0                                                | c1                                            |
++---------------------------------------------------+-----------------------------------------------+
+| claim_yd_102_1_unlike_kind_nullified_in_sixty     | claim_yd_102_1_same_kind_not_nullified        |
+| claim_yd_102_1_rema_improvement_use_not_nullified | claim_yd_102_1_unlike_kind_nullified_in_sixty |
++---------------------------------------------------+-----------------------------------------------+
+
+[stderr]
+{"total_ms":4283,"strata":[{"stratum":0,"rules":61,"recursive":false,"iterations":1,"duration_ms":4088,"ops":[{"op":"union","calls":61,"duration_ms":4057},{"op":"join","calls":9,"duration_ms":1},{"op":"filter","calls":16,"duration_ms":2},{"op":"scan","calls":70,"duration_ms":23},{"op":"project","calls":8,"duration_ms":1}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":195,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":187},{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":8,"duration_ms":2},{"op":"scan","calls":16,"duration_ms":3}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":14}
+Symbols: 33 interned (2271 bytes)
