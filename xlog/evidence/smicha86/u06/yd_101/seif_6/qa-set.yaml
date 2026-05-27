@@ -1,0 +1,50 @@
+slice_id: smicha86_u06_s101_seif_6
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    path: xlog/scenarios/smicha86/u06/yd_101/seif_6/positive.xlog
+    expected_outputs:
+      normative_outcome:
+        - [mechaber, case_whole_beriah, whole_beriah_not_nullified, claim_yd_101_6_whole_beriah_or_presentable_piece_not_nullified]
+        - [mechaber, case_whole_presentable_piece, whole_presentable_piece_not_nullified, claim_yd_101_6_whole_beriah_or_presentable_piece_not_nullified]
+        - [mechaber, case_cut_lost_form_piece, cut_or_crushed_lost_form_nullified, claim_yd_101_6_cut_crushed_lost_form_nullified]
+        - [mechaber, case_post_mixture_unintentional_crushing, cut_or_crushed_lost_form_nullified, claim_yd_101_6_cut_crushed_lost_form_nullified]
+        - [mechaber, case_post_mixture_unintentional_crushing, post_mixture_unintentional_lost_form_nullified, claim_yd_101_6_post_mixture_unintentional_crushing_still_nullified]
+        - [mechaber, case_owner_intentionally_crushed, intentional_crushing_prohibited_to_owner_crusher, claim_yd_101_6_intentional_crushing_prohibited_to_actor_and_beneficiary]
+        - [mechaber, case_beneficiary_intentionally_crushed_for, intentional_crushing_prohibited_to_beneficiary, claim_yd_101_6_intentional_crushing_prohibited_to_actor_and_beneficiary]
+        - [rema, case_same_kind_lost_form, same_kind_no_difference_for_lost_form_rule, claim_yd_101_6_rema_same_or_unlike_kind_no_difference]
+        - [rema, case_unlike_kind_lost_form, unlike_kind_no_difference_for_lost_form_rule, claim_yd_101_6_rema_same_or_unlike_kind_no_difference]
+  - name: negative
+    path: xlog/scenarios/smicha86/u06/yd_101/seif_6/negative.xlog
+    expected_outputs:
+      normative_outcome: []
+  - name: boundary
+    path: xlog/scenarios/smicha86/u06/yd_101/seif_6/boundary.xlog
+    expected_outputs:
+      normative_outcome:
+        - [mechaber, case_whole_piece_after_mixture, whole_presentable_piece_not_nullified, claim_yd_101_6_whole_beriah_or_presentable_piece_not_nullified]
+        - [mechaber, case_lost_form_after_mixture_known, cut_or_crushed_lost_form_nullified, claim_yd_101_6_cut_crushed_lost_form_nullified]
+        - [mechaber, case_lost_form_after_mixture_known, post_mixture_unintentional_lost_form_nullified, claim_yd_101_6_post_mixture_unintentional_crushing_still_nullified]
+  - name: conflict
+    path: xlog/scenarios/smicha86/u06/yd_101/seif_6/conflict.xlog
+    expected_outputs:
+      exception_to:
+        - [claim_yd_101_6_cut_crushed_lost_form_nullified, claim_yd_101_6_whole_beriah_or_presentable_piece_not_nullified]
+        - [claim_yd_101_6_post_mixture_unintentional_crushing_still_nullified, claim_yd_101_6_whole_beriah_or_presentable_piece_not_nullified]
+        - [claim_yd_101_6_intentional_crushing_prohibited_to_actor_and_beneficiary, claim_yd_101_6_cut_crushed_lost_form_nullified]
+      normative_outcome:
+        - [mechaber, case_cut_presentable_pressure, cut_or_crushed_lost_form_nullified, claim_yd_101_6_cut_crushed_lost_form_nullified]
+    forbidden_outputs:
+      normative_outcome:
+        - [mechaber, case_cut_presentable_pressure, whole_presentable_piece_not_nullified, claim_yd_101_6_whole_beriah_or_presentable_piece_not_nullified]
+  - name: provenance
+    path: xlog/scenarios/smicha86/u06/yd_101/seif_6/provenance.xlog
+    expected_outputs:
+      source_claim:
+        - claim_yd_101_6_whole_beriah_or_presentable_piece_not_nullified
+        - claim_yd_101_6_cut_crushed_lost_form_nullified
+        - claim_yd_101_6_post_mixture_unintentional_crushing_still_nullified
+        - claim_yd_101_6_intentional_crushing_prohibited_to_actor_and_beneficiary
+        - claim_yd_101_6_rema_same_or_unlike_kind_no_difference
+notes:
+  - "Expected answers are review evidence; machine enforcement lives in the XLOG scenario constraints."

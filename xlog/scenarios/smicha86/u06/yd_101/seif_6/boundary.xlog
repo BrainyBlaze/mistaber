@@ -1,0 +1,46 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_6.
+
+item(case_whole_piece_after_mixture).
+legal_category(case_whole_piece_after_mixture, presentable_piece).
+legal_category(case_whole_piece_after_mixture, whole_form).
+legal_category(case_whole_piece_after_mixture, mixed_with_heter).
+legal_category(case_whole_piece_after_mixture, mixture_known).
+
+item(case_lost_form_after_mixture_known).
+legal_category(case_lost_form_after_mixture_known, presentable_piece).
+legal_category(case_lost_form_after_mixture_known, cut_or_crushed).
+legal_category(case_lost_form_after_mixture_known, lost_form).
+legal_category(case_lost_form_after_mixture_known, mixed_with_heter).
+legal_category(case_lost_form_after_mixture_known, mixture_known).
+legal_category(case_lost_form_after_mixture_known, unintentional_nullification).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_whole_piece_after_mixture, whole_presentable_piece_not_nullified, claim_yd_101_6_whole_beriah_or_presentable_piece_not_nullified).
+expected_normative(mechaber, case_lost_form_after_mixture_known, cut_or_crushed_lost_form_nullified, claim_yd_101_6_cut_crushed_lost_form_nullified).
+expected_normative(mechaber, case_lost_form_after_mixture_known, post_mixture_unintentional_lost_form_nullified, claim_yd_101_6_post_mixture_unintentional_crushing_still_nullified).
+
+forbidden_normative(mechaber, case_whole_piece_after_mixture, post_mixture_unintentional_lost_form_nullified, claim_yd_101_6_post_mixture_unintentional_crushing_still_nullified).
+forbidden_normative(mechaber, case_lost_form_after_mixture_known, whole_presentable_piece_not_nullified, claim_yd_101_6_whole_beriah_or_presentable_piece_not_nullified).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- normative_outcome(World, Item, Outcome, Claim),
+   forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

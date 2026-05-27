@@ -1,0 +1,20 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_6.
+
+item(case_presentable_without_whole_or_lost_form).
+legal_category(case_presentable_without_whole_or_lost_form, presentable_piece).
+
+item(case_cut_without_lost_form).
+legal_category(case_cut_without_lost_form, presentable_piece).
+legal_category(case_cut_without_lost_form, cut_or_crushed).
+
+item(case_intentional_without_actor_or_beneficiary).
+legal_category(case_intentional_without_actor_or_beneficiary, intentional_nullification).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- actual_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

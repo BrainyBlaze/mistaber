@@ -1,0 +1,72 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_6.
+
+item(case_whole_beriah).
+legal_category(case_whole_beriah, beriah).
+legal_category(case_whole_beriah, whole_form).
+
+item(case_whole_presentable_piece).
+legal_category(case_whole_presentable_piece, presentable_piece).
+legal_category(case_whole_presentable_piece, whole_form).
+
+item(case_cut_lost_form_piece).
+legal_category(case_cut_lost_form_piece, presentable_piece).
+legal_category(case_cut_lost_form_piece, cut_or_crushed).
+legal_category(case_cut_lost_form_piece, lost_form).
+legal_category(case_cut_lost_form_piece, unintentional_nullification).
+
+item(case_post_mixture_unintentional_crushing).
+legal_category(case_post_mixture_unintentional_crushing, presentable_piece).
+legal_category(case_post_mixture_unintentional_crushing, cut_or_crushed).
+legal_category(case_post_mixture_unintentional_crushing, lost_form).
+legal_category(case_post_mixture_unintentional_crushing, mixed_with_heter).
+legal_category(case_post_mixture_unintentional_crushing, mixture_known).
+legal_category(case_post_mixture_unintentional_crushing, unintentional_nullification).
+
+item(case_owner_intentionally_crushed).
+legal_category(case_owner_intentionally_crushed, intentional_nullification).
+legal_category(case_owner_intentionally_crushed, crusher_is_owner).
+
+item(case_beneficiary_intentionally_crushed_for).
+legal_category(case_beneficiary_intentionally_crushed_for, intentional_nullification).
+legal_category(case_beneficiary_intentionally_crushed_for, crushed_for_beneficiary).
+
+item(case_same_kind_lost_form).
+legal_category(case_same_kind_lost_form, same_kind_mixture).
+legal_category(case_same_kind_lost_form, cut_or_crushed).
+legal_category(case_same_kind_lost_form, lost_form).
+
+item(case_unlike_kind_lost_form).
+legal_category(case_unlike_kind_lost_form, unlike_kind_mixture).
+legal_category(case_unlike_kind_lost_form, cut_or_crushed).
+legal_category(case_unlike_kind_lost_form, lost_form).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_whole_beriah, whole_beriah_not_nullified, claim_yd_101_6_whole_beriah_or_presentable_piece_not_nullified).
+expected_normative(mechaber, case_whole_presentable_piece, whole_presentable_piece_not_nullified, claim_yd_101_6_whole_beriah_or_presentable_piece_not_nullified).
+expected_normative(mechaber, case_cut_lost_form_piece, cut_or_crushed_lost_form_nullified, claim_yd_101_6_cut_crushed_lost_form_nullified).
+expected_normative(mechaber, case_post_mixture_unintentional_crushing, cut_or_crushed_lost_form_nullified, claim_yd_101_6_cut_crushed_lost_form_nullified).
+expected_normative(mechaber, case_post_mixture_unintentional_crushing, post_mixture_unintentional_lost_form_nullified, claim_yd_101_6_post_mixture_unintentional_crushing_still_nullified).
+expected_normative(mechaber, case_owner_intentionally_crushed, intentional_crushing_prohibited_to_owner_crusher, claim_yd_101_6_intentional_crushing_prohibited_to_actor_and_beneficiary).
+expected_normative(mechaber, case_beneficiary_intentionally_crushed_for, intentional_crushing_prohibited_to_beneficiary, claim_yd_101_6_intentional_crushing_prohibited_to_actor_and_beneficiary).
+expected_normative(rema, case_same_kind_lost_form, same_kind_no_difference_for_lost_form_rule, claim_yd_101_6_rema_same_or_unlike_kind_no_difference).
+expected_normative(rema, case_unlike_kind_lost_form, unlike_kind_no_difference_for_lost_form_rule, claim_yd_101_6_rema_same_or_unlike_kind_no_difference).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
