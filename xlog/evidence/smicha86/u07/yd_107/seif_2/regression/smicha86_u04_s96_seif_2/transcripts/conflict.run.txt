@@ -1,0 +1,28 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_96/seif_2/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-----------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------------------+
+| computed_0 | c0                                            | computed_2                                             | computed_3                                                            |
++------------+-----------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------------------+
+| rema       | case_gentile_ginger_preserve_special_utensils | permitted_gentile_sharp_preserve_with_special_utensils | claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils |
++------------+-----------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------------------+
+__xlog_query_1
++----------------------------------------------------------------------------+----------------------------------------------------------+
+| c0                                                                         | c1                                                       |
++----------------------------------------------------------------------------+----------------------------------------------------------+
+| claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils      | claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule |
+| claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife | claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule |
++----------------------------------------------------------------------------+----------------------------------------------------------+
+__xlog_query_2
++----------------------------------------------------------+----------------------------------------------------------------------------+--------------------------------------------------+
+| c0                                                       | c1                                                                         | c2                                               |
++----------------------------------------------------------+----------------------------------------------------------------------------+--------------------------------------------------+
+| claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule | claim_yd_96_2_rema_gentile_sharp_preserves_permitted_special_utensils      | gentile_preserve_special_utensils_exception      |
+| claim_yd_96_2_similar_sharp_items_follow_radish_cut_rule | claim_yd_96_2_rema_gentile_sharp_preserves_permitted_plucked_without_knife | gentile_preserve_plucked_without_knife_exception |
++----------------------------------------------------------+----------------------------------------------------------------------------+--------------------------------------------------+
+
+[stderr]
+{"total_ms":1291,"strata":[{"stratum":0,"rules":67,"recursive":false,"iterations":1,"duration_ms":1263,"ops":[{"op":"union","calls":67,"duration_ms":1243},{"op":"join","calls":9,"duration_ms":0},{"op":"filter","calls":18,"duration_ms":6},{"op":"project","calls":9,"duration_ms":0},{"op":"scan","calls":76,"duration_ms":10}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":27,"ops":[{"op":"scan","calls":16,"duration_ms":1},{"op":"union","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":24},{"op":"join","calls":4,"duration_ms":0},{"op":"project","calls":8,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":5}
+Symbols: 41 interned (2903 bytes)

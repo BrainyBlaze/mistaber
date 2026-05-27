@@ -1,0 +1,88 @@
+use corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_2.
+
+item(case_rema_repugnant_custom).
+legal_category(case_rema_repugnant_custom, repugnant_item).
+legal_category(case_rema_repugnant_custom, found_in_cooked_food).
+legal_category(case_rema_repugnant_custom, item_removed).
+legal_category(case_rema_repugnant_custom, accepted_lenient_custom).
+
+item(case_spoon_returned_forbidden_item_only).
+legal_category(case_spoon_returned_forbidden_item_only, non_pagum_forbidden_item).
+legal_category(case_spoon_returned_forbidden_item_only, removed_with_spoon).
+legal_category(case_spoon_returned_forbidden_item_only, spoon_returned_to_pot).
+legal_category(case_spoon_returned_forbidden_item_only, pot_contains_permitted_food).
+legal_category(case_spoon_returned_forbidden_item_only, forbidden_item_in_spoon).
+legal_category(case_spoon_returned_forbidden_item_only, spoon_contains_only_forbidden_item).
+
+item(case_spoon_returned_with_food).
+legal_category(case_spoon_returned_with_food, non_pagum_forbidden_item).
+legal_category(case_spoon_returned_with_food, removed_with_spoon).
+legal_category(case_spoon_returned_with_food, spoon_returned_to_pot).
+legal_category(case_spoon_returned_with_food, pot_contains_permitted_food).
+legal_category(case_spoon_returned_with_food, forbidden_item_in_spoon).
+legal_category(case_spoon_returned_with_food, permitted_food_in_spoon_with_forbidden_item).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_expected_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(rema, case_rema_repugnant_custom, accepted_custom_permits_repugnant_item, claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item).
+expected_normative(rema, case_spoon_returned_forbidden_item_only, pot_requires_sixty_against_forbidden_item_not_whole_spoon, claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon).
+expected_normative(rema, case_spoon_returned_with_food, pot_requires_sixty_against_forbidden_item_and_spoon_food, claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both).
+expected_exception(claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item, claim_yd_107_2_some_stringent_repugnant_view).
+expected_exception(claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon, claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item).
+expected_exception(claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both, claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon).
+expected_conflict(claim_yd_107_2_some_stringent_repugnant_view, claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item, accepted_custom_rejects_repugnant_item_stringency).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_expected_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_expected_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).

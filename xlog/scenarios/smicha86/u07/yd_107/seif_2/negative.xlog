@@ -1,0 +1,44 @@
+use corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_2.
+
+item(case_repugnant_not_removed).
+legal_category(case_repugnant_not_removed, repugnant_item).
+legal_category(case_repugnant_not_removed, found_in_cooked_food).
+legal_category(case_repugnant_not_removed, pagum_emission).
+
+item(case_non_pagum_not_spoon_removed).
+legal_category(case_non_pagum_not_spoon_removed, non_pagum_forbidden_item).
+legal_category(case_non_pagum_not_spoon_removed, pot_contains_permitted_food).
+
+item(case_returned_spoon_without_forbidden_item).
+legal_category(case_returned_spoon_without_forbidden_item, non_pagum_forbidden_item).
+legal_category(case_returned_spoon_without_forbidden_item, removed_with_spoon).
+legal_category(case_returned_spoon_without_forbidden_item, spoon_returned_to_pot).
+legal_category(case_returned_spoon_without_forbidden_item, pot_contains_permitted_food).
+
+item(case_spoon_food_without_return).
+legal_category(case_spoon_food_without_return, non_pagum_forbidden_item).
+legal_category(case_spoon_food_without_return, removed_with_spoon).
+legal_category(case_spoon_food_without_return, pot_contains_permitted_food).
+legal_category(case_spoon_food_without_return, forbidden_item_in_spoon).
+legal_category(case_spoon_food_without_return, permitted_food_in_spoon_with_forbidden_item).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

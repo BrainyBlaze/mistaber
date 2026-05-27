@@ -1,0 +1,30 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_97/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------------------------------------------------------------------------------+-------------+----------------------------------------------------------------------------------------------------+
+| c0                                                                                  | c1          | c2                                                                                                 |
++-------------------------------------------------------------------------------------+-------------+----------------------------------------------------------------------------------------------------+
+| claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone                               | ref_yd_97_1 | Ordinary bread kneaded with milk is forbidden even when eaten alone.                               |
+| claim_yd_97_1_small_one_meal_milk_bread_permitted                                   | ref_yd_97_1 | Milk-kneaded bread made in a one-meal amount is permitted.                                         |
+| claim_yd_97_1_distinct_shape_milk_bread_permitted                                   | ref_yd_97_1 | Milk-kneaded bread with a distinct recognizable shape is permitted.                                |
+| claim_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded                      | ref_yd_97_1 | Bread baked in a tail-fat-smeared oven follows the same rule as milk-kneaded bread.                |
+| claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted                     | ref_yd_97_1 | Rema permits Shavuot milk bread and Sabbath fat bread when treated as small and distinctly shaped. |
+| claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under | ref_yd_97_1 | Rema permits meat pastries themselves but forbids adjacent bread if pastry fat leaks under it.     |
++-------------------------------------------------------------------------------------+-------------+----------------------------------------------------------------------------------------------------+
+__xlog_query_1
++------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------+
+| c0                                                                                 | c1                                                                                  |
++------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------+
+| rule_yd_97_1_milk_kneaded_bread_forbidden_even_alone                               | claim_yd_97_1_milk_kneaded_bread_forbidden_even_alone                               |
+| rule_yd_97_1_small_one_meal_milk_bread_permitted                                   | claim_yd_97_1_small_one_meal_milk_bread_permitted                                   |
+| rule_yd_97_1_distinct_shape_milk_bread_permitted                                   | claim_yd_97_1_distinct_shape_milk_bread_permitted                                   |
+| rule_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded                      | claim_yd_97_1_tail_fat_smeared_oven_bread_same_as_milk_kneaded                      |
+| rule_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted                     | claim_yd_97_1_rema_shavuot_milk_and_shabbat_fat_bread_permitted                     |
+| rule_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under | claim_yd_97_1_rema_pastry_permitted_but_adjacent_bread_forbidden_if_fat_leaks_under |
++------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":1317,"strata":[{"stratum":0,"rules":69,"recursive":false,"iterations":1,"duration_ms":1274,"ops":[{"op":"project","calls":9,"duration_ms":0},{"op":"scan","calls":89,"duration_ms":8},{"op":"join","calls":20,"duration_ms":0},{"op":"filter","calls":29,"duration_ms":1},{"op":"union","calls":69,"duration_ms":1261}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":43,"ops":[{"op":"union","calls":6,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":0},{"op":"join","calls":3,"duration_ms":0},{"op":"diff","calls":3,"duration_ms":41}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":12}
+Symbols: 44 interned (3081 bytes)

@@ -1,0 +1,75 @@
+slice_id: smicha86_u07_s107_seif_2
+generated_at: '2026-05-27T17:41:13Z'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_2/positive.xlog
+    purpose: "Source-matching repugnant-item, accepted custom, spoon-return, and sixty-boundary cases produce encoded outcomes."
+    source_claims:
+      - claim_yd_107_2_repugnant_item_removed_food_permitted
+      - claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item
+      - claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item
+      - claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon
+      - claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both
+    expected_outputs:
+      - "mechaber case_repugnant_item_in_food food_permitted_after_repugnant_item_removed"
+      - "rema case_rema_repugnant_custom accepted_custom_permits_repugnant_item"
+      - "rema case_spoon_removed_non_pagum_forbidden do_not_return_spoon_to_pot"
+      - "rema case_spoon_returned_forbidden_item_only pot_requires_sixty_against_forbidden_item_not_whole_spoon"
+      - "rema case_spoon_returned_with_food pot_requires_sixty_against_forbidden_item_and_spoon_food"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_2/negative.xlog
+    purpose: "Incomplete pagum, spoon, return, and spoon-food condition sets do not trigger slice outcomes."
+    source_claims:
+      - claim_yd_107_2_repugnant_item_removed_food_permitted
+      - claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item
+      - claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon
+      - claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_2/boundary.xlog
+    purpose: "Separates pagum repugnant-item permission from non-pagum spoon-return and spoon-food sixty boundaries."
+    source_claims:
+      - claim_yd_107_2_repugnant_item_removed_food_permitted
+      - claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item
+      - claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item
+      - claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon
+      - claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both
+    expected_outputs:
+      - "mechaber case_repugnant_item_in_food food_permitted_after_repugnant_item_removed"
+      - "rema case_rema_repugnant_custom accepted_custom_permits_repugnant_item"
+      - "rema case_spoon_removed_non_pagum_forbidden do_not_return_spoon_to_pot"
+      - "rema case_spoon_returned_forbidden_item_only pot_requires_sixty_against_forbidden_item_not_whole_spoon"
+      - "rema case_spoon_returned_with_food pot_requires_sixty_against_forbidden_item_and_spoon_food"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_2/conflict.xlog
+    purpose: "Records accepted lenient custom against the rejected stringent repugnant-item view and records spoon-return exceptions."
+    source_claims:
+      - claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item
+      - claim_yd_107_2_some_stringent_repugnant_view
+      - claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item
+      - claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon
+      - claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both
+    expected_outputs:
+      - "rema case_rema_repugnant_custom accepted_custom_permits_repugnant_item"
+      - "rema case_spoon_returned_forbidden_item_only pot_requires_sixty_against_forbidden_item_not_whole_spoon"
+      - "rema case_spoon_returned_with_food pot_requires_sixty_against_forbidden_item_and_spoon_food"
+      - "exception claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item claim_yd_107_2_some_stringent_repugnant_view"
+      - "exception claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item"
+      - "exception claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon"
+      - "conflict claim_yd_107_2_some_stringent_repugnant_view claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item accepted_custom_rejects_repugnant_item_stringency"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_107/seif_2/provenance.xlog
+    purpose: "Claims, support facts, exceptions, and conflict facts trace to the Sefaria-backed YD 107:2 source reference."
+    source_claims:
+      - claim_yd_107_2_repugnant_item_removed_food_permitted
+      - claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item
+      - claim_yd_107_2_some_stringent_repugnant_view
+      - claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item
+      - claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon
+      - claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both
+    expected_outputs:
+      - "source_ref ref_yd_107_2"
+      - "all source_claim/supports_claim facts"
+      - "three exception_to facts"
+      - "one boundary conflict fact"

@@ -1,0 +1,145 @@
+{
+  "parse": {
+    "statements": 18,
+    "cache_hits": 0,
+    "cache_misses": 18
+  },
+  "ast": {
+    "rules": 10,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:a3ccfd8e89bfeedf",
+      "head": "item(case_cold_meat_cheese_contact_unwashed)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "a3ccfd8e89bfeedf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:55bf8c16b8e2df3f",
+      "head": "legal_category(case_cold_meat_cheese_contact_unwashed, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "55bf8c16b8e2df3f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:6886b4a3c433e6f9",
+      "head": "legal_category(case_cold_meat_cheese_contact_unwashed, cheese)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "6886b4a3c433e6f9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:5aba118ad498fce1",
+      "head": "legal_category(case_cold_meat_cheese_contact_unwashed, cold_contact)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "5aba118ad498fce1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:2951a516fbc5a209",
+      "head": "legal_category(case_cold_meat_cheese_contact_unwashed, contact_between_meat_and_cheese)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "2951a516fbc5a209",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:18759a6faa87dd2a",
+      "head": "legal_category(case_cold_meat_cheese_contact_unwashed, contact_place_unwashed)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "18759a6faa87dd2a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:27872ce1898cd344",
+      "head": "expected_normative(mechaber, case_cold_meat_cheese_contact_unwashed, wash_contact_place_required, claim_yd_91_1_meat_cheese_contact_requires_washing)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "27872ce1898cd344",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:585fda50029d7f6f",
+      "head": "unexpected_permission(Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "585fda50029d7f6f",
+      "support_relation_ids": ["actual_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}

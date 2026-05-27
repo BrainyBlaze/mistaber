@@ -1,0 +1,114 @@
+use corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_2.
+
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_expected_ref(symbol).
+private pred unexpected_ref(symbol).
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_expected_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_expected_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_expected_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_ref(ref_yd_107_2).
+
+expected_claim(claim_yd_107_2_repugnant_item_removed_food_permitted).
+expected_claim(claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item).
+expected_claim(claim_yd_107_2_some_stringent_repugnant_view).
+expected_claim(claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item).
+expected_claim(claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon).
+expected_claim(claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both).
+
+expected_support(rule_yd_107_2_repugnant_food_permitted, claim_yd_107_2_repugnant_item_removed_food_permitted).
+expected_support(rule_yd_107_2_rema_lenient_custom_permits, claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item).
+expected_support(rule_yd_107_2_some_stringent_repugnant_view, claim_yd_107_2_some_stringent_repugnant_view).
+expected_support(rule_yd_107_2_do_not_return_spoon, claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item).
+expected_support(rule_yd_107_2_returned_spoon_sixty_against_item, claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon).
+expected_support(rule_yd_107_2_spoon_food_sixty_against_both, claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both).
+expected_exception(claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item, claim_yd_107_2_some_stringent_repugnant_view).
+expected_exception(claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon, claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item).
+expected_exception(claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both, claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon).
+expected_conflict(claim_yd_107_2_some_stringent_repugnant_view, claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item, accepted_custom_rejects_repugnant_item_stringency).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Text).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_107_2, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+unexpected_ref(Ref) :-
+  actual_ref(Ref),
+  not expected_ref(Ref).
+
+missing_expected_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+missing_expected_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+missing_expected_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected_ref(Ref).
+:- unexpected_ref(Ref).
+:- missing_expected_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_expected_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+:- missing_expected_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).

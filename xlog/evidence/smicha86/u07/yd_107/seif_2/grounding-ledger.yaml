@@ -1,0 +1,167 @@
+slice_id: smicha86_u07_s107_seif_2
+generated_at: '2026-05-27T17:41:13Z'
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, source claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_2.xlog
+      - xlog/scenarios/smicha86/u07/yd_107/seif_2/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_107_1, \"Shulchan Arukh, Yoreh De'ah 107:1\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.xlog
+        score: 0.99
+        reason: "Same siman source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u07/yd_107/seif_1/explain/provenance.json
+        score: 0.97
+        reason: "Same source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: authority_context
+    intent: "Represent Mechaber, Rema, and rejected stringent view as authority worlds."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_2.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    top_k_atoms:
+      - atom: "holds_in(rema, rema, claim_yd_107_1_rema_accepts_lenient_no_presumed_last_forbidden)."
+        file: xlog/programs/corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.xlog
+        score: 0.97
+        reason: "Same siman Rema accepted-custom boundary shape."
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u07/yd_107/seif_1/explain/conflict.json
+        score: 0.95
+        reason: "Same authority-to-claim dispute neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: pagum_spoon_return_and_sixty_boundaries
+    intent: "Represent pagum-item permission, spoon-return prohibition, sixty-against-item boundary, and spoon-food chann boundary."
+    proposed_name: "case_condition/permission/prohibition/sixty/conflict"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - exception_to
+      - conflict
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_2.xlog
+      - xlog/scenarios/smicha86/u07/yd_107/seif_2/positive.xlog
+      - xlog/scenarios/smicha86/u07/yd_107/seif_2/negative.xlog
+      - xlog/scenarios/smicha86/u07/yd_107/seif_2/boundary.xlog
+      - xlog/scenarios/smicha86/u07/yd_107/seif_2/conflict.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.96
+        reason: "Catalog predicate for legal conclusions as outcome symbols."
+      - name: legal_category
+        arity: 2
+        score: 0.95
+        reason: "Catalog predicate for case conditions as category atoms."
+      - name: condition
+        arity: 2
+        score: 0.94
+        reason: "Catalog predicate for source-claim condition atoms."
+      - name: exception_to
+        arity: 2
+        score: 0.93
+        reason: "Existing predicate for source-level exception or limiting relation."
+      - name: conflict
+        arity: 3
+        score: 0.93
+        reason: "Catalog predicate for recording authority divergence."
+    top_k_atoms:
+      - atom: "legal_category(Case, stringent_view)."
+        file: xlog/programs/corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.xlog
+        score: 0.91
+        reason: "Same siman rejected-stringency boundary atom."
+      - atom: "legal_category(Case, pot_presumed_permitted)."
+        file: xlog/programs/corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.xlog
+        score: 0.88
+        reason: "Related utensil/pot boundary atom from adjacent seif."
+      - atom: "legal_category(Case, forbidden_left_last_not_established)."
+        file: xlog/programs/corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.xlog
+        score: 0.86
+        reason: "Same siman explicit boundary-condition atom pattern reused for the pre-return spoon condition."
+      - atom: "normative_outcome(rema, Case, utensils_remain_permitted_even_under_stringent_view, claim_yd_107_1_stringent_view_does_not_forbid_utensils)."
+        file: xlog/programs/corpus/yoreh_deah/siman_107/smicha86_u07_s107_seif_1.xlog
+        score: 0.85
+        reason: "Same siman Rema boundary outcome shape with source-specific outcome symbols."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u07/yd_107/seif_1/explain/positive.json
+        score: 0.93
+        reason: "Same siman normative-outcome, exception, and conflict neighborhood."
+    rejected_aliases:
+      - alias: permitted
+        reason: "Permission is represented as a normative_outcome outcome symbol, not as a new public predicate."
+      - alias: forbidden
+        reason: "Prohibition is represented as a normative_outcome outcome symbol, not as a new public predicate."
+      - alias: requires_sixty
+        reason: "Sixty requirements are represented as normative_outcome outcome symbols, not as a new public predicate."
+    review_required: false
+    review_note: ""
+
+new_public_predicates: []
+review_required: false
+review_notes: []
