@@ -1,0 +1,20 @@
+% Q-87-6-020: ArHaSh §87:26 derabanan categories in ashk_ah world
+% Question: Как ArHaSh позиционирует derabanan-категории (meitah/zachar_behema/dam)?
+
+% Chalav meitah + basar
+is_food(lamb). food_cat(lamb, beheima). food(lamb). food_type(lamb, beheima).
+is_food(meitah_milk). food_cat(meitah_milk, chalav_meitah). food(meitah_milk). food_type(meitah_milk, chalav_meitah).
+mixture(m_meitah). contains(m_meitah, lamb). contains(m_meitah, meitah_milk).
+
+% Chalav zachar behema + basar
+is_food(beef3). food_cat(beef3, beheima). food(beef3). food_type(beef3, beheima).
+is_food(zachar_milk). food_cat(zachar_milk, chalav_zachar_behema). food(zachar_milk). food_type(zachar_milk, chalav_zachar_behema).
+mixture(m_zachar_b). contains(m_zachar_b, beef3). contains(m_zachar_b, zachar_milk).
+
+% Dam + chalav
+is_food(blood). food_cat(blood, dam). food(blood). food_type(blood, dam).
+is_food(cow_milk). food_cat(cow_milk, chalav). food(cow_milk). food_type(cow_milk, chalav).
+mixture(m_dam). contains(m_dam, blood). contains(m_dam, cow_milk).
+
+@show(holds/2)
+@show(asserts/2)

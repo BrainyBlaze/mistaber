@@ -1,0 +1,22 @@
+% Q-87-6-005: Chalav zachar behema — Mechaber normative status
+% Question: Мясо + молоко самца-животного. Статус по Мехаберу?
+%
+% Derabanan source chain for zachar_behema:
+%   sa("yd:87:6") — SA text: «פטור» only (no explicit derabanan)
+%   bab("chullin:113b") — talmudic exclusion «לא בחלב זכר»
+%   rambam("maachalot_asurot:9:6") — Rambam: same «פטור» only
+%   maggid_mishneh("maachalot_asurot:9:6") — interpretive: Rambam implies derabanan
+%   shach("yd:87:16") — applies Maggid Mishneh reading specifically to zachar_behema
+%
+% Expected POSITIVE: is_chalav_zachar_behema_mixture(m_zachar_b)
+% Expected POSITIVE: יש בו איסור מדרבנן משום בשר בחלב (issur achiila+bishul d_rabanan)
+% Expected POSITIVE: annotation(mechaber, ..., patur_explicit_derabanan_inferred_maggid_mishneh_shach16)
+
+is_food(beef3). food_cat(beef3, beheima). food(beef3). food_type(beef3, beheima).
+is_food(zachar_milk). food_cat(zachar_milk, chalav_zachar_behema). food(zachar_milk). food_type(zachar_milk, chalav_zachar_behema).
+mixture(m_zachar_b). contains(m_zachar_b, beef3). contains(m_zachar_b, zachar_milk).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_chalav_zachar_behema_mixture/1)
+@show(annotation/3)

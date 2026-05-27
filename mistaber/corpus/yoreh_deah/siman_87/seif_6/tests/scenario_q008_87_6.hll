@@ -1,0 +1,23 @@
+% Q-87-6-008: Gra vs. Mechaber machloket on smoked
+% Question: В чём разница позиций Гра и Мехабера по копчению?
+% Uses mechaber world to show mechaber position; gra annotation visible in ontology.
+%
+% INTERPRETATION LAYER NOTE:
+% annotation(gra, r_smoked_issur_achiila, vadai_doraita_with_lashes_yeru_shabbat_7_pri_chadash)
+% must be read as a JURISPRUDENTIAL INFERENCE LAYER — not a literal quote from Gra.
+% The Gra cites Yerushalmi Shabbat 7 + Pri Chadash to argue smoking = vadai bishul.
+% «מלקות» is a direct psak consequence of that proof (if bishul = d_oraita, malkot applies).
+% The annotation value is a psak inference derived from how Aruch HaShulchan reads the
+% Pri Chadash in light of the Gra — confirmed as jurisprudential consequence, not a
+% verbatim ruling text from the Gra himself.
+% This is the "interpretation layer" (פסק מתוך ראיות) not a direct citation.
+
+is_food(beef). food_cat(beef, beheima). food(beef). food_type(beef, beheima).
+is_food(cow_milk). food_cat(cow_milk, chalav). food(cow_milk). food_type(cow_milk, chalav).
+mixture(m_smoked). contains(m_smoked, beef). contains(m_smoked, cow_milk).
+cooking_method_of(m_smoked, itan).
+
+@show(holds/2)
+@show(asserts/2)
+@show(annotation/3)
+@show(is_smoked_mixture/1)

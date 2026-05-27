@@ -1,0 +1,18 @@
+% Q-87-6-014: Architectural isolation — seif 6 types do NOT activate seif 1 d'oraita
+% Question: Почему типы сейфа 6 (мейта/захар-бехема/мей-халав) не активируют
+%           asserts(д'орайта) через is_beheima_chalav_mixture из сейфа 1?
+
+is_food(beef). food_cat(beef, beheima). food(beef). food_type(beef, beheima).
+is_food(meitah_milk). food_cat(meitah_milk, chalav_meitah). food(meitah_milk). food_type(meitah_milk, chalav_meitah).
+is_food(zachar_milk). food_cat(zachar_milk, chalav_zachar_behema). food(zachar_milk). food_type(zachar_milk, chalav_zachar_behema).
+is_food(whey). food_cat(whey, mei_chalav_thin). food(whey). food_type(whey, mei_chalav_thin).
+
+mixture(m_meitah).  contains(m_meitah, beef).  contains(m_meitah, meitah_milk).
+mixture(m_zachar_b). contains(m_zachar_b, beef). contains(m_zachar_b, zachar_milk).
+mixture(m_mei).     contains(m_mei, beef).     contains(m_mei, whey).
+
+@show(is_beheima_chalav_mixture/1)
+@show(is_chalav_meitah_mixture/1)
+@show(is_chalav_zachar_behema_mixture/1)
+@show(is_mei_chalav_mixture/1)
+@show(holds/2)

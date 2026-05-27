@@ -113,7 +113,7 @@ subcategory(dam, parve).
 @declare(is_yesh_omrim_chumra_context, [yesh_omrim_chumra_type], hebrew="הקשר_יש_אומרים", english="Context subject to one of Rema's four yesh omrim chumrot (SA YD 87:6)", cwa=true)
 @declare(hot_rinse_condition, [yesh_omrim_chumra_type], hebrew="תנאי_שטיפה_חמה", english="Rinse water was boiling at rinse time AND mixing occurred while hot (required for mix_wash_waters; Shach §19)", cwa=true)
 @declare(yesh_omrim_chumra_only, [yesh_omrim_chumra_type], hebrew="יש_אומרים_חומרא_בלבד", english="Chumra-only ruling per yesh omrim; bedieved mutar (Rema YD 87:6)", cwa=false, derived=true)
-@declare(bedieved_heter, [yesh_omrim_chumra_type], hebrew="בדיעבד_מותר", english="Bedieved permitted — Rema: 'ein lachush'; no issur even if one of the four chumrot was violated", cwa=false, derived=true)
+@declare(bedieved_ein_lachush, [yesh_omrim_chumra_type], hebrew="בדיעבד_אין_לחוש", english="Bedieved ein lachush — Rema: 'ובדיעבד אין לחוש'; no concern after the fact if one of the four yesh omrim chumrot was not observed", cwa=false, derived=true)
 
 % ============================================================================
 % HELPER RULES — MIXTURE DETECTION
@@ -421,39 +421,71 @@ asserts(rema, heter(hanaah, M)) :- is_mei_chalav_mixture(M).
 % ============================================================================
 
 @rule(r_chalav_zachar_behema_issur_achiila)
-@makor([sa("yd:87:6"), bab("chullin:113b"), rambam("maachalot_asurot:9:6")])
+@makor([sa("yd:87:6"), bab("chullin:113b"), rambam("maachalot_asurot:9:6"), maggid_mishneh("maachalot_asurot:9:6"), shach("yd:87:16")])
 @madrega(d_rabanan)
 asserts(mechaber, issur(achiila, M, d_rabanan)) :- is_chalav_zachar_behema_mixture(M).
-% SA text: "patur" only. Derabanan inferred via Maggid Mishneh on Rambam + Shach §16.
+% SA text: "patur" only. Derabanan inferred: SA→Rambam (patur)→Maggid Mishneh (derabanan implied)→Shach §16 (applied to zachar-behema specifically).
 annotation(mechaber, r_chalav_zachar_behema_issur_achiila, patur_explicit_derabanan_inferred_maggid_mishneh_shach16).
 
 @rule(r_chalav_zachar_behema_issur_bishul)
-@makor([sa("yd:87:6"), bab("chullin:113b")])
+@makor([sa("yd:87:6"), bab("chullin:113b"), rambam("maachalot_asurot:9:6"), maggid_mishneh("maachalot_asurot:9:6"), shach("yd:87:16")])
 @madrega(d_rabanan)
 asserts(mechaber, issur(bishul, M, d_rabanan)) :- is_chalav_zachar_behema_mixture(M).
 annotation(mechaber, r_chalav_zachar_behema_issur_bishul, patur_explicit_derabanan_inferred_maggid_mishneh_shach16).
 
 @rule(r_chalav_zachar_behema_heter_hanaah)
-@makor([sa("yd:87:1"), sa("yd:87:6")])
+@makor([sa("yd:87:1"), sa("yd:87:6"), maggid_mishneh("maachalot_asurot:9:6")])
 asserts(mechaber, heter(hanaah, M)) :- is_chalav_zachar_behema_mixture(M).
+
+% ============================================================================
+% NORMATIVE RULES — LEVEL 2: CHALAV ZACHAR BEHEMA — ASHK_AH WORLD (ArHaSh §87:26)
+% ArHaSh §87:26 explicitly: חלב זכר בהמה = derabanan issur achiila + bishul; heter hanaah.
+% Not inherited from rema (rema is silent on zachar_behema sub-type).
+% ashk_ah inherits from [rema, gra, levush] — NOT mechaber — so mechaber's
+% zachar_behema rules do not flow to ashk_ah without an explicit ArHaSh assertion.
+% ============================================================================
+
+@encoding_note("ED-87-6-003: ArHaSh §87:26 explicit derabanan for zachar_behema in ashk_ah world. Inheritance gap: ashk_ah does not inherit mechaber, and rema is silent on zachar_behema. ArHaSh §87:26 provides the explicit ashk_ah authority closing this gap.")
+
+@rule(r_chalav_zachar_behema_issur_achiila_ashk_ah)
+@makor([ashk_ah("yd:87:26")])
+@madrega(d_rabanan)
+asserts(ashk_ah, issur(achiila, M, d_rabanan)) :- is_chalav_zachar_behema_mixture(M).
+
+@rule(r_chalav_zachar_behema_issur_bishul_ashk_ah)
+@makor([ashk_ah("yd:87:26")])
+@madrega(d_rabanan)
+asserts(ashk_ah, issur(bishul, M, d_rabanan)) :- is_chalav_zachar_behema_mixture(M).
+
+@rule(r_chalav_zachar_behema_heter_hanaah_ashk_ah)
+@makor([ashk_ah("yd:87:26")])
+asserts(ashk_ah, heter(hanaah, M)) :- is_chalav_zachar_behema_mixture(M).
 
 % ============================================================================
 % NORMATIVE RULES — LEVEL 1: CHALAV ZACHAR ADAM (REMA WORLD)
 % Rema: "חלב זכר לא מיקרי חלב כלל" — human male milk is not 'milk' at all.
 % Full heter: achiila + bishul + hanaah. Does not forbid the pot.
 % Gra §17 supports: Makhshirin 6:5 (male milk not even a liquid for tumah).
+% Ba'er Hetev YD 87:14: notes marit ayin concern — even though zachar_adam is fully
+% permitted, observers seeing meat cooked with what appears to be milk may suspect
+% a basar bechalav violation. Encoded as annotation(rema, ..., marit_ayin_baer_hetev_87_14).
+% The marit ayin note does NOT change the halachic ruling; it is a practical caveat.
 % ============================================================================
 
 @rule(r_chalav_zachar_adam_heter_achiila)
-@makor([sa("yd:87:6"), mish("makhshirin:6:5"), bab("chullin:114a")])
+@makor([sa("yd:87:6"), mish("makhshirin:6:5"), shach("yd:87:16")])
+% Core: mish("makhshirin:6:5") — "lo niqra chalav klal" for zachar_adam.
+% sa("yd:87:6") — Rema's gloss. shach("yd:87:16") — interpretive layer distinguishing zachar_adam from zachar_behema.
+% bab("chullin:114a") removed: that source concerns bishul context, not the zachar_adam category definition.
 asserts(rema, heter(achiila, M)) :- is_chalav_zachar_adam_mixture(M).
+annotation(rema, r_chalav_zachar_adam_heter_achiila, marit_ayin_baer_hetev_87_14).
 
 @rule(r_chalav_zachar_adam_heter_bishul)
-@makor([sa("yd:87:6"), mish("makhshirin:6:5")])
+@makor([sa("yd:87:6"), mish("makhshirin:6:5"), shach("yd:87:16")])
 asserts(rema, heter(bishul, M)) :- is_chalav_zachar_adam_mixture(M).
 
 @rule(r_chalav_zachar_adam_heter_hanaah)
-@makor([sa("yd:87:6"), mish("makhshirin:6:5")])
+@makor([sa("yd:87:6"), mish("makhshirin:6:5"), shach("yd:87:16")])
 asserts(rema, heter(hanaah, M)) :- is_chalav_zachar_adam_mixture(M).
 
 % ============================================================================
@@ -494,11 +526,11 @@ annotation(shach, r_yesh_omrim_head_wash_vessel, mutar_outright_washing_not_hana
 yesh_omrim_chumra_only(winter_oven_pots) :- is_yesh_omrim_chumra_context(winter_oven_pots).
 asserts(rema, yesh_omrim_chumra_only(winter_oven_pots)) :- is_yesh_omrim_chumra_context(winter_oven_pots).
 
-% Rema's bedieved leniency: all four yesh omrim — even l'chatchila mere chumrot
-@rule(r_yesh_omrim_bedieved_heter)
+% Rema's bedieved leniency: «ובדיעבד אין לחוש» — all four yesh omrim are לחומרות בעלמא
+@rule(r_yesh_omrim_bedieved_ein_lachush)
 @makor([sa("yd:87:6")])
-bedieved_heter(C) :- is_yesh_omrim_chumra_context(C).
-asserts(rema, bedieved_heter(C)) :- is_yesh_omrim_chumra_context(C).
+bedieved_ein_lachush(C) :- is_yesh_omrim_chumra_context(C).
+asserts(rema, bedieved_ein_lachush(C)) :- is_yesh_omrim_chumra_context(C).
 
 % ============================================================================
 % NORMATIVE RULES — LEVEL 4: SMOKED / THERMAL WATER — ASHK_AH WORLD
@@ -564,5 +596,5 @@ annotation(ashk_ah, r_thermal_issur_hanaah_ashk_ah, arhas_87_25_safek_doraita_ha
 @show(is_safek_bishul_method/1)
 @show(is_non_qualifying_bishul_method/1)
 @show(yesh_omrim_chumra_only/1)
-@show(bedieved_heter/1)
+@show(bedieved_ein_lachush/1)
 @show(asserts/2)

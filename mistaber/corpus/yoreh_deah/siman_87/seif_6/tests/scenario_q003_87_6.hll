@@ -1,0 +1,20 @@
+% Q-87-6-003: Chalav meitah + meat — Mechaber normative status
+% Question: Мясо с молоком умершего/зарезанного животного. Статус по Мехаберу?
+%
+% Source chain: bab("chullin:113b") — talmudic exclusion «לא בחלב שחוטה»
+%               shach("yd:87:14") — «אין חילוק בין מתה לשחוטה» (extends to meitah)
+%               sa("yd:87:6") — SA text
+%
+% Expected POSITIVE: is_chalav_meitah_mixture(m_meitah)
+% Expected POSITIVE: יש בו איסור מדרבנן משום בשר בחלב (issur achiila+bishul d_rabanan)
+% Expected POSITIVE: heter(hanaah, m_meitah) — no d_oraita, hanaah permitted
+% Expected NEGATIVE: is_beheima_chalav_mixture(m_meitah) = absent — not full d_oraita ב"ב
+
+is_food(lamb). food_cat(lamb, beheima). food(lamb). food_type(lamb, beheima).
+is_food(meitah_milk). food_cat(meitah_milk, chalav_meitah). food(meitah_milk). food_type(meitah_milk, chalav_meitah).
+mixture(m_meitah). contains(m_meitah, lamb). contains(m_meitah, meitah_milk).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_chalav_meitah_mixture/1)
+@show(is_beheima_chalav_mixture/1)

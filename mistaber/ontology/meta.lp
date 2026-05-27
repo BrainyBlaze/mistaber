@@ -625,6 +625,7 @@ predicate_def(egg_shell_hardened, 1, true, "Egg has a fully calcified hard shell
 predicate_def(is_hard_shell_gmurah_egg_mixture, 1, true, "Mixture contains a gmurah egg with hard shell and dairy — unconditional heter (SA + Shach 87:9)").
 predicate_def(is_soft_shell_gmurah_egg_mixture, 1, true, "Mixture contains a gmurah egg with soft/incompletely-calcified shell and dairy — Shach minhag lechatchila applies").
 predicate_def(egg_has_hard_shell, 1, true, "Egg has a fully calcified hard shell (absence = soft/incompletely-calcified shell, CWA). Shach 87:10 minhag distinguishes hard vs. soft shell.").
+predicate_def(bedieved_ein_lachush, 1, false, "Bedieved ein lachush — Rema: 'ובדיעבד אין לחוש'; no concern after the fact if one of the four yesh omrim chumrot was not observed").
 
 %% Predicate argument types
 %% predicate_arg(PredicateName, ArgPosition, SortName)
@@ -1257,6 +1258,7 @@ predicate_arg(egg_shell_hardened, 1, food).
 predicate_arg(is_hard_shell_gmurah_egg_mixture, 1, mixture).
 predicate_arg(is_soft_shell_gmurah_egg_mixture, 1, mixture).
 predicate_arg(egg_has_hard_shell, 1, food).
+predicate_arg(bedieved_ein_lachush, 1, yesh_omrim_chumra_type).
 
 %% Predicate Hebrew names
 %% predicate_hebrew(Name, HebrewLabel)
@@ -1616,6 +1618,7 @@ predicate_hebrew(egg_shell_hardened, "קליפה_קשה").
 predicate_hebrew(is_hard_shell_gmurah_egg_mixture, "תערובת_ביצה_גמורה_קשה_וחלב").
 predicate_hebrew(is_soft_shell_gmurah_egg_mixture, "תערובת_ביצה_גמורה_רכה_וחלב").
 predicate_hebrew(egg_has_hard_shell, "קליפה_קשה").
+predicate_hebrew(bedieved_ein_lachush, "בדיעבד_אין_לחוש").
 
 %% Mandatory predicates -- must have values for completeness
 %% predicate_mandatory(Name)
@@ -1770,6 +1773,7 @@ predicate_derived(rema_of_exempt_seif4).
 predicate_derived(is_non_gmurah_egg_mixture).
 predicate_derived(is_hard_shell_gmurah_egg_mixture).
 predicate_derived(is_soft_shell_gmurah_egg_mixture).
+predicate_derived(bedieved_ein_lachush).
 
 %% Predicate encoding notes -- queryable rationale
 %% predicate_encoding_note(Name, Note)

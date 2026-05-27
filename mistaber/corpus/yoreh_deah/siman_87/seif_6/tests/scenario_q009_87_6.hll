@@ -1,0 +1,31 @@
+% Q-87-6-009: Shach §16 reconciliation — zachar_behema vs. zachar_adam
+% Question: Есть ли махлокет между СА и Рема по חלב זכר? Что примиряет Шах §16?
+% Two sub-cases in one scenario:
+%   m_zachar_b  = beef + zachar_behema milk  → mechaber: derabanan
+%   m_zachar_a  = beef + zachar_adam milk    → rema: full heter
+%
+% zachar_behema derabanan source chain (SA addresses this sub-type):
+%   sa("yd:87:6") + bab("chullin:113b") → rambam("maachalot_asurot:9:6") — «patur» only
+%   maggid_mishneh("maachalot_asurot:9:6") — derabanan inferred from Rambam
+%   shach("yd:87:16") — applies this reading specifically to zachar_behema
+%   (annotation: patur_explicit_derabanan_inferred_maggid_mishneh_shach16)
+%
+% zachar_adam heter source chain (Rema addresses this sub-type):
+%   mish("makhshirin:6:5") — core: not chalav at all
+%   sa("yd:87:6") — Rema's gloss
+%   shach("yd:87:16") — interpretive split: adam vs behema
+%
+% There is NO machloket between SA and Rema: they address DIFFERENT sub-types.
+% The engine models this via separate food_categories (chalav_zachar_behema / chalav_zachar_adam).
+
+is_food(beef). food_cat(beef, beheima). food(beef). food_type(beef, beheima).
+is_food(zachar_b_milk). food_cat(zachar_b_milk, chalav_zachar_behema). food(zachar_b_milk). food_type(zachar_b_milk, chalav_zachar_behema).
+is_food(zachar_a_milk). food_cat(zachar_a_milk, chalav_zachar_adam). food(zachar_a_milk). food_type(zachar_a_milk, chalav_zachar_adam).
+
+mixture(m_zachar_b). contains(m_zachar_b, beef). contains(m_zachar_b, zachar_b_milk).
+mixture(m_zachar_a). contains(m_zachar_a, beef). contains(m_zachar_a, zachar_a_milk).
+
+@show(holds/2)
+@show(asserts/2)
+@show(is_chalav_zachar_behema_mixture/1)
+@show(is_chalav_zachar_adam_mixture/1)
