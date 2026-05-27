@@ -1,0 +1,23 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_96/seif_5/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+--------------------------------------------------------------+-----------------------------------------------------------------------+----------------------------------------------------------------------------+
+| computed_0 | c0                                                           | computed_2                                                            | computed_3                                                                 |
++------------+--------------------------------------------------------------+-----------------------------------------------------------------------+----------------------------------------------------------------------------+
+| rema       | case_radish_after_bread_not_turnip                           | not_permitted_radish_after_non_turnip_intervening_food                | claim_yd_96_5_rema_turnip_only_not_other_foods                             |
+| rema       | case_repeated_radish_after_turnip_without_intervening_turnip | repeated_radish_after_turnip_not_permitted_without_intervening_turnip | claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut |
+| rema       | case_repeated_radish_with_turnip_between_each_cut            | permitted_repeated_radish_when_turnip_between_each_cut                | claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut |
++------------+--------------------------------------------------------------+-----------------------------------------------------------------------+----------------------------------------------------------------------------+
+__xlog_query_1
++---------------------------------------------------------------+----------------------------------------------------------------------------+--------------------------------------------+
+| c0                                                            | c1                                                                         | c2                                         |
++---------------------------------------------------------------+----------------------------------------------------------------------------+--------------------------------------------+
+| claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing | claim_yd_96_5_rema_turnip_only_not_other_foods                             | turnip_only_taste_nullification_limitation |
+| claim_yd_96_5_radish_cut_after_turnip_permitted_after_rinsing | claim_yd_96_5_rema_radish_after_turnip_once_unless_turnip_between_each_cut | repeated_radish_cut_limitation             |
++---------------------------------------------------------------+----------------------------------------------------------------------------+--------------------------------------------+
+
+[stderr]
+{"total_ms":1621,"strata":[{"stratum":0,"rules":76,"recursive":false,"iterations":1,"duration_ms":1536,"ops":[{"op":"scan","calls":103,"duration_ms":12},{"op":"join","calls":27,"duration_ms":9},{"op":"project","calls":7,"duration_ms":1},{"op":"union","calls":76,"duration_ms":1493},{"op":"filter","calls":34,"duration_ms":17}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":84,"ops":[{"op":"join","calls":3,"duration_ms":0},{"op":"diff","calls":3,"duration_ms":82},{"op":"project","calls":6,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":1},{"op":"union","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":5}
+Symbols: 46 interned (3287 bytes)

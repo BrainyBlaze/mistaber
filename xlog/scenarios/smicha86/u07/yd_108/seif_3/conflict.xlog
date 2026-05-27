@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_3.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_108_3_forbidden_fat_on_peel_prohibits_same_day_use, claim_yd_108_3_non_ben_yomo_peel_permitted_due_no_alternative, ben_yomo_non_ben_yomo_boundary).
+expected_conflict(claim_yd_108_3_non_ben_yomo_peel_permitted_due_no_alternative, claim_yd_108_3_rema_ben_yomo_hagalah_not_effective, hagalah_not_substitute_for_non_ben_yomo).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).

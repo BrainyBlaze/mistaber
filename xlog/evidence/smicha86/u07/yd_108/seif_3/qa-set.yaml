@@ -1,0 +1,26 @@
+slice_id: smicha86_u07_s108_seif_3
+generated_at: '2026-05-27T19:29:00Z'
+machine_oracle: scenario-local XLOG constraints
+expected_outputs:
+  positive:
+    - "mechaber case_ben_yomo_forbidden_fat_peel same_day_peel_use_for_permitted_food_prohibited claim_yd_108_3_forbidden_fat_on_peel_prohibits_same_day_use"
+    - "mechaber case_non_ben_yomo_no_alternative non_ben_yomo_peel_use_permitted_due_no_alternative claim_yd_108_3_non_ben_yomo_peel_permitted_due_no_alternative"
+    - "rema case_ben_yomo_hagalah_attempt hagalah_does_not_permit_ben_yomo_peel claim_yd_108_3_rema_ben_yomo_hagalah_not_effective"
+    - "rema case_ben_yomo_scraping_attempt scraping_does_not_permit_ben_yomo_peel claim_yd_108_3_rema_ben_yomo_scraping_not_effective"
+  negative: []
+  boundary:
+    - "mechaber case_boundary_ben_yomo same_day_peel_use_for_permitted_food_prohibited claim_yd_108_3_forbidden_fat_on_peel_prohibits_same_day_use"
+    - "mechaber case_boundary_non_ben_yomo non_ben_yomo_peel_use_permitted_due_no_alternative claim_yd_108_3_non_ben_yomo_peel_permitted_due_no_alternative"
+    - "rema case_boundary_hagalah hagalah_does_not_permit_ben_yomo_peel claim_yd_108_3_rema_ben_yomo_hagalah_not_effective"
+    - "rema case_boundary_scraping scraping_does_not_permit_ben_yomo_peel claim_yd_108_3_rema_ben_yomo_scraping_not_effective"
+  conflict:
+    - "conflict claim_yd_108_3_forbidden_fat_on_peel_prohibits_same_day_use claim_yd_108_3_non_ben_yomo_peel_permitted_due_no_alternative ben_yomo_non_ben_yomo_boundary"
+    - "conflict claim_yd_108_3_non_ben_yomo_peel_permitted_due_no_alternative claim_yd_108_3_rema_ben_yomo_hagalah_not_effective hagalah_not_substitute_for_non_ben_yomo"
+  provenance:
+    - "source_ref ref_yd_108_3"
+    - "all source_claim facts for claim_yd_108_3_*"
+    - "all supports_claim facts for rule_yd_108_3_*"
+    - "two exception_to facts"
+    - "two conflict facts"
+notes:
+  - "QA rows are for human review only; scenario constraints are the machine oracle."

@@ -1,0 +1,36 @@
+slice_id: smicha86_u07_s108_seif_3
+generated_at: '2026-05-27T19:29:00Z'
+source_refs:
+  - ref_id: ref_yd_108_3
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 108:3"
+    evidence:
+      - xlog/evidence/smicha86/u07/yd_108/seif_3/sources/seif-text.json
+      - xlog/evidence/smicha86/u07/yd_108/seif_3/sources/seif-translations.json
+claims:
+  - id: claim_yd_108_3_forbidden_fat_on_peel_prohibits_same_day_use
+    source_ref: ref_yd_108_3
+    source_span: "If there is forbidden fat on the oven peel/pan, one may not place permitted food on it all day."
+    summary: "A ben-yomo oven peel or pan with forbidden fat residue may not be used that day for permitted food."
+    role: same_day_forbidden_residue_use_prohibition
+    needs_domain_escalation: false
+  - id: claim_yd_108_3_non_ben_yomo_peel_permitted_due_no_alternative
+    source_ref: ref_yd_108_3
+    source_span: "When it is not ben-yomo, it is permitted to use because it is impossible otherwise."
+    summary: "A non-ben-yomo oven peel or pan with forbidden fat residue may be used where there is no practical alternative."
+    role: non_ben_yomo_no_alternative_permission
+    needs_domain_escalation: false
+  - id: claim_yd_108_3_rema_ben_yomo_hagalah_not_effective
+    source_ref: ref_yd_108_3
+    source_span: "Rema: while it is ben-yomo, hagalah does not help."
+    summary: "Rema rules that hagalah does not permit using the affected peel or pan while it is ben-yomo."
+    role: rema_hagalah_not_effective_ben_yomo
+    needs_domain_escalation: false
+  - id: claim_yd_108_3_rema_ben_yomo_scraping_not_effective
+    source_ref: ref_yd_108_3
+    source_span: "Rema: while it is ben-yomo, kelipah/scraping with an artisan tool does not help."
+    summary: "Rema rules that scraping or kelipah does not permit using the affected peel or pan while it is ben-yomo."
+    role: rema_scraping_not_effective_ben_yomo
+    needs_domain_escalation: false
+domain_notes:
+  - "The source object is represented as an item with legal_category atoms such as oven_peel_or_pan, forbidden_fat_residue, ben_yomo, non_ben_yomo, hagalah_attempted, and scraping_attempted."
+  - "Permission, prohibition, and cleaning ineffectiveness are represented only as normative_outcome/4 outcome symbols, not as new public predicates."

@@ -1,0 +1,20 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_106/seif_1/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+--------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------------------------+
+| computed_0 | c0                                         | computed_2                                             | computed_3                                                                  |
++------------+--------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------------------------+
+| mechaber   | case_absorbed_piece_in_pot                 | pot_contents_permitted_by_sixty_against_absorbed_issur | claim_yd_106_1_absorbed_piece_permits_pot_with_sixty_against_absorbed_issur |
+| mechaber   | case_absorbed_piece_in_pot                 | absorbed_piece_remains_forbidden                       | claim_yd_106_1_absorbed_piece_itself_remains_forbidden                      |
+| mechaber   | case_dissolved_blood_later_sixty           | entire_liquid_mixture_permitted_after_sixty_increase   | claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase    |
+| rema       | case_rema_dry_recognized                   | dry_piece_remains_forbidden_under_rema                 | claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known  |
+| rema       | case_rema_dry_recognized                   | recognized_forbidden_piece_must_be_removed             | claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known  |
+| rema       | case_rema_dry_unrecognized_not_presentable | unrecognized_dry_piece_nullified_if_not_presentable    | claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable     |
+| rema       | case_rema_liquid_sixty                     | entire_liquid_mixture_permitted_with_sixty_under_rema  | claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty                   |
++------------+--------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":2754,"strata":[{"stratum":0,"rules":102,"recursive":false,"iterations":1,"duration_ms":2657,"ops":[{"op":"project","calls":7,"duration_ms":3},{"op":"scan","calls":125,"duration_ms":17},{"op":"union","calls":102,"duration_ms":2610},{"op":"filter","calls":30,"duration_ms":12},{"op":"join","calls":23,"duration_ms":8}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":97,"ops":[{"op":"scan","calls":8,"duration_ms":1},{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":94},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":7}
+Symbols: 56 interned (4203 bytes)

@@ -1,0 +1,17 @@
+$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_4/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+----------------------------------------------------+--------------------------------------------------+--------------------------------------------------------------------+
+| computed_0 | c0                                                 | computed_2                                       | computed_3                                                         |
++------------+----------------------------------------------------+--------------------------------------------------+--------------------------------------------------------------------+
+| mechaber   | case_cooked_whole_recognizable_issur_removed       | requires_sixty_against_entire_issur              | claim_yd_98_4_cooked_issur_requires_sixty_against_whole            |
+| mechaber   | case_ben_yomo_forbidden_pot_fire_absorption        | requires_sixty_against_whole_pot                 | claim_yd_98_4_ben_yomo_pot_requires_sixty_against_whole_pot        |
+| mechaber   | case_forbidden_spoon_part_inserted_fire_absorption | requires_sixty_against_inserted_spoon_part       | claim_yd_98_4_forbidden_spoon_requires_sixty_against_inserted_part |
+| mechaber   | case_named_material_fire_absorption                | material_does_not_reduce_fire_absorption_measure | claim_yd_98_4_material_does_not_reduce_fire_absorption_measure     |
++------------+----------------------------------------------------+--------------------------------------------------+--------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":2193,"strata":[{"stratum":0,"rules":95,"recursive":false,"iterations":1,"duration_ms":2100,"ops":[{"op":"filter","calls":34,"duration_ms":11},{"op":"union","calls":95,"duration_ms":2068},{"op":"scan","calls":118,"duration_ms":12},{"op":"join","calls":23,"duration_ms":3},{"op":"project","calls":11,"duration_ms":1}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":92,"ops":[{"op":"scan","calls":8,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":89},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 76 interned (5602 bytes)
