@@ -1,0 +1,14 @@
+$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_3/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+------------------------------+-----------------------------------+-------------------------------------------------------------+
+| computed_0 | c0                           | computed_2                        | computed_3                                                  |
++------------+------------------------------+-----------------------------------+-------------------------------------------------------------+
+| mechaber   | case_piece_forbidden_by_milk | whole_piece_forbidden_due_to_milk | claim_yd_92_3_piece_forbidden_by_milk_whole_piece_forbidden |
++------------+------------------------------+-----------------------------------+-------------------------------------------------------------+
+
+[stderr]
+{"total_ms":772,"strata":[{"stratum":0,"rules":36,"recursive":false,"iterations":1,"duration_ms":768,"ops":[{"op":"scan","calls":44,"duration_ms":5},{"op":"union","calls":36,"duration_ms":754},{"op":"filter","calls":14,"duration_ms":4},{"op":"join","calls":8,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":4,"ops":[{"op":"scan","calls":8,"duration_ms":1},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":2}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
+Symbols: 32 interned (2346 bytes)

@@ -1,0 +1,35 @@
+slice_id: smicha86_u06_s101_seif_4
+generated_at: '2026-05-27T06:06:37Z'
+validation_model: real_xlog_scenarios_only
+target_order: goal-ledger
+target_count: 90
+completed: 90
+missing: 0
+failures: 0
+first_slice: smicha86_u01_s87_seif_1
+last_slice: smicha86_u06_s101_seif_3
+regression_root: xlog/evidence/smicha86/u06/yd_101/seif_4/regression
+command_driver: xlog/tools/run_xlog_slice_validation.py
+module_path: xlog/programs
+chunks:
+  - range: 0:10
+    status: pass
+  - range: 10:20
+    status: pass
+  - range: 20:30
+    status: pass
+  - range: 30:40
+    status: pass
+  - range: 40:50
+    status: pass
+  - range: 50:60
+    status: pass
+  - range: 60:70
+    status: pass
+  - range: 70:80
+    status: pass
+  - range: 80:90
+    status: pass
+notes:
+  - "Each prior slice was rerun through xlog/tools/run_xlog_slice_validation.py, which executes xlog run and xlog explain for positive, negative, boundary, conflict, and provenance scenarios."
+  - "Regression scope is all 90 prior ledger slices from smicha86_u01_s87_seif_1 through smicha86_u06_s101_seif_3."

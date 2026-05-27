@@ -1,0 +1,51 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_101_4, "Shulchan Arukh, Yoreh De'ah 101:4").
+
+source_claim(claim_yd_101_4_small_intestine_fat_not_presentable, ref_yd_101_4, "Mechaber treats small-intestine fat as lacking presentable-piece status.").
+source_claim(claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified, ref_yd_101_4, "Rema treats goose-fat skin as presentable and therefore not nullified.").
+
+supports_claim(rule_yd_101_4_small_intestine_fat_not_presentable, claim_yd_101_4_small_intestine_fat_not_presentable).
+supports_claim(rule_yd_101_4_rema_goose_fat_skin_not_nullified, claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified).
+supports_claim(exception_yd_101_4_goose_fat_skin_presentability, claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_101_4_small_intestine_fat_not_presentable).
+holds_in(rema, rema, claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified).
+
+condition(claim_yd_101_4_small_intestine_fat_not_presentable, small_intestine_fat).
+condition(claim_yd_101_4_small_intestine_fat_not_presentable, not_fit_for_honorable_serving).
+condition(claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified, goose_fat_skin).
+condition(claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified, fit_for_honorable_serving).
+condition(claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified, not_nullified).
+
+exception_to(claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified, claim_yd_101_4_small_intestine_fat_not_presentable).
+
+normative_outcome(mechaber, Case, small_intestine_fat_not_presentable, claim_yd_101_4_small_intestine_fat_not_presentable) :-
+  legal_category(Case, small_intestine_fat).
+
+normative_outcome(rema, Case, goose_fat_skin_not_nullified_presentable, claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified) :-
+  legal_category(Case, goose_fat_skin).

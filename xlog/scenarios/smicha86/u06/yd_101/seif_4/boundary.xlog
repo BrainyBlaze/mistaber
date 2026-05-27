@@ -1,0 +1,33 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_4.
+
+item(case_goose_small_intestine_fat_without_skin).
+legal_category(case_goose_small_intestine_fat_without_skin, goose_fat).
+legal_category(case_goose_small_intestine_fat_without_skin, small_intestine_fat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_goose_small_intestine_fat_without_skin, small_intestine_fat_not_presentable, claim_yd_101_4_small_intestine_fat_not_presentable).
+
+forbidden_normative(rema, case_goose_small_intestine_fat_without_skin, goose_fat_skin_not_nullified_presentable, claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- normative_outcome(World, Item, Outcome, Claim),
+   forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

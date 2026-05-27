@@ -1,0 +1,46 @@
+slice_id: smicha86_u06_s101_seif_4
+generated_at: '2026-05-27T05:50:15Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u06/yd_101/seif_4/positive.xlog
+    purpose: "Small-intestine fat produces the Mechaber non-presentability outcome, and goose-fat skin produces the Rema presentable non-nullification outcome."
+    source_claims:
+      - claim_yd_101_4_small_intestine_fat_not_presentable
+      - claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified
+    expected_outputs:
+      - "normative_outcome(mechaber, case_small_intestine_fat, small_intestine_fat_not_presentable, claim_yd_101_4_small_intestine_fat_not_presentable)"
+      - "normative_outcome(rema, case_goose_fat_skin, goose_fat_skin_not_nullified_presentable, claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u06/yd_101/seif_4/negative.xlog
+    purpose: "Generic fat and goose fat without the source-backed skin category produce no YD 101:4 outcome."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u06/yd_101/seif_4/boundary.xlog
+    purpose: "A case with both goose and small-intestine fat categories follows the explicit small-intestine-fat exclusion unless goose-fat skin is present."
+    source_claims:
+      - claim_yd_101_4_small_intestine_fat_not_presentable
+    expected_outputs:
+      - "normative_outcome(mechaber, case_goose_small_intestine_fat_without_skin, small_intestine_fat_not_presentable, claim_yd_101_4_small_intestine_fat_not_presentable)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u06/yd_101/seif_4/conflict.xlog
+    purpose: "Rema's goose-fat-skin gloss is recorded as an exception relation to the small-intestine-fat exclusion."
+    source_claims:
+      - claim_yd_101_4_small_intestine_fat_not_presentable
+      - claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified
+    expected_outputs:
+      - "exception_to(claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified, claim_yd_101_4_small_intestine_fat_not_presentable)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u06/yd_101/seif_4/provenance.xlog
+    purpose: "Source claims, rule-support facts, and the exception relation are queryable."
+    source_claims:
+      - claim_yd_101_4_small_intestine_fat_not_presentable
+      - claim_yd_101_4_rema_goose_fat_skin_presentable_not_nullified
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_101_4, _)"
+      - "supports_claim(<rule>, <claim>)"
+      - "exception_to(<claim>, <claim>)"

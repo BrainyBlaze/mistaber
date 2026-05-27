@@ -1,0 +1,16 @@
+use corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_4.
+
+item(case_generic_fat).
+legal_category(case_generic_fat, fat).
+
+item(case_goose_fat_without_skin).
+legal_category(case_goose_fat_without_skin, goose_fat).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

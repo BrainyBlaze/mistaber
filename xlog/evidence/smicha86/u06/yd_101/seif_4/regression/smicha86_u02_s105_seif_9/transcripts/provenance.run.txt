@@ -1,0 +1,36 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_9/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                   | c2                                                                                                                                                                                                                                             |
++------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_105_9_meliah_like_hot_kelipah               | Food salted to the point that it is not eaten because of its salt is treated as hot and expels enough to forbid a kelipah.                                                                                                                     |
+| claim_yd_105_9_actual_chelev_requires_sixty          | If the salted prohibition is actual chelev, the meat requires sixty against the chelev to nullify it.                                                                                                                                          |
+| claim_yd_105_9_other_pieces_require_individual_sixty | For other pieces salted together, each piece must independently have sixty against the chelev; pieces do not combine because chelev does not spread from piece to piece without gravy.                                                         |
+| claim_yd_105_9_touch_uncertainty_rules               | If it is unknown whether the chelev touched all pieces, all are forbidden; if it is known that only one piece was touched but not which, all are permitted by majority, even notable pieces.                                                   |
+| claim_yd_105_9_rema_all_meliah_sixty_custom          | Rema records the custom to measure all salting with sixty like cooking because we are not expert in fatty versus lean status; with total sixty against the attached piece all other pieces are permitted, but without sixty all are forbidden. |
+| claim_yd_105_9_rema_nonfat_issur_kelipah_exception   | Rema limits the salting-sixty custom to prohibitions with fattiness relevance; for a prohibition with no fattiness such as chametz on Pesach, salting forbids only a kelipah.                                                                  |
++------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++-----------------------------------------------------+------------------------------------------------------+
+| c0                                                  | c1                                                   |
++-----------------------------------------------------+------------------------------------------------------+
+| rule_yd_105_9_meliah_like_hot                       | claim_yd_105_9_meliah_like_hot_kelipah               |
+| rule_yd_105_9_meliah_kelipah                        | claim_yd_105_9_meliah_like_hot_kelipah               |
+| rule_yd_105_9_actual_chelev_sixty                   | claim_yd_105_9_actual_chelev_requires_sixty          |
+| rule_yd_105_9_actual_chelev_without_sixty_forbidden | claim_yd_105_9_actual_chelev_requires_sixty          |
+| rule_yd_105_9_other_piece_individual_sixty          | claim_yd_105_9_other_pieces_require_individual_sixty |
+| rule_yd_105_9_no_combining_without_gravy            | claim_yd_105_9_other_pieces_require_individual_sixty |
+| rule_yd_105_9_unknown_if_all_touched_forbidden      | claim_yd_105_9_touch_uncertainty_rules               |
+| rule_yd_105_9_known_one_touched_majority_permits    | claim_yd_105_9_touch_uncertainty_rules               |
+| rule_yd_105_9_rema_sixty_like_cooking               | claim_yd_105_9_rema_all_meliah_sixty_custom          |
+| rule_yd_105_9_rema_total_sixty_permits_others       | claim_yd_105_9_rema_all_meliah_sixty_custom          |
+| rule_yd_105_9_rema_no_sixty_forbids_all             | claim_yd_105_9_rema_all_meliah_sixty_custom          |
+| rule_yd_105_9_rema_nonfat_kelipah                   | claim_yd_105_9_rema_nonfat_issur_kelipah_exception   |
++-----------------------------------------------------+------------------------------------------------------+
+
+[stderr]
+{"total_ms":1510,"strata":[{"stratum":0,"rules":87,"recursive":false,"iterations":1,"duration_ms":1450,"ops":[{"op":"scan","calls":104,"duration_ms":9},{"op":"union","calls":87,"duration_ms":1436},{"op":"join","calls":17,"duration_ms":0},{"op":"project","calls":16,"duration_ms":0},{"op":"filter","calls":33,"duration_ms":1}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":60,"ops":[{"op":"scan","calls":16,"duration_ms":1},{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":57},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":18}
+Symbols: 62 interned (4372 bytes)
