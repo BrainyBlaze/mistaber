@@ -1,0 +1,106 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_106_2, "Shulchan Arukh, Yoreh De'ah 106:2").
+
+source_claim(claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside, ref_yd_106_2, "When a forbidden-fat piece remains in a hot pot with sixty, no pot contents should be removed while the piece remains inside.").
+source_claim(claim_yd_106_2_no_remove_forbidden_piece_before_cooling, ref_yd_106_2, "The forbidden-fat piece should not be removed first before the pot cools.").
+source_claim(claim_yd_106_2_leave_pot_until_cool_remedy, ref_yd_106_2, "The Mechaber remedy is to leave the pot and its contents untouched until the pot cools.").
+source_claim(claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted, ref_yd_106_2, "Under the Rema custom, the forbidden piece is removed and the remaining pot contents are permitted.").
+
+supports_claim(rule_yd_106_2_no_remove_pot_contents_while_piece_inside, claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside).
+supports_claim(rule_yd_106_2_no_remove_forbidden_piece_before_cooling, claim_yd_106_2_no_remove_forbidden_piece_before_cooling).
+supports_claim(rule_yd_106_2_leave_pot_until_cool_remedy, claim_yd_106_2_leave_pot_until_cool_remedy).
+supports_claim(rule_yd_106_2_rema_remove_forbidden_piece, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted).
+supports_claim(rule_yd_106_2_rema_rest_permitted_after_piece_removed, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside).
+holds_in(mechaber, mechaber, claim_yd_106_2_no_remove_forbidden_piece_before_cooling).
+holds_in(mechaber, mechaber, claim_yd_106_2_leave_pot_until_cool_remedy).
+holds_in(rema, rema, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted).
+
+condition(claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside, piece_with_forbidden_fat).
+condition(claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside, cooked_in_pot).
+condition(claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside, pot_has_sixty_against_forbidden_fat).
+condition(claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside, forbidden_piece_still_inside).
+condition(claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside, hot_pot).
+condition(claim_yd_106_2_no_remove_forbidden_piece_before_cooling, piece_with_forbidden_fat).
+condition(claim_yd_106_2_no_remove_forbidden_piece_before_cooling, cooked_in_pot).
+condition(claim_yd_106_2_no_remove_forbidden_piece_before_cooling, pot_has_sixty_against_forbidden_fat).
+condition(claim_yd_106_2_no_remove_forbidden_piece_before_cooling, forbidden_piece_still_inside).
+condition(claim_yd_106_2_no_remove_forbidden_piece_before_cooling, hot_pot).
+condition(claim_yd_106_2_leave_pot_until_cool_remedy, piece_with_forbidden_fat).
+condition(claim_yd_106_2_leave_pot_until_cool_remedy, cooked_in_pot).
+condition(claim_yd_106_2_leave_pot_until_cool_remedy, pot_has_sixty_against_forbidden_fat).
+condition(claim_yd_106_2_leave_pot_until_cool_remedy, forbidden_piece_still_inside).
+condition(claim_yd_106_2_leave_pot_until_cool_remedy, left_in_place_until_cool).
+condition(claim_yd_106_2_leave_pot_until_cool_remedy, not_touched_until_cool).
+condition(claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted, piece_with_forbidden_fat).
+condition(claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted, cooked_in_pot).
+condition(claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted, chaticha_naaseit_neveilah_view).
+condition(claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted, has_sixty_against_initial_forbidden_piece).
+condition(claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted, forbidden_piece_identified).
+
+exception_to(claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted, claim_yd_106_2_no_remove_forbidden_piece_before_cooling).
+
+conflict(claim_yd_106_2_no_remove_forbidden_piece_before_cooling, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted, rema_chann_custom_limits_mechaber_no_first_removal).
+
+normative_outcome(mechaber, Case, do_not_remove_pot_contents_while_forbidden_piece_inside, claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside) :-
+  legal_category(Case, piece_with_forbidden_fat),
+  legal_category(Case, cooked_in_pot),
+  legal_category(Case, pot_has_sixty_against_forbidden_fat),
+  legal_category(Case, forbidden_piece_still_inside),
+  legal_category(Case, hot_pot).
+
+normative_outcome(mechaber, Case, do_not_remove_forbidden_piece_before_cooling, claim_yd_106_2_no_remove_forbidden_piece_before_cooling) :-
+  legal_category(Case, piece_with_forbidden_fat),
+  legal_category(Case, cooked_in_pot),
+  legal_category(Case, pot_has_sixty_against_forbidden_fat),
+  legal_category(Case, forbidden_piece_still_inside),
+  legal_category(Case, hot_pot).
+
+normative_outcome(mechaber, Case, leave_pot_until_cool_remedy, claim_yd_106_2_leave_pot_until_cool_remedy) :-
+  legal_category(Case, piece_with_forbidden_fat),
+  legal_category(Case, cooked_in_pot),
+  legal_category(Case, pot_has_sixty_against_forbidden_fat),
+  legal_category(Case, forbidden_piece_still_inside),
+  legal_category(Case, left_in_place_until_cool),
+  legal_category(Case, not_touched_until_cool).
+
+normative_outcome(rema, Case, remove_forbidden_piece_under_rema, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted) :-
+  legal_category(Case, piece_with_forbidden_fat),
+  legal_category(Case, cooked_in_pot),
+  legal_category(Case, chaticha_naaseit_neveilah_view),
+  legal_category(Case, has_sixty_against_initial_forbidden_piece),
+  legal_category(Case, forbidden_piece_identified).
+
+normative_outcome(rema, Case, rest_permitted_after_forbidden_piece_removed_under_rema, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted) :-
+  legal_category(Case, piece_with_forbidden_fat),
+  legal_category(Case, cooked_in_pot),
+  legal_category(Case, chaticha_naaseit_neveilah_view),
+  legal_category(Case, has_sixty_against_initial_forbidden_piece),
+  legal_category(Case, forbidden_piece_identified).

@@ -1,0 +1,47 @@
+slice_id: smicha86_u07_s106_seif_2
+generated_at: '2026-05-27T16:29:28Z'
+
+claims:
+  - id: claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside
+    source_ref: ref_yd_106_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 106:2"
+    source_span: "A piece containing forbidden fat was cooked in a pot that has sixty against the fat; one must be careful not to remove anything from the pot while the forbidden piece remains inside, because it may remain last when the pot no longer has sixty against the fat."
+    normalized_claim: "When a forbidden-fat piece remains in a hot pot with sixty, no pot contents should be removed while the piece remains inside."
+    claim_role: hot_pot_precaution
+    certainty: direct
+    notes: "The caution is tied to the risk that later removal reduces the remaining pot contents below sixty against the forbidden fat."
+    encoded_by:
+      - rule_yd_106_2_no_remove_pot_contents_while_piece_inside
+  - id: claim_yd_106_2_no_remove_forbidden_piece_before_cooling
+    source_ref: ref_yd_106_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 106:2"
+    source_span: "The seif adds that one should also not remove the forbidden piece first while the pot is still hot."
+    normalized_claim: "The forbidden-fat piece should not be removed first before the pot cools."
+    claim_role: hot_piece_precaution
+    certainty: direct
+    notes: "Encoded separately from the general no-removal caution so the Rema boundary can be represented explicitly."
+    encoded_by:
+      - rule_yd_106_2_no_remove_forbidden_piece_before_cooling
+  - id: claim_yd_106_2_leave_pot_until_cool_remedy
+    source_ref: ref_yd_106_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 106:2"
+    source_span: "The stated remedy is to leave the pot until it cools."
+    normalized_claim: "The Mechaber remedy is to leave the pot and its contents untouched until the pot cools."
+    claim_role: cooling_remedy
+    certainty: direct
+    notes: "This reuses the existing cooling-remedy category shape from earlier pot-wall cases."
+    encoded_by:
+      - rule_yd_106_2_leave_pot_until_cool_remedy
+  - id: claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted
+    source_ref: ref_yd_106_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 106:2"
+    source_span: "Rema states that according to the accepted piece-becomes-forbidden view, one removes the forbidden piece from there and the rest is permitted."
+    normalized_claim: "Under the Rema custom, the forbidden piece is removed and the remaining pot contents are permitted."
+    claim_role: rema_custom_boundary
+    certainty: direct
+    notes: "Encoded as a Rema-world boundary against the Mechaber instruction not to remove the forbidden piece first."
+    encoded_by:
+      - rule_yd_106_2_rema_remove_forbidden_piece
+      - rule_yd_106_2_rema_rest_permitted_after_piece_removed
+
+open_questions: []

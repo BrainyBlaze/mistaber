@@ -1,0 +1,64 @@
+slice_id: smicha86_u07_s106_seif_2
+generated_at: '2026-05-27T16:29:28Z'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_2/positive.xlog
+    purpose: "Source-matching hot-pot, cooling-remedy, and Rema custom cases produce their encoded outcomes."
+    source_claims:
+      - claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside
+      - claim_yd_106_2_no_remove_forbidden_piece_before_cooling
+      - claim_yd_106_2_leave_pot_until_cool_remedy
+      - claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted
+    expected_outputs:
+      - "mechaber case_fat_piece_hot_pot_sixty do_not_remove_pot_contents_while_forbidden_piece_inside"
+      - "mechaber case_fat_piece_hot_pot_sixty do_not_remove_forbidden_piece_before_cooling"
+      - "mechaber case_fat_piece_cooling_remedy leave_pot_until_cool_remedy"
+      - "rema case_rema_chann_remove_piece remove_forbidden_piece_under_rema"
+      - "rema case_rema_chann_remove_piece rest_permitted_after_forbidden_piece_removed_under_rema"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_2/negative.xlog
+    purpose: "Missing sixty, missing forbidden-fat piece, incomplete cooling remedy, missing Rema custom, and missing sixty under Rema do not trigger slice outcomes."
+    source_claims:
+      - claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside
+      - claim_yd_106_2_leave_pot_until_cool_remedy
+      - claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_2/boundary.xlog
+    purpose: "Separates hot-pot removal cautions from cooling remedy and the Rema removal/rest-permitted boundary."
+    source_claims:
+      - claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside
+      - claim_yd_106_2_no_remove_forbidden_piece_before_cooling
+      - claim_yd_106_2_leave_pot_until_cool_remedy
+      - claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted
+    expected_outputs:
+      - "mechaber case_fat_piece_hot_pot_sixty do_not_remove_pot_contents_while_forbidden_piece_inside"
+      - "mechaber case_fat_piece_hot_pot_sixty do_not_remove_forbidden_piece_before_cooling"
+      - "mechaber case_fat_piece_cooling_remedy leave_pot_until_cool_remedy"
+      - "rema case_rema_chann_remove_piece remove_forbidden_piece_under_rema"
+      - "rema case_rema_chann_remove_piece rest_permitted_after_forbidden_piece_removed_under_rema"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_2/conflict.xlog
+    purpose: "Records the Rema piece-removal custom as a source-level boundary against the Mechaber instruction not to remove the forbidden piece before cooling."
+    source_claims:
+      - claim_yd_106_2_no_remove_forbidden_piece_before_cooling
+      - claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted
+    expected_outputs:
+      - "mechaber case_fat_piece_hot_pot_sixty do_not_remove_forbidden_piece_before_cooling"
+      - "rema case_rema_chann_remove_piece remove_forbidden_piece_under_rema"
+      - "rema case_rema_chann_remove_piece rest_permitted_after_forbidden_piece_removed_under_rema"
+      - "conflict claim_yd_106_2_no_remove_forbidden_piece_before_cooling claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted rema_chann_custom_limits_mechaber_no_first_removal"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_2/provenance.xlog
+    purpose: "Claims, support facts, exception fact, and boundary conflict fact trace to the Sefaria-backed YD 106:2 source reference."
+    source_claims:
+      - claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside
+      - claim_yd_106_2_no_remove_forbidden_piece_before_cooling
+      - claim_yd_106_2_leave_pot_until_cool_remedy
+      - claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted
+    expected_outputs:
+      - "source_ref ref_yd_106_2"
+      - "all source_claim/supports_claim facts"
+      - "one exception_to fact"
+      - "one boundary conflict fact"

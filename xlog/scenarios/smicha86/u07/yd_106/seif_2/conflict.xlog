@@ -1,0 +1,60 @@
+use corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_2.
+
+item(case_fat_piece_hot_pot_sixty).
+legal_category(case_fat_piece_hot_pot_sixty, piece_with_forbidden_fat).
+legal_category(case_fat_piece_hot_pot_sixty, cooked_in_pot).
+legal_category(case_fat_piece_hot_pot_sixty, pot_has_sixty_against_forbidden_fat).
+legal_category(case_fat_piece_hot_pot_sixty, forbidden_piece_still_inside).
+legal_category(case_fat_piece_hot_pot_sixty, hot_pot).
+
+item(case_rema_chann_remove_piece).
+legal_category(case_rema_chann_remove_piece, piece_with_forbidden_fat).
+legal_category(case_rema_chann_remove_piece, cooked_in_pot).
+legal_category(case_rema_chann_remove_piece, chaticha_naaseit_neveilah_view).
+legal_category(case_rema_chann_remove_piece, has_sixty_against_initial_forbidden_piece).
+legal_category(case_rema_chann_remove_piece, forbidden_piece_identified).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_fat_piece_hot_pot_sixty, do_not_remove_pot_contents_while_forbidden_piece_inside, claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside).
+expected_normative(mechaber, case_fat_piece_hot_pot_sixty, do_not_remove_forbidden_piece_before_cooling, claim_yd_106_2_no_remove_forbidden_piece_before_cooling).
+expected_normative(rema, case_rema_chann_remove_piece, remove_forbidden_piece_under_rema, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted).
+expected_normative(rema, case_rema_chann_remove_piece, rest_permitted_after_forbidden_piece_removed_under_rema, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted).
+expected_conflict(claim_yd_106_2_no_remove_forbidden_piece_before_cooling, claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted, rema_chann_custom_limits_mechaber_no_first_removal).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).
