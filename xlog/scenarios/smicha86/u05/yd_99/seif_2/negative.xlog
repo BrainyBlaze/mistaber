@@ -1,0 +1,32 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_2.
+
+item(case_raw_neveilah_without_forbidden_bones).
+legal_category(case_raw_neveilah_without_forbidden_bones, raw_neveilah_piece).
+legal_category(case_raw_neveilah_without_forbidden_bones, falls_into_heter_pot).
+
+item(case_forbidden_bones_without_heter_pot).
+legal_category(case_forbidden_bones_without_heter_pot, forbidden_bones_present).
+legal_category(case_forbidden_bones_without_heter_pot, raw_neveilah_piece).
+
+item(case_cooked_bones_without_absorption).
+legal_category(case_cooked_bones_without_absorption, neveilah_piece_cooked_alone_first).
+legal_category(case_cooked_bones_without_absorption, falls_into_heter_pot).
+legal_category(case_cooked_bones_without_absorption, forbidden_bones_present).
+
+item(case_absorbed_bones_without_prior_cooking).
+legal_category(case_absorbed_bones_without_prior_cooking, falls_into_heter_pot).
+legal_category(case_absorbed_bones_without_prior_cooking, forbidden_bones_present).
+legal_category(case_absorbed_bones_without_prior_cooking, bones_absorbed_neveilah_meat).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

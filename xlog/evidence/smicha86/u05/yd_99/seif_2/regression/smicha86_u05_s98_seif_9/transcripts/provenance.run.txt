@@ -1,0 +1,26 @@
+$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_9/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                    | c2                                                                                                                                                               |
++-------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_98_9_single_pot_two_issurim_mutually_nullify | When blood and forbidden fat each fall as one kezayit into fifty-nine permitted kezayitim, each forbidden item joins the permitted volume to nullify its fellow. |
+| claim_yd_98_9_single_pot_mutual_nullification_permits | The single-pot mixture of fifty-nine permitted parts plus blood and forbidden fat is permitted through mutual nullification.                                     |
+| claim_yd_98_9_accidental_cross_pot_mixture_permitted  | If a twenty-nine-plus-fat pot and a thirty-plus-blood pot are accidentally mixed, the combined mixture is permitted.                                             |
+| claim_yd_98_9_rema_meat_cheese_mutual_nullification   | Rema says the mutual-nullification rule applies all the more so to one kezayit of cheese and one kezayit of meat.                                                |
++-------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++------------------------------------------------------+-------------------------------------------------------+
+| c0                                                   | c1                                                    |
++------------------------------------------------------+-------------------------------------------------------+
+| rule_yd_98_9_single_pot_each_issur_nullifies_fellow  | claim_yd_98_9_single_pot_two_issurim_mutually_nullify |
+| rule_yd_98_9_single_pot_mutual_nullification_permits | claim_yd_98_9_single_pot_mutual_nullification_permits |
+| rule_yd_98_9_accidental_cross_pot_mixture_permitted  | claim_yd_98_9_accidental_cross_pot_mixture_permitted  |
+| rule_yd_98_9_rema_meat_cheese_mutual_nullification   | claim_yd_98_9_rema_meat_cheese_mutual_nullification   |
++------------------------------------------------------+-------------------------------------------------------+
+
+[stderr]
+{"total_ms":2328,"strata":[{"stratum":0,"rules":48,"recursive":false,"iterations":1,"duration_ms":2098,"ops":[{"op":"scan","calls":60,"duration_ms":12},{"op":"project","calls":6,"duration_ms":0},{"op":"union","calls":48,"duration_ms":2081},{"op":"join","calls":12,"duration_ms":0},{"op":"filter","calls":18,"duration_ms":1}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":229,"ops":[{"op":"diff","calls":4,"duration_ms":222},{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":3},{"op":"project","calls":8,"duration_ms":1},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":8}
+Symbols: 30 interned (2277 bytes)

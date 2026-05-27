@@ -1,0 +1,16 @@
+$ xlog run xlog/scenarios/smicha86/u01/yd_87/seif_10/negative.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+----------------------------------+------------+-----------------------------------------------+
+| computed_0 | c0                               | computed_2 | computed_3                                    |
++------------+----------------------------------+------------+-----------------------------------------------+
+| mechaber   | case_initial_left_until_cool     | prohibited | claim_yd_87_10_initial_cooling_precaution     |
+| mechaber   | case_salted_stomach_milk_rennet  | prohibited | claim_yd_87_10_salted_or_day_forbidden_rennet |
+| mechaber   | case_one_day_stomach_milk_rennet | prohibited | claim_yd_87_10_salted_or_day_forbidden_rennet |
++------------+----------------------------------+------------+-----------------------------------------------+
+
+[stderr]
+{"total_ms":15007,"strata":[{"stratum":0,"rules":98,"recursive":false,"iterations":1,"duration_ms":14425,"ops":[{"op":"project","calls":14,"duration_ms":8},{"op":"scan","calls":135,"duration_ms":88},{"op":"union","calls":98,"duration_ms":14232},{"op":"filter","calls":50,"duration_ms":74},{"op":"join","calls":37,"duration_ms":17}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":581,"ops":[{"op":"project","calls":4,"duration_ms":4},{"op":"diff","calls":2,"duration_ms":568},{"op":"scan","calls":8,"duration_ms":7},{"op":"union","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
+Symbols: 60 interned (3962 bytes)

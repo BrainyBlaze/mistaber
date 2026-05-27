@@ -1,0 +1,21 @@
+use corpus/yoreh_deah/siman_99/smicha86_u05_s99_seif_2.
+
+item(case_condition_distinction_not_dispute).
+legal_category(case_condition_distinction_not_dispute, raw_neveilah_piece).
+legal_category(case_condition_distinction_not_dispute, neveilah_piece_cooked_alone_first).
+legal_category(case_condition_distinction_not_dispute, falls_into_heter_pot).
+legal_category(case_condition_distinction_not_dispute, forbidden_bones_present).
+legal_category(case_condition_distinction_not_dispute, bones_absorbed_neveilah_meat).
+
+private pred actual_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason).
+
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).

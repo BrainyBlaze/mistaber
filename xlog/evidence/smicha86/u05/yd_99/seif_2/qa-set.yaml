@@ -1,0 +1,44 @@
+slice_id: smicha86_u05_s99_seif_2
+generated_at: '2026-05-26T23:39:05Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_2/positive.xlog
+    purpose: "Raw neveilah bones count with heter, while previously cooked-alone neveilah bones count with issur due absorption."
+    source_claims:
+      - claim_yd_99_2_raw_neveilah_bones_join_heter
+      - claim_yd_99_2_cooked_neveilah_bones_join_issur
+    expected_outputs:
+      - "normative_outcome(mechaber, case_raw_neveilah_bones_in_heter_pot, raw_forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_2_raw_neveilah_bones_join_heter)"
+      - "normative_outcome(mechaber, case_cooked_neveilah_bones_in_heter_pot, cooked_forbidden_bones_join_issur_due_absorption, claim_yd_99_2_cooked_neveilah_bones_join_issur)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_2/negative.xlog
+    purpose: "Missing forbidden bones, heter-pot context, absorption, or prior cooking prevents this seif's outcomes."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_2/boundary.xlog
+    purpose: "Raw status remains the heter-count trigger, while prior cooking alone plus absorption remains the issur-count trigger."
+    source_claims:
+      - claim_yd_99_2_raw_neveilah_bones_join_heter
+      - claim_yd_99_2_cooked_neveilah_bones_join_issur
+    expected_outputs:
+      - "normative_outcome(mechaber, case_raw_and_absorbed_markers, raw_forbidden_bones_join_heter_to_nullify_issur, claim_yd_99_2_raw_neveilah_bones_join_heter)"
+      - "normative_outcome(mechaber, case_cooked_alone_absorption_boundary, cooked_forbidden_bones_join_issur_due_absorption, claim_yd_99_2_cooked_neveilah_bones_join_issur)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_2/conflict.xlog
+    purpose: "The raw versus previously cooked distinction is factual, not an authority dispute."
+    source_claims: []
+    expected_outputs: []
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_99/seif_2/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_99_2_raw_neveilah_bones_join_heter
+      - claim_yd_99_2_cooked_neveilah_bones_join_issur
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_99_2, _)"
+      - "supports_claim(<rule>, <claim>)"

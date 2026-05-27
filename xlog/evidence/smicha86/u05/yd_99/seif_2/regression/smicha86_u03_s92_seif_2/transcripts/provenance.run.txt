@@ -1,0 +1,39 @@
+$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                           | c2                                                                                                                                                                                                              |
++--------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_92_2_no_milk_taste_all_permitted                    | When milk falls into a meat pot and the piece on which the milk fell has no milk taste, everything is permitted.                                                                                                |
+| claim_yd_92_2_milk_taste_piece_forbidden                     | If the affected piece has milk taste, that piece is forbidden.                                                                                                                                                  |
+| claim_yd_92_2_rema_piece_sixty_or_all_forbidden              | Rema rules that because we do not rely on a gentile taster, the affected piece requires sixty against the milk; if it lacks sixty, everything is forbidden.                                                     |
+| claim_yd_92_2_pot_sixty_against_piece_rest_permitted         | If the pot contents have sixty against the affected piece, the affected piece is forbidden and the rest is permitted.                                                                                           |
+| claim_yd_92_2_stirred_or_covered_all_joins                   | If the pot was stirred from beginning to end, or was covered from the time the milk fell until the end, all contents join to nullify the milk taste.                                                            |
+| claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted | Rema rules that if there was no stirring or covering, sixty in the pot against the milk drop forbids only the affected piece and permits the rest; immediate stirring or covering also lets the whole pot join. |
+| claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty    | If milk fell into soup or onto an unknown piece, the pot is stirred until mixed; if the pot has milk taste it is forbidden, if not it is permitted, and if no taster is available one measures by sixty.        |
+| claim_yd_92_2_rema_stir_effective_only_immediate             | Rema records that some disagree and hold stirring helps only if done immediately after the prohibited matter fell, and that this is the custom.                                                                 |
++--------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++-----------------------------------------------------+--------------------------------------------------------------+
+| c0                                                  | c1                                                           |
++-----------------------------------------------------+--------------------------------------------------------------+
+| rule_yd_92_2_no_milk_taste_all_permitted            | claim_yd_92_2_no_milk_taste_all_permitted                    |
+| rule_yd_92_2_milk_taste_piece_forbidden             | claim_yd_92_2_milk_taste_piece_forbidden                     |
+| rule_yd_92_2_rema_piece_sixty_required              | claim_yd_92_2_rema_piece_sixty_or_all_forbidden              |
+| rule_yd_92_2_rema_piece_lacks_sixty_all_forbidden   | claim_yd_92_2_rema_piece_sixty_or_all_forbidden              |
+| rule_yd_92_2_pot_sixty_against_piece_rest_permitted | claim_yd_92_2_pot_sixty_against_piece_rest_permitted         |
+| rule_yd_92_2_stirred_begin_end_all_joins            | claim_yd_92_2_stirred_or_covered_all_joins                   |
+| rule_yd_92_2_covered_fall_to_end_all_joins          | claim_yd_92_2_stirred_or_covered_all_joins                   |
+| rule_yd_92_2_rema_no_stir_sixty_drop_rest_permitted | claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted |
+| rule_yd_92_2_rema_immediate_stir_or_cover_all_joins | claim_yd_92_2_rema_no_stir_sixty_against_drop_rest_permitted |
+| rule_yd_92_2_unknown_mix_milk_taste_forbidden       | claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty    |
+| rule_yd_92_2_unknown_mix_no_milk_taste_permitted    | claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty    |
+| rule_yd_92_2_unknown_no_taster_measure_sixty        | claim_yd_92_2_unknown_piece_or_soup_mix_by_taste_or_sixty    |
+| rule_yd_92_2_rema_late_stir_not_effective           | claim_yd_92_2_rema_stir_effective_only_immediate             |
++-----------------------------------------------------+--------------------------------------------------------------+
+
+[stderr]
+{"total_ms":11631,"strata":[{"stratum":0,"rules":95,"recursive":false,"iterations":1,"duration_ms":11219,"ops":[{"op":"union","calls":95,"duration_ms":11135},{"op":"filter","calls":37,"duration_ms":10},{"op":"project","calls":14,"duration_ms":4},{"op":"scan","calls":118,"duration_ms":60},{"op":"join","calls":23,"duration_ms":4}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":411,"ops":[{"op":"join","calls":4,"duration_ms":1},{"op":"union","calls":8,"duration_ms":1},{"op":"project","calls":8,"duration_ms":3},{"op":"diff","calls":4,"duration_ms":398},{"op":"scan","calls":16,"duration_ms":5}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":21}
+Symbols: 67 interned (5003 bytes)
