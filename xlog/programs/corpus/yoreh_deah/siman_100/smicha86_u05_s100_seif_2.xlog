@@ -1,0 +1,146 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_100_2, "Shulchan Arukh, Yoreh De'ah 100:2").
+
+source_claim(claim_yd_100_2_unrecognized_beriah_forbids_pieces, ref_yd_100_2, "When a beriah was cooked with permitted food and cannot be recognized, all pieces are forbidden, while broth/liquid is judged by whether taste was imparted.").
+source_claim(claim_yd_100_2_recognized_beriah_removed_requires_sixty, ref_yd_100_2, "When the cooked beriah is recognizable, it must be removed, and the remaining pieces and broth require sixty against the beriah.").
+source_claim(claim_yd_100_2_gid_hanasheh_taste_exception, ref_yd_100_2, "Gid hanasheh is excepted from taste-based prohibition because sinews do not impart prohibiting taste.").
+source_claim(claim_yd_100_2_gid_fat_requires_sixty, ref_yd_100_2, "The fat of gid hanasheh does prohibit by taste, and broth is permitted only with sixty against that fat.").
+source_claim(claim_yd_100_2_thigh_with_gid_recognition_outcomes, ref_yd_100_2, "For a thigh cooked with its gid, recognized gid is removed and the rest is permitted with sixty against gid fat; unrecognized gid forbids all pieces, while broth is permitted only with sixty against the fat.").
+source_claim(claim_yd_100_2_dissolved_gid_requires_sixty, ref_yd_100_2, "When gid hanasheh has dissolved and is not recognizable, the mixture also requires sixty against the gid itself.").
+
+supports_claim(rule_yd_100_2_unrecognized_beriah_pieces_forbidden, claim_yd_100_2_unrecognized_beriah_forbids_pieces).
+supports_claim(rule_yd_100_2_unrecognized_beriah_broth_taste_forbidden, claim_yd_100_2_unrecognized_beriah_forbids_pieces).
+supports_claim(rule_yd_100_2_recognized_beriah_removed, claim_yd_100_2_recognized_beriah_removed_requires_sixty).
+supports_claim(rule_yd_100_2_recognized_beriah_sixty_required, claim_yd_100_2_recognized_beriah_removed_requires_sixty).
+supports_claim(rule_yd_100_2_gid_hanasheh_taste_does_not_forbid, claim_yd_100_2_gid_hanasheh_taste_exception).
+supports_claim(rule_yd_100_2_gid_fat_requires_sixty_for_broth, claim_yd_100_2_gid_fat_requires_sixty).
+supports_claim(rule_yd_100_2_thigh_gid_recognized_removed, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+supports_claim(rule_yd_100_2_thigh_gid_recognized_rest_permitted, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+supports_claim(rule_yd_100_2_thigh_gid_unrecognized_pieces_forbidden, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+supports_claim(rule_yd_100_2_thigh_gid_broth_permitted_with_sixty, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+supports_claim(rule_yd_100_2_thigh_gid_broth_forbidden_without_sixty, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+supports_claim(rule_yd_100_2_dissolved_gid_requires_sixty, claim_yd_100_2_dissolved_gid_requires_sixty).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_100_2_unrecognized_beriah_forbids_pieces).
+holds_in(mechaber, mechaber, claim_yd_100_2_recognized_beriah_removed_requires_sixty).
+holds_in(mechaber, mechaber, claim_yd_100_2_gid_hanasheh_taste_exception).
+holds_in(mechaber, mechaber, claim_yd_100_2_gid_fat_requires_sixty).
+holds_in(mechaber, mechaber, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+holds_in(mechaber, mechaber, claim_yd_100_2_dissolved_gid_requires_sixty).
+
+condition(claim_yd_100_2_unrecognized_beriah_forbids_pieces, beriah_candidate).
+condition(claim_yd_100_2_unrecognized_beriah_forbids_pieces, cooked_with_heter).
+condition(claim_yd_100_2_unrecognized_beriah_forbids_pieces, not_recognizable).
+condition(claim_yd_100_2_unrecognized_beriah_forbids_pieces, broth_absorbed_taste).
+condition(claim_yd_100_2_recognized_beriah_removed_requires_sixty, beriah_candidate).
+condition(claim_yd_100_2_recognized_beriah_removed_requires_sixty, cooked_with_heter).
+condition(claim_yd_100_2_recognized_beriah_removed_requires_sixty, recognizable).
+condition(claim_yd_100_2_gid_hanasheh_taste_exception, gid_hanasheh).
+condition(claim_yd_100_2_gid_hanasheh_taste_exception, cooked_with_heter).
+condition(claim_yd_100_2_gid_hanasheh_taste_exception, sinew_no_taste).
+condition(claim_yd_100_2_gid_fat_requires_sixty, gid_fat).
+condition(claim_yd_100_2_gid_fat_requires_sixty, broth).
+condition(claim_yd_100_2_gid_fat_requires_sixty, lacks_sixty_against_gid_fat).
+condition(claim_yd_100_2_thigh_with_gid_recognition_outcomes, thigh_cooked_with_gid).
+condition(claim_yd_100_2_thigh_with_gid_recognition_outcomes, gid_hanasheh).
+condition(claim_yd_100_2_thigh_with_gid_recognition_outcomes, recognizable).
+condition(claim_yd_100_2_thigh_with_gid_recognition_outcomes, not_recognizable).
+condition(claim_yd_100_2_thigh_with_gid_recognition_outcomes, has_sixty_against_gid_fat).
+condition(claim_yd_100_2_thigh_with_gid_recognition_outcomes, lacks_sixty_against_gid_fat).
+condition(claim_yd_100_2_dissolved_gid_requires_sixty, gid_hanasheh).
+condition(claim_yd_100_2_dissolved_gid_requires_sixty, dissolved).
+condition(claim_yd_100_2_dissolved_gid_requires_sixty, not_recognizable).
+
+exception_to(claim_yd_100_2_gid_hanasheh_taste_exception, claim_yd_100_2_unrecognized_beriah_forbids_pieces).
+exception_to(claim_yd_100_2_gid_fat_requires_sixty, claim_yd_100_2_gid_hanasheh_taste_exception).
+
+normative_outcome(mechaber, Case, all_pieces_forbidden_due_unrecognized_beriah, claim_yd_100_2_unrecognized_beriah_forbids_pieces) :-
+  legal_category(Case, beriah_candidate),
+  legal_category(Case, cooked_with_heter),
+  legal_category(Case, not_recognizable).
+
+normative_outcome(mechaber, Case, broth_forbidden_due_beriah_taste, claim_yd_100_2_unrecognized_beriah_forbids_pieces) :-
+  legal_category(Case, beriah_candidate),
+  legal_category(Case, cooked_with_heter),
+  legal_category(Case, not_recognizable),
+  legal_category(Case, broth_absorbed_taste).
+
+normative_outcome(mechaber, Case, remove_recognized_beriah, claim_yd_100_2_recognized_beriah_removed_requires_sixty) :-
+  legal_category(Case, beriah_candidate),
+  legal_category(Case, cooked_with_heter),
+  legal_category(Case, recognizable).
+
+normative_outcome(mechaber, Case, requires_sixty_against_recognized_beriah, claim_yd_100_2_recognized_beriah_removed_requires_sixty) :-
+  legal_category(Case, beriah_candidate),
+  legal_category(Case, cooked_with_heter),
+  legal_category(Case, recognizable).
+
+normative_outcome(mechaber, Case, gid_hanasheh_taste_does_not_forbid, claim_yd_100_2_gid_hanasheh_taste_exception) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, cooked_with_heter),
+  legal_category(Case, sinew_no_taste).
+
+normative_outcome(mechaber, Case, requires_sixty_against_gid_fat_for_broth, claim_yd_100_2_gid_fat_requires_sixty) :-
+  legal_category(Case, gid_fat),
+  legal_category(Case, broth).
+
+normative_outcome(mechaber, Case, broth_forbidden_without_sixty_against_gid_fat, claim_yd_100_2_gid_fat_requires_sixty) :-
+  legal_category(Case, gid_fat),
+  legal_category(Case, broth),
+  legal_category(Case, lacks_sixty_against_gid_fat).
+
+normative_outcome(mechaber, Case, remove_recognized_gid, claim_yd_100_2_thigh_with_gid_recognition_outcomes) :-
+  legal_category(Case, thigh_cooked_with_gid),
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, recognizable).
+
+normative_outcome(mechaber, Case, rest_permitted_with_sixty_against_gid_fat, claim_yd_100_2_thigh_with_gid_recognition_outcomes) :-
+  legal_category(Case, thigh_cooked_with_gid),
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, recognizable),
+  legal_category(Case, has_sixty_against_gid_fat).
+
+normative_outcome(mechaber, Case, all_pieces_forbidden_due_unrecognized_gid, claim_yd_100_2_thigh_with_gid_recognition_outcomes) :-
+  legal_category(Case, thigh_cooked_with_gid),
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, not_recognizable).
+
+normative_outcome(mechaber, Case, broth_permitted_with_sixty_against_gid_fat, claim_yd_100_2_thigh_with_gid_recognition_outcomes) :-
+  legal_category(Case, thigh_cooked_with_gid),
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, not_recognizable),
+  legal_category(Case, has_sixty_against_gid_fat).
+
+normative_outcome(mechaber, Case, broth_forbidden_without_sixty_against_gid_fat, claim_yd_100_2_thigh_with_gid_recognition_outcomes) :-
+  legal_category(Case, thigh_cooked_with_gid),
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, not_recognizable),
+  legal_category(Case, lacks_sixty_against_gid_fat).
+
+normative_outcome(mechaber, Case, requires_sixty_against_dissolved_gid, claim_yd_100_2_dissolved_gid_requires_sixty) :-
+  legal_category(Case, gid_hanasheh),
+  legal_category(Case, dissolved),
+  legal_category(Case, not_recognizable).

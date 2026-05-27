@@ -1,0 +1,64 @@
+slice_id: smicha86_u05_s100_seif_2
+generated_at: '2026-05-27T02:59:28Z'
+claims:
+  - id: claim_yd_100_2_unrecognized_beriah_forbids_pieces
+    source_ref: ref_yd_100_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:2"
+    source_span: "A beriah cooked with permitted food: if it is not recognizable, everything is forbidden and the broth follows taste."
+    normalized_claim: "When a beriah was cooked with permitted food and cannot be recognized, all pieces are forbidden, while broth/liquid is judged by whether taste was imparted."
+    claim_role: unrecognized_beriah_outcome
+    certainty: direct
+    rules:
+      - rule_yd_100_2_unrecognized_beriah_pieces_forbidden
+      - rule_yd_100_2_unrecognized_beriah_broth_taste_forbidden
+  - id: claim_yd_100_2_recognized_beriah_removed_requires_sixty
+    source_ref: ref_yd_100_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:2"
+    source_span: "If the beriah is recognizable, it is thrown out and the other pieces and broth require sixty against it."
+    normalized_claim: "When the cooked beriah is recognizable, it must be removed, and the remaining pieces and broth require sixty against the beriah."
+    claim_role: recognized_beriah_outcome
+    certainty: direct
+    rules:
+      - rule_yd_100_2_recognized_beriah_removed
+      - rule_yd_100_2_recognized_beriah_sixty_required
+  - id: claim_yd_100_2_gid_hanasheh_taste_exception
+    source_ref: ref_yd_100_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:2"
+    source_span: "Gid hanasheh is excluded because its taste does not prohibit, since sinews do not impart taste."
+    normalized_claim: "Gid hanasheh is excepted from taste-based prohibition because sinews do not impart prohibiting taste."
+    claim_role: gid_taste_exception
+    certainty: direct
+    rules:
+      - rule_yd_100_2_gid_hanasheh_taste_does_not_forbid
+  - id: claim_yd_100_2_gid_fat_requires_sixty
+    source_ref: ref_yd_100_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:2"
+    source_span: "Its fat prohibits and sixty against it is required to permit the broth."
+    normalized_claim: "The fat of gid hanasheh does prohibit by taste, and broth is permitted only with sixty against that fat."
+    claim_role: gid_fat_sixty_requirement
+    certainty: direct
+    rules:
+      - rule_yd_100_2_gid_fat_requires_sixty_for_broth
+  - id: claim_yd_100_2_thigh_with_gid_recognition_outcomes
+    source_ref: ref_yd_100_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:2"
+    source_span: "Therefore, a thigh cooked with its gid: if the gid is recognized, remove it and the rest is permitted with sixty against its fat; if not recognized, all pieces are forbidden, and broth depends on sixty against the fat."
+    normalized_claim: "For a thigh cooked with its gid, recognized gid is removed and the rest is permitted with sixty against gid fat; unrecognized gid forbids all pieces, while broth is permitted only with sixty against the fat."
+    claim_role: thigh_with_gid_case_outcomes
+    certainty: direct
+    rules:
+      - rule_yd_100_2_thigh_gid_recognized_removed
+      - rule_yd_100_2_thigh_gid_recognized_rest_permitted
+      - rule_yd_100_2_thigh_gid_unrecognized_pieces_forbidden
+      - rule_yd_100_2_thigh_gid_broth_permitted_with_sixty
+      - rule_yd_100_2_thigh_gid_broth_forbidden_without_sixty
+  - id: claim_yd_100_2_dissolved_gid_requires_sixty
+    source_ref: ref_yd_100_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 100:2"
+    source_span: "If the gid dissolved and is not recognizable, sixty against it is also required."
+    normalized_claim: "When gid hanasheh has dissolved and is not recognizable, the mixture also requires sixty against the gid itself."
+    claim_role: dissolved_gid_sixty_requirement
+    certainty: direct
+    rules:
+      - rule_yd_100_2_dissolved_gid_requires_sixty
+open_questions: []

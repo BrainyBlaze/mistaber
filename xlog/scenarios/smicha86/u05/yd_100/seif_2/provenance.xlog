@@ -1,0 +1,60 @@
+use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_2.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_expected_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_expected_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+
+expected_claim(claim_yd_100_2_unrecognized_beriah_forbids_pieces).
+expected_claim(claim_yd_100_2_recognized_beriah_removed_requires_sixty).
+expected_claim(claim_yd_100_2_gid_hanasheh_taste_exception).
+expected_claim(claim_yd_100_2_gid_fat_requires_sixty).
+expected_claim(claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+expected_claim(claim_yd_100_2_dissolved_gid_requires_sixty).
+
+expected_support(rule_yd_100_2_unrecognized_beriah_pieces_forbidden, claim_yd_100_2_unrecognized_beriah_forbids_pieces).
+expected_support(rule_yd_100_2_unrecognized_beriah_broth_taste_forbidden, claim_yd_100_2_unrecognized_beriah_forbids_pieces).
+expected_support(rule_yd_100_2_recognized_beriah_removed, claim_yd_100_2_recognized_beriah_removed_requires_sixty).
+expected_support(rule_yd_100_2_recognized_beriah_sixty_required, claim_yd_100_2_recognized_beriah_removed_requires_sixty).
+expected_support(rule_yd_100_2_gid_hanasheh_taste_does_not_forbid, claim_yd_100_2_gid_hanasheh_taste_exception).
+expected_support(rule_yd_100_2_gid_fat_requires_sixty_for_broth, claim_yd_100_2_gid_fat_requires_sixty).
+expected_support(rule_yd_100_2_thigh_gid_recognized_removed, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+expected_support(rule_yd_100_2_thigh_gid_recognized_rest_permitted, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+expected_support(rule_yd_100_2_thigh_gid_unrecognized_pieces_forbidden, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+expected_support(rule_yd_100_2_thigh_gid_broth_permitted_with_sixty, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+expected_support(rule_yd_100_2_thigh_gid_broth_forbidden_without_sixty, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+expected_support(rule_yd_100_2_dissolved_gid_requires_sixty, claim_yd_100_2_dissolved_gid_requires_sixty).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_100_2, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_expected_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+missing_expected_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+:- missing_expected_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_expected_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).

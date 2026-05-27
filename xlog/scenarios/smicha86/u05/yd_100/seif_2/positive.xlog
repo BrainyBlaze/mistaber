@@ -1,0 +1,54 @@
+use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_2.
+
+item(case_unrecognized_beriah_in_pot).
+legal_category(case_unrecognized_beriah_in_pot, beriah_candidate).
+legal_category(case_unrecognized_beriah_in_pot, cooked_with_heter).
+legal_category(case_unrecognized_beriah_in_pot, not_recognizable).
+legal_category(case_unrecognized_beriah_in_pot, broth_absorbed_taste).
+
+item(case_recognized_beriah_in_pot).
+legal_category(case_recognized_beriah_in_pot, beriah_candidate).
+legal_category(case_recognized_beriah_in_pot, cooked_with_heter).
+legal_category(case_recognized_beriah_in_pot, recognizable).
+
+item(case_recognized_gid_thigh_has_sixty_fat).
+legal_category(case_recognized_gid_thigh_has_sixty_fat, thigh_cooked_with_gid).
+legal_category(case_recognized_gid_thigh_has_sixty_fat, gid_hanasheh).
+legal_category(case_recognized_gid_thigh_has_sixty_fat, recognizable).
+legal_category(case_recognized_gid_thigh_has_sixty_fat, has_sixty_against_gid_fat).
+
+item(case_unrecognized_gid_thigh_has_sixty_fat).
+legal_category(case_unrecognized_gid_thigh_has_sixty_fat, thigh_cooked_with_gid).
+legal_category(case_unrecognized_gid_thigh_has_sixty_fat, gid_hanasheh).
+legal_category(case_unrecognized_gid_thigh_has_sixty_fat, not_recognizable).
+legal_category(case_unrecognized_gid_thigh_has_sixty_fat, has_sixty_against_gid_fat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_unrecognized_beriah_in_pot, all_pieces_forbidden_due_unrecognized_beriah, claim_yd_100_2_unrecognized_beriah_forbids_pieces).
+expected_normative(mechaber, case_unrecognized_beriah_in_pot, broth_forbidden_due_beriah_taste, claim_yd_100_2_unrecognized_beriah_forbids_pieces).
+expected_normative(mechaber, case_recognized_beriah_in_pot, remove_recognized_beriah, claim_yd_100_2_recognized_beriah_removed_requires_sixty).
+expected_normative(mechaber, case_recognized_beriah_in_pot, requires_sixty_against_recognized_beriah, claim_yd_100_2_recognized_beriah_removed_requires_sixty).
+expected_normative(mechaber, case_recognized_gid_thigh_has_sixty_fat, remove_recognized_gid, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+expected_normative(mechaber, case_recognized_gid_thigh_has_sixty_fat, rest_permitted_with_sixty_against_gid_fat, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+expected_normative(mechaber, case_unrecognized_gid_thigh_has_sixty_fat, all_pieces_forbidden_due_unrecognized_gid, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+expected_normative(mechaber, case_unrecognized_gid_thigh_has_sixty_fat, broth_permitted_with_sixty_against_gid_fat, claim_yd_100_2_thigh_with_gid_recognition_outcomes).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

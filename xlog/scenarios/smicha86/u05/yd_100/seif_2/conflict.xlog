@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_2.
+
+item(case_gid_with_fat_taste_tension).
+legal_category(case_gid_with_fat_taste_tension, gid_hanasheh).
+legal_category(case_gid_with_fat_taste_tension, cooked_with_heter).
+legal_category(case_gid_with_fat_taste_tension, sinew_no_taste).
+legal_category(case_gid_with_fat_taste_tension, gid_fat).
+legal_category(case_gid_with_fat_taste_tension, broth).
+legal_category(case_gid_with_fat_taste_tension, lacks_sixty_against_gid_fat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_gid_with_fat_taste_tension, gid_hanasheh_taste_does_not_forbid, claim_yd_100_2_gid_hanasheh_taste_exception).
+expected_normative(mechaber, case_gid_with_fat_taste_tension, requires_sixty_against_gid_fat_for_broth, claim_yd_100_2_gid_fat_requires_sixty).
+expected_normative(mechaber, case_gid_with_fat_taste_tension, broth_forbidden_without_sixty_against_gid_fat, claim_yd_100_2_gid_fat_requires_sixty).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

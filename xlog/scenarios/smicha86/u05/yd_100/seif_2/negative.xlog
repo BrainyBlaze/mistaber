@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_2.
+
+item(case_beriah_not_cooked).
+legal_category(case_beriah_not_cooked, beriah_candidate).
+legal_category(case_beriah_not_cooked, not_recognizable).
+
+item(case_cooked_without_recognition_status).
+legal_category(case_cooked_without_recognition_status, beriah_candidate).
+legal_category(case_cooked_without_recognition_status, cooked_with_heter).
+
+item(case_unrecognized_beriah_without_taste_for_broth).
+legal_category(case_unrecognized_beriah_without_taste_for_broth, beriah_candidate).
+legal_category(case_unrecognized_beriah_without_taste_for_broth, cooked_with_heter).
+
+item(case_thigh_gid_without_recognition_status).
+legal_category(case_thigh_gid_without_recognition_status, thigh_cooked_with_gid).
+legal_category(case_thigh_gid_without_recognition_status, gid_hanasheh).
+
+item(case_gid_fat_not_in_broth).
+legal_category(case_gid_fat_not_in_broth, gid_fat).
+legal_category(case_gid_fat_not_in_broth, cooked_with_heter).
+
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

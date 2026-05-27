@@ -1,0 +1,63 @@
+slice_id: smicha86_u05_s100_seif_2
+generated_at: '2026-05-27T02:59:28Z'
+validation_model: "real_xlog_scenarios_only"
+machine_validation_implemented_in: "scenario-local XLOG constraints"
+expected_outputs_are_review_evidence_only: true
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_2/positive.xlog
+    purpose: "Unrecognized beriah forbids pieces, recognized beriah is removed with sixty required, and thigh-with-gid outcomes follow recognition and sixty against gid fat."
+    source_claims:
+      - claim_yd_100_2_unrecognized_beriah_forbids_pieces
+      - claim_yd_100_2_recognized_beriah_removed_requires_sixty
+      - claim_yd_100_2_thigh_with_gid_recognition_outcomes
+    expected_outputs:
+      - "normative_outcome(mechaber, case_unrecognized_beriah_in_pot, all_pieces_forbidden_due_unrecognized_beriah, claim_yd_100_2_unrecognized_beriah_forbids_pieces)"
+      - "normative_outcome(mechaber, case_unrecognized_beriah_in_pot, broth_forbidden_due_beriah_taste, claim_yd_100_2_unrecognized_beriah_forbids_pieces)"
+      - "normative_outcome(mechaber, case_recognized_beriah_in_pot, remove_recognized_beriah, claim_yd_100_2_recognized_beriah_removed_requires_sixty)"
+      - "normative_outcome(mechaber, case_recognized_beriah_in_pot, requires_sixty_against_recognized_beriah, claim_yd_100_2_recognized_beriah_removed_requires_sixty)"
+      - "normative_outcome(mechaber, case_recognized_gid_thigh_has_sixty_fat, remove_recognized_gid, claim_yd_100_2_thigh_with_gid_recognition_outcomes)"
+      - "normative_outcome(mechaber, case_recognized_gid_thigh_has_sixty_fat, rest_permitted_with_sixty_against_gid_fat, claim_yd_100_2_thigh_with_gid_recognition_outcomes)"
+      - "normative_outcome(mechaber, case_unrecognized_gid_thigh_has_sixty_fat, all_pieces_forbidden_due_unrecognized_gid, claim_yd_100_2_thigh_with_gid_recognition_outcomes)"
+      - "normative_outcome(mechaber, case_unrecognized_gid_thigh_has_sixty_fat, broth_permitted_with_sixty_against_gid_fat, claim_yd_100_2_thigh_with_gid_recognition_outcomes)"
+  - id: negative
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_2/negative.xlog
+    purpose: "Cases missing recognition, cooking, taste, gid-fat, or sixty facts produce no YD 100:2 outcome."
+    source_claims: []
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_2/boundary.xlog
+    purpose: "Gid hanasheh itself does not forbid by taste, gid fat can forbid without sixty, and dissolved unrecognizable gid requires sixty against the gid itself."
+    source_claims:
+      - claim_yd_100_2_gid_hanasheh_taste_exception
+      - claim_yd_100_2_gid_fat_requires_sixty
+      - claim_yd_100_2_dissolved_gid_requires_sixty
+    expected_outputs:
+      - "normative_outcome(mechaber, case_gid_without_fat_cooked, gid_hanasheh_taste_does_not_forbid, claim_yd_100_2_gid_hanasheh_taste_exception)"
+      - "normative_outcome(mechaber, case_gid_fat_lacks_sixty, requires_sixty_against_gid_fat_for_broth, claim_yd_100_2_gid_fat_requires_sixty)"
+      - "normative_outcome(mechaber, case_gid_fat_lacks_sixty, broth_forbidden_without_sixty_against_gid_fat, claim_yd_100_2_gid_fat_requires_sixty)"
+      - "normative_outcome(mechaber, case_dissolved_gid_unrecognized, requires_sixty_against_dissolved_gid, claim_yd_100_2_dissolved_gid_requires_sixty)"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_2/conflict.xlog
+    purpose: "The gid hanasheh taste exception limits generic taste prohibition, while gid fat still requires sixty."
+    source_claims:
+      - claim_yd_100_2_gid_hanasheh_taste_exception
+      - claim_yd_100_2_gid_fat_requires_sixty
+    expected_outputs:
+      - "normative_outcome(mechaber, case_gid_with_fat_taste_tension, gid_hanasheh_taste_does_not_forbid, claim_yd_100_2_gid_hanasheh_taste_exception)"
+      - "normative_outcome(mechaber, case_gid_with_fat_taste_tension, requires_sixty_against_gid_fat_for_broth, claim_yd_100_2_gid_fat_requires_sixty)"
+      - "normative_outcome(mechaber, case_gid_with_fat_taste_tension, broth_forbidden_without_sixty_against_gid_fat, claim_yd_100_2_gid_fat_requires_sixty)"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u05/yd_100/seif_2/provenance.xlog
+    purpose: "Source claims and rule-support facts are queryable."
+    source_claims:
+      - claim_yd_100_2_unrecognized_beriah_forbids_pieces
+      - claim_yd_100_2_recognized_beriah_removed_requires_sixty
+      - claim_yd_100_2_gid_hanasheh_taste_exception
+      - claim_yd_100_2_gid_fat_requires_sixty
+      - claim_yd_100_2_thigh_with_gid_recognition_outcomes
+      - claim_yd_100_2_dissolved_gid_requires_sixty
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_100_2, _)"
+      - "supports_claim(<rule>, <claim>)"
