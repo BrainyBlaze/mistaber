@@ -1,0 +1,44 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_101_5, "Shulchan Arukh, Yoreh De'ah 101:5").
+
+source_claim(claim_yd_101_5_gizzard_not_presentable, ref_yd_101_5, "Mechaber treats a gizzard as lacking presentable-piece status.").
+source_claim(claim_yd_101_5_other_innards_not_presentable, ref_yd_101_5, "Mechaber treats other innards as lacking presentable-piece status.").
+
+supports_claim(rule_yd_101_5_gizzard_not_presentable, claim_yd_101_5_gizzard_not_presentable).
+supports_claim(rule_yd_101_5_other_innards_not_presentable, claim_yd_101_5_other_innards_not_presentable).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_101_5_gizzard_not_presentable).
+holds_in(mechaber, mechaber, claim_yd_101_5_other_innards_not_presentable).
+
+condition(claim_yd_101_5_gizzard_not_presentable, gizzard).
+condition(claim_yd_101_5_gizzard_not_presentable, not_fit_for_honorable_serving).
+condition(claim_yd_101_5_other_innards_not_presentable, other_innards).
+condition(claim_yd_101_5_other_innards_not_presentable, not_fit_for_honorable_serving).
+
+normative_outcome(mechaber, Case, gizzard_not_presentable, claim_yd_101_5_gizzard_not_presentable) :-
+  legal_category(Case, gizzard).
+
+normative_outcome(mechaber, Case, other_innards_not_presentable, claim_yd_101_5_other_innards_not_presentable) :-
+  legal_category(Case, other_innards).
