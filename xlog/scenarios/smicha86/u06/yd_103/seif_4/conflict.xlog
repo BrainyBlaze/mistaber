@@ -1,0 +1,46 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_4.
+
+item(case_honey_itself_no_great_loss).
+legal_category(case_honey_itself_no_great_loss, non_jew_honey).
+legal_category(case_honey_itself_no_great_loss, cooked).
+legal_category(case_honey_itself_no_great_loss, honey_itself).
+legal_category(case_honey_itself_no_great_loss, meat_taste_present).
+legal_category(case_honey_itself_no_great_loss, meat_detrimental_to_honey).
+legal_category(case_honey_itself_no_great_loss, no_great_loss).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_honey_itself_no_great_loss, honey_permitted_due_meat_pagum, claim_yd_103_4_non_jew_honey_permitted_due_meat_pagum).
+expected_normative(rema, case_honey_itself_no_great_loss, honey_itself_stringent_without_great_loss, claim_yd_103_4_rema_honey_itself_stringency).
+expected_conflict(claim_yd_103_4_non_jew_honey_permitted_due_meat_pagum, claim_yd_103_4_rema_honey_itself_stringency, honey_itself_vs_honey_drink_scope).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not actual_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Topic).

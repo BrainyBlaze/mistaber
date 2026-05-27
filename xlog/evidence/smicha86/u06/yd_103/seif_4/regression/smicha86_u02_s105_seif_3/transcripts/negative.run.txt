@@ -1,0 +1,15 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_3/negative.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+------------------------+-------------------+----------------------------------------------+
+| computed_0 | c0                     | computed_2        | computed_3                                   |
++------------+------------------------+-------------------+----------------------------------------------+
+| rema       | case_kli_sheni_contact | does_not_prohibit | claim_yd_105_3_rema_kli_sheni_no_prohibition |
+| rema       | case_kli_sheni_contact | permitted         | claim_yd_105_3_rema_kli_sheni_no_prohibition |
++------------+------------------------+-------------------+----------------------------------------------+
+
+[stderr]
+{"total_ms":2319,"strata":[{"stratum":0,"rules":92,"recursive":false,"iterations":1,"duration_ms":2216,"ops":[{"op":"join","calls":24,"duration_ms":1},{"op":"union","calls":92,"duration_ms":2181},{"op":"scan","calls":116,"duration_ms":15},{"op":"filter","calls":39,"duration_ms":12},{"op":"project","calls":17,"duration_ms":1}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":102,"ops":[{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1},{"op":"join","calls":2,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":99}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
+Symbols: 67 interned (4615 bytes)

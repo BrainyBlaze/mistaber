@@ -1,0 +1,30 @@
+$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                           | c2                                                                                                                                                     |
++--------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_98_2_same_species_known_majority_permitted          | A same-type unmeasurable spilled mixture is permitted when a permitted majority is known.                                                              |
+| claim_yd_98_2_same_species_no_known_majority_forbidden       | A same-type unmeasurable spilled mixture is forbidden when a permitted majority is not known.                                                          |
+| claim_yd_98_2_rema_same_species_by_name_not_taste            | Rema classifies same-type mixtures by shared name rather than by taste similarity.                                                                     |
+| claim_yd_98_2_unlike_species_spilled_forbidden_even_majority | An unlike-type unmeasurable spilled mixture is forbidden even when a permitted majority is known.                                                      |
+| claim_yd_98_2_mixed_species_same_type_majority_permitted     | In a mixed same-type and unlike-type unmeasurable spill, a known permitted same-type majority permits by treating the unlike-type component as absent. |
++--------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++-----------------------------------------------------------------+--------------------------------------------------------------+
+| c0                                                              | c1                                                           |
++-----------------------------------------------------------------+--------------------------------------------------------------+
+| rule_yd_98_2_same_species_known_majority_permits                | claim_yd_98_2_same_species_known_majority_permitted          |
+| rule_yd_98_2_same_species_no_known_majority_forbids             | claim_yd_98_2_same_species_no_known_majority_forbidden       |
+| rule_yd_98_2_rema_same_name_classifies_same_species             | claim_yd_98_2_rema_same_species_by_name_not_taste            |
+| rule_yd_98_2_rema_taste_difference_not_classification           | claim_yd_98_2_rema_same_species_by_name_not_taste            |
+| rule_yd_98_2_unlike_species_spilled_forbids_even_known_majority | claim_yd_98_2_unlike_species_spilled_forbidden_even_majority |
+| rule_yd_98_2_mixed_species_view_unlike_absent                   | claim_yd_98_2_mixed_species_same_type_majority_permitted     |
+| rule_yd_98_2_mixed_species_same_type_majority_permits           | claim_yd_98_2_mixed_species_same_type_majority_permitted     |
++-----------------------------------------------------------------+--------------------------------------------------------------+
+
+[stderr]
+{"total_ms":1098,"strata":[{"stratum":0,"rules":62,"recursive":false,"iterations":1,"duration_ms":1035,"ops":[{"op":"filter","calls":27,"duration_ms":1},{"op":"union","calls":62,"duration_ms":1024},{"op":"project","calls":9,"duration_ms":0},{"op":"scan","calls":80,"duration_ms":6},{"op":"join","calls":18,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":63,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":61}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":12}
+Symbols: 40 interned (2952 bytes)

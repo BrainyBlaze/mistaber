@@ -1,0 +1,80 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_4.
+
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_ref(symbol).
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_ref(ref_yd_103_4).
+expected_claim(claim_yd_103_4_non_jew_oil_permitted_due_meat_pagum).
+expected_claim(claim_yd_103_4_non_jew_honey_permitted_due_meat_pagum).
+expected_claim(claim_yd_103_4_rema_honey_itself_stringency).
+expected_claim(claim_yd_103_4_meat_or_milk_in_wine_permitted).
+
+expected_support(rule_yd_103_4_non_jew_oil_permitted_due_meat_pagum, claim_yd_103_4_non_jew_oil_permitted_due_meat_pagum).
+expected_support(rule_yd_103_4_non_jew_honey_permitted_due_meat_pagum, claim_yd_103_4_non_jew_honey_permitted_due_meat_pagum).
+expected_support(rule_yd_103_4_rema_honey_drink_permitted, claim_yd_103_4_rema_honey_itself_stringency).
+expected_support(rule_yd_103_4_rema_honey_itself_no_great_loss_stringent, claim_yd_103_4_rema_honey_itself_stringency).
+expected_support(rule_yd_103_4_rema_meat_in_wine_permitted, claim_yd_103_4_meat_or_milk_in_wine_permitted).
+expected_support(rule_yd_103_4_rema_milk_in_wine_permitted, claim_yd_103_4_meat_or_milk_in_wine_permitted).
+
+expected_exception(claim_yd_103_4_rema_honey_itself_stringency, claim_yd_103_4_non_jew_honey_permitted_due_meat_pagum).
+expected_conflict(claim_yd_103_4_non_jew_honey_permitted_due_meat_pagum, claim_yd_103_4_rema_honey_itself_stringency, honey_itself_vs_honey_drink_scope).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Text).
+
+actual_claim(Claim) :-
+  source_claim(Claim, Ref, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ExceptionClaim, LimitedClaim) :-
+  exception_to(ExceptionClaim, LimitedClaim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ExceptionClaim, LimitedClaim) :-
+  expected_exception(ExceptionClaim, LimitedClaim),
+  not actual_exception(ExceptionClaim, LimitedClaim).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not actual_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_ref(Ref).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ExceptionClaim, LimitedClaim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ExceptionClaim, LimitedClaim).
+?- conflict(ClaimA, ClaimB, Topic).

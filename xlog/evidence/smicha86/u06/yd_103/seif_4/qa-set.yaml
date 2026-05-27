@@ -1,0 +1,57 @@
+slice_id: smicha86_u06_s103_seif_4
+generated_at: '2026-05-27T11:36:18Z'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_4/positive.xlog
+    purpose: "The baseline and Rema wine/honey-drink permissions fire for cases where the source states the taste is detrimental."
+    source_claims:
+      - claim_yd_103_4_non_jew_oil_permitted_due_meat_pagum
+      - claim_yd_103_4_non_jew_honey_permitted_due_meat_pagum
+      - claim_yd_103_4_rema_honey_itself_stringency
+      - claim_yd_103_4_meat_or_milk_in_wine_permitted
+    expected_outputs:
+      - "mechaber case_non_jew_oil_with_meat oil_permitted_due_meat_pagum"
+      - "mechaber case_non_jew_honey_with_meat honey_permitted_due_meat_pagum"
+      - "rema case_honey_drink_with_meat honey_drink_permitted_due_meat_pagum"
+      - "rema case_meat_in_wine wine_permitted_due_meat_pagum"
+      - "rema case_milk_in_wine wine_permitted_due_milk_pagum"
+  - id: negative
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_4/negative.xlog
+    purpose: "No outcome fires when the cooked non-Jew oil/honey or wine cases lack the source's detrimental-taste condition."
+    source_claims:
+      - claim_yd_103_4_non_jew_oil_permitted_due_meat_pagum
+      - claim_yd_103_4_non_jew_honey_permitted_due_meat_pagum
+      - claim_yd_103_4_meat_or_milk_in_wine_permitted
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_4/boundary.xlog
+    purpose: "Separates Rema's no-great-loss honey-itself stringency from honey-drink permission and from great-loss cases."
+    source_claims:
+      - claim_yd_103_4_rema_honey_itself_stringency
+    expected_outputs:
+      - "rema case_honey_itself_no_great_loss honey_itself_stringent_without_great_loss"
+      - "rema case_honey_drink_with_meat honey_drink_permitted_due_meat_pagum"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_4/conflict.xlog
+    purpose: "Records the Mechaber honey permission alongside Rema's limiting honey-itself stringency."
+    source_claims:
+      - claim_yd_103_4_non_jew_honey_permitted_due_meat_pagum
+      - claim_yd_103_4_rema_honey_itself_stringency
+    expected_outputs:
+      - "mechaber case_honey_itself_no_great_loss honey_permitted_due_meat_pagum"
+      - "rema case_honey_itself_no_great_loss honey_itself_stringent_without_great_loss"
+      - "conflict honey_itself_vs_honey_drink_scope"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u06/yd_103/seif_4/provenance.xlog
+    purpose: "Claims, supports, exception, and conflict facts trace to the Sefaria-backed source reference."
+    source_claims:
+      - claim_yd_103_4_non_jew_oil_permitted_due_meat_pagum
+      - claim_yd_103_4_non_jew_honey_permitted_due_meat_pagum
+      - claim_yd_103_4_rema_honey_itself_stringency
+      - claim_yd_103_4_meat_or_milk_in_wine_permitted
+    expected_outputs:
+      - "source_ref ref_yd_103_4"
+      - "all source_claim/supports_claim facts"
+      - "exception_to Rema honey-itself stringency limits Mechaber honey permission"
+      - "conflict honey_itself_vs_honey_drink_scope"

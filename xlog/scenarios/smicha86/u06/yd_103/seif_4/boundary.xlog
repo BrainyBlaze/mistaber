@@ -1,0 +1,44 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_4.
+
+item(case_honey_itself_no_great_loss).
+legal_category(case_honey_itself_no_great_loss, non_jew_honey).
+legal_category(case_honey_itself_no_great_loss, cooked).
+legal_category(case_honey_itself_no_great_loss, honey_itself).
+legal_category(case_honey_itself_no_great_loss, meat_taste_present).
+legal_category(case_honey_itself_no_great_loss, no_great_loss).
+
+item(case_honey_itself_great_loss).
+legal_category(case_honey_itself_great_loss, non_jew_honey).
+legal_category(case_honey_itself_great_loss, cooked).
+legal_category(case_honey_itself_great_loss, honey_itself).
+legal_category(case_honey_itself_great_loss, meat_taste_present).
+legal_category(case_honey_itself_great_loss, great_loss).
+
+item(case_honey_drink_with_meat).
+legal_category(case_honey_drink_with_meat, honey_drink).
+legal_category(case_honey_drink_with_meat, meat_taste_present).
+legal_category(case_honey_drink_with_meat, meat_detrimental_to_honey_drink).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_honey_itself_no_great_loss, honey_itself_stringent_without_great_loss, claim_yd_103_4_rema_honey_itself_stringency).
+expected_normative(rema, case_honey_drink_with_meat, honey_drink_permitted_due_meat_pagum, claim_yd_103_4_rema_honey_itself_stringency).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
