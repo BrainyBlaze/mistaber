@@ -1,0 +1,42 @@
+use corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_6.
+
+item(case_pepper_non_bat_yoma_issur_pot).
+legal_category(case_pepper_non_bat_yoma_issur_pot, pot_absorbed_issur).
+legal_category(case_pepper_non_bat_yoma_issur_pot, not_bat_yoma).
+legal_category(case_pepper_non_bat_yoma_issur_pot, food_placed_in_pot).
+legal_category(case_pepper_non_bat_yoma_issur_pot, pepper).
+legal_category(case_pepper_non_bat_yoma_issur_pot, sharp_spice).
+legal_category(case_pepper_non_bat_yoma_issur_pot, sharpness_improves_absorbed_taste).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(yesh_mi_sheomer, case_pepper_non_bat_yoma_issur_pot, food_forbidden_due_sharpness_improves_absorbed_taste, claim_yd_103_6_sharp_spice_non_bat_yoma_pot_forbids).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Topic) :-
+  conflict(ClaimA, ClaimB, Topic).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_conflict(ClaimA, ClaimB, Topic) :-
+  actual_conflict(ClaimA, ClaimB, Topic).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_conflict(ClaimA, ClaimB, Topic).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Topic).
