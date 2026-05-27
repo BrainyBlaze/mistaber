@@ -1,0 +1,21 @@
+use corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_1.
+
+item(case_regular_same_kind_thousand).
+legal_category(case_regular_same_kind_thousand, ordinary_issur).
+legal_category(case_regular_same_kind_thousand, same_kind_mixture).
+legal_category(case_regular_same_kind_thousand, mixed_with_thousand_heter).
+
+item(case_unlike_kind_without_sixty).
+legal_category(case_unlike_kind_without_sixty, davar_sheyesh_lo_matirin).
+legal_category(case_unlike_kind_without_sixty, egg_born_on_yom_tov).
+legal_category(case_unlike_kind_without_sixty, unlike_kind_mixture).
+legal_category(case_unlike_kind_without_sixty, lacks_sixty_against_issur).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

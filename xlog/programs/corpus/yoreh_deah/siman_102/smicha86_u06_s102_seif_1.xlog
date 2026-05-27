@@ -1,0 +1,88 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+
+source_ref(ref_yd_102_1, "Shulchan Arukh, Yoreh De'ah 102:1").
+
+source_claim(claim_yd_102_1_same_kind_not_nullified, ref_yd_102_1, "Mechaber rules that a davar sheyesh lo matirin, such as an egg born on Yom Tov and permitted tomorrow, is not nullified in same-kind mixtures whether whole or broken, even in one thousand.").
+source_claim(claim_yd_102_1_doubtful_yom_tov_egg_forbidden, ref_yd_102_1, "Mechaber rules that even a doubtful Yom Tov-born egg mixed with others remains forbidden.").
+source_claim(claim_yd_102_1_unlike_kind_nullified_in_sixty, ref_yd_102_1, "Mechaber permits a davar sheyesh lo matirin mixed with a different kind when the permitted food is sixty times greater.").
+source_claim(claim_yd_102_1_rema_improvement_use_not_nullified, ref_yd_102_1, "Rema rules that when the egg is used to whiten food or to improve a pot, it is not nullified.").
+
+supports_claim(rule_yd_102_1_whole_same_kind_not_nullified, claim_yd_102_1_same_kind_not_nullified).
+supports_claim(rule_yd_102_1_broken_same_kind_not_nullified, claim_yd_102_1_same_kind_not_nullified).
+supports_claim(rule_yd_102_1_doubtful_yom_tov_egg_forbidden, claim_yd_102_1_doubtful_yom_tov_egg_forbidden).
+supports_claim(rule_yd_102_1_unlike_kind_nullified_with_sixty, claim_yd_102_1_unlike_kind_nullified_in_sixty).
+supports_claim(rule_yd_102_1_rema_whitening_food_not_nullified, claim_yd_102_1_rema_improvement_use_not_nullified).
+supports_claim(rule_yd_102_1_rema_fixing_pot_not_nullified, claim_yd_102_1_rema_improvement_use_not_nullified).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_102_1_same_kind_not_nullified).
+holds_in(mechaber, mechaber, claim_yd_102_1_doubtful_yom_tov_egg_forbidden).
+holds_in(mechaber, mechaber, claim_yd_102_1_unlike_kind_nullified_in_sixty).
+holds_in(rema, rema, claim_yd_102_1_rema_improvement_use_not_nullified).
+
+condition(claim_yd_102_1_same_kind_not_nullified, davar_sheyesh_lo_matirin).
+condition(claim_yd_102_1_same_kind_not_nullified, egg_born_on_yom_tov).
+condition(claim_yd_102_1_same_kind_not_nullified, same_kind_mixture).
+condition(claim_yd_102_1_same_kind_not_nullified, whole_item).
+condition(claim_yd_102_1_same_kind_not_nullified, broken_item).
+condition(claim_yd_102_1_same_kind_not_nullified, mixed_with_thousand_heter).
+condition(claim_yd_102_1_doubtful_yom_tov_egg_forbidden, doubtful_born_on_yom_tov).
+condition(claim_yd_102_1_doubtful_yom_tov_egg_forbidden, same_kind_mixture).
+condition(claim_yd_102_1_unlike_kind_nullified_in_sixty, davar_sheyesh_lo_matirin).
+condition(claim_yd_102_1_unlike_kind_nullified_in_sixty, unlike_kind_mixture).
+condition(claim_yd_102_1_unlike_kind_nullified_in_sixty, has_sixty_against_issur).
+condition(claim_yd_102_1_rema_improvement_use_not_nullified, used_to_whiten_food).
+condition(claim_yd_102_1_rema_improvement_use_not_nullified, used_to_fix_pot).
+
+exception_to(claim_yd_102_1_unlike_kind_nullified_in_sixty, claim_yd_102_1_same_kind_not_nullified).
+exception_to(claim_yd_102_1_rema_improvement_use_not_nullified, claim_yd_102_1_unlike_kind_nullified_in_sixty).
+
+normative_outcome(mechaber, Case, davar_sheyesh_lo_matirin_not_nullified_even_thousand, claim_yd_102_1_same_kind_not_nullified) :-
+  legal_category(Case, davar_sheyesh_lo_matirin),
+  legal_category(Case, same_kind_mixture),
+  legal_category(Case, whole_item),
+  legal_category(Case, mixed_with_thousand_heter).
+
+normative_outcome(mechaber, Case, davar_sheyesh_lo_matirin_not_nullified_even_thousand, claim_yd_102_1_same_kind_not_nullified) :-
+  legal_category(Case, davar_sheyesh_lo_matirin),
+  legal_category(Case, same_kind_mixture),
+  legal_category(Case, broken_item),
+  legal_category(Case, mixed_with_thousand_heter).
+
+normative_outcome(mechaber, Case, doubtful_yom_tov_egg_mixture_forbidden, claim_yd_102_1_doubtful_yom_tov_egg_forbidden) :-
+  legal_category(Case, doubtful_born_on_yom_tov),
+  legal_category(Case, same_kind_mixture).
+
+normative_outcome(mechaber, Case, unlike_kind_nullified_with_sixty, claim_yd_102_1_unlike_kind_nullified_in_sixty) :-
+  legal_category(Case, davar_sheyesh_lo_matirin),
+  legal_category(Case, unlike_kind_mixture),
+  legal_category(Case, has_sixty_against_issur).
+
+normative_outcome(rema, Case, improvement_use_not_nullified, claim_yd_102_1_rema_improvement_use_not_nullified) :-
+  legal_category(Case, used_to_whiten_food).
+
+normative_outcome(rema, Case, improvement_use_not_nullified, claim_yd_102_1_rema_improvement_use_not_nullified) :-
+  legal_category(Case, used_to_fix_pot).
