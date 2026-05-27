@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_2.
+
+item(case_daily_hot_pour_great_loss).
+legal_category(case_daily_hot_pour_great_loss, mouse).
+legal_category(case_daily_hot_pour_great_loss, fat).
+legal_category(case_daily_hot_pour_great_loss, daily_hot_fat_poured_into_pot).
+legal_category(case_daily_hot_pour_great_loss, doubt_mouse_present_during_hot_pour).
+legal_category(case_daily_hot_pour_great_loss, has_sixty_against_mouse).
+legal_category(case_daily_hot_pour_great_loss, place_of_great_loss).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(rema, case_daily_hot_pour_great_loss, fat_permitted_without_sixty_because_mouse_spoils, claim_yd_104_2_rema_mouse_spoils_fat_no_sixty).
+expected_normative(rema, case_daily_hot_pour_great_loss, all_fat_forbidden_even_with_sixty_due_hot_pour_doubt, claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty).
+expected_normative(rema, case_daily_hot_pour_great_loss, may_rely_on_lenient_fat_opinion_in_great_loss, claim_yd_104_2_great_loss_lenient_fat_opinions).
+expected_conflict(claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty, claim_yd_104_2_great_loss_lenient_fat_opinions, great_loss_leniency_limits_strict_fat_opinion).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

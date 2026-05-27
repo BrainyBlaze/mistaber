@@ -1,0 +1,72 @@
+slice_id: smicha86_u07_s104_seif_2
+generated_at: '2026-05-27T14:21:40Z'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_2/positive.xlog
+    purpose: "Baseline liquid spoilage, Rema fat spoilage, strict hot-pour fat prohibition, hard-fat place removal, synagogue-lighting restriction, and great-loss leniency fire for source-matching cases."
+    source_claims:
+      - claim_yd_104_2_mouse_spoils_wine_oil_other_liquids
+      - claim_yd_104_2_rema_mouse_spoils_fat_no_sixty
+      - claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty
+      - claim_yd_104_2_hard_fat_known_no_hot_pour_remove_place
+      - claim_yd_104_2_repulsive_fat_not_for_synagogue_lighting
+      - claim_yd_104_2_great_loss_lenient_fat_opinions
+    expected_outputs:
+      - "mechaber case_mouse_in_wine mouse_taste_certainly_spoils_wine_oil_other_liquid"
+      - "mechaber case_mouse_in_wine liquid_permitted_without_sixty_against_mouse_discharge"
+      - "rema case_mouse_in_fat fat_permitted_without_sixty_because_mouse_spoils"
+      - "rema case_daily_hot_pour_doubt fat_permitted_without_sixty_because_mouse_spoils"
+      - "rema case_daily_hot_pour_doubt all_fat_forbidden_even_with_sixty_due_hot_pour_doubt"
+      - "rema case_hard_fat_known_no_hot_pour fat_permitted_without_sixty_because_mouse_spoils"
+      - "rema case_hard_fat_known_no_hot_pour remove_surrounding_place_suffices_for_hard_fat"
+      - "rema case_repulsive_fat_synagogue_lighting synagogue_lighting_forbidden_due_repulsive_fat"
+      - "rema case_great_loss_fat may_rely_on_lenient_fat_opinion_in_great_loss"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_2/negative.xlog
+    purpose: "Only the broad Rema fat-spoilage outcome fires for fat cases that omit the stricter hot-pour doubt or hard-fat conditions; no baseline liquid, strict prohibition, hard-fat removal, or synagogue-lighting outcome fires."
+    source_claims:
+      - claim_yd_104_2_mouse_spoils_wine_oil_other_liquids
+      - claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty
+      - claim_yd_104_2_hard_fat_known_no_hot_pour_remove_place
+      - claim_yd_104_2_repulsive_fat_not_for_synagogue_lighting
+    expected_outputs:
+      - "rema case_fat_hot_pour_without_doubt fat_permitted_without_sixty_because_mouse_spoils"
+      - "rema case_soft_fat_known_no_hot_pour fat_permitted_without_sixty_because_mouse_spoils"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_2/boundary.xlog
+    purpose: "Separates ordinary fat spoilage from the hot-pour-doubt stringency, hard-fat removal from soft-fat uncertainty, and food permission from synagogue-lighting use."
+    source_claims:
+      - claim_yd_104_2_rema_mouse_spoils_fat_no_sixty
+      - claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty
+      - claim_yd_104_2_hard_fat_known_no_hot_pour_remove_place
+      - claim_yd_104_2_repulsive_fat_not_for_synagogue_lighting
+    expected_outputs:
+      - "rema case_mouse_in_fat fat_permitted_without_sixty_because_mouse_spoils"
+      - "rema case_daily_hot_pour_doubt all_fat_forbidden_even_with_sixty_due_hot_pour_doubt"
+      - "rema case_hard_fat_known_no_hot_pour remove_surrounding_place_suffices_for_hard_fat"
+      - "rema case_repulsive_fat_synagogue_lighting synagogue_lighting_forbidden_due_repulsive_fat"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_2/conflict.xlog
+    purpose: "Records the strict hot-pour fat opinion and the great-loss leniency as a source-level tension."
+    source_claims:
+      - claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty
+      - claim_yd_104_2_great_loss_lenient_fat_opinions
+    expected_outputs:
+      - "rema case_daily_hot_pour_great_loss all_fat_forbidden_even_with_sixty_due_hot_pour_doubt"
+      - "rema case_daily_hot_pour_great_loss may_rely_on_lenient_fat_opinion_in_great_loss"
+      - "conflict claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty claim_yd_104_2_great_loss_lenient_fat_opinions great_loss_leniency_limits_strict_fat_opinion"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_104/seif_2/provenance.xlog
+    purpose: "Claims and support facts trace to the Sefaria-backed YD 104:2 source reference."
+    source_claims:
+      - claim_yd_104_2_mouse_spoils_wine_oil_other_liquids
+      - claim_yd_104_2_rema_mouse_spoils_fat_no_sixty
+      - claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty
+      - claim_yd_104_2_hard_fat_known_no_hot_pour_remove_place
+      - claim_yd_104_2_repulsive_fat_not_for_synagogue_lighting
+      - claim_yd_104_2_great_loss_lenient_fat_opinions
+    expected_outputs:
+      - "source_ref ref_yd_104_2"
+      - "all source_claim/supports_claim facts"
+      - "one great-loss conflict fact"

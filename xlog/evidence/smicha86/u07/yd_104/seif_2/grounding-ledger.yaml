@@ -1,0 +1,158 @@
+slice_id: smicha86_u07_s104_seif_2
+generated_at: '2026-05-27T14:21:40Z'
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, extracted legal claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_2.xlog
+      - xlog/scenarios/smicha86/u07/yd_104/seif_2/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_104_1, \"Shulchan Arukh, Yoreh De'ah 104:1\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_1.xlog
+        score: 0.99
+        reason: "Same siman source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u07/yd_104/seif_1/explain/provenance.json
+        score: 0.97
+        reason: "Same source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: authority_context
+    intent: "Represent Mechaber baseline rules, Rema glosses, strict opinions, and loss leniency as ordinary authority worlds."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_2.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    top_k_atoms:
+      - atom: "holds_in(rema, rema, claim_yd_104_1_rema_sheretz_only_unfilterable_concern)."
+        file: xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_1.xlog
+        score: 0.98
+        reason: "Same Rema-world claim support shape."
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u07/yd_104/seif_1/explain/conflict.json
+        score: 0.96
+        reason: "Same authority-to-claim support neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: fat_liquid_conditions_and_outcomes
+    intent: "Represent mouse taste spoilage, no-sixty permission, fat stringency, hard-fat place removal, synagogue lighting restriction, great-loss leniency, and strict-versus-lenient tension."
+    proposed_name: "case_condition/permitted/forbidden/taste_status/loss_leniency"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - conflict
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_2.xlog
+      - xlog/scenarios/smicha86/u07/yd_104/seif_2/positive.xlog
+      - xlog/scenarios/smicha86/u07/yd_104/seif_2/negative.xlog
+      - xlog/scenarios/smicha86/u07/yd_104/seif_2/boundary.xlog
+      - xlog/scenarios/smicha86/u07/yd_104/seif_2/conflict.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.96
+        reason: "Catalog predicate for legal outcome and status conclusions."
+      - name: legal_category
+        arity: 2
+        score: 0.95
+        reason: "Catalog predicate for case conditions as category atoms."
+      - name: condition
+        arity: 2
+        score: 0.94
+        reason: "Catalog predicate for source-claim condition atoms."
+      - name: conflict
+        arity: 3
+        score: 0.93
+        reason: "Catalog predicate for recording strict-opinion versus loss-leniency tension."
+    top_k_atoms:
+      - atom: "legal_category(Case, has_sixty_against_mouse)."
+        file: xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_1.xlog
+        score: 0.96
+        reason: "Same mouse-and-sixty condition style."
+      - atom: "legal_category(Case, place_of_loss)."
+        file: xlog/programs/corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_7.xlog
+        score: 0.92
+        reason: "Same loss-boundary category style."
+      - atom: "normative_outcome(rema, Case, food_permitted_for_other_issurim_in_loss_after_twenty_four_hours, claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours)."
+        file: xlog/programs/corpus/yoreh_deah/siman_103/smicha86_u06_s103_seif_7.xlog
+        score: 0.91
+        reason: "Same Rema great-loss leniency outcome shape."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u07/yd_104/seif_1/explain/positive.json
+        score: 0.94
+        reason: "Same mouse taste and permission rule neighborhood."
+    rejected_aliases:
+      - alias: permitted
+        reason: "Permission is represented as a normative_outcome outcome symbol, not as a new public predicate."
+      - alias: forbidden
+        reason: "Prohibition is represented as a normative_outcome outcome symbol, not as a new public predicate."
+      - alias: taste_status
+        reason: "Taste status is represented as a normative_outcome outcome symbol, not as a new public predicate."
+    review_required: false
+    review_note: ""
+
+new_public_predicates: []
+review_required: false
+review_notes: []

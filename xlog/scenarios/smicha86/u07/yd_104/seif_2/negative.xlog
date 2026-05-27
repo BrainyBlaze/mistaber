@@ -1,0 +1,46 @@
+use corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_2.
+
+item(case_liquid_without_mouse).
+legal_category(case_liquid_without_mouse, wine_oil_or_other_liquid).
+
+item(case_mouse_without_target_medium).
+legal_category(case_mouse_without_target_medium, mouse).
+
+item(case_fat_hot_pour_without_doubt).
+legal_category(case_fat_hot_pour_without_doubt, mouse).
+legal_category(case_fat_hot_pour_without_doubt, fat).
+legal_category(case_fat_hot_pour_without_doubt, daily_hot_fat_poured_into_pot).
+legal_category(case_fat_hot_pour_without_doubt, has_sixty_against_mouse).
+
+item(case_soft_fat_known_no_hot_pour).
+legal_category(case_soft_fat_known_no_hot_pour, mouse).
+legal_category(case_soft_fat_known_no_hot_pour, fat).
+legal_category(case_soft_fat_known_no_hot_pour, known_mouse_absent_during_hot_pour).
+
+item(case_repulsive_fat_food_use).
+legal_category(case_repulsive_fat_food_use, fat).
+legal_category(case_repulsive_fat_food_use, repulsive_to_eat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_fat_hot_pour_without_doubt, fat_permitted_without_sixty_because_mouse_spoils, claim_yd_104_2_rema_mouse_spoils_fat_no_sixty).
+expected_normative(rema, case_soft_fat_known_no_hot_pour, fat_permitted_without_sixty_because_mouse_spoils, claim_yd_104_2_rema_mouse_spoils_fat_no_sixty).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
