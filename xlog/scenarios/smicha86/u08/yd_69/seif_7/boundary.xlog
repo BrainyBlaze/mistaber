@@ -1,0 +1,57 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_7.
+
+item(case_two_rinses_without_preclean).
+legal_category(case_two_rinses_without_preclean, meat).
+legal_category(case_two_rinses_without_preclean, after_salting).
+legal_category(case_two_rinses_without_preclean, final_rinsing_process).
+legal_category(case_two_rinses_without_preclean, two_final_rinses).
+legal_category(case_two_rinses_without_preclean, vessel_rinsed_between_rinses).
+
+item(case_preclean_two_rinses).
+legal_category(case_preclean_two_rinses, meat).
+legal_category(case_preclean_two_rinses, after_salting).
+legal_category(case_preclean_two_rinses, final_rinsing_process).
+legal_category(case_preclean_two_rinses, salt_removed_before_vessel).
+legal_category(case_preclean_two_rinses, two_final_rinses).
+
+item(case_water_first_three_rinses).
+legal_category(case_water_first_three_rinses, meat).
+legal_category(case_water_first_three_rinses, after_salting).
+legal_category(case_water_first_three_rinses, final_rinsing_process).
+legal_category(case_water_first_three_rinses, water_placed_before_meat).
+legal_category(case_water_first_three_rinses, three_final_rinses).
+legal_category(case_water_first_three_rinses, lechatchila).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred unexpected_three_rinse_equivalence(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_two_rinses_without_preclean, two_final_rinses_with_vessel_rinse_between_required, claim_yd_69_7_two_rinses_and_vessel_between).
+expected_normative(rema, case_preclean_two_rinses, preclean_plus_two_rinses_counts_as_three_rinses, claim_yd_69_7_rema_preclean_two_rinses_counts_three).
+expected_normative(rema, case_water_first_three_rinses, three_rinse_custom_required_lechatchila, claim_yd_69_7_rema_three_rinse_custom).
+expected_normative(rema, case_water_first_three_rinses, water_first_three_rinses_custom_path, claim_yd_69_7_rema_water_first_three_rinses).
+expected_normative(rema, case_water_first_three_rinses, abundant_first_water_recommended, claim_yd_69_7_rema_abundant_first_water).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+unexpected_three_rinse_equivalence(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim),
+  Item = case_two_rinses_without_preclean,
+  Claim = claim_yd_69_7_rema_preclean_two_rinses_counts_three.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- unexpected_three_rinse_equivalence(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

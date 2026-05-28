@@ -1,0 +1,23 @@
+slice_id: smicha86_u08_s69_seif_7
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_7/positive.xlog
+    purpose: "Post-salting rinse cases produce salt-removal, two-rinse, three-rinse custom, abundant first-water, and fruit-juice medium outcomes."
+    expected_rows: 10
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_7/negative.xlog
+    purpose: "Cases missing meat, post-salting, or final-rinsing context do not trigger the slice."
+    expected_rows: 0
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_7/boundary.xlog
+    purpose: "Separates unsupported two-rinse-only custom fulfillment from preclean-plus-two-rinse and water-first-three-rinse paths."
+    expected_rows: 5
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_7/conflict.xlog
+    purpose: "Records the equivalence boundary between the three-rinse custom and the preclean-plus-two-rinse path."
+    expected_rows: review_only
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_7/provenance.xlog
+    purpose: "Source reference, claims, supports, conditions, exception, and conflict boundary are queryable."
+    expected_rows: review_only

@@ -1,0 +1,65 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_7.
+
+item(case_post_salting_rinse).
+legal_category(case_post_salting_rinse, meat).
+legal_category(case_post_salting_rinse, after_salting).
+legal_category(case_post_salting_rinse, final_rinsing_process).
+legal_category(case_post_salting_rinse, salt_surface_pending).
+legal_category(case_post_salting_rinse, two_final_rinses).
+legal_category(case_post_salting_rinse, vessel_rinsed_between_rinses).
+
+item(case_preclean_two_rinses).
+legal_category(case_preclean_two_rinses, meat).
+legal_category(case_preclean_two_rinses, after_salting).
+legal_category(case_preclean_two_rinses, final_rinsing_process).
+legal_category(case_preclean_two_rinses, salt_removed_before_vessel).
+legal_category(case_preclean_two_rinses, two_final_rinses).
+
+item(case_water_first_three_rinses).
+legal_category(case_water_first_three_rinses, meat).
+legal_category(case_water_first_three_rinses, after_salting).
+legal_category(case_water_first_three_rinses, final_rinsing_process).
+legal_category(case_water_first_three_rinses, water_placed_before_meat).
+legal_category(case_water_first_three_rinses, three_final_rinses).
+legal_category(case_water_first_three_rinses, lechatchila).
+
+item(case_fruit_juice_rinse).
+legal_category(case_fruit_juice_rinse, meat).
+legal_category(case_fruit_juice_rinse, after_salting).
+legal_category(case_fruit_juice_rinse, final_rinsing_process).
+legal_category(case_fruit_juice_rinse, salt_surface_pending).
+legal_category(case_fruit_juice_rinse, two_final_rinses).
+legal_category(case_fruit_juice_rinse, vessel_rinsed_between_rinses).
+legal_category(case_fruit_juice_rinse, fruit_juice_rinse_liquid).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_post_salting_rinse, remove_surface_salt_before_rinsing_vessel_required, claim_yd_69_7_remove_salt_before_rinsing_vessel).
+expected_normative(mechaber, case_post_salting_rinse, two_final_rinses_with_vessel_rinse_between_required, claim_yd_69_7_two_rinses_and_vessel_between).
+expected_normative(rema, case_preclean_two_rinses, preclean_plus_two_rinses_counts_as_three_rinses, claim_yd_69_7_rema_preclean_two_rinses_counts_three).
+expected_normative(rema, case_water_first_three_rinses, three_rinse_custom_required_lechatchila, claim_yd_69_7_rema_three_rinse_custom).
+expected_normative(rema, case_water_first_three_rinses, water_first_three_rinses_custom_path, claim_yd_69_7_rema_water_first_three_rinses).
+expected_normative(rema, case_water_first_three_rinses, abundant_first_water_recommended, claim_yd_69_7_rema_abundant_first_water).
+expected_normative(mechaber, case_fruit_juice_rinse, remove_surface_salt_before_rinsing_vessel_required, claim_yd_69_7_remove_salt_before_rinsing_vessel).
+expected_normative(mechaber, case_fruit_juice_rinse, two_final_rinses_with_vessel_rinse_between_required, claim_yd_69_7_two_rinses_and_vessel_between).
+expected_normative(rema, case_fruit_juice_rinse, fruit_juice_rinse_permitted, claim_yd_69_7_rema_fruit_juice_rinse_permitted).
+expected_normative(rema, case_fruit_juice_rinse, water_not_required_for_rinsing, claim_yd_69_7_rema_fruit_juice_rinse_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

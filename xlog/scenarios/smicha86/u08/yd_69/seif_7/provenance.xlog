@@ -1,0 +1,95 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_7.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_claim(claim_yd_69_7_remove_salt_before_rinsing_vessel).
+expected_claim(claim_yd_69_7_two_rinses_and_vessel_between).
+expected_claim(claim_yd_69_7_rema_three_rinse_custom).
+expected_claim(claim_yd_69_7_rema_preclean_two_rinses_counts_three).
+expected_claim(claim_yd_69_7_rema_water_first_three_rinses).
+expected_claim(claim_yd_69_7_rema_abundant_first_water).
+expected_claim(claim_yd_69_7_rema_fruit_juice_rinse_permitted).
+
+expected_support(rule_yd_69_7_remove_salt_before_rinsing_vessel, claim_yd_69_7_remove_salt_before_rinsing_vessel).
+expected_support(rule_yd_69_7_two_rinses_and_vessel_between, claim_yd_69_7_two_rinses_and_vessel_between).
+expected_support(rule_yd_69_7_rema_three_rinse_custom, claim_yd_69_7_rema_three_rinse_custom).
+expected_support(rule_yd_69_7_rema_preclean_two_rinses_counts_three, claim_yd_69_7_rema_preclean_two_rinses_counts_three).
+expected_support(rule_yd_69_7_rema_water_first_three_rinses, claim_yd_69_7_rema_water_first_three_rinses).
+expected_support(rule_yd_69_7_rema_abundant_first_water, claim_yd_69_7_rema_abundant_first_water).
+expected_support(rule_yd_69_7_rema_fruit_juice_rinse_permitted, claim_yd_69_7_rema_fruit_juice_rinse_permitted).
+expected_support(rule_yd_69_7_rema_water_not_required, claim_yd_69_7_rema_fruit_juice_rinse_permitted).
+
+expected_exception(claim_yd_69_7_rema_preclean_two_rinses_counts_three, claim_yd_69_7_rema_three_rinse_custom).
+expected_conflict(claim_yd_69_7_rema_three_rinse_custom, claim_yd_69_7_rema_preclean_two_rinses_counts_three, preclean_two_rinses_equivalent_to_three_boundary).
+
+expected_condition(claim_yd_69_7_remove_salt_before_rinsing_vessel, salt_removed_before_vessel).
+expected_condition(claim_yd_69_7_two_rinses_and_vessel_between, two_final_rinses).
+expected_condition(claim_yd_69_7_two_rinses_and_vessel_between, vessel_rinsed_between_rinses).
+expected_condition(claim_yd_69_7_rema_three_rinse_custom, three_final_rinses).
+expected_condition(claim_yd_69_7_rema_preclean_two_rinses_counts_three, salt_removed_before_vessel).
+expected_condition(claim_yd_69_7_rema_preclean_two_rinses_counts_three, two_final_rinses).
+expected_condition(claim_yd_69_7_rema_water_first_three_rinses, water_placed_before_meat).
+expected_condition(claim_yd_69_7_rema_abundant_first_water, abundant_first_rinse_water).
+expected_condition(claim_yd_69_7_rema_fruit_juice_rinse_permitted, fruit_juice_rinse_liquid).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_7, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(ref_yd_69_7, Display).
+?- source_claim(Claim, ref_yd_69_7, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
+?- condition(Claim, Condition).

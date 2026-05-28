@@ -1,0 +1,151 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_69_7, "Shulchan Arukh, Yoreh De'ah 69:7").
+
+source_claim(claim_yd_69_7_remove_salt_before_rinsing_vessel, ref_yd_69_7, "Before placing salted meat in the rinsing vessel, the salt on it is shaken off or the meat is rinsed.").
+source_claim(claim_yd_69_7_two_rinses_and_vessel_between, ref_yd_69_7, "After the salt is removed, the meat is rinsed twice and the vessel is rinsed between rinses.").
+source_claim(claim_yd_69_7_rema_three_rinse_custom, ref_yd_69_7, "Rema records the initial custom to rinse salted meat three times.").
+source_claim(claim_yd_69_7_rema_preclean_two_rinses_counts_three, ref_yd_69_7, "Rema treats pre-rinsing or shaking off salt followed by two rinses as equivalent to three rinses.").
+source_claim(claim_yd_69_7_rema_water_first_three_rinses, ref_yd_69_7, "Rema records the custom path of placing water in the vessel before the meat and then rinsing three times.").
+source_claim(claim_yd_69_7_rema_abundant_first_water, ref_yd_69_7, "Rema says the first rinse should ideally use abundant water to weaken the salt potency in the brine.").
+source_claim(claim_yd_69_7_rema_fruit_juice_rinse_permitted, ref_yd_69_7, "Rema permits rinsing salted meat in fruit juice; water is not specifically required.").
+
+supports_claim(rule_yd_69_7_remove_salt_before_rinsing_vessel, claim_yd_69_7_remove_salt_before_rinsing_vessel).
+supports_claim(rule_yd_69_7_two_rinses_and_vessel_between, claim_yd_69_7_two_rinses_and_vessel_between).
+supports_claim(rule_yd_69_7_rema_three_rinse_custom, claim_yd_69_7_rema_three_rinse_custom).
+supports_claim(rule_yd_69_7_rema_preclean_two_rinses_counts_three, claim_yd_69_7_rema_preclean_two_rinses_counts_three).
+supports_claim(rule_yd_69_7_rema_water_first_three_rinses, claim_yd_69_7_rema_water_first_three_rinses).
+supports_claim(rule_yd_69_7_rema_abundant_first_water, claim_yd_69_7_rema_abundant_first_water).
+supports_claim(rule_yd_69_7_rema_fruit_juice_rinse_permitted, claim_yd_69_7_rema_fruit_juice_rinse_permitted).
+supports_claim(rule_yd_69_7_rema_water_not_required, claim_yd_69_7_rema_fruit_juice_rinse_permitted).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_69_7_remove_salt_before_rinsing_vessel).
+holds_in(mechaber, mechaber, claim_yd_69_7_two_rinses_and_vessel_between).
+holds_in(rema, rema, claim_yd_69_7_rema_three_rinse_custom).
+holds_in(rema, rema, claim_yd_69_7_rema_preclean_two_rinses_counts_three).
+holds_in(rema, rema, claim_yd_69_7_rema_water_first_three_rinses).
+holds_in(rema, rema, claim_yd_69_7_rema_abundant_first_water).
+holds_in(rema, rema, claim_yd_69_7_rema_fruit_juice_rinse_permitted).
+
+condition(claim_yd_69_7_remove_salt_before_rinsing_vessel, meat).
+condition(claim_yd_69_7_remove_salt_before_rinsing_vessel, after_salting).
+condition(claim_yd_69_7_remove_salt_before_rinsing_vessel, final_rinsing_process).
+condition(claim_yd_69_7_remove_salt_before_rinsing_vessel, salt_surface_pending).
+condition(claim_yd_69_7_remove_salt_before_rinsing_vessel, salt_removed_before_vessel).
+condition(claim_yd_69_7_two_rinses_and_vessel_between, meat).
+condition(claim_yd_69_7_two_rinses_and_vessel_between, after_salting).
+condition(claim_yd_69_7_two_rinses_and_vessel_between, final_rinsing_process).
+condition(claim_yd_69_7_two_rinses_and_vessel_between, two_final_rinses).
+condition(claim_yd_69_7_two_rinses_and_vessel_between, vessel_rinsed_between_rinses).
+condition(claim_yd_69_7_rema_three_rinse_custom, meat).
+condition(claim_yd_69_7_rema_three_rinse_custom, after_salting).
+condition(claim_yd_69_7_rema_three_rinse_custom, final_rinsing_process).
+condition(claim_yd_69_7_rema_three_rinse_custom, three_final_rinses).
+condition(claim_yd_69_7_rema_three_rinse_custom, lechatchila).
+condition(claim_yd_69_7_rema_preclean_two_rinses_counts_three, meat).
+condition(claim_yd_69_7_rema_preclean_two_rinses_counts_three, after_salting).
+condition(claim_yd_69_7_rema_preclean_two_rinses_counts_three, final_rinsing_process).
+condition(claim_yd_69_7_rema_preclean_two_rinses_counts_three, salt_removed_before_vessel).
+condition(claim_yd_69_7_rema_preclean_two_rinses_counts_three, two_final_rinses).
+condition(claim_yd_69_7_rema_water_first_three_rinses, meat).
+condition(claim_yd_69_7_rema_water_first_three_rinses, after_salting).
+condition(claim_yd_69_7_rema_water_first_three_rinses, final_rinsing_process).
+condition(claim_yd_69_7_rema_water_first_three_rinses, water_placed_before_meat).
+condition(claim_yd_69_7_rema_water_first_three_rinses, three_final_rinses).
+condition(claim_yd_69_7_rema_abundant_first_water, meat).
+condition(claim_yd_69_7_rema_abundant_first_water, after_salting).
+condition(claim_yd_69_7_rema_abundant_first_water, final_rinsing_process).
+condition(claim_yd_69_7_rema_abundant_first_water, abundant_first_rinse_water).
+condition(claim_yd_69_7_rema_abundant_first_water, brine_salt_potency).
+condition(claim_yd_69_7_rema_fruit_juice_rinse_permitted, meat).
+condition(claim_yd_69_7_rema_fruit_juice_rinse_permitted, after_salting).
+condition(claim_yd_69_7_rema_fruit_juice_rinse_permitted, final_rinsing_process).
+condition(claim_yd_69_7_rema_fruit_juice_rinse_permitted, fruit_juice_rinse_liquid).
+
+exception_to(claim_yd_69_7_rema_preclean_two_rinses_counts_three, claim_yd_69_7_rema_three_rinse_custom).
+conflict(claim_yd_69_7_rema_three_rinse_custom, claim_yd_69_7_rema_preclean_two_rinses_counts_three, preclean_two_rinses_equivalent_to_three_boundary).
+
+normative_outcome(mechaber, Case, remove_surface_salt_before_rinsing_vessel_required, claim_yd_69_7_remove_salt_before_rinsing_vessel) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, salt_surface_pending).
+
+normative_outcome(mechaber, Case, two_final_rinses_with_vessel_rinse_between_required, claim_yd_69_7_two_rinses_and_vessel_between) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, two_final_rinses),
+  legal_category(Case, vessel_rinsed_between_rinses).
+
+normative_outcome(rema, Case, three_rinse_custom_required_lechatchila, claim_yd_69_7_rema_three_rinse_custom) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, three_final_rinses),
+  legal_category(Case, lechatchila).
+
+normative_outcome(rema, Case, preclean_plus_two_rinses_counts_as_three_rinses, claim_yd_69_7_rema_preclean_two_rinses_counts_three) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, salt_removed_before_vessel),
+  legal_category(Case, two_final_rinses).
+
+normative_outcome(rema, Case, water_first_three_rinses_custom_path, claim_yd_69_7_rema_water_first_three_rinses) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, water_placed_before_meat),
+  legal_category(Case, three_final_rinses).
+
+normative_outcome(rema, Case, abundant_first_water_recommended, claim_yd_69_7_rema_abundant_first_water) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, water_placed_before_meat),
+  legal_category(Case, three_final_rinses),
+  legal_category(Case, lechatchila).
+
+normative_outcome(rema, Case, fruit_juice_rinse_permitted, claim_yd_69_7_rema_fruit_juice_rinse_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, fruit_juice_rinse_liquid).
+
+normative_outcome(rema, Case, water_not_required_for_rinsing, claim_yd_69_7_rema_fruit_juice_rinse_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, fruit_juice_rinse_liquid).
