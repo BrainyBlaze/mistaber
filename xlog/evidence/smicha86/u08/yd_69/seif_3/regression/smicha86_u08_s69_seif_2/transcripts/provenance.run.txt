@@ -1,0 +1,95 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++----------------------------------+
+| c1                               |
++----------------------------------+
+| Shulchan Arukh, Yoreh De'ah 69:2 |
++----------------------------------+
+__xlog_query_1
++--------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------+
+| c0                                                                       | c2                                                                                                   |
++--------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------+
+| claim_yd_69_2_salted_unwashed_requires_wash_and_resalt                   | If meat was salted without prior washing, wash it and salt it a second time.                         |
+| claim_yd_69_2_some_forbid_salted_unwashed                                | There are some who forbid meat salted without prior washing.                                         |
+| claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting             | Rema records the custom to forbid salted-unwashed meat even after weak salting or too-short salting. |
+| claim_yd_69_2_great_loss_permits_salted_unwashed                         | In a case of great loss, the salted-unwashed meat may be permitted.                                  |
+| claim_yd_69_2_slight_prior_rinse_permits_bedieved                        | If the meat was slightly rinsed before salting, it is permitted after the fact.                      |
+| claim_yd_69_2_sixty_against_surface_blood_permits                        | The same permission applies when the piece has sixty against the blood on it.                        |
+| claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted         | If an unwashed piece was salted with other pieces, the other pieces are permitted.                   |
+| claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden | If an unwashed piece was salted with other pieces, that unwashed piece is forbidden.                 |
++--------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++----------------------------------------------------------+--------------------------------------------------------------------------+
+| c0                                                       | c1                                                                       |
++----------------------------------------------------------+--------------------------------------------------------------------------+
+| rule_yd_69_2_salted_unwashed_requires_wash_and_resalt    | claim_yd_69_2_salted_unwashed_requires_wash_and_resalt                   |
+| rule_yd_69_2_some_forbid_salted_unwashed                 | claim_yd_69_2_some_forbid_salted_unwashed                                |
+| rule_yd_69_2_rema_custom_forbids_regular_salted_unwashed | claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting             |
+| rule_yd_69_2_rema_custom_forbids_weak_salting            | claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting             |
+| rule_yd_69_2_rema_custom_forbids_short_salting           | claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting             |
+| rule_yd_69_2_great_loss_permits_salted_unwashed          | claim_yd_69_2_great_loss_permits_salted_unwashed                         |
+| rule_yd_69_2_slight_prior_rinse_permits_bedieved         | claim_yd_69_2_slight_prior_rinse_permits_bedieved                        |
+| rule_yd_69_2_sixty_against_surface_blood_permits         | claim_yd_69_2_sixty_against_surface_blood_permits                        |
+| rule_yd_69_2_other_pieces_permitted                      | claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted         |
+| rule_yd_69_2_unwashed_piece_forbidden                    | claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden |
++----------------------------------------------------------+--------------------------------------------------------------------------+
+__xlog_query_3
++------------------------------------------------------------------+--------------------------------------------------------------------------+
+| c0                                                               | c1                                                                       |
++------------------------------------------------------------------+--------------------------------------------------------------------------+
+| claim_yd_69_2_great_loss_permits_salted_unwashed                 | claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting             |
+| claim_yd_69_2_slight_prior_rinse_permits_bedieved                | claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting             |
+| claim_yd_69_2_sixty_against_surface_blood_permits                | claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting             |
+| claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted | claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden |
++------------------------------------------------------------------+--------------------------------------------------------------------------+
+__xlog_query_4
++--------------------------------------------------------------+---------------------------------------------------+-----------------------------------------+
+| c0                                                           | c1                                                | c2                                      |
++--------------------------------------------------------------+---------------------------------------------------+-----------------------------------------+
+| claim_yd_69_2_salted_unwashed_requires_wash_and_resalt       | claim_yd_69_2_some_forbid_salted_unwashed         | salted_unwashed_repairability_dispute   |
+| claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting | claim_yd_69_2_great_loss_permits_salted_unwashed  | great_loss_exception_to_custom          |
+| claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting | claim_yd_69_2_sixty_against_surface_blood_permits | sixty_against_blood_exception_to_custom |
++--------------------------------------------------------------+---------------------------------------------------+-----------------------------------------+
+__xlog_query_5
++--------------------------------------------------------------------------+---------------------------------+
+| c0                                                                       | c1                              |
++--------------------------------------------------------------------------+---------------------------------+
+| claim_yd_69_2_salted_unwashed_requires_wash_and_resalt                   | salted_without_prior_washing    |
+| claim_yd_69_2_salted_unwashed_requires_wash_and_resalt                   | meat                            |
+| claim_yd_69_2_salted_unwashed_requires_wash_and_resalt                   | repair_required_context         |
+| claim_yd_69_2_salted_unwashed_requires_wash_and_resalt                   | post_salt_repair_attempt        |
+| claim_yd_69_2_some_forbid_salted_unwashed                                | salted_without_prior_washing    |
+| claim_yd_69_2_some_forbid_salted_unwashed                                | meat                            |
+| claim_yd_69_2_some_forbid_salted_unwashed                                | strict_view_context             |
+| claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting             | salted_without_prior_washing    |
+| claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting             | weak_salting_like_roasting      |
+| claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting             | less_than_salting_duration      |
+| claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting             | meat                            |
+| claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting             | rema_custom_context             |
+| claim_yd_69_2_great_loss_permits_salted_unwashed                         | salted_without_prior_washing    |
+| claim_yd_69_2_great_loss_permits_salted_unwashed                         | significant_loss                |
+| claim_yd_69_2_great_loss_permits_salted_unwashed                         | meat                            |
+| claim_yd_69_2_slight_prior_rinse_permits_bedieved                        | salted_after_slight_prior_rinse |
+| claim_yd_69_2_slight_prior_rinse_permits_bedieved                        | meat                            |
+| claim_yd_69_2_slight_prior_rinse_permits_bedieved                        | bedieved_context                |
+| claim_yd_69_2_sixty_against_surface_blood_permits                        | salted_without_prior_washing    |
+| claim_yd_69_2_sixty_against_surface_blood_permits                        | has_sixty_against_surface_blood |
+| claim_yd_69_2_sixty_against_surface_blood_permits                        | meat                            |
+| claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted         | other_pieces_present            |
+| claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted         | unwashed_piece                  |
+| claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted         | meat                            |
+| claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted         | salted_with_other_pieces        |
+| claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted         | other_piece_identity            |
+| claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden | other_pieces_present            |
+| claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden | unwashed_piece                  |
+| claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden | meat                            |
+| claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden | salted_with_other_pieces        |
+| claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden | unwashed_piece_identity         |
++--------------------------------------------------------------------------+---------------------------------+
+
+[stderr]
+{"total_ms":2275,"strata":[{"stratum":0,"rules":129,"recursive":false,"iterations":1,"duration_ms":2174,"ops":[{"op":"project","calls":16,"duration_ms":0},{"op":"scan","calls":159,"duration_ms":14},{"op":"join","calls":30,"duration_ms":0},{"op":"union","calls":129,"duration_ms":2152},{"op":"filter","calls":46,"duration_ms":1}]},{"stratum":1,"rules":10,"recursive":false,"iterations":1,"duration_ms":101,"ops":[{"op":"union","calls":10,"duration_ms":0},{"op":"project","calls":10,"duration_ms":0},{"op":"join","calls":5,"duration_ms":0},{"op":"diff","calls":5,"duration_ms":98},{"op":"scan","calls":20,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":58}
+Symbols: 61 interned (4166 bytes)

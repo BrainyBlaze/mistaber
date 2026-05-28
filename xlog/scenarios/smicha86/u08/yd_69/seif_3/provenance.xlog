@@ -1,0 +1,83 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_3.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_claim(claim_yd_69_3_fine_flour_salt_not_used).
+expected_claim(claim_yd_69_3_overly_coarse_falling_salt_not_used).
+expected_claim(claim_yd_69_3_rema_fine_salt_permitted_when_no_other).
+
+expected_support(rule_yd_69_3_fine_flour_salt_not_used, claim_yd_69_3_fine_flour_salt_not_used).
+expected_support(rule_yd_69_3_overly_coarse_falling_salt_not_used, claim_yd_69_3_overly_coarse_falling_salt_not_used).
+expected_support(rule_yd_69_3_rema_fine_salt_permitted_when_no_other, claim_yd_69_3_rema_fine_salt_permitted_when_no_other).
+
+expected_exception(claim_yd_69_3_rema_fine_salt_permitted_when_no_other, claim_yd_69_3_fine_flour_salt_not_used).
+
+expected_conflict(claim_yd_69_3_fine_flour_salt_not_used, claim_yd_69_3_rema_fine_salt_permitted_when_no_other, fine_salt_no_other_exception_boundary).
+
+expected_condition(claim_yd_69_3_fine_flour_salt_not_used, salt_fine_as_flour).
+expected_condition(claim_yd_69_3_fine_flour_salt_not_used, other_salt_available).
+expected_condition(claim_yd_69_3_overly_coarse_falling_salt_not_used, salt_overly_coarse).
+expected_condition(claim_yd_69_3_overly_coarse_falling_salt_not_used, falls_off_meat).
+expected_condition(claim_yd_69_3_rema_fine_salt_permitted_when_no_other, no_other_salt_available).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_3, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(ref_yd_69_3, Display).
+?- source_claim(Claim, ref_yd_69_3, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
+?- condition(Claim, Condition).

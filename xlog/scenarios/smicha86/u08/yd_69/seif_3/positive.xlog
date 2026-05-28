@@ -1,0 +1,44 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_3.
+
+item(case_fine_salt_with_available_alternative).
+legal_category(case_fine_salt_with_available_alternative, meat).
+legal_category(case_fine_salt_with_available_alternative, salting_meat).
+legal_category(case_fine_salt_with_available_alternative, salt_fine_as_flour).
+legal_category(case_fine_salt_with_available_alternative, other_salt_available).
+
+item(case_overly_coarse_falling_salt).
+legal_category(case_overly_coarse_falling_salt, meat).
+legal_category(case_overly_coarse_falling_salt, salting_meat).
+legal_category(case_overly_coarse_falling_salt, salt_overly_coarse).
+legal_category(case_overly_coarse_falling_salt, falls_off_meat).
+
+item(case_fine_salt_no_other).
+legal_category(case_fine_salt_no_other, meat).
+legal_category(case_fine_salt_no_other, salting_meat).
+legal_category(case_fine_salt_no_other, salt_fine_as_flour).
+legal_category(case_fine_salt_no_other, no_other_salt_available).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_fine_salt_with_available_alternative, fine_flour_salt_not_used_for_salting, claim_yd_69_3_fine_flour_salt_not_used).
+expected_normative(mechaber, case_overly_coarse_falling_salt, coarse_falling_salt_not_used_for_salting, claim_yd_69_3_overly_coarse_falling_salt_not_used).
+expected_normative(rema, case_fine_salt_no_other, fine_flour_salt_permitted_when_no_other_salt, claim_yd_69_3_rema_fine_salt_permitted_when_no_other).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

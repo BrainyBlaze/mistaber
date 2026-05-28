@@ -1,0 +1,24 @@
+slice_id: smicha86_u08_s69_seif_3
+generated_at: '2026-05-28T01:27:18Z'
+machine_oracle: scenario-local XLOG constraints
+expected_outputs:
+  positive:
+    - "mechaber case_fine_salt_with_available_alternative fine_flour_salt_not_used_for_salting claim_yd_69_3_fine_flour_salt_not_used"
+    - "mechaber case_overly_coarse_falling_salt coarse_falling_salt_not_used_for_salting claim_yd_69_3_overly_coarse_falling_salt_not_used"
+    - "rema case_fine_salt_no_other fine_flour_salt_permitted_when_no_other_salt claim_yd_69_3_rema_fine_salt_permitted_when_no_other"
+  negative: []
+  boundary:
+    - "mechaber case_boundary_fine_salt_other_available fine_flour_salt_not_used_for_salting claim_yd_69_3_fine_flour_salt_not_used"
+    - "rema case_boundary_fine_salt_no_other fine_flour_salt_permitted_when_no_other_salt claim_yd_69_3_rema_fine_salt_permitted_when_no_other"
+    - "mechaber case_boundary_coarse_falling coarse_falling_salt_not_used_for_salting claim_yd_69_3_overly_coarse_falling_salt_not_used"
+  conflict:
+    - "claim_yd_69_3_fine_flour_salt_not_used claim_yd_69_3_rema_fine_salt_permitted_when_no_other fine_salt_no_other_exception_boundary"
+  provenance:
+    - "source_ref ref_yd_69_3"
+    - "all source_claim facts for claim_yd_69_3_*"
+    - "all supports_claim facts for rule_yd_69_3_*"
+    - "exception_to fact for Rema no-other-salt boundary"
+    - "condition facts for fine salt, coarse falling salt, salting meat, and salt availability"
+notes:
+  - "QA rows are for human review only; scenario constraints are the machine oracle."
+  - "No scenario checks file existence or lexical text presence."

@@ -1,0 +1,31 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_108/seif_2/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------+--------------------------+-----------------------------------------------------+--------------------------------------+
+| computed_0  | c0                       | computed_2                                          | computed_3                           |
++-------------+--------------------------+-----------------------------------------------------+--------------------------------------+
+| rema        | case_sealed_boundary     | sealed_oven_separate_pots_forbidden                 | claim_yd_108_2_sealed_oven_forbidden |
+| loss_custom | case_great_loss_boundary | great_loss_relies_on_lenient_view_for_separate_pots | claim_yd_108_2_great_loss_lenient    |
++-------------+--------------------------+-----------------------------------------------------+--------------------------------------+
+__xlog_query_1
++------------------------------------------------------------+--------------------------------------------------------------------+
+| c0                                                         | c1                                                                 |
++------------------------------------------------------------+--------------------------------------------------------------------+
+| claim_yd_108_2_sealed_oven_forbidden                       | claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered |
+| claim_yd_108_2_great_loss_lenient                          | claim_yd_108_2_sealed_oven_forbidden                               |
+| claim_yd_108_2_great_loss_lenient                          | claim_yd_108_2_some_stringent_bedieved_uncovered_pots              |
+| claim_yd_108_2_rema_permission_requires_slightly_open_oven | claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered |
++------------------------------------------------------------+--------------------------------------------------------------------+
+__xlog_query_2
++--------------------------------------------------------------------+--------------------------------------+---------------------------------------------+
+| c0                                                                 | c1                                   | c2                                          |
++--------------------------------------------------------------------+--------------------------------------+---------------------------------------------+
+| claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered | claim_yd_108_2_sealed_oven_forbidden | rema_sealed_oven_limits_mechaber_permission |
+| claim_yd_108_2_some_stringent_bedieved_uncovered_pots              | claim_yd_108_2_great_loss_lenient    | great_loss_relies_on_lenient_view           |
++--------------------------------------------------------------------+--------------------------------------+---------------------------------------------+
+
+[stderr]
+{"total_ms":2188,"strata":[{"stratum":0,"rules":98,"recursive":false,"iterations":1,"duration_ms":1969,"ops":[{"op":"filter","calls":33,"duration_ms":10},{"op":"project","calls":5,"duration_ms":0},{"op":"union","calls":98,"duration_ms":1936},{"op":"join","calls":28,"duration_ms":4},{"op":"scan","calls":126,"duration_ms":13}]},{"stratum":1,"rules":12,"recursive":false,"iterations":1,"duration_ms":219,"ops":[{"op":"scan","calls":24,"duration_ms":3},{"op":"union","calls":12,"duration_ms":0},{"op":"project","calls":12,"duration_ms":3},{"op":"diff","calls":6,"duration_ms":211},{"op":"join","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":8}
+Symbols: 43 interned (2894 bytes)
