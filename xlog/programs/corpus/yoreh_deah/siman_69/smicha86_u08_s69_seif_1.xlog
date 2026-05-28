@@ -1,0 +1,194 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_69_1, "Shulchan Arukh, Yoreh De'ah 69:1").
+
+source_claim(claim_yd_69_1_meat_requires_washing_before_salting, ref_yd_69_1, "Meat must be washed before salting.").
+source_claim(claim_yd_69_1_butcher_washing_removes_home_washing, ref_yd_69_1, "If the butcher washed it, one need not wash it again at home.").
+source_claim(claim_yd_69_1_cut_after_washing_requires_rewashing, ref_yd_69_1, "If meat was cut into pieces after washing, it must be rewashed.").
+source_claim(claim_yd_69_1_hooves_removed_after_washing_requires_rewashing, ref_yd_69_1, "If hooves were removed after washing, the meat must be rewashed.").
+source_claim(claim_yd_69_1_no_rewashing_counts_unwashed, ref_yd_69_1, "If required re-washing was not done, the meat is treated as never washed.").
+source_claim(claim_yd_69_1_ideal_half_hour_soaking, ref_yd_69_1, "Ideally one soaks meat for about half an hour and washes it well in the soaking water.").
+source_claim(claim_yd_69_1_thorough_rinsing_without_soaking_sufficient, ref_yd_69_1, "If one did not soak it and only washed it thoroughly, that is sufficient.").
+source_claim(claim_yd_69_1_drain_before_salting_protects_salt_action, ref_yd_69_1, "After washing, one waits a little so water drips off before salting.").
+source_claim(claim_yd_69_1_soaking_vessel_not_used_other_purposes, ref_yd_69_1, "The custom is not to use the meat-soaking vessel for other purposes.").
+source_claim(claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel, ref_yd_69_1, "If meat stayed soaking for twenty-four hours, the meat and vessel are forbidden.").
+source_claim(claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern, ref_yd_69_1, "If it soaked less than twenty-four hours, there is no concern.").
+source_claim(claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking, ref_yd_69_1, "Even where the vessel became forbidden, one may reuse it to soak meat.").
+
+supports_claim(rule_yd_69_1_meat_requires_washing_before_salting, claim_yd_69_1_meat_requires_washing_before_salting).
+supports_claim(rule_yd_69_1_butcher_washing_removes_home_washing, claim_yd_69_1_butcher_washing_removes_home_washing).
+supports_claim(rule_yd_69_1_cut_after_washing_requires_rewashing, claim_yd_69_1_cut_after_washing_requires_rewashing).
+supports_claim(rule_yd_69_1_hooves_removed_after_washing_requires_rewashing, claim_yd_69_1_hooves_removed_after_washing_requires_rewashing).
+supports_claim(rule_yd_69_1_no_rewashing_counts_unwashed, claim_yd_69_1_no_rewashing_counts_unwashed).
+supports_claim(rule_yd_69_1_ideal_half_hour_soaking, claim_yd_69_1_ideal_half_hour_soaking).
+supports_claim(rule_yd_69_1_thorough_rinsing_without_soaking_sufficient, claim_yd_69_1_thorough_rinsing_without_soaking_sufficient).
+supports_claim(rule_yd_69_1_drain_before_salting_protects_salt_action, claim_yd_69_1_drain_before_salting_protects_salt_action).
+supports_claim(rule_yd_69_1_soaking_vessel_not_used_other_purposes, claim_yd_69_1_soaking_vessel_not_used_other_purposes).
+supports_claim(rule_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel, claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel).
+supports_claim(rule_yd_69_1_less_than_twenty_four_hour_soak_no_concern, claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern).
+supports_claim(rule_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking, claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_69_1_meat_requires_washing_before_salting).
+holds_in(mechaber, mechaber, claim_yd_69_1_cut_after_washing_requires_rewashing).
+holds_in(rema, rema, claim_yd_69_1_butcher_washing_removes_home_washing).
+holds_in(rema, rema, claim_yd_69_1_hooves_removed_after_washing_requires_rewashing).
+holds_in(rema, rema, claim_yd_69_1_no_rewashing_counts_unwashed).
+holds_in(rema, rema, claim_yd_69_1_ideal_half_hour_soaking).
+holds_in(rema, rema, claim_yd_69_1_thorough_rinsing_without_soaking_sufficient).
+holds_in(rema, rema, claim_yd_69_1_drain_before_salting_protects_salt_action).
+holds_in(rema, rema, claim_yd_69_1_soaking_vessel_not_used_other_purposes).
+holds_in(rema, rema, claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel).
+holds_in(rema, rema, claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern).
+holds_in(rema, rema, claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking).
+
+condition(claim_yd_69_1_meat_requires_washing_before_salting, meat).
+condition(claim_yd_69_1_meat_requires_washing_before_salting, before_salting).
+condition(claim_yd_69_1_meat_requires_washing_before_salting, not_washed_before_salting).
+condition(claim_yd_69_1_butcher_washing_removes_home_washing, meat).
+condition(claim_yd_69_1_butcher_washing_removes_home_washing, before_salting).
+condition(claim_yd_69_1_butcher_washing_removes_home_washing, butcher_washed).
+condition(claim_yd_69_1_cut_after_washing_requires_rewashing, meat).
+condition(claim_yd_69_1_cut_after_washing_requires_rewashing, washed_before_salting).
+condition(claim_yd_69_1_cut_after_washing_requires_rewashing, cut_after_washing).
+condition(claim_yd_69_1_hooves_removed_after_washing_requires_rewashing, meat).
+condition(claim_yd_69_1_hooves_removed_after_washing_requires_rewashing, washed_before_salting).
+condition(claim_yd_69_1_hooves_removed_after_washing_requires_rewashing, hooves_removed_after_washing).
+condition(claim_yd_69_1_no_rewashing_counts_unwashed, meat).
+condition(claim_yd_69_1_no_rewashing_counts_unwashed, washed_before_salting).
+condition(claim_yd_69_1_no_rewashing_counts_unwashed, cut_after_washing).
+condition(claim_yd_69_1_no_rewashing_counts_unwashed, hooves_removed_after_washing).
+condition(claim_yd_69_1_no_rewashing_counts_unwashed, no_rewashing_after_cut).
+condition(claim_yd_69_1_no_rewashing_counts_unwashed, no_rewashing_after_hoof_removal).
+condition(claim_yd_69_1_ideal_half_hour_soaking, meat).
+condition(claim_yd_69_1_ideal_half_hour_soaking, washing_preparation).
+condition(claim_yd_69_1_ideal_half_hour_soaking, soak_half_hour).
+condition(claim_yd_69_1_ideal_half_hour_soaking, rinse_in_soaking_water).
+condition(claim_yd_69_1_thorough_rinsing_without_soaking_sufficient, meat).
+condition(claim_yd_69_1_thorough_rinsing_without_soaking_sufficient, washing_preparation).
+condition(claim_yd_69_1_thorough_rinsing_without_soaking_sufficient, thorough_rinse).
+condition(claim_yd_69_1_thorough_rinsing_without_soaking_sufficient, no_soak).
+condition(claim_yd_69_1_drain_before_salting_protects_salt_action, meat).
+condition(claim_yd_69_1_drain_before_salting_protects_salt_action, washed_before_salting).
+condition(claim_yd_69_1_drain_before_salting_protects_salt_action, water_on_surface).
+condition(claim_yd_69_1_drain_before_salting_protects_salt_action, salt_pending).
+condition(claim_yd_69_1_soaking_vessel_not_used_other_purposes, soaking_vessel).
+condition(claim_yd_69_1_soaking_vessel_not_used_other_purposes, meat_soaking_use).
+condition(claim_yd_69_1_soaking_vessel_not_used_other_purposes, other_use_context).
+condition(claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel, meat).
+condition(claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel, soaking_vessel).
+condition(claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel, soaked_twenty_four_hours).
+condition(claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern, meat).
+condition(claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern, soaking_vessel).
+condition(claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern, less_than_twenty_four_hours).
+condition(claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking, soaking_vessel).
+condition(claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking, vessel_forbidden_by_twenty_four_hour_soak).
+condition(claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking, meat_soaking_reuse).
+
+exception_to(claim_yd_69_1_butcher_washing_removes_home_washing, claim_yd_69_1_meat_requires_washing_before_salting).
+exception_to(claim_yd_69_1_thorough_rinsing_without_soaking_sufficient, claim_yd_69_1_ideal_half_hour_soaking).
+exception_to(claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern, claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel).
+exception_to(claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking, claim_yd_69_1_soaking_vessel_not_used_other_purposes).
+
+conflict(claim_yd_69_1_ideal_half_hour_soaking, claim_yd_69_1_thorough_rinsing_without_soaking_sufficient, ideal_vs_sufficient_washing_boundary).
+conflict(claim_yd_69_1_soaking_vessel_not_used_other_purposes, claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking, other_use_custom_vs_meat_soaking_reuse_boundary).
+
+normative_outcome(mechaber, Case, meat_requires_washing_before_salting, claim_yd_69_1_meat_requires_washing_before_salting) :-
+  legal_category(Case, meat),
+  legal_category(Case, before_salting),
+  legal_category(Case, not_washed_before_salting).
+
+normative_outcome(rema, Case, home_washing_not_required_after_butcher_washing, claim_yd_69_1_butcher_washing_removes_home_washing) :-
+  legal_category(Case, meat),
+  legal_category(Case, before_salting),
+  legal_category(Case, butcher_washed).
+
+normative_outcome(mechaber, Case, cut_after_washing_requires_rewashing, claim_yd_69_1_cut_after_washing_requires_rewashing) :-
+  legal_category(Case, meat),
+  legal_category(Case, washed_before_salting),
+  legal_category(Case, cut_after_washing).
+
+normative_outcome(rema, Case, hooves_removed_after_washing_requires_rewashing, claim_yd_69_1_hooves_removed_after_washing_requires_rewashing) :-
+  legal_category(Case, meat),
+  legal_category(Case, washed_before_salting),
+  legal_category(Case, hooves_removed_after_washing).
+
+normative_outcome(rema, Case, unrewashed_after_new_cut_treated_as_unwashed, claim_yd_69_1_no_rewashing_counts_unwashed) :-
+  legal_category(Case, meat),
+  legal_category(Case, washed_before_salting),
+  legal_category(Case, cut_after_washing),
+  legal_category(Case, no_rewashing_after_cut).
+
+normative_outcome(rema, Case, unrewashed_after_new_cut_treated_as_unwashed, claim_yd_69_1_no_rewashing_counts_unwashed) :-
+  legal_category(Case, meat),
+  legal_category(Case, washed_before_salting),
+  legal_category(Case, hooves_removed_after_washing),
+  legal_category(Case, no_rewashing_after_hoof_removal).
+
+normative_outcome(rema, Case, ideal_washing_is_half_hour_soaking, claim_yd_69_1_ideal_half_hour_soaking) :-
+  legal_category(Case, meat),
+  legal_category(Case, washing_preparation),
+  legal_category(Case, soak_half_hour),
+  legal_category(Case, rinse_in_soaking_water).
+
+normative_outcome(rema, Case, thorough_rinsing_without_soaking_sufficient, claim_yd_69_1_thorough_rinsing_without_soaking_sufficient) :-
+  legal_category(Case, meat),
+  legal_category(Case, washing_preparation),
+  legal_category(Case, thorough_rinse),
+  legal_category(Case, no_soak).
+
+normative_outcome(rema, Case, wait_to_drain_before_salting, claim_yd_69_1_drain_before_salting_protects_salt_action) :-
+  legal_category(Case, meat),
+  legal_category(Case, washed_before_salting),
+  legal_category(Case, water_on_surface),
+  legal_category(Case, salt_pending).
+
+normative_outcome(rema, Case, soaking_vessel_not_used_for_other_purposes, claim_yd_69_1_soaking_vessel_not_used_other_purposes) :-
+  legal_category(Case, soaking_vessel),
+  legal_category(Case, meat_soaking_use),
+  legal_category(Case, other_use_context).
+
+normative_outcome(rema, Case, meat_and_vessel_forbidden_after_twenty_four_hour_soak, claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel) :-
+  legal_category(Case, meat),
+  legal_category(Case, soaking_vessel),
+  legal_category(Case, soaked_twenty_four_hours).
+
+normative_outcome(rema, Case, less_than_twenty_four_hour_soak_no_concern, claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern) :-
+  legal_category(Case, meat),
+  legal_category(Case, soaking_vessel),
+  legal_category(Case, less_than_twenty_four_hours).
+
+normative_outcome(rema, Case, forbidden_soaking_vessel_may_be_reused_for_meat_soaking, claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking) :-
+  legal_category(Case, soaking_vessel),
+  legal_category(Case, vessel_forbidden_by_twenty_four_hour_soak),
+  legal_category(Case, meat_soaking_reuse).

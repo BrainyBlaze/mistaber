@@ -1,0 +1,22 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_108/seif_1/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-------------------------------+--------------------------------------------------------+-----------------------------------------------------------------+
+| computed_0 | c0                            | computed_2                                             | computed_3                                                      |
++------------+-------------------------------+--------------------------------------------------------+-----------------------------------------------------------------+
+| mechaber   | case_same_oven_forbidden_meat | do_not_roast_kosher_with_forbidden_in_same_oven        | claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven         |
+| mechaber   | case_bedieved_fatty_forbidden | permitted_after_bedieved_roasting_even_fatty_forbidden | claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden |
+| mechaber   | case_large_open_no_touch      | may_roast_in_large_open_oven_if_no_touch               | claim_yd_108_1_large_open_oven_no_touch_permitted               |
+| mechaber   | case_one_covered_small_closed | may_roast_when_one_item_covered_even_small_closed      | claim_yd_108_1_one_covered_item_permitted_even_small_closed     |
+| rema       | case_no_other_bread           | no_other_bread_treated_as_bedieved_and_permitted       | claim_yd_108_1_no_other_bread_treated_bedieved_permitted        |
+| rema       | case_sharp_uncovered          | sharp_food_reicha_forbids_bedieved_if_both_uncovered   | claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered      |
+| rema       | case_sharp_one_covered        | one_item_covered_permits_sharp_case                    | claim_yd_108_1_sharp_case_one_covered_permitted                 |
+| rema       | case_sequential_no_sweat      | sequential_roasting_no_concern                         | claim_yd_108_1_sequential_roasting_no_concern                   |
+| rema       | case_pan_sweat_sequential     | pan_sweat_from_both_forbids_even_sequential_uncovered  | claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered      |
++------------+-------------------------------+--------------------------------------------------------+-----------------------------------------------------------------+
+
+[stderr]
+{"total_ms":6403,"strata":[{"stratum":0,"rules":228,"recursive":false,"iterations":1,"duration_ms":6297,"ops":[{"op":"filter","calls":77,"duration_ms":27},{"op":"union","calls":228,"duration_ms":6201},{"op":"join","calls":57,"duration_ms":12},{"op":"scan","calls":285,"duration_ms":40},{"op":"project","calls":20,"duration_ms":3}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":105,"ops":[{"op":"scan","calls":8,"duration_ms":1},{"op":"project","calls":4,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":102},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":9}
+Symbols: 129 interned (9332 bytes)

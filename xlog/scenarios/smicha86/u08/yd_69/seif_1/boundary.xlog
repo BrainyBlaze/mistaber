@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_1.
+
+item(case_hooves_removed_after_washing).
+legal_category(case_hooves_removed_after_washing, meat).
+legal_category(case_hooves_removed_after_washing, washed_before_salting).
+legal_category(case_hooves_removed_after_washing, hooves_removed_after_washing).
+
+item(case_soaking_vessel_other_use).
+legal_category(case_soaking_vessel_other_use, soaking_vessel).
+legal_category(case_soaking_vessel_other_use, meat_soaking_use).
+legal_category(case_soaking_vessel_other_use, other_use_context).
+
+item(case_soaked_twenty_four_hours).
+legal_category(case_soaked_twenty_four_hours, meat).
+legal_category(case_soaked_twenty_four_hours, soaking_vessel).
+legal_category(case_soaked_twenty_four_hours, soaked_twenty_four_hours).
+
+item(case_soaked_less_than_twenty_four_hours).
+legal_category(case_soaked_less_than_twenty_four_hours, meat).
+legal_category(case_soaked_less_than_twenty_four_hours, soaking_vessel).
+legal_category(case_soaked_less_than_twenty_four_hours, less_than_twenty_four_hours).
+
+item(case_forbidden_vessel_reuse).
+legal_category(case_forbidden_vessel_reuse, soaking_vessel).
+legal_category(case_forbidden_vessel_reuse, vessel_forbidden_by_twenty_four_hour_soak).
+legal_category(case_forbidden_vessel_reuse, meat_soaking_reuse).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_hooves_removed_after_washing, hooves_removed_after_washing_requires_rewashing, claim_yd_69_1_hooves_removed_after_washing_requires_rewashing).
+expected_normative(rema, case_soaking_vessel_other_use, soaking_vessel_not_used_for_other_purposes, claim_yd_69_1_soaking_vessel_not_used_other_purposes).
+expected_normative(rema, case_soaked_twenty_four_hours, meat_and_vessel_forbidden_after_twenty_four_hour_soak, claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel).
+expected_normative(rema, case_soaked_less_than_twenty_four_hours, less_than_twenty_four_hour_soak_no_concern, claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern).
+expected_normative(rema, case_forbidden_vessel_reuse, forbidden_soaking_vessel_may_be_reused_for_meat_soaking, claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

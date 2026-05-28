@@ -1,0 +1,32 @@
+slice_id: smicha86_u08_s69_seif_1
+generated_at: '2026-05-28T00:05:18Z'
+machine_oracle: scenario-local XLOG constraints
+expected_outputs:
+  positive:
+    - "mechaber case_meat_before_salting meat_requires_washing_before_salting claim_yd_69_1_meat_requires_washing_before_salting"
+    - "rema case_butcher_washed home_washing_not_required_after_butcher_washing claim_yd_69_1_butcher_washing_removes_home_washing"
+    - "mechaber case_cut_after_washing cut_after_washing_requires_rewashing claim_yd_69_1_cut_after_washing_requires_rewashing"
+    - "mechaber case_cut_after_washing_no_rewash cut_after_washing_requires_rewashing claim_yd_69_1_cut_after_washing_requires_rewashing"
+    - "rema case_cut_after_washing_no_rewash unrewashed_after_new_cut_treated_as_unwashed claim_yd_69_1_no_rewashing_counts_unwashed"
+    - "rema case_ideal_soak ideal_washing_is_half_hour_soaking claim_yd_69_1_ideal_half_hour_soaking"
+    - "rema case_rinse_only thorough_rinsing_without_soaking_sufficient claim_yd_69_1_thorough_rinsing_without_soaking_sufficient"
+    - "rema case_drain_before_salt wait_to_drain_before_salting claim_yd_69_1_drain_before_salting_protects_salt_action"
+  negative: []
+  boundary:
+    - "rema case_hooves_removed_after_washing hooves_removed_after_washing_requires_rewashing claim_yd_69_1_hooves_removed_after_washing_requires_rewashing"
+    - "rema case_soaking_vessel_other_use soaking_vessel_not_used_for_other_purposes claim_yd_69_1_soaking_vessel_not_used_other_purposes"
+    - "rema case_soaked_twenty_four_hours meat_and_vessel_forbidden_after_twenty_four_hour_soak claim_yd_69_1_twenty_four_hour_soak_forbids_meat_and_vessel"
+    - "rema case_soaked_less_than_twenty_four_hours less_than_twenty_four_hour_soak_no_concern claim_yd_69_1_less_than_twenty_four_hour_soak_no_concern"
+    - "rema case_forbidden_vessel_reuse forbidden_soaking_vessel_may_be_reused_for_meat_soaking claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking"
+  conflict:
+    - "claim_yd_69_1_ideal_half_hour_soaking claim_yd_69_1_thorough_rinsing_without_soaking_sufficient ideal_vs_sufficient_washing_boundary"
+    - "claim_yd_69_1_soaking_vessel_not_used_other_purposes claim_yd_69_1_forbidden_soaking_vessel_reusable_for_meat_soaking other_use_custom_vs_meat_soaking_reuse_boundary"
+  provenance:
+    - "source_ref ref_yd_69_1"
+    - "all source_claim facts for claim_yd_69_1_*"
+    - "all supports_claim facts for rule_yd_69_1_*"
+    - "exception_to facts for rinse-only, short-soak, and vessel-reuse boundaries"
+    - "condition facts for washing, re-washing, soaking duration, draining, and vessel-use conditions"
+notes:
+  - "QA rows are for human review only; scenario constraints are the machine oracle."
+  - "No scenario checks file existence or lexical text presence."

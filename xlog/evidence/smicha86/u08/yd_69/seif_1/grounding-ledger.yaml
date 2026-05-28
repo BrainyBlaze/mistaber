@@ -1,0 +1,159 @@
+slice_id: smicha86_u08_s69_seif_1
+generated_at: '2026-05-28T00:05:18Z'
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, normalized claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_1.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_1/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_105_10, \"Shulchan Arukh, Yoreh De'ah 105:10\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_10.xlog
+        score: 0.94
+        reason: "Existing salting-related source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u07/yd_109/seif_2/explain/provenance.json
+        score: 0.94
+        reason: "Recent source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: authority_context
+    intent: "Represent Mechaber baseline and Rema glosses without new public authority predicates."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_1.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    top_k_atoms:
+      - atom: "authority(rema)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_10.xlog
+        score: 0.96
+        reason: "Existing salting-scope Rema authority shape."
+      - atom: "holds_in(mechaber, mechaber, claim_yd_105_10_heter_salted_issur_bland_requires_washing)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_10.xlog
+        score: 0.92
+        reason: "Existing washing-related Mechaber claim shape."
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u07/yd_109/seif_2/explain/provenance.json
+        score: 0.93
+        reason: "Recent authority-to-claim provenance neighborhood."
+    rejected_aliases:
+      - posek_view
+      - gloss_authority
+    review_required: false
+    review_note: ""
+  - intent_id: melicha_washing_outcomes
+    intent: "Represent pre-salting washing, re-washing, soaking duration, draining, and vessel outcomes."
+    proposed_name: "melicha_washing/soak_duration/vessel_reuse"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - exception_to
+      - conflict
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_1.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_1/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_1/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_1/boundary.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_1/conflict.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_1/provenance.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.96
+        reason: "Catalog predicate for legal conclusions as outcome symbols."
+      - name: legal_category
+        arity: 2
+        score: 0.95
+        reason: "Catalog predicate for case conditions as category atoms."
+      - name: exception_to
+        arity: 2
+        score: 0.93
+        reason: "Catalog predicate for limiting source claims."
+      - name: conflict
+        arity: 3
+        score: 0.92
+        reason: "Catalog predicate for review-visible boundary tensions."
+    top_k_atoms:
+      - atom: "condition(claim_yd_105_10_heter_salted_issur_bland_requires_washing, heter_salted)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_10.xlog
+        score: 0.91
+        reason: "Existing salting/washing category shape."
+      - atom: "condition(claim_yd_105_1_24h_cold_soak_like_cooked_forbids_all, soaked_24h)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1.xlog
+        score: 0.91
+        reason: "Existing 24-hour soaking category shape."
+      - atom: "condition(claim_yd_104_1_cold_whole_removed_before_day_permitted, less_than_twenty_four_hours)."
+        file: xlog/programs/corpus/yoreh_deah/siman_104/smicha86_u07_s104_seif_1.xlog
+        score: 0.90
+        reason: "Existing less-than-24-hour boundary category."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u02/yd_105/seif_10/explain/positive.json
+        score: 0.92
+        reason: "Existing salting outcome rules over legal_category atoms."
+    rejected_aliases:
+      - washed_before_melicha
+      - soaking_rule
+      - vessel_status
+    review_required: false
+    review_note: ""
