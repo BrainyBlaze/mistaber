@@ -1,0 +1,54 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_13.
+
+private pred expected_source_ref(symbol, symbol).
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred missing_source_ref(symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_source_ref(ref_yd_69_13, "Shulchan Arukh, Yoreh De'ah 69:13").
+expected_claim(claim_yd_69_13_soaking_within_three_extends_window).
+expected_claim(claim_yd_69_13_extension_less_half_hour_limit).
+expected_claim(claim_yd_69_13_doubt_salted_within_three_permitted).
+
+expected_support(rule_yd_69_13_soaking_within_three_extends_window, claim_yd_69_13_soaking_within_three_extends_window).
+expected_support(rule_yd_69_13_extension_less_half_hour_limit, claim_yd_69_13_extension_less_half_hour_limit).
+expected_support(rule_yd_69_13_doubt_salted_within_three_permitted, claim_yd_69_13_doubt_salted_within_three_permitted).
+
+expected_condition(claim_yd_69_13_soaking_within_three_extends_window, soaked_within_initial_three_days).
+expected_condition(claim_yd_69_13_soaking_within_three_extends_window, kept_after_soaking_less_than_three_days_minus_half_hour).
+expected_condition(claim_yd_69_13_extension_less_half_hour_limit, kept_after_soaking_less_than_three_days_minus_half_hour).
+expected_condition(claim_yd_69_13_doubt_salted_within_three_permitted, salted).
+expected_condition(claim_yd_69_13_doubt_salted_within_three_permitted, doubt_salted_within_initial_three_days).
+
+missing_source_ref(Ref, Text) :-
+  expected_source_ref(Ref, Text),
+  not source_ref(Ref, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_69_13, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not condition(Claim, Condition).
+
+:- missing_source_ref(Ref, Text).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

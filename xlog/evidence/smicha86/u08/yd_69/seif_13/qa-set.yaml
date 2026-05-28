@@ -1,0 +1,23 @@
+slice_id: smicha86_u08_s69_seif_13
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_13/positive.xlog
+    purpose: "Soaking meat within the initial three days permits a limited post-soaking keeping window, and doubtful salting within the three-day window permits the salted meat."
+    expected_rows: 3
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_13/negative.xlog
+    purpose: "Soaking after three days, full additional three-day delay, doubt without salting, and non-meat soaking do not trigger the slice."
+    expected_rows: 0
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_13/boundary.xlog
+    purpose: "Separates less-than-three-days-minus-half-hour extension from a full additional three-day delay, and doubtful timing from certain late salting."
+    expected_rows: 3
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_13/conflict.xlog
+    purpose: "Verifies this slice introduces no local exception or conflict facts; the source encodes an extension and a doubt permission rather than a dispute."
+    expected_rows: 0
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_13/provenance.xlog
+    purpose: "Source reference, claims, supports, authority contexts, and conditions are queryable."
+    expected_rows: review_only

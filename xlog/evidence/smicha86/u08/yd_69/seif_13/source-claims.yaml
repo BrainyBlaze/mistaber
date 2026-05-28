@@ -1,0 +1,32 @@
+slice_id: smicha86_u08_s69_seif_13
+generated_at: '2026-05-28T08:16:29Z'
+source_refs:
+  - ref_id: ref_yd_69_13
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:13"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_13/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_13/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_13_soaking_within_three_extends_window
+    source_ref: ref_yd_69_13
+    source_span: "If the meat was soaked in water within the three days, it may be kept another three days less half an hour."
+    summary: "Mechaber allows meat soaked in water within the initial three days to be kept for another limited window before salting."
+    role: soak_within_three_day_extension
+    needs_domain_escalation: false
+  - id: claim_yd_69_13_extension_less_half_hour_limit
+    source_ref: ref_yd_69_13
+    source_span: "The new keeping window is another three days less half an hour."
+    summary: "Mechaber limits the post-soaking extension to less than a full additional three days."
+    role: soak_extension_time_limit
+    needs_domain_escalation: false
+  - id: claim_yd_69_13_doubt_salted_within_three_permitted
+    source_ref: ref_yd_69_13
+    source_span: "Rema says meat that was salted and is doubtful whether it was salted within three days is permitted."
+    summary: "Rema permits salted meat when it is uncertain whether the salting occurred within the three-day window."
+    role: doubt_salted_within_three_permission
+    needs_domain_escalation: false
+domain_notes:
+  - "This slice models soaking as a legal_category condition that preserves a limited pre-salting keeping window."
+  - "The less-half-hour limit is modeled as a required category for the extension outcome, so a full additional three-day delay does not pass."
+  - "The Rema doubtful-salting rule is represented as a normative_outcome permission under the rema world."
+  - "No new public predicates are introduced; all public relations reuse the canonical ontology predicates."

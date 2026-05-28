@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_13.
+
+item(case_soaked_within_three_extension).
+legal_category(case_soaked_within_three_extension, meat).
+legal_category(case_soaked_within_three_extension, soaked_in_water).
+legal_category(case_soaked_within_three_extension, soaked_within_initial_three_days).
+legal_category(case_soaked_within_three_extension, kept_after_soaking_less_than_three_days_minus_half_hour).
+
+item(case_doubt_salted_within_three).
+legal_category(case_doubt_salted_within_three, meat).
+legal_category(case_doubt_salted_within_three, salted).
+legal_category(case_doubt_salted_within_three, doubt_salted_within_initial_three_days).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_soaked_within_three_extension, may_keep_unsalted_after_soaking_extension, claim_yd_69_13_soaking_within_three_extends_window).
+expected_normative(mechaber, case_soaked_within_three_extension, extension_limited_to_less_than_three_days_minus_half_hour, claim_yd_69_13_extension_less_half_hour_limit).
+expected_normative(rema, case_doubt_salted_within_three, permitted_when_doubt_salted_within_three_days, claim_yd_69_13_doubt_salted_within_three_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

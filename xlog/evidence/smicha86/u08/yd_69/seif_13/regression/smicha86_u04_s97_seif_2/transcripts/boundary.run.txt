@@ -1,0 +1,15 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_97/seif_2/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-----------------------------------------------------+----------------------------------------------------+-----------------------------------------------------------------------+
+| computed_0 | c0                                                  | computed_2                                         | computed_3                                                            |
++------------+-----------------------------------------------------+----------------------------------------------------+-----------------------------------------------------------------------+
+| mechaber   | case_tail_fat_smeared_oven_after_internal_white_hot | permitted_bread_after_internal_white_hot_kashering | claim_yd_97_2_internal_white_hot_permits_bread_after_kashering        |
+| mechaber   | case_tail_fat_smeared_oven_after_external_heat_only | forbidden_to_bake_bread_until_internal_white_hot   | claim_yd_97_2_tail_fat_smeared_oven_bread_requires_internal_white_hot |
++------------+-----------------------------------------------------+----------------------------------------------------+-----------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":915,"strata":[{"stratum":0,"rules":35,"recursive":false,"iterations":1,"duration_ms":727,"ops":[{"op":"scan","calls":35,"duration_ms":4},{"op":"union","calls":35,"duration_ms":722}]},{"stratum":1,"rules":7,"recursive":false,"iterations":1,"duration_ms":154,"ops":[{"op":"diff","calls":5,"duration_ms":39},{"op":"project","calls":13,"duration_ms":1},{"op":"scan","calls":29,"duration_ms":2},{"op":"union","calls":7,"duration_ms":100},{"op":"filter","calls":23,"duration_ms":6},{"op":"join","calls":17,"duration_ms":3}]},{"stratum":2,"rules":2,"recursive":false,"iterations":1,"duration_ms":32,"ops":[{"op":"diff","calls":1,"duration_ms":31},{"op":"join","calls":1,"duration_ms":0},{"op":"project","calls":2,"duration_ms":0},{"op":"union","calls":2,"duration_ms":0},{"op":"scan","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
+Symbols: 25 interned (1869 bytes)

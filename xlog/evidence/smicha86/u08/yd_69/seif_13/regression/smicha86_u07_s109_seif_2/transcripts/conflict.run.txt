@@ -1,0 +1,15 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_109/seif_2/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-------------------------------------------------------------+--------------------------------------------------+-------------------------------------------------------+
+| c0                                                          | c1                                               | c2                                                    |
++-------------------------------------------------------------+--------------------------------------------------+-------------------------------------------------------+
+| claim_yd_109_2_cooked_without_sixty_forbidden_even_separate | claim_yd_109_2_known_before_cooking_lenient_view | known_before_cooking_limits_reabsorption_prohibition  |
+| claim_yd_109_2_cooked_without_sixty_forbidden_even_separate | claim_yd_109_2_rema_loss_rely_lenient            | loss_leniency_limits_cooked_without_sixty_prohibition |
++-------------------------------------------------------------+--------------------------------------------------+-------------------------------------------------------+
+
+[stderr]
+{"total_ms":1574,"strata":[{"stratum":0,"rules":71,"recursive":false,"iterations":1,"duration_ms":1490,"ops":[{"op":"filter","calls":34,"duration_ms":0},{"op":"scan","calls":98,"duration_ms":8},{"op":"union","calls":71,"duration_ms":1476},{"op":"project","calls":7,"duration_ms":0},{"op":"join","calls":27,"duration_ms":1}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":84,"ops":[{"op":"scan","calls":8,"duration_ms":1},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":79},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
+Symbols: 43 interned (3319 bytes)

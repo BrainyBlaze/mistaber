@@ -1,0 +1,20 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_6/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------------------------------------------+----------------------------------------------+
+| c0                                               | c1                                           |
++--------------------------------------------------+----------------------------------------------+
+| claim_yd_69_6_rema_mil_reliable_bedieved_or_need | claim_yd_69_6_rema_custom_one_hour_no_change |
++--------------------------------------------------+----------------------------------------------+
+__xlog_query_1
++----------------------------------------------+--------------------------------------------------+----------------------------------------------------+
+| c0                                           | c1                                               | c2                                                 |
++----------------------------------------------+--------------------------------------------------+----------------------------------------------------+
+| claim_yd_69_6_rema_custom_one_hour_no_change | claim_yd_69_6_rema_mil_reliable_bedieved_or_need | mil_duration_exception_to_one_hour_custom_boundary |
++----------------------------------------------+--------------------------------------------------+----------------------------------------------------+
+
+[stderr]
+{"total_ms":634,"strata":[{"stratum":0,"rules":41,"recursive":false,"iterations":1,"duration_ms":630,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":50,"duration_ms":4},{"op":"filter","calls":13,"duration_ms":0},{"op":"join","calls":9,"duration_ms":0},{"op":"union","calls":41,"duration_ms":624}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":4,"ops":[{"op":"scan","calls":16,"duration_ms":1},{"op":"join","calls":4,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":1},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 28 interned (1740 bytes)
