@@ -1,0 +1,32 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_15.
+
+item(case_clean_meat_soaked_day).
+legal_category(case_clean_meat_soaked_day, meat).
+legal_category(case_clean_meat_soaked_day, soaked_in_water_twenty_four_hours).
+legal_category(case_clean_meat_soaked_day, lacks_sixty_water_against_meat).
+
+item(case_blood_stained_short_soak).
+legal_category(case_blood_stained_short_soak, meat).
+legal_category(case_blood_stained_short_soak, blood_stained).
+legal_category(case_blood_stained_short_soak, soaked_in_water_less_than_twenty_four_hours).
+legal_category(case_blood_stained_short_soak, lacks_sixty_water_against_meat).
+
+item(case_non_meat_blood_stained_soaked_day).
+legal_category(case_non_meat_blood_stained_soaked_day, vessel).
+legal_category(case_non_meat_blood_stained_soaked_day, blood_stained).
+legal_category(case_non_meat_blood_stained_soaked_day, soaked_in_water_twenty_four_hours).
+legal_category(case_non_meat_blood_stained_soaked_day, lacks_sixty_water_against_meat).
+
+item(case_blood_stained_soaked_day_without_sixty_status).
+legal_category(case_blood_stained_soaked_day_without_sixty_status, meat).
+legal_category(case_blood_stained_soaked_day_without_sixty_status, blood_stained).
+legal_category(case_blood_stained_soaked_day_without_sixty_status, soaked_in_water_twenty_four_hours).
+
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+forbidden_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

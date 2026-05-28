@@ -1,0 +1,180 @@
+slice_id: smicha86_u08_s69_seif_15
+generated_at: '2026-05-28T09:45:00Z'
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, normalized claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_15.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_15/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_69_14, \"Shulchan Arukh, Yoreh De'ah 69:14\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_14.xlog
+        score: 0.99
+        reason: "Adjacent YD 69 source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_14/explain/provenance.json
+        score: 0.96
+        reason: "Adjacent source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: authority_context
+    intent: "Represent Mechaber's reported restrictive view and Rema's accepted custom."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_15.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_15/provenance.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    top_k_atoms:
+      - atom: "holds_in(rema, rema, claim_yd_69_14_rema_cooked_unsalted_then_mixed_same_rule)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_14.xlog
+        score: 0.98
+        reason: "Adjacent Rema gloss representation."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: legal_modeling
+    intent: "Represent meat cases, blood staining, soaking duration, sixty-in-water boundary, and outcomes."
+    proposed_name: "item/legal_category/condition/normative_outcome"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.20
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_15.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_15/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_15/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_15/boundary.xlog
+    top_k_predicates:
+      - name: item
+        arity: 1
+        score: 1.0
+        reason: "Catalog item predicate."
+      - name: legal_category
+        arity: 2
+        score: 1.0
+        reason: "Catalog category tagging predicate."
+      - name: condition
+        arity: 2
+        score: 1.0
+        reason: "Catalog source-claim condition predicate."
+      - name: normative_outcome
+        arity: 4
+        score: 1.0
+        reason: "Catalog legal outcome predicate."
+    top_k_atoms:
+      - atom: "legal_category(Case, meat)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_14.xlog
+        score: 0.97
+        reason: "Adjacent meat-case modeling."
+      - atom: "legal_category(Case, has_sixty_against_issur)."
+        file: xlog/programs/corpus/yoreh_deah/siman_102/smicha86_u06_s102_seif_1.xlog
+        score: 0.94
+        reason: "Existing sixty-boundary modeling."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_14/explain/positive.json
+        score: 0.95
+        reason: "Adjacent condition-to-outcome rule shape."
+    rejected_aliases:
+      - alias: permitted
+        reason: "Use normative_outcome outcome symbols rather than a public permitted predicate."
+      - alias: prohibited
+        reason: "Use normative_outcome outcome symbols rather than a public prohibited predicate."
+      - alias: soaked_for_24_hours
+        reason: "Represent as legal_category atom soaked_in_water_twenty_four_hours."
+    review_required: false
+    review_note: ""
+  - intent_id: stricter_custom_boundary
+    intent: "Represent the Rema/custom stricter clause as a local exception and conflict boundary."
+    proposed_name: "exception_to/conflict"
+    proposed_arity: mixed
+    selected_canonical:
+      - exception_to
+      - conflict
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_15.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_15/conflict.xlog
+    top_k_predicates:
+      - name: exception_to
+        arity: 2
+        score: 1.0
+        reason: "Catalog exception predicate."
+      - name: conflict
+        arity: 3
+        score: 1.0
+        reason: "Catalog conflict/boundary predicate."
+    top_k_atoms:
+      - atom: "exception_to(claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood, claim_yd_101_2_intrinsic_prohibition_required_for_presentable_status)."
+        file: xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2.xlog
+        score: 0.92
+        reason: "Rema clause modeled as an exception to a base rule."
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+
+new_public_predicates: []
+requires_human_grounding_review: false

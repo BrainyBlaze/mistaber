@@ -1,0 +1,23 @@
+slice_id: smicha86_u08_s69_seif_15
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_15/positive.xlog
+    purpose: "Blood-stained meat soaked in water for twenty-four hours without sixty is restricted to roasting under the reported view and forbidden even for roasting under the Rema/custom clause; sixty in the water triggers the exception."
+    expected_rows: 3
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_15/negative.xlog
+    purpose: "Clean meat, short soaking, non-meat, and cases without an explicit sixty boundary do not trigger the slice."
+    expected_rows: 0
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_15/boundary.xlog
+    purpose: "Separates the no-sixty roasting/custom-forbidden boundary from the sixty-in-water exception and a short-soak non-trigger."
+    expected_rows: 3
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_15/conflict.xlog
+    purpose: "Records the Rema/custom clause as a stricter local exception and conflict boundary against the reported roasting allowance."
+    expected_rows: 4
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_15/provenance.xlog
+    purpose: "Source reference, claims, supports, authority contexts, conditions, exception, and conflict boundary are queryable."
+    expected_rows: review_only

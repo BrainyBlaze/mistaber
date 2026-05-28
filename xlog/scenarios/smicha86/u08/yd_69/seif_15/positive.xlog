@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_15.
+
+item(case_blood_stained_soaked_day_no_sixty).
+legal_category(case_blood_stained_soaked_day_no_sixty, meat).
+legal_category(case_blood_stained_soaked_day_no_sixty, blood_stained).
+legal_category(case_blood_stained_soaked_day_no_sixty, soaked_in_water_twenty_four_hours).
+legal_category(case_blood_stained_soaked_day_no_sixty, lacks_sixty_water_against_meat).
+
+item(case_blood_stained_soaked_day_with_sixty).
+legal_category(case_blood_stained_soaked_day_with_sixty, meat).
+legal_category(case_blood_stained_soaked_day_with_sixty, blood_stained).
+legal_category(case_blood_stained_soaked_day_with_sixty, soaked_in_water_twenty_four_hours).
+legal_category(case_blood_stained_soaked_day_with_sixty, has_sixty_water_against_meat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_blood_stained_soaked_day_no_sixty, roast_only_for_blood_stained_day_soak, claim_yd_69_15_blood_stained_soaked_day_roast_only).
+expected_normative(rema, case_blood_stained_soaked_day_no_sixty, custom_forbids_even_roasting, claim_yd_69_15_rema_custom_forbids_even_roast).
+expected_normative(mechaber, case_blood_stained_soaked_day_with_sixty, permitted_when_water_has_sixty, claim_yd_69_15_sixty_in_water_allows_beyond_roasting).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

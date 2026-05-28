@@ -1,0 +1,52 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_15.
+
+item(case_no_sixty_boundary).
+legal_category(case_no_sixty_boundary, meat).
+legal_category(case_no_sixty_boundary, blood_stained).
+legal_category(case_no_sixty_boundary, soaked_in_water_twenty_four_hours).
+legal_category(case_no_sixty_boundary, lacks_sixty_water_against_meat).
+
+item(case_sixty_boundary).
+legal_category(case_sixty_boundary, meat).
+legal_category(case_sixty_boundary, blood_stained).
+legal_category(case_sixty_boundary, soaked_in_water_twenty_four_hours).
+legal_category(case_sixty_boundary, has_sixty_water_against_meat).
+
+item(case_short_soak_boundary).
+legal_category(case_short_soak_boundary, meat).
+legal_category(case_short_soak_boundary, blood_stained).
+legal_category(case_short_soak_boundary, soaked_in_water_less_than_twenty_four_hours).
+legal_category(case_short_soak_boundary, lacks_sixty_water_against_meat).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_no_sixty_boundary, roast_only_for_blood_stained_day_soak, claim_yd_69_15_blood_stained_soaked_day_roast_only).
+expected_normative(rema, case_no_sixty_boundary, custom_forbids_even_roasting, claim_yd_69_15_rema_custom_forbids_even_roast).
+expected_normative(mechaber, case_sixty_boundary, permitted_when_water_has_sixty, claim_yd_69_15_sixty_in_water_allows_beyond_roasting).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_normative(rema, case_sixty_boundary, custom_forbids_even_roasting, claim_yd_69_15_rema_custom_forbids_even_roast) :-
+  normative_outcome(rema, case_sixty_boundary, custom_forbids_even_roasting, claim_yd_69_15_rema_custom_forbids_even_roast).
+
+forbidden_normative(World, case_short_soak_boundary, Outcome, Claim) :-
+  normative_outcome(World, case_short_soak_boundary, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
