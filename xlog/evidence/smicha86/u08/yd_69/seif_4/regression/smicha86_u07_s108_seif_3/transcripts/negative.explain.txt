@@ -1,0 +1,241 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u07/yd_108/seif_3/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 24,
+    "cache_hits": 0,
+    "cache_misses": 24
+  },
+  "ast": {
+    "rules": 20,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 1
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 6
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:04f1226b8f49bab2",
+      "head": "item(case_clean_peel_same_day)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "04f1226b8f49bab2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:335f9026fdcb773a",
+      "head": "legal_category(case_clean_peel_same_day, oven_peel_or_pan)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "335f9026fdcb773a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:5d1961233464891c",
+      "head": "legal_category(case_clean_peel_same_day, permitted_food_use)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "5d1961233464891c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:05b886b70cca631a",
+      "head": "legal_category(case_clean_peel_same_day, same_day_use)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "05b886b70cca631a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:c8bbb0659a0497b5",
+      "head": "legal_category(case_clean_peel_same_day, ben_yomo)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "c8bbb0659a0497b5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:bd9a1153246fd8de",
+      "head": "item(case_non_ben_yomo_without_need)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "bd9a1153246fd8de",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:a043e2d300413eda",
+      "head": "legal_category(case_non_ben_yomo_without_need, oven_peel_or_pan)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "a043e2d300413eda",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:f8b60091c22ed78a",
+      "head": "legal_category(case_non_ben_yomo_without_need, forbidden_fat_residue)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "f8b60091c22ed78a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:73f08eaee56f12fc",
+      "head": "legal_category(case_non_ben_yomo_without_need, permitted_food_use)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "73f08eaee56f12fc",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:da1b3d48ae1a1bc1",
+      "head": "legal_category(case_non_ben_yomo_without_need, non_ben_yomo)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "da1b3d48ae1a1bc1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:4eeb8c289b9c4e37",
+      "head": "item(case_hagalah_non_ben_yomo)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "4eeb8c289b9c4e37",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:26f9183058b15671",
+      "head": "legal_category(case_hagalah_non_ben_yomo, oven_peel_or_pan)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "26f9183058b15671",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:e21b4f2c607cf67f",
+      "head": "legal_category(case_hagalah_non_ben_yomo, forbidden_fat_residue)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "e21b4f2c607cf67f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:e8d81d22f4026842",
+      "head": "legal_category(case_hagalah_non_ben_yomo, non_ben_yomo)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "e8d81d22f4026842",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:f908677064feda4f",
+      "head": "legal_category(case_hagalah_non_ben_yomo, hagalah_attempted)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "f908677064feda4f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:eb276544cfcf5b25",
+      "head": "item(case_scraping_without_ben_yomo)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "eb276544cfcf5b25",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:15f3118b2f4add0d",
+      "head": "legal_category(case_scraping_without_ben_yomo, oven_peel_or_pan)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "15f3118b2f4add0d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:b9575a9d3a780873",
+      "head": "legal_category(case_scraping_without_ben_yomo, forbidden_fat_residue)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "b9575a9d3a780873",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:1a515e9eb70e64bc",
+      "head": "legal_category(case_scraping_without_ben_yomo, scraping_attempted)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "1a515e9eb70e64bc",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:704dd3dfe62b6945",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "704dd3dfe62b6945",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

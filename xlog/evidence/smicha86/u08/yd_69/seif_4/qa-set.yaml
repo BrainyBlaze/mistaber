@@ -1,0 +1,33 @@
+slice_id: smicha86_u08_s69_seif_4
+generated_at: '2026-05-28T01:59:52Z'
+machine_oracle: scenario-local XLOG constraints
+expected_outputs:
+  positive:
+    - "mechaber case_complete_salting full_surface_salt_required claim_yd_69_4_salt_entire_surface"
+    - "mechaber case_complete_salting salt_until_inedible_required claim_yd_69_4_salt_until_inedible_no_extra"
+    - "mechaber case_two_sided_piece two_sided_salting_required claim_yd_69_4_two_sides_and_poultry_inside"
+    - "mechaber case_poultry_inside poultry_inside_salting_required claim_yd_69_4_two_sides_and_poultry_inside"
+    - "mechaber case_one_side_cooked_bedieved one_side_salting_permitted_bedieved claim_yd_69_4_mechaber_one_side_permitted_bedieved"
+    - "rema case_one_side_with_need one_side_salting_permitted_for_need claim_yd_69_4_rema_need_permits_incomplete_salting"
+    - "rema case_uncooked_within_twelve within_twelve_hours_resalt_second_side_then_cook claim_yd_69_4_rema_within_twelve_resalt_second_side"
+    - "rema case_uncooked_after_twelve after_twelve_hours_roast_required claim_yd_69_4_rema_after_twelve_roast"
+  negative: []
+  boundary:
+    - "mechaber case_exact_salt_amount salt_until_inedible_required claim_yd_69_4_salt_until_inedible_no_extra"
+    - "mechaber case_exact_salt_amount no_extra_salt_required claim_yd_69_4_salt_until_inedible_no_extra"
+    - "rema case_already_cooked_no_need rema_incomplete_side_salting_forbidden_by_custom claim_yd_69_4_rema_one_side_forbidden_by_custom"
+    - "rema case_uncooked_not_cooked_as_is uncooked_incomplete_side_may_not_be_cooked_as_is claim_yd_69_4_rema_uncooked_not_cooked_as_is"
+  conflict:
+    - "claim_yd_69_4_mechaber_one_side_permitted_bedieved claim_yd_69_4_rema_one_side_forbidden_by_custom one_side_salting_bedieved_authority_boundary"
+    - "claim_yd_69_4_rema_one_side_forbidden_by_custom claim_yd_69_4_rema_need_permits_incomplete_salting need_exception_to_custom_boundary"
+    - "claim_yd_69_4_rema_one_side_forbidden_by_custom claim_yd_69_4_rema_within_twelve_resalt_second_side within_twelve_repair_exception_boundary"
+    - "claim_yd_69_4_rema_one_side_forbidden_by_custom claim_yd_69_4_rema_after_twelve_roast after_twelve_roasting_exception_boundary"
+  provenance:
+    - "source_ref ref_yd_69_4"
+    - "all source_claim facts for claim_yd_69_4_*"
+    - "all supports_claim facts for rule_yd_69_4_*"
+    - "exception_to facts for need, within-twelve, and after-twelve repair boundaries"
+    - "condition facts for coverage, salt amount, side salting, cooked status, need, timing, and roasting"
+notes:
+  - "QA rows are for human review only; scenario constraints are the machine oracle."
+  - "No scenario checks file existence or lexical text presence."

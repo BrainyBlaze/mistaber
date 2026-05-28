@@ -1,0 +1,55 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_4.
+
+item(case_exact_salt_amount).
+legal_category(case_exact_salt_amount, meat).
+legal_category(case_exact_salt_amount, salting_meat).
+legal_category(case_exact_salt_amount, salt_amount_inedible).
+legal_category(case_exact_salt_amount, no_extra_salt).
+
+item(case_already_cooked_no_need).
+legal_category(case_already_cooked_no_need, meat).
+legal_category(case_already_cooked_no_need, salting_meat).
+legal_category(case_already_cooked_no_need, one_side_salted).
+legal_category(case_already_cooked_no_need, already_cooked).
+legal_category(case_already_cooked_no_need, no_great_need).
+
+item(case_already_cooked_with_need).
+legal_category(case_already_cooked_with_need, meat).
+legal_category(case_already_cooked_with_need, salting_meat).
+legal_category(case_already_cooked_with_need, one_side_salted).
+legal_category(case_already_cooked_with_need, already_cooked).
+legal_category(case_already_cooked_with_need, great_need).
+
+item(case_uncooked_not_cooked_as_is).
+legal_category(case_uncooked_not_cooked_as_is, meat).
+legal_category(case_uncooked_not_cooked_as_is, salting_meat).
+legal_category(case_uncooked_not_cooked_as_is, one_side_salted).
+legal_category(case_uncooked_not_cooked_as_is, not_yet_cooked).
+legal_category(case_uncooked_not_cooked_as_is, cook_as_is).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_exact_salt_amount, salt_until_inedible_required, claim_yd_69_4_salt_until_inedible_no_extra).
+expected_normative(mechaber, case_exact_salt_amount, no_extra_salt_required, claim_yd_69_4_salt_until_inedible_no_extra).
+expected_normative(rema, case_already_cooked_no_need, rema_incomplete_side_salting_forbidden_by_custom, claim_yd_69_4_rema_one_side_forbidden_by_custom).
+expected_normative(rema, case_already_cooked_with_need, one_side_salting_permitted_for_need, claim_yd_69_4_rema_need_permits_incomplete_salting).
+expected_normative(rema, case_uncooked_not_cooked_as_is, uncooked_incomplete_side_may_not_be_cooked_as_is, claim_yd_69_4_rema_uncooked_not_cooked_as_is).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

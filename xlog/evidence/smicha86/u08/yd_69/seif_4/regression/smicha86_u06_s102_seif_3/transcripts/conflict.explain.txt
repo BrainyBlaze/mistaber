@@ -1,0 +1,222 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u06/yd_102/seif_3/conflict.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 32,
+    "cache_hits": 0,
+    "cache_misses": 32
+  },
+  "ast": {
+    "rules": 17,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 18
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:251b3465333517b3",
+      "head": "item(case_expense_classification_pressure)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "251b3465333517b3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:44578c2bbfa9bea2",
+      "head": "legal_category(case_expense_classification_pressure, forbidden_utensil_absorbed_issur)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "44578c2bbfa9bea2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:6828874727743b63",
+      "head": "legal_category(case_expense_classification_pressure, davar_sheyesh_lo_matirin_candidate)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "6828874727743b63",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:a22750bbacae9ac1",
+      "head": "legal_category(case_expense_classification_pressure, permit_in_hand)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "a22750bbacae9ac1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:a3c3b7d5d48d35f0",
+      "head": "legal_category(case_expense_classification_pressure, requires_hagalah_expense_to_permit)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "a3c3b7d5d48d35f0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:0b8daab16ab782f7",
+      "head": "legal_category(case_expense_classification_pressure, mixed_with_other_utensils)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "0b8daab16ab782f7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:71297cbb89c05370",
+      "head": "legal_category(case_expense_classification_pressure, unrecognized_in_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "71297cbb89c05370",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:825ef0a0ba8fecaa",
+      "head": "legal_category(case_expense_classification_pressure, majority_permitted_utensils)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "825ef0a0ba8fecaa",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:5af506d2abf9b353",
+      "head": "expected_normative(mechaber, case_expense_classification_pressure, not_davar_sheyesh_lo_matirin_due_hagalah_expense, claim_yd_102_3_hagalah_expense_excludes_dshylm)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "5af506d2abf9b353",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:d9c6730fd8774274",
+      "head": "expected_normative(mechaber, case_expense_classification_pressure, utensil_mixture_permitted_by_majority, claim_yd_102_3_utensil_mixture_nullified_majority)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "d9c6730fd8774274",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:39fdd856a98f5dd5",
+      "head": "forbidden_normative(mechaber, case_expense_classification_pressure, considered_davar_sheyesh_lo_matirin, claim_yd_102_2_permit_in_hand_without_loss_counts)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "39fdd856a98f5dd5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:b2d802722e2fb5cf",
+      "head": "expected_exception(claim_yd_102_3_hagalah_expense_excludes_dshylm, claim_yd_102_2_permit_in_hand_without_loss_counts)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "b2d802722e2fb5cf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:4d440308931c88f1",
+      "head": "actual_exception(ExceptionClaim, LimitedClaim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "4d440308931c88f1",
+      "support_relation_ids": ["exception_to"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:b2c8cf57ab0000ff",
+      "head": "missing_exception(ExceptionClaim, LimitedClaim)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "b2c8cf57ab0000ff",
+      "support_relation_ids": ["actual_exception", "expected_exception"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:exception_to(ExceptionClaim, LimitedClaim)",
+      "query": "exception_to(ExceptionClaim, LimitedClaim)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

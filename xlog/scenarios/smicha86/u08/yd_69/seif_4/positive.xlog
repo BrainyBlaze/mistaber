@@ -1,0 +1,76 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_4.
+
+item(case_complete_salting).
+legal_category(case_complete_salting, meat).
+legal_category(case_complete_salting, salting_meat).
+legal_category(case_complete_salting, full_surface_salted).
+legal_category(case_complete_salting, no_unsalted_place).
+legal_category(case_complete_salting, salt_amount_inedible).
+
+item(case_two_sided_piece).
+legal_category(case_two_sided_piece, meat).
+legal_category(case_two_sided_piece, salting_meat).
+legal_category(case_two_sided_piece, piece_salted_both_sides).
+
+item(case_poultry_inside).
+legal_category(case_poultry_inside, poultry).
+legal_category(case_poultry_inside, salting_meat).
+legal_category(case_poultry_inside, salted_inside).
+
+item(case_one_side_cooked_bedieved).
+legal_category(case_one_side_cooked_bedieved, meat).
+legal_category(case_one_side_cooked_bedieved, salting_meat).
+legal_category(case_one_side_cooked_bedieved, one_side_salted).
+legal_category(case_one_side_cooked_bedieved, bedieved).
+
+item(case_one_side_with_need).
+legal_category(case_one_side_with_need, meat).
+legal_category(case_one_side_with_need, salting_meat).
+legal_category(case_one_side_with_need, one_side_salted).
+legal_category(case_one_side_with_need, already_cooked).
+legal_category(case_one_side_with_need, great_need).
+
+item(case_uncooked_within_twelve).
+legal_category(case_uncooked_within_twelve, meat).
+legal_category(case_uncooked_within_twelve, salting_meat).
+legal_category(case_uncooked_within_twelve, one_side_salted).
+legal_category(case_uncooked_within_twelve, not_yet_cooked).
+legal_category(case_uncooked_within_twelve, within_twelve_hours_after_salting).
+
+item(case_uncooked_after_twelve).
+legal_category(case_uncooked_after_twelve, meat).
+legal_category(case_uncooked_after_twelve, salting_meat).
+legal_category(case_uncooked_after_twelve, one_side_salted).
+legal_category(case_uncooked_after_twelve, not_yet_cooked).
+legal_category(case_uncooked_after_twelve, after_twelve_hours_after_salting).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_complete_salting, full_surface_salt_required, claim_yd_69_4_salt_entire_surface).
+expected_normative(mechaber, case_complete_salting, salt_until_inedible_required, claim_yd_69_4_salt_until_inedible_no_extra).
+expected_normative(mechaber, case_two_sided_piece, two_sided_salting_required, claim_yd_69_4_two_sides_and_poultry_inside).
+expected_normative(mechaber, case_poultry_inside, poultry_inside_salting_required, claim_yd_69_4_two_sides_and_poultry_inside).
+expected_normative(mechaber, case_one_side_cooked_bedieved, one_side_salting_permitted_bedieved, claim_yd_69_4_mechaber_one_side_permitted_bedieved).
+expected_normative(rema, case_one_side_with_need, one_side_salting_permitted_for_need, claim_yd_69_4_rema_need_permits_incomplete_salting).
+expected_normative(rema, case_uncooked_within_twelve, within_twelve_hours_resalt_second_side_then_cook, claim_yd_69_4_rema_within_twelve_resalt_second_side).
+expected_normative(rema, case_uncooked_after_twelve, after_twelve_hours_roast_required, claim_yd_69_4_rema_after_twelve_roast).
+expected_normative(rema, case_uncooked_after_twelve, fire_draws_blood_prevents_absorption, claim_yd_69_4_rema_after_twelve_roast).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

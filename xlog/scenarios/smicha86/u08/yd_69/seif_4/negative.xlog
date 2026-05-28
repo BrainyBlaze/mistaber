@@ -1,0 +1,37 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_4.
+
+item(case_missing_surface_coverage).
+legal_category(case_missing_surface_coverage, meat).
+legal_category(case_missing_surface_coverage, salting_meat).
+legal_category(case_missing_surface_coverage, unsalted_place_remains).
+
+item(case_insufficient_salt_amount).
+legal_category(case_insufficient_salt_amount, meat).
+legal_category(case_insufficient_salt_amount, salting_meat).
+legal_category(case_insufficient_salt_amount, full_surface_salted).
+legal_category(case_insufficient_salt_amount, salt_amount_edible).
+
+item(case_two_sided_non_meat).
+legal_category(case_two_sided_non_meat, fish).
+legal_category(case_two_sided_non_meat, salting_meat).
+legal_category(case_two_sided_non_meat, piece_salted_both_sides).
+
+item(case_one_side_not_salting_context).
+legal_category(case_one_side_not_salting_context, meat).
+legal_category(case_one_side_not_salting_context, one_side_salted).
+legal_category(case_one_side_not_salting_context, bedieved).
+
+item(case_uncooked_no_timing).
+legal_category(case_uncooked_no_timing, meat).
+legal_category(case_uncooked_no_timing, salting_meat).
+legal_category(case_uncooked_no_timing, one_side_salted).
+legal_category(case_uncooked_no_timing, not_yet_cooked).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
