@@ -1,0 +1,41 @@
+$ xlog run xlog/scenarios/smicha86/u03/yd_92/seif_4/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++----------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                   | c2                                                                                                                                                                                                                                                                                                |
++----------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_92_4_mechaber_chann_only_meat_milk                          | Mechaber says chaticha na'aseit neveilah applies only to meat with milk, not to other prohibitions.                                                                                                                                                                                               |
+| claim_yd_92_4_other_issur_sixty_original_and_piece_permitted         | For other prohibitions, if an olive-bulk of forbidden fat was absorbed into a piece and later cooked with others, sixty is needed only against the original forbidden fat and the absorbing piece returns to being permitted.                                                                     |
+| claim_yd_92_4_rema_custom_chann_all_prohibitions                     | Rema records that some apply chaticha na'aseit neveilah to all prohibitions, that this is the common custom, and that it should not be changed.                                                                                                                                                   |
+| claim_yd_92_4_rema_chann_attached_or_outside_sauce                   | Rema limits the broad custom to cases where the forbidden item is attached to the permitted piece or the whole piece is outside the sauce and the forbidden item fell on it.                                                                                                                      |
+| claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent         | For other prohibitions, if part of the piece is in the sauce and the forbidden item is not attached, Rema says chaticha na'aseit neveilah does not apply and the whole pot joins to nullify the prohibition, though one should be stringent to forbid that piece.                                 |
+| claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce                | For meat with milk, Rema says chaticha na'aseit neveilah applies even when the forbidden item is not attached and part of the piece is in the sauce.                                                                                                                                              |
+| claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk | Some say chaticha na'aseit neveilah does not apply when forbidden liquid mixes with permitted liquid and later mixes with other permitted food, requiring only sixty against the original forbidden liquid; one may rely on this for other prohibitions in great loss but not for meat with milk. |
+| claim_yd_92_4_dry_dry_no_chann_any_issur                             | If a dry item mixes with a dry item, chaticha na'aseit neveilah is not applied to any prohibition.                                                                                                                                                                                                |
+| claim_yd_92_4_vessel_absorption_no_chann                             | A vessel forbidden by absorbed prohibition is not treated as chaticha na'aseit neveilah, and sixty is required only against the absorbed prohibition.                                                                                                                                             |
++----------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++---------------------------------------------------------+----------------------------------------------------------------------+
+| c0                                                      | c1                                                                   |
++---------------------------------------------------------+----------------------------------------------------------------------+
+| rule_yd_92_4_mechaber_chann_only_meat_milk              | claim_yd_92_4_mechaber_chann_only_meat_milk                          |
+| rule_yd_92_4_mechaber_other_issur_original_sixty        | claim_yd_92_4_other_issur_sixty_original_and_piece_permitted         |
+| rule_yd_92_4_mechaber_absorbing_piece_returns_permitted | claim_yd_92_4_other_issur_sixty_original_and_piece_permitted         |
+| rule_yd_92_4_rema_custom_chann_all_issur                | claim_yd_92_4_rema_custom_chann_all_prohibitions                     |
+| rule_yd_92_4_rema_attached_issur_chann                  | claim_yd_92_4_rema_chann_attached_or_outside_sauce                   |
+| rule_yd_92_4_rema_outside_sauce_chann                   | claim_yd_92_4_rema_chann_attached_or_outside_sauce                   |
+| rule_yd_92_4_rema_partial_sauce_no_chann                | claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent         |
+| rule_yd_92_4_rema_partial_sauce_piece_stringency        | claim_yd_92_4_rema_partial_in_sauce_no_chann_piece_stringent         |
+| rule_yd_92_4_rema_meat_milk_chann_even_partial_sauce    | claim_yd_92_4_rema_meat_milk_chann_even_partial_sauce                |
+| rule_yd_92_4_rema_liquid_loss_original_sixty            | claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk |
+| rule_yd_92_4_rema_liquid_loss_not_meat_milk             | claim_yd_92_4_liquid_mixture_loss_leniency_other_issur_not_meat_milk |
+| rule_yd_92_4_rema_dry_dry_no_chann                      | claim_yd_92_4_dry_dry_no_chann_any_issur                             |
+| rule_yd_92_4_rema_vessel_no_chann                       | claim_yd_92_4_vessel_absorption_no_chann                             |
+| rule_yd_92_4_rema_vessel_original_sixty                 | claim_yd_92_4_vessel_absorption_no_chann                             |
++---------------------------------------------------------+----------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":4460,"strata":[{"stratum":0,"rules":106,"recursive":false,"iterations":1,"duration_ms":4292,"ops":[{"op":"scan","calls":140,"duration_ms":24},{"op":"filter","calls":53,"duration_ms":2},{"op":"union","calls":106,"duration_ms":4258},{"op":"project","calls":19,"duration_ms":1},{"op":"join","calls":34,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":167,"ops":[{"op":"diff","calls":4,"duration_ms":162},{"op":"scan","calls":16,"duration_ms":2},{"op":"join","calls":4,"duration_ms":0},{"op":"project","calls":8,"duration_ms":1},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":23}
+Symbols: 69 interned (5647 bytes)

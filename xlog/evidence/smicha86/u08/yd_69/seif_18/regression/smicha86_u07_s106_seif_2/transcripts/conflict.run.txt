@@ -1,0 +1,23 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_106/seif_2/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+------------------------------+---------------------------------------------------------+--------------------------------------------------------------------+
+| computed_0 | c0                           | computed_2                                              | computed_3                                                         |
++------------+------------------------------+---------------------------------------------------------+--------------------------------------------------------------------+
+| mechaber   | case_fat_piece_hot_pot_sixty | do_not_remove_pot_contents_while_forbidden_piece_inside | claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside |
+| mechaber   | case_fat_piece_hot_pot_sixty | do_not_remove_forbidden_piece_before_cooling            | claim_yd_106_2_no_remove_forbidden_piece_before_cooling            |
+| rema       | case_rema_chann_remove_piece | remove_forbidden_piece_under_rema                       | claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted      |
+| rema       | case_rema_chann_remove_piece | rest_permitted_after_forbidden_piece_removed_under_rema | claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted      |
++------------+------------------------------+---------------------------------------------------------+--------------------------------------------------------------------+
+__xlog_query_1
++---------------------------------------------------------+---------------------------------------------------------------+----------------------------------------------------+
+| c0                                                      | c1                                                            | c2                                                 |
++---------------------------------------------------------+---------------------------------------------------------------+----------------------------------------------------+
+| claim_yd_106_2_no_remove_forbidden_piece_before_cooling | claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted | rema_chann_custom_limits_mechaber_no_first_removal |
++---------------------------------------------------------+---------------------------------------------------------------+----------------------------------------------------+
+
+[stderr]
+{"total_ms":1628,"strata":[{"stratum":0,"rules":67,"recursive":false,"iterations":1,"duration_ms":1565,"ops":[{"op":"union","calls":67,"duration_ms":1537},{"op":"join","calls":21,"duration_ms":6},{"op":"scan","calls":88,"duration_ms":9},{"op":"filter","calls":26,"duration_ms":9},{"op":"project","calls":5,"duration_ms":1}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":62,"ops":[{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":59},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":6}
+Symbols: 35 interned (2459 bytes)

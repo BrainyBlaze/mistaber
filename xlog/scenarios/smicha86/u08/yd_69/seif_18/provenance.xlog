@@ -1,0 +1,80 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_18.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_claim(claim_yd_69_18_brined_part_forbidden_after_boiling_time).
+expected_claim(claim_yd_69_18_outside_brine_requires_klipah).
+expected_claim(claim_yd_69_18_rema_whole_piece_forbidden_custom).
+expected_claim(claim_yd_69_18_rema_upper_pieces_permitted).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_18, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_69_18_brined_part_forbidden, claim_yd_69_18_brined_part_forbidden_after_boiling_time).
+expected_support(rule_yd_69_18_outside_brine_klipah, claim_yd_69_18_outside_brine_requires_klipah).
+expected_support(rule_yd_69_18_rema_whole_touching_piece_forbidden, claim_yd_69_18_rema_whole_piece_forbidden_custom).
+expected_support(rule_yd_69_18_rema_upper_pieces_permitted, claim_yd_69_18_rema_upper_pieces_permitted).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+expected_condition(claim_yd_69_18_brined_part_forbidden_after_boiling_time, salted_in_nonperforated_vessel).
+expected_condition(claim_yd_69_18_brined_part_forbidden_after_boiling_time, meat_piece_in_brine).
+expected_condition(claim_yd_69_18_brined_part_forbidden_after_boiling_time, boiling_time_elapsed).
+expected_condition(claim_yd_69_18_outside_brine_requires_klipah, same_piece_outside_brine).
+expected_condition(claim_yd_69_18_rema_whole_piece_forbidden_custom, same_piece_touches_brine).
+expected_condition(claim_yd_69_18_rema_whole_piece_forbidden_custom, brine_visible).
+expected_condition(claim_yd_69_18_rema_upper_pieces_permitted, upper_pieces_salted_with_brined_piece).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+expected_conflict(claim_yd_69_18_outside_brine_requires_klipah, claim_yd_69_18_rema_whole_piece_forbidden_custom, outside_brine_extent_authority_boundary).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_condition(Claim, Condition).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- conflict(ClaimA, ClaimB, Reason).

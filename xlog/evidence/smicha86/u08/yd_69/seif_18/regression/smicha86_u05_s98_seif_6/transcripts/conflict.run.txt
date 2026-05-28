@@ -1,0 +1,13 @@
+$ xlog run xlog/scenarios/smicha86/u05/yd_98/seif_6/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++----+----+----+
+| c0 | c1 | c2 |
++----+----+----+
++----+----+----+
+
+[stderr]
+{"total_ms":430,"strata":[{"stratum":0,"rules":27,"recursive":false,"iterations":1,"duration_ms":430,"ops":[{"op":"scan","calls":31,"duration_ms":3},{"op":"filter","calls":7,"duration_ms":1},{"op":"join","calls":4,"duration_ms":1},{"op":"union","calls":27,"duration_ms":423},{"op":"project","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":0}
+Symbols: 20 interned (1510 bytes)

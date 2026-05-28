@@ -1,0 +1,194 @@
+slice_id: smicha86_u08_s69_seif_18
+generated_at: '2026-05-28T15:00:00Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_17.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1.xlog
+    - xlog/scenarios/smicha86/u08/yd_69/seif_17/*.xlog
+    - xlog/scenarios/smicha86/u02/yd_105/seif_1/*.xlog
+  rule_subgraph:
+    - xlog/evidence/smicha86/u08/yd_69/seif_16/explain/*.json
+    - xlog/evidence/smicha86/u08/yd_69/seif_17/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_1/explain/*.json
+  explanations:
+    - xlog/evidence/smicha86/u08/yd_69/seif_16/explain/*.json
+    - xlog/evidence/smicha86/u08/yd_69/seif_17/explain/*.json
+    - xlog/evidence/smicha86/u02/yd_105/seif_1/explain/*.json
+predicate_decisions:
+  - intent_id: source_provenance
+    intent: "Represent the exact Sefaria source reference, normalized claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_18.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_18/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Canonical source reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Canonical normalized source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Canonical rule-support predicate."
+      - atom: "source_ref(ref_yd_69_17, \"Shulchan Arukh, Yoreh De'ah 69:17\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_17.xlog
+        score: 0.99
+        reason: "Adjacent YD 69 source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_17/explain/provenance.json
+        score: 0.96
+        reason: "Adjacent source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent Mechaber and Rema source voices as authority/world contexts."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_18.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_18/provenance.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Canonical authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Canonical reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Canonical authority-world claim acceptance predicate."
+      - atom: "holds_in(rema, rema, claim_yd_69_17_rema_lechatchila_caution_bedieved_permitted)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_17.xlog
+        score: 0.98
+        reason: "Adjacent YD 69 Rema modeling."
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+  - intent_id: legal_modeling
+    intent: "Represent non-perforated-vessel brine contact, boiling-time threshold, klipah boundary, and upper-piece permission."
+    proposed_name: "item/legal_category/condition/normative_outcome"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.20
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_18.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_18/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_18/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_18/boundary.xlog
+    top_k_predicates:
+      - name: item
+        arity: 1
+        score: 1.0
+        reason: "Canonical case item predicate."
+      - name: legal_category
+        arity: 2
+        score: 1.0
+        reason: "Canonical category tagging predicate for objects, actions, and context."
+      - name: condition
+        arity: 2
+        score: 1.0
+        reason: "Canonical source-claim condition predicate."
+      - name: normative_outcome
+        arity: 4
+        score: 1.0
+        reason: "Canonical legal outcome predicate."
+      - atom: "legal_category(Case, salted_in_nonperforated_vessel)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.xlog
+        score: 0.98
+        reason: "Adjacent salting vessel condition."
+      - atom: "legal_category(Case, brine_or_vinegar)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1.xlog
+        score: 0.92
+        reason: "Existing brine threshold modeling."
+      - atom: "normative_outcome(mechaber, Case, peel_layer_required, claim_yd_105_1_brine_vinegar_short_time_peel_only)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1.xlog
+        score: 0.91
+        reason: "Existing klipah/peel outcome shape."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u02/yd_105/seif_1/explain/boundary.json
+        score: 0.95
+        reason: "Brine threshold condition-to-outcome neighborhood."
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_16/explain/positive.json
+        score: 0.95
+        reason: "Adjacent vessel-use condition-to-outcome neighborhood."
+    rejected_aliases:
+      - alias: permitted/4
+        reason: "Use normative_outcome outcome symbols rather than a public deontic predicate."
+      - alias: prohibited/4
+        reason: "Use normative_outcome outcome symbols rather than a public deontic predicate."
+    review_required: false
+  - intent_id: authority_boundary
+    intent: "Represent Mechaber klipah boundary and Rema whole-piece custom as an explicit authority boundary."
+    proposed_name: "conflict/exception_to"
+    proposed_arity: mixed
+    selected_canonical:
+      - conflict
+      - exception_to
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_18.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_18/conflict.xlog
+    top_k_predicates:
+      - name: conflict
+        arity: 3
+        score: 1.0
+        reason: "Canonical dispute or authority-boundary predicate."
+      - name: exception_to
+        arity: 2
+        score: 1.0
+        reason: "Canonical exception predicate, available if a local exception is encoded."
+      - atom: "conflict(claim_yd_105_1_rema_outside_brine_forbidden_by_spread, claim_yd_105_1_outside_brine_lenient_view, outside_pickling_liquid_authority_dispute)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_1.xlog
+        score: 0.92
+        reason: "Existing outside-brine authority-boundary shape."
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+new_public_predicates: []
+requires_human_grounding_review: false

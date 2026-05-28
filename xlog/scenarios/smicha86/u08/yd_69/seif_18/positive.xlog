@@ -1,0 +1,47 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_18.
+
+item(case_nonperforated_brined_piece_boiling_time).
+legal_category(case_nonperforated_brined_piece_boiling_time, salted_in_nonperforated_vessel).
+legal_category(case_nonperforated_brined_piece_boiling_time, meat_piece_in_brine).
+legal_category(case_nonperforated_brined_piece_boiling_time, boiling_time_elapsed).
+
+item(case_same_piece_outside_brine_boiling_time).
+legal_category(case_same_piece_outside_brine_boiling_time, salted_in_nonperforated_vessel).
+legal_category(case_same_piece_outside_brine_boiling_time, same_piece_outside_brine).
+legal_category(case_same_piece_outside_brine_boiling_time, boiling_time_elapsed).
+
+item(case_rema_touching_piece_short_brine).
+legal_category(case_rema_touching_piece_short_brine, salted_in_nonperforated_vessel).
+legal_category(case_rema_touching_piece_short_brine, same_piece_touches_brine).
+legal_category(case_rema_touching_piece_short_brine, light_roast_salting).
+legal_category(case_rema_touching_piece_short_brine, brine_visible).
+
+item(case_upper_pieces_salted_above_brine).
+legal_category(case_upper_pieces_salted_above_brine, salted_in_nonperforated_vessel).
+legal_category(case_upper_pieces_salted_above_brine, upper_pieces_salted_with_brined_piece).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_nonperforated_brined_piece_boiling_time, brined_part_forbidden_even_roast, claim_yd_69_18_brined_part_forbidden_after_boiling_time).
+expected_normative(mechaber, case_same_piece_outside_brine_boiling_time, outside_brine_part_requires_klipah, claim_yd_69_18_outside_brine_requires_klipah).
+expected_normative(rema, case_rema_touching_piece_short_brine, entire_touching_piece_forbidden_custom, claim_yd_69_18_rema_whole_piece_forbidden_custom).
+expected_normative(rema, case_upper_pieces_salted_above_brine, upper_pieces_salted_with_it_permitted, claim_yd_69_18_rema_upper_pieces_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
