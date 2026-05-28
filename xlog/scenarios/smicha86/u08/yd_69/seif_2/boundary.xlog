@@ -1,0 +1,55 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_2.
+
+item(case_weak_salting_without_prior_washing).
+legal_category(case_weak_salting_without_prior_washing, meat).
+legal_category(case_weak_salting_without_prior_washing, salted_without_prior_washing).
+legal_category(case_weak_salting_without_prior_washing, weak_salting_like_roasting).
+
+item(case_short_salting_without_prior_washing).
+legal_category(case_short_salting_without_prior_washing, meat).
+legal_category(case_short_salting_without_prior_washing, salted_without_prior_washing).
+legal_category(case_short_salting_without_prior_washing, less_than_salting_duration).
+
+item(case_rewash_resalt_after_failure).
+legal_category(case_rewash_resalt_after_failure, meat).
+legal_category(case_rewash_resalt_after_failure, salted_without_prior_washing).
+legal_category(case_rewash_resalt_after_failure, post_salt_repair_attempt).
+
+item(case_other_pieces_identity_boundary).
+legal_category(case_other_pieces_identity_boundary, meat).
+legal_category(case_other_pieces_identity_boundary, unwashed_piece).
+legal_category(case_other_pieces_identity_boundary, salted_with_other_pieces).
+legal_category(case_other_pieces_identity_boundary, other_piece_identity).
+
+item(case_unwashed_piece_identity_boundary).
+legal_category(case_unwashed_piece_identity_boundary, meat).
+legal_category(case_unwashed_piece_identity_boundary, unwashed_piece).
+legal_category(case_unwashed_piece_identity_boundary, salted_with_other_pieces).
+legal_category(case_unwashed_piece_identity_boundary, unwashed_piece_identity).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_weak_salting_without_prior_washing, weak_salting_without_prior_washing_forbidden, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+expected_normative(rema, case_short_salting_without_prior_washing, short_salting_without_prior_washing_forbidden, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+expected_normative(mechaber, case_rewash_resalt_after_failure, wash_and_resalt_required, claim_yd_69_2_salted_unwashed_requires_wash_and_resalt).
+expected_normative(rema, case_other_pieces_identity_boundary, other_pieces_permitted_when_salted_with_unwashed_piece, claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted).
+expected_normative(rema, case_unwashed_piece_identity_boundary, unwashed_piece_forbidden_when_salted_with_others, claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

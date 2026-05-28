@@ -1,0 +1,175 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_69_2, "Shulchan Arukh, Yoreh De'ah 69:2").
+
+source_claim(claim_yd_69_2_salted_unwashed_requires_wash_and_resalt, ref_yd_69_2, "If meat was salted without prior washing, wash it and salt it a second time.").
+source_claim(claim_yd_69_2_some_forbid_salted_unwashed, ref_yd_69_2, "There are some who forbid meat salted without prior washing.").
+source_claim(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, ref_yd_69_2, "Rema records the custom to forbid salted-unwashed meat even after weak salting or too-short salting.").
+source_claim(claim_yd_69_2_great_loss_permits_salted_unwashed, ref_yd_69_2, "In a case of great loss, the salted-unwashed meat may be permitted.").
+source_claim(claim_yd_69_2_slight_prior_rinse_permits_bedieved, ref_yd_69_2, "If the meat was slightly rinsed before salting, it is permitted after the fact.").
+source_claim(claim_yd_69_2_sixty_against_surface_blood_permits, ref_yd_69_2, "The same permission applies when the piece has sixty against the blood on it.").
+source_claim(claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted, ref_yd_69_2, "If an unwashed piece was salted with other pieces, the other pieces are permitted.").
+source_claim(claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden, ref_yd_69_2, "If an unwashed piece was salted with other pieces, that unwashed piece is forbidden.").
+
+supports_claim(rule_yd_69_2_salted_unwashed_requires_wash_and_resalt, claim_yd_69_2_salted_unwashed_requires_wash_and_resalt).
+supports_claim(rule_yd_69_2_some_forbid_salted_unwashed, claim_yd_69_2_some_forbid_salted_unwashed).
+supports_claim(rule_yd_69_2_rema_custom_forbids_regular_salted_unwashed, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+supports_claim(rule_yd_69_2_rema_custom_forbids_weak_salting, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+supports_claim(rule_yd_69_2_rema_custom_forbids_short_salting, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+supports_claim(rule_yd_69_2_great_loss_permits_salted_unwashed, claim_yd_69_2_great_loss_permits_salted_unwashed).
+supports_claim(rule_yd_69_2_slight_prior_rinse_permits_bedieved, claim_yd_69_2_slight_prior_rinse_permits_bedieved).
+supports_claim(rule_yd_69_2_sixty_against_surface_blood_permits, claim_yd_69_2_sixty_against_surface_blood_permits).
+supports_claim(rule_yd_69_2_other_pieces_permitted, claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted).
+supports_claim(rule_yd_69_2_unwashed_piece_forbidden, claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden).
+
+authority(mechaber).
+authority(yesh_osrin).
+authority(rema).
+world(mechaber).
+world(yesh_osrin).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_69_2_salted_unwashed_requires_wash_and_resalt).
+holds_in(yesh_osrin, yesh_osrin, claim_yd_69_2_some_forbid_salted_unwashed).
+holds_in(rema, rema, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+holds_in(rema, rema, claim_yd_69_2_great_loss_permits_salted_unwashed).
+holds_in(rema, rema, claim_yd_69_2_slight_prior_rinse_permits_bedieved).
+holds_in(rema, rema, claim_yd_69_2_sixty_against_surface_blood_permits).
+holds_in(rema, rema, claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted).
+holds_in(rema, rema, claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden).
+
+condition(claim_yd_69_2_salted_unwashed_requires_wash_and_resalt, meat).
+condition(claim_yd_69_2_salted_unwashed_requires_wash_and_resalt, salted_without_prior_washing).
+condition(claim_yd_69_2_salted_unwashed_requires_wash_and_resalt, repair_required_context).
+condition(claim_yd_69_2_salted_unwashed_requires_wash_and_resalt, post_salt_repair_attempt).
+condition(claim_yd_69_2_some_forbid_salted_unwashed, meat).
+condition(claim_yd_69_2_some_forbid_salted_unwashed, salted_without_prior_washing).
+condition(claim_yd_69_2_some_forbid_salted_unwashed, strict_view_context).
+condition(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, meat).
+condition(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, salted_without_prior_washing).
+condition(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, rema_custom_context).
+condition(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, weak_salting_like_roasting).
+condition(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, less_than_salting_duration).
+condition(claim_yd_69_2_great_loss_permits_salted_unwashed, meat).
+condition(claim_yd_69_2_great_loss_permits_salted_unwashed, salted_without_prior_washing).
+condition(claim_yd_69_2_great_loss_permits_salted_unwashed, significant_loss).
+condition(claim_yd_69_2_slight_prior_rinse_permits_bedieved, meat).
+condition(claim_yd_69_2_slight_prior_rinse_permits_bedieved, salted_after_slight_prior_rinse).
+condition(claim_yd_69_2_slight_prior_rinse_permits_bedieved, bedieved_context).
+condition(claim_yd_69_2_sixty_against_surface_blood_permits, meat).
+condition(claim_yd_69_2_sixty_against_surface_blood_permits, salted_without_prior_washing).
+condition(claim_yd_69_2_sixty_against_surface_blood_permits, has_sixty_against_surface_blood).
+condition(claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted, meat).
+condition(claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted, unwashed_piece).
+condition(claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted, salted_with_other_pieces).
+condition(claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted, other_pieces_present).
+condition(claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted, other_piece_identity).
+condition(claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden, meat).
+condition(claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden, unwashed_piece).
+condition(claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden, salted_with_other_pieces).
+condition(claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden, other_pieces_present).
+condition(claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden, unwashed_piece_identity).
+
+exception_to(claim_yd_69_2_great_loss_permits_salted_unwashed, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+exception_to(claim_yd_69_2_slight_prior_rinse_permits_bedieved, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+exception_to(claim_yd_69_2_sixty_against_surface_blood_permits, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+exception_to(claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted, claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden).
+
+conflict(claim_yd_69_2_salted_unwashed_requires_wash_and_resalt, claim_yd_69_2_some_forbid_salted_unwashed, salted_unwashed_repairability_dispute).
+conflict(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, claim_yd_69_2_great_loss_permits_salted_unwashed, great_loss_exception_to_custom).
+conflict(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, claim_yd_69_2_sixty_against_surface_blood_permits, sixty_against_blood_exception_to_custom).
+
+normative_outcome(mechaber, Case, wash_and_resalt_required, claim_yd_69_2_salted_unwashed_requires_wash_and_resalt) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_without_prior_washing),
+  legal_category(Case, repair_required_context).
+
+normative_outcome(mechaber, Case, wash_and_resalt_required, claim_yd_69_2_salted_unwashed_requires_wash_and_resalt) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_without_prior_washing),
+  legal_category(Case, post_salt_repair_attempt).
+
+normative_outcome(yesh_osrin, Case, salted_unwashed_forbidden_by_strict_view, claim_yd_69_2_some_forbid_salted_unwashed) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_without_prior_washing),
+  legal_category(Case, strict_view_context).
+
+normative_outcome(rema, Case, salted_unwashed_forbidden_by_custom, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_without_prior_washing),
+  legal_category(Case, rema_custom_context).
+
+normative_outcome(rema, Case, weak_salting_without_prior_washing_forbidden, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_without_prior_washing),
+  legal_category(Case, weak_salting_like_roasting).
+
+normative_outcome(rema, Case, short_salting_without_prior_washing_forbidden, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_without_prior_washing),
+  legal_category(Case, less_than_salting_duration).
+
+normative_outcome(rema, Case, salted_unwashed_permitted_in_great_loss, claim_yd_69_2_great_loss_permits_salted_unwashed) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_without_prior_washing),
+  legal_category(Case, significant_loss).
+
+normative_outcome(rema, Case, slight_prior_rinse_permits_bedieved, claim_yd_69_2_slight_prior_rinse_permits_bedieved) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_after_slight_prior_rinse),
+  legal_category(Case, bedieved_context).
+
+normative_outcome(rema, Case, permitted_with_sixty_against_surface_blood, claim_yd_69_2_sixty_against_surface_blood_permits) :-
+  legal_category(Case, meat),
+  legal_category(Case, salted_without_prior_washing),
+  legal_category(Case, has_sixty_against_surface_blood).
+
+normative_outcome(rema, Case, other_pieces_permitted_when_salted_with_unwashed_piece, claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, unwashed_piece),
+  legal_category(Case, salted_with_other_pieces),
+  legal_category(Case, other_pieces_present).
+
+normative_outcome(rema, Case, other_pieces_permitted_when_salted_with_unwashed_piece, claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, unwashed_piece),
+  legal_category(Case, salted_with_other_pieces),
+  legal_category(Case, other_piece_identity).
+
+normative_outcome(rema, Case, unwashed_piece_forbidden_when_salted_with_others, claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden) :-
+  legal_category(Case, meat),
+  legal_category(Case, unwashed_piece),
+  legal_category(Case, salted_with_other_pieces),
+  legal_category(Case, other_pieces_present).
+
+normative_outcome(rema, Case, unwashed_piece_forbidden_when_salted_with_others, claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden) :-
+  legal_category(Case, meat),
+  legal_category(Case, unwashed_piece),
+  legal_category(Case, salted_with_other_pieces),
+  legal_category(Case, unwashed_piece_identity).

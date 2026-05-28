@@ -1,0 +1,104 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_2.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_claim(claim_yd_69_2_salted_unwashed_requires_wash_and_resalt).
+expected_claim(claim_yd_69_2_some_forbid_salted_unwashed).
+expected_claim(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+expected_claim(claim_yd_69_2_great_loss_permits_salted_unwashed).
+expected_claim(claim_yd_69_2_slight_prior_rinse_permits_bedieved).
+expected_claim(claim_yd_69_2_sixty_against_surface_blood_permits).
+expected_claim(claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted).
+expected_claim(claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden).
+
+expected_support(rule_yd_69_2_salted_unwashed_requires_wash_and_resalt, claim_yd_69_2_salted_unwashed_requires_wash_and_resalt).
+expected_support(rule_yd_69_2_some_forbid_salted_unwashed, claim_yd_69_2_some_forbid_salted_unwashed).
+expected_support(rule_yd_69_2_rema_custom_forbids_regular_salted_unwashed, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+expected_support(rule_yd_69_2_rema_custom_forbids_weak_salting, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+expected_support(rule_yd_69_2_rema_custom_forbids_short_salting, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+expected_support(rule_yd_69_2_great_loss_permits_salted_unwashed, claim_yd_69_2_great_loss_permits_salted_unwashed).
+expected_support(rule_yd_69_2_slight_prior_rinse_permits_bedieved, claim_yd_69_2_slight_prior_rinse_permits_bedieved).
+expected_support(rule_yd_69_2_sixty_against_surface_blood_permits, claim_yd_69_2_sixty_against_surface_blood_permits).
+expected_support(rule_yd_69_2_other_pieces_permitted, claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted).
+expected_support(rule_yd_69_2_unwashed_piece_forbidden, claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden).
+
+expected_exception(claim_yd_69_2_great_loss_permits_salted_unwashed, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+expected_exception(claim_yd_69_2_slight_prior_rinse_permits_bedieved, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+expected_exception(claim_yd_69_2_sixty_against_surface_blood_permits, claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting).
+expected_exception(claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted, claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden).
+
+expected_conflict(claim_yd_69_2_salted_unwashed_requires_wash_and_resalt, claim_yd_69_2_some_forbid_salted_unwashed, salted_unwashed_repairability_dispute).
+expected_conflict(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, claim_yd_69_2_great_loss_permits_salted_unwashed, great_loss_exception_to_custom).
+expected_conflict(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, claim_yd_69_2_sixty_against_surface_blood_permits, sixty_against_blood_exception_to_custom).
+
+expected_condition(claim_yd_69_2_salted_unwashed_requires_wash_and_resalt, salted_without_prior_washing).
+expected_condition(claim_yd_69_2_some_forbid_salted_unwashed, salted_without_prior_washing).
+expected_condition(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, weak_salting_like_roasting).
+expected_condition(claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting, less_than_salting_duration).
+expected_condition(claim_yd_69_2_great_loss_permits_salted_unwashed, significant_loss).
+expected_condition(claim_yd_69_2_slight_prior_rinse_permits_bedieved, salted_after_slight_prior_rinse).
+expected_condition(claim_yd_69_2_sixty_against_surface_blood_permits, has_sixty_against_surface_blood).
+expected_condition(claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted, other_pieces_present).
+expected_condition(claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden, unwashed_piece).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_2, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(ref_yd_69_2, Display).
+?- source_claim(Claim, ref_yd_69_2, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
+?- condition(Claim, Condition).

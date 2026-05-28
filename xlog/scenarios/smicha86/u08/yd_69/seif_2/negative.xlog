@@ -1,0 +1,32 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_2.
+
+item(case_washed_before_salting).
+legal_category(case_washed_before_salting, meat).
+legal_category(case_washed_before_salting, washed_before_salting).
+legal_category(case_washed_before_salting, salted_after_washing).
+
+item(case_salted_without_prior_washing_non_meat).
+legal_category(case_salted_without_prior_washing_non_meat, fish).
+legal_category(case_salted_without_prior_washing_non_meat, salted_without_prior_washing).
+
+item(case_loss_without_salted_unwashed).
+legal_category(case_loss_without_salted_unwashed, meat).
+legal_category(case_loss_without_salted_unwashed, significant_loss).
+
+item(case_slight_rinse_before_no_salt).
+legal_category(case_slight_rinse_before_no_salt, meat).
+legal_category(case_slight_rinse_before_no_salt, slight_prior_rinse).
+
+item(case_mixed_pieces_no_unwashed_piece).
+legal_category(case_mixed_pieces_no_unwashed_piece, meat).
+legal_category(case_mixed_pieces_no_unwashed_piece, salted_with_other_pieces).
+legal_category(case_mixed_pieces_no_unwashed_piece, all_pieces_washed).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

@@ -1,0 +1,33 @@
+slice_id: smicha86_u08_s69_seif_2
+generated_at: '2026-05-28T00:51:22Z'
+machine_oracle: scenario-local XLOG constraints
+expected_outputs:
+  positive:
+    - "mechaber case_salted_unwashed wash_and_resalt_required claim_yd_69_2_salted_unwashed_requires_wash_and_resalt"
+    - "yesh_osrin case_salted_unwashed salted_unwashed_forbidden_by_strict_view claim_yd_69_2_some_forbid_salted_unwashed"
+    - "rema case_rema_custom_salted_unwashed salted_unwashed_forbidden_by_custom claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting"
+    - "rema case_great_loss_salted_unwashed salted_unwashed_permitted_in_great_loss claim_yd_69_2_great_loss_permits_salted_unwashed"
+    - "rema case_slight_prior_rinse slight_prior_rinse_permits_bedieved claim_yd_69_2_slight_prior_rinse_permits_bedieved"
+    - "rema case_sixty_against_blood permitted_with_sixty_against_surface_blood claim_yd_69_2_sixty_against_surface_blood_permits"
+    - "rema case_unwashed_piece_with_others other_pieces_permitted_when_salted_with_unwashed_piece claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted"
+    - "rema case_unwashed_piece_with_others unwashed_piece_forbidden_when_salted_with_others claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden"
+  negative: []
+  boundary:
+    - "rema case_weak_salting_without_prior_washing weak_salting_without_prior_washing_forbidden claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting"
+    - "rema case_short_salting_without_prior_washing short_salting_without_prior_washing_forbidden claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting"
+    - "mechaber case_rewash_resalt_after_failure wash_and_resalt_required claim_yd_69_2_salted_unwashed_requires_wash_and_resalt"
+    - "rema case_other_pieces_identity_boundary other_pieces_permitted_when_salted_with_unwashed_piece claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted"
+    - "rema case_unwashed_piece_identity_boundary unwashed_piece_forbidden_when_salted_with_others claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden"
+  conflict:
+    - "claim_yd_69_2_salted_unwashed_requires_wash_and_resalt claim_yd_69_2_some_forbid_salted_unwashed salted_unwashed_repairability_dispute"
+    - "claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting claim_yd_69_2_great_loss_permits_salted_unwashed great_loss_exception_to_custom"
+    - "claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting claim_yd_69_2_sixty_against_surface_blood_permits sixty_against_blood_exception_to_custom"
+  provenance:
+    - "source_ref ref_yd_69_2"
+    - "all source_claim facts for claim_yd_69_2_*"
+    - "all supports_claim facts for rule_yd_69_2_*"
+    - "exception_to facts for great-loss, slight-rinse, sixty, and other-piece boundaries"
+    - "condition facts for salted-unwashed, weak/short salting, loss, slight rinse, sixty, blood, and mixed-piece identity"
+notes:
+  - "QA rows are for human review only; scenario constraints are the machine oracle."
+  - "No scenario checks file existence or lexical text presence."

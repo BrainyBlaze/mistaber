@@ -1,0 +1,159 @@
+slice_id: smicha86_u08_s69_seif_2
+generated_at: '2026-05-28T00:51:22Z'
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, normalized claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_2.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_2/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_69_1, \"Shulchan Arukh, Yoreh De'ah 69:1\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_1.xlog
+        score: 0.96
+        reason: "Adjacent melicha source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_1/explain/provenance.json
+        score: 0.95
+        reason: "Adjacent source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: authority_context
+    intent: "Represent Mechaber repair rule, stricter view, and Rema custom/leniencies."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_2.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    top_k_atoms:
+      - atom: "authority(rema)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_1.xlog
+        score: 0.97
+        reason: "Adjacent Rema melicha authority shape."
+      - atom: "holds_in(rema, rema, claim_yd_105_10_rema_touching_stringency_loss_leniency)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_10.xlog
+        score: 0.92
+        reason: "Existing loss-leniency authority shape."
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_1/explain/provenance.json
+        score: 0.94
+        reason: "Adjacent authority-to-claim provenance neighborhood."
+    rejected_aliases:
+      - posek_view
+      - custom_authority
+    review_required: false
+    review_note: ""
+  - intent_id: salted_unwashed_outcomes
+    intent: "Represent repair, prohibition, leniency, sixty-against-blood, and mixed-piece outcomes."
+    proposed_name: "salted_unwashed/repair/leniency/mixed_pieces"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - exception_to
+      - conflict
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.96
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_2.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_2/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_2/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_2/boundary.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_2/conflict.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_2/provenance.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.96
+        reason: "Catalog predicate for legal conclusions as outcome symbols."
+      - name: legal_category
+        arity: 2
+        score: 0.95
+        reason: "Catalog predicate for case conditions as category atoms."
+      - name: exception_to
+        arity: 2
+        score: 0.93
+        reason: "Catalog predicate for limiting source claims."
+      - name: conflict
+        arity: 3
+        score: 0.92
+        reason: "Catalog predicate for review-visible boundary tensions."
+    top_k_atoms:
+      - atom: "condition(claim_yd_69_1_meat_requires_washing_before_salting, not_washed_before_salting)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_1.xlog
+        score: 0.95
+        reason: "Adjacent washing-before-salting condition shape."
+      - atom: "condition(claim_yd_105_10_rema_touching_stringency_loss_leniency, significant_loss)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_10.xlog
+        score: 0.91
+        reason: "Existing loss-context category shape."
+      - atom: "condition(claim_yd_101_2_rema_unsalted_piece_nullified_absorbed_blood, absorbed_blood)."
+        file: xlog/programs/corpus/yoreh_deah/siman_101/smicha86_u06_s101_seif_2.xlog
+        score: 0.89
+        reason: "Existing absorbed-blood condition shape."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_1/explain/positive.json
+        score: 0.94
+        reason: "Adjacent melicha outcome rules over legal_category atoms."
+    rejected_aliases:
+      - salted_without_hadacha
+      - meat_repair_status
+      - piece_transfer_status
+    review_required: false
+    review_note: ""

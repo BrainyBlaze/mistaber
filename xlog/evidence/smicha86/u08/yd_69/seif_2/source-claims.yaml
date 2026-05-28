@@ -1,0 +1,61 @@
+slice_id: smicha86_u08_s69_seif_2
+generated_at: '2026-05-28T00:51:22Z'
+source_refs:
+  - ref_id: ref_yd_69_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:2"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_2/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_2/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_2_salted_unwashed_requires_wash_and_resalt
+    source_ref: ref_yd_69_2
+    source_span: "If meat was salted without prior washing, wash it and salt it a second time."
+    summary: "Mechaber requires washing and re-salting meat that was salted without prior washing."
+    role: post_salt_repair_requirement
+    needs_domain_escalation: false
+  - id: claim_yd_69_2_some_forbid_salted_unwashed
+    source_ref: ref_yd_69_2
+    source_span: "There are some who forbid it."
+    summary: "A stricter view forbids meat salted without prior washing."
+    role: strict_forbidden_view
+    needs_domain_escalation: false
+  - id: claim_yd_69_2_rema_custom_forbids_even_weak_or_short_salting
+    source_ref: ref_yd_69_2
+    source_span: "Rema: This is the custom, even if it was salted only slightly like salting for roasting, and even if it did not remain salted for the salting duration."
+    summary: "Rema records the custom to forbid salted-unwashed meat even after weak salting or too-short salting."
+    role: rema_strict_custom
+    needs_domain_escalation: false
+  - id: claim_yd_69_2_great_loss_permits_salted_unwashed
+    source_ref: ref_yd_69_2
+    source_span: "In a case of great loss, one may permit it."
+    summary: "Rema permits the salted-unwashed meat in a great-loss case."
+    role: great_loss_exception
+    needs_domain_escalation: false
+  - id: claim_yd_69_2_slight_prior_rinse_permits_bedieved
+    source_ref: ref_yd_69_2
+    source_span: "If it was only slightly rinsed before salting, it is permitted after the fact."
+    summary: "A slight pre-salting rinse permits the meat after the fact."
+    role: slight_prior_rinse_bedieved
+    needs_domain_escalation: false
+  - id: claim_yd_69_2_sixty_against_surface_blood_permits
+    source_ref: ref_yd_69_2
+    source_span: "The same is true if the piece has sixty against the blood on it."
+    summary: "A piece with sixty against the surface blood is permitted."
+    role: sixty_against_surface_blood_exception
+    needs_domain_escalation: false
+  - id: claim_yd_69_2_unwashed_piece_salted_with_others_others_permitted
+    source_ref: ref_yd_69_2
+    source_span: "If an unwashed piece was salted with other pieces, the other pieces are permitted."
+    summary: "Other pieces salted together with one unwashed piece remain permitted."
+    role: mixed_pieces_other_pieces_permitted
+    needs_domain_escalation: false
+  - id: claim_yd_69_2_unwashed_piece_salted_with_others_unwashed_piece_forbidden
+    source_ref: ref_yd_69_2
+    source_span: "If an unwashed piece was salted with other pieces, that piece is forbidden."
+    summary: "The unwashed piece itself is forbidden when salted together with other pieces."
+    role: mixed_pieces_unwashed_piece_forbidden
+    needs_domain_escalation: false
+domain_notes:
+  - "Salted-without-prior-washing, weak salting, short salting, great loss, slight rinse, sixty against blood, and mixed-piece identity are represented as legal_category/2 atoms."
+  - "Mechaber, yesh_osrin, and Rema positions are represented with authority/1, world/1, and holds_in/3 following existing source-voice style."
+  - "Loss, slight-rinse, sixty, and other-piece outcomes are represented as exception_to/2 and conflict/3 review boundaries against the strict salted-unwashed prohibition where needed."

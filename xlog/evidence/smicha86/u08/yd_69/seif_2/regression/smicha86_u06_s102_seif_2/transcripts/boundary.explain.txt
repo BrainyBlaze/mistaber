@@ -1,0 +1,196 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u06/yd_102/seif_2/boundary.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 25,
+    "cache_hits": 0,
+    "cache_misses": 25
+  },
+  "ast": {
+    "rules": 15,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 12
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:05b43fb040f28d61",
+      "head": "item(case_in_hand_without_loss_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "05b43fb040f28d61",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:c1a2c76c2e2c7719",
+      "head": "legal_category(case_in_hand_without_loss_boundary, davar_sheyesh_lo_matirin_candidate)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "c1a2c76c2e2c7719",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:ef772a45cf19c01f",
+      "head": "legal_category(case_in_hand_without_loss_boundary, permit_in_hand)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "ef772a45cf19c01f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:e1ba03c392a258af",
+      "head": "legal_category(case_in_hand_without_loss_boundary, no_loss_to_make_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "e1ba03c392a258af",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:16ca1d070351533a",
+      "head": "item(case_uncertain_and_not_in_hand_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "16ca1d070351533a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:a6ba6fe1988a39a0",
+      "head": "legal_category(case_uncertain_and_not_in_hand_boundary, davar_sheyesh_lo_matirin_candidate)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "a6ba6fe1988a39a0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:14e05540f72a9ffc",
+      "head": "legal_category(case_uncertain_and_not_in_hand_boundary, future_permit_uncertain)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "14e05540f72a9ffc",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:a18e19708b667408",
+      "head": "legal_category(case_uncertain_and_not_in_hand_boundary, permit_not_in_hand)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "a18e19708b667408",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:95ae50db3bcd1920",
+      "head": "expected_normative(mechaber, case_in_hand_without_loss_boundary, considered_davar_sheyesh_lo_matirin, claim_yd_102_2_permit_in_hand_without_loss_counts)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "95ae50db3bcd1920",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:7ba3e9fede90aa9c",
+      "head": "expected_normative(mechaber, case_uncertain_and_not_in_hand_boundary, not_davar_sheyesh_lo_matirin_due_uncertain_not_in_hand, claim_yd_102_2_uncertain_not_in_hand_excluded)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "7ba3e9fede90aa9c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:a744c7a552172110",
+      "head": "forbidden_normative(mechaber, case_uncertain_and_not_in_hand_boundary, considered_davar_sheyesh_lo_matirin, claim_yd_102_2_future_permit_certain_counts)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "a744c7a552172110",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:a4d4bf6c0932a4ba",
+      "head": "forbidden_normative(mechaber, case_uncertain_and_not_in_hand_boundary, considered_davar_sheyesh_lo_matirin, claim_yd_102_2_permit_in_hand_without_loss_counts)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "a4d4bf6c0932a4ba",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]
