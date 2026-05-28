@@ -1,0 +1,32 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_8.
+
+item(case_non_meat_rinse).
+legal_category(case_non_meat_rinse, fish).
+legal_category(case_non_meat_rinse, after_salting).
+legal_category(case_non_meat_rinse, final_rinsing_process).
+legal_category(case_non_meat_rinse, water_in_vessel).
+
+item(case_empty_vessel_without_short_interval).
+legal_category(case_empty_vessel_without_short_interval, meat).
+legal_category(case_empty_vessel_without_short_interval, after_salting).
+legal_category(case_empty_vessel_without_short_interval, final_rinsing_process).
+legal_category(case_empty_vessel_without_short_interval, salt_not_removed_before_vessel).
+legal_category(case_empty_vessel_without_short_interval, empty_vessel_before_water).
+legal_category(case_empty_vessel_without_short_interval, prolonged_wait_before_rinse).
+legal_category(case_empty_vessel_without_short_interval, first_rinse).
+
+item(case_dirty_vessel_without_water_weakening).
+legal_category(case_dirty_vessel_without_water_weakening, meat).
+legal_category(case_dirty_vessel_without_water_weakening, after_salting).
+legal_category(case_dirty_vessel_without_water_weakening, final_rinsing_process).
+legal_category(case_dirty_vessel_without_water_weakening, dirty_dairy_vessel).
+legal_category(case_dirty_vessel_without_water_weakening, dirty_treif_vessel).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

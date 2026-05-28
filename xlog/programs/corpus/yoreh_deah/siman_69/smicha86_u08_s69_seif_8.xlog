@@ -1,0 +1,168 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_69_8, "Shulchan Arukh, Yoreh De'ah 69:8").
+
+source_claim(claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, ref_yd_69_8, "If salted meat was not shaken off or rinsed before placement in the vessel, it is not forbidden because vessel water weakens the salt.").
+source_claim(claim_yd_69_8_rema_small_water_nullifies_tzir, ref_yd_69_8, "Rema says even a small amount of water nullifies the strength of the tzir or brine.").
+source_claim(claim_yd_69_8_rema_empty_vessel_short_time_permitted, ref_yd_69_8, "Rema permits relying on the view that brief empty-vessel placement during washing does not forbid the meat.").
+source_claim(claim_yd_69_8_rema_after_first_rinse_no_concern, ref_yd_69_8, "Rema limits the empty-vessel concern to the first rinse and says there is no concern after the first rinse.").
+source_claim(claim_yd_69_8_rema_no_difference_vessel_status, ref_yd_69_8, "Rema says there is no difference whether the rinsing vessel is kosher, treif, or dairy.").
+source_claim(claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, ref_yd_69_8, "Rema permits the meat even in a dirty dairy or treif vessel when water weakens the salt so it is no longer treated like hot cooking.").
+
+supports_claim(rule_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water).
+supports_claim(rule_yd_69_8_rema_small_water_nullifies_tzir, claim_yd_69_8_rema_small_water_nullifies_tzir).
+supports_claim(rule_yd_69_8_rema_empty_vessel_short_time_permitted, claim_yd_69_8_rema_empty_vessel_short_time_permitted).
+supports_claim(rule_yd_69_8_rema_after_first_rinse_no_concern, claim_yd_69_8_rema_after_first_rinse_no_concern).
+supports_claim(rule_yd_69_8_rema_no_difference_vessel_status, claim_yd_69_8_rema_no_difference_vessel_status).
+supports_claim(rule_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water).
+holds_in(rema, rema, claim_yd_69_8_rema_small_water_nullifies_tzir).
+holds_in(rema, rema, claim_yd_69_8_rema_empty_vessel_short_time_permitted).
+holds_in(rema, rema, claim_yd_69_8_rema_after_first_rinse_no_concern).
+holds_in(rema, rema, claim_yd_69_8_rema_no_difference_vessel_status).
+holds_in(rema, rema, claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water).
+
+condition(claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, meat).
+condition(claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, after_salting).
+condition(claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, final_rinsing_process).
+condition(claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, salt_not_removed_before_vessel).
+condition(claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, water_in_vessel).
+condition(claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, vessel_water_nullifies_salt_potency).
+condition(claim_yd_69_8_rema_small_water_nullifies_tzir, meat).
+condition(claim_yd_69_8_rema_small_water_nullifies_tzir, after_salting).
+condition(claim_yd_69_8_rema_small_water_nullifies_tzir, final_rinsing_process).
+condition(claim_yd_69_8_rema_small_water_nullifies_tzir, small_water_in_vessel).
+condition(claim_yd_69_8_rema_small_water_nullifies_tzir, tzir_salt_potency).
+condition(claim_yd_69_8_rema_empty_vessel_short_time_permitted, meat).
+condition(claim_yd_69_8_rema_empty_vessel_short_time_permitted, after_salting).
+condition(claim_yd_69_8_rema_empty_vessel_short_time_permitted, final_rinsing_process).
+condition(claim_yd_69_8_rema_empty_vessel_short_time_permitted, salt_not_removed_before_vessel).
+condition(claim_yd_69_8_rema_empty_vessel_short_time_permitted, empty_vessel_before_water).
+condition(claim_yd_69_8_rema_empty_vessel_short_time_permitted, short_rinsing_interval).
+condition(claim_yd_69_8_rema_empty_vessel_short_time_permitted, first_rinse).
+condition(claim_yd_69_8_rema_after_first_rinse_no_concern, meat).
+condition(claim_yd_69_8_rema_after_first_rinse_no_concern, after_salting).
+condition(claim_yd_69_8_rema_after_first_rinse_no_concern, final_rinsing_process).
+condition(claim_yd_69_8_rema_after_first_rinse_no_concern, after_first_rinse).
+condition(claim_yd_69_8_rema_after_first_rinse_no_concern, empty_vessel_use).
+condition(claim_yd_69_8_rema_no_difference_vessel_status, meat).
+condition(claim_yd_69_8_rema_no_difference_vessel_status, after_salting).
+condition(claim_yd_69_8_rema_no_difference_vessel_status, final_rinsing_process).
+condition(claim_yd_69_8_rema_no_difference_vessel_status, rinsing_vessel).
+condition(claim_yd_69_8_rema_no_difference_vessel_status, kosher_vessel).
+condition(claim_yd_69_8_rema_no_difference_vessel_status, treif_vessel).
+condition(claim_yd_69_8_rema_no_difference_vessel_status, dairy_vessel).
+condition(claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, meat).
+condition(claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, after_salting).
+condition(claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, final_rinsing_process).
+condition(claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, small_water_in_vessel).
+condition(claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, vessel_water_nullifies_salt_potency).
+condition(claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, dirty_dairy_vessel).
+condition(claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, dirty_treif_vessel).
+condition(claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, salt_heat_not_cooking).
+
+exception_to(claim_yd_69_8_rema_empty_vessel_short_time_permitted, claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water).
+exception_to(claim_yd_69_8_rema_after_first_rinse_no_concern, claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water).
+conflict(claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, claim_yd_69_8_rema_empty_vessel_short_time_permitted, water_present_safeguard_vs_empty_vessel_short_time_boundary).
+
+normative_outcome(mechaber, Case, unprecleaned_meat_not_forbidden_when_vessel_water_nullifies_salt, claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, salt_not_removed_before_vessel),
+  legal_category(Case, water_in_vessel),
+  legal_category(Case, vessel_water_nullifies_salt_potency).
+
+normative_outcome(rema, Case, small_water_nullifies_tzir_salt_potency, claim_yd_69_8_rema_small_water_nullifies_tzir) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, small_water_in_vessel),
+  legal_category(Case, tzir_salt_potency).
+
+normative_outcome(rema, Case, empty_vessel_short_time_reliable_permissive_view, claim_yd_69_8_rema_empty_vessel_short_time_permitted) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, salt_not_removed_before_vessel),
+  legal_category(Case, empty_vessel_before_water),
+  legal_category(Case, short_rinsing_interval),
+  legal_category(Case, first_rinse).
+
+normative_outcome(rema, Case, after_first_rinse_empty_vessel_no_concern, claim_yd_69_8_rema_after_first_rinse_no_concern) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, after_first_rinse),
+  legal_category(Case, empty_vessel_use).
+
+normative_outcome(rema, Case, no_difference_between_kosher_treif_or_dairy_rinsing_vessels, claim_yd_69_8_rema_no_difference_vessel_status) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, rinsing_vessel),
+  legal_category(Case, kosher_vessel).
+
+normative_outcome(rema, Case, no_difference_between_kosher_treif_or_dairy_rinsing_vessels, claim_yd_69_8_rema_no_difference_vessel_status) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, rinsing_vessel),
+  legal_category(Case, treif_vessel).
+
+normative_outcome(rema, Case, no_difference_between_kosher_treif_or_dairy_rinsing_vessels, claim_yd_69_8_rema_no_difference_vessel_status) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, rinsing_vessel),
+  legal_category(Case, dairy_vessel).
+
+normative_outcome(rema, Case, dirty_dairy_or_treif_vessel_permitted_when_water_nullifies_salt_heat, claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, small_water_in_vessel),
+  legal_category(Case, vessel_water_nullifies_salt_potency),
+  legal_category(Case, dirty_dairy_vessel),
+  legal_category(Case, salt_heat_not_cooking).
+
+normative_outcome(rema, Case, dirty_dairy_or_treif_vessel_permitted_when_water_nullifies_salt_heat, claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water) :-
+  legal_category(Case, meat),
+  legal_category(Case, after_salting),
+  legal_category(Case, final_rinsing_process),
+  legal_category(Case, small_water_in_vessel),
+  legal_category(Case, vessel_water_nullifies_salt_potency),
+  legal_category(Case, dirty_treif_vessel),
+  legal_category(Case, salt_heat_not_cooking).

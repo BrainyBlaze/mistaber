@@ -1,0 +1,73 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_8.
+
+item(case_unprecleaned_with_vessel_water).
+legal_category(case_unprecleaned_with_vessel_water, meat).
+legal_category(case_unprecleaned_with_vessel_water, after_salting).
+legal_category(case_unprecleaned_with_vessel_water, final_rinsing_process).
+legal_category(case_unprecleaned_with_vessel_water, salt_not_removed_before_vessel).
+legal_category(case_unprecleaned_with_vessel_water, water_in_vessel).
+legal_category(case_unprecleaned_with_vessel_water, vessel_water_nullifies_salt_potency).
+
+item(case_small_water_brine).
+legal_category(case_small_water_brine, meat).
+legal_category(case_small_water_brine, after_salting).
+legal_category(case_small_water_brine, final_rinsing_process).
+legal_category(case_small_water_brine, small_water_in_vessel).
+legal_category(case_small_water_brine, tzir_salt_potency).
+
+item(case_empty_vessel_short_time).
+legal_category(case_empty_vessel_short_time, meat).
+legal_category(case_empty_vessel_short_time, after_salting).
+legal_category(case_empty_vessel_short_time, final_rinsing_process).
+legal_category(case_empty_vessel_short_time, salt_not_removed_before_vessel).
+legal_category(case_empty_vessel_short_time, empty_vessel_before_water).
+legal_category(case_empty_vessel_short_time, short_rinsing_interval).
+legal_category(case_empty_vessel_short_time, first_rinse).
+
+item(case_after_first_empty_vessel).
+legal_category(case_after_first_empty_vessel, meat).
+legal_category(case_after_first_empty_vessel, after_salting).
+legal_category(case_after_first_empty_vessel, final_rinsing_process).
+legal_category(case_after_first_empty_vessel, after_first_rinse).
+legal_category(case_after_first_empty_vessel, empty_vessel_use).
+
+item(case_dirty_dairy_treif_vessel_with_water).
+legal_category(case_dirty_dairy_treif_vessel_with_water, meat).
+legal_category(case_dirty_dairy_treif_vessel_with_water, after_salting).
+legal_category(case_dirty_dairy_treif_vessel_with_water, final_rinsing_process).
+legal_category(case_dirty_dairy_treif_vessel_with_water, rinsing_vessel).
+legal_category(case_dirty_dairy_treif_vessel_with_water, dairy_vessel).
+legal_category(case_dirty_dairy_treif_vessel_with_water, treif_vessel).
+legal_category(case_dirty_dairy_treif_vessel_with_water, dirty_dairy_vessel).
+legal_category(case_dirty_dairy_treif_vessel_with_water, dirty_treif_vessel).
+legal_category(case_dirty_dairy_treif_vessel_with_water, small_water_in_vessel).
+legal_category(case_dirty_dairy_treif_vessel_with_water, vessel_water_nullifies_salt_potency).
+legal_category(case_dirty_dairy_treif_vessel_with_water, salt_heat_not_cooking).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_unprecleaned_with_vessel_water, unprecleaned_meat_not_forbidden_when_vessel_water_nullifies_salt, claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water).
+expected_normative(rema, case_small_water_brine, small_water_nullifies_tzir_salt_potency, claim_yd_69_8_rema_small_water_nullifies_tzir).
+expected_normative(rema, case_empty_vessel_short_time, empty_vessel_short_time_reliable_permissive_view, claim_yd_69_8_rema_empty_vessel_short_time_permitted).
+expected_normative(rema, case_after_first_empty_vessel, after_first_rinse_empty_vessel_no_concern, claim_yd_69_8_rema_after_first_rinse_no_concern).
+expected_normative(rema, case_dirty_dairy_treif_vessel_with_water, no_difference_between_kosher_treif_or_dairy_rinsing_vessels, claim_yd_69_8_rema_no_difference_vessel_status).
+expected_normative(rema, case_dirty_dairy_treif_vessel_with_water, dirty_dairy_or_treif_vessel_permitted_when_water_nullifies_salt_heat, claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

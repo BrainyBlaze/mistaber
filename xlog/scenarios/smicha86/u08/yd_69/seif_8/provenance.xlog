@@ -1,0 +1,100 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_8.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_claim(claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water).
+expected_claim(claim_yd_69_8_rema_small_water_nullifies_tzir).
+expected_claim(claim_yd_69_8_rema_empty_vessel_short_time_permitted).
+expected_claim(claim_yd_69_8_rema_after_first_rinse_no_concern).
+expected_claim(claim_yd_69_8_rema_no_difference_vessel_status).
+expected_claim(claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water).
+
+expected_support(rule_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water).
+expected_support(rule_yd_69_8_rema_small_water_nullifies_tzir, claim_yd_69_8_rema_small_water_nullifies_tzir).
+expected_support(rule_yd_69_8_rema_empty_vessel_short_time_permitted, claim_yd_69_8_rema_empty_vessel_short_time_permitted).
+expected_support(rule_yd_69_8_rema_after_first_rinse_no_concern, claim_yd_69_8_rema_after_first_rinse_no_concern).
+expected_support(rule_yd_69_8_rema_no_difference_vessel_status, claim_yd_69_8_rema_no_difference_vessel_status).
+expected_support(rule_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water).
+
+expected_exception(claim_yd_69_8_rema_empty_vessel_short_time_permitted, claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water).
+expected_exception(claim_yd_69_8_rema_after_first_rinse_no_concern, claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water).
+expected_conflict(claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, claim_yd_69_8_rema_empty_vessel_short_time_permitted, water_present_safeguard_vs_empty_vessel_short_time_boundary).
+
+expected_condition(claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, salt_not_removed_before_vessel).
+expected_condition(claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, water_in_vessel).
+expected_condition(claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water, vessel_water_nullifies_salt_potency).
+expected_condition(claim_yd_69_8_rema_small_water_nullifies_tzir, small_water_in_vessel).
+expected_condition(claim_yd_69_8_rema_small_water_nullifies_tzir, tzir_salt_potency).
+expected_condition(claim_yd_69_8_rema_empty_vessel_short_time_permitted, empty_vessel_before_water).
+expected_condition(claim_yd_69_8_rema_empty_vessel_short_time_permitted, short_rinsing_interval).
+expected_condition(claim_yd_69_8_rema_empty_vessel_short_time_permitted, first_rinse).
+expected_condition(claim_yd_69_8_rema_after_first_rinse_no_concern, after_first_rinse).
+expected_condition(claim_yd_69_8_rema_after_first_rinse_no_concern, empty_vessel_use).
+expected_condition(claim_yd_69_8_rema_no_difference_vessel_status, kosher_vessel).
+expected_condition(claim_yd_69_8_rema_no_difference_vessel_status, treif_vessel).
+expected_condition(claim_yd_69_8_rema_no_difference_vessel_status, dairy_vessel).
+expected_condition(claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, dirty_dairy_vessel).
+expected_condition(claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, dirty_treif_vessel).
+expected_condition(claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water, salt_heat_not_cooking).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_8, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(ref_yd_69_8, Display).
+?- source_claim(Claim, ref_yd_69_8, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
+?- condition(Claim, Condition).

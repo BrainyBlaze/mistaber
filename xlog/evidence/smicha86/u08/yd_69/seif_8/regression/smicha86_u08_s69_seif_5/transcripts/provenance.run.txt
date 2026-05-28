@@ -1,0 +1,47 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_5/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++----------------------------------+
+| c1                               |
++----------------------------------+
+| Shulchan Arukh, Yoreh De'ah 69:5 |
++----------------------------------+
+__xlog_query_1
++----------------------------------------------+------------------------------------------------------------------------------------------------+
+| c0                                           | c2                                                                                             |
++----------------------------------------------+------------------------------------------------------------------------------------------------+
+| claim_yd_69_5_cut_after_salting_no_resalting | After a piece was salted, if one cuts from it, the cut place does not need to be salted again. |
++----------------------------------------------+------------------------------------------------------------------------------------------------+
+__xlog_query_2
++---------------------------------------------+----------------------------------------------+
+| c0                                          | c1                                           |
++---------------------------------------------+----------------------------------------------+
+| rule_yd_69_5_cut_after_salting_no_resalting | claim_yd_69_5_cut_after_salting_no_resalting |
++---------------------------------------------+----------------------------------------------+
+__xlog_query_3
++----------+----------+----------------------------------------------+
+| c0       | c1       | c2                                           |
++----------+----------+----------------------------------------------+
+| mechaber | mechaber | claim_yd_69_5_cut_after_salting_no_resalting |
++----------+----------+----------------------------------------------+
+__xlog_query_4
++----------------------------------------------+-------------------+
+| c0                                           | c1                |
++----------------------------------------------+-------------------+
+| claim_yd_69_5_cut_after_salting_no_resalting | meat              |
+| claim_yd_69_5_cut_after_salting_no_resalting | salting_meat      |
+| claim_yd_69_5_cut_after_salting_no_resalting | already_salted    |
+| claim_yd_69_5_cut_after_salting_no_resalting | cut_after_salting |
+| claim_yd_69_5_cut_after_salting_no_resalting | cut_place_exposed |
++----------------------------------------------+-------------------+
+__xlog_query_5
++----+----+----+
+| c0 | c1 | c2 |
++----+----+----+
++----+----+----+
+
+[stderr]
+{"total_ms":281,"strata":[{"stratum":0,"rules":22,"recursive":false,"iterations":1,"duration_ms":280,"ops":[{"op":"scan","calls":26,"duration_ms":2},{"op":"filter","calls":8,"duration_ms":1},{"op":"union","calls":22,"duration_ms":275},{"op":"join","calls":4,"duration_ms":0},{"op":"project","calls":5,"duration_ms":0}]},{"stratum":1,"rules":2,"recursive":false,"iterations":1,"duration_ms":0,"ops":[{"op":"union","calls":2,"duration_ms":0},{"op":"project","calls":2,"duration_ms":0},{"op":"diff","calls":1,"duration_ms":0},{"op":"scan","calls":4,"duration_ms":0},{"op":"join","calls":1,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":13}
+Symbols: 12 interned (671 bytes)

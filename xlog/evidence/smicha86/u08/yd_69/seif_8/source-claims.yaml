@@ -1,0 +1,49 @@
+slice_id: smicha86_u08_s69_seif_8
+generated_at: '2026-05-28T04:28:22Z'
+source_refs:
+  - ref_id: ref_yd_69_8
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:8"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_8/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_8/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_8_unprecleaned_meat_not_forbidden_with_vessel_water
+    source_ref: ref_yd_69_8
+    source_span: "If the salt was not shaken off and the meat was not rinsed before placement, the meat is not forbidden because the vessel water nullifies the salt's strength."
+    summary: "Mechaber does not forbid post-salting meat placed in the rinsing vessel without prior salt removal when the vessel water weakens the salt."
+    role: unprecleaned_meat_vessel_water_permission
+    needs_domain_escalation: false
+  - id: claim_yd_69_8_rema_small_water_nullifies_tzir
+    source_ref: ref_yd_69_8
+    source_span: "Rema says even a small amount of water nullifies the strength of the tzir/brine."
+    summary: "Rema treats even a small amount of vessel water as enough to weaken the brine's salt potency."
+    role: small_water_brine_weakening
+    needs_domain_escalation: false
+  - id: claim_yd_69_8_rema_empty_vessel_short_time_permitted
+    source_ref: ref_yd_69_8
+    source_span: "Some permit even when the meat was placed in a vessel with no water, because the washing interval is short, and one may rely on this."
+    summary: "Rema permits relying on the view that brief empty-vessel placement during the first rinsing does not forbid the meat."
+    role: empty_vessel_short_interval_leniency
+    needs_domain_escalation: false
+  - id: claim_yd_69_8_rema_after_first_rinse_no_concern
+    source_ref: ref_yd_69_8
+    source_span: "This concern applies only to the first washing; after the first washing there is no concern."
+    summary: "Rema limits the empty-vessel concern to the first rinse and removes the concern after the first rinse."
+    role: after_first_rinse_boundary
+    needs_domain_escalation: false
+  - id: claim_yd_69_8_rema_no_difference_vessel_status
+    source_ref: ref_yd_69_8
+    source_span: "There is no difference whether the rinsing vessel is kosher, treif, or dairy."
+    summary: "Rema treats kosher, treif, and dairy vessels alike for this rinsing rule when the salt potency is nullified."
+    role: vessel_status_equivalence
+    needs_domain_escalation: false
+  - id: claim_yd_69_8_rema_dirty_dairy_or_treif_vessel_permitted_with_water
+    source_ref: ref_yd_69_8
+    source_span: "If there is a little water in the vessel that nullifies the salt strength so it is no longer considered hot, the meat is permitted even when the dairy or treif vessel is still dirty."
+    summary: "Rema permits meat rinsed in a dirty dairy or treif vessel when a little water weakens the salt so the cold vessel is not treated like hot cooking."
+    role: dirty_vessel_water_permission
+    needs_domain_escalation: false
+domain_notes:
+  - "This slice models salt/brine strength and vessel status as legal_category condition symbols, not as fluid chemistry or taste-transfer arithmetic."
+  - "The empty-vessel and after-first-rinse claims are represented as exception boundaries to the water-in-vessel safeguard."
+  - "No new public predicates are introduced; permissions remain normative_outcome symbols."
