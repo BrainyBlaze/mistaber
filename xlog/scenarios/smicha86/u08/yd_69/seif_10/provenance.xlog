@@ -1,0 +1,95 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_10.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_claim(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout).
+expected_claim(claim_yd_69_10_worker_trusted_with_customs_and_child).
+expected_claim(claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient).
+expected_claim(claim_yd_69_10_rema_inout_sufficient_due_fear).
+expected_claim(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden).
+
+expected_support(rule_yd_69_10_worker_trusted_with_customs_and_adult_inout, claim_yd_69_10_worker_trusted_with_customs_and_adult_inout).
+expected_support(rule_yd_69_10_worker_trusted_with_customs_and_child, claim_yd_69_10_worker_trusted_with_customs_and_child).
+expected_support(rule_yd_69_10_rema_mesiach_lefi_tumo_sufficient, claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient).
+expected_support(rule_yd_69_10_rema_inout_sufficient_due_fear, claim_yd_69_10_rema_inout_sufficient_due_fear).
+expected_support(rule_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden).
+
+expected_exception(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, claim_yd_69_10_worker_trusted_with_customs_and_adult_inout).
+expected_exception(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient).
+expected_exception(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, claim_yd_69_10_rema_inout_sufficient_due_fear).
+expected_conflict(claim_yd_69_10_rema_inout_sufficient_due_fear, claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, supervision_fear_vs_disobedience_no_fear).
+
+expected_condition(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout, non_jewish_household_worker).
+expected_condition(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout, final_rinse_uncertain).
+expected_condition(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout, worker_knows_jewish_customs).
+expected_condition(claim_yd_69_10_worker_trusted_with_customs_and_adult_inout, adult_jew_in_and_out).
+expected_condition(claim_yd_69_10_worker_trusted_with_customs_and_child, discerning_child_present).
+expected_condition(claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient, casual_unprompted_statement).
+expected_condition(claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient, says_rinsed_well).
+expected_condition(claim_yd_69_10_rema_inout_sufficient_due_fear, worker_fears_deviation).
+expected_condition(claim_yd_69_10_rema_inout_sufficient_due_fear, adult_jew_in_and_out).
+expected_condition(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, explicit_no_wash_without_permission).
+expected_condition(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, worker_disobeyed_instruction).
+expected_condition(claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden, worker_not_afraid).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_10, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(ref_yd_69_10, Display).
+?- source_claim(Claim, ref_yd_69_10, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
+?- condition(Claim, Condition).

@@ -1,0 +1,285 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u01/yd_87/seif_10/provenance.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 39,
+    "cache_hits": 0,
+    "cache_misses": 39
+  },
+  "ast": {
+    "rules": 24,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 16
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:8db0f3e60069094f",
+      "head": "expected_claim(claim_yd_87_10_initial_cooling_precaution)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "8db0f3e60069094f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:c5ffbe559cf97e9c",
+      "head": "expected_claim(claim_yd_87_10_after_fact_no_concern_before_salt_or_day)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "c5ffbe559cf97e9c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:df402d47d9a7190d",
+      "head": "expected_claim(claim_yd_87_10_salted_or_day_forbidden_rennet)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "df402d47d9a7190d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:675b906f890b6c28",
+      "head": "expected_claim(claim_yd_87_10_liquid_rennet_requires_sixty)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "675b906f890b6c28",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:3d3e5ef6f58183b4",
+      "head": "expected_claim(claim_yd_87_10_solid_rennet_no_sixty_needed)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "3d3e5ef6f58183b4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:a667e88441b0c230",
+      "head": "expected_claim(claim_yd_87_10_initially_liquid_solidified_treated_liquid)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "a667e88441b0c230",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:e4e1b961cad240ef",
+      "head": "expected_claim(claim_yd_87_10_loss_leniency)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "e4e1b961cad240ef",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:793054769c9e9e9d",
+      "head": "expected_claim(claim_yd_87_10_dried_stomach_skin_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "793054769c9e9e9d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:16cfedf53ebe9bd9",
+      "head": "actual_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "16cfedf53ebe9bd9",
+      "support_relation_ids": ["source_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:501319082174c573",
+      "head": "missing_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "501319082174c573",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:4f6e3cf4b82ca288",
+      "head": "unexpected_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "4f6e3cf4b82ca288",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:c3d4e84cc909dff2",
+      "head": "expected_support(rule_yd_87_10_initial_cooling_precaution, claim_yd_87_10_initial_cooling_precaution)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "c3d4e84cc909dff2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:e4d38c5cc1e6d448",
+      "head": "expected_support(rule_yd_87_10_after_fact_no_concern, claim_yd_87_10_after_fact_no_concern_before_salt_or_day)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "e4d38c5cc1e6d448",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:64d1b764f823fa5b",
+      "head": "expected_support(rule_yd_87_10_salted_forbidden_rennet, claim_yd_87_10_salted_or_day_forbidden_rennet)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "64d1b764f823fa5b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:543e9829afa0089e",
+      "head": "expected_support(rule_yd_87_10_day_forbidden_rennet, claim_yd_87_10_salted_or_day_forbidden_rennet)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "543e9829afa0089e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:7b16a20276e5ad1d",
+      "head": "expected_support(rule_yd_87_10_liquid_rennet_less_than_sixty, claim_yd_87_10_liquid_rennet_requires_sixty)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "7b16a20276e5ad1d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:92e8ff7603c52b1f",
+      "head": "expected_support(rule_yd_87_10_liquid_rennet_sixty, claim_yd_87_10_liquid_rennet_requires_sixty)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "92e8ff7603c52b1f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:27b5d97ad94a3bb8",
+      "head": "expected_support(rule_yd_87_10_solid_rennet_no_sixty, claim_yd_87_10_solid_rennet_no_sixty_needed)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "27b5d97ad94a3bb8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:6534c8233a766bb5",
+      "head": "expected_support(rule_yd_87_10_initially_liquid_solidified_liquid_law, claim_yd_87_10_initially_liquid_solidified_treated_liquid)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "6534c8233a766bb5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:d133599590711c02",
+      "head": "expected_support(rule_yd_87_10_loss_leniency, claim_yd_87_10_loss_leniency)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "d133599590711c02",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:a1b721d528f861b6",
+      "head": "expected_support(rule_yd_87_10_dried_stomach_skin_permitted, claim_yd_87_10_dried_stomach_skin_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "a1b721d528f861b6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:c5aae15398d1fdd1",
+      "head": "actual_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "c5aae15398d1fdd1",
+      "support_relation_ids": ["supports_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:763a75bfaaf0df2e",
+      "head": "missing_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "763a75bfaaf0df2e",
+      "support_relation_ids": ["actual_support", "expected_support"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:6c6a74236ade7bb1",
+      "head": "unexpected_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "6c6a74236ade7bb1",
+      "support_relation_ids": ["actual_support", "expected_support"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:source_claim(Claim, ref_yd_87_10, Text)",
+      "query": "source_claim(Claim, ref_yd_87_10, Text)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

@@ -1,0 +1,23 @@
+slice_id: smicha86_u08_s69_seif_10
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_10/positive.xlog
+    purpose: "Worker final-rinse uncertainty cases produce Mechaber adult/child trust, Rema casual-statement trust, Rema supervision trust, and Rema disobedience prohibition outcomes."
+    expected_rows: 5
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_10/negative.xlog
+    purpose: "Cases missing meat, custom knowledge, supervision/casual statement, or disobedience categories do not trigger the slice."
+    expected_rows: 0
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_10/boundary.xlog
+    purpose: "Separates child supervision, casual statement, and explicit-instruction disobedience boundaries."
+    expected_rows: 3
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_10/conflict.xlog
+    purpose: "Records disobedience exceptions and the trust-versus-no-fear review boundary."
+    expected_rows: review_only
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_10/provenance.xlog
+    purpose: "Source reference, claims, supports, conditions, exceptions, and conflict boundary are queryable."
+    expected_rows: review_only

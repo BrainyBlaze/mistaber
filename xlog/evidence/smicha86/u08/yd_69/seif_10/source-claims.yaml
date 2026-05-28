@@ -1,0 +1,43 @@
+slice_id: smicha86_u08_s69_seif_10
+generated_at: '2026-05-28T05:52:00Z'
+source_refs:
+  - ref_id: ref_yd_69_10
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:10"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_10/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_10/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_10_worker_trusted_with_customs_and_adult_inout
+    source_ref: ref_yd_69_10
+    source_span: "A non-Jewish worker who knows Jewish practice is trusted about washing meat after salting when an Israelite was coming and going."
+    summary: "Mechaber relies on the worker's statement that meat was rinsed after salting when the worker knows Jewish practice and an adult Jew was coming and going."
+    role: worker_trust_adult_inout
+    needs_domain_escalation: false
+  - id: claim_yd_69_10_worker_trusted_with_customs_and_child
+    source_ref: ref_yd_69_10
+    source_span: "The same trust applies when there was a discerning child present."
+    summary: "Mechaber also relies on the worker's statement when a discerning child was present as the monitoring safeguard."
+    role: worker_trust_child_present
+    needs_domain_escalation: false
+  - id: claim_yd_69_10_rema_mesiach_lefi_tumo_sufficient
+    source_ref: ref_yd_69_10
+    source_span: "Rema says one condition suffices: a casual statement that the meat was well rinsed."
+    summary: "Rema treats a casual, unprompted statement that the meat was washed well as sufficient trust evidence."
+    role: casual_statement_sufficient
+    needs_domain_escalation: false
+  - id: claim_yd_69_10_rema_inout_sufficient_due_fear
+    source_ref: ref_yd_69_10
+    source_span: "Rema also suffices with a Jew, even a child, coming and going because the worker fears deviating from known Jewish practice."
+    summary: "Rema treats Jewish or discerning-child traffic as sufficient because a worker who knows Jewish practice is afraid to deviate."
+    role: inout_fear_sufficient
+    needs_domain_escalation: false
+  - id: claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden
+    source_ref: ref_yd_69_10
+    source_span: "If the worker was told not to wash without permission and disobeyed, the meat is forbidden because he has shown no fear and is not relied on."
+    summary: "Rema forbids the meat and rejects reliance on the worker when the worker violated an explicit instruction not to wash without permission."
+    role: disobedience_reliance_rejection
+    needs_domain_escalation: false
+domain_notes:
+  - "This slice models trust, casual speech, supervision, and fear as legal_category condition symbols, not as testimony mechanics."
+  - "The disobedience case is represented as an exception boundary to the trust pathways."
+  - "No new public predicates are introduced; trust and prohibition are represented as normative_outcome symbols."

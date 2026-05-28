@@ -1,0 +1,154 @@
+{
+  "parse": {
+    "statements": 21,
+    "cache_hits": 0,
+    "cache_misses": 21
+  },
+  "ast": {
+    "rules": 11,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 12
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:3410f2f455e2c0e6",
+      "head": "item(case_fish_in_unclean_meat_pot_residue_over_sixty_with_kutach)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "3410f2f455e2c0e6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:a0d93fef67ba79f9",
+      "head": "legal_category(case_fish_in_unclean_meat_pot_residue_over_sixty_with_kutach, fish_cooked_in_meat_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "a0d93fef67ba79f9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:2baa43e8929418b4",
+      "head": "legal_category(case_fish_in_unclean_meat_pot_residue_over_sixty_with_kutach, meat_pot_not_well_washed)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "2baa43e8929418b4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:be707e191a77bf03",
+      "head": "legal_category(case_fish_in_unclean_meat_pot_residue_over_sixty_with_kutach, attached_meat_fat_residue)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "be707e191a77bf03",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:74848e2df6224d75",
+      "head": "legal_category(case_fish_in_unclean_meat_pot_residue_over_sixty_with_kutach, residue_more_than_one_sixtieth_against_fish)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "74848e2df6224d75",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:fe0fd5bdc4b1a40e",
+      "head": "legal_category(case_fish_in_unclean_meat_pot_residue_over_sixty_with_kutach, eaten_with_kutach)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "fe0fd5bdc4b1a40e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:37143eced2289126",
+      "head": "expected_normative(mechaber, case_fish_in_unclean_meat_pot_residue_over_sixty_with_kutach, fish_forbidden_with_kutach_due_to_unclean_meat_pot_residue_over_sixty, claim_yd_95_1_unclean_meat_pot_residue_over_sixty_forbidden_with_kutach)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "37143eced2289126",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:151428c4de287847",
+      "head": "forbidden_permission(Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "151428c4de287847",
+      "support_relation_ids": ["actual_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
