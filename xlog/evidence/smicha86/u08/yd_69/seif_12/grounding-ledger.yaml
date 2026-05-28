@@ -1,0 +1,166 @@
+slice_id: smicha86_u08_s69_seif_12
+generated_at: '2026-05-28T07:39:20Z'
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, normalized claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_12.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_12/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_69_11, \"Shulchan Arukh, Yoreh De'ah 69:11\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_11.xlog
+        score: 0.99
+        reason: "Adjacent YD 69 source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_11/explain/provenance.json
+        score: 0.96
+        reason: "Adjacent source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: authority_context
+    intent: "Represent Mechaber's base status and cooking rules plus Rema's preventive gloss."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_12.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_12/provenance.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    top_k_atoms:
+      - atom: "holds_in(rema, rema, claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_11.xlog
+        score: 0.96
+        reason: "Adjacent three-day unsalted authority overlay in YD 69."
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_11/explain/provenance.json
+        score: 0.94
+        reason: "Adjacent authority-to-claim provenance neighborhood."
+    rejected_aliases:
+      - posek_view
+      - minhag_authority
+    review_required: false
+    review_note: ""
+  - intent_id: three_day_unsalted_outcomes
+    intent: "Represent three-day unsalted meat status, salting ineffectiveness, roasting-only rule, after-roasting cooking boundary, and preventive delay rule."
+    proposed_name: "three_day_unsalted_meat_rules"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - exception_to
+      - conflict
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.95
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_12.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_12/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_12/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_12/boundary.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_12/conflict.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_12/provenance.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.95
+        reason: "Catalog predicate for requirements, permissions, prohibitions, and legal-status conclusions."
+      - name: legal_category
+        arity: 2
+        score: 0.94
+        reason: "Catalog predicate for scenario conditions as category atoms."
+      - name: condition
+        arity: 2
+        score: 0.93
+        reason: "Catalog predicate for source-claim condition inventory."
+      - name: exception_to
+        arity: 2
+        score: 0.91
+        reason: "Catalog predicate for post-fact permission limiting the initial after-roasting cooking prohibition."
+      - name: conflict
+        arity: 3
+        score: 0.90
+        reason: "Catalog predicate for initial-prohibition versus post-fact-permission review boundary."
+    top_k_atoms:
+      - atom: "legal_category(Case, three_days_unsalted_before_salting)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_11.xlog
+        score: 0.94
+        reason: "Adjacent YD 69 three-day unsalted condition symbol."
+      - atom: "normative_outcome(rema, Case, requires_sixty_against_three_day_unsalted_meat, claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_11.xlog
+        score: 0.92
+        reason: "Adjacent three-day unsalted outcome modeled through normative_outcome."
+      - atom: "exception_to(claim_yd_69_11_rema_pressing_need_leniency, claim_yd_69_11_rema_piece_forbidden_custom)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_11.xlog
+        score: 0.90
+        reason: "Existing exception_to shape for a limiting permission claim."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_11/explain/positive.json
+        score: 0.94
+        reason: "Adjacent three-day unsalted scenario outputs over legal_category atoms."
+      - root_predicate: conflict
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_11/explain/conflict.json
+        score: 0.91
+        reason: "Existing review-boundary representation for apparently opposed legal conclusions."
+    rejected_aliases:
+      - permitted
+      - prohibited
+      - salting_status
+      - roasting_rule
+      - preventive_decree
+    review_required: false
+    review_note: ""

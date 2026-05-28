@@ -1,0 +1,32 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_12.
+
+item(case_two_days_unsalted).
+legal_category(case_two_days_unsalted, meat).
+legal_category(case_two_days_unsalted, less_than_three_days_unsalted).
+
+item(case_salted_within_time).
+legal_category(case_salted_within_time, meat).
+legal_category(case_salted_within_time, salted_before_three_days).
+legal_category(case_salted_within_time, cooked_in_pot_without_roasting).
+
+item(case_cooked_after_roasting_no_delay).
+legal_category(case_cooked_after_roasting_no_delay, meat).
+legal_category(case_cooked_after_roasting_no_delay, roasted_after_regular_salting).
+legal_category(case_cooked_after_roasting_no_delay, cooked_after_roasting).
+
+item(case_non_meat_three_days).
+legal_category(case_non_meat_three_days, vegetable).
+legal_category(case_non_meat_three_days, three_full_days_unsalted).
+
+item(case_delay_without_cooking_risk).
+legal_category(case_delay_without_cooking_risk, meat).
+legal_category(case_delay_without_cooking_risk, left_unsalted_near_three_days).
+
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+forbidden_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

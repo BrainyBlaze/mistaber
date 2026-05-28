@@ -1,0 +1,127 @@
+{
+  "parse": {
+    "statements": 16,
+    "cache_hits": 0,
+    "cache_misses": 16
+  },
+  "ast": {
+    "rules": 8,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:a9c5a031cb802535",
+      "head": "item(case_affected_piece_no_milk_taste)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "a9c5a031cb802535",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:ffdd9f2454b138d6",
+      "head": "legal_category(case_affected_piece_no_milk_taste, milk_fell_into_meat_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "ffdd9f2454b138d6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:a59c8621b9eebb19",
+      "head": "legal_category(case_affected_piece_no_milk_taste, affected_piece_known)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "a59c8621b9eebb19",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:fb062e268a553cf5",
+      "head": "legal_category(case_affected_piece_no_milk_taste, affected_piece_no_milk_taste)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "fb062e268a553cf5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:0bae08060d991d41",
+      "head": "expected_normative(mechaber, case_affected_piece_no_milk_taste, all_permitted_no_milk_taste, claim_yd_92_2_no_milk_taste_all_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "0bae08060d991d41",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}

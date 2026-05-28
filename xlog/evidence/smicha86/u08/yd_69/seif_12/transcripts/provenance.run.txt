@@ -1,0 +1,83 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_12/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_69_12 | Shulchan Arukh, Yoreh De'ah 69:12 |
++--------------+-----------------------------------+
+__xlog_query_1
++---------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------+
+| c0                                                | c1           | c2                                                                                              |
++---------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------+
+| claim_yd_69_12_three_days_blood_dried             | ref_yd_69_12 | Mechaber treats meat left three full days unsalted as having dried blood inside.                |
+| claim_yd_69_12_salting_no_longer_extracts         | ref_yd_69_12 | Mechaber rules that salting no longer extracts the blood of meat left three full days unsalted. |
+| claim_yd_69_12_not_cooked_only_roasted            | ref_yd_69_12 | Mechaber forbids eating such meat cooked in a pot and permits it only by roasting.              |
+| claim_yd_69_12_after_roasting_do_not_cook         | ref_yd_69_12 | Mechaber forbids cooking the meat after it has been roasted.                                    |
+| claim_yd_69_12_if_cooked_after_roasting_permitted | ref_yd_69_12 | Mechaber permits the meat after the fact if it was cooked after roasting.                       |
+| claim_yd_69_12_rema_do_not_leave_three_days       | ref_yd_69_12 | Rema instructs not to leave meat unsalted for three days because of concern it may be cooked.   |
++---------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------+
+__xlog_query_2
++--------------------------------------------------+---------------------------------------------------+
+| c0                                               | c1                                                |
++--------------------------------------------------+---------------------------------------------------+
+| rule_yd_69_12_three_days_blood_dried             | claim_yd_69_12_three_days_blood_dried             |
+| rule_yd_69_12_salting_no_longer_extracts         | claim_yd_69_12_salting_no_longer_extracts         |
+| rule_yd_69_12_not_cooked_in_pot                  | claim_yd_69_12_not_cooked_only_roasted            |
+| rule_yd_69_12_roasting_only_permitted            | claim_yd_69_12_not_cooked_only_roasted            |
+| rule_yd_69_12_after_roasting_do_not_cook         | claim_yd_69_12_after_roasting_do_not_cook         |
+| rule_yd_69_12_if_cooked_after_roasting_permitted | claim_yd_69_12_if_cooked_after_roasting_permitted |
+| rule_yd_69_12_rema_do_not_leave_three_days       | claim_yd_69_12_rema_do_not_leave_three_days       |
++--------------------------------------------------+---------------------------------------------------+
+__xlog_query_3
++----------+----------+---------------------------------------------------+
+| c0       | c1       | c2                                                |
++----------+----------+---------------------------------------------------+
+| mechaber | mechaber | claim_yd_69_12_three_days_blood_dried             |
+| mechaber | mechaber | claim_yd_69_12_salting_no_longer_extracts         |
+| mechaber | mechaber | claim_yd_69_12_not_cooked_only_roasted            |
+| mechaber | mechaber | claim_yd_69_12_after_roasting_do_not_cook         |
+| mechaber | mechaber | claim_yd_69_12_if_cooked_after_roasting_permitted |
+| rema     | rema     | claim_yd_69_12_rema_do_not_leave_three_days       |
++----------+----------+---------------------------------------------------+
+__xlog_query_4
++---------------------------------------------------+-----------------------------------+
+| c0                                                | c1                                |
++---------------------------------------------------+-----------------------------------+
+| claim_yd_69_12_three_days_blood_dried             | three_full_days_unsalted          |
+| claim_yd_69_12_three_days_blood_dried             | meat                              |
+| claim_yd_69_12_salting_no_longer_extracts         | three_full_days_unsalted          |
+| claim_yd_69_12_salting_no_longer_extracts         | meat                              |
+| claim_yd_69_12_not_cooked_only_roasted            | three_full_days_unsalted          |
+| claim_yd_69_12_not_cooked_only_roasted            | cooked_in_pot_without_roasting    |
+| claim_yd_69_12_not_cooked_only_roasted            | meat                              |
+| claim_yd_69_12_after_roasting_do_not_cook         | three_full_days_unsalted          |
+| claim_yd_69_12_after_roasting_do_not_cook         | intends_cooking_after_roasting    |
+| claim_yd_69_12_after_roasting_do_not_cook         | meat                              |
+| claim_yd_69_12_after_roasting_do_not_cook         | roasted_after_three_days_unsalted |
+| claim_yd_69_12_if_cooked_after_roasting_permitted | three_full_days_unsalted          |
+| claim_yd_69_12_if_cooked_after_roasting_permitted | cooked_after_roasting             |
+| claim_yd_69_12_if_cooked_after_roasting_permitted | meat                              |
+| claim_yd_69_12_if_cooked_after_roasting_permitted | roasted_after_three_days_unsalted |
+| claim_yd_69_12_rema_do_not_leave_three_days       | risk_of_pot_cooking               |
+| claim_yd_69_12_rema_do_not_leave_three_days       | meat                              |
+| claim_yd_69_12_rema_do_not_leave_three_days       | left_unsalted_near_three_days     |
++---------------------------------------------------+-----------------------------------+
+__xlog_query_5
++---------------------------------------------------+-------------------------------------------+
+| c0                                                | c1                                        |
++---------------------------------------------------+-------------------------------------------+
+| claim_yd_69_12_if_cooked_after_roasting_permitted | claim_yd_69_12_after_roasting_do_not_cook |
++---------------------------------------------------+-------------------------------------------+
+__xlog_query_6
++-------------------------------------------+---------------------------------------------------+---------------------------------------------+
+| c0                                        | c1                                                | c2                                          |
++-------------------------------------------+---------------------------------------------------+---------------------------------------------+
+| claim_yd_69_12_after_roasting_do_not_cook | claim_yd_69_12_if_cooked_after_roasting_permitted | initial_prohibition_vs_post_fact_permission |
++-------------------------------------------+---------------------------------------------------+---------------------------------------------+
+
+[stderr]
+{"total_ms":1375,"strata":[{"stratum":0,"rules":78,"recursive":false,"iterations":1,"duration_ms":1314,"ops":[{"op":"scan","calls":92,"duration_ms":8},{"op":"join","calls":14,"duration_ms":0},{"op":"filter","calls":21,"duration_ms":0},{"op":"union","calls":78,"duration_ms":1302},{"op":"project","calls":7,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":61,"ops":[{"op":"union","calls":8,"duration_ms":0},{"op":"project","calls":9,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0},{"op":"filter","calls":1,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":58}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":43}
+Symbols: 39 interned (2602 bytes)

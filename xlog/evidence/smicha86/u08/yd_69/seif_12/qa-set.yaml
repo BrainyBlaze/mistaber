@@ -1,0 +1,23 @@
+slice_id: smicha86_u08_s69_seif_12
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_12/positive.xlog
+    purpose: "Three-day unsalted meat produces dried-blood status, salting ineffectiveness, cooked-pot prohibition, roasting-only permission, after-roasting cooking boundary, post-fact permission, and Rema preventive delay outcome."
+    expected_rows: 13
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_12/negative.xlog
+    purpose: "Cases below three days, salted within time, non-meat, ordinary after-roasting cooking, or missing cooking-risk conditions do not trigger the slice."
+    expected_rows: 0
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_12/boundary.xlog
+    purpose: "Separates exact three-day status, under-three-day exclusion, initial after-roasting cooking prohibition, and post-fact cooked-after-roasting permission."
+    expected_rows: 8
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_12/conflict.xlog
+    purpose: "Records the initial prohibition versus post-fact permission boundary for cooking after roasting."
+    expected_rows: review_only
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_12/provenance.xlog
+    purpose: "Source reference, claims, supports, authority contexts, conditions, exception, and conflict are queryable."
+    expected_rows: review_only

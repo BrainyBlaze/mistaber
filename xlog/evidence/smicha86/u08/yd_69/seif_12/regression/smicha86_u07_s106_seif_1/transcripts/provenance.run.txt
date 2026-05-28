@@ -1,0 +1,45 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_106/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-----------------------------------------------------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                          | c1           | c2                                                                                                                                 |
++-----------------------------------------------------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_106_1_absorbed_piece_permits_pot_with_sixty_against_absorbed_issur | ref_yd_106_1 | The pot contents are permitted when the pot plus the absorbed piece have sixty against the absorbed forbidden quantity.            |
+| claim_yd_106_1_absorbed_piece_itself_remains_forbidden                      | ref_yd_106_1 | The absorbed piece itself remains forbidden even when the pot contents are permitted.                                              |
+| claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase    | ref_yd_106_1 | A dissolved liquid issur mixture becomes fully permitted when the permitted liquid is later increased to sixty against the issur.  |
+| claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known  | ref_yd_106_1 | Under the Rema custom, a dry initially forbidden piece remains forbidden despite sixty and must be removed when recognizable.      |
+| claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable     | ref_yd_106_1 | Under the Rema custom, an unrecognized dry initially forbidden piece is nullified when it is not fit for honorable serving.        |
+| claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty                   | ref_yd_106_1 | Under the Rema custom, a liquid initially forbidden mixture is fully permitted when there is sixty against the forbidden quantity. |
++-----------------------------------------------------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++------------------------------------------------------------------------+-----------------------------------------------------------------------------+
+| c0                                                                     | c1                                                                          |
++------------------------------------------------------------------------+-----------------------------------------------------------------------------+
+| rule_yd_106_1_pot_permitted_by_sixty_against_absorbed_issur            | claim_yd_106_1_absorbed_piece_permits_pot_with_sixty_against_absorbed_issur |
+| rule_yd_106_1_absorbed_piece_itself_forbidden                          | claim_yd_106_1_absorbed_piece_itself_remains_forbidden                      |
+| rule_yd_106_1_dissolved_liquid_all_permitted_after_sixty               | claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase    |
+| rule_yd_106_1_rema_dry_piece_remains_forbidden                         | claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known  |
+| rule_yd_106_1_rema_recognized_dry_piece_removed                        | claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known  |
+| rule_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable | claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable     |
+| rule_yd_106_1_rema_liquid_all_permitted_with_sixty                     | claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty                   |
++------------------------------------------------------------------------+-----------------------------------------------------------------------------+
+__xlog_query_2
++--------------------------------------------------------------------------+----------------------------------------------------------------------------+
+| c0                                                                       | c1                                                                         |
++--------------------------------------------------------------------------+----------------------------------------------------------------------------+
+| claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase | claim_yd_106_1_absorbed_piece_itself_remains_forbidden                     |
+| claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty                | claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known |
++--------------------------------------------------------------------------+----------------------------------------------------------------------------+
+__xlog_query_3
++----------------------------------------------------------------------------+--------------------------------------------------------------------------+--------------------------------------------------+
+| c0                                                                         | c1                                                                       | c2                                               |
++----------------------------------------------------------------------------+--------------------------------------------------------------------------+--------------------------------------------------+
+| claim_yd_106_1_absorbed_piece_itself_remains_forbidden                     | claim_yd_106_1_dissolved_liquid_issur_all_permitted_after_sixty_increase | dry_absorbed_piece_vs_blended_liquid_distinction |
+| claim_yd_106_1_rema_dry_chann_piece_remains_forbidden_and_removed_if_known | claim_yd_106_1_rema_liquid_chann_all_permitted_with_sixty                | rema_dry_piece_vs_liquid_chann_boundary          |
++----------------------------------------------------------------------------+--------------------------------------------------------------------------+--------------------------------------------------+
+
+[stderr]
+{"total_ms":1760,"strata":[{"stratum":0,"rules":86,"recursive":false,"iterations":1,"duration_ms":1587,"ops":[{"op":"scan","calls":109,"duration_ms":10},{"op":"union","calls":86,"duration_ms":1570},{"op":"join","calls":23,"duration_ms":0},{"op":"filter","calls":31,"duration_ms":1},{"op":"project","calls":8,"duration_ms":0}]},{"stratum":1,"rules":16,"recursive":false,"iterations":1,"duration_ms":173,"ops":[{"op":"union","calls":16,"duration_ms":0},{"op":"project","calls":16,"duration_ms":1},{"op":"join","calls":8,"duration_ms":0},{"op":"diff","calls":8,"duration_ms":166},{"op":"scan","calls":32,"duration_ms":2}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":17}
+Symbols: 50 interned (3861 bytes)

@@ -1,0 +1,59 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_12.
+
+item(case_exact_three_days_status).
+legal_category(case_exact_three_days_status, meat).
+legal_category(case_exact_three_days_status, three_full_days_unsalted).
+
+item(case_under_three_days_no_status).
+legal_category(case_under_three_days_no_status, meat).
+legal_category(case_under_three_days_no_status, less_than_three_days_unsalted).
+
+item(case_initial_after_roast_cooking).
+legal_category(case_initial_after_roast_cooking, meat).
+legal_category(case_initial_after_roast_cooking, three_full_days_unsalted).
+legal_category(case_initial_after_roast_cooking, roasted_after_three_days_unsalted).
+legal_category(case_initial_after_roast_cooking, intends_cooking_after_roasting).
+
+item(case_post_fact_after_roast_cooked).
+legal_category(case_post_fact_after_roast_cooked, meat).
+legal_category(case_post_fact_after_roast_cooked, three_full_days_unsalted).
+legal_category(case_post_fact_after_roast_cooked, roasted_after_three_days_unsalted).
+legal_category(case_post_fact_after_roast_cooked, cooked_after_roasting).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_exact_three_days_status, blood_dried_inside_meat, claim_yd_69_12_three_days_blood_dried).
+expected_normative(mechaber, case_exact_three_days_status, salting_no_longer_extracts_blood, claim_yd_69_12_salting_no_longer_extracts).
+expected_normative(mechaber, case_initial_after_roast_cooking, blood_dried_inside_meat, claim_yd_69_12_three_days_blood_dried).
+expected_normative(mechaber, case_initial_after_roast_cooking, salting_no_longer_extracts_blood, claim_yd_69_12_salting_no_longer_extracts).
+expected_normative(mechaber, case_initial_after_roast_cooking, cooking_after_roasting_forbidden, claim_yd_69_12_after_roasting_do_not_cook).
+expected_normative(mechaber, case_post_fact_after_roast_cooked, blood_dried_inside_meat, claim_yd_69_12_three_days_blood_dried).
+expected_normative(mechaber, case_post_fact_after_roast_cooked, salting_no_longer_extracts_blood, claim_yd_69_12_salting_no_longer_extracts).
+expected_normative(mechaber, case_post_fact_after_roast_cooked, cooked_after_roasting_post_fact_permitted, claim_yd_69_12_if_cooked_after_roasting_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_normative(mechaber, case_under_three_days_no_status, blood_dried_inside_meat, claim_yd_69_12_three_days_blood_dried) :-
+  normative_outcome(mechaber, case_under_three_days_no_status, blood_dried_inside_meat, claim_yd_69_12_three_days_blood_dried).
+
+forbidden_normative(mechaber, case_post_fact_after_roast_cooked, cooking_after_roasting_forbidden, claim_yd_69_12_after_roasting_do_not_cook) :-
+  normative_outcome(mechaber, case_post_fact_after_roast_cooked, cooking_after_roasting_forbidden, claim_yd_69_12_after_roasting_do_not_cook).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
