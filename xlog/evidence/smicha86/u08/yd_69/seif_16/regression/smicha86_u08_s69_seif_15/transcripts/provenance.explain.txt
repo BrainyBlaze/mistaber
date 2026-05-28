@@ -1,0 +1,253 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_69/seif_15/provenance.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 36,
+    "cache_hits": 0,
+    "cache_misses": 36
+  },
+  "ast": {
+    "rules": 16,
+    "queries": 7,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 26
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:4811ea4a6cad0088",
+      "head": "expected_source_ref(ref_yd_69_15, \"Shulchan Arukh, Yoreh De'ah 69:15\")",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "4811ea4a6cad0088",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:0bcf949d0baf2630",
+      "head": "expected_claim(claim_yd_69_15_blood_stained_soaked_day_roast_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "0bcf949d0baf2630",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:bc887554512368eb",
+      "head": "expected_claim(claim_yd_69_15_sixty_in_water_allows_beyond_roasting)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "bc887554512368eb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:fa7887286a0c5b57",
+      "head": "expected_claim(claim_yd_69_15_rema_custom_forbids_even_roast)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "fa7887286a0c5b57",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:63d910915a9c3cf2",
+      "head": "expected_support(rule_yd_69_15_blood_stained_soaked_day_roast_only, claim_yd_69_15_blood_stained_soaked_day_roast_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "63d910915a9c3cf2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:46df40af61339076",
+      "head": "expected_support(rule_yd_69_15_sixty_in_water_allows_beyond_roasting, claim_yd_69_15_sixty_in_water_allows_beyond_roasting)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "46df40af61339076",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:eb3647cd17fdf7b2",
+      "head": "expected_support(rule_yd_69_15_rema_custom_forbids_even_roast, claim_yd_69_15_rema_custom_forbids_even_roast)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "eb3647cd17fdf7b2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:917818132487a808",
+      "head": "expected_condition(claim_yd_69_15_blood_stained_soaked_day_roast_only, blood_stained)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "917818132487a808",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:ef2e7a4f7c742f5f",
+      "head": "expected_condition(claim_yd_69_15_blood_stained_soaked_day_roast_only, soaked_in_water_twenty_four_hours)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "ef2e7a4f7c742f5f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:89da9a0a2d55c129",
+      "head": "expected_condition(claim_yd_69_15_blood_stained_soaked_day_roast_only, lacks_sixty_water_against_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "89da9a0a2d55c129",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:abcb078e91e2c8a4",
+      "head": "expected_condition(claim_yd_69_15_sixty_in_water_allows_beyond_roasting, has_sixty_water_against_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "abcb078e91e2c8a4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:51e0a05994fc536c",
+      "head": "expected_condition(claim_yd_69_15_rema_custom_forbids_even_roast, lacks_sixty_water_against_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "51e0a05994fc536c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:875dd2f5cff6ac95",
+      "head": "missing_source_ref(Ref, Text)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "875dd2f5cff6ac95",
+      "support_relation_ids": ["expected_source_ref", "source_ref"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:293f682a4ded84ff",
+      "head": "missing_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "293f682a4ded84ff",
+      "support_relation_ids": ["expected_claim", "source_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:2a190e015acfd361",
+      "head": "missing_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "2a190e015acfd361",
+      "support_relation_ids": ["expected_support", "supports_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:92927ed34bba0a1c",
+      "head": "missing_condition(Claim, Condition)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "92927ed34bba0a1c",
+      "support_relation_ids": ["condition", "expected_condition"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:source_ref(Ref, Text)",
+      "query": "source_ref(Ref, Text)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:source_claim(Claim, Ref, Summary)",
+      "query": "source_claim(Claim, Ref, Summary)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:2:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_2",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:3:holds_in(World, Authority, Claim)",
+      "query": "holds_in(World, Authority, Claim)",
+      "answer_relation": "__xlog_query_3",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:4:condition(Claim, Condition)",
+      "query": "condition(Claim, Condition)",
+      "answer_relation": "__xlog_query_4",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:5:exception_to(Exception, Base)",
+      "query": "exception_to(Exception, Base)",
+      "answer_relation": "__xlog_query_5",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:6:conflict(Left, Right, Boundary)",
+      "query": "conflict(Left, Right, Boundary)",
+      "answer_relation": "__xlog_query_6",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

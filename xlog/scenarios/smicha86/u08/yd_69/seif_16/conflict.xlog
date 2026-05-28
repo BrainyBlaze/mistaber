@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.
+
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_exception(claim_yd_69_16_rema_planed_board_exception_and_precautions, claim_yd_69_16_salting_requires_drainage_surface).
+
+actual_exception(Exception, Base) :-
+  exception_to(Exception, Base).
+
+actual_conflict(Left, Right, Boundary) :-
+  conflict(Left, Right, Boundary).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not actual_exception(Exception, Base).
+
+unexpected_exception(Exception, Base) :-
+  actual_exception(Exception, Base),
+  not expected_exception(Exception, Base).
+
+unexpected_conflict(Left, Right, Boundary) :-
+  actual_conflict(Left, Right, Boundary).
+
+:- missing_exception(Exception, Base).
+:- unexpected_exception(Exception, Base).
+:- unexpected_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

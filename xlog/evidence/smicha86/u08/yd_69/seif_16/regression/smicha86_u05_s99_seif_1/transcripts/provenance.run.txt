@@ -1,0 +1,30 @@
+$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-----------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                        | c1          | c2                                                                                                                                               |
++-----------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_99_1_forbidden_bones_join_heter                  | ref_yd_99_1 | When a neveilah piece with meat and bones falls into a heter pot, the forbidden bones join the permitted mixture to nullify the prohibited meat. |
+| claim_yd_99_1_permitted_bones_join_heter                  | ref_yd_99_1 | Permitted bones in the mixture join the permitted food for nullification.                                                                        |
+| claim_yd_99_1_forbidden_marrow_joins_issur                | ref_yd_99_1 | Marrow inside forbidden bones counts with the prohibited component rather than with the permitted food.                                          |
+| claim_yd_99_1_pot_body_joins_neither                      | ref_yd_99_1 | The pot body is excluded from both the prohibited and permitted sides of the nullification count.                                                |
+| claim_yd_99_1_rema_stringent_forbidden_bones_not_join     | ref_yd_99_1 | Rema records a stringent position that forbidden bones should not join the permitted food to nullify the prohibition.                            |
+| claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join | ref_yd_99_1 | In significant loss, Rema allows relying on the lenient view that counts forbidden bones with the permitted food.                                |
++-----------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++----------------------------------------------------------+-----------------------------------------------------------+
+| c0                                                       | c1                                                        |
++----------------------------------------------------------+-----------------------------------------------------------+
+| rule_yd_99_1_forbidden_bones_join_heter                  | claim_yd_99_1_forbidden_bones_join_heter                  |
+| rule_yd_99_1_permitted_bones_join_heter                  | claim_yd_99_1_permitted_bones_join_heter                  |
+| rule_yd_99_1_forbidden_marrow_joins_issur                | claim_yd_99_1_forbidden_marrow_joins_issur                |
+| rule_yd_99_1_pot_body_joins_neither                      | claim_yd_99_1_pot_body_joins_neither                      |
+| rule_yd_99_1_rema_stringent_forbidden_bones_not_join     | claim_yd_99_1_rema_stringent_forbidden_bones_not_join     |
+| rule_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join | claim_yd_99_1_rema_loss_rely_lenient_forbidden_bones_join |
++----------------------------------------------------------+-----------------------------------------------------------+
+
+[stderr]
+{"total_ms":1230,"strata":[{"stratum":0,"rules":59,"recursive":false,"iterations":1,"duration_ms":1162,"ops":[{"op":"union","calls":59,"duration_ms":1150},{"op":"filter","calls":13,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0},{"op":"join","calls":7,"duration_ms":0},{"op":"scan","calls":66,"duration_ms":8}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":68,"ops":[{"op":"diff","calls":4,"duration_ms":65},{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":1},{"op":"project","calls":8,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":12}
+Symbols: 35 interned (2616 bytes)

@@ -1,0 +1,166 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_69_16, "Shulchan Arukh, Yoreh De'ah 69:16").
+
+source_claim(claim_yd_69_16_salting_requires_drainage_surface, ref_yd_69_16, "Mechaber requires a salting setup that lets liquid drain immediately.").
+source_claim(claim_yd_69_16_rema_planed_board_exception_and_precautions, ref_yd_69_16, "Rema defines local boundaries and post-facto relief for the drainage-surface setup.").
+source_claim(claim_yd_69_16_nonperforated_salted_vessel_hot_food_restricted, ref_yd_69_16, "Mechaber restricts hot-food use of a vessel used for salting without drainage holes.").
+source_claim(claim_yd_69_16_hot_food_after_use_remedies, ref_yd_69_16, "Rema records remediation for hot dry or liquid food used in the non-perforated salted vessel.").
+source_claim(claim_yd_69_16_cold_use_requires_washing, ref_yd_69_16, "The seif records a cold-use washing restriction and remedy for food used without that washing.").
+source_claim(claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat, ref_yd_69_16, "Rema permits reuse after perforating and permits already-salted washed meat placement even without perforating.").
+
+supports_claim(rule_yd_69_16_perforated_vessel_salting, claim_yd_69_16_salting_requires_drainage_surface).
+supports_claim(rule_yd_69_16_straw_shavings_salting, claim_yd_69_16_salting_requires_drainage_surface).
+supports_claim(rule_yd_69_16_inclined_surface_salting, claim_yd_69_16_salting_requires_drainage_surface).
+supports_claim(rule_yd_69_16_planed_board_exception, claim_yd_69_16_rema_planed_board_exception_and_precautions).
+supports_claim(rule_yd_69_16_unplaned_board_requires_incline, claim_yd_69_16_rema_planed_board_exception_and_precautions).
+supports_claim(rule_yd_69_16_ground_blocked_holes, claim_yd_69_16_rema_planed_board_exception_and_precautions).
+supports_claim(rule_yd_69_16_post_fact_precaution_omission, claim_yd_69_16_rema_planed_board_exception_and_precautions).
+supports_claim(rule_yd_69_16_nonperforated_vessel_hot_food, claim_yd_69_16_nonperforated_salted_vessel_hot_food_restricted).
+supports_claim(rule_yd_69_16_dry_hot_food_klipah, claim_yd_69_16_hot_food_after_use_remedies).
+supports_claim(rule_yd_69_16_liquid_hot_food_sixty, claim_yd_69_16_hot_food_after_use_remedies).
+supports_claim(rule_yd_69_16_cold_use_washing, claim_yd_69_16_cold_use_requires_washing).
+supports_claim(rule_yd_69_16_cold_food_used_wash_food, claim_yd_69_16_cold_use_requires_washing).
+supports_claim(rule_yd_69_16_reuse_after_perforating, claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat).
+supports_claim(rule_yd_69_16_salted_washed_meat_placement, claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat).
+
+authority(mechaber).
+authority(rema).
+authority(some_opinion).
+world(mechaber).
+world(rema).
+world(some_opinion).
+
+holds_in(mechaber, mechaber, claim_yd_69_16_salting_requires_drainage_surface).
+holds_in(rema, rema, claim_yd_69_16_rema_planed_board_exception_and_precautions).
+holds_in(mechaber, mechaber, claim_yd_69_16_nonperforated_salted_vessel_hot_food_restricted).
+holds_in(rema, rema, claim_yd_69_16_hot_food_after_use_remedies).
+holds_in(some_opinion, some_opinion, claim_yd_69_16_cold_use_requires_washing).
+holds_in(rema, rema, claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat).
+
+condition(claim_yd_69_16_salting_requires_drainage_surface, salting_meat).
+condition(claim_yd_69_16_salting_requires_drainage_surface, perforated_vessel).
+condition(claim_yd_69_16_salting_requires_drainage_surface, straw_or_shavings_surface).
+condition(claim_yd_69_16_salting_requires_drainage_surface, inclined_surface_water_drains).
+condition(claim_yd_69_16_rema_planed_board_exception_and_precautions, salting_meat).
+condition(claim_yd_69_16_rema_planed_board_exception_and_precautions, planed_smooth_board).
+condition(claim_yd_69_16_rema_planed_board_exception_and_precautions, unplaned_board).
+condition(claim_yd_69_16_rema_planed_board_exception_and_precautions, lacks_incline).
+condition(claim_yd_69_16_rema_planed_board_exception_and_precautions, perforated_vessel).
+condition(claim_yd_69_16_rema_planed_board_exception_and_precautions, placed_on_ground).
+condition(claim_yd_69_16_rema_planed_board_exception_and_precautions, drainage_precautions_omitted).
+condition(claim_yd_69_16_rema_planed_board_exception_and_precautions, post_fact_context).
+condition(claim_yd_69_16_nonperforated_salted_vessel_hot_food_restricted, salted_in_nonperforated_vessel).
+condition(claim_yd_69_16_nonperforated_salted_vessel_hot_food_restricted, hot_food_use_context).
+condition(claim_yd_69_16_hot_food_after_use_remedies, salted_in_nonperforated_vessel).
+condition(claim_yd_69_16_hot_food_after_use_remedies, dry_hot_food_used).
+condition(claim_yd_69_16_hot_food_after_use_remedies, liquid_hot_food_used).
+condition(claim_yd_69_16_hot_food_after_use_remedies, has_sixty_against_vessel_klipah).
+condition(claim_yd_69_16_hot_food_after_use_remedies, lacks_sixty_against_vessel_klipah).
+condition(claim_yd_69_16_cold_use_requires_washing, salted_in_nonperforated_vessel).
+condition(claim_yd_69_16_cold_use_requires_washing, cold_food_use_context).
+condition(claim_yd_69_16_cold_use_requires_washing, vessel_not_washed).
+condition(claim_yd_69_16_cold_use_requires_washing, cold_food_used_without_vessel_washing).
+condition(claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat, salted_in_nonperforated_vessel).
+condition(claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat, vessel_perforated_afterward).
+condition(claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat, salting_meat).
+condition(claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat, already_salted_washed_meat).
+condition(claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat, placement_context).
+
+exception_to(claim_yd_69_16_rema_planed_board_exception_and_precautions, claim_yd_69_16_salting_requires_drainage_surface).
+
+normative_outcome(mechaber, Case, valid_salting_drainage_surface, claim_yd_69_16_salting_requires_drainage_surface) :-
+  legal_category(Case, salting_meat),
+  legal_category(Case, perforated_vessel),
+  not legal_category(Case, placed_on_ground),
+  not legal_category(Case, drainage_precautions_omitted).
+
+normative_outcome(mechaber, Case, valid_salting_drainage_surface, claim_yd_69_16_salting_requires_drainage_surface) :-
+  legal_category(Case, salting_meat),
+  legal_category(Case, straw_or_shavings_surface).
+
+normative_outcome(mechaber, Case, valid_salting_drainage_surface, claim_yd_69_16_salting_requires_drainage_surface) :-
+  legal_category(Case, salting_meat),
+  legal_category(Case, inclined_surface_water_drains).
+
+normative_outcome(rema, Case, salting_allowed_without_incline, claim_yd_69_16_rema_planed_board_exception_and_precautions) :-
+  legal_category(Case, salting_meat),
+  legal_category(Case, planed_smooth_board).
+
+normative_outcome(rema, Case, requires_incline_for_salting, claim_yd_69_16_rema_planed_board_exception_and_precautions) :-
+  legal_category(Case, salting_meat),
+  legal_category(Case, unplaned_board),
+  legal_category(Case, lacks_incline).
+
+normative_outcome(rema, Case, treated_as_nonperforated_for_salting, claim_yd_69_16_rema_planed_board_exception_and_precautions) :-
+  legal_category(Case, salting_meat),
+  legal_category(Case, perforated_vessel),
+  legal_category(Case, placed_on_ground).
+
+normative_outcome(rema, Case, no_concern_post_fact, claim_yd_69_16_rema_planed_board_exception_and_precautions) :-
+  legal_category(Case, salting_meat),
+  legal_category(Case, drainage_precautions_omitted),
+  legal_category(Case, post_fact_context).
+
+normative_outcome(mechaber, Case, vessel_forbidden_for_hot_food, claim_yd_69_16_nonperforated_salted_vessel_hot_food_restricted) :-
+  legal_category(Case, salted_in_nonperforated_vessel),
+  legal_category(Case, hot_food_use_context).
+
+normative_outcome(rema, Case, dry_food_requires_klipah_scraping, claim_yd_69_16_hot_food_after_use_remedies) :-
+  legal_category(Case, salted_in_nonperforated_vessel),
+  legal_category(Case, dry_hot_food_used).
+
+normative_outcome(rema, Case, liquid_hot_food_permitted_with_sixty_against_vessel_klipah, claim_yd_69_16_hot_food_after_use_remedies) :-
+  legal_category(Case, salted_in_nonperforated_vessel),
+  legal_category(Case, liquid_hot_food_used),
+  legal_category(Case, has_sixty_against_vessel_klipah).
+
+normative_outcome(rema, Case, liquid_hot_food_forbidden_without_sixty_against_vessel_klipah, claim_yd_69_16_hot_food_after_use_remedies) :-
+  legal_category(Case, salted_in_nonperforated_vessel),
+  legal_category(Case, liquid_hot_food_used),
+  legal_category(Case, lacks_sixty_against_vessel_klipah).
+
+normative_outcome(some_opinion, Case, cold_use_forbidden_until_vessel_washed, claim_yd_69_16_cold_use_requires_washing) :-
+  legal_category(Case, salted_in_nonperforated_vessel),
+  legal_category(Case, cold_food_use_context),
+  legal_category(Case, vessel_not_washed).
+
+normative_outcome(some_opinion, Case, food_requires_washing, claim_yd_69_16_cold_use_requires_washing) :-
+  legal_category(Case, salted_in_nonperforated_vessel),
+  legal_category(Case, cold_food_used_without_vessel_washing).
+
+normative_outcome(rema, Case, salting_reuse_permitted_after_perforating, claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat) :-
+  legal_category(Case, salted_in_nonperforated_vessel),
+  legal_category(Case, vessel_perforated_afterward),
+  legal_category(Case, salting_meat).
+
+normative_outcome(rema, Case, placement_permitted_for_salted_washed_meat, claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat) :-
+  legal_category(Case, salted_in_nonperforated_vessel),
+  legal_category(Case, already_salted_washed_meat),
+  legal_category(Case, placement_context).

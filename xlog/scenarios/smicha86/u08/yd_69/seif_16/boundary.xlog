@@ -1,0 +1,64 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.
+
+item(case_unplaned_board_without_incline).
+legal_category(case_unplaned_board_without_incline, salting_meat).
+legal_category(case_unplaned_board_without_incline, unplaned_board).
+legal_category(case_unplaned_board_without_incline, lacks_incline).
+
+item(case_planed_board_without_incline).
+legal_category(case_planed_board_without_incline, salting_meat).
+legal_category(case_planed_board_without_incline, planed_smooth_board).
+
+item(case_perforated_vessel_on_ground).
+legal_category(case_perforated_vessel_on_ground, salting_meat).
+legal_category(case_perforated_vessel_on_ground, perforated_vessel).
+legal_category(case_perforated_vessel_on_ground, placed_on_ground).
+
+item(case_precautions_omitted_post_fact).
+legal_category(case_precautions_omitted_post_fact, salting_meat).
+legal_category(case_precautions_omitted_post_fact, perforated_vessel).
+legal_category(case_precautions_omitted_post_fact, drainage_precautions_omitted).
+legal_category(case_precautions_omitted_post_fact, post_fact_context).
+
+item(case_liquid_hot_food_without_sixty).
+legal_category(case_liquid_hot_food_without_sixty, salted_in_nonperforated_vessel).
+legal_category(case_liquid_hot_food_without_sixty, liquid_hot_food_used).
+legal_category(case_liquid_hot_food_without_sixty, lacks_sixty_against_vessel_klipah).
+
+item(case_liquid_hot_food_with_sixty_boundary).
+legal_category(case_liquid_hot_food_with_sixty_boundary, salted_in_nonperforated_vessel).
+legal_category(case_liquid_hot_food_with_sixty_boundary, liquid_hot_food_used).
+legal_category(case_liquid_hot_food_with_sixty_boundary, has_sixty_against_vessel_klipah).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_unplaned_board_without_incline, requires_incline_for_salting, claim_yd_69_16_rema_planed_board_exception_and_precautions).
+expected_normative(rema, case_planed_board_without_incline, salting_allowed_without_incline, claim_yd_69_16_rema_planed_board_exception_and_precautions).
+expected_normative(rema, case_perforated_vessel_on_ground, treated_as_nonperforated_for_salting, claim_yd_69_16_rema_planed_board_exception_and_precautions).
+expected_normative(rema, case_precautions_omitted_post_fact, no_concern_post_fact, claim_yd_69_16_rema_planed_board_exception_and_precautions).
+expected_normative(rema, case_liquid_hot_food_without_sixty, liquid_hot_food_forbidden_without_sixty_against_vessel_klipah, claim_yd_69_16_hot_food_after_use_remedies).
+expected_normative(rema, case_liquid_hot_food_with_sixty_boundary, liquid_hot_food_permitted_with_sixty_against_vessel_klipah, claim_yd_69_16_hot_food_after_use_remedies).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_normative(mechaber, case_planed_board_without_incline, valid_salting_drainage_surface, claim_yd_69_16_salting_requires_drainage_surface) :-
+  normative_outcome(mechaber, case_planed_board_without_incline, valid_salting_drainage_surface, claim_yd_69_16_salting_requires_drainage_surface).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

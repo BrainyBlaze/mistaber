@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.
+
+item(case_non_salting_perforated_vessel).
+legal_category(case_non_salting_perforated_vessel, perforated_vessel).
+
+item(case_salting_without_drainage_surface).
+legal_category(case_salting_without_drainage_surface, salting_meat).
+
+item(case_hot_food_clean_vessel).
+legal_category(case_hot_food_clean_vessel, hot_food_use_context).
+legal_category(case_hot_food_clean_vessel, clean_vessel).
+
+item(case_dry_hot_regular_vessel).
+legal_category(case_dry_hot_regular_vessel, dry_hot_food_used).
+legal_category(case_dry_hot_regular_vessel, perforated_vessel).
+
+item(case_cold_food_washed_vessel).
+legal_category(case_cold_food_washed_vessel, salted_in_nonperforated_vessel).
+legal_category(case_cold_food_washed_vessel, cold_food_use_context).
+legal_category(case_cold_food_washed_vessel, vessel_washed).
+
+item(case_unsalted_unwashed_meat_placement).
+legal_category(case_unsalted_unwashed_meat_placement, salted_in_nonperforated_vessel).
+legal_category(case_unsalted_unwashed_meat_placement, unsalted_unwashed_meat).
+legal_category(case_unsalted_unwashed_meat_placement, placement_context).
+
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+forbidden_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

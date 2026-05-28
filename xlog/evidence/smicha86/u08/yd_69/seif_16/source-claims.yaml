@@ -1,0 +1,49 @@
+slice_id: smicha86_u08_s69_seif_16
+generated_at: '2026-05-28T10:45:00Z'
+source_refs:
+  - ref_id: ref_yd_69_16
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:16"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_16/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_16/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_16_salting_requires_drainage_surface
+    source_ref: ref_yd_69_16
+    source_span: "Meat is salted only in a perforated vessel, on straw or shavings, or on an incline where poured water drains immediately."
+    summary: "Mechaber requires a salting setup that lets liquid drain immediately."
+    role: salting_drainage_surface_requirement
+    needs_domain_escalation: false
+  - id: claim_yd_69_16_rema_planed_board_exception_and_precautions
+    source_ref: ref_yd_69_16
+    source_span: "Rema permits a planed smooth board without incline, requires incline for an unsmoothed board, requires open holes initially, treats ground-blocked holes like no holes, recommends straw or shavings, and says post facto these omissions are not a concern."
+    summary: "Rema defines local boundaries and post-facto relief for the drainage-surface setup."
+    role: drainage_surface_boundary_and_post_fact_relief
+    needs_domain_escalation: false
+  - id: claim_yd_69_16_nonperforated_salted_vessel_hot_food_restricted
+    source_ref: ref_yd_69_16
+    source_span: "If meat was salted in a non-perforated vessel, that vessel may not be used for hot food."
+    summary: "Mechaber restricts hot-food use of a vessel used for salting without drainage holes."
+    role: nonperforated_salted_vessel_hot_food_restriction
+    needs_domain_escalation: false
+  - id: claim_yd_69_16_hot_food_after_use_remedies
+    source_ref: ref_yd_69_16
+    source_span: "Rema says hot dry food placed in the vessel needs klipah, and hot liquid needs sixty against the vessel klipah."
+    summary: "Rema records remediation for hot dry or liquid food used in the non-perforated salted vessel."
+    role: hot_food_remedy_dry_klipah_liquid_sixty
+    needs_domain_escalation: false
+  - id: claim_yd_69_16_cold_use_requires_washing
+    source_ref: ref_yd_69_16
+    source_span: "Some say even cold use requires washing the vessel first, and if used without washing the food must be washed."
+    summary: "The seif records a cold-use washing restriction and remedy for food used without that washing."
+    role: cold_food_washing_restriction
+    needs_domain_escalation: false
+  - id: claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat
+    source_ref: ref_yd_69_16
+    source_span: "Rema permits salting in the vessel after making holes, or placing already salted and washed meat in it even without making holes."
+    summary: "Rema permits reuse after perforating and permits already-salted washed meat placement even without perforating."
+    role: reuse_after_perforating_or_salted_washed_meat
+    needs_domain_escalation: false
+domain_notes:
+  - "This slice models vessel, surface, hot-food, cold-food, washing, klipah, and sixty boundaries with legal_category atoms and normative_outcome symbols."
+  - "The planed-board and reuse clauses are local exceptions to the base drainage/non-perforated-vessel restrictions."
+  - "No new public predicates are introduced; all public relations reuse canonical ontology predicates."

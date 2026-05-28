@@ -1,0 +1,82 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.
+
+item(case_perforated_vessel_salting).
+legal_category(case_perforated_vessel_salting, salting_meat).
+legal_category(case_perforated_vessel_salting, perforated_vessel).
+
+item(case_straw_shavings_salting).
+legal_category(case_straw_shavings_salting, salting_meat).
+legal_category(case_straw_shavings_salting, straw_or_shavings_surface).
+
+item(case_inclined_surface_salting).
+legal_category(case_inclined_surface_salting, salting_meat).
+legal_category(case_inclined_surface_salting, inclined_surface_water_drains).
+
+item(case_planed_board_salting).
+legal_category(case_planed_board_salting, salting_meat).
+legal_category(case_planed_board_salting, planed_smooth_board).
+
+item(case_nonperforated_vessel_hot_food).
+legal_category(case_nonperforated_vessel_hot_food, salted_in_nonperforated_vessel).
+legal_category(case_nonperforated_vessel_hot_food, hot_food_use_context).
+
+item(case_dry_hot_food_used).
+legal_category(case_dry_hot_food_used, salted_in_nonperforated_vessel).
+legal_category(case_dry_hot_food_used, dry_hot_food_used).
+
+item(case_liquid_hot_food_with_sixty).
+legal_category(case_liquid_hot_food_with_sixty, salted_in_nonperforated_vessel).
+legal_category(case_liquid_hot_food_with_sixty, liquid_hot_food_used).
+legal_category(case_liquid_hot_food_with_sixty, has_sixty_against_vessel_klipah).
+
+item(case_cold_food_unwashed_vessel).
+legal_category(case_cold_food_unwashed_vessel, salted_in_nonperforated_vessel).
+legal_category(case_cold_food_unwashed_vessel, cold_food_use_context).
+legal_category(case_cold_food_unwashed_vessel, vessel_not_washed).
+
+item(case_cold_food_used_without_washing).
+legal_category(case_cold_food_used_without_washing, salted_in_nonperforated_vessel).
+legal_category(case_cold_food_used_without_washing, cold_food_used_without_vessel_washing).
+
+item(case_reuse_after_perforating).
+legal_category(case_reuse_after_perforating, salted_in_nonperforated_vessel).
+legal_category(case_reuse_after_perforating, vessel_perforated_afterward).
+legal_category(case_reuse_after_perforating, salting_meat).
+
+item(case_salted_washed_meat_placement).
+legal_category(case_salted_washed_meat_placement, salted_in_nonperforated_vessel).
+legal_category(case_salted_washed_meat_placement, already_salted_washed_meat).
+legal_category(case_salted_washed_meat_placement, placement_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_perforated_vessel_salting, valid_salting_drainage_surface, claim_yd_69_16_salting_requires_drainage_surface).
+expected_normative(mechaber, case_straw_shavings_salting, valid_salting_drainage_surface, claim_yd_69_16_salting_requires_drainage_surface).
+expected_normative(mechaber, case_inclined_surface_salting, valid_salting_drainage_surface, claim_yd_69_16_salting_requires_drainage_surface).
+expected_normative(rema, case_planed_board_salting, salting_allowed_without_incline, claim_yd_69_16_rema_planed_board_exception_and_precautions).
+expected_normative(mechaber, case_nonperforated_vessel_hot_food, vessel_forbidden_for_hot_food, claim_yd_69_16_nonperforated_salted_vessel_hot_food_restricted).
+expected_normative(rema, case_dry_hot_food_used, dry_food_requires_klipah_scraping, claim_yd_69_16_hot_food_after_use_remedies).
+expected_normative(rema, case_liquid_hot_food_with_sixty, liquid_hot_food_permitted_with_sixty_against_vessel_klipah, claim_yd_69_16_hot_food_after_use_remedies).
+expected_normative(some_opinion, case_cold_food_unwashed_vessel, cold_use_forbidden_until_vessel_washed, claim_yd_69_16_cold_use_requires_washing).
+expected_normative(some_opinion, case_cold_food_used_without_washing, food_requires_washing, claim_yd_69_16_cold_use_requires_washing).
+expected_normative(rema, case_reuse_after_perforating, salting_reuse_permitted_after_perforating, claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat).
+expected_normative(rema, case_salted_washed_meat_placement, placement_permitted_for_salted_washed_meat, claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

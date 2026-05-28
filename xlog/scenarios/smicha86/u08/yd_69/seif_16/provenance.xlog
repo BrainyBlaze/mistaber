@@ -1,0 +1,70 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.
+
+private pred expected_source_ref(symbol, symbol).
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred missing_source_ref(symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_source_ref(ref_yd_69_16, "Shulchan Arukh, Yoreh De'ah 69:16").
+expected_claim(claim_yd_69_16_salting_requires_drainage_surface).
+expected_claim(claim_yd_69_16_rema_planed_board_exception_and_precautions).
+expected_claim(claim_yd_69_16_nonperforated_salted_vessel_hot_food_restricted).
+expected_claim(claim_yd_69_16_hot_food_after_use_remedies).
+expected_claim(claim_yd_69_16_cold_use_requires_washing).
+expected_claim(claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat).
+
+expected_support(rule_yd_69_16_perforated_vessel_salting, claim_yd_69_16_salting_requires_drainage_surface).
+expected_support(rule_yd_69_16_straw_shavings_salting, claim_yd_69_16_salting_requires_drainage_surface).
+expected_support(rule_yd_69_16_inclined_surface_salting, claim_yd_69_16_salting_requires_drainage_surface).
+expected_support(rule_yd_69_16_planed_board_exception, claim_yd_69_16_rema_planed_board_exception_and_precautions).
+expected_support(rule_yd_69_16_nonperforated_vessel_hot_food, claim_yd_69_16_nonperforated_salted_vessel_hot_food_restricted).
+expected_support(rule_yd_69_16_dry_hot_food_klipah, claim_yd_69_16_hot_food_after_use_remedies).
+expected_support(rule_yd_69_16_liquid_hot_food_sixty, claim_yd_69_16_hot_food_after_use_remedies).
+expected_support(rule_yd_69_16_cold_use_washing, claim_yd_69_16_cold_use_requires_washing).
+expected_support(rule_yd_69_16_reuse_after_perforating, claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat).
+
+expected_condition(claim_yd_69_16_salting_requires_drainage_surface, salting_meat).
+expected_condition(claim_yd_69_16_salting_requires_drainage_surface, perforated_vessel).
+expected_condition(claim_yd_69_16_salting_requires_drainage_surface, straw_or_shavings_surface).
+expected_condition(claim_yd_69_16_salting_requires_drainage_surface, inclined_surface_water_drains).
+expected_condition(claim_yd_69_16_rema_planed_board_exception_and_precautions, planed_smooth_board).
+expected_condition(claim_yd_69_16_rema_planed_board_exception_and_precautions, placed_on_ground).
+expected_condition(claim_yd_69_16_nonperforated_salted_vessel_hot_food_restricted, salted_in_nonperforated_vessel).
+expected_condition(claim_yd_69_16_hot_food_after_use_remedies, dry_hot_food_used).
+expected_condition(claim_yd_69_16_hot_food_after_use_remedies, liquid_hot_food_used).
+expected_condition(claim_yd_69_16_cold_use_requires_washing, vessel_not_washed).
+expected_condition(claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat, vessel_perforated_afterward).
+expected_condition(claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat, already_salted_washed_meat).
+
+missing_source_ref(Ref, Text) :-
+  expected_source_ref(Ref, Text),
+  not source_ref(Ref, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_69_16, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not condition(Claim, Condition).
+
+:- missing_source_ref(Ref, Text).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).
