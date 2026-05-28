@@ -1,0 +1,16 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_14.
+
+private pred unexpected_exception(symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+unexpected_exception(Exception, Base) :-
+  exception_to(Exception, Base).
+
+unexpected_conflict(Left, Right, Boundary) :-
+  conflict(Left, Right, Boundary).
+
+:- unexpected_exception(Exception, Base).
+:- unexpected_conflict(Left, Right, Boundary).
+
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

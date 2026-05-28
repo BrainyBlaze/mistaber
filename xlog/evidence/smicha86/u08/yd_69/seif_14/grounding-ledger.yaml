@@ -1,0 +1,171 @@
+slice_id: smicha86_u08_s69_seif_14
+generated_at: '2026-05-28T08:52:09Z'
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, normalized claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_14.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_14/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_69_13, \"Shulchan Arukh, Yoreh De'ah 69:13\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_13.xlog
+        score: 0.99
+        reason: "Adjacent YD 69 source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_13/explain/provenance.json
+        score: 0.96
+        reason: "Adjacent source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: authority_context
+    intent: "Represent Mechaber's majority-nullification rulings and Rema's same-rule gloss."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_14.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_14/provenance.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    top_k_atoms:
+      - atom: "holds_in(rema, rema, claim_yd_69_13_doubt_salted_within_three_permitted)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_13.xlog
+        score: 0.96
+        reason: "Adjacent Rema gloss authority pattern in YD 69."
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_13/explain/provenance.json
+        score: 0.94
+        reason: "Adjacent authority-to-claim provenance neighborhood."
+    rejected_aliases:
+      - posek_view
+      - minhag_authority
+    review_required: false
+    review_note: ""
+  - intent_id: majority_nullification_outcomes
+    intent: "Represent majority nullification, permission to cook all pieces, honorable-piece boundary, and cooked-unsalted-afterward mixture extension."
+    proposed_name: "majority_nullification_and_cooking_permission"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - normative_outcome
+      - contains
+      - conflict
+      - exception_to
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.95
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_14.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_14/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_14/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_14/boundary.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_14/conflict.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_14/provenance.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.95
+        reason: "Catalog predicate for permissions, nullification conclusions, and legal-status outcomes."
+      - name: legal_category
+        arity: 2
+        score: 0.94
+        reason: "Catalog predicate for scenario conditions as category atoms."
+      - name: condition
+        arity: 2
+        score: 0.93
+        reason: "Catalog predicate for source-claim condition inventory."
+      - name: contains
+        arity: 2
+        score: 0.90
+        reason: "Catalog predicate for mixture membership; not needed in this slice's minimal rules but compatible with the domain."
+      - name: conflict
+        arity: 3
+        score: 0.90
+        reason: "Catalog predicate remains available for review-boundary checks; this slice records no local conflict facts."
+      - name: exception_to
+        arity: 2
+        score: 0.90
+        reason: "Catalog predicate remains available for review-boundary checks; this slice records no local exception facts."
+    top_k_atoms:
+      - atom: "legal_category(Case, three_full_days_unsalted)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_12.xlog
+        score: 0.94
+        reason: "Adjacent three-day timing condition symbol."
+      - atom: "normative_outcome(rema, Case, permitted_when_doubt_salted_within_three_days, claim_yd_69_13_doubt_salted_within_three_permitted)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_13.xlog
+        score: 0.91
+        reason: "Adjacent permission outcome represented through normative_outcome."
+      - atom: "condition(claim_yd_69_13_soaking_within_three_extends_window, kept_after_soaking_less_than_three_days_minus_half_hour)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_13.xlog
+        score: 0.90
+        reason: "Adjacent claim-condition inventory."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_13/explain/positive.json
+        score: 0.94
+        reason: "Adjacent salting status permission outcomes over legal_category atoms."
+      - root_predicate: condition
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_13/explain/provenance.json
+        score: 0.92
+        reason: "Adjacent claim-condition provenance evidence."
+    rejected_aliases:
+      - permitted
+      - prohibited
+      - batel
+      - majority_rule
+      - chaticha_haruya_piece
+    review_required: false
+    review_note: ""

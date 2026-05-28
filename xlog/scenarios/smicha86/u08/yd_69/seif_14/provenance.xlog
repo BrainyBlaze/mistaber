@@ -1,0 +1,58 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_14.
+
+private pred expected_source_ref(symbol, symbol).
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred missing_source_ref(symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_source_ref(ref_yd_69_14, "Shulchan Arukh, Yoreh De'ah 69:14").
+expected_claim(claim_yd_69_14_three_day_piece_nullified_in_majority).
+expected_claim(claim_yd_69_14_all_pieces_may_be_cooked).
+expected_claim(claim_yd_69_14_even_honorable_piece_nullified).
+expected_claim(claim_yd_69_14_rema_cooked_unsalted_then_mixed_same_rule).
+
+expected_support(rule_yd_69_14_three_day_piece_nullified_in_majority, claim_yd_69_14_three_day_piece_nullified_in_majority).
+expected_support(rule_yd_69_14_all_pieces_may_be_cooked, claim_yd_69_14_all_pieces_may_be_cooked).
+expected_support(rule_yd_69_14_even_honorable_piece_nullified, claim_yd_69_14_even_honorable_piece_nullified).
+expected_support(rule_yd_69_14_rema_cooked_unsalted_then_mixed_nullified, claim_yd_69_14_rema_cooked_unsalted_then_mixed_same_rule).
+expected_support(rule_yd_69_14_rema_cooked_unsalted_then_mixed_cook_all, claim_yd_69_14_rema_cooked_unsalted_then_mixed_same_rule).
+
+expected_condition(claim_yd_69_14_three_day_piece_nullified_in_majority, three_full_days_unsalted).
+expected_condition(claim_yd_69_14_three_day_piece_nullified_in_majority, permissible_majority_other_pieces).
+expected_condition(claim_yd_69_14_all_pieces_may_be_cooked, mixed_with_other_pieces).
+expected_condition(claim_yd_69_14_even_honorable_piece_nullified, fit_to_be_served_honorably).
+expected_condition(claim_yd_69_14_rema_cooked_unsalted_then_mixed_same_rule, cooked_without_salting).
+expected_condition(claim_yd_69_14_rema_cooked_unsalted_then_mixed_same_rule, mixed_with_other_pieces_after_cooking).
+
+missing_source_ref(Ref, Text) :-
+  expected_source_ref(Ref, Text),
+  not source_ref(Ref, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_69_14, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not condition(Claim, Condition).
+
+:- missing_source_ref(Ref, Text).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- exception_to(Exception, Base).
+?- conflict(Left, Right, Boundary).

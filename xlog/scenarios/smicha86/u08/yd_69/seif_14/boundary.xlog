@@ -1,0 +1,60 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_14.
+
+item(case_majority_present).
+legal_category(case_majority_present, meat).
+legal_category(case_majority_present, three_full_days_unsalted).
+legal_category(case_majority_present, mixed_with_other_pieces).
+legal_category(case_majority_present, permissible_majority_other_pieces).
+
+item(case_majority_absent).
+legal_category(case_majority_absent, meat).
+legal_category(case_majority_absent, three_full_days_unsalted).
+legal_category(case_majority_absent, mixed_with_other_pieces).
+legal_category(case_majority_absent, no_permissible_majority_other_pieces).
+
+item(case_honorable_piece_majority).
+legal_category(case_honorable_piece_majority, meat).
+legal_category(case_honorable_piece_majority, three_full_days_unsalted).
+legal_category(case_honorable_piece_majority, mixed_with_other_pieces).
+legal_category(case_honorable_piece_majority, permissible_majority_other_pieces).
+legal_category(case_honorable_piece_majority, fit_to_be_served_honorably).
+
+item(case_cooked_unsalted_afterward_mixture).
+legal_category(case_cooked_unsalted_afterward_mixture, meat).
+legal_category(case_cooked_unsalted_afterward_mixture, cooked_without_salting).
+legal_category(case_cooked_unsalted_afterward_mixture, mixed_with_other_pieces_after_cooking).
+legal_category(case_cooked_unsalted_afterward_mixture, permissible_majority_other_pieces).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_majority_present, nullified_in_permissible_majority, claim_yd_69_14_three_day_piece_nullified_in_majority).
+expected_normative(mechaber, case_majority_present, may_cook_all_pieces_after_nullification, claim_yd_69_14_all_pieces_may_be_cooked).
+expected_normative(mechaber, case_honorable_piece_majority, nullified_in_permissible_majority, claim_yd_69_14_three_day_piece_nullified_in_majority).
+expected_normative(mechaber, case_honorable_piece_majority, may_cook_all_pieces_after_nullification, claim_yd_69_14_all_pieces_may_be_cooked).
+expected_normative(mechaber, case_honorable_piece_majority, honorable_piece_still_nullified, claim_yd_69_14_even_honorable_piece_nullified).
+expected_normative(rema, case_cooked_unsalted_afterward_mixture, cooked_unsalted_piece_nullified_after_mixing, claim_yd_69_14_rema_cooked_unsalted_then_mixed_same_rule).
+expected_normative(rema, case_cooked_unsalted_afterward_mixture, may_cook_all_pieces_after_nullification, claim_yd_69_14_rema_cooked_unsalted_then_mixed_same_rule).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_normative(mechaber, case_majority_absent, nullified_in_permissible_majority, claim_yd_69_14_three_day_piece_nullified_in_majority) :-
+  normative_outcome(mechaber, case_majority_absent, nullified_in_permissible_majority, claim_yd_69_14_three_day_piece_nullified_in_majority).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

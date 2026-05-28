@@ -1,0 +1,23 @@
+slice_id: smicha86_u08_s69_seif_14
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_14/positive.xlog
+    purpose: "Three-day-unsalted meat mixed into a permissible majority is nullified and all pieces may be cooked, including a fit-to-be-honored piece, and Rema's cooked-without-salting-afterward mixture receives the same rule."
+    expected_rows: 7
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_14/negative.xlog
+    purpose: "No mixture, no permissible majority, no three-day status, no after-cooking mixture, or non-meat cases do not trigger the slice."
+    expected_rows: 0
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_14/boundary.xlog
+    purpose: "Separates majority-present from majority-absent cases, keeps the honorable-piece inclusion, and validates the Rema cooked-unsalted-afterward mixture boundary."
+    expected_rows: 7
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_14/conflict.xlog
+    purpose: "Verifies this slice introduces no local exception or conflict facts; the source records a local inclusion rule rather than a dispute."
+    expected_rows: 0
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_14/provenance.xlog
+    purpose: "Source reference, claims, supports, authority contexts, and conditions are queryable."
+    expected_rows: review_only
