@@ -1,0 +1,58 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_17.
+
+private pred expected_source_ref(symbol, symbol).
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred missing_source_ref(symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_source_ref(ref_yd_69_17, "Shulchan Arukh, Yoreh De'ah 69:17").
+expected_claim(claim_yd_69_17_perforated_vessel_hot_food_permitted).
+expected_claim(claim_yd_69_17_some_forbid_hot_food).
+expected_claim(claim_yd_69_17_rema_lechatchila_caution_bedieved_permitted).
+
+expected_support(rule_yd_69_17_perforated_vessel_hot_food_permitted, claim_yd_69_17_perforated_vessel_hot_food_permitted).
+expected_support(rule_yd_69_17_some_forbid_boiling_hot_food, claim_yd_69_17_some_forbid_hot_food).
+expected_support(rule_yd_69_17_rema_lechatchila_caution, claim_yd_69_17_rema_lechatchila_caution_bedieved_permitted).
+expected_support(rule_yd_69_17_rema_bedieved_permission, claim_yd_69_17_rema_lechatchila_caution_bedieved_permitted).
+
+expected_condition(claim_yd_69_17_perforated_vessel_hot_food_permitted, perforated_vessel).
+expected_condition(claim_yd_69_17_perforated_vessel_hot_food_permitted, hot_food_use_context).
+expected_condition(claim_yd_69_17_some_forbid_hot_food, perforated_vessel).
+expected_condition(claim_yd_69_17_some_forbid_hot_food, boiling_hot_food).
+expected_condition(claim_yd_69_17_rema_lechatchila_caution_bedieved_permitted, perforated_vessel).
+expected_condition(claim_yd_69_17_rema_lechatchila_caution_bedieved_permitted, hot_food_use_context).
+expected_condition(claim_yd_69_17_rema_lechatchila_caution_bedieved_permitted, lechatchila).
+expected_condition(claim_yd_69_17_rema_lechatchila_caution_bedieved_permitted, bedieved).
+
+missing_source_ref(Ref, Text) :-
+  expected_source_ref(Ref, Text),
+  not source_ref(Ref, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_69_17, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not condition(Claim, Condition).
+
+:- missing_source_ref(Ref, Text).
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- conflict(Left, Right, Boundary).
+?- exception_to(Exception, Base).

@@ -1,0 +1,184 @@
+slice_id: smicha86_u08_s69_seif_17
+generated_at: '2026-05-28T13:55:29Z'
+catalog_version: 1
+drift_policy_version: 1
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source ref, normalized claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_17.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_17/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance ref predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_69_16, \"Shulchan Arukh, Yoreh De'ah 69:16\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.xlog
+        score: 0.99
+        reason: "Adjacent YD 69 source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_16/explain/provenance.json
+        score: 0.96
+        reason: "Adjacent source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: authority_context
+    intent: "Represent Mechaber, Rema, and the stricter some-opinion source voice."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_17.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_17/provenance.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    top_k_atoms:
+      - atom: "holds_in(some_opinion, some_opinion, claim_yd_69_16_cold_use_requires_washing)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.xlog
+        score: 0.98
+        reason: "Adjacent YD 69 some-opinion representation."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: legal_modeling
+    intent: "Represent perforated-vessel hot-food use, lechatchila caution, and bedieved permission."
+    proposed_name: "item/legal_category/condition/normative_outcome"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.20
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_17.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_17/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_17/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_17/boundary.xlog
+    top_k_predicates:
+      - name: item
+        arity: 1
+        score: 1.0
+        reason: "Catalog item predicate."
+      - name: legal_category
+        arity: 2
+        score: 1.0
+        reason: "Catalog category tagging predicate for objects, actions, and use contexts."
+      - name: condition
+        arity: 2
+        score: 1.0
+        reason: "Catalog source-claim condition predicate."
+      - name: normative_outcome
+        arity: 4
+        score: 1.0
+        reason: "Catalog legal outcome predicate."
+    top_k_atoms:
+      - atom: "legal_category(Case, perforated_vessel)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.xlog
+        score: 0.96
+        reason: "Adjacent salting-vessel condition."
+      - atom: "legal_category(Case, hot_food_use_context)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_16.xlog
+        score: 0.95
+        reason: "Adjacent hot-vessel-use condition."
+      - atom: "legal_category(Case, lechatchila)."
+        file: xlog/programs/corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_1.xlog
+        score: 0.92
+        reason: "Existing lechatchila boundary condition."
+      - atom: "legal_category(Case, bedieved)."
+        file: xlog/programs/corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_1.xlog
+        score: 0.92
+        reason: "Existing bedieved boundary condition."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_16/explain/positive.json
+        score: 0.95
+        reason: "Adjacent vessel-use condition-to-outcome shape."
+    rejected_aliases:
+      - alias: permitted/4
+        reason: "Use normative_outcome outcome symbols rather than a public deontic predicate."
+      - alias: prohibited/4
+        reason: "Use normative_outcome outcome symbols rather than a public deontic predicate."
+    review_required: false
+    review_note: ""
+  - intent_id: authority_boundary
+    intent: "Represent the source's stricter view as an explicit conflict boundary."
+    proposed_name: "conflict/exception_to"
+    proposed_arity: mixed
+    selected_canonical:
+      - conflict
+      - exception_to
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_17.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_17/conflict.xlog
+    top_k_predicates:
+      - name: conflict
+        arity: 3
+        score: 1.0
+        reason: "Catalog conflict or dispute-boundary predicate."
+      - name: exception_to
+        arity: 2
+        score: 1.0
+        reason: "Catalog exception predicate; available if a local exception is encoded."
+    top_k_atoms:
+      - atom: "conflict(Left, Right, Boundary)."
+        file: xlog/scenarios/smicha86/u08/yd_69/seif_16/conflict.xlog
+        score: 0.92
+        reason: "Adjacent conflict-query scenario shape."
+    top_k_subgraphs: []
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+new_public_predicates: []
+requires_human_grounding_review: false

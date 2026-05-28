@@ -1,0 +1,19 @@
+slice_id: smicha86_u08_s69_seif_17
+validation_model: real_xlog_scenarios_only
+machine_oracle: scenario-local XLOG constraints
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_17/positive.xlog
+    expected_output_rows: 6
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_17/negative.xlog
+    expected_output_rows: 0
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_17/boundary.xlog
+    expected_output_rows: 6
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_17/conflict.xlog
+    expected_output_rows: 2
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_17/provenance.xlog
+    expected_output_rows: review_only

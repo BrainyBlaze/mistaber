@@ -1,0 +1,25 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_95/seif_4/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+--------------------------------------------------------+--------------------------------------------------------------------+------------------------------------------------------------+
+| computed_0 | c0                                                     | computed_2                                                         | computed_3                                                 |
++------------+--------------------------------------------------------+--------------------------------------------------------------------+------------------------------------------------------------+
+| mechaber   | case_ashes_exception_to_attached_fat_sixty_requirement | vessels_permitted_by_ashes_before_immersion_even_with_attached_fat | claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat |
++------------+--------------------------------------------------------+--------------------------------------------------------------------+------------------------------------------------------------+
+__xlog_query_1
++------------------------------------------------------------+----------------------------------------------------+
+| c0                                                         | c1                                                 |
++------------------------------------------------------------+----------------------------------------------------+
+| claim_yd_95_4_ashes_before_dishes_permit_even_attached_fat | claim_yd_95_3_attached_fat_requires_sixty_in_water |
++------------------------------------------------------------+----------------------------------------------------+
+__xlog_query_2
++----+----+----+
+| c0 | c1 | c2 |
++----+----+----+
++----+----+----+
+
+[stderr]
+{"total_ms":1582,"strata":[{"stratum":0,"rules":34,"recursive":false,"iterations":1,"duration_ms":1562,"ops":[{"op":"scan","calls":38,"duration_ms":9},{"op":"filter","calls":5,"duration_ms":1},{"op":"union","calls":34,"duration_ms":1549},{"op":"project","calls":2,"duration_ms":0},{"op":"join","calls":4,"duration_ms":1}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":19,"ops":[{"op":"scan","calls":12,"duration_ms":6},{"op":"union","calls":6,"duration_ms":1},{"op":"diff","calls":3,"duration_ms":7},{"op":"join","calls":3,"duration_ms":0},{"op":"project","calls":6,"duration_ms":3}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
+Symbols: 17 interned (1216 bytes)

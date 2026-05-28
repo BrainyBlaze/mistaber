@@ -1,0 +1,55 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_17.
+
+item(case_hot_not_boiling).
+legal_category(case_hot_not_boiling, perforated_vessel).
+legal_category(case_hot_not_boiling, hot_food_use_context).
+
+item(case_boiling_without_hot_use_context).
+legal_category(case_boiling_without_hot_use_context, perforated_vessel).
+legal_category(case_boiling_without_hot_use_context, boiling_hot_food).
+
+item(case_lechatchila_boundary).
+legal_category(case_lechatchila_boundary, perforated_vessel).
+legal_category(case_lechatchila_boundary, hot_food_use_context).
+legal_category(case_lechatchila_boundary, lechatchila).
+
+item(case_bedieved_boundary).
+legal_category(case_bedieved_boundary, perforated_vessel).
+legal_category(case_bedieved_boundary, hot_food_use_context).
+legal_category(case_bedieved_boundary, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_hot_not_boiling, hot_food_permitted_in_perforated_salted_vessel, claim_yd_69_17_perforated_vessel_hot_food_permitted).
+expected_normative(some_opinion, case_boiling_without_hot_use_context, boiling_hot_food_forbidden_in_perforated_salted_vessel, claim_yd_69_17_some_forbid_hot_food).
+expected_normative(mechaber, case_lechatchila_boundary, hot_food_permitted_in_perforated_salted_vessel, claim_yd_69_17_perforated_vessel_hot_food_permitted).
+expected_normative(rema, case_lechatchila_boundary, lechatchila_avoid_hot_food_in_perforated_salted_vessel, claim_yd_69_17_rema_lechatchila_caution_bedieved_permitted).
+expected_normative(mechaber, case_bedieved_boundary, hot_food_permitted_in_perforated_salted_vessel, claim_yd_69_17_perforated_vessel_hot_food_permitted).
+expected_normative(rema, case_bedieved_boundary, bedieved_hot_food_permitted_in_perforated_salted_vessel, claim_yd_69_17_rema_lechatchila_caution_bedieved_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_normative(some_opinion, case_hot_not_boiling, boiling_hot_food_forbidden_in_perforated_salted_vessel, claim_yd_69_17_some_forbid_hot_food) :-
+  normative_outcome(some_opinion, case_hot_not_boiling, boiling_hot_food_forbidden_in_perforated_salted_vessel, claim_yd_69_17_some_forbid_hot_food).
+
+forbidden_normative(mechaber, case_boiling_without_hot_use_context, hot_food_permitted_in_perforated_salted_vessel, claim_yd_69_17_perforated_vessel_hot_food_permitted) :-
+  normative_outcome(mechaber, case_boiling_without_hot_use_context, hot_food_permitted_in_perforated_salted_vessel, claim_yd_69_17_perforated_vessel_hot_food_permitted).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
