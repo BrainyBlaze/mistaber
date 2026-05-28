@@ -1,0 +1,50 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_11.
+
+item(case_no_sixty_requirement_only).
+legal_category(case_no_sixty_requirement_only, meat).
+legal_category(case_no_sixty_requirement_only, cooked_without_salting).
+legal_category(case_no_sixty_requirement_only, lacks_sixty_against_unsalted_meat).
+
+item(case_ordinary_need_custom).
+legal_category(case_ordinary_need_custom, meat).
+legal_category(case_ordinary_need_custom, cooked_without_salting).
+legal_category(case_ordinary_need_custom, has_sixty_against_unsalted_meat).
+legal_category(case_ordinary_need_custom, ordinary_need).
+
+item(case_need_exception).
+legal_category(case_need_exception, meat).
+legal_category(case_need_exception, cooked_without_salting).
+legal_category(case_need_exception, has_sixty_against_unsalted_meat).
+legal_category(case_need_exception, guests_or_shabbat_need).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_no_sixty_requirement_only, requires_sixty_against_unsalted_meat, claim_yd_69_11_unsalted_cooked_requires_sixty).
+expected_normative(mechaber, case_ordinary_need_custom, all_permitted_with_sixty_against_unsalted_meat, claim_yd_69_11_sixty_permits_everything).
+expected_normative(rema, case_ordinary_need_custom, unsalted_piece_forbidden_by_custom_even_with_sixty, claim_yd_69_11_rema_piece_forbidden_custom).
+expected_normative(mechaber, case_need_exception, all_permitted_with_sixty_against_unsalted_meat, claim_yd_69_11_sixty_permits_everything).
+expected_normative(rema, case_need_exception, rely_on_lenient_permission_for_need, claim_yd_69_11_rema_pressing_need_leniency).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+forbidden_normative(rema, case_need_exception, unsalted_piece_forbidden_by_custom_even_with_sixty, claim_yd_69_11_rema_piece_forbidden_custom) :-
+  normative_outcome(rema, case_need_exception, unsalted_piece_forbidden_by_custom_even_with_sixty, claim_yd_69_11_rema_piece_forbidden_custom).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

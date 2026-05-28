@@ -1,0 +1,49 @@
+slice_id: smicha86_u08_s69_seif_11
+generated_at: '2026-05-28T06:37:00Z'
+source_refs:
+  - ref_id: ref_yd_69_11
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 69:11"
+    evidence:
+      - xlog/evidence/smicha86/u08/yd_69/seif_11/sources/seif-text.json
+      - xlog/evidence/smicha86/u08/yd_69/seif_11/sources/seif-translations.json
+claims:
+  - id: claim_yd_69_11_unsalted_cooked_requires_sixty
+    source_ref: ref_yd_69_11
+    source_span: "Meat cooked without prior salting requires sixty in the pot contents against that meat."
+    summary: "Mechaber requires sixty against meat that was cooked without being salted."
+    role: unsalted_cooked_sixty_requirement
+    needs_domain_escalation: false
+  - id: claim_yd_69_11_sixty_permits_everything
+    source_ref: ref_yd_69_11
+    source_span: "When there is sixty against the unsalted cooked meat, everything is permitted."
+    summary: "Mechaber permits everything in the pot when the pot has sixty against the meat cooked without salting."
+    role: unsalted_cooked_sixty_permission
+    needs_domain_escalation: false
+  - id: claim_yd_69_11_rema_piece_forbidden_custom
+    source_ref: ref_yd_69_11
+    source_span: "Rema records the custom to forbid that piece itself even when sixty exists."
+    summary: "Rema says the custom is to forbid the unsalted cooked piece itself even when there is sixty against it."
+    role: rema_piece_forbidden_custom
+    needs_domain_escalation: false
+  - id: claim_yd_69_11_rema_pressing_need_leniency
+    source_ref: ref_yd_69_11
+    source_span: "For need such as Shabbat honor or guests, Rema allows relying on the lenient opinion."
+    summary: "Rema allows relying on the lenient view in a pressing need, including Shabbat honor or guests."
+    role: rema_need_leniency
+    needs_domain_escalation: false
+  - id: claim_yd_69_11_improper_salting_as_unsalted
+    source_ref: ref_yd_69_11
+    source_span: "A piece that was salted improperly has the law of meat that was not salted at all."
+    summary: "Rema treats improperly salted meat as unsalted."
+    role: improper_salting_unsalted_status
+    needs_domain_escalation: false
+  - id: claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty
+    source_ref: ref_yd_69_11
+    source_span: "Meat left three days without salting remains treated as unsalted even if later salted; if cooked, sixty is required against it."
+    summary: "Rema treats meat left three days without salting as unsalted even after later salting, and requires sixty against it if it was cooked."
+    role: three_days_unsalted_sixty_requirement
+    needs_domain_escalation: false
+domain_notes:
+  - "This slice models salting status, sixty measurement, custom, and pressing-need exceptions as legal_category condition symbols."
+  - "The Rema custom and pressing-need leniency are represented as authority-world normative outcomes with conflict and exception facts."
+  - "No new public predicates are introduced; permissions, prohibitions, and status rules are represented as normative_outcome outcome symbols."

@@ -1,0 +1,86 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_11/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_69_11 | Shulchan Arukh, Yoreh De'ah 69:11 |
++--------------+-----------------------------------+
+__xlog_query_1
++----------------------------------------------------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                       | c1           | c2                                                                                                                                     |
++----------------------------------------------------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_69_11_unsalted_cooked_requires_sixty            | ref_yd_69_11 | Mechaber requires sixty against meat that was cooked without being salted.                                                             |
+| claim_yd_69_11_sixty_permits_everything                  | ref_yd_69_11 | Mechaber permits everything in the pot when the pot has sixty against the meat cooked without salting.                                 |
+| claim_yd_69_11_rema_piece_forbidden_custom               | ref_yd_69_11 | Rema says the custom is to forbid the unsalted cooked piece itself even when there is sixty against it.                                |
+| claim_yd_69_11_rema_pressing_need_leniency               | ref_yd_69_11 | Rema allows relying on the lenient view in a pressing need, including Shabbat honor or guests.                                         |
+| claim_yd_69_11_improper_salting_as_unsalted              | ref_yd_69_11 | Rema treats improperly salted meat as unsalted.                                                                                        |
+| claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty | ref_yd_69_11 | Rema treats meat left three days without salting as unsalted even after later salting, and requires sixty against it if it was cooked. |
++----------------------------------------------------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++---------------------------------------------------------+----------------------------------------------------------+
+| c0                                                      | c1                                                       |
++---------------------------------------------------------+----------------------------------------------------------+
+| rule_yd_69_11_unsalted_cooked_requires_sixty            | claim_yd_69_11_unsalted_cooked_requires_sixty            |
+| rule_yd_69_11_sixty_permits_everything                  | claim_yd_69_11_sixty_permits_everything                  |
+| rule_yd_69_11_rema_piece_forbidden_custom               | claim_yd_69_11_rema_piece_forbidden_custom               |
+| rule_yd_69_11_rema_pressing_need_leniency               | claim_yd_69_11_rema_pressing_need_leniency               |
+| rule_yd_69_11_improper_salting_as_unsalted              | claim_yd_69_11_improper_salting_as_unsalted              |
+| rule_yd_69_11_three_days_unsalted_status                | claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty |
+| rule_yd_69_11_three_days_unsalted_cooked_requires_sixty | claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty |
++---------------------------------------------------------+----------------------------------------------------------+
+__xlog_query_3
++----------+----------+----------------------------------------------------------+
+| c0       | c1       | c2                                                       |
++----------+----------+----------------------------------------------------------+
+| mechaber | mechaber | claim_yd_69_11_unsalted_cooked_requires_sixty            |
+| mechaber | mechaber | claim_yd_69_11_sixty_permits_everything                  |
+| rema     | rema     | claim_yd_69_11_rema_piece_forbidden_custom               |
+| rema     | rema     | claim_yd_69_11_rema_pressing_need_leniency               |
+| rema     | rema     | claim_yd_69_11_improper_salting_as_unsalted              |
+| rema     | rema     | claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty |
++----------+----------+----------------------------------------------------------+
+__xlog_query_4
++----------------------------------------------------------+------------------------------------+
+| c0                                                       | c1                                 |
++----------------------------------------------------------+------------------------------------+
+| claim_yd_69_11_unsalted_cooked_requires_sixty            | cooked_without_salting             |
+| claim_yd_69_11_unsalted_cooked_requires_sixty            | meat                               |
+| claim_yd_69_11_unsalted_cooked_requires_sixty            | lacks_sixty_against_unsalted_meat  |
+| claim_yd_69_11_sixty_permits_everything                  | cooked_without_salting             |
+| claim_yd_69_11_sixty_permits_everything                  | has_sixty_against_unsalted_meat    |
+| claim_yd_69_11_sixty_permits_everything                  | meat                               |
+| claim_yd_69_11_rema_piece_forbidden_custom               | cooked_without_salting             |
+| claim_yd_69_11_rema_piece_forbidden_custom               | has_sixty_against_unsalted_meat    |
+| claim_yd_69_11_rema_piece_forbidden_custom               | ordinary_need                      |
+| claim_yd_69_11_rema_piece_forbidden_custom               | meat                               |
+| claim_yd_69_11_rema_pressing_need_leniency               | cooked_without_salting             |
+| claim_yd_69_11_rema_pressing_need_leniency               | has_sixty_against_unsalted_meat    |
+| claim_yd_69_11_rema_pressing_need_leniency               | guests_or_shabbat_need             |
+| claim_yd_69_11_rema_pressing_need_leniency               | meat                               |
+| claim_yd_69_11_improper_salting_as_unsalted              | improperly_salted                  |
+| claim_yd_69_11_improper_salting_as_unsalted              | meat                               |
+| claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty | three_days_unsalted_before_salting |
+| claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty | meat                               |
+| claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty | salted_after_three_days            |
+| claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty | cooked_after_three_days_unsalted   |
++----------------------------------------------------------+------------------------------------+
+__xlog_query_5
++--------------------------------------------+--------------------------------------------+
+| c0                                         | c1                                         |
++--------------------------------------------+--------------------------------------------+
+| claim_yd_69_11_rema_pressing_need_leniency | claim_yd_69_11_rema_piece_forbidden_custom |
++--------------------------------------------+--------------------------------------------+
+__xlog_query_6
++--------------------------------------------+--------------------------------------------+----------------------------------------------------+
+| c0                                         | c1                                         | c2                                                 |
++--------------------------------------------+--------------------------------------------+----------------------------------------------------+
+| claim_yd_69_11_sixty_permits_everything    | claim_yd_69_11_rema_piece_forbidden_custom | mechaber_permission_vs_rema_piece_forbidden_custom |
+| claim_yd_69_11_rema_piece_forbidden_custom | claim_yd_69_11_rema_pressing_need_leniency | custom_prohibition_vs_pressing_need_leniency       |
++--------------------------------------------+--------------------------------------------+----------------------------------------------------+
+
+[stderr]
+{"total_ms":4578,"strata":[{"stratum":0,"rules":81,"recursive":false,"iterations":1,"duration_ms":4391,"ops":[{"op":"filter","calls":23,"duration_ms":1},{"op":"scan","calls":97,"duration_ms":13},{"op":"union","calls":81,"duration_ms":4336},{"op":"join","calls":16,"duration_ms":11},{"op":"project","calls":7,"duration_ms":5}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":186,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":7},{"op":"project","calls":9,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":176},{"op":"union","calls":8,"duration_ms":0},{"op":"filter","calls":1,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":45}
+Symbols: 42 interned (2951 bytes)

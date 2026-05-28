@@ -1,0 +1,18 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_108/seif_2/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-----------------------+-------------------------------------------+-----------------------------------------------------+--------------------------------------------------------------------+
+| computed_0            | c0                                        | computed_2                                          | computed_3                                                         |
++-----------------------+-------------------------------------------+-----------------------------------------------------+--------------------------------------------------------------------+
+| mechaber              | case_separate_pots_small_closed_uncovered | separate_pots_permitted_even_small_closed_uncovered | claim_yd_108_2_separate_pots_permitted_even_small_closed_uncovered |
+| rema                  | case_separate_pots_slightly_open          | separate_pots_permitted_when_oven_slightly_open     | claim_yd_108_2_rema_permission_requires_slightly_open_oven         |
+| rema                  | case_sealed_all_sides                     | sealed_oven_separate_pots_forbidden                 | claim_yd_108_2_sealed_oven_forbidden                               |
+| stringent_authorities | case_bedieved_uncovered_pots              | bedieved_uncovered_separate_pots_forbidden          | claim_yd_108_2_some_stringent_bedieved_uncovered_pots              |
+| loss_custom           | case_great_loss_sealed_uncovered          | great_loss_relies_on_lenient_view_for_separate_pots | claim_yd_108_2_great_loss_lenient                                  |
++-----------------------+-------------------------------------------+-----------------------------------------------------+--------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":2837,"strata":[{"stratum":0,"rules":113,"recursive":false,"iterations":1,"duration_ms":2757,"ops":[{"op":"join","calls":28,"duration_ms":11},{"op":"project","calls":5,"duration_ms":1},{"op":"union","calls":113,"duration_ms":2705},{"op":"scan","calls":141,"duration_ms":18},{"op":"filter","calls":33,"duration_ms":12}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":80,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":1},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":78}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":5}
+Symbols: 46 interned (3088 bytes)

@@ -1,0 +1,70 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_11.
+
+item(case_unsalted_requires_sixty).
+legal_category(case_unsalted_requires_sixty, meat).
+legal_category(case_unsalted_requires_sixty, cooked_without_salting).
+legal_category(case_unsalted_requires_sixty, lacks_sixty_against_unsalted_meat).
+
+item(case_unsalted_sixty_permits_all).
+legal_category(case_unsalted_sixty_permits_all, meat).
+legal_category(case_unsalted_sixty_permits_all, cooked_without_salting).
+legal_category(case_unsalted_sixty_permits_all, has_sixty_against_unsalted_meat).
+
+item(case_rema_piece_forbidden_custom).
+legal_category(case_rema_piece_forbidden_custom, meat).
+legal_category(case_rema_piece_forbidden_custom, cooked_without_salting).
+legal_category(case_rema_piece_forbidden_custom, has_sixty_against_unsalted_meat).
+legal_category(case_rema_piece_forbidden_custom, ordinary_need).
+
+item(case_rema_pressing_need).
+legal_category(case_rema_pressing_need, meat).
+legal_category(case_rema_pressing_need, cooked_without_salting).
+legal_category(case_rema_pressing_need, has_sixty_against_unsalted_meat).
+legal_category(case_rema_pressing_need, guests_or_shabbat_need).
+
+item(case_improperly_salted).
+legal_category(case_improperly_salted, meat).
+legal_category(case_improperly_salted, improperly_salted).
+
+item(case_three_days_unsalted_status).
+legal_category(case_three_days_unsalted_status, meat).
+legal_category(case_three_days_unsalted_status, three_days_unsalted_before_salting).
+legal_category(case_three_days_unsalted_status, salted_after_three_days).
+
+item(case_three_days_unsalted_cooked).
+legal_category(case_three_days_unsalted_cooked, meat).
+legal_category(case_three_days_unsalted_cooked, three_days_unsalted_before_salting).
+legal_category(case_three_days_unsalted_cooked, salted_after_three_days).
+legal_category(case_three_days_unsalted_cooked, cooked_after_three_days_unsalted).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_unsalted_requires_sixty, requires_sixty_against_unsalted_meat, claim_yd_69_11_unsalted_cooked_requires_sixty).
+expected_normative(mechaber, case_unsalted_sixty_permits_all, all_permitted_with_sixty_against_unsalted_meat, claim_yd_69_11_sixty_permits_everything).
+expected_normative(mechaber, case_rema_piece_forbidden_custom, all_permitted_with_sixty_against_unsalted_meat, claim_yd_69_11_sixty_permits_everything).
+expected_normative(mechaber, case_rema_pressing_need, all_permitted_with_sixty_against_unsalted_meat, claim_yd_69_11_sixty_permits_everything).
+expected_normative(rema, case_rema_piece_forbidden_custom, unsalted_piece_forbidden_by_custom_even_with_sixty, claim_yd_69_11_rema_piece_forbidden_custom).
+expected_normative(rema, case_rema_pressing_need, rely_on_lenient_permission_for_need, claim_yd_69_11_rema_pressing_need_leniency).
+expected_normative(rema, case_improperly_salted, treated_as_unsalted, claim_yd_69_11_improper_salting_as_unsalted).
+expected_normative(rema, case_three_days_unsalted_status, three_days_unsalted_treated_as_unsalted, claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty).
+expected_normative(rema, case_three_days_unsalted_cooked, three_days_unsalted_treated_as_unsalted, claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty).
+expected_normative(rema, case_three_days_unsalted_cooked, requires_sixty_against_three_day_unsalted_meat, claim_yd_69_11_three_days_unsalted_as_unsalted_and_sixty).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

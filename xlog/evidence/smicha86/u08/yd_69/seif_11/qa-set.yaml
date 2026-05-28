@@ -1,0 +1,23 @@
+slice_id: smicha86_u08_s69_seif_11
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_11/positive.xlog
+    purpose: "Unsalted cooked meat cases produce sixty requirement, Mechaber permission with sixty, Rema custom prohibition, pressing-need leniency, improper-salting status, and three-day unsalted outcomes."
+    expected_rows: 10
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_11/negative.xlog
+    purpose: "Cases missing unsalted cooking, meat status, or defective salting categories do not trigger the slice."
+    expected_rows: 0
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_11/boundary.xlog
+    purpose: "Separates sixty requirement without permission, ordinary custom prohibition with sixty, and pressing-need leniency."
+    expected_rows: 5
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_11/conflict.xlog
+    purpose: "Records Mechaber/Rema permission-versus-piece-prohibition boundary and pressing-need exception to Rema custom."
+    expected_rows: review_only
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_11/provenance.xlog
+    purpose: "Source reference, claims, supports, authority contexts, conditions, exceptions, and conflicts are queryable."
+    expected_rows: review_only

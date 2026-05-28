@@ -1,0 +1,164 @@
+slice_id: smicha86_u08_s69_seif_11
+generated_at: '2026-05-28T06:37:00Z'
+catalog_version: 1
+drift_policy_version: 1
+
+predicate_decisions:
+  - intent_id: provenance_refs
+    intent: "Represent the Sefaria source reference, normalized claims, and claim-to-rule support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_11.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_11/provenance.xlog
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Catalog provenance reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Catalog source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Catalog rule support predicate."
+    top_k_atoms:
+      - atom: "source_ref(ref_yd_69_10, \"Shulchan Arukh, Yoreh De'ah 69:10\")."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_10.xlog
+        score: 0.99
+        reason: "Adjacent YD 69 source provenance shape."
+    top_k_subgraphs:
+      - root_predicate: supports_claim
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_10/explain/provenance.json
+        score: 0.96
+        reason: "Adjacent source-to-rule provenance neighborhood."
+    rejected_aliases: []
+    review_required: false
+    review_note: ""
+  - intent_id: authority_context
+    intent: "Represent Mechaber's base ruling and Rema's custom, need exception, and status glosses."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_11.xlog
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Catalog authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Catalog reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Catalog authority-world claim acceptance predicate."
+    top_k_atoms:
+      - atom: "holds_in(rema, rema, claim_yd_69_10_rema_disobeyed_no_wash_instruction_forbidden)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_10.xlog
+        score: 0.96
+        reason: "Adjacent Rema authority overlay in YD 69."
+    top_k_subgraphs:
+      - root_predicate: holds_in
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_10/explain/provenance.json
+        score: 0.94
+        reason: "Adjacent authority-to-claim provenance neighborhood."
+    rejected_aliases:
+      - posek_view
+      - minhag_authority
+    review_required: false
+    review_note: ""
+  - intent_id: unsalted_meat_outcomes
+    intent: "Represent unsalted cooked meat, sixty requirements, permission, custom prohibition, pressing-need leniency, and unsalted-status boundaries."
+    proposed_name: "unsalted_meat_status_and_sixty"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - exception_to
+      - conflict
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 0.95
+    runner_up_delta: 0.18
+    high_confidence_auto_reuse: true
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_11.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_11/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_11/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_11/boundary.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_11/conflict.xlog
+      - xlog/scenarios/smicha86/u08/yd_69/seif_11/provenance.xlog
+    top_k_predicates:
+      - name: normative_outcome
+        arity: 4
+        score: 0.95
+        reason: "Catalog predicate for requirements, permissions, prohibitions, and legal-status conclusions."
+      - name: legal_category
+        arity: 2
+        score: 0.94
+        reason: "Catalog predicate for scenario conditions as category atoms."
+      - name: condition
+        arity: 2
+        score: 0.93
+        reason: "Catalog predicate for source-claim condition inventory."
+      - name: exception_to
+        arity: 2
+        score: 0.91
+        reason: "Catalog predicate for pressing-need leniency limiting Rema's custom prohibition."
+      - name: conflict
+        arity: 3
+        score: 0.90
+        reason: "Catalog predicate for Mechaber/Rema and custom/need review boundaries."
+    top_k_atoms:
+      - atom: "condition(claim_yd_69_9_no_final_rinse_requires_sixty, cooked_without_final_rinse)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_9.xlog
+        score: 0.93
+        reason: "Adjacent YD 69 sixty-requirement condition shape."
+      - atom: "normative_outcome(rema, Case, one_side_salting_permitted_for_need, claim_yd_69_4_rema_need_permits_incomplete_salting)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_4.xlog
+        score: 0.91
+        reason: "Existing Rema great-need exception pattern in salting law."
+      - atom: "legal_category(Case, guests_or_shabbat_need)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_6.xlog
+        score: 0.90
+        reason: "Existing Shabbat-or-guests need condition in YD 69 salting duration."
+    top_k_subgraphs:
+      - root_predicate: normative_outcome
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_9/explain/positive.json
+        score: 0.94
+        reason: "Adjacent sixty-requirement outcomes over legal_category atoms."
+      - root_predicate: exception_to
+        evidence_file: xlog/evidence/smicha86/u08/yd_69/seif_4/explain/conflict.json
+        score: 0.92
+        reason: "Need exception to stricter Rema custom boundary."
+    rejected_aliases:
+      - permitted
+      - prohibited
+      - salting_status
+      - sixty_rule
+    review_required: false
+    review_note: ""
