@@ -1,0 +1,22 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_96/seif_3/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++---------------------------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------+
+| c0                                                                        | c1          | c2                                                                                                     |
++---------------------------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------+
+| claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy | ref_yd_96_3 | Spices pounded in a same-day meat mortar may not be eaten with dairy.                                  |
+| claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar              | ref_yd_96_3 | Rema records an opinion forbidding those spices with dairy even when the meat mortar was not ben-yomo. |
++---------------------------------------------------------------------------+-------------+--------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++--------------------------------------------------------------------------+---------------------------------------------------------------------------+
+| c0                                                                       | c1                                                                        |
++--------------------------------------------------------------------------+---------------------------------------------------------------------------+
+| rule_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy | claim_yd_96_3_spices_pounded_in_ben_yomo_meat_mortar_forbidden_with_dairy |
+| rule_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar              | claim_yd_96_3_rema_some_forbid_even_non_ben_yomo_meat_mortar              |
++--------------------------------------------------------------------------+---------------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":589,"strata":[{"stratum":0,"rules":30,"recursive":false,"iterations":1,"duration_ms":550,"ops":[{"op":"scan","calls":36,"duration_ms":3},{"op":"filter","calls":9,"duration_ms":0},{"op":"join","calls":6,"duration_ms":0},{"op":"union","calls":30,"duration_ms":545},{"op":"project","calls":3,"duration_ms":0}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":39,"ops":[{"op":"project","calls":6,"duration_ms":0},{"op":"diff","calls":3,"duration_ms":37},{"op":"join","calls":3,"duration_ms":0},{"op":"scan","calls":12,"duration_ms":0},{"op":"union","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 18 interned (1220 bytes)

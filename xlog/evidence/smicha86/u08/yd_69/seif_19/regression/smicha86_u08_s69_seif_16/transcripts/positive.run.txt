@@ -1,0 +1,24 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_16/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-------------------------------------+------------------------------------------------------------+----------------------------------------------------------------+
+| computed_0   | c0                                  | computed_2                                                 | computed_3                                                     |
++--------------+-------------------------------------+------------------------------------------------------------+----------------------------------------------------------------+
+| mechaber     | case_perforated_vessel_salting      | valid_salting_drainage_surface                             | claim_yd_69_16_salting_requires_drainage_surface               |
+| mechaber     | case_straw_shavings_salting         | valid_salting_drainage_surface                             | claim_yd_69_16_salting_requires_drainage_surface               |
+| mechaber     | case_inclined_surface_salting       | valid_salting_drainage_surface                             | claim_yd_69_16_salting_requires_drainage_surface               |
+| mechaber     | case_nonperforated_vessel_hot_food  | vessel_forbidden_for_hot_food                              | claim_yd_69_16_nonperforated_salted_vessel_hot_food_restricted |
+| rema         | case_planed_board_salting           | salting_allowed_without_incline                            | claim_yd_69_16_rema_planed_board_exception_and_precautions     |
+| rema         | case_dry_hot_food_used              | dry_food_requires_klipah_scraping                          | claim_yd_69_16_hot_food_after_use_remedies                     |
+| rema         | case_liquid_hot_food_with_sixty     | liquid_hot_food_permitted_with_sixty_against_vessel_klipah | claim_yd_69_16_hot_food_after_use_remedies                     |
+| rema         | case_reuse_after_perforating        | salting_reuse_permitted_after_perforating                  | claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat   |
+| rema         | case_salted_washed_meat_placement   | placement_permitted_for_salted_washed_meat                 | claim_yd_69_16_reuse_after_perforating_or_salted_washed_meat   |
+| some_opinion | case_cold_food_unwashed_vessel      | cold_use_forbidden_until_vessel_washed                     | claim_yd_69_16_cold_use_requires_washing                       |
+| some_opinion | case_cold_food_used_without_washing | food_requires_washing                                      | claim_yd_69_16_cold_use_requires_washing                       |
++--------------+-------------------------------------+------------------------------------------------------------+----------------------------------------------------------------+
+
+[stderr]
+{"total_ms":3042,"strata":[{"stratum":0,"rules":110,"recursive":false,"iterations":1,"duration_ms":2320,"ops":[{"op":"union","calls":110,"duration_ms":2306},{"op":"scan","calls":110,"duration_ms":11}]},{"stratum":1,"rules":19,"recursive":false,"iterations":1,"duration_ms":666,"ops":[{"op":"union","calls":19,"duration_ms":582},{"op":"join","calls":30,"duration_ms":8},{"op":"filter","calls":47,"duration_ms":17},{"op":"diff","calls":4,"duration_ms":44},{"op":"scan","calls":53,"duration_ms":6},{"op":"project","calls":23,"duration_ms":5}]},{"stratum":2,"rules":2,"recursive":false,"iterations":1,"duration_ms":55,"ops":[{"op":"union","calls":2,"duration_ms":0},{"op":"diff","calls":1,"duration_ms":54},{"op":"project","calls":2,"duration_ms":0},{"op":"scan","calls":4,"duration_ms":0},{"op":"join","calls":1,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":11}
+Symbols: 77 interned (4876 bytes)

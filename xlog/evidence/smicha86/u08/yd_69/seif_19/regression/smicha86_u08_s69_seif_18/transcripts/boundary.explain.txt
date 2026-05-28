@@ -1,0 +1,259 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_69/seif_18/boundary.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 30,
+    "cache_hits": 0,
+    "cache_misses": 30
+  },
+  "ast": {
+    "rules": 22,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:82b0c405008de295",
+      "head": "item(case_boiling_threshold_in_brine)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "82b0c405008de295",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:887b5eadddab3998",
+      "head": "legal_category(case_boiling_threshold_in_brine, salted_in_nonperforated_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "887b5eadddab3998",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:6a346cbd58b3cd93",
+      "head": "legal_category(case_boiling_threshold_in_brine, meat_piece_in_brine)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "6a346cbd58b3cd93",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:21c030ed3bdb211d",
+      "head": "legal_category(case_boiling_threshold_in_brine, boiling_time_elapsed)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "21c030ed3bdb211d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:15fa8070a3ce2789",
+      "head": "item(case_outside_brine_boiling_threshold)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "15fa8070a3ce2789",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:dc0ef1abcb3055da",
+      "head": "legal_category(case_outside_brine_boiling_threshold, salted_in_nonperforated_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "dc0ef1abcb3055da",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:d545a7d86e3dc1fe",
+      "head": "legal_category(case_outside_brine_boiling_threshold, same_piece_outside_brine)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "d545a7d86e3dc1fe",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:91f2cddbab3239e7",
+      "head": "legal_category(case_outside_brine_boiling_threshold, boiling_time_elapsed)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "91f2cddbab3239e7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:e82d9c2c021767ac",
+      "head": "item(case_rema_short_visible_brine)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "e82d9c2c021767ac",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:6bb1ee7273b2cec1",
+      "head": "legal_category(case_rema_short_visible_brine, salted_in_nonperforated_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "6bb1ee7273b2cec1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:7bd84169a6dbd091",
+      "head": "legal_category(case_rema_short_visible_brine, same_piece_touches_brine)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "7bd84169a6dbd091",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:bb0a78b9b869640a",
+      "head": "legal_category(case_rema_short_visible_brine, brine_visible)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "bb0a78b9b869640a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:9e2e9380415d93c7",
+      "head": "item(case_upper_pieces_not_touching_brine)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "9e2e9380415d93c7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:0c051b96dfb8c90c",
+      "head": "legal_category(case_upper_pieces_not_touching_brine, salted_in_nonperforated_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "0c051b96dfb8c90c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:1bf687f71961a741",
+      "head": "legal_category(case_upper_pieces_not_touching_brine, upper_pieces_salted_with_brined_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "1bf687f71961a741",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:17dca6b62473d8e9",
+      "head": "expected_normative(mechaber, case_boiling_threshold_in_brine, brined_part_forbidden_even_roast, claim_yd_69_18_brined_part_forbidden_after_boiling_time)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "17dca6b62473d8e9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:2c72dd3a05415ef0",
+      "head": "expected_normative(mechaber, case_outside_brine_boiling_threshold, outside_brine_part_requires_klipah, claim_yd_69_18_outside_brine_requires_klipah)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "2c72dd3a05415ef0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:bca53874be98ad3f",
+      "head": "expected_normative(rema, case_rema_short_visible_brine, entire_touching_piece_forbidden_custom, claim_yd_69_18_rema_whole_piece_forbidden_custom)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "bca53874be98ad3f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:6bea906eac60ba55",
+      "head": "expected_normative(rema, case_upper_pieces_not_touching_brine, upper_pieces_salted_with_it_permitted, claim_yd_69_18_rema_upper_pieces_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "6bea906eac60ba55",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

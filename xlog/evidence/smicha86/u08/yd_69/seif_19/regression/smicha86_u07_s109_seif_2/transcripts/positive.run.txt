@@ -1,0 +1,20 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_109/seif_2/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+----------------------------------+---------------------------------------------------+-------------------------------------------------------------+
+| computed_0   | c0                               | computed_2                                        | computed_3                                                  |
++--------------+----------------------------------+---------------------------------------------------+-------------------------------------------------------------+
+| mechaber     | case_cooked_lacks_sixty_separate | cooked_dry_bittul_requires_sixty                  | claim_yd_109_2_cooked_dry_bittul_requires_sixty             |
+| mechaber     | case_cooked_lacks_sixty_separate | cooked_without_sixty_forbidden_even_separate      | claim_yd_109_2_cooked_without_sixty_forbidden_even_separate |
+| mechaber     | case_intends_cook_add_sixty      | may_increase_to_sixty_before_cooking              | claim_yd_109_2_may_increase_to_sixty_before_cooking         |
+| mechaber     | case_intends_cook_add_sixty      | increasing_to_sixty_not_mvatel_issur              | claim_yd_109_2_increase_to_sixty_not_mvatel_issur           |
+| yesh_mekilin | case_known_before_cooking        | known_before_cooking_dry_bittul_remains_permitted | claim_yd_109_2_known_before_cooking_lenient_view            |
+| yesh_mekilin | case_loss_known_before_cooking   | known_before_cooking_dry_bittul_remains_permitted | claim_yd_109_2_known_before_cooking_lenient_view            |
+| rema         | case_loss_known_before_cooking   | loss_may_rely_on_known_before_cooking_leniency    | claim_yd_109_2_rema_loss_rely_lenient                       |
++--------------+----------------------------------+---------------------------------------------------+-------------------------------------------------------------+
+
+[stderr]
+{"total_ms":2487,"strata":[{"stratum":0,"rules":104,"recursive":false,"iterations":1,"duration_ms":2406,"ops":[{"op":"union","calls":104,"duration_ms":2365},{"op":"filter","calls":34,"duration_ms":13},{"op":"project","calls":7,"duration_ms":2},{"op":"scan","calls":131,"duration_ms":14},{"op":"join","calls":27,"duration_ms":8}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":81,"ops":[{"op":"scan","calls":8,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":79},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":7}
+Symbols: 48 interned (3590 bytes)

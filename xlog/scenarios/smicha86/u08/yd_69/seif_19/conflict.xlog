@@ -1,0 +1,52 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_19.
+
+item(case_nonboiling_water_authority_boundary).
+legal_category(case_nonboiling_water_authority_boundary, meat).
+legal_category(case_nonboiling_water_authority_boundary, salted_after_required_salting).
+legal_category(case_nonboiling_water_authority_boundary, washed_after_salting).
+legal_category(case_nonboiling_water_authority_boundary, post_salting_water_placement).
+legal_category(case_nonboiling_water_authority_boundary, water_not_boiling).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_normative(mechaber, case_nonboiling_water_authority_boundary, nonboiling_water_placement_permitted_after_salting_washing, claim_yd_69_19_nonboiling_water_permitted_after_salting_washing).
+expected_normative(some_opinion, case_nonboiling_water_authority_boundary, boiling_water_required_for_post_salting_soak, claim_yd_69_19_some_require_boiling_water).
+expected_normative(rema, case_nonboiling_water_authority_boundary, custom_follows_nonboiling_water_permission, claim_yd_69_19_rema_custom_first_opinion).
+expected_conflict(claim_yd_69_19_nonboiling_water_permitted_after_salting_washing, claim_yd_69_19_some_require_boiling_water, post_salting_water_temperature_authority_boundary).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- normative_outcome(World, Item, Outcome, Claim).
+?- conflict(ClaimA, ClaimB, Reason).

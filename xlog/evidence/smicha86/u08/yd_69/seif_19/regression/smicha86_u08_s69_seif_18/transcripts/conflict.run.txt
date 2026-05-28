@@ -1,0 +1,21 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_18/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+--------------------------------------------+----------------------------------------+--------------------------------------------------+
+| computed_0 | c0                                         | computed_2                             | computed_3                                       |
++------------+--------------------------------------------+----------------------------------------+--------------------------------------------------+
+| mechaber   | case_outside_same_piece_authority_boundary | outside_brine_part_requires_klipah     | claim_yd_69_18_outside_brine_requires_klipah     |
+| rema       | case_outside_same_piece_authority_boundary | entire_touching_piece_forbidden_custom | claim_yd_69_18_rema_whole_piece_forbidden_custom |
++------------+--------------------------------------------+----------------------------------------+--------------------------------------------------+
+__xlog_query_1
++----------------------------------------------+--------------------------------------------------+-----------------------------------------+
+| c0                                           | c1                                               | c2                                      |
++----------------------------------------------+--------------------------------------------------+-----------------------------------------+
+| claim_yd_69_18_outside_brine_requires_klipah | claim_yd_69_18_rema_whole_piece_forbidden_custom | outside_brine_extent_authority_boundary |
++----------------------------------------------+--------------------------------------------------+-----------------------------------------+
+
+[stderr]
+{"total_ms":24105,"strata":[{"stratum":0,"rules":47,"recursive":false,"iterations":1,"duration_ms":20690,"ops":[{"op":"project","calls":4,"duration_ms":1},{"op":"union","calls":47,"duration_ms":20577},{"op":"scan","calls":54,"duration_ms":104},{"op":"join","calls":7,"duration_ms":1},{"op":"filter","calls":11,"duration_ms":4}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":3415,"ops":[{"op":"project","calls":8,"duration_ms":41},{"op":"union","calls":8,"duration_ms":7},{"op":"scan","calls":16,"duration_ms":68},{"op":"diff","calls":4,"duration_ms":3291},{"op":"join","calls":4,"duration_ms":5}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 30 interned (2081 bytes)

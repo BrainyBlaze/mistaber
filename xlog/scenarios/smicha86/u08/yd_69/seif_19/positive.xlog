@@ -1,0 +1,33 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_19.
+
+item(case_salted_washed_meat_nonboiling_water).
+legal_category(case_salted_washed_meat_nonboiling_water, meat).
+legal_category(case_salted_washed_meat_nonboiling_water, salted_after_required_salting).
+legal_category(case_salted_washed_meat_nonboiling_water, washed_after_salting).
+legal_category(case_salted_washed_meat_nonboiling_water, post_salting_water_placement).
+legal_category(case_salted_washed_meat_nonboiling_water, water_not_boiling).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_salted_washed_meat_nonboiling_water, nonboiling_water_placement_permitted_after_salting_washing, claim_yd_69_19_nonboiling_water_permitted_after_salting_washing).
+expected_normative(some_opinion, case_salted_washed_meat_nonboiling_water, boiling_water_required_for_post_salting_soak, claim_yd_69_19_some_require_boiling_water).
+expected_normative(rema, case_salted_washed_meat_nonboiling_water, custom_follows_nonboiling_water_permission, claim_yd_69_19_rema_custom_first_opinion).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

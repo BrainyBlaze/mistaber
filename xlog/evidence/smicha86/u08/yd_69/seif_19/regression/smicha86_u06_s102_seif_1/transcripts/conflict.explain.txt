@@ -1,0 +1,195 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u06/yd_102/seif_1/conflict.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 27,
+    "cache_hits": 0,
+    "cache_misses": 27
+  },
+  "ast": {
+    "rules": 14,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 16
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:cc858bdce4cf969e",
+      "head": "item(case_sixty_but_improves_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "cc858bdce4cf969e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:415cbfc270b849f8",
+      "head": "legal_category(case_sixty_but_improves_food, davar_sheyesh_lo_matirin)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "415cbfc270b849f8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:6f41901321089e60",
+      "head": "legal_category(case_sixty_but_improves_food, egg_born_on_yom_tov)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "6f41901321089e60",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:b3b435a8270bc3b3",
+      "head": "legal_category(case_sixty_but_improves_food, unlike_kind_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "b3b435a8270bc3b3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:b0cd624803330730",
+      "head": "legal_category(case_sixty_but_improves_food, has_sixty_against_issur)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "b0cd624803330730",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:d7d511100af704d5",
+      "head": "legal_category(case_sixty_but_improves_food, used_to_whiten_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "d7d511100af704d5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:17182a98e793f772",
+      "head": "expected_normative(mechaber, case_sixty_but_improves_food, unlike_kind_nullified_with_sixty, claim_yd_102_1_unlike_kind_nullified_in_sixty)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "17182a98e793f772",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:a6a67dd77f5aacfb",
+      "head": "expected_normative(rema, case_sixty_but_improves_food, improvement_use_not_nullified, claim_yd_102_1_rema_improvement_use_not_nullified)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "a6a67dd77f5aacfb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:226a88c866b650c1",
+      "head": "expected_exception(claim_yd_102_1_rema_improvement_use_not_nullified, claim_yd_102_1_unlike_kind_nullified_in_sixty)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "226a88c866b650c1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:e2b674cf41e1cb3d",
+      "head": "actual_exception(Claim, BaseClaim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "e2b674cf41e1cb3d",
+      "support_relation_ids": ["exception_to"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:244e378f46d512f5",
+      "head": "missing_exception(Claim, BaseClaim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "244e378f46d512f5",
+      "support_relation_ids": ["actual_exception", "expected_exception"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:exception_to(Claim, BaseClaim)",
+      "query": "exception_to(Claim, BaseClaim)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

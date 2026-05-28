@@ -1,0 +1,82 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_19.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_claim(claim_yd_69_19_nonboiling_water_permitted_after_salting_washing).
+expected_claim(claim_yd_69_19_some_require_boiling_water).
+expected_claim(claim_yd_69_19_rema_custom_first_opinion).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_19, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_69_19_nonboiling_water_permission, claim_yd_69_19_nonboiling_water_permitted_after_salting_washing).
+expected_support(rule_yd_69_19_boiling_water_requirement, claim_yd_69_19_some_require_boiling_water).
+expected_support(rule_yd_69_19_rema_custom_first_opinion, claim_yd_69_19_rema_custom_first_opinion).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+expected_condition(claim_yd_69_19_nonboiling_water_permitted_after_salting_washing, meat).
+expected_condition(claim_yd_69_19_nonboiling_water_permitted_after_salting_washing, salted_after_required_salting).
+expected_condition(claim_yd_69_19_nonboiling_water_permitted_after_salting_washing, washed_after_salting).
+expected_condition(claim_yd_69_19_nonboiling_water_permitted_after_salting_washing, post_salting_water_placement).
+expected_condition(claim_yd_69_19_nonboiling_water_permitted_after_salting_washing, water_not_boiling).
+expected_condition(claim_yd_69_19_some_require_boiling_water, meat).
+expected_condition(claim_yd_69_19_some_require_boiling_water, salted_after_required_salting).
+expected_condition(claim_yd_69_19_some_require_boiling_water, washed_after_salting).
+expected_condition(claim_yd_69_19_some_require_boiling_water, post_salting_water_placement).
+expected_condition(claim_yd_69_19_rema_custom_first_opinion, custom_follows_first_opinion).
+expected_condition(claim_yd_69_19_rema_custom_first_opinion, water_not_boiling).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+expected_conflict(claim_yd_69_19_nonboiling_water_permitted_after_salting_washing, claim_yd_69_19_some_require_boiling_water, post_salting_water_temperature_authority_boundary).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_condition(Claim, Condition).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- conflict(ClaimA, ClaimB, Reason).
