@@ -1,0 +1,160 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u03/yd_92/seif_7/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 21,
+    "cache_hits": 0,
+    "cache_misses": 21
+  },
+  "ast": {
+    "rules": 11,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 12
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:9889b271d3d80f8d",
+      "head": "item(case_hot_spill_floor_hot_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "9889b271d3d80f8d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:f4205b24926da06f",
+      "head": "legal_category(case_hot_spill_floor_hot_pot, hot_forbidden_liquid_spilled_on_floor)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "f4205b24926da06f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:131d5d8e3482f890",
+      "head": "legal_category(case_hot_spill_floor_hot_pot, hot_pot_placed_on_spill)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "131d5d8e3482f890",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:90707720c47a81f6",
+      "head": "legal_category(case_hot_spill_floor_hot_pot, spill_not_near_fire)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "90707720c47a81f6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:b31e2c8889663ea0",
+      "head": "expected_normative(rema, case_hot_spill_floor_hot_pot, spill_treated_as_second_vessel, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "b31e2c8889663ea0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:3eeb1eeca2d71f38",
+      "head": "expected_normative(rema, case_hot_spill_floor_hot_pot, pot_forbidden_absorbs_some, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "3eeb1eeca2d71f38",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:d98a68f4800b1bfc",
+      "head": "expected_normative(rema, case_hot_spill_floor_hot_pot, food_inside_permitted_lower_item_prevails, claim_yd_92_7_floor_spill_second_vessel_pot_forbidden_food_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "d98a68f4800b1bfc",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:41385f03b4f3c1f2",
+      "head": "unexpected_all_forbidden(Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "41385f03b4f3c1f2",
+      "support_relation_ids": ["actual_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

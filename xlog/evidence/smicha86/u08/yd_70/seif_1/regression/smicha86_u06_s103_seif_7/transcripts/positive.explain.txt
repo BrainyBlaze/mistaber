@@ -1,0 +1,304 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u06/yd_103/seif_7/positive.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 35,
+    "cache_hits": 0,
+    "cache_misses": 35
+  },
+  "ast": {
+    "rules": 27,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:c9c96a3069198e82",
+      "head": "item(case_water_heated_before_night)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "c9c96a3069198e82",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:a0fcbea72898fba9",
+      "head": "legal_category(case_water_heated_before_night, pot_absorbed_meat_and_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "a0fcbea72898fba9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:50ed9d7b8c6c064d",
+      "head": "legal_category(case_water_heated_before_night, meat_and_milk_cooked_together)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "50ed9d7b8c6c064d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:510674c1a30603b9",
+      "head": "legal_category(case_water_heated_before_night, before_one_night_elapsed)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "510674c1a30603b9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:6574fad19c95c692",
+      "head": "legal_category(case_water_heated_before_night, water_heated_in_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "6574fad19c95c692",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:e5449ecd3f708044",
+      "head": "item(case_after_night_elapsed)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "e5449ecd3f708044",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:a6d6cf251e34ec9f",
+      "head": "legal_category(case_after_night_elapsed, pot_absorbed_meat_and_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "a6d6cf251e34ec9f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:81c6d492820ccdb3",
+      "head": "legal_category(case_after_night_elapsed, one_night_elapsed_after_forbidden_cooking)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "81c6d492820ccdb3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:08cf0a0e0dda05a8",
+      "head": "legal_category(case_after_night_elapsed, permitted_food_cooked_in_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "08cf0a0e0dda05a8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:b8645fe7ae91a8a6",
+      "head": "item(case_night_between_meat_and_milk_with_water)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "b8645fe7ae91a8a6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:719bcee01793a8d7",
+      "head": "legal_category(case_night_between_meat_and_milk_with_water, pot_absorbed_meat_and_milk)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "719bcee01793a8d7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:95c0b81730629b8d",
+      "head": "legal_category(case_night_between_meat_and_milk_with_water, meat_and_milk_cooked_sequentially)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "95c0b81730629b8d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:91272bcc32a2e68f",
+      "head": "legal_category(case_night_between_meat_and_milk_with_water, night_between_meat_and_milk_cookings_elapsed)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "91272bcc32a2e68f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:0b9109bf53a222ab",
+      "head": "legal_category(case_night_between_meat_and_milk_with_water, water_heated_immediately_afterwards)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "0b9109bf53a222ab",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:0b2a449607cc06e0",
+      "head": "legal_category(case_night_between_meat_and_milk_with_water, permitted_food_cooked_in_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "0b2a449607cc06e0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:4e71210e8bf85584",
+      "head": "item(case_other_issur_loss_twenty_four)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "4e71210e8bf85584",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:0c2634d38601394b",
+      "head": "legal_category(case_other_issur_loss_twenty_four, other_forbidden_absorption)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "0c2634d38601394b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:b67a38c0e00a195c",
+      "head": "legal_category(case_other_issur_loss_twenty_four, place_of_loss)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "b67a38c0e00a195c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:ff19210ba6163624",
+      "head": "legal_category(case_other_issur_loss_twenty_four, twenty_four_hours_from_forbidden_cooking_elapsed)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "ff19210ba6163624",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:adf0501dd3774da6",
+      "head": "legal_category(case_other_issur_loss_twenty_four, permitted_food_cooked_in_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "adf0501dd3774da6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:7ad8d07b332a108c",
+      "head": "expected_normative(mechaber, case_water_heated_before_night, pot_status_bat_yoma_until_twenty_four_hours_from_water_heating, claim_yd_103_7_water_before_night_extends_bat_yoma)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "7ad8d07b332a108c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:a6b4c75ff63ba5f0",
+      "head": "expected_normative(rema, case_after_night_elapsed, food_permitted_after_night_elapsed, claim_yd_103_7_rema_after_night_permits)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "a6b4c75ff63ba5f0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:4e8a9fc37ea8ced2",
+      "head": "expected_normative(rema, case_night_between_meat_and_milk_with_water, food_permitted_when_night_between_meat_and_milk_even_after_water_heating, claim_yd_103_7_rema_night_between_meat_milk_permits_after_water)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "4e8a9fc37ea8ced2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:223c5786a4b4775c",
+      "head": "expected_normative(rema, case_other_issur_loss_twenty_four, food_permitted_for_other_issurim_in_loss_after_twenty_four_hours, claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "223c5786a4b4775c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

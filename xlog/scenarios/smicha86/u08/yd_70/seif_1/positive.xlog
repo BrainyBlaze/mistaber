@@ -1,0 +1,85 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_1.
+
+item(case_stacked_meat).
+legal_category(case_stacked_meat, meat).
+legal_category(case_stacked_meat, stacked_pieces).
+legal_category(case_stacked_meat, salting_context).
+legal_category(case_stacked_meat, meat_with_meat).
+
+item(case_accumulated_brine).
+legal_category(case_accumulated_brine, meat).
+legal_category(case_accumulated_brine, stacked_pieces).
+legal_category(case_accumulated_brine, salting_context).
+legal_category(case_accumulated_brine, meat_with_meat).
+legal_category(case_accumulated_brine, accumulated_brine_between_pieces).
+
+item(case_ox_with_poultry).
+legal_category(case_ox_with_poultry, meat).
+legal_category(case_ox_with_poultry, ox_meat).
+legal_category(case_ox_with_poultry, fowl_meat).
+legal_category(case_ox_with_poultry, stacked_pieces).
+legal_category(case_ox_with_poultry, salting_context).
+legal_category(case_ox_with_poultry, meat_with_meat).
+
+item(case_concave_lechatchila).
+legal_category(case_concave_lechatchila, meat).
+legal_category(case_concave_lechatchila, concave_piece).
+legal_category(case_concave_lechatchila, salting_context).
+legal_category(case_concave_lechatchila, lechatchila_context).
+
+item(case_second_salting).
+legal_category(case_second_salting, meat).
+legal_category(case_second_salting, salted_twice).
+legal_category(case_second_salting, salting_context).
+
+item(case_meat_with_fish_initial_salting).
+legal_category(case_meat_with_fish_initial_salting, fowl_meat).
+legal_category(case_meat_with_fish_initial_salting, fish_meat).
+legal_category(case_meat_with_fish_initial_salting, salting_together_initial_decision).
+
+item(case_poultry_with_fish).
+legal_category(case_poultry_with_fish, fowl_meat).
+legal_category(case_poultry_with_fish, fish_meat).
+legal_category(case_poultry_with_fish, salted_together).
+legal_category(case_poultry_with_fish, fish_without_scales).
+
+item(case_fish_with_scales).
+legal_category(case_fish_with_scales, fowl_meat).
+legal_category(case_fish_with_scales, fish_meat).
+legal_category(case_fish_with_scales, salted_together).
+legal_category(case_fish_with_scales, fish_with_scales).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_stacked_meat, stacked_meat_salting_permitted, claim_yd_70_1_stacked_meat_salting_permitted).
+expected_normative(mechaber, case_accumulated_brine, stacked_meat_salting_permitted, claim_yd_70_1_stacked_meat_salting_permitted).
+expected_normative(mechaber, case_accumulated_brine, accumulated_brine_between_meat_permitted, claim_yd_70_1_accumulated_brine_between_meat_permitted).
+expected_normative(mechaber, case_ox_with_poultry, stacked_meat_salting_permitted, claim_yd_70_1_stacked_meat_salting_permitted).
+expected_normative(mechaber, case_ox_with_poultry, meat_species_stacking_scope_permitted, claim_yd_70_1_species_scope_meat_with_meat).
+expected_normative(rema, case_concave_lechatchila, concave_piece_should_be_inverted_lechatchila, claim_yd_70_1_rema_concave_piece_invert_lechatchila).
+expected_normative(rema, case_second_salting, second_salting_permitted, claim_yd_70_1_second_salting_permitted).
+expected_normative(mechaber, case_meat_with_fish_initial_salting, meat_with_fish_salting_forbidden, claim_yd_70_1_meat_with_fish_salting_forbidden).
+expected_normative(mechaber, case_poultry_with_fish, poultry_permitted_after_salted_with_fish, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+expected_normative(mechaber, case_poultry_with_fish, fish_requires_klipah_after_salted_with_poultry, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+expected_normative(mechaber, case_fish_with_scales, poultry_permitted_after_salted_with_fish, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+expected_normative(mechaber, case_fish_with_scales, fish_with_scales_permitted_after_salted_with_poultry, claim_yd_70_1_fish_with_scales_permitted).
+expected_normative(rema, case_fish_with_scales, scaled_fish_permitted_by_rema_custom, claim_yd_70_1_rema_fish_without_scales_sixty_custom).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

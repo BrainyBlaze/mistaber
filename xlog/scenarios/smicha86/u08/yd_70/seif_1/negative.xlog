@@ -1,0 +1,29 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_1.
+
+item(case_single_piece).
+legal_category(case_single_piece, meat).
+legal_category(case_single_piece, salting_context).
+
+item(case_fish_not_salted_together).
+legal_category(case_fish_not_salted_together, fowl_meat).
+legal_category(case_fish_not_salted_together, fish_meat).
+legal_category(case_fish_not_salted_together, fish_without_scales).
+
+item(case_concave_without_lechatchila_or_bedieved).
+legal_category(case_concave_without_lechatchila_or_bedieved, meat).
+legal_category(case_concave_without_lechatchila_or_bedieved, concave_piece).
+legal_category(case_concave_without_lechatchila_or_bedieved, salting_context).
+
+item(case_scaled_fish_no_fowl).
+legal_category(case_scaled_fish_no_fowl, fish_meat).
+legal_category(case_scaled_fish_no_fowl, fish_with_scales).
+legal_category(case_scaled_fish_no_fowl, salted_together).
+
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+forbidden_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

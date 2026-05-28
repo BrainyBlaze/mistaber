@@ -1,0 +1,60 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_1.
+
+item(case_concave_bedieved).
+legal_category(case_concave_bedieved, meat).
+legal_category(case_concave_bedieved, concave_piece).
+legal_category(case_concave_bedieved, salting_context).
+legal_category(case_concave_bedieved, bedieved_context).
+
+item(case_unscaled_fish_has_sixty).
+legal_category(case_unscaled_fish_has_sixty, fowl_meat).
+legal_category(case_unscaled_fish_has_sixty, fish_meat).
+legal_category(case_unscaled_fish_has_sixty, salted_together).
+legal_category(case_unscaled_fish_has_sixty, fish_without_scales).
+legal_category(case_unscaled_fish_has_sixty, has_sixty_against_poultry).
+
+item(case_unscaled_fish_lacks_sixty).
+legal_category(case_unscaled_fish_lacks_sixty, fowl_meat).
+legal_category(case_unscaled_fish_lacks_sixty, fish_meat).
+legal_category(case_unscaled_fish_lacks_sixty, salted_together).
+legal_category(case_unscaled_fish_lacks_sixty, fish_without_scales).
+legal_category(case_unscaled_fish_lacks_sixty, lacks_sixty_against_poultry).
+
+item(case_scaled_fish_rema_boundary).
+legal_category(case_scaled_fish_rema_boundary, fowl_meat).
+legal_category(case_scaled_fish_rema_boundary, fish_meat).
+legal_category(case_scaled_fish_rema_boundary, salted_together).
+legal_category(case_scaled_fish_rema_boundary, fish_with_scales).
+legal_category(case_scaled_fish_rema_boundary, lacks_sixty_against_poultry).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_concave_bedieved, concave_piece_no_concern_bedieved, claim_yd_70_1_rema_concave_piece_bedieved_no_concern).
+expected_normative(mechaber, case_unscaled_fish_has_sixty, poultry_permitted_after_salted_with_fish, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+expected_normative(mechaber, case_unscaled_fish_has_sixty, fish_requires_klipah_after_salted_with_poultry, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+expected_normative(rema, case_unscaled_fish_has_sixty, fish_permitted_with_sixty_against_poultry_custom, claim_yd_70_1_rema_fish_without_scales_sixty_custom).
+expected_normative(mechaber, case_unscaled_fish_lacks_sixty, poultry_permitted_after_salted_with_fish, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+expected_normative(mechaber, case_unscaled_fish_lacks_sixty, fish_requires_klipah_after_salted_with_poultry, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+expected_normative(rema, case_unscaled_fish_lacks_sixty, fish_forbidden_without_sixty_against_poultry_custom, claim_yd_70_1_rema_fish_without_scales_sixty_custom).
+expected_normative(mechaber, case_scaled_fish_rema_boundary, poultry_permitted_after_salted_with_fish, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+expected_normative(mechaber, case_scaled_fish_rema_boundary, fish_with_scales_permitted_after_salted_with_poultry, claim_yd_70_1_fish_with_scales_permitted).
+expected_normative(rema, case_scaled_fish_rema_boundary, scaled_fish_permitted_by_rema_custom, claim_yd_70_1_rema_fish_without_scales_sixty_custom).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

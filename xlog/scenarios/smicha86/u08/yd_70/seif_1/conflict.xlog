@@ -1,0 +1,43 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_1.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+
+expected_conflict(claim_yd_70_1_poultry_permitted_fish_requires_klipah, claim_yd_70_1_rema_fish_without_scales_sixty_custom, rema_sixty_custom_limits_mechaber_klipah_remedy).
+expected_exception(claim_yd_70_1_fish_with_scales_permitted, claim_yd_70_1_rema_fish_without_scales_sixty_custom).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+actual_exception(Exception, Base) :-
+  exception_to(Exception, Base).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not actual_exception(Exception, Base).
+
+unexpected_exception(Exception, Base) :-
+  actual_exception(Exception, Base),
+  not expected_exception(Exception, Base).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+:- missing_exception(Exception, Base).
+:- unexpected_exception(Exception, Base).
+
+?- conflict(ClaimA, ClaimB, Reason).
+?- exception_to(Exception, Base).

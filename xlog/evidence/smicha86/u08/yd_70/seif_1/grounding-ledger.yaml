@@ -1,0 +1,173 @@
+slice_id: smicha86_u08_s70_seif_1
+generated_at: '2026-05-28T19:45:00Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_20.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_21.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_3.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_2.xlog
+  rule_subgraph:
+    - xlog/evidence/smicha86/u08/yd_69/seif_20/explain/*.json
+    - xlog/evidence/smicha86/u08/yd_69/seif_21/explain/*.json
+    - xlog/evidence/smicha86/u07/yd_109/seif_2/explain/*.json
+  explanations:
+    - xlog/evidence/smicha86/u08/yd_69/seif_20/explain/*.json
+    - xlog/evidence/smicha86/u08/yd_69/seif_21/explain/*.json
+    - xlog/evidence/smicha86/u07/yd_109/seif_2/explain/*.json
+predicate_decisions:
+  - intent_id: source_provenance
+    intent: "Represent Sefaria reference, normalized legal claims, and rule-to-claim support."
+    proposed_name: "source_ref/source_claim/supports_claim"
+    proposed_arity: mixed
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Canonical source reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Canonical normalized source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Canonical rule support predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_1.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_1/provenance.xlog
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent Mechaber and Rema as source authorities and reasoning worlds."
+    proposed_name: "authority/world/holds_in"
+    proposed_arity: mixed
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: authority
+        arity: 1
+        score: 1.0
+        reason: "Canonical authority predicate."
+      - name: world
+        arity: 1
+        score: 1.0
+        reason: "Canonical reasoning-world predicate."
+      - name: holds_in
+        arity: 3
+        score: 1.0
+        reason: "Canonical authority-world claim acceptance predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_1.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_1/provenance.xlog
+    review_required: false
+  - intent_id: legal_modeling
+    intent: "Represent salting contexts, meat/fish categories, boundary conditions, and legal outcomes."
+    proposed_name: "item/legal_category/condition/normative_outcome"
+    proposed_arity: mixed
+    selected_canonical:
+      - item
+      - legal_category
+      - condition
+      - normative_outcome
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.20
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: item
+        arity: 1
+        score: 1.0
+        reason: "Canonical case item predicate."
+      - name: legal_category
+        arity: 2
+        score: 1.0
+        reason: "Canonical category tagging predicate for cases, actions, and contexts."
+      - name: condition
+        arity: 2
+        score: 1.0
+        reason: "Canonical source-claim condition predicate."
+      - name: normative_outcome
+        arity: 4
+        score: 1.0
+        reason: "Canonical legal outcome predicate."
+    atom_examples:
+      - atom: "legal_category(Case, fowl_meat)."
+        file: xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_3.xlog
+        score: 0.96
+        reason: "Existing poultry/fowl category."
+      - atom: "legal_category(Case, fish_meat)."
+        file: xlog/programs/corpus/yoreh_deah/siman_87/smicha86_u01_s87_seif_3.xlog
+        score: 0.96
+        reason: "Existing fish category."
+      - atom: "legal_category(Case, has_sixty_against_issur)."
+        file: xlog/programs/corpus/yoreh_deah/siman_109/smicha86_u07_s109_seif_2.xlog
+        score: 0.94
+        reason: "Existing sixty-ratio condition shape."
+      - atom: "legal_category(Case, post_salting_brine)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_20.xlog
+        score: 0.92
+        reason: "Adjacent salting/brine category shape."
+    rejected_aliases:
+      - alias: permitted/4
+        reason: "Use normative_outcome outcome symbols rather than a public deontic predicate."
+      - alias: forbidden/4
+        reason: "Use normative_outcome outcome symbols rather than a public deontic predicate."
+      - alias: requires_klipah/3
+        reason: "Represent klipah requirement as an outcome symbol."
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_1.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_1/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_1/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_1/boundary.xlog
+    review_required: false
+  - intent_id: authority_boundary
+    intent: "Represent the Rema stricter fish custom as a boundary against the Mechaber klipah-only fish remedy."
+    proposed_name: "conflict/exception_to"
+    proposed_arity: mixed
+    selected_canonical:
+      - conflict
+      - exception_to
+    selected_arity: mixed
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: conflict
+        arity: 3
+        score: 1.0
+        reason: "Canonical authority-boundary predicate."
+      - name: exception_to
+        arity: 2
+        score: 1.0
+        reason: "Canonical exception predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_1.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_1/conflict.xlog
+      - xlog/scenarios/smicha86/u08/yd_70/seif_1/provenance.xlog
+    review_required: false
+new_public_predicates: []
+requires_human_grounding_review: false

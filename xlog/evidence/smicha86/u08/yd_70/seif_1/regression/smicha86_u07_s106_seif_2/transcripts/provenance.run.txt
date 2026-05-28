@@ -1,0 +1,39 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_106/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------------------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                 | c1           | c2                                                                                                                            |
++--------------------------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside | ref_yd_106_2 | When a forbidden-fat piece remains in a hot pot with sixty, no pot contents should be removed while the piece remains inside. |
+| claim_yd_106_2_no_remove_forbidden_piece_before_cooling            | ref_yd_106_2 | The forbidden-fat piece should not be removed first before the pot cools.                                                     |
+| claim_yd_106_2_leave_pot_until_cool_remedy                         | ref_yd_106_2 | The Mechaber remedy is to leave the pot and its contents untouched until the pot cools.                                       |
+| claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted      | ref_yd_106_2 | Under the Rema custom, the forbidden piece is removed and the remaining pot contents are permitted.                           |
++--------------------------------------------------------------------+--------------+-------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++---------------------------------------------------------+--------------------------------------------------------------------+
+| c0                                                      | c1                                                                 |
++---------------------------------------------------------+--------------------------------------------------------------------+
+| rule_yd_106_2_no_remove_pot_contents_while_piece_inside | claim_yd_106_2_no_remove_pot_contents_while_forbidden_piece_inside |
+| rule_yd_106_2_no_remove_forbidden_piece_before_cooling  | claim_yd_106_2_no_remove_forbidden_piece_before_cooling            |
+| rule_yd_106_2_leave_pot_until_cool_remedy               | claim_yd_106_2_leave_pot_until_cool_remedy                         |
+| rule_yd_106_2_rema_remove_forbidden_piece               | claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted      |
+| rule_yd_106_2_rema_rest_permitted_after_piece_removed   | claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted      |
++---------------------------------------------------------+--------------------------------------------------------------------+
+__xlog_query_2
++---------------------------------------------------------------+---------------------------------------------------------+
+| c0                                                            | c1                                                      |
++---------------------------------------------------------------+---------------------------------------------------------+
+| claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted | claim_yd_106_2_no_remove_forbidden_piece_before_cooling |
++---------------------------------------------------------------+---------------------------------------------------------+
+__xlog_query_3
++---------------------------------------------------------+---------------------------------------------------------------+----------------------------------------------------+
+| c0                                                      | c1                                                            | c2                                                 |
++---------------------------------------------------------+---------------------------------------------------------------+----------------------------------------------------+
+| claim_yd_106_2_no_remove_forbidden_piece_before_cooling | claim_yd_106_2_rema_remove_forbidden_piece_and_rest_permitted | rema_chann_custom_limits_mechaber_no_first_removal |
++---------------------------------------------------------+---------------------------------------------------------------+----------------------------------------------------+
+
+[stderr]
+{"total_ms":1378,"strata":[{"stratum":0,"rules":65,"recursive":false,"iterations":1,"duration_ms":1292,"ops":[{"op":"join","calls":21,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0},{"op":"filter","calls":27,"duration_ms":1},{"op":"scan","calls":86,"duration_ms":8},{"op":"union","calls":65,"duration_ms":1279}]},{"stratum":1,"rules":16,"recursive":false,"iterations":1,"duration_ms":86,"ops":[{"op":"scan","calls":32,"duration_ms":3},{"op":"diff","calls":8,"duration_ms":79},{"op":"join","calls":8,"duration_ms":0},{"op":"project","calls":16,"duration_ms":1},{"op":"union","calls":16,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":13}
+Symbols: 33 interned (2347 bytes)

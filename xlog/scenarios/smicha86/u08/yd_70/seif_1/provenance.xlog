@@ -1,0 +1,139 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_1.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred actual_holds(symbol, symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_claim(claim_yd_70_1_stacked_meat_salting_permitted).
+expected_claim(claim_yd_70_1_accumulated_brine_between_meat_permitted).
+expected_claim(claim_yd_70_1_species_scope_meat_with_meat).
+expected_claim(claim_yd_70_1_rema_concave_piece_invert_lechatchila).
+expected_claim(claim_yd_70_1_rema_concave_piece_bedieved_no_concern).
+expected_claim(claim_yd_70_1_second_salting_permitted).
+expected_claim(claim_yd_70_1_meat_with_fish_salting_forbidden).
+expected_claim(claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+expected_claim(claim_yd_70_1_fish_with_scales_permitted).
+expected_claim(claim_yd_70_1_rema_fish_without_scales_sixty_custom).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_70_1, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_70_1_stacked_meat_salting_permitted, claim_yd_70_1_stacked_meat_salting_permitted).
+expected_support(rule_yd_70_1_accumulated_brine_between_meat_permitted, claim_yd_70_1_accumulated_brine_between_meat_permitted).
+expected_support(rule_yd_70_1_species_scope_meat_with_meat, claim_yd_70_1_species_scope_meat_with_meat).
+expected_support(rule_yd_70_1_concave_piece_invert_lechatchila, claim_yd_70_1_rema_concave_piece_invert_lechatchila).
+expected_support(rule_yd_70_1_concave_piece_bedieved_no_concern, claim_yd_70_1_rema_concave_piece_bedieved_no_concern).
+expected_support(rule_yd_70_1_second_salting_permitted, claim_yd_70_1_second_salting_permitted).
+expected_support(rule_yd_70_1_meat_with_fish_salting_forbidden, claim_yd_70_1_meat_with_fish_salting_forbidden).
+expected_support(rule_yd_70_1_poultry_permitted_after_fish_salting, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+expected_support(rule_yd_70_1_fish_requires_klipah, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+expected_support(rule_yd_70_1_fish_with_scales_permitted, claim_yd_70_1_fish_with_scales_permitted).
+expected_support(rule_yd_70_1_rema_fish_without_scales_sixty_custom, claim_yd_70_1_rema_fish_without_scales_sixty_custom).
+expected_support(rule_yd_70_1_rema_scaled_fish_permitted_custom, claim_yd_70_1_rema_fish_without_scales_sixty_custom).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+expected_holds(mechaber, mechaber, claim_yd_70_1_stacked_meat_salting_permitted).
+expected_holds(mechaber, mechaber, claim_yd_70_1_accumulated_brine_between_meat_permitted).
+expected_holds(mechaber, mechaber, claim_yd_70_1_species_scope_meat_with_meat).
+expected_holds(rema, rema, claim_yd_70_1_rema_concave_piece_invert_lechatchila).
+expected_holds(rema, rema, claim_yd_70_1_rema_concave_piece_bedieved_no_concern).
+expected_holds(rema, rema, claim_yd_70_1_second_salting_permitted).
+expected_holds(mechaber, mechaber, claim_yd_70_1_meat_with_fish_salting_forbidden).
+expected_holds(mechaber, mechaber, claim_yd_70_1_poultry_permitted_fish_requires_klipah).
+expected_holds(mechaber, mechaber, claim_yd_70_1_fish_with_scales_permitted).
+expected_holds(rema, rema, claim_yd_70_1_rema_fish_without_scales_sixty_custom).
+
+actual_holds(World, Authority, Claim) :-
+  holds_in(World, Authority, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not actual_holds(World, Authority, Claim).
+
+expected_condition(claim_yd_70_1_stacked_meat_salting_permitted, meat).
+expected_condition(claim_yd_70_1_stacked_meat_salting_permitted, stacked_pieces).
+expected_condition(claim_yd_70_1_stacked_meat_salting_permitted, salting_context).
+expected_condition(claim_yd_70_1_accumulated_brine_between_meat_permitted, accumulated_brine_between_pieces).
+expected_condition(claim_yd_70_1_species_scope_meat_with_meat, ox_meat).
+expected_condition(claim_yd_70_1_species_scope_meat_with_meat, fowl_meat).
+expected_condition(claim_yd_70_1_rema_concave_piece_invert_lechatchila, concave_piece).
+expected_condition(claim_yd_70_1_rema_concave_piece_invert_lechatchila, lechatchila_context).
+expected_condition(claim_yd_70_1_rema_concave_piece_bedieved_no_concern, bedieved_context).
+expected_condition(claim_yd_70_1_second_salting_permitted, salted_twice).
+expected_condition(claim_yd_70_1_meat_with_fish_salting_forbidden, fish_meat).
+expected_condition(claim_yd_70_1_meat_with_fish_salting_forbidden, salting_together_initial_decision).
+expected_condition(claim_yd_70_1_poultry_permitted_fish_requires_klipah, fowl_meat).
+expected_condition(claim_yd_70_1_poultry_permitted_fish_requires_klipah, fish_without_scales).
+expected_condition(claim_yd_70_1_fish_with_scales_permitted, fish_with_scales).
+expected_condition(claim_yd_70_1_rema_fish_without_scales_sixty_custom, fish_without_scales).
+expected_condition(claim_yd_70_1_rema_fish_without_scales_sixty_custom, lacks_sixty_against_poultry).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+expected_conflict(claim_yd_70_1_poultry_permitted_fish_requires_klipah, claim_yd_70_1_rema_fish_without_scales_sixty_custom, rema_sixty_custom_limits_mechaber_klipah_remedy).
+expected_exception(claim_yd_70_1_fish_with_scales_permitted, claim_yd_70_1_rema_fish_without_scales_sixty_custom).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+actual_exception(Exception, Base) :-
+  exception_to(Exception, Base).
+
+missing_exception(Exception, Base) :-
+  expected_exception(Exception, Base),
+  not actual_exception(Exception, Base).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+:- missing_condition(Claim, Condition).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- missing_exception(Exception, Base).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- conflict(ClaimA, ClaimB, Reason).
+?- exception_to(Exception, Base).

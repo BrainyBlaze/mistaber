@@ -1,0 +1,16 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_104/seif_1/negative.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+-------------------------------------------+-------------------------------------------------------+-----------------------------------------------------+
+| computed_0 | c0                                        | computed_2                                            | computed_3                                          |
++------------+-------------------------------------------+-------------------------------------------------------+-----------------------------------------------------+
+| mechaber   | case_cold_whole_after_day_no_sixty        | house_mouse_taste_status_uncertain_in_beer_or_vinegar | claim_yd_104_1_house_mouse_doubt_beer_vinegar_taste |
+| mechaber   | case_cold_before_day_not_removed_whole    | house_mouse_taste_status_uncertain_in_beer_or_vinegar | claim_yd_104_1_house_mouse_doubt_beer_vinegar_taste |
+| mechaber   | case_hot_with_sixty_but_substance_remains | house_mouse_taste_status_uncertain_in_beer_or_vinegar | claim_yd_104_1_house_mouse_doubt_beer_vinegar_taste |
++------------+-------------------------------------------+-------------------------------------------------------+-----------------------------------------------------+
+
+[stderr]
+{"total_ms":4191,"strata":[{"stratum":0,"rules":83,"recursive":false,"iterations":1,"duration_ms":4027,"ops":[{"op":"join","calls":20,"duration_ms":4},{"op":"union","calls":83,"duration_ms":3975},{"op":"filter","calls":27,"duration_ms":17},{"op":"scan","calls":103,"duration_ms":27},{"op":"project","calls":7,"duration_ms":0}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":163,"ops":[{"op":"scan","calls":8,"duration_ms":2},{"op":"union","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"project","calls":4,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":158}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
+Symbols: 51 interned (3530 bytes)

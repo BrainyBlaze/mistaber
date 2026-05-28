@@ -1,0 +1,18 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_20/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------------------------------------------------------+-----------------------------------------------------------+-------------------------------------------------+
+| c0                                                           | c1                                                        | c2                                              |
++--------------------------------------------------------------+-----------------------------------------------------------+-------------------------------------------------+
+| claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted | claim_yd_69_20_lechatchila_concern_for_forbidding_opinion | post_salting_brine_contact_lechatchila_boundary |
+| claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted | claim_yd_69_20_rema_klipah_for_brine_submerged_custom     | rema_custom_submerged_klipah_boundary           |
+| claim_yd_69_20_fallen_into_post_salting_brine_permitted      | claim_yd_69_20_lechatchila_concern_for_forbidding_opinion | fallen_post_salting_brine_lechatchila_boundary  |
+| claim_yd_69_20_dirty_dairy_vessel_forbids_meat               | claim_yd_69_20_great_loss_mitzvah_leniency                | dirty_dairy_great_loss_mitzvah_boundary         |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering        | claim_yd_69_20_rema_knife_cutting_permission              | knife_cutting_authority_boundary                |
++--------------------------------------------------------------+-----------------------------------------------------------+-------------------------------------------------+
+
+[stderr]
+{"total_ms":13330,"strata":[{"stratum":0,"rules":115,"recursive":false,"iterations":1,"duration_ms":12970,"ops":[{"op":"union","calls":115,"duration_ms":12907},{"op":"scan","calls":115,"duration_ms":57}]},{"stratum":1,"rules":20,"recursive":false,"iterations":1,"duration_ms":360,"ops":[{"op":"project","calls":26,"duration_ms":5},{"op":"join","calls":61,"duration_ms":9},{"op":"union","calls":20,"duration_ms":3},{"op":"filter","calls":78,"duration_ms":11},{"op":"scan","calls":86,"duration_ms":15},{"op":"diff","calls":5,"duration_ms":313}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":5}
+Symbols: 99 interned (6894 bytes)
