@@ -1,0 +1,195 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u05/yd_99/seif_4/provenance.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 29,
+    "cache_hits": 0,
+    "cache_misses": 29
+  },
+  "ast": {
+    "rules": 14,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 16
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:3db31942ac01ba84",
+      "head": "expected_claim(claim_yd_99_4_measure_sauce_sediment_pieces)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "3db31942ac01ba84",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:6ebc5819294b1eef",
+      "head": "expected_claim(claim_yd_99_4_present_state_measurement_after_reduction)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "6ebc5819294b1eef",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:1565a407285b73d3",
+      "head": "expected_claim(claim_yd_99_4_same_kind_pot_wall_absorption_counts)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "1565a407285b73d3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:3095494c4acbd2fb",
+      "head": "expected_claim(claim_yd_99_4_fire_loss_excluded_from_measurement)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "3095494c4acbd2fb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:f58b66022d9f27c8",
+      "head": "expected_support(rule_yd_99_4_measure_sauce_sediment_pieces, claim_yd_99_4_measure_sauce_sediment_pieces)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "f58b66022d9f27c8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:157db3832d74ea62",
+      "head": "expected_support(rule_yd_99_4_present_state_measurement_after_reduction, claim_yd_99_4_present_state_measurement_after_reduction)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "157db3832d74ea62",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:aaa064aeb455d8f2",
+      "head": "expected_support(rule_yd_99_4_same_kind_pot_wall_absorption_counts, claim_yd_99_4_same_kind_pot_wall_absorption_counts)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "aaa064aeb455d8f2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:37e9d687042fe682",
+      "head": "expected_support(rule_yd_99_4_fire_loss_excluded_from_measurement, claim_yd_99_4_fire_loss_excluded_from_measurement)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "37e9d687042fe682",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:6fd67f2ea088baeb",
+      "head": "actual_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "6fd67f2ea088baeb",
+      "support_relation_ids": ["source_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:c5aae15398d1fdd1",
+      "head": "actual_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "c5aae15398d1fdd1",
+      "support_relation_ids": ["supports_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:0ca037a609d8959a",
+      "head": "missing_expected_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "0ca037a609d8959a",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:4f6e3cf4b82ca288",
+      "head": "unexpected_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "4f6e3cf4b82ca288",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:0d3198ed07ed56c3",
+      "head": "missing_expected_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "0d3198ed07ed56c3",
+      "support_relation_ids": ["actual_support", "expected_support"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:6c6a74236ade7bb1",
+      "head": "unexpected_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "6c6a74236ade7bb1",
+      "support_relation_ids": ["actual_support", "expected_support"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:source_claim(Claim, Ref, Text)",
+      "query": "source_claim(Claim, Ref, Text)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

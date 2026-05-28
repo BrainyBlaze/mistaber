@@ -1,0 +1,88 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_21.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred actual_holds(symbol, symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+
+expected_claim(claim_yd_69_21_salt_unavailable_roast_to_expel_blood).
+expected_claim(claim_yd_69_21_cook_after_blood_expelled_by_roasting).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_21, Text).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+expected_support(rule_yd_69_21_roast_until_blood_exits_when_salt_unavailable, claim_yd_69_21_salt_unavailable_roast_to_expel_blood).
+expected_support(rule_yd_69_21_cook_after_blood_expelled_by_roasting, claim_yd_69_21_cook_after_blood_expelled_by_roasting).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+expected_holds(mechaber, mechaber, claim_yd_69_21_salt_unavailable_roast_to_expel_blood).
+expected_holds(mechaber, mechaber, claim_yd_69_21_cook_after_blood_expelled_by_roasting).
+
+actual_holds(World, Authority, Claim) :-
+  holds_in(World, Authority, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not actual_holds(World, Authority, Claim).
+
+expected_condition(claim_yd_69_21_salt_unavailable_roast_to_expel_blood, meat).
+expected_condition(claim_yd_69_21_salt_unavailable_roast_to_expel_blood, salt_unavailable_place).
+expected_condition(claim_yd_69_21_salt_unavailable_roast_to_expel_blood, cooking_preparation).
+expected_condition(claim_yd_69_21_cook_after_blood_expelled_by_roasting, meat).
+expected_condition(claim_yd_69_21_cook_after_blood_expelled_by_roasting, salt_unavailable_place).
+expected_condition(claim_yd_69_21_cook_after_blood_expelled_by_roasting, roasted_until_blood_expelled).
+expected_condition(claim_yd_69_21_cook_after_blood_expelled_by_roasting, cooking_context).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+unexpected_exception(Exception, Base) :-
+  exception_to(Exception, Base).
+
+:- missing_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+:- missing_condition(Claim, Condition).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_exception(Exception, Base).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- conflict(ClaimA, ClaimB, Reason).
+?- exception_to(Exception, Base).

@@ -1,0 +1,37 @@
+$ xlog run xlog/scenarios/smicha86/u06/yd_103/seif_7/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_103_7 | Shulchan Arukh, Yoreh De'ah 103:7 |
++--------------+-----------------------------------+
+__xlog_query_1
++----------------------------------------------------------------------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                   | c1           | c2                                                                                                                                                                    |
++----------------------------------------------------------------------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_103_7_water_before_night_extends_bat_yoma                   | ref_yd_103_7 | When water is heated before one night has passed in a pot that absorbed meat and milk, the pot is treated as bat yoma until twenty-four hours from the water heating. |
+| claim_yd_103_7_rema_after_night_permits                              | ref_yd_103_7 | Rema permits when a night has passed after the forbidden meat-and-milk cooking.                                                                                       |
+| claim_yd_103_7_rema_night_between_meat_milk_permits_after_water      | ref_yd_103_7 | Rema permits when a night passed between meat and milk cookings, even if water was heated immediately afterwards.                                                     |
+| claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours | ref_yd_103_7 | Rema permits other forbidden absorptions in a place of loss when twenty-four hours have passed from the forbidden cooking.                                            |
++----------------------------------------------------------------------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++---------------------------------------------------------------------+----------------------------------------------------------------------+
+| c0                                                                  | c1                                                                   |
++---------------------------------------------------------------------+----------------------------------------------------------------------+
+| rule_yd_103_7_water_before_night_extends_bat_yoma                   | claim_yd_103_7_water_before_night_extends_bat_yoma                   |
+| rule_yd_103_7_rema_after_night_permits                              | claim_yd_103_7_rema_after_night_permits                              |
+| rule_yd_103_7_rema_night_between_meat_milk_permits_after_water      | claim_yd_103_7_rema_night_between_meat_milk_permits_after_water      |
+| rule_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours | claim_yd_103_7_rema_great_loss_other_issurim_after_twenty_four_hours |
++---------------------------------------------------------------------+----------------------------------------------------------------------+
+__xlog_query_3
++----+----+----+
+| c0 | c1 | c2 |
++----+----+----+
++----+----+----+
+
+[stderr]
+{"total_ms":2469,"strata":[{"stratum":0,"rules":55,"recursive":false,"iterations":1,"duration_ms":2415,"ops":[{"op":"filter","calls":15,"duration_ms":0},{"op":"project","calls":7,"duration_ms":1},{"op":"join","calls":11,"duration_ms":0},{"op":"scan","calls":66,"duration_ms":15},{"op":"union","calls":55,"duration_ms":2395}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":53,"ops":[{"op":"project","calls":6,"duration_ms":0},{"op":"join","calls":3,"duration_ms":0},{"op":"diff","calls":3,"duration_ms":51},{"op":"scan","calls":12,"duration_ms":1},{"op":"union","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":10}
+Symbols: 31 interned (2409 bytes)

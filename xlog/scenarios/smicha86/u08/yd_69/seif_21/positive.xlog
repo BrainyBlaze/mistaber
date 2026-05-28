@@ -1,0 +1,36 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_21.
+
+item(case_salt_unavailable_meat_for_cooking).
+legal_category(case_salt_unavailable_meat_for_cooking, meat).
+legal_category(case_salt_unavailable_meat_for_cooking, salt_unavailable_place).
+legal_category(case_salt_unavailable_meat_for_cooking, cooking_preparation).
+
+item(case_roasted_blood_expelled_then_cooked).
+legal_category(case_roasted_blood_expelled_then_cooked, meat).
+legal_category(case_roasted_blood_expelled_then_cooked, salt_unavailable_place).
+legal_category(case_roasted_blood_expelled_then_cooked, roasted_until_blood_expelled).
+legal_category(case_roasted_blood_expelled_then_cooked, cooking_context).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_salt_unavailable_meat_for_cooking, roasting_until_blood_exits_required_when_salt_unavailable, claim_yd_69_21_salt_unavailable_roast_to_expel_blood).
+expected_normative(mechaber, case_roasted_blood_expelled_then_cooked, cooking_permitted_after_blood_expelled_by_roasting, claim_yd_69_21_cook_after_blood_expelled_by_roasting).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

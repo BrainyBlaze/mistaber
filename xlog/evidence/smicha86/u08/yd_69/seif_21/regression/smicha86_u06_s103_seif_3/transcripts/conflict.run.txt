@@ -1,0 +1,22 @@
+$ xlog run xlog/scenarios/smicha86/u06/yd_103/seif_3/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+---------------------------+---------------------------------------------------+-------------------------------------------------+
+| computed_0 | c0                        | computed_2                                        | computed_3                                      |
++------------+---------------------------+---------------------------------------------------+-------------------------------------------------+
+| mechaber   | case_salt_assisted_pagum  | mixture_permitted_by_assisted_pagum               | claim_yd_103_3_assisted_pagum_permits           |
+| mechaber   | case_salt_assisted_pagum  | mixture_permitted_by_salt_assisted_pagum_example  | claim_yd_103_3_salt_or_spice_assistance_example |
+| mechaber   | case_spice_assisted_pagum | mixture_permitted_by_assisted_pagum               | claim_yd_103_3_assisted_pagum_permits           |
+| mechaber   | case_spice_assisted_pagum | mixture_permitted_by_spice_assisted_pagum_example | claim_yd_103_3_salt_or_spice_assistance_example |
++------------+---------------------------+---------------------------------------------------+-------------------------------------------------+
+__xlog_query_1
++----+----+----+
+| c0 | c1 | c2 |
++----+----+----+
++----+----+----+
+
+[stderr]
+{"total_ms":2546,"strata":[{"stratum":0,"rules":44,"recursive":false,"iterations":1,"duration_ms":2290,"ops":[{"op":"scan","calls":58,"duration_ms":15},{"op":"union","calls":44,"duration_ms":2249},{"op":"filter","calls":17,"duration_ms":11},{"op":"join","calls":14,"duration_ms":10},{"op":"project","calls":4,"duration_ms":2}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":255,"ops":[{"op":"scan","calls":8,"duration_ms":4},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":1},{"op":"diff","calls":2,"duration_ms":248}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 22 interned (1478 bytes)

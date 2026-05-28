@@ -1,0 +1,60 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_69_21, "Shulchan Arukh, Yoreh De'ah 69:21").
+
+source_claim(claim_yd_69_21_salt_unavailable_roast_to_expel_blood, ref_yd_69_21, "Mechaber requires roasting meat to expel blood where salt is unavailable.").
+source_claim(claim_yd_69_21_cook_after_blood_expelled_by_roasting, ref_yd_69_21, "Mechaber permits cooking after blood has been expelled by roasting.").
+
+supports_claim(rule_yd_69_21_roast_until_blood_exits_when_salt_unavailable, claim_yd_69_21_salt_unavailable_roast_to_expel_blood).
+supports_claim(rule_yd_69_21_cook_after_blood_expelled_by_roasting, claim_yd_69_21_cook_after_blood_expelled_by_roasting).
+
+authority(mechaber).
+world(mechaber).
+
+holds_in(mechaber, mechaber, claim_yd_69_21_salt_unavailable_roast_to_expel_blood).
+holds_in(mechaber, mechaber, claim_yd_69_21_cook_after_blood_expelled_by_roasting).
+
+condition(claim_yd_69_21_salt_unavailable_roast_to_expel_blood, meat).
+condition(claim_yd_69_21_salt_unavailable_roast_to_expel_blood, salt_unavailable_place).
+condition(claim_yd_69_21_salt_unavailable_roast_to_expel_blood, cooking_preparation).
+condition(claim_yd_69_21_cook_after_blood_expelled_by_roasting, meat).
+condition(claim_yd_69_21_cook_after_blood_expelled_by_roasting, salt_unavailable_place).
+condition(claim_yd_69_21_cook_after_blood_expelled_by_roasting, roasted_until_blood_expelled).
+condition(claim_yd_69_21_cook_after_blood_expelled_by_roasting, cooking_context).
+
+normative_outcome(mechaber, Case, roasting_until_blood_exits_required_when_salt_unavailable, claim_yd_69_21_salt_unavailable_roast_to_expel_blood) :-
+  legal_category(Case, meat),
+  legal_category(Case, salt_unavailable_place),
+  legal_category(Case, cooking_preparation).
+
+normative_outcome(mechaber, Case, cooking_permitted_after_blood_expelled_by_roasting, claim_yd_69_21_cook_after_blood_expelled_by_roasting) :-
+  legal_category(Case, meat),
+  legal_category(Case, salt_unavailable_place),
+  legal_category(Case, roasted_until_blood_expelled),
+  legal_category(Case, cooking_context).

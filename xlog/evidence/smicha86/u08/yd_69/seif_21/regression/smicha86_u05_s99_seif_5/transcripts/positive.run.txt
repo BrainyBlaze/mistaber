@@ -1,0 +1,16 @@
+$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_5/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+--------------------------------+-----------------------------------------------------+-----------------------------------------------------+
+| computed_0 | c0                             | computed_2                                          | computed_3                                          |
++------------+--------------------------------+-----------------------------------------------------+-----------------------------------------------------+
+| mechaber   | case_intentional_nullification | intentional_nullification_forbidden                 | claim_yd_99_5_no_intentional_nullification          |
+| mechaber   | case_add_heter_to_nullify      | adding_heter_to_nullify_forbidden                   | claim_yd_99_5_no_adding_heter_to_nullify            |
+| mechaber   | case_unintentional_added_heter | mixture_permitted_after_unintentional_nullification | claim_yd_99_5_unintentional_nullification_permitted |
++------------+--------------------------------+-----------------------------------------------------+-----------------------------------------------------+
+
+[stderr]
+{"total_ms":4696,"strata":[{"stratum":0,"rules":87,"recursive":false,"iterations":1,"duration_ms":4474,"ops":[{"op":"join","calls":20,"duration_ms":4},{"op":"scan","calls":107,"duration_ms":29},{"op":"union","calls":87,"duration_ms":4415},{"op":"filter","calls":30,"duration_ms":18},{"op":"project","calls":10,"duration_ms":3}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":221,"ops":[{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":2},{"op":"union","calls":4,"duration_ms":0},{"op":"project","calls":4,"duration_ms":2},{"op":"diff","calls":2,"duration_ms":216}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
+Symbols: 65 interned (4573 bytes)
