@@ -1,0 +1,31 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_5.
+
+item(case_already_salted_piece_cut).
+legal_category(case_already_salted_piece_cut, meat).
+legal_category(case_already_salted_piece_cut, salting_meat).
+legal_category(case_already_salted_piece_cut, already_salted).
+legal_category(case_already_salted_piece_cut, cut_after_salting).
+legal_category(case_already_salted_piece_cut, cut_place_exposed).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_already_salted_piece_cut, cut_after_salting_no_resalting_required, claim_yd_69_5_cut_after_salting_no_resalting).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

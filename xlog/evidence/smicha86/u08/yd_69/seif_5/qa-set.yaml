@@ -1,0 +1,23 @@
+slice_id: smicha86_u08_s69_seif_5
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_5/positive.xlog
+    purpose: "Already-salted meat cut afterward yields the no-resalting outcome for the cut place."
+    expected_rows: 1
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_5/negative.xlog
+    purpose: "Cases missing already-salted, cut-after-salting, meat, or salting-meat context do not trigger the slice."
+    expected_rows: 0
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_5/boundary.xlog
+    purpose: "Separates post-salting cutting from pre-salting cutting after washing."
+    expected_rows: 2
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_5/conflict.xlog
+    purpose: "Confirms this single-authority slice introduces no dispute/conflict facts while preserving the post-salting cut outcome."
+    expected_rows: 1
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_5/provenance.xlog
+    purpose: "Source reference, claim, support, condition, and absence of conflict facts are queryable."
+    expected_rows: review_only

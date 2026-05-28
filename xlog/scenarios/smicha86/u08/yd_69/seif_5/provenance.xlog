@@ -1,0 +1,28 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_5.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_claim(claim_yd_69_5_cut_after_salting_no_resalting).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_5, Summary).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+:- missing_claim(Claim).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- source_ref(ref_yd_69_5, Ref).
+?- source_claim(Claim, ref_yd_69_5, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- conflict(ClaimA, ClaimB, Reason).

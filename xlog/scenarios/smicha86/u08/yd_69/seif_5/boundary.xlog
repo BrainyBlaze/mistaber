@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_5.
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_1.
+
+item(case_cut_after_salting).
+legal_category(case_cut_after_salting, meat).
+legal_category(case_cut_after_salting, salting_meat).
+legal_category(case_cut_after_salting, already_salted).
+legal_category(case_cut_after_salting, cut_after_salting).
+legal_category(case_cut_after_salting, cut_place_exposed).
+
+item(case_cut_after_washing).
+legal_category(case_cut_after_washing, meat).
+legal_category(case_cut_after_washing, washed_before_salting).
+legal_category(case_cut_after_washing, cut_after_washing).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_cut_after_salting, cut_after_salting_no_resalting_required, claim_yd_69_5_cut_after_salting_no_resalting).
+expected_normative(mechaber, case_cut_after_washing, cut_after_washing_requires_rewashing, claim_yd_69_1_cut_after_washing_requires_rewashing).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
