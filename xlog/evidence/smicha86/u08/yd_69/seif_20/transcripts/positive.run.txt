@@ -1,0 +1,29 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_20/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+------------------------------------------------+-----------------------------------------------------+--------------------------------------------------------------+
+| computed_0   | c0                                             | computed_2                                          | computed_3                                                   |
++--------------+------------------------------------------------+-----------------------------------------------------+--------------------------------------------------------------+
+| mechaber     | case_unwashed_post_salting_brine_filled_vessel | post_salting_brine_contact_permitted                | claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted |
+| mechaber     | case_fell_into_post_salting_brine              | fallen_into_post_salting_brine_permitted            | claim_yd_69_20_fallen_into_post_salting_brine_permitted      |
+| mechaber     | case_unwashed_salted_eating                    | washing_required_before_eating                      | claim_yd_69_20_wash_before_eating_and_knife_kashering        |
+| mechaber     | case_knife_cut_before_washing                  | knife_cut_before_washing_requires_hagalah           | claim_yd_69_20_wash_before_eating_and_knife_kashering        |
+| mechaber     | case_preservation_resalting                    | preservation_resalting_allowed_after_washing        | claim_yd_69_20_preservation_resalting                        |
+| mechaber     | case_immediate_roast_unwashed                  | roast_without_post_washing_permitted_when_immediate | claim_yd_69_20_roasting_without_washing_boundary             |
+| mechaber     | case_left_in_salt_before_roast                 | left_in_salt_requires_washing_before_roasting       | claim_yd_69_20_roasting_without_washing_boundary             |
+| some_opinion | case_lechatchila_brine_contact                 | lechatchila_avoid_post_salting_brine_contact        | claim_yd_69_20_lechatchila_concern_for_forbidding_opinion    |
+| rema         | case_brine_submerged_piece                     | brine_submerged_part_requires_klipah_custom         | claim_yd_69_20_rema_klipah_for_brine_submerged_custom        |
+| rema         | case_outside_brine_piece                       | outside_brine_part_permitted                        | claim_yd_69_20_outside_brine_permitted_custom                |
+| rema         | case_brine_fell_into_vessel                    | brine_vessel_forbidden                              | claim_yd_69_20_brine_vessel_forbidden                        |
+| rema         | case_dirty_dairy_vessel_post_salting           | dirty_dairy_vessel_forbids_meat                     | claim_yd_69_20_dirty_dairy_vessel_forbids_meat               |
+| rema         | case_loss_mitzvah_post_salting_brine           | post_salting_brine_not_hot_for_loss_mitzvah         | claim_yd_69_20_great_loss_mitzvah_leniency                   |
+| rema         | case_knife_after_salting                       | knife_cut_after_salting_permitted_custom            | claim_yd_69_20_rema_knife_cutting_permission                 |
+| rema         | case_knife_after_salting                       | knife_requires_washing_or_grounding_after_brine     | claim_yd_69_20_rema_knife_cutting_permission                 |
+| rema         | case_cut_before_time_rewashed_resalted         | cut_surface_wash_and_resalt_permits                 | claim_yd_69_20_cut_before_salting_wash_resalt                |
++--------------+------------------------------------------------+-----------------------------------------------------+--------------------------------------------------------------+
+
+[stderr]
+{"total_ms":4520,"strata":[{"stratum":0,"rules":197,"recursive":false,"iterations":1,"duration_ms":3832,"ops":[{"op":"scan","calls":197,"duration_ms":19},{"op":"union","calls":197,"duration_ms":3809}]},{"stratum":1,"rules":20,"recursive":false,"iterations":1,"duration_ms":656,"ops":[{"op":"project","calls":24,"duration_ms":4},{"op":"diff","calls":4,"duration_ms":36},{"op":"scan","calls":84,"duration_ms":7},{"op":"union","calls":20,"duration_ms":569},{"op":"filter","calls":78,"duration_ms":21},{"op":"join","calls":60,"duration_ms":15}]},{"stratum":2,"rules":2,"recursive":false,"iterations":1,"duration_ms":31,"ops":[{"op":"diff","calls":1,"duration_ms":30},{"op":"project","calls":2,"duration_ms":0},{"op":"join","calls":1,"duration_ms":0},{"op":"scan","calls":4,"duration_ms":0},{"op":"union","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":16}
+Symbols: 114 interned (7776 bytes)

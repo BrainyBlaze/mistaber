@@ -1,0 +1,10 @@
+cmd:
+xlog run xlog/scenarios/smicha86/u08/yd_69/seif_20/positive.xlog --module-path xlog/programs --stats --stats-format json
+Exit code: 1
+Expected red result:
+The real XLOG scenario imports the not-yet-written slice module, so module resolution must fail before implementation.
+err: exec("Module resolution failed: error[E0400]: module not found: `corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_20`
+  = note: searched in:
+          - xlog/scenarios/smicha86/u08/yd_69/seif_20/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_20.xlog
+          - xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_20.xlog
+  = help: check the module path spelling or add to --module-path")

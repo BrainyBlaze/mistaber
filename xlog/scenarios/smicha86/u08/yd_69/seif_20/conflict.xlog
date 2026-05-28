@@ -1,0 +1,28 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_20.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted, claim_yd_69_20_lechatchila_concern_for_forbidding_opinion, post_salting_brine_contact_lechatchila_boundary).
+expected_conflict(claim_yd_69_20_fallen_into_post_salting_brine_permitted, claim_yd_69_20_lechatchila_concern_for_forbidding_opinion, fallen_post_salting_brine_lechatchila_boundary).
+expected_conflict(claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted, claim_yd_69_20_rema_klipah_for_brine_submerged_custom, rema_custom_submerged_klipah_boundary).
+expected_conflict(claim_yd_69_20_dirty_dairy_vessel_forbids_meat, claim_yd_69_20_great_loss_mitzvah_leniency, dirty_dairy_great_loss_mitzvah_boundary).
+expected_conflict(claim_yd_69_20_wash_before_eating_and_knife_kashering, claim_yd_69_20_rema_knife_cutting_permission, knife_cutting_authority_boundary).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).

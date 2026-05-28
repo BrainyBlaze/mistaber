@@ -1,0 +1,67 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_20.
+
+item(case_outside_brine_boundary).
+legal_category(case_outside_brine_boundary, meat).
+legal_category(case_outside_brine_boundary, salted_after_required_salting).
+legal_category(case_outside_brine_boundary, outside_brine).
+
+item(case_brine_submerged_boundary).
+legal_category(case_brine_submerged_boundary, meat).
+legal_category(case_brine_submerged_boundary, salted_after_required_salting).
+legal_category(case_brine_submerged_boundary, in_brine).
+
+item(case_loss_mitzvah_dirty_dairy_boundary).
+legal_category(case_loss_mitzvah_dirty_dairy_boundary, meat).
+legal_category(case_loss_mitzvah_dirty_dairy_boundary, salted_after_required_salting).
+legal_category(case_loss_mitzvah_dirty_dairy_boundary, post_salting_brine).
+legal_category(case_loss_mitzvah_dirty_dairy_boundary, dairy_vessel).
+legal_category(case_loss_mitzvah_dirty_dairy_boundary, dirty_vessel).
+legal_category(case_loss_mitzvah_dirty_dairy_boundary, great_loss).
+legal_category(case_loss_mitzvah_dirty_dairy_boundary, mitzvah_meal_need).
+
+item(case_ordinary_dirty_dairy_boundary).
+legal_category(case_ordinary_dirty_dairy_boundary, meat).
+legal_category(case_ordinary_dirty_dairy_boundary, salted_after_required_salting).
+legal_category(case_ordinary_dirty_dairy_boundary, post_salting_brine).
+legal_category(case_ordinary_dirty_dairy_boundary, dairy_vessel).
+legal_category(case_ordinary_dirty_dairy_boundary, dirty_vessel).
+
+item(case_immediate_roast_boundary).
+legal_category(case_immediate_roast_boundary, meat).
+legal_category(case_immediate_roast_boundary, roasting_context).
+legal_category(case_immediate_roast_boundary, unwashed_after_salting).
+legal_category(case_immediate_roast_boundary, salted_and_immediately_raised_to_roast).
+
+item(case_left_in_salt_boundary).
+legal_category(case_left_in_salt_boundary, meat).
+legal_category(case_left_in_salt_boundary, roasting_context).
+legal_category(case_left_in_salt_boundary, unwashed_after_salting).
+legal_category(case_left_in_salt_boundary, left_in_salt).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_outside_brine_boundary, outside_brine_part_permitted, claim_yd_69_20_outside_brine_permitted_custom).
+expected_normative(rema, case_brine_submerged_boundary, brine_submerged_part_requires_klipah_custom, claim_yd_69_20_rema_klipah_for_brine_submerged_custom).
+expected_normative(rema, case_loss_mitzvah_dirty_dairy_boundary, post_salting_brine_not_hot_for_loss_mitzvah, claim_yd_69_20_great_loss_mitzvah_leniency).
+expected_normative(rema, case_ordinary_dirty_dairy_boundary, dirty_dairy_vessel_forbids_meat, claim_yd_69_20_dirty_dairy_vessel_forbids_meat).
+expected_normative(mechaber, case_immediate_roast_boundary, roast_without_post_washing_permitted_when_immediate, claim_yd_69_20_roasting_without_washing_boundary).
+expected_normative(mechaber, case_left_in_salt_boundary, left_in_salt_requires_washing_before_roasting, claim_yd_69_20_roasting_without_washing_boundary).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

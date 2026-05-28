@@ -1,0 +1,90 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_7/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++----------------------------------+
+| c1                               |
++----------------------------------+
+| Shulchan Arukh, Yoreh De'ah 69:7 |
++----------------------------------+
+__xlog_query_1
++-----------------------------------------------------+-----------------------------------------------------------------------------------------------------------+
+| c0                                                  | c2                                                                                                        |
++-----------------------------------------------------+-----------------------------------------------------------------------------------------------------------+
+| claim_yd_69_7_remove_salt_before_rinsing_vessel     | Before placing salted meat in the rinsing vessel, the salt on it is shaken off or the meat is rinsed.     |
+| claim_yd_69_7_two_rinses_and_vessel_between         | After the salt is removed, the meat is rinsed twice and the vessel is rinsed between rinses.              |
+| claim_yd_69_7_rema_three_rinse_custom               | Rema records the initial custom to rinse salted meat three times.                                         |
+| claim_yd_69_7_rema_preclean_two_rinses_counts_three | Rema treats pre-rinsing or shaking off salt followed by two rinses as equivalent to three rinses.         |
+| claim_yd_69_7_rema_water_first_three_rinses         | Rema records the custom path of placing water in the vessel before the meat and then rinsing three times. |
+| claim_yd_69_7_rema_abundant_first_water             | Rema says the first rinse should ideally use abundant water to weaken the salt potency in the brine.      |
+| claim_yd_69_7_rema_fruit_juice_rinse_permitted      | Rema permits rinsing salted meat in fruit juice; water is not specifically required.                      |
++-----------------------------------------------------+-----------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++----------------------------------------------------+-----------------------------------------------------+
+| c0                                                 | c1                                                  |
++----------------------------------------------------+-----------------------------------------------------+
+| rule_yd_69_7_remove_salt_before_rinsing_vessel     | claim_yd_69_7_remove_salt_before_rinsing_vessel     |
+| rule_yd_69_7_two_rinses_and_vessel_between         | claim_yd_69_7_two_rinses_and_vessel_between         |
+| rule_yd_69_7_rema_three_rinse_custom               | claim_yd_69_7_rema_three_rinse_custom               |
+| rule_yd_69_7_rema_preclean_two_rinses_counts_three | claim_yd_69_7_rema_preclean_two_rinses_counts_three |
+| rule_yd_69_7_rema_water_first_three_rinses         | claim_yd_69_7_rema_water_first_three_rinses         |
+| rule_yd_69_7_rema_abundant_first_water             | claim_yd_69_7_rema_abundant_first_water             |
+| rule_yd_69_7_rema_fruit_juice_rinse_permitted      | claim_yd_69_7_rema_fruit_juice_rinse_permitted      |
+| rule_yd_69_7_rema_water_not_required               | claim_yd_69_7_rema_fruit_juice_rinse_permitted      |
++----------------------------------------------------+-----------------------------------------------------+
+__xlog_query_3
++-----------------------------------------------------+---------------------------------------+
+| c0                                                  | c1                                    |
++-----------------------------------------------------+---------------------------------------+
+| claim_yd_69_7_rema_preclean_two_rinses_counts_three | claim_yd_69_7_rema_three_rinse_custom |
++-----------------------------------------------------+---------------------------------------+
+__xlog_query_4
++---------------------------------------+-----------------------------------------------------+--------------------------------------------------+
+| c0                                    | c1                                                  | c2                                               |
++---------------------------------------+-----------------------------------------------------+--------------------------------------------------+
+| claim_yd_69_7_rema_three_rinse_custom | claim_yd_69_7_rema_preclean_two_rinses_counts_three | preclean_two_rinses_equivalent_to_three_boundary |
++---------------------------------------+-----------------------------------------------------+--------------------------------------------------+
+__xlog_query_5
++-----------------------------------------------------+------------------------------+
+| c0                                                  | c1                           |
++-----------------------------------------------------+------------------------------+
+| claim_yd_69_7_remove_salt_before_rinsing_vessel     | salt_removed_before_vessel   |
+| claim_yd_69_7_remove_salt_before_rinsing_vessel     | meat                         |
+| claim_yd_69_7_remove_salt_before_rinsing_vessel     | after_salting                |
+| claim_yd_69_7_remove_salt_before_rinsing_vessel     | final_rinsing_process        |
+| claim_yd_69_7_remove_salt_before_rinsing_vessel     | salt_surface_pending         |
+| claim_yd_69_7_two_rinses_and_vessel_between         | two_final_rinses             |
+| claim_yd_69_7_two_rinses_and_vessel_between         | vessel_rinsed_between_rinses |
+| claim_yd_69_7_two_rinses_and_vessel_between         | meat                         |
+| claim_yd_69_7_two_rinses_and_vessel_between         | after_salting                |
+| claim_yd_69_7_two_rinses_and_vessel_between         | final_rinsing_process        |
+| claim_yd_69_7_rema_three_rinse_custom               | three_final_rinses           |
+| claim_yd_69_7_rema_three_rinse_custom               | meat                         |
+| claim_yd_69_7_rema_three_rinse_custom               | after_salting                |
+| claim_yd_69_7_rema_three_rinse_custom               | final_rinsing_process        |
+| claim_yd_69_7_rema_three_rinse_custom               | lechatchila                  |
+| claim_yd_69_7_rema_preclean_two_rinses_counts_three | salt_removed_before_vessel   |
+| claim_yd_69_7_rema_preclean_two_rinses_counts_three | two_final_rinses             |
+| claim_yd_69_7_rema_preclean_two_rinses_counts_three | meat                         |
+| claim_yd_69_7_rema_preclean_two_rinses_counts_three | after_salting                |
+| claim_yd_69_7_rema_preclean_two_rinses_counts_three | final_rinsing_process        |
+| claim_yd_69_7_rema_water_first_three_rinses         | three_final_rinses           |
+| claim_yd_69_7_rema_water_first_three_rinses         | water_placed_before_meat     |
+| claim_yd_69_7_rema_water_first_three_rinses         | meat                         |
+| claim_yd_69_7_rema_water_first_three_rinses         | after_salting                |
+| claim_yd_69_7_rema_water_first_three_rinses         | final_rinsing_process        |
+| claim_yd_69_7_rema_abundant_first_water             | abundant_first_rinse_water   |
+| claim_yd_69_7_rema_abundant_first_water             | meat                         |
+| claim_yd_69_7_rema_abundant_first_water             | after_salting                |
+| claim_yd_69_7_rema_abundant_first_water             | final_rinsing_process        |
+| claim_yd_69_7_rema_abundant_first_water             | brine_salt_potency           |
+| claim_yd_69_7_rema_fruit_juice_rinse_permitted      | fruit_juice_rinse_liquid     |
+| claim_yd_69_7_rema_fruit_juice_rinse_permitted      | meat                         |
+| claim_yd_69_7_rema_fruit_juice_rinse_permitted      | after_salting                |
+| claim_yd_69_7_rema_fruit_juice_rinse_permitted      | final_rinsing_process        |
++-----------------------------------------------------+------------------------------+
+
+[stderr]
+{"total_ms":1556,"strata":[{"stratum":0,"rules":108,"recursive":false,"iterations":1,"duration_ms":1480,"ops":[{"op":"union","calls":108,"duration_ms":1465},{"op":"project","calls":11,"duration_ms":0},{"op":"filter","calls":41,"duration_ms":1},{"op":"scan","calls":138,"duration_ms":9},{"op":"join","calls":30,"duration_ms":0}]},{"stratum":1,"rules":10,"recursive":false,"iterations":1,"duration_ms":75,"ops":[{"op":"scan","calls":20,"duration_ms":2},{"op":"union","calls":10,"duration_ms":0},{"op":"project","calls":10,"duration_ms":1},{"op":"diff","calls":5,"duration_ms":71},{"op":"join","calls":5,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":55}
+Symbols: 48 interned (3293 bytes)

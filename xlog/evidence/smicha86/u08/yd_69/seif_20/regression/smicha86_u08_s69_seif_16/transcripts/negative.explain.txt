@@ -1,0 +1,232 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_69/seif_16/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 23,
+    "cache_hits": 0,
+    "cache_misses": 23
+  },
+  "ast": {
+    "rules": 19,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 1
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 6
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:5a88cfbc664e8ace",
+      "head": "item(case_non_salting_perforated_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "5a88cfbc664e8ace",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:2fbcd7ee03611f08",
+      "head": "legal_category(case_non_salting_perforated_vessel, perforated_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "2fbcd7ee03611f08",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:b28de6978972eff1",
+      "head": "item(case_salting_without_drainage_surface)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "b28de6978972eff1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:8037da0b9eda11bc",
+      "head": "legal_category(case_salting_without_drainage_surface, salting_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "8037da0b9eda11bc",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:121b1e1c018190cb",
+      "head": "item(case_hot_food_clean_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "121b1e1c018190cb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:e1face03114ce0da",
+      "head": "legal_category(case_hot_food_clean_vessel, hot_food_use_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "e1face03114ce0da",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:69ed53d45fa16cee",
+      "head": "legal_category(case_hot_food_clean_vessel, clean_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "69ed53d45fa16cee",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:88cb3bc91c5d87c9",
+      "head": "item(case_dry_hot_regular_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "88cb3bc91c5d87c9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:9c64b1df47bcbfda",
+      "head": "legal_category(case_dry_hot_regular_vessel, dry_hot_food_used)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "9c64b1df47bcbfda",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:c283582f87a4d273",
+      "head": "legal_category(case_dry_hot_regular_vessel, perforated_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "c283582f87a4d273",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:e50277140ceaeb5f",
+      "head": "item(case_cold_food_washed_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "e50277140ceaeb5f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:d111083865d0fcf8",
+      "head": "legal_category(case_cold_food_washed_vessel, salted_in_nonperforated_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "d111083865d0fcf8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:7d0f49516c8beb41",
+      "head": "legal_category(case_cold_food_washed_vessel, cold_food_use_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "7d0f49516c8beb41",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:c8334139b1ae2e0b",
+      "head": "legal_category(case_cold_food_washed_vessel, vessel_washed)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "c8334139b1ae2e0b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:9c87b3d19824b946",
+      "head": "item(case_unsalted_unwashed_meat_placement)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "9c87b3d19824b946",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:d89072901382bf17",
+      "head": "legal_category(case_unsalted_unwashed_meat_placement, salted_in_nonperforated_vessel)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "d89072901382bf17",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:487febd1662c01e5",
+      "head": "legal_category(case_unsalted_unwashed_meat_placement, unsalted_unwashed_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "487febd1662c01e5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:7848eafcd8a2e1c0",
+      "head": "legal_category(case_unsalted_unwashed_meat_placement, placement_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "7848eafcd8a2e1c0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:3d5b2602bdc598a9",
+      "head": "forbidden_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "3d5b2602bdc598a9",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

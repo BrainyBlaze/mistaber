@@ -1,0 +1,44 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_20.
+
+item(case_brine_without_required_time).
+legal_category(case_brine_without_required_time, meat).
+legal_category(case_brine_without_required_time, unwashed_after_salting).
+legal_category(case_brine_without_required_time, nonperforated_vessel).
+legal_category(case_brine_without_required_time, post_salting_brine_filled_vessel).
+
+item(case_required_salting_without_brine).
+legal_category(case_required_salting_without_brine, meat).
+legal_category(case_required_salting_without_brine, salted_after_required_salting).
+legal_category(case_required_salting_without_brine, unwashed_after_salting).
+
+item(case_clean_dairy_vessel).
+legal_category(case_clean_dairy_vessel, meat).
+legal_category(case_clean_dairy_vessel, salted_after_required_salting).
+legal_category(case_clean_dairy_vessel, post_salting_brine).
+legal_category(case_clean_dairy_vessel, dairy_vessel).
+
+item(case_great_loss_without_mitzvah_need).
+legal_category(case_great_loss_without_mitzvah_need, meat).
+legal_category(case_great_loss_without_mitzvah_need, salted_after_required_salting).
+legal_category(case_great_loss_without_mitzvah_need, post_salting_brine).
+legal_category(case_great_loss_without_mitzvah_need, great_loss).
+
+item(case_roasting_left_in_salt_after_washing).
+legal_category(case_roasting_left_in_salt_after_washing, meat).
+legal_category(case_roasting_left_in_salt_after_washing, roasting_context).
+legal_category(case_roasting_left_in_salt_after_washing, left_in_salt).
+
+item(case_preservation_without_initial_perforated_salting).
+legal_category(case_preservation_without_initial_perforated_salting, meat).
+legal_category(case_preservation_without_initial_perforated_salting, preservation_salting).
+legal_category(case_preservation_without_initial_perforated_salting, washed_after_first_salting).
+legal_category(case_preservation_without_initial_perforated_salting, resalted_for_preservation).
+
+private pred forbidden_normative(symbol, symbol, symbol, symbol).
+
+forbidden_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- forbidden_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
