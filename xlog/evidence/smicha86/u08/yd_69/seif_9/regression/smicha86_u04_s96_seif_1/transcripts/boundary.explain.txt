@@ -1,0 +1,178 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u04/yd_96/seif_1/boundary.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 21,
+    "cache_hits": 0,
+    "cache_misses": 21
+  },
+  "ast": {
+    "rules": 13,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 11
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:376c0568f4eadc04",
+      "head": "item(case_radish_cut_meat_knife_tasted_no_meat_taste)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "376c0568f4eadc04",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:b4b762b8356a1f65",
+      "head": "food(case_radish_cut_meat_knife_tasted_no_meat_taste)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "b4b762b8356a1f65",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:18695c1b1a573148",
+      "head": "legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, sharp_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "18695c1b1a573148",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:2a86de0c400e673b",
+      "head": "legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, radish_or_beet)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "2a86de0c400e673b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:4579a2336325d356",
+      "head": "legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, cut_with_meat_knife)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "4579a2336325d356",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:689810d9f10f8913",
+      "head": "legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, ben_yomo_knife)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "689810d9f10f8913",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:17cee6c5593c2a20",
+      "head": "legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, tasted_no_meat_taste)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "17cee6c5593c2a20",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:d2f8553544f67696",
+      "head": "legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, rinsed)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "d2f8553544f67696",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:d6a03340b4722b49",
+      "head": "legal_category(case_radish_cut_meat_knife_tasted_no_meat_taste, dairy_eating_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "d6a03340b4722b49",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:65d1b105760215ea",
+      "head": "expected_normative(mechaber, case_radish_cut_meat_knife_tasted_no_meat_taste, permitted_with_dairy_after_no_meat_taste_and_rinsing, claim_yd_96_1_no_meat_taste_after_tasting_permits_with_rinsing)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "65d1b105760215ea",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

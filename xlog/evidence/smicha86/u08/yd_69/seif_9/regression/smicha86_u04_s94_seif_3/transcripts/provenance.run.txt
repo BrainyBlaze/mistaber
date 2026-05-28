@@ -1,0 +1,31 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_94/seif_3/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------+
+| c0                                                     | c2                                                                                                                        |
++--------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_94_3_sixty_permits_pot_and_food               | If there is sixty to nullify the spoon, the pot and the cooked food are permitted.                                        |
+| claim_yd_94_3_spoon_forbidden_for_meat_or_milk         | The spoon is prohibited for both meat and milk because it has absorbed meat and milk.                                     |
+| claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact | If the spoon is inserted again into meat or milk while it is ben-yomo, it forbids the food even after the fact.           |
+| claim_yd_94_3_without_sixty_all_forbidden_in_benefit   | If there is not sixty, everything is forbidden in benefit.                                                                |
+| claim_yd_94_3_without_sixty_pot_forbidden_in_benefit   | In the no-sixty case, even the pot is forbidden in benefit.                                                               |
+| claim_yd_94_3_fruit_or_cold_permitted_in_pot           | It is permitted to place fruits or cold foods into the pot because one does not benefit from the body of the prohibition. |
++--------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++-----------------------------------------------------+--------------------------------------------------------+
+| c0                                                  | c1                                                     |
++-----------------------------------------------------+--------------------------------------------------------+
+| rule_yd_94_3_pot_permitted_with_sixty               | claim_yd_94_3_sixty_permits_pot_and_food               |
+| rule_yd_94_3_food_permitted_with_sixty              | claim_yd_94_3_sixty_permits_pot_and_food               |
+| rule_yd_94_3_spoon_forbidden_for_meat_or_milk       | claim_yd_94_3_spoon_forbidden_for_meat_or_milk         |
+| rule_yd_94_3_ben_yomo_reused_spoon_forbids          | claim_yd_94_3_reused_ben_yomo_spoon_forbids_after_fact |
+| rule_yd_94_3_all_forbidden_in_benefit_without_sixty | claim_yd_94_3_without_sixty_all_forbidden_in_benefit   |
+| rule_yd_94_3_pot_forbidden_in_benefit_without_sixty | claim_yd_94_3_without_sixty_pot_forbidden_in_benefit   |
+| rule_yd_94_3_fruit_or_cold_permitted_in_pot         | claim_yd_94_3_fruit_or_cold_permitted_in_pot           |
++-----------------------------------------------------+--------------------------------------------------------+
+
+[stderr]
+{"total_ms":1212,"strata":[{"stratum":0,"rules":60,"recursive":false,"iterations":1,"duration_ms":1141,"ops":[{"op":"project","calls":9,"duration_ms":0},{"op":"join","calls":8,"duration_ms":0},{"op":"filter","calls":17,"duration_ms":1},{"op":"scan","calls":68,"duration_ms":13},{"op":"union","calls":60,"duration_ms":1122}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":71,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":69},{"op":"scan","calls":16,"duration_ms":1},{"op":"project","calls":8,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":13}
+Symbols: 38 interned (2722 bytes)

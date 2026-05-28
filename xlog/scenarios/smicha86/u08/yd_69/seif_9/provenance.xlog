@@ -1,0 +1,108 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_9.
+
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred actual_condition(symbol, symbol).
+private pred missing_condition(symbol, symbol).
+
+expected_claim(claim_yd_69_9_no_final_rinse_requires_sixty).
+expected_claim(claim_yd_69_9_rema_whole_pot_joins_sixty).
+expected_claim(claim_yd_69_9_rema_equal_pot_content_permits).
+expected_claim(claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini).
+expected_claim(claim_yd_69_9_rema_dried_meat_permitted_bedieved).
+expected_claim(claim_yd_69_9_rema_lechatchila_hot_water_caution).
+expected_claim(claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved).
+expected_claim(claim_yd_69_9_rema_used_salt_not_reused).
+expected_claim(claim_yd_69_9_rema_used_salt_not_eaten).
+
+expected_support(rule_yd_69_9_no_final_rinse_requires_sixty, claim_yd_69_9_no_final_rinse_requires_sixty).
+expected_support(rule_yd_69_9_rema_whole_pot_joins_sixty, claim_yd_69_9_rema_whole_pot_joins_sixty).
+expected_support(rule_yd_69_9_rema_equal_pot_content_permits, claim_yd_69_9_rema_equal_pot_content_permits).
+expected_support(rule_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini, claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini).
+expected_support(rule_yd_69_9_rema_dried_meat_permitted_bedieved, claim_yd_69_9_rema_dried_meat_permitted_bedieved).
+expected_support(rule_yd_69_9_rema_lechatchila_hot_water_caution, claim_yd_69_9_rema_lechatchila_hot_water_caution).
+expected_support(rule_yd_69_9_rema_one_final_rinse_sufficient_bedieved, claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved).
+expected_support(rule_yd_69_9_rema_used_salt_not_reused, claim_yd_69_9_rema_used_salt_not_reused).
+expected_support(rule_yd_69_9_rema_used_salt_not_eaten, claim_yd_69_9_rema_used_salt_not_eaten).
+
+expected_exception(claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved, claim_yd_69_9_no_final_rinse_requires_sixty).
+expected_exception(claim_yd_69_9_rema_dried_meat_permitted_bedieved, claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini).
+expected_conflict(claim_yd_69_9_rema_dried_meat_permitted_bedieved, claim_yd_69_9_rema_lechatchila_hot_water_caution, bedieved_permission_vs_lechatchila_caution).
+
+expected_condition(claim_yd_69_9_no_final_rinse_requires_sixty, cooked_without_final_rinse).
+expected_condition(claim_yd_69_9_no_final_rinse_requires_sixty, surface_salt_present).
+expected_condition(claim_yd_69_9_rema_whole_pot_joins_sixty, whole_pot_contents).
+expected_condition(claim_yd_69_9_rema_equal_pot_content_permits, pot_contents_equal_unwashed_piece).
+expected_condition(claim_yd_69_9_rema_equal_pot_content_permits, has_sixty_against_surface_salt).
+expected_condition(claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini, lacks_sixty_against_surface_salt).
+expected_condition(claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini, kli_sheini).
+expected_condition(claim_yd_69_9_rema_no_sixty_forbidden_even_kli_sheini, salt_and_tzir_present).
+expected_condition(claim_yd_69_9_rema_dried_meat_permitted_bedieved, dried_meat).
+expected_condition(claim_yd_69_9_rema_dried_meat_permitted_bedieved, kli_rishon).
+expected_condition(claim_yd_69_9_rema_dried_meat_permitted_bedieved, bedieved).
+expected_condition(claim_yd_69_9_rema_lechatchila_hot_water_caution, hot_water_yad_soledet).
+expected_condition(claim_yd_69_9_rema_lechatchila_hot_water_caution, lechatchila).
+expected_condition(claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved, washed_once_after_salting).
+expected_condition(claim_yd_69_9_rema_one_final_rinse_sufficient_bedieved, bedieved).
+expected_condition(claim_yd_69_9_rema_used_salt_not_reused, used_salting_salt).
+expected_condition(claim_yd_69_9_rema_used_salt_not_reused, reuse_for_salting).
+expected_condition(claim_yd_69_9_rema_used_salt_not_eaten, eating_salt).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_69_9, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+actual_condition(Claim, Condition) :-
+  condition(Claim, Condition).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not actual_condition(Claim, Condition).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_exception(ClaimA, ClaimB).
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- missing_condition(Claim, Condition).
+
+?- source_ref(ref_yd_69_9, Display).
+?- source_claim(Claim, ref_yd_69_9, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).
+?- condition(Claim, Condition).

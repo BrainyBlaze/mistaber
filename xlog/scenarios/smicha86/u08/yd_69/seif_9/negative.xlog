@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_9.
+
+item(case_non_meat_salted_cooked).
+legal_category(case_non_meat_salted_cooked, fish).
+legal_category(case_non_meat_salted_cooked, after_salting).
+legal_category(case_non_meat_salted_cooked, cooked_without_final_rinse).
+legal_category(case_non_meat_salted_cooked, surface_salt_present).
+
+item(case_kli_sheini_without_tzir).
+legal_category(case_kli_sheini_without_tzir, meat).
+legal_category(case_kli_sheini_without_tzir, after_salting).
+legal_category(case_kli_sheini_without_tzir, cooked_without_final_rinse).
+legal_category(case_kli_sheini_without_tzir, lacks_sixty_against_surface_salt).
+legal_category(case_kli_sheini_without_tzir, kli_sheini).
+
+item(case_dried_without_bedieved).
+legal_category(case_dried_without_bedieved, meat).
+legal_category(case_dried_without_bedieved, after_salting).
+legal_category(case_dried_without_bedieved, cooked_without_final_rinse).
+legal_category(case_dried_without_bedieved, dried_meat).
+legal_category(case_dried_without_bedieved, kli_rishon).
+
+item(case_one_rinse_without_bedieved).
+legal_category(case_one_rinse_without_bedieved, meat).
+legal_category(case_one_rinse_without_bedieved, after_salting).
+legal_category(case_one_rinse_without_bedieved, washed_once_after_salting).
+legal_category(case_one_rinse_without_bedieved, cooked_after_one_final_rinse).
+
+item(case_fresh_salt_reuse).
+legal_category(case_fresh_salt_reuse, fresh_salt).
+legal_category(case_fresh_salt_reuse, reuse_for_salting).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

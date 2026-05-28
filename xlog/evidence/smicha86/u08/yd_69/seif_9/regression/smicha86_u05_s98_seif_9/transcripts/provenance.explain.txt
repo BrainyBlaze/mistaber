@@ -1,0 +1,195 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u05/yd_98/seif_9/provenance.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 29,
+    "cache_hits": 0,
+    "cache_misses": 29
+  },
+  "ast": {
+    "rules": 14,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 16
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:fd50740a14d18ec2",
+      "head": "expected_claim(claim_yd_98_9_single_pot_two_issurim_mutually_nullify)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "fd50740a14d18ec2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:d4669201619dcb7e",
+      "head": "expected_claim(claim_yd_98_9_single_pot_mutual_nullification_permits)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "d4669201619dcb7e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:e386709504365437",
+      "head": "expected_claim(claim_yd_98_9_accidental_cross_pot_mixture_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "e386709504365437",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:ee00b6bb623bef22",
+      "head": "expected_claim(claim_yd_98_9_rema_meat_cheese_mutual_nullification)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "ee00b6bb623bef22",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:877af20a29dfb90f",
+      "head": "actual_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "877af20a29dfb90f",
+      "support_relation_ids": ["source_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:501319082174c573",
+      "head": "missing_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "501319082174c573",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:4f6e3cf4b82ca288",
+      "head": "unexpected_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "4f6e3cf4b82ca288",
+      "support_relation_ids": ["actual_claim", "expected_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:b046746af04053c5",
+      "head": "expected_support(rule_yd_98_9_single_pot_each_issur_nullifies_fellow, claim_yd_98_9_single_pot_two_issurim_mutually_nullify)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "b046746af04053c5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:7797c2a5b9a117f8",
+      "head": "expected_support(rule_yd_98_9_single_pot_mutual_nullification_permits, claim_yd_98_9_single_pot_mutual_nullification_permits)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "7797c2a5b9a117f8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:598a955959fc5ee6",
+      "head": "expected_support(rule_yd_98_9_accidental_cross_pot_mixture_permitted, claim_yd_98_9_accidental_cross_pot_mixture_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "598a955959fc5ee6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:7ad20133faa461b4",
+      "head": "expected_support(rule_yd_98_9_rema_meat_cheese_mutual_nullification, claim_yd_98_9_rema_meat_cheese_mutual_nullification)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "7ad20133faa461b4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:c5aae15398d1fdd1",
+      "head": "actual_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "c5aae15398d1fdd1",
+      "support_relation_ids": ["supports_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:763a75bfaaf0df2e",
+      "head": "missing_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "763a75bfaaf0df2e",
+      "support_relation_ids": ["actual_support", "expected_support"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:6c6a74236ade7bb1",
+      "head": "unexpected_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "6c6a74236ade7bb1",
+      "support_relation_ids": ["actual_support", "expected_support"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:source_claim(Claim, ref_yd_98_9, Text)",
+      "query": "source_claim(Claim, ref_yd_98_9, Text)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

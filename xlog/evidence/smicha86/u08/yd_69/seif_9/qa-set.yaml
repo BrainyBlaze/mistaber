@@ -1,0 +1,23 @@
+slice_id: smicha86_u08_s69_seif_9
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_9/positive.xlog
+    purpose: "Post-salting cooked meat and used-salt cases produce sixty-requirement, pot-measurement, permission, prohibition, hot-water caution, one-rinse, and used-salt outcomes."
+    expected_rows: 9
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_9/negative.xlog
+    purpose: "Cases missing meat, no-final-rinse, salt/tzir, bedieved, or used-salt categories do not trigger the slice."
+    expected_rows: 0
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_9/boundary.xlog
+    purpose: "Separates no-sixty kli-sheini prohibition, dried-meat bedieved permission, and one-rinse bedieved permission."
+    expected_rows: 3
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_9/conflict.xlog
+    purpose: "Records final-rinse and dried-meat exceptions plus the bedieved-permission versus lechatchila-caution review boundary."
+    expected_rows: review_only
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_69/seif_9/provenance.xlog
+    purpose: "Source reference, claims, supports, conditions, exceptions, and conflict boundary are queryable."
+    expected_rows: review_only
