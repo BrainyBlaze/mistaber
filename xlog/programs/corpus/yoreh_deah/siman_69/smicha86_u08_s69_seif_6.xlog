@@ -1,0 +1,86 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_69_6, "Shulchan Arukh, Yoreh De'ah 69:6").
+
+source_claim(claim_yd_69_6_minimum_mil_duration, ref_yd_69_6, "Salting time must not be less than the time to walk a mil, about one third of an hour.").
+source_claim(claim_yd_69_6_rema_mil_reliable_bedieved_or_need, ref_yd_69_6, "Rema allows relying on the mil-duration floor after the fact, or initially for guests or Shabbat.").
+source_claim(claim_yd_69_6_rema_custom_one_hour_no_change, ref_yd_69_6, "Rema records the ordinary custom to salt for one hour, which should not be changed absent the exception conditions.").
+
+supports_claim(rule_yd_69_6_minimum_mil_duration, claim_yd_69_6_minimum_mil_duration).
+supports_claim(rule_yd_69_6_rema_bedieved_mil_reliance, claim_yd_69_6_rema_mil_reliable_bedieved_or_need).
+supports_claim(rule_yd_69_6_rema_guests_shabbat_mil_reliance, claim_yd_69_6_rema_mil_reliable_bedieved_or_need).
+supports_claim(rule_yd_69_6_rema_one_hour_custom, claim_yd_69_6_rema_custom_one_hour_no_change).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_69_6_minimum_mil_duration).
+holds_in(rema, rema, claim_yd_69_6_rema_mil_reliable_bedieved_or_need).
+holds_in(rema, rema, claim_yd_69_6_rema_custom_one_hour_no_change).
+
+condition(claim_yd_69_6_minimum_mil_duration, meat).
+condition(claim_yd_69_6_minimum_mil_duration, salting_meat).
+condition(claim_yd_69_6_minimum_mil_duration, salting_duration_mil).
+condition(claim_yd_69_6_minimum_mil_duration, about_third_hour).
+condition(claim_yd_69_6_rema_mil_reliable_bedieved_or_need, meat).
+condition(claim_yd_69_6_rema_mil_reliable_bedieved_or_need, salting_meat).
+condition(claim_yd_69_6_rema_mil_reliable_bedieved_or_need, salting_duration_mil).
+condition(claim_yd_69_6_rema_mil_reliable_bedieved_or_need, bedieved).
+condition(claim_yd_69_6_rema_mil_reliable_bedieved_or_need, guests_or_shabbat_need).
+condition(claim_yd_69_6_rema_mil_reliable_bedieved_or_need, lechatchila).
+condition(claim_yd_69_6_rema_custom_one_hour_no_change, meat).
+condition(claim_yd_69_6_rema_custom_one_hour_no_change, salting_meat).
+condition(claim_yd_69_6_rema_custom_one_hour_no_change, no_special_need).
+condition(claim_yd_69_6_rema_custom_one_hour_no_change, one_hour_salting_custom).
+
+exception_to(claim_yd_69_6_rema_mil_reliable_bedieved_or_need, claim_yd_69_6_rema_custom_one_hour_no_change).
+conflict(claim_yd_69_6_rema_custom_one_hour_no_change, claim_yd_69_6_rema_mil_reliable_bedieved_or_need, mil_duration_exception_to_one_hour_custom_boundary).
+
+normative_outcome(mechaber, Case, salting_duration_not_less_than_mil_required, claim_yd_69_6_minimum_mil_duration) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat).
+
+normative_outcome(rema, Case, mil_salting_reliable_bedieved, claim_yd_69_6_rema_mil_reliable_bedieved_or_need) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, salting_duration_mil),
+  legal_category(Case, bedieved).
+
+normative_outcome(rema, Case, mil_salting_reliable_for_guests_or_shabbat, claim_yd_69_6_rema_mil_reliable_bedieved_or_need) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, salting_duration_mil),
+  legal_category(Case, guests_or_shabbat_need).
+
+normative_outcome(rema, Case, one_hour_salting_custom_required, claim_yd_69_6_rema_custom_one_hour_no_change) :-
+  legal_category(Case, meat),
+  legal_category(Case, salting_meat),
+  legal_category(Case, no_special_need).

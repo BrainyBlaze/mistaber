@@ -1,0 +1,59 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_3/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++----------------------------------+
+| c1                               |
++----------------------------------+
+| Shulchan Arukh, Yoreh De'ah 69:3 |
++----------------------------------+
+__xlog_query_1
++------------------------------------------------------+------------------------------------------------------------------------------+
+| c0                                                   | c2                                                                           |
++------------------------------------------------------+------------------------------------------------------------------------------+
+| claim_yd_69_3_fine_flour_salt_not_used               | Do not salt meat with salt as fine as flour in the ordinary salting context. |
+| claim_yd_69_3_overly_coarse_falling_salt_not_used    | Do not salt meat with overly coarse salt that falls off the meat.            |
+| claim_yd_69_3_rema_fine_salt_permitted_when_no_other | Rema permits flour-fine salt when no other salt is available.                |
++------------------------------------------------------+------------------------------------------------------------------------------+
+__xlog_query_2
++-----------------------------------------------------+------------------------------------------------------+
+| c0                                                  | c1                                                   |
++-----------------------------------------------------+------------------------------------------------------+
+| rule_yd_69_3_fine_flour_salt_not_used               | claim_yd_69_3_fine_flour_salt_not_used               |
+| rule_yd_69_3_overly_coarse_falling_salt_not_used    | claim_yd_69_3_overly_coarse_falling_salt_not_used    |
+| rule_yd_69_3_rema_fine_salt_permitted_when_no_other | claim_yd_69_3_rema_fine_salt_permitted_when_no_other |
++-----------------------------------------------------+------------------------------------------------------+
+__xlog_query_3
++------------------------------------------------------+----------------------------------------+
+| c0                                                   | c1                                     |
++------------------------------------------------------+----------------------------------------+
+| claim_yd_69_3_rema_fine_salt_permitted_when_no_other | claim_yd_69_3_fine_flour_salt_not_used |
++------------------------------------------------------+----------------------------------------+
+__xlog_query_4
++----------------------------------------+------------------------------------------------------+---------------------------------------+
+| c0                                     | c1                                                   | c2                                    |
++----------------------------------------+------------------------------------------------------+---------------------------------------+
+| claim_yd_69_3_fine_flour_salt_not_used | claim_yd_69_3_rema_fine_salt_permitted_when_no_other | fine_salt_no_other_exception_boundary |
++----------------------------------------+------------------------------------------------------+---------------------------------------+
+__xlog_query_5
++------------------------------------------------------+-------------------------+
+| c0                                                   | c1                      |
++------------------------------------------------------+-------------------------+
+| claim_yd_69_3_fine_flour_salt_not_used               | salt_fine_as_flour      |
+| claim_yd_69_3_fine_flour_salt_not_used               | other_salt_available    |
+| claim_yd_69_3_fine_flour_salt_not_used               | meat                    |
+| claim_yd_69_3_fine_flour_salt_not_used               | salting_meat            |
+| claim_yd_69_3_overly_coarse_falling_salt_not_used    | salt_overly_coarse      |
+| claim_yd_69_3_overly_coarse_falling_salt_not_used    | falls_off_meat          |
+| claim_yd_69_3_overly_coarse_falling_salt_not_used    | meat                    |
+| claim_yd_69_3_overly_coarse_falling_salt_not_used    | salting_meat            |
+| claim_yd_69_3_rema_fine_salt_permitted_when_no_other | salt_fine_as_flour      |
+| claim_yd_69_3_rema_fine_salt_permitted_when_no_other | no_other_salt_available |
+| claim_yd_69_3_rema_fine_salt_permitted_when_no_other | meat                    |
+| claim_yd_69_3_rema_fine_salt_permitted_when_no_other | salting_meat            |
++------------------------------------------------------+-------------------------+
+
+[stderr]
+{"total_ms":927,"strata":[{"stratum":0,"rules":55,"recursive":false,"iterations":1,"duration_ms":866,"ops":[{"op":"union","calls":55,"duration_ms":857},{"op":"scan","calls":64,"duration_ms":6},{"op":"join","calls":9,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0},{"op":"filter","calls":15,"duration_ms":1}]},{"stratum":1,"rules":10,"recursive":false,"iterations":1,"duration_ms":60,"ops":[{"op":"scan","calls":20,"duration_ms":1},{"op":"join","calls":5,"duration_ms":0},{"op":"union","calls":10,"duration_ms":0},{"op":"diff","calls":5,"duration_ms":56},{"op":"project","calls":10,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":24}
+Symbols: 24 interned (1470 bytes)

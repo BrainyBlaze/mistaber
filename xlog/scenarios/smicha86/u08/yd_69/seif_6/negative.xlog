@@ -1,0 +1,22 @@
+use corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_6.
+
+item(case_non_meat_mil_bedieved).
+legal_category(case_non_meat_mil_bedieved, fish).
+legal_category(case_non_meat_mil_bedieved, salting_meat).
+legal_category(case_non_meat_mil_bedieved, salting_duration_mil).
+legal_category(case_non_meat_mil_bedieved, bedieved).
+
+item(case_meat_not_salting_process).
+legal_category(case_meat_not_salting_process, meat).
+legal_category(case_meat_not_salting_process, not_salting_process).
+legal_category(case_meat_not_salting_process, salting_duration_mil).
+legal_category(case_meat_not_salting_process, bedieved).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

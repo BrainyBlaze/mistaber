@@ -1,0 +1,394 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u07/yd_107/seif_2/boundary.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 45,
+    "cache_hits": 0,
+    "cache_misses": 45
+  },
+  "ast": {
+    "rules": 37,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:d6e159740cbe0221",
+      "head": "item(case_repugnant_item_in_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "d6e159740cbe0221",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:b21e2f8a6d064f14",
+      "head": "legal_category(case_repugnant_item_in_food, repugnant_item)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "b21e2f8a6d064f14",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:e032e9b15feb98ef",
+      "head": "legal_category(case_repugnant_item_in_food, found_in_cooked_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "e032e9b15feb98ef",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:a1cb31d6d406bf82",
+      "head": "legal_category(case_repugnant_item_in_food, item_removed)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "a1cb31d6d406bf82",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:9f108098f3e8ca12",
+      "head": "legal_category(case_repugnant_item_in_food, pagum_emission)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "9f108098f3e8ca12",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:e1031c4e8ee6ddf6",
+      "head": "item(case_rema_repugnant_custom)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "e1031c4e8ee6ddf6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:6629eb4342218fb1",
+      "head": "legal_category(case_rema_repugnant_custom, repugnant_item)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "6629eb4342218fb1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:cb2f7f16eef7159a",
+      "head": "legal_category(case_rema_repugnant_custom, found_in_cooked_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "cb2f7f16eef7159a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:49a8fe2ac92a4b17",
+      "head": "legal_category(case_rema_repugnant_custom, item_removed)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "49a8fe2ac92a4b17",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:43b9f41a5fd10994",
+      "head": "legal_category(case_rema_repugnant_custom, accepted_lenient_custom)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "43b9f41a5fd10994",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:0e1060b433f53867",
+      "head": "item(case_spoon_removed_non_pagum_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "0e1060b433f53867",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:695b348c945efd30",
+      "head": "legal_category(case_spoon_removed_non_pagum_forbidden, non_pagum_forbidden_item)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "695b348c945efd30",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:b130151bffa36dd7",
+      "head": "legal_category(case_spoon_removed_non_pagum_forbidden, removed_with_spoon)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "b130151bffa36dd7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:51ec02d3e7718839",
+      "head": "legal_category(case_spoon_removed_non_pagum_forbidden, pot_contains_permitted_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "51ec02d3e7718839",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:bee334a8905cae63",
+      "head": "legal_category(case_spoon_removed_non_pagum_forbidden, spoon_not_returned_to_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "bee334a8905cae63",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:780aebf19aafb554",
+      "head": "item(case_spoon_returned_forbidden_item_only)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "780aebf19aafb554",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:5c20e58670ae9e65",
+      "head": "legal_category(case_spoon_returned_forbidden_item_only, non_pagum_forbidden_item)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "5c20e58670ae9e65",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:f1dc46309abe0a42",
+      "head": "legal_category(case_spoon_returned_forbidden_item_only, removed_with_spoon)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "f1dc46309abe0a42",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:296d48a7ed9444c6",
+      "head": "legal_category(case_spoon_returned_forbidden_item_only, spoon_returned_to_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "296d48a7ed9444c6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:992a14250f9bf562",
+      "head": "legal_category(case_spoon_returned_forbidden_item_only, pot_contains_permitted_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "992a14250f9bf562",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:638f5677a60a50aa",
+      "head": "legal_category(case_spoon_returned_forbidden_item_only, forbidden_item_in_spoon)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "638f5677a60a50aa",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:4c0d1ab516c554d5",
+      "head": "legal_category(case_spoon_returned_forbidden_item_only, spoon_contains_only_forbidden_item)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "4c0d1ab516c554d5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:672edbc54b26a8d3",
+      "head": "item(case_spoon_returned_with_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "672edbc54b26a8d3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:4b12290d261c56ea",
+      "head": "legal_category(case_spoon_returned_with_food, non_pagum_forbidden_item)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "4b12290d261c56ea",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:d6d06c40b6008c19",
+      "head": "legal_category(case_spoon_returned_with_food, removed_with_spoon)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "d6d06c40b6008c19",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:728d5cb6c6b3371b",
+      "head": "legal_category(case_spoon_returned_with_food, spoon_returned_to_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "728d5cb6c6b3371b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:d9b6b878a766da5b",
+      "head": "legal_category(case_spoon_returned_with_food, pot_contains_permitted_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "d9b6b878a766da5b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:dfee8a62e5ed2af3",
+      "head": "legal_category(case_spoon_returned_with_food, forbidden_item_in_spoon)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "dfee8a62e5ed2af3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:642387186c48afba",
+      "head": "legal_category(case_spoon_returned_with_food, permitted_food_in_spoon_with_forbidden_item)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "642387186c48afba",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:29:956ce54e5e650ccd",
+      "head": "expected_normative(mechaber, case_repugnant_item_in_food, food_permitted_after_repugnant_item_removed, claim_yd_107_2_repugnant_item_removed_food_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:29",
+      "generation_trace_hash": "956ce54e5e650ccd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:30:4c6ce5f2e61764cf",
+      "head": "expected_normative(rema, case_rema_repugnant_custom, accepted_custom_permits_repugnant_item, claim_yd_107_2_rema_lenient_custom_primary_for_repugnant_item)",
+      "source_kind": "source",
+      "source_span": "rule_index:30",
+      "generation_trace_hash": "4c6ce5f2e61764cf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:31:aa97ad13438c700e",
+      "head": "expected_normative(rema, case_spoon_removed_non_pagum_forbidden, do_not_return_spoon_to_pot, claim_yd_107_2_do_not_return_spoon_after_non_pagum_forbidden_item)",
+      "source_kind": "source",
+      "source_span": "rule_index:31",
+      "generation_trace_hash": "aa97ad13438c700e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:32:9ddfa846e5d718e3",
+      "head": "expected_normative(rema, case_spoon_returned_forbidden_item_only, pot_requires_sixty_against_forbidden_item_not_whole_spoon, claim_yd_107_2_returned_spoon_requires_sixty_against_forbidden_item_not_spoon)",
+      "source_kind": "source",
+      "source_span": "rule_index:32",
+      "generation_trace_hash": "9ddfa846e5d718e3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:33:2c1b7e740395db03",
+      "head": "expected_normative(rema, case_spoon_returned_with_food, pot_requires_sixty_against_forbidden_item_and_spoon_food, claim_yd_107_2_spoon_food_with_forbidden_item_requires_sixty_against_both)",
+      "source_kind": "source",
+      "source_span": "rule_index:33",
+      "generation_trace_hash": "2c1b7e740395db03",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:34:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:34",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:35:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:35",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:36:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:36",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]
