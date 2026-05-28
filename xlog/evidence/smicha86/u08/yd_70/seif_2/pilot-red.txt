@@ -1,0 +1,15 @@
+Command:
+xlog run xlog/scenarios/smicha86/u08/yd_70/seif_2/positive.xlog --module-path xlog/programs --stats --stats-format json
+
+Observed exit:
+1
+
+Expected red-pilot reason:
+The real XLOG scenario imports the new YD 70:2 module before the production module exists.
+
+Observed output:
+Error: Execution("Module resolution failed: error[E0400]: module not found: `corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_2`
+  = note: searched in:
+          - xlog/scenarios/smicha86/u08/yd_70/seif_2/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_2.xlog
+          - xlog/programs/corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_2.xlog
+  = help: check the module path spelling or add to --module-path")

@@ -1,0 +1,10 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_2.
+
+private pred any_conflict(symbol, symbol, symbol).
+
+any_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+:- any_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).

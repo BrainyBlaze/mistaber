@@ -1,0 +1,89 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_2.
+
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+private pred missing_condition(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_claim(claim_yd_70_2_prior_scope_both_salted).
+expected_claim(claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted).
+expected_claim(claim_yd_70_2_fish_salted_poultry_unsalted_permitted).
+expected_claim(claim_yd_70_2_rema_fish_above_poultry_permitted).
+expected_claim(claim_yd_70_2_rema_after_poultry_salting_time_permitted).
+expected_claim(claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted).
+expected_claim(claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope).
+expected_claim(claim_yd_70_2_rema_never_salted_fish_permitted).
+
+expected_support(rule_yd_70_2_prior_scope_both_salted, claim_yd_70_2_prior_scope_both_salted).
+expected_support(rule_yd_70_2_prior_scope_poultry_salted_fish_unsalted, claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted).
+expected_support(rule_yd_70_2_fish_salted_poultry_unsalted_permitted, claim_yd_70_2_fish_salted_poultry_unsalted_permitted).
+expected_support(rule_yd_70_2_rema_fish_above_poultry_permitted, claim_yd_70_2_rema_fish_above_poultry_permitted).
+expected_support(rule_yd_70_2_rema_after_poultry_salting_time_permitted, claim_yd_70_2_rema_after_poultry_salting_time_permitted).
+expected_support(rule_yd_70_2_rema_fish_in_meat_salted_vessel_permitted, claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted).
+expected_support(rule_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope, claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope).
+expected_support(rule_yd_70_2_rema_never_salted_fish_permitted, claim_yd_70_2_rema_never_salted_fish_permitted).
+
+expected_holds(mechaber, mechaber, claim_yd_70_2_prior_scope_both_salted).
+expected_holds(mechaber, mechaber, claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted).
+expected_holds(mechaber, mechaber, claim_yd_70_2_fish_salted_poultry_unsalted_permitted).
+expected_holds(rema, rema, claim_yd_70_2_rema_fish_above_poultry_permitted).
+expected_holds(rema, rema, claim_yd_70_2_rema_after_poultry_salting_time_permitted).
+expected_holds(rema, rema, claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted).
+expected_holds(rema, rema, claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope).
+expected_holds(rema, rema, claim_yd_70_2_rema_never_salted_fish_permitted).
+
+expected_condition(claim_yd_70_2_prior_scope_both_salted, salted_together).
+expected_condition(claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted, poultry_salted).
+expected_condition(claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted, fish_unsalted).
+expected_condition(claim_yd_70_2_fish_salted_poultry_unsalted_permitted, fish_salted).
+expected_condition(claim_yd_70_2_fish_salted_poultry_unsalted_permitted, poultry_unsalted).
+expected_condition(claim_yd_70_2_rema_fish_above_poultry_permitted, fish_above_poultry).
+expected_condition(claim_yd_70_2_rema_after_poultry_salting_time_permitted, poultry_completed_required_salting_time).
+expected_condition(claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted, vessel_used_for_salting_meat).
+expected_condition(claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope, fish_already_expelled_blood).
+expected_condition(claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope, fish_washed).
+expected_condition(claim_yd_70_2_rema_never_salted_fish_permitted, fish_never_salted).
+expected_condition(claim_yd_70_2_rema_never_salted_fish_permitted, fish_not_yet_expelled_own_blood).
+
+expected_exception(claim_yd_70_2_fish_salted_poultry_unsalted_permitted, claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted).
+expected_exception(claim_yd_70_2_rema_fish_above_poultry_permitted, claim_yd_70_2_prior_scope_both_salted).
+expected_exception(claim_yd_70_2_rema_never_salted_fish_permitted, claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_70_2, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not holds_in(World, Authority, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not condition(Claim, Condition).
+
+missing_exception(Claim, PriorClaim) :-
+  expected_exception(Claim, PriorClaim),
+  not exception_to(Claim, PriorClaim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+:- missing_condition(Claim, Condition).
+:- missing_exception(Claim, PriorClaim).
+
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- exception_to(Claim, PriorClaim).

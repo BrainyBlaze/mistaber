@@ -1,0 +1,81 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_2.
+
+item(case_both_salted_together).
+legal_category(case_both_salted_together, fowl_meat).
+legal_category(case_both_salted_together, fish_meat).
+legal_category(case_both_salted_together, salted_together).
+
+item(case_poultry_salted_fish_unsalted).
+legal_category(case_poultry_salted_fish_unsalted, fowl_meat).
+legal_category(case_poultry_salted_fish_unsalted, fish_meat).
+legal_category(case_poultry_salted_fish_unsalted, poultry_salted).
+legal_category(case_poultry_salted_fish_unsalted, fish_unsalted).
+
+item(case_fish_salted_poultry_unsalted_adjacent).
+legal_category(case_fish_salted_poultry_unsalted_adjacent, fowl_meat).
+legal_category(case_fish_salted_poultry_unsalted_adjacent, fish_meat).
+legal_category(case_fish_salted_poultry_unsalted_adjacent, fish_salted).
+legal_category(case_fish_salted_poultry_unsalted_adjacent, poultry_unsalted).
+legal_category(case_fish_salted_poultry_unsalted_adjacent, placed_adjacent).
+
+item(case_fish_salted_poultry_unsalted_stacked).
+legal_category(case_fish_salted_poultry_unsalted_stacked, fowl_meat).
+legal_category(case_fish_salted_poultry_unsalted_stacked, fish_meat).
+legal_category(case_fish_salted_poultry_unsalted_stacked, fish_salted).
+legal_category(case_fish_salted_poultry_unsalted_stacked, poultry_unsalted).
+legal_category(case_fish_salted_poultry_unsalted_stacked, placed_on_top).
+
+item(case_fish_above_poultry_both_salted).
+legal_category(case_fish_above_poultry_both_salted, fowl_meat).
+legal_category(case_fish_above_poultry_both_salted, fish_meat).
+legal_category(case_fish_above_poultry_both_salted, salted_together).
+legal_category(case_fish_above_poultry_both_salted, fish_above_poultry).
+
+item(case_after_required_salting_time).
+legal_category(case_after_required_salting_time, fowl_meat).
+legal_category(case_after_required_salting_time, fish_meat).
+legal_category(case_after_required_salting_time, both_salty).
+legal_category(case_after_required_salting_time, placed_adjacent).
+legal_category(case_after_required_salting_time, poultry_completed_required_salting_time).
+
+item(case_fish_salted_in_meat_salted_vessel).
+legal_category(case_fish_salted_in_meat_salted_vessel, fish_meat).
+legal_category(case_fish_salted_in_meat_salted_vessel, fish_salted).
+legal_category(case_fish_salted_in_meat_salted_vessel, vessel_used_for_salting_meat).
+
+item(case_never_salted_fish_with_salted_poultry).
+legal_category(case_never_salted_fish_with_salted_poultry, fowl_meat).
+legal_category(case_never_salted_fish_with_salted_poultry, fish_meat).
+legal_category(case_never_salted_fish_with_salted_poultry, poultry_salted).
+legal_category(case_never_salted_fish_with_salted_poultry, fish_never_salted).
+legal_category(case_never_salted_fish_with_salted_poultry, fish_not_yet_expelled_own_blood).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_both_salted_together, prior_fish_poultry_concern_applies, claim_yd_70_2_prior_scope_both_salted).
+expected_normative(mechaber, case_poultry_salted_fish_unsalted, prior_fish_poultry_concern_applies, claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted).
+expected_normative(mechaber, case_fish_salted_poultry_unsalted_adjacent, fish_permitted_without_klipah, claim_yd_70_2_fish_salted_poultry_unsalted_permitted).
+expected_normative(mechaber, case_fish_salted_poultry_unsalted_stacked, fish_permitted_without_klipah, claim_yd_70_2_fish_salted_poultry_unsalted_permitted).
+expected_normative(rema, case_fish_above_poultry_both_salted, fish_permitted_when_above_poultry, claim_yd_70_2_rema_fish_above_poultry_permitted).
+expected_normative(rema, case_after_required_salting_time, fish_permitted_after_poultry_completed_salting_time, claim_yd_70_2_rema_after_poultry_salting_time_permitted).
+expected_normative(rema, case_fish_salted_in_meat_salted_vessel, fish_permitted_from_meat_salted_vessel, claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted).
+expected_normative(rema, case_never_salted_fish_with_salted_poultry, never_salted_fish_permitted_with_salted_poultry, claim_yd_70_2_rema_never_salted_fish_permitted).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

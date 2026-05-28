@@ -1,0 +1,57 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_21/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_69_21 | Shulchan Arukh, Yoreh De'ah 69:21 |
++--------------+-----------------------------------+
+__xlog_query_1
++------------------------------------------------------+--------------+---------------------------------------------------------------------------+
+| c0                                                   | c1           | c2                                                                        |
++------------------------------------------------------+--------------+---------------------------------------------------------------------------+
+| claim_yd_69_21_salt_unavailable_roast_to_expel_blood | ref_yd_69_21 | Mechaber requires roasting meat to expel blood where salt is unavailable. |
+| claim_yd_69_21_cook_after_blood_expelled_by_roasting | ref_yd_69_21 | Mechaber permits cooking after blood has been expelled by roasting.       |
++------------------------------------------------------+--------------+---------------------------------------------------------------------------+
+__xlog_query_2
++-------------------------------------------------------------+------------------------------------------------------+
+| c0                                                          | c1                                                   |
++-------------------------------------------------------------+------------------------------------------------------+
+| rule_yd_69_21_roast_until_blood_exits_when_salt_unavailable | claim_yd_69_21_salt_unavailable_roast_to_expel_blood |
+| rule_yd_69_21_cook_after_blood_expelled_by_roasting         | claim_yd_69_21_cook_after_blood_expelled_by_roasting |
++-------------------------------------------------------------+------------------------------------------------------+
+__xlog_query_3
++----------+----------+------------------------------------------------------+
+| c0       | c1       | c2                                                   |
++----------+----------+------------------------------------------------------+
+| mechaber | mechaber | claim_yd_69_21_salt_unavailable_roast_to_expel_blood |
+| mechaber | mechaber | claim_yd_69_21_cook_after_blood_expelled_by_roasting |
++----------+----------+------------------------------------------------------+
+__xlog_query_4
++------------------------------------------------------+------------------------------+
+| c0                                                   | c1                           |
++------------------------------------------------------+------------------------------+
+| claim_yd_69_21_salt_unavailable_roast_to_expel_blood | meat                         |
+| claim_yd_69_21_salt_unavailable_roast_to_expel_blood | salt_unavailable_place       |
+| claim_yd_69_21_salt_unavailable_roast_to_expel_blood | cooking_preparation          |
+| claim_yd_69_21_cook_after_blood_expelled_by_roasting | meat                         |
+| claim_yd_69_21_cook_after_blood_expelled_by_roasting | salt_unavailable_place       |
+| claim_yd_69_21_cook_after_blood_expelled_by_roasting | roasted_until_blood_expelled |
+| claim_yd_69_21_cook_after_blood_expelled_by_roasting | cooking_context              |
++------------------------------------------------------+------------------------------+
+__xlog_query_5
++----+----+----+
+| c0 | c1 | c2 |
++----+----+----+
++----+----+----+
+__xlog_query_6
++----+----+
+| c0 | c1 |
++----+----+
++----+----+
+
+[stderr]
+{"total_ms":1066,"strata":[{"stratum":0,"rules":46,"recursive":false,"iterations":1,"duration_ms":947,"ops":[{"op":"filter","calls":8,"duration_ms":0},{"op":"project","calls":5,"duration_ms":0},{"op":"join","calls":5,"duration_ms":0},{"op":"union","calls":46,"duration_ms":937},{"op":"scan","calls":51,"duration_ms":6}]},{"stratum":1,"rules":10,"recursive":false,"iterations":1,"duration_ms":119,"ops":[{"op":"union","calls":10,"duration_ms":0},{"op":"join","calls":5,"duration_ms":0},{"op":"diff","calls":5,"duration_ms":114},{"op":"project","calls":10,"duration_ms":1},{"op":"scan","calls":20,"duration_ms":2}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":15}
+Symbols: 16 interned (1050 bytes)

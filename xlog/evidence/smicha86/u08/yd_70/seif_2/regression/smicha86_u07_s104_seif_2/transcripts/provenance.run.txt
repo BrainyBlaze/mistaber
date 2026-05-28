@@ -1,0 +1,37 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_104/seif_2/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                         | c1           | c2                                                                                                                                                                  |
++------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_104_2_mouse_spoils_wine_oil_other_liquids         | ref_yd_104_2 | A mouse that falls into wine, oil, or other liquids is treated as certainly spoiling taste, so sixty is not required for its discharge.                             |
+| claim_yd_104_2_rema_mouse_spoils_fat_no_sixty              | ref_yd_104_2 | Rema treats a mouse in fat like the spoiling-taste liquid case, so sixty is not required.                                                                           |
+| claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty | ref_yd_104_2 | The stringent fat opinion forbids all fat when daily hot pours create doubt that the mouse was present during a hot pour, even if there is sixty against the mouse. |
+| claim_yd_104_2_hard_fat_known_no_hot_pour_remove_place     | ref_yd_104_2 | Hard fat is permitted by removing the surrounding place when there was no hot-pour contact with the mouse or it is known the mouse was absent during the pour.      |
+| claim_yd_104_2_repulsive_fat_not_for_synagogue_lighting    | ref_yd_104_2 | Repulsive fat from this case may not be used for synagogue lighting.                                                                                                |
+| claim_yd_104_2_great_loss_lenient_fat_opinions             | ref_yd_104_2 | In a place of great loss, Rema allows relying on the lenient fat opinions.                                                                                          |
++------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++-----------------------------------------------------------+------------------------------------------------------------+
+| c0                                                        | c1                                                         |
++-----------------------------------------------------------+------------------------------------------------------------+
+| rule_yd_104_2_mouse_spoils_wine_oil_other_liquids         | claim_yd_104_2_mouse_spoils_wine_oil_other_liquids         |
+| rule_yd_104_2_liquid_no_sixty_needed                      | claim_yd_104_2_mouse_spoils_wine_oil_other_liquids         |
+| rule_yd_104_2_rema_mouse_spoils_fat_no_sixty              | claim_yd_104_2_rema_mouse_spoils_fat_no_sixty              |
+| rule_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty | claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty |
+| rule_yd_104_2_hard_fat_known_no_hot_pour_remove_place     | claim_yd_104_2_hard_fat_known_no_hot_pour_remove_place     |
+| rule_yd_104_2_repulsive_fat_not_for_synagogue_lighting    | claim_yd_104_2_repulsive_fat_not_for_synagogue_lighting    |
+| rule_yd_104_2_great_loss_lenient_fat_opinions             | claim_yd_104_2_great_loss_lenient_fat_opinions             |
++-----------------------------------------------------------+------------------------------------------------------------+
+__xlog_query_2
++------------------------------------------------------------+------------------------------------------------+-----------------------------------------------+
+| c0                                                         | c1                                             | c2                                            |
++------------------------------------------------------------+------------------------------------------------+-----------------------------------------------+
+| claim_yd_104_2_daily_hot_pour_doubt_forbids_fat_even_sixty | claim_yd_104_2_great_loss_lenient_fat_opinions | great_loss_leniency_limits_strict_fat_opinion |
++------------------------------------------------------------+------------------------------------------------+-----------------------------------------------+
+
+[stderr]
+{"total_ms":2170,"strata":[{"stratum":0,"rules":72,"recursive":false,"iterations":1,"duration_ms":2045,"ops":[{"op":"join","calls":16,"duration_ms":0},{"op":"filter","calls":25,"duration_ms":2},{"op":"project","calls":9,"duration_ms":0},{"op":"scan","calls":88,"duration_ms":14},{"op":"union","calls":72,"duration_ms":2025}]},{"stratum":1,"rules":12,"recursive":false,"iterations":1,"duration_ms":124,"ops":[{"op":"project","calls":12,"duration_ms":1},{"op":"diff","calls":6,"duration_ms":118},{"op":"join","calls":6,"duration_ms":0},{"op":"scan","calls":24,"duration_ms":2},{"op":"union","calls":12,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":15}
+Symbols: 43 interned (3238 bytes)

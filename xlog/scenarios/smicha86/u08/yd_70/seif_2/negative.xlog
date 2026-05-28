@@ -1,0 +1,34 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_2.
+
+item(case_both_unsalted).
+legal_category(case_both_unsalted, fowl_meat).
+legal_category(case_both_unsalted, fish_meat).
+legal_category(case_both_unsalted, poultry_unsalted).
+legal_category(case_both_unsalted, fish_unsalted).
+
+item(case_fish_salted_poultry_unsalted_no_placement).
+legal_category(case_fish_salted_poultry_unsalted_no_placement, fowl_meat).
+legal_category(case_fish_salted_poultry_unsalted_no_placement, fish_meat).
+legal_category(case_fish_salted_poultry_unsalted_no_placement, fish_salted).
+legal_category(case_fish_salted_poultry_unsalted_no_placement, poultry_unsalted).
+
+item(case_before_required_salting_time).
+legal_category(case_before_required_salting_time, fowl_meat).
+legal_category(case_before_required_salting_time, fish_meat).
+legal_category(case_before_required_salting_time, both_salty).
+legal_category(case_before_required_salting_time, placed_adjacent).
+legal_category(case_before_required_salting_time, before_required_salting_time).
+
+item(case_plain_vessel).
+legal_category(case_plain_vessel, fish_meat).
+legal_category(case_plain_vessel, fish_salted).
+legal_category(case_plain_vessel, ordinary_vessel).
+
+private pred any_normative(symbol, symbol, symbol, symbol).
+
+any_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- any_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

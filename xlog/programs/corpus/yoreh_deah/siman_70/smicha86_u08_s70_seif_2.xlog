@@ -1,0 +1,145 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_70_2, "Shulchan Arukh, Yoreh De'ah 70:2").
+
+source_claim(claim_yd_70_2_prior_scope_both_salted, ref_yd_70_2, "Mechaber limits the prior fish-poultry salting concern to a case where both fish and poultry were salted together.").
+source_claim(claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted, ref_yd_70_2, "Mechaber includes salted poultry with unsalted fish in the prior fish-poultry salting concern.").
+source_claim(claim_yd_70_2_fish_salted_poultry_unsalted_permitted, ref_yd_70_2, "Mechaber permits fish without klipah when the fish is salted and the poultry is unsalted.").
+source_claim(claim_yd_70_2_rema_fish_above_poultry_permitted, ref_yd_70_2, "Rema permits fish above poultry even when both were salted.").
+source_claim(claim_yd_70_2_rema_after_poultry_salting_time_permitted, ref_yd_70_2, "Rema permits fish placed near poultry after the poultry completed the required salting time.").
+source_claim(claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted, ref_yd_70_2, "Rema permits fish salted in a meat-salting vessel.").
+source_claim(claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope, ref_yd_70_2, "Rema scopes the forbidden fish case to fish that already expelled blood and were washed.").
+source_claim(claim_yd_70_2_rema_never_salted_fish_permitted, ref_yd_70_2, "Rema permits never-salted fish that has not yet expelled its own blood when placed with salted poultry.").
+
+supports_claim(rule_yd_70_2_prior_scope_both_salted, claim_yd_70_2_prior_scope_both_salted).
+supports_claim(rule_yd_70_2_prior_scope_poultry_salted_fish_unsalted, claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted).
+supports_claim(rule_yd_70_2_fish_salted_poultry_unsalted_permitted, claim_yd_70_2_fish_salted_poultry_unsalted_permitted).
+supports_claim(rule_yd_70_2_rema_fish_above_poultry_permitted, claim_yd_70_2_rema_fish_above_poultry_permitted).
+supports_claim(rule_yd_70_2_rema_after_poultry_salting_time_permitted, claim_yd_70_2_rema_after_poultry_salting_time_permitted).
+supports_claim(rule_yd_70_2_rema_fish_in_meat_salted_vessel_permitted, claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted).
+supports_claim(rule_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope, claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope).
+supports_claim(rule_yd_70_2_rema_never_salted_fish_permitted, claim_yd_70_2_rema_never_salted_fish_permitted).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_70_2_prior_scope_both_salted).
+holds_in(mechaber, mechaber, claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted).
+holds_in(mechaber, mechaber, claim_yd_70_2_fish_salted_poultry_unsalted_permitted).
+holds_in(rema, rema, claim_yd_70_2_rema_fish_above_poultry_permitted).
+holds_in(rema, rema, claim_yd_70_2_rema_after_poultry_salting_time_permitted).
+holds_in(rema, rema, claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted).
+holds_in(rema, rema, claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope).
+holds_in(rema, rema, claim_yd_70_2_rema_never_salted_fish_permitted).
+
+condition(claim_yd_70_2_prior_scope_both_salted, fowl_meat).
+condition(claim_yd_70_2_prior_scope_both_salted, fish_meat).
+condition(claim_yd_70_2_prior_scope_both_salted, salted_together).
+condition(claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted, fowl_meat).
+condition(claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted, fish_meat).
+condition(claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted, poultry_salted).
+condition(claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted, fish_unsalted).
+condition(claim_yd_70_2_fish_salted_poultry_unsalted_permitted, fish_salted).
+condition(claim_yd_70_2_fish_salted_poultry_unsalted_permitted, poultry_unsalted).
+condition(claim_yd_70_2_fish_salted_poultry_unsalted_permitted, placed_adjacent).
+condition(claim_yd_70_2_fish_salted_poultry_unsalted_permitted, placed_on_top).
+condition(claim_yd_70_2_rema_fish_above_poultry_permitted, fish_above_poultry).
+condition(claim_yd_70_2_rema_fish_above_poultry_permitted, salted_together).
+condition(claim_yd_70_2_rema_after_poultry_salting_time_permitted, poultry_completed_required_salting_time).
+condition(claim_yd_70_2_rema_after_poultry_salting_time_permitted, both_salty).
+condition(claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted, vessel_used_for_salting_meat).
+condition(claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope, fish_already_expelled_blood).
+condition(claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope, fish_washed).
+condition(claim_yd_70_2_rema_never_salted_fish_permitted, fish_never_salted).
+condition(claim_yd_70_2_rema_never_salted_fish_permitted, fish_not_yet_expelled_own_blood).
+condition(claim_yd_70_2_rema_never_salted_fish_permitted, poultry_salted).
+
+exception_to(claim_yd_70_2_fish_salted_poultry_unsalted_permitted, claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted).
+exception_to(claim_yd_70_2_rema_fish_above_poultry_permitted, claim_yd_70_2_prior_scope_both_salted).
+exception_to(claim_yd_70_2_rema_never_salted_fish_permitted, claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope).
+
+normative_outcome(mechaber, Case, prior_fish_poultry_concern_applies, claim_yd_70_2_prior_scope_both_salted) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, fish_meat),
+  legal_category(Case, salted_together),
+  not legal_category(Case, fish_above_poultry).
+
+normative_outcome(mechaber, Case, prior_fish_poultry_concern_applies, claim_yd_70_2_prior_scope_poultry_salted_fish_unsalted) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, fish_meat),
+  legal_category(Case, poultry_salted),
+  legal_category(Case, fish_unsalted).
+
+normative_outcome(mechaber, Case, fish_permitted_without_klipah, claim_yd_70_2_fish_salted_poultry_unsalted_permitted) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, fish_meat),
+  legal_category(Case, fish_salted),
+  legal_category(Case, poultry_unsalted),
+  legal_category(Case, placed_adjacent).
+
+normative_outcome(mechaber, Case, fish_permitted_without_klipah, claim_yd_70_2_fish_salted_poultry_unsalted_permitted) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, fish_meat),
+  legal_category(Case, fish_salted),
+  legal_category(Case, poultry_unsalted),
+  legal_category(Case, placed_on_top).
+
+normative_outcome(rema, Case, fish_permitted_when_above_poultry, claim_yd_70_2_rema_fish_above_poultry_permitted) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, fish_meat),
+  legal_category(Case, salted_together),
+  legal_category(Case, fish_above_poultry).
+
+normative_outcome(rema, Case, fish_permitted_after_poultry_completed_salting_time, claim_yd_70_2_rema_after_poultry_salting_time_permitted) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, fish_meat),
+  legal_category(Case, both_salty),
+  legal_category(Case, placed_adjacent),
+  legal_category(Case, poultry_completed_required_salting_time).
+
+normative_outcome(rema, Case, fish_permitted_from_meat_salted_vessel, claim_yd_70_2_rema_fish_in_meat_salted_vessel_permitted) :-
+  legal_category(Case, fish_meat),
+  legal_category(Case, fish_salted),
+  legal_category(Case, vessel_used_for_salting_meat).
+
+normative_outcome(rema, Case, fish_forbidden_after_blood_expelled_and_washed, claim_yd_70_2_rema_washed_fish_already_expelled_forbidden_scope) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, fish_meat),
+  legal_category(Case, poultry_salted),
+  legal_category(Case, fish_already_expelled_blood),
+  legal_category(Case, fish_washed).
+
+normative_outcome(rema, Case, never_salted_fish_permitted_with_salted_poultry, claim_yd_70_2_rema_never_salted_fish_permitted) :-
+  legal_category(Case, fowl_meat),
+  legal_category(Case, fish_meat),
+  legal_category(Case, poultry_salted),
+  legal_category(Case, fish_never_salted),
+  legal_category(Case, fish_not_yet_expelled_own_blood).

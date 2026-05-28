@@ -1,0 +1,27 @@
+slice_id: smicha86_u08_s70_seif_2
+validation_model: real_xlog_scenarios_only
+review_only: true
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_2/positive.xlog
+    expected_output_rows: 8
+    purpose: "Applies the YD 70:2 scope limits and permissions for salted fish, poultry, placement, vessel, and never-salted fish cases."
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_2/negative.xlog
+    expected_output_rows: 0
+    purpose: "Confirms missing salting, placement, vessel, elapsed-time, and incomplete fish-status facts do not trigger YD 70:2 outcomes."
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_2/boundary.xlog
+    expected_output_rows: 6
+    purpose: "Separates above/below placement, after/before salting-time, washed/never-salted fish, and meat-salting vessel boundaries."
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_2/conflict.xlog
+    expected_output_rows: 0
+    purpose: "Verifies this slice introduces exception/scoping boundaries but no authority conflict."
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_2/provenance.xlog
+    expected_output_rows: review_only
+    purpose: "Shows source ref, claims, support links, authority worlds, conditions, and exceptions."
+notes:
+  - "Expected answers are enforced by scenario-local XLOG constraints, not by transcript or string checks."
+  - "Output rows are recorded for human review and validator evidence only."

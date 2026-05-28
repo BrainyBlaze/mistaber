@@ -1,0 +1,43 @@
+$ xlog run xlog/scenarios/smicha86/u06/yd_103/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_103_1 | Shulchan Arukh, Yoreh De'ah 103:1 |
++--------------+-----------------------------------+
+__xlog_query_1
++--------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                           | c1           | c2                                                                                                                                                                  |
++--------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_103_1_pagum_taste_does_not_forbid                   | ref_yd_103_1 | Forbidden matter whose taste is spoiled does not prohibit the mixture.                                                                                              |
+| claim_yd_103_1_mixture_worsening_permits_even_self_enhancing | ref_yd_103_1 | A forbidden item that is not spoiled by itself still permits the mixture when its taste worsens the mixture.                                                        |
+| claim_yd_103_1_rema_important_item_not_nullified             | ref_yd_103_1 | Rema rules that an important item, such as a beriah, is not nullified even in one thousand when it is not spoiled in itself, even if it worsens the cooked mixture. |
++--------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++-----------------------------------------------------------+--------------------------------------------------------------+
+| c0                                                        | c1                                                           |
++-----------------------------------------------------------+--------------------------------------------------------------+
+| rule_yd_103_1_pagum_taste_permits_mixture                 | claim_yd_103_1_pagum_taste_does_not_forbid                   |
+| rule_yd_103_1_self_enhancing_but_mixture_worsened_permits | claim_yd_103_1_mixture_worsening_permits_even_self_enhancing |
+| rule_yd_103_1_rema_important_item_not_nullified           | claim_yd_103_1_rema_important_item_not_nullified             |
+| rule_yd_103_1_rema_important_item_forbids_mixture         | claim_yd_103_1_rema_important_item_not_nullified             |
++-----------------------------------------------------------+--------------------------------------------------------------+
+__xlog_query_3
++--------------------------------------------------+--------------------------------------------------------------+
+| c0                                               | c1                                                           |
++--------------------------------------------------+--------------------------------------------------------------+
+| claim_yd_103_1_rema_important_item_not_nullified | claim_yd_103_1_mixture_worsening_permits_even_self_enhancing |
++--------------------------------------------------+--------------------------------------------------------------+
+__xlog_query_4
++--------------------------------------------------------------+--------------------------------------------------+-----------------------------------------------+
+| c0                                                           | c1                                               | c2                                            |
++--------------------------------------------------------------+--------------------------------------------------+-----------------------------------------------+
+| claim_yd_103_1_mixture_worsening_permits_even_self_enhancing | claim_yd_103_1_rema_important_item_not_nullified | important_item_not_self_pagum_worsens_mixture |
++--------------------------------------------------------------+--------------------------------------------------+-----------------------------------------------+
+
+[stderr]
+{"total_ms":1248,"strata":[{"stratum":0,"rules":51,"recursive":false,"iterations":1,"duration_ms":1190,"ops":[{"op":"project","calls":6,"duration_ms":0},{"op":"join","calls":9,"duration_ms":0},{"op":"union","calls":51,"duration_ms":1179},{"op":"scan","calls":60,"duration_ms":8},{"op":"filter","calls":13,"duration_ms":0}]},{"stratum":1,"rules":10,"recursive":false,"iterations":1,"duration_ms":57,"ops":[{"op":"union","calls":10,"duration_ms":0},{"op":"diff","calls":5,"duration_ms":52},{"op":"scan","calls":20,"duration_ms":2},{"op":"join","calls":5,"duration_ms":0},{"op":"project","calls":10,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":13}
+Symbols: 27 interned (1850 bytes)
