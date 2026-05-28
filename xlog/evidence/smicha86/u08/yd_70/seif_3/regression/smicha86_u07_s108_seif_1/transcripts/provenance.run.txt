@@ -1,0 +1,85 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_108/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_108_1 | Shulchan Arukh, Yoreh De'ah 108:1 |
++--------------+-----------------------------------+
+__xlog_query_1
++--------------------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                       | c1           | c2                                                                                                                                          |
++--------------------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven                  | ref_yd_108_1 | Kosher meat should not be roasted with neveilah or impure meat in one oven, even when they do not touch.                                    |
+| claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden          | ref_yd_108_1 | After such roasting, the kosher meat is permitted bedieved, even when the forbidden meat is fatty and the permitted meat is lean.           |
+| claim_yd_108_1_large_open_oven_no_touch_permitted                        | ref_yd_108_1 | A large oven holding twelve esronim with its mouth open permits roasting the permitted and forbidden items together when they do not touch. |
+| claim_yd_108_1_one_covered_item_permitted_even_small_closed              | ref_yd_108_1 | If one item is covered with a bowl, dough, or similar cover, roasting is permitted even in a small closed oven.                             |
+| claim_yd_108_1_rema_meat_milk_same_rule                                  | ref_yd_108_1 | The same smell rules apply to meat roasted with milk in one oven.                                                                           |
+| claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved           | ref_yd_108_1 | Accepted custom is strict lechatchila even in a large oven and lenient bedieved even in a small oven.                                       |
+| claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread            | ref_yd_108_1 | Bread baked with meat should not be eaten with milk when other bread is available.                                                          |
+| claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread  | ref_yd_108_1 | Bread baked by a gentile with forbidden food should not be bought when other bread is available.                                            |
+| claim_yd_108_1_no_other_bread_treated_bedieved_permitted                 | ref_yd_108_1 | When no other bread is readily available, the bread cases are treated as bedieved and permitted.                                            |
+| claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency | ref_yd_108_1 | Some require an oven opening at the side or top for smoke to leave before relying on bedieved smell leniency.                               |
+| claim_yd_108_1_loss_lenient_bedieved_even_fully_closed                   | ref_yd_108_1 | In a loss case, one is not strict bedieved even if the oven was fully closed.                                                               |
+| claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered               | ref_yd_108_1 | For sharp forbidden and permitted foods, smell forbids bedieved when both items are uncovered.                                              |
+| claim_yd_108_1_sharp_case_one_covered_permitted                          | ref_yd_108_1 | In the sharp-food case, if one item is covered even with dough, the result is permitted.                                                    |
+| claim_yd_108_1_one_pan_uncovered_forbidden_even_bedieved                 | ref_yd_108_1 | Permitted and forbidden foods under one pan while uncovered are forbidden even bedieved, including bread and meat under one pan.            |
+| claim_yd_108_1_sequential_roasting_no_concern                            | ref_yd_108_1 | Sequential roasting in the same oven has no concern.                                                                                        |
+| claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered               | ref_yd_108_1 | If the pan sweated from both foods, the case is forbidden even sequentially when both were uncovered.                                       |
+| claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss                   | ref_yd_108_1 | Some say smell forbids bedieved only without sixty, and in a loss case sixty among the permitted oven contents nullifies the smell.         |
+| claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered      | ref_yd_108_1 | Some say an issur b'mashehu such as chametz on Pesach forbids even bedieved in a small closed oven when both items are uncovered.           |
+| claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction             | ref_yd_108_1 | Others do not distinguish chametz from other prohibitions for smell, and in a loss case one may rely on that lenient view.                  |
++--------------------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++----------------------------------------------+--------------------------------------------------------------------------+
+| c0                                           | c1                                                                       |
++----------------------------------------------+--------------------------------------------------------------------------+
+| rule_yd_108_1_no_roast_same_oven             | claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven                  |
+| rule_yd_108_1_bedieved_roasting_permitted    | claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden          |
+| rule_yd_108_1_large_open_oven_permitted      | claim_yd_108_1_large_open_oven_no_touch_permitted                        |
+| rule_yd_108_1_one_covered_item_permitted     | claim_yd_108_1_one_covered_item_permitted_even_small_closed              |
+| rule_yd_108_1_rema_meat_milk_same_rule       | claim_yd_108_1_rema_meat_milk_same_rule                                  |
+| rule_yd_108_1_rema_custom_strict_lechatchila | claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved           |
+| rule_yd_108_1_rema_custom_lenient_bedieved   | claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved           |
+| rule_yd_108_1_bread_with_meat_other_bread    | claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread            |
+| rule_yd_108_1_gentile_bread_other_bread      | claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread  |
+| rule_yd_108_1_no_other_bread_permitted       | claim_yd_108_1_no_other_bread_treated_bedieved_permitted                 |
+| rule_yd_108_1_open_smoke_required            | claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency |
+| rule_yd_108_1_loss_closed_oven_lenient       | claim_yd_108_1_loss_lenient_bedieved_even_fully_closed                   |
+| rule_yd_108_1_sharp_food_forbidden           | claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered               |
+| rule_yd_108_1_sharp_one_covered_permitted    | claim_yd_108_1_sharp_case_one_covered_permitted                          |
+| rule_yd_108_1_one_pan_uncovered_forbidden    | claim_yd_108_1_one_pan_uncovered_forbidden_even_bedieved                 |
+| rule_yd_108_1_sequential_no_concern          | claim_yd_108_1_sequential_roasting_no_concern                            |
+| rule_yd_108_1_pan_sweat_forbidden            | claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered               |
+| rule_yd_108_1_sixty_loss_leniency            | claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss                   |
+| rule_yd_108_1_chametz_pesach_stringent       | claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered      |
+| rule_yd_108_1_chametz_loss_lenient           | claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction             |
++----------------------------------------------+--------------------------------------------------------------------------+
+__xlog_query_3
++-----------------------------------------------------------------+--------------------------------------------------------------------------+
+| c0                                                              | c1                                                                       |
++-----------------------------------------------------------------+--------------------------------------------------------------------------+
+| claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden | claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven                  |
+| claim_yd_108_1_large_open_oven_no_touch_permitted               | claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven                  |
+| claim_yd_108_1_one_covered_item_permitted_even_small_closed     | claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven                  |
+| claim_yd_108_1_no_other_bread_treated_bedieved_permitted        | claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread            |
+| claim_yd_108_1_no_other_bread_treated_bedieved_permitted        | claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread  |
+| claim_yd_108_1_loss_lenient_bedieved_even_fully_closed          | claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency |
+| claim_yd_108_1_sharp_case_one_covered_permitted                 | claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered               |
+| claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered      | claim_yd_108_1_sequential_roasting_no_concern                            |
+| claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss          | claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered               |
+| claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction    | claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered      |
++-----------------------------------------------------------------+--------------------------------------------------------------------------+
+__xlog_query_4
++---------------------------------------------------------------------+----------------------------------------------------------------+-----------------------------------------------+
+| c0                                                                  | c1                                                             | c2                                            |
++---------------------------------------------------------------------+----------------------------------------------------------------+-----------------------------------------------+
+| claim_yd_108_1_large_open_oven_no_touch_permitted                   | claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved | rema_custom_strict_lechatchila_even_large     |
+| claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered | claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction   | loss_relies_on_lenient_no_chametz_distinction |
++---------------------------------------------------------------------+----------------------------------------------------------------+-----------------------------------------------+
+
+[stderr]
+{"total_ms":5406,"strata":[{"stratum":0,"rules":232,"recursive":false,"iterations":1,"duration_ms":5226,"ops":[{"op":"union","calls":232,"duration_ms":5179},{"op":"scan","calls":289,"duration_ms":34},{"op":"filter","calls":78,"duration_ms":2},{"op":"join","calls":57,"duration_ms":2},{"op":"project","calls":22,"duration_ms":0}]},{"stratum":1,"rules":20,"recursive":false,"iterations":1,"duration_ms":179,"ops":[{"op":"diff","calls":10,"duration_ms":172},{"op":"scan","calls":40,"duration_ms":3},{"op":"union","calls":20,"duration_ms":0},{"op":"project","calls":20,"duration_ms":2},{"op":"join","calls":10,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":53}
+Symbols: 120 interned (8859 bytes)

@@ -1,0 +1,18 @@
+slice_id: smicha86_u08_s70_seif_3
+generated_at: 2026-05-28T22:38:26Z
+validation_model: real_xlog_scenario_red_pilot
+
+command:
+  xlog run xlog/scenarios/smicha86/u08/yd_70/seif_3/positive.xlog --module-path xlog/programs --stats --stats-format json
+
+expected_red_reason:
+  The real positive XLOG scenario imported the not-yet-implemented production module.
+
+observed_exit_code:
+  1
+
+observed_error:
+  Module resolution failed: error[E0400]: module not found: `corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_3`
+
+verdict:
+  red_passed

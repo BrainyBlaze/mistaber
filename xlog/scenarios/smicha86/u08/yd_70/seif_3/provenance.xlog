@@ -1,0 +1,105 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_3.
+
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred expected_condition(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+private pred missing_condition(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+
+expected_claim(claim_yd_70_3_both_salted_touching_requires_klipah).
+expected_claim(claim_yd_70_3_issur_salted_heter_bland_touching_requires_klipah).
+expected_claim(claim_yd_70_3_tzir_absorption_reason).
+expected_claim(claim_yd_70_3_heter_salted_issur_bland_washing_without_klipah).
+expected_claim(claim_yd_70_3_heter_salted_position_irrelevant).
+expected_claim(claim_yd_70_3_touching_dissent_forbids_direct_contact).
+expected_claim(claim_yd_70_3_dissent_adjacent_exudate_only_permits).
+expected_claim(claim_yd_70_3_rema_issur_salted_heter_bland_even_adjacent_forbidden).
+
+expected_support(rule_yd_70_3_both_salted_touching_klipah, claim_yd_70_3_both_salted_touching_requires_klipah).
+expected_support(rule_yd_70_3_issur_salted_heter_bland_touching_klipah, claim_yd_70_3_issur_salted_heter_bland_touching_requires_klipah).
+expected_support(rule_yd_70_3_tzir_absorption_reason, claim_yd_70_3_tzir_absorption_reason).
+expected_support(rule_yd_70_3_heter_salted_issur_bland_washing, claim_yd_70_3_heter_salted_issur_bland_washing_without_klipah).
+expected_support(rule_yd_70_3_heter_salted_position_irrelevant, claim_yd_70_3_heter_salted_position_irrelevant).
+expected_support(rule_yd_70_3_dissent_direct_touch_forbidden, claim_yd_70_3_touching_dissent_forbids_direct_contact).
+expected_support(rule_yd_70_3_dissent_adjacent_exudate_permitted, claim_yd_70_3_dissent_adjacent_exudate_only_permits).
+expected_support(rule_yd_70_3_rema_issur_salted_adjacent_forbidden, claim_yd_70_3_rema_issur_salted_heter_bland_even_adjacent_forbidden).
+
+expected_holds(mechaber, mechaber, claim_yd_70_3_both_salted_touching_requires_klipah).
+expected_holds(mechaber, mechaber, claim_yd_70_3_issur_salted_heter_bland_touching_requires_klipah).
+expected_holds(mechaber, mechaber, claim_yd_70_3_tzir_absorption_reason).
+expected_holds(mechaber, mechaber, claim_yd_70_3_heter_salted_issur_bland_washing_without_klipah).
+expected_holds(mechaber, mechaber, claim_yd_70_3_heter_salted_position_irrelevant).
+expected_holds(yesh_mi_sheoser, yesh_mi_sheoser, claim_yd_70_3_touching_dissent_forbids_direct_contact).
+expected_holds(yesh_mi_sheoser, yesh_mi_sheoser, claim_yd_70_3_dissent_adjacent_exudate_only_permits).
+expected_holds(rema, rema, claim_yd_70_3_rema_issur_salted_heter_bland_even_adjacent_forbidden).
+
+expected_condition(claim_yd_70_3_both_salted_touching_requires_klipah, heter_salted).
+expected_condition(claim_yd_70_3_both_salted_touching_requires_klipah, issur_salted).
+expected_condition(claim_yd_70_3_both_salted_touching_requires_klipah, contact_between_issur_and_heter).
+expected_condition(claim_yd_70_3_issur_salted_heter_bland_touching_requires_klipah, issur_salted).
+expected_condition(claim_yd_70_3_issur_salted_heter_bland_touching_requires_klipah, heter_bland).
+expected_condition(claim_yd_70_3_issur_salted_heter_bland_touching_requires_klipah, contact_between_issur_and_heter).
+expected_condition(claim_yd_70_3_tzir_absorption_reason, absorbs_treifah_tzir_not_blood).
+expected_condition(claim_yd_70_3_heter_salted_issur_bland_washing_without_klipah, heter_salted).
+expected_condition(claim_yd_70_3_heter_salted_issur_bland_washing_without_klipah, issur_bland).
+expected_condition(claim_yd_70_3_heter_salted_issur_bland_washing_without_klipah, contact_between_issur_and_heter).
+expected_condition(claim_yd_70_3_heter_salted_position_irrelevant, heter_above_issur).
+expected_condition(claim_yd_70_3_heter_salted_position_irrelevant, heter_below_issur).
+expected_condition(claim_yd_70_3_touching_dissent_forbids_direct_contact, contact_between_issur_and_heter).
+expected_condition(claim_yd_70_3_dissent_adjacent_exudate_only_permits, adjacent_exudates_touch_without_direct_contact).
+expected_condition(claim_yd_70_3_rema_issur_salted_heter_bland_even_adjacent_forbidden, issur_salted).
+expected_condition(claim_yd_70_3_rema_issur_salted_heter_bland_even_adjacent_forbidden, heter_bland).
+expected_condition(claim_yd_70_3_rema_issur_salted_heter_bland_even_adjacent_forbidden, adjacent_exudates_touch_without_direct_contact).
+
+expected_exception(claim_yd_70_3_heter_salted_issur_bland_washing_without_klipah, claim_yd_70_3_issur_salted_heter_bland_touching_requires_klipah).
+expected_exception(claim_yd_70_3_touching_dissent_forbids_direct_contact, claim_yd_70_3_heter_salted_issur_bland_washing_without_klipah).
+expected_exception(claim_yd_70_3_dissent_adjacent_exudate_only_permits, claim_yd_70_3_touching_dissent_forbids_direct_contact).
+expected_exception(claim_yd_70_3_rema_issur_salted_heter_bland_even_adjacent_forbidden, claim_yd_70_3_dissent_adjacent_exudate_only_permits).
+
+expected_conflict(claim_yd_70_3_heter_salted_issur_bland_washing_without_klipah, claim_yd_70_3_touching_dissent_forbids_direct_contact, heter_salted_issur_bland_touching).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_70_3, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not holds_in(World, Authority, Claim).
+
+missing_condition(Claim, Condition) :-
+  expected_condition(Claim, Condition),
+  not condition(Claim, Condition).
+
+missing_exception(Claim, PriorClaim) :-
+  expected_exception(Claim, PriorClaim),
+  not exception_to(Claim, PriorClaim).
+
+missing_conflict(ClaimA, ClaimB, Topic) :-
+  expected_conflict(ClaimA, ClaimB, Topic),
+  not conflict(ClaimA, ClaimB, Topic).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+:- missing_condition(Claim, Condition).
+:- missing_exception(Claim, PriorClaim).
+:- missing_conflict(ClaimA, ClaimB, Topic).
+
+?- source_ref(Ref, Display).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).
+?- condition(Claim, Condition).
+?- exception_to(Claim, PriorClaim).
+?- conflict(ClaimA, ClaimB, Topic).

@@ -1,0 +1,139 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_20/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_69_20 | Shulchan Arukh, Yoreh De'ah 69:20 |
++--------------+-----------------------------------+
+__xlog_query_1
++--------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                           | c1           | c2                                                                                                                                    |
++--------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted | ref_yd_69_20 | Mechaber permits required-time salted meat that remains unwashed when put into a non-perforated vessel filled with post-salting tzir. |
+| claim_yd_69_20_fallen_into_post_salting_brine_permitted      | ref_yd_69_20 | Mechaber permits meat that fell into tzir produced after the required salting time.                                                   |
+| claim_yd_69_20_lechatchila_concern_for_forbidding_opinion    | ref_yd_69_20 | A stricter opinion forbids the post-salting tzir cases and should be considered lechatchila.                                          |
+| claim_yd_69_20_rema_klipah_for_brine_submerged_custom        | ref_yd_69_20 | Rema records the custom to require klipah for the part submerged in tzir.                                                             |
+| claim_yd_69_20_outside_brine_permitted_custom                | ref_yd_69_20 | Rema permits the part outside the tzir.                                                                                               |
+| claim_yd_69_20_brine_vessel_forbidden                        | ref_yd_69_20 | Rema forbids the vessel into which the tzir fell.                                                                                     |
+| claim_yd_69_20_dirty_dairy_vessel_forbids_meat               | ref_yd_69_20 | Rema forbids the meat when post-salting tzir contacts a dirty dairy vessel because the tzir is treated as hot.                        |
+| claim_yd_69_20_great_loss_mitzvah_leniency                   | ref_yd_69_20 | Rema permits leniency in great loss with mitzvah-meal need because post-salting tzir is not treated as hot there.                     |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering        | ref_yd_69_20 | The seif requires washing before eating and requires kashering a knife used to cut before washing.                                    |
+| claim_yd_69_20_rema_knife_cutting_permission                 | ref_yd_69_20 | Rema permits cutting with a knife after required salting time and requires cleaning the knife afterward.                              |
+| claim_yd_69_20_cut_before_salting_wash_resalt                | ref_yd_69_20 | Rema treats a cut before salting time is complete as a surface-blood issue remedied by washing and re-salting the cut face.           |
+| claim_yd_69_20_preservation_resalting                        | ref_yd_69_20 | The seif permits preservation re-salting after proper initial salting in a perforated vessel and washing.                             |
+| claim_yd_69_20_roasting_without_washing_boundary             | ref_yd_69_20 | The seif permits immediate roasting without post-washing but requires washing before roasting when meat stayed in salt.               |
++--------------------------------------------------------------+--------------+---------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++-----------------------------------------------------+--------------------------------------------------------------+
+| c0                                                  | c1                                                           |
++-----------------------------------------------------+--------------------------------------------------------------+
+| rule_yd_69_20_post_salting_brine_contact_permission | claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted |
+| rule_yd_69_20_fallen_post_salting_brine_permission  | claim_yd_69_20_fallen_into_post_salting_brine_permitted      |
+| rule_yd_69_20_lechatchila_stricter_brine_concern    | claim_yd_69_20_lechatchila_concern_for_forbidding_opinion    |
+| rule_yd_69_20_rema_submerged_klipah_custom          | claim_yd_69_20_rema_klipah_for_brine_submerged_custom        |
+| rule_yd_69_20_rema_outside_brine_permission         | claim_yd_69_20_outside_brine_permitted_custom                |
+| rule_yd_69_20_brine_vessel_forbidden                | claim_yd_69_20_brine_vessel_forbidden                        |
+| rule_yd_69_20_dirty_dairy_vessel_forbids_meat       | claim_yd_69_20_dirty_dairy_vessel_forbids_meat               |
+| rule_yd_69_20_great_loss_mitzvah_leniency           | claim_yd_69_20_great_loss_mitzvah_leniency                   |
+| rule_yd_69_20_washing_required_before_eating        | claim_yd_69_20_wash_before_eating_and_knife_kashering        |
+| rule_yd_69_20_knife_before_washing_hagalah          | claim_yd_69_20_wash_before_eating_and_knife_kashering        |
+| rule_yd_69_20_rema_knife_cut_after_salting          | claim_yd_69_20_rema_knife_cutting_permission                 |
+| rule_yd_69_20_rema_knife_cleaning                   | claim_yd_69_20_rema_knife_cutting_permission                 |
+| rule_yd_69_20_cut_before_time_wash_resalt           | claim_yd_69_20_cut_before_salting_wash_resalt                |
+| rule_yd_69_20_preservation_resalting                | claim_yd_69_20_preservation_resalting                        |
+| rule_yd_69_20_immediate_roast_without_washing       | claim_yd_69_20_roasting_without_washing_boundary             |
+| rule_yd_69_20_left_in_salt_wash_before_roasting     | claim_yd_69_20_roasting_without_washing_boundary             |
++-----------------------------------------------------+--------------------------------------------------------------+
+__xlog_query_3
++--------------+--------------+--------------------------------------------------------------+
+| c0           | c1           | c2                                                           |
++--------------+--------------+--------------------------------------------------------------+
+| mechaber     | mechaber     | claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted |
+| mechaber     | mechaber     | claim_yd_69_20_fallen_into_post_salting_brine_permitted      |
+| mechaber     | mechaber     | claim_yd_69_20_wash_before_eating_and_knife_kashering        |
+| mechaber     | mechaber     | claim_yd_69_20_preservation_resalting                        |
+| mechaber     | mechaber     | claim_yd_69_20_roasting_without_washing_boundary             |
+| some_opinion | some_opinion | claim_yd_69_20_lechatchila_concern_for_forbidding_opinion    |
+| rema         | rema         | claim_yd_69_20_rema_klipah_for_brine_submerged_custom        |
+| rema         | rema         | claim_yd_69_20_outside_brine_permitted_custom                |
+| rema         | rema         | claim_yd_69_20_brine_vessel_forbidden                        |
+| rema         | rema         | claim_yd_69_20_dirty_dairy_vessel_forbids_meat               |
+| rema         | rema         | claim_yd_69_20_great_loss_mitzvah_leniency                   |
+| rema         | rema         | claim_yd_69_20_rema_knife_cutting_permission                 |
+| rema         | rema         | claim_yd_69_20_cut_before_salting_wash_resalt                |
++--------------+--------------+--------------------------------------------------------------+
+__xlog_query_4
++--------------------------------------------------------------+-------------------------------------------------+
+| c0                                                           | c1                                              |
++--------------------------------------------------------------+-------------------------------------------------+
+| claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted | meat                                            |
+| claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted | salted_after_required_salting                   |
+| claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted | unwashed_after_salting                          |
+| claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted | nonperforated_vessel                            |
+| claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted | post_salting_brine_filled_vessel                |
+| claim_yd_69_20_fallen_into_post_salting_brine_permitted      | meat                                            |
+| claim_yd_69_20_fallen_into_post_salting_brine_permitted      | salted_after_required_salting                   |
+| claim_yd_69_20_fallen_into_post_salting_brine_permitted      | fell_into_post_salting_brine                    |
+| claim_yd_69_20_lechatchila_concern_for_forbidding_opinion    | meat                                            |
+| claim_yd_69_20_lechatchila_concern_for_forbidding_opinion    | salted_after_required_salting                   |
+| claim_yd_69_20_lechatchila_concern_for_forbidding_opinion    | post_salting_brine_contact                      |
+| claim_yd_69_20_lechatchila_concern_for_forbidding_opinion    | lechatchila_context                             |
+| claim_yd_69_20_rema_klipah_for_brine_submerged_custom        | meat                                            |
+| claim_yd_69_20_rema_klipah_for_brine_submerged_custom        | salted_after_required_salting                   |
+| claim_yd_69_20_rema_klipah_for_brine_submerged_custom        | in_brine                                        |
+| claim_yd_69_20_outside_brine_permitted_custom                | meat                                            |
+| claim_yd_69_20_outside_brine_permitted_custom                | salted_after_required_salting                   |
+| claim_yd_69_20_outside_brine_permitted_custom                | outside_brine                                   |
+| claim_yd_69_20_brine_vessel_forbidden                        | brine_fell_into_vessel                          |
+| claim_yd_69_20_dirty_dairy_vessel_forbids_meat               | meat                                            |
+| claim_yd_69_20_dirty_dairy_vessel_forbids_meat               | salted_after_required_salting                   |
+| claim_yd_69_20_dirty_dairy_vessel_forbids_meat               | dairy_vessel                                    |
+| claim_yd_69_20_dirty_dairy_vessel_forbids_meat               | dirty_vessel                                    |
+| claim_yd_69_20_dirty_dairy_vessel_forbids_meat               | post_salting_brine                              |
+| claim_yd_69_20_great_loss_mitzvah_leniency                   | meat                                            |
+| claim_yd_69_20_great_loss_mitzvah_leniency                   | salted_after_required_salting                   |
+| claim_yd_69_20_great_loss_mitzvah_leniency                   | great_loss                                      |
+| claim_yd_69_20_great_loss_mitzvah_leniency                   | mitzvah_meal_need                               |
+| claim_yd_69_20_great_loss_mitzvah_leniency                   | post_salting_brine                              |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering        | meat                                            |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering        | salted_after_required_salting                   |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering        | unwashed_after_salting                          |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering        | eating_context                                  |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering        | cut_with_knife_before_washing                   |
+| claim_yd_69_20_rema_knife_cutting_permission                 | meat                                            |
+| claim_yd_69_20_rema_knife_cutting_permission                 | salted_after_required_salting                   |
+| claim_yd_69_20_rema_knife_cutting_permission                 | cut_with_knife_after_required_salting           |
+| claim_yd_69_20_rema_knife_cutting_permission                 | knife_has_tzir_residue                          |
+| claim_yd_69_20_cut_before_salting_wash_resalt                | meat                                            |
+| claim_yd_69_20_cut_before_salting_wash_resalt                | before_required_salting_time                    |
+| claim_yd_69_20_cut_before_salting_wash_resalt                | cut_surface_rewashed                            |
+| claim_yd_69_20_cut_before_salting_wash_resalt                | cut_surface_resalted                            |
+| claim_yd_69_20_cut_before_salting_wash_resalt                | cut_with_knife_before_required_salting_complete |
+| claim_yd_69_20_preservation_resalting                        | meat                                            |
+| claim_yd_69_20_preservation_resalting                        | preservation_salting                            |
+| claim_yd_69_20_preservation_resalting                        | initially_salted_in_perforated_vessel           |
+| claim_yd_69_20_preservation_resalting                        | washed_after_first_salting                      |
+| claim_yd_69_20_preservation_resalting                        | resalted_for_preservation                       |
+| claim_yd_69_20_roasting_without_washing_boundary             | meat                                            |
+| claim_yd_69_20_roasting_without_washing_boundary             | unwashed_after_salting                          |
+| claim_yd_69_20_roasting_without_washing_boundary             | roasting_context                                |
+| claim_yd_69_20_roasting_without_washing_boundary             | salted_and_immediately_raised_to_roast          |
+| claim_yd_69_20_roasting_without_washing_boundary             | left_in_salt                                    |
++--------------------------------------------------------------+-------------------------------------------------+
+__xlog_query_5
++--------------------------------------------------------------+-----------------------------------------------------------+-------------------------------------------------+
+| c0                                                           | c1                                                        | c2                                              |
++--------------------------------------------------------------+-----------------------------------------------------------+-------------------------------------------------+
+| claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted | claim_yd_69_20_lechatchila_concern_for_forbidding_opinion | post_salting_brine_contact_lechatchila_boundary |
+| claim_yd_69_20_unwashed_meat_in_post_salting_brine_permitted | claim_yd_69_20_rema_klipah_for_brine_submerged_custom     | rema_custom_submerged_klipah_boundary           |
+| claim_yd_69_20_fallen_into_post_salting_brine_permitted      | claim_yd_69_20_lechatchila_concern_for_forbidding_opinion | fallen_post_salting_brine_lechatchila_boundary  |
+| claim_yd_69_20_dirty_dairy_vessel_forbids_meat               | claim_yd_69_20_great_loss_mitzvah_leniency                | dirty_dairy_great_loss_mitzvah_boundary         |
+| claim_yd_69_20_wash_before_eating_and_knife_kashering        | claim_yd_69_20_rema_knife_cutting_permission              | knife_cutting_authority_boundary                |
++--------------------------------------------------------------+-----------------------------------------------------------+-------------------------------------------------+
+
+[stderr]
+{"total_ms":5886,"strata":[{"stratum":0,"rules":198,"recursive":false,"iterations":1,"duration_ms":5685,"ops":[{"op":"scan","calls":198,"duration_ms":32},{"op":"project","calls":1,"duration_ms":0},{"op":"union","calls":198,"duration_ms":5645},{"op":"filter","calls":1,"duration_ms":0}]},{"stratum":1,"rules":28,"recursive":false,"iterations":1,"duration_ms":200,"ops":[{"op":"filter","calls":78,"duration_ms":3},{"op":"project","calls":34,"duration_ms":3},{"op":"scan","calls":102,"duration_ms":6},{"op":"diff","calls":9,"duration_ms":182},{"op":"join","calls":65,"duration_ms":3},{"op":"union","calls":28,"duration_ms":1}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":102}
+Symbols: 99 interned (6894 bytes)

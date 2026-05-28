@@ -1,0 +1,15 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_6/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+---------------------------------------------------------+---------------------+----------------------------------------------------+
+| computed_0 | c0                                                      | computed_2          | computed_3                                         |
++------------+---------------------------------------------------------+---------------------+----------------------------------------------------+
+| mechaber   | case_spreading_cold_forbidden_on_hot_permitted_no_sixty | lower_hot_dominates | claim_yd_105_6_lower_item_dominates_hot_cold_roast |
+| mechaber   | case_spreading_cold_forbidden_on_hot_permitted_no_sixty | prohibited_entirely | claim_yd_105_6_cold_on_hot_no_sixty_forbids_all    |
++------------+---------------------------------------------------------+---------------------+----------------------------------------------------+
+
+[stderr]
+{"total_ms":3162,"strata":[{"stratum":0,"rules":40,"recursive":false,"iterations":1,"duration_ms":3037,"ops":[{"op":"project","calls":5,"duration_ms":2},{"op":"join","calls":12,"duration_ms":5},{"op":"filter","calls":17,"duration_ms":12},{"op":"scan","calls":52,"duration_ms":19},{"op":"union","calls":40,"duration_ms":2996}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":124,"ops":[{"op":"project","calls":4,"duration_ms":1},{"op":"scan","calls":8,"duration_ms":2},{"op":"diff","calls":2,"duration_ms":120},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":2}
+Symbols: 29 interned (1910 bytes)

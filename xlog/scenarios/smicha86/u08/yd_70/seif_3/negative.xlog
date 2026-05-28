@@ -1,0 +1,27 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_3.
+
+item(case_both_salted_no_contact).
+legal_category(case_both_salted_no_contact, heter_salted).
+legal_category(case_both_salted_no_contact, issur_salted).
+
+item(case_issur_salted_heter_bland_no_contact).
+legal_category(case_issur_salted_heter_bland_no_contact, issur_salted).
+legal_category(case_issur_salted_heter_bland_no_contact, heter_bland).
+
+item(case_heter_salted_issur_bland_no_contact).
+legal_category(case_heter_salted_issur_bland_no_contact, heter_salted).
+legal_category(case_heter_salted_issur_bland_no_contact, issur_bland).
+
+item(case_both_bland_touching).
+legal_category(case_both_bland_touching, heter_bland).
+legal_category(case_both_bland_touching, issur_bland).
+legal_category(case_both_bland_touching, contact_between_issur_and_heter).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

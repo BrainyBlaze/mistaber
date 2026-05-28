@@ -1,0 +1,108 @@
+{
+  "parse": {
+    "statements": 16,
+    "cache_hits": 0,
+    "cache_misses": 16
+  },
+  "ast": {
+    "rules": 5,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 12
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:b2424b6053acd644",
+      "head": "expected_conflict(claim_yd_69_17_perforated_vessel_hot_food_permitted, claim_yd_69_17_some_forbid_hot_food, perforated_vessel_hot_food)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "b2424b6053acd644",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:f7158856b6a7f175",
+      "head": "actual_conflict(Left, Right, Boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "f7158856b6a7f175",
+      "support_relation_ids": ["conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:1aa1595902c739ae",
+      "head": "missing_conflict(Left, Right, Boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "1aa1595902c739ae",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:f20583ab290c694f",
+      "head": "unexpected_conflict(Left, Right, Boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "f20583ab290c694f",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:cd198987f57909ea",
+      "head": "unexpected_exception(Exception, Base)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "cd198987f57909ea",
+      "support_relation_ids": ["exception_to"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:conflict(Left, Right, Boundary)",
+      "query": "conflict(Left, Right, Boundary)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:exception_to(Exception, Base)",
+      "query": "exception_to(Exception, Base)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}

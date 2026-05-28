@@ -1,0 +1,60 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_19/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_69_19 | Shulchan Arukh, Yoreh De'ah 69:19 |
++--------------+-----------------------------------+
+__xlog_query_1
++-----------------------------------------------------------------+--------------+----------------------------------------------------------------------------------------+
+| c0                                                              | c1           | c2                                                                                     |
++-----------------------------------------------------------------+--------------+----------------------------------------------------------------------------------------+
+| claim_yd_69_19_nonboiling_water_permitted_after_salting_washing | ref_yd_69_19 | The first opinion permits placing meat in non-boiling water after salting and washing. |
+| claim_yd_69_19_some_require_boiling_water                       | ref_yd_69_19 | Some require boiling water for the post-salting placement.                             |
+| claim_yd_69_19_rema_custom_first_opinion                        | ref_yd_69_19 | Rema records that the custom follows the first opinion.                                |
++-----------------------------------------------------------------+--------------+----------------------------------------------------------------------------------------+
+__xlog_query_2
++-------------------------------------------+-----------------------------------------------------------------+
+| c0                                        | c1                                                              |
++-------------------------------------------+-----------------------------------------------------------------+
+| rule_yd_69_19_nonboiling_water_permission | claim_yd_69_19_nonboiling_water_permitted_after_salting_washing |
+| rule_yd_69_19_boiling_water_requirement   | claim_yd_69_19_some_require_boiling_water                       |
+| rule_yd_69_19_rema_custom_first_opinion   | claim_yd_69_19_rema_custom_first_opinion                        |
++-------------------------------------------+-----------------------------------------------------------------+
+__xlog_query_3
++--------------+--------------+-----------------------------------------------------------------+
+| c0           | c1           | c2                                                              |
++--------------+--------------+-----------------------------------------------------------------+
+| mechaber     | mechaber     | claim_yd_69_19_nonboiling_water_permitted_after_salting_washing |
+| some_opinion | some_opinion | claim_yd_69_19_some_require_boiling_water                       |
+| rema         | rema         | claim_yd_69_19_rema_custom_first_opinion                        |
++--------------+--------------+-----------------------------------------------------------------+
+__xlog_query_4
++-----------------------------------------------------------------+-------------------------------+
+| c0                                                              | c1                            |
++-----------------------------------------------------------------+-------------------------------+
+| claim_yd_69_19_nonboiling_water_permitted_after_salting_washing | meat                          |
+| claim_yd_69_19_nonboiling_water_permitted_after_salting_washing | salted_after_required_salting |
+| claim_yd_69_19_nonboiling_water_permitted_after_salting_washing | washed_after_salting          |
+| claim_yd_69_19_nonboiling_water_permitted_after_salting_washing | post_salting_water_placement  |
+| claim_yd_69_19_nonboiling_water_permitted_after_salting_washing | water_not_boiling             |
+| claim_yd_69_19_some_require_boiling_water                       | meat                          |
+| claim_yd_69_19_some_require_boiling_water                       | salted_after_required_salting |
+| claim_yd_69_19_some_require_boiling_water                       | washed_after_salting          |
+| claim_yd_69_19_some_require_boiling_water                       | post_salting_water_placement  |
+| claim_yd_69_19_rema_custom_first_opinion                        | water_not_boiling             |
+| claim_yd_69_19_rema_custom_first_opinion                        | custom_follows_first_opinion  |
++-----------------------------------------------------------------+-------------------------------+
+__xlog_query_5
++-----------------------------------------------------------------+-------------------------------------------+---------------------------------------------------+
+| c0                                                              | c1                                        | c2                                                |
++-----------------------------------------------------------------+-------------------------------------------+---------------------------------------------------+
+| claim_yd_69_19_nonboiling_water_permitted_after_salting_washing | claim_yd_69_19_some_require_boiling_water | post_salting_water_temperature_authority_boundary |
++-----------------------------------------------------------------+-------------------------------------------+---------------------------------------------------+
+
+[stderr]
+{"total_ms":1555,"strata":[{"stratum":0,"rules":59,"recursive":false,"iterations":1,"duration_ms":1456,"ops":[{"op":"join","calls":11,"duration_ms":0},{"op":"filter","calls":15,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":70,"duration_ms":10},{"op":"union","calls":59,"duration_ms":1443}]},{"stratum":1,"rules":10,"recursive":false,"iterations":1,"duration_ms":99,"ops":[{"op":"scan","calls":20,"duration_ms":2},{"op":"project","calls":10,"duration_ms":1},{"op":"diff","calls":5,"duration_ms":94},{"op":"union","calls":10,"duration_ms":0},{"op":"join","calls":5,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":24}
+Symbols: 24 interned (1522 bytes)

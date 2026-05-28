@@ -1,0 +1,21 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_96/seif_1/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+--------------------------------------------+-----------------------------------------------------+-----------------------------------------------------------------------------------------------+
+| computed_0 | c0                                         | computed_2                                          | computed_3                                                                                    |
++------------+--------------------------------------------+-----------------------------------------------------+-----------------------------------------------------------------------------------------------+
+| mechaber   | case_lchatchila_radish_cut_with_meat_knife | forbidden_with_dairy_until_netilah_or_no_meat_taste | claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy |
+| rema       | case_lchatchila_radish_cut_with_meat_knife | whole_radish_forbidden_with_dairy_lchatchila        | claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy                               |
++------------+--------------------------------------------+-----------------------------------------------------+-----------------------------------------------------------------------------------------------+
+__xlog_query_1
++-----------------------------------------------------------------------------------------------+-----------------------------------------------------------------+-------------------------------------------+
+| c0                                                                                            | c1                                                              | c2                                        |
++-----------------------------------------------------------------------------------------------+-----------------------------------------------------------------+-------------------------------------------+
+| claim_yd_96_1_sharp_cut_with_ben_yomo_or_unclean_meat_knife_forbidden_with_dairy_until_remedy | claim_yd_96_1_rema_lchatchila_whole_radish_forbidden_with_dairy | lchatchila_stringency_vs_netilah_baseline |
++-----------------------------------------------------------------------------------------------+-----------------------------------------------------------------+-------------------------------------------+
+
+[stderr]
+{"total_ms":3090,"strata":[{"stratum":0,"rules":77,"recursive":false,"iterations":1,"duration_ms":2662,"ops":[{"op":"scan","calls":77,"duration_ms":13},{"op":"union","calls":77,"duration_ms":2645}]},{"stratum":1,"rules":20,"recursive":false,"iterations":1,"duration_ms":378,"ops":[{"op":"diff","calls":11,"duration_ms":51},{"op":"union","calls":20,"duration_ms":236},{"op":"scan","calls":126,"duration_ms":17},{"op":"filter","calls":116,"duration_ms":50},{"op":"project","calls":36,"duration_ms":4},{"op":"join","calls":95,"duration_ms":14}]},{"stratum":2,"rules":2,"recursive":false,"iterations":1,"duration_ms":49,"ops":[{"op":"scan","calls":4,"duration_ms":0},{"op":"project","calls":2,"duration_ms":0},{"op":"join","calls":1,"duration_ms":0},{"op":"union","calls":2,"duration_ms":0},{"op":"diff","calls":1,"duration_ms":48}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 75 interned (5561 bytes)

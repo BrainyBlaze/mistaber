@@ -1,0 +1,41 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_3/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++-----------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                  | c2                                                                                                                                                                                 |
++-----------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_105_3_hot_lower_permitted_forbids_all      | A hot or cold forbidden item that falls into hot permitted food in a first-utensil heat context forbids everything because the lower item dominates and heats the upper item.      |
+| claim_yd_105_3_hot_lower_forbidden_forbids_all      | Cold permitted food falling into hot forbidden food is certainly entirely forbidden.                                                                                               |
+| claim_yd_105_3_upper_hot_lower_cold_peel_only       | When the upper item is hot and the lower item is cold, only a peel thickness is forbidden, even if the hot upper item is forbidden.                                                |
+| claim_yd_105_3_rema_kli_rishon_scope                | Rema limits the preceding heat-transfer rules to first-utensil heat, such as immediately after removal from the fire.                                                              |
+| claim_yd_105_3_rema_kli_sheni_no_prohibition        | If the forbidden item was already in a second utensil and permitted food was then placed next to or on it, it does not prohibit at all because a second utensil does not prohibit. |
+| claim_yd_105_3_rema_adjacent_both_hot_all_forbidden | When two foods are placed next to each other and both are hot with first-utensil heat, everything is forbidden.                                                                    |
+| claim_yd_105_3_rema_adjacent_one_cold_peel_contact  | When one adjacent food is cold, the permitted food requires peeling at the place of contact.                                                                                       |
+| claim_yd_105_3_rema_food_in_vessel_tataah_gavar     | When forbidden food is placed in a permitted vessel or the reverse, the lower-dominates rule also applies as with two pieces.                                                      |
+| claim_yd_105_3_rema_lamp_pouring_forbidden          | It is forbidden initially to pour from a vessel containing permitted fat into a burning lamp containing forbidden fat.                                                             |
+| claim_yd_105_3_rema_lamp_bedieved_no_concern        | Post facto, there is no concern for the permitted-fat-into-forbidden-fat lamp case.                                                                                                |
++-----------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++---------------------------------------------------+-----------------------------------------------------+
+| c0                                                | c1                                                  |
++---------------------------------------------------+-----------------------------------------------------+
+| rule_yd_105_3_hot_lower_permitted_lower_dominates | claim_yd_105_3_hot_lower_permitted_forbids_all      |
+| rule_yd_105_3_hot_lower_permitted_forbids_all     | claim_yd_105_3_hot_lower_permitted_forbids_all      |
+| rule_yd_105_3_hot_lower_forbidden_lower_dominates | claim_yd_105_3_hot_lower_forbidden_forbids_all      |
+| rule_yd_105_3_hot_lower_forbidden_forbids_all     | claim_yd_105_3_hot_lower_forbidden_forbids_all      |
+| rule_yd_105_3_upper_hot_lower_cold_peel           | claim_yd_105_3_upper_hot_lower_cold_peel_only       |
+| rule_yd_105_3_kli_rishon_scope                    | claim_yd_105_3_rema_kli_rishon_scope                |
+| rule_yd_105_3_kli_sheni_no_prohibition            | claim_yd_105_3_rema_kli_sheni_no_prohibition        |
+| rule_yd_105_3_kli_sheni_permitted                 | claim_yd_105_3_rema_kli_sheni_no_prohibition        |
+| rule_yd_105_3_adjacent_both_hot_forbids_all       | claim_yd_105_3_rema_adjacent_both_hot_all_forbidden |
+| rule_yd_105_3_adjacent_one_cold_peel              | claim_yd_105_3_rema_adjacent_one_cold_peel_contact  |
+| rule_yd_105_3_food_in_vessel_tataah               | claim_yd_105_3_rema_food_in_vessel_tataah_gavar     |
+| rule_yd_105_3_lamp_pouring_forbidden              | claim_yd_105_3_rema_lamp_pouring_forbidden          |
+| rule_yd_105_3_lamp_bedieved_no_concern            | claim_yd_105_3_rema_lamp_bedieved_no_concern        |
++---------------------------------------------------+-----------------------------------------------------+
+
+[stderr]
+{"total_ms":2661,"strata":[{"stratum":0,"rules":106,"recursive":false,"iterations":1,"duration_ms":2566,"ops":[{"op":"scan","calls":130,"duration_ms":15},{"op":"union","calls":106,"duration_ms":2541},{"op":"join","calls":24,"duration_ms":1},{"op":"filter","calls":39,"duration_ms":2},{"op":"project","calls":15,"duration_ms":1}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":95,"ops":[{"op":"scan","calls":16,"duration_ms":2},{"op":"project","calls":8,"duration_ms":1},{"op":"diff","calls":4,"duration_ms":91},{"op":"union","calls":8,"duration_ms":0},{"op":"join","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":23}
+Symbols: 64 interned (4481 bytes)

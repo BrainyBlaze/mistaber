@@ -1,0 +1,27 @@
+slice_id: smicha86_u08_s70_seif_3
+validation_model: real_xlog_scenarios_only
+review_only: true
+scenarios:
+  - name: positive
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_3/positive.xlog
+    expected_output_rows: 6
+    purpose: "Applies the YD 70:3 klipah, washing, dissent, and Rema adjacent-exudate outcomes for real salting-contact cases."
+  - name: negative
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_3/negative.xlog
+    expected_output_rows: 0
+    purpose: "Confirms incomplete salting/contact facts and unrelated bland-contact cases do not trigger YD 70:3 outcomes."
+  - name: boundary
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_3/boundary.xlog
+    expected_output_rows: 7
+    purpose: "Separates direct contact from adjacent exudate contact and confirms the heter-salted upper/lower placement boundary."
+  - name: conflict
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_3/conflict.xlog
+    expected_output_rows: review_only
+    purpose: "Verifies the Mechaber washing-only result and the dissenting direct-touching stringency are both represented and linked by conflict."
+  - name: provenance
+    file: xlog/scenarios/smicha86/u08/yd_70/seif_3/provenance.xlog
+    expected_output_rows: review_only
+    purpose: "Shows source ref, claims, support links, authority worlds, conditions, exceptions, and conflict provenance."
+notes:
+  - "Expected answers are enforced by scenario-local XLOG constraints, not by transcript, filename, or string checks."
+  - "Output rows are recorded for human review and validator evidence only."

@@ -1,0 +1,76 @@
+slice_id: smicha86_u08_s70_seif_3
+generated_at: '2026-05-28T22:33:17+00:00'
+required_source_connector: Sefaria MCP
+direct_http_used: false
+manual_transcription_used: false
+requests:
+- request_id: ref-clarify
+  mcp_server: sefaria-texts
+  mcp_tool: clarify_name_argument
+  requested_ref: Shulchan Arukh, Yoreh Deah 70:3
+  normalized_ref: Shulchan Arukh, Yoreh De'ah 70:3
+  language: both
+  version_title: null
+  version_language: null
+  retrieved_at: '2026-05-28T22:33:18+00:00'
+  output_file: xlog/evidence/smicha86/u08/yd_70/seif_3/sources/ref-clarify.json
+- request_id: siman-text
+  mcp_server: sefaria-texts
+  mcp_tool: get_text
+  requested_ref: Shulchan Arukh, Yoreh Deah 70
+  normalized_ref: Shulchan Arukh, Yoreh De'ah 70
+  language: he
+  version_title: 'Ashlei Ravrevei: Shulchan Aruch Yoreh Deah, Lemberg, 1888'
+  version_language: hebrew
+  retrieved_at: '2026-05-28T22:33:18+00:00'
+  output_file: xlog/evidence/smicha86/u08/yd_70/seif_3/sources/siman-text.json
+- request_id: seif-text
+  mcp_server: sefaria-texts
+  mcp_tool: get_text
+  requested_ref: Shulchan Arukh, Yoreh Deah 70:3
+  normalized_ref: Shulchan Arukh, Yoreh De'ah 70:3
+  language: he
+  version_title: 'Ashlei Ravrevei: Shulchan Aruch Yoreh Deah, Lemberg, 1888'
+  version_language: hebrew
+  retrieved_at: '2026-05-28T22:33:18+00:00'
+  output_file: xlog/evidence/smicha86/u08/yd_70/seif_3/sources/seif-text.json
+- request_id: seif-translations
+  mcp_server: sefaria-texts
+  mcp_tool: get_english_translations
+  requested_ref: Shulchan Arukh, Yoreh Deah 70:3
+  normalized_ref: Shulchan Arukh, Yoreh De'ah 70:3
+  language: en
+  version_title: null
+  version_language: null
+  retrieved_at: '2026-05-28T22:33:19+00:00'
+  output_file: xlog/evidence/smicha86/u08/yd_70/seif_3/sources/seif-translations.json
+- request_id: seif-links
+  mcp_server: sefaria-texts
+  mcp_tool: get_links_between_texts
+  requested_ref: Shulchan Arukh, Yoreh Deah 70:3
+  normalized_ref: Shulchan Arukh, Yoreh De'ah 70:3
+  language: both
+  version_title: null
+  version_language: null
+  retrieved_at: '2026-05-28T22:33:19+00:00'
+  output_file: xlog/evidence/smicha86/u08/yd_70/seif_3/sources/seif-links.json
+source_refs:
+- ref_id: ref_yd_70_3
+  sefaria_ref: Shulchan Arukh, Yoreh De'ah 70:3
+  display_ref: Yoreh Deah 70:3
+  text_artifact: xlog/evidence/smicha86/u08/yd_70/seif_3/sources/seif-text.json
+  used_for_claims:
+  - claim_yd_70_3_both_salted_touching_requires_klipah
+  - claim_yd_70_3_issur_salted_heter_bland_touching_requires_klipah
+  - claim_yd_70_3_tzir_absorption_reason
+  - claim_yd_70_3_heter_salted_issur_bland_washing_without_klipah
+  - claim_yd_70_3_heter_salted_position_irrelevant
+  - claim_yd_70_3_touching_dissent_forbids_direct_contact
+  - claim_yd_70_3_dissent_adjacent_exudate_only_permits
+  - claim_yd_70_3_rema_issur_salted_heter_bland_even_adjacent_forbidden
+integrity:
+  all_sources_from_sefaria_mcp: true
+  unresolved_version_notes: []
+  unresolved_translation_notes: []
+  transport_notes:
+  - "Initial local resolver lookup for mcp.sefaria.org failed; the successful retry used a process-local DNS pin for mcp.sefaria.org only. All source requests still went through the Sefaria MCP SSE endpoint."

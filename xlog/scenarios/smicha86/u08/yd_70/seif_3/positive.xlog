@@ -1,0 +1,54 @@
+use corpus/yoreh_deah/siman_70/smicha86_u08_s70_seif_3.
+
+item(case_both_salted_touching).
+legal_category(case_both_salted_touching, heter_salted).
+legal_category(case_both_salted_touching, issur_salted).
+legal_category(case_both_salted_touching, contact_between_issur_and_heter).
+
+item(case_issur_salted_heter_bland_touching).
+legal_category(case_issur_salted_heter_bland_touching, issur_salted).
+legal_category(case_issur_salted_heter_bland_touching, heter_bland).
+legal_category(case_issur_salted_heter_bland_touching, contact_between_issur_and_heter).
+
+item(case_heter_salted_issur_bland_touching).
+legal_category(case_heter_salted_issur_bland_touching, heter_salted).
+legal_category(case_heter_salted_issur_bland_touching, issur_bland).
+legal_category(case_heter_salted_issur_bland_touching, contact_between_issur_and_heter).
+
+item(case_heter_salted_issur_bland_adjacent_exudates).
+legal_category(case_heter_salted_issur_bland_adjacent_exudates, heter_salted).
+legal_category(case_heter_salted_issur_bland_adjacent_exudates, issur_bland).
+legal_category(case_heter_salted_issur_bland_adjacent_exudates, adjacent_exudates_touch_without_direct_contact).
+
+item(case_issur_salted_heter_bland_adjacent_exudates).
+legal_category(case_issur_salted_heter_bland_adjacent_exudates, issur_salted).
+legal_category(case_issur_salted_heter_bland_adjacent_exudates, heter_bland).
+legal_category(case_issur_salted_heter_bland_adjacent_exudates, adjacent_exudates_touch_without_direct_contact).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_both_salted_touching, klipah_required_due_treifah_tzir, claim_yd_70_3_both_salted_touching_requires_klipah).
+expected_normative(mechaber, case_issur_salted_heter_bland_touching, klipah_required_due_treifah_tzir, claim_yd_70_3_issur_salted_heter_bland_touching_requires_klipah).
+expected_normative(mechaber, case_heter_salted_issur_bland_touching, washing_required_without_klipah, claim_yd_70_3_heter_salted_issur_bland_washing_without_klipah).
+expected_normative(yesh_mi_sheoser, case_heter_salted_issur_bland_touching, direct_touching_forbidden_by_dissent, claim_yd_70_3_touching_dissent_forbids_direct_contact).
+expected_normative(yesh_mi_sheoser, case_heter_salted_issur_bland_adjacent_exudates, adjacent_exudate_contact_permitted_by_dissent, claim_yd_70_3_dissent_adjacent_exudate_only_permits).
+expected_normative(rema, case_issur_salted_heter_bland_adjacent_exudates, forbidden_even_adjacent_when_issur_salted, claim_yd_70_3_rema_issur_salted_heter_bland_even_adjacent_forbidden).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
