@@ -1,0 +1,30 @@
+slice_id: smicha86_u08_s76_seif_3
+generated_at: '2026-05-29T14:10:23Z'
+validation_model: real_xlog_scenarios_only
+status: completed_under_host_contention
+xlog_binary:
+  path: /home/dev/.cargo/bin/xlog
+  version: xlog-cli 0.9.0-rc
+host_observation:
+  nproc: 16
+  note: "Host load remained above core count while validation ran; scenario timings are evidence of completion, not performance baselines."
+completed_slice_validation:
+  qa_run: xlog/evidence/smicha86/u08/yd_76/seif_3/qa-run.yaml
+  generated_at: '2026-05-29T13:56:32+00:00'
+  machine_status: pass
+  output_rows:
+    positive: 6
+    negative: 0
+    boundary: 4
+    conflict: 5
+    provenance: 20
+  run_total_ms:
+    positive: 197494
+    negative: 107842
+    boundary: 169616
+    conflict: 111749
+    provenance: 143001
+claims:
+  direct_http_used: false
+  manual_transcription_used: false
+  full_slice_validator_completed: true

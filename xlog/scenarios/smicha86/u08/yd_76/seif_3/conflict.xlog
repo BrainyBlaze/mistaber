@@ -1,0 +1,27 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_3.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_conflict(claim_yd_76_3_blood_veins_removed_roasted_even_whole, claim_yd_76_3_stringent_whole_roast_requires_jugulars_and_majority_simanim, whole_roast_permissive_vs_stringent_boundary).
+expected_conflict(claim_yd_76_3_raw_meat_requires_cutting_and_salting, claim_yd_76_3_blood_veins_removed_raw_without_salting, raw_cut_salt_requirement_vs_vein_removal_boundary).
+
+expected_exception(claim_yd_76_3_uncut_poultry_jugulars_cut_limb_by_limb_roast, claim_yd_76_3_uncut_poultry_jugulars_forbidden_even_roasted).
+expected_exception(claim_yd_76_3_blood_veins_removed_raw_without_salting, claim_yd_76_3_raw_meat_requires_cutting_and_salting).
+expected_exception(claim_yd_76_3_blood_veins_removed_roasted_even_whole, claim_yd_76_3_stringent_whole_roast_requires_jugulars_and_majority_simanim).
+
+missing_conflict(A, B, Kind) :-
+  expected_conflict(A, B, Kind),
+  not conflict(A, B, Kind).
+
+missing_exception(A, B) :-
+  expected_exception(A, B),
+  not exception_to(A, B).
+
+:- missing_conflict(A, B, Kind).
+:- missing_exception(A, B).
+
+?- conflict(A, B, Kind).
+?- exception_to(A, B).

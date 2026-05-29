@@ -1,0 +1,284 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_76/seif_3/provenance.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 36,
+    "cache_hits": 0,
+    "cache_misses": 36
+  },
+  "ast": {
+    "rules": 23,
+    "queries": 3,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 15
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:b965330e9e21af03",
+      "head": "expected_claim(claim_yd_76_3_uncut_poultry_jugulars_forbidden_even_roasted)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "b965330e9e21af03",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:eb58dfae1ff2b24e",
+      "head": "expected_claim(claim_yd_76_3_uncut_poultry_jugulars_cut_limb_by_limb_roast)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "eb58dfae1ff2b24e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:d6111400b4f3bc97",
+      "head": "expected_claim(claim_yd_76_3_raw_meat_requires_cutting_and_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "d6111400b4f3bc97",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:3116ab6366b6738c",
+      "head": "expected_claim(claim_yd_76_3_blood_veins_removed_raw_without_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "3116ab6366b6738c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:cb3d31e1934abc63",
+      "head": "expected_claim(claim_yd_76_3_blood_veins_removed_roasted_even_whole)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "cb3d31e1934abc63",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:76e88c7498f8f99c",
+      "head": "expected_claim(claim_yd_76_3_stringent_whole_roast_requires_jugulars_and_majority_simanim)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "76e88c7498f8f99c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:45917239a9346778",
+      "head": "expected_support(rule_yd_76_3_uncut_poultry_forbidden_even_roasted, claim_yd_76_3_uncut_poultry_jugulars_forbidden_even_roasted)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "45917239a9346778",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:473f9c2ed9db34bf",
+      "head": "expected_support(rule_yd_76_3_cut_limb_by_limb_roast_remedy, claim_yd_76_3_uncut_poultry_jugulars_cut_limb_by_limb_roast)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "473f9c2ed9db34bf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:093269de89bc3af0",
+      "head": "expected_support(rule_yd_76_3_raw_eating_forbidden_until_cut_salted, claim_yd_76_3_raw_meat_requires_cutting_and_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "093269de89bc3af0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:060d504b1b05e9c9",
+      "head": "expected_support(rule_yd_76_3_raw_eating_permitted_after_cut_salted, claim_yd_76_3_raw_meat_requires_cutting_and_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "060d504b1b05e9c9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:b2e286d432c275cf",
+      "head": "expected_support(rule_yd_76_3_blood_veins_removed_raw_unsalted, claim_yd_76_3_blood_veins_removed_raw_without_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "b2e286d432c275cf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:3efe6a6d3a881ab6",
+      "head": "expected_support(rule_yd_76_3_blood_veins_removed_whole_roast, claim_yd_76_3_blood_veins_removed_roasted_even_whole)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "3efe6a6d3a881ab6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:12a70ab44b59b2e3",
+      "head": "expected_support(rule_yd_76_3_stringent_whole_roast_forbidden_missing_cuts, claim_yd_76_3_stringent_whole_roast_requires_jugulars_and_majority_simanim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "12a70ab44b59b2e3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:8b4d0e63b73e6f6b",
+      "head": "expected_support(rule_yd_76_3_stringent_whole_roast_permitted_full_cuts, claim_yd_76_3_stringent_whole_roast_requires_jugulars_and_majority_simanim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "8b4d0e63b73e6f6b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:50cebfef1c3ab3e9",
+      "head": "expected_holds(mechaber, mechaber, claim_yd_76_3_uncut_poultry_jugulars_forbidden_even_roasted)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "50cebfef1c3ab3e9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:c1c133a5f50e14b0",
+      "head": "expected_holds(mechaber, mechaber, claim_yd_76_3_uncut_poultry_jugulars_cut_limb_by_limb_roast)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "c1c133a5f50e14b0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:dd4a014299a10535",
+      "head": "expected_holds(mechaber, mechaber, claim_yd_76_3_raw_meat_requires_cutting_and_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "dd4a014299a10535",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:2d4344bf5e1bcab2",
+      "head": "expected_holds(mechaber, mechaber, claim_yd_76_3_blood_veins_removed_raw_without_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "2d4344bf5e1bcab2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:2d2f07a6dce5e585",
+      "head": "expected_holds(mechaber, mechaber, claim_yd_76_3_blood_veins_removed_roasted_even_whole)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "2d2f07a6dce5e585",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:72832d26c3c63dd6",
+      "head": "expected_holds(some_stringent_opinion, some_stringent_opinion, claim_yd_76_3_stringent_whole_roast_requires_jugulars_and_majority_simanim)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "72832d26c3c63dd6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:5a4cbcd8e4104dda",
+      "head": "missing_claim(Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "5a4cbcd8e4104dda",
+      "support_relation_ids": ["expected_claim", "source_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:2a190e015acfd361",
+      "head": "missing_support(Rule, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "2a190e015acfd361",
+      "support_relation_ids": ["expected_support", "supports_claim"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:c643f930dc0ecf33",
+      "head": "missing_holds(World, Authority, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "c643f930dc0ecf33",
+      "support_relation_ids": ["expected_holds", "holds_in"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:source_claim(Claim, Ref, Summary)",
+      "query": "source_claim(Claim, Ref, Summary)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:supports_claim(Rule, Claim)",
+      "query": "supports_claim(Rule, Claim)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:2:holds_in(World, Authority, Claim)",
+      "query": "holds_in(World, Authority, Claim)",
+      "answer_relation": "__xlog_query_2",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

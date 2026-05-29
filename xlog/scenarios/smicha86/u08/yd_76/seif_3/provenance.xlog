@@ -1,0 +1,51 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_3.
+
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+
+expected_claim(claim_yd_76_3_uncut_poultry_jugulars_forbidden_even_roasted).
+expected_claim(claim_yd_76_3_uncut_poultry_jugulars_cut_limb_by_limb_roast).
+expected_claim(claim_yd_76_3_raw_meat_requires_cutting_and_salting).
+expected_claim(claim_yd_76_3_blood_veins_removed_raw_without_salting).
+expected_claim(claim_yd_76_3_blood_veins_removed_roasted_even_whole).
+expected_claim(claim_yd_76_3_stringent_whole_roast_requires_jugulars_and_majority_simanim).
+
+expected_support(rule_yd_76_3_uncut_poultry_forbidden_even_roasted, claim_yd_76_3_uncut_poultry_jugulars_forbidden_even_roasted).
+expected_support(rule_yd_76_3_cut_limb_by_limb_roast_remedy, claim_yd_76_3_uncut_poultry_jugulars_cut_limb_by_limb_roast).
+expected_support(rule_yd_76_3_raw_eating_forbidden_until_cut_salted, claim_yd_76_3_raw_meat_requires_cutting_and_salting).
+expected_support(rule_yd_76_3_raw_eating_permitted_after_cut_salted, claim_yd_76_3_raw_meat_requires_cutting_and_salting).
+expected_support(rule_yd_76_3_blood_veins_removed_raw_unsalted, claim_yd_76_3_blood_veins_removed_raw_without_salting).
+expected_support(rule_yd_76_3_blood_veins_removed_whole_roast, claim_yd_76_3_blood_veins_removed_roasted_even_whole).
+expected_support(rule_yd_76_3_stringent_whole_roast_forbidden_missing_cuts, claim_yd_76_3_stringent_whole_roast_requires_jugulars_and_majority_simanim).
+expected_support(rule_yd_76_3_stringent_whole_roast_permitted_full_cuts, claim_yd_76_3_stringent_whole_roast_requires_jugulars_and_majority_simanim).
+
+expected_holds(mechaber, mechaber, claim_yd_76_3_uncut_poultry_jugulars_forbidden_even_roasted).
+expected_holds(mechaber, mechaber, claim_yd_76_3_uncut_poultry_jugulars_cut_limb_by_limb_roast).
+expected_holds(mechaber, mechaber, claim_yd_76_3_raw_meat_requires_cutting_and_salting).
+expected_holds(mechaber, mechaber, claim_yd_76_3_blood_veins_removed_raw_without_salting).
+expected_holds(mechaber, mechaber, claim_yd_76_3_blood_veins_removed_roasted_even_whole).
+expected_holds(some_stringent_opinion, some_stringent_opinion, claim_yd_76_3_stringent_whole_roast_requires_jugulars_and_majority_simanim).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_76_3, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not holds_in(World, Authority, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).

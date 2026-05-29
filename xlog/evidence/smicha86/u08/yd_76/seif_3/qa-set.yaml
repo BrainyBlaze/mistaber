@@ -1,0 +1,43 @@
+slice_id: smicha86_u08_s76_seif_3
+validation_model: real_xlog_scenarios_only
+expected_answers:
+  positive:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_3/positive.xlog
+    expected_output_rows: 6
+    expectations:
+      - "Poultry whose jugular veins were not cut at slaughter is forbidden even when roasted whole."
+      - "Cutting that poultry limb by limb and roasting permits it."
+      - "Raw eating is permitted after cutting and salting."
+      - "Blood-vein removal permits raw eating without salting."
+      - "Blood-vein removal permits whole roasting."
+      - "The stringent opinion permits whole roasting after jugulars and most of the two simanim were cut."
+  negative:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_3/negative.xlog
+    expected_output_rows: 0
+    expectations:
+      - "Normal poultry roasting with jugular veins cut does not trigger the uncut-jugular prohibition."
+      - "Raw cut meat without salting does not trigger raw-eating permission."
+      - "Raw salted meat without cutting does not trigger raw-eating permission."
+      - "Whole roast without the stringent marker does not trigger a watched seif 3 outcome."
+  boundary:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_3/boundary.xlog
+    expected_output_rows: 4
+    expectations:
+      - "Raw uncut unsalted meat receives the raw-eating prohibition until cutting and salting."
+      - "The stringent opinion forbids whole roast when jugulars or most simanim are missing."
+      - "Blood-vein removal remains a boundary permitting raw unsalted eating."
+      - "Cutting limb by limb remains the remedy for poultry with uncut jugulars."
+  conflict:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_3/conflict.xlog
+    expected_output_rows: 5
+    expectations:
+      - "Blood-vein-removal whole-roast permission conflicts with the recorded stringent whole-roast boundary."
+      - "Raw cut-and-salt requirement conflicts with the blood-vein-removal raw-unsalted permission boundary."
+      - "The cut-limb-by-limb remedy, blood-vein-removal raw permission, and blood-vein-removal whole-roast permission are recorded as exception_to facts."
+  provenance:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_3/provenance.xlog
+    expected_output_rows: 20
+    expectations:
+      - "Six source claims are present under ref_yd_76_3."
+      - "Eight supports_claim links connect encoded rules to source claims."
+      - "Six holds_in facts connect Mechaber and some_stringent_opinion worlds to source claims."

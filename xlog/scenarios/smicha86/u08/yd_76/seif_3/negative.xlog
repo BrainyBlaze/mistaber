@@ -1,0 +1,30 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_3.
+
+item(case_normal_poultry_roast_jugulars_cut).
+legal_category(case_normal_poultry_roast_jugulars_cut, poultry).
+legal_category(case_normal_poultry_roast_jugulars_cut, jugular_veins_cut).
+legal_category(case_normal_poultry_roast_jugulars_cut, roasted_by_fire).
+
+item(case_raw_unspecified_cut_without_salt).
+legal_category(case_raw_unspecified_cut_without_salt, meat).
+legal_category(case_raw_unspecified_cut_without_salt, raw_eating_context).
+legal_category(case_raw_unspecified_cut_without_salt, cut_into_pieces).
+
+item(case_raw_salted_without_cut).
+legal_category(case_raw_salted_without_cut, meat).
+legal_category(case_raw_salted_without_cut, raw_eating_context).
+legal_category(case_raw_salted_without_cut, salted_for_blood_removal).
+
+item(case_whole_roast_without_stringent_marker).
+legal_category(case_whole_roast_without_stringent_marker, poultry).
+legal_category(case_whole_roast_without_stringent_marker, whole_roasted).
+legal_category(case_whole_roast_without_stringent_marker, roasted_by_fire).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

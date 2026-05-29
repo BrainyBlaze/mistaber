@@ -1,0 +1,57 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_3.
+
+item(case_raw_uncut_unsalted).
+legal_category(case_raw_uncut_unsalted, meat).
+legal_category(case_raw_uncut_unsalted, raw_eating_context).
+legal_category(case_raw_uncut_unsalted, uncut).
+legal_category(case_raw_uncut_unsalted, unsalted).
+
+item(case_stringent_whole_roast_missing_cuts).
+legal_category(case_stringent_whole_roast_missing_cuts, poultry).
+legal_category(case_stringent_whole_roast_missing_cuts, whole_roasted).
+legal_category(case_stringent_whole_roast_missing_cuts, roasted_by_fire).
+legal_category(case_stringent_whole_roast_missing_cuts, missing_jugulars_or_majority_simanim_cut).
+
+item(case_blood_veins_removed_raw_unsalted_boundary).
+legal_category(case_blood_veins_removed_raw_unsalted_boundary, meat).
+legal_category(case_blood_veins_removed_raw_unsalted_boundary, raw_eating_context).
+legal_category(case_blood_veins_removed_raw_unsalted_boundary, blood_veins_removed).
+legal_category(case_blood_veins_removed_raw_unsalted_boundary, unsalted).
+
+item(case_uncut_poultry_cut_limb_boundary).
+legal_category(case_uncut_poultry_cut_limb_boundary, poultry).
+legal_category(case_uncut_poultry_cut_limb_boundary, jugular_veins_not_cut_at_slaughter).
+legal_category(case_uncut_poultry_cut_limb_boundary, cut_limb_by_limb).
+legal_category(case_uncut_poultry_cut_limb_boundary, roasted_by_fire).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred forbidden_raw_permission_without_vein_removal_or_salting(symbol).
+private pred forbidden_whole_roast_permission_without_cut_requirement(symbol).
+
+expected_normative(mechaber, case_raw_uncut_unsalted, raw_eating_forbidden_until_cut_and_salted, claim_yd_76_3_raw_meat_requires_cutting_and_salting).
+expected_normative(some_stringent_opinion, case_stringent_whole_roast_missing_cuts, whole_roast_forbidden_until_jugulars_and_majority_simanim_cut, claim_yd_76_3_stringent_whole_roast_requires_jugulars_and_majority_simanim).
+expected_normative(mechaber, case_blood_veins_removed_raw_unsalted_boundary, raw_without_salting_permitted_after_blood_veins_removed, claim_yd_76_3_blood_veins_removed_raw_without_salting).
+expected_normative(mechaber, case_uncut_poultry_cut_limb_boundary, permitted_after_cut_limb_by_limb_and_roasted, claim_yd_76_3_uncut_poultry_jugulars_cut_limb_by_limb_roast).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+forbidden_raw_permission_without_vein_removal_or_salting(Item) :-
+  normative_outcome(_, Item, raw_without_salting_permitted_after_blood_veins_removed, _),
+  not legal_category(Item, blood_veins_removed).
+
+forbidden_whole_roast_permission_without_cut_requirement(Item) :-
+  normative_outcome(some_stringent_opinion, Item, whole_roast_permitted_after_jugulars_and_majority_simanim_cut, _),
+  not legal_category(Item, majority_two_simanim_cut).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- forbidden_raw_permission_without_vein_removal_or_salting(Item).
+:- forbidden_whole_roast_permission_without_cut_requirement(Item).
+
+?- normative_outcome(World, Item, Outcome, Claim).
