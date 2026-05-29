@@ -5,7 +5,7 @@
 - Lifecycle state: `awaiting_human`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u08/yd_69/seif_4/evidence-manifest.yaml`
-- Review PR: TBD
+- Review PR: https://github.com/BrainyBlaze/mistaber/pull/218
 ## Human Reviewer Request
 Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 69:4`.
 Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
