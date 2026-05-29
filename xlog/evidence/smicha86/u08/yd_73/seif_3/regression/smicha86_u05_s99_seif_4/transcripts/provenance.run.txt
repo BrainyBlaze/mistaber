@@ -1,0 +1,26 @@
+$ xlog run xlog/scenarios/smicha86/u05/yd_99/seif_4/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++---------------------------------------------------------+-------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                      | c1          | c2                                                                                                                                                                                                 |
++---------------------------------------------------------+-------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_99_4_measure_sauce_sediment_pieces             | ref_yd_99_4 | Mechaber measures nullification using the sauce or gravy, pot sediment, and pieces that are present in the mixture.                                                                                |
+| claim_yd_99_4_present_state_measurement_after_reduction | ref_yd_99_4 | In a different-kind mixture, the permitted and prohibited sides are measured as they come before us, even if the permitted side was initially larger and diminished through cooking or absorption. |
+| claim_yd_99_4_same_kind_pot_wall_absorption_counts      | ref_yd_99_4 | In a same-kind mixture, absorbed matter remaining in the pot walls is counted by careful estimate together with what is before us.                                                                 |
+| claim_yd_99_4_fire_loss_excluded_from_measurement       | ref_yd_99_4 | Matter lost by fire and entirely gone is excluded from nullification measurement.                                                                                                                  |
++---------------------------------------------------------+-------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++--------------------------------------------------------+---------------------------------------------------------+
+| c0                                                     | c1                                                      |
++--------------------------------------------------------+---------------------------------------------------------+
+| rule_yd_99_4_measure_sauce_sediment_pieces             | claim_yd_99_4_measure_sauce_sediment_pieces             |
+| rule_yd_99_4_present_state_measurement_after_reduction | claim_yd_99_4_present_state_measurement_after_reduction |
+| rule_yd_99_4_same_kind_pot_wall_absorption_counts      | claim_yd_99_4_same_kind_pot_wall_absorption_counts      |
+| rule_yd_99_4_fire_loss_excluded_from_measurement       | claim_yd_99_4_fire_loss_excluded_from_measurement       |
++--------------------------------------------------------+---------------------------------------------------------+
+
+[stderr]
+{"total_ms":2323,"strata":[{"stratum":0,"rules":47,"recursive":false,"iterations":1,"duration_ms":2133,"ops":[{"op":"scan","calls":59,"duration_ms":14},{"op":"project","calls":5,"duration_ms":0},{"op":"join","calls":12,"duration_ms":0},{"op":"union","calls":47,"duration_ms":2113},{"op":"filter","calls":17,"duration_ms":2}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":190,"ops":[{"op":"scan","calls":16,"duration_ms":3},{"op":"diff","calls":4,"duration_ms":182},{"op":"project","calls":8,"duration_ms":2},{"op":"join","calls":4,"duration_ms":0},{"op":"union","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":8}
+Symbols: 32 interned (2277 bytes)

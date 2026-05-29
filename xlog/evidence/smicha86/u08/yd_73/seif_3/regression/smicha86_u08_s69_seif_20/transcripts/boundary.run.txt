@@ -1,0 +1,19 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_20/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+----------------------------------------+-----------------------------------------------------+-------------------------------------------------------+
+| computed_0 | c0                                     | computed_2                                          | computed_3                                            |
++------------+----------------------------------------+-----------------------------------------------------+-------------------------------------------------------+
+| rema       | case_outside_brine_boundary            | outside_brine_part_permitted                        | claim_yd_69_20_outside_brine_permitted_custom         |
+| rema       | case_brine_submerged_boundary          | brine_submerged_part_requires_klipah_custom         | claim_yd_69_20_rema_klipah_for_brine_submerged_custom |
+| rema       | case_loss_mitzvah_dirty_dairy_boundary | post_salting_brine_not_hot_for_loss_mitzvah         | claim_yd_69_20_great_loss_mitzvah_leniency            |
+| rema       | case_ordinary_dirty_dairy_boundary     | dirty_dairy_vessel_forbids_meat                     | claim_yd_69_20_dirty_dairy_vessel_forbids_meat        |
+| mechaber   | case_immediate_roast_boundary          | roast_without_post_washing_permitted_when_immediate | claim_yd_69_20_roasting_without_washing_boundary      |
+| mechaber   | case_left_in_salt_boundary             | left_in_salt_requires_washing_before_roasting       | claim_yd_69_20_roasting_without_washing_boundary      |
++------------+----------------------------------------+-----------------------------------------------------+-------------------------------------------------------+
+
+[stderr]
+{"total_ms":10751,"strata":[{"stratum":0,"rules":146,"recursive":false,"iterations":1,"duration_ms":9286,"ops":[{"op":"union","calls":146,"duration_ms":9234},{"op":"scan","calls":146,"duration_ms":47}]},{"stratum":1,"rules":20,"recursive":false,"iterations":1,"duration_ms":1330,"ops":[{"op":"join","calls":60,"duration_ms":27},{"op":"project","calls":24,"duration_ms":8},{"op":"union","calls":20,"duration_ms":1080},{"op":"filter","calls":78,"duration_ms":55},{"op":"diff","calls":4,"duration_ms":133},{"op":"scan","calls":84,"duration_ms":22}]},{"stratum":2,"rules":2,"recursive":false,"iterations":1,"duration_ms":133,"ops":[{"op":"project","calls":2,"duration_ms":0},{"op":"scan","calls":4,"duration_ms":1},{"op":"join","calls":1,"duration_ms":0},{"op":"union","calls":2,"duration_ms":0},{"op":"diff","calls":1,"duration_ms":131}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":6}
+Symbols: 105 interned (7245 bytes)

@@ -1,0 +1,169 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_69/seif_19/positive.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 20,
+    "cache_hits": 0,
+    "cache_misses": 20
+  },
+  "ast": {
+    "rules": 12,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:75e62625b456a614",
+      "head": "item(case_salted_washed_meat_nonboiling_water)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "75e62625b456a614",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:7f2858433f5927e4",
+      "head": "legal_category(case_salted_washed_meat_nonboiling_water, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "7f2858433f5927e4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:89e0f3b229285710",
+      "head": "legal_category(case_salted_washed_meat_nonboiling_water, salted_after_required_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "89e0f3b229285710",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:a51f25d991809201",
+      "head": "legal_category(case_salted_washed_meat_nonboiling_water, washed_after_salting)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "a51f25d991809201",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:4f920536dce49dd6",
+      "head": "legal_category(case_salted_washed_meat_nonboiling_water, post_salting_water_placement)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "4f920536dce49dd6",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:2c3d7c8d226da43d",
+      "head": "legal_category(case_salted_washed_meat_nonboiling_water, water_not_boiling)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "2c3d7c8d226da43d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:f26f53422b318332",
+      "head": "expected_normative(mechaber, case_salted_washed_meat_nonboiling_water, nonboiling_water_placement_permitted_after_salting_washing, claim_yd_69_19_nonboiling_water_permitted_after_salting_washing)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "f26f53422b318332",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:e167a580b0b79478",
+      "head": "expected_normative(some_opinion, case_salted_washed_meat_nonboiling_water, boiling_water_required_for_post_salting_soak, claim_yd_69_19_some_require_boiling_water)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "e167a580b0b79478",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:e3011a6ef19a99e1",
+      "head": "expected_normative(rema, case_salted_washed_meat_nonboiling_water, custom_follows_nonboiling_water_permission, claim_yd_69_19_rema_custom_first_opinion)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "e3011a6ef19a99e1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

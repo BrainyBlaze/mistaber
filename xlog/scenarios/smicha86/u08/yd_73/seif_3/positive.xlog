@@ -1,0 +1,51 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_3.
+
+item(case_mechaber_pre_roast_cutting).
+legal_category(case_mechaber_pre_roast_cutting, liver).
+legal_category(case_mechaber_pre_roast_cutting, roasting_preparation).
+legal_category(case_mechaber_pre_roast_cutting, before_roasting).
+legal_category(case_mechaber_pre_roast_cutting, blood_in_vessels).
+
+item(case_mechaber_post_roast_cutting).
+legal_category(case_mechaber_post_roast_cutting, liver).
+legal_category(case_mechaber_post_roast_cutting, roasting_preparation).
+legal_category(case_mechaber_post_roast_cutting, not_cut_before_roasting).
+legal_category(case_mechaber_post_roast_cutting, after_roasting).
+
+item(case_rema_no_cut_needed).
+legal_category(case_rema_no_cut_needed, liver).
+legal_category(case_rema_no_cut_needed, roasting_preparation).
+legal_category(case_rema_no_cut_needed, no_cut_before_roasting).
+legal_category(case_rema_no_cut_needed, no_cut_opinion_context).
+
+item(case_rema_custom_lchatchila).
+legal_category(case_rema_custom_lchatchila, liver).
+legal_category(case_rema_custom_lchatchila, roasting_preparation).
+legal_category(case_rema_custom_lchatchila, no_cut_before_roasting).
+legal_category(case_rema_custom_lchatchila, lchatchila).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_mechaber_pre_roast_cutting, cut_liver_for_roasting_due_to_vessel_blood, claim_yd_73_3_cut_for_roasting_due_to_vessel_blood).
+expected_normative(mechaber, case_mechaber_post_roast_cutting, cut_liver_after_roasting_if_not_cut_before, claim_yd_73_3_cut_after_roasting_if_not_cut_before).
+expected_normative(rema, case_rema_no_cut_needed, no_cut_needed_for_liver_roasting, claim_yd_73_3_rema_no_cut_needed_for_roasting).
+expected_normative(rema, case_rema_custom_lchatchila, custom_allows_no_cut_for_liver_roasting_lchatchila, claim_yd_73_3_rema_custom_no_cut_lchatchila).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

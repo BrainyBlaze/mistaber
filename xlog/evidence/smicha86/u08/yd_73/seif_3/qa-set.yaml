@@ -1,0 +1,54 @@
+slice_id: smicha86_u08_s73_seif_3
+validation_model: real_xlog_scenarios_only
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_3/positive.xlog
+    source_claims:
+      - claim_yd_73_3_cut_for_roasting_due_to_vessel_blood
+      - claim_yd_73_3_cut_after_roasting_if_not_cut_before
+      - claim_yd_73_3_rema_no_cut_needed_for_roasting
+      - claim_yd_73_3_rema_custom_no_cut_lchatchila
+    expected_outputs:
+      - "Mechaber pre-roast cutting requirement is produced for liver roasting preparation with vessel blood"
+      - "Mechaber post-roast cutting remedy is produced when the liver was not cut before roasting"
+      - "Rema no-cut-needed view is produced in its opinion context"
+      - "Rema lchatchila custom is produced when the no-cut practice is relied on initially"
+  - id: negative
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_3/negative.xlog
+    source_claims:
+      - claim_yd_73_3_cut_for_roasting_due_to_vessel_blood
+      - claim_yd_73_3_rema_no_cut_needed_for_roasting
+    expected_outputs:
+      - "cooking-in-pot rather than roasting does not trigger the roasting preparation outcomes"
+      - "roasting meat that is not liver does not trigger the liver-specific outcomes"
+  - id: boundary
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_3/boundary.xlog
+    source_claims:
+      - claim_yd_73_3_cut_for_roasting_due_to_vessel_blood
+      - claim_yd_73_3_cut_after_roasting_if_not_cut_before
+      - claim_yd_73_3_rema_custom_no_cut_lchatchila
+    expected_outputs:
+      - "after-roasting case where cutting was not done before triggers the post-roast cutting remedy"
+      - "same case can still carry Rema's lchatchila no-cut custom"
+      - "after-roasting case does not trigger the before-roasting cutting requirement"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_3/conflict.xlog
+    source_claims:
+      - claim_yd_73_3_cut_for_roasting_due_to_vessel_blood
+      - claim_yd_73_3_rema_no_cut_needed_for_roasting
+      - claim_yd_73_3_rema_custom_no_cut_lchatchila
+    expected_outputs:
+      - "conflict records Mechaber cutting requirement versus Rema no-cut view"
+      - "conflict records Mechaber cutting requirement versus Rema lchatchila custom"
+      - "exception_to records the Rema no-cut view and custom as limiting the Mechaber cutting requirement"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_3/provenance.xlog
+    source_claims:
+      - claim_yd_73_3_cut_for_roasting_due_to_vessel_blood
+      - claim_yd_73_3_cut_after_roasting_if_not_cut_before
+      - claim_yd_73_3_rema_no_cut_needed_for_roasting
+      - claim_yd_73_3_rema_custom_no_cut_lchatchila
+    expected_outputs:
+      - "source_claim(<claim>, ref_yd_73_3, _)"
+      - "supports_claim(<rule>, <claim>)"
+      - "holds_in(<world>, <authority>, <claim>)"

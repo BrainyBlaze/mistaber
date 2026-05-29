@@ -1,0 +1,160 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_73/seif_3/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 15,
+    "cache_hits": 0,
+    "cache_misses": 15
+  },
+  "ast": {
+    "rules": 11,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 1
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 6
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:441979be57806fca",
+      "head": "item(case_cooked_liver_not_roasting)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "441979be57806fca",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:263e3c3ab44d9bf7",
+      "head": "legal_category(case_cooked_liver_not_roasting, liver)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "263e3c3ab44d9bf7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:797e1bf204c4abe9",
+      "head": "legal_category(case_cooked_liver_not_roasting, cooking_in_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "797e1bf204c4abe9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:74d35c7d605d2d1a",
+      "head": "legal_category(case_cooked_liver_not_roasting, before_roasting)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "74d35c7d605d2d1a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:20b9b5624c6f458d",
+      "head": "legal_category(case_cooked_liver_not_roasting, blood_in_vessels)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "20b9b5624c6f458d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:42914714d7066592",
+      "head": "item(case_roasting_meat_not_liver)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "42914714d7066592",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:706c6b83c760915e",
+      "head": "legal_category(case_roasting_meat_not_liver, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "706c6b83c760915e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:44befe588014b3b0",
+      "head": "legal_category(case_roasting_meat_not_liver, roasting_preparation)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "44befe588014b3b0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:f85634c02d6954ce",
+      "head": "legal_category(case_roasting_meat_not_liver, before_roasting)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "f85634c02d6954ce",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:701b16e5cfa24579",
+      "head": "legal_category(case_roasting_meat_not_liver, blood_in_vessels)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "701b16e5cfa24579",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:704dd3dfe62b6945",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "704dd3dfe62b6945",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

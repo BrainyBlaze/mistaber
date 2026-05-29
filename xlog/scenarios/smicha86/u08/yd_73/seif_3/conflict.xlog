@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_3.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_conflict(claim_yd_73_3_cut_for_roasting_due_to_vessel_blood, claim_yd_73_3_rema_no_cut_needed_for_roasting, mechaber_cut_requirement_vs_rema_no_cut_view).
+expected_conflict(claim_yd_73_3_cut_for_roasting_due_to_vessel_blood, claim_yd_73_3_rema_custom_no_cut_lchatchila, mechaber_cut_requirement_vs_rema_lchatchila_custom).
+expected_exception(claim_yd_73_3_rema_no_cut_needed_for_roasting, claim_yd_73_3_cut_for_roasting_due_to_vessel_blood).
+expected_exception(claim_yd_73_3_rema_custom_no_cut_lchatchila, claim_yd_73_3_cut_for_roasting_due_to_vessel_blood).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+missing_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+:- missing_exception(ClaimA, ClaimB).
+
+?- conflict(ClaimA, ClaimB, Reason).

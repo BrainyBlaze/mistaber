@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_3.
+
+private pred expected_source_claim(symbol, symbol).
+private pred actual_source_claim(symbol, symbol).
+private pred missing_source_claim(symbol, symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred actual_holds(symbol, symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+
+expected_source_claim(claim_yd_73_3_cut_for_roasting_due_to_vessel_blood, ref_yd_73_3).
+expected_source_claim(claim_yd_73_3_cut_after_roasting_if_not_cut_before, ref_yd_73_3).
+expected_source_claim(claim_yd_73_3_rema_no_cut_needed_for_roasting, ref_yd_73_3).
+expected_source_claim(claim_yd_73_3_rema_custom_no_cut_lchatchila, ref_yd_73_3).
+
+expected_support(rule_yd_73_3_cut_for_roasting_due_to_vessel_blood, claim_yd_73_3_cut_for_roasting_due_to_vessel_blood).
+expected_support(rule_yd_73_3_cut_after_roasting_if_not_cut_before, claim_yd_73_3_cut_after_roasting_if_not_cut_before).
+expected_support(rule_yd_73_3_rema_no_cut_needed_for_roasting, claim_yd_73_3_rema_no_cut_needed_for_roasting).
+expected_support(rule_yd_73_3_rema_custom_no_cut_lchatchila, claim_yd_73_3_rema_custom_no_cut_lchatchila).
+
+expected_holds(mechaber, mechaber, claim_yd_73_3_cut_for_roasting_due_to_vessel_blood).
+expected_holds(mechaber, mechaber, claim_yd_73_3_cut_after_roasting_if_not_cut_before).
+expected_holds(rema, rema, claim_yd_73_3_rema_no_cut_needed_for_roasting).
+expected_holds(rema, rema, claim_yd_73_3_rema_custom_no_cut_lchatchila).
+
+actual_source_claim(Claim, Ref) :-
+  source_claim(Claim, Ref, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_holds(World, Authority, Claim) :-
+  holds_in(World, Authority, Claim).
+
+missing_source_claim(Claim, Ref) :-
+  expected_source_claim(Claim, Ref),
+  not actual_source_claim(Claim, Ref).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not actual_holds(World, Authority, Claim).
+
+:- missing_source_claim(Claim, Ref).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+
+?- source_claim(Claim, Ref, Text).
