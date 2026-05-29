@@ -1,0 +1,63 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_4.
+
+item(case_knife_unsalted_not_fully_roasted).
+legal_category(case_knife_unsalted_not_fully_roasted, meat).
+legal_category(case_knife_unsalted_not_fully_roasted, unsalted_meat).
+legal_category(case_knife_unsalted_not_fully_roasted, roasted_by_fire).
+legal_category(case_knife_unsalted_not_fully_roasted, near_fire).
+legal_category(case_knife_unsalted_not_fully_roasted, not_fully_roasted).
+legal_category(case_knife_unsalted_not_fully_roasted, cut_with_knife).
+
+item(case_unsalted_roast_skewer).
+legal_category(case_unsalted_roast_skewer, skewer).
+legal_category(case_unsalted_roast_skewer, used_to_roast_unsalted_meat).
+
+item(case_hot_roast_left_on_skewer).
+legal_category(case_hot_roast_left_on_skewer, meat).
+legal_category(case_hot_roast_left_on_skewer, roasted_by_fire).
+legal_category(case_hot_roast_left_on_skewer, hot_meat).
+legal_category(case_hot_roast_left_on_skewer, on_skewer).
+legal_category(case_hot_roast_left_on_skewer, removed_from_fire).
+legal_category(case_hot_roast_left_on_skewer, blood_flow_stopped).
+
+item(case_custom_permit_disputed).
+legal_category(case_custom_permit_disputed, seif_4_disputed_case).
+legal_category(case_custom_permit_disputed, customary_permission).
+
+item(case_rema_lchatchila_disputed).
+legal_category(case_rema_lchatchila_disputed, seif_4_disputed_case).
+legal_category(case_rema_lchatchila_disputed, lchatchila).
+
+item(case_rema_bedieved_disputed).
+legal_category(case_rema_bedieved_disputed, seif_4_disputed_case).
+legal_category(case_rema_bedieved_disputed, bedieved).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(some_opinion, case_knife_unsalted_not_fully_roasted, knife_cutting_forbidden_before_fully_roasted, claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden).
+expected_normative(some_opinion, case_knife_unsalted_not_fully_roasted, knife_absorbs_blood_concern, claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden).
+expected_normative(some_opinion, case_unsalted_roast_skewer, skewer_forbidden_after_unsalted_roast, claim_yd_76_4_skewer_used_for_unsalted_roast_forbidden).
+expected_normative(some_opinion, case_hot_roast_left_on_skewer, leaving_roast_on_skewer_forbidden_after_fire, claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden).
+expected_normative(some_opinion, case_hot_roast_left_on_skewer, hot_meat_reabsorbs_blood_concern, claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden).
+expected_normative(permissive_opinion, case_custom_permit_disputed, custom_permits_all_seif_4_disputed_cases, claim_yd_76_4_some_permit_all_cases_custom_permit).
+expected_normative(rema, case_rema_lchatchila_disputed, lchatchila_careful_with_seif_4_disputed_cases, claim_yd_76_4_rema_lchatchila_careful_bedieved_permit).
+expected_normative(rema, case_rema_bedieved_disputed, bedieved_permitted_in_seif_4_disputed_cases, claim_yd_76_4_rema_lchatchila_careful_bedieved_permit).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

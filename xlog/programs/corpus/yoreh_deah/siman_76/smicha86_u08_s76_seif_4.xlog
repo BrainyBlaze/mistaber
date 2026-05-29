@@ -1,0 +1,132 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain evidence_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred evidence_artifact(evidence_id, symbol, symbol).
+pred human_verdict(rule_id, symbol, symbol, symbol, symbol).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred food(item).
+pred legal_category(item, category).
+pred food_category(item, category).
+pred contains(item, item).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_76_4, "Shulchan Arukh, Yoreh De'ah 76:4").
+
+source_claim(claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden, ref_yd_76_4, "A recorded opinion forbids cutting unsalted roast meat near the fire with a knife before it is fully roasted because the knife absorbs blood.").
+source_claim(claim_yd_76_4_skewer_used_for_unsalted_roast_forbidden, ref_yd_76_4, "A recorded opinion forbids the skewer used to roast unsalted meat.").
+source_claim(claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden, ref_yd_76_4, "A recorded opinion forbids leaving hot roast on the skewer after removal from fire once blood flow has stopped, because it may reabsorb blood.").
+source_claim(claim_yd_76_4_some_permit_all_cases_custom_permit, ref_yd_76_4, "A permissive view permits all of the disputed knife, skewer, and post-fire skewer cases, and this is the custom.").
+source_claim(claim_yd_76_4_rema_lchatchila_careful_bedieved_permit, ref_yd_76_4, "Rema records that the custom is to be careful initially while permitting these cases after the fact.").
+
+supports_claim(rule_yd_76_4_knife_cutting_forbidden, claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden).
+supports_claim(rule_yd_76_4_knife_absorbs_blood, claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden).
+supports_claim(rule_yd_76_4_skewer_forbidden, claim_yd_76_4_skewer_used_for_unsalted_roast_forbidden).
+supports_claim(rule_yd_76_4_leaving_roast_on_skewer_forbidden, claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden).
+supports_claim(rule_yd_76_4_hot_meat_reabsorbs_blood, claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden).
+supports_claim(rule_yd_76_4_custom_permits_all, claim_yd_76_4_some_permit_all_cases_custom_permit).
+supports_claim(rule_yd_76_4_rema_lchatchila_careful, claim_yd_76_4_rema_lchatchila_careful_bedieved_permit).
+supports_claim(rule_yd_76_4_rema_bedieved_permit, claim_yd_76_4_rema_lchatchila_careful_bedieved_permit).
+
+authority(some_opinion).
+authority(permissive_opinion).
+authority(rema).
+world(some_opinion).
+world(permissive_opinion).
+world(rema).
+
+holds_in(some_opinion, some_opinion, claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden).
+holds_in(some_opinion, some_opinion, claim_yd_76_4_skewer_used_for_unsalted_roast_forbidden).
+holds_in(some_opinion, some_opinion, claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden).
+holds_in(permissive_opinion, permissive_opinion, claim_yd_76_4_some_permit_all_cases_custom_permit).
+holds_in(rema, rema, claim_yd_76_4_rema_lchatchila_careful_bedieved_permit).
+
+condition(claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden, unsalted_meat).
+condition(claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden, roasted_by_fire).
+condition(claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden, near_fire).
+condition(claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden, not_fully_roasted).
+condition(claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden, cut_with_knife).
+condition(claim_yd_76_4_skewer_used_for_unsalted_roast_forbidden, skewer).
+condition(claim_yd_76_4_skewer_used_for_unsalted_roast_forbidden, used_to_roast_unsalted_meat).
+condition(claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden, hot_meat).
+condition(claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden, on_skewer).
+condition(claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden, removed_from_fire).
+condition(claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden, blood_flow_stopped).
+condition(claim_yd_76_4_some_permit_all_cases_custom_permit, seif_4_disputed_case).
+condition(claim_yd_76_4_some_permit_all_cases_custom_permit, customary_permission).
+condition(claim_yd_76_4_rema_lchatchila_careful_bedieved_permit, seif_4_disputed_case).
+condition(claim_yd_76_4_rema_lchatchila_careful_bedieved_permit, lchatchila).
+condition(claim_yd_76_4_rema_lchatchila_careful_bedieved_permit, bedieved).
+
+exception_to(claim_yd_76_4_some_permit_all_cases_custom_permit, claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden).
+exception_to(claim_yd_76_4_some_permit_all_cases_custom_permit, claim_yd_76_4_skewer_used_for_unsalted_roast_forbidden).
+exception_to(claim_yd_76_4_some_permit_all_cases_custom_permit, claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden).
+exception_to(claim_yd_76_4_rema_lchatchila_careful_bedieved_permit, claim_yd_76_4_some_permit_all_cases_custom_permit).
+
+conflict(claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden, claim_yd_76_4_some_permit_all_cases_custom_permit, knife_absorption_restriction_vs_custom_permission).
+conflict(claim_yd_76_4_skewer_used_for_unsalted_roast_forbidden, claim_yd_76_4_some_permit_all_cases_custom_permit, skewer_restriction_vs_custom_permission).
+conflict(claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden, claim_yd_76_4_some_permit_all_cases_custom_permit, post_fire_skewer_reabsorption_vs_custom_permission).
+conflict(claim_yd_76_4_rema_lchatchila_careful_bedieved_permit, claim_yd_76_4_some_permit_all_cases_custom_permit, lchatchila_careful_vs_custom_permission_boundary).
+
+normative_outcome(some_opinion, Case, knife_cutting_forbidden_before_fully_roasted, claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden) :-
+  legal_category(Case, meat),
+  legal_category(Case, unsalted_meat),
+  legal_category(Case, roasted_by_fire),
+  legal_category(Case, near_fire),
+  legal_category(Case, not_fully_roasted),
+  legal_category(Case, cut_with_knife).
+
+normative_outcome(some_opinion, Case, knife_absorbs_blood_concern, claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden) :-
+  legal_category(Case, meat),
+  legal_category(Case, unsalted_meat),
+  legal_category(Case, roasted_by_fire),
+  legal_category(Case, near_fire),
+  legal_category(Case, not_fully_roasted),
+  legal_category(Case, cut_with_knife).
+
+normative_outcome(some_opinion, Case, skewer_forbidden_after_unsalted_roast, claim_yd_76_4_skewer_used_for_unsalted_roast_forbidden) :-
+  legal_category(Case, skewer),
+  legal_category(Case, used_to_roast_unsalted_meat).
+
+normative_outcome(some_opinion, Case, leaving_roast_on_skewer_forbidden_after_fire, claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden) :-
+  legal_category(Case, meat),
+  legal_category(Case, roasted_by_fire),
+  legal_category(Case, hot_meat),
+  legal_category(Case, on_skewer),
+  legal_category(Case, removed_from_fire),
+  legal_category(Case, blood_flow_stopped).
+
+normative_outcome(some_opinion, Case, hot_meat_reabsorbs_blood_concern, claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden) :-
+  legal_category(Case, meat),
+  legal_category(Case, roasted_by_fire),
+  legal_category(Case, hot_meat),
+  legal_category(Case, on_skewer),
+  legal_category(Case, removed_from_fire),
+  legal_category(Case, blood_flow_stopped).
+
+normative_outcome(permissive_opinion, Case, custom_permits_all_seif_4_disputed_cases, claim_yd_76_4_some_permit_all_cases_custom_permit) :-
+  legal_category(Case, seif_4_disputed_case),
+  legal_category(Case, customary_permission).
+
+normative_outcome(rema, Case, lchatchila_careful_with_seif_4_disputed_cases, claim_yd_76_4_rema_lchatchila_careful_bedieved_permit) :-
+  legal_category(Case, seif_4_disputed_case),
+  legal_category(Case, lchatchila).
+
+normative_outcome(rema, Case, bedieved_permitted_in_seif_4_disputed_cases, claim_yd_76_4_rema_lchatchila_careful_bedieved_permit) :-
+  legal_category(Case, seif_4_disputed_case),
+  legal_category(Case, bedieved).

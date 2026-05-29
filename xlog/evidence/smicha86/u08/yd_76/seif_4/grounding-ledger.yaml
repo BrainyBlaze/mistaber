@@ -1,0 +1,123 @@
+slice_id: smicha86_u08_s76_seif_4
+generated_at: '2026-05-29T14:22:00Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_2.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_3.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_10.xlog
+predicate_decisions:
+  - intent_id: source_provenance
+    intent: "Represent Sefaria ref, normalized source claims, and rule-to-claim support."
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Canonical source reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Canonical normalized source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Canonical rule-to-claim support predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_76/seif_4/provenance.xlog
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent recorded prohibitive opinions, a permissive custom, and Rema contexts."
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "authority(some_opinion)."
+        file: xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_2.xlog
+        score: 0.96
+        reason: "Adjacent YD 76 slice models recorded opinions as authority worlds."
+      - atom: "authority(rema)."
+        file: xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_2.xlog
+        score: 0.98
+        reason: "Adjacent YD 76 slice uses Rema authority/world."
+      - atom: "holds_in(World, Authority, Claim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_69/smicha86_u08_s69_seif_1.xlog
+        score: 0.98
+        reason: "Canonical authority-world claim acceptance pattern."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_76/seif_4/provenance.xlog
+    review_required: false
+  - intent_id: legal_modeling
+    intent: "Represent knife, skewer, hot roast, blood absorption, custom permission, lchatchila, and bedieved outcomes."
+    selected_canonical:
+      - legal_category
+      - condition
+      - normative_outcome
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.20
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "legal_category(Case, roasted_by_fire)."
+        file: xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1.xlog
+        score: 0.98
+        reason: "Adjacent YD 76 roasting slice uses roasted_by_fire."
+      - atom: "legal_category(Case, bedieved)."
+        file: xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_2.xlog
+        score: 0.96
+        reason: "Adjacent YD 76 slice models after-the-fact permission as bedieved category."
+      - atom: "normative_outcome(mechaber, Case, washing_required_only, Claim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_10.xlog
+        score: 0.91
+        reason: "Existing slice represents legal effects through normative_outcome."
+      - alias: permitted/4
+        reason: "Represent permission as a normative_outcome outcome symbol."
+      - alias: prohibited/4
+        reason: "Represent prohibition as a normative_outcome outcome symbol."
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_76/seif_4/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_76/seif_4/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_76/seif_4/boundary.xlog
+    review_required: false
+  - intent_id: exception_boundaries
+    intent: "Represent restrictive opinions, custom permission, and Rema lchatchila/bedieved boundaries."
+    selected_canonical:
+      - conflict
+      - exception_to
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: conflict
+        arity: 3
+        score: 1.0
+        reason: "Canonical dispute, tension, or boundary predicate."
+      - name: exception_to
+        arity: 2
+        score: 1.0
+        reason: "Canonical exception and boundary predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_76/seif_4/conflict.xlog
+    review_required: false
+new_public_predicates: []
+requires_human_grounding_review: false

@@ -1,0 +1,49 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_4.
+
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+
+expected_claim(claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden).
+expected_claim(claim_yd_76_4_skewer_used_for_unsalted_roast_forbidden).
+expected_claim(claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden).
+expected_claim(claim_yd_76_4_some_permit_all_cases_custom_permit).
+expected_claim(claim_yd_76_4_rema_lchatchila_careful_bedieved_permit).
+
+expected_support(rule_yd_76_4_knife_cutting_forbidden, claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden).
+expected_support(rule_yd_76_4_knife_absorbs_blood, claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden).
+expected_support(rule_yd_76_4_skewer_forbidden, claim_yd_76_4_skewer_used_for_unsalted_roast_forbidden).
+expected_support(rule_yd_76_4_leaving_roast_on_skewer_forbidden, claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden).
+expected_support(rule_yd_76_4_hot_meat_reabsorbs_blood, claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden).
+expected_support(rule_yd_76_4_custom_permits_all, claim_yd_76_4_some_permit_all_cases_custom_permit).
+expected_support(rule_yd_76_4_rema_lchatchila_careful, claim_yd_76_4_rema_lchatchila_careful_bedieved_permit).
+expected_support(rule_yd_76_4_rema_bedieved_permit, claim_yd_76_4_rema_lchatchila_careful_bedieved_permit).
+
+expected_holds(some_opinion, some_opinion, claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden).
+expected_holds(some_opinion, some_opinion, claim_yd_76_4_skewer_used_for_unsalted_roast_forbidden).
+expected_holds(some_opinion, some_opinion, claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden).
+expected_holds(permissive_opinion, permissive_opinion, claim_yd_76_4_some_permit_all_cases_custom_permit).
+expected_holds(rema, rema, claim_yd_76_4_rema_lchatchila_careful_bedieved_permit).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_76_4, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not holds_in(World, Authority, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).

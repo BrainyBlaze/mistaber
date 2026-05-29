@@ -1,0 +1,385 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_76/seif_4/boundary.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 44,
+    "cache_hits": 0,
+    "cache_misses": 44
+  },
+  "ast": {
+    "rules": 36,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "error: Compilation error: Symbol literal knife_cutting_forbidden_before_fully_roasted not valid for U64",
+    "sccs": 0
+  },
+  "optimizer": {
+    "status": "not_available",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:92ec0c87742f94a2",
+      "head": "item(case_knife_before_full_roast_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "92ec0c87742f94a2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:5ddca39f823acab0",
+      "head": "legal_category(case_knife_before_full_roast_boundary, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "5ddca39f823acab0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:7b7215b194b4a451",
+      "head": "legal_category(case_knife_before_full_roast_boundary, unsalted_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "7b7215b194b4a451",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:4f91cf2094d13142",
+      "head": "legal_category(case_knife_before_full_roast_boundary, roasted_by_fire)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "4f91cf2094d13142",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:ac6f5c3fab5dbbf8",
+      "head": "legal_category(case_knife_before_full_roast_boundary, near_fire)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "ac6f5c3fab5dbbf8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:ebd9d6ac27e5fc4e",
+      "head": "legal_category(case_knife_before_full_roast_boundary, not_fully_roasted)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "ebd9d6ac27e5fc4e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:15eb758ab54c3b4c",
+      "head": "legal_category(case_knife_before_full_roast_boundary, cut_with_knife)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "15eb758ab54c3b4c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:62303427516595df",
+      "head": "item(case_knife_after_full_roast_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "62303427516595df",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:806d51917feac8f7",
+      "head": "legal_category(case_knife_after_full_roast_boundary, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "806d51917feac8f7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:de6421f27042196c",
+      "head": "legal_category(case_knife_after_full_roast_boundary, unsalted_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "de6421f27042196c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:9646b691cd70f0cf",
+      "head": "legal_category(case_knife_after_full_roast_boundary, roasted_by_fire)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "9646b691cd70f0cf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:d07d1160120ac0d5",
+      "head": "legal_category(case_knife_after_full_roast_boundary, near_fire)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "d07d1160120ac0d5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:954a40e26aca7ad1",
+      "head": "legal_category(case_knife_after_full_roast_boundary, fully_roasted)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "954a40e26aca7ad1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:20b42d7af3de7adf",
+      "head": "legal_category(case_knife_after_full_roast_boundary, cut_with_knife)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "20b42d7af3de7adf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:a62e0e9a7f21189e",
+      "head": "item(case_skewer_after_unsalted_roast_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "a62e0e9a7f21189e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:5f87d341ba4443aa",
+      "head": "legal_category(case_skewer_after_unsalted_roast_boundary, skewer)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "5f87d341ba4443aa",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:f83fe1b3d0ef34f7",
+      "head": "legal_category(case_skewer_after_unsalted_roast_boundary, used_to_roast_unsalted_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "f83fe1b3d0ef34f7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:4ad7b9f29275581c",
+      "head": "item(case_roast_left_after_flow_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "4ad7b9f29275581c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:9fa7bc3086d03c56",
+      "head": "legal_category(case_roast_left_after_flow_boundary, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "9fa7bc3086d03c56",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:e098d87b886667d4",
+      "head": "legal_category(case_roast_left_after_flow_boundary, roasted_by_fire)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "e098d87b886667d4",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:d92440e0a4a6c0fa",
+      "head": "legal_category(case_roast_left_after_flow_boundary, hot_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "d92440e0a4a6c0fa",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:d5ab63f87a7d78f2",
+      "head": "legal_category(case_roast_left_after_flow_boundary, on_skewer)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "d5ab63f87a7d78f2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:9364f799551a6655",
+      "head": "legal_category(case_roast_left_after_flow_boundary, removed_from_fire)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "9364f799551a6655",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:8466355df094e2fe",
+      "head": "legal_category(case_roast_left_after_flow_boundary, blood_flow_stopped)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "8466355df094e2fe",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:139ad15abe99221f",
+      "head": "item(case_rema_bedieved_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "139ad15abe99221f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:73ad313f39109fe2",
+      "head": "legal_category(case_rema_bedieved_boundary, seif_4_disputed_case)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "73ad313f39109fe2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:545250bf87984f20",
+      "head": "legal_category(case_rema_bedieved_boundary, bedieved)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "545250bf87984f20",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:3fe13aaff31249cf",
+      "head": "expected_normative(some_opinion, case_knife_before_full_roast_boundary, knife_cutting_forbidden_before_fully_roasted, claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "3fe13aaff31249cf",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:5921d225f3f8c83f",
+      "head": "expected_normative(some_opinion, case_knife_before_full_roast_boundary, knife_absorbs_blood_concern, claim_yd_76_4_knife_cut_unsalted_roast_before_full_roast_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "5921d225f3f8c83f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:29:d9f7feede356dc1b",
+      "head": "expected_normative(some_opinion, case_skewer_after_unsalted_roast_boundary, skewer_forbidden_after_unsalted_roast, claim_yd_76_4_skewer_used_for_unsalted_roast_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:29",
+      "generation_trace_hash": "d9f7feede356dc1b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:30:3ce32863724b64b3",
+      "head": "expected_normative(some_opinion, case_roast_left_after_flow_boundary, leaving_roast_on_skewer_forbidden_after_fire, claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:30",
+      "generation_trace_hash": "3ce32863724b64b3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:31:3a747ab698c2f580",
+      "head": "expected_normative(some_opinion, case_roast_left_after_flow_boundary, hot_meat_reabsorbs_blood_concern, claim_yd_76_4_leaving_roast_on_skewer_after_fire_and_flow_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:31",
+      "generation_trace_hash": "3a747ab698c2f580",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:32:59f122375953c7a5",
+      "head": "expected_normative(rema, case_rema_bedieved_boundary, bedieved_permitted_in_seif_4_disputed_cases, claim_yd_76_4_rema_lchatchila_careful_bedieved_permit)",
+      "source_kind": "source",
+      "source_span": "rule_index:32",
+      "generation_trace_hash": "59f122375953c7a5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:33:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:33",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:34:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:34",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:35:51b588b37720cf93",
+      "head": "forbidden_knife_after_full_roast(Item)",
+      "source_kind": "source",
+      "source_span": "rule_index:35",
+      "generation_trace_hash": "51b588b37720cf93",
+      "support_relation_ids": ["legal_category", "normative_outcome"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

@@ -1,0 +1,47 @@
+slice_id: smicha86_u08_s76_seif_4
+validation_model: real_xlog_scenarios_only
+expected_answers:
+  positive:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_4/positive.xlog
+    expected_output_rows: 8
+    expectations:
+      - "Cutting unsalted under-roasted meat near the fire with a knife is forbidden by the restrictive opinion."
+      - "The knife-absorbs-blood concern is present for that case."
+      - "The skewer used for unsalted roasting is forbidden by the restrictive opinion."
+      - "Leaving hot roast on the skewer after removal from fire and after blood flow stops is forbidden."
+      - "The hot-meat reabsorption concern is present for that case."
+      - "The permissive custom permits the disputed cases."
+      - "Rema records lchatchila care."
+      - "Rema permits after the fact."
+  negative:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_4/negative.xlog
+    expected_output_rows: 0
+    expectations:
+      - "Fully roasted meat cut with a knife does not trigger the under-roasted knife prohibition."
+      - "A skewer used for salted meat does not trigger the unsalted-roast skewer prohibition."
+      - "A roast still actively expelling blood does not trigger the stopped-flow skewer reabsorption prohibition."
+      - "A disputed case with no custom, lchatchila, or bedieved marker does not trigger watched outcomes."
+  boundary:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_4/boundary.xlog
+    expected_output_rows: 6
+    expectations:
+      - "Knife-cutting before full roasting receives the restrictive outcome and rationale."
+      - "Knife-cutting after full roasting does not receive that restrictive outcome."
+      - "The skewer after unsalted roasting receives the restrictive outcome."
+      - "The post-fire stopped-flow skewer case receives the restrictive outcome and rationale."
+      - "Rema bedieved permission remains present for a bedieved disputed case."
+  conflict:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_4/conflict.xlog
+    expected_output_rows: 8
+    expectations:
+      - "Knife, skewer, and post-fire skewer restrictions conflict with custom permission."
+      - "Rema lchatchila care conflicts with unqualified custom permission as a boundary."
+      - "Custom permission is recorded as an exception to the three restrictive opinions."
+      - "Rema's lchatchila/bedieved rule is recorded as an exception to unqualified custom permission."
+  provenance:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_4/provenance.xlog
+    expected_output_rows: 18
+    expectations:
+      - "Five source claims are present under ref_yd_76_4."
+      - "Eight supports_claim links connect encoded rules to source claims."
+      - "Five holds_in facts connect authority worlds to source claims."

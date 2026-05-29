@@ -1,0 +1,33 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_4.
+
+item(case_knife_fully_roasted).
+legal_category(case_knife_fully_roasted, meat).
+legal_category(case_knife_fully_roasted, unsalted_meat).
+legal_category(case_knife_fully_roasted, roasted_by_fire).
+legal_category(case_knife_fully_roasted, near_fire).
+legal_category(case_knife_fully_roasted, fully_roasted).
+legal_category(case_knife_fully_roasted, cut_with_knife).
+
+item(case_salted_roast_skewer).
+legal_category(case_salted_roast_skewer, skewer).
+legal_category(case_salted_roast_skewer, used_to_roast_salted_meat).
+
+item(case_hot_roast_on_skewer_still_flowing).
+legal_category(case_hot_roast_on_skewer_still_flowing, meat).
+legal_category(case_hot_roast_on_skewer_still_flowing, roasted_by_fire).
+legal_category(case_hot_roast_on_skewer_still_flowing, hot_meat).
+legal_category(case_hot_roast_on_skewer_still_flowing, on_skewer).
+legal_category(case_hot_roast_on_skewer_still_flowing, removed_from_fire).
+legal_category(case_hot_roast_on_skewer_still_flowing, blood_flow_active).
+
+item(case_disputed_no_custom_no_status).
+legal_category(case_disputed_no_custom_no_status, seif_4_disputed_case).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
