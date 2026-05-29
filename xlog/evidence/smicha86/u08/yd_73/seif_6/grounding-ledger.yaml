@@ -1,0 +1,123 @@
+slice_id: smicha86_u08_s73_seif_6
+generated_at: '2026-05-29T11:45:00Z'
+catalog_version: 1
+drift_policy_version: 1
+search_surfaces:
+  predicate_catalog: xlog/ontology/catalog.yaml
+  aliases: xlog/ontology/aliases.yaml
+  atom_examples:
+    - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_4.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_8.xlog
+    - xlog/programs/corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_2.xlog
+predicate_decisions:
+  - intent_id: source_provenance
+    intent: "Represent Sefaria ref, normalized legal claims, and rule-to-claim support."
+    selected_canonical:
+      - source_ref
+      - source_claim
+      - supports_claim
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.25
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: source_ref
+        arity: 2
+        score: 1.0
+        reason: "Canonical source reference predicate."
+      - name: source_claim
+        arity: 3
+        score: 1.0
+        reason: "Canonical normalized source claim predicate."
+      - name: supports_claim
+        arity: 2
+        score: 1.0
+        reason: "Canonical rule-to-claim support predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_6/provenance.xlog
+    review_required: false
+  - intent_id: authority_context
+    intent: "Represent Mechaber's cooked/roasted poultry law and Rema's glosses."
+    selected_canonical:
+      - authority
+      - world
+      - holds_in
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.22
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "authority(mechaber)."
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.xlog
+        score: 0.99
+        reason: "Adjacent liver slice uses Mechaber as authority/world."
+      - atom: "authority(rema)."
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.xlog
+        score: 0.99
+        reason: "Adjacent liver slice uses Rema as authority/world for gloss material."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_6/provenance.xlog
+    review_required: false
+  - intent_id: legal_modeling
+    intent: "Represent roasted/cooked poultry, attached/unattached liver, sixty-to-one status, stuffing type, and resulting halachic outcomes."
+    selected_canonical:
+      - legal_category
+      - condition
+      - normative_outcome
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.20
+    high_confidence_auto_reuse: true
+    reused_atom_examples:
+      - atom: "legal_category(Case, liver)."
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_5.xlog
+        score: 0.99
+        reason: "Adjacent liver slice represents liver state through legal_category atoms."
+      - atom: "legal_category(Case, roasted_with_meat)."
+        file: xlog/programs/corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_4.xlog
+        score: 0.96
+        reason: "Adjacent liver-roasting slice uses roasting context as a legal category."
+      - atom: "normative_outcome(rema, Case, requires_sixty_against_whole_kidney, Claim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_105/smicha86_u02_s105_seif_8.xlog
+        score: 0.93
+        reason: "Existing CHaN and sixty-against-whole-item pattern."
+      - atom: "normative_outcome(mechaber, Case, requires_sixty_against_recognized_beriah, Claim)."
+        file: xlog/programs/corpus/yoreh_deah/siman_100/smicha86_u05_s100_seif_2.xlog
+        score: 0.91
+        reason: "Existing cooked-item sixty requirement pattern."
+      - alias: permitted/4
+        reason: "Represent permission as a normative_outcome outcome symbol."
+      - alias: prohibited/4
+        reason: "Represent prohibition as a normative_outcome outcome symbol."
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_6/positive.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_6/negative.xlog
+      - xlog/scenarios/smicha86/u08/yd_73/seif_6/boundary.xlog
+    review_required: false
+  - intent_id: exception_boundaries
+    intent: "Represent Rema's stringency and stuffing distinctions as boundaries on the roasted/cooked poultry rules."
+    selected_canonical:
+      - conflict
+      - exception_to
+    decision: auto_reuse
+    score: 1.0
+    runner_up_delta: 0.23
+    high_confidence_auto_reuse: true
+    top_k_predicates:
+      - name: conflict
+        arity: 3
+        score: 1.0
+        reason: "Canonical dispute, tension, or boundary predicate."
+      - name: exception_to
+        arity: 2
+        score: 1.0
+        reason: "Canonical exception and boundary predicate."
+    rejected_aliases: []
+    used_in_files:
+      - xlog/scenarios/smicha86/u08/yd_73/seif_6/conflict.xlog
+    review_required: false
+new_public_predicates: []
+requires_human_grounding_review: false

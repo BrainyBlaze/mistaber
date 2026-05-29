@@ -1,0 +1,58 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_6.
+
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+
+expected_claim(claim_yd_73_6_roasted_poultry_liver_permitted).
+expected_claim(claim_yd_73_6_rema_roasted_poultry_peel_stringency).
+expected_claim(claim_yd_73_6_cooked_poultry_requires_sixty_against_liver).
+expected_claim(claim_yd_73_6_rema_whole_attached_liver_makes_poultry_neveilah).
+expected_claim(claim_yd_73_6_rema_attached_liver_piece_makes_piece_neveilah).
+expected_claim(claim_yd_73_6_rema_unattached_liver_pot_combines_sixty).
+expected_claim(claim_yd_73_6_rema_liver_itself_forbidden).
+expected_claim(claim_yd_73_6_rema_egg_stuffed_poultry_cooked_boundary).
+expected_claim(claim_yd_73_6_rema_meat_stuffed_without_eggs_roasted_boundary).
+
+expected_support(rule_yd_73_6_roasted_poultry_liver_permitted, claim_yd_73_6_roasted_poultry_liver_permitted).
+expected_support(rule_yd_73_6_roasted_poultry_peel_stringency, claim_yd_73_6_rema_roasted_poultry_peel_stringency).
+expected_support(rule_yd_73_6_cooked_poultry_requires_sixty_against_liver, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver).
+expected_support(rule_yd_73_6_attached_whole_liver_poultry_neveilah, claim_yd_73_6_rema_whole_attached_liver_makes_poultry_neveilah).
+expected_support(rule_yd_73_6_attached_liver_piece_neveilah, claim_yd_73_6_rema_attached_liver_piece_makes_piece_neveilah).
+expected_support(rule_yd_73_6_unattached_liver_pot_sixty, claim_yd_73_6_rema_unattached_liver_pot_combines_sixty).
+expected_support(rule_yd_73_6_cooked_liver_itself_forbidden, claim_yd_73_6_rema_liver_itself_forbidden).
+expected_support(rule_yd_73_6_egg_stuffed_poultry_cooked, claim_yd_73_6_rema_egg_stuffed_poultry_cooked_boundary).
+expected_support(rule_yd_73_6_meat_stuffed_without_eggs_roasted, claim_yd_73_6_rema_meat_stuffed_without_eggs_roasted_boundary).
+
+expected_holds(mechaber, mechaber, claim_yd_73_6_roasted_poultry_liver_permitted).
+expected_holds(mechaber, mechaber, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver).
+expected_holds(rema, rema, claim_yd_73_6_rema_roasted_poultry_peel_stringency).
+expected_holds(rema, rema, claim_yd_73_6_rema_whole_attached_liver_makes_poultry_neveilah).
+expected_holds(rema, rema, claim_yd_73_6_rema_attached_liver_piece_makes_piece_neveilah).
+expected_holds(rema, rema, claim_yd_73_6_rema_unattached_liver_pot_combines_sixty).
+expected_holds(rema, rema, claim_yd_73_6_rema_liver_itself_forbidden).
+expected_holds(rema, rema, claim_yd_73_6_rema_egg_stuffed_poultry_cooked_boundary).
+expected_holds(rema, rema, claim_yd_73_6_rema_meat_stuffed_without_eggs_roasted_boundary).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_73_6, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not holds_in(World, Authority, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).

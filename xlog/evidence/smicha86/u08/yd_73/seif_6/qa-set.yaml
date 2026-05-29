@@ -1,0 +1,45 @@
+slice_id: smicha86_u08_s73_seif_6
+validation_model: real_xlog_scenarios_only
+expected_answers:
+  positive:
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_6/positive.xlog
+    expected_output_rows: 13
+    expectations:
+      - "Roasted poultry with liver is permitted under Mechaber."
+      - "Rema records peeling around the liver as a stringency only."
+      - "Cooked poultry with liver requires sixty against the liver."
+      - "Whole attached liver makes the cooked poultry a neveilah piece and requires sixty against the whole poultry from the rest of the pot."
+      - "A liver piece attached to a poultry piece without sixty makes that attached piece neveilah and requires sixty against it."
+      - "Unattached liver lets the pot combine to make sixty against the liver and permits the other pot contents."
+      - "The liver itself remains forbidden."
+      - "Egg-stuffed poultry is treated as cooked, requiring sixty from poultry excluding stuffing, and without sixty everything is forbidden."
+      - "Meat-stuffed poultry without congealed eggs blocking blood is treated as roasted."
+  negative:
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_6/negative.xlog
+    expected_output_rows: 0
+    expectations:
+      - "Roasted poultry without a liver-found condition produces no seif 6 outcome."
+      - "Unattached cooked liver without sixty does not receive the sixty-permission outcome."
+      - "Meat stuffing with congealed eggs blocking blood does not receive the roasted-boundary outcome."
+  boundary:
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_6/boundary.xlog
+    expected_output_rows: 3
+    expectations:
+      - "Exact sixty in the pot permits contents when the liver is not attached."
+      - "Egg-stuffed poultry with sixty from poultry excluding stuffing keeps the cooked-boundary and sixty-requirement outcomes."
+      - "The without-sixty-forbids-everything outcome is absent when the poultry itself has sixty."
+  conflict:
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_6/conflict.xlog
+    expected_output_rows: 7
+    expectations:
+      - "Roasted permission is recorded in tension with Rema's peel stringency."
+      - "Roasted permission and cooked sixty-requirement are recorded as distinct boundaries."
+      - "Egg stuffing and meat stuffing without congealed eggs are recorded as cooked-versus-roasted boundaries."
+      - "Rema's attached, unattached, stringency, and meat-stuffing rules are recorded as exception boundaries."
+  provenance:
+    file: xlog/scenarios/smicha86/u08/yd_73/seif_6/provenance.xlog
+    expected_output_rows: 27
+    expectations:
+      - "Nine source claims are present under ref_yd_73_6."
+      - "Nine supports_claim links connect encoded rules to source claims."
+      - "Nine holds_in facts connect Mechaber/Rema authority worlds to source claims."

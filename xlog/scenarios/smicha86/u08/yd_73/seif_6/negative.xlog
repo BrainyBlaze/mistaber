@@ -1,0 +1,27 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_6.
+
+item(case_roasted_poultry_without_liver).
+legal_category(case_roasted_poultry_without_liver, poultry).
+legal_category(case_roasted_poultry_without_liver, roasted_poultry).
+
+item(case_cooked_poultry_liver_unattached_without_sixty).
+legal_category(case_cooked_poultry_liver_unattached_without_sixty, poultry).
+legal_category(case_cooked_poultry_liver_unattached_without_sixty, liver).
+legal_category(case_cooked_poultry_liver_unattached_without_sixty, cooked_poultry).
+legal_category(case_cooked_poultry_liver_unattached_without_sixty, liver_unattached).
+legal_category(case_cooked_poultry_liver_unattached_without_sixty, lacks_sixty_against_liver).
+
+item(case_meat_stuffed_with_congealed_eggs).
+legal_category(case_meat_stuffed_with_congealed_eggs, poultry).
+legal_category(case_meat_stuffed_with_congealed_eggs, liver).
+legal_category(case_meat_stuffed_with_congealed_eggs, stuffed_with_meat).
+legal_category(case_meat_stuffed_with_congealed_eggs, congealed_eggs_block_blood).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

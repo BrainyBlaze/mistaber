@@ -1,0 +1,84 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_6.
+
+item(case_roasted_poultry_liver_found).
+legal_category(case_roasted_poultry_liver_found, poultry).
+legal_category(case_roasted_poultry_liver_found, liver).
+legal_category(case_roasted_poultry_liver_found, liver_found_in_poultry).
+legal_category(case_roasted_poultry_liver_found, roasted_poultry).
+
+item(case_cooked_poultry_with_liver).
+legal_category(case_cooked_poultry_with_liver, poultry).
+legal_category(case_cooked_poultry_with_liver, liver).
+legal_category(case_cooked_poultry_with_liver, liver_found_in_poultry).
+legal_category(case_cooked_poultry_with_liver, cooked_poultry).
+
+item(case_whole_liver_attached_cooked_poultry).
+legal_category(case_whole_liver_attached_cooked_poultry, poultry).
+legal_category(case_whole_liver_attached_cooked_poultry, liver).
+legal_category(case_whole_liver_attached_cooked_poultry, cooked_poultry).
+legal_category(case_whole_liver_attached_cooked_poultry, whole_liver_attached).
+
+item(case_liver_piece_attached_to_poultry_piece).
+legal_category(case_liver_piece_attached_to_poultry_piece, poultry_piece).
+legal_category(case_liver_piece_attached_to_poultry_piece, liver_piece_attached).
+legal_category(case_liver_piece_attached_to_poultry_piece, cooked_poultry).
+legal_category(case_liver_piece_attached_to_poultry_piece, lacks_sixty_against_attached_liver_piece).
+
+item(case_unattached_liver_pot_has_sixty).
+legal_category(case_unattached_liver_pot_has_sixty, poultry).
+legal_category(case_unattached_liver_pot_has_sixty, liver).
+legal_category(case_unattached_liver_pot_has_sixty, cooked_poultry).
+legal_category(case_unattached_liver_pot_has_sixty, liver_unattached).
+legal_category(case_unattached_liver_pot_has_sixty, pot_has_sixty_against_liver).
+
+item(case_cooked_liver_itself).
+legal_category(case_cooked_liver_itself, liver).
+legal_category(case_cooked_liver_itself, cooked_liver).
+
+item(case_egg_stuffed_poultry_with_liver_lacks_sixty).
+legal_category(case_egg_stuffed_poultry_with_liver_lacks_sixty, poultry).
+legal_category(case_egg_stuffed_poultry_with_liver_lacks_sixty, liver).
+legal_category(case_egg_stuffed_poultry_with_liver_lacks_sixty, stuffed_with_eggs).
+legal_category(case_egg_stuffed_poultry_with_liver_lacks_sixty, egg_stuffing_blocks_blood).
+legal_category(case_egg_stuffed_poultry_with_liver_lacks_sixty, lacks_sixty_from_poultry_without_stuffing).
+
+item(case_meat_stuffed_without_eggs_liver_found).
+legal_category(case_meat_stuffed_without_eggs_liver_found, poultry).
+legal_category(case_meat_stuffed_without_eggs_liver_found, liver).
+legal_category(case_meat_stuffed_without_eggs_liver_found, stuffed_with_meat).
+legal_category(case_meat_stuffed_without_eggs_liver_found, no_congealed_eggs_blocking_blood).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_roasted_poultry_liver_found, roasted_poultry_with_liver_permitted, claim_yd_73_6_roasted_poultry_liver_permitted).
+expected_normative(rema, case_roasted_poultry_liver_found, peel_around_liver_stringency_only, claim_yd_73_6_rema_roasted_poultry_peel_stringency).
+expected_normative(mechaber, case_cooked_poultry_with_liver, requires_sixty_against_liver, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver).
+expected_normative(rema, case_whole_liver_attached_cooked_poultry, poultry_becomes_neveilah, claim_yd_73_6_rema_whole_attached_liver_makes_poultry_neveilah).
+expected_normative(rema, case_whole_liver_attached_cooked_poultry, requires_sixty_against_whole_poultry_from_rest_of_pot, claim_yd_73_6_rema_whole_attached_liver_makes_poultry_neveilah).
+expected_normative(rema, case_liver_piece_attached_to_poultry_piece, attached_poultry_piece_becomes_neveilah, claim_yd_73_6_rema_attached_liver_piece_makes_piece_neveilah).
+expected_normative(rema, case_liver_piece_attached_to_poultry_piece, requires_sixty_against_attached_poultry_piece, claim_yd_73_6_rema_attached_liver_piece_makes_piece_neveilah).
+expected_normative(rema, case_unattached_liver_pot_has_sixty, pot_contents_permitted_with_sixty_against_liver, claim_yd_73_6_rema_unattached_liver_pot_combines_sixty).
+expected_normative(rema, case_cooked_liver_itself, cooked_liver_itself_forbidden, claim_yd_73_6_rema_liver_itself_forbidden).
+expected_normative(rema, case_egg_stuffed_poultry_with_liver_lacks_sixty, egg_stuffed_poultry_treated_as_cooked, claim_yd_73_6_rema_egg_stuffed_poultry_cooked_boundary).
+expected_normative(rema, case_egg_stuffed_poultry_with_liver_lacks_sixty, requires_sixty_from_poultry_without_stuffing, claim_yd_73_6_rema_egg_stuffed_poultry_cooked_boundary).
+expected_normative(rema, case_egg_stuffed_poultry_with_liver_lacks_sixty, everything_forbidden_without_sixty_from_poultry_without_stuffing, claim_yd_73_6_rema_egg_stuffed_poultry_cooked_boundary).
+expected_normative(rema, case_meat_stuffed_without_eggs_liver_found, meat_stuffed_without_eggs_treated_as_roasted, claim_yd_73_6_rema_meat_stuffed_without_eggs_roasted_boundary).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

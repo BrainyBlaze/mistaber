@@ -1,0 +1,29 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_6.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_conflict(claim_yd_73_6_roasted_poultry_liver_permitted, claim_yd_73_6_rema_roasted_poultry_peel_stringency, roasted_permission_vs_peel_stringency).
+expected_conflict(claim_yd_73_6_roasted_poultry_liver_permitted, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver, roasted_permission_vs_cooked_sixty_boundary).
+expected_conflict(claim_yd_73_6_rema_egg_stuffed_poultry_cooked_boundary, claim_yd_73_6_rema_meat_stuffed_without_eggs_roasted_boundary, egg_stuffing_cooked_vs_meat_stuffing_roasted_boundary).
+
+expected_exception(claim_yd_73_6_rema_roasted_poultry_peel_stringency, claim_yd_73_6_roasted_poultry_liver_permitted).
+expected_exception(claim_yd_73_6_rema_whole_attached_liver_makes_poultry_neveilah, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver).
+expected_exception(claim_yd_73_6_rema_unattached_liver_pot_combines_sixty, claim_yd_73_6_rema_whole_attached_liver_makes_poultry_neveilah).
+expected_exception(claim_yd_73_6_rema_meat_stuffed_without_eggs_roasted_boundary, claim_yd_73_6_rema_egg_stuffed_poultry_cooked_boundary).
+
+missing_conflict(A, B, Kind) :-
+  expected_conflict(A, B, Kind),
+  not conflict(A, B, Kind).
+
+missing_exception(A, B) :-
+  expected_exception(A, B),
+  not exception_to(A, B).
+
+:- missing_conflict(A, B, Kind).
+:- missing_exception(A, B).
+
+?- conflict(A, B, Kind).
+?- exception_to(A, B).

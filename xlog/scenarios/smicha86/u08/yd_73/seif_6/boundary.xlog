@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_73/smicha86_u08_s73_seif_6.
+
+item(case_unattached_liver_pot_has_exact_sixty).
+legal_category(case_unattached_liver_pot_has_exact_sixty, poultry).
+legal_category(case_unattached_liver_pot_has_exact_sixty, liver).
+legal_category(case_unattached_liver_pot_has_exact_sixty, cooked_poultry).
+legal_category(case_unattached_liver_pot_has_exact_sixty, liver_unattached).
+legal_category(case_unattached_liver_pot_has_exact_sixty, pot_has_sixty_against_liver).
+
+item(case_egg_stuffed_poultry_with_liver_has_sixty_without_stuffing).
+legal_category(case_egg_stuffed_poultry_with_liver_has_sixty_without_stuffing, poultry).
+legal_category(case_egg_stuffed_poultry_with_liver_has_sixty_without_stuffing, liver).
+legal_category(case_egg_stuffed_poultry_with_liver_has_sixty_without_stuffing, stuffed_with_eggs).
+legal_category(case_egg_stuffed_poultry_with_liver_has_sixty_without_stuffing, egg_stuffing_blocks_blood).
+legal_category(case_egg_stuffed_poultry_with_liver_has_sixty_without_stuffing, has_sixty_from_poultry_without_stuffing).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred forbidden_when_sixty_present(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_unattached_liver_pot_has_exact_sixty, pot_contents_permitted_with_sixty_against_liver, claim_yd_73_6_rema_unattached_liver_pot_combines_sixty).
+expected_normative(rema, case_egg_stuffed_poultry_with_liver_has_sixty_without_stuffing, egg_stuffed_poultry_treated_as_cooked, claim_yd_73_6_rema_egg_stuffed_poultry_cooked_boundary).
+expected_normative(rema, case_egg_stuffed_poultry_with_liver_has_sixty_without_stuffing, requires_sixty_from_poultry_without_stuffing, claim_yd_73_6_rema_egg_stuffed_poultry_cooked_boundary).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+forbidden_when_sixty_present(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  Item = case_egg_stuffed_poultry_with_liver_has_sixty_without_stuffing,
+  Outcome = everything_forbidden_without_sixty_from_poultry_without_stuffing.
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- forbidden_when_sixty_present(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).
