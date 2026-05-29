@@ -1,0 +1,107 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_104_2, "Shulchan Arukh, Yoreh De'ah 104:2").
+
+source_claim(claim_yd_104_2_liquids_spoiled_no_sixty, ref_yd_104_2, "A mouse that falls into wine, oil, or other liquids certainly spoils the taste, so sixty is not required to nullify its absorbed flavor.").
+source_claim(claim_yd_104_2_rema_fat_same_rule, ref_yd_104_2, "Rema applies the same spoiled-taste rule to fat when no stricter hot-pouring concern is present.").
+source_claim(claim_yd_104_2_stringent_hot_pouring_fat_forbids, ref_yd_104_2, "Some are stringent for fat where hot fat was poured daily and there is doubt that the mouse was present during pouring; all is forbidden even with sixty against the mouse.").
+source_claim(claim_yd_104_2_solid_fat_place_removal_permits, ref_yd_104_2, "When hot pouring over the mouse is absent or disproven and the fat is before us solid, removing the place around the mouse suffices by double doubt.").
+source_claim(claim_yd_104_2_repulsive_fat_not_synagogue_lamp, ref_yd_104_2, "Fat that is repulsive to eat may not be used for synagogue lighting because of the offering-to-your-governor concern.").
+source_claim(claim_yd_104_2_large_loss_rely_lenient, ref_yd_104_2, "In a case of great loss one may rely on the lenient opinions.").
+
+supports_claim(rule_yd_104_2_wine_oil_liquid_no_sixty, claim_yd_104_2_liquids_spoiled_no_sixty).
+supports_claim(rule_yd_104_2_rema_fat_same_rule, claim_yd_104_2_rema_fat_same_rule).
+supports_claim(rule_yd_104_2_stringent_hot_pouring_fat_forbids, claim_yd_104_2_stringent_hot_pouring_fat_forbids).
+supports_claim(rule_yd_104_2_solid_fat_no_hot_pouring_permits, claim_yd_104_2_solid_fat_place_removal_permits).
+supports_claim(rule_yd_104_2_solid_fat_absent_when_poured_permits, claim_yd_104_2_solid_fat_place_removal_permits).
+supports_claim(rule_yd_104_2_repulsive_fat_not_synagogue_lamp, claim_yd_104_2_repulsive_fat_not_synagogue_lamp).
+supports_claim(rule_yd_104_2_large_loss_rely_lenient, claim_yd_104_2_large_loss_rely_lenient).
+
+authority(mechaber).
+authority(rema).
+authority(stringent_opinion).
+world(mechaber).
+world(rema).
+world(stringent_opinion).
+
+holds_in(mechaber, mechaber, claim_yd_104_2_liquids_spoiled_no_sixty).
+holds_in(rema, rema, claim_yd_104_2_rema_fat_same_rule).
+holds_in(stringent_opinion, stringent_opinion, claim_yd_104_2_stringent_hot_pouring_fat_forbids).
+holds_in(rema, rema, claim_yd_104_2_solid_fat_place_removal_permits).
+holds_in(rema, rema, claim_yd_104_2_repulsive_fat_not_synagogue_lamp).
+holds_in(rema, rema, claim_yd_104_2_large_loss_rely_lenient).
+
+condition(claim_yd_104_2_liquids_spoiled_no_sixty, mouse_fell_in).
+condition(claim_yd_104_2_liquids_spoiled_no_sixty, wine_oil_or_other_liquid).
+condition(claim_yd_104_2_liquids_spoiled_no_sixty, taste_certainly_spoiled).
+condition(claim_yd_104_2_rema_fat_same_rule, mouse_fell_in).
+condition(claim_yd_104_2_rema_fat_same_rule, fat).
+condition(claim_yd_104_2_rema_fat_same_rule, no_strict_hot_pouring_concern).
+condition(claim_yd_104_2_stringent_hot_pouring_fat_forbids, fat).
+condition(claim_yd_104_2_stringent_hot_pouring_fat_forbids, hot_fat_poured_daily).
+condition(claim_yd_104_2_stringent_hot_pouring_fat_forbids, doubt_mouse_present_during_hot_pouring).
+condition(claim_yd_104_2_stringent_hot_pouring_fat_forbids, sixty_against_mouse).
+condition(claim_yd_104_2_solid_fat_place_removal_permits, solid_fat_before_us).
+condition(claim_yd_104_2_solid_fat_place_removal_permits, place_around_mouse_removed).
+condition(claim_yd_104_2_solid_fat_place_removal_permits, double_doubt_softened_before_soaking).
+condition(claim_yd_104_2_repulsive_fat_not_synagogue_lamp, fat_repulsive_to_eat).
+condition(claim_yd_104_2_repulsive_fat_not_synagogue_lamp, synagogue_lamp_use).
+condition(claim_yd_104_2_large_loss_rely_lenient, great_loss).
+condition(claim_yd_104_2_large_loss_rely_lenient, lenient_opinions_available).
+
+normative_outcome(mechaber, Case, liquid_permitted_without_sixty_because_mouse_spoils, claim_yd_104_2_liquids_spoiled_no_sixty) :-
+  legal_category(Case, mouse_fell_in),
+  legal_category(Case, wine_oil_or_other_liquid),
+  legal_category(Case, taste_certainly_spoiled).
+
+normative_outcome(rema, Case, fat_permitted_without_sixty_under_spoiled_taste_rule, claim_yd_104_2_rema_fat_same_rule) :-
+  legal_category(Case, mouse_fell_in),
+  legal_category(Case, fat),
+  legal_category(Case, no_strict_hot_pouring_concern).
+
+normative_outcome(stringent_opinion, Case, fat_forbidden_due_possible_hot_pouring_over_mouse_even_with_sixty, claim_yd_104_2_stringent_hot_pouring_fat_forbids) :-
+  legal_category(Case, fat),
+  legal_category(Case, hot_fat_poured_daily),
+  legal_category(Case, doubt_mouse_present_during_hot_pouring),
+  legal_category(Case, sixty_against_mouse).
+
+normative_outcome(rema, Case, solid_fat_permitted_after_place_removal_by_double_doubt, claim_yd_104_2_solid_fat_place_removal_permits) :-
+  legal_category(Case, fat),
+  legal_category(Case, solid_fat_before_us),
+  legal_category(Case, no_hot_pouring_over_mouse),
+  legal_category(Case, place_around_mouse_removed),
+  legal_category(Case, double_doubt_softened_before_soaking).
+
+normative_outcome(rema, Case, solid_fat_permitted_after_place_removal_by_double_doubt, claim_yd_104_2_solid_fat_place_removal_permits) :-
+  legal_category(Case, fat),
+  legal_category(Case, solid_fat_before_us),
+  legal_category(Case, known_mouse_absent_during_hot_pouring),
+  legal_category(Case, place_around_mouse_removed),
+  legal_category(Case, double_doubt_softened_before_soaking).
+
+normative_outcome(rema, Case, repulsive_fat_forbidden_for_synagogue_lamps, claim_yd_104_2_repulsive_fat_not_synagogue_lamp) :-
+  legal_category(Case, fat_repulsive_to_eat),
+  legal_category(Case, synagogue_lamp_use).
+
+normative_outcome(rema, Case, great_loss_may_rely_on_lenient_opinions, claim_yd_104_2_large_loss_rely_lenient) :-
+  legal_category(Case, great_loss),
+  legal_category(Case, lenient_opinions_available).

@@ -1,0 +1,68 @@
+use corpus/yoreh_deah/siman_104/smicha86_u06_s104_seif_2.
+
+item(case_mouse_in_wine).
+legal_category(case_mouse_in_wine, mouse_fell_in).
+legal_category(case_mouse_in_wine, wine_oil_or_other_liquid).
+legal_category(case_mouse_in_wine, taste_certainly_spoiled).
+
+item(case_mouse_in_fat_same_rule).
+legal_category(case_mouse_in_fat_same_rule, mouse_fell_in).
+legal_category(case_mouse_in_fat_same_rule, fat).
+legal_category(case_mouse_in_fat_same_rule, no_strict_hot_pouring_concern).
+
+item(case_daily_hot_fat_doubt).
+legal_category(case_daily_hot_fat_doubt, fat).
+legal_category(case_daily_hot_fat_doubt, hot_fat_poured_daily).
+legal_category(case_daily_hot_fat_doubt, doubt_mouse_present_during_hot_pouring).
+legal_category(case_daily_hot_fat_doubt, sixty_against_mouse).
+
+item(case_solid_fat_no_hot_pouring).
+legal_category(case_solid_fat_no_hot_pouring, fat).
+legal_category(case_solid_fat_no_hot_pouring, solid_fat_before_us).
+legal_category(case_solid_fat_no_hot_pouring, no_hot_pouring_over_mouse).
+legal_category(case_solid_fat_no_hot_pouring, place_around_mouse_removed).
+legal_category(case_solid_fat_no_hot_pouring, double_doubt_softened_before_soaking).
+
+item(case_solid_fat_mouse_absent_when_poured).
+legal_category(case_solid_fat_mouse_absent_when_poured, fat).
+legal_category(case_solid_fat_mouse_absent_when_poured, solid_fat_before_us).
+legal_category(case_solid_fat_mouse_absent_when_poured, known_mouse_absent_during_hot_pouring).
+legal_category(case_solid_fat_mouse_absent_when_poured, place_around_mouse_removed).
+legal_category(case_solid_fat_mouse_absent_when_poured, double_doubt_softened_before_soaking).
+
+item(case_repulsive_fat_synagogue).
+legal_category(case_repulsive_fat_synagogue, fat_repulsive_to_eat).
+legal_category(case_repulsive_fat_synagogue, synagogue_lamp_use).
+
+item(case_great_loss_lenient).
+legal_category(case_great_loss_lenient, great_loss).
+legal_category(case_great_loss_lenient, lenient_opinions_available).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_mouse_in_wine, liquid_permitted_without_sixty_because_mouse_spoils, claim_yd_104_2_liquids_spoiled_no_sixty).
+expected_normative(rema, case_mouse_in_fat_same_rule, fat_permitted_without_sixty_under_spoiled_taste_rule, claim_yd_104_2_rema_fat_same_rule).
+expected_normative(stringent_opinion, case_daily_hot_fat_doubt, fat_forbidden_due_possible_hot_pouring_over_mouse_even_with_sixty, claim_yd_104_2_stringent_hot_pouring_fat_forbids).
+expected_normative(rema, case_solid_fat_no_hot_pouring, solid_fat_permitted_after_place_removal_by_double_doubt, claim_yd_104_2_solid_fat_place_removal_permits).
+expected_normative(rema, case_solid_fat_mouse_absent_when_poured, solid_fat_permitted_after_place_removal_by_double_doubt, claim_yd_104_2_solid_fat_place_removal_permits).
+expected_normative(rema, case_repulsive_fat_synagogue, repulsive_fat_forbidden_for_synagogue_lamps, claim_yd_104_2_repulsive_fat_not_synagogue_lamp).
+expected_normative(rema, case_great_loss_lenient, great_loss_may_rely_on_lenient_opinions, claim_yd_104_2_large_loss_rely_lenient).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

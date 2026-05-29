@@ -1,0 +1,67 @@
+slice_id: smicha86_u06_s104_seif_2
+generated_at: '2026-05-29T17:50:09+00:00'
+
+claims:
+  - id: claim_yd_104_2_liquids_spoiled_no_sixty
+    source_ref: ref_yd_104_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:2"
+    source_span: "If it fell into wine, oil, or other liquids, it certainly spoils, and sixty is not needed to nullify its emission."
+    normalized_claim: "A mouse that falls into wine, oil, or other liquids certainly spoils the taste, so sixty is not required to nullify its absorbed flavor."
+    claim_role: permission_rule
+    certainty: direct
+    notes: "The no-sixty result is modeled as a permission outcome caused by spoiled taste."
+    encoded_by:
+      - rule_yd_104_2_wine_oil_liquid_no_sixty
+  - id: claim_yd_104_2_rema_fat_same_rule
+    source_ref: ref_yd_104_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:2"
+    source_span: "Rema: According to this, if it fell into fat, the law is also so."
+    normalized_claim: "Rema applies the same spoiled-taste rule to fat when no stricter hot-pouring concern is present."
+    claim_role: rema_extension
+    certainty: direct
+    notes: "The strict hot-pouring doubt is encoded separately to avoid overgeneralizing the fat leniency."
+    encoded_by:
+      - rule_yd_104_2_rema_fat_same_rule
+  - id: claim_yd_104_2_stringent_hot_pouring_fat_forbids
+    source_ref: ref_yd_104_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:2"
+    source_span: "Some are stringent in fat, even if it is hard before us, when hot fat was poured daily and there is doubt that the mouse was there when it was poured; all is forbidden even with sixty against the mouse."
+    normalized_claim: "Some are stringent for fat where hot fat was poured daily and there is doubt that the mouse was present during pouring; all is forbidden even with sixty against the mouse."
+    claim_role: stringent_boundary
+    certainty: direct
+    notes: "Encoded under a separate stringent_opinion world because the source explicitly introduces a stricter view."
+    encoded_by:
+      - rule_yd_104_2_stringent_hot_pouring_fat_forbids
+  - id: claim_yd_104_2_solid_fat_place_removal_permits
+    source_ref: ref_yd_104_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:2"
+    source_span: "If hot fat was not poured over it, or it is known the mouse was not there when it was poured, and the fat is before us hard, taking the place suffices and we do not presume forbidden status; it is permitted by double doubt."
+    normalized_claim: "When hot pouring over the mouse is absent or disproven and the fat is before us solid, removing the place around the mouse suffices by double doubt."
+    claim_role: permission_boundary
+    certainty: direct
+    notes: "The two source alternatives are encoded as two rules with the same outcome."
+    encoded_by:
+      - rule_yd_104_2_solid_fat_no_hot_pouring_permits
+      - rule_yd_104_2_solid_fat_absent_when_poured_permits
+  - id: claim_yd_104_2_repulsive_fat_not_synagogue_lamp
+    source_ref: ref_yd_104_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:2"
+    source_span: "Where the fat is disgusting to eat, it is also forbidden to light it in the synagogue because of 'offer it to your governor.'"
+    normalized_claim: "Fat that is repulsive to eat may not be used for synagogue lighting because of the offering-to-your-governor concern."
+    claim_role: use_prohibition
+    certainty: direct
+    notes: "This is a use-specific prohibition, not a general eating-status outcome."
+    encoded_by:
+      - rule_yd_104_2_repulsive_fat_not_synagogue_lamp
+  - id: claim_yd_104_2_large_loss_rely_lenient
+    source_ref: ref_yd_104_2
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 104:2"
+    source_span: "In a place of great loss, one may rely on the words of those who are lenient."
+    normalized_claim: "In a case of great loss one may rely on the lenient opinions."
+    claim_role: loss_exception
+    certainty: direct
+    notes: "Encoded as an exceptional outcome available only when great loss and lenient opinions are present."
+    encoded_by:
+      - rule_yd_104_2_large_loss_rely_lenient
+
+open_questions: []
