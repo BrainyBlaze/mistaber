@@ -2,10 +2,10 @@
 - Slice id: `smicha86_u07_s109_seif_2`
 - Branch: `encode/smicha86/u07/yd-109/seif-2-refresh`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `machine_validated`
+- Lifecycle state: `awaiting_human`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u07/yd_109/seif_2/evidence-manifest.yaml`
-- Review PR: pending
+- Review PR: https://github.com/BrainyBlaze/mistaber/pull/214
 ## Human Reviewer Request
 Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 109:2`.
 Approval is semantic approval of the law encoding at the commit listed above; merge still requires machine validation after approval.
