@@ -1,0 +1,38 @@
+slice_id: smicha86_u07_s108_seif_5
+generated_at: '2026-05-29T20:34:15+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_5/positive.xlog
+    purpose: "Source-matching smell, taste-without-swallowing, benefit-forbidden sprinkling, and ordinary-gentile-wine sprinkling cases produce encoded outcomes."
+    expected_outputs:
+      - "mechaber case_smell_idolatrous_wine_for_quality idolatrous_wine_odor_quality_check_permitted"
+      - "rema case_taste_without_swallowing idolatrous_wine_taste_without_swallowing_forbidden"
+      - "rema case_sprinkle_benefit_forbidden_wine benefit_forbidden_idolatrous_wine_sprinkling_forbidden"
+      - "rema case_sprinkle_ordinary_gentile_wine ordinary_gentile_wine_sprinkling_permitted"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_5/negative.xlog
+    purpose: "Incomplete smell, taste, benefit-status, and sprinkling-use conditions do not trigger YD 108:5 outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_5/boundary.xlog
+    purpose: "Separates permitted smelling from forbidden tasting, and benefit-forbidden idolatrous wine sprinkling from benefit-permitted ordinary gentile wine sprinkling."
+    expected_outputs:
+      - "mechaber case_boundary_smell_for_quality idolatrous_wine_odor_quality_check_permitted"
+      - "rema case_boundary_taste_no_swallow idolatrous_wine_taste_without_swallowing_forbidden"
+      - "rema case_boundary_sprinkle_benefit_forbidden benefit_forbidden_idolatrous_wine_sprinkling_forbidden"
+      - "rema case_boundary_sprinkle_benefit_permitted ordinary_gentile_wine_sprinkling_permitted"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_5/conflict.xlog
+    purpose: "Records source-level smell/taste and sprinkling-benefit-status boundaries."
+    expected_outputs:
+      - "conflict claim_yd_108_5_smell_idolatrous_wine_for_quality_permitted claim_yd_108_5_taste_without_swallowing_forbidden smell_taste_boundary"
+      - "conflict claim_yd_108_5_sprinkle_benefit_forbidden_wine_forbidden claim_yd_108_5_sprinkle_ordinary_gentile_wine_permitted sprinkling_benefit_status_boundary"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_5/provenance.xlog
+    purpose: "Claims, support facts, exception facts, and conflict facts trace to the Sefaria-backed YD 108:5 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_108_5"
+      - "four source_claim/supports_claim facts"
+      - "two exception_to facts"
+      - "two conflict facts"

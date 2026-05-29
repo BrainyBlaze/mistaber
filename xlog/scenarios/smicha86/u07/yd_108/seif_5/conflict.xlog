@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_5.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_conflict(claim_yd_108_5_smell_idolatrous_wine_for_quality_permitted, claim_yd_108_5_taste_without_swallowing_forbidden, smell_taste_boundary).
+expected_conflict(claim_yd_108_5_sprinkle_benefit_forbidden_wine_forbidden, claim_yd_108_5_sprinkle_ordinary_gentile_wine_permitted, sprinkling_benefit_status_boundary).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- conflict(ClaimA, ClaimB, Reason).
