@@ -1,0 +1,27 @@
+$ xlog run xlog/scenarios/smicha86/u02/yd_105/seif_11/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++---------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                      | c2                                                                                                                                                               |
++---------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_105_11_lower_salted_fatty_issur_requires_sixty | When the salted fatty issur is below and the bland heter is above, the lower item dominates and the heter is forbidden unless it has sixty to nullify the issur. |
+| claim_yd_105_11_upper_salted_issur_requires_kelipah     | When the bland heter is below and the salted issur is above, Mechaber requires only a kelipah.                                                                   |
+| claim_yd_105_11_rema_no_position_distinction_salting    | Rema records the accepted custom that in salting there is no distinction whether the issur is above or below.                                                    |
++---------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++--------------------------------------------------+---------------------------------------------------------+
+| c0                                               | c1                                                      |
++--------------------------------------------------+---------------------------------------------------------+
+| rule_yd_105_11_lower_issur_dominates             | claim_yd_105_11_lower_salted_fatty_issur_requires_sixty |
+| rule_yd_105_11_lower_issur_requires_sixty        | claim_yd_105_11_lower_salted_fatty_issur_requires_sixty |
+| rule_yd_105_11_lower_issur_lacks_sixty_forbidden | claim_yd_105_11_lower_salted_fatty_issur_requires_sixty |
+| rule_yd_105_11_upper_issur_kelipah               | claim_yd_105_11_upper_salted_issur_requires_kelipah     |
+| rule_yd_105_11_rema_no_position_distinction      | claim_yd_105_11_rema_no_position_distinction_salting    |
+| rule_yd_105_11_rema_upper_issur_requires_sixty   | claim_yd_105_11_rema_no_position_distinction_salting    |
++--------------------------------------------------+---------------------------------------------------------+
+
+[stderr]
+{"total_ms":819,"strata":[{"stratum":0,"rules":54,"recursive":false,"iterations":1,"duration_ms":761,"ops":[{"op":"union","calls":54,"duration_ms":752},{"op":"scan","calls":75,"duration_ms":5},{"op":"project","calls":9,"duration_ms":0},{"op":"filter","calls":30,"duration_ms":1},{"op":"join","calls":21,"duration_ms":0}]},{"stratum":1,"rules":8,"recursive":false,"iterations":1,"duration_ms":58,"ops":[{"op":"join","calls":4,"duration_ms":0},{"op":"diff","calls":4,"duration_ms":56},{"op":"union","calls":8,"duration_ms":0},{"op":"scan","calls":16,"duration_ms":0},{"op":"project","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":9}
+Symbols: 31 interned (1977 bytes)

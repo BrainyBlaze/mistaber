@@ -1,0 +1,187 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u06/yd_103/seif_4/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 22,
+    "cache_hits": 0,
+    "cache_misses": 22
+  },
+  "ast": {
+    "rules": 14,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:45339840a2eb8c82",
+      "head": "item(case_non_jew_oil_improved_by_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "45339840a2eb8c82",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:357132efab50c22a",
+      "head": "legal_category(case_non_jew_oil_improved_by_meat, non_jew_oil)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "357132efab50c22a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:2c59fe603a0bdfa2",
+      "head": "legal_category(case_non_jew_oil_improved_by_meat, cooked)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "2c59fe603a0bdfa2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:e0ae6a1554d65dd8",
+      "head": "legal_category(case_non_jew_oil_improved_by_meat, meat_taste_present)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "e0ae6a1554d65dd8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:88d15e717fe984eb",
+      "head": "legal_category(case_non_jew_oil_improved_by_meat, meat_improves_oil)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "88d15e717fe984eb",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:6569d9cb0dc049aa",
+      "head": "item(case_non_jew_honey_no_meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "6569d9cb0dc049aa",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:b2cfda0a13ee5799",
+      "head": "legal_category(case_non_jew_honey_no_meat, non_jew_honey)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "b2cfda0a13ee5799",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:b11ca87e5d443188",
+      "head": "legal_category(case_non_jew_honey_no_meat, cooked)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "b11ca87e5d443188",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:0222fc1e04f052e5",
+      "head": "item(case_wine_without_detriment)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "0222fc1e04f052e5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:53fd043b6dd06b0d",
+      "head": "legal_category(case_wine_without_detriment, wine)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "53fd043b6dd06b0d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:bf4ee462ca0fd08f",
+      "head": "legal_category(case_wine_without_detriment, meat_taste_present)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "bf4ee462ca0fd08f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

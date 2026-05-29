@@ -1,0 +1,18 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_69/seif_7/boundary.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+----------------------------------+-----------------------------------------------------+-----------------------------------------------------+
+| computed_0 | c0                               | computed_2                                          | computed_3                                          |
++------------+----------------------------------+-----------------------------------------------------+-----------------------------------------------------+
+| mechaber   | case_two_rinses_without_preclean | two_final_rinses_with_vessel_rinse_between_required | claim_yd_69_7_two_rinses_and_vessel_between         |
+| rema       | case_preclean_two_rinses         | preclean_plus_two_rinses_counts_as_three_rinses     | claim_yd_69_7_rema_preclean_two_rinses_counts_three |
+| rema       | case_water_first_three_rinses    | three_rinse_custom_required_lechatchila             | claim_yd_69_7_rema_three_rinse_custom               |
+| rema       | case_water_first_three_rinses    | water_first_three_rinses_custom_path                | claim_yd_69_7_rema_water_first_three_rinses         |
+| rema       | case_water_first_three_rinses    | abundant_first_water_recommended                    | claim_yd_69_7_rema_abundant_first_water             |
++------------+----------------------------------+-----------------------------------------------------+-----------------------------------------------------+
+
+[stderr]
+{"total_ms":11868,"strata":[{"stratum":0,"rules":99,"recursive":false,"iterations":1,"duration_ms":11330,"ops":[{"op":"filter","calls":39,"duration_ms":40},{"op":"scan","calls":129,"duration_ms":65},{"op":"join","calls":30,"duration_ms":21},{"op":"union","calls":99,"duration_ms":11191},{"op":"project","calls":9,"duration_ms":6}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":538,"ops":[{"op":"union","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":526},{"op":"scan","calls":8,"duration_ms":5},{"op":"project","calls":4,"duration_ms":4},{"op":"join","calls":2,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":5}
+Symbols: 51 interned (3462 bytes)

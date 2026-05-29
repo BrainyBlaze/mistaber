@@ -1,0 +1,21 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_76/seif_1/conflict.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------------------------------+------------------------------------------------+-------------------------------------------------+
+| c0                                 | c1                                             | c2                                              |
++------------------------------------+------------------------------------------------+-------------------------------------------------+
+| claim_yd_76_1_fire_draws_own_blood | claim_yd_76_1_external_blood_not_drawn_by_fire | intrinsic_blood_vs_external_blood_fire_boundary |
++------------------------------------+------------------------------------------------+-------------------------------------------------+
+__xlog_query_1
++------------------------------------------------+-------------------------------------------+
+| c0                                             | c1                                        |
++------------------------------------------------+-------------------------------------------+
+| claim_yd_76_1_external_blood_not_drawn_by_fire | claim_yd_76_1_fire_draws_own_blood        |
+| claim_yd_76_1_external_blood_forbids_netilah   | claim_yd_76_1_roast_meat_needs_no_salting |
++------------------------------------------------+-------------------------------------------+
+
+[stderr]
+{"total_ms":939,"strata":[{"stratum":0,"rules":42,"recursive":false,"iterations":1,"duration_ms":910,"ops":[{"op":"scan","calls":53,"duration_ms":4},{"op":"union","calls":42,"duration_ms":903},{"op":"filter","calls":15,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":11,"duration_ms":0}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":28,"ops":[{"op":"project","calls":4,"duration_ms":0},{"op":"diff","calls":2,"duration_ms":26},{"op":"union","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"scan","calls":8,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":4}
+Symbols: 27 interned (1762 bytes)

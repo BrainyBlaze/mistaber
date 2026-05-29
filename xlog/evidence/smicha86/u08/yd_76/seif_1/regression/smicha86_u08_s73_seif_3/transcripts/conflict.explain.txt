@@ -1,0 +1,142 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_73/seif_3/conflict.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 21,
+    "cache_hits": 0,
+    "cache_misses": 21
+  },
+  "ast": {
+    "rules": 9,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 13
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:e26cc5d0b82438b9",
+      "head": "expected_conflict(claim_yd_73_3_cut_for_roasting_due_to_vessel_blood, claim_yd_73_3_rema_no_cut_needed_for_roasting, mechaber_cut_requirement_vs_rema_no_cut_view)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "e26cc5d0b82438b9",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:becc363a3f1a504c",
+      "head": "expected_conflict(claim_yd_73_3_cut_for_roasting_due_to_vessel_blood, claim_yd_73_3_rema_custom_no_cut_lchatchila, mechaber_cut_requirement_vs_rema_lchatchila_custom)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "becc363a3f1a504c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:a923bf9a30d5bd69",
+      "head": "expected_exception(claim_yd_73_3_rema_no_cut_needed_for_roasting, claim_yd_73_3_cut_for_roasting_due_to_vessel_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "a923bf9a30d5bd69",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:b8062fe4746dd50d",
+      "head": "expected_exception(claim_yd_73_3_rema_custom_no_cut_lchatchila, claim_yd_73_3_cut_for_roasting_due_to_vessel_blood)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "b8062fe4746dd50d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:5107197e0f741a27",
+      "head": "actual_conflict(ClaimA, ClaimB, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "5107197e0f741a27",
+      "support_relation_ids": ["conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:3a0740e04e36a7d1",
+      "head": "actual_exception(ClaimA, ClaimB)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "3a0740e04e36a7d1",
+      "support_relation_ids": ["exception_to"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:6487b60544d59608",
+      "head": "missing_conflict(ClaimA, ClaimB, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "6487b60544d59608",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:10c13330c2b06413",
+      "head": "unexpected_conflict(ClaimA, ClaimB, Reason)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "10c13330c2b06413",
+      "support_relation_ids": ["actual_conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:8bcf59e9b38f9137",
+      "head": "missing_exception(ClaimA, ClaimB)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "8bcf59e9b38f9137",
+      "support_relation_ids": ["actual_exception", "expected_exception"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:conflict(ClaimA, ClaimB, Reason)",
+      "query": "conflict(ClaimA, ClaimB, Reason)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

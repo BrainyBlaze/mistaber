@@ -1,0 +1,43 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1.
+
+private pred expected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred expected_holds(symbol, symbol, symbol).
+private pred missing_claim(symbol).
+private pred missing_support(symbol, symbol).
+private pred missing_holds(symbol, symbol, symbol).
+
+expected_claim(claim_yd_76_1_roast_meat_needs_no_salting).
+expected_claim(claim_yd_76_1_fire_draws_own_blood).
+expected_claim(claim_yd_76_1_external_blood_not_drawn_by_fire).
+expected_claim(claim_yd_76_1_external_blood_forbids_netilah).
+
+expected_support(rule_yd_76_1_roast_meat_no_salting, claim_yd_76_1_roast_meat_needs_no_salting).
+expected_support(rule_yd_76_1_fire_draws_own_blood, claim_yd_76_1_fire_draws_own_blood).
+expected_support(rule_yd_76_1_external_blood_not_drawn, claim_yd_76_1_external_blood_not_drawn_by_fire).
+expected_support(rule_yd_76_1_external_blood_netilah, claim_yd_76_1_external_blood_forbids_netilah).
+
+expected_holds(mechaber, mechaber, claim_yd_76_1_roast_meat_needs_no_salting).
+expected_holds(mechaber, mechaber, claim_yd_76_1_fire_draws_own_blood).
+expected_holds(mechaber, mechaber, claim_yd_76_1_external_blood_not_drawn_by_fire).
+expected_holds(mechaber, mechaber, claim_yd_76_1_external_blood_forbids_netilah).
+
+missing_claim(Claim) :-
+  expected_claim(Claim),
+  not source_claim(Claim, ref_yd_76_1, _).
+
+missing_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not supports_claim(Rule, Claim).
+
+missing_holds(World, Authority, Claim) :-
+  expected_holds(World, Authority, Claim),
+  not holds_in(World, Authority, Claim).
+
+:- missing_claim(Claim).
+:- missing_support(Rule, Claim).
+:- missing_holds(World, Authority, Claim).
+
+?- source_claim(Claim, Ref, Summary).
+?- supports_claim(Rule, Claim).
+?- holds_in(World, Authority, Claim).

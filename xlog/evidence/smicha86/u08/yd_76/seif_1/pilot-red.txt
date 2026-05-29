@@ -1,0 +1,14 @@
+Command:
+xlog run xlog/scenarios/smicha86/u08/yd_76/seif_1/positive.xlog --module-path xlog/programs
+
+Exit code: 1
+
+Observed failure:
+Error: Execution("Module resolution failed: error[E0400]: module not found: `corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1`
+  = note: searched in:
+          - xlog/scenarios/smicha86/u08/yd_76/seif_1/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1.xlog
+          - xlog/programs/corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1.xlog
+  = help: check the module path spelling or add to --module-path")
+
+Interpretation:
+The scenario is wired to the expected YD 76:1 module path and fails before implementation because the slice module does not exist yet.

@@ -1,0 +1,144 @@
+{
+  "parse": {
+    "statements": 18,
+    "cache_hits": 0,
+    "cache_misses": 18
+  },
+  "ast": {
+    "rules": 9,
+    "queries": 2,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:9e208237a06b7e05",
+      "head": "expected_conflict(claim_yd_73_6_roasted_poultry_liver_permitted, claim_yd_73_6_rema_roasted_poultry_peel_stringency, roasted_permission_vs_peel_stringency)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "9e208237a06b7e05",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:bb041b17821cb879",
+      "head": "expected_conflict(claim_yd_73_6_roasted_poultry_liver_permitted, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver, roasted_permission_vs_cooked_sixty_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "bb041b17821cb879",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:c4a4ec1f4f5eefd5",
+      "head": "expected_conflict(claim_yd_73_6_rema_egg_stuffed_poultry_cooked_boundary, claim_yd_73_6_rema_meat_stuffed_without_eggs_roasted_boundary, egg_stuffing_cooked_vs_meat_stuffing_roasted_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "c4a4ec1f4f5eefd5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:40738c7ccfdf6d50",
+      "head": "expected_exception(claim_yd_73_6_rema_roasted_poultry_peel_stringency, claim_yd_73_6_roasted_poultry_liver_permitted)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "40738c7ccfdf6d50",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:fac1c168ffde8c5d",
+      "head": "expected_exception(claim_yd_73_6_rema_whole_attached_liver_makes_poultry_neveilah, claim_yd_73_6_cooked_poultry_requires_sixty_against_liver)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "fac1c168ffde8c5d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:ef0f2fbae571eaff",
+      "head": "expected_exception(claim_yd_73_6_rema_unattached_liver_pot_combines_sixty, claim_yd_73_6_rema_whole_attached_liver_makes_poultry_neveilah)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "ef0f2fbae571eaff",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:ac514d199b467c79",
+      "head": "expected_exception(claim_yd_73_6_rema_meat_stuffed_without_eggs_roasted_boundary, claim_yd_73_6_rema_egg_stuffed_poultry_cooked_boundary)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "ac514d199b467c79",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:e01fcf3877c85ae1",
+      "head": "missing_conflict(A, B, Kind)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "e01fcf3877c85ae1",
+      "support_relation_ids": ["conflict", "expected_conflict"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:1f52772da8f6982e",
+      "head": "missing_exception(A, B)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "1f52772da8f6982e",
+      "support_relation_ids": ["exception_to", "expected_exception"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:conflict(A, B, Kind)",
+      "query": "conflict(A, B, Kind)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    },
+    {
+      "query_id": "query:source:1:exception_to(A, B)",
+      "query": "exception_to(A, B)",
+      "answer_relation": "__xlog_query_1",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}

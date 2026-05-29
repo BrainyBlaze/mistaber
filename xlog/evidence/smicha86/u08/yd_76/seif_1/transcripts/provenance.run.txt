@@ -1,0 +1,35 @@
+$ xlog run xlog/scenarios/smicha86/u08/yd_76/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------------------------------------------+-------------+---------------------------------------------------------------------------------------------------------------------+
+| c0                                             | c1          | c2                                                                                                                  |
++------------------------------------------------+-------------+---------------------------------------------------------------------------------------------------------------------+
+| claim_yd_76_1_roast_meat_needs_no_salting      | ref_yd_76_1 | Mechaber rules that meat being roasted does not require salting before roasting.                                    |
+| claim_yd_76_1_fire_draws_own_blood             | ref_yd_76_1 | The reason roasting does not require salting is that fire draws out the blood intrinsic to that piece.              |
+| claim_yd_76_1_external_blood_not_drawn_by_fire | ref_yd_76_1 | Blood from another source that drips onto the roast is not treated as drawn out by fire, even when cold.            |
+| claim_yd_76_1_external_blood_forbids_netilah   | ref_yd_76_1 | External blood that drips onto the roast forbids the roast to the depth of kedei netilah rather than being ignored. |
++------------------------------------------------+-------------+---------------------------------------------------------------------------------------------------------------------+
+__xlog_query_1
++---------------------------------------+------------------------------------------------+
+| c0                                    | c1                                             |
++---------------------------------------+------------------------------------------------+
+| rule_yd_76_1_roast_meat_no_salting    | claim_yd_76_1_roast_meat_needs_no_salting      |
+| rule_yd_76_1_fire_draws_own_blood     | claim_yd_76_1_fire_draws_own_blood             |
+| rule_yd_76_1_external_blood_not_drawn | claim_yd_76_1_external_blood_not_drawn_by_fire |
+| rule_yd_76_1_external_blood_netilah   | claim_yd_76_1_external_blood_forbids_netilah   |
++---------------------------------------+------------------------------------------------+
+__xlog_query_2
++----------+----------+------------------------------------------------+
+| c0       | c1       | c2                                             |
++----------+----------+------------------------------------------------+
+| mechaber | mechaber | claim_yd_76_1_roast_meat_needs_no_salting      |
+| mechaber | mechaber | claim_yd_76_1_fire_draws_own_blood             |
+| mechaber | mechaber | claim_yd_76_1_external_blood_not_drawn_by_fire |
+| mechaber | mechaber | claim_yd_76_1_external_blood_forbids_netilah   |
++----------+----------+------------------------------------------------+
+
+[stderr]
+{"total_ms":1328,"strata":[{"stratum":0,"rules":52,"recursive":false,"iterations":1,"duration_ms":1240,"ops":[{"op":"join","calls":11,"duration_ms":0},{"op":"project","calls":4,"duration_ms":0},{"op":"scan","calls":63,"duration_ms":6},{"op":"union","calls":52,"duration_ms":1231},{"op":"filter","calls":15,"duration_ms":0}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":88,"ops":[{"op":"filter","calls":1,"duration_ms":0},{"op":"join","calls":3,"duration_ms":0},{"op":"project","calls":7,"duration_ms":1},{"op":"scan","calls":12,"duration_ms":1},{"op":"diff","calls":3,"duration_ms":85},{"op":"union","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":12}
+Symbols: 27 interned (1762 bytes)

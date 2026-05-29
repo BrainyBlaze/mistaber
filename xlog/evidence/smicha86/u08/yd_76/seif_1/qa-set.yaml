@@ -1,0 +1,39 @@
+slice_id: smicha86_u08_s76_seif_1
+validation_model: real_xlog_scenarios_only
+expected_answers:
+  positive:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_1/positive.xlog
+    expected_output_rows: 4
+    expectations:
+      - "Roasted meat does not require prior salting."
+      - "Fire draws out intrinsic blood from the piece being roasted."
+      - "Cold external blood dripped on the roast is not treated as drawn out by fire."
+      - "External blood on the roast requires netilah."
+  negative:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_1/negative.xlog
+    expected_output_rows: 0
+    expectations:
+      - "Raw unsalted meat without roasting produces no seif 1 outcome."
+      - "A roast without intrinsic-blood or no-prior-salting categories does not produce watched no-salting outcomes."
+      - "External blood without roast contact produces no seif 1 outcome."
+  boundary:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_1/boundary.xlog
+    expected_output_rows: 3
+    expectations:
+      - "Hot external blood on a roast requires netilah."
+      - "Cold external blood on a roast is explicitly outside the fire-draws-blood rationale."
+      - "No case receives a fire-draws-external-blood outcome."
+  conflict:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_1/conflict.xlog
+    expected_output_rows: 4
+    expectations:
+      - "Intrinsic blood drawn by fire and external blood not drawn by fire are recorded as a boundary conflict."
+      - "External blood not drawn by fire is an exception to the intrinsic-blood rationale."
+      - "External blood requiring netilah is an exception to the no-salting roasting permission."
+  provenance:
+    file: xlog/scenarios/smicha86/u08/yd_76/seif_1/provenance.xlog
+    expected_output_rows: 12
+    expectations:
+      - "Four source claims are present under ref_yd_76_1."
+      - "Four supports_claim links connect encoded rules to source claims."
+      - "Four holds_in facts connect Mechaber authority/world to source claims."

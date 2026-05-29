@@ -1,0 +1,40 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1.
+
+item(case_unsalted_meat_for_roasting).
+legal_category(case_unsalted_meat_for_roasting, meat).
+legal_category(case_unsalted_meat_for_roasting, roasted_by_fire).
+legal_category(case_unsalted_meat_for_roasting, intrinsic_blood).
+legal_category(case_unsalted_meat_for_roasting, no_prior_salting).
+
+item(case_external_cold_blood_on_roast).
+legal_category(case_external_cold_blood_on_roast, meat).
+legal_category(case_external_cold_blood_on_roast, roasted_by_fire).
+legal_category(case_external_cold_blood_on_roast, external_blood_dripped).
+legal_category(case_external_cold_blood_on_roast, cold_blood).
+legal_category(case_external_cold_blood_on_roast, roast_contact).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_unsalted_meat_for_roasting, salting_not_required_for_roasting, claim_yd_76_1_roast_meat_needs_no_salting).
+expected_normative(mechaber, case_unsalted_meat_for_roasting, fire_draws_intrinsic_blood, claim_yd_76_1_fire_draws_own_blood).
+expected_normative(mechaber, case_external_cold_blood_on_roast, fire_does_not_draw_external_blood, claim_yd_76_1_external_blood_not_drawn_by_fire).
+expected_normative(mechaber, case_external_cold_blood_on_roast, netilah_required, claim_yd_76_1_external_blood_forbids_netilah).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

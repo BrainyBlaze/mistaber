@@ -1,0 +1,25 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1.
+
+private pred expected_conflict(symbol, symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred missing_conflict(symbol, symbol, symbol).
+private pred missing_exception(symbol, symbol).
+
+expected_conflict(claim_yd_76_1_fire_draws_own_blood, claim_yd_76_1_external_blood_not_drawn_by_fire, intrinsic_blood_vs_external_blood_fire_boundary).
+
+expected_exception(claim_yd_76_1_external_blood_not_drawn_by_fire, claim_yd_76_1_fire_draws_own_blood).
+expected_exception(claim_yd_76_1_external_blood_forbids_netilah, claim_yd_76_1_roast_meat_needs_no_salting).
+
+missing_conflict(A, B, Kind) :-
+  expected_conflict(A, B, Kind),
+  not conflict(A, B, Kind).
+
+missing_exception(A, B) :-
+  expected_exception(A, B),
+  not exception_to(A, B).
+
+:- missing_conflict(A, B, Kind).
+:- missing_exception(A, B).
+
+?- conflict(A, B, Kind).
+?- exception_to(A, B).

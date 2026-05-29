@@ -1,0 +1,23 @@
+use corpus/yoreh_deah/siman_76/smicha86_u08_s76_seif_1.
+
+item(case_raw_unsalted_meat).
+legal_category(case_raw_unsalted_meat, meat).
+legal_category(case_raw_unsalted_meat, no_prior_salting).
+
+item(case_roast_without_external_blood).
+legal_category(case_roast_without_external_blood, meat).
+legal_category(case_roast_without_external_blood, roasted_by_fire).
+
+item(case_external_blood_not_on_roast).
+legal_category(case_external_blood_not_on_roast, meat).
+legal_category(case_external_blood_not_on_roast, external_blood_dripped).
+legal_category(case_external_blood_not_on_roast, cold_blood).
+
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

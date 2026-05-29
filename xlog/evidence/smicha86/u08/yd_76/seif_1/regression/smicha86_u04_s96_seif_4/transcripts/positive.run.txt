@@ -1,0 +1,16 @@
+$ xlog run xlog/scenarios/smicha86/u04/yd_96/seif_4/positive.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++------------+------------------------------------------------+----------------------------------------------------+---------------------------------------------------------------------------+
+| computed_0 | c0                                             | computed_2                                         | computed_3                                                                |
++------------+------------------------------------------------+----------------------------------------------------+---------------------------------------------------------------------------+
+| mechaber   | case_gentile_lemon_juice                       | permitted_gentile_lemon_juice                      | claim_yd_96_4_lemon_juice_brought_by_gentiles_permitted                   |
+| mechaber   | case_gentile_salted_fish_pieces_in_barrel      | permitted_gentile_salted_fish_pieces_in_barrel     | claim_yd_96_4_salted_fish_pieces_in_barrels_brought_by_gentiles_permitted |
+| rema       | case_large_batch_gentile_knife_taste_nullified | permitted_by_large_batch_knife_taste_nullification | claim_yd_96_4_rema_large_batch_knife_taste_nullification_permits_all      |
++------------+------------------------------------------------+----------------------------------------------------+---------------------------------------------------------------------------+
+
+[stderr]
+{"total_ms":3232,"strata":[{"stratum":0,"rules":63,"recursive":false,"iterations":1,"duration_ms":3108,"ops":[{"op":"join","calls":8,"duration_ms":4},{"op":"union","calls":63,"duration_ms":3067},{"op":"project","calls":6,"duration_ms":2},{"op":"filter","calls":14,"duration_ms":11},{"op":"scan","calls":71,"duration_ms":20}]},{"stratum":1,"rules":4,"recursive":false,"iterations":1,"duration_ms":123,"ops":[{"op":"diff","calls":2,"duration_ms":120},{"op":"scan","calls":8,"duration_ms":1},{"op":"project","calls":4,"duration_ms":0},{"op":"join","calls":2,"duration_ms":0},{"op":"union","calls":4,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":3}
+Symbols: 43 interned (3121 bytes)

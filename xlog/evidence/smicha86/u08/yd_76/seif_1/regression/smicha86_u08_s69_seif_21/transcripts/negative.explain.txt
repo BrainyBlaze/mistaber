@@ -1,0 +1,187 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u08/yd_69/seif_21/negative.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 18,
+    "cache_hits": 0,
+    "cache_misses": 18
+  },
+  "ast": {
+    "rules": 14,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 1
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 6
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:b73d645affe3f08b",
+      "head": "item(case_salt_available_meat_for_cooking)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "b73d645affe3f08b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:c1a90dcda56ca41b",
+      "head": "legal_category(case_salt_available_meat_for_cooking, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "c1a90dcda56ca41b",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:5d79ede25c86e63e",
+      "head": "legal_category(case_salt_available_meat_for_cooking, salt_available_place)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "5d79ede25c86e63e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:725314eebfb34142",
+      "head": "legal_category(case_salt_available_meat_for_cooking, cooking_preparation)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "725314eebfb34142",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:4526ad09ccd0cdbd",
+      "head": "item(case_salt_unavailable_partially_roasted_then_cooked)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "4526ad09ccd0cdbd",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:52506a4df63537d7",
+      "head": "legal_category(case_salt_unavailable_partially_roasted_then_cooked, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "52506a4df63537d7",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:cec5e3269f814ced",
+      "head": "legal_category(case_salt_unavailable_partially_roasted_then_cooked, salt_unavailable_place)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "cec5e3269f814ced",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:b9a53fb6d9e4d74f",
+      "head": "legal_category(case_salt_unavailable_partially_roasted_then_cooked, partially_roasted)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "b9a53fb6d9e4d74f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:35f48c4d7e5c34f0",
+      "head": "legal_category(case_salt_unavailable_partially_roasted_then_cooked, cooking_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "35f48c4d7e5c34f0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:b4a3ca993e06fbf8",
+      "head": "item(case_roasted_without_cooking_context)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "b4a3ca993e06fbf8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:2b98abd94de16698",
+      "head": "legal_category(case_roasted_without_cooking_context, meat)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "2b98abd94de16698",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:9f59159c67c5a2ba",
+      "head": "legal_category(case_roasted_without_cooking_context, salt_unavailable_place)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "9f59159c67c5a2ba",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:c4ca98e07c01b13f",
+      "head": "legal_category(case_roasted_without_cooking_context, roasted_until_blood_expelled)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "c4ca98e07c01b13f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:3d5b2602bdc598a9",
+      "head": "forbidden_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "3d5b2602bdc598a9",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]
