@@ -1,0 +1,49 @@
+use corpus/yoreh_deah/siman_104/smicha86_u06_s104_seif_1.
+
+item(case_cold_short_not_whole_removed).
+legal_category(case_cold_short_not_whole_removed, house_mouse).
+legal_category(case_cold_short_not_whole_removed, beer_or_vinegar).
+legal_category(case_cold_short_not_whole_removed, cold_liquid).
+legal_category(case_cold_short_not_whole_removed, less_than_twenty_four_hours).
+
+item(case_hot_filterable_without_sixty).
+legal_category(case_hot_filterable_without_sixty, house_mouse).
+legal_category(case_hot_filterable_without_sixty, beer_or_vinegar).
+legal_category(case_hot_filterable_without_sixty, hot_liquid).
+legal_category(case_hot_filterable_without_sixty, no_mouse_substance_remains_after_removal_or_filtering).
+
+item(case_cold_soaked_without_sixty).
+legal_category(case_cold_soaked_without_sixty, house_mouse).
+legal_category(case_cold_soaked_without_sixty, beer_or_vinegar).
+legal_category(case_cold_soaked_without_sixty, cold_liquid).
+legal_category(case_cold_soaked_without_sixty, stayed_twenty_four_hours).
+legal_category(case_cold_soaked_without_sixty, no_mouse_substance_remains_after_removal_or_filtering).
+
+item(case_unfilterable_thin_liquid).
+legal_category(case_unfilterable_thin_liquid, sheretz_mouse).
+legal_category(case_unfilterable_thin_liquid, cut_small_pieces).
+legal_category(case_unfilterable_thin_liquid, cannot_filter).
+
+item(case_other_issur_without_unextractable_remnant).
+legal_category(case_other_issur_without_unextractable_remnant, other_forbidden_substance).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

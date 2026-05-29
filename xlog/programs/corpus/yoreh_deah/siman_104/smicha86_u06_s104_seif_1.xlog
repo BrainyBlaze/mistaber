@@ -1,0 +1,112 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_104_1, "Shulchan Arukh, Yoreh De'ah 104:1").
+
+source_claim(claim_yd_104_1_field_mouse_improves_taste, ref_yd_104_1, "A field mouse is treated as giving an improving taste in a mixture.").
+source_claim(claim_yd_104_1_house_mouse_uncertain_beer_vinegar, ref_yd_104_1, "A house mouse in beer or vinegar has uncertain taste status.").
+source_claim(claim_yd_104_1_cold_short_whole_removed_permitted, ref_yd_104_1, "Cold beer or vinegar remains permitted when the mouse is removed whole before twenty-four hours.").
+source_claim(claim_yd_104_1_hot_or_soaked_filterable_sixty_permits, ref_yd_104_1, "Hot beer or vinegar, or cold beer or vinegar after twenty-four hours, is permitted only when no mouse substance remains and there is sixty against the mouse.").
+source_claim(claim_yd_104_1_unfilterable_thick_food_forbidden, ref_yd_104_1, "Unfilterable small pieces of the mouse in thick food forbid the entire mixture because actual prohibited substance may be eaten unnoticed.").
+source_claim(claim_yd_104_1_rema_other_issur_no_sheretz_concern, ref_yd_104_1, "Rema limits the unextractable-substance concern to sheretz; other prohibited items do not receive that special concern.").
+
+supports_claim(rule_yd_104_1_field_mouse_improves_taste, claim_yd_104_1_field_mouse_improves_taste).
+supports_claim(rule_yd_104_1_house_mouse_uncertain_beer_vinegar, claim_yd_104_1_house_mouse_uncertain_beer_vinegar).
+supports_claim(rule_yd_104_1_cold_short_whole_removed_permitted, claim_yd_104_1_cold_short_whole_removed_permitted).
+supports_claim(rule_yd_104_1_hot_filterable_sixty_permits, claim_yd_104_1_hot_or_soaked_filterable_sixty_permits).
+supports_claim(rule_yd_104_1_soaked_filterable_sixty_permits, claim_yd_104_1_hot_or_soaked_filterable_sixty_permits).
+supports_claim(rule_yd_104_1_unfilterable_thick_food_forbidden, claim_yd_104_1_unfilterable_thick_food_forbidden).
+supports_claim(rule_yd_104_1_rema_other_issur_no_sheretz_concern, claim_yd_104_1_rema_other_issur_no_sheretz_concern).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_104_1_field_mouse_improves_taste).
+holds_in(mechaber, mechaber, claim_yd_104_1_house_mouse_uncertain_beer_vinegar).
+holds_in(mechaber, mechaber, claim_yd_104_1_cold_short_whole_removed_permitted).
+holds_in(mechaber, mechaber, claim_yd_104_1_hot_or_soaked_filterable_sixty_permits).
+holds_in(mechaber, mechaber, claim_yd_104_1_unfilterable_thick_food_forbidden).
+holds_in(rema, rema, claim_yd_104_1_rema_other_issur_no_sheretz_concern).
+
+condition(claim_yd_104_1_field_mouse_improves_taste, field_mouse).
+condition(claim_yd_104_1_field_mouse_improves_taste, forbidden_creature_in_mixture).
+condition(claim_yd_104_1_house_mouse_uncertain_beer_vinegar, house_mouse).
+condition(claim_yd_104_1_house_mouse_uncertain_beer_vinegar, beer_or_vinegar).
+condition(claim_yd_104_1_house_mouse_uncertain_beer_vinegar, taste_status_assessment).
+condition(claim_yd_104_1_cold_short_whole_removed_permitted, house_mouse).
+condition(claim_yd_104_1_cold_short_whole_removed_permitted, beer_or_vinegar).
+condition(claim_yd_104_1_cold_short_whole_removed_permitted, cold_liquid).
+condition(claim_yd_104_1_cold_short_whole_removed_permitted, mouse_removed_whole).
+condition(claim_yd_104_1_cold_short_whole_removed_permitted, less_than_twenty_four_hours).
+condition(claim_yd_104_1_hot_or_soaked_filterable_sixty_permits, house_mouse).
+condition(claim_yd_104_1_hot_or_soaked_filterable_sixty_permits, beer_or_vinegar).
+condition(claim_yd_104_1_hot_or_soaked_filterable_sixty_permits, heat_or_twenty_four_hour_soaking).
+condition(claim_yd_104_1_hot_or_soaked_filterable_sixty_permits, no_mouse_substance_remains_after_removal_or_filtering).
+condition(claim_yd_104_1_hot_or_soaked_filterable_sixty_permits, sixty_against_mouse).
+condition(claim_yd_104_1_unfilterable_thick_food_forbidden, sheretz_mouse).
+condition(claim_yd_104_1_unfilterable_thick_food_forbidden, cut_small_pieces).
+condition(claim_yd_104_1_unfilterable_thick_food_forbidden, cannot_filter).
+condition(claim_yd_104_1_unfilterable_thick_food_forbidden, thick_food_mixture).
+condition(claim_yd_104_1_rema_other_issur_no_sheretz_concern, other_forbidden_substance).
+condition(claim_yd_104_1_rema_other_issur_no_sheretz_concern, remnant_unextractable).
+
+normative_outcome(mechaber, Case, field_mouse_taste_improves_mixture, claim_yd_104_1_field_mouse_improves_taste) :-
+  legal_category(Case, field_mouse),
+  legal_category(Case, forbidden_creature_in_mixture).
+
+normative_outcome(mechaber, Case, house_mouse_taste_status_uncertain_in_beer_or_vinegar, claim_yd_104_1_house_mouse_uncertain_beer_vinegar) :-
+  legal_category(Case, house_mouse),
+  legal_category(Case, beer_or_vinegar),
+  legal_category(Case, taste_status_assessment).
+
+normative_outcome(mechaber, Case, liquid_permitted_after_whole_mouse_removed_before_twenty_four_hours, claim_yd_104_1_cold_short_whole_removed_permitted) :-
+  legal_category(Case, house_mouse),
+  legal_category(Case, beer_or_vinegar),
+  legal_category(Case, cold_liquid),
+  legal_category(Case, mouse_removed_whole),
+  legal_category(Case, less_than_twenty_four_hours).
+
+normative_outcome(mechaber, Case, liquid_permitted_with_sixty_after_heat_or_twenty_four_hours, claim_yd_104_1_hot_or_soaked_filterable_sixty_permits) :-
+  legal_category(Case, house_mouse),
+  legal_category(Case, beer_or_vinegar),
+  legal_category(Case, hot_liquid),
+  legal_category(Case, no_mouse_substance_remains_after_removal_or_filtering),
+  legal_category(Case, sixty_against_mouse).
+
+normative_outcome(mechaber, Case, liquid_permitted_with_sixty_after_heat_or_twenty_four_hours, claim_yd_104_1_hot_or_soaked_filterable_sixty_permits) :-
+  legal_category(Case, house_mouse),
+  legal_category(Case, beer_or_vinegar),
+  legal_category(Case, cold_liquid),
+  legal_category(Case, stayed_twenty_four_hours),
+  legal_category(Case, no_mouse_substance_remains_after_removal_or_filtering),
+  legal_category(Case, sixty_against_mouse).
+
+normative_outcome(mechaber, Case, all_forbidden_due_unfilterable_sheretz_substance, claim_yd_104_1_unfilterable_thick_food_forbidden) :-
+  legal_category(Case, sheretz_mouse),
+  legal_category(Case, cut_small_pieces),
+  legal_category(Case, cannot_filter),
+  legal_category(Case, thick_food_mixture).
+
+normative_outcome(rema, Case, no_special_unfilterable_substance_concern_for_other_issurim, claim_yd_104_1_rema_other_issur_no_sheretz_concern) :-
+  legal_category(Case, other_forbidden_substance),
+  legal_category(Case, remnant_unextractable).
