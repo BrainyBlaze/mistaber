@@ -1,0 +1,63 @@
+use corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_1.
+
+item(case_absorbed_piece_in_pot).
+legal_category(case_absorbed_piece_in_pot, absorbed_piece).
+legal_category(case_absorbed_piece_in_pot, absorbed_forbidden_matter).
+legal_category(case_absorbed_piece_in_pot, piece_lacks_sixty_against_absorbed_issur).
+legal_category(case_absorbed_piece_in_pot, fell_into_pot).
+legal_category(case_absorbed_piece_in_pot, pot_plus_piece_has_sixty_against_absorbed_issur).
+legal_category(case_absorbed_piece_in_pot, forbidden_matter_not_fully_expelled).
+
+item(case_blended_liquid_increased).
+legal_category(case_blended_liquid_increased, blended_and_dissolved_matter).
+legal_category(case_blended_liquid_increased, blood_like_issur).
+legal_category(case_blended_liquid_increased, fell_into_permitted_broth).
+legal_category(case_blended_liquid_increased, initially_insufficient_broth).
+legal_category(case_blended_liquid_increased, broth_later_increased_to_sixty_against_issur).
+
+item(case_rema_recognized_dry_piece).
+legal_category(case_rema_recognized_dry_piece, chaticha_naasis_neveila_custom).
+legal_category(case_rema_recognized_dry_piece, dry_initially_forbidden_piece).
+legal_category(case_rema_recognized_dry_piece, has_sixty_against_initial_forbidden_piece).
+legal_category(case_rema_recognized_dry_piece, recognizable).
+
+item(case_rema_unrecognized_dry_piece).
+legal_category(case_rema_unrecognized_dry_piece, chaticha_naasis_neveila_custom).
+legal_category(case_rema_unrecognized_dry_piece, dry_initially_forbidden_piece).
+legal_category(case_rema_unrecognized_dry_piece, has_sixty_against_initial_forbidden_piece).
+legal_category(case_rema_unrecognized_dry_piece, not_recognizable).
+legal_category(case_rema_unrecognized_dry_piece, not_fit_for_honorable_serving).
+
+item(case_rema_liquid_mixture).
+legal_category(case_rema_liquid_mixture, chaticha_naasis_neveila_custom).
+legal_category(case_rema_liquid_mixture, liquid_initially_forbidden_mixture).
+legal_category(case_rema_liquid_mixture, has_sixty_against_initial_forbidden_quantity).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_absorbed_piece_in_pot, pot_contents_permitted_by_sixty_against_absorbed_issur, claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur).
+expected_normative(mechaber, case_absorbed_piece_in_pot, absorbed_piece_itself_forbidden, claim_yd_106_1_absorbed_piece_remains_forbidden).
+expected_normative(mechaber, case_blended_liquid_increased, entire_blended_liquid_mixture_permitted_after_sixty_increase, claim_yd_106_1_blended_liquid_permitted_after_sixty_increase).
+expected_normative(rema, case_rema_recognized_dry_piece, dry_piece_remains_forbidden_under_chann_custom, claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized).
+expected_normative(rema, case_rema_recognized_dry_piece, recognized_forbidden_piece_must_be_removed, claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized).
+expected_normative(rema, case_rema_unrecognized_dry_piece, unrecognized_dry_piece_nullified_if_not_presentable, claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable).
+expected_normative(rema, case_rema_liquid_mixture, entire_liquid_mixture_permitted_with_sixty_under_rema, claim_yd_106_1_rema_liquid_all_permitted_with_sixty).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

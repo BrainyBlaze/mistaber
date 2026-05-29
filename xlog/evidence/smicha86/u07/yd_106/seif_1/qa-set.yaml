@@ -1,0 +1,66 @@
+slice_id: smicha86_u07_s106_seif_1
+generated_at: '2026-05-29T18:23:18+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_1/positive.xlog
+    purpose: "All source-matching outcomes fire across absorbed-piece pot permission, the forbidden piece itself, blended-liquid permission, and Rema dry/liquid CHaN boundaries."
+    source_claims:
+      - claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur
+      - claim_yd_106_1_absorbed_piece_remains_forbidden
+      - claim_yd_106_1_blended_liquid_permitted_after_sixty_increase
+      - claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized
+      - claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable
+      - claim_yd_106_1_rema_liquid_all_permitted_with_sixty
+    expected_outputs:
+      - "mechaber case_absorbed_piece_in_pot pot_contents_permitted_by_sixty_against_absorbed_issur"
+      - "mechaber case_absorbed_piece_in_pot absorbed_piece_itself_forbidden"
+      - "mechaber case_blended_liquid_increased entire_blended_liquid_mixture_permitted_after_sixty_increase"
+      - "rema case_rema_recognized_dry_piece dry_piece_remains_forbidden_under_chann_custom"
+      - "rema case_rema_recognized_dry_piece recognized_forbidden_piece_must_be_removed"
+      - "rema case_rema_unrecognized_dry_piece unrecognized_dry_piece_nullified_if_not_presentable"
+      - "rema case_rema_liquid_mixture entire_liquid_mixture_permitted_with_sixty_under_rema"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_1/negative.xlog
+    purpose: "No outcome fires when source-required sixty, later increase, honorable-serving, or liquid-sixty conditions are missing."
+    source_claims:
+      - claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur
+      - claim_yd_106_1_blended_liquid_permitted_after_sixty_increase
+      - claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable
+      - claim_yd_106_1_rema_liquid_all_permitted_with_sixty
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_1/boundary.xlog
+    purpose: "Separates the pot's permission from the absorbed piece's continued prohibition and contrasts both with a blended-liquid mixture that becomes entirely permitted."
+    source_claims:
+      - claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur
+      - claim_yd_106_1_absorbed_piece_remains_forbidden
+      - claim_yd_106_1_blended_liquid_permitted_after_sixty_increase
+    expected_outputs:
+      - "mechaber case_absorbed_piece_boundary pot_contents_permitted_by_sixty_against_absorbed_issur"
+      - "mechaber case_absorbed_piece_boundary absorbed_piece_itself_forbidden"
+      - "mechaber case_blended_liquid_boundary entire_blended_liquid_mixture_permitted_after_sixty_increase"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_1/conflict.xlog
+    purpose: "Records Rema's dry/liquid CHaN boundary without introducing an internal conflict fact."
+    source_claims:
+      - claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized
+      - claim_yd_106_1_rema_liquid_all_permitted_with_sixty
+    expected_outputs:
+      - "rema case_rema_dry_boundary dry_piece_remains_forbidden_under_chann_custom"
+      - "rema case_rema_dry_boundary recognized_forbidden_piece_must_be_removed"
+      - "rema case_rema_liquid_boundary entire_liquid_mixture_permitted_with_sixty_under_rema"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_106/seif_1/provenance.xlog
+    purpose: "Claims and support facts trace to the Sefaria-backed source reference, and no conflict fact is introduced."
+    source_claims:
+      - claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur
+      - claim_yd_106_1_absorbed_piece_remains_forbidden
+      - claim_yd_106_1_blended_liquid_permitted_after_sixty_increase
+      - claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized
+      - claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable
+      - claim_yd_106_1_rema_liquid_all_permitted_with_sixty
+    expected_outputs:
+      - "source_ref ref_yd_106_1"
+      - "all source_claim/supports_claim facts"
+      - "no conflict facts"

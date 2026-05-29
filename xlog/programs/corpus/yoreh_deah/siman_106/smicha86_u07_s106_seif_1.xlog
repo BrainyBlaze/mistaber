@@ -1,0 +1,118 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_106_1, "Shulchan Arukh, Yoreh De'ah 106:1").
+
+source_claim(claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur, ref_yd_106_1, "A permitted piece that absorbed forbidden matter and lacks sixty against it does not forbid a pot except according to the amount of forbidden matter absorbed; the pot contents are permitted when the pot plus the piece have sixty against that absorbed forbidden amount.").
+source_claim(claim_yd_106_1_absorbed_piece_remains_forbidden, ref_yd_106_1, "The absorbed piece itself remains forbidden because the forbidden matter in it does not fully leave it.").
+source_claim(claim_yd_106_1_blended_liquid_permitted_after_sixty_increase, ref_yd_106_1, "For blended and dissolved matter, such as blood that fell into permitted broth and initially forbade it, if the permitted broth is later increased so that the whole has sixty against the blood, everything is permitted because it is all blended and mixed.").
+source_claim(claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized, ref_yd_106_1, "According to Rema's custom of treating all prohibitions as chaticha na'asis neveila, a dry item that was already forbidden remains forbidden when there is sixty against it and must be removed if recognizable.").
+source_claim(claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable, ref_yd_106_1, "According to Rema, if the dry forbidden piece is not recognizable it is nullified when it is not a piece fit to be served honorably.").
+source_claim(claim_yd_106_1_rema_liquid_all_permitted_with_sixty, ref_yd_106_1, "According to Rema, if the already-forbidden matter is liquid, everything is permitted when there is sixty against what was initially forbidden.").
+
+supports_claim(rule_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur, claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur).
+supports_claim(rule_yd_106_1_absorbed_piece_remains_forbidden, claim_yd_106_1_absorbed_piece_remains_forbidden).
+supports_claim(rule_yd_106_1_blended_liquid_permitted_after_sixty_increase, claim_yd_106_1_blended_liquid_permitted_after_sixty_increase).
+supports_claim(rule_yd_106_1_rema_dry_piece_remains_forbidden, claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized).
+supports_claim(rule_yd_106_1_rema_recognized_piece_removed, claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized).
+supports_claim(rule_yd_106_1_rema_unrecognized_dry_piece_nullified, claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable).
+supports_claim(rule_yd_106_1_rema_liquid_all_permitted_with_sixty, claim_yd_106_1_rema_liquid_all_permitted_with_sixty).
+
+authority(mechaber).
+authority(rema).
+world(mechaber).
+world(rema).
+
+holds_in(mechaber, mechaber, claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur).
+holds_in(mechaber, mechaber, claim_yd_106_1_absorbed_piece_remains_forbidden).
+holds_in(mechaber, mechaber, claim_yd_106_1_blended_liquid_permitted_after_sixty_increase).
+holds_in(rema, rema, claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized).
+holds_in(rema, rema, claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable).
+holds_in(rema, rema, claim_yd_106_1_rema_liquid_all_permitted_with_sixty).
+
+condition(claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur, absorbed_piece).
+condition(claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur, absorbed_forbidden_matter).
+condition(claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur, piece_lacks_sixty_against_absorbed_issur).
+condition(claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur, fell_into_pot).
+condition(claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur, pot_plus_piece_has_sixty_against_absorbed_issur).
+condition(claim_yd_106_1_absorbed_piece_remains_forbidden, absorbed_piece).
+condition(claim_yd_106_1_absorbed_piece_remains_forbidden, absorbed_forbidden_matter).
+condition(claim_yd_106_1_absorbed_piece_remains_forbidden, forbidden_matter_not_fully_expelled).
+condition(claim_yd_106_1_blended_liquid_permitted_after_sixty_increase, blended_and_dissolved_matter).
+condition(claim_yd_106_1_blended_liquid_permitted_after_sixty_increase, blood_like_issur).
+condition(claim_yd_106_1_blended_liquid_permitted_after_sixty_increase, fell_into_permitted_broth).
+condition(claim_yd_106_1_blended_liquid_permitted_after_sixty_increase, initially_insufficient_broth).
+condition(claim_yd_106_1_blended_liquid_permitted_after_sixty_increase, broth_later_increased_to_sixty_against_issur).
+condition(claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized, chaticha_naasis_neveila_custom).
+condition(claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized, dry_initially_forbidden_piece).
+condition(claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized, has_sixty_against_initial_forbidden_piece).
+condition(claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized, recognizable).
+condition(claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable, chaticha_naasis_neveila_custom).
+condition(claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable, dry_initially_forbidden_piece).
+condition(claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable, has_sixty_against_initial_forbidden_piece).
+condition(claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable, not_recognizable).
+condition(claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable, not_fit_for_honorable_serving).
+condition(claim_yd_106_1_rema_liquid_all_permitted_with_sixty, chaticha_naasis_neveila_custom).
+condition(claim_yd_106_1_rema_liquid_all_permitted_with_sixty, liquid_initially_forbidden_mixture).
+condition(claim_yd_106_1_rema_liquid_all_permitted_with_sixty, has_sixty_against_initial_forbidden_quantity).
+
+normative_outcome(mechaber, Case, pot_contents_permitted_by_sixty_against_absorbed_issur, claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur) :-
+  legal_category(Case, absorbed_piece),
+  legal_category(Case, absorbed_forbidden_matter),
+  legal_category(Case, piece_lacks_sixty_against_absorbed_issur),
+  legal_category(Case, fell_into_pot),
+  legal_category(Case, pot_plus_piece_has_sixty_against_absorbed_issur).
+
+normative_outcome(mechaber, Case, absorbed_piece_itself_forbidden, claim_yd_106_1_absorbed_piece_remains_forbidden) :-
+  legal_category(Case, absorbed_piece),
+  legal_category(Case, absorbed_forbidden_matter),
+  legal_category(Case, forbidden_matter_not_fully_expelled).
+
+normative_outcome(mechaber, Case, entire_blended_liquid_mixture_permitted_after_sixty_increase, claim_yd_106_1_blended_liquid_permitted_after_sixty_increase) :-
+  legal_category(Case, blended_and_dissolved_matter),
+  legal_category(Case, blood_like_issur),
+  legal_category(Case, fell_into_permitted_broth),
+  legal_category(Case, initially_insufficient_broth),
+  legal_category(Case, broth_later_increased_to_sixty_against_issur).
+
+normative_outcome(rema, Case, dry_piece_remains_forbidden_under_chann_custom, claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized) :-
+  legal_category(Case, chaticha_naasis_neveila_custom),
+  legal_category(Case, dry_initially_forbidden_piece),
+  legal_category(Case, has_sixty_against_initial_forbidden_piece),
+  legal_category(Case, recognizable).
+
+normative_outcome(rema, Case, recognized_forbidden_piece_must_be_removed, claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized) :-
+  legal_category(Case, chaticha_naasis_neveila_custom),
+  legal_category(Case, dry_initially_forbidden_piece),
+  legal_category(Case, has_sixty_against_initial_forbidden_piece),
+  legal_category(Case, recognizable).
+
+normative_outcome(rema, Case, unrecognized_dry_piece_nullified_if_not_presentable, claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable) :-
+  legal_category(Case, chaticha_naasis_neveila_custom),
+  legal_category(Case, dry_initially_forbidden_piece),
+  legal_category(Case, has_sixty_against_initial_forbidden_piece),
+  legal_category(Case, not_recognizable),
+  legal_category(Case, not_fit_for_honorable_serving).
+
+normative_outcome(rema, Case, entire_liquid_mixture_permitted_with_sixty_under_rema, claim_yd_106_1_rema_liquid_all_permitted_with_sixty) :-
+  legal_category(Case, chaticha_naasis_neveila_custom),
+  legal_category(Case, liquid_initially_forbidden_mixture),
+  legal_category(Case, has_sixty_against_initial_forbidden_quantity).

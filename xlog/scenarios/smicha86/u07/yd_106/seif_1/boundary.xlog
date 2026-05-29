@@ -1,0 +1,41 @@
+use corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_1.
+
+item(case_absorbed_piece_boundary).
+legal_category(case_absorbed_piece_boundary, absorbed_piece).
+legal_category(case_absorbed_piece_boundary, absorbed_forbidden_matter).
+legal_category(case_absorbed_piece_boundary, piece_lacks_sixty_against_absorbed_issur).
+legal_category(case_absorbed_piece_boundary, fell_into_pot).
+legal_category(case_absorbed_piece_boundary, pot_plus_piece_has_sixty_against_absorbed_issur).
+legal_category(case_absorbed_piece_boundary, forbidden_matter_not_fully_expelled).
+
+item(case_blended_liquid_boundary).
+legal_category(case_blended_liquid_boundary, blended_and_dissolved_matter).
+legal_category(case_blended_liquid_boundary, blood_like_issur).
+legal_category(case_blended_liquid_boundary, fell_into_permitted_broth).
+legal_category(case_blended_liquid_boundary, initially_insufficient_broth).
+legal_category(case_blended_liquid_boundary, broth_later_increased_to_sixty_against_issur).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_absorbed_piece_boundary, pot_contents_permitted_by_sixty_against_absorbed_issur, claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur).
+expected_normative(mechaber, case_absorbed_piece_boundary, absorbed_piece_itself_forbidden, claim_yd_106_1_absorbed_piece_remains_forbidden).
+expected_normative(mechaber, case_blended_liquid_boundary, entire_blended_liquid_mixture_permitted_after_sixty_increase, claim_yd_106_1_blended_liquid_permitted_after_sixty_increase).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

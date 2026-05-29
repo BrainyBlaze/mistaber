@@ -1,0 +1,38 @@
+use corpus/yoreh_deah/siman_106/smicha86_u07_s106_seif_1.
+
+item(case_rema_dry_boundary).
+legal_category(case_rema_dry_boundary, chaticha_naasis_neveila_custom).
+legal_category(case_rema_dry_boundary, dry_initially_forbidden_piece).
+legal_category(case_rema_dry_boundary, has_sixty_against_initial_forbidden_piece).
+legal_category(case_rema_dry_boundary, recognizable).
+
+item(case_rema_liquid_boundary).
+legal_category(case_rema_liquid_boundary, chaticha_naasis_neveila_custom).
+legal_category(case_rema_liquid_boundary, liquid_initially_forbidden_mixture).
+legal_category(case_rema_liquid_boundary, has_sixty_against_initial_forbidden_quantity).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(rema, case_rema_dry_boundary, dry_piece_remains_forbidden_under_chann_custom, claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized).
+expected_normative(rema, case_rema_dry_boundary, recognized_forbidden_piece_must_be_removed, claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized).
+expected_normative(rema, case_rema_liquid_boundary, entire_liquid_mixture_permitted_with_sixty_under_rema, claim_yd_106_1_rema_liquid_all_permitted_with_sixty).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+:- conflict(ClaimA, ClaimB, Topic).
+
+?- normative_outcome(World, Item, Outcome, Claim).

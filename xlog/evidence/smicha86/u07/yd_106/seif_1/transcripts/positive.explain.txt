@@ -1,0 +1,403 @@
+$ xlog explain --format json xlog/scenarios/smicha86/u07/yd_106/seif_1/positive.xlog
+exit_code: 0
+
+[stdout]
+{
+  "parse": {
+    "statements": 46,
+    "cache_hits": 0,
+    "cache_misses": 46
+  },
+  "ast": {
+    "rules": 38,
+    "queries": 1,
+    "prob_queries": 0
+  },
+  "stratification": {
+    "status": "ok",
+    "strata": 2
+  },
+  "rir": {
+    "status": "ok",
+    "sccs": 10
+  },
+  "optimizer": {
+    "status": "ok",
+    "est_memory_peak": 0
+  },
+  "wcoj": {
+    "status": "reported"
+  },
+  "magic_sets": {
+    "status": "disabled",
+    "adorned_predicates": [],
+    "generated_predicates": [],
+    "declined_reasons": []
+  },
+  "probability": {
+    "engine": "exact_ddnnf",
+    "aggregate_lifting_count": 0
+  },
+  "aggregate_lifting": [
+  ],
+  "rule_provenance": [
+    {
+      "rule_id": "rule:source:0:41680f54a989c76f",
+      "head": "item(case_absorbed_piece_in_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:0",
+      "generation_trace_hash": "41680f54a989c76f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:1:b4a6ff30e29f140d",
+      "head": "legal_category(case_absorbed_piece_in_pot, absorbed_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:1",
+      "generation_trace_hash": "b4a6ff30e29f140d",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:2:0a70ebeaa2d91c6a",
+      "head": "legal_category(case_absorbed_piece_in_pot, absorbed_forbidden_matter)",
+      "source_kind": "source",
+      "source_span": "rule_index:2",
+      "generation_trace_hash": "0a70ebeaa2d91c6a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:3:17afb3064102e6c1",
+      "head": "legal_category(case_absorbed_piece_in_pot, piece_lacks_sixty_against_absorbed_issur)",
+      "source_kind": "source",
+      "source_span": "rule_index:3",
+      "generation_trace_hash": "17afb3064102e6c1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:4:939d2d3c078d9714",
+      "head": "legal_category(case_absorbed_piece_in_pot, fell_into_pot)",
+      "source_kind": "source",
+      "source_span": "rule_index:4",
+      "generation_trace_hash": "939d2d3c078d9714",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:5:ca6b13de0bd97b26",
+      "head": "legal_category(case_absorbed_piece_in_pot, pot_plus_piece_has_sixty_against_absorbed_issur)",
+      "source_kind": "source",
+      "source_span": "rule_index:5",
+      "generation_trace_hash": "ca6b13de0bd97b26",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:6:1adfdb5971eb42a0",
+      "head": "legal_category(case_absorbed_piece_in_pot, forbidden_matter_not_fully_expelled)",
+      "source_kind": "source",
+      "source_span": "rule_index:6",
+      "generation_trace_hash": "1adfdb5971eb42a0",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:7:5876b547144781d2",
+      "head": "item(case_blended_liquid_increased)",
+      "source_kind": "source",
+      "source_span": "rule_index:7",
+      "generation_trace_hash": "5876b547144781d2",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:8:326ceeeb41d149d3",
+      "head": "legal_category(case_blended_liquid_increased, blended_and_dissolved_matter)",
+      "source_kind": "source",
+      "source_span": "rule_index:8",
+      "generation_trace_hash": "326ceeeb41d149d3",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:9:088bdaf8fd91f144",
+      "head": "legal_category(case_blended_liquid_increased, blood_like_issur)",
+      "source_kind": "source",
+      "source_span": "rule_index:9",
+      "generation_trace_hash": "088bdaf8fd91f144",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:10:9f703ff8a614a012",
+      "head": "legal_category(case_blended_liquid_increased, fell_into_permitted_broth)",
+      "source_kind": "source",
+      "source_span": "rule_index:10",
+      "generation_trace_hash": "9f703ff8a614a012",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:11:8a3ef2629d719a22",
+      "head": "legal_category(case_blended_liquid_increased, initially_insufficient_broth)",
+      "source_kind": "source",
+      "source_span": "rule_index:11",
+      "generation_trace_hash": "8a3ef2629d719a22",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:12:9a1b32f63e4945e1",
+      "head": "legal_category(case_blended_liquid_increased, broth_later_increased_to_sixty_against_issur)",
+      "source_kind": "source",
+      "source_span": "rule_index:12",
+      "generation_trace_hash": "9a1b32f63e4945e1",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:13:d9d36cf1a5615bad",
+      "head": "item(case_rema_recognized_dry_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:13",
+      "generation_trace_hash": "d9d36cf1a5615bad",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:14:d03c0805d668d43a",
+      "head": "legal_category(case_rema_recognized_dry_piece, chaticha_naasis_neveila_custom)",
+      "source_kind": "source",
+      "source_span": "rule_index:14",
+      "generation_trace_hash": "d03c0805d668d43a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:15:1008c0ac9c1be1d8",
+      "head": "legal_category(case_rema_recognized_dry_piece, dry_initially_forbidden_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:15",
+      "generation_trace_hash": "1008c0ac9c1be1d8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:16:35e082daded4f446",
+      "head": "legal_category(case_rema_recognized_dry_piece, has_sixty_against_initial_forbidden_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:16",
+      "generation_trace_hash": "35e082daded4f446",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:17:67c319f326e2cb7f",
+      "head": "legal_category(case_rema_recognized_dry_piece, recognizable)",
+      "source_kind": "source",
+      "source_span": "rule_index:17",
+      "generation_trace_hash": "67c319f326e2cb7f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:18:0b8a9790cbb5e394",
+      "head": "item(case_rema_unrecognized_dry_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:18",
+      "generation_trace_hash": "0b8a9790cbb5e394",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:19:561ba0e58c574303",
+      "head": "legal_category(case_rema_unrecognized_dry_piece, chaticha_naasis_neveila_custom)",
+      "source_kind": "source",
+      "source_span": "rule_index:19",
+      "generation_trace_hash": "561ba0e58c574303",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:20:9ec0cb571ae3c0df",
+      "head": "legal_category(case_rema_unrecognized_dry_piece, dry_initially_forbidden_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:20",
+      "generation_trace_hash": "9ec0cb571ae3c0df",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:21:1d36c0ca7ba5e9ed",
+      "head": "legal_category(case_rema_unrecognized_dry_piece, has_sixty_against_initial_forbidden_piece)",
+      "source_kind": "source",
+      "source_span": "rule_index:21",
+      "generation_trace_hash": "1d36c0ca7ba5e9ed",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:22:c84a23d3b23ac8ec",
+      "head": "legal_category(case_rema_unrecognized_dry_piece, not_recognizable)",
+      "source_kind": "source",
+      "source_span": "rule_index:22",
+      "generation_trace_hash": "c84a23d3b23ac8ec",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:23:b01327895556563a",
+      "head": "legal_category(case_rema_unrecognized_dry_piece, not_fit_for_honorable_serving)",
+      "source_kind": "source",
+      "source_span": "rule_index:23",
+      "generation_trace_hash": "b01327895556563a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:24:9fec0708eeee44d5",
+      "head": "item(case_rema_liquid_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:24",
+      "generation_trace_hash": "9fec0708eeee44d5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:25:6792960e77257c56",
+      "head": "legal_category(case_rema_liquid_mixture, chaticha_naasis_neveila_custom)",
+      "source_kind": "source",
+      "source_span": "rule_index:25",
+      "generation_trace_hash": "6792960e77257c56",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:26:56fa3bef03eea75f",
+      "head": "legal_category(case_rema_liquid_mixture, liquid_initially_forbidden_mixture)",
+      "source_kind": "source",
+      "source_span": "rule_index:26",
+      "generation_trace_hash": "56fa3bef03eea75f",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:27:fe8cd075fd64d3e5",
+      "head": "legal_category(case_rema_liquid_mixture, has_sixty_against_initial_forbidden_quantity)",
+      "source_kind": "source",
+      "source_span": "rule_index:27",
+      "generation_trace_hash": "fe8cd075fd64d3e5",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:28:ad6c75bee63d065e",
+      "head": "expected_normative(mechaber, case_absorbed_piece_in_pot, pot_contents_permitted_by_sixty_against_absorbed_issur, claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur)",
+      "source_kind": "source",
+      "source_span": "rule_index:28",
+      "generation_trace_hash": "ad6c75bee63d065e",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:29:fa0bbfbd8debc16a",
+      "head": "expected_normative(mechaber, case_absorbed_piece_in_pot, absorbed_piece_itself_forbidden, claim_yd_106_1_absorbed_piece_remains_forbidden)",
+      "source_kind": "source",
+      "source_span": "rule_index:29",
+      "generation_trace_hash": "fa0bbfbd8debc16a",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:30:b1a385183e59cbb8",
+      "head": "expected_normative(mechaber, case_blended_liquid_increased, entire_blended_liquid_mixture_permitted_after_sixty_increase, claim_yd_106_1_blended_liquid_permitted_after_sixty_increase)",
+      "source_kind": "source",
+      "source_span": "rule_index:30",
+      "generation_trace_hash": "b1a385183e59cbb8",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:31:628c8df89b32da32",
+      "head": "expected_normative(rema, case_rema_recognized_dry_piece, dry_piece_remains_forbidden_under_chann_custom, claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized)",
+      "source_kind": "source",
+      "source_span": "rule_index:31",
+      "generation_trace_hash": "628c8df89b32da32",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:32:3360f68d6e4c7b1c",
+      "head": "expected_normative(rema, case_rema_recognized_dry_piece, recognized_forbidden_piece_must_be_removed, claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized)",
+      "source_kind": "source",
+      "source_span": "rule_index:32",
+      "generation_trace_hash": "3360f68d6e4c7b1c",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:33:ffbf657101faaf41",
+      "head": "expected_normative(rema, case_rema_unrecognized_dry_piece, unrecognized_dry_piece_nullified_if_not_presentable, claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable)",
+      "source_kind": "source",
+      "source_span": "rule_index:33",
+      "generation_trace_hash": "ffbf657101faaf41",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:34:ec2f18481c447426",
+      "head": "expected_normative(rema, case_rema_liquid_mixture, entire_liquid_mixture_permitted_with_sixty_under_rema, claim_yd_106_1_rema_liquid_all_permitted_with_sixty)",
+      "source_kind": "source",
+      "source_span": "rule_index:34",
+      "generation_trace_hash": "ec2f18481c447426",
+      "support_relation_ids": [],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:35:c0397aac5ecb52aa",
+      "head": "actual_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:35",
+      "generation_trace_hash": "c0397aac5ecb52aa",
+      "support_relation_ids": ["normative_outcome"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:36:0c883b52d0f09f1e",
+      "head": "missing_expected(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:36",
+      "generation_trace_hash": "0c883b52d0f09f1e",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    },
+    {
+      "rule_id": "rule:source:37:a5fa9ffa626742dc",
+      "head": "unexpected_normative(World, Item, Outcome, Claim)",
+      "source_kind": "source",
+      "source_span": "rule_index:37",
+      "generation_trace_hash": "a5fa9ffa626742dc",
+      "support_relation_ids": ["actual_normative", "expected_normative"],
+      "counterexample_relation_ids": []
+    }
+  ]
+,
+  "proof_traces": [
+    {
+      "query_id": "query:source:0:normative_outcome(World, Item, Outcome, Claim)",
+      "query": "normative_outcome(World, Item, Outcome, Claim)",
+      "answer_relation": "__xlog_query_0",
+      "rule_ids": [],
+      "source_facts": [],
+      "rejected_alternatives": []
+    }
+  ]
+,
+  "generated_rule_diagnostics": [
+  ]
+}
+
+[stderr]

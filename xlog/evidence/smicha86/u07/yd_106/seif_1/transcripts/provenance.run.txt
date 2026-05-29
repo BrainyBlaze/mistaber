@@ -1,0 +1,42 @@
+$ xlog run xlog/scenarios/smicha86/u07/yd_106/seif_1/provenance.xlog --module-path xlog/programs --stats --stats-format json
+exit_code: 0
+
+[stdout]
+__xlog_query_0
++--------------+-----------------------------------+
+| c0           | c1                                |
++--------------+-----------------------------------+
+| ref_yd_106_1 | Shulchan Arukh, Yoreh De'ah 106:1 |
++--------------+-----------------------------------+
+__xlog_query_1
++-------------------------------------------------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| c0                                                                      | c1           | c2                                                                                                                                                                                                                                                                           |
++-------------------------------------------------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur          | ref_yd_106_1 | A permitted piece that absorbed forbidden matter and lacks sixty against it does not forbid a pot except according to the amount of forbidden matter absorbed; the pot contents are permitted when the pot plus the piece have sixty against that absorbed forbidden amount. |
+| claim_yd_106_1_absorbed_piece_remains_forbidden                         | ref_yd_106_1 | The absorbed piece itself remains forbidden because the forbidden matter in it does not fully leave it.                                                                                                                                                                      |
+| claim_yd_106_1_blended_liquid_permitted_after_sixty_increase            | ref_yd_106_1 | For blended and dissolved matter, such as blood that fell into permitted broth and initially forbade it, if the permitted broth is later increased so that the whole has sixty against the blood, everything is permitted because it is all blended and mixed.               |
+| claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized           | ref_yd_106_1 | According to Rema's custom of treating all prohibitions as chaticha na'asis neveila, a dry item that was already forbidden remains forbidden when there is sixty against it and must be removed if recognizable.                                                             |
+| claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable | ref_yd_106_1 | According to Rema, if the dry forbidden piece is not recognizable it is nullified when it is not a piece fit to be served honorably.                                                                                                                                         |
+| claim_yd_106_1_rema_liquid_all_permitted_with_sixty                     | ref_yd_106_1 | According to Rema, if the already-forbidden matter is liquid, everything is permitted when there is sixty against what was initially forbidden.                                                                                                                              |
++-------------------------------------------------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+__xlog_query_2
++---------------------------------------------------------------+-------------------------------------------------------------------------+
+| c0                                                            | c1                                                                      |
++---------------------------------------------------------------+-------------------------------------------------------------------------+
+| rule_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur | claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur          |
+| rule_yd_106_1_absorbed_piece_remains_forbidden                | claim_yd_106_1_absorbed_piece_remains_forbidden                         |
+| rule_yd_106_1_blended_liquid_permitted_after_sixty_increase   | claim_yd_106_1_blended_liquid_permitted_after_sixty_increase            |
+| rule_yd_106_1_rema_dry_piece_remains_forbidden                | claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized           |
+| rule_yd_106_1_rema_recognized_piece_removed                   | claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized           |
+| rule_yd_106_1_rema_unrecognized_dry_piece_nullified           | claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable |
+| rule_yd_106_1_rema_liquid_all_permitted_with_sixty            | claim_yd_106_1_rema_liquid_all_permitted_with_sixty                     |
++---------------------------------------------------------------+-------------------------------------------------------------------------+
+__xlog_query_3
++----+----+----+
+| c0 | c1 | c2 |
++----+----+----+
++----+----+----+
+
+[stderr]
+{"total_ms":1186,"strata":[{"stratum":0,"rules":80,"recursive":false,"iterations":1,"duration_ms":1141,"ops":[{"op":"scan","calls":102,"duration_ms":7},{"op":"join","calls":22,"duration_ms":0},{"op":"union","calls":80,"duration_ms":1130},{"op":"project","calls":10,"duration_ms":0},{"op":"filter","calls":29,"duration_ms":0}]},{"stratum":1,"rules":6,"recursive":false,"iterations":1,"duration_ms":45,"ops":[{"op":"join","calls":3,"duration_ms":0},{"op":"diff","calls":3,"duration_ms":43},{"op":"scan","calls":12,"duration_ms":0},{"op":"union","calls":6,"duration_ms":0},{"op":"project","calls":6,"duration_ms":0}]}],"peak_memory_mb":0,"budget_memory_mb":1024,"output_rows":15}
+Symbols: 49 interned (4132 bytes)

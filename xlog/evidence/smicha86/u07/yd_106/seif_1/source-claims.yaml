@@ -1,0 +1,67 @@
+slice_id: smicha86_u07_s106_seif_1
+generated_at: '2026-05-29T18:11:20+00:00'
+
+claims:
+  - id: claim_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur
+    source_ref: ref_yd_106_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 106:1"
+    source_span: "A piece that absorbed prohibition and lacks sixty against it falls into a pot; it forbids only according to the amount of prohibition in it, and if the pot contents together with the piece have sixty against the absorbed prohibition, what is in the pot is permitted."
+    normalized_claim: "The pot contents are permitted when the pot plus the absorbed piece have sixty against the absorbed forbidden amount."
+    claim_role: permission_boundary
+    certainty: direct
+    notes: "The calculation is against the absorbed forbidden amount, not the whole piece."
+    encoded_by:
+      - rule_yd_106_1_pot_permitted_with_sixty_against_absorbed_issur
+  - id: claim_yd_106_1_absorbed_piece_remains_forbidden
+    source_ref: ref_yd_106_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 106:1"
+    source_span: "But the piece itself is forbidden because the prohibition in it does not fully leave it."
+    normalized_claim: "The absorbed piece itself remains forbidden because the forbidden matter in it does not fully leave it."
+    claim_role: prohibition_boundary
+    certainty: direct
+    notes: "Encoded as a separate outcome on the absorbed-piece case."
+    encoded_by:
+      - rule_yd_106_1_absorbed_piece_remains_forbidden
+  - id: claim_yd_106_1_blended_liquid_permitted_after_sixty_increase
+    source_ref: ref_yd_106_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 106:1"
+    source_span: "By contrast, in something blended and dissolved, if blood or the like fell into permitted broth and forbade it because of small quantity, and afterwards the permitted broth increased until the whole has sixty to nullify the blood, everything is permitted because it is all blended and mixed."
+    normalized_claim: "For blended and dissolved matter, later increase to sixty permits the whole mixture."
+    claim_role: liquid_exception
+    certainty: direct
+    notes: "This is the source's contrast to an absorbed solid piece."
+    encoded_by:
+      - rule_yd_106_1_blended_liquid_permitted_after_sixty_increase
+  - id: claim_yd_106_1_rema_dry_forbidden_piece_removed_if_recognized
+    source_ref: ref_yd_106_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 106:1"
+    source_span: "Rema: According to the custom to say chaticha na'asis neveila for all prohibitions, if what was already forbidden is dry and there is sixty against it, the initially forbidden piece remains forbidden and must be removed if recognizable."
+    normalized_claim: "Under Rema's custom, a dry initially forbidden piece remains forbidden despite sixty and must be removed when recognizable."
+    claim_role: rema_custom_boundary
+    certainty: direct
+    notes: "Recognizability determines the removal obligation."
+    encoded_by:
+      - rule_yd_106_1_rema_dry_piece_remains_forbidden
+      - rule_yd_106_1_rema_recognized_piece_removed
+  - id: claim_yd_106_1_rema_unrecognized_dry_piece_nullified_if_not_presentable
+    source_ref: ref_yd_106_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 106:1"
+    source_span: "If it is not recognizable, it is nullified if it is not a piece fit to be honored."
+    normalized_claim: "Under Rema's custom, an unrecognized dry forbidden piece is nullified when it is not fit for honorable serving."
+    claim_role: rema_nullification_boundary
+    certainty: direct
+    notes: "The honorable-serving condition preserves the chaticha hareuya lehitkabed boundary."
+    encoded_by:
+      - rule_yd_106_1_rema_unrecognized_dry_piece_nullified
+  - id: claim_yd_106_1_rema_liquid_all_permitted_with_sixty
+    source_ref: ref_yd_106_1
+    sefaria_ref: "Shulchan Arukh, Yoreh De'ah 106:1"
+    source_span: "If it is liquid, everything is permitted since there is sixty against what was initially forbidden."
+    normalized_claim: "Under Rema's custom, an already-forbidden liquid mixture is fully permitted when there is sixty against the initially forbidden quantity."
+    claim_role: rema_liquid_permission
+    certainty: direct
+    notes: "This preserves the Rema dry/liquid distinction."
+    encoded_by:
+      - rule_yd_106_1_rema_liquid_all_permitted_with_sixty
+
+open_questions: []
