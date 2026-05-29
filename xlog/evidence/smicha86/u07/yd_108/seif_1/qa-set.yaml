@@ -1,0 +1,59 @@
+slice_id: smicha86_u07_s108_seif_1
+generated_at: '2026-05-29T19:25:31+00:00'
+
+scenarios:
+  - id: positive
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_1/positive.xlog
+    purpose: "Source-matching oven, reicha, bread, sharp, pan, sweat, sixty, and chametz/loss cases produce encoded outcomes."
+    expected_outputs:
+      - "mechaber case_same_oven_forbidden_meat do_not_roast_kosher_with_forbidden_in_same_oven"
+      - "mechaber case_bedieved_fatty_forbidden permitted_after_bedieved_roasting_even_fatty_forbidden"
+      - "mechaber case_large_open_no_touch may_roast_in_large_open_oven_if_no_touch"
+      - "mechaber case_one_covered_small_closed may_roast_when_one_item_covered_even_small_closed"
+      - "rema case_meat_milk_same_oven same_reicha_rules_apply_to_meat_and_milk"
+      - "rema case_rema_lechatchila_large custom_strict_lechatchila_even_large_oven"
+      - "rema case_rema_bedieved_small custom_lenient_bedieved_even_small_oven"
+      - "rema case_bread_with_meat_other_bread bread_baked_with_meat_not_eaten_with_milk_when_other_bread_available"
+      - "rema case_gentile_bread_with_issur_other_bread gentile_bread_with_forbidden_not_bought_when_other_bread_available"
+      - "rema case_no_other_bread no_other_bread_treated_as_bedieved_and_permitted"
+      - "stringent_authorities case_bedieved_reicha_closed_no_smoke smell_leniency_requires_open_smoke_exit"
+      - "rema case_loss_closed_oven loss_case_lenient_bedieved_even_closed_oven"
+      - "rema case_sharp_uncovered sharp_food_reicha_forbids_bedieved_if_both_uncovered"
+      - "rema case_sharp_one_covered one_item_covered_permits_sharp_case"
+      - "rema case_one_pan_uncovered one_pan_uncovered_forbidden_bedieved"
+      - "rema case_sequential_no_sweat sequential_roasting_no_concern"
+      - "rema case_pan_sweat_sequential pan_sweat_from_both_forbids_even_sequential_uncovered"
+      - "loss_custom case_sixty_loss sixty_in_oven_nullifies_reicha_for_loss"
+      - "stringent_authorities case_chametz_pesach_small_closed chametz_pesach_small_closed_uncovered_forbidden_even_bedieved"
+      - "loss_custom case_chametz_loss loss_relies_on_lenient_no_chametz_distinction"
+  - id: negative
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_1/negative.xlog
+    purpose: "Incomplete same-oven, large/open, bread, sharp, sweat, and chametz/loss condition sets do not trigger slice outcomes."
+    expected_outputs: []
+  - id: boundary
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_1/boundary.xlog
+    purpose: "Separates lechatchila from bedieved, large/open from covered, other-bread from no-other-bread, sharp uncovered from covered, and sequential from sweat."
+    expected_outputs:
+      - "mechaber case_same_oven_forbidden_meat do_not_roast_kosher_with_forbidden_in_same_oven"
+      - "mechaber case_bedieved_fatty_forbidden permitted_after_bedieved_roasting_even_fatty_forbidden"
+      - "mechaber case_large_open_no_touch may_roast_in_large_open_oven_if_no_touch"
+      - "mechaber case_one_covered_small_closed may_roast_when_one_item_covered_even_small_closed"
+      - "rema case_no_other_bread no_other_bread_treated_as_bedieved_and_permitted"
+      - "rema case_sharp_uncovered sharp_food_reicha_forbids_bedieved_if_both_uncovered"
+      - "rema case_sharp_one_covered one_item_covered_permits_sharp_case"
+      - "rema case_sequential_no_sweat sequential_roasting_no_concern"
+      - "rema case_pan_sweat_sequential pan_sweat_from_both_forbids_even_sequential_uncovered"
+  - id: conflict
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_1/conflict.xlog
+    purpose: "Records source-level exceptions and disputes for Rema custom, smoke-opening, loss, sharp coverage, sequential sweat, sixty, and chametz/loss leniency."
+    expected_outputs:
+      - "conflict claim_yd_108_1_large_open_oven_no_touch_permitted claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved rema_custom_strict_lechatchila_even_large"
+      - "conflict claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction loss_relies_on_lenient_no_chametz_distinction"
+  - id: provenance
+    file: xlog/scenarios/smicha86/u07/yd_108/seif_1/provenance.xlog
+    purpose: "Claims, support facts, exceptions, and conflict facts trace to the Sefaria-backed YD 108:1 source reference."
+    expected_outputs:
+      - "source_ref ref_yd_108_1"
+      - "all source_claim/supports_claim facts"
+      - "ten exception_to facts"
+      - "two conflict facts"

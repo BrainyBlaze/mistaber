@@ -1,0 +1,151 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_1.
+
+private pred expected_ref(symbol).
+private pred actual_ref(symbol).
+private pred missing_expected_ref(symbol).
+private pred unexpected_ref(symbol).
+private pred expected_claim(symbol).
+private pred actual_claim(symbol).
+private pred missing_expected_claim(symbol).
+private pred unexpected_claim(symbol).
+private pred expected_support(symbol, symbol).
+private pred actual_support(symbol, symbol).
+private pred missing_expected_support(symbol, symbol).
+private pred unexpected_support(symbol, symbol).
+private pred expected_exception(symbol, symbol).
+private pred actual_exception(symbol, symbol).
+private pred missing_expected_exception(symbol, symbol).
+private pred unexpected_exception(symbol, symbol).
+private pred expected_conflict(symbol, symbol, symbol).
+private pred actual_conflict(symbol, symbol, symbol).
+private pred missing_expected_conflict(symbol, symbol, symbol).
+private pred unexpected_conflict(symbol, symbol, symbol).
+
+expected_ref(ref_yd_108_1).
+
+expected_claim(claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+expected_claim(claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden).
+expected_claim(claim_yd_108_1_large_open_oven_no_touch_permitted).
+expected_claim(claim_yd_108_1_one_covered_item_permitted_even_small_closed).
+expected_claim(claim_yd_108_1_rema_meat_milk_same_rule).
+expected_claim(claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved).
+expected_claim(claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread).
+expected_claim(claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread).
+expected_claim(claim_yd_108_1_no_other_bread_treated_bedieved_permitted).
+expected_claim(claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency).
+expected_claim(claim_yd_108_1_loss_lenient_bedieved_even_fully_closed).
+expected_claim(claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered).
+expected_claim(claim_yd_108_1_sharp_case_one_covered_permitted).
+expected_claim(claim_yd_108_1_one_pan_uncovered_forbidden_even_bedieved).
+expected_claim(claim_yd_108_1_sequential_roasting_no_concern).
+expected_claim(claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered).
+expected_claim(claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss).
+expected_claim(claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered).
+expected_claim(claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction).
+
+expected_support(rule_yd_108_1_no_roast_same_oven, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+expected_support(rule_yd_108_1_bedieved_roasting_permitted, claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden).
+expected_support(rule_yd_108_1_large_open_oven_permitted, claim_yd_108_1_large_open_oven_no_touch_permitted).
+expected_support(rule_yd_108_1_one_covered_item_permitted, claim_yd_108_1_one_covered_item_permitted_even_small_closed).
+expected_support(rule_yd_108_1_rema_meat_milk_same_rule, claim_yd_108_1_rema_meat_milk_same_rule).
+expected_support(rule_yd_108_1_rema_custom_strict_lechatchila, claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved).
+expected_support(rule_yd_108_1_rema_custom_lenient_bedieved, claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved).
+expected_support(rule_yd_108_1_bread_with_meat_other_bread, claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread).
+expected_support(rule_yd_108_1_gentile_bread_other_bread, claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread).
+expected_support(rule_yd_108_1_no_other_bread_permitted, claim_yd_108_1_no_other_bread_treated_bedieved_permitted).
+expected_support(rule_yd_108_1_open_smoke_required, claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency).
+expected_support(rule_yd_108_1_loss_closed_oven_lenient, claim_yd_108_1_loss_lenient_bedieved_even_fully_closed).
+expected_support(rule_yd_108_1_sharp_food_forbidden, claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered).
+expected_support(rule_yd_108_1_sharp_one_covered_permitted, claim_yd_108_1_sharp_case_one_covered_permitted).
+expected_support(rule_yd_108_1_one_pan_uncovered_forbidden, claim_yd_108_1_one_pan_uncovered_forbidden_even_bedieved).
+expected_support(rule_yd_108_1_sequential_no_concern, claim_yd_108_1_sequential_roasting_no_concern).
+expected_support(rule_yd_108_1_pan_sweat_forbidden, claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered).
+expected_support(rule_yd_108_1_sixty_loss_leniency, claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss).
+expected_support(rule_yd_108_1_chametz_pesach_stringent, claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered).
+expected_support(rule_yd_108_1_chametz_loss_lenient, claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction).
+
+expected_exception(claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+expected_exception(claim_yd_108_1_large_open_oven_no_touch_permitted, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+expected_exception(claim_yd_108_1_one_covered_item_permitted_even_small_closed, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+expected_exception(claim_yd_108_1_no_other_bread_treated_bedieved_permitted, claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread).
+expected_exception(claim_yd_108_1_no_other_bread_treated_bedieved_permitted, claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread).
+expected_exception(claim_yd_108_1_loss_lenient_bedieved_even_fully_closed, claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency).
+expected_exception(claim_yd_108_1_sharp_case_one_covered_permitted, claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered).
+expected_exception(claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered, claim_yd_108_1_sequential_roasting_no_concern).
+expected_exception(claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss, claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered).
+expected_exception(claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction, claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered).
+
+expected_conflict(claim_yd_108_1_large_open_oven_no_touch_permitted, claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved, rema_custom_strict_lechatchila_even_large).
+expected_conflict(claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered, claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction, loss_relies_on_lenient_no_chametz_distinction).
+
+actual_ref(Ref) :-
+  source_ref(Ref, Text).
+
+actual_claim(Claim) :-
+  source_claim(Claim, ref_yd_108_1, Text).
+
+actual_support(Rule, Claim) :-
+  supports_claim(Rule, Claim).
+
+actual_exception(ClaimA, ClaimB) :-
+  exception_to(ClaimA, ClaimB).
+
+actual_conflict(ClaimA, ClaimB, Reason) :-
+  conflict(ClaimA, ClaimB, Reason).
+
+missing_expected_ref(Ref) :-
+  expected_ref(Ref),
+  not actual_ref(Ref).
+
+unexpected_ref(Ref) :-
+  actual_ref(Ref),
+  not expected_ref(Ref).
+
+missing_expected_claim(Claim) :-
+  expected_claim(Claim),
+  not actual_claim(Claim).
+
+unexpected_claim(Claim) :-
+  actual_claim(Claim),
+  not expected_claim(Claim).
+
+missing_expected_support(Rule, Claim) :-
+  expected_support(Rule, Claim),
+  not actual_support(Rule, Claim).
+
+unexpected_support(Rule, Claim) :-
+  actual_support(Rule, Claim),
+  not expected_support(Rule, Claim).
+
+missing_expected_exception(ClaimA, ClaimB) :-
+  expected_exception(ClaimA, ClaimB),
+  not actual_exception(ClaimA, ClaimB).
+
+unexpected_exception(ClaimA, ClaimB) :-
+  actual_exception(ClaimA, ClaimB),
+  not expected_exception(ClaimA, ClaimB).
+
+missing_expected_conflict(ClaimA, ClaimB, Reason) :-
+  expected_conflict(ClaimA, ClaimB, Reason),
+  not actual_conflict(ClaimA, ClaimB, Reason).
+
+unexpected_conflict(ClaimA, ClaimB, Reason) :-
+  actual_conflict(ClaimA, ClaimB, Reason),
+  not expected_conflict(ClaimA, ClaimB, Reason).
+
+:- missing_expected_ref(Ref).
+:- unexpected_ref(Ref).
+:- missing_expected_claim(Claim).
+:- unexpected_claim(Claim).
+:- missing_expected_support(Rule, Claim).
+:- unexpected_support(Rule, Claim).
+:- missing_expected_exception(ClaimA, ClaimB).
+:- unexpected_exception(ClaimA, ClaimB).
+:- missing_expected_conflict(ClaimA, ClaimB, Reason).
+:- unexpected_conflict(ClaimA, ClaimB, Reason).
+
+?- source_ref(Ref, Text).
+?- source_claim(Claim, Ref, Text).
+?- supports_claim(Rule, Claim).
+?- exception_to(ClaimA, ClaimB).
+?- conflict(ClaimA, ClaimB, Reason).

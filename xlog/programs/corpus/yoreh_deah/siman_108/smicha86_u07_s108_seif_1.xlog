@@ -1,0 +1,296 @@
+domain source_ref: symbol.
+domain source_claim: symbol.
+domain rule_id: symbol.
+domain authority: symbol.
+domain world: symbol.
+domain item: symbol.
+domain category: symbol.
+domain outcome: symbol.
+
+pred source_ref(source_ref, symbol).
+pred source_claim(source_claim, source_ref, symbol).
+pred supports_claim(rule_id, source_claim).
+pred authority(authority).
+pred world(world).
+pred holds_in(world, authority, source_claim).
+pred item(item).
+pred legal_category(item, category).
+pred condition(source_claim, symbol).
+pred exception_to(source_claim, source_claim).
+pred normative_outcome(world, item, outcome, source_claim).
+pred conflict(source_claim, source_claim, symbol).
+
+source_ref(ref_yd_108_1, "Shulchan Arukh, Yoreh De'ah 108:1").
+
+source_claim(claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven, ref_yd_108_1, "Kosher meat should not be roasted with neveilah or impure meat in one oven, even when they do not touch.").
+source_claim(claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden, ref_yd_108_1, "After such roasting, the kosher meat is permitted bedieved, even when the forbidden meat is fatty and the permitted meat is lean.").
+source_claim(claim_yd_108_1_large_open_oven_no_touch_permitted, ref_yd_108_1, "A large oven holding twelve esronim with its mouth open permits roasting the permitted and forbidden items together when they do not touch.").
+source_claim(claim_yd_108_1_one_covered_item_permitted_even_small_closed, ref_yd_108_1, "If one item is covered with a bowl, dough, or similar cover, roasting is permitted even in a small closed oven.").
+source_claim(claim_yd_108_1_rema_meat_milk_same_rule, ref_yd_108_1, "The same smell rules apply to meat roasted with milk in one oven.").
+source_claim(claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved, ref_yd_108_1, "Accepted custom is strict lechatchila even in a large oven and lenient bedieved even in a small oven.").
+source_claim(claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread, ref_yd_108_1, "Bread baked with meat should not be eaten with milk when other bread is available.").
+source_claim(claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread, ref_yd_108_1, "Bread baked by a gentile with forbidden food should not be bought when other bread is available.").
+source_claim(claim_yd_108_1_no_other_bread_treated_bedieved_permitted, ref_yd_108_1, "When no other bread is readily available, the bread cases are treated as bedieved and permitted.").
+source_claim(claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency, ref_yd_108_1, "Some require an oven opening at the side or top for smoke to leave before relying on bedieved smell leniency.").
+source_claim(claim_yd_108_1_loss_lenient_bedieved_even_fully_closed, ref_yd_108_1, "In a loss case, one is not strict bedieved even if the oven was fully closed.").
+source_claim(claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered, ref_yd_108_1, "For sharp forbidden and permitted foods, smell forbids bedieved when both items are uncovered.").
+source_claim(claim_yd_108_1_sharp_case_one_covered_permitted, ref_yd_108_1, "In the sharp-food case, if one item is covered even with dough, the result is permitted.").
+source_claim(claim_yd_108_1_one_pan_uncovered_forbidden_even_bedieved, ref_yd_108_1, "Permitted and forbidden foods under one pan while uncovered are forbidden even bedieved, including bread and meat under one pan.").
+source_claim(claim_yd_108_1_sequential_roasting_no_concern, ref_yd_108_1, "Sequential roasting in the same oven has no concern.").
+source_claim(claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered, ref_yd_108_1, "If the pan sweated from both foods, the case is forbidden even sequentially when both were uncovered.").
+source_claim(claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss, ref_yd_108_1, "Some say smell forbids bedieved only without sixty, and in a loss case sixty among the permitted oven contents nullifies the smell.").
+source_claim(claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered, ref_yd_108_1, "Some say an issur b'mashehu such as chametz on Pesach forbids even bedieved in a small closed oven when both items are uncovered.").
+source_claim(claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction, ref_yd_108_1, "Others do not distinguish chametz from other prohibitions for smell, and in a loss case one may rely on that lenient view.").
+
+supports_claim(rule_yd_108_1_no_roast_same_oven, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+supports_claim(rule_yd_108_1_bedieved_roasting_permitted, claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden).
+supports_claim(rule_yd_108_1_large_open_oven_permitted, claim_yd_108_1_large_open_oven_no_touch_permitted).
+supports_claim(rule_yd_108_1_one_covered_item_permitted, claim_yd_108_1_one_covered_item_permitted_even_small_closed).
+supports_claim(rule_yd_108_1_rema_meat_milk_same_rule, claim_yd_108_1_rema_meat_milk_same_rule).
+supports_claim(rule_yd_108_1_rema_custom_strict_lechatchila, claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved).
+supports_claim(rule_yd_108_1_rema_custom_lenient_bedieved, claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved).
+supports_claim(rule_yd_108_1_bread_with_meat_other_bread, claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread).
+supports_claim(rule_yd_108_1_gentile_bread_other_bread, claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread).
+supports_claim(rule_yd_108_1_no_other_bread_permitted, claim_yd_108_1_no_other_bread_treated_bedieved_permitted).
+supports_claim(rule_yd_108_1_open_smoke_required, claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency).
+supports_claim(rule_yd_108_1_loss_closed_oven_lenient, claim_yd_108_1_loss_lenient_bedieved_even_fully_closed).
+supports_claim(rule_yd_108_1_sharp_food_forbidden, claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered).
+supports_claim(rule_yd_108_1_sharp_one_covered_permitted, claim_yd_108_1_sharp_case_one_covered_permitted).
+supports_claim(rule_yd_108_1_one_pan_uncovered_forbidden, claim_yd_108_1_one_pan_uncovered_forbidden_even_bedieved).
+supports_claim(rule_yd_108_1_sequential_no_concern, claim_yd_108_1_sequential_roasting_no_concern).
+supports_claim(rule_yd_108_1_pan_sweat_forbidden, claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered).
+supports_claim(rule_yd_108_1_sixty_loss_leniency, claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss).
+supports_claim(rule_yd_108_1_chametz_pesach_stringent, claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered).
+supports_claim(rule_yd_108_1_chametz_loss_lenient, claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction).
+
+authority(mechaber).
+authority(rema).
+authority(stringent_authorities).
+authority(loss_custom).
+world(mechaber).
+world(rema).
+world(stringent_authorities).
+world(loss_custom).
+
+holds_in(mechaber, mechaber, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+holds_in(mechaber, mechaber, claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden).
+holds_in(mechaber, mechaber, claim_yd_108_1_large_open_oven_no_touch_permitted).
+holds_in(mechaber, mechaber, claim_yd_108_1_one_covered_item_permitted_even_small_closed).
+holds_in(rema, rema, claim_yd_108_1_rema_meat_milk_same_rule).
+holds_in(rema, rema, claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved).
+holds_in(rema, rema, claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread).
+holds_in(rema, rema, claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread).
+holds_in(rema, rema, claim_yd_108_1_no_other_bread_treated_bedieved_permitted).
+holds_in(rema, rema, claim_yd_108_1_loss_lenient_bedieved_even_fully_closed).
+holds_in(rema, rema, claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered).
+holds_in(rema, rema, claim_yd_108_1_sharp_case_one_covered_permitted).
+holds_in(rema, rema, claim_yd_108_1_one_pan_uncovered_forbidden_even_bedieved).
+holds_in(rema, rema, claim_yd_108_1_sequential_roasting_no_concern).
+holds_in(rema, rema, claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered).
+holds_in(stringent_authorities, stringent_authorities, claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency).
+holds_in(stringent_authorities, stringent_authorities, claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered).
+holds_in(loss_custom, loss_custom, claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss).
+holds_in(loss_custom, loss_custom, claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction).
+
+condition(claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven, kosher_meat).
+condition(claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven, forbidden_meat).
+condition(claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven, same_oven).
+condition(claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven, no_contact).
+condition(claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven, lechatchila).
+condition(claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden, kosher_meat).
+condition(claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden, forbidden_meat).
+condition(claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden, same_oven).
+condition(claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden, no_contact).
+condition(claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden, bedieved).
+condition(claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden, forbidden_item_fatty).
+condition(claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden, permitted_item_lean).
+condition(claim_yd_108_1_large_open_oven_no_touch_permitted, kosher_meat).
+condition(claim_yd_108_1_large_open_oven_no_touch_permitted, forbidden_meat).
+condition(claim_yd_108_1_large_open_oven_no_touch_permitted, same_oven).
+condition(claim_yd_108_1_large_open_oven_no_touch_permitted, large_oven_twelve_esronim).
+condition(claim_yd_108_1_large_open_oven_no_touch_permitted, oven_mouth_open).
+condition(claim_yd_108_1_large_open_oven_no_touch_permitted, no_contact).
+condition(claim_yd_108_1_one_covered_item_permitted_even_small_closed, kosher_meat).
+condition(claim_yd_108_1_one_covered_item_permitted_even_small_closed, forbidden_meat).
+condition(claim_yd_108_1_one_covered_item_permitted_even_small_closed, same_oven).
+condition(claim_yd_108_1_one_covered_item_permitted_even_small_closed, small_oven).
+condition(claim_yd_108_1_one_covered_item_permitted_even_small_closed, oven_closed).
+condition(claim_yd_108_1_one_covered_item_permitted_even_small_closed, one_item_covered).
+condition(claim_yd_108_1_rema_meat_milk_same_rule, meat_and_milk).
+condition(claim_yd_108_1_rema_meat_milk_same_rule, same_oven).
+condition(claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved, same_oven).
+condition(claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved, accepted_custom).
+condition(claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread, bread_baked_with_meat).
+condition(claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread, other_bread_available).
+condition(claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread, milk_use_requested).
+condition(claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread, gentile_bread_baked_with_forbidden_food).
+condition(claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread, other_bread_available).
+condition(claim_yd_108_1_no_other_bread_treated_bedieved_permitted, bread_baked_with_reicha_issue).
+condition(claim_yd_108_1_no_other_bread_treated_bedieved_permitted, no_other_bread_available).
+condition(claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency, bedieved).
+condition(claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency, reicha_issue).
+condition(claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency, no_smoke_exit_opening).
+condition(claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency, stringent_view).
+condition(claim_yd_108_1_loss_lenient_bedieved_even_fully_closed, bedieved).
+condition(claim_yd_108_1_loss_lenient_bedieved_even_fully_closed, reicha_issue).
+condition(claim_yd_108_1_loss_lenient_bedieved_even_fully_closed, oven_fully_closed).
+condition(claim_yd_108_1_loss_lenient_bedieved_even_fully_closed, loss_case).
+condition(claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered, reicha_issue).
+condition(claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered, sharp_food_present).
+condition(claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered, both_uncovered).
+condition(claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered, bedieved).
+condition(claim_yd_108_1_sharp_case_one_covered_permitted, reicha_issue).
+condition(claim_yd_108_1_sharp_case_one_covered_permitted, sharp_food_present).
+condition(claim_yd_108_1_sharp_case_one_covered_permitted, one_item_covered).
+condition(claim_yd_108_1_one_pan_uncovered_forbidden_even_bedieved, permitted_and_forbidden_under_one_pan).
+condition(claim_yd_108_1_one_pan_uncovered_forbidden_even_bedieved, both_uncovered).
+condition(claim_yd_108_1_one_pan_uncovered_forbidden_even_bedieved, bedieved).
+condition(claim_yd_108_1_sequential_roasting_no_concern, sequential_roasting).
+condition(claim_yd_108_1_sequential_roasting_no_concern, no_pan_sweat_from_both).
+condition(claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered, sequential_roasting).
+condition(claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered, pan_sweat_from_both).
+condition(claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered, both_uncovered).
+condition(claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss, reicha_issue).
+condition(claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss, bedieved).
+condition(claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss, permitted_food_has_sixty_against_forbidden).
+condition(claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss, loss_case).
+condition(claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered, chametz_on_pesach).
+condition(claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered, small_oven).
+condition(claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered, oven_closed).
+condition(claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered, both_uncovered).
+condition(claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered, bedieved).
+condition(claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction, chametz_on_pesach).
+condition(claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction, reicha_issue).
+condition(claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction, loss_case).
+condition(claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction, lenient_no_chametz_distinction).
+
+exception_to(claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+exception_to(claim_yd_108_1_large_open_oven_no_touch_permitted, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+exception_to(claim_yd_108_1_one_covered_item_permitted_even_small_closed, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+exception_to(claim_yd_108_1_no_other_bread_treated_bedieved_permitted, claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread).
+exception_to(claim_yd_108_1_no_other_bread_treated_bedieved_permitted, claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread).
+exception_to(claim_yd_108_1_loss_lenient_bedieved_even_fully_closed, claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency).
+exception_to(claim_yd_108_1_sharp_case_one_covered_permitted, claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered).
+exception_to(claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered, claim_yd_108_1_sequential_roasting_no_concern).
+exception_to(claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss, claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered).
+exception_to(claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction, claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered).
+
+conflict(claim_yd_108_1_large_open_oven_no_touch_permitted, claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved, rema_custom_strict_lechatchila_even_large).
+conflict(claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered, claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction, loss_relies_on_lenient_no_chametz_distinction).
+
+normative_outcome(mechaber, Case, do_not_roast_kosher_with_forbidden_in_same_oven, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, forbidden_meat),
+  legal_category(Case, same_oven),
+  legal_category(Case, no_contact),
+  legal_category(Case, lechatchila).
+
+normative_outcome(mechaber, Case, permitted_after_bedieved_roasting_even_fatty_forbidden, claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, forbidden_meat),
+  legal_category(Case, same_oven),
+  legal_category(Case, no_contact),
+  legal_category(Case, bedieved),
+  legal_category(Case, forbidden_item_fatty),
+  legal_category(Case, permitted_item_lean).
+
+normative_outcome(mechaber, Case, may_roast_in_large_open_oven_if_no_touch, claim_yd_108_1_large_open_oven_no_touch_permitted) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, forbidden_meat),
+  legal_category(Case, same_oven),
+  legal_category(Case, large_oven_twelve_esronim),
+  legal_category(Case, oven_mouth_open),
+  legal_category(Case, no_contact).
+
+normative_outcome(mechaber, Case, may_roast_when_one_item_covered_even_small_closed, claim_yd_108_1_one_covered_item_permitted_even_small_closed) :-
+  legal_category(Case, kosher_meat),
+  legal_category(Case, forbidden_meat),
+  legal_category(Case, same_oven),
+  legal_category(Case, small_oven),
+  legal_category(Case, oven_closed),
+  legal_category(Case, one_item_covered).
+
+normative_outcome(rema, Case, same_reicha_rules_apply_to_meat_and_milk, claim_yd_108_1_rema_meat_milk_same_rule) :-
+  legal_category(Case, meat_and_milk),
+  legal_category(Case, same_oven).
+
+normative_outcome(rema, Case, custom_strict_lechatchila_even_large_oven, claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved) :-
+  legal_category(Case, same_oven),
+  legal_category(Case, large_oven_twelve_esronim),
+  legal_category(Case, lechatchila),
+  legal_category(Case, accepted_custom).
+
+normative_outcome(rema, Case, custom_lenient_bedieved_even_small_oven, claim_yd_108_1_rema_custom_strict_lechatchila_lenient_bedieved) :-
+  legal_category(Case, same_oven),
+  legal_category(Case, small_oven),
+  legal_category(Case, bedieved),
+  legal_category(Case, accepted_custom).
+
+normative_outcome(rema, Case, bread_baked_with_meat_not_eaten_with_milk_when_other_bread_available, claim_yd_108_1_bread_with_meat_not_with_milk_when_other_bread) :-
+  legal_category(Case, bread_baked_with_meat),
+  legal_category(Case, other_bread_available),
+  legal_category(Case, milk_use_requested).
+
+normative_outcome(rema, Case, gentile_bread_with_forbidden_not_bought_when_other_bread_available, claim_yd_108_1_gentile_bread_with_forbidden_not_bought_when_other_bread) :-
+  legal_category(Case, gentile_bread_baked_with_forbidden_food),
+  legal_category(Case, other_bread_available).
+
+normative_outcome(rema, Case, no_other_bread_treated_as_bedieved_and_permitted, claim_yd_108_1_no_other_bread_treated_bedieved_permitted) :-
+  legal_category(Case, bread_baked_with_reicha_issue),
+  legal_category(Case, no_other_bread_available).
+
+normative_outcome(stringent_authorities, Case, smell_leniency_requires_open_smoke_exit, claim_yd_108_1_some_require_open_smoke_exit_for_bedieved_reicha_leniency) :-
+  legal_category(Case, bedieved),
+  legal_category(Case, reicha_issue),
+  legal_category(Case, no_smoke_exit_opening),
+  legal_category(Case, stringent_view).
+
+normative_outcome(rema, Case, loss_case_lenient_bedieved_even_closed_oven, claim_yd_108_1_loss_lenient_bedieved_even_fully_closed) :-
+  legal_category(Case, bedieved),
+  legal_category(Case, reicha_issue),
+  legal_category(Case, oven_fully_closed),
+  legal_category(Case, loss_case).
+
+normative_outcome(rema, Case, sharp_food_reicha_forbids_bedieved_if_both_uncovered, claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered) :-
+  legal_category(Case, reicha_issue),
+  legal_category(Case, sharp_food_present),
+  legal_category(Case, both_uncovered),
+  legal_category(Case, bedieved).
+
+normative_outcome(rema, Case, one_item_covered_permits_sharp_case, claim_yd_108_1_sharp_case_one_covered_permitted) :-
+  legal_category(Case, reicha_issue),
+  legal_category(Case, sharp_food_present),
+  legal_category(Case, one_item_covered).
+
+normative_outcome(rema, Case, one_pan_uncovered_forbidden_bedieved, claim_yd_108_1_one_pan_uncovered_forbidden_even_bedieved) :-
+  legal_category(Case, permitted_and_forbidden_under_one_pan),
+  legal_category(Case, both_uncovered),
+  legal_category(Case, bedieved).
+
+normative_outcome(rema, Case, sequential_roasting_no_concern, claim_yd_108_1_sequential_roasting_no_concern) :-
+  legal_category(Case, sequential_roasting),
+  legal_category(Case, no_pan_sweat_from_both).
+
+normative_outcome(rema, Case, pan_sweat_from_both_forbids_even_sequential_uncovered, claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered) :-
+  legal_category(Case, sequential_roasting),
+  legal_category(Case, pan_sweat_from_both),
+  legal_category(Case, both_uncovered).
+
+normative_outcome(loss_custom, Case, sixty_in_oven_nullifies_reicha_for_loss, claim_yd_108_1_sixty_in_oven_nullifies_reicha_for_loss) :-
+  legal_category(Case, reicha_issue),
+  legal_category(Case, bedieved),
+  legal_category(Case, permitted_food_has_sixty_against_forbidden),
+  legal_category(Case, loss_case).
+
+normative_outcome(stringent_authorities, Case, chametz_pesach_small_closed_uncovered_forbidden_even_bedieved, claim_yd_108_1_chametz_pesach_reicha_forbids_small_closed_uncovered) :-
+  legal_category(Case, chametz_on_pesach),
+  legal_category(Case, small_oven),
+  legal_category(Case, oven_closed),
+  legal_category(Case, both_uncovered),
+  legal_category(Case, bedieved).
+
+normative_outcome(loss_custom, Case, loss_relies_on_lenient_no_chametz_distinction, claim_yd_108_1_loss_relies_on_lenient_no_chametz_distinction) :-
+  legal_category(Case, chametz_on_pesach),
+  legal_category(Case, reicha_issue),
+  legal_category(Case, loss_case),
+  legal_category(Case, lenient_no_chametz_distinction).

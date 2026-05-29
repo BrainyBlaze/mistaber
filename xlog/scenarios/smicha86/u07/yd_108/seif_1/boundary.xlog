@@ -1,0 +1,88 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_1.
+
+item(case_same_oven_forbidden_meat).
+legal_category(case_same_oven_forbidden_meat, kosher_meat).
+legal_category(case_same_oven_forbidden_meat, forbidden_meat).
+legal_category(case_same_oven_forbidden_meat, same_oven).
+legal_category(case_same_oven_forbidden_meat, no_contact).
+legal_category(case_same_oven_forbidden_meat, lechatchila).
+
+item(case_bedieved_fatty_forbidden).
+legal_category(case_bedieved_fatty_forbidden, kosher_meat).
+legal_category(case_bedieved_fatty_forbidden, forbidden_meat).
+legal_category(case_bedieved_fatty_forbidden, same_oven).
+legal_category(case_bedieved_fatty_forbidden, no_contact).
+legal_category(case_bedieved_fatty_forbidden, bedieved).
+legal_category(case_bedieved_fatty_forbidden, forbidden_item_fatty).
+legal_category(case_bedieved_fatty_forbidden, permitted_item_lean).
+
+item(case_large_open_no_touch).
+legal_category(case_large_open_no_touch, kosher_meat).
+legal_category(case_large_open_no_touch, forbidden_meat).
+legal_category(case_large_open_no_touch, same_oven).
+legal_category(case_large_open_no_touch, large_oven_twelve_esronim).
+legal_category(case_large_open_no_touch, oven_mouth_open).
+legal_category(case_large_open_no_touch, no_contact).
+
+item(case_one_covered_small_closed).
+legal_category(case_one_covered_small_closed, kosher_meat).
+legal_category(case_one_covered_small_closed, forbidden_meat).
+legal_category(case_one_covered_small_closed, same_oven).
+legal_category(case_one_covered_small_closed, small_oven).
+legal_category(case_one_covered_small_closed, oven_closed).
+legal_category(case_one_covered_small_closed, one_item_covered).
+
+item(case_no_other_bread).
+legal_category(case_no_other_bread, bread_baked_with_reicha_issue).
+legal_category(case_no_other_bread, no_other_bread_available).
+
+item(case_sharp_uncovered).
+legal_category(case_sharp_uncovered, reicha_issue).
+legal_category(case_sharp_uncovered, sharp_food_present).
+legal_category(case_sharp_uncovered, both_uncovered).
+legal_category(case_sharp_uncovered, bedieved).
+
+item(case_sharp_one_covered).
+legal_category(case_sharp_one_covered, reicha_issue).
+legal_category(case_sharp_one_covered, sharp_food_present).
+legal_category(case_sharp_one_covered, one_item_covered).
+
+item(case_sequential_no_sweat).
+legal_category(case_sequential_no_sweat, sequential_roasting).
+legal_category(case_sequential_no_sweat, no_pan_sweat_from_both).
+
+item(case_pan_sweat_sequential).
+legal_category(case_pan_sweat_sequential, sequential_roasting).
+legal_category(case_pan_sweat_sequential, pan_sweat_from_both).
+legal_category(case_pan_sweat_sequential, both_uncovered).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+expected_normative(mechaber, case_same_oven_forbidden_meat, do_not_roast_kosher_with_forbidden_in_same_oven, claim_yd_108_1_no_roast_kosher_with_forbidden_same_oven).
+expected_normative(mechaber, case_bedieved_fatty_forbidden, permitted_after_bedieved_roasting_even_fatty_forbidden, claim_yd_108_1_bedieved_roasting_permitted_even_fatty_forbidden).
+expected_normative(mechaber, case_large_open_no_touch, may_roast_in_large_open_oven_if_no_touch, claim_yd_108_1_large_open_oven_no_touch_permitted).
+expected_normative(mechaber, case_one_covered_small_closed, may_roast_when_one_item_covered_even_small_closed, claim_yd_108_1_one_covered_item_permitted_even_small_closed).
+expected_normative(rema, case_no_other_bread, no_other_bread_treated_as_bedieved_and_permitted, claim_yd_108_1_no_other_bread_treated_bedieved_permitted).
+expected_normative(rema, case_sharp_uncovered, sharp_food_reicha_forbids_bedieved_if_both_uncovered, claim_yd_108_1_sharp_food_reicha_forbids_if_both_uncovered).
+expected_normative(rema, case_sharp_one_covered, one_item_covered_permits_sharp_case, claim_yd_108_1_sharp_case_one_covered_permitted).
+expected_normative(rema, case_sequential_no_sweat, sequential_roasting_no_concern, claim_yd_108_1_sequential_roasting_no_concern).
+expected_normative(rema, case_pan_sweat_sequential, pan_sweat_from_both_forbids_even_sequential_uncovered, claim_yd_108_1_pan_sweat_forbids_even_sequential_uncovered).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

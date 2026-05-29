@@ -1,0 +1,53 @@
+use corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_1.
+
+item(case_same_oven_touching_missing_no_contact).
+legal_category(case_same_oven_touching_missing_no_contact, kosher_meat).
+legal_category(case_same_oven_touching_missing_no_contact, forbidden_meat).
+legal_category(case_same_oven_touching_missing_no_contact, same_oven).
+legal_category(case_same_oven_touching_missing_no_contact, lechatchila).
+
+item(case_large_open_missing_no_touch).
+legal_category(case_large_open_missing_no_touch, kosher_meat).
+legal_category(case_large_open_missing_no_touch, forbidden_meat).
+legal_category(case_large_open_missing_no_touch, same_oven).
+legal_category(case_large_open_missing_no_touch, large_oven_twelve_esronim).
+legal_category(case_large_open_missing_no_touch, oven_mouth_open).
+
+item(case_bread_meat_no_other_bread_not_other).
+legal_category(case_bread_meat_no_other_bread_not_other, bread_baked_with_meat).
+legal_category(case_bread_meat_no_other_bread_not_other, milk_use_requested).
+
+item(case_sharp_not_uncovered).
+legal_category(case_sharp_not_uncovered, reicha_issue).
+legal_category(case_sharp_not_uncovered, sharp_food_present).
+legal_category(case_sharp_not_uncovered, bedieved).
+
+item(case_sequential_with_sweat_missing_uncovered).
+legal_category(case_sequential_with_sweat_missing_uncovered, sequential_roasting).
+legal_category(case_sequential_with_sweat_missing_uncovered, pan_sweat_from_both).
+
+item(case_chametz_loss_without_loss).
+legal_category(case_chametz_loss_without_loss, chametz_on_pesach).
+legal_category(case_chametz_loss_without_loss, reicha_issue).
+legal_category(case_chametz_loss_without_loss, lenient_no_chametz_distinction).
+
+private pred expected_normative(symbol, symbol, symbol, symbol).
+private pred actual_normative(symbol, symbol, symbol, symbol).
+private pred missing_expected(symbol, symbol, symbol, symbol).
+private pred unexpected_normative(symbol, symbol, symbol, symbol).
+
+actual_normative(World, Item, Outcome, Claim) :-
+  normative_outcome(World, Item, Outcome, Claim).
+
+missing_expected(World, Item, Outcome, Claim) :-
+  expected_normative(World, Item, Outcome, Claim),
+  not actual_normative(World, Item, Outcome, Claim).
+
+unexpected_normative(World, Item, Outcome, Claim) :-
+  actual_normative(World, Item, Outcome, Claim),
+  not expected_normative(World, Item, Outcome, Claim).
+
+:- missing_expected(World, Item, Outcome, Claim).
+:- unexpected_normative(World, Item, Outcome, Claim).
+
+?- normative_outcome(World, Item, Outcome, Claim).

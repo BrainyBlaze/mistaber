@@ -1,0 +1,18 @@
+RED validation pilot for smicha86_u07_s108_seif_1
+
+Timestamp: 2026-05-29T19:22:18+00:00
+Branch: encode/smicha86/u07/yd-108/seif-1-refresh
+
+Command:
+python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u07_s108_seif_1 --evidence-dir xlog/evidence/smicha86/u07/yd_108/seif_1 --scenario-dir xlog/scenarios/smicha86/u07/yd_108/seif_1 --module-path xlog/programs/corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_1.xlog
+
+Expected failure:
+The five scenario files existed and referenced the YD 108:1 module before the module was added.
+
+Observed representative failure:
+xlog run xlog/scenarios/smicha86/u07/yd_108/seif_1/positive.xlog --module-path xlog/programs/corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_1.xlog --stats --stats-format json
+exit_code: 1
+Error: Execution("Module resolution failed: error[E0400]: module not found: `corpus/yoreh_deah/siman_108/smicha86_u07_s108_seif_1`")
+
+GREEN validator rerun after implementation:
+python xlog/tools/run_xlog_slice_validation.py --slice-id smicha86_u07_s108_seif_1 --evidence-dir xlog/evidence/smicha86/u07/yd_108/seif_1 --scenario-dir xlog/scenarios/smicha86/u07/yd_108/seif_1 --module-path xlog/programs
