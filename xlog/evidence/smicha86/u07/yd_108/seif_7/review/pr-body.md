@@ -2,9 +2,10 @@
 - Slice id: `smicha86_u07_s108_seif_7`
 - Branch: `encode/smicha86/u07/yd-108/seif-7-refresh`
 - Commit for review: `latest branch revision`
-- Lifecycle state: `machine_validated`
+- Lifecycle state: `awaiting_human`
 - Related discussion: none
 - Evidence manifest: `xlog/evidence/smicha86/u07/yd_108/seif_7/evidence-manifest.yaml`
+- Review PR: https://github.com/BrainyBlaze/mistaber/pull/212
 
 ## Human Reviewer Request
 Please validate whether the encoded XLOG law faithfully represents `Shulchan Arukh, Yoreh De'ah 108:7`.
